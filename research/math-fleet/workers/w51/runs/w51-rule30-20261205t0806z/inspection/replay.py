@@ -44,7 +44,7 @@ def inspect(entry):
     zipped.write_bytes(raw)
     review=folder/"immutable-provenance.json"
     profile=entry.get("profile","scoped")
-    assert profile in {"scoped","center","canonical","interrupted-three"}
+    assert profile in {"scoped","scoped-partial","center","canonical","interrupted-three"}
     report=folder/"diagnostics.json"
     if profile=="canonical":
         from canonical_replay import canonical
@@ -56,7 +56,10 @@ def inspect(entry):
         checker=SOURCE.parent/("candidate/center-coverage/audit_original.py" if profile=="center" else "candidate/gate-language/spatial-check/audit_scoped.py")
         findings={}
         with zipfile.ZipFile(zipped) as file:
-            receipt=json.loads(file.read("receipt.json"))
+            receipt_name="partial-receipt.json" if profile=="scoped-partial" else "receipt.json"
+            receipt=json.loads(file.read(receipt_name))
+            if profile=="scoped-partial":
+                assert "receipt.json" not in file.namelist() and receipt.get("complete") is False and receipt["passed"] is False
             for name,module in receipt["files"].items():
                 if module["passed"]:
                     continue
@@ -70,7 +73,7 @@ def inspect(entry):
         report=folder/"diagnostics.json"
         report.write_text(json.dumps(findings,indent=2)+"\n")
         subprocess.run([sys.executable,str(checker),str(zipped),str(ROOT),sha,entry["digest"],
-                        str(run),str(job),str(artifact),str(review)],check=True)
+                        str(run),str(job),str(artifact),str(review)]+(["--partial"] if profile=="scoped-partial" else []),check=True)
         audited=json.loads(review.read_bytes())
         assert audited["source_commit"]==sha and audited["run"]==run and audited["job"]==job
         assert all(module["passed"]==audited["modules"][name]["passed"] for name,module in receipt["files"].items())

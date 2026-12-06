@@ -18,6 +18,7 @@ p.add_argument('run')
 p.add_argument('job')
 p.add_argument('artifact')
 p.add_argument('out',type=Path)
+p.add_argument('--partial',action='store_true')
 args=p.parse_args()
 def git(*argv):
     return subprocess.check_output(['git','-C',str(args.repository),*argv])
@@ -37,7 +38,9 @@ for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
 with zipfile.ZipFile(args.archive) as z:
     assert z.testzip() is None
     assert len(z.namelist())==len(set(z.namelist()))
-    r=json.loads(z.read('receipt.json'))
+    r=json.loads(z.read('partial-receipt.json' if args.partial else 'receipt.json'))
+    if args.partial:
+        assert 'receipt.json' not in z.namelist() and r.get('complete') is False and r['passed'] is False
     assert r['source_commit']==args.commit and str(r['run'])==args.run and not r['root_proved']
     platforms={'890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235':'x86_64-unknown-linux-gnu',
                '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin',
@@ -87,7 +90,8 @@ with zipfile.ZipFile(args.archive) as z:
                and v['olean_sha256'] is not None)
         assert green==v['passed']
         results[name]={'matched_git_source':expected,'path':path,'passed':green,'declarations':len(replies),'exit':v['exit']}
-    assert r['passed']==all(a['passed'] for a in results.values())
+    if not args.partial:
+        assert r['passed']==all(a['passed'] for a in results.values())
     independent={}
     tasks=[('common-driver.json','check_driver.py',['W51CommonDriverWitness.lean','W51DriverExtension.lean'],None),
            ('fork-schedule.json','check_fork_schedule.py',['W51PhaseForkIntervals.lean','W51PhaseForkSchedule.lean'],None),
@@ -196,6 +200,8 @@ with zipfile.ZipFile(args.archive) as z:
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
+if args.partial:
+    record['complete']=False
 args.out.write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps({'passed':r['passed'],'clean_modules':sum(a['passed'] for a in results.values()),
  'verified_exports':sum(a['declarations'] for a in results.values() if a['passed']),'total':len(results)}))
