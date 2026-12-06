@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 WORKER = HERE.parent
@@ -32,8 +33,7 @@ def affine_terms(sign, shift):
     return f"(fun n => n + {shift})", f"(fun p r => r + p - {shift} % p)"
 
 
-def main():
-    baseline, directory, out, contract_file = map(Path, sys.argv[1:])
+def export(baseline, directory, out, contract_file, phase_export=None):
     out.mkdir(parents=True)
     compact = directory / "compact"
     plan = json.loads((directory / "alignment.json").read_bytes())
@@ -65,6 +65,8 @@ def main():
     leaves, joins, maps, map_names = [], [], [], []
     all_labels = {tuple(fixed(f"{b}{c}")) for b in range(3) for c in range(5)}
     finished = set()
+    phase_modules, phase_roots, phase_audits = [], [], {}
+    verified_leaf_count = 0
 
     def emit(node, profile):
         if "prime" in node:
@@ -91,10 +93,39 @@ def main():
         row = json.loads(raw)
         if row["profile"] != [0, int(label[0]), int(label[1])]:
             raise ValueError("incorrect normalized profile")
-        before = len(leaves)
-        emit(row["tree"], fixed(label))
-        if len(leaves) - before != entry["leaves"]:
+        if phase_export is None:
+            before = len(leaves)
+            emit(row["tree"], fixed(label))
+            checked_leaves = len(leaves) - before
+        else:
+            with TemporaryDirectory() as temporary:
+                phase_dir = Path(temporary) / "phase"
+                receipt, audits = phase_export(label, phase_dir)
+                root = receipt["root_module"]
+                modules = (phase_dir / "modules.txt").read_text().splitlines()
+                expected = half_ns + "." + core.name(fixed(label))
+                if (receipt["source_sha256"] != entry["sha256"]
+                        or receipt["declaration"] != expected or audits.get(root) != [expected]
+                        or modules[:2] != ["WeightedCover", spec_name] or modules[-1] != root
+                        or len(set(modules)) != len(modules) or len(modules) != receipt["modules"]):
+                    raise ValueError("phase exporter returned a different root or dependency list")
+                for module in modules:
+                    if not module.isidentifier():
+                        raise ValueError("invalid phase module name")
+                    source = phase_dir / (module + ".lean")
+                    destination = out / source.name
+                    if destination.exists():
+                        if module not in {"WeightedCover", spec_name} or source.read_bytes() != destination.read_bytes():
+                            raise ValueError("different source for a shared declaration")
+                    else:
+                        shutil.copyfile(source, destination)
+                phase_modules.extend(modules[2:])
+                phase_roots.append(root)
+                phase_audits[root] = [expected]
+                checked_leaves = receipt["leaves"]
+        if checked_leaves != entry["leaves"]:
             raise ValueError("leaf count differs")
+        verified_leaf_count += checked_leaves
         if tuple(fixed(label)) in finished:
             raise ValueError("duplicate source phase")
         finished.add(tuple(fixed(label)))
@@ -116,7 +147,7 @@ def main():
                      f"{core.literal(reversed(destination))} :=\n"
                      f"  Fleet687.Weighted.blocked_of_transport {name} {core.name(origin)}")
         finished.add(tuple(destination))
-    if finished != all_labels or len(leaves) != manifest["explicit_leaves"]:
+    if finished != all_labels or verified_leaf_count != manifest["explicit_leaves"]:
         raise ValueError("the certificate omits a normalized phase")
     for r in range(3):
         joins.append(core.branch([(3,r)],5))
@@ -133,7 +164,7 @@ def main():
         name = f"HalfLeaves{cutoff}_{i // batch:03}"
         core.module(out, name, [spec_name], leaves[i:i + batch])
         leaf_modules.append(name)
-    core.module(out, cases, [spec_name, transport, "Init.Data.Fin.Lemmas", *leaf_modules], joins)
+    core.module(out, cases, [spec_name, transport, "Init.Data.Fin.Lemmas", *leaf_modules, *phase_roots], joins)
 
     exact = f"Exact{cutoff}"
     adapter = (baseline / f"{exact}.lean").read_text()
@@ -154,7 +185,7 @@ def main():
 """
     (out / f"{exact}.lean").write_text(adapter[:first] + upper + adapter[end:])
     modules = ["WeightedCover","Transport",f"Spec{cutoff}",f"Witness{cutoff}","QuadraticResidual",
-               "ParityQuotient",spec_name,transport,*leaf_modules,cases,exact]
+               "ParityQuotient",spec_name,transport,*phase_modules,*leaf_modules,cases,exact]
     (out / "modules.txt").write_text("\n".join(modules)+"\n")
     contract = {
         "WeightedCover": ["Fleet687.Weighted."+name for name in ("leafOK_of_bucketOK","blockedFromPrimes_of_leaf","blockedFromPrimes_of_all_residues")],
@@ -165,8 +196,9 @@ def main():
         transport: map_names, cases: [half_ns+".no_cover_from_primes"],
         exact: [exact_ns+"."+name for name in ("cover_lower","not_cover_upper","cover_iff","exact_on_interval")],
     }
+    contract.update(phase_audits)
     contract_file.write_text(json.dumps(contract,indent=2)+"\n")
 
 
 if __name__ == "__main__":
-    main()
+    export(*map(Path, sys.argv[1:]))
