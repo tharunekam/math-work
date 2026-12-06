@@ -1,0 +1,55 @@
+name: W843 reproduce and lint four compact analytic files and replay owned custody
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-analytic-preflight.yml'
+      - 'research/math-fleet/workers/w843/research/release-preflight/**'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-slim
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/explicit-formula-split
+            research/math-fleet/workers/w843/research/zero-distribution-split
+            research/math-fleet/workers/w843/research/release-preflight/
+            research/math-fleet/workers/w843/operations
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a92c1639e8243ec2e3f35508775c88b80df81f49
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/Erdos687.erdos_687.parts.iii.R4.H1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - name: Rebuild the first analytic proof and run all four canonical lints
+        run: python3 -I "evidence/research/math-fleet/workers/w843/research/release-preflight/verify.py" evidence canonical result
+      - name: Reproduce all twenty-two owned custody changes using their original planners
+        if: always()
+        working-directory: evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          python3 -I "research/math-fleet/workers/w843/operations/replay_original.py" heartbeat-replay-1510.json | tee ../result/official-planners.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-four-source-preflight-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
