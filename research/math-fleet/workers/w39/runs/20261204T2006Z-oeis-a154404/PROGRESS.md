@@ -353,3 +353,5 @@ Completed the other eight disjoint high-plateau phases. All twelve residue class
 - 2026-12-06 g12: written moving-row sparse support theorem and exact-one asymptotic for arbitrary J->infinity with J loglog X=o(log X), sharp critical prefix log X/J. New entropy-scale result for growing noncentral binary Catalan valuations; central band remains open. Finite regression passed, not Lean. See theory/short-fibonacci-prefix/generation12/README.md.
 
 - 2026-12-06 g13: derived quantitative clustered distinct-prime support for arbitrary dense moving Catalan families, sharpened central necessary prefix scale to u/log u, and proved a sparse support with divergent mean for K=u^a (1/2<a<1). Written deduction, not Lean or full proof. See theory/short-fibonacci-prefix/generation13/README.md.
+
+- 2026-12-06 g13: two exhaustive coverage algorithms verified at least four distinct prime summands on 134217728 new consecutive integers [50013958643713,50014092861440]; third exact trial-division audit verified 30752 fallback prime occurrences. See search/contiguous-four-20261206-g13/RECEIPT.json. No counterexample or universal proof.

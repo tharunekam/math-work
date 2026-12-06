@@ -1,0 +1,54 @@
+{
+  "generation": 13,
+  "interval": {
+    "lower": 50013958643713,
+    "upper": 50014092861440,
+    "count": 134217728,
+    "previous_upper": 50013958643712,
+    "consecutive_beyond_published_50000000000000": 14092861440
+  },
+  "minimum_distinct_prime_summands": 4,
+  "algorithms": [
+    "four saturated bit planes; recurrence inventory; Eratosthenes base sieve",
+    "direct per-target byte-table counting; fast doubling and exact binomial inventory; linear base sieve"
+  ],
+  "shared_code": "Common orchestration, fallback modular exponentiation, shift deduplication; each positive fallback independently trial-verified by third odd-only base sieve.",
+  "compiler": "g++ 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -Wall -Wextra -pthread verify.cpp -o verify",
+    "./verify planes > planes.log",
+    "./verify direct > direct.log",
+    "g++ -O3 -std=c++20 -Wall -Wextra -pthread trial.cpp -o trial",
+    "python3 audit.py > audit.json"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": {
+    "planes": 8.57,
+    "direct": 22.88,
+    "audit": 22.92
+  },
+  "shards_per_algorithm": 8,
+  "low": 0,
+  "fallback_targets": {
+    "planes": 2486,
+    "direct": 5202
+  },
+  "exact_trial_verified_prime_occurrences": 30752,
+  "sha256": {
+    "verify.cpp": "e0e13edb2b8121ccf402e53a857dc5ed711e3049536c687164d4bcf269fef4c7",
+    "trial.cpp": "29a69b4d9c21fc5af0bb69bf2ebd97d0e5a9fe9f8202d1a2b20e3c155b01bdf4",
+    "audit.py": "80dc75d086e613fa3f6d7265fbe387977f0d8cbef49f581f9d609056b45eb323",
+    "audit.json": "095ab4d0e12f6faf5314b93889710df89b1a002150030dc72ae55b3bd1c77be2",
+    "planes.log": "d2eb7849d67b92e45ccb6b185541d84c05b5e255ccccaaf6443f5e1e1f7ad3dc",
+    "direct.log": "aa5427cd2c5f94ca63b994528bfc646281796ccb39c1f58cd6d89069dc7f0e67"
+  },
+  "previous_source": "807ffa2e46bb07ba08840c7b2be53e4f4cf9529b",
+  "scope": "Finite exhaustive lower bound; raw fallback streams reproducible and hash-bound, not committed; not Lean or original universal theorem.",
+  "root_proved": false
+}
