@@ -63,14 +63,14 @@ theorem evaluate_eq {x y A S P N b : ℕ} (ps : List ℕ) (rough : ℕ) {a mask 
       by_cases h : p < 2*A+1 ∧ 2*(A+S) ≤ p*p
       · exact (if_pos h).trans (unchanged hp (by omega) matching bound h.1 h.2).symm
       · exact if_neg h
-    have rec := ih (a := p+1) (mask := advanced) (nextR rough y p) (by omega) tail
+    have recurse := ih (a := p+1) (mask := advanced) (nextR rough y p) (by omega) tail
       (clear_spec matching hp (by omega)) (lt_of_le_of_lt (show advanced ≤ mask from Nat.and_le_left) bound)
     let term := if 17 ≤ p then Joined.piece mask (P &&& nextR rough y p) (N &&& nextR rough y p)
       (x/p) (y/p+1) (y+1) A S else 0
     let rest := Prepared.rows x y S P N ps (nextR rough y p)
     change (if Nat.ble (x/p/(2*A+1)) p then 0 else term + evaluate y A S rest chosen) =
       (if Nat.ble (x/p/(2*A+1)) p then 0 else term + Joined.evaluate y A S rest advanced)
-    rw [same, rec]
+    rw [same, recurse]
 
 end W844MiddlePartitions4.SurvivorTail
 

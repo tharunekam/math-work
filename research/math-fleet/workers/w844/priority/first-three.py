@@ -126,7 +126,17 @@ def actions():
                 errors[name] = str(error)
     return errors
 
-with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary, contextlib.chdir(temporary):
+@contextlib.contextmanager
+def temporary_checkout_directory():
+    previous = Path.cwd()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+        try:
+            os.chdir(temporary)
+            yield
+        finally:
+            os.chdir(previous)
+
+with temporary_checkout_directory():
     errors = actions()
     own_ref = "refs/heads/workers/w844"
     worker = data.get("workers", {})
