@@ -1,0 +1,44 @@
+name: W48 global rank-17 7/10 inclusive deadline
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-rank17-seven-tenths.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/Depth17SevenTenthsRequest.json'
+permissions:
+  contents: write
+env:
+  GIT_AUTHOR_NAME: w48 finite deadline search
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: w48 finite deadline search
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  exhaust:
+    # Search leases are independent of the final tally, which can wait in the
+    # repository runner queue after every actual search process has exited.
+    concurrency:
+      group: w48-rank17-seven-tenths-shard-${{ matrix.shard }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify the rank-17 seed pool and continue its assigned range
+        run: python research/lefttosolve/Erdos41.erdos_41/rank17_global_seven_tenths.py --shard ${{ matrix.shard }} --minutes 105
+  tally:
+    concurrency:
+      group: w48-rank17-seven-tenths-tally
+      cancel-in-progress: false
+    needs: exhaust
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check every range and publish the completed finite result
+        run: python research/lefttosolve/Erdos41.erdos_41/rank17_global_seven_tenths.py
