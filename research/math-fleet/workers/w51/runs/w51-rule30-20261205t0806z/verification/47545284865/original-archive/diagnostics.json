@@ -1,0 +1,119 @@
+{
+  "W51SpatialFork": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `code ?i` is a value of type\n  Nat",
+        "endPos": {
+          "column": 12,
+          "line": 62
+        },
+        "fileName": "W51SpatialFork.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 62
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun t => s t 0) (N + r + p * k + p)\nin the target expression\n  s (N + r + p * k + p) 0 = s (N + r) 0\n\ncase succ\ns : Nat \u2192 Int \u2192 Bool\nstart : \u2200 (i : Int), s 0 i = decide (i = 0)\nupdate : Word13.Evolves s\nN p : Nat\nhp : 0 < p\ncenter : Repeats (fun t => s t 0) N p\nd : Nat\nrow : Nat \u2192 Nat := fun i => eastRow s (N + i) d\ncode : Nat \u2192 Nat := fun i => i % p + p * row i\nlow : \u2200 (i : Nat), code i % p = i % p\nhigh : \u2200 (i : Nat), code i / p = row i\nrange : \u2200 (i : Nat), code i < p * 2 ^ (d + 1)\nr k : Nat\nih : s (N + (r + p * k)) 0 = s (N + r) 0\n\u22a2 s (N + r + p * k + p) 0 = s (N + r) 0",
+        "endPos": {
+          "column": 80,
+          "line": 73
+        },
+        "fileName": "W51SpatialFork.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 53,
+          "line": 73
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51PhysicalComplexity": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51SpatialFork'\n\nNo directory 'W51SpatialFork' or file 'W51SpatialFork.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+        "endPos": null,
+        "fileName": "W51PhysicalComplexity.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51DenseBudget": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unexpected token 'matches'; expected rcasesPat",
+        "endPos": {
+          "column": 46,
+          "line": 63
+        },
+        "fileName": "W51DenseBudget.lean",
+        "isSilent": false,
+        "keepFullRange": true,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 39,
+          "line": 63
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)",
+        "endPos": {
+          "column": 39,
+          "line": 63
+        },
+        "fileName": "W51DenseBudget.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 4,
+          "line": 63
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\ns : Nat \u2192 Int \u2192 Bool\nupdate : Evolves s\nN : Nat\nphase : Nat \u2192 Nat\nbound : \u2200 (t : Nat), phase t < 15\nroute : \u2200 (t : Nat), \u2203 wait, phase (t + 1) = nextPhase (phase t) wait\ncenter : \u2200 (t : Nat), s (N + t) 0 = centerBit (phase t)\nx : Nat \u2192 Nat := fun t => encode (s (N + t) 1) (s (N + t) 2) (s (N + t) 3) (s (N + t) 4) (s (N + t) 5) (s (N + t) 6)\nr : Nat \u2192 Nat := fun t => rank (phase t) (x t)\nk : Nat \u2192 Nat := fun t => kind (phase t) (x t)\nmode : Nat \u2192 Bool := fun t => k t != 0\nbad : Nat \u2192 Bool :=\n  fun t => decide (mode (t + 1) \u2260 mode t \u2228 (s (N + t) 0 || s (N + t) 1) \u2260 prediction (mode t) (phase t))\nstep_ : \u2200 (t : Nat), x (t + 1) = step (centerBit (phase t)) (s (N + t) 7) (x t)\neffects : \u2200 (t : Nat), r (t + 1) < r t \u2228 r (t + 1) = r t \u2227 bad t = false\n\u22a2 \u2203 mode,\n    \u2200 (A n : Nat),\n      exceptions\n          (fun t => decide (mode (t + 1) \u2260 mode t \u2228 (s (N + t) 0 || s (N + t) 1) \u2260 prediction (mode t) (phase t))) A n \u2264\n        32",
+        "endPos": {
+          "column": 39,
+          "line": 63
+        },
+        "fileName": "W51DenseBudget.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 75,
+          "line": 47
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  }
+}

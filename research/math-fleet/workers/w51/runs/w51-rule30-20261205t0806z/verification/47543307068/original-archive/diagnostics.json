@@ -1,0 +1,62 @@
+{
+  "W51SpatialFork": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `code ?i` is a value of type\n  Nat",
+        "endPos": {
+          "column": 12,
+          "line": 62
+        },
+        "fileName": "W51SpatialFork.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 62
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun t => s t 0) (N + r + p * k + p)\nin the target expression\n  s (N + r + p * k + p) 0 = s (N + r) 0\n\ncase succ\ns : Nat \u2192 Int \u2192 Bool\nstart : \u2200 (i : Int), s 0 i = decide (i = 0)\nupdate : Word13.Evolves s\nN p : Nat\nhp : 0 < p\ncenter : Repeats (fun t => s t 0) N p\nd : Nat\nrow : Nat \u2192 Nat := fun i => eastRow s (N + i) d\ncode : Nat \u2192 Nat := fun i => i % p + p * row i\nlow : \u2200 (i : Nat), code i % p = i % p\nhigh : \u2200 (i : Nat), code i / p = row i\nrange : \u2200 (i : Nat), code i < p * 2 ^ (d + 1)\nr k : Nat\nih : s (N + (r + p * k)) 0 = s (N + r) 0\n\u22a2 s (N + r + p * k + p) 0 = s (N + r) 0",
+        "endPos": {
+          "column": 80,
+          "line": 73
+        },
+        "fileName": "W51SpatialFork.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 53,
+          "line": 73
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51PhysicalComplexity": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51SpatialFork'\n\nNo directory 'W51SpatialFork' or file 'W51SpatialFork.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+        "endPos": null,
+        "fileName": "W51PhysicalComplexity.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  }
+}
