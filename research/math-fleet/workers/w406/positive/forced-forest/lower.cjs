@@ -41,16 +41,17 @@ function lowerForest(reader,math,cap,emit=()=>{}) {
  let args;reader.observe=(_,__,a)=>{args=a};
  while(stack.length){
    const [st,parent,active]=stack.pop(),old=reader.step(st,parent),pre=s.visited++;
-   let needed=0;
+   let needed=0,proof=null;
    if(active){s.reachable++;const depth=45-st.level;s.max_depth=Math.max(s.max_depth,depth);s.depth[depth]=(s.depth[depth]??0)+1;
     if(old.terminal)s.terminal++;else{s.priced++;
      for(let i=old.children.length-1;i>=0;i--){const q=BigInt(old.children[i].b);if(!prime(q))continue;
       const cert=certify(st,q,args.rows);if(!cert)continue;needed=i+1;s.certificates++;
       if(needed===old.children.length)s.all_successors_forced++;
-      emit({preorder:pre,state:st,threshold:cert,children:old.children.slice(0,needed).filter(ch=>prime(BigInt(ch.b)))});
+      proof={preorder:pre,state:st,threshold:cert,children:old.children.slice(0,needed).filter(ch=>prime(BigInt(ch.b)))};
       break;}
     }
    }
+   if(active) emit(proof||{preorder:pre,state:st,threshold:null,children:[]});
    for(let i=old.children.length-1;i>=0;i--){const ch=old.children[i],activeChild=active&&i<needed&&prime(BigInt(ch.b));if(activeChild)s.forced_edges++;stack.push([ch,old.z,activeChild])}
  }
  if(s.visited!==369516||s.reachable!==s.forced_edges+1)throw Error('Incomplete reference forest or dependent closure');
