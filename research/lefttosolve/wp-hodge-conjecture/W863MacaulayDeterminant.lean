@@ -92,6 +92,25 @@ theorem powers_mem_of_surjective {n k D : ℕ} {P : Set (Poly n)} (u : Parameter
   rw [MvPolynomial.smul_eq_C_mul]
   exact I.mul_mem_left _ (column_mem u a)
 
+/-- Monomial identities give a finite right-inverse witness at the original tuple. -/
+theorem normalized_witness {n k D : ℕ} {P : Set (Poly n)}
+    [DecidableEq (DegreeIndex n D)] (good : Parameters n k)
+    (hgood : ∀ r : DegreeIndex n D, ∃ w : Column P k D →₀ ℂ,
+      Finsupp.linearCombination ℂ (columnValue good) w = MvPolynomial.monomial r.val 1) :
+    ∃ w : DegreeIndex n D → (Column P k D →₀ ℂ),
+      valueMatrix (specialize entry good) w = 1 := by
+  classical
+  let w : DegreeIndex n D → (Column P k D →₀ ℂ) := fun j => Classical.choose (hgood j)
+  refine ⟨w, ?_⟩
+  ext i j
+  change specialize entry good (w j) i = (1 : Matrix (DegreeIndex n D) (DegreeIndex n D) ℂ) i j
+  rw [specialize_coeff, Classical.choose_spec (hgood j)]
+  by_cases h : i = j
+  · subst j
+    simp
+  · have hv : j.val ≠ i.val := fun eq => h (Subtype.ext eq.symm)
+    rw [MvPolynomial.coeff_monomial, if_neg hv, Matrix.one_apply_ne h]
+
 /-- The monomial identities at the original tuple give a single determinant whose
 nonvanishing forces every coordinate power into the equation and hyperplane ideal. -/
 theorem neighborhood_of_spanning {n k D : ℕ} {P : Set (Poly n)} (good : Parameters n k)
@@ -103,16 +122,7 @@ theorem neighborhood_of_spanning {n k D : ℕ} {P : Set (Poly n)} (good : Parame
         (MvPolynomial.X q : Poly n) ^ D ∈ augmentedIdeal P u := by
   classical
   letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _
-  let w : DegreeIndex n D → (Column P k D →₀ ℂ) := fun j => Classical.choose (hgood j)
-  have hbase : valueMatrix (specialize entry good) w = 1 := by
-    ext i j
-    change specialize entry good (w j) i = (1 : Matrix (DegreeIndex n D) (DegreeIndex n D) ℂ) i j
-    rw [specialize_coeff, Classical.choose_spec (hgood j)]
-    by_cases h : i = j
-    · subst j
-      simp
-    · have hv : j.val ≠ i.val := fun eq => h (Subtype.ext eq.symm)
-      rw [MvPolynomial.coeff_monomial, if_neg hv, Matrix.one_apply_ne h]
+  obtain ⟨w, hbase⟩ := normalized_witness good hgood
   obtain ⟨h1, hn, hspan⟩ := certificate_spans entry w good hbase
   exact ⟨certificate entry w, h1, hn, fun u hu q =>
     powers_mem_of_surjective u (hspan u hu) q⟩
