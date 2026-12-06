@@ -1,0 +1,61 @@
+name: W102 conditional translated planes on pencil 41
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/request-638190.json']
+permissions:
+  contents: write
+jobs:
+  classify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'W102 323 translated-plane census')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-323-translated-pencil-638190-${{ matrix.lane }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/mo-460505/w102/constructions/*.py
+            /research/lefttosolve/mo-460505/w102/constructions/*.mjs
+            /research/lefttosolve/mo-460505/w102/constructions/*323*.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/*.py
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/*.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/*
+            !/research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/*/
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/signed-input-39.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/marked-635162/bare-physical-class-4586-overlay.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/absolute-signed-638190.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/first-pencil-marker-certificates.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/
+      - name: Verify scoped source pins and new range request
+        shell: bash
+        run: |
+          set -euo pipefail
+          file='research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/request-638190.json'
+          git diff-tree --no-commit-id --name-only --diff-filter=A -r HEAD | grep -Fx "$file"
+          python3 - "$file" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          r=json.loads(p.read_text())
+          driver=p.with_name("advance.py")
+          assert hashlib.sha256(driver.read_bytes()).hexdigest()==r["driver_sha256"]
+          assert len(r["source_commit"])==40 and r["baseline_commit"]=="ebefc03af5cf1313d4f38a814eb6c0b80582acfc"
+          PY
+      - name: Install scientific Python dependency
+        run: python3 -m pip install --disable-pip-version-check --quiet numpy==2.2.6
+      - name: Classify and verify this disjoint range
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/advance.py' '${{ matrix.lane }}' "$RUNNER_TEMP/pencil41-lane"
