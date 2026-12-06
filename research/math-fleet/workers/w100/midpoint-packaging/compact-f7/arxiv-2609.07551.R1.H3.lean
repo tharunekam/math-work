@@ -201,7 +201,11 @@ private theorem restricted_derivative_of_constant
     rw [center]
     exact R.hasFDerivAt.comp p smooth.hasFDerivAt
   have derivative : HasFDerivAt (fun a : U ↦ R (C (p + I a)))
-      ((R.comp (fderiv ℝ C p)).comp I) 0 := composed.comp 0 liftDeriv
+      ((R.comp (fderiv ℝ C p)).comp I) (0 : U) := by
+    change HasFDerivAt ((R ∘ C) ∘ (fun a : U ↦ p + I a))
+      ((R.comp (fderiv ℝ C p)).comp I) (0 : U)
+    exact HasFDerivAt.comp (f := fun a : U ↦ p + I a) (f' := I)
+      (g := R ∘ C) (g' := R.comp (fderiv ℝ C p)) (x := (0 : U)) composed liftDeriv
   have eq := derivative.unique ((hasFDerivAt_const c (0 : U)).congr_of_eventuallyEq flat)
   exact fun a ↦ DFunLike.congr_fun eq a
 
