@@ -82,6 +82,8 @@ def main():
     extra=subprocess.check_output(['lake','env','printenv','LEAN_PATH'],text=True).strip()
     indexes=[Path(x).resolve() for x in extra.split(os.pathsep) if x]
     manifest={name+'.lean':sha(source/(name+'.lean')) for name in modules}
+    if ordered and manifest != spec['consumer_source_sha256']:
+        raise ValueError('the ordered binding differs from its pinned Lean sources')
     compile_files(shutil.which('lean'),source,[objects]+indexes,output,manifest,modules)
     grades={}
     for name in modules:
