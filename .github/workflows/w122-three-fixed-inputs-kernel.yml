@@ -7,6 +7,7 @@ on:
       - 'research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/ThreeFixedInputs.lean'
       - 'research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/HigherAffineInputs.lean'
       - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/QuarticFourInputs.lean'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/DiophantineQuadrupleInputs.lean'
 permissions:
   contents: read
 jobs:
@@ -34,6 +35,7 @@ jobs:
             /research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/ThreeFixedInputs.lean
             /research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/HigherAffineInputs.lean
             /research/math-fleet/workers/w122/mo-511399/common-pell-triples/QuarticFourInputs.lean
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/DiophantineQuadrupleInputs.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -47,7 +49,7 @@ jobs:
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, pathlib, re
-          modules = [{"module":"ThreeFixedInputs","path":"research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/ThreeFixedInputs.lean","bytes":1095,"sha256":"e98f3df0e845ad2063036c57814a75ee47595217c67ee363ef9b7f5032c56222","names":["W122.ThreeFixedInputs.at_two","W122.ThreeFixedInputs.at_three","W122.ThreeFixedInputs.at_eight","W122.ThreeFixedInputs.at_moving","W122.ThreeFixedInputs.pell_change","W122.ThreeFixedInputs.pell_step","W122.ThreeFixedInputs.first_parameter"]},{"module":"HigherAffineInputs","path":"research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/HigherAffineInputs.lean","bytes":779,"sha256":"0aa55978b056e2cb07856608b3dbd44955661a938c1eae9ef1a7e26e2a44fcca","names":["W122.HigherAffineInputs.regular_input","W122.HigherAffineInputs.third_input_product","W122.HigherAffineInputs.norm_identity","W122.HigherAffineInputs.first_unit","W122.HigherAffineInputs.second_unit"]},{"module":"QuarticFourInputs","path":"research/math-fleet/workers/w122/mo-511399/common-pell-triples/QuarticFourInputs.lean","bytes":1842,"sha256":"ad6203b96cfee64903fe8f8d7ef90c4e1aeccc4be826fbcf4943f097984ca00f","names":["W122.QuarticFourInputs.at_early","W122.QuarticFourInputs.at_lower","W122.QuarticFourInputs.at_upper","W122.QuarticFourInputs.at_regular","W122.QuarticFourInputs.four_distinct_positive_inputs"]}]
+          modules = [{"module":"ThreeFixedInputs","path":"research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/ThreeFixedInputs.lean","bytes":1095,"sha256":"e98f3df0e845ad2063036c57814a75ee47595217c67ee363ef9b7f5032c56222","names":["W122.ThreeFixedInputs.at_two","W122.ThreeFixedInputs.at_three","W122.ThreeFixedInputs.at_eight","W122.ThreeFixedInputs.at_moving","W122.ThreeFixedInputs.pell_change","W122.ThreeFixedInputs.pell_step","W122.ThreeFixedInputs.first_parameter"]},{"module":"HigherAffineInputs","path":"research/math-fleet/workers/w122/mo-511399/pell-secant-orbits/HigherAffineInputs.lean","bytes":779,"sha256":"0aa55978b056e2cb07856608b3dbd44955661a938c1eae9ef1a7e26e2a44fcca","names":["W122.HigherAffineInputs.regular_input","W122.HigherAffineInputs.third_input_product","W122.HigherAffineInputs.norm_identity","W122.HigherAffineInputs.first_unit","W122.HigherAffineInputs.second_unit"]},{"module":"QuarticFourInputs","path":"research/math-fleet/workers/w122/mo-511399/common-pell-triples/QuarticFourInputs.lean","bytes":1842,"sha256":"ad6203b96cfee64903fe8f8d7ef90c4e1aeccc4be826fbcf4943f097984ca00f","names":["W122.QuarticFourInputs.at_early","W122.QuarticFourInputs.at_lower","W122.QuarticFourInputs.at_upper","W122.QuarticFourInputs.at_regular","W122.QuarticFourInputs.four_distinct_positive_inputs"]},{"module":"DiophantineQuadrupleInputs","path":"research/math-fleet/workers/w122/mo-511399/common-pell-triples/DiophantineQuadrupleInputs.lean","bytes":1748,"sha256":"238c30c0157222248ed213b0b236ac8e27db204ae50efe4a4db66cc48ddfa828","names":["W122.DiophantineQuadruple.first_mark_factors","W122.DiophantineQuadruple.second_mark_factors","W122.DiophantineQuadruple.unit_mark","W122.DiophantineQuadruple.regular_extension","W122.DiophantineQuadruple.regular_quotient"]}]
           for item in modules:
               data = (pathlib.Path("work") / item["path"]).read_bytes()
               assert len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"]
