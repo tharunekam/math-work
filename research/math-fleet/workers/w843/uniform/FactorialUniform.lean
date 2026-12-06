@@ -25,7 +25,9 @@ theorem uniform_of_period {k D : ℕ} (Dpos : 0 < D)
   have tl : t < D := by exact_mod_cast (show (t : ℤ) < D by rw [tr]; exact rl)
   have base : (D : ℤ) ∣ a + (t : ℤ) - 1 := by
     rw [tr]
-    convert (Int.dvd_emod_sub_self (x := 1-a) (m := (D : ℤ))) using 1 <;> dsimp [r] <;> ring
+    convert (Int.dvd_emod_sub_self (x := 1-a) (m := (D : ℤ))) using 1
+    dsimp [r]
+    ring
   let index (j : Fin (k+1)) : ℕ := t + j.val*D
   let site (j : Fin (k+1)) : ℤ := a + ((index j : ℕ) : ℤ)
   have within (j : Fin (k+1)) : index j < (k+1)*D := by
