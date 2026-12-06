@@ -74,6 +74,7 @@ theorem counterfactual (rank : Nat → Nat) (check : ∀ w, w<2^18 → lawful ra
   let u := black f
   let s := full u
   have evolves : Evolves s := full_step u (black_step f) (black_zero f)
+  have origin (t : Nat) : s t 0=true := (east u t 0).trans (black_zero f t)
   let q := (k+1)/5
   let m := (k+1)%5
   have split_ : 5*q+m=k+1 := Nat.div_add_mod _ _
@@ -81,11 +82,12 @@ theorem counterfactual (rank : Nat → Nat) (check : ∀ w, w<2^18 → lawful ra
   have base (z : Nat) (hz : 44*q≤z) (i : Nat) (hi : i<10*q) :
       u z (i+1)=(682 : Nat).testBit (i%10) := by
     have p := blocks_of_certificate rank check s evolves 0 0 q z hz
-      (fun d _ => by simpa only [s,Nat.zero_add,east,Int.natCast_zero] using black_zero f d) i hi
+      (fun d _ => by simpa only [Nat.zero_add] using origin d) i hi
     simpa only [s,Nat.zero_add,Int.zero_add,east] using p
   have boundary (z : Nat) (hz : 44*q≤z) : s z ((10*q : Nat) : Int)=true := by
     by_cases zero : q=0
-    · simp [s,zero,east,u,black_zero]
+    · rw [zero]
+      exact origin z
     · have h := base z hz (10*q-1) (by omega)
       rw [show 10*q-1+1=10*q by omega,show (10*q-1)%10=9 by omega] at h
       exact (east u z (10*q)).trans h

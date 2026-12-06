@@ -207,7 +207,7 @@ theorem least_clock_every_width (s : Nat → Int → Bool) (start : ∀ i, s 0 i
   let index (i : Fin (n+1)) : Fin (p+d) := ⟨i.val,by rw [size]; exact i.isLt⟩
   refine ⟨fun i => f (index i),?_,?_⟩
   · intro i j equal
-    exact Fin.ext (congrArg Fin.val (inject (index i) (index j) equal))
+    exact Fin.ext (congrArg (fun v : Fin (p+d) => v.val) (inject (index i) (index j) equal))
   · intro i
     simpa only [spatial,width] using seen (index i)
 
