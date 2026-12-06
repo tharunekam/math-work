@@ -75,7 +75,13 @@ core = stock.audit(build, "AuditPrefixCatalogue", [
     "worker": os.environ["GITHUB_SHA"], "compiler": version, "axioms": core, "exit_status": 0,
 }, indent=2) + "\n")
 
-plan = json.loads((HERE / "prefix22-pilots.json").read_bytes())
+plan_path = Path(sys.argv[4]).resolve() if len(sys.argv) > 4 else HERE / "prefix22-pilots.json"
+plan = json.loads(plan_path.read_bytes())
+if len(sys.argv) > 5:
+    take = int(sys.argv[5])
+    assert 1 <= take <= len(plan["parts"])
+    plan = dict(plan, parts=plan["parts"][:take])
+    plan["profiles"] = sum(row["profiles"] for row in plan["parts"])
 data = (HERE / "population22.u64le").read_bytes()
 assert len(data) == 8 * 265779 and digest(data) == plan["ordered_catalogue_sha256"]
 assert plan["width"] == 45 and plan["population"] == 22 and plan["depth"] == 21
