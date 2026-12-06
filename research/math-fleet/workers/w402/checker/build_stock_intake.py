@@ -61,11 +61,11 @@ def build(worker, package, artifact, metadata, run_file, job_file, output, indic
             or zip_info["digest"] != "sha256:"+digest(artifact.read_bytes())
             or artifact.stat().st_size != zip_info["size_in_bytes"]):
         raise ValueError("artifact identity or original archive bytes changed")
-    sources = spec["files"]
+    sources = spec["files"] if "files" in spec else spec["rows"]
     if "prerequisite_index" in registration:
         parent = sources[registration["prerequisite_index"]]
         prerequisites = {i:(parent["path"],parent["blob"]) for i in required}
-        selection = [sources[i]["path"] for i in required]
+        selection = [sources[i]["path"] for i in registration.get("selection_indices",required)]
     elif package == "pair":
         parent = spec["prerequisite"]
         prerequisites = {0:(parent["path"], parent["sha"]), 1:(sources[0]["path"], sources[0]["blob"])}
