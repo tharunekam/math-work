@@ -7,13 +7,13 @@ namespace OrdinalRay.RankedRequests
 universe u v
 variable {V : Type u} {I : Type v}
 
-private def over (r : I → I → Prop) : Option I → Option I → Prop
+private def adjoinedRel (r : I → I → Prop) : Option I → Option I → Prop
   | some i, some j => r i j
   | some _, none => True
   | none, _ => False
 
-private theorem over_wf (r : I → I → Prop) (hr : WellFounded r) : WellFounded (over r) := by
-  have old (i : I) : Acc (over r) (some i) := by
+private theorem over_wf (r : I → I → Prop) (hr : WellFounded r) : WellFounded (adjoinedRel r) := by
+  have old (i : I) : Acc (adjoinedRel r) (some i) := by
     apply hr.induction i
     intro j ih
     constructor
@@ -43,7 +43,10 @@ def adjoin (D : RankedRequests V I) (f : ℕ → I) (hf : Function.Injective f) 
     intro i A B sub pos
     cases i with
     | some j => exact D.mono j sub pos
-    | none => exact pos.mono (fun n hn => D.mono (f n) sub hn)
+    | none =>
+      change {n : ℕ | D.positive (f n) A}.Infinite at pos
+      change {n : ℕ | D.positive (f n) B}.Infinite
+      exact pos.mono (fun n hn => D.mono (f n) sub hn)
   union := by
     intro i A B
     cases i with
@@ -61,6 +64,7 @@ def adjoin (D : RankedRequests V I) (f : ℕ → I) (hf : Function.Injective f) 
     cases i with
     | some j => exact D.infinite j A h
     | none =>
+      change {n : ℕ | D.positive (f n) A}.Infinite at h
       obtain ⟨n, hn⟩ := h.nonempty
       exact D.infinite (f n) A hn
   leaf := fun i => i.elim False D.leaf
@@ -81,7 +85,7 @@ def adjoin (D : RankedRequests V I) (f : ℕ → I) (hf : Function.Injective f) 
     cases i with
     | none => exact Iff.rfl
     | some j => exact D.branch j internal A
-  below := over D.below
+  below := adjoinedRel D.below
   wf := over_wf _ D.wf
   descends := by
     intro i branch n
