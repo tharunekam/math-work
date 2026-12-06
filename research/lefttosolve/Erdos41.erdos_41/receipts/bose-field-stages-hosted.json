@@ -1,5 +1,5 @@
 {
-  "source_commit": "551ec41739564b1555f21c51bc51f16a4c8940d3",
+  "source_commit": "2161c0a9adbc8e67810e856368b054a1c4cb6e5b",
   "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "modules": [
     {
@@ -14,7 +14,7 @@
       ],
       "source_sha256": "4fe97a6b1d75d460e05ec64b812683f1eba0820372bf4565f8ebd7f437ce2150",
       "exit_status": 0,
-      "seconds": 0.532,
+      "seconds": 0.558,
       "validated": true,
       "stdout": "'Erdos41.PrefixTransplant.unique_graft_decompositions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PrefixTransplant.graft_B3' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -30,7 +30,7 @@
       ],
       "source_sha256": "12282766a7fc60e7ca9b9ed34fc25796251b6d554814eba1c003b1c7917cd10e",
       "exit_status": 0,
-      "seconds": 0.33,
+      "seconds": 0.357,
       "validated": true,
       "stdout": "'Erdos41.SortedTripleMask.b3_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -46,7 +46,7 @@
       ],
       "source_sha256": "442ae5817e134b686d5b49c20290c0db6902b4cb7d77e8c40ff4bde119e164b6",
       "exit_status": 0,
-      "seconds": 0.735,
+      "seconds": 0.788,
       "validated": true,
       "stdout": "'Erdos41.SymmetricTripleSpectrum.cost_eq_affine_sum' depends on axioms: [propext, Quot.sound]\n'Erdos41.SymmetricTripleSpectrum.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.SymmetricTripleSpectrum.five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -60,17 +60,27 @@
         "PatternFiberUniqueness.olean",
         "PatternFiberUniqueness.lean"
       ],
-      "source_sha256": "bb74bf2ed6692479f77b457f941fa5e0079003cc2fc6cc26192b46514d656807",
+      "source_sha256": "5f1f86181d535c1a7a8feb5316cdbb191322e907510cbb4d848d339976afb43d",
       "exit_status": 0,
-      "seconds": 0.395,
-      "validated": false,
-      "stdout": "PatternFiberUniqueness.lean:28:21: warning: This simp argument is unused:\n  List.count_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fiber, ih]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPatternFiberUniqueness.lean:30:21: warning: This simp argument is unused:\n  List.count_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fiber, ih, hj, Ne.symm hj, hp, Ne.symm hp]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPatternFiberUniqueness.lean:30:46: warning: This simp argument is unused:\n  Ne.symm hj\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fiber, List.count_cons, ih, hj, hp, Ne.symm hp]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPatternFiberUniqueness.lean:30:62: warning: This simp argument is unused:\n  Ne.symm hp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fiber, List.count_cons, ih, hj, Ne.symm hj, hp]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPatternFiberUniqueness.lean:32:19: warning: This simp argument is unused:\n  List.count_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fiber, ih, hi, hp, Ne.symm hp]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPatternFiberUniqueness.lean:32:48: warning: This simp argument is unused:\n  Ne.symm hp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fiber, List.count_cons, ih, hi, hp]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPatternFiberUniqueness.lean:40:45: warning: This simp argument is unused:\n  List.count_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp_all [fiber, eq_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos41.PatternFiberUniqueness.perm_of_source_and_fiber_sums' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      "seconds": 0.424,
+      "validated": true,
+      "stdout": "'Erdos41.PatternFiberUniqueness.perm_of_source_and_fiber_sums' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
     },
     {
       "module": "PatternFiberEncoding",
-      "blocked_dependencies": [
-        "PatternFiberUniqueness"
-      ]
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PatternFiberEncoding.olean",
+        "PatternFiberEncoding.lean"
+      ],
+      "source_sha256": "e51056919fa8c0f091c5cfff57a8bdc4e9759f058434298e36f7f62a8f8c79d6",
+      "exit_status": 0,
+      "seconds": 0.513,
+      "validated": true,
+      "stdout": "'Erdos41.PatternFiberEncoding.value_injective' depends on axioms: [propext, Quot.sound]\n'Erdos41.PatternFiberEncoding.fits_from_site_bounds' depends on axioms: [propext, Quot.sound]\n'Erdos41.PatternFiberEncoding.positional_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "module": "MixedSignedLedger",
@@ -84,7 +94,7 @@
       ],
       "source_sha256": "bafd59fa9aa8430b83f9e2a902904a7d915e2c05c7d3619a616d6c1e6b050cf4",
       "exit_status": 0,
-      "seconds": 0.441,
+      "seconds": 0.465,
       "validated": true,
       "stdout": "'Erdos41.MixedSignedLedger.insert_iff' depends on axioms: [propext, Quot.sound]\n"
     },
@@ -98,11 +108,11 @@
         "MixedSignedMask.olean",
         "MixedSignedMask.lean"
       ],
-      "source_sha256": "4d677c07047029d24f6448cd7a056d28e628b8debb473e7aeb91c875b0caf6ed",
-      "exit_status": 1,
-      "seconds": 0.384,
-      "validated": false,
-      "stdout": "MixedSignedMask.lean:12:17: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\n'Erdos41.MixedSignedMask.shift_bit' depends on axioms: [propext, sorryAx, Quot.sound]\n'Erdos41.MixedSignedMask.table_update' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+      "source_sha256": "5e46d2e9f0cd910d6fad99d7b40e74348b4f4237e246711dfc289a84532975d1",
+      "exit_status": 0,
+      "seconds": 0.437,
+      "validated": true,
+      "stdout": "'Erdos41.MixedSignedMask.shift_bit' depends on axioms: [propext, Quot.sound]\n'Erdos41.MixedSignedMask.table_update' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "module": "DepthSeventeenCatalogUpper",
@@ -116,7 +126,7 @@
       ],
       "source_sha256": "90f6a281e260bfb5695cc71883b0c68f0d3a287d7927f7d0a740139c1b2d12f2",
       "exit_status": 0,
-      "seconds": 0.504,
+      "seconds": 0.561,
       "validated": true,
       "stdout": "'Erdos41.DepthSeventeenCatalogUpper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthSeventeenCatalogUpper.price' depends on axioms: [propext]\n"
     },
@@ -132,7 +142,7 @@
       ],
       "source_sha256": "d0511f629915d15c7b88626c1bec648da1f50a0e8c98210b3674ad0e1a3b767a",
       "exit_status": 0,
-      "seconds": 0.546,
+      "seconds": 0.571,
       "validated": true,
       "stdout": "'Erdos41.DepthEighteenCatalogUpper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthEighteenCatalogUpper.price' depends on axioms: [propext]\n"
     },
@@ -148,7 +158,7 @@
       ],
       "source_sha256": "73f713c50b1d7d9408c20e94b729ba141c904f1b0c01cc0de1feea67caa4d9de",
       "exit_status": 0,
-      "seconds": 0.6,
+      "seconds": 0.633,
       "validated": true,
       "stdout": "'Erdos41.DepthNineteenCatalogUpper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthNineteenCatalogUpper.price' depends on axioms: [propext]\n"
     },
@@ -164,7 +174,7 @@
       ],
       "source_sha256": "b3ceefcf95f502887a56bc173f5f4984c454b0eff41f0db5f41e6ff09a770804",
       "exit_status": 0,
-      "seconds": 0.858,
+      "seconds": 0.891,
       "validated": true,
       "stdout": "'Erdos41.QuarticChartResultant.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.QuarticChartResultant.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.QuarticChartResultant.correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.QuarticChartResultant.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.QuarticChartResultant.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -180,7 +190,7 @@
       ],
       "source_sha256": "a10c5a590a3365e7228643fa0ed28ef18e9d4a6eafb24c4076e1b6ddd8e20e94",
       "exit_status": 0,
-      "seconds": 1.556,
+      "seconds": 1.676,
       "validated": true,
       "stdout": "'Erdos41.ProjectiveChartTraces.eight' does not depend on any axioms\n'Erdos41.ProjectiveChartTraces.nine' does not depend on any axioms\n'Erdos41.ProjectiveChartTraces.thirteen_half' does not depend on any axioms\n"
     },
@@ -196,7 +206,7 @@
       ],
       "source_sha256": "50ecb21d44d9f8356709544fb2c39dfbb00dbd4e33370324c531f2f5c5f4d951",
       "exit_status": 0,
-      "seconds": 1.076,
+      "seconds": 1.147,
       "validated": true,
       "stdout": "'Erdos41.WeakMinkowski.gap_shape' depends on axioms: [propext, Quot.sound]\n'Erdos41.WeakMinkowski.middle_blocked' depends on axioms: [propext, Quot.sound]\n'Erdos41.WeakMinkowski.no_five_by_three' depends on axioms: [propext, Quot.sound]\n"
     },
@@ -212,7 +222,7 @@
       ],
       "source_sha256": "224a75a20d2bade7d3aea68f4ffe8fe3808944f174a3df5c45c654dac378c1e5",
       "exit_status": 0,
-      "seconds": 0.649,
+      "seconds": 0.699,
       "validated": true,
       "stdout": "'Erdos41.FourDigitProjections.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -228,7 +238,7 @@
       ],
       "source_sha256": "f91d72f8df3cb6722f280806bf4cd8f05da832be3f011fd2330e2971b001fd14",
       "exit_status": 0,
-      "seconds": 0.839,
+      "seconds": 0.921,
       "validated": true,
       "stdout": "'Erdos41.FourDigitLanguage.sum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -242,11 +252,11 @@
         "FourDigitB3.olean",
         "FourDigitB3.lean"
       ],
-      "source_sha256": "9846f1374d57cc6a9c6ec04ad49eda507c5290f95515d10358060b66b315a639",
-      "exit_status": 1,
-      "seconds": 0.179,
-      "validated": false,
-      "stdout": "FourDigitB3.lean:12:27: error: Expected type must not contain free variables\n  [p].length \u2264 3\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\nFourDigitB3.lean:12:39: error: Expected type must not contain free variables\n  [q].length \u2264 3\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\n'Erdos41.FourDigitLanguage.b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FourDigitLanguage.number_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+      "source_sha256": "8987586c5747e140ef58ba024d5d8c1c96173027e863fdecf0a041827bb1f78d",
+      "exit_status": 0,
+      "seconds": 0.211,
+      "validated": true,
+      "stdout": "'Erdos41.FourDigitLanguage.b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FourDigitLanguage.number_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "module": "ListTripleBridge",
@@ -260,7 +270,7 @@
       ],
       "source_sha256": "8e3830f531f4a084ee20e7807e922dd9777e55b084aaea122dce04c25da6bc65",
       "exit_status": 0,
-      "seconds": 0.153,
+      "seconds": 0.177,
       "validated": true,
       "stdout": "'Erdos41.ListTripleBridge.rectangle' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.quotient_iff' does not depend on any axioms\n'Erdos41.ListTripleBridge.permutation_quotient_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.list_iff_multiset_quotient' depends on axioms: [propext, Quot.sound]\n"
     },
@@ -276,7 +286,7 @@
       ],
       "source_sha256": "5e191c2c4982089bf79dcf232dc91f3c0c48ce05514781ad45375b9faee03bdf",
       "exit_status": 0,
-      "seconds": 0.28,
+      "seconds": 0.308,
       "validated": true,
       "stdout": "'Erdos41.CubicWindowPacking.signed_injective' depends on axioms: [propext, Quot.sound]\n'Erdos41.CubicWindowPacking.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -292,7 +302,7 @@
       ],
       "source_sha256": "a52e6271a7d286e3701c79a7aa843d7a8771c7f0f7409bbc63e6646e04910f19",
       "exit_status": 0,
-      "seconds": 0.244,
+      "seconds": 0.277,
       "validated": true,
       "stdout": "'Erdos41.PairWindowBudget.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -308,7 +318,7 @@
       ],
       "source_sha256": "dca125397fda5d53d8b62c3198938607fefd73709bbbe8daa93b17e898bf7431",
       "exit_status": 0,
-      "seconds": 0.311,
+      "seconds": 0.337,
       "validated": true,
       "stdout": "'Erdos41.SumIncidencePaths.fixed_orientation' depends on axioms: [propext, Quot.sound]\n'Erdos41.SumIncidencePaths.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -324,7 +334,7 @@
       ],
       "source_sha256": "cbb6e0c61d1c003cb8620b5639eb132ce86341f54352daf71fbf9d47fe445dd9",
       "exit_status": 0,
-      "seconds": 0.436,
+      "seconds": 0.469,
       "validated": false,
       "stdout": "ContextFreeTripleSwitch.lean:83:41: warning: This simp argument is unused:\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Nat.mul_comm, Nat.mul_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nContextFreeTripleSwitch.lean:84:41: warning: This simp argument is unused:\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Nat.mul_comm, Nat.mul_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos41.ContextFreeTripleSwitch.switching' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -340,7 +350,7 @@
       ],
       "source_sha256": "26ca9d35551f477d72bc8f31418c6c99e6ead49f3c2f804fc6d0246f48046e1b",
       "exit_status": 0,
-      "seconds": 0.278,
+      "seconds": 0.307,
       "validated": false,
       "stdout": "ContextFreePlaneSwitches.lean:43:51: warning: This simp argument is unused:\n  Nat.add_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [l, r, secondValue, Nat.mul_add, Nat.mul_comm, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos41.ContextFreePlaneSwitches.first_case' depends on axioms: [propext, Quot.sound]\n'Erdos41.ContextFreePlaneSwitches.second_case' depends on axioms: [propext, Quot.sound]\n"
     },
@@ -356,7 +366,7 @@
       ],
       "source_sha256": "12d505fcdaf82654ef36129c48ec617c002dafaf5a70a22800ff647a0c2894f5",
       "exit_status": 0,
-      "seconds": 0.277,
+      "seconds": 0.308,
       "validated": true,
       "stdout": "'Erdos41.DigitProgramWidth.injection' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -372,7 +382,7 @@
       ],
       "source_sha256": "abbe05c3db0a67905f87ccbf4cd0778648c96788068a740b2ea1bdc3e7d54748",
       "exit_status": 0,
-      "seconds": 0.125,
+      "seconds": 0.139,
       "validated": true,
       "stdout": "'Erdos41.BoseDegreeThree.Independent.nonzero' depends on axioms: [propext]\n"
     },
@@ -388,7 +398,7 @@
       ],
       "source_sha256": "3fb163a79ee0cf1e2c537ddd2bc2a0bc358d04f9d18957c73e68b31c7213fed9",
       "exit_status": 0,
-      "seconds": 0.551,
+      "seconds": 0.619,
       "validated": true,
       "stdout": "'Erdos41.BoseDegreeThree.residual4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.BoseDegreeThree.denC' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -404,7 +414,7 @@
       ],
       "source_sha256": "4fd69657d983d942ef3d1ea1704788215e05ee95637258fb32ace71c5b7c303c",
       "exit_status": 0,
-      "seconds": 0.39,
+      "seconds": 0.397,
       "validated": true,
       "stdout": "'Erdos41.BoseDegreeThree.quartic_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -420,7 +430,7 @@
       ],
       "source_sha256": "c37112589a592ed15f22426e74bd7d2ebc720d70dd5bc2853e0690dac14f4c96",
       "exit_status": 0,
-      "seconds": 6.744,
+      "seconds": 6.853,
       "validated": true,
       "stdout": "'Erdos41.BoseFourPointIdentity.minor0' does not depend on any axioms\n'Erdos41.BoseFourPointIdentity.minor1' does not depend on any axioms\n'Erdos41.BoseFourPointIdentity.minor2' does not depend on any axioms\n'Erdos41.BoseFourPointIdentity.bezout' does not depend on any axioms\n'Erdos41.BoseFourPointIdentity.characteristic_product' does not depend on any axioms\n"
     },
@@ -436,7 +446,7 @@
       ],
       "source_sha256": "717f13f6680740545a1c2bd8a2c133c7b2df4eeecc35ad74c2ad248c458b490e",
       "exit_status": 0,
-      "seconds": 0.436,
+      "seconds": 0.415,
       "validated": true,
       "stdout": "'Erdos41.BosePolynomialEvaluation.at_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.BosePolynomialEvaluation.at_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -450,23 +460,43 @@
         "UniversalLogLineDecoder.olean",
         "UniversalLogLineDecoder.lean"
       ],
-      "source_sha256": "da92ea254fb50c4dddf44672f612ecd7e925b7d35b8383d17c6eb01dc1816f8a",
-      "exit_status": 1,
-      "seconds": 4.084,
-      "validated": false,
-      "stdout": "UniversalLogLineDecoder.lean:36:58: error: unexpected token 'set_option'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'\n'Erdos41.UniversalLogLineDecoder.decoder_identity' does not depend on any axioms\n'Erdos41.UniversalLogLineDecoder.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "source_sha256": "6fe1bc1374a7e79e914fe996c81712e6e5b297960e95fb049ee016ff798e26ee",
+      "exit_status": 0,
+      "seconds": 4.078,
+      "validated": true,
+      "stdout": "'Erdos41.UniversalLogLineDecoder.decoder_identity' does not depend on any axioms\n'Erdos41.UniversalLogLineDecoder.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "module": "FiveLogLineArithmetic",
-      "blocked_dependencies": [
-        "UniversalLogLineDecoder"
-      ]
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FiveLogLineArithmetic.olean",
+        "FiveLogLineArithmetic.lean"
+      ],
+      "source_sha256": "b08ef5aab2474565520a5ecf5705198f025a35963bff267d590dedd6671e52d1",
+      "exit_status": 0,
+      "seconds": 1.649,
+      "validated": true,
+      "stdout": "'Erdos41.FiveLogLineArithmetic.coords1' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.coords2' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.coords3' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.coords4' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.bezout' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.modular_gcd' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.root_sum' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.root_pairs' does not depend on any axioms\n'Erdos41.FiveLogLineArithmetic.root_product' does not depend on any axioms\n"
     },
     {
       "module": "FiveLogLineField",
-      "blocked_dependencies": [
-        "FiveLogLineArithmetic"
-      ]
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FiveLogLineField.olean",
+        "FiveLogLineField.lean"
+      ],
+      "source_sha256": "cf03af8e8543fcce586e86806d0c2e2e6082d309313d82e78236ad0171b6c411",
+      "exit_status": 1,
+      "seconds": 0.507,
+      "validated": false,
+      "stdout": "FiveLogLineField.lean:91:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  atPoint ?z ?p\nin the target expression\n  B.Mem (eval x (expanded v1))\n\nK : Type u\ninst\u271d : Field K\nB : Base K\ninverse : \u2200 {d : K}, B.Mem d \u2192 d \u2260 0 \u2192 B.Mem d\u207b\u00b9\nx : K\nh4 : B.Mem (eval x (geometric 4))\nh14 : B.Mem (eval x (geometric 14))\nh33 : B.Mem (eval x (geometric 33))\nt : K := eval x parameter\nht : B.Mem t\n\u22a2 B.Mem (eval x (expanded v1))\nFiveLogLineField.lean:94:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  atPoint ?z ?p\nin the target expression\n  B.Mem (eval x (expanded v2))\n\nK : Type u\ninst\u271d : Field K\nB : Base K\ninverse : \u2200 {d : K}, B.Mem d \u2192 d \u2260 0 \u2192 B.Mem d\u207b\u00b9\nx : K\nh4 : B.Mem (eval x (geometric 4))\nh14 : B.Mem (eval x (geometric 14))\nh33 : B.Mem (eval x (geometric 33))\nt : K := eval x parameter\nht : B.Mem t\nh1 : B.Mem (form t x v1)\n\u22a2 B.Mem (eval x (expanded v2))\nFiveLogLineField.lean:97:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  atPoint ?z (mul ?p ?q)\nin the target expression\n  B.Mem (eval x (mul (geometric 14) (geometric 14)))\n\nK : Type u\ninst\u271d : Field K\nB : Base K\ninverse : \u2200 {d : K}, B.Mem d \u2192 d \u2260 0 \u2192 B.Mem d\u207b\u00b9\nx : K\nh4 : B.Mem (eval x (geometric 4))\nh14 : B.Mem (eval x (geometric 14))\nh33 : B.Mem (eval x (geometric 33))\nt : K := eval x parameter\nht : B.Mem t\nh1 : B.Mem (form t x v1)\nh2 : B.Mem (form t x v2)\n\u22a2 B.Mem (eval x (mul (geometric 14) (geometric 14)))\nFiveLogLineField.lean:100:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  atPoint ?z (mul ?p ?q)\nin the target expression\n  B.Mem (eval x (mul (geometric 33) (geometric 33)))\n\nK : Type u\ninst\u271d : Field K\nB : Base K\ninverse : \u2200 {d : K}, B.Mem d \u2192 d \u2260 0 \u2192 B.Mem d\u207b\u00b9\nx : K\nh4 : B.Mem (eval x (geometric 4))\nh14 : B.Mem (eval x (geometric 14))\nh33 : B.Mem (eval x (geometric 33))\nt : K := eval x parameter\nht : B.Mem t\nh1 : B.Mem (form t x v1)\nh2 : B.Mem (form t x v2)\nh3 : B.Mem (form t x v3)\n\u22a2 B.Mem (eval x (mul (geometric 33) (geometric 33)))\n'Erdos41.FiveLogLineField.recover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
     },
     {
       "module": "BosePowerRemainder",
@@ -480,7 +510,7 @@
       ],
       "source_sha256": "176c21e250710889f6dfe732e3fd90e7b9aa9b2eb2b8f7275e92c65bc98dcb09",
       "exit_status": 0,
-      "seconds": 1.108,
+      "seconds": 1.088,
       "validated": true,
       "stdout": "'Erdos41.BoseDegreeThree.remainder_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.BoseDegreeThree.Base.value' does not depend on any axioms\n"
     },
@@ -496,7 +526,7 @@
       ],
       "source_sha256": "94ae8ca6818553df3767c3134a145a58c808123e5b6b80a3cff228fbe0bdd7c7",
       "exit_status": 0,
-      "seconds": 0.426,
+      "seconds": 0.412,
       "validated": true,
       "stdout": "'Erdos41.BoseDegreeThree.vanishing_minors' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
@@ -512,7 +542,7 @@
       ],
       "source_sha256": "0660114020922ee4274e6a3fd64a1e14df1623dffb68ab93ad97953ff7c3ef55",
       "exit_status": 0,
-      "seconds": 4.854,
+      "seconds": 4.795,
       "validated": true,
       "stdout": "'Erdos41.BoseFourPointUniversalRoot.root_identity' does not depend on any axioms\n"
     },
@@ -528,9 +558,169 @@
       ],
       "source_sha256": "9dfef450ad6775657d76082740bb90f30f42fecc6fd3ae97f9a42ecd39de4d48",
       "exit_status": 0,
-      "seconds": 0.82,
+      "seconds": 0.836,
       "validated": true,
       "stdout": "'Erdos41.BoseDegreeThree.no_four_collinear_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "CollisionFreeInsertion",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "CollisionFreeInsertion.olean",
+        "CollisionFreeInsertion.lean"
+      ],
+      "source_sha256": "5beadc69629f10374e18d49d85d88b639e4e9cf8dc517a880b29489cfc123df1",
+      "exit_status": 0,
+      "seconds": 0.414,
+      "validated": true,
+      "stdout": "'Erdos41.CollisionFreeInsertion.b3_insert' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "FrontierBitset",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierBitset.olean",
+        "FrontierBitset.lean"
+      ],
+      "source_sha256": "408d3543723da4b857e0be1abdb496467a3bd5dae85e1d59da4d101dc9fecf8e",
+      "exit_status": 0,
+      "seconds": 0.345,
+      "validated": true,
+      "stdout": "'Erdos41.FrontierBitset.blocked_witness' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierBitset.blocked_excludes' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "FrontierExactBitset",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierExactBitset.olean",
+        "FrontierExactBitset.lean"
+      ],
+      "source_sha256": "703ca5859f4c796447522f0c63d42308a167c6c0bc81ad580043c1f8009eb1ef",
+      "exit_status": 0,
+      "seconds": 0.296,
+      "validated": true,
+      "stdout": "'Erdos41.FrontierExactBitset.twice_excludes' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierExactBitset.sparse_excludes' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "FrontierInsertionIff",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierInsertionIff.olean",
+        "FrontierInsertionIff.lean"
+      ],
+      "source_sha256": "1b46f9d92d04d8fa595dd3efb806cda23aef300d6d64ad415e8278fd6597419f",
+      "exit_status": 0,
+      "seconds": 0.492,
+      "validated": true,
+      "stdout": "'Erdos41.FrontierInsertionIff.insert_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierInsertionIff.insert_any_iff' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "DepthSixteen395Upper",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthSixteen395Upper.olean",
+        "DepthSixteen395Upper.lean"
+      ],
+      "source_sha256": "95950914df2ffb97496da9fb3a9b27dbe02b890882211527c2c1f86b3cffdfe5",
+      "exit_status": 0,
+      "seconds": 0.477,
+      "validated": true,
+      "stdout": "'Erdos41.DepthSixteen395Upper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthSixteen395Upper.increasing' does not depend on any axioms\n'Erdos41.DepthSixteen395Upper.cubic_deadlines' depends on axioms: [propext]\n"
+    },
+    {
+      "module": "DepthSixteenEndpointStop",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthSixteenEndpointStop.olean",
+        "DepthSixteenEndpointStop.lean"
+      ],
+      "source_sha256": "94bab080bd11b22655d7ed1f5d4a4053a8d93e67989fad0d00fe2ee6a7e89dbf",
+      "exit_status": 0,
+      "seconds": 0.306,
+      "validated": true,
+      "stdout": "'Erdos41.DepthSixteenEndpointStop.blocked_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthSixteenEndpointStop.no_seventeenth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "RankSeventeenOptimumFace",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RankSeventeenOptimumFace.olean",
+        "RankSeventeenOptimumFace.lean"
+      ],
+      "source_sha256": "84f2e194b8be7eb9ff15cdcce939682fe622c7e22f9e7dd9dc8022af8cb62335",
+      "exit_status": 0,
+      "seconds": 0.397,
+      "validated": true,
+      "stdout": "'Erdos41.RankSeventeenOptimumFace.equality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RankSeventeenOptimumFace.next' depends on axioms: [propext, Quot.sound]\n'Erdos41.RankSeventeenOptimumFace.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "PositiveDiagonalTickets",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PositiveDiagonalTickets.olean",
+        "PositiveDiagonalTickets.lean"
+      ],
+      "source_sha256": "dc55a17d3cb945f8f306623d6852450efb512a058322f72197a0bcbe48ede02a",
+      "exit_status": 1,
+      "seconds": 0.309,
+      "validated": false,
+      "stdout": "PositiveDiagonalTickets.lean:77:20: error: invalid `\u25b8` notation, expected result type of cast is \n  x \u2208 xs\nhowever, the equality \n  Eq.symm e\nof type \n  b.fst = (x, y).fst\ndoes not contain the expected result type on either the left or the right hand side\nPositiveDiagonalTickets.lean:108:39: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  d \u2265 0\n  d - e \u2265 1\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 1\n  a - c \u2264 -1\nwhere\n a := \u2191v.snd.fst\n b := \u2191v.fst\n c := \u2191v.snd.snd\n d := \u2191(ticket v).x\n e := \u2191(ticket v).y\nPositiveDiagonalTickets.lean:108:48: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d \u2265 0\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 1\n  a - c \u2264 -1\nwhere\n a := \u2191v.snd.fst\n b := \u2191v.fst\n c := \u2191v.snd.snd\n d := \u2191(ticket v).x\nPositiveDiagonalTickets.lean:108:57: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d \u2265 0\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 1\n  a - c \u2264 -1\nwhere\n a := \u2191v.snd.fst\n b := \u2191v.fst\n c := \u2191v.snd.snd\n d := \u2191(ticket v).y\n'Erdos41.PositiveDiagonalTickets.middle_hole' depends on axioms: [propext, Quot.sound]\n'Erdos41.PositiveDiagonalTickets.three_pool_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "MixedSignedRow",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "MixedSignedRow.olean",
+        "MixedSignedRow.lean"
+      ],
+      "source_sha256": "c6fbd25559cb6a916ab70470b692c51fe989cb72977f3f3db209f4bad85fee62",
+      "exit_status": 0,
+      "seconds": 0.549,
+      "validated": true,
+      "stdout": "'Erdos41.MixedSignedRow.table_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.MixedSignedRow.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "DepthNineteen1817Upper",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthNineteen1817Upper.olean",
+        "DepthNineteen1817Upper.lean"
+      ],
+      "source_sha256": "dd0a390e4509273329346e2402fcc033578ca446bbea8f374eafb89c52912fd6",
+      "exit_status": 0,
+      "seconds": 0.658,
+      "validated": true,
+      "stdout": "'Erdos41.DepthNineteen1817Upper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthNineteen1817Upper.price' depends on axioms: [propext]\n"
     }
   ],
   "all_passed": false
