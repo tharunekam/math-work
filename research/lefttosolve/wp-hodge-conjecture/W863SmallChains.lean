@@ -53,18 +53,30 @@ theorem eventually_subordinate {j : ℕ} (c : Chain j E) (U : I → Set E)
   have good (s : ↥c.support) := eventually_single s.val U opened (cover s.val s.property)
   let threshold (s : ↥c.support) := Classical.choose (good s)
   refine ⟨Finset.univ.sup threshold, fun N hN => ?_⟩
-  let L : Module.End ℚ (Chain j E) := (subdivision j)^N
-  have inc : Finsupp.supported ℚ ℚ (↑c.support : Set (Simplex j E)) ≤ (small j U).comap L := by
-    rw [Finsupp.supported_eq_span_single ℚ _, Submodule.span_le]
-    rintro _ ⟨s, hs, rfl⟩
-    change ((subdivision j)^N) (Finsupp.single s (1:ℚ)) ∈ small j U
-    rw [Module.End.pow_apply]
-    let t : ↥c.support := ⟨s, hs⟩
-    have low : threshold t ≤ Finset.univ.sup threshold := Finset.le_sup (Finset.mem_univ t)
-    exact Classical.choose_spec (good t) N (low.trans hN)
-  have own : c ∈ Finsupp.supported ℚ ℚ (↑c.support : Set (Simplex j E)) := fun _ h => h
-  have final := inc own
-  change ((subdivision j)^N) c ∈ small j U at final
-  rwa [Module.End.pow_apply] at final
+  apply (mem_small U _).mpr
+  intro w hw
+  obtain ⟨s, hs, sw⟩ := iterate_preimage c N w (Finsupp.mem_support_iff.mp hw)
+  let t : ↥c.support := ⟨s, hs⟩
+  have low : threshold t ≤ Finset.univ.sup threshold := Finset.le_sup (Finset.mem_univ t)
+  exact (mem_small U _).mp (Classical.choose_spec (good t) N (low.trans hN)) w sw
+
+/-- The diameter bound is strict and is uniform over all simplices that
+survive at every depth beyond the selected input-chain threshold. -/
+theorem eventually_diameter {A : Type*} [PseudoMetricSpace A] {j : ℕ} (c : Chain j A)
+    {r : ℝ} (hr : 0 < r) :
+    ∃ K : ℕ, ∀ N ≥ K, ∀ s ∈ (((subdivision j)^[N]) c).support,
+      ∀ x y, dist (s x) (s y) < r := by
+  let U : A → Set A := fun a => Metric.ball a (r/2)
+  have cov (s : Simplex j A) (_ : s ∈ c.support) (x : BarySimplex j) : ∃ a, s x ∈ U a :=
+    ⟨s x, Metric.mem_ball_self (half_pos hr)⟩
+  obtain ⟨K, hK⟩ := eventually_subordinate c U (fun _ => Metric.isOpen_ball) cov
+  refine ⟨K, fun N hN s hs x y => ?_⟩
+  obtain ⟨a, ha⟩ := (mem_small U _).mp (hK N hN) s hs
+  have hx : dist (s x) a < r/2 := ha x
+  have hy : dist (s y) a < r/2 := ha y
+  calc
+    _ ≤ dist (s x) a + dist a (s y) := dist_triangle _ _ _
+    _ < r/2 + r/2 := add_lt_add hx (by rwa [dist_comm])
+    _ = r := add_halves r
 
 end W863SmallChains
