@@ -1,0 +1,250 @@
+{
+  "canonical": "2295e7aecb49883e954eb50d8889751c75551d26",
+  "last_complete_official_family": {
+    "run": 47590569475,
+    "job": 145895726255,
+    "head": "fe8dd167de8c2767574c57564860ffd2dc40dea3",
+    "canonical_files": 38,
+    "registered_steps": 40
+  },
+  "canonical_delta": {
+    "total_commits": 142,
+    "changed_paths": 260,
+    "erdos_687_path_changes": 0,
+    "diff_query": "compare/fe8dd167de8c2767574c57564860ffd2dc40dea3...2295e7aecb49883e954eb50d8889751c75551d26?page=1&per_page=1",
+    "first_parent_commits": 71
+  },
+  "scope": {
+    "reduction_files": 19,
+    "exact_hypotheses": 40,
+    "already_have_direct_proofs": 19,
+    "direct_proof_paths_absent": 21
+  },
+  "fleet": {
+    "worker_named_refs": 245,
+    "modern_control_commit": "dafbbcde1ca16d2b27f43051ab02e90c563ec090",
+    "matching_protected_entries": {
+      "lefttosolve:Erdos687.erdos_687.parts.iii": {
+        "run_id": "w843-erdos687-jacobsthal",
+        "phase": "work",
+        "generation": 5,
+        "expires": "2026-12-06T04:08:44Z"
+      }
+    },
+    "fork_heads": 213,
+    "fork_open_prs": 0,
+    "upstream_open_exact_text": [
+      196096,
+      188761
+    ],
+    "upstream_recent_merged_exact_text": [
+      177661,
+      176502
+    ],
+    "known_solved_sibling": "H1 has proof 75596bfdb025e498bb7407be53b3c9a02012653e; open matching PRs 196096 and 188761 also contain H1."
+  },
+  "conclusion": "The affine theorem supplies a survivor under an affordable-center premise. Its converse reduces R3.H2.R2.H2 to an equivalent costly-center residual. No other open registered statement in this family is an instance, and this residual itself was not proved. No independent child claim or upstream proof submission was made.",
+  "coverage": "Direct canonical types and proof paths were checked at the specified commit. The fork and worker counts are ref inventories; the targeted PR text search is not a global changed-file census. With no qualifying child, the prior root census remains the most recent complete changed-file and claim-manifest audit. The updated hosted read-only audit checks current provider paths.",
+  "hypotheses": [
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R5.H1",
+      "type": "(∀ k : ℕ, 1 ≤ k → ∃ X : ℕ, ∀ x : ℕ, X ≤ x → ∀ y : ℕ,\n    (∃ a : ℕ → ℕ, ∀ m ∈ Finset.Icc 1 y, ∃ p ≤ x, p.Prime ∧ m % p = a p % p) →\n    y ^ k ≤ x ^ (k + 1)) →\n  ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Erdos687.Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ (1 + ε))",
+      "proof": "21326c1cdce7ddb70c50d2ab7d08056cd6d0517d"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R5.H2",
+      "type": "∀ k : ℕ, 1 ≤ k → ∃ X : ℕ, ∀ x : ℕ, X ≤ x → ∀ y : ℕ,\n    (∃ a : ℕ → ℕ, ∀ m ∈ Finset.Icc 1 y, ∃ p ≤ x, p.Prime ∧ m % p = a p % p) →\n    y ^ k ≤ x ^ (k + 1)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1",
+      "type": "∃ C : ℕ, ∀ᶠ n : ℕ in atTop,\n    ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 8 ≤ C ^ 8 * n ^ 5",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H2",
+      "type": "∀ C : ℕ, ∀ᶠ n : ℕ in atTop, ∀ d : ℕ, d ^ 8 ≤ C ^ 8 * n ^ 5 → d ^ 3 ≤ n ^ 2",
+      "proof": "c3aaf2a8f867df9722b19a1ff08807edf4282926"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R4.H1.R1.H1",
+      "type": "∃ b c : ℝ, ∀ n : ℕ, 1 ≤ n →\n  |(fun n : ℕ => ∑ k ∈ Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : ℝ) * ((n : ℝ) - k)) n - (n : ℝ)^2/2 - (fun n : ℕ => Complex.re (∑' z : {s : ℂ // (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) s = 0},\n  (analyticOrderNatAt (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) (z : ℂ) : ℂ) * ((n : ℂ) *\n    ((1 - 1 / (n : ℂ)) / (2 - (z : ℂ)) -\n     ((n : ℂ) ^ (z : ℂ) / ((z : ℂ) * ((z : ℂ) + 1)) -\n      1 / (z : ℂ) + (n : ℂ) ^ (-1 : ℂ) / (1 + (z : ℂ))))))) n - (b*n + c)| ≤ 2",
+      "proof": "96edc9cae88b1ddc735cc329481cdcca4f5763cc"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R4.H1.R1.H2",
+      "type": "∀ᶠ n : ℕ in atTop,\n  -((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n : ℝ)^2/2 ≤ (fun (f : ℕ → ℝ) (a h : ℕ) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : ℕ => Complex.re (∑' z : {s : ℂ // (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) s = 0},\n  (analyticOrderNatAt (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) (z : ℂ) : ℂ) * ((n : ℂ) *\n    ((1 - 1 / (n : ℂ)) / (2 - (z : ℂ)) -\n     ((n : ℂ) ^ (z : ℂ) / ((z : ℂ) * ((z : ℂ) + 1)) -\n      1 / (z : ℂ) + (n : ℂ) ^ (-1 : ℂ) / (1 + (z : ℂ))))))) (n+1) ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n)",
+      "proof": "f4f0ce038eebfa7bdf715b034873fdecd09a8803"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R4.H1.R1.H3",
+      "type": "∀ᶠ n : ℕ in atTop,\n  ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n : ℝ)^2/4 < (fun (f : ℕ → ℝ) (a h : ℕ) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : ℕ => ∑ k ∈ Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : ℝ) * ((n : ℝ) - k)) (n+1) ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n) →\n  ∃ p : ℕ, p.Prime ∧ n < p ∧ (p-n)^3 ≤ n^2",
+      "proof": "2535ab65767a41512b55d4f8f879a9ddfeb4f45f"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1",
+      "type": "∀ J : ℕ, ∃ j ≥ J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H2",
+      "type": "∀ {w K : ℕ}, Green46.IsCoveredByResidues w K → K ≤ Erdos687.Y w",
+      "proof": "3deaf13b5949e89b4cdea7bf13858f93ee0f19a2"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1.R1.H1",
+      "type": "∀ J : ℕ, J ≤ 100 → ∃ j ≥ J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1.R1.H2",
+      "type": "∀ J : ℕ, 100 < J → ∃ j ≥ J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R2.H1",
+      "type": "∃ b c : ℝ, ∀ n : ℕ, 1 ≤ n →\n  |(fun n : ℕ => ∑ k ∈ Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : ℝ) * ((n : ℝ) - k)) n - (n : ℝ)^2/2 - (fun n : ℕ => Complex.re (∑' z : {s : ℂ // (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) s = 0},\n  (analyticOrderNatAt (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) (z : ℂ) : ℂ) * ((n : ℂ) *\n    ((1 - 1 / (n : ℂ)) / (2 - (z : ℂ)) -\n     ((n : ℂ) ^ (z : ℂ) / ((z : ℂ) * ((z : ℂ) + 1)) -\n      1 / (z : ℂ) + (n : ℂ) ^ (-1 : ℂ) / (1 + (z : ℂ))))))) n - (b*n + c)| ≤ 2",
+      "proof": "0999bfe7d25365362e7cfb63fa299118b0db46cb"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R2.H2",
+      "type": "∀ᶠ n : ℕ in atTop,\n  -((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n : ℝ)^2/2 ≤ (fun (f : ℕ → ℝ) (a h : ℕ) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : ℕ => Complex.re (∑' z : {s : ℂ // (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) s = 0},\n  (analyticOrderNatAt (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) (z : ℂ) : ℂ) * ((n : ℂ) *\n    ((1 - 1 / (n : ℂ)) / (2 - (z : ℂ)) -\n     ((n : ℂ) ^ (z : ℂ) / ((z : ℂ) * ((z : ℂ) + 1)) -\n      1 / (z : ℂ) + (n : ℂ) ^ (-1 : ℂ) / (1 + (z : ℂ))))))) (n+1) ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n)",
+      "proof": "92a86c17aed96224fb1e06ee8097f36e215a07f6"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R2.H3",
+      "type": "∀ᶠ n : ℕ in atTop,\n  ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n : ℝ)^2/4 < (fun (f : ℕ → ℝ) (a h : ℕ) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : ℕ => ∑ k ∈ Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : ℝ) * ((n : ℝ) - k)) (n+1) ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n) →\n  ∃ p : ℕ, p.Prime ∧ n < p ∧ (p-n)^3 ≤ n^2",
+      "proof": "ca2ae350e90d1613bc5b7e01b4e290999fb2cc7a"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1",
+      "type": "∀ᶠ n : ℕ in atTop, ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 3 ≤ n ^ 2",
+      "proof": "5d745d837c0d809e1826950a2e82c662915d2936"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2",
+      "type": "∀ ε > (0 : ℝ), ∀ᶠ x : ℕ in atTop,\n    ∀ b : ℕ, ⌈(x : ℝ) ^ (1 + ε)⌉₊ ^ 3 < b ^ 2 → 2 * b + ⌈(x : ℝ) ^ (1 + ε)⌉₊ < primorial x →\n      ∃ m ∈ Finset.Icc 1 ⌈(x : ℝ) ^ (1 + ε)⌉₊, (b + m).Coprime (primorial x)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R4.H1",
+      "type": "∀ᶠ n : ℕ in atTop, ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 3 ≤ n ^ 2",
+      "proof": "1ed0f3d4a093f1457941130b286ca4496f2b0c12"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R4.H2",
+      "type": "∀ ε > (0 : ℝ), ∀ᶠ x : ℕ in atTop,\n    ∀ b : ℕ, ⌈(x : ℝ) ^ (1 + ε)⌉₊ ^ 3 < b ^ 2 →\n      2 * b + ⌈(x : ℝ) ^ (1 + ε)⌉₊ < primorial x → b.Coprime (primorial x) →\n      (∀ c ≤ primorial x, b ≤ c + ⌈(x : ℝ) ^ (1 + ε)⌉₊ →\n        c ≤ b + 2 * ⌈(x : ℝ) ^ (1 + ε)⌉₊ + 1 →\n        ⌈(x : ℝ) ^ (1 + ε)⌉₊ < 4 * (primorial x / (primorial x).gcd c) * x) →\n      (∀ c ≤ primorial x,\n        (b < c + primorial x / (primorial x).gcd c →\n          b + ⌈(x : ℝ) ^ (1 + ε)⌉₊ < c + primorial x / (primorial x).gcd c) ∧\n        (b < c - primorial x / (primorial x).gcd c →\n          b + ⌈(x : ℝ) ^ (1 + ε)⌉₊ < c - primorial x / (primorial x).gcd c)) →\n      ∃ m ∈ Finset.Icc 1 ⌈(x : ℝ) ^ (1 + ε)⌉₊, (b + m).Coprime (primorial x)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H1",
+      "type": "∀ δ : ℝ, 0 < δ → ∀ s₀ : ℕ, ∃ s : ℕ, s₀ ≤ s ∧ 2 ≤ s ∧\n    ∀ᶠ z : ℕ in Filter.atTop, ∀ y : ℕ, z ^ s ≤ y → ∀ a : ℕ → ℕ,\n      (1 - δ / (s : ℝ) ^ 3) * (y : ℝ) *\n        (∏ p ∈ (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)) ≤\n      (((Finset.Icc 1 y).filter fun m =>\n        ∀ p ≤ z, p.Prime → ¬ (m ≡ a p [MOD p])).card : ℝ)",
+      "proof": "bd406576d63ef25d6737a62d8ca2d07cd73d24c3"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2",
+      "type": "∃ c : ℝ, 0 < c ∧ ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s → ∀ ε : ℝ, 0 < ε →\n    ∀ᶠ x : ℕ in Filter.atTop, ∀ a : ℕ → ℕ,\n      let z := ⌊(x : ℝ) ^ ((1 : ℝ) / (s : ℝ))⌋₊\n      let y := ⌈(x : ℝ) ^ (1 + ε)⌉₊\n      (∑ q ∈ (Finset.Ioc z x).filter Nat.Prime,\n        (((Finset.Icc 1 y).filter fun m =>\n          m ≡ a q [MOD q] ∧ ∀ p < q, p.Prime → ¬ (m ≡ a p [MOD p])).card : ℝ)) ≤\n      (y : ℝ) *\n        ((∏ p ∈ (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)) -\n          c * (∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)))",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1",
+      "type": "∀ J : ℕ, ∃ j ≥ J,\n    ¬ Green46.IsCoveredByResidues (2 * 2 ^ (4 * j)) (2 ^ (6 * j))",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H2",
+      "type": "∀ ε > (0 : ℝ), ∃ J : ℕ, ∀ j ≥ J, ∀ x : ℕ,\n    (x : ℝ) ^ (1 + ε) ≤ (2 : ℝ) ^ (12 * j) → ∀ a : ℕ → ℕ,\n    (∀ m ∈ Finset.Icc 1 (2 ^ (12 * j)), ∃ p ≤ x, p.Prime ∧ m ≡ a p [MOD p]) →\n    let K : ℕ := 2 ^ (6 * j)\n    let z : ℕ := 2 ^ (4 * j)\n    ∃ b : ℕ, b + K ≤ 2 ^ (12 * j) ∧\n      ((Finset.Icc 1 K).filter fun m ↦\n        ¬ ∃ p ≤ z, p.Prime ∧ (b + m) ≡ a p [MOD p]).card ≤\n      ((Finset.Ioc z (2 * z)).filter Nat.Prime).card",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R1.H1",
+      "type": "∀ᶠ n : ℕ in atTop, ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 40 ≤ n ^ 21",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R1.H2",
+      "type": "∀ ε > (0 : ℝ), ∀ᶠ x : ℕ in atTop,\n    let y := ⌈(x : ℝ) ^ (1 + ε)⌉₊\n    let P := primorial x\n    ∀ b : ℕ, y ^ 19 < b ^ 10 → 2 * b + y < P →\n      ∃ lam : ℕ → ℝ, lam 1 = 1 ∧\n        (∀ n ∈ P.divisors, 1 < n → ∑ d ∈ n.divisors, lam d ≤ 0) ∧\n        0 < (y : ℝ) * (∑ d ∈ P.divisors, lam d / (d : ℝ)) +\n          ∑ d ∈ P.divisors, lam d *\n            ((((Finset.Icc 1 y).filter (fun m => d ∣ b + m)).card : ℝ) - (y : ℝ) / (d : ℝ))",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H1",
+      "type": "∃ X : ℕ, ∀ x : ℕ, 5 ≤ x → X ≤ x → ∀ y : ℕ, x < y →\n    (∃ a : ℕ → ℕ,\n      (∃ p ≤ x, p.Prime ∧ a p % p ≠ 0) ∧\n      (∀ m ∈ Finset.Icc 1 y, ∃ p ≤ x, p.Prime ∧ m % p = a p % p) ∧\n      ¬ ∃ S : Finset ℕ, S ⊆ (Finset.range (x + 1)).filter Nat.Prime ∧\n        ∏ p ∈ S, p ≤ x ^ 2 ∧\n        ∀ m ∈ Finset.Icc 1 y, ∃ p ∈ S, m % p = a p % p) →\n    y ≤ x ^ 2",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2",
+      "type": "∀ k : ℕ, 2 ≤ k → ∃ X : ℕ, ∀ x : ℕ, 5 ≤ x → X ≤ x → ∀ y : ℕ, x < y →\n    (∃ a : ℕ → ℕ,\n      (∃ p ≤ x, p.Prime ∧ a p % p ≠ 0) ∧\n      (∀ m ∈ Finset.Icc 1 y, ∃ p ≤ x, p.Prime ∧ m % p = a p % p) ∧\n      ¬ ∃ S : Finset ℕ, S ⊆ (Finset.range (x + 1)).filter Nat.Prime ∧\n        (∏ p ∈ S, p) ^ k ≤ x ^ (k + 1) ∧\n        ∀ m ∈ Finset.Icc 1 y, ∃ p ∈ S, m % p = a p % p) →\n    y ^ k ≤ x ^ (k + 1)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H1",
+      "type": "∀ δ : ℝ, 0 < δ → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →\n    ∀ᶠ z : ℕ in Filter.atTop, ∀ y : ℕ, z ^ s ≤ y → ∀ a : ℕ → ℕ,\n      (((Finset.Icc 1 y).filter fun m =>\n        ∀ p ≤ z, p.Prime → ¬ (m ≡ a p [MOD p])).card : ℝ) ≤\n      (1 + δ / (s : ℝ) ^ 3) * (y : ℝ) *\n        (∏ p ∈ (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹))",
+      "proof": "2c1ebe41f824b6ecbbe7fdfb9fd3e8479afd4eed"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2",
+      "type": "∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop, ∀ M : ℕ,\n      let y := ⌈(x : ℝ) ^ (1 + ε)⌉₊\n      c * (y : ℝ) / Real.log (x : ℝ) ≤\n      (((Finset.Icc (M + 1) (M + y)).filter fun n =>\n        ∀ p ≤ x, p.Prime → ¬ (p ∣ n)).card : ℝ)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H1",
+      "type": "∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 ≤ x → ∀ L : ℕ, 1 ≤ L →\n    let D := L / (Nat.log 2 L + 1)\n    let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n    (∑ M ∈ Finset.range Q,\n      (∑ d ∈ Q.divisors.filter (fun d => D < d),\n        ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n          ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n            Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n              (‖∑ u ∈ Finset.range L,\n                Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                (L : ℝ))) ^ 2) ≤\n      C * (Q : ℝ) * (L : ℝ) * Real.log (x : ℝ)",
+      "proof": "13ea46bc73b4b8e9aacdf2153b16de41b69ed225"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2",
+      "type": "∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      (∃ M₀ ∈ Finset.range Q,\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M₀ + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ)) < -(θ * (L : ℝ))) →\n      (Q : ℝ) / Real.sqrt (L : ℝ) ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((θ / 2) * (L : ℝ))).card : ℝ)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H1",
+      "type": "∃ c₀ : ℝ, 0 < c₀ ∧ ∀ x : ℕ, 2 ≤ x →\n    c₀ / Real.log (x : ℝ) ≤\n      ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)",
+      "proof": "440d9d5db87e1facacd4fbdf536143400e2c929a"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2",
+      "type": "∃ θ : ℝ, θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop, ∀ M : ℕ,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      -(θ * (L : ℝ)) ≤\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ))",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "type": "∃ c₁ : ℝ, 0 < c₁ ∧ ∀ θ : ℝ, 0 < θ → θ < 1 → ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      (∃ M₀ ∈ Finset.range Q,\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M₀ + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ)) < -(θ * (L : ℝ))) →\n      (Q : ℝ) ^ (c₁ * θ * ε) ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((3 * θ / 4) * (L : ℝ))).card : ℝ)",
+      "proof": "ac9ebcf17db30aadce082a4a61081481f68a8a30"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "type": "∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ η : ℝ, 0 < η →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      (Q : ℝ) ^ η ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((3 * θ / 4) * (L : ℝ))).card : ℝ) →\n      (Q : ℝ) / Real.sqrt (L : ℝ) ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((θ / 2) * (L : ℝ))).card : ℝ)",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H2.R1.H1",
+      "type": "∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∀ x B : ℕ,\n    (x : ℝ) ^ (1 + ε) ≤ (B : ℝ) → x ^ (k + 1) ≤ B ^ k",
+      "proof": "e6da6d8ab51ea529870f587b58cef8df6e9c1c1b"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H2.R1.H2",
+      "type": "∀ k : ℕ, 0 < k → ∃ J : ℕ, ∀ j ≥ J, ∀ x : ℕ,\n    x ^ (k + 1) ≤ (2 ^ (12 * j)) ^ k → ∀ a : ℕ → ℕ,\n    (∀ m ∈ Finset.Icc 1 (2 ^ (12 * j)), ∃ p ≤ x, p.Prime ∧ m ≡ a p [MOD p]) →\n    let K : ℕ := 2 ^ (6 * j)\n    let z : ℕ := 2 ^ (4 * j)\n    ∃ b : ℕ, b + K ≤ 2 ^ (12 * j) ∧\n      ((Finset.Icc 1 K).filter fun m ↦\n        ¬ ∃ p ≤ z, p.Prime ∧ (b + m) ≡ a p [MOD p]).card ≤\n      ((Finset.Ioc z (2 * z)).filter Nat.Prime).card",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H1",
+      "type": "∀ᶠ n : ℕ in atTop, ∃ h : ℕ, h ^ 8 ≤ n ^ 5 ∧\n    (n : ℝ) ^ 9 < (psi (n + h : ℕ) - psi n) ^ 16",
+      "proof": null
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H2",
+      "type": "∀ᶠ n : ℕ in atTop, ∀ h : ℕ, h ^ 8 ≤ n ^ 5 →\n    (psi (n + h : ℕ) - theta (n + h : ℕ)) ^ 16 ≤ (n : ℝ) ^ 9",
+      "proof": "c9989bea81532c2aed47ab6377e3c1df3bab0600"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R2.H1",
+      "type": "∀ M : ℕ, 1≤M → ∃ W : ℕ, 0<W ∧ ∃ X : ℕ, ∀ x≥X, ∀ s : ℕ,\n    (∀ p∈primesLE x, M*p≤x → p∣s) → ∃ q∈primesLE (W*x), x<q ∧ (s+q).Coprime (primorial x)",
+      "proof": "75596bfdb025e498bb7407be53b3c9a02012653e"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R2.H2",
+      "type": "∃ M : ℕ, 1≤M ∧ ∀ W : ℕ, 0<W → ∀ ε > (0:ℝ), ∀ᶠ x : ℕ in atTop,\n    let L := ⌈(x:ℝ)^(1+ε)⌉₊\n    ∀ b : ℕ, L^3<b^2 → 2*b+L<primorial x →\n      (∀ c : ℕ, c+W*x≤L → ∃ p∈primesLE x, M*p≤x ∧ ¬p∣b+c) →\n      ∃ m∈Icc 1 L, (b+m).Coprime (primorial x)",
+      "proof": null
+    }
+  ]
+}

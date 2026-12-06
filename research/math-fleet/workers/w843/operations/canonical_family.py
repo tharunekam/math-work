@@ -71,7 +71,16 @@ def main():
                 "child_reductions":[r for r in specs if re.fullmatch(r"reductions/"+re.escape(step)+r"\.R\d+\.lean",r)]}
     save("canonical-family.json",{"observed":stamp(),"canonical":head,"files":entries,"registered_steps":declarations})
     print("canonical",head,"family files",len(entries),"registered hypotheses",len(declarations),flush=True)
-    paths=GROUP+["proofs/"+TARGET+".lean","reductions/"+TARGET+".R1.lean"]
+    open_family = sorted(step for step, row in declarations.items()
+        if step.startswith("Erdos687.erdos_687.parts.iii.") and row["canonical_proof"] is None)
+    paths = list(dict.fromkeys(GROUP + ["proofs/" + TARGET + ".lean", "reductions/" + TARGET + ".R1.lean"]
+        + ["proofs/" + step + ".lean" for step in open_family]
+        + ["reductions/Erdos687.erdos_687.parts.iii.R3.H2.R2.H2.R" + str(i) + ".lean" for i in range(1, 6)]))
+    print("FAMILY_PATHS_BEGIN", flush=True)
+    print(json.dumps({"canonical": head, "files": entries,
+        "registered_steps": {step: {"source": row["blob"], "canonical_proof": row["canonical_proof"],
+        "child_reductions": row["child_reductions"]} for step, row in declarations.items()}}, sort_keys=True), flush=True)
+    print("FAMILY_PATHS_END", flush=True)
     pending={}
     def fetch(row):
         kind,author=row

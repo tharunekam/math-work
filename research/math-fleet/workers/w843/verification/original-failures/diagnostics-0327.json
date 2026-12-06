@@ -1,0 +1,81 @@
+{
+  "origin": "Exact decoded GitHub Actions job logs, Dec 6 2026. These are original failed jobs and do not certify the replacement sources.",
+  "runs": {
+    "47592716397": {
+      "head": "e9a4d77994ee9a15ed6233c83eb01e100115e4e6",
+      "jobs": {
+        "145902548342": {
+          "job": "canonical",
+          "conclusion": "failure",
+          "decoded_log_sha256": "c296198732e6aaa030b847709581c3b2535ab1677a2458af00dad913c3fce478",
+          "characters": 93605,
+          "full_log": "verification/original-failures/145902548342.log"
+        }
+      }
+    },
+    "47590303292": {
+      "head": "d5b90f61da2b8f37624de41b26414867893b9897",
+      "jobs": {
+        "145894875355": {
+          "job": "components (10)",
+          "conclusion": "failure",
+          "decoded_log_sha256": "4e24f1d39ba269432bfebefa116826db334b209794e7cecb06c46d756bb96b1f",
+          "characters": 30299,
+          "full_log": "verification/original-failures/145894875355.log"
+        },
+        "145894875438": {
+          "job": "components (9)",
+          "conclusion": "failure",
+          "decoded_log_sha256": "b10461bd03b9c163e74b8d184cafef03ca01824124fdee52638f792687fa5a40",
+          "characters": 30289,
+          "full_log": "verification/original-failures/145894875438.log"
+        },
+        "145894875555": {
+          "job": "components (8)",
+          "conclusion": "failure",
+          "decoded_log_sha256": "ed9fda67198a54844aae2de8648e9966fd97661f9d88fece759e49b0b3a5385e",
+          "characters": 30294,
+          "full_log": "verification/original-failures/145894875555.log"
+        }
+      }
+    },
+    "47573928052": {
+      "head": "12616debf47e4fe8814fc67b457cebccf390a817",
+      "jobs": {
+        "145842826039": {
+          "job": "calculus",
+          "conclusion": "failure",
+          "decoded_log_sha256": "13f880c575c3e18a0ca0bd08b7f60af3bf92dfe8da9e11401dd53245f13d8a2c",
+          "characters": 1887,
+          "full_log": "verification/original-failures/145842826039.log"
+        }
+      }
+    }
+  },
+  "repairs": {
+    "sliced_groups": {
+      "diagnosis": "Fin.elim0 alone lacks the dependent result type in the zero tail of thirteen nested Fin.cases calls at the normalized Case5 join (9:321). All three independent workers reported this exact original source error.",
+      "current_case5_blob": "2e0ba296920a3ad7ceec0ce5c69732603987b7d6",
+      "replacement": "fun impossible => Fin.elim0 impossible",
+      "pending": [
+        47600060499,
+        47600060518
+      ]
+    },
+    "recurrence": {
+      "diagnosis": "FourTimesPrime.lean:19:46 unused bound hp under strict linter; the parameter and its two arguments were removed.",
+      "current_source_blob": "e0936cf3aabf7ab409156085631475362332348c",
+      "pending": [
+        47599662693
+      ]
+    },
+    "linux_preflight": {
+      "diagnosis": "The repository requires full Git commit pins for actions. The old upload-artifact@v4 workflow stopped before Lean ran.",
+      "workflow_blob": "54cbf6a70a4ec1e86baf52f64bb6fc0bc4bb4cba",
+      "replacement": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "pending": [
+        47600060499
+      ]
+    }
+  }
+}
