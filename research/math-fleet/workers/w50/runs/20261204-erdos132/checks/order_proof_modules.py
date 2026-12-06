@@ -22,7 +22,7 @@ def order(packet, targets, precompiled=()):
             raise ValueError(f"ambiguous local module {name}: {options}")
         path = options[0]
         stack.add(name)
-        for dep in re.findall(r"^import ([A-Za-z][.A-Za-z0-9_]*)\s*$", path.read_text(), re.M):
+        for dep in re.findall(r"^(?:(?:public|private|meta) )*import (?:all )?([A-Za-z][.A-Za-z0-9_]*)\s*$", path.read_text(), re.M):
             visit(dep)
         stack.remove(name)
         done.add(name)
