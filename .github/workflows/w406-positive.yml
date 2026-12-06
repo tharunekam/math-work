@@ -796,6 +796,21 @@ jobs:
               gh api --method POST "$path/cancel" --silent
             fi
           fi
+      - name: Retire the previous prime103 checker only if its malformed source is still unallocated
+        if: env.MODE == 'outer61-rows'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47716520651"
+          observed=$(gh api "$old" --jq '[.head_branch,.head_sha,.status]|join("/")')
+          if [[ "$observed" == "research/math-fleet/w406/07b1c1e025d5598d96a429ea9c955fe6eb78fb32/queued" ]]; then
+            gh api "$old/jobs?per_page=100" > previous-row-filter.json
+            if jq -e 'any(.jobs[]; .id == 146293977951 and .status == "queued") and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' previous-row-filter.json >/dev/null; then
+              gh api --method POST "$old/cancel" --silent
+            fi
+          fi
       - name: Retire the unallocated full-source checker with the confirmed parser error
         if: env.MODE == 'compact-cuts'
         env:
@@ -1232,6 +1247,29 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: *w406_bounded_steps
+
+  bounded_outer61_rows:
+    permissions:
+      contents: write
+      actions: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[outer61-rows]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-bounded-outer61-rows
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      MODE: outer61-rows
+      BASE: 9b3bb3ce5f36e2700445555587a7e605b9609dbb
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical

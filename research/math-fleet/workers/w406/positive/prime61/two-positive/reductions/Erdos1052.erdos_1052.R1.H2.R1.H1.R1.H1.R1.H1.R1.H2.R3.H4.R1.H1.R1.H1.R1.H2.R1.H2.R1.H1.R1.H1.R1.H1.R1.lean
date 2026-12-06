@@ -460,7 +460,7 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_
     let finite {m n : ℕ} (S : Finset (Finset ℕ))
         (Q : Fin m → Fin n → Finset ℕ → Prop)
         (d : ∀ k j U, Decidable (Q k j U)) :=
-      (((((Finset.univ : Finset (Fin m)).product (Finset.univ : Finset (Fin n))).product S).filter
+      ((((Finset.univ : Finset (Fin m)).product (Finset.univ : Finset (Fin n))).product S).filter
         (fun t => @decide (Q t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0
     let scalar (i : ℕ) :=
       let D := scale i

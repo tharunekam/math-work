@@ -46,7 +46,7 @@ def write_json(path, value):
 
 TWO_POSITIVE_MODES = {'prime103-two-h2', 'prime103-two-h1', 'prime103-two'}
 TWO_POSITIVE_SOURCES = {
-    "reductions/" + PRIME103 + ".lean": ("5a75794528c7f4360d3334240f3cd6e61bbc1514", "c6d09293ee6787abb8338c87f718e028396f199c001b6031262176aa7e78a16d", 483929),
+    "reductions/" + PRIME103 + ".lean": ('3330b15155aad57666b5d7bdf699cbbcc6086e59', 'a0a8c0b463bce259ae3a9e5f31f08eafd0719fa660472246e40c1842857f2afe', 483928),
     "proofs/" + PRIME103 + ".H1.lean": ("025cb031cc146c7dd2373f79ddc833ad606d7dd7", "b853dca096571568e4dac32c315837964861ee62e330a3cb090aaf07058574bb", 464472),
     "proofs/" + PRIME103 + ".H2.lean": ("5941ccc642965ce417d3d7dcfede0f685565920b", "eed0067d749ae6098101c608312eab572be9bf62f33f02b23673e1c1a0b37a4b", 220203),
 }
@@ -55,6 +55,9 @@ TWO_POSITIVE_SOURCES = {
 def selected_sources(workspace, mode):
     if mode == "ranked-cuts":
         return [(workspace / "work", "compact-release/deferred-checkpoints", "proofs/" + ROOT_ID + ".lean")]
+    if mode == "outer61-rows":
+        return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+                (workspace / "work", "fallback/separate-rows", "proofs/" + FIRST + ".H2.lean")]
     if mode == "outer61-deferred":
         return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
                 (workspace / "work", "compact-release/deferred-checkpoints/outer61", "proofs/" + FIRST + ".H2.lean")]
@@ -105,7 +108,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "outer61-rows", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -143,7 +146,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "outer61-deferred"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "outer61-deferred", "outer61-rows"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -196,6 +199,9 @@ def stage(workspace):
         if mode == "outer61-deferred" and name.startswith("proofs/"):
             if (blob, len(data)) != ("f76ac681edb162f3fbe580484b9351ffe41dd475", 163282):
                 raise ValueError("The registered prime-61 witness differs from its corrected source")
+        if mode == "outer61-rows" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ('c7ce4d029212f9cd7061ee53ef821992dcff780f', 'd3bcfb0820fb89acc1f6e491a080cf8fc150ae94988e4a9c659636d464f33a08', 429034):
+                raise ValueError("The direct prime61 witness differs from its independently checked 2,943-state source")
         if mode == "prime103-h3" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("4a73a658df628620aaaba201ce181d2ffdf3906b", "a10dcf352100196652d5a25a4876594607300ec1e269361dc4cf34eba78100c0", 220333):
                 raise ValueError("The complete prime103-to-113 witness differs")

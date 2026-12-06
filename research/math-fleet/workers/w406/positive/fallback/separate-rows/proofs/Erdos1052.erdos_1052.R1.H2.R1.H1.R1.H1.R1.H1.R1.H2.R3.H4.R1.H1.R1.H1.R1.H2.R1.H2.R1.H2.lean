@@ -441,7 +441,7 @@ private abbrev successors (i : ℕ) := ((kids i).map tuple).toFinset
 private abbrev finite {m n : ℕ} (S : Finset (Finset ℕ))
     (Q : Fin m → Fin n → Finset ℕ → Prop)
     (d : ∀ k j U, Decidable (Q k j U)) :=
-  (((((Finset.univ : Finset (Fin m)).product (Finset.univ : Finset (Fin n))).product S).filter
+  ((((Finset.univ : Finset (Fin m)).product (Finset.univ : Finset (Fin n))).product S).filter
     (fun t => @decide (Q t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0
 private abbrev scalar (i : ℕ) :=
   let D := scale i
