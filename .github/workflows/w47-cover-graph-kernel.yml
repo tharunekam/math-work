@@ -1,4 +1,4 @@
-name: W47 soundness of the modular decision graph for eight residuals
+name: W47 seven and eight disjoint Fibonacci residuals in stock Lean
 on:
   push:
     branches: [research/math-fleet/w47]
@@ -7,12 +7,20 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidueCoverKernel.lean
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidualFactorKernel.lean
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidualCatalog.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/CheckedRanges.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/DirectCoprimeRows.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/SevenEightObstructions.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/SevenEightCoprime.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/generate-residue-instances.py
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/generate-small-coprime.py
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/check-seven-eight.sh
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/descending-residue-trees.json
 permissions:
   contents: read
 jobs:
   lean:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -36,7 +44,7 @@ jobs:
           sudo apt-get install -y elan ripgrep
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FinCases Mathlib.Data.List.Basic
+          lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FinCases Mathlib.Data.List.Basic Mathlib.Data.Fintype.Card Mathlib.Tactic.Choose
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Check all theorem sources and record their axioms
         working-directory: formal
@@ -44,17 +52,10 @@ jobs:
           set -euo pipefail
           d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/consecutive-shifts-lean"
           p="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals"
-          set -o pipefail
-          export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"
-          for unit in FiveCensus FiveFinite ResidueCoverKernel ResidualFactorKernel ResidualCatalog; do
-            case "$unit" in Five*) src="$d" ;; *) src="$p" ;; esac
-            lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -j1 -DautoImplicit=false --root="$2" -o "$1/$3.olean" "$2/$3.lean"' _ "$RUNNER_TEMP" "$src" "$unit" | tee -a "$RUNNER_TEMP/six-coprime.log"
-            test -s "$RUNNER_TEMP/$unit.olean"
-          done
-          if rg -n '(warning|error)(\([^)]*\))?:|sorryAx' "$RUNNER_TEMP/six-coprime.log"; then exit 1; fi
+          lake env bash "$p/check-seven-eight.sh" "$p" "$d" | tee "$RUNNER_TEMP/seven-eight-coprime.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: six-coprime-kernel-${{ github.run_id }}
-          path: ${{ runner.temp }}/six-coprime.log
+          name: sun-seven-eight-residuals-lean-${{ github.run_id }}
+          path: ${{ runner.temp }}/seven-eight-coprime.log
           if-no-files-found: warn

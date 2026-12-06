@@ -25,6 +25,12 @@ def verifyNode (node : ℕ→Node) (conflicts : ℕ→List Condition) (i : ℕ) 
     (v.children.any fun j =>
       decide (j<i) && (node j).assumptions.all fun b => decide (b=a) || v.assumptions.contains b)
 
+private theorem splitOr {a b : Bool} (h : (a || b) = true) : a = true ∨ b = true := by
+  cases a <;> cases b <;> simp_all
+
+private theorem splitAnd {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
+  cases a <;> cases b <;> simp_all
+
 /-- A checked finite descending decision graph covers every natural-number input.
 The hypotheses bind only finite congruence checks; no primality assumption occurs here. -/
 theorem accepted_covers (node : ℕ→Node) (conflicts : ℕ→List Condition) (root : ℕ)
@@ -32,34 +38,35 @@ theorem accepted_covers (node : ℕ→Node) (conflicts : ℕ→List Condition) (
     (initial : (node root).assumptions=[]) (n : ℕ) :
     ∃ k, ∀ a ∈ conflicts k, ¬holds n a := by
   classical
-  let rec walk (i : ℕ) (bound : i≤root)
-      (assumptions : ∀ c ∈ (node i).assumptions, holds n c) :
+  have walk (i : ℕ) : i≤root → (∀ c ∈ (node i).assumptions, holds n c) →
       ∃ k, ∀ c ∈ conflicts k, ¬holds n c := by
-    by_cases good : ∀ c ∈ conflicts (node i).tuple, ¬holds n c
-    · exact ⟨_,good⟩
-    push_neg at good
-    obtain ⟨a,amem,ahit⟩ := good
-    have checker := checked i bound
-    unfold verifyNode at checker
-    have valid := List.all_eq_true.mp checker a amem
-    rcases Bool.or_eq_true.mp valid with collision | other
-    · obtain ⟨b,bmem,cond⟩ := List.any_eq_true.mp collision
-      obtain ⟨same,diff⟩ := of_decide_eq_true cond
-      have bhit := assumptions b bmem
-      unfold holds at ahit bhit
-      rw [same] at bhit
-      exact False.elim (diff (bhit.symm.trans ahit))
-    · obtain ⟨j,_,covers⟩ := List.any_eq_true.mp other
-      obtain ⟨lt,subs⟩ := Bool.and_eq_true.mp covers
-      have prev : j<i := of_decide_eq_true lt
-      apply walk j (by omega)
-      intro b bmem
-      have matchB := List.all_eq_true.mp subs b bmem
-      rcases Bool.or_eq_true.mp matchB with same | old
-      · rw [of_decide_eq_true same]
-        exact ahit
-      · exact assumptions b (by simpa only [List.contains_iff_mem] using old)
-  termination_by i
+    induction i using Nat.strong_induction_on with
+    | h i ih =>
+      intro bound assumptions
+      by_cases good : ∀ c ∈ conflicts (node i).tuple, ¬holds n c
+      · exact ⟨_,good⟩
+      push Not at good
+      obtain ⟨a,amem,ahit⟩ := good
+      have checker := checked i bound
+      unfold verifyNode at checker
+      have valid := List.all_eq_true.mp checker a amem
+      rcases splitOr valid with collision | other
+      · obtain ⟨b,bmem,cond⟩ := List.any_eq_true.mp collision
+        obtain ⟨same,diff⟩ := of_decide_eq_true cond
+        have bhit := assumptions b bmem
+        unfold holds at ahit bhit
+        rw [same] at bhit
+        exact False.elim (diff (bhit.symm.trans ahit))
+      · obtain ⟨j,_,covers⟩ := List.any_eq_true.mp other
+        obtain ⟨lt,subs⟩ := splitAnd covers
+        have prev : j<i := of_decide_eq_true lt
+        apply ih j prev (by omega)
+        intro b bmem
+        have matchB := List.all_eq_true.mp subs b bmem
+        rcases splitOr matchB with same | old
+        · rw [of_decide_eq_true same]
+          exact ahit
+        · exact assumptions b (by simpa only [List.contains_iff_mem] using old)
   apply walk root (Nat.le_refl _)
   intro c mem
   rw [initial] at mem
