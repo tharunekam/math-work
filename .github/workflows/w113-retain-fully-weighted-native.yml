@@ -1,0 +1,31 @@
+name: Preserve original unrestricted Vega13 native proofs
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-retain-fully-weighted-native.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: 3526e3ba886dd9753fc4af7460c34214e73e02ee
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w113/release/all-weightings/native-47630315345
+    - name: Verify the two original ZIPs and all theorem source, object and axiom receipts
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        python -m py_compile "research/math-fleet/workers/w113/release/all-weightings/native-47630315345/retain.py"
+        python "research/math-fleet/workers/w113/release/all-weightings/native-47630315345/retain.py"
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: verified-original-weighted-Vega13-47630315345
+        path: retained/
+        if-no-files-found: warn
+        retention-days: 90
