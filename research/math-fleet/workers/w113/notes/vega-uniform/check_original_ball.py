@@ -144,7 +144,12 @@ def main():
     expected=json.loads((elementary/'exact-arithmetic.json').read_bytes())
     assert actual==expected
     f.record('elementary-exact-arithmetic.json',actual)
-    env=f.restore_runtime(it)
+    loader_path=SOURCE/'checks/native-runtime-preservation/restore_verified_runtime.py'
+    assert f.sha(loader_path)=='ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de'
+    loader=module('retained_original_runtime',loader_path)
+    env=loader.restore_verified_runtime(f,it)
+    runtime=json.loads((OUT/'runtime.json').read_bytes())
+    assert runtime['zip']==15933753073 and runtime['sha256']=='d2bb5834413013e29001e69429c475f711c2324305cb26e04ce55ed968d21b11'
     assert f.sha(FORMAL/'H1Bridge.lean')=='779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3'
     extra=complete_cache(env)
     results = {}
@@ -182,7 +187,7 @@ def main():
     if failures:
         raise RuntimeError('Native diagnostics for ' + ', '.join(failures))
     f.record('accepted-original.json',{'native_exit':0,'worker_commit':os.environ['GITHUB_SHA'],
-             'formal':BASE,'mathlib':MATHLIB,'runtime_artifact':f.COMMON,'original_bridge':f.BRIDGE,
+             'formal':BASE,'mathlib':MATHLIB,'runtime_artifact':runtime['zip'],'runtime_sha256':runtime['sha256'],'runtime_archive_provenance':runtime['archive_provenance'],'original_bridge':f.BRIDGE,
              'supplemental_mathlib_imports':extra,'source_bound':True,'radius':'2/25',
              'inner_radius':'1/13','inner_unordered_bound':'1/52','theorem':
              'VegaFourBall.original_uniform_ball','modules':results})
