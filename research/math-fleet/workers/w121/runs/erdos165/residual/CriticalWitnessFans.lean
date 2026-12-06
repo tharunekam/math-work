@@ -171,9 +171,97 @@ theorem semicomplete_fan_capacity {ι : Type*} [DecidableEq ι]
         _ = S.card := by simp
     omega
 
+
+/-- A slot can contribute one extra vertex exactly when it is full. -/
+theorem sum_slots_filter {ι : Type*} [DecidableEq ι] (S : Finset ι)
+    (f : ι → ℕ) (h2 : ∀ i ∈ S, f i ≤ 2) :
+    ∑ i ∈ S, f i ≤ S.card + (S.filter (fun i => 1 < f i)).card := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i S hi ih =>
+    have hrest : ∀ j ∈ S, f j ≤ 2 := by
+      intro j hj
+      exact h2 j (Finset.mem_insert_of_mem hj)
+    have hb := ih hrest
+    have hfi := h2 i (Finset.mem_insert_self i S)
+    have hn : i ∉ S.filter (fun j => 1 < f j) := by
+      simp [hi]
+    by_cases h : 1 < f i
+    · rw [Finset.sum_insert hi, Finset.card_insert_of_notMem hi]
+      simp only [Finset.filter_insert, if_pos h, Finset.card_insert_of_notMem hn]
+      omega
+    · rw [Finset.sum_insert hi, Finset.card_insert_of_notMem hi]
+      simp only [Finset.filter_insert, if_neg h]
+      omega
+
+/-- General upper bound using the independence rank of the arbitrary
+undirected conflict graph underlying the directed fan. -/
+theorem arbitrary_fan_capacity {ι : Type*} [DecidableEq ι]
+    (S : Finset ι) (arc : ι → ι → Prop)
+    (A B q : ℕ) (t x y : ι → ℕ)
+    (huv : A + B ≤ 1)
+    (htx : ∀ i ∈ S, t i + x i ≤ 1)
+    (hty : ∀ i ∈ S, t i + y i ≤ 1)
+    (hux : ∀ i ∈ S, A + x i ≤ 1)
+    (hvy : ∀ i ∈ S, B + y i ≤ 1)
+    (hcross : ∀ i ∈ S, ∀ j ∈ S, arc i j → x i + y j ≤ 1)
+    (hq : ∀ D : Finset ι, D ⊆ S →
+      (∀ i ∈ D, ∀ j ∈ D, i ≠ j → ¬ arc i j) → D.card ≤ q) :
+    A + B + ∑ i ∈ S, (t i + x i + y i) ≤ S.card + max 1 q := by
+  classical
+  let f := fun i => t i + x i + y i
+  change A + B + ∑ i ∈ S, f i ≤ S.card + max 1 q
+  have hm1 : 1 ≤ max 1 q := le_max_left _ _
+  have hmq : q ≤ max 1 q := le_max_right _ _
+  by_cases he : A + B = 0
+  · have h2 : ∀ i ∈ S, f i ≤ 2 := by
+      intro i hi
+      have h1 := htx i hi
+      have h2 := hty i hi
+      dsimp [f]
+      omega
+    let D := S.filter (fun i => 1 < f i)
+    have hsub : D ⊆ S := by
+      intro i hi
+      exact (Finset.mem_filter.mp hi).1
+    have hind : ∀ i ∈ D, ∀ j ∈ D, i ≠ j → ¬ arc i j := by
+      intro i hi j hj _ hc
+      have hi' := Finset.mem_filter.mp hi
+      have hj' := Finset.mem_filter.mp hj
+      have h1 := htx i hi'.1
+      have h2 := hty i hi'.1
+      have h3 := htx j hj'.1
+      have h4 := hty j hj'.1
+      have h5 := hcross i hi'.1 j hj'.1 hc
+      have hfi := hi'.2
+      have hfj := hj'.2
+      dsimp [f] at hfi hfj
+      omega
+    have hd := hq D hsub hind
+    have hs := sum_slots_filter S f h2
+    change (∑ i ∈ S, f i) ≤ S.card + D.card at hs
+    omega
+  · have hs : ∑ i ∈ S, f i ≤ S.card := by
+      calc
+        ∑ i ∈ S, f i ≤ ∑ _i ∈ S, 1 := by
+          apply Finset.sum_le_sum
+          intro i hi
+          have h1 := htx i hi
+          have h2 := hty i hi
+          have h3 := hux i hi
+          have h4 := hvy i hi
+          dsimp [f]
+          omega
+        _ = S.card := by simp
+    omega
+
 end Erdos165.CriticalWitnessFans
 
 #print axioms Erdos165.CriticalWitnessFans.replacement_slack
 #print axioms Erdos165.CriticalWitnessFans.disjoint_gain_conflict
 #print axioms Erdos165.CriticalWitnessFans.sum_slots
 #print axioms Erdos165.CriticalWitnessFans.semicomplete_fan_capacity
+
+#print axioms Erdos165.CriticalWitnessFans.sum_slots_filter
+#print axioms Erdos165.CriticalWitnessFans.arbitrary_fan_capacity
