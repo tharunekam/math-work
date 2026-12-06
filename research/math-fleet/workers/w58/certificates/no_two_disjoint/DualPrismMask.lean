@@ -22,12 +22,13 @@ theorem bits_lookup (bs : List Bool) (i : Nat) :
       rw [Nat.testBit_succ]
       have h : (2 * bits bs + (if b then 1 else 0)) / 2 = bits bs := by
         cases b <;> simp <;> omega
-      rw [h, ih]
+      rw [h, ih, List.getElem?_cons_succ]
 
 private theorem map_bit {α : Type} (l : List α) (f : α → Bool)
     (i : Nat) (x : α) (hx : l[i]? = some x) :
     (bits (l.map f)).testBit i = f x := by
   rw [bits_lookup, List.getElem?_map, hx]
+  rfl
 
 private theorem lt_of_bit {m i n : Nat} (hm : m < 2^n) (hi : m.testBit i = true) : i < n := by
   by_contra h
@@ -121,12 +122,14 @@ def wallBits (a : Nat) : Nat :=
       ((sideBits a &&& e.2.2) == e.2.2))
 
 private theorem side_bits_eq (a : Nat) : (profile a).sides = sideBits a := by
-  simp only [profile, denied_masks_geometry, sideBits, rowTable, denied]
+  simp only [profile, denied_masks_geometry, sideBits, rowTable]
+  rfl
 
 private theorem wall_bits_eq (a : Nat) : (profile a).rungs = wallBits a := by
   simp only [profile, denied_masks_geometry, corner_masks_geometry, edge_tests_geometry,
-    wallBits, wallTable, testRow, available, cornerTable, atCorner, sideBits, rowTable, denied,
+    wallBits, wallTable, testRow, available, cornerTable, atCorner, sideBits, rowTable,
     requiredSides, List.map_map, Function.comp_def]
+  rfl
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
@@ -265,7 +268,8 @@ theorem graph_compatible (H : SimpleGraph (Cube 5)) (ha : GraphAllowed H)
     have h2 := side_mark hB z i (fun c => hi' c true)
     apply bne_iff_ne.mpr
     apply and_ne_zero_of_bit _ _ (4*u+i.val)
-    · simp only [side_bits_eq, Nat.testBit_and, h1, h2, Bool.true_and]
+    · simp only [side_bits_eq, Nat.testBit_and, Bool.and_eq_true]
+      exact ⟨h1, h2⟩
     · exact (side_chart z i).2.2.2
   · rw [boundary_masks_geometry]
     change boundaryTable.zipIdx.all _ = true
