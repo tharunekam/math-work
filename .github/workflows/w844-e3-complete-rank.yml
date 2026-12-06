@@ -1,10 +1,11 @@
-name: Verify the repaired ordering of the A247824 sieve prime lists
+name: Verify the ordering and segmented parity of the A247824 prime rows
 on:
   push:
     branches: [research/math-fleet/w844]
     paths:
       - .github/workflows/w844-e3-complete-rank.yml
       - research/math-fleet/workers/w844/bounded/structural/StructuralOrder.lean
+      - research/math-fleet/workers/w844/bounded/mask-blocks/MaskPilot.lean
 permissions:
   contents: write
   actions: write
@@ -49,6 +50,7 @@ jobs:
           mkdir -p results/closure
           test "$(git -C work hash-object research/math-fleet/workers/w844/bounded/structural/StructuralOrder.lean)" = 9c7f3a7fb29862ed60510195f251972ec18cbb10
           test "$(git -C work hash-object research/math-fleet/workers/w844/publication/e3-closure/complete-kernel-receipt.json)" = f0bd7a0cf0409a803cd349b37041540f619eaa5e
+          test "$(git -C work hash-object research/math-fleet/workers/w844/bounded/mask-blocks/MaskPilot.lean)" = f602f22644f51623c52cbf9a4984e2a96c8276a1
       - name: Preserve the public stock replay and retire a queued duplicate full numerical assembly
         env:
           GH_TOKEN: ${{ github.token }}
@@ -59,6 +61,10 @@ jobs:
           import json,os,subprocess
           root="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"
           def read(n): return json.loads(subprocess.check_output(["gh","api",root+str(n)]))
+          helper=read(47698577617)
+          if (helper["head_sha"]=="43e559ef58bcd160d3477cdc6a482a898c9d247b" and helper["path"]==".github/workflows/w844-e3-complete-rank.yml"
+              and helper["head_branch"]=="research/math-fleet/w844" and helper["status"]=="queued"):
+              subprocess.run(["gh","api","--method","POST",root+"47698577617/cancel"],check=True)
           original,combined=read(47696276399),read(47697775988)
           if (original["head_sha"]=="cc6317d0e8d222b2f3253da3d3b4b0e299c67698"
               and original["path"]==".github/workflows/w844-clean-fork.yml"
@@ -89,6 +95,22 @@ jobs:
           $version | Set-Content results/lean-version.txt -Encoding utf8
           $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
           Remove-Item lean.zip
+      - name: Check the four concrete mask equalities with the exact Lean kernel
+        id: splitmasks
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean -j 1 -M 3000 work/research/math-fleet/workers/w844/bounded/mask-blocks/MaskPilot.lean 2>&1 | tee results/closure/mask-pilot.log
+          python -X utf8 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("results/closure/mask-pilot.log").read_text(encoding="utf8")
+          for decl in ("PLm_eq","NLm_eq","RLm_eq","MLm_eq"):
+              line=next(z for z in log.splitlines() if "'W844Large4."+decl+"' " in z)
+              names=re.search(r"\[(.*)\]",line)
+              assert "does not depend on any axioms" in line or (names and set(names.group(1).split(", ")) <= {"propext","Classical.choice","Quot.sound"}),line
+              print(line)
+          PY
       - name: Install the catalog Mathlib cache
         shell: bash
         run: |
@@ -125,6 +147,10 @@ jobs:
           assert axioms <= {"propext","Classical.choice","Quot.sound"}
           print(line)
           PY
+      - name: Require a positive Lean verdict for the shared sign masks
+        if: always() && steps.splitmasks.outcome != 'success'
+        shell: bash
+        run: exit 1
       - name: Preserve the source map, original logs, commands and theorem axiom reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
