@@ -85,7 +85,7 @@ private theorem rank_sum (G : SimpleGraph (Cube n)) (x : Cube n) (r : Fin n ≃ 
       apply Finset.sum_congr rfl
       intro i _
       rw [← mem_axes G x i, hr i]
-      rfl
+      by_cases h : n - degree G x ≤ (r i).val <;> simp [h]
     _ = _ := Equiv.sum_comp r (fun j : Fin n => if n-degree G x ≤ j.val then φ (j.val+1) else 0)
 
 private theorem grow (φ : ℕ → ℝ) (Λ : ℝ) (hφ : Monotone φ)

@@ -27,18 +27,22 @@ theorem negate {ws : List ℝ} {s : ℝ} (hs : SignedSum ws s) : SignedSum ws (-
   induction hs with
   | nil => simpa using SignedSum.nil
   | plus w _ ih =>
-    convert SignedSum.minus w ih using 1 <;> ring
+    convert SignedSum.minus w ih using 1
+    ring
   | minus w _ ih =>
-    convert SignedSum.plus w ih using 1 <;> ring
+    convert SignedSum.plus w ih using 1
+    ring
 
 theorem append {xs ys : List ℝ} {a b : ℝ}
     (ha : SignedSum xs a) (hb : SignedSum ys b) : SignedSum (xs ++ ys) (a + b) := by
   induction ha with
   | nil => simpa using hb
   | plus w _ ih =>
-    convert SignedSum.plus w ih using 1 <;> ring
+    rw [add_right_comm _ w b]
+    exact SignedSum.plus w ih
   | minus w _ ih =>
-    convert SignedSum.minus w ih using 1 <;> ring
+    rw [sub_eq_add_neg, add_right_comm _ (-w) b, ← sub_eq_add_neg]
+    exact SignedSum.minus w ih
 
 theorem split_append (xs ys : List ℝ) {s : ℝ} (hs : SignedSum (xs ++ ys) s) :
     ∃ a b, SignedSum xs a ∧ SignedSum ys b ∧ s = a + b := by
