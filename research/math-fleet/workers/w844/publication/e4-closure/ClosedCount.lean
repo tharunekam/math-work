@@ -1,0 +1,25 @@
+import W844SecondInputPart1
+import W844SecondInputPart2
+import W844SecondInputPart4
+import W844SecondInputWindow1
+import W844SecondInputWindow2
+import W844SecondInputWindow3
+import W844SecondInputWindow4
+import W844SecondExactEndpoint
+
+namespace W844SecondClosure
+
+theorem middle : OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1.H3 :=
+  OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1_H3_R1.main W844SecondInputWindow1.result W844SecondInputWindow2.result
+    W844SecondInputWindow3.result W844SecondInputWindow4.result
+
+theorem registered : OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1.H4 :=
+  OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1.main W844SecondInputPart1.result W844SecondInputPart2.result middle W844SecondInputPart4.result
+
+theorem exact_count : Nat.primeCounting 30110134441897 = 1003670521508 :=
+  OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1.exact_absolute W844SecondInputPart1.result W844SecondInputPart2.result middle W844SecondInputPart4.result
+
+end W844SecondClosure
+
+#print axioms W844SecondClosure.registered
+#print axioms W844SecondClosure.exact_count
