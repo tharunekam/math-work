@@ -50,10 +50,10 @@ function bitCard(bits) {
   return count;
 }
 
-export function saturatedAt(host,v) {
+export function saturatedAt(host,v,marksOnly=false) {
   const degree=host.map(bitCard);
   if(v<2 && degree[v]>=2)return true;
-  return degree[v]>=3 && host.some((_,y)=>((host[v]>>>y)&1) && (y<2 || degree[y]>=4));
+  return degree[v]>=3 && host.some((_,y)=>((host[v]>>>y)&1) && (y<2 || (!marksOnly && degree[y]>=4)));
 }
 
 /** For each impossible named neighbor, either retain the saturation proof or
@@ -81,7 +81,7 @@ function explainNeighbors(host,x,span) {
   return why;
 }
 
-export function verifyReasons(host,x,why) {
+export function verifyReasons(host,x,why,marksOnly=false) {
   const n=host.length;
   if(why.length!==n || x<0 || x>=n)throw Error("incomplete neighbor explanation");
   let allowed=0;
@@ -90,7 +90,7 @@ export function verifyReasons(host,x,why) {
     if(w===null){allowed|=1<<y;continue;}
     if(w==="loop") {if(x!==y)throw Error("spurious loop");}
     else if(w==="saturated") {
-      if((host[x]>>>y)&1 || !saturatedAt(host,y))throw Error("spurious saturated nonedge");
+      if((host[x]>>>y)&1 || !saturatedAt(host,y,marksOnly))throw Error("spurious saturated nonedge");
     } else {
       if(![4,8,16].includes(w.length)||w[0]!==x||w.at(-1)!==y||new Set(w).size!==w.length||
          w.some(v=>!Number.isInteger(v)||v<0||v>=n) ||

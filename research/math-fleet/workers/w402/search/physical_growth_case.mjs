@@ -7,7 +7,7 @@ import { verifyReasons, terminalDeletion } from "./audit_capacity_trails.mjs";
 import { automaticReasonsJS } from "./physical_capacity_case.mjs";
 import { materialize, physicalGuards, literalTable } from "./physical_deletion_case.mjs";
 
-function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5) {
+function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5,marksOnly=false) {
   const ht=input.slice(),steps=[];
   const size=bits=>{let s=0;for(let m=bits;m;m&=m-1)s++;return s;};
   for(let round=0;round<=maxSteps;round++) {
@@ -17,7 +17,7 @@ function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5) {
     }
     const n=ht.length,all=(1<<n)-1,fresh=bound-n;
     const degree=ht.map(size);let high=0,saturated=0;
-    for(let v=0;v<n;v++)if(degree[v]>=4)high|=1<<v;
+    if(!marksOnly)for(let v=0;v<n;v++)if(degree[v]>=4)high|=1<<v;
     for(let v=0;v<n;v++)if(v<2&&degree[v]===2||degree[v]===3&&(ht[v]&(3|high)))saturated|=1<<v;
     let chosen=null, split=null;
     for(let x=0;x<n;x++) {
@@ -52,10 +52,10 @@ function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5) {
   throw Error("unreachable constraint search");
 }
 
-function freshSplit(host,span,depth,width,bound,deletionLimit) {
+function freshSplit(host,span,depth,width,bound,deletionLimit,marksOnly) {
   const cut=findDeletion(host,deletionLimit);
   if(cut)return {...cut,steps:[]};
-  const proof=freshOrSplit(host,span,210,bound,deletionLimit);
+  const proof=freshOrSplit(host,span,210,bound,deletionLimit,marksOnly);
   if(!proof||proof.kind!=="undecided")return proof;
   if(!depth)return null;
   const {x,mask}=proof.split;
@@ -64,14 +64,14 @@ function freshSplit(host,span,depth,width,bound,deletionLimit) {
   for(let m=mask;m;m&=m-1) {
     const y=31-Math.clz32(m&-m), g=proof.host.slice();
     g[x]|=1<<y;g[y]|=1<<x;
-    const result=freshSplit(g,span,depth-1,width,bound,deletionLimit);
+    const result=freshSplit(g,span,depth-1,width,bound,deletionLimit,marksOnly);
     if(!result)return null;
     branches.push([y,result]);
   }
   if(proof.split.includeFresh) {
     const g=proof.host.slice(), y=g.length;
     g.push(1<<x);g[x]|=1<<y;
-    const result=freshSplit(g,span,depth-1,width,bound,deletionLimit);
+    const result=freshSplit(g,span,depth-1,width,bound,deletionLimit,marksOnly);
     if(!result)return null;
     branches.push([y,result]);
   }
@@ -146,7 +146,7 @@ function encodeGrowth(row,remap) {
   return BigInt(tag)+8n*data;
 }
 
-export function traceGrowth(original,distance,depth=3,width=4,bound=21,deletionLimit=5) {
+export function traceGrowth(original,distance,depth=3,width=4,bound=21,deletionLimit=5,marksOnly=false) {
   const edges=[],orders=[],branches=[],records=[], all=[null], index=new Map();
   const intern=row=>{const key=JSON.stringify(row);let id=index.get(key);if(!id){id=all.length;index.set(key,id);all.push(row);}return id;};
   let neighbor=-1;
@@ -155,7 +155,7 @@ export function traceGrowth(original,distance,depth=3,width=4,bound=21,deletionL
     onState(i,n){orders[i]=n;},
     onReference(i,child,n,host){
       if(n>bound)return;
-      const advice=freshSplit(host,15,depth,width,bound,deletionLimit);
+      const advice=freshSplit(host,15,depth,width,bound,deletionLimit,marksOnly);
       if(!advice){(edges[i]??=[]).push([child,n]);return;}
       const idx=compileGrowth(host,advice,intern);
       (records[i]??=[]).push([neighbor,idx]);
@@ -208,25 +208,26 @@ function assertMatrixAddress(host,entry,address) {
   if(rest)throw Error("matrix contains phantom vertices");
 }
 
-export function validateGrowth(bank,host,entry,fuel,counts,bound,address=null) {
+export function validateGrowth(bank,host,entry,fuel,counts,bound,address=null,marksOnly=false) {
   if(address!==null)assertMatrixAddress(host,entry,address);
   const next=(x,y,child)=>address===null?null:matrixAddress(child,insertMatrixEdge(address>>20n,x,y));
   const n=host.length;
   if(fuel<=0||!entry||entry>=bank.length)throw Error("unresolved advice");
   const word=bank[entry],tag=Number(word&7n),r=word>>3n;
+  if(marksOnly && tag<2)throw Error("edge minimization rule in a marked-shell tree");
   counts[tag]++;
   const x=Number(r&31n), y=Number((r>>5n)&31n);
   if(tag===0){if(x>=n||y>=n||!((host[x]>>>y)&1)||cardinal(host[x])<4||cardinal(host[y])<4)throw Error("invalid high edge");return "adjacent_high";}
   if(tag===1){if(r>>42n||terminalDeletion(host,Number(r&2097151n)).marked!==Number(r>>21n))throw Error("invalid deletion");return "proper_deletion";}
   if(x>=n)throw Error("invalid pivot");
-  const possible=verifyReasons(host,x,automaticReasonsJS(host,x)),required=x<2?2:3,named=cardinal(possible),fresh=bound-n;
+  const possible=verifyReasons(host,x,automaticReasonsJS(host,x,marksOnly),marksOnly),required=x<2?2:3,named=cardinal(possible),fresh=bound-n;
   if(tag===2){if(named+fresh>=required)throw Error("unproven capacity shortage");}
   else if(tag===3){
     if(y>=n||cardinal(possible&~(1<<y))+fresh>=required)throw Error("unproven forced neighbor");
-    validateGrowth(bank,addNamedEdge(host,x,y),Number(r>>10n),fuel-1,counts,bound,next(x,y,Number(r>>10n)));
+    validateGrowth(bank,addNamedEdge(host,x,y),Number(r>>10n),fuel-1,counts,bound,next(x,y,Number(r>>10n)),marksOnly);
   }else if(tag===4){
     if(!fresh||named>=required)throw Error("unproven fresh neighbor");
-    validateGrowth(bank,addNamedEdge(host,x,n),Number(r>>5n),fuel-1,counts,bound,next(x,n,Number(r>>5n)));
+    validateGrowth(bank,addNamedEdge(host,x,n),Number(r>>5n),fuel-1,counts,bound,next(x,n,Number(r>>5n)),marksOnly);
   }else if(tag===5||tag===6){
     const needFresh=tag===6 && fresh>0;
     if(cardinal(host[x])+(tag===5?fresh:0)>=required)throw Error("false partition premise");
@@ -235,7 +236,7 @@ export function validateGrowth(bank,host,entry,fuel,counts,bound,address=null) {
     if(missing!==presence)throw Error("branch omits an admissible neighbor");
     let refs=r>>27n;
     for(let m=missing;m;m&=m-1){const y=31-Math.clz32(m&-m);
-      validateGrowth(bank,addNamedEdge(host,x,y),Number(refs&1048575n),fuel-1,counts,bound,next(x,y,Number(refs&1048575n)));refs>>=20n;}
+      validateGrowth(bank,addNamedEdge(host,x,y),Number(refs&1048575n),fuel-1,counts,bound,next(x,y,Number(refs&1048575n)),marksOnly);refs>>=20n;}
     if(refs)throw Error("trailing child address");
   }else throw Error("invalid opcode");
   return "degree_propagation";
@@ -323,8 +324,9 @@ function growthTable(trace) {
     .replace("let word := guardWord (firstGuard row + before neighbors j)\n      (word % 4194304,word / 4194304)","guardWord (firstGuard row + before neighbors j)");
 }
 
-export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21,auditMatrices=false,deletionLimit=5) {
-  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width,bound,deletionLimit)),counts=Array(7).fill(0);
+export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21,auditMatrices=false,deletionLimit=5,marksOnly=false) {
+  if(marksOnly && deletionLimit!==0)throw Error("marked-shell trees require deletionLimit=0");
+  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width,bound,deletionLimit,marksOnly)),counts=Array(7).fill(0);
   if (deletionLimit === 0 && trace.tags[1] !== 0) throw Error("forbidden smaller-graph instruction");
   const exclusionCheck=(i,j,host,source)=>{
     const m=trace.masks[i];
@@ -332,7 +334,7 @@ export function materializeGrowth(original,explicit,distance,depth=3,width=4,bou
     const entry=trace.words[trace.starts[i]+cardinal(m&((1<<j)-1))];
     const address=auditMatrices?
       matrixAddress(entry,insertMatrixEdge(triangleMatrix(source.graph,source.n),source.pivot,j)):null;
-    return validateGrowth(trace.bank,host,entry,trace.fuel,counts,bound,address);
+    return validateGrowth(trace.bank,host,entry,trace.fuel,counts,bound,address,marksOnly);
   };
   const output=materialize(original,explicit,distance,trace,{exclusionCheck,guardTable:growthTable(trace)});
   const advice="growthGuard programs growthWord "+trace.fuel+" "+bound;
