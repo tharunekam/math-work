@@ -93,13 +93,17 @@ theorem protected_equality (D E F H : Finset ι) (a b g : ℕ)
     ext i
     constructor
     · intro hi
-      have hdi : i ∈ D := hUE ▸ Finset.mem_union.mpr (Or.inr hi)
+      have hdi : i ∈ D := by
+        rw [← hUE]
+        exact Finset.mem_union.mpr (Or.inr hi)
       rw [← hUF] at hdi
       rcases Finset.mem_union.mp hdi with hh | hh
       · exact False.elim (Finset.disjoint_left.mp hHE hh hi)
       · exact hh
     · intro hi
-      have hdi : i ∈ D := hUF ▸ Finset.mem_union.mpr (Or.inr hi)
+      have hdi : i ∈ D := by
+        rw [← hUF]
+        exact Finset.mem_union.mpr (Or.inr hi)
       rw [← hUE] at hdi
       rcases Finset.mem_union.mp hdi with hh | hh
       · exact False.elim (Finset.disjoint_left.mp hHF hh hi)
@@ -150,7 +154,8 @@ theorem compatible_iff_bad (arc : ι → ι → Prop) (H : Finset ι) (i : ι)
     let Y := (H.erase i).filter (fun j => ¬ arc i j)
     have hXY : X ∪ Y = H.erase i := by
       ext j
-      simp [X,Y,or_and_right]
+      simp only [X,Y,Finset.mem_union,Finset.mem_filter]
+      tauto
     have hd : Disjoint X Y := by
       rw [Finset.disjoint_left]
       intro j hj hl
