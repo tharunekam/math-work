@@ -129,10 +129,25 @@ def generate(s, side, selected, limit, stats, depth=0):
 
 
 def render(cert):
-    if cert[0]=='d':
-        return '(.dead' + ('Point' if cert[1]==0 else 'Line') + ' ' + str(cert[2])+')'
-    _,p,l,yes,no=cert
-    return f'(.split {p} {l} {render(yes)} {render(no)})'
+    # Equal subtrees often occur hundreds of times beneath symmetric labels.
+    # Local Lean let bindings retain the exact constructor tree after unfolding.
+    order = {}
+    def visit(node):
+        key = tuple(node) if node[0]=='d' else (node[0],node[1],node[2],visit(node[3]),visit(node[4]))
+        if key not in order:
+            order[key] = len(order)
+        return order[key]
+    root = visit(cert)
+    lines=[]
+    for node,i in order.items():
+        if node[0]=='d':
+            rhs = '.dead' + ('Point' if node[1]==0 else 'Line') + ' ' + str(node[2])
+        else:
+            _,p,l,yes,no=node
+            rhs=f'.split {p} {l} n{yes} n{no}'
+        lines.append(f'let n{i} : Cert := {rhs}')
+    lines.append(f'n{root}')
+    return '\n  '.join(lines)
 
 
 def lean_list(edges):
