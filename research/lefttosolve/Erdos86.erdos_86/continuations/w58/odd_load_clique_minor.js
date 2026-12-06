@@ -110,5 +110,63 @@ function inspect(m) {
     certifiedMinimumOddCopies:labels};
 }
 
-const receipt = {schema:1, cases:[2,3,4,5,6].map(inspect)};
+function twoTranslate(m) {
+  const N=2**m, mask=N-1, w=2*m, s=w+1, z=s+1, n=z+1, vertices=2**n;
+  const axis=new Uint32Array(n);
+  for(let i=0;i<s;i++)for(let j=i+1;j<s;j++) {
+    if(i===0 && j===s-1)axis[j]|=1<<i;
+    else axis[i]|=1<<j;
+  }
+  axis[s]=(1<<s)-1;
+  axis[z]=(1<<z)-1;
+  const label=x=>x&(1<<s)?(x>>m)&mask:x&mask;
+  const loc=(x,i)=>x*n+i;
+  const h=new Uint8Array(vertices*n), counts=new Uint16Array(vertices*n);
+  const srcBalance=new Int32Array(n), hist=[0,0,0,0,0];
+  let physical=0, completeSquareChecks=0, fourierTests=0;
+  for(let x=0;x<vertices;x++)for(let i=0;i<n;i++) {
+    const y=x^(1<<i), crossing=label(x)!==label(y);
+    const ref=parity(x&axis[i]);
+    h[loc(x,i)]=1-(ref^((i!==z && (x&(1<<z)) && crossing)?1:0));
+    if(!(x&(1<<i)))srcBalance[i]+=2*h[loc(x,i)]-1;
+  }
+  for(const a of srcBalance)check(a===0);
+  for(let x=0;x<vertices;x++)for(let i=0;i<n;i++)if(!(x&(1<<i)))
+    for(let j=i+1;j<n;j++)if(!(x&(1<<j))) {
+      const total=h[loc(x,i)]+h[loc(x,j)]+h[loc(x^(1<<i),j)]+h[loc(x^(1<<j),i)];
+      hist[total]++;
+    }
+  check(hist[0]===0 && hist[4]===0);
+  const sample=new Uint8Array(vertices*n);
+  for(let t=0;t<N;t++) {
+    const balance=new Int32Array(n);
+    for(let x=0;x<vertices;x++)for(let i=0;i<n;i++){
+      const y=x^(1<<i), ref=parity(x&axis[i]);
+      const sign=1-(ref^parity(t&(label(x)^label(y))));
+      sample[loc(x,i)]=sign;counts[loc(x,i)]+=sign;
+      if(!(x&(1<<i)))balance[i]+=2*sign-1;
+    }
+    for(const a of balance)check(a===0);
+    for(let x=0;x<vertices;x++)for(let i=0;i<n;i++)if(!(x&(1<<i)))
+      for(let j=i+1;j<n;j++)if(!(x&(1<<j))) {
+        const total=sample[loc(x,i)]+sample[loc(x,j)]+sample[loc(x^(1<<i),j)]+sample[loc(x^(1<<j),i)];
+        check(total===1||total===3);completeSquareChecks++;
+      }
+  }
+  for(let x=0;x<vertices;x++)for(let i=0;i<n;i++)if(!(x&(1<<i))) {
+    check(2*counts[loc(x,i)]===N*(h[loc(x,i)]+h[loc(x^(1<<z),i)]));physical++;
+  }
+  for(let u=0;u<N;u++)for(let v=0;v<N;v++) {
+    let numerator=0;
+    for(let a=0;a<N;a++)for(let b=0;b<N;b++){
+      const x=a+(b<<m);
+      const target=h[loc(x,s)]+h[loc(x^(1<<z),s)]-1;
+      numerator+=target*(1-2*parity((a&u)^(b&v)));
+    }
+    check(numerator===(u===v?N:0));fourierTests++;
+  }
+  return {m,n,directionsBalanced:n, sourceFaceHistogram:hist,
+    coveredCopies:2, oddCopies:N, exactPrescribedEdges:physical, oddSquareChecks:completeSquareChecks, fourierTests};
+}
+const receipt={schema:1,cases:[2,3,4,5,6].map(inspect), translatedFamily:[2,3,4,5].map(twoTranslate)};
 console.log(JSON.stringify(receipt,null,2));
