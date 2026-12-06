@@ -1,0 +1,168 @@
+name: W101 five imperfect-network certificates and strip repair
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-imperfect-network-lean.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  kernel:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: Retire queued superseded migrations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          def request(path, method="GET"):
+              url = "https://api.github.com/repos/tharunekam/math-work/" + path
+              headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                         "Accept": "application/vnd.github+json",
+                         "User-Agent": "math-fleet-w101-checker"}
+              req = urllib.request.Request(url, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  body = response.read()
+                  return json.loads(body) if body else {"http_status": response.status}
+
+          targets = [
+              (47590381264, ".github/workflows/w101-paired-domino-family.yml",
+               47563230992, "d851a2d94009ee69b73ffd6bad9ff7769fbbec4a", "success"),
+              (47590381230, ".github/workflows/w101-odd-domino-102.yml",
+               47565626201, "55c78692340701912c9909cdeb9a58991676940d", "failure"),
+          ]
+          receipts = []
+          for obsolete, path, predecessor, head, conclusion in targets:
+              receipt = {"obsolete": obsolete, "predecessor": predecessor}
+              try:
+                  prior = request(f"actions/runs/{predecessor}")
+                  old = request(f"actions/runs/{obsolete}")
+                  receipt.update(prior_status=prior["status"], prior_conclusion=prior["conclusion"],
+                                 obsolete_status=old["status"], obsolete_head=old["head_sha"])
+                  if (prior["head_sha"] == head and prior["conclusion"] == conclusion
+                      and old["head_sha"] == "8564f25c11c57dffe0f8405900bbd1d2535bd9f5"
+                      and old["path"] == path and old["status"] == "queued"):
+                      receipt["cancellation"] = request(f"actions/runs/{obsolete}/cancel", "POST")
+                      receipt["after"] = request(f"actions/runs/{obsolete}")["status"]
+                  else:
+                      receipt["action"] = "retained_after_current_state_check"
+              except (urllib.error.HTTPError, urllib.error.URLError) as error:
+                  receipt["error"] = str(error)
+              receipts.append(receipt)
+          Path("results").mkdir(exist_ok=True)
+          Path("results/superseded-runs.json").write_text(json.dumps(receipts, indent=2) + "\n")
+          print(json.dumps(receipts))
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8b80b07f77e4957400325b6f8f0a68e22a6cd1b8
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/NetworkDomino328.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/NetworkDomino328B.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/NetworkDomino252.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/NetworkDomino266.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/NetworkDomino364.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/SquaredStrip.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+            /proofs/mo-314229.R1.H1.lean
+      - name: Check five exact registered square-tiling certificates
+        run: |
+          set -euo pipefail
+          src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
+          top="$PWD"
+          mkdir -p results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = 8b80b07f77e4957400325b6f8f0a68e22a6cd1b8
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/NetworkDomino328.lean" "$src/../n51-diagonal/NetworkDomino328B.lean" "$src/../n51-diagonal/NetworkDomino252.lean" "$src/../n51-diagonal/NetworkDomino266.lean" "$src/../n51-diagonal/NetworkDomino364.lean" "$src/../n51-diagonal/SquaredStrip.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements" "$mods/OMAReductions" "$mods/OMARegistered"
+          cp "$top/upstream/proofs/mo-314229.R1.H1.lean" "$mods/OMARegistered/PriorH1.lean"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/upstream/reductions/mo-314229.R1.lean" "$mods/OMAReductions/R_mo_314229_R1.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
+            lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
+          done
+          { printf '%s\n' 'import OMARegistered.PriorH1'; cat "$src/Bridge.lean" "$src/../n51-diagonal/NetworkDomino328.lean" "$src/../n51-diagonal/NetworkDomino328B.lean" "$src/../n51-diagonal/NetworkDomino252.lean" "$src/../n51-diagonal/NetworkDomino266.lean" "$src/../n51-diagonal/NetworkDomino364.lean"; } > "$mods/VerifyPositive.lean"
+          cp "$mods/VerifyPositive.lean" ../results/input.lean
+          printf 'lean --root=%s %s/VerifyPositive.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          rc=0
+          lean --root="$mods" "$mods/VerifyPositive.lean" > ../results/stdout 2>&1 || rc=$?
+          cat ../results/stdout
+          echo "$rc" | tee ../results/exit
+          test "$rc" = 0
+          python3 - <<'PY'
+          from pathlib import Path
+          expected = {f"'W101Network{side}.tiles' depends on axioms: [propext, Classical.choice, Quot.sound]" for side in ('328', '328B', '252', '266', '364')}
+          output = Path("../results/stdout").read_text().splitlines()
+          assert len(output) == 5 and set(output) == expected, output
+          PY
+          printf 'lean %s/../n51-diagonal/SquaredStrip.lean\n' "$src" | tee ../results/strip-command.txt
+          rc=0
+          lean "$src/../n51-diagonal/SquaredStrip.lean" > ../results/strip-stdout 2>&1 || rc=$?
+          cat ../results/strip-stdout
+          echo "$rc" | tee ../results/strip-exit
+          test "$rc" = 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          expected = {"dimensions", "split_cover", "unique_lift", "distinct_labels"}
+          output = Path("../results/strip-stdout").read_text().splitlines()
+          found = set()
+          for line in output:
+              match = re.fullmatch(r"'W101SquaredStrip\.(\w+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
+              assert match and match[1] in expected, line
+              axioms = set(match[2].split(", ")) if match[2] else set()
+              assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, line
+              found.add(match[1])
+          assert len(output) == 4 and found == expected, output
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-imperfect-network-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
