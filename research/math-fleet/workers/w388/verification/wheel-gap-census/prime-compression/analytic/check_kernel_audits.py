@@ -6,6 +6,7 @@ import re
 import sys
 
 EXPECTED = {
+    "Converse": ("WheelPrimeCompression", ["uniform_primorial_bound", "jacobsthal_attained", "covered_lt_uniform", "Y_lt_jacobsthal", "near_linear_Y_iff_near_linear_jacobsthal"]),
     "AdmissibleIncrement": ("WheelAdmissible", ["admissible_of_residual", "at_most_residual", "patch", "canonical_increment"]),
     "PrimeCompression": ("WheelPrimeCompression", ["residual_card", "to_cutoff", "rows_of_coprime_free", "jacobsthal_le_of_reserve"]),
     "PowerGrid": ("WheelPrimeCompression", ["primes_in_power_band", "jacobsthal_on_power_grid"]),
