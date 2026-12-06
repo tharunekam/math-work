@@ -10,12 +10,15 @@ on:
       - 'research/math-fleet/workers/w382/joins/wait_resolution.py'
       - 'research/math-fleet/workers/w382/joins/order.py'
       - 'research/math-fleet/workers/w382/joins/check44.py'
+concurrency:
+  group: w382-complete44-windows
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
 jobs:
   assemble:
-    runs-on: windows-2025
+    runs-on: windows-latest
     defaults:
       run:
         shell: bash
