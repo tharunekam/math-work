@@ -21,7 +21,7 @@ CHECKER.PINNED = {
     "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
     "research/math-fleet/workers/w58/no_two/EmptyLinkBounds.lean": "7d037e7f6d6260824eb09f53a10d2cfbae0406b1",
     "research/math-fleet/workers/w58/no_two/SaturatedEmptyLink.lean": "af013a52b2e9d1ee90b4c71e98823c4e60ceecca",
-    "research/math-fleet/workers/w58/no_two/EmptyLinkReadback.lean": "d85214acbea9f33f64aeee80df3d752fc0fedd79",
+    "research/math-fleet/workers/w58/no_two/EmptyLinkReadback.lean": "13d0ce359a0c33100281905af4a9daf37502e14c",
     "research/math-fleet/workers/w58/no_two/EmptyCubeOperators.lean": "72023447da573984f399dfc36316ffa7d5ed2c7a",
     "research/math-fleet/workers/w58/no_two/SaturatedCubeEnergy.lean": "b0346824f4c661b45e8926fbc9bd46cf375cb3d4",
     "research/math-fleet/workers/w58/no_two/SaturatedThroughNine.lean": "f82f14407d327cf4df2fa8d3dda32a38a3474920",
