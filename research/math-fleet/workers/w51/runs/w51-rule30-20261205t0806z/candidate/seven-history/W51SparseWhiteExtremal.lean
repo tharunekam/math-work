@@ -22,7 +22,7 @@ private theorem count_last (f : Nat → Bool) (a n : Nat) :
     rw [ih (a+1),show a+1+n=a+(n+1) by omega]
     omega
 
-private theorem count_period (f : Nat → Bool) (T P d : Nat)
+theorem count_period (f : Nat → Bool) (T P d : Nat)
     (clock : ∀ t, T≤t → f (t+P)=f t) : count f (T+d) P=count f T P := by
   induction d with
   | zero => rfl
@@ -56,35 +56,40 @@ def whiteSpan : Nat → Nat
 private theorem equal_west {a b z : Bool} (same : xor a z=xor b z) : b=a := by
   cases a <;> cases b <;> cases z <;> simp_all
 
+theorem different_white (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
+    (update : Evolves s) (T P : Nat) (positive : 0<P)
+    (clock : ∀ t, T≤t → s (t+P) 0=s t 0) :
+    ∃ v, T+P≤v ∧ s v 0=false ∧ s (v+P) 1≠s v 1 := by
+  by_cases yes : ∃ v, T+P≤v ∧ s v 0=false ∧ s (v+P) 1≠s v 1
+  · exact yes
+  · exfalso
+    apply W51.Word13.no_west_pair s start update (T+P) P positive
+    · intro t late
+      have mask : (s (t+P) 0 || s (t+P) 1)=(s t 0 || s t 1) := by
+        rw [clock t (by omega)]
+        cases color : s t 0 with
+        | true => rfl
+        | false =>
+          have east : s (t+P) 1=s t 1 := by
+            by_cases ok : s (t+P) 1=s t 1
+            · exact ok
+            · exact False.elim (yes ⟨t,late,color,ok⟩)
+          simp only [Bool.false_or,east]
+      have old := update t 0
+      have later := update (t+P) 0
+      change s (t+1) 0=xor (s t (-1)) (s t 0 || s t 1) at old
+      change s (t+P+1) 0=xor (s (t+P) (-1)) (s (t+P) 0 || s (t+P) 1) at later
+      rw [mask,show t+P+1=(t+1)+P by omega,clock _ (by omega),old] at later
+      exact equal_west later
+    · intro t ht
+      exact clock t (by omega)
+
 private theorem uncovered (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
     (update : Evolves s) (T P : Nat) (positive : 0<P)
     (clock : ∀ t, T≤t → s (t+P) 0=s t 0) :
     ∃ v, T+P≤v ∧ s v 0=false ∧ ∀ a r j, T≤a → EndRun s a r 0 →
       budget j≤r → a+r≤v → a+r+4*j≤v := by
-  have found : ∃ v, T+P≤v ∧ s v 0=false ∧ s (v+P) 1≠s v 1 := by
-    by_cases yes : ∃ v, T+P≤v ∧ s v 0=false ∧ s (v+P) 1≠s v 1
-    · exact yes
-    · exfalso
-      apply W51.Word13.no_west_pair s start update (T+P) P positive
-      · intro t late
-        have mask : (s (t+P) 0 || s (t+P) 1)=(s t 0 || s t 1) := by
-          rw [clock t (by omega)]
-          cases color : s t 0 with
-          | true => rfl
-          | false =>
-            have east : s (t+P) 1=s t 1 := by
-              by_cases ok : s (t+P) 1=s t 1
-              · exact ok
-              · exact False.elim (yes ⟨t,late,color,ok⟩)
-            simp only [Bool.false_or,east]
-        have old := update t 0
-        have later := update (t+P) 0
-        change s (t+1) 0=xor (s t (-1)) (s t 0 || s t 1) at old
-        change s (t+P+1) 0=xor (s (t+P) (-1)) (s (t+P) 0 || s (t+P) 1) at later
-        rw [mask,show t+P+1=(t+1)+P by omega,clock _ (by omega),old] at later
-        exact equal_west later
-      · intro t ht
-        exact clock t (by omega)
+  have found := different_white s start update T P positive clock
   obtain ⟨v,late,white,miss⟩ := found
   refine ⟨v,late,white,?_⟩
   intro a r j beginning source ready after
@@ -166,6 +171,8 @@ theorem period_le_white_span (s : Nat → Int → Bool) (start : ∀ i, s 0 i=de
     contradiction
 
 #print axioms count
+#print axioms count_period
+#print axioms different_white
 #print axioms budget_mono
 #print axioms whiteSpan
 #print axioms period_le_white_span
