@@ -23,7 +23,7 @@ def advanceCode : Nat → Nat → Bool → Nat
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private theorem diagram : ∀ s : Fin 1024, ∀ b : Bool,
+theorem diagram : ∀ s : Fin 1024, ∀ b : Bool,
     advanceCode 5 s.val b<1024 ∧ color s.val<78 ∧
       initial (advanceCode 5 s.val b)=dispatch (initial s.val) b ∧
       color (advanceCode 5 s.val b)=transition b (color s.val) := by decide +kernel
@@ -70,6 +70,41 @@ theorem persistent (h a b : Nat) (ha : a<1024) (hb : b<1024) (different : color 
     · exact make false l
     · exact make true r
 
+def packStack : List Pair → Nat
+  | [] => 0
+  | (l,c)::xs => 4*packStack xs+2*l.toNat+c.toNat
+
+private theorem decoded : ∀ z : Fin 1024, packStack (initial z.val)=z.val := by decide +kernel
+
+theorem distinct_colors (a b : Nat) (ha : a<1024) (hb : b<1024) (ne : color a≠color b) :
+    initial a≠initial b := by
+  intro same
+  have eq := congrArg packStack same
+  rw [decoded ⟨a,ha⟩,decoded ⟨b,hb⟩] at eq
+  exact ne (congrArg color eq)
+
+def Marker (front : List Bool) (h : Nat) :=
+  ∀ tail : List Bool, tail.length=h → Resets (front++tail)
+
+/-- A marker that works after any prescribed finite waiting time
+has already identified a unique quotient class at its own endpoint. -/
+theorem same_class (front : List Bool) (h : Nat) (marker : Marker front h)
+    (a b : Nat) (ha : a<1024) (hb : b<1024) :
+    color (scalar front a)=color (scalar front b) := by
+  by_cases same : color (scalar front a)=color (scalar front b)
+  · exact same
+  · exfalso
+    obtain ⟨ra,ea⟩ := simulation front a ha
+    obtain ⟨rb,eb⟩ := simulation front b hb
+    obtain ⟨tail,len,ne⟩ := persistent h _ _ ra rb same
+    obtain ⟨sa,fa⟩ := simulation tail _ ra
+    obtain ⟨sb,fb⟩ := simulation tail _ rb
+    have forced := marker tail len (initial a) (initial b) (initial_length a) (initial_length b)
+    rw [append_run,append_run,ea,eb,fa,fb] at forced
+    exact distinct_colors _ _ sa sb ne forced
+
 #print axioms simulation
 #print axioms persistent
+#print axioms distinct_colors
+#print axioms same_class
 end W51.WallFiveQuotient
