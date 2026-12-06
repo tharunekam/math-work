@@ -12,7 +12,7 @@ permissions:
   actions: write
 jobs:
   check:
-    runs-on: windows-latest
+    runs-on: windows-2025
     timeout-minutes: 210
     strategy:
       fail-fast: false
@@ -73,6 +73,12 @@ jobs:
           if previous["observed_status"] == "queued" and previous.get("cancellation_exit") != 0:
               refreshed = read(47595984260)
               proceed = refreshed["status"] == "completed" and refreshed.get("conclusion") == "cancelled"
+          predecessor = retire(47599616129, "b916aaf52d64e33636d4f4ef623a4d2ea8df0fcd")
+          if predecessor["observed_status"] == "queued" and predecessor.get("cancellation_exit") != 0:
+              current = read(47599616129)
+              proceed = proceed and current["status"] == "completed" and current["conclusion"] == "cancelled"
+          elif predecessor["observed_status"] == "in_progress" or predecessor["conclusion"] == "success":
+              proceed = False
           if proceed:
               for run, expected in [[47573760240,"ab10b5c037f91eecb20b1a6cb0410573f83fcadb"],[47573316087,"872aef1beed15536e5c9533c897e11efdb701cde"],[47566550158,"d98ed893be00ba45908b1fb395809ca12df1f3fa"],[47559797629,"c8838f9bb739267fa964aa6bb41c7bf77e3a4b31"],[47559331803,"a510ebafa4de2534ab6c2aeb310d58dc36ed3e01"],[47558575725,"72ae653f3bb428e09bdb378ec00df9656fb3f206"],[47557741910,"41e0bf18ce3b2d1f49a0d6ef6b02f5d1d58bb6d4"],[47588188807,"29c37b28903e427f875ca46f3d78f51a01d094ec"],[47591787479,"21506c9c451e58289d18b66cf61886e8a5c814ed"],[47595185377,"55b2606bff3ea8ad849be1886f4c7aab72641a6e"]]:
                   retire(run, expected)
@@ -182,6 +188,13 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
+      - name: Audit the standalone disjoint-prefix theorem on the same pinned kernel
+        if: steps.capacity.outputs.proceed == 'true' && matrix.endpoint == 3
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/standalone.py
       - name: Run each stock check and preserve its original receipt immediately
         if: steps.capacity.outputs.proceed == 'true'
         env:
