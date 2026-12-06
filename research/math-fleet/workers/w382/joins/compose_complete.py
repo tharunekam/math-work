@@ -53,12 +53,40 @@ for directory in (resolution,assembled):
         else:
             shutil.copyfile(file,output)
             shutil.copyfile(lean,final/lean.name)
-for module in ("Combined44","RemainingCases"):
-    shutil.copyfile(HERE/(module+".lean"),final/(module+".lean"))
-    checked.kernel(final,module)
-ns="Erdos142Interval90.CertifiedContiguous."
-exports=[("Combined44",ns+n) for n in ("exact_density","upper44")]
-exports += [("RemainingCases",ns+n) for n in ("backwards_free","backwards_count","upper40_of_two","upper40_iff_two")]
+ns = "Erdos142Interval90.CertifiedContiguous."
+shutil.copyfile(HERE / "Combined44.lean", final / "Combined44.lean")
+checked.kernel(final, "Combined44")
+exports = [("Combined44", ns + n) for n in ("exact_density", "upper44")]
+upper = checked.audit(final, "AuditUnconditional44", exports)
+upper_record = {"worker": os.environ["GITHUB_SHA"], "compiler": version, "unconditional_upper": 44,
+                "resolution_worker": SOURCE, "resolution_operations": manifest["operations"],
+                "axioms": upper, "exit_status": 0}
+(final / "unconditional44.receipt.json").write_text(json.dumps(upper_record, indent=2) + "\n")
+print(json.dumps(upper_record), flush=True)
+
+# The count-addition lemma used in RemainingCases lives in the original
+# WindowBound90 module. Earlier interval archives need not include that module.
+prior = Path(os.environ["PRIOR"]).resolve()
+def restore_original(name):
+    if name == "Std":
+        return
+    relative, expected = checked.BASE[name]
+    data = (prior / relative).read_bytes()
+    assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == expected, name
+    source = final / (name + ".lean")
+    if source.exists():
+        assert source.read_bytes() == data, name
+        if (final / (name + ".olean")).is_file():
+            return
+    source.write_bytes(data)
+    for dependency in checked.imports(source):
+        restore_original(dependency)
+    checked.kernel(final, name)
+
+restore_original("WindowBound90")
+shutil.copyfile(HERE / "RemainingCases.lean", final / "RemainingCases.lean")
+checked.kernel(final, "RemainingCases")
+exports += [("RemainingCases", ns+n) for n in ("backwards_free","backwards_count","upper40_of_two","upper40_iff_two")]
 axioms=checked.audit(final,"AuditDenseReduction",exports)
 receipt=dict(worker=os.environ["GITHUB_SHA"],compiler=version,original_resolution=SOURCE,
              original_extension=adjacent["extensions_source"],original_prefixes=adjacent["adjacent_source"],
