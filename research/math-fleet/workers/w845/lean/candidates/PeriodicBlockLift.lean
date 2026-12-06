@@ -32,7 +32,7 @@ theorem flat_from_block (period : ℕ) (hp : 0 < period)
     intro hz
     have h := congrArg (fun g : PowerSeries ℤ => coeff 0 g) hz
     have hne : (0 : ℕ) ≠ period := Nat.ne_of_lt hp
-    simpa [R, PowerSeries.coeff_X_pow, hne] using h
+    simpa [R, PowerSeries.coeff_X_pow, hne, zero_pow (Nat.ne_of_gt hp)] using h
   have hrec : R * F = T := by
     apply mul_right_cancel₀ (pow_ne_zero 8 hR)
     calc
