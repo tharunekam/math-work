@@ -1,0 +1,227 @@
+{
+  "run": 47623899700,
+  "job": 146000907203,
+  "source": "a59dbc9118cf6ef1ecb49e27ce7f35ded0b5e2e1",
+  "conclusion": "failure",
+  "artifact": 15982908185,
+  "artifact_sha256": "57ad066e42c4b82253dcffa259c19f5d4d915b0ae903053dd679917e145d6e4d",
+  "artifact_bytes": 1607823,
+  "modules": [
+    {
+      "name": "W51SharpPairPotential",
+      "returned": 3,
+      "expected": 3,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51SharpScoreBounds",
+      "returned": 8,
+      "expected": 8,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51SevenHistory",
+      "returned": 6,
+      "expected": 6,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51ResetLocality",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51BlackPairDelay",
+      "returned": 7,
+      "expected": 7,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51SharpPrefix",
+      "returned": 6,
+      "expected": 6,
+      "exit": 1,
+      "passed": false
+    },
+    {
+      "name": "W51SharpPrefixCalibration",
+      "returned": 0,
+      "expected": 4,
+      "exit": 1,
+      "passed": false
+    },
+    {
+      "name": "W51SharpSplitCalibration",
+      "returned": 0,
+      "expected": 1,
+      "exit": 1,
+      "passed": false
+    },
+    {
+      "name": "W51PairPotential",
+      "returned": 9,
+      "expected": 9,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51MovingPair",
+      "returned": 9,
+      "expected": 9,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51MovingPairGrowth",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51WeightedReset",
+      "returned": 4,
+      "expected": 4,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51DriverExtension",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51BlackWave",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51WaveHorizon",
+      "returned": 4,
+      "expected": 4,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51ShieldLightRay",
+      "returned": 6,
+      "expected": 6,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51Word13Certificate",
+      "returned": 4,
+      "expected": 4,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51Word13Clock",
+      "returned": 1,
+      "expected": 1,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51Word13Physical",
+      "returned": 3,
+      "expected": 3,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51WavePeriod",
+      "returned": 3,
+      "expected": 3,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51WeightedWave",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51SharpPairArithmetic",
+      "returned": 4,
+      "expected": 4,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51SharpPairTransfer",
+      "returned": 3,
+      "expected": 3,
+      "exit": 0,
+      "passed": true
+    }
+  ],
+  "scope": "Original compiler confirmed ResetLocality and WeightedReset. SharpPrefix failed at its two let-bound rewrites and false=true elimination. Its two downstream calibrations had missing prerequisite output.",
+  "diagnostics_original": [
+    {
+      "caption": "",
+      "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (after (extend p k (word.testBit k)) d).testBit (k - d - 2)\nin the target expression\n  value (after word d)\n      (have bit := k - d - 2;\n      advance node bit ((after (extend p k (word.testBit k)) d).testBit bit)) =\n    value (after word d) node\n\ncase isTrue\nword p k d node : Nat\nvalid : node < 3691\nsmall : p < 2 ^ k\nsame : ∀ (i : Nat), i < k → word.testBit i = p.testBit i\nready : d + 2 ≤ k\nbitEq : (after word d).testBit (k - d - 2) = (after (extend p k (word.testBit k)) d).testBit (k - d - 2)\n⊢ value (after word d)\n      (have bit := k - d - 2;\n      advance node bit ((after (extend p k (word.testBit k)) d).testBit bit)) =\n    value (after word d) node",
+      "endPos": {
+        "column": 14,
+        "line": 38
+      },
+      "fileName": "W51SharpPrefix.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 8,
+        "line": 38
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  tree d f (k + 1) (extend p k false) (advance old k false) (nextNode d k (extend p k false) next)\nin the target expression\n  (have child := fun b =>\n      have grown := extend p k b;\n      tree d f (k + 1) grown (advance old k b) (nextNode d k grown next);\n    child false && child true) =\n    true\n\ncase neg\nd f k p old next : Nat\nleft : tree d f (k + 1) (extend p k false) (advance old k false) (nextNode d k (extend p k false) next) = true\nright : tree d f (k + 1) (extend p k true) (advance old k true) (nextNode d k (extend p k true) next) = true\ngood : ¬2 * d + upper next ≤ 17 + lower old\n⊢ (have child := fun b =>\n      have grown := extend p k b;\n      tree d f (k + 1) grown (advance old k b) (nextNode d k grown next);\n    child false && child true) =\n    true",
+      "endPos": {
+        "column": 12,
+        "line": 60
+      },
+      "fileName": "W51SharpPrefix.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 8,
+        "line": 60
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase neg\nd word k p old next : Nat\nbefore : old < 3691\nfollowing : next < 3691\nsmall : p < 2 ^ k\nsame : ∀ (i : Nat), i < k → word.testBit i = p.testBit i\ngood : ¬2 * d + upper next ≤ 17 + lower old\nok : false = true\n⊢ 2 * d + value (after word d) next ≤ 17 + value word old",
+      "endPos": {
+        "column": 49,
+        "line": 73
+      },
+      "fileName": "W51SharpPrefix.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 4,
+        "line": 73
+      },
+      "severity": "error"
+    }
+  ],
+  "file": "original-job.log"
+}
