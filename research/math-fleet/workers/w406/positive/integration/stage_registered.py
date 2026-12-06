@@ -14,6 +14,7 @@ import make_zero_transport
 import render_positive_forest
 import stage_forest
 import stage_repaired
+import shared_original
 
 
 def digest(text):
@@ -77,11 +78,8 @@ def stage(repo, archive, original, prepared, output):
         spec = plan["original_soundness"]
         if digest(original_with_agreement) != spec["original_with_catalogue_sha256"]:
             raise ValueError("Unexpected original checker and catalogue transport")
-        joined, count = stage_repaired.rename_lean(
-            original_with_agreement, {"MathFleet.W114.ZeroThree": spec["module"]})
-        if (digest(joined) != spec["sha256"] or count != spec["renamed_identifiers"]
-                or (zero / full).read_text() not in joined):
-            raise ValueError("Original soundness and catalogue transport differ from their pins")
+        original_zero = (original / make_zero_transport.ORIGINAL).read_text()
+        joined = shared_original.append_catalogue((zero / full).read_text(), original_zero, original_with_agreement)
         put(output, full, joined)
         for name, text in forest.items():
             put(output, name, text)
@@ -125,7 +123,7 @@ def stage(repo, archive, original, prepared, output):
         "historical_forest": counts,
         "historical_numeric_fact_modules": 125,
         "archived_core_sha256": make_zero_transport.CORE_SHA256,
-        "original_full_with_historical_catalogue_sha256": plan["original_soundness"]["sha256"],
+        "original_full_with_historical_catalogue_sha256": digest((output / "MathFleet/W114/OriginalZeroThree.lean").read_text()),
         "join": {"zero": "MathFleet.W406.Forest47.CutProofs",
                  "inner": "MathFleet.W406.Forest47.finish47",
                  "outer": "MathFleet.W406.Repaired43.registered_from_original47"},

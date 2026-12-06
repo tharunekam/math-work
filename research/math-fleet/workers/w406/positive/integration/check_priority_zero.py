@@ -38,8 +38,9 @@ def prepare(native, trees):
     (native / audit).write_text(updated_audit)
     manifest["sources"] = [row for row in manifest["sources"] if row["path"] != audit]
     manifest["sources"].extend(source_record(native, path) for path in root_modules + [audit])
+    core = "MathFleet/W114/ZeroThree.lean"
     manifest["compile_order"] = (
-        [path for path in manifest["compile_order"] if path != audit] + root_modules + [audit]
+        [core] + root_modules + [path for path in manifest["compile_order"] if path not in {core, audit}] + [audit]
     )
     manifest["priority_root"] = profile[0]
     manifest["source_commit"] = os.environ["SOURCE_COMMIT"]

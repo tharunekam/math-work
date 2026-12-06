@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 
+from shared_original import BATTERIES_BLOB, original_soundness
+
 HERE = Path(__file__).resolve().parent
 ORIGINAL = "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean"
 CUT_BRIDGE = "research/math-fleet/workers/w406/zero/frontier/reflection/VerifiedCut.lean"
@@ -40,22 +42,17 @@ def materialize(repo, output, pilot, archived_core=None):
         raise ValueError("The generated Init core differs from the reflection source pin")
     if archived_core is not None and archived_core.read_bytes() != core.encode():
         raise ValueError("The native archive has a different Init core")
+    full = original_soundness(original, pilot)
+    modules = {"MathFleet/W114/ZeroThree.lean": core}
     if pilot:
-        section = original[original.index("private def primList"):original.index("inductive Cert")]
-        full = ('import Init\n\nlocal notation "ℕ" => Nat\n'
-                'namespace MathFleet.W114.OriginalZeroThree\n' + section +
-                '\nabbrev nodeTest := checkNode\nabbrev successorList := genChildren\n'
-                'end MathFleet.W114.OriginalZeroThree\n')
-    else:
-        if original.count("MathFleet.W114.ZeroThree") != 2:
-            raise ValueError("Unexpected original namespace boundary count")
-        full = original.replace("MathFleet.W114.ZeroThree", "MathFleet.W114.OriginalZeroThree")
-
-    modules = {
-        "MathFleet/W114/ZeroThree.lean": core,
+        command = (HERE / "BatteriesOpenPrivate.lean").read_bytes()
+        if git_blob(command) != BATTERIES_BLOB:
+            raise ValueError("The bundled Batteries private-name command changed")
+        modules["Batteries/Tactic/OpenPrivate.lean"] = command.decode()
+    modules.update({
         "MathFleet/W114/OriginalZeroThree.lean": full,
         "MathFleet/W406/ZeroTransportCore.lean": (HERE / "ZeroTransportCore.lean").read_text(),
-    }
+    })
     if pilot:
         modules["MathFleet/W406/ZeroTransportAudit.lean"] = (
             "import MathFleet.W406.ZeroTransportCore\n"
