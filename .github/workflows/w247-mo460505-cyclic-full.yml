@@ -35,12 +35,13 @@ jobs:
           mkdir -p packet
           cp "$base"/point-transitive-cyclic-reduction/full-cyclic-systems/kernel/*.lean packet/
           cp "$base"/point-transitive-cyclic-reduction/multiplier-kernel/*.lean packet/
+          node "$base/point-transitive-cyclic-reduction/full-cyclic-systems/kernel/split-table.cjs" packet/CyclicFull.lean packet
           cd packet
           export LEAN_PATH="$PWD"
           lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
           "$lean" --version | tee lean-version.txt
           sha256sum *.lean > source-sha256.txt
-          for m in CyclicFull MultiplierCover Multiplier11 Multiplier30; do
+          while IFS= read -r m; do
             echo "checking $m"
             set +e
             "$lean" -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" > "$m.stdout" 2> "$m.stderr"
@@ -49,7 +50,7 @@ jobs:
             printf '%s\t%s\n' "$m" "$code" >> exit-codes.tsv
             cat "$m.stdout" "$m.stderr"
             test "$code" -eq 0
-          done
+          done < modules.txt
           python3 - <<'PY'
           from pathlib import Path
           import re
