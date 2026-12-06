@@ -74,6 +74,53 @@ def core_only(row, raw, entries):
                      command=" ".join(command), exit_code=0, olean_sha256=outputs[module + ".olean"],
                      proofs=proofs, verdict="ACCEPTED")
 
+def signed_donor(row, raw, entries):
+    pins = json.loads(entries["pins.json"])
+    assert pins["worker"] == row["source_commit"] and pins["formal"] == FORMAL
+    assert pins["openai"] == "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb"
+    assert pins["brunel"] == "12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2"
+    assert "version 4.34.1," in pins["lean"]
+    for pkg in ["PrimeNumberTheoremAnd", "StrongPNT"]:
+        assert re.fullmatch(r"[0-9a-f]{40}", pins[pkg]["base"])
+        assert re.fullmatch(r"[0-9a-f]{64}", pins[pkg]["patch_sha256"])
+        assert entries[pkg+"-reverse-check.exit"].strip() == b"0"
+    verdict = json.loads(entries["strict-verdict.json"])
+    assert verdict["status"] == "ACCEPTED" and verdict["pins"] == pins
+    assert len(verdict["canonical_definition_hashes"]) == 4
+    assert verdict["canonical_definition_hashes"] == json.loads(entries["catalog-definitions.json"])
+    module, spec = next(iter(row["modules"].items()))
+    assert list(row["modules"]) == ["SharpSigned"]
+    source = entries[module+".lean"]
+    blob = hashlib.sha1(f"blob {len(source)}\0".encode()+source).hexdigest()
+    assert blob == spec["blob"]
+    closure = json.loads(entries["closure.json"])["order"]
+    assert closure[-1]["name"] == module and closure[-1]["source_blob"] == blob
+    assert closure[-1]["sha256"] == hashlib.sha256(source).hexdigest()
+    for item in closure:
+        assert entries[item["name"]+".exit"].strip() == b"0"
+    assert entries["OAI-dependencies.exit"].strip() == b"0"
+    cmd = json.loads(entries[module+".command.json"])
+    assert cmd[1:] == ["-j1", "-DElab.async=false", "-DwarningAsError=true", "--json",
+                       "-o", module+".olean", module+".lean"]
+    proofs = {}
+    for ln in entries[module+".log"].decode().splitlines():
+        message = json.loads(ln)
+        assert message["severity"] == "information" and message["fileName"] == module+".lean"
+        m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",message["data"])
+        assert m
+        name, axs = m.groups()
+        values = sorted(a.strip() for a in axs.split(",") if a.strip())
+        assert name not in proofs and set(values) <= ALLOWED
+        proofs[name] = values
+    assert proofs == verdict["proofs"] and set(proofs) == set(spec["declarations"])
+    return raw, dict(run=row["run"], job=row["job"], artifact=row["artifact"], pins=pins,
+                     source_commit=row["source_commit"], source_blob=blob,
+                     commands=cmd, exit_code=0, proofs=proofs,
+                     source_sha256=hashlib.sha256(source).hexdigest(),
+                     archive_sha256=row["sha256"],
+                     archive_git_blob=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+                     archive_members=sorted(entries), verdict="ACCEPTED")
+
 def authenticated_result(row):
     rid, jid, aid = row["run"], row["job"], row["artifact"]
     run = api(f"actions/runs/{rid}")
@@ -90,6 +137,8 @@ def authenticated_result(row):
         names = [i.filename for i in z.infolist() if not i.is_dir()]
         assert len(names) == len(set(names))
         entries = {name: z.read(name) for name in names}
+    if row["kind"] == "sharp-signed":
+        return signed_donor(row, raw, entries)
     if row["kind"] == "thirty-profile":
         return core_only(row, raw, entries)
     def txt(name):
@@ -141,7 +190,7 @@ def authenticated_result(row):
 config = json.loads(Path(sys.argv[1]).read_text())
 paths = []
 for row in config["rows"]:
-    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile", "increment-closure", "periodic-increments", "reflected-subsets"}
+    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile", "increment-closure", "periodic-increments", "reflected-subsets", "sharp-signed"}
     out = TARGET / row["kind"] / str(int(row["run"]))
     raw, summary = authenticated_result(row)
     items = {out / "original.zip": raw,
