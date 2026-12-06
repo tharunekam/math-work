@@ -465,6 +465,52 @@ function connectedWithEmpty(n,limit) {
   return {n,nodeLimit:limit,nodes,outcome:witness?'SAT':truncated?'UNKNOWN':'UNSAT',witness};
 }
 
+
+/* Scope checks for the incidence-two common-axis conclusion. */
+function incidenceScopeExamples() {
+  const examples = [
+    {n:4, mask:'c3000081', expectedMax:3},
+    {n:5, mask:'8b03401301c128008d92', expectedMax:4}
+  ];
+  const cycle = [0,8,9,25,27,11,15,31,30,22,23,21,20,16,0];
+  return examples.map(({n,mask,expectedMax}) => {
+    const c = cube(n);
+    const kept = bits(c,BigInt('0x'+mask));
+    const incidence = Array(c.size).fill(0);
+    const types = new Set();
+    for (const face of c.faces) {
+      if (!face.every(e => !kept[e])) continue;
+      const axes = [...new Set(face.map(e => c.edges[e][2]))].sort((a,b) => a-b);
+      types.add(axes.join(','));
+      const corners = new Set(face.flatMap(e => c.edges[e].slice(0,2)));
+      for (const x of corners) ++incidence[x];
+    }
+    const summary = stats(c,kept);
+    verify(summary.histogram[2]===0 && summary.histogram[4]===0, 'scope example face totals');
+    verify(Math.max(...incidence)===expectedMax, 'scope example incidence');
+    const commonAxes = [...Array(n).keys()].filter(i =>
+      [...types].every(pair => pair.split(',').map(Number).includes(i)));
+    const result = {n,mask,...summary,maximumEmptyIncidence:expectedMax,
+      emptyDirectionPairs:[...types].sort(),commonEmptyAxes:commonAxes};
+    if (n===4) {
+      verify(types.has('0,3') && types.has('1,2') && commonAxes.length===0,
+        'three-incidence example has disjoint empty direction pairs');
+      verify(phase(c,kept)!==null, 'four-dimensional scope example is balanced');
+      return {...result,balanced:true};
+    }
+    let parity = 0;
+    for (let k=1;k<cycle.length;++k) {
+      const x=cycle[k-1], y=cycle[k], i=Math.log2(x^y);
+      verify(Number.isInteger(i) && kept[c.id(x,i)]===1, 'negative cycle edge');
+      parity ^= c.twist(x,i);
+    }
+    verify(new Set(cycle.slice(0,-1)).size===cycle.length-1 &&
+      cycle[0]===cycle[cycle.length-1] && parity===1 && phase(c,kept)===null,
+      'four-incidence example is switching-unbalanced');
+    return {...result,balanced:false,negativeCycle:cycle,cycleSign:-1};
+  });
+}
+
 const lists=[lowMasks(1),lowMasks(2),lowMasks(3)];
 lists.push(fourMasks(lists[2]));
 const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
@@ -478,6 +524,7 @@ const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
   isolateFreeEmpty:isolateFreeEmptyExample(),
   unrestrictedCone:coneDomainExample(),
   emptyRungEquality:emptyRungEqualityReplay(),
-  connectedEmpty:[4,5].map(n=>connectedWithEmpty(n,100000))};
+  connectedEmpty:[4,5].map(n=>connectedWithEmpty(n,100000)),
+  incidenceScope:incidenceScopeExamples()};
 verify(result.saturatedEmpty.every(r=>!r.limitReached&&!r.feasible),'complete saturation search');
 console.log(JSON.stringify(result,null,2));

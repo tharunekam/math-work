@@ -377,3 +377,12 @@ The two finite exclusions now have a generic Lean satisfying-extension proof and
 The focused three-module stage is `b39de8b01a95e4c3718fa23bca14cbaafc792097` on `verify/w58-incidence-kernel-20261206`. Run [47593689322](https://github.com/tharunekam/math-work/actions/runs/47593689322) is queued. The checker reuses the exact source-pinned native harness and records failed prerequisites before classifying dependent modules. The complete stage audit is `receipts/20261206T0134Z-incidence-kernel-stage.json`.
 
 Actual Lean elaboration and axiom receipts remain pending. The all-dimensional reduction remains a written mathematical proof, and the exact root retains one sorry.
+
+
+## 2026-12-06 02:05 UTC · Ordinary saturation through the nine-cube
+
+Every empty-incident vertex in a saturated 0/1/3 graph belongs to at least nine empty squares. Its empty-direction link has at least six used directions, and equality at nine edges forces K3,3. On the neighborhood of each link direction, far-edge detours give an oriented graph with positive outdegree and no reverse arc, disjoint from the induced link edges. This forces the nine-edge lower bound. The localized spectral identity then contradicts an empty face in every dimension through nine. The proof is in `saturated_empty_links.md` and uses no finite search.
+
+An independent route for Q8, `q8_saturated_no_two.md`, derives equality and a product of two induced cycles, then checks four-dimensional factor and matching types. Independent enumeration agreed on all 72 cycles and four matching profiles. The full spectral-example replay preserved all previous fields and checked two concrete boundaries of the incidence-two theorem. The complete receipt is `receipts/20261206T0205Z-saturated-links-q9.json`. The analytic proof and alternate factor argument await Lean formalization. The exact root still has one sorry.
+
+Focused finite-certificate run47593689322/job145905671454 is queued. Official generation6 heartbeat `390cd49c4d693580e5a7a58e015f7d6294b29c33` is valid through 2026-12-06T03:26:32Z.

@@ -388,4 +388,17 @@ node no_two_disjoint_rup_check.js 4 OUTPUT_DIR/no_two_disjoint_q4.cnf OUTPUT_DIR
 node no_two_disjoint_rup_check.js 5 OUTPUT_DIR/no_two_disjoint_q5.cnf OUTPUT_DIR/no_two_disjoint_q5.lrat
 ~~~
 
-The certificate audit and source hashes are preserved in **receipts/20261206T0123Z-common-axis-rup.json**. The finite semantic bridge and kernel replay remain under Lean formalization.
+The certificate audit and source hashes are preserved in **receipts/20261206T0123Z-common-axis-rup.json**. The finite semantic bridge and exact kernel-certificate sources are staged at `b39de8b01a95e4c3718fa23bca14cbaafc792097`. Pinned checker run 47593689322 is queued.
+
+
+### Saturation and the scope of the incidence assumption
+
+If an ordinarily saturated graph in the 0/1/3 class has at most two incident empty squares at each vertex, the common-axis theorem gives an empty-free facet. Its fully frustrated completion is square-free and contains the graph. Saturation forces equality with that completion. Thus every ordinarily saturated example with an empty square must have a vertex on at least three empty squares.
+
+The common-axis statement is sharp in its incidence parameter. The six-edge four-cube mask `c3000081` has maximum empty incidence three. Its empty direction pairs include both `0,3` and `1,2`. Its 24 faces have counts 10, 12, 0, 2, 0 at edge totals zero through four. It still has a switching potential.
+
+Switching balance itself can fail at maximum empty incidence four. Five-cube mask `8b03401301c128008d92` has 23 edges and face counts 16, 50, 0, 14, 0. All ten direction pairs have an empty face. Its retained cycle
+`0,8,9,25,27,11,15,31,30,22,23,21,20,16,0`
+has Clifford sign minus one. The two examples are checked in the `incidenceScope` field of **no_two_spectral_checks.json**. Whether incidence three always guarantees switching balance remains open here, as does the general positive-cone inequality.
+
+The companion **saturated_empty_links.md** proves that every empty-incident vertex has at least nine incident empty faces and that ordinary saturation forces coverage through dimension nine. Its local detour and spectral argument is analytic. The independent **q8_saturated_no_two.md** gives an alternative proof through dimension eight by a degree-moment equality, product decomposition and finite four-cube factor classifications. Those statements retain both the ordinary saturation and the 0/1/3 assumptions. The earlier time-limited Q8 search keeps its recorded UNKNOWN outcome.
