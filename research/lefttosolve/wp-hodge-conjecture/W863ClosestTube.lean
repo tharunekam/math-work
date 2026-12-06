@@ -15,12 +15,14 @@ open W863RealEquations Metric
 def equationLocus {n : ℕ} (P : Finset (MvPolynomial (Index n) ℝ)) : Set (HSpace n) :=
   {A | ∀ f ∈ P, MvPolynomial.eval (realCoordinates A) f = 0}
 
-theorem exists_retraction {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X) :
+theorem exists_retraction_controlled {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X) :
     ∃ P : Finset (MvPolynomial (Index n) ℝ), ∃ R : C(HSpace n, HSpace n), ∃ δ : ℝ,
       0 < δ ∧ X = equationLocus P ∧ (∀ x ∈ X, R x = x) ∧
-      ∀ x ∈ X, ∀ y, dist y x < δ → R y ∈ X ∧
+      (∀ x ∈ X, ∀ y, dist y x < δ → R y ∈ X ∧
         ∀ B, B = R y ↔ B ∈ equationLocus P ∧
-          ∀ C ∈ equationLocus P, squaredDistance y B ≤ squaredDistance y C := by
+          ∀ C ∈ equationLocus P, squaredDistance y B ≤ squaredDistance y C) ∧
+      ∀ A B, (∃ x ∈ X, dist A x < δ) → (∃ x ∈ X, dist B x < δ) →
+        dist (e n (R A)) (e n (R B)) ≤ 2 * dist (e n A) (e n B) := by
   obtain ⟨P, t, ht, p, locus, member, fixed, minimum, lip⟩ := W863ProjectiveNearest.graph hX
   have forward : UniformContinuous (fun A : HSpace n => e n A) :=
     (e n).toContinuousLinearMap.uniformContinuous
@@ -44,7 +46,7 @@ theorem exists_retraction {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d 
     simpa only [(e n).symm_apply_apply] using back near
   obtain ⟨R, agree⟩ := W863TubeExtension.extend X hr p continuous
   have third : 0 < r / 3 := by linarith
-  refine ⟨P, R, r / 3, third, ?_, ?_, ?_⟩
+  refine ⟨P, R, r / 3, third, ?_, ?_, ?_, ?_⟩
   · ext A
     exact locus A
   · intro x hx
@@ -57,5 +59,19 @@ theorem exists_retraction {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d 
     have near : infDist y X < r := by linarith
     rw [agree y short.le]
     exact ⟨member y, minimum y (eligible y near)⟩
+  · rintro A B ⟨x,hx,hA⟩ ⟨y,hy,hB⟩
+    have nearA : infDist A X < r / 3 := (infDist_le_dist_of_mem hx).trans_lt hA
+    have nearB : infDist B X < r / 3 := (infDist_le_dist_of_mem hy).trans_lt hB
+    rw [agree A nearA.le, agree B nearB.le]
+    exact lip A B (eligible A (by linarith)) (eligible B (by linarith))
+
+theorem exists_retraction {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X) :
+    ∃ P : Finset (MvPolynomial (Index n) ℝ), ∃ R : C(HSpace n, HSpace n), ∃ δ : ℝ,
+      0 < δ ∧ X = equationLocus P ∧ (∀ x ∈ X, R x = x) ∧
+      ∀ x ∈ X, ∀ y, dist y x < δ → R y ∈ X ∧
+        ∀ B, B = R y ↔ B ∈ equationLocus P ∧
+          ∀ C ∈ equationLocus P, squaredDistance y B ≤ squaredDistance y C := by
+  obtain ⟨P,R,δ,hδ,locus,fixed,minimizes,_⟩ := exists_retraction_controlled hX
+  exact ⟨P,R,δ,hδ,locus,fixed,minimizes⟩
 
 end W863ClosestTube
