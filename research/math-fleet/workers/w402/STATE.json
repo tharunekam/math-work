@@ -306,10 +306,11 @@
   },
   "complete_unrestricted_certificate": {
     "rows": 121348,
-    "kernel_verified": false,
+    "kernel_verified": true,
     "run": 47544209305,
     "receipt": "checker/full-generation-47544209305.json",
-    "artifact": 15957262621
+    "artifact": 15957262621,
+    "kernel_receipt": "checker/complete-joins-47603228437/receipt.json"
   },
   "original_interval_stock": {
     "run": 47558225963,
@@ -409,7 +410,7 @@
     "rows": 121348,
     "run": 47603228437,
     "source": "4d584f0d3629fd9571ad758e58fe700ba9538775",
-    "status": "The original census and shared database kernel passed. Eight disjoint ground-row jobs are registered.",
+    "status": "All eight ordinary kernel lanes and the exact final theorem passed.",
     "prepared_job": 145935974718,
     "prepared_artifacts": [
       {
@@ -425,7 +426,11 @@
         "bytes": 836814
       }
     ],
-    "stage_receipt": "checker/unrestricted-stage-47603228437.log"
+    "stage_receipt": "checker/unrestricted-stage-47603228437.log",
+    "kernel_verified": true,
+    "final_job": 146114189608,
+    "final_olean": "a0007fdb07fda4207e6090881b79ab625f7bf2ad030de01312d718f2afba73ea",
+    "receipt": "checker/complete-joins-47603228437/receipt.json"
   },
   "projected_cases": {
     "manifest": "checker/projected-cases.json",
@@ -642,7 +647,7 @@
         "object": "462e1518f69cf6832f3e1f2a2c76e08e7fe90cd6cd67ecd712ab09ddafbc3aed"
       }
     ],
-    "newest_receipt": "checker/explicit-distance4-47601049892.json",
+    "newest_receipt": "checker/complete-joins-47643556569/receipt.json",
     "scope": "All eight short distances, the remaining long distances, and the exact upstream H1 have passed the pinned Lean kernel."
   },
   "clustered_positions": {
@@ -1406,6 +1411,40 @@
         "status": "SUBMITTED",
         "receipt_url": "https://www.lefttosolve.com/r/52018"
       }
+    },
+    "last_independent_observation": {
+      "when": "2026-12-06T18:52:17.575250+00:00",
+      "canonical": "dd40fda88eedd38a2d66ddf10ecc45f12dd4d2b8",
+      "run": 47663495259,
+      "job": 146126126353,
+      "matched_signed_paths": 6,
+      "canonical_paths_found": 0
     }
+  },
+  "complete_proof_packages": {
+    "manifest": "publication/two-complete-proofs.json",
+    "parent_blob": "7c55faf79af5b591424c4fc75a9463b59bb2ccfa",
+    "exact_type_sha256": "e69766416ed35afac56afeba7641edf8495e636dee8a38920c7316b0544f6460",
+    "proofs": [
+      {
+        "declaration": "W402.Unrestricted.bounded_two_defects",
+        "states": 121348,
+        "source": "b1a5cc6e7f9a24790181252999b1661ee9e954fd163d987ed734dac72698066a",
+        "olean": "a0007fdb07fda4207e6090881b79ab625f7bf2ad030de01312d718f2afba73ea",
+        "job": 146114189608,
+        "standard_axioms_only": true
+      },
+      {
+        "declaration": "W402.Final.bounded_two_defects",
+        "states": 71134,
+        "source": "d288e8e66b051d1a74f2212ab06d1f606aabcbfe9048ceab2c6ed40f8648d92c",
+        "olean": "60f0cb1b6cc8549a0afc9762713675f23ba2b7ed85a8317ccf4a74ccebca41e3",
+        "job": 146122107661,
+        "standard_axioms_only": true
+      }
+    ],
+    "direct_candidate_files": 5,
+    "official_corrected_acceptances": 0,
+    "official_signed_files": 6
   }
 }

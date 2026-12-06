@@ -25,7 +25,8 @@ theorem count_low_vertices {V : Type*} [Fintype V] (G : SimpleGraph V)
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)
 
 /-- Sum over the vertices retained after deleting one vertex. -/
-private theorem sum_without {V : Type*} [Fintype V] [DecidableEq V] (z : V) (f : V → ℕ) :
+private theorem sum_without {V : Type*} [Fintype V] [DecidableEq V] (z : V)
+    [Fintype {v : V // v ≠ z}] (f : V → ℕ) :
     (∑ u : {v : V // v ≠ z}, f u.val) + f z = ∑ v, f v := by
   have restricted := Finset.sum_subtype (p := fun v : V => v ≠ z) (F := inferInstance) (Finset.univ.erase z)
     (fun v => by simp) f
@@ -53,24 +54,38 @@ theorem delete_low_vertex {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGra
     rw [omitted] at loss
     change 3 - (G.induce s).degree u ≤ _
     by_cases edge : G.Adj z u.val <;> simp [edge] at loss ⊢ <;> omega
-  have summed := Finset.sum_le_sum (s := Finset.univ) (fun u _ => point u)
-  rw [Finset.sum_add_distrib] at summed
-  have total := sum_without z (fun v => 3 - G.degree v)
-  have incident := sum_without z (fun v => if G.Adj z v then 1 else 0)
-  have totalNeighbors : (∑ v, if G.Adj z v then 1 else 0) = G.degree z := by
-    classical
+  let missing (v : V) := 3 - G.degree v
+  let incidentAt (v : V) : ℕ := if G.Adj z v then 1 else 0
+  have retained_sum (f : V → ℕ) :
+      (∑ u : s, f u.val) + f z = ∑ v, f v :=
+    @sum_without V _ _ z (inferInstance : Fintype s) f
+  have summed : (∑ u : s, (3 - H.degree u)) ≤
+      (∑ u : s, missing u.val) + (∑ u : s, incidentAt u.val) := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum (fun u _ => point u)
+  have totalNeighbors : (∑ v, incidentAt v) = G.degree z := by
     have eq : Finset.univ.filter (fun v => G.Adj z v) = G.neighborFinset z := by
       ext v
       simp
     calc
-      (∑ v, if G.Adj z v then 1 else 0) = ∑ _v ∈ Finset.univ.filter (fun v => G.Adj z v), 1 := by
+      (∑ v, incidentAt v) = ∑ _v ∈ Finset.univ.filter (fun v => G.Adj z v), 1 := by
         rw [Finset.sum_filter]
       _ = (G.neighborFinset z).card := by simp [eq]
       _ = G.degree z := G.card_neighborFinset_eq_degree z
-  rw [totalNeighbors] at incident
-  simp only [G.loopless.irrefl z, if_false, Nat.add_zero] at incident
-  change (∑ u : s, (3 - H.degree u)) + 1 ≤ ∑ v, (3 - G.degree v)
-  omega
+  have noLoop : incidentAt z = 0 := if_neg (G.loopless.irrefl z)
+  have incident : (∑ u : s, incidentAt u.val) = G.degree z := by
+    simpa only [noLoop, Nat.add_zero, totalNeighbors] using retained_sum incidentAt
+  have save : G.degree z + 1 ≤ missing z := by
+    dsimp only [missing]
+    omega
+  change (∑ u : s, (3 - H.degree u)) + 1 ≤ ∑ v, missing v
+  calc
+    (∑ u : s, (3 - H.degree u)) + 1 ≤
+        (∑ u : s, missing u.val) + (∑ u : s, incidentAt u.val) + 1 :=
+      Nat.add_le_add_right summed 1
+    _ = (∑ u : s, missing u.val) + (G.degree z + 1) := by rw [incident, Nat.add_assoc]
+    _ ≤ (∑ u : s, missing u.val) + missing z := Nat.add_le_add_left save _
+    _ = ∑ v, missing v := retained_sum missing
 
 /-- Four missing degree units leave a nonempty 2-core on every graph of order at least three.
 The proof records the actual graph copy, the remaining budget, and both order bounds. -/
