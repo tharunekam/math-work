@@ -44,7 +44,7 @@ theorem finish_iff (adjacent : Nat → List Nat) (origin steps current : Nat) (u
     constructor
     · intro accepted
       obtain ⟨v, edge, ok⟩ := List.any_eq_true.mp accepted
-      obtain ⟨fresh, tail⟩ := Bool.and_eq_true.mp ok
+      obtain ⟨fresh, tail⟩ := Bool.and_eq_true_iff.mp ok
       obtain ⟨vs, size, route⟩ := (ih v (v :: used)).mp tail
       exact ⟨v :: vs, by simp [size], edge, of_decide_eq_true fresh, route⟩
     · rintro ⟨rest, size, route⟩
@@ -53,7 +53,7 @@ theorem finish_iff (adjacent : Nat → List Nat) (origin steps current : Nat) (u
       | cons v vs =>
         obtain ⟨edge, fresh, tail⟩ := route
         apply List.any_eq_true.mpr
-        exact ⟨v, edge, Bool.and_eq_true.mpr ⟨decide_eq_true fresh,
+        exact ⟨v, edge, Bool.and_eq_true_iff.mpr ⟨decide_eq_true fresh,
           (ih v (v :: used)).mpr ⟨vs, Nat.succ.inj size, tail⟩⟩⟩
 
 def HasSimpleCycle (adjacent : Nat → List Nat) (order length : Nat) : Prop :=
@@ -82,7 +82,7 @@ theorem validGraph_sound (adjacent : Nat → List Nat) (order : Nat)
     (checked : validGraph adjacent order = true) (u : Nat) (inside : u < order) :
     (adjacent u).Nodup ∧ u ∉ adjacent u ∧ ∀ v ∈ adjacent u, v < order ∧ u ∈ adjacent v := by
   have row := List.all_eq_true.mp checked u (List.mem_range.mpr inside)
-  obtain ⟨simple, edges⟩ := Bool.and_eq_true.mp row
+  obtain ⟨simple, edges⟩ := Bool.and_eq_true_iff.mp row
   obtain ⟨distinct, irreflexive⟩ := of_decide_eq_true simple
   exact ⟨distinct, irreflexive, fun v member => of_decide_eq_true (List.all_eq_true.mp edges v member)⟩
 
