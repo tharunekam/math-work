@@ -1,0 +1,72 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (988ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (1.0s)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (923ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.2s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseySignedPartialSplitting.olean RamseySignedPartialSplitting.lean
+RamseySignedPartialSplitting.lean:31:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.split_symm`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseySignedPartialSplitting.lean:44:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.fiber_no_common`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseySignedPartialSplitting.lean:163:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.projected_sign`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.SignedPartialSplitting.split_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.fiber_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.split_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.splitVertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.unsplit_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projection_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projected_unsplit_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SignedPartialSplitting.projected_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.oversized_split_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseySplitHallCapacity.olean RamseySplitHallCapacity.lean
+RamseySplitHallCapacity.lean:25:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SplitHallCapacity.mem_splitBlocked`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.SplitHallCapacity.mem_unsplitBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.mem_splitBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.projected_sign_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.projected_hall_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.rankLE_of_hall_signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.oversized_split_forces_hall_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SplitHallCapacity.avoid_of_restricted_card_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseySplitHallAttainment.olean RamseySplitHallAttainment.lean
+RamseySplitHallAttainment.lean:29:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SplitHallAttainment.no_edge_on_independent_labels`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.SplitHallAttainment.referenceLabel_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallAttainment.referenceLabel_false_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SplitHallAttainment.no_edge_on_independent_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallAttainment.no_cross_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallAttainment.hall_profile_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallAttainment.rankLE_iff_hall_signing' depends on axioms: [propext, Classical.choice, Quot.sound]
