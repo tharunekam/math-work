@@ -84,4 +84,61 @@ for(let i=0;i<1;i++){
     }
   }
 }
-console.log(JSON.stringify({recurrences,operatorBounds,paritySymmetries,parityRows,conditionalFrechet,walshBudgets,layerMixtures,faceProducts},null,2));
+
+// Two-point row translation laws, with one independent fair bit per axis.
+// Counts below use raw rooted squares. Every geometric square occurs four times.
+let translationModels=0, translatedGraphs=0, conditionalPairBounds=0;
+let projectedRows=0, entropyZeroBounds=0;
+for (const n of [3,4]) {
+  const N=1<<n, rowSize=N>>1, pairCount=n*(n-1)/2;
+  const models=n===3 ? Array.from({length:4096},(_,i)=>BigInt(i)):
+    [0n,0xffffffffn,0xe7dbe77en,0x6bd69bcdn];
+  if(n===4) {
+    let seed=31781517;
+    for(let k=0;k<128;k++) {
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      models.push(BigInt(seed));
+    }
+  }
+  for(const model of models) {
+    const edge=(i,x)=>{
+      const e=(x&((1<<i)-1))+((x>>(i+1))<<i);
+      return Number((model>>BigInt(i*rowSize+e))&1n);
+    };
+    const disps=Array.from({length:n},(_,i)=>1<<((i+1)%n));
+    const A=Array.from({length:n},(_,i)=>Array.from({length:N},(_,x)=>
+      edge(i,x)+edge(i,x^disps[i])));
+    let independent=0, L2=0;
+    for(let x=0;x<N;x++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++) {
+      const both=(a,b)=>edge(a,x)*edge(a,x^(1<<b))+
+        edge(a,x^disps[a])*edge(a,x^disps[a]^(1<<b));
+      const a=A[i][x],b=A[j][x], da=A[i][x^(1<<j)]-a,
+        db=A[j][x^(1<<i)]-b, gi=both(i,j),gj=both(j,i);
+      check(gi*gj>=Math.max(0,2*a-2)*Math.max(0,2*b-2)-2*(Math.abs(da)+Math.abs(db)),
+        "independent conditional pair lower bound");
+      conditionalPairBounds++;independent+=gi*gj; L2+=da*da+db*db;
+    }
+    let fourier=0;
+    for(let i=0;i<n;i++)for(let s=1;s<N;s++) {
+      let coeff=0;
+      for(let x=0;x<N;x++)coeff+=(pop(x&s)%2?-1:1)*A[i][x];
+      fourier+=4*pop(s)*coeff*coeff;
+    }
+    check(fourier===N*L2,"Parseval of translated rows");projectedRows+=n;
+    let total=0,zero=0;
+    for(let z=0;z<N;z++) {
+      const f=(i,x)=>edge(i,x^((z&(1<<i))?disps[i]:0));
+      let full=0;
+      for(let x=0;x<N;x++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
+        full+=f(i,x)*f(i,x^(1<<j))*f(j,x)*f(j,x^(1<<i));
+      total+=full;if(full===0)zero++;translatedGraphs++;
+    }
+    const den=4*N*pairCount, power=BigInt(Math.floor(n/2));
+    check(4*total===N*independent,"independent shifts and rooted face count");
+    check(BigInt(zero)*BigInt(den)**power<=BigInt(N)*BigInt(den-independent)**power,
+      "matching entropy bound for square-free shifts");
+    entropyZeroBounds++;translationModels++;
+  }
+}
+
+console.log(JSON.stringify({recurrences,operatorBounds,paritySymmetries,parityRows,conditionalFrechet,walshBudgets,layerMixtures,faceProducts,translationModels,translatedGraphs,conditionalPairBounds,projectedRows,entropyZeroBounds},null,2));

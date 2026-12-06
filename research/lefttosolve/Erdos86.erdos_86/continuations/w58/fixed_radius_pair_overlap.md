@@ -82,3 +82,31 @@ For a prescribed family of finite shifts \(z_i\), replace each row by \(f_i(x+z_
 Indeed the two fresh occupied-pair flags then cannot both be one. Translation invariance removes the common shift \(z_i\), and their invariance under both marked flips removes the marked coordinates from \(z_i+z_j\). The lower bound forces the claimed separation. This conclusion concerns a deterministic family of shifts applied to the law.
 
 The finite calculations in `fixed_radius_pair_overlap.js` test the Krawtchouk recurrence and its operator bound, parity-conditioned row moments, and the exact shell mixtures on two complete four-dimensional rows. The corresponding JSON contains the assertion counts.
+
+## Independent perturbations and the cost of coordinating the shifts
+
+There is a complementary finite bound for row shifts with prescribed, possibly different laws. Let \(Z_i\) be independent with laws \(\nu_i\) on the vertex group, \(a_i(x)=\mathbb E f_i(x+Z_i)\), and \(b_i(x)=(2a_i(x)-1)_+\). Denote by \(c\) the expected full-square fraction after these shifts, and put
+\[
+ \eta^2=\frac{4}{n(n-1)}\sum_i\sum_S |S|\,|\widehat\nu_i(S)|^2|\widehat f_i(S)|^2.
+\]
+Here \(\widehat\nu_i(S)=\mathbb E\chi_S(Z_i)\); each row ignores its own bit. Then
+\[
+ c\ \ge\ \frac{n\mu_n^2-1}{n-1}-2\eta.
+\]
+Indeed the conditional double-edge probability for row \(i\) at \(x\) is at least
+\((a_i(x)+a_i(x+e_j)-1)_+\ge b_i(x)-|a_i(x+e_j)-a_i(x)|\).
+Independence gives the product of the two conditional double-edge probabilities. Completing the diagonal in the product average gives the first term, as \(\mathbb E_{x,i}b_i\ge\mu_n\). Parseval and Cauchy bound the average absolute difference by \(\eta\). In particular for independent bit flips of probability \(0<\theta\le1/2\) in each shift,
+\[
+ \eta^2\le \frac{1}{n-1}\max_{s\ge1}s(1-2\theta)^{2s}
+ \le \frac{1}{4e(n-1)\theta}.
+\]
+The first inequality uses the variance bound \(1/4\) on each row, and the second uses \(1-2\theta\le e^{-2\theta}\). Thus perturbations altering a divergent expected number of coordinates in a row create expected full-square fraction at least \(\mu_n^2-o(1)\), even when the fraction of flipped bits tends to zero.
+
+A relative-entropy inequality turns this mean estimate into a probability and dependence bound. Suppose an arbitrary law \(P\) of the full shift tuple gives expected full-square fraction \(q\). With \(Q=\bigotimes_i\nu_i\) and natural logarithms,
+\[
+ D(P\|Q)\ge \lfloor n/2\rfloor\,
+ D\bigl(\operatorname{Bern}(q)\,\|\,\operatorname{Bern}(c)\bigr).
+\]
+For a matching of the axis set, relative entropy to a product measure dominates the sum of the relative entropies of its two-coordinate marginals to the corresponding independent pairs. On each pair, adjoin an independent uniform root and read off the resulting full-square bit. Data processing bounds that marginal entropy below by the binary relative entropy of the two pairwise full-square probabilities. Average over uniform maximum matchings and apply joint convexity. This proof works even when the one-row marginals of \(P\) differ from those of \(Q\).
+
+In particular independent shifts give a square-free graph with probability at most \((1-c)^{\lfloor n/2\rfloor}\), by conditioning \(Q\) on that event. More generally the same conditioning bounds the probability of a full-square fraction at most \(u<c\) by \(\exp[-\lfloor n/2\rfloor D(\operatorname{Bern}(u)\|\operatorname{Bern}(c))]\). When \(P\) has the prescribed one-row marginals and produces a square-free graph, the first entropy is the joint dependence among its shifts. For a superhalf sequence and the above bit noise it must grow linearly in the number of directions. For independent uniform shifts of exactly \(k\) bits per row, the same bound \(c\ge\mu_n^2-o(1)\) holds for arbitrary graphs whenever \(m=\min(k,n-k)\to\infty\). Complement both shifts if \(k>n/2\). Their Hamming distance is \(2m-2X\), where \(X\) is the intersection size of two independent uniform \(m\)-sets. Its mean is \(m^2/n\) and variance at most \(m\), by sampling without replacement. After excluding the marked two axes the radius still tends to infinity in probability, with mean-distance upper bound \(n/2\) before that exclusion. With probability tending to one it is at most \(n/2+n^{3/4}\). Conditional on its fresh size and the two axes, its fresh part is uniform. For radii just above \(d/2\), compare to the nearest radius of the same parity at most \(d/2\). The two-step operator estimate above costs \(O((n^{3/4}+2)/n)=o(1)\). The fixed-shell theorem and its uniform error then give the assertion for the full mixture.
