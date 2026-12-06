@@ -92,7 +92,7 @@ theorem pentagonRegion_card_le_five_degree {V : Type*} [Fintype V]
     have nextMem : f (i + 1) ∈ G.neighborFinset (f i) :=
       (G.mem_neighborFinset _ _).mpr (f.toHom.map_adj (next_on_pentagon i))
     dsimp only [piece]
-    rw [Finset.card_erase_of_mem nextMem]
+    rw [Finset.card_erase_of_mem nextMem, G.card_neighborFinset_eq_degree]
     exact Nat.sub_le_sub_right (degreeBound i) 1
   have cover : ∀ x ∈ pentagonRegion G S f,
       x ∈ (∅ : Finset V) ∨ ∃ i ∈ indices, x ∈ piece i := by

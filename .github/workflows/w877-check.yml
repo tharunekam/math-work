@@ -6,6 +6,10 @@ name: Check W877 Erdős 159 research lemmas
       - .github/workflows/w877-check.yml
       - research/math-fleet/workers/w877/lean/PentagonCorona.lean
       - research/math-fleet/workers/w877/lean/PackingLemmas.lean
+      - research/math-fleet/workers/w877/lean/PackingCount.lean
+      - research/math-fleet/workers/w877/lean/DegreeTrim.lean
+      - research/math-fleet/workers/w877/lean/AnticompleteOrder.lean
+      - research/math-fleet/workers/w877/lean/AnticompletePower.lean
       - research/math-fleet/workers/w877/lean/Erdos159DegreeRescale.lean
 permissions:
   contents: read
@@ -16,6 +20,8 @@ jobs:
     timeout-minutes: 120
     env:
       SOURCE_DIR: research/math-fleet/workers/w877/lean
+      W41: 161cb79e71fd63fb864c3c93bf0600bb1512dfc4
+      W41_PACKET: research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159
       REGISTRY: 759dc04327bb6070792d5a507e4486d543b44071
       REDUCTION_SHA256: 71faddbaa6ac6190a420efbac0b76c1413de786de76e1b38b00228f951769cae
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -37,6 +43,34 @@ jobs:
           ref: ${{ env.FORMAL }}
           path: formal
           persist-credentials: false
+      - name: Check out the immutable W41 research inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        with:
+          ref: 161cb79e71fd63fb864c3c93bf0600bb1512dfc4
+          path: w41
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4IndependentCounting.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4EdgeBound.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4AnchorCapacity.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4AnchorGraph.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PentagonSphereGeometry.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PentagonSphereCounting.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4GirthSixOrder.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4ExactSphereMatching.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4ExactSphereCounting.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4NoFourFiveOrder.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PentagonDeletion.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PentagonPacking.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/CanonicalErdos159R2.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4DegreeNormalization.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4StarPadding.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4HighDegreeNormalization.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4RamseyLowerBound.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4CanonicalDegreeBridge.lean
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PentagonPackingPower.lean
       - name: Install the pinned Lean release and Mathlib cache
         shell: bash
         run: |
@@ -80,7 +114,70 @@ jobs:
           modules = {
               "PentagonCorona": "PentagonCorona",
               "PackingLemmas": "PentagonCorona",
+              "PackingCount": "PentagonCorona",
+              "DegreeTrim": "Erdos159Research",
+              "AnticompleteOrder": "Erdos159Research",
+              "AnticompletePower": "Erdos159Research",
               "Erdos159DegreeRescale": "Erdos159DegreeRescale",
+          }
+          required_names = {
+              "PentagonCorona": [
+                  "PentagonCorona.markedPentagons_disjoint",
+                  "PentagonCorona.mem_leafSet_iff_avoids",
+                  "PentagonCorona.leafSet_independent",
+                  "PentagonCorona.independent_card_le",
+                  "PentagonCorona.indepNum_graph",
+                  "PentagonCorona.indepNum_after_deletion",
+                  "PentagonCorona.deleting_marked_pentagons_preserves_indepNum",
+                  "PentagonCorona.no_four_cycle",
+                  "PentagonCorona.five_cycle_core",
+              ],
+              "PackingLemmas": [
+                  "PentagonCorona.unique_line_layer_after_point_deletion",
+                  "PentagonCorona.exists_anticomplete_pentagon_remainder",
+                  "PentagonCorona.uncovered_iff_leaf",
+                  "PentagonCorona.maximal_packing_remainder_eq_leafSet",
+              ],
+              "PackingCount": [
+                  "PentagonCorona.exists_counted_anticomplete_packing",
+                  "PentagonCorona.pentagonRegion_card_le_five_degree",
+              ],
+              "DegreeTrim": [
+                  "Erdos159Research.card_le_twice_low_degree_card",
+              ],
+              "AnticompleteOrder": [
+                  "Erdos159Research.order_le_of_anticomplete_packing_bound",
+              ],
+              "AnticompletePower": [
+                  "Erdos159Research.order_power_of_anticomplete_packing_bound",
+              ],
+              "Erdos159DegreeRescale": [
+                  "Erdos159DegreeRescale.degree_card_lt",
+                  "Erdos159DegreeRescale.uniform_of_degree_capped",
+                  "Erdos159DegreeRescale.high_of_degree_capped",
+                  "Erdos159DegreeRescale.root_of_degree_capped",
+              ],
+          }
+          w41_inputs = {
+              "C4IndependentCounting": "69379ef56e0f03e314fec3d14622991b22f8982b895ea1292aa676f7aa63abab",
+              "C4EdgeBound": "3c571b30cf4ae15673bbd0489fc4a7ff96bb702fcfc4bba67450c2b952787a2e",
+              "C4AnchorCapacity": "50403d1309343472881235b8fa7fe7efd7b0c650f2e1d5dbd4dfc5494dbdac1e",
+              "C4AnchorGraph": "ea407145bbb594293d1bbe016f1e73f8e126850199760982cb907e841f8a25df",
+              "C4PentagonSphereGeometry": "a21e10479e147adbd48774c26eb70cad120e84a1a1612d6441deab2a9c3913a2",
+              "C4PentagonSphereCounting": "aa819eca802255ecf163fc802a29dee2d2c7cbc6bc42482cc7e90397df0185e4",
+              "C4GirthSixOrder": "591ec33e8313ea09a1249202d0419e98705e79e89731fad9cad79ac315f3c58c",
+              "C4ExactSphereMatching": "231843c9c4db2dd62bb9920352335bcd988ae4d4e86a4a6943418b45c82e868c",
+              "C4ExactSphereCounting": "c13f002f21a90ade03401511c9c695bd399c270898be93a2f33e356c46a3bdec",
+              "C4NoFourFiveOrder": "11b476e37c725e80c1e71581ba31d870da6effb3c97806b2a2f2be7918b260c4",
+              "C4PentagonDeletion": "e09613946f018ff0758dc80652daac94d7adea30047f965c96d7ba50af763928",
+              "C4PentagonPacking": "b0a28547b1e2009e27cd87ee5e4b6976d13443c231c65be40a17f75c36e400d9",
+              "CanonicalErdos159R2": "71faddbaa6ac6190a420efbac0b76c1413de786de76e1b38b00228f951769cae",
+              "C4DegreeNormalization": "dd4e6bc307623b65faa61948ef59ca11622e443293f208bae1cc12a26347623a",
+              "C4StarPadding": "5c99e0b16cd449ac3fbf04c3341bbe99f8153b283427ddc44392b93440b0afe2",
+              "C4HighDegreeNormalization": "9e6bc75dc103b36a72c2b43d3a8e64dbaf3d707c0f20acc3dcf62df7ca900965",
+              "C4RamseyLowerBound": "81999abeab00b021d95aa10db49835c2edd09e439af12ed99824f37f2dc37d0f",
+              "C4CanonicalDegreeBridge": "a221cae48d030b0f05a35b6db654435424c2ba703dfd5e13e4f6c2d9a9269aa0",
+              "C4PentagonPackingPower": "ffdc6e6954aeebd91df3f6166d08ccd8001e0224ac4301a98c8d980fd5ae9b03",
           }
 
           def digest(path):
@@ -111,6 +208,8 @@ jobs:
                   not n.startswith(namespace + ".") for n in expected
               ):
                   raise ValueError("missing, duplicate or wrongly qualified #print axioms directive")
+              if set(expected) != set(required_names[name]):
+                  raise ValueError(f"public audit set changed for {name}: {sorted(expected)}")
               allowed = {"propext", "Classical.choice", "Quot.sound"}
               actual = {}
               for n, raw in re.findall(
@@ -151,13 +250,14 @@ jobs:
 
           write_json(receipt / "environment.json", {
               "worker": os.environ["GITHUB_SHA"], "formal_conjectures": os.environ["FORMAL"],
-              "mathlib": os.environ["MATHLIB"], "registry": os.environ["REGISTRY"],
+              "mathlib": os.environ["MATHLIB"], "registry": os.environ["REGISTRY"], "w41": os.environ["W41"],
               "lean_toolchain": (formal / "lean-toolchain").read_text().strip(),
               "lake_manifest_sha256": digest(formal / "lake-manifest.json"),
           })
           outcomes["lean-version"] = "passed" if execute("lean-version", ["lean", "--version"]) == 0 else "failed"
           compile_helper("PentagonCorona")
           compile_helper("PackingLemmas")
+          compile_helper("PackingCount")
 
           # The degree implication is independent of the two packing modules.
           try:
@@ -185,6 +285,66 @@ jobs:
           except (OSError, ValueError) as error:
               outcomes["degree-prerequisites"] = f"failed: {error}"
           compile_helper("Erdos159DegreeRescale")
+          # The historical modules and the registered reduction come from different
+          # repositories. Check each revision independently so neither can mask a
+          # failure in the other. W41's separate R2 copy is imported only by W41.
+          source159 = lean_lib / "FormalConjectures/ErdosProblems/159.olean"
+          if not source159.is_file():
+              execute("build-formal-159", ["lake", "build", "FormalConjectures.ErdosProblems.«159»"])
+          w41_checkout = workspace / "w41"
+          w41_dir = w41_checkout / os.environ["W41_PACKET"]
+          git_w41 = subprocess.run(["git", "-C", str(w41_checkout), "rev-parse", "HEAD"], text=True, capture_output=True)
+          pinned_w41 = git_w41.returncode == 0 and git_w41.stdout.strip() == os.environ["W41"]
+          (receipt / "w41-revision.txt").write_text(git_w41.stdout + git_w41.stderr)
+
+          for name, expected_sha in w41_inputs.items():
+              label = "w41-" + name
+              check = receipt / label
+              check.mkdir(exist_ok=True)
+              try:
+                  if not pinned_w41:
+                      raise ValueError("W41 checkout does not match the pinned commit")
+                  source = w41_dir / (name + ".lean")
+                  if digest(source) != expected_sha:
+                      raise ValueError("historical module digest mismatch")
+                  target = formal / source.name
+                  shutil.copyfile(source, target)
+                  (check / "source.sha256").write_text(f"{expected_sha}  {target.name}\n")
+                  olean = lean_lib / (name + ".olean")
+                  status = execute(label, ["lake", "env", "lean", "-DwarningAsError=true",
+                                           "-o", str(olean.relative_to(formal)), target.name])
+                  if status or not olean.is_file():
+                      raise ValueError(f"compiler exit {status}; olean exists={olean.is_file()}")
+                  (check / "olean.sha256").write_text(f"{digest(olean)}  {olean.name}\n")
+                  outcomes[label] = "passed"
+              except (OSError, ValueError) as error:
+                  outcomes[label] = f"failed: {error}"
+              print(label, outcomes[label], flush=True)
+
+          # These three externally proved inputs are the mathematical bounds used
+          # by the W877 order and exponent arguments. Audit their axiom closures as well.
+          prior_name = "W41RequiredAudits"
+          required_names[prior_name] = [
+              "Erdos159Research.degree_square_sum_le_twice_card_sq",
+              "Erdos159Research.no_pentagon_induce_finset_order_bound",
+              "Erdos159Research.pentagon_remainder_le_three_halves",
+          ]
+          prior = formal / (prior_name + ".lean")
+          prior.write_text("import C4EdgeBound\nimport C4PentagonDeletion\nimport C4PentagonPackingPower\n\n"
+                           + "".join("#print axioms " + n + "\n" for n in required_names[prior_name]))
+          try:
+              label = receipt / prior_name
+              status = execute(prior_name, ["lake", "env", "lean", "-DwarningAsError=true", prior.name])
+              if status:
+                  raise ValueError(f"compiler exit {status}")
+              log = (label / "stdout.log").read_text() + "\n" + (label / "stderr.log").read_text()
+              audit(prior_name, "Erdos159Research", prior, log)
+              outcomes[prior_name] = "passed"
+          except (OSError, ValueError) as error:
+              outcomes[prior_name] = f"failed: {error}"
+
+          for name in ("DegreeTrim", "AnticompleteOrder", "AnticompletePower"):
+              compile_helper(name)
           write_json(receipt / "summary.json", outcomes)
           print(json.dumps(outcomes, indent=2), flush=True)
           if any(outcome != "passed" for outcome in outcomes.values()):
