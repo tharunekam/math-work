@@ -61,10 +61,10 @@ private theorem from_bits (w : Nat → Bool) (u : Nat → Bool) (z : Nat)
 /-- A single represented output outside the exceptional dictionary
 has every one of its 2^k packed codes, with exactly the original
 input width M. -/
-theorem all_codes_bank (w : Nat → Bool) (M k m r x : Nat) (positive : 0<k)
+theorem all_codes_forced (w v : Nat → Bool) (M k m r x : Nat) (positive : 0<k)
     (width : M+k=r+5*k*m) (hx : x<2^M)
     (outside : rows w x k∉bank (2^(5*k)) (missing k) (2^r) m) (a : Nat) (ha : a<2^k) :
-    ∃ z, z<2^M ∧ label w k z=(rows w x k,a) := by
+    ∃ z, z<2^M ∧ label v k z=(rows w x k,a) := by
   let X := cells w x
   have ex := physical w x
   have bx : Bounded (X 0) M := bits_bounded x M hx
@@ -72,27 +72,33 @@ theorem all_codes_bank (w : Nat → Bool) (M k m r x : Nat) (positive : 0<k)
     rw [← Nat.pow_mul,← Nat.pow_add,← width]
     exact output_bound w M k x hx
   have good := complete_or_bank ex k (2^r) m (rows w x k) positive bn (fun _ => rfl) ⟨M,bx⟩
-  have full := (good.resolve_left outside) w a.testBit
-  let u := lift w a.testBit k (X k)
-  have ey := simulate_evolves w u
-  have final : simulate w u k=X k := full.2.1
+  have full := (good.resolve_left outside) v a.testBit
+  let u := lift v a.testBit k (X k)
+  have ey := simulate_evolves v u
+  have final : simulate v u k=X k := full.2.1
   have ub : Bounded u M := (width_iff ey M k full.1).mpr (by
     rw [final]
     exact finite_time ex M bx k)
   let z := pack u M 0
   have small : z<2^M := packed_bound _ _ _
-  have trajectory := from_bits w u z (packed_bits u M ub)
+  have trajectory := from_bits v u z (packed_bits u M ub)
   refine ⟨z,small,Prod.ext ?_ ?_⟩
-  · change rows w z k=rows w x k
+  · change rows v z k=rows w x k
     apply Nat.eq_of_testBit_eq
     intro j
     exact (trajectory k j).trans (congrFun final j)
-  · change history w k z=a
+  · change history v k z=a
     apply Nat.eq_of_testBit_eq
     intro i
     by_cases inside : i<k
     · rw [history,packed_value _ _ _ _ inside,Nat.zero_add,trajectory,full.2.2 i inside]
     · rw [bits_bounded _ k (history_bound _ _ _) i (by omega),bits_bounded a k ha i (by omega)]
+
+theorem all_codes_bank (w : Nat → Bool) (M k m r x : Nat) (positive : 0<k)
+    (width : M+k=r+5*k*m) (hx : x<2^M)
+    (outside : rows w x k∉bank (2^(5*k)) (missing k) (2^r) m) (a : Nat) (ha : a<2^k) :
+    ∃ z, z<2^M ∧ label w k z=(rows w x k,a) := by
+  exact all_codes_forced w w M k m r x positive width hx outside a ha
 
 theorem all_codes (w : Nat → Bool) (M k m x : Nat) (positive : 0<k)
     (width : M+k=5*k*m) (hx : x<2^M)
@@ -103,6 +109,7 @@ theorem all_codes (w : Nat → Bool) (M k m x : Nat) (positive : 0<k)
 #print axioms history_bound
 #print axioms output_bound
 #print axioms label_injective
+#print axioms all_codes_forced
 #print axioms all_codes_bank
 #print axioms all_codes
 end W51.WallIntegerFibre

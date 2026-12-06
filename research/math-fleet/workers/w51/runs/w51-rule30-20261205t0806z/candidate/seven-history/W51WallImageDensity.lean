@@ -12,7 +12,7 @@ def outputs (w : Nat → Bool) (M k : Nat) : List Nat :=
   (List.range (2^(M+k))).filter (fun y =>
     (List.range (2^M)).any (fun x => rows w x k == y))
 
-private theorem output_spec (w : Nat → Bool) (M k y : Nat) :
+theorem output_spec (w : Nat → Bool) (M k y : Nat) :
     y∈outputs w M k ↔ ∃ x, x<2^M ∧ rows w x k=y := by
   simp only [outputs,List.mem_filter,List.mem_range,List.any_eq_true,beq_iff_eq]
   constructor
@@ -93,5 +93,6 @@ theorem image_sandwich (w : Nat → Bool) (M k m r : Nat) (positive : 0<k)
   rw [rect_length,List.length_append,al,rect_length,bl] at h2
   exact ⟨h1,h2⟩
 
+#print axioms output_spec
 #print axioms image_sandwich
 end W51.WallImageDensity
