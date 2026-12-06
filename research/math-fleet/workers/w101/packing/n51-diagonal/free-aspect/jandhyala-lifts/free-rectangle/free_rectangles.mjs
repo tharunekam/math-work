@@ -2,7 +2,7 @@ import { contactGraph, inverseInteger } from '../../resta34/contact_lifts.mjs';
 import { selectFrameBasis } from '../../diverse-tilings/diverse_contact_lifts.mjs';
 
 // All ±1 orientations of the independent tile equations; pin one physical tile's width.
-export function freeRectangles(tiles, allowed, limit, exhaustive = false) {
+export function freeRectangles(tiles, allowed, limit, exhaustive = false, owners = null) {
   const G = contactGraph(tiles);
   const basis = selectFrameBasis(G);
   if (!basis.fullRank) throw Error('More than one free scale');
@@ -50,10 +50,11 @@ export function freeRectangles(tiles, allowed, limit, exhaustive = false) {
     if(val(b)-val(a)!==U)throw Error('Pin failed');
     integral++;
     const W=x[G.endx],H=x[G.endy];if(W<1||H<1||W>limit||H>limit)return;
-    const seen=new Set(),boxes=[];let area=0,mask=0n;
+    const seen=new Set(),boxes=[];let area=0,mask=0n,eligible=-1n;
     for(const [a,b,c,d] of G.regions){
       const X=val(a),Y=val(c),w=val(b)-X,h=val(d)-Y,k=Math.min(w,h);
       if(!labels.has(k)||seen.has(k)||Math.abs(w-h)!==1||X<0||Y<0||X+w>W||Y+h>H)return;
+      if(owners){eligible &= owners[k] || 0n;if(!eligible)return;}
       seen.add(k);boxes.push([k,X,Y,w,h]);area+=w*h;mask|=1n<<BigInt(k-1);
     }
     if(area!==W*H)return;
@@ -63,7 +64,7 @@ export function freeRectangles(tiles, allowed, limit, exhaustive = false) {
     }
     physical++;
     const hex=mask.toString(16), key=[Math.min(W,H),Math.max(W,H),hex].join('/');
-    if(!found.has(key))found.set(key,{key,geometry:[W,H,boxes],orientations:[l,r],pinWidth:U});
+    if(!found.has(key))found.set(key,{key,geometry:[W,H,boxes],owners:owners ? eligible.toString(16) : undefined,orientations:[l,r],pinWidth:U});
   }
   for(let r=0;r<2**(m-s);r++)for(const U of widths){
     let c=0;for(const j of pivots)c=c*D+mod(-R[r*n+j]-U*B[j][m]);
