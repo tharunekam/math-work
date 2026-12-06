@@ -1,0 +1,31 @@
+name: W843 read the original analytic compiler output and current W245 filing priority
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-original-analytic-diagnostics.yml'
+      - 'research/math-fleet/workers/w843/research/original-analytic-diagnostics/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  originals:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w843/research/original-analytic-diagnostics/
+      - name: Validate both original ZIPs, emit complete Lean diagnostics, read the live six-path map
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I 'research/math-fleet/workers/w843/research/original-analytic-diagnostics/read.py' original-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-original-analytic-and-w245-${{ github.sha }}
+          path: original-results/
+          if-no-files-found: error
+          retention-days: 30
