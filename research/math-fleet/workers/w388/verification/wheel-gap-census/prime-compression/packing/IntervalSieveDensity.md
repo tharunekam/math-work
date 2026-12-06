@@ -48,3 +48,20 @@ $$
  W_y\le(4(\sigma+3)+o(1))\,yL_2/L^2
 $$
 along those $y$. This gives a necessary small-survivor condition on any near-quadratic unrestricted extremal sequence. It gives no implication to the existence of exceptional zeros.
+
+
+## An unconditional constraint on primes used in a long cover
+
+Assume $y\to\infty$, $y\ge k^2/(\log k)^{\sigma+o(1)}$ for some fixed $\sigma\ge0$, and an interval of $y+1$ sites is fully covered by at most $k$ distinct prime rows. The signed-modulus and freely assigned versions agree by the Chinese remainder theorem. The known quadratic estimate gives $y\ll k^2$. Write $w=k\log k$ and retain $z=\sqrt{y/\log y}$. Let $P$ be **any** chosen covering subfamily of at most $k$ rows. Then
+$$
+ \sum_{\substack{p\in P\\z<p\le w}}\frac1p
+ \ge(1-o(1))\frac{\log\log y}{\log y},\qquad
+ |P\cap(z,w]|\ge\frac{\sqrt y}{(\log y)^{1+o(1)}}.
+$$
+The same two bounds hold if we count only the rows that hit at least one of the survivors of the initial cutoff sieve.
+
+To see this, first fill all unspecified rows through $z$. Inequality (1.12) of Banks–Ford–Tao, attributed there to Iwaniec's linear sieve, leaves at least $(4-o(1))yL_2/L^2$ sites in every assignment. No survivor can be covered by an original small row. Primes of $P$ beyond $w$ remove only $O(y/L^2)$ sites in total by the quotient-sieve argument above. For $z<p\le w$, the pointwise BFT progression capacity is at most $(4+o(1))y/(pL)$ uniformly, since $\log p=L/2+O_\sigma(L_2)+o(L_2)$. Add only the rows which hit the old survivors and compare with the required survivor count. This proves the reciprocal mass bound, without any supposition on the phases or on a distribution of gaps.
+
+For every fixed $\eta\in(0,1/2)$, put $v=zL^{1/2-\eta}$. The reciprocal sum of **all** primes in $(z,v]$ is $(1-2\eta+o(1))L_2/L$ by Mertens' estimate, and $v<w$ eventually. The covering rows in $(v,w]$ must therefore contribute at least $(2\eta-o(1))L_2/L$. As each term is at most $1/v$, they number at least $(2\eta-o(1))\sqrt y\,L_2/L^{1+\eta}$. Since $\eta$ is arbitrary the claimed cardinality follows. Furthermore the full reciprocal stock of $(z,w]$ is at most $(\sigma+3+o(1))L_2/L$. At least $1/(\sigma+3)-o(1)$ of its reciprocal mass is therefore required among the effective covering rows.
+
+For a genuine primorial cover, take $k=\pi(x)$ and use the rows through $x$. The same conclusion applies to any subcover; alternatively use $w=x$ directly since $x\sim k\log k$. It records a required population of effective primes in the critical band in every hypothetical near-quadratic maximal cover. It places no restriction on such a sequence if the actual maxima are much smaller. These are paper deductions from the cited published bounds.
