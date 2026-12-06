@@ -75,13 +75,13 @@ function force(st,limit,prime) {
     edges:rows.filter(t=>st.b<t.q&&t.q<=cutoff&&!EXCLUDED.has(t.q)).sort((a,b)=>a.q-b.q)};
 }
 
-function census(root,limit) {
+function census(root,limit,observe) {
   if(!Number.isSafeInteger(limit)||limit<2||limit>1e9)throw Error("Unsupported finite prime horizon");
   const prime=primeTable(limit),pending=[{...root,first:"root"}],seen=new Set(),byFirst={},byThrees={},byLevel={};
   let edges=0,terminal=0,unresolvedLeaves=0,maxPrime=0,rootCertificate;
   while(pending.length) {
     const state=pending.pop(),key=[state.level,state.b,state.c,state.D,state.X.join(",")].join("|");
-    if(seen.has(key))continue;seen.add(key);
+    if(seen.has(key))continue;seen.add(key); if(observe)observe(state,key);
     byFirst[state.first]=(byFirst[state.first]||0)+1;
     byThrees[state.c]=(byThrees[state.c]||0)+1;
     byLevel[state.level]=(byLevel[state.level]||0)+1;
