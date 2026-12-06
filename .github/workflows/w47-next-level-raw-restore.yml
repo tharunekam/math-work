@@ -1,0 +1,30 @@
+name: W47 next-level raw replay and restoration
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-next-level-raw-restore.yml']
+permissions:
+  contents: write
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: fixed
+            destination: next-support-six-targets
+          - kind: hybrid
+            destination: next-level-hybrid
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+      - run: python3 -m pip install numpy==2.3.5
+      - run: bash research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/next-level-hybrid/restore_next_raw.sh "${RUNNER_TEMP}/w47-next" "${{ matrix.kind }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-next-level-${{ matrix.kind }}
+          path: ${{ runner.temp }}/w47-next
+      - run: bash research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/next-level-hybrid/publish_next_raw.sh "${RUNNER_TEMP}/w47-next" "${{ matrix.destination }}"
