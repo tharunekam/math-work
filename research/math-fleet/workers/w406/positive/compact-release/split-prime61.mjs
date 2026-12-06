@@ -318,12 +318,15 @@ if (sha256(original) !== 'efdba341393fcf89c3316f2f89bf80a1754363bf7095e4552da54d
   'unexpected original complete proof');
 const result = splitPackets(original, readCertificates, verifier.arithmetic, 24);
 const serial = JSON.parse(JSON.stringify(result, (_, value) => typeof value === 'bigint' ? value.toString() : value));
-const source = groupDeclarations(renderPackets(original, serial), serial, 4);
+const partitioned = groupDeclarations(renderPackets(original, serial), serial, 4);
+const occurrences = partitioned.split('0<m').length - 1;
+if (occurrences !== 1) throw Error('unexpected positive scalar-check syntax');
+const source = partitioned.replace('0<m', '0 < m');
 const replay = auditPackets(original, serial, verifier.arithmetic, recoverPrices);
 if (replay.groups !== 171 || replay.total !== 3063 || replay.edges !== 3059 || replay.max_states !== 24) throw Error(
   'incomplete certificate graph');
-if (sha256(source) !== '0c7c9806cb945a6875f629b50a3c06dfa3e1576048760f73ed72a8f9e2b5a3b5' || Buffer.byteLength(
-  source) !== 523817) throw Error('reconstructed proof bytes differ');
+if (sha256(source) !== 'b5c74bfa121e7fc14c3277035c91a438cf54f4ca7317e90deff83124627a5ae8' || Buffer.byteLength(
+  source) !== 523819) throw Error('reconstructed proof bytes differ');
 writeFileSync(target, source);
 writeFileSync(report, JSON.stringify({
   sha256: sha256(source),
