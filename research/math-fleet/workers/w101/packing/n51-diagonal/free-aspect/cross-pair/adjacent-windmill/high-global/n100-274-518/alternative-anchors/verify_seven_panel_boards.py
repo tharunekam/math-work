@@ -113,10 +113,7 @@ def main():
                 "WindmillSquares": ["W101.CrossSquares.windmill_tiles"],
                 "SevenPanels": ["W101.CrossSquares.sevenSpiral", "W101.CrossSquares.sevenStagger"],
             }.get(name, [])
-            source = pinned(WORK/path,blob)
-            if name == "WindmillSquares" and b"#print axioms W101.CrossSquares.windmill_tiles" not in source:
-                source += b"\n#print axioms W101.CrossSquares.windmill_tiles\n"
-            check(name,source,env,wanted)
+            check(name,pinned(WORK/path,blob),env,wanted)
     except Exception as exc:
         failures.append(str(exc))
     (RESULTS/"failures.json").write_text(json.dumps(failures,indent=2))
