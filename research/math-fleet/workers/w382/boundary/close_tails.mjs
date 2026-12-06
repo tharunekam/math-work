@@ -180,38 +180,65 @@ export {censusByTail, makeSplitSearch, independentCap23, verifySplitRecord};
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const read = name => readFileSync(new URL(name,import.meta.url));
   const plan = JSON.parse(read('tail21/manifest.json'));
-  const {maxima} = witnesses(), cap = exactCap23(), rows = lateRows();
-  assert.deepEqual(independentCap23(cap),plan.capacity);
-  const requested = process.argv[2] === undefined ? null : Number(process.argv[2]);
-  if(requested!==null)assert(Number.isInteger(requested) && plan.blocks.some(v=>v.block===requested));
-  for(const block of plan.blocks){
-    if(requested!==null && requested!==block.block)continue;
-    const expected = block.file === null ? Buffer.alloc(0) : read('tail21/'+block.file);
-    assert.equal(expected.length, block.bytes);
-    assert.equal(createHash('sha256').update(expected).digest('hex'),block.sha256);
-    const lines = expected.toString('utf8').trim().split('\n').filter(Boolean);
-    const input = createHash('sha256'), wordBytes=Buffer.alloc(8);
-    let used=0;
-    const physical={roots:0,nodes:0,leaves:0,splits:0,packing_rows:0,largest:0};
-    const scan = makeSplitSearch(maxima,20,cap,(w,q,m,n,trace)=>{
-      verifySplitRecord(w,q,m,n,trace,20,cap);
-      const forest=tailProof(w,q,m,n,rows);
-      validateTail(w,q,m,n,forest,rows);
-      assert.equal(JSON.stringify([w,q,m,n,forest]),lines[used++]);
-      physical.roots++;physical.nodes+=forest.length;
-      physical.largest=Math.max(physical.largest,forest.length);
-      for(const entry of forest)if(entry[1]===0){physical.leaves++;physical.packing_rows+=entry.length-2;}
-        else physical.splits++;
-    });
-    const census=censusByTail(21,maxima,cap,w=>{
-      wordBytes.writeBigUInt64LE(BigInt(w));input.update(wordBytes);scan.left(w);
-    },block.first_high,block.stop_high);
-    assert.equal(input.digest('hex'),block.original_masks.sha256);
-    assert.equal(census.physical_words,block.original_masks.masks);
-    assert.deepEqual(census,block.census);
-    assert.deepEqual(scan.counts,block.closed);
-    assert.deepEqual(physical,block.geometry);
-    assert.equal(used,lines.length);
-    console.log(JSON.stringify({block:block.block,left_words:census.physical_words,geometric_cases:used,full_tail_proof:true}));
+  if(process.argv[2]==='geometry'){
+    const rows=lateRows();
+    let cases=0,nodes=0;
+    for(const part of plan.blocks){
+      const raw=part.file===null ? Buffer.alloc(0) : read('tail21/'+part.file);
+      assert.equal(createHash('sha256').update(raw).digest('hex'),part.sha256);
+      const records=raw.toString('utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+      assert.equal(records.length,part.geometry.roots);
+      for(const [w,q,m,need,forest] of records){
+        const board=BigInt(w)|(BigInt(q)<<45n);
+        let banned=0n;
+        for(let d=1n;3n*d<90n;d++){
+          assert.equal(board&(board>>d)&(board>>(2n*d))&(board>>(3n*d)),0n);
+          banned|=(board<<d)&(board<<(2n*d))&(board<<(3n*d));
+        }
+        assert.equal(popcount(w|0)+popcount(Math.floor(w/2**32)),21);
+        assert.equal(need,20-popcount(q));
+        assert.equal(m,(2**23-1)^Number((banned>>67n)&((1n<<23n)-1n)));
+        validateTail(w,q,m,need,forest,rows);
+        cases++;nodes+=forest.length;
+      }
+    }
+    assert.equal(cases,plan.totals.geometry.roots);
+    assert.equal(nodes,plan.totals.geometry.nodes);
+    console.log(JSON.stringify({physical_prefix_cases:cases,geometric_nodes:nodes}));
+  } else {
+    const {maxima} = witnesses(), cap = exactCap23(), rows = lateRows();
+    assert.deepEqual(independentCap23(cap),plan.capacity);
+    const requested = process.argv[2] === undefined ? null : Number(process.argv[2]);
+    if(requested!==null)assert(Number.isInteger(requested) && plan.blocks.some(v=>v.block===requested));
+    for(const block of plan.blocks){
+      if(requested!==null && requested!==block.block)continue;
+      const expected = block.file === null ? Buffer.alloc(0) : read('tail21/'+block.file);
+      assert.equal(expected.length, block.bytes);
+      assert.equal(createHash('sha256').update(expected).digest('hex'),block.sha256);
+      const lines = expected.toString('utf8').trim().split('\n').filter(Boolean);
+      const input = createHash('sha256'), wordBytes=Buffer.alloc(8);
+      let used=0;
+      const physical={roots:0,nodes:0,leaves:0,splits:0,packing_rows:0,largest:0};
+      const scan = makeSplitSearch(maxima,20,cap,(w,q,m,n,trace)=>{
+        verifySplitRecord(w,q,m,n,trace,20,cap);
+        const forest=tailProof(w,q,m,n,rows);
+        validateTail(w,q,m,n,forest,rows);
+        assert.equal(JSON.stringify([w,q,m,n,forest]),lines[used++]);
+        physical.roots++;physical.nodes+=forest.length;
+        physical.largest=Math.max(physical.largest,forest.length);
+        for(const entry of forest)if(entry[1]===0){physical.leaves++;physical.packing_rows+=entry.length-2;}
+          else physical.splits++;
+      });
+      const census=censusByTail(21,maxima,cap,w=>{
+        wordBytes.writeBigUInt64LE(BigInt(w));input.update(wordBytes);scan.left(w);
+      },block.first_high,block.stop_high);
+      assert.equal(input.digest('hex'),block.original_masks.sha256);
+      assert.equal(census.physical_words,block.original_masks.masks);
+      assert.deepEqual(census,block.census);
+      assert.deepEqual(scan.counts,block.closed);
+      assert.deepEqual(physical,block.geometry);
+      assert.equal(used,lines.length);
+      console.log(JSON.stringify({block:block.block,left_words:census.physical_words,geometric_cases:used,full_tail_proof:true}));
+    }
   }
 }
