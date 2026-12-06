@@ -115,6 +115,13 @@ def main():
     assert type(target_wave)==int and 1<=target_wave<=512
     driver=checked_blob(SOLVER_PIN,AREA/"continue.mjs")
     assert sha(driver)==request["solver_sha256"]
+    sources=request["import_sha256"]
+    assert len(sources)==17 and str(AREA/"continue.mjs") in sources
+    for name,digest in sources.items():
+        path=Path(name)
+        assert path.is_relative_to(STUDY.parents[1]) and ".." not in path.parts and path.suffix==".mjs"
+        current=path.read_bytes()
+        assert sha(current)==digest and file_at(SOLVER_PIN,path)==current, f"Unpinned geometry source {name}"
     root=json.loads(checked_blob(ROOT_PIN,AREA/"d41-1170-full-second-pencil.json"))
     refinement=json.loads(checked_blob(PHYSICAL_PIN,AREA/"d41-1170-physical-refinement.json"))
     pilot=checked_blob(PILOT_PIN,AREA/"d41-1170-d1380-1267-pilot.json")
