@@ -1,143 +1,65 @@
-name: W101 recover the million-square catalogue prefix search
+name: W101 exhaustive cover with all raw oblong squares through order eleven
 on:
   push:
     branches: [research/math-fleet/w101]
     paths:
       - '.github/workflows/w101-resume-joined-prefix.yml'
 permissions:
-  actions: write
-  contents: write
+  contents: read
 jobs:
-  resume:
+  cover:
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    env:
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5ba50c00f39d59e5dbb01038559dff8757c4c929
+          ref: f1d1342b2cae497062fcfa0c0b06345cdd197034
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w101/packing/n51-diagonal/indexed_catalogue_cover.cpp
             /research/math-fleet/workers/w101/packing/n51-diagonal/test_indexed_catalogue_cover.py
-            /research/math-fleet/workers/w101/packing/n51-diagonal/square-inventories-661564.delta
-            /research/math-fleet/workers/w101/packing/n51-diagonal/fresh_square_complements.cpp
-            /research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp
-      - name: Recover the exact prior mask stream and partial receipts
+            /research/math-fleet/workers/w101/packing/n51-diagonal/augment_catalogue.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/raw-order11-low-supplement-masks.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/raw-order11-high-complements.tsv
+            /research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+      - name: Bind the actual catalogue, exercise independent controls, and solve each prefix
         run: |
           set -euo pipefail
-          mkdir results previous
-          gh api repos/tharunekam/math-work/actions/artifacts/15948888498/zip > previous.zip
-          printf '%s  %s\n' 3fadb5c8b60e39ebf5cd564655c89a7390e1e447dd071c72002be2462b334418 previous.zip | sha256sum --check
-          unzip -q previous.zip -d previous
-          test -f previous/combined.json
-          gzip -dc previous/combined.delta.gz > combined.delta
-          python - <<'PY'
-          from pathlib import Path
-          import json,hashlib
-          r=json.loads(Path("previous/combined.json").read_text())
-          print(r)
-          b=Path("combined.delta").read_bytes()
-          assert len(b)==r["bytes"] and hashlib.sha256(b).hexdigest()==r["sha256"] and r["count"]==1047721
-          PY
-          cat previous/prefix-cover.log | tee results/previous-prefixes.txt
-          gh api repos/tharunekam/math-work/actions/artifacts/15960920388/zip > recovered-replay.zip
-          printf '%s  %s\n' 8dc477f791f863262c583ef6f5e7be47111b269efaf98bf614d70f2aa1fcd8a4 recovered-replay.zip | sha256sum --check
-      - name: Preserve and confirm both recovered archives
-        id: archive
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          from pathlib import Path
-          import base64
-          import hashlib
-          import json
-          import os
-          import time
-          import urllib.error
-          import urllib.parse
-          import urllib.request
-          
-          api = "https://api.github.com/repos/tharunekam/math-work/contents/"
-          branch = "research/math-fleet/w101"
-          headers = {
-              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
-              "Accept": "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28",
-              "User-Agent": "W101-catalogue-recovery",
-          }
-          def request(method, path, payload=None):
-              url = api + path
-              if method == "GET":
-                  url += "?ref=" + urllib.parse.quote(branch, safe="")
-              data = None if payload is None else json.dumps(payload).encode()
-              req = urllib.request.Request(url, data=data, headers=headers, method=method)
-              with urllib.request.urlopen(req, timeout=90) as response:
-                  return json.loads(response.read())
-          
-          def preserve(local, path):
-              data = Path(local).read_bytes()
-              header = ("blob " + str(len(data)) + "\0").encode()
-              expected = hashlib.sha1(header + data).hexdigest()
-              created = None
-              for attempt in range(6):
-                  try:
-                      existing = request("GET", path)
-                  except urllib.error.HTTPError as error:
-                      if error.code != 404:
-                          raise
-                      existing = None
-                  if existing is not None:
-                      if existing.get("sha") != expected:
-                          raise RuntimeError("Existing archive differs at " + path)
-                      return {
-                          "path": path, "blob": expected, "commit": created,
-                          "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-                      }
-                  if attempt == 5:
-                      break
-                  payload = {
-                      "message": "mo-314229 preserve exact catalogue archive " + local,
-                      "branch": branch,
-                      "content": base64.b64encode(data).decode(),
-                  }
-                  try:
-                      response = request("PUT", path, payload)
-                      if response["content"]["sha"] != expected:
-                          raise RuntimeError("Archive blob mismatch")
-                      created = response["commit"]["sha"]
-                  except urllib.error.HTTPError as error:
-                      if error.code not in (409, 422, 500, 502, 503, 504):
-                          raise
-                  # Every retry first rereads the exact path, including after an ambiguous write.
-                  time.sleep(2)
-              raise RuntimeError("Unable to confirm archive " + path)
-          
-          root = "research/math-fleet/workers/w101/packing/n51-diagonal-results/"
-          archives = [
-              preserve("previous.zip", root + "47542798706/joined-catalogue.zip"),
-              preserve("recovered-replay.zip", root + "47580867711/recovered-replay.zip"),
-          ]
-          Path("results/branch-archives.json").write_text(json.dumps(archives, indent=2) + "\n")
-          print(json.dumps(archives), flush=True)
-          
-          PY
-      - name: Check sparse and dense controls, then resume every remaining prefix
-        run: |
-          set -euo pipefail
+          mkdir results
           d=research/math-fleet/workers/w101/packing/n51-diagonal
+          zip=research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+          python3 "$d/augment_catalogue.py" "$zip" "$d/raw-order11-low-supplement-masks.json" combined.delta results/merge.json
           c++ -std=c++20 -O3 -march=native "$d/indexed_catalogue_cover.cpp" -o indexed
-          python "$d/test_indexed_catalogue_cover.py" "$PWD/indexed" | tee results/control.txt
-          ./indexed combined.delta 39 126 600 previous/prefix-cover.log | tee results/new-prefixes.txt
+          python3 "$d/test_indexed_catalogue_cover.py" "$PWD/indexed" | tee results/controls.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          Path("fixture.delta").write_bytes(bytes((3,2,3)))
+          Path("fixture.tsv").write_text("one 3\ntwo b\nmissing 7\nempty 0\n")
+          PY
+          ./indexed fixture.delta --targets fixture.tsv 30 | tee results/residual-controls.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          rows = [r.split() for r in Path("results/residual-controls.txt").read_text().splitlines()]
+          assert [(r[0], r[4]) for r in rows] == [("one","WITNESS"),("two","WITNESS"),("missing","EXHAUSTED"),("empty","WITNESS")], rows
+          PY
+          ./indexed combined.delta --targets "$d/raw-order11-high-complements.tsv" 600 | tee results/high.txt
+          ./indexed combined.delta 1 126 600 | tee results/prefixes.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          low = [row.split() for row in Path("results/prefixes.txt").read_text().splitlines()]
+          high = [row.split() for row in Path("results/high.txt").read_text().splitlines()]
+          assert [int(row[0]) for row in low] == [n for n in range(1,127) if n*(n+1)*(n+2)//3 % 4 == 0], low
+          assert len(high) == 33 and len({r[0] for r in high}) == 33, high
+          unresolved = [r for r in low+high if r[4] not in {"WITNESS","EXHAUSTED"}]
+          print("Unresolved cases", unresolved, flush=True)
+          print("Positive full covers", [r for r in low+high if r[4] == "WITNESS"], flush=True)
+          assert not unresolved
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w101-resumed-prefix-1047721
-          path: results
+          name: w101-raw-order11-prefix-cover
+          path: results/
+          if-no-files-found: error
           retention-days: 30
-      - name: Confirm durable archive outcome
-        if: always()
-        run: test "${{ steps.archive.outcome }}" = success
