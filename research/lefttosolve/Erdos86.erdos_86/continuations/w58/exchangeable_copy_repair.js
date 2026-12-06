@@ -97,7 +97,60 @@ function exactLaw(k, extra) {
     positiveCentralTuples:positive,absentCentralTuples:zeros,smallestPositiveNumerator:String(smallest),denominator:String(sum)};
 }
 
+
+function boundedCorrelationControls() {
+  const types=[[1,2,4,8],[3,12],[5,6,9,10]];
+  const tested=[];
+  for(const orbit of types){
+    const support=new Set([0,7,11,13,14,...orbit]);
+    const pairCounts=[];
+    for(let i=0;i<4;i++){
+      let pairs=0;
+      for(const x of support)if(!(x&(1<<i)) && support.has(x|(1<<i)))pairs++;
+      check(pairs>0,'each side can vary while the other three are fixed');
+      pairCounts.push(pairs);
+    }
+    tested.push({orbit,sideCompletionCounts:pairCounts});
+  }
+  return tested;
+}
+
+function orbitControls(k,perm) {
+  const words=1<<k, unvisited=new Set(Array.from({length:words},(_,i)=>i)), orbits=[];
+  function permute(x) {
+    let v=0;for(let i=0;i<k;i++)if((x>>i)&1)v|=1<<perm[i];
+    return v;
+  }
+  while(unvisited.size){
+    const orbit=[];let a=unvisited.values().next().value;
+    while(unvisited.has(a)){unvisited.delete(a);orbit.push(a);a=permute(a);}
+    orbits.push(orbit);
+  }
+  const copyOrbit=Math.min(...orbits.filter(v=>weight(v[0])===1).map(v=>v.length));
+  let tests=0, coefficientChecks=0;
+  for(let mask=0;mask<(1<<orbits.length);mask++){
+    const values=Array(words).fill(0);
+    orbits.forEach((items,i)=>{if((mask>>i)&1)items.forEach(x=>{values[x]=1;});});
+    const mass=values.reduce((a,b)=>a+b,0), varianceNumerator=mass*(words-mass);
+    const walsh=Array.from({length:words},(_,s)=>values.reduce((a,b,x)=>
+      a+(weight(s&x)%2 ? -b : b),0));
+    for(const orbit of orbits)if(orbit[0]){
+      const d=weight(orbit[0]);
+      check(d*orbit.length>=copyOrbit,'set-orbit lower bound');
+      for(const u of orbit){
+        check(walsh[u]===walsh[orbit[0]],'invariant coefficient');
+        check(walsh[u]**2*copyOrbit<=d*varianceNumerator,'Fourier orbit bound');
+        coefficientChecks++;
+      }
+    }
+    tests++;
+  }
+  return {copies:k,permutation:perm,smallestCopyOrbit:copyOrbit,invariantRules:tests,coefficientChecks};
+}
+
 const laws=[8,12,16,24].flatMap(k=>[[1,2,4,8],[3,12],[5,6,9,10]].map(s=>exactLaw(k,s)));
 check(laws.filter(l=>l.copies===24).every(l=>l.absentCentralTuples===0),'tested twenty-four-copy central windows');
 console.log(JSON.stringify({format:'exchangeable-copy-repair-v1',geometricControls:geometricControls(),
-  latticeControls:latticeControls(),exactConvolutions:laws},null,2));
+  latticeControls:latticeControls(),exactConvolutions:laws,
+  sideCorrelationControls:boundedCorrelationControls(),
+  permutationControls:[[3,[1,2,0]],[4,[1,2,3,0]],[4,[1,0,3,2]],[4,[0,2,3,1]]].map(([k,p])=>orbitControls(k,p))},null,2));
