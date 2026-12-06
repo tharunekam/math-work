@@ -1,0 +1,27 @@
+{
+  "run": 47582722374,
+  "job": 145870680936,
+  "source": "d48ad482d37e56297398e59e22e3a5a47b539edf",
+  "completed_at": "2026-12-06T00:41:52Z",
+  "conclusion": "failure",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "command": [
+    "lean",
+    "+leanprover/lean4:v4.33.1",
+    "-j1",
+    "-o",
+    "CatalogueOrder.olean",
+    "CatalogueOrder.lean"
+  ],
+  "generated_source": "joins/order.py",
+  "diagnostic": "Kernel reduction of original.mergeSort did not reduce the Decidable equality. Compilation exited1, and the dependent listed theorem contained sorryAx from the rejected declaration.",
+  "artifact": {
+    "id": 15962325550,
+    "bytes": 50970,
+    "sha256": "2b8b3726be6e395d07ec6b9f67ce5b0b1c0b88a81435dc5471c23e4302477f3b"
+  },
+  "repair": "Use the pinned standard proof-producing decide_cbv tactic for the unchanged permutation equality, audit same explicitly, and retain the generated order source and logs in subsequent artifacts.",
+  "accepted": false,
+  "unconditional44_verified": false,
+  "exact40_verified": false
+}

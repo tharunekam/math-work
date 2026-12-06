@@ -36,7 +36,8 @@ for module in ("CatalogueOrder","Conditional44"):
     if module=="Conditional44":
         shutil.copyfile(HERE/(module+".lean"),merged/(module+".lean"))
     kernel(merged,module)
-decls=[("CatalogueOrder","Erdos142Interval90.CatalogueOrder.listed"),
+decls=[("CatalogueOrder","Erdos142Interval90.CatalogueOrder.same"),
+       ("CatalogueOrder","Erdos142Interval90.CatalogueOrder.listed"),
        ("CatalogueOrder","Erdos142Interval90.CatalogueOrder.size_and_mask"),
        ("Conditional44","Erdos142Interval90.CertifiedContiguous.of_original_coverage")]
 version=subprocess.check_output(["lean","+"+PIN,"--version"],text=True).strip()
