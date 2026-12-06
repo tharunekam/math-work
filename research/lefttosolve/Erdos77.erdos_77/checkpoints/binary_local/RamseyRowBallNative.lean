@@ -28,15 +28,13 @@ private theorem neighborhood_cap {X W : Type*} (A : SimpleGraph X) (v : X) (j : 
   obtain ⟨a,_,rfl⟩:=Finset.mem_map.mp hx
   exact all a
 
-/-- A real native graph with a center and two classes of nearby adjacency
-rows. Only coordinates distinct from both rows are charged in the radius.
-The order of the two classes is at most m(D+1) for clique cap m+1≥3. -/
-theorem native_two_class_ball {U V : Type*} [Fintype U] [Fintype V]
-    (A : SimpleGraph (Option (U⊕V))) {m D : ℕ} (m2 : 2≤m)
+/-- Extract both native colored edge counts and the oriented budget. -/
+theorem native_two_class_data {U V : Type*} [Fintype U] [Fintype V]
+    (A : SimpleGraph (Option (U⊕V))) {m D : ℕ} (mpos : 0<m)
     (red : A.CliqueFree (m+2)) (blue : Aᶜ.CliqueFree (m+2))
     (R : ∀x : U,A.Adj none (some (.inl x))) (B : ∀y : V,¬A.Adj none (some (.inr y)))
     (near : ∀i : U⊕V,(∑j,rowCost A i j)≤D) :
-    Fintype.card U+Fintype.card V≤m*(D+1):=by
+    ProfileCertificate (Fintype.card U) (Fintype.card V) m D:=by
   classical
   let G:=A.comap (redEmbedding U V)
   let H:=Aᶜ.comap (blueEmbedding U V)
@@ -66,8 +64,21 @@ theorem native_two_class_ball {U V : Type*} [Fintype U] [Fintype V]
     · have back : ¬A.Adj (some (.inr y)) (some (.inl x)):=fun h=>edge h.symm
       simp [rowCost,bit,edge,back,R,B]
   have c:=disagreement_budget G H (rowCost A) near p q cross
-  exact ordered_ball_bound m2 (turan_deficit G (by omega) g) (turan_deficit H (by omega) h) c
+  exact ⟨G.edgeFinset.card,H.edgeFinset.card,turan_deficit G mpos g,turan_deficit H mpos h,c⟩
+
+/-- A real native graph with a center and two classes of nearby adjacency
+rows. Only coordinates distinct from both rows are charged in the radius.
+The order of the two classes is at most m(D+1) for clique cap m+1≥3. -/
+theorem native_two_class_ball {U V : Type*} [Fintype U] [Fintype V]
+    (A : SimpleGraph (Option (U⊕V))) {m D : ℕ} (m2 : 2≤m)
+    (red : A.CliqueFree (m+2)) (blue : Aᶜ.CliqueFree (m+2))
+    (R : ∀x : U,A.Adj none (some (.inl x))) (B : ∀y : V,¬A.Adj none (some (.inr y)))
+    (near : ∀i : U⊕V,(∑j,rowCost A i j)≤D) :
+    Fintype.card U+Fintype.card V≤m*(D+1) :=by
+  exact (native_two_class_data A (by omega) red blue R B near).bound m2
 
 end Erdos77RowBalls
 
 #print axioms Erdos77RowBalls.native_two_class_ball
+
+#print axioms Erdos77RowBalls.native_two_class_data

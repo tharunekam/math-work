@@ -13,15 +13,19 @@ MODULES = {
     "ErdosCellFirstMoment": 3,
     "RamseyGridBinomial": 3,
     "RamseyRowBallArithmetic": 3,
-    "RamseyRowBallCounting": 2,
-    "RamseyRowBallNative": 1,
-    "RamseyRowBallAmbient": 1,
+    "RamseyRowBallCounting": 5,
+    "RamseyRowBallNative": 2,
+    "RamseyRowBallAmbient": 3,
     "RamseyRowBallPacking": 4,
     "RamseyRowBallCritical": 2,
     "RamseyRowBallSharp": 3,
     "RamseyRowBallDegree": 4,
     "RamseyRowBallScale": 4,
-    "RamseyRowBallEveryLevel": 2
+    "RamseyRowBallEveryLevel": 2,
+    "RamseyRowBallMinority": 6,
+    "RamseyRowBallLongRadius": 2,
+    "RamseyRowBallEquality": 5,
+    "RamseyRowBallBalanced": 1
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

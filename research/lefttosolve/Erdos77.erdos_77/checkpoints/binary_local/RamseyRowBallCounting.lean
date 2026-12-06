@@ -88,7 +88,39 @@ theorem ordered_ball_bound {u v e f m D : ℕ} (m2 : 2≤m)
   · by_contra! greater
     exact (Nat.not_lt_of_ge cert) (Nat.mul_lt_mul_of_pos_right greater (Nat.pos_of_ne_zero zero))
 
+/-- The two induced Turán bounds and the exact oriented-pair charge inside
+the two classes of a single adjacency-profile ball. -/
+def ProfileCertificate (u v m D : ℕ) : Prop :=
+  ∃ e f : ℕ,u^2+2*m*e≤m*u^2 ∧ v^2+2*m*f≤m*v^2 ∧
+    u^2+v^2+u*v≤2*e+2*f+(D+1)*(u+v)
+
+theorem ProfileCertificate.bound {u v m D : ℕ} (h : ProfileCertificate u v m D)
+    (large : 2≤m) : u+v≤m*(D+1) := by
+  obtain ⟨_,_,red,blue,budget⟩ := h
+  exact ordered_ball_bound large red blue budget
+
+/-- The full product term survives before cancelling the volume.
+It forces a one-color neighborhood when the sharp bound is reached. -/
+theorem ProfileCertificate.balance {u v m D : ℕ} (h : ProfileCertificate u v m D) :
+    (u+v)^2+m*(u*v)≤m*(D+1)*(u+v)+2*(u*v) := by
+  obtain ⟨_,_,red,blue,budget⟩ := h
+  have scaled := Nat.mul_le_mul_left m budget
+  nlinarith only [red,blue,scaled]
+
+theorem ProfileCertificate.pure_of_tight {u v m D : ℕ} (h : ProfileCertificate u v m D)
+    (large : 2<m) (tight : u+v=m*(D+1)) : u=0 ∨ v=0 := by
+  by_contra! both
+  have pos : 0<u*v := Nat.mul_pos (Nat.pos_of_ne_zero both.1) (Nat.pos_of_ne_zero both.2)
+  have strict := Nat.mul_lt_mul_of_pos_right large pos
+  have cert := h.balance
+  rw [←tight] at cert
+  nlinarith only [cert,strict]
+
 end Erdos77RowBalls
 
 #print axioms Erdos77RowBalls.disagreement_budget
 #print axioms Erdos77RowBalls.ordered_ball_bound
+
+#print axioms Erdos77RowBalls.ProfileCertificate.bound
+#print axioms Erdos77RowBalls.ProfileCertificate.balance
+#print axioms Erdos77RowBalls.ProfileCertificate.pure_of_tight
