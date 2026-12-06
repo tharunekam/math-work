@@ -1,0 +1,9 @@
+# A geometric proof excluding the affine line direction 1446
+
+Work in the original 109 signed translation directions of specimen 323 and temporarily assume D(1446)=0. The closure of the triples F=(0,9,222), G=(0,4,64), H=(189,194,166) contains 7, 6 and 7 points, respectively. Each triple is noncollinear because an original signed join produces a fourth point. Place the first two fragments at F+1437 and G+47. They share exactly 0, 48 and 1084.
+
+Suppose that the two planes containing these fragments coincide. Close their union under its known signed joins. It now contains the four distinct points 47, 1326, 1434 and 1437 of H+1434. Two planes sharing four points must coincide, because a line contains just three. Include the translated H fragment and continue closing. The resulting 28 distinct points cannot belong to one 27-point plane. Thus the planes of the two initial fragments are distinct and their three common points are a line. This forces its signed total to be 1132 on directions 48, 1063 and 1084. The three points 0,16,28 then generate 28 distinct points by 25 explicit signed joins. This contradicts balance and proves D(1446)≠0.
+
+The last 25 joins use the original directions and the newly forced family alone. That family already had all three of its cells excluded in the 635,483-cell unconditional bitmap. In the first fragment the temporary short assumption is used only for the join of points 1455 and 9, which gives 1812. The other two fragments, the 15 joins in the union proof, and its four-point equality all use original signed data.
+
+The complete physical certificate is `short-1446-original-gluing.json`. From its directory location MINING_DIR in a repository-root checkout, `node "$MINING_DIR/verify-short-1446-original-gluing.mjs" "$MINING_DIR/short-1446-original-gluing.json"` independently reconstructs the joins and the two cardinality contradictions.
