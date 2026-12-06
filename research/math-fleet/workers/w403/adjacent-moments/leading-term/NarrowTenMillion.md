@@ -17,20 +17,20 @@ For each $i$, the number of ordinary exponents strictly below $t_i$ is at most $
 Choose an odd integer $C=2k+1\le c$ with $C\ge n+2$. If $n\le k+1$, the $n$ odd-ranked ordinary elements through rank $2n-1$ dominate $T$ term by term. Otherwise put $h=n-k-1$. Counting the first $C$ ordinary exponents in pairs gives
 
 
-$
+$$
  \sum_{j=1}^{C}a_j-\sum_{i=1}^{n}t_i
  \ \ge\ \sum_{i=1}^k t_i+k -\sum_{i=k+2}^n t_i
  \ \ge\ (k-2h)R+\frac{k(k+1)+h(h+1)}2.
 
-$
+$$
 
 Here the $h$ largest exceptional indices are distinct and at most $2R-1$. In particular, when $3k+2\ge2n$ the ordinary sum of these $C$ elements dominates the entire exceptional exponent sum. The ordinary moment then has one term at least $C!2^{\sum T}\ge(n+2)!2^{\sum T}$. With $M=2^R\ge2$, the leading upper bound gives
 
-$
+$$
  W_3(T)<\frac M{M-1}\frac{(n+2)!}{2}2^{\sum T}\le(n+2)!2^{\sum T},
 
-$
-a contradiction. As an immediate application of the previous [501 theorem](Cardinality501.md), all narrow exceptional sizes through 377 are excluded by taking $C=503$ whenever $c>501$. 
+$$
+a contradiction. As an immediate application of the previous [501 theorem](Cardinality501.md), all narrow exceptional sizes through 377 are excluded by taking $C=503$ whenever $c>501$.
 
 A related refinement uses the isolated elements of $T$. Let $u_i$ be the number of singleton maximal runs of the full set $T$ among its first $i-1$ elements. A complete run of length at least two contributes at most its length to the population after multiplication by three, from $3(2^l-1)=2^{l+1}+2^l-3$. A singleton contributes at most two. If the cut at $t_i$ truncates a longer run after its first bit, the extra bit lands at the cut and disappears. Cutting it after at least two bits has the same run bound. By subadditivity under binary addition there are therefore at most $i-1+u_i$ ordinary bits below $t_i$. In particular $a_{i+u_i}\ge t_i$. The indices $i+u_i$ increase strictly. Whenever $c\ge\max(n+2,n+u_n)$, the full ordinary product dominates the exceptional product and the same factorial comparison excludes equality.
 
@@ -40,11 +40,11 @@ The leading coefficient on the ordinary side is $c!$, and on the exceptional sid
 
 For all 6,666,667 odd factorial orders $3,5,\ldots,13{,}333{,}335$, the two programs enclose a dyadic translate of each factorial in an interval $[K,K+2]$ with integer $2^{61}\le K<2^{62}$. The minimum difference between sorted neighboring keys is **16,750**. The circular difference from the largest key to twice the smallest is **610,300,512,807**. Thus the true intervals are ordered in every dyadic period. Every consecutive ratio, including the circular join, exceeds or equals
 
-$
+$$
  1+\frac{16{,}748}{2^{62}+2}
  \ >\ 1+\frac1{2^{48}-1}.
 
-$
+$$
 Every ratio of distinct factorial orders up to dyadic translation, taken larger over smaller, satisfies this bound. A pair with equal order is the separate case $c=n+2$, excluded without any index restrictions by YizhiJiao's theorem. For $c=1$, jknollm's modulo-three theorem applies. This proves the companion theorem. [YizhiJiao, exact equal-order exclusion](https://github.com/lefttosolve2/open-math-agents/blob/d730f820cfdee1629b4d7fc298ae789751ba64a3/reductions/oeis-a359795.R1.H2.R2.lean#L1145) · [jknollm, ordinary size one modulo three](https://github.com/lefttosolve2/open-math-agents/blob/8cb6cf8a3427e9a5eef03a00c462e14676b075bf/reductions/oeis-a359795.R1.H2.R1.lean#L67)
 
 For the narrow theorem take $C=13{,}333{,}335$ and $k=6{,}666{,}667$. For every $n\le10{,}000{,}001$, $C\ge n+2$ and $3k+2\ge2n$. Thus $c\ge C$ is excluded by the prefix argument. For $c<C$ and $n\ge49$, the $n$ distinct exceptional positions in the window of length $R$ imply $R\ge n\ge49$, so the companion theorem applies. For $n\le47$, the preceding consequence of the 501 theorem already applies. This establishes the stated range.
