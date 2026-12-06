@@ -11,7 +11,7 @@ Every nonempty triangle-free, four-cycle-free $G$ is an induced subgraph of a 2-
 $$b(H)=3a,\qquad \alpha(H)=12a,\qquad |H|=n+25a-b,\qquad
 \Delta(H)\le\max\{4,\Delta(G)+1\}.$$
 
-In particular $\Delta(H)\le\alpha(H)/3$. Thus a power saving established solely at $\alpha(H)=4b(H)$ implies that same exponent saving for all the input graphs. The construction also works for four-cycle-free graphs that may contain triangles, with the displayed bound on the change in maximum degree.
+In particular $\Delta(H)\le\alpha(H)/3$. Thus a power saving established solely at $\alpha(H)=4b(H)$ implies that same exponent saving for all the input graphs. The same formulas, including the degree fraction, hold for four-cycle-free graphs that may contain triangles.
 
 ## Constructing the graph for an arbitrary rational ratio
 
@@ -39,6 +39,8 @@ Consider a simple cycle meeting the backbone and leaving it. Each excursion into
 
 An independent set uses at most $a$ vertices of $G$, at most $m$ from the backbone, and at most two from each fresh pentagon. To attain all three bounds, choose a maximum independent set in $G$ and all odd backbone vertices. The original attachments go to even vertices. On each fresh pentagon the two attachment vertices may be forbidden, but the three remaining vertices include an independent pair. Thus $\alpha(H)=a+m+2k=rpa$. All pentagons were classified above, and every new one is anticomplete to $G$ and to the other fresh pentagons. Hence $b(H)=b+k=pa$. Counting vertices gives $|H|=n+[(2r+1)p-2]a-b$.
 
-For $r=4$ and $p=3$, $m=5a+2b$, $k=3a-b\le m$, giving the stated concrete formulas. More generally $m\ge(r-2)pa/2$, so $k/m\le2/(r-2)$. In the triangle-free case each vertex neighborhood is independent, hence $\Delta(G)\le a$. Put $C_r=\max\{3,2+2\lceil2/(r-2)\rceil\}$. Then $\Delta(H)\le C_r a$. Choosing $p$ also to satisfy $rp\varepsilon\ge C_r$ gives $\Delta(H)\le\varepsilon\alpha(H)$.
+For $r=4$ and $p=3$, $m=5a+2b$, $k=3a-b\le m$, giving the stated concrete formulas. More generally $m\ge(r-2)pa/2$, so $k/m\le2/(r-2)$. In any four-cycle-free graph each vertex neighborhood induces a matching plus isolated vertices. A path of two edges in the neighborhood would close a four-cycle through its center. Hence $\Delta(G)\le2a$ and $\Delta(G)+1\le3a$. In particular the degree-fraction restriction also holds for inputs that contain triangles. Put $C_r=\max\{3,2+2\lceil2/(r-2)\rceil\}$. Then $\Delta(H)\le C_r a$. Choosing $p$ also to satisfy $rp\varepsilon\ge C_r$ gives $\Delta(H)\le\varepsilon\alpha(H)$.
 
 If the restricted class satisfies $|H|\le C\alpha(H)^s$, then $n\le |H|\le C(rp)^s a^s$ for every nonempty input. Restriction gives the reverse implication. At the endpoint $r=2$, the deficit is zero and the graph consists exactly of its packed pentagons. [Zero and fixed deficits](fixed-deficit.md)
+
+The finite replay checks 65 labeled inputs of orders one through four and nine additional cases. It computes the independence number of each output from its adjacency, enumerates its short cycles, and checks connectivity after every single-vertex deletion. [Replay program](balanced_replay.py) · [Replay output](balanced-replay.txt)
