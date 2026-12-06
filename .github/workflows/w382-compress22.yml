@@ -1,0 +1,99 @@
+name: Compress every original population22 geometric certificate
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-compress22.yml'
+      - 'research/math-fleet/workers/w382/forest/compress_catalogue.mjs'
+      - 'research/math-fleet/workers/w382/forest/compress_catalogue.py'
+      - 'research/math-fleet/workers/w382/forest/full22-original.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/erasures/spread21
+      - name: Check syntax and reproduce the accepted reference certificate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile research/math-fleet/workers/w382/forest/compress_catalogue.py
+          node --check research/math-fleet/workers/w382/forest/compress_catalogue.mjs
+          node --max-old-space-size=768 research/math-fleet/workers/w382/forest/reproduce_duals.mjs reproduced
+  part:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/forest
+      - name: Verify the original archive and replay every compressed inequality
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 research/math-fleet/workers/w382/forest/compress_catalogue.py part result ${{ matrix.index }}
+      - name: Preserve exact certificate range and arithmetic receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compressed22-part-${{ matrix.index }}
+          path: |
+            result/certificate-*.jsonl.gz
+            result/receipt-*.json
+            result/compression-stats.json
+          retention-days: 30
+  join:
+    needs: part
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/forest
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: compressed22-part-*
+          merge-multiple: true
+          path: collection
+      - name: Replay the exact whole catalogue and commit its complete compressed proof
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 research/math-fleet/workers/w382/forest/compress_catalogue.py join collection | tee joined.log
+      - name: Preserve the complete census and durable-commit receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compressed22-complete-${{ github.sha }}
+          path: |
+            collection/complete.json
+            collection/receipt-*.json
+            joined.log
+          retention-days: 30
