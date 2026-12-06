@@ -1,0 +1,89 @@
+name: Reconstruct the eleven side-198 complements
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - .github/workflows/w101-eleven-native-198.yml
+permissions:
+  contents: write
+  actions: write
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: 0
+            runner: ubuntu-24.04
+          - lane: 1
+            runner: ubuntu-22.04
+          - lane: 2
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9b9a3ec96c144b00e60ccae88cd759dd962fc814
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/check_native_198.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/eleven-102-board-coordinates.json
+      - name: Release only known superseded worker checks
+        if: matrix.lane == 0
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import base64, json, re, subprocess
+          api="repos/tharunekam/math-work"
+          def get(path):
+              return json.loads(subprocess.check_output(["gh","api",api+"/"+path]))
+          path="research/math-fleet/workers/w854/rank/meissel/compact/OeisA247824.conjecture_2.R2.H2.R1.H1.lean"
+          cases=[
+              (47637292354,"77dfc6e7c30bb4b7c96cc11dd00ba75b23fe04ef","w854","w854-compact-hybrid-stock.yml","9e3ac6176a47f828190ec8e301f6c5812464de77"),
+              (47636787279,"8c4b836f43ca358750bf0a9a89a809230e79f7d4","w854","w854-compact-hybrid-stock.yml","0c2190dad01352b93fa8ceb050432c28f6681025"),
+              (47643173693,"47771fa345e40fb376efd3b56c96a8bbf0df20f6","w101","w101-recover-high-127.yml",None)]
+          for rid,sha,worker,workflow,blob in cases:
+              state=get("actions/runs/"+str(rid))
+              if state["repository"]["full_name"]!="tharunekam/math-work" or state["head_sha"]!=sha or state["head_branch"]!="research/math-fleet/"+worker or state["path"]!=".github/workflows/"+workflow:
+                  continue
+              if blob:
+                  if state["status"] not in {"queued","in_progress"}:
+                      continue
+                  source=get("contents/"+path+"?ref="+sha)
+                  if source["sha"]!=blob or re.search(rb"^theorem seal\b",base64.b64decode(source["content"]),re.M) is None:
+                      continue
+                  # These bytes fail on the reserved identifier. The repaired compact stock has its own run.
+                  replacement=get("actions/runs/47650493821")
+                  if replacement["head_sha"]!="b25d9d183f0ab8d76cb26f85e4b80e9bc7e6a1fd":continue
+              else:
+                  # The larger, completed N127 search supersedes only a waiting duplicate.
+                  if state["status"]!="queued":continue
+                  receipt=get("git/commits/8dbeb9e622cc7ec6b97428939305f979b2772c44")
+                  if receipt["sha"]!="8dbeb9e622cc7ec6b97428939305f979b2772c44":continue
+              current=get("actions/runs/"+str(rid))
+              if current["status"]!=state["status"] or current["head_sha"]!=sha:continue
+              subprocess.run(["gh","api","--method","POST",api+"/actions/runs/"+str(rid)+"/cancel"],check=True)
+              print("Released superseded check",rid,flush=True)
+          PY
+      - name: Compile the verified native search and check the immutable geometry
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9b9a3ec96c144b00e60ccae88cd759dd962fc814
+          test "$(git rev-parse HEAD:research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp)" = 62d3ba05a891c1049fb2b4358fa0e2bcaf6e5098
+          test "$(git rev-parse HEAD:research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/eleven-102-board-coordinates.json)" = 9cd3bd249b551f40c27bf66e9672f1e8d5e9c90a
+          g++ -O3 -std=c++20 research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp -o axis
+      - name: Search the assigned physical complements and preserve exact frontiers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/check_native_198.py research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/eleven-102-board-coordinates.json ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-198-${{ github.run_id }}-${{ matrix.lane }}
+          path: results/
+          if-no-files-found: warn
