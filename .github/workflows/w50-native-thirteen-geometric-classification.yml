@@ -1,0 +1,153 @@
+name: Exactly 325 genuine planar similarity classes and their complete 10099-word physical histogram
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-native-thirteen-geometric-classification.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-geometric-classification.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenGeometricCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenSimilarityClasses.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenUnlabelledRigidity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenPhysicalHistogram.lean
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prove:
+    runs-on: windows-2022
+    timeout-minutes: 285
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [catalogue]
+    concurrency:
+      group: w50-native-thirteen-geometric-classification-${{ matrix.group }}
+      cancel-in-progress: true
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: fleet
+          ref: b66cc279849f9b44be4df6cabb5a93cee97e99e9
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: lattice
+          ref: 194f2bb65a618637194d419545d7315e5ccc9608
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: express
+          ref: 736399b58dc530da69713228970f6d8d30178440
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: upstream
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          persist-credentials: false
+          sparse-checkout: statements
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item $archive
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore both independently kernel-checked finite certificates
+        shell: pwsh
+        env:
+          ARCHIVE_TOKEN: ${{ github.token }}
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "coverage.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15968833647/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "5dbcbf3ff017d5042dbf570ca12bde80f018ad53cbc871942adb62724a3f1082") { throw "Invalid coverage digest" }
+          Write-Host "Verified coverage SHA256 $digest"
+          7z x -y "-ocoverage" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "frequency.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15958056537/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "24b652dff601fddf27cc9b33d93b4bcef866ab55e88fd6c2710921538690b16d") { throw "Invalid frequency digest" }
+          Write-Host "Verified frequency SHA256 $digest"
+          7z x -y "-ofrequency" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "nine.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15985761807/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "8a04c4e4628acf1454a70e17c62919f29ca1579cb389fb5827c97ffbbb7e1767") { throw "Invalid nine-core digest" }
+          Write-Host "Verified nine-core archive SHA256 $digest"
+          7z x -y "-onine" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "rigid-components.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15991506033/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "4550b00aef7f10539e491c06877e0d40a6b392475ce70c235c1091d3673c4f23") { throw "Invalid rigid-components proof digest" }
+          7z x -y "-origid-components" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "unique-components.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/16002257798/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "b1b0aeb049620e069b8375512ee40dc65d90a59e9d1905f1a38d76ee7cd5163b") { throw "Invalid unique-components proof digest" }
+          7z x -y "-ounique-components" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "histogram.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/16002550035/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "5fb2af5a199eb33fc43369ae3e5eb70fedd70aed2d6ff5d023d4247b971aa717") { throw "Invalid histogram proof digest" }
+          7z x -y "-ohistogram" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore the pinned imports
+        working-directory: formal
+        shell: pwsh
+        run: |
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong toolchain" }
+          python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-geometric-classification.py" ${{ matrix.group }} cache
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run the kernel and preserve the per-module diagnostics
+        working-directory: formal
+        shell: pwsh
+        run: |
+          lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-geometric-classification.py" ${{ matrix.group }} check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-geometric-classes-${{ matrix.group }}
+          path: results/
