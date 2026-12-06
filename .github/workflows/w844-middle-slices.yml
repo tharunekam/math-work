@@ -9,7 +9,24 @@ on:
 permissions:
   contents: write
 jobs:
+  diagnose:
+    if: contains(github.event.head_commit.message, '[slices-diagnostic]')
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w844/alternative/middle-slices
+          persist-credentials: false
+      - name: Read the entire immutable ZIP and retain every Lean error with its context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w844/alternative/middle-slices/diagnostics.py
   check:
+    if: "!contains(github.event.head_commit.message, '[slices-diagnostic]')"
     runs-on: windows-2025
     timeout-minutes: 110
     env:

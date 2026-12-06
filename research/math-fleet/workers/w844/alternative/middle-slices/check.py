@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
+from diagnostics import diagnostic_blocks
 
 ROOT = Path(os.environ["GITHUB_WORKSPACE"])
 FORMAL = ROOT / "formal"
@@ -74,6 +75,13 @@ def command(label, arguments, timeout):
     elapsed = round(time.monotonic() - start, 3)
     record(label + ".result.json", {"exit": result.returncode, "elapsed_seconds": elapsed})
     if result.returncode:
+        for ext in (".stdout", ".stderr"):
+            data = (RESULTS / (label + ext)).read_bytes()
+            blocks = diagnostic_blocks(data.decode("utf-8", errors="replace"))
+            record(label + ext + ".diagnostics.json", {
+                "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "diagnostics": blocks})
+            for block in blocks:
+                print(block)
         for ext in (".stdout", ".stderr"):
             print((RESULTS / (label + ext)).read_text(encoding="utf-8", errors="replace")[-6500:])
     return result.returncode
