@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 SITE = "https://lefttosolve.com"
-TARGETS = ("mo-151173", "oeis-a065026", "mo-259626", "Erdos50.erdos_50", "oeis-a085807")
+TARGETS = ("mo-151173", "oeis-a065026", "mo-259626", "Erdos50.erdos_50", "oeis-a085807", "oeis-a392775", "mo-207565")
 PATHS = tuple(f"proofs/{target}.lean" for target in TARGETS)
 VISIBLE = {
     "id", "number", "path", "problem", "problemId", "handle", "by", "pr", "status",
@@ -78,7 +78,7 @@ def observe(item):
                           cache_age=response.headers.get("Age"), sha256=sha256(raw).hexdigest())
         if name in ("signed_queue", "pr_priority"):
             record.update(filing_rows(json.loads(raw)))
-        elif name.startswith("submission_"):
+        elif name.startswith(("submission_", "ledger_")):
             data = json.loads(raw)
             if not isinstance(data, dict):
                 raise ValueError("unexpected public submission response")
@@ -123,6 +123,8 @@ def main():
     inputs.extend((f"receipt_{number}", f"/r/{number}") for number in (25004, 25618))
     # Public status URLs returned by the two original signed receipts.
     inputs.extend([
+        ("ledger_24403", "/r/24403"),
+        ("submission_24403", "/api/submissions/3709dd796de385fa33559e39"),
         ("submission_25004", "/api/submissions/3341e448fcb7deb1da85ef8f"),
         ("submission_25618", "/api/submissions/fd34d1862d74e57243c657be"),
     ])

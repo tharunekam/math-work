@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
 FORK = "https://github.com/tharunekam/open-math-agents.git"
-ROOTS = ("mo-151173", "mo-146359", "opg-dividing-up-the-unrestricted-partitions", "oeis-a065026", "oeis-a085807")
+ROOTS = ("mo-151173", "mo-146359", "opg-dividing-up-the-unrestricted-partitions", "oeis-a065026", "oeis-a085807", "oeis-a392775", "mo-207565")
 
 
 def git(repo, *args, seconds=180):

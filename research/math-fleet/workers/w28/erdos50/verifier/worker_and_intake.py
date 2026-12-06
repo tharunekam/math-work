@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 WORK = "https://github.com/tharunekam/math-work.git"
 UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
-TARGET = "oeis-a085807"
+TARGETS = ("oeis-a085807", "oeis-a392775", "mo-207565")
 
 def git(repo, *args, payload=None):
     return subprocess.run(["git","-C",str(repo),*args],input=payload,check=True,
@@ -54,10 +54,10 @@ def main():
             git(repo,"-c","protocol.version=2","fetch","--no-tags","--no-write-fetch-head","--stdin","work",
                 payload=("\n".join(sorted(blobs))+"\n").encode())
         texts={oid:git(repo,"cat-file","blob",oid).decode() for oid in blobs}
-        matches={worker:[p for p,v in data["files"].items() if TARGET in texts[v].lower()]
-                 for worker,data in worker_files.items()}
-        live={k:v for k,v in matches.items() if v}
-        registries={ref:{"blob":oid,"target_mentioned":TARGET in texts[oid].lower()} for ref,oid in registry_oids.items()}
+        live={target:{worker:[p for p,oid in data["files"].items() if target in texts[oid].lower()]
+                      for worker,data in worker_files.items() if any(target in texts[oid].lower() for oid in data["files"].values())}
+              for target in TARGETS}
+        registries={ref:{"blob":oid,"target_mentions":[target for target in TARGETS if target in texts[oid].lower()]} for ref,oid in registry_oids.items()}
         intake=json.loads(texts[registry_oids["refs/scan/intake"]])["files"]
         git(repo,"-c","protocol.version=2","fetch","--no-tags","--depth=1","--filter=blob:none",UPSTREAM,
             "refs/heads/main:refs/scan/upstream")
