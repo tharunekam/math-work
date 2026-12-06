@@ -1,0 +1,179 @@
+{
+  "recorded_at": "2026-12-06T02:09:28Z",
+  "source": "167a5fc4f6b8f9bea9333e563008288b5a92a968",
+  "run": 47566483772,
+  "job": 145819285693,
+  "overall_exit": 1,
+  "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "finite_interval": {
+    "status": "KERNEL_ACCEPTED",
+    "from": 73,
+    "through": 78,
+    "Y": 189,
+    "upper_excluded_length": 190,
+    "compiler_warnings": 0,
+    "compiler_errors": 0,
+    "modules": [
+      "WeightedCover",
+      "Spec73",
+      "Reflection73",
+      "Witness73",
+      "Leaves73_00",
+      "Leaves73_01",
+      "Leaves73_02",
+      "Leaves73_03",
+      "Leaves73_04",
+      "Leaves73_05",
+      "Leaves73_06",
+      "Leaves73_07",
+      "Leaves73_08",
+      "Leaves73_09",
+      "Leaves73_10",
+      "Leaves73_11",
+      "Leaves73_12",
+      "Leaves73_13",
+      "Leaves73_14",
+      "Leaves73_15",
+      "Leaves73_16",
+      "Leaves73_17",
+      "Leaves73_18",
+      "Leaves73_19",
+      "Leaves73_20",
+      "Leaves73_21",
+      "Leaves73_22",
+      "Leaves73_23",
+      "Leaves73_24",
+      "Leaves73_25",
+      "Leaves73_26",
+      "Leaves73_27",
+      "Leaves73_28",
+      "Leaves73_29",
+      "Leaves73_30",
+      "Leaves73_31",
+      "Cases73",
+      "Exact73"
+    ],
+    "leaf_modules": 32,
+    "axioms": [
+      {
+        "name": "Fleet687.Weighted.leafOK_of_bucketOK",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Fleet687.Weighted.blockedFromPrimes_of_leaf",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Weighted.blockedFromPrimes_of_all_residues",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.coversFromPrimes_flip",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.no_cover_of_even_profile",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.integer_cover",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.translated_residues",
+        "axioms": []
+      },
+      {
+        "name": "Fleet687.Exact73.period_eq_prime_product",
+        "axioms": []
+      },
+      {
+        "name": "Fleet687.Exact73.consecutive_units",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.no_cover_from_primes",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.cover_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.not_cover_upper",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.cover_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Fleet687.Exact73.exact_on_interval",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "structural_extension": {
+    "status": "ELABORATION_DIAGNOSTIC_CORRECTED_RECHECK_PENDING",
+    "module": "Restricted73Core",
+    "line": 207,
+    "error": "The histogram depth in rowMass_le_histogram was unresolved before the case split on the allowed residue.",
+    "repair": "Specify spec.depth, c.1, r and samples in the transitivity step.",
+    "reproduced_patch_exact_context": true,
+    "changed_generated_lines": [
+      {
+        "line": 207,
+        "old": "  refine ⟨hp, fun r hr allowed => Nat.le_trans (rowMass_le_histogram _ _ _ _) ?_⟩",
+        "new": "  refine ⟨hp, fun r hr allowed => Nat.le_trans (rowMass_le_histogram spec.depth c.1 r samples) ?_⟩"
+      }
+    ],
+    "old_generated_sha256": "0b8ee5b0fbef23ef3db06c6a872bf6ee3b7c4779ef9e36e4cb900148204534f4",
+    "corrected_generated_sha256": "da6bbb5bc3fd9d47807b3c56ea90c006db0ca24ae912ef3fb28b993348e96c31"
+  },
+  "original_log_sha256": "9180f46b914c0bf79feb7c51cc81bd938872d97e37af924523a8ff69e251feff",
+  "artifact": {
+    "id": 15965235193,
+    "bytes": 270682,
+    "sha256": "2d57642e6478c6bb5a74b9d9552e6074b17bafc5eba549f6f18d888450864322"
+  }
+}

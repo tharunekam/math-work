@@ -77,7 +77,7 @@
    intro c hc
    obtain ⟨hp, hB⟩ := rows c hc
 -  exact ⟨hp, fun r _ => Nat.le_trans (rowMass_le_histogram _ _ _ _) (BucketTable.get_le_bound _ _ hB r)⟩
-+  refine ⟨hp, fun r hr allowed => Nat.le_trans (rowMass_le_histogram _ _ _ _) ?_⟩
++  refine ⟨hp, fun r hr allowed => Nat.le_trans (rowMass_le_histogram spec.depth c.1 r samples) ?_⟩
 +  by_cases special : c.1 = 73
 +  · rw [if_pos special] at hB
 +    exact hB r hr allowed
