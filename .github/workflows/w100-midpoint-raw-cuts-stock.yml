@@ -28,7 +28,7 @@ jobs:
       - name: Read the exact midpoint sources and immutable verification manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2108124574edc98c8c2230e9bbf92ba4687f4d7f
+          ref: b5147b430ffe13b764a34a168cb1aa21e3aa152d
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -71,8 +71,8 @@ jobs:
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "raw-cuts-stock-package.json").read_text())
           manifest_body = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "925a915531f52d34961c1d5c02dfc59147fa0cec5a4a5d3d5babadbf4bce61ef"
-          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "4bf7b94c19281511dbd2273b92503324fedf513c"
+          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "ac3ce5bd4c0cd0ef25493344ef42f550e8d30e9419f332a0b34ba8a90e75f003"
+          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "2029c4c5105457d3eae6868ef38261b96d5ff4a3"
           assert len(package["targets"]) == 4 and all(entry["path"].startswith("proofs/") for entry in package["targets"])
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
@@ -172,47 +172,106 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check all four raw tensor proof files with the stock checker
+      - name: Prepare per-file stock checks
+        id: leafsetup
         run: |
+          set -euo pipefail
+          cat >check_registered_leaf.sh <<'W100_CHECK_LEAF'
           set -euo pipefail
           export PATH="/usr/bin:$PATH"
           python3() { command python3 -X utf8 "$@"; }
           pwd() { builtin pwd -W "$@"; }
           export -f python3 pwd
           export OMA_FC="$(pwd)/formal"
+          position="$1"
+          rel="$(sed -n "${position}p" results/targets.txt)"
+          test -n "$rel"
+          kind="${rel##*/}"
           cd canonical
-          errors=0
-          checked=0
-          while IFS= read -r rel; do
-            kind="${rel##*/}"
-            checked=$((checked + 1))
-            set +e
-            bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
-            rc=$?
-            set -e
-            printf '%s\n' "$rc" > "../results/$kind-check.exit"
-            if test -f "../results/$kind-verdict.json"; then
-              cat "../results/$kind-verdict.json"
-            else
-              tail -40 "../results/$kind-check.log"
-              rc=2
-            fi
-            if [ "$rc" -ne 0 ]; then
-              sed -n '1,180p' "../results/$kind-check.log"
-              tail -100 "../results/$kind-check.log"
-              errors=$((errors + 1))
-            else
-              python3 -X utf8 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
+          set +e
+          bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
+          rc=$?
+          set -e
+          if test -f "../results/$kind-verdict.json"; then
+            cat "../results/$kind-verdict.json"
+          else
+            rc=2
+          fi
+          if test "$rc" -eq 0; then
+            if ! python3 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
           import json, pathlib, sys
           rel, loc = sys.argv[1:]
-          verdict = json.loads(pathlib.Path(loc).read_text())
-          assert verdict["file"] == rel and verdict["ok"] and verdict["verdict"] == "accepted", verdict
-          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          v = json.loads(pathlib.Path(loc).read_text(encoding="utf-8"))
+          assert v["file"] == rel and v["ok"] and v["verdict"] == "accepted", v
+          assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v
           PY
-            fi
-          done < ../results/targets.txt
+            then rc=2; fi
+          fi
+          printf '%s\n' "$rc" > "../results/$kind-check.exit"
+          if test "$rc" -ne 0; then
+            tail -100 "../results/$kind-check.log"
+          fi
+          exit "$rc"
+          W100_CHECK_LEAF
+          test "$(wc -l < results/targets.txt)" -eq 4
+      - name: Grade raw-shallow-H1 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 1
+      - name: Preserve raw-shallow-H1 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-raw-shallow-H1-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H1.R1.H1.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade raw-shallow-H2 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 2
+      - name: Preserve raw-shallow-H2 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-raw-shallow-H2-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H1.R1.H2.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade raw-deep-H1 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 3
+      - name: Preserve raw-deep-H1 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-raw-deep-H1-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade raw-deep-H2 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 4
+      - name: Preserve raw-deep-H2 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-raw-deep-H2-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require four accepted stock verdicts
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          checked=0
+          while IFS= read -r rel; do
+            test "$(cat "results/${rel##*/}-check.exit")" = 0
+            checked=$((checked+1))
+          done < results/targets.txt
           test "$checked" -eq 4
-          test "$errors" -eq 0
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
