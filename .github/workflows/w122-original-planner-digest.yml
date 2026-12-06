@@ -1,4 +1,4 @@
-name: W122 original-planner digest
+name: W122 original-planner renewal
 on:
   push:
     branches: [research/math-fleet/w122-claim10-20261205t2247]
@@ -6,14 +6,20 @@ on:
 permissions:
   contents: read
 jobs:
-  propose:
+  renew:
     runs-on: windows-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: w122-original-planner-renewal
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w122/proposal-host
-      - name: Read-only original planner
+      - name: Apply the original planner with an expected-head commit
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python research/math-fleet/workers/w122/proposal-host/driver.py
