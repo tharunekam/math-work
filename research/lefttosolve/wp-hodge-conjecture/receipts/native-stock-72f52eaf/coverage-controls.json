@@ -1,0 +1,178 @@
+{
+  "purpose": "Require coverage of every requested module before accepting a locally available native wave. The positive and partial cases both compile and audit a private fixture theorem with the pinned Lean binary.",
+  "cases": {
+    "empty": {
+      "requested": [],
+      "result": {
+        "worker": "72f52eafd55492c7ba0d5b342c45d719c02507e3",
+        "upstream": "c19a4042a56fdda055111a6b806c66ae058392d4",
+        "mathlib": {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout": "0df444a360eaa60ab8c11dca51a86af692955474\n",
+          "stderr": ""
+        },
+        "lean": {
+          "command": [
+            "lean",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+          "stderr": ""
+        },
+        "began_utc": "2026-12-06T22:29:39.173074+00:00",
+        "unavailable": {},
+        "modules": {},
+        "selected_modules_passed": false,
+        "passed": false
+      }
+    },
+    "partial": {
+      "requested": [
+        "W863GateFixture",
+        "W863UnavailableFixture"
+      ],
+      "result": {
+        "worker": "72f52eafd55492c7ba0d5b342c45d719c02507e3",
+        "upstream": "c19a4042a56fdda055111a6b806c66ae058392d4",
+        "mathlib": {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout": "0df444a360eaa60ab8c11dca51a86af692955474\n",
+          "stderr": ""
+        },
+        "lean": {
+          "command": [
+            "lean",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+          "stderr": ""
+        },
+        "began_utc": "2026-12-06T22:29:43.741957+00:00",
+        "unavailable": {
+          "W863UnavailableFixture": [
+            "MissingWorkerGateDependency"
+          ]
+        },
+        "modules": {
+          "W863GateFixture": {
+            "source_blob": "eee9d980179ecaaaf3a8f1fa9a901f673820726c",
+            "source_sha256": "036704600073645344b1fe441fb8cab35df69677e8a9091f5161513a6f133c1a",
+            "compile": {
+              "command": [
+                "lean",
+                "-j1",
+                "-DautoImplicit=false",
+                "-DwarningAsError=true",
+                "-o",
+                ".lake/build/lib/lean/W863GateFixture.olean",
+                "W863GateFixture.lean"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "passed": true,
+            "audit": {
+              "command": [
+                "lean",
+                "-j1",
+                "-DwarningAsError=true",
+                "W863LocalAudit.lean"
+              ],
+              "exit_code": 0,
+              "stdout": "'W863GateFixture.ok' does not depend on any axioms\n",
+              "stderr": ""
+            },
+            "axioms": {
+              "W863GateFixture.ok": []
+            }
+          }
+        },
+        "selected_modules_passed": true,
+        "passed": false
+      }
+    },
+    "full": {
+      "requested": [
+        "W863GateFixture"
+      ],
+      "result": {
+        "worker": "72f52eafd55492c7ba0d5b342c45d719c02507e3",
+        "upstream": "c19a4042a56fdda055111a6b806c66ae058392d4",
+        "mathlib": {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout": "0df444a360eaa60ab8c11dca51a86af692955474\n",
+          "stderr": ""
+        },
+        "lean": {
+          "command": [
+            "lean",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+          "stderr": ""
+        },
+        "began_utc": "2026-12-06T22:29:39.489728+00:00",
+        "unavailable": {},
+        "modules": {
+          "W863GateFixture": {
+            "source_blob": "eee9d980179ecaaaf3a8f1fa9a901f673820726c",
+            "source_sha256": "036704600073645344b1fe441fb8cab35df69677e8a9091f5161513a6f133c1a",
+            "compile": {
+              "command": [
+                "lean",
+                "-j1",
+                "-DautoImplicit=false",
+                "-DwarningAsError=true",
+                "-o",
+                ".lake/build/lib/lean/W863GateFixture.olean",
+                "W863GateFixture.lean"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "passed": true,
+            "audit": {
+              "command": [
+                "lean",
+                "-j1",
+                "-DwarningAsError=true",
+                "W863LocalAudit.lean"
+              ],
+              "exit_code": 0,
+              "stdout": "'W863GateFixture.ok' does not depend on any axioms\n",
+              "stderr": ""
+            },
+            "axioms": {
+              "W863GateFixture.ok": []
+            }
+          }
+        },
+        "selected_modules_passed": true,
+        "passed": true
+      }
+    }
+  },
+  "source_fixture": "prelude\nimport Init.Prelude\nnamespace W863GateFixture\ntheorem ok : True := True.intro\nend W863GateFixture\n",
+  "unavailable_source_fixture": "import MissingWorkerGateDependency\n",
+  "log": "NATIVE_ELIGIBLE 0 []\nNATIVE_WAVE_FINISHED 0 False\nNATIVE_ELIGIBLE 1 []\nNATIVE_MODULE W863GateFixture 0 True\nNATIVE_WAVE_FINISHED 1 True\nNATIVE_ELIGIBLE 1 []\nNATIVE_MODULE W863GateFixture 0 True\nNATIVE_WAVE_FINISHED 1 False\n"
+}

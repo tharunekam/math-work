@@ -79,6 +79,9 @@ for name, item in spec["modules"].items():
     print("NATIVE_MODULE", name, answer["exit_code"], row["passed"], flush=True)
     if not row["passed"]:
         print("NATIVE_FAIL", name, json.dumps(answer["stdout"][:280] + answer["stderr"][:280]), flush=True)
-results["passed"] = all(row["passed"] for row in results["modules"].values())
+results["selected_modules_passed"] = bool(results["modules"]) and all(
+    row["passed"] for row in results["modules"].values()
+)
+results["passed"] = results["selected_modules_passed"] and set(results["modules"]) == set(spec["modules"])
 output.write_text(json.dumps(results, ensure_ascii=True, separators=(",", ":")) + "\n")
 print("NATIVE_WAVE_FINISHED", len(results["modules"]), results["passed"], flush=True)
