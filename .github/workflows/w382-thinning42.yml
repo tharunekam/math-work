@@ -47,6 +47,9 @@ jobs:
           compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
           "$compiler" --version
           printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Reserve space for the original native objects
+        if: ${{ hashFiles('current/research/math-fleet/workers/w382/checker/thinning42-original-inputs.json') != '' }}
+        run: bash current/research/math-fleet/workers/w382/joins/kernel_volume.sh checked
       - name: Check every membership range, geometric range, and the global theorem
         run: |
           python3 current/research/math-fleet/workers/w382/joins/check_thinning42.py checked prior/research/math-fleet/workers/w128 "$W382_LEAN"

@@ -125,9 +125,11 @@ def main():
         build.mkdir()
         _,base=load_census_base(build)
         ensure(stock,build,prior,"ThinDenseHalf")
+        ensure(stock,build,prior,"DenseCaseFinish")
         ns="Erdos142Interval90.DenseHalves."
         facts=stock.audit(build,"AuditThinningReduction",[("ThinDenseHalf",ns+n)
-                         for n in ("thin_left","upper42_of_thinning")])
+                         for n in ("thin_left","upper42_of_thinning")]
+            +[("DenseCaseFinish","Erdos142Interval90.DenseFinish.upper_of_dense")])
         receipt={"compiler":version,"worker":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],
                  "base_artifact":base["id"],"axioms":facts,"only_conditional_bound":True,"exit_status":0}
         (build/"thinning42-reduction.json").write_text(json.dumps(receipt,indent=2)+"\n")
