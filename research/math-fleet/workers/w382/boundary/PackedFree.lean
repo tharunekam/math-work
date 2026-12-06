@@ -19,7 +19,9 @@ theorem sound (n w : Nat) (ok : check n w = true) : Free w.testBit n := by
   have row := of_decide_eq_true (List.all_eq_true.mp ok d (List.mem_range.mpr (by omega)))
   rcases row with zero | empty
   · omega
-  · have eq := congrArg (fun v : Nat => v.testBit a) empty
-    simp [aligned,Nat.testBit_and,shift_at,p0,p1,p2,p3] at eq
+  · have hit : (aligned w d).testBit a = true := by
+      simp only [aligned, Nat.testBit_and, shift_at, p0, p1, p2, p3, Bool.and_self]
+    rw [empty, Nat.zero_testBit] at hit
+    contradiction
 
 end Erdos142Interval90.PackedFree
