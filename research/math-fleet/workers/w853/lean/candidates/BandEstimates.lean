@@ -42,7 +42,7 @@ theorem MathFleet.W853.adjacent_band_average
         calc
           (∑ i ∈ Finset.range (m + 1), b i) + a (m + 1) ≤
               (∑ i ∈ Finset.range (m + 1), a i) + a (m + 1) :=
-                add_le_add_right pointwise _
+                add_le_add pointwise (le_refl _)
           _ = ∑ i ∈ Finset.range (m + 1 + 1), a i := (Finset.sum_range_succ ..).symm
   let B : ℝ := ∑ i ∈ Finset.range n, b i
   let A : ℝ := ∑ i ∈ Finset.range (n + 1), a i
