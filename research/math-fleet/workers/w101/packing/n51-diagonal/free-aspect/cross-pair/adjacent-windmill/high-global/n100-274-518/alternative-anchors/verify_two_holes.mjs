@@ -1,8 +1,8 @@
 /** An independent small oracle explicitly partitions the labels between the
  * two holes, then fills each board cell by cell in the selected inventory.
  */
-export function verifyTwoHoles(pack){
- let state=0x741cd1,positive=0,negative=0,nodes=0,tests=0,choices=0;
+export function verifyTwoHoles(pack,optional=null){
+ let state=0x741cd1,positive=0,negative=0,nodes=0,tests=0,choices=0,optionalInventories=0;
  const rnd=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return (state>>>8)%n;};
  function word(labels){return labels.reduce((m,k)=>m|1n<<BigInt(k-1),0n).toString(16);}
  function one(w,h,ks){
@@ -36,10 +36,19 @@ export function verifyTwoHoles(pack){
      const assign=1+rnd(2**n-2),sum=[0,0];ids.forEach((k,i)=>sum[Number(Boolean(assign&(1<<i)))]+=k*(k+1));
      sizes=sum.map(area=>{const ds=[];for(let d=1;d*d<=area;d++)if(area%d===0)ds.push([d,area/d]);return ds[rnd(ds.length)];});
    }
-   let ok=false;
-   for(let m=1;m<2**ids.length-1&&!ok;m++){
+   let ok=false;const possible=new Set;
+   for(let m=1;m<2**ids.length-1&&(!ok||optional);m++){
      choices++;const a=[],b=[];ids.forEach((k,i)=>(m&(1<<i)?a:b).push(k));
-     ok=one(...sizes[0],a)&&one(...sizes[1],b);
+     const fill=one(...sizes[0],a);
+     if(fill&&b.every(k=>k<=Math.min(...sizes[1])&&k+1<=Math.max(...sizes[1])))possible.add(word(a));
+     if(fill&&one(...sizes[1],b))ok=true;
+   }
+   if(optional){
+     const partial=optional(sizes[0],sizes[1],word(ids),{limit:200000});
+     const result=new Set(partial.placements.map(q=>q.mask));
+     if(partial.status==='partial'||possible.size!==result.size||[...possible].some(k=>!result.has(k)))
+       throw Error('optional inventory collection mismatch '+JSON.stringify({ids,sizes,partial,expected:[...possible]}));
+     optionalInventories+=possible.size;
    }
    const result=pack(sizes,word(ids),{limit:100000});
    if(result.status!==(ok?'witness':'excluded'))throw Error('two-hole unrestricted oracle discrepancy '+JSON.stringify({ids,sizes,result,ok}));
@@ -56,5 +65,5 @@ export function verifyTwoHoles(pack){
    }else negative++;
    tests++;
  }
- return {tests,positive,negative,subsets:choices,cellNodes:nodes};
+ return {tests,positive,negative,subsets:choices,cellNodes:nodes,...(optional?{optionalInventories}:{})};
 }
