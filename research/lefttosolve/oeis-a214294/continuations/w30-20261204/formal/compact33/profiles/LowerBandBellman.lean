@@ -71,6 +71,22 @@ private theorem checked_word (t : Table) (w cap src dst : Nat) (ss : List Stage)
   obtain ⟨yes,ok⟩ := safe _ history (i.trans alive) affordable bottom flush
   exact ⟨o.symm.trans yes,by rwa [←c,←p]⟩
 
+private theorem checked_word_of_eq (t : Table) (w cap src dst : Nat)
+    (ss : List Stage) (as : List Mark) (ins outs : List Nat) (cost : Nat)
+    (hi : (as.map Mark.input)=ins) (ho : (as.map Mark.output)=outs)
+    (hc : (as.map Mark.holes).sum=cost)
+    (pass : Shared.check t w cap ss [initial src dst]=true)
+    (history : RowsRun t w ss (initial src dst) (follow t as (initial src dst)))
+    (bottom : (follow t as (initial src dst)).low=0)
+    (flush : (follow t as (initial src dst)).high=0)
+    (alive : (value t ins src).1=1) (room : (value t ins src).2+cost≤cap) :
+    (value t outs dst).1=1 ∧ (value t outs dst).2≤(value t ins src).2+cost := by
+  subst ins
+  subst outs
+  subst cost
+  exact checked_word t w cap src dst ss as pass history bottom flush alive room
+
+set_option maxHeartbeats 1000000 in
 theorem registered_bellman {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w : Nat)
     (within : j+w≤LowerPhysical.width rev) (t : Table) (cap src dst : Nat)
     (pass : Shared.check t w cap (stageList F rev j w 17 0) [initial src dst]=true)
@@ -86,10 +102,9 @@ theorem registered_bellman {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w :
   have ho := output_word h rev j w 17 0 limit
   have hc := exact_cost h rev j w within
   obtain ⟨path,bottom,flush⟩ := registered_band h rev j w limit t src dst
-  have room' : (value t ((marks h rev j w 17 0).map Mark.input) src).2+
-      ((marks h rev j w 17 0).map Mark.holes).sum≤cap := by rwa [hi,hc]
-  have alive' : (value t ((marks h rev j w 17 0).map Mark.input) src).1=1 := by rwa [hi]
-  have out := checked_word t w cap src dst _ _ pass path bottom flush alive' room'
-  simpa only [hi,ho,hc] using out
+  exact checked_word_of_eq t w cap src dst (stageList F rev j w 17 0)
+    (marks h rev j w 17 0) (word (LowerPhysical.state h rev j) 17 0)
+    (word (LowerPhysical.state h rev (j+w)) 17 0) (LowerPhysical.coreCost F rev w j)
+    hi ho hc pass path bottom flush alive room
 
 end CapDP.LowerBandChart
