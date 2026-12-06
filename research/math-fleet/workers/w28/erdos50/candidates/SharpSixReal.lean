@@ -1,4 +1,5 @@
 import Mathlib
+import W28Goal
 
 namespace MathFleet.W28.SharpSix
 
@@ -218,9 +219,40 @@ end MathFleet.W28.SharpSix
 
 namespace MathFleet.W28.SharpSix
 
-theorem finite_window_certificate :
-    (type_of% @real_atom_membership) ∧
-    (type_of% @sharp_six) ∧ (type_of% @real_window_minimax) :=
-  ⟨real_atom_membership, sharp_six, real_window_minimax⟩
+/-- The independent specification constructs the same seven-prime atom list. -/
+private theorem atoms_agree : atoms = _root_.W28SharpSixExpected.atoms := by
+  have update_eq : extend = _root_.W28SharpSixExpected.extend := rfl
+  simp only [atoms, _root_.W28SharpSixExpected.atoms, update_eq]
+
+private theorem denominator_agrees :
+    denominator = _root_.W28SharpSixExpected.denominator := rfl
+
+/-- Relate the two independent recursors without unfolding 128 concrete atoms
+inside a comparison of types. -/
+private theorem mass_agrees (lo hi : ℤ) (xs : List (ℤ × ℕ)) :
+    intervalMass lo hi xs = _root_.W28SharpSixExpected.intervalMass lo hi xs := by
+  induction xs with
+  | nil => rfl
+  | cons a rest ih =>
+    simp only [intervalMass, _root_.W28SharpSixExpected.intervalMass, ih]
+
+private theorem bin_agrees : binWeight = _root_.W28SharpSixExpected.binWeight := by
+  funext z j
+  simp only [binWeight, _root_.W28SharpSixExpected.binWeight, mass_agrees,
+    atoms_agree, denominator_agrees]
+
+private theorem centre_agrees : centreIndex = _root_.W28SharpSixExpected.centreIndex := rfl
+
+private theorem density_agrees : windowDensity = _root_.W28SharpSixExpected.density := by
+  funext x j
+  simp only [windowDensity, _root_.W28SharpSixExpected.density, bin_agrees, centre_agrees]
+
+/-- The atom test, integer certificate and real minimax bound in the independently
+specified coordinates. -/
+theorem finite_window_certificate : _root_.W28Expected := by
+  refine ⟨?_, ?_, ?_⟩
+  · simpa only [centre_agrees, denominator_agrees] using real_atom_membership
+  · simpa only [_root_.W28ExpectedInteger, bin_agrees, denominator_agrees] using sharp_six
+  · simpa only [density_agrees] using real_window_minimax
 
 end MathFleet.W28.SharpSix

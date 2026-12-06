@@ -283,7 +283,8 @@ theorem dyadic_density_bootstrap (D : ℝ → ℝ) (r B C k : ℝ)
         calc
           D h ≤ C+k*sSup {v : ℝ | ∃ t : ℝ, 2*h ≤ t ∧ v = D t} :=
             hstep h hh (lt_of_not_ge hb)
-          _ ≤ C+k*K := add_le_add_left (mul_le_mul_of_nonneg_left hsup hk) C
+          _ ≤ C+k*K := by
+            simpa only [add_comm] using add_le_add_left (mul_le_mul_of_nonneg_left hsup hk) C
           _ ≤ K := hfix
   have hpowers (n : ℕ) : (n:ℝ)+1 ≤ (2:ℝ)^n := by
     induction n with
