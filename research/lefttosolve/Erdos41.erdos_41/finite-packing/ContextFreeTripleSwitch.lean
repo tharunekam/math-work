@@ -80,8 +80,8 @@ theorem switching (a B t alpha : Nat) (hB : 0<B) (ht : 0<t) (ha : 0<alpha)
       ((right u v w).map (value a B t alpha F G J)).sum := by
   refine ⟨t*B,a*t,alpha*B,different _ _ _ (Nat.mul_pos ht hB) (Nat.mul_pos ha hB),?_⟩
   apply sums
-  · simp [Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
-  · simp [Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
+  · simp [Nat.mul_comm,Nat.mul_left_comm]
+  · simp [Nat.mul_comm,Nat.mul_left_comm]
 
 end Erdos41.ContextFreeTripleSwitch
 #print axioms Erdos41.ContextFreeTripleSwitch.switching
