@@ -1,0 +1,11 @@
+# Signed quadratic contractions for natural deleted minors
+
+Use the setup of natural-omitted-wick.md. Write σ=tr(B²), s_i=n(B²)ii∈[l,L], H=per(S)/(n!/n^n), and n max Sᵢⱼ≤b. We replace the triangle inequalities on degrees 0–2 by signed bounds and retain every higher-order term and tail of the original argument.
+
+For deleted index sets I,J of the same size r, the degrees 0 and 1 of HM_{I,J}−H are A_r−1 and −A_{r+1} Σ_{i∈I,j∈J}Bᵢⱼ. Each nBᵢⱼ lies in [1−b,1]. With Z the circular Gaussian of covariance B and p₂=ΣZᵢ², we have e₂=−p₂/2, E|e₂|²=σ/2 and e₂^I=e₂+h₂(I). For one removed site h₂({u})=Zᵤ². For two, h₂({u,l})=Zᵤ²+ZᵤZₗ+Zₗ². Wick contraction gives E[e₂ conjugate(ZᵤZₗ)]=−(B²)ᵤₗ.
+
+For r=1 the degree-two difference is (A₃−A₂)σ/2 minus A₃[(B²)ᵢᵢ+(B²)ⱼⱼ−2Bᵢⱼ²]. The scaled sum of the diagonal terms is in [2l,2L] and n·2Bᵢⱼ²≤2/n. For r=2 write T(I)=(B²)ᵤᵤ+(B²)ₗₗ+(B²)ᵤₗ. Positivity of B² gives nT(I) in [l,3L]. Thus n[T(I)+T(J)] is in [2l,6L]. The nine pairings of monomials in h₂(I) and h₂(J) contribute at most 18/n² in absolute value because each covariance is ≤1/n in absolute value. The program adds the signed intervals for degrees 0, 1 and 2 before taking the absolute bound.
+
+For the half-range in r=2, exchange u for u′ while keeping l and both columns fixed. Degree one costs at most A₃ b/n after division by two, since subtracting two B entries cancels 1/n. The signed quadratic cross changes by |T({u,l})−T({u′,l})|≤(3L−l)/n. In the remaining pairing h₂({u,l})−h₂({u′,l}) has four monomials and h₂(J) has three, for a total absolute bound 24/n². The degree-two half-range therefore costs at most A₄[(3L−l)/2+12/n]/n. The two omitted-coordinate tail estimates stay as in natural-entry-omitted-wick.js.
+
+Across all orders 200–219, the validated maxima are K₁=4.538640937, K₂=14.254025572, and the two-deletion half-range constant is 6.429910606. For these upper bounds the checker uses H≥1.17, b≤1.696, σ in [.31087,.31094] and l=.161,L=.391. It checks the newly used row intervals and higher entry moments at each dimension, alongside the existing trace, scale and permanent inputs in natural-omitted-inputs.json. The profile and Gram routines verify the finite scale proposals. Run `node natural-omitted-signed-inputs.js 200 219` to reproduce the comparison.
