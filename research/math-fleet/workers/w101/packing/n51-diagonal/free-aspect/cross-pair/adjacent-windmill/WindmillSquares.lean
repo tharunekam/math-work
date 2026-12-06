@@ -32,7 +32,12 @@ private theorem tiles_of_panels {I : Type} [Inhabited I] (A : Finset ℕ) (s : �
     dsimp only [x, y, turn]
     by_cases eq : owner k = owner l
     · have hl' : l ∈ labels (owner k) := eq.symm ▸ owned l hl
-      simp only [← eq]
+      have sameX := congrArg (fun i => (panel i).x l) eq.symm
+      have sameY := congrArg (fun i => (panel i).y l) eq.symm
+      have sameTurn := congrArg (fun i => (panel i).rot l) eq.symm
+      have offsetX := congrArg X eq.symm
+      have offsetY := congrArg Y eq.symm
+      simp only [sameX, sameY, sameTurn, offsetX, offsetY]
       rcases (panel (owner k)).sep k (owned k hk) l hl' ne with h|h|h|h <;> omega
     · obtain ⟨kx,ky⟩ := (panel (owner k)).fit k (owned k hk)
       obtain ⟨lx,ly⟩ := (panel (owner l)).fit l (owned l hl)
@@ -82,7 +87,7 @@ theorem windmill_tiles {A B C D E : Finset ℕ} {c b g q r t : ℕ}
   · intro i
     cases i <;> dsimp only [X,Y,W,H] <;> omega
   · intro i j dij
-    cases i <;> cases j <;> first | exact (dij rfl).elim | dsimp only [X,Y,W,H] <;> omega
+    cases i <;> cases j <;> first | exact (dij rfl).elim | (dsimp only [X,Y,W,H]; omega)
   · rw [Finset.sum_union abcde, Finset.sum_union abcd, Finset.sum_union abc,
       Finset.sum_union ab, left.area, bottom.area, right.area, top.area, center.area]
     calc
