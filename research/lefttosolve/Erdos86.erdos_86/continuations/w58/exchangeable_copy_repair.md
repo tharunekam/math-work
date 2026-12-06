@@ -74,3 +74,51 @@ Here are details passing from bounded Fourier coefficients to the uniform estima
 If all nonempty coefficients of each factor up to degree $r$ have magnitude at most $\tau$, conditioning on at most $r$ bits changes its mean by at most $\tau(1+\sqrt3)^r$. Indeed the individual standardized bits have absolute value at most $\sqrt3$, and only subsets of the fixed coordinates remain in the conditional expectation. The smoothed factors satisfy the same coefficient bound. Take $\tau$ small enough that their conditional means are at least $s/2$. On every regular leaf the low-influence theorem now gives fourfold expectation at least $2c_0$, with nonnegativity on all other leaves. Subtracting the smoothing error leaves a positive constant $c$ uniformly. This argument also applies when the four functions are different. For the cube take the two copies of $f_i$ on parallel sides and two copies of $f_j$. The weight of directions outside $\mathcal T$ with means at least $s$ is at most $\sqrt{\alpha+4\eta/c}$ by counting distinct pairs and charging repairs. Axes with smaller means contribute at most $s$ to $p'$, proving (2).
 
 As one application, each axis may use its own group of permutations of the input copies. If the rule is invariant under that group and its smallest orbit on input copies has size $m_i$, then any nonempty $S$ of size at most $r$ has at least $m_i/r$ images. Their union contains the orbit of each point of $S$. The Fourier coefficients of those images agree, so Parseval bounds $|\widehat f_i(S)|$ by $\sqrt{r/m_i}$. If $m_i\to\infty$ in $\pi$-probability, (2) forces $p'\to0$ when $\eta,\alpha\to0$. There is no bound on the number of orbits, and the groups may differ arbitrarily between axes. The conclusion is stable under $o(1)$ average disagreement with such invariant rules: either apply (2) outside the exceptional approximation-error axes, using Cauchy–Schwarz to bound each coefficient error by the square root of the disagreement, or charge the resulting edge changes to the final repair.
+
+
+## Common influential copies on high-density directions
+
+For every fixed input gap $\varepsilon>0$ and output row gap $0<\delta<1/2$, there are constants $0<q<1,\theta,c<1$ and $M<\infty$ with the following property, uniformly in the number of copies and in all sufficiently large input dimensions. Define the set of high-density output directions and the influential copies for a direction by
+$
+ A=\{i:\mathbb E f_i\ge1/2+\delta\},\qquad
+ I_i=\{a:\operatorname{Inf}_a(T_q f_i)\ge\theta\}.
+$
+Here $\operatorname{Inf}_a h=\mathbb E[\operatorname{Var}_a h]$ for the independent Bernoulli-$p$ copy coordinates, and $T_q$ multiplies every degree-$d$ Fourier coefficient by $q^d$. Each $I_i$ has size at most $M$. Whenever distinct $i,j\in A$ have disjoint $I_i,I_j$, the probability of producing all four edges on their labelled square is at least $c$.
+
+In particular, with $\beta=\pi(A)>0$, there is a single list of at most $M$ input copies such that the total weight of high-density directions having no influential copy in the list is at most
+$
+                 \frac{\alpha+4\eta/c}{\beta}.
+$
+One can take the list $I_i$ of a high-density direction. Indeed the weighted measure of ordered pairs in $A^2$ with disjoint lists is at most $\alpha+4\eta/c$, charging diagonal pairs trivially and each full square to one of its four edits. Average over the first direction. This gives a common list for almost every high-density direction when $\beta$ stays positive and $\alpha,\eta$ vanish. In particular $\beta$ is bounded below if $p'$ stays above $1/2+2\delta$. The selected copies may also influence directions outside $A$. No pointwise approximation by a function of the selected copies is asserted.
+
+### Proof of the pair bound
+
+Let $b=\min(p,1-p)\ge1/4$. Use the uniform correlation bound for a single side versus its three partners proved above. The low-influence theorem for four functions gives $\kappa>0$ and $a>0$ for which four means at least $\delta/4$ and individual influences at most $a$ imply fourfold expectation at least $\kappa$. Fix $q<1$ sufficiently close to one that replacing each of the four factors by $T_q f$ changes the overall expectation by at most $\kappa\delta^2/8$. This order of choices is possible because the smoothing estimate only requires the single-side correlation bound. All four smoothed factors $h$ have total influence at most $L=\sup_{d\ge1}d q^{2d}$, by Parseval.
+
+For a direction $i$, start a decision tree for its two copies of $h_i=T_q f_i$ on the parallel sides. At each node, if either factor has a remaining coordinate of influence greater than $a$, reveal the two bits of that column and continue. Stop at depth $D$ or when both factors have all influences at most $a$. Ties may be settled deterministically. Revealing a coordinate reduces the expected sum of the two total influences by at least $a$, because each factor loses that coordinate's influence and the expectations of its other influences are preserved. This identity uses the separate bit marginals of the pair and the independence of future copy columns. The probability of reaching an irregular cutoff leaf is at most $2L/(aD)$. Choose $D$ large enough to make this at most $\delta/4$.
+
+Write $P_i$ for all coordinates ever queried anywhere in this tree. It has size at most $B=1+4+\cdots+4^{D-1}$. If a coordinate is queried at a node then its unconditional influence on $h_i$ is at least $a b^D$. In fact the conditional influence there is the influence in a restriction of the single side to its previously queried bits. This specified single-side assignment has marginal probability at least $b^D$, even when the corresponding pair assignment has much smaller joint probability. Averaging the restricted influences gives the unconditional influence. In particular $P_i\subseteq I_i$ once $\theta<a b^D$.
+
+Suppose $I_i$ and $I_j$ are disjoint. The trees for $i$ and $j$ then use disjoint sets of columns even across alternative branches, so the pairs of private leaf transcripts are independent. For direction $i$, each of its two leaf means is in $[0,1]$ and has expectation at least $1/2+\delta$. The probability both means are at least $\delta/2$ is at least
+$
+        1-\frac{2(1/2-\delta)}{1-\delta/2}\ \ge\ 3\delta/2 .
+$
+Subtracting the irregular cutoff probability leaves probability at least $\delta$ of a regular leaf with both means at least $\delta/2$. The same holds for $j$.
+
+Average $h_i$ over every coordinate of the other tree's set $P_j$, and $h_j$ over $P_i$, using independent Bernoulli-$p$ bits for the averaging. Call the resulting factors $\widetilde h_i,\widetilde h_j$. By Fourier Parseval,
+$
+ \|h_i-\widetilde h_i\|_2^2
+ \le\sum_{a'\in P_j}\operatorname{Inf}_{a'}h_i
+ \le B\theta ,
+$
+and likewise for $j$. The fourfold expectation changes by at most $4\sqrt{B\theta}$. On each private leaf the change of a single-side mean is at most $b^{-D}\sqrt{B\theta}$, by its fixed single-side assignment. Averaging over the foreign coordinates also preserves the upper bounds for the remaining influences at every regular leaf, by Jensen applied to the discrete derivatives. Choose $\theta>0$ small enough that the leaf mean changes are at most $\delta/4$, the product error is at most $\kappa\delta^2/8$, and the head inclusion above holds. Parseval gives $M=\lceil L/\theta\rceil$.
+
+Now reveal the complete four-bit columns queried along the two private paths. The averaged factors ignore the newly revealed foreign coordinates. Conditional on the leaf transcripts and these additional values, the as-yet unqueried columns retain their original independent joint law. With probability at least $\delta^2$ both private leaves are regular and have large means, and the four averaged factors on the remaining columns meet the hypotheses for the lower bound $\kappa$. They are nonnegative everywhere. Subtracting the two global approximation errors gives the pair claim, for example with $c=\kappa\delta^2/2$.
+
+A bounded-degree formulation follows for the *same* common list. If $\operatorname{Inf}_a(T_q f_i)\ge\theta$, then for a fixed $d_0$ such that $q^{2(d_0+1)}\le\theta/2$, one has
+$
+ \sum_{\substack{S\ni a\\1\le |S|\le d_0}}\widehat f_i(S)^2\ge\theta/2.
+$
+Thus one of the common list's copies carries appreciable low-order influence for each covered direction. This statement concerns the sum of squares of coefficients involving that copy.
+
+The three-copy replay also enumerates all pairs of high-density rules under three labelled square laws. It checks that disjoint actual dependence gives exactly independent parallel-pair acceptances. These finite tests cover the direct disjoint-support case. The smoothed-influence assertions follow from the decision-tree argument above.

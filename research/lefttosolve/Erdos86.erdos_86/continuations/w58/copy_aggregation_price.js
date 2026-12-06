@@ -319,10 +319,89 @@ function fiveCopyIntervalTree() {
     nodes, splits, rejected, starBounds, polynomialBounds};
 }
 
+
+// Exact integer comparisons for the biased triangle inequality (8).
+function triangleSpectral(k) {
+  const words=1 << k;
+  let familiesTested=0, triangleFree=0, estimates=0, endpointStars=0;
+  let duplicationColumns=0;
+  for(let x=0;x<words;x++)for(let y=0;y<words;y++){
+    const z=x^y;
+    for(let w=0;w<16;w++)if(popcount(w)===2){
+      for(let t=0;t<k;t++){
+        const sides=Array.from({length:4},(_,s)=>s);
+        const one=sides.filter(s=>w>>s&1), zero=sides.filter(s=>!(w>>s&1));
+        const col=((x>>t)&1)*((1<<zero[0])+(1<<zero[1]))
+          +((y>>t)&1)*(1<<one[0])+((z>>t)&1)*(1<<one[1]);
+        check(col===0 || col===w || popcount(col)===3,'duplicate triangle readback');
+        duplicationColumns++;
+      }
+    }
+  }
+  for(const [a,b] of [[1,2],[3,5],[2,3]]){
+    const B=b**k,T=(2*b)**k, l=b-2*a, d=2*(b-a), ab=a*(b-a);
+    const w=Array.from({length:words},(_,x)=>a**popcount(x)*(b-a)**(k-popcount(x)));
+    const pair=w.map((_,x)=>w.map((__,y)=>{
+      const occ=popcount(x|y);return a**occ*(2*b-3*a)**(k-occ);
+    }));
+    for(let F=0;F<(1<<words);F++){
+      let u=0, tri=0;
+      const single=Array(k).fill(0);
+      let hasTriangle=false;
+      for(let x=0;x<words;x++)if(has(F,x)){
+        u+=w[x];
+        for(let t=0;t<k;t++)single[t]+=w[x]*(b*((x>>t)&1)-a);
+        for(let y=0;y<words;y++)if(has(F,y)&&has(F,x^y)){
+          hasTriangle=true;
+          tri+=pair[x][y];
+        }
+      }
+      const H=ab*(u*B-u*u)-single.reduce((s,z)=>s+z*z,0);
+      check(H>=0,'nonnegative exact higher Fourier mass');
+      const first=2n*BigInt(d-l)*BigInt(d*d)*BigInt(ab)*BigInt(u)*BigInt(b*u-a*B)*BigInt(T);
+      const second=2n*BigInt(l**3-l*d*d)*BigInt(b)*BigInt(H)*BigInt(T);
+      const right=BigInt(tri)*BigInt(b)*BigInt(d**3)*BigInt(ab)*BigInt(B)**2n;
+      check(first+second<=right,'exact triangle energy');
+      if(!hasTriangle){
+        check(b*u<=a*B,'triangle-free price');
+        if(2*a>b && b*u===a*B){
+          const projection=Array.from({length:k},(_,t)=>t).some(t=>
+            Array.from({length:words},(_,x)=>x).every(x=>has(F,x)===!!(x>>t&1)));
+          check(projection,'all equality cases are positive coordinate functions');
+          endpointStars++;
+        }
+        if(b===2)triangleFree++;
+      }
+      familiesTested+=+(b===2);
+      estimates++;
+    }
+  }
+  return {copies:k,familiesTested,triangleFree,estimates,endpointStars,duplicationColumns};
+}
+// A local empty bottom propagates through a 0/3 three-cube.
+function emptyZeroThreePrism() {
+  const edge=(x,i)=>i*4+(x&((1<<i)-1))+((x>>(i+1))<<i);
+  let legal=0;
+  for(let h=0;h<4096;h++){
+    const totals=[];
+    for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)for(let b=0;b<2;b++){
+      const x=b<<(3-i-j);
+      const ids=[edge(x,i),edge(x,j),edge(x^(1<<i),j),edge(x^(1<<j),i)];
+      totals.push(ids.reduce((s,e)=>s+((h>>e)&1),0));
+    }
+    if(totals.every(v=>v===0||v===3)&&totals.includes(0)){
+      check(h===0,'empty 0/3 prism propagation');legal++;
+    }
+  }
+  return {assignments:4096,zeroThreeWithEmpty:legal};
+}
+
 const receipt = {
   format: 'copy-aggregation-price-v1',
   pairAndFourDirectionTests: [1,2,3].map(replay),
   oddsTests: [1,2,3,4].map(logitChecks),
+  triangleSpectral: [1,2,3,4].map(triangleSpectral),
+  emptyZeroThreePrism: emptyZeroThreePrism(),
   fiveCopyIntervalTree: fiveCopyIntervalTree(),
   fivePatternTests: [1,2,3,4].map(fivePatternCheck),
   pairCompressionTests: [1,2,3].flatMap(k => [[0,1,3],[0,2,3]].map(s => compressionChecks(k,s)))

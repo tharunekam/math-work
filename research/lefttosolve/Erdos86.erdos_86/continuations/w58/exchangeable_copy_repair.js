@@ -148,9 +148,62 @@ function orbitControls(k,perm) {
   return {copies:k,permutation:perm,smallestCopyOrbit:copyOrbit,invariantRules:tests,coefficientChecks};
 }
 
+
+function commonHeadControls() {
+  // On three copies, represent each side's row by its eight truth-table bits.
+  const k = 3, words = 1 << k, rules = 1 << words;
+  const laws = [[1,2,4,8],[3,12],[5,6,9,10]];
+  return laws.map(extra => {
+    const columns = [[0,1], ...[7,11,13,14].map(z => [z,4]),
+      ...extra.map(z => [z,1])];
+    const denominator = columns.reduce((a,c) => a+c[1],0);
+    const num = columns.reduce((a,c) => a+(c[0]&1)*c[1],0);
+    const total = denominator ** k;
+    const marginal = Array.from({length:words},(_,x) =>
+      num ** weight(x) * (denominator-num) ** (k-weight(x)));
+    const tests = [];
+    for (let a=0; a<columns.length; a++) for (let b=0; b<columns.length; b++) {
+      for (let c=0; c<columns.length; c++) {
+        const cc=[columns[a],columns[b],columns[c]];
+        const sides=Array.from({length:4},(_,t) => cc.reduce(
+          (s,col,i) => s+(((col[0]>>t)&1)<<i),0));
+        tests.push({sides, mass:cc[0][1]*cc[1][1]*cc[2][1]});
+      }
+    }
+    const high=[];
+    for (let f=0; f<rules; f++) {
+      const bit=x => (f>>x)&1;
+      const mu=marginal.reduce((a,c,x) => a+c*bit(x),0);
+      if (2*mu<=total) continue;
+      let active=0;
+      for (let t=0;t<k;t++) {
+        if (marginal.some((_,x) => bit(x)!==bit(x^(1<<t)))) active|=1<<t;
+      }
+      const parallel=tests.map(({sides}) => bit(sides[0])*bit(sides[1]));
+      const across=tests.map(({sides}) => bit(sides[2])*bit(sides[3]));
+      const hit=parallel.reduce((v,k,t) => v+k*tests[t].mass,0);
+      check(hit>=2*mu-total,'parallel marginal lower bound');
+      high.push({mu,active,parallel,across,hit});
+    }
+    let pairs=0,disjoint=0,zeroHit=0;
+    for (const a of high) for (const b of high) {
+      const hit=tests.reduce((v,e,t) => v+e.mass*a.parallel[t]*b.across[t],0);
+      pairs++;
+      if (!hit) {check((a.active&b.active)!==0,'shared real dependence');zeroHit++;}
+      if (!(a.active&b.active)) {
+        check(hit*total===a.hit*b.hit,'private disjoint coordinates independent');
+        check(hit*total>=(2*a.mu-total)*(2*b.mu-total),'positive four-edge budget');
+        disjoint++;
+      }
+    }
+    return {extra,threshold:'strictly over half',highRules:high.length,pairs,disjoint,zeroHit};
+  });
+}
+
 const laws=[8,12,16,24].flatMap(k=>[[1,2,4,8],[3,12],[5,6,9,10]].map(s=>exactLaw(k,s)));
 check(laws.filter(l=>l.copies===24).every(l=>l.absentCentralTuples===0),'tested twenty-four-copy central windows');
 console.log(JSON.stringify({format:'exchangeable-copy-repair-v1',geometricControls:geometricControls(),
   latticeControls:latticeControls(),exactConvolutions:laws,
   sideCorrelationControls:boundedCorrelationControls(),
+  commonHeadControls:commonHeadControls(),
   permutationControls:[[3,[1,2,0]],[4,[1,2,3,0]],[4,[1,0,3,2]],[4,[0,2,3,1]]].map(([k,p])=>orbitControls(k,p))},null,2));
