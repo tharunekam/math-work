@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T19:19:33Z",
+  "timestamp": "2026-12-06T20:27:40Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -256,7 +256,7 @@
         }
       }
     },
-    "status_note": "Actual ordinary Lean acceptance of InitialCase25, InitialCase26 and all five V10 helper groups. Exact component-supported terminal union 533. Propagation over 1658 complementary guards yielded 48 exclusions already in numerical candidate union 767; 47 strictly original-only, last (1839) discharged all helper and direct-clause dependencies into original-CNF RUP. All 48 new compact proofs replayed independently and source materialized. Candidate exact composition 581, remaining 1610, pending ordinary Lean. Global numerical candidate union remains 767, not additive with pinned 938 inventory. Original depth9/12 and initial conversion search jobs complete; no duplicate SAT search.",
+    "status_note": "Actual ordinary Lean acceptance of InitialCase25, InitialCase26 and all five V10 helper groups. Exact component-supported terminal union 533. Propagation over 1658 complementary guards yielded 48 exclusions already in numerical candidate union 767; 47 strictly original-only, last (1839) discharged all helper and direct-clause dependencies into original-CNF RUP. All 48 new compact proofs replayed independently and source materialized. Candidate exact composition 581, remaining 1610, pending ordinary Lean. Global numerical candidate union remains 767, not additive with pinned 938 inventory. Original depth9/12 and initial conversion search jobs complete; no duplicate SAT search. V17: 1600 probes in 100 disjoint-from-recorded V9/V10/V11/V15 cohorts; three original-only failed-literal helpers (333 hints reduced to 97). All 1424 complementary guards replayed again with reduced supports, zero new complete terminal exclusions. V17 Lean source and manifest committed, not kernel accepted.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -999,6 +999,39 @@
       "initial_conversion_run": 47503063557,
       "all_four_jobs": "completed success",
       "scope": "Observed job status only, not a claim that all target guards were proved."
+    },
+    "v17_conditional_cross_composition": {
+      "source_pin": "51a11edf84c2c593f1628d1511876511ae0b18b9",
+      "conditional_replay_commit": "ecae0e27fa96e7332a966830cbca2c8eb9a1cf49",
+      "conditional_replay_blob": "553765ad626c155488b140bb53a6cbf4a939952a",
+      "conditional_replay": "verification/composition/v17-conditional-cross-composition.json",
+      "seed_extra": 1268,
+      "remaining_guards_tested": 1424,
+      "distinct_probe_guards": 100,
+      "failed_literal_probes": 1600,
+      "new_original_only_helpers": 3,
+      "helper_ids": [
+        771,
+        837,
+        153
+      ],
+      "helper_source_commit": "570832f4329d123a164bbf2939645809e42dd026",
+      "manifest_commit": "8a3fb25b6092dedaa1c64f99a4392bc0c79e3a65",
+      "helper_source": "verification/v17-kernels/V17Probe.lean",
+      "manifest": "verification/v17-kernels/replay-manifest.json",
+      "original_hints": 333,
+      "sliced_hints": 97,
+      "original_assumptions": 83,
+      "sliced_assumptions": 56,
+      "all_probe_literals_retained": true,
+      "all_original_cnf_only": true,
+      "independent_replay": true,
+      "reduced_propagation_commit": "9c84126ae56c6287752802af7e967475d552cf99",
+      "new_terminal_exclusions": 0,
+      "candidate_union": 767,
+      "remaining": 1424,
+      "kernel_verdict": null,
+      "scope": "Conditional V17 basis includes V15 seed, exact candidate blockers and separately kernel-accepted eight-clause. All three successful probes nevertheless use only original clauses; compact dependency slices independently replayed. No closure or exact guard support match after reduced-support propagation. V16 checkpoint and 531 composition still queued; no duplicate ownership or SAT run."
     }
   },
   "last_verified_canonical_reduction": {
