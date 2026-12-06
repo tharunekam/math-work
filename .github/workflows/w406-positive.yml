@@ -1466,10 +1466,11 @@ jobs:
 
   optimal_cutoffs:
     if: contains(github.event.head_commit.message, '[private-optimal]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 90
     permissions:
       contents: write
+      actions: write
     defaults:
       run:
         shell: bash
@@ -1478,6 +1479,18 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       PYTHONUTF8: '1'
     steps:
+      - name: Retire the prior private check only while its exact job is waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY/actions/runs/47647978404"
+          gh api "$repo" > previous-run.json
+          gh api "$repo/jobs?per_page=100" > previous-jobs.json
+          if jq -e '.head_sha=="e07d3bd03d0a2e2193d81fc223b58ce8f164c9ac" and .status=="queued"' previous-run.json >/dev/null &&
+             jq -e '([.jobs[]|select(.id==146077240096 and .name=="optimal_cutoffs" and .status=="queued" and (.runner_id//0)==0)]|length)==1 and ([.jobs[]|select(.status=="in_progress" or (.runner_id//0)!=0)]|length)==0' previous-jobs.json >/dev/null; then
+            gh api --method POST "$repo/cancel" || true
+          fi
       - name: Preserve original byte hashes and enable long paths
         shell: pwsh
         run: |
@@ -1543,7 +1556,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          python -c "import shutil, urllib.request; u='https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'; r=urllib.request.urlopen(u, timeout=120); f=open('lean.zip','wb'); shutil.copyfileobj(r,f,4*1024*1024); f.close(); r.close()"
           if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
           $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
@@ -1580,6 +1593,8 @@ jobs:
           tail -15 ../results/imports.log
       - name: Compile and reimport the original-target implications and four-child equivalence
         run: python3 work/research/math-fleet/workers/w406/positive/prime61/check_forced383.py "$GITHUB_WORKSPACE"
+      - name: Check the two exact minimum-cardinality theorems and inspect their kernel axioms
+        run: python3 work/research/math-fleet/workers/w406/positive/prime61/check_outer_minimum.py "$GITHUB_WORKSPACE"
       - name: Persist per-module commands, diagnostics and kernel axiom reports
         if: always() && hashFiles('results/forced383-native.json') != ''
         shell: bash
@@ -1592,7 +1607,7 @@ jobs:
           import base64,json,os,pathlib,subprocess,sys
           results=pathlib.Path("results")
           files={name:(results/name).read_text(encoding="utf-8-sig") for name in
-                 ("forced383-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
+                 ("forced383-native.json","minimum-outer-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
                  if (results/name).is_file()}
           receipt={"source":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"files":files}
           data=(json.dumps(receipt,indent=2,ensure_ascii=False)+"\n").encode()
