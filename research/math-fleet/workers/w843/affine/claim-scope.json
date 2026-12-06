@@ -33,7 +33,7 @@
       "multiplierTests": 151500
     }
   },
-  "pending": "Compile both canonical ancestors and all eleven advertised Lean statements under Lean 4.33.1.",
+  "pending": "Strict Lean 4.33.1 replay of both immutable canonical parents and fourteen statements in AffineCenter, Budget and Asymptotic.",
   "exact_multiplier": "For positive M, cost(M,x,s) = primorial(floor(x/M)) / gcd(primorial(floor(x/M)),s). For every B, cost divides B exactly when each p<=x/M divides s or B.",
   "additional_research": {
     "file": "Budget.lean",
@@ -48,8 +48,17 @@
       "wheelClasses": 295971,
       "primeTests": 885334,
       "positiveCapacityConclusions": 509,
-      "partitions": 163536
+      "partitions": 163536,
+      "exactThresholdBudgets": 85041
     },
-    "remaining": "The asymptotic choice T=O(k log x) is an additional proof step; the unrestricted registered residual remains open."
+    "remaining": "Positive-density and growing exceptional counts are outside the theorem. The unrestricted registered residual remains open."
+  },
+  "asymptotic": {
+    "file": "Asymptotic.lean",
+    "sha256": "81153bd568c9546d4d0c8bed41d67f17617e7891b937c5ad90186abd6506bc31",
+    "quantifiers": "For all fixed M>=1 and k>=0 and each fixed real epsilon>0, eventually in x and uniformly in s, if at most k of the primes p<=x/M fail to divide s, then there is 0<n<=x^(1+epsilon) coprime to the primorial after translating by s.",
+    "argument": "Use T=ceil(8 k log x)+W+1, Chebyshev's x<=4 pi(x) log x, and 2k<=pi(x) eventually. The integer floor budget k(floor(x/T)+1)<=pi(x) follows. The affine step costs at most W*T^k*x and every fixed power of log x is little-o of x^epsilon.",
+    "canonical_equivalence": "The parent R3.H2 is equivalent, for every fixed M and k, to the same assertion restricted to intervals where every center with a right-hand x^(1+epsilon/2) reserve misses more than k distinct small primes.",
+    "status": "SOURCE_COMPLETE_KERNEL_PENDING"
   }
 }

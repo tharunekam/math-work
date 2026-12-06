@@ -37,6 +37,8 @@ def main():
             "cost_eq_primorial_div_gcd", "affordable_window", "residual_iff_costly")),
         "Budget": ("Fleet687.AffineBudget", (
             "weighted_near_center", "weight_of_card", "bounded_exception_window")),
+        "Asymptotic": ("Fleet687.AffineAsymptotic", (
+            "near_linear_bounded_exceptions", "exceptional_count_of_gap", "canonical_residual_iff_many")),
     }
     reports = {}
     for module, (namespace, declarations) in modules.items():

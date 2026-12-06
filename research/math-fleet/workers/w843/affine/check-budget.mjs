@@ -39,6 +39,16 @@ function checkBudget() {
       }
     }
   }
-  return {centers,wheelClasses,primeTests,positiveCapacityConclusions,partitions};
+  let exactThresholdBudgets=0;
+  for(let x=1;x<=512;x++) {
+    const pi=primes.filter(p=>p<=x).length;
+    for(let k=0;k<=20;k++) for(let T=1;T<=50;T++){
+      if(2*k<=pi && 2*k*x<=T*pi) {
+        if(k*(Math.floor(x/T)+1)>pi) throw Error("floor threshold budget");
+        exactThresholdBudgets++;
+      }
+    }
+  }
+  return {centers,wheelClasses,primeTests,positiveCapacityConclusions,partitions,exactThresholdBudgets};
 }
 console.log(JSON.stringify(checkBudget()));
