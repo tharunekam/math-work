@@ -1,0 +1,100 @@
+name: Check an original population-21 classification stage
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: string
+      lane:
+        required: false
+        type: number
+        default: 0
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the native compiler archive and pinned source heads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.stage != 'prepare'
+        with:
+          name: fibre21-base
+          path: archives
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.stage == 'join'
+        with:
+          pattern: fibre21-part-*
+          path: archives
+          merge-multiple: true
+      - name: Compile the finite decision and audit its axioms
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ inputs.stage }}
+          LANE: ${{ inputs.lane }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py "$env:STAGE" build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives output "$env:LANE"
+          if ($LASTEXITCODE -ne 0) { throw 'population-21 kernel rejected this stage' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ inputs.stage == 'prepare' && 'fibre21-base' || inputs.stage == 'join' && 'fibre21-universal' || format('fibre21-part-{0}', inputs.lane) }}
+          path: output/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: fibre21-diagnostics-${{ inputs.stage }}-${{ inputs.lane }}
+          path: |
+            build/Fibre21*.lean
+            build/Fibre21*.log
+            build/Fibre21*.command
+            build/DensePopulation.log
+            build/*.jsonl
+          retention-days: 30

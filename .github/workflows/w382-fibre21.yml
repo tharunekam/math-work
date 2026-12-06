@@ -1,0 +1,40 @@
+name: Prove the complete original 21-point case on 90 sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-fibre21.yml'
+      - '.github/workflows/w382-fibre21-stage.yml'
+      - 'research/math-fleet/workers/w382/census/Fibre21.lean'
+      - 'research/math-fleet/workers/w382/census/DensePopulation.lean'
+      - 'research/math-fleet/workers/w382/census/check_fibre21.py'
+      - 'research/math-fleet/workers/w382/census/fibre_archives.py'
+      - 'research/math-fleet/workers/w382/census/fibre21-lanes.json'
+      - 'research/math-fleet/workers/w382/census/dense_prefix_forest.py'
+      - 'research/math-fleet/workers/w382/census/dense_scores.py'
+concurrency:
+  group: w382-full-fibre21
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    uses: ./.github/workflows/w382-fibre21-stage.yml
+    with:
+      stage: prepare
+  parts:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
+    uses: ./.github/workflows/w382-fibre21-stage.yml
+    with:
+      stage: part
+      lane: ${{ matrix.lane }}
+  join:
+    needs: parts
+    uses: ./.github/workflows/w382-fibre21-stage.yml
+    with:
+      stage: join
