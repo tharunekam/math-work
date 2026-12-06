@@ -38,3 +38,16 @@ For an arbitrary square-free input let \(\delta\) be the fraction of squares wit
           \left(1-{619\over1024}\right)\min(1,1792\delta).
 \]
 In particular the hereditary bound persists along sequences with a vanishing fraction of the two excluded types.
+
+## Improved bound on growing cubes
+
+Every maximizing seven-cube has 112 of its 128 vertices at degree four. Sample a uniform root in \(Q_n\) and a uniform seven-element set of axes. Given the root degree \(D\), the degree on this face is hypergeometric with parameters \((n,D,7)\). Thus, writing \(t_n\) for the probability that a uniform seven-face maximizes and \(q_n=\max_{0\le k\le n}\binom{k}{4}\binom{n-k}{3}/\binom n7\), we have \(7t_n/8\le q_n\). The same test on an arbitrary square-free graph counts only seven-faces satisfying the two forbidden-pattern conditions. The exceptional probability of a seven-face with any forbidden square is at most \(672\delta\). Giving each exceptional face the full host edge count yields
+\[
+  p\le {259+24q_n\over448}
+        +{189\over448}\min(1,672\delta).
+\]
+This estimate also follows by drawing the seven axes with replacement, conditioning on no collision. The collision probability is at most \(21/n\), uniformly in \(D\). Therefore \(q_n\to35(4/7)^4(3/7)^3\), since the binomial probability of four successes is maximized at success probability \(4/7\). For growing square-free cubes with \(\delta\to0\),
+\[
+     \limsup p \le {259+840(4/7)^4(3/7)^3\over448}<0.594 .
+\]
+
