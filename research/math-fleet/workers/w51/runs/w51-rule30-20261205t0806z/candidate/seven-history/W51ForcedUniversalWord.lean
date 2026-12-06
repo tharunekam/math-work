@@ -19,7 +19,7 @@ private theorem sum_add (f g : Nat → Nat) (n : Nat) :
   | zero => rfl
   | succ n ih => simp only [total,ih]; omega
 
-private theorem exchange (f : Nat → Nat → Nat) (w n : Nat) :
+theorem exchange (f : Nat → Nat → Nat) (w n : Nat) :
     total (fun z => total (f z) n) w=total (fun i => total (fun z => f z i) w) n := by
   induction w with
   | zero => exact (sum_zero n).symm
@@ -28,7 +28,7 @@ private theorem exchange (f : Nat → Nat → Nat) (w n : Nat) :
       total (fun i => total (fun z => f z i) w+f w i) n
     rw [ih,sum_add]
 
-private theorem member_bound (f : Nat → Nat) (n j : Nat) (small : j<n) : f j≤total f n := by
+theorem member_bound (f : Nat → Nat) (n j : Nat) (small : j<n) : f j≤total f n := by
   induction n with
   | zero => omega
   | succ n ih =>
@@ -47,6 +47,14 @@ private theorem at_least (f : Nat → Nat) (n : Nat) (positive : ∀ i, i<n → 
     have last := positive n (by omega)
     rw [total]
     omega
+
+theorem zero_of_sparse (f : Nat → Nat) (n : Nat) (few : total f n<n) :
+    ∃ i, i<n ∧ f i=0 := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  have lower := at_least f n (fun i hi => Nat.pos_of_ne_zero (fun zero => no ⟨i,hi,zero⟩))
+  omega
 
 private def score (p a e m k z i : Nat) :=
   if z=0 then 0 else (keep (digit p z) (a+(2^e*m)*i) e (k*p)).toNat
@@ -69,7 +77,7 @@ theorem total_surviving (p a e m k : Nat) (odd : m%2=1) :
   rw [←rearrange,nonwhite_census p a e m k odd]
 
 /-- A direct finite-ratio bound for the binomial expression. -/
-private theorem product_bound (x n : Nat) (range : n≤x) :
+theorem product_bound (x n : Nat) (range : n≤x) :
     (x-n)*(x+1)^n≤x^(n+1) := by
   induction n with
   | zero => simp
@@ -118,14 +126,11 @@ theorem common_exact (p a e m k : Nat) (odd : m%2=1)
       digit p z t=true ∧ cells (digit p z) (a+(2^e*m)*i) t 0=digit p z (t+1) := by
   classical
   let N : Nat := 2^(k*p)
-  obtain ⟨i,small,empty⟩ : ∃ i, i<N ∧ surviving_words p a e m k i=0 := by
-    apply Classical.byContradiction
-    intro no
-    have lower := at_least (surviving_words p a e m k) N
-      (fun i hi => Nat.pos_of_ne_zero (fun zero => no ⟨i,hi,zero⟩))
+  have few : total (surviving_words p a e m k) N<N := by
     have count := total_surviving p a e m k odd
-    dsimp only [N] at lower
+    dsimp only [N]
     omega
+  obtain ⟨i,small,empty⟩ := zero_of_sparse _ N few
   refine ⟨i,small,?_⟩
   intro z positive fit
   have one := member_bound (fun u => score p a e m k u i) (2^p) z fit
@@ -151,6 +156,10 @@ theorem common_period (p a e m k : Nat) (positive : 0<p) (odd : m%2=1)
   obtain ⟨z,nonzero,fit,recovers⟩ := encoded_nonwhite w p positive period black
   simpa only [recovers] using all z nonzero fit
 
+#print axioms exchange
+#print axioms member_bound
+#print axioms zero_of_sparse
+#print axioms product_bound
 #print axioms total_surviving
 #print axioms binomial_lt_double
 #print axioms common_exact

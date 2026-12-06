@@ -1,0 +1,286 @@
+{
+  "scope": "Simultaneous finite-seed result for all periodic orders 1 through L; initial seed may depend on L, base a and stride.",
+  "listed_problem_closed": false,
+  "ordinary_kernel_verified": false,
+  "inputs": {
+    "index_block": "0 ≤ i < 2^(kL)",
+    "seed": "a + 2^e*m*i; m odd",
+    "ages": "e ≤ t < e+kL"
+  },
+  "estimate": "(2^k-L) times the number of surviving (period,word,seed) incidences ≤ L(L+1)/2 times 2^(kL), provided L≤2^k.",
+  "common_witness": "2^k > L+L(L+1)/2 guarantees a single seed from the block with a witness for each nonwhite driver of period at most L in the common kL-tick interval.",
+  "source_sha256": "9e63d4c7270e8c62d7a2fa5294d14ca7b5dfd9262e2fe0610614cb2720f4573e",
+  "audit": "node audit_word_budget.mjs",
+  "independent": {
+    "scalar_orders": 42999,
+    "scalar_windows": 1062,
+    "direct_driver_checks": 34764,
+    "physical_updates": 140409,
+    "examples": [
+      {
+        "L": 1,
+        "k": 2,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 1,
+        "horizon": 2
+      },
+      {
+        "L": 1,
+        "k": 2,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 2,
+        "horizon": 4
+      },
+      {
+        "L": 2,
+        "k": 3,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 1,
+        "horizon": 6
+      },
+      {
+        "L": 2,
+        "k": 3,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 4,
+        "horizon": 8
+      },
+      {
+        "L": 3,
+        "k": 4,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 5,
+        "horizon": 12
+      },
+      {
+        "L": 3,
+        "k": 4,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 1,
+        "seed": 25,
+        "latest_hit": 13,
+        "horizon": 14
+      },
+      {
+        "L": 4,
+        "k": 4,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 7,
+        "horizon": 16
+      },
+      {
+        "L": 4,
+        "k": 4,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 14,
+        "horizon": 18
+      },
+      {
+        "L": 5,
+        "k": 5,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 8,
+        "horizon": 25
+      },
+      {
+        "L": 5,
+        "k": 5,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 16,
+        "horizon": 27
+      },
+      {
+        "L": 6,
+        "k": 5,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 10,
+        "horizon": 30
+      },
+      {
+        "L": 6,
+        "k": 5,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 23,
+        "horizon": 32
+      },
+      {
+        "L": 7,
+        "k": 6,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 19,
+        "horizon": 42
+      },
+      {
+        "L": 7,
+        "k": 6,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 23,
+        "horizon": 44
+      },
+      {
+        "L": 8,
+        "k": 6,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 19,
+        "horizon": 48
+      },
+      {
+        "L": 8,
+        "k": 6,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 23,
+        "horizon": 50
+      },
+      {
+        "L": 9,
+        "k": 6,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 19,
+        "horizon": 54
+      },
+      {
+        "L": 9,
+        "k": 6,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 2,
+        "seed": 37,
+        "latest_hit": 45,
+        "horizon": 56
+      },
+      {
+        "L": 10,
+        "k": 7,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 21,
+        "horizon": 70
+      },
+      {
+        "L": 10,
+        "k": 7,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 2,
+        "seed": 37,
+        "latest_hit": 57,
+        "horizon": 72
+      },
+      {
+        "L": 11,
+        "k": 7,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 32,
+        "horizon": 77
+      },
+      {
+        "L": 11,
+        "k": 7,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 78,
+        "horizon": 79
+      },
+      {
+        "L": 12,
+        "k": 7,
+        "a": 0,
+        "e": 0,
+        "m": 1,
+        "index": 0,
+        "seed": 0,
+        "latest_hit": 32,
+        "horizon": 84
+      },
+      {
+        "L": 12,
+        "k": 7,
+        "a": 13,
+        "e": 2,
+        "m": 3,
+        "index": 0,
+        "seed": 13,
+        "latest_hit": 78,
+        "horizon": 86
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# One bounded seed works for all periods through L
+
+For every translated positive arithmetic progression with stride 2^e m, m odd, a block of 2^(kL) consecutive indices contains an initial finite western row witnessing every nonwhite driving word of period at most L, provided 2^k exceeds L+L(L+1)/2. All witnesses occur in the same time window from e inclusive to e+kL exclusive. Choosing the least admissible k gives a window of order L log L. The earlier union bound from the number of words alone gave order L².
+
+For the order-p words, the exact k-period census and the inequality (x−p)(x+1)^p ≤ x^(p+1) with x=2^k bound unresolved word–seed pairs by p/(x−p) of the block. Extending the time horizon from kp to kL introduces at most one free initial bit per additional age. Summing the resulting common-denominator bounds for p=1,…,L gives the triangular coefficient. Multiple encodings of one forcing only increase the count. Positive block size larger than the number of unresolved pairs guarantees the claimed initial row.
+
+A separate integer product counted every order at arbitrary, possibly nonintegral-period horizons in 1062 parameter combinations. The independent physical replay examined 34,764 drivers and located concrete common witnesses for all orders through 12 on two progressions. The witnesses may vary with L. The all-period, every-finite-seed statements of Hee-San’s R2 remain open.
