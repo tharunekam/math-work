@@ -2,6 +2,12 @@
 
 The target is a single infinite Sidon set of natural numbers whose counting function dominates every power with exponent strictly below one half, up to a constant depending on the exponent. The formal statement is in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/39.lean).
 
+## Current result
+
+Two constructions realize all 123 dyadic scales from 0 through 122. Their terminal prime rulers differ, and each has an exact integer replay. The primary proof uses averaging over arcs of quadratic residues. With the bounded label code, the blocks give a single finite Sidon set of 533,499,700,275,615 positive integers. The largest block contributes 149,963,775,313,066 of them. The infinite counting assertion remains open. [Primary proof and replay](arc-horizon.md) · [Second construction](flexible-horizon.md)
+
+The finite Lean assembly gives statements through scale 113. Other Lean files include the bounded decoder, conditional infinite rank transfer, cyclic averaging, and spacing lemmas. The complete 123-scale argument is on paper with arithmetic certificates. Kernel verification of the Lean sources is pending.
+
 ## Working from the registered reduction
 
 The sufficient hypothesis `Erdos39.erdos_39.R2.H1.R1.H1` asks for finite Sidon blocks in the intervals `[2^j, 2^(j+1))`. A block of size `k_j` must satisfy `2^j ≤ k_j^2 (j+2)^4`. Positive differences from different blocks must be distinct. The remaining steps of this route use the polynomial growth bound on the loss, a coding map for the dyadic labels and a compactness argument. See the [canonical reduction](https://github.com/lefttosolve2/open-math-agents/blob/1a2df0ad7cafa9b1c04c903310e3f1a9ddf0e6c1/reductions/Erdos39.erdos_39.R2.H1.R1.lean).
