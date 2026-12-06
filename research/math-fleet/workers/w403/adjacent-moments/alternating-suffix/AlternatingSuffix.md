@@ -2,7 +2,7 @@
 
 For all integers \(a\ge2,\ m\ge1\), take an initial run of \(a\) consecutive marks followed by \(m\) singleton runs, with one missing index at each junction. At every minimum exponent \(R\ge a+2m\), if the exceptional cardinality \(a+m\) is odd, its third rising-factorial moment differs from the ordinary moment of every finite odd-cardinality support. For \(m\ge1208\) neither cardinality needs a parity assumption. Alongside the earlier result for repeated lengths at least two, this settles every positive repeated run length in the registered odd case, with arbitrary initial length, number of runs and narrow translation. [Earlier repeated lengths](../run-separation/UniversalRepeatedRuns.md) · [Registered statement and credits](https://github.com/lefttosolve2/open-math-agents/blob/44cb3788177094771154eeb2b8628c3b493571fe/reductions/oeis-a359795.R1.H2.R3.lean)
 
-There is also a theorem for an arbitrary seed. Let \(0<A<2^h\) be odd, \(h\ge1\). Begin with the occupied positions of \(A\), then adjoin \(h,h+2,\ldots,h+2m-2\). At every translation \(R\ge h+2m-1\), if \(m\ge15h+171\) the resulting exceptional moment differs from the ordinary moment of every finite support. No parity or regularity of the initial seed is required. Here \(A\) being odd simply chooses its least relative exponent to be zero.
+There is also a theorem for an arbitrary seed. Let \(0<A<2^h\) be odd, \(h\ge1\). Begin with the occupied positions of \(A\), then adjoin \(h,h+2,\ldots,h+2m-2\). At every translation \(R\ge h+2m-1\), if \(m\ge5h+45\) the resulting exceptional moment differs from the ordinary moment of every finite support. No parity or regularity of the initial seed is required. Here \(A\) being odd simply chooses its least relative exponent to be zero.
 
 ## The arithmetic of an alternating suffix
 
@@ -32,7 +32,7 @@ For these identities use \(\sigma(X)=\sigma(A)+B^2(U^2-1)/15\) and \(\kappa(X)=\
 
 ## Binary periods with two protected denominators
 
-The reduced denominator of \(d_0\) is 15: \(P\) is prime to three, and \(B\) is prime to five. The reduced denominator of \(e_0\) is 189 or 945. The term \(P^3/27\) contributes the full factor \(27\), and only \(-20B^3/63\) has a seven in its denominator. The three \(d_i\) have denominators dividing 15.
+The congruence \(d_0\equiv B^2/15\pmod{\mathbb Z}\) follows from \(3\mid B^2-P^2\). This fixes the exact reduced denominator 15 and its numerator modulo 15. The reduced denominator of \(e_0\) is 189 or 945. The term \(P^3/27\) contributes the full factor \(27\), and only \(-20B^3/63\) has a seven in its denominator. The three \(d_i\) have denominators dividing 15.
 
 For an odd reduced denominator \(b>1\), extracting \(l\) low bits from a rational \(t/b\) leaves \((t-bz)/(b2^l)\), where \(0\le z<2^l\) has \(bz\equiv t\bmod2^l\). This preserves the reduced denominator. If \(|t|<2^l\), the new numerator is strictly between \(-b\) and zero. Thereafter the binary digits are periodic; one period has the population of \(j(2^k-1)/b\) for some \(j\) prime to \(b\), where \(k\) is the order of two modulo \(b\). The finite verifier checks every such numerator. The minima needed in the proof are
 
@@ -45,10 +45,10 @@ On \([0,L)\), the state starts at \(d_0\). On \([R,R+L)\), adding \(e_0\) create
 
 Consequently the population of the two disjoint intervals is at least
 \[
- \frac{L-t-3}{4}+\frac{7}{18}(L-2t-70)
- =\frac{23L-37t-1007}{36}.
+ \frac{3(L-t-3)}{4}+\frac{7}{18}(L-2t-70)
+ =\frac{41L-55t-1061}{36}.
 \]
-The lower interval uses a period of four; each of the at most two upper pieces loses at most \(t\) transient bits and 35 bits of an incomplete length-36 cycle. These lower bounds remain valid on shorter pieces as well. If \(m\ge15h+171\), then \(10m\ge147h+1708\); the bound gives at least \(m+h+2\) high marks. The source has \(n=m+|\operatorname{bits}(A)|\le m+h\) marks, all below \(2R\). A monomial on \(n+2\) of the high marks, each at exponent \(\ge2R\), exceeds the exceptional moment. This proves the arbitrary-seed theorem.
+In the lower interval the numerator of the denominator-15 state, modulo 15, stays in the doubling orbit of 1. Integer additions preserve this orbit, and division by powers of two permutes it. Once the state is proper negative, its numerator is one of \(-14,-13,-11,-7\); the associated four-bit cycle has exactly three ones. Thus the lower piece loses at most three incomplete-period bits. In the upper interval each of the at most two upper pieces loses at most \(t\) transient bits and 35 bits of an incomplete length-36 cycle. These lower bounds remain valid on shorter pieces as well. If \(m\ge5h+45\), then \(46m\ge201h+2068\); the bound gives at least \(m+h+2\) high marks. The source has \(n=m+|\operatorname{bits}(A)|\le m+h\) marks, all below \(2R\). A monomial on \(n+2\) of the high marks, each at exponent \(\ge2R\), exceeds the exceptional moment. This proves the arbitrary-seed theorem.
 
 ## A uniform bound independent of the initial run
 
@@ -74,37 +74,47 @@ The low ordinary prefix \(3X=V-3+2VU\) has exactly \(a\) marks. In the notation 
 
 ## Excluding wide translations as well
 
-For every seed described above, when
+For every odd seed \(0<A<2^h\) and every \(m\ge4096(h+1)\), the separation holds for all
 \[
- m\ge4096(h+1),\qquad R\ge\lceil5m/4\rceil ,
+ R\ge\lceil 7m/8\rceil .
 \]
-the same separation holds for every finite ordinary support. The exceptional width is \(h+2m-1\); this includes translations for which the source does not fit in the narrow window. The preceding theorem handles \(R\ge h+2m-1\), so suppose \(R<h+2m-1\). Our hypotheses give \(R\ge h+1\).
+Here \(R\) is the minimum positive exponent. The width is \(h+2m-1\), so the theorem includes exceptional supports spanning more than twice their minimum exponent. The preceding result covers \(R\ge h+2m-1\). In the remaining range \(h+1\le R<h+2m-1\), write \(s=\min(R,L)\). The forced linear mask \(u=(3X)\bmod4M=P+cM\) has \(c=0\) for \(P>0\) and \(c=4\) for \(P<0\). In either case \(BU\) is divisible by \(4M\).
 
-If \(P<0\), the forced linear word modulo \(4M\) is \(4M-B+3A\). Every relative position in \([h,R+1]\) is occupied. These ordinary exponents total at least \(\tfrac32R(R-h)>\tfrac{37}{20}mR\).
-
-If \(P>0\), the forced linear word \(u=(3X)\bmod4M\) now equals \(P\). Write \(s=\min(L,R)\). The high mask through its first \(R+s\) bits is
+For \(P>0\), set \(t_2=\sigma(P),\ t_3=\kappa(P)\). For \(P<0\), set
 \[
- \bigl(D+2^Re_0+2^{h+L-R}\bigr)\bmod 2^{R+s}.
+ t_2=\sigma(3A)-B^2/3,\qquad t_3=\kappa(3A)-B^3/7 .
 \]
-To verify the correction, let \(H_{\rm full}=60e_3(X)-6e_3(3X)\). In the universal four-block formula the actual coefficients are \(G=BU/M+D+2PBU\) and \(H=H_{\rm full}+6e_2(P)BU\). Substituting \(3X=P+BU\) into \(G+M(H-2PG)\) gives
+When \(P<0\), the binary powers of \(u\) comprise those of \(3A<B\) plus every power at positions \(h,\ldots,R+1\). Thus in both signs \(\sigma(u)=t_2+(cM)^2/3,\ \kappa(u)=t_3+(cM)^3/7\). Define
 \[
- D+ME+BU/M+MBU(2D+6e_2(P)-4P^2).
+\begin{aligned}
+ d_0&=t_2-6\sigma(A)+2B^2/5-P^2/3,& d_1&=-2PB/3,& d_2&=4B^2/15,\\
+ e_0&=P^3/27+2P\sigma(A)+Pt_2-2PB^2/15+
+       20\kappa(A)-2t_3-20B^3/63 .
+\end{aligned}
 \]
-The last term vanishes modulo \(2^{R+s}\), and \(M(E-e_0)\) vanishes there too. All these bits are inside the known four-block prefix since \(s\le R\).
-
-The additional power of two creates at most one extra boundary and adds an integer at that boundary, preserving each protected odd denominator. Thus \([0,s)\) has at most two denominator-15 pieces; \([R,R+s)\) has at most three pieces of denominator 189 or 945. Their state numerators remain below \(2^t\), \(t=3h+17\), by the same magnitude estimate, also allowing the unit correction. Let \(q_0,q_1\) denote their respective populations. Then
+The exact high word modulo \(2^{R+s}\) is the residue of
 \[
- q_0\ge(s-2t-6)/4,\qquad q_1\ge7(s-3t-105)/18,\qquad
- 2q_0+3q_1\ge5s/3-(9t+251)/2 .
+ (d_0-c)+d_1U+d_2U^2+Me_0+BU/M .
 \]
-Here \(s\ge5m/4\), \(t\le m/200\), and \(m\ge8192\), giving \((9t+251)/2\le m/12\). Therefore these marks alone have exponent sum at least \(R(2q_0+3q_1)\ge2mR\).
-
-For comparison with the full source, \(n=m+|\operatorname{bits}(A)|\) satisfies \(n+2\le257m/256\). The suffix offsets average \(h+m-1\), and every seed offset is below \(h\), so \(\sum T\le n(R+h+m)\). Also \(\log_2(n+2)\le m/32\): for \(k=\lfloor m/32\rfloor\ge256\) one has \(2^k\ge64k+62\ge2m\) by induction, and \(n+2\le2m\). Consequently
+Indeed the four-block formula gives \(Y=G+M(H-2uG)\) modulo \(2^{R+s}\), where \(G=(3X-u)/M+12e_2(X)-2e_2(u)\) and \(H=60e_3(X)-6e_3(u)\). Write \(G_*=12e_2(X)-P^2+t_2-c\). Expansion gives \(G\equiv BU/M+G_*-2cPM\bmod M^2\). Multiplying \(BU/M\) in \(-2MuG\) contributes \(-2PBU\) modulo \(2^{R+s}\). Substituting the power sums of \(X\) gives \(G_*-2PBU=(d_0-c)+d_1U+d_2U^2\). In the remaining coefficient of \(M\), we may set \(M=U=0\), since both are multiples of \(2^s\). Its constant is
 \[
- \sum T+\log_2((n+2)!)
- \le(257/256)m\bigl(R+(257/256)m+m/32\bigr)
- \le\frac{30069}{16384}mR<\frac{37}{20}mR .
+ -2cP+[60e_3(X)]_{U=0}-P^3+3Pt_2-2t_3-2P(d_0-c)=e_0 .
+\]
+All calculations here use rationals with odd denominators, after cancelling the displayed Newton coefficient factors.
+
+The extra power \(BU/M\) can split the low interval \([0,s)\) in two and the upper interval \([R,R+s)\) in at most three pieces including the possible \(U\) or \(U^2\) boundary. In both signs the initial reduced denominator is 15. For \(P>0\) the congruence \(d_0\equiv B^2/15\bmod\mathbb Z\) gives the three-ones cycle. For \(P<0\) it gives \(d_0\equiv-4B^2/15\bmod\mathbb Z\) instead, so the cycle has one one. Indeed \(P^2\equiv B^2\bmod3\). The term \(P^3/27\) gives the upper state denominator a factor 27. The terms containing denominator 7 in \(e_0\) combine to \(-20B^3/63\) for \(P>0\), and \(-2B^3/63\) for \(P<0\). Thus the upper pieces have denominator 189 or 945 in both signs. The same magnitude estimates as above give state numerators below \(2^t\), \(t=3h+17\). Specifically \(0<3A<B\) in the negative case gives \(|t_2|<B^2, |t_3|<B^3\), and the adjustments \(-c\), \(+1\) fit the \(96B^3\) bound.
+
+For populations \(q_0,q_1\) in the two intervals, let \(k=3\) for \(P>0\) and \(k=1\) for \(P<0\). The period counts imply
+\[
+ q_0\ge k(s-2t-6)/4,\qquad q_1\ge 7(s-3t-105)/18 .
+\]
+Hence \(2q_0+3q_1\ge8s/3-(13t+263)/2\) for positive \(P\), or at least \(5s/3-(9t+251)/2\) for negative \(P\). Both error terms are less than \(m/20\), since \(t\le m/200\) and \(m\ge8192\). Each lower high-word mark contributes at least \(2R\) to the exponent sum and each upper mark at least \(3R\). For negative \(P\) also include the linear marks at \([R+h,2R+1]\), whose sum is at least \(3R(R-h)/2\). These are disjoint because the first two high-word bits are zero. Thus the forced ordinary exponent sum, divided by \(mR\), is at least \(7/3-1/20\) for positive \(P\); for negative \(P\) it is at least \(35/24-1/20+(3/2)(7/8-1/4096)\). Each exceeds \(9/4\).
+
+For comparison with the full source, \(n=m+|\operatorname{bits}(A)|\) satisfies \(n+2\le257m/256\). The suffix offsets average \(h+m-1\), and every seed offset is below \(h\), giving \(\sum T\le n(R+h+m)\). Also \(\log_2(n+2)\le m/32\). For \(k=\lfloor m/32\rfloor\ge256\), induction gives \(2^k\ge64k+62\ge2m\ge n+2\). Consequently
+\[
+ \sum T+\log_2((n+2)!)\le (257/256)m(R+(265/256)m)
+ \le \frac{257\cdot489}{256\cdot224}mR <\frac94mR .
 \]
 In both signs of \(P\) a single forced ordinary monomial exceeds the exceptional leading upper bound.
 
-The independent exact replay compares the residual expressions with elementary sums of the actual binary masks, and decodes the bitstream with denominator 945 at every breakpoint. It checks all coprime period numerators, 6,132 arbitrary-seed profiles and 210 initial-run profiles; the latter include 60 beyond or at the uniform cutoff. A further 775 wide profiles test the truncated linear word, including 13 at the large-suffix and minimum-shift boundaries. [Replay](verify_alternating_suffix.cjs) · [Exact output](alternating-suffix-check.json)
+The independent exact replay compares the residual expressions with elementary sums of the actual binary masks, and decodes the bitstream with denominator 945 at every breakpoint. It checks every coprime period numerator, 6,132 arbitrary-seed profiles including 1,533 at the strengthened narrow boundary, and 210 initial-run profiles, including 60 at or above the uniform cutoff. A further 775 wide profiles independently compare the full high mask for both signs of \(P\), including 13 at both the large-suffix and minimum-shift boundaries. [Replay](verify_alternating_suffix.cjs) · [Exact output](alternating-suffix-check.json)
