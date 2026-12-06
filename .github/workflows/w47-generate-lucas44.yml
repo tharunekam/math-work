@@ -1,0 +1,93 @@
+name: Produce both complete classical Lucas chains and verify least ordinary index 44
+on:
+  push:
+    branches: [verification/w47-least44-generated-primality]
+    paths: ['.github/workflows/w47-generate-lucas44.yml']
+permissions:
+  contents: write
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: verification/w47-least44-generated-primality
+          path: receipts
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Factor predecessor integers and checkpoint the generated kernel proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C receipts merge-base --is-ancestor 0996ffa9f2df1c729516528eb13c82b63e4ca314 HEAD
+          src="receipts/research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep"
+          for file in generate-lucas-44.py least44-earlier.json LowerOrdinary44.lean; do
+            want=$(git -C receipts rev-parse "0996ffa9f2df1c729516528eb13c82b63e4ca314:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/$file")
+            test "$(git hash-object "$src/$file")" = "$want"
+          done
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          mkdir -p packet results
+          python3 -I -u "$src/generate-lucas-44.py" "$src/least44-earlier.json" "$src"
+          cp "$src"/{WinningPrimes44,LowerOrdinary44,ExactOrdinary44}.lean packet/
+          git -C receipts config user.name "github-actions[bot]"
+          git -C receipts config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C receipts add -- research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/WinningPrimes44.lean research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/ExactOrdinary44.lean research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/lucas-44.json
+          if ! git -C receipts diff --cached --quiet; then
+            git -C receipts commit -m "A154258: archive full Lucas primality Lean sources for both index-44 winners"
+            git -C receipts push origin HEAD:refs/heads/verification/w47-least44-generated-primality
+          fi
+          git -C receipts rev-parse HEAD | tee results/source-commit
+          sha256sum packet/*.lean | tee results/source-sha256
+      - name: Install the pinned toolchain and compiled dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' ../packet/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Check all sources and archive each kernel result
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake env bash -c '
+            set -euo pipefail
+            abs_paths=$(python3 -c "import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ[\"LEAN_PATH\"].split(os.pathsep) if p))")
+            cd ../packet
+            export LEAN_PATH="$PWD:$abs_paths"
+            result=0
+            for name in WinningPrimes44 LowerOrdinary44 ExactOrdinary44; do
+              printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
+              if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
+                echo 0 > "../results/$name.exit"
+              else
+                echo 1 > "../results/$name.exit"
+                result=1
+              fi
+            done
+            echo "$result" > ../results/check.exit
+            exit "$result"
+          '
+      - name: Save exact compiler stdout and exit statuses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-least-ordinary-44
+          path: results/
