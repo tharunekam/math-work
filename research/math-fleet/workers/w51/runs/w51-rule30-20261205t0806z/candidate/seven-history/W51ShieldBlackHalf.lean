@@ -12,7 +12,9 @@ open W51.ShieldRank W51.ShieldIteration
 def full (u : Nat → Nat → Bool) (t : Nat) (i : Int) : Bool :=
   if i<0 then decide (i%2=0) else u t i.toNat
 
-theorem east (u : Nat → Nat → Bool) (t p : Nat) : full u t (p : Int)=u t p := by simp [full]
+theorem east (u : Nat → Nat → Bool) (t p : Nat) : full u t (p : Int)=u t p := by
+  have nonnegative : ¬(p : Int)<0 := by omega
+  simp only [full,if_neg nonnegative,Int.toNat_natCast]
 
 private theorem west (u : Nat → Nat → Bool) (wall : ∀ t, u t 0=true) (t : Nat)
     (i : Int) (hi : i≤0) : full u t i=decide (i%2=0) := by
