@@ -18,12 +18,13 @@ function recoverX(side,trace){
   }
   const found=go(2**trace.length-1);return {solution:found?placed:null,nodes};
 }
-function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity}={}){
+function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity,stripeFactory=null}={}){
   const boxes=input.slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2]),n=boxes.length;
   if(n<1||n>30||!Number.isSafeInteger(side)||side<=0||boxes.some(([id,a,b])=>
     !Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>side)||
     new Set(boxes.map(p=>p[0])).size!==n||boxes.reduce((s,p)=>s+p[1]*p[2],0)!==side*side)
     throw Error('Invalid closed square macro inventory');
+  const stripe=stripeFactory?stripeFactory(side,boxes):null;let stripeRejected=0;
   const dirs=boxes.map(([id,a,b],i)=>a===b||i===0?[[a,b]]:[[a,b],[b,a]]);
   const half=n>>1,loMask=(1<<half)-1,full=2**n-1,bitsCap=(2n<<BigInt(side))-1n;
   function subsetTable(start,end,backward){
@@ -56,12 +57,14 @@ function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity}={}){
   }
   function event(y,rem){
     if(++visits>cap){capped=true;return false;}maxDepth=Math.max(maxDepth,trace.length);
+    let charge=null;
+    if(stripe){charge=stripe(rem,trace);if(!charge.possible){stripeRejected++;return false;}}
     let next=y+1;while(next<side&&!ends[next])next++;
     if(next===side){if(rem||ends[side]!==side)return false;
       complete++;const r=recoverX(side,trace);xNodes+=r.nodes;solution=r.solution;return Boolean(solution);}
     if(!rem)return false;
     if(boxes[31-Math.clz32(rem&-rem)][1]>side-next){prunes++;return false;}
-    let sum=0,key=rem+':'+next+':';
+    let sum=0,key=rem+':'+next+':'+(charge?charge.xMask+'/'+charge.knownY+':':'');
     for(let p=next;p<=side;p++)if(ends[p]){key+=String.fromCharCode(p,ends[p]);
       if(p<side){sum+=ends[p];if(!can(rem,sum)){prunes++;return false;}}}
     if(dead.has(key)){cacheHits++;return false;}
@@ -81,6 +84,6 @@ function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity}={}){
   const found=bottom(0,side,full);
   return {side,count:n,first,last:Number.isFinite(last)?last:null,available:count[0][side],attempted,
     nextUnexamined:ordinal-(capped||found?1:0),status:found?'witness':capped?'partial':'excluded',
-    visits,prunes,complete,xNodes,maxDepth,cacheHits,solution};
+    visits,prunes,stripeRejected,complete,xNodes,maxDepth,cacheHits,solution};
 }
 export {macroEvents};
