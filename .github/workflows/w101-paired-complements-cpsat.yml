@@ -1,0 +1,47 @@
+name: W101 paired-domino complementary squares
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-paired-complements-cpsat.yml'
+permissions:
+  contents: read
+jobs:
+  coordinates:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-cpsat/search.py
+            /research/math-fleet/workers/w101/packing/n51-cpsat/validate.py
+            /research/math-fleet/workers/w101/packing/paired-complements/search_cpsat.py
+            /research/math-fleet/workers/w101/packing/paired-complements/cases.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify both tile models and search the three exact complements
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git rev-parse HEAD)" = 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+          git rev-parse HEAD | tee results/source.sha
+          python --version | tee results/python-version.txt
+          d=research/math-fleet/workers/w101/packing
+          sha256sum "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/paired-complements/cases.json" "$d/paired-complements/search_cpsat.py" | tee results/input.sha256
+          python -m py_compile "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/paired-complements/search_cpsat.py"
+          python -m pip install --disable-pip-version-check --only-binary=:all: ortools==9.15.6755
+          python -m pip freeze > results/python-packages.txt
+          printf '%s\n' 'python research/math-fleet/workers/w101/packing/paired-complements/search_cpsat.py --seconds 240 --seed 314229 --output results/three-complements.json' | tee results/command.txt
+          python "$d/paired-complements/search_cpsat.py" --seconds 240 --seed 314229 --output results/three-complements.json | tee results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-paired-complements-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
