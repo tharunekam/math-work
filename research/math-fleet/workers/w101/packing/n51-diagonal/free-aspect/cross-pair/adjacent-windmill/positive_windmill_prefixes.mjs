@@ -31,7 +31,7 @@ export function positiveWindmillPrefixes({history,extras,rules,boards,minimum,ma
      const result=cliqueSquareTails({lookup:b=>available.has(b)||undefined},
        {nrows:positive.length,value:i=>positive[i]},h,maximum,34,500000,minimum);
      r.clique={nodes:result.nodes,limited:result.limited};
-     for(const tail of result.found){const key=tail.n+"/"+tail.remaining;if(seen.has(key))continue;
+     for(const tail of result.found){if(tail.n<minimum)continue;const key=tail.n+"/"+tail.remaining;if(seen.has(key))continue;
        seen.add(key);tail.anchorRecipe=anchors.recipe(m);
        tail.otherRecipes=tail.otherBoards.map(x=>family.recipe(BigInt("0x"+x)));targets.push(tail);}
    }
