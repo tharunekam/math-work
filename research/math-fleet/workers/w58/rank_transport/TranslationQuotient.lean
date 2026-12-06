@@ -98,7 +98,10 @@ theorem no_equal_increment_square (G : SimpleGraph (Cube n))
   have zj : G.Adj z (flip z j) := (det y' z (hy'.trans hz.symm) j).mp ey'
   have end_i : flip z i = flip x j := by
     change flip (flip (flip x i) j) i = flip x j
-    rw [flip_comm x hij, flip_invol]
+    calc
+      _ = flip (flip (flip x j) i) i :=
+        congrArg (fun y : Cube n => flip y i) (flip_comm x hij)
+      _ = _ := flip_invol (flip x j) i
   have end_j : flip z j = flip x i := flip_invol (flip x i) j
   rw [end_i] at zi
   rw [end_j] at zj
