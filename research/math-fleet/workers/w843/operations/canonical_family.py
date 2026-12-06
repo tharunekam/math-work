@@ -53,6 +53,63 @@ def log_summary(value):
     return value
 
 
+
+W241_FORK_BRANCH = "batch/w241-erdos107-h2-four-cases-f6763310"
+W241_FORK_HEAD = "7da992b1c887818451efff461aba79dbe9b75dfe"
+W241_FORK_TREE = "b791eaefc53c7872783357d143e54813582cb0c4"
+W241_FORK_BASE = "f67633102b0cb67f3eddd399075348ff0ff6efe7"
+W241_PREREQUISITE = "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean"
+W241_PREREQUISITE_BLOB = "f67bebbb89b4de94b4caa68a1aabf0163098b3e3"
+W241_FILES = {
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean": ("3bf3c5790b884f280845617d5ad9b5bdeda866be", "6405a2f55bd6905d9752090ce7a16b11fb419262f0363bcc54cbf52f7a8cb0f4", 5569),
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H1.lean": ("1771c1d20078cb88a63d693afe0af518a74be9dc", "f18785b40227179c83d89e415e21a53ba03d8fb745d1a759f8f7437074cbc487", 501217),
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean": ("0fda006c37af70cc96cb890e7f39b4b1ce45525a", "2c3a000a59b9449e1976af91aa4730b75a828e1d9ed4bb00da5bf39b54975f22", 494913),
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H3.lean": ("fed6ec4d7afab3c0ef0ea9ebbbdc15de60c1f9c6", "be51e04fdb4b627a0e860688ce9f24b45fdd66e5de47519b8b0eeb816538204b", 490915),
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean": ("6b615d2610f2c26e03503149d36e00ae338eada5", "494cf5b78914844d63f8d9c5848db1d08b7ba49cb84ce79d9d31901f14cd1991", 386629),
+}
+
+
+def fork_delivery(canonical, canonical_files):
+    remote = "https://github.com/tharunekam/open-math-agents.git"
+    ref = "refs/heads/" + W241_FORK_BRANCH
+    head = subprocess.check_output(["git", "ls-remote", remote, ref], text=True, timeout=80).split()
+    if head != [W241_FORK_HEAD, ref]:
+        raise ValueError("verified fork ref moved or disappeared")
+    subprocess.run(["git", "-C", str(ROOT), "fetch", "--depth=2", "--filter=blob:none",
+                    remote, ref], check=True, timeout=180)
+    if git("rev-parse", "FETCH_HEAD") != W241_FORK_HEAD or git("rev-parse", "FETCH_HEAD^{tree}") != W241_FORK_TREE:
+        raise ValueError("live fork head or tree differs")
+    if git("show", "-s", "--format=%P", "FETCH_HEAD") != W241_FORK_BASE:
+        raise ValueError("live fork base differs")
+    if set(git("diff", "--name-only", W241_FORK_BASE, W241_FORK_HEAD).splitlines()) != set(W241_FILES):
+        raise ValueError("fork diff is not the exact five-file packet")
+    rows = {}
+    for path, (blob, digest, size) in W241_FILES.items():
+        if git("rev-parse", W241_FORK_HEAD + ":" + path) != blob:
+            raise ValueError("fork tree points to a different source: " + path)
+        raw_url = "https://raw.githubusercontent.com/tharunekam/open-math-agents/" + W241_FORK_HEAD + "/" + path
+        raw = subprocess.check_output(["curl", "-fsSL", "--max-time", "40", "--retry", "1", raw_url], timeout=100)
+        actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if (actual, hashlib.sha256(raw).hexdigest(), len(raw)) != (blob, digest, size):
+            raise ValueError("verified fork source differs: " + path)
+        rows[path] = {"fork_blob": blob, "sha256": digest, "bytes": size, "canonical_blob": canonical_files.get(path)}
+    parent = git("rev-parse", canonical + ":" + W241_PREREQUISITE)
+    if parent != W241_PREREQUISITE_BLOB:
+        raise ValueError("prerequisite is no longer canonical")
+    query = urlencode({"state": "all", "head": "tharunekam:" + W241_FORK_BRANCH, "per_page": 100})
+    url = "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls?" + query
+    response = subprocess.run(["curl", "-fsSL", "--max-time", "45", url], capture_output=True)
+    requests = json.loads(response.stdout) if response.returncode == 0 else None
+    if requests is not None and not isinstance(requests, list):
+        raise ValueError("invalid PR result")
+    return {"observed": stamp(), "canonical": canonical, "prior_prerequisite": parent,
+            "fork_base": W241_FORK_BASE, "fork_head": W241_FORK_HEAD, "fork_tree": W241_FORK_TREE,
+            "files": rows, "exact_head_prs": None if requests is None else [
+                {"number": p["number"], "state": p["state"], "merged_at": p["merged_at"]} for p in requests],
+            "pull_request_curl_exit": response.returncode,
+            "signed_parent_on_canonical": rows[GROUP[0]]["canonical_blob"] == W241_FILES[GROUP[0]][0]}
+
+
 def main():
     subprocess.run(["git","clone","--depth=1","--single-branch","--branch","main","--filter=blob:none",
         "--no-checkout","https://github.com/lefttosolve2/open-math-agents.git",str(ROOT)],check=True,timeout=240)
@@ -138,6 +195,11 @@ def main():
     print("SIGNED_SIX_BEGIN", flush=True)
     print(json.dumps(comparisons, sort_keys=True), flush=True)
     print("SIGNED_SIX_END", flush=True)
+    delivery = fork_delivery(head, entries)
+    save("w241-fork-delivery.json", delivery)
+    print("W241_DELIVERY_BEGIN", flush=True)
+    print(json.dumps(delivery, sort_keys=True), flush=True)
+    print("W241_DELIVERY_END", flush=True)
     for name,rec in pending.items():print(name,"indexed",len(rec.get("earliest",{})),"curl",rec.get("curl_exit",0),flush=True)
     print("PUBLICATION_RESPONSES_BEGIN", flush=True)
     print(json.dumps(log_summary({"canonical":head,"upstream":{p:entries.get(p) for p in paths},
