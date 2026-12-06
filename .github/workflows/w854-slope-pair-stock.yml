@@ -1,0 +1,143 @@
+name: Stock-check the two exact slope pairs and the 16-17 prime trajectories
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-slope-pair-stock.yml
+      - research/math-fleet/workers/w854/rank/slope-pairs/reductions/**
+      - research/math-fleet/workers/w854/rank/slope-pairs/proofs/**
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 115
+    env:
+      PYTHONUTF8: "1"
+      WORKER: research/math-fleet/workers/w854
+      W854_SLOPE_PAIR: "1"
+      BASE: 95b48576e02115942a4a824234977f27ad707ead
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Preserve original Git line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Stage and lint exactly the two proposed additions on clean upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          node "work/$WORKER/rank/slope-pairs/assemble.cjs"
+          t=OeisA247824.conjecture_2.R2.H2.R1.H1.R2
+          red="reductions/$t.lean"
+          child="proofs/$t.H1.lean"
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H2.R1.lean)" = 3587af24ceed961c4b95d19f214bbf089f3fa1bb
+          cp "work/$WORKER/rank/slope-pairs/$red" "canonical/$red"
+          cp "work/$WORKER/rank/slope-pairs/$child" "canonical/$child"
+          test "$(git hash-object "canonical/$red")" = ac1d08fd85aae888c3d94b7dd2608802e407f0dc
+          test "$(git hash-object "canonical/$child")" = 084f907c86b9c9457897b1eed9f4c2e2430018ed
+          cd canonical
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$red" "$child"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git diff --cached --check
+          git commit -qm 'Check the split for slopes 16–19 and exact proof of slopes 16 and 17'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          python3 -X utf8 tools/lint.py "$red" data/catalog.json | tee ../results/reduction-lint.json
+          python3 -X utf8 tools/lint.py "$child" data/catalog.json | tee ../results/proof-lint.json
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Build the registered canonical parent from its authentic bytes
+        shell: bash
+        run: python3 -X utf8 work/"$WORKER"/tools/prewarm.py
+      - name: Run each stock check and preserve its original receipt immediately
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          export WORKER_BASH="$(cygpath -w "$(type -P bash)")"
+          export OMA_FC="$(pwd)/formal"
+          python3 work/"$WORKER"/tools/stock.py
+      - name: Preserve complete diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w854-slope-pairs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn

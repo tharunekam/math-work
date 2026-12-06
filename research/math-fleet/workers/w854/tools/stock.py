@@ -13,7 +13,10 @@ workspace = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
 canonical = workspace / "canonical"
 results = workspace / "results"
 worker = os.environ["WORKER"]
-targets = ["proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean"]
+target_root = "OeisA247824.conjecture_2.R2.H2.R1.H1"
+slope_pair = os.environ.get("W854_SLOPE_PAIR") == "1"
+targets = (["reductions/" + target_root + ".R2.lean", "proofs/" + target_root + ".R2.H1.lean"]
+           if slope_pair else ["proofs/" + target_root + ".lean"])
 environment = dict(os.environ)
 environment.setdefault("OMA_FC", (workspace / "formal").as_posix())
 checker_shell = environment.get("WORKER_BASH", "bash")
@@ -95,6 +98,7 @@ for index, target in enumerate(targets):
         "formal_conjectures": os.environ["FCPIN"],
         "mathlib": os.environ["MATHPIN"],
         "target": target,
+        "source_path": (worker + "/rank/slope-pairs/" + target if slope_pair else worker + "/" + target),
         "workflow_run": os.environ["GITHUB_RUN_ID"],
         "workflow_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
         "accepted": accepted,
@@ -112,4 +116,4 @@ for index, target in enumerate(targets):
     if index == 0 and not accepted:
         break
 
-sys.exit(0 if len(summary) == 1 and all(item["accepted"] and item["saved"] for item in summary) else 1)
+sys.exit(0 if len(summary) == len(targets) and all(item["accepted"] and item["saved"] for item in summary) else 1)
