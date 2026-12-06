@@ -33,7 +33,7 @@ function shareTables(distance, original, digest, byteLength) {
   const moduleHead="namespace "+shared+"\n\n", moduleEnd="end "+shared+"\n\n";
   let space=524288-byteLength(root.source+moduleHead+moduleEnd)-256;
   const moved=new Set(), defs=[];
-  for(const [name,value] of [...bank].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"en"))){
+  for(const [name,value] of [...bank].sort((a,b)=>b[1].length-a[1].length||(a[0]<b[0]?-1:a[0]>b[0]?1:0))){
     const decl="def "+name+" : ℕ := "+value+"\n\n", size=byteLength(decl);
     if(size<=space){moved.add(name);defs.push(decl);space-=size;}
   }
@@ -53,6 +53,8 @@ function shareTables(distance, original, digest, byteLength) {
     leaf.source=leaf.source.slice(0,at)+"open "+shared+"\n"+leaf.source.slice(at);
   }
   for(const f of files){
+    if(distance>=5)f.source=f.source.replaceAll("W402Shell","Erdos64ShellSearch"+distance)
+      .replaceAll("Erdos64ShellCycles","Erdos64ShellCycles"+distance);
     f.bytes=byteLength(f.source);
     if(f.bytes>524288)throw Error("relocated source exceeds the official limit");
     f.sha256=digest(f.source);
