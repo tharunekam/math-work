@@ -45,14 +45,15 @@ theorem sound {width : Nat} {cap reason : Nat → Nat}
   induction word using Nat.strongRecOn with
   | ind word ih =>
     have certificate := checked word range
-    unfold valid at certificate
-    split at certificate
-    · have countBound := of_decide_eq_true certificate
+    by_cases zero : reason word = 0
+    · simp only [valid, if_pos zero, decide_eq_true_eq] at certificate
+      have countBound := certificate
       have included := count_le_on (selected := selection) (possible := fun point => word.testBit point)
         0 width (fun point _ within => supported point (by omega))
       exact Nat.le_trans included countBound
     · let start := (reason word - 1) % width
       let step := (reason word - 1) / width + 1
+      simp only [valid, if_neg zero] at certificate
       change (decide (0 < step ∧ start+3*step < width) &&
         deletion cap word start && deletion cap word (start+step) &&
         deletion cap word (start+2*step) && deletion cap word (start+3*step)) = true at certificate
