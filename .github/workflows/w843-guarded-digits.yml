@@ -1,0 +1,33 @@
+name: Check a parallel digit bound and replay an original cutoff-139 witness
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-guarded-digits.yml', 'research/math-fleet/workers/w843/verification/guarded-digits/*.lean', 'research/math-fleet/workers/w843/verification/guarded-digits/check.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    steps:
+      - name: Preserve pinned source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/verification/guarded-digits
+            research/math-fleet/workers/w843/verification/packed-residue
+            research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Verify the general implication and compare both proofs on identical witness data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I research/math-fleet/workers/w843/verification/guarded-digits/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-guarded-digits-${{ github.sha }}
+          path: w843-windows-results/
+          retention-days: 30
