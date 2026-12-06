@@ -1,0 +1,80 @@
+name: W113 certify the original strict Vega13 ray with the accepted upper selector and its registered guards
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [research/math-fleet/workers/w113/notes/vega-uniform/strict-ray-final/request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-strict-ray-final-kernel
+  cancel-in-progress: false
+jobs:
+  strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/strict-ray-final/
+            /research/math-fleet/workers/w113/checks/native-runtime-preservation/restore_verified_runtime.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proof
+          ref: 941f36b817b16148dc121b13ee46bfbcb850c4f9
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/checks/original-ball-strict/47548283077/15951611399-original.zip
+            /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/ColumnEmbeddings.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/CoreIndependentArc.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/FullIndependenceNumber.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/C5Polynomial.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/C00BoundaryLower.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00RayAdmissible.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00RegisteredAdmission.lean
+            /research/math-fleet/workers/w113/uniform/ray-upper/RayUpper.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RaySharpness.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00RayIndependence.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: old
+          ref: 7f36b792b8085838ebfe16231a2af46802cb8a72
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/registered-ray-request.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/registered-ray-source-bindings.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+            /research/math-fleet/workers/w113/release/final/integrated.py
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Prove the strict guard and the independent-mass identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile control/research/math-fleet/workers/w113/notes/vega-uniform/strict-ray-final/check_strict_final.py
+          python3 -I -u control/research/math-fleet/workers/w113/notes/vega-uniform/strict-ray-final/check_strict_final.py
+      - name: Preserve the original native outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-final-strict-ray-${{ github.sha }}
+          path: strict-final-result/
+          if-no-files-found: warn
+          retention-days: 30
