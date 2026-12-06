@@ -74,10 +74,14 @@ theorem pencil1170_excludes_21 {Plane : Type} (I : Incidence (Fin 2187) Plane)
   have total : tripleSum 0 41 1141 = 1170 := by decide
   have s1211 : D 1211 = 1170 := by
     have axis : pairAxis 41 1141 = 1211 := by decide
-    simpa only [axis, total] using triple.2.1
+    have value := triple.2.1
+    change D (pairAxis 41 1141) = tripleSum 0 41 1141 at value
+    simpa only [axis, total] using value
   have s1141 : D 1141 = 1170 := by
     have axis : pairAxis 1141 0 = 1141 := by decide
-    simpa only [axis, total] using triple.2.2
+    have value := triple.2.2
+    change D (pairAxis 1141 0) = tripleSum 0 41 1141 at value
+    simpa only [axis, total] using value
   have hs : Facts (fun a : Nat × Nat => D a.1 = a.2) pencilSigns :=
     ⟨s41, s15, s1443, s9, s1256, s99, s1211, s135, s45, s261, s1255, s34, s88, s356, s1141, True.intro⟩
   have hm : Facts (I.member P) pencilSeed :=
