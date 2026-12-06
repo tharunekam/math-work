@@ -19,12 +19,11 @@ theorem zero_and_injective {K V : Type*} [Field K]
     (∀ i j, sq Q i j = 0 ↔ sq P i j = 0) ∧
     (Function.Injective P → Function.Injective Q) := by
   have hz (i j : V) : sq Q i j = 0 ↔ sq P i j = 0 := by
-    simpa only [sq, sub_self, zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero]
-      using h i j i i
+    simpa [sq] using h i j i i
   refine ⟨hz, ?_⟩
   intro hi i j hij
   apply hi
-  have hq : sq Q i j = 0 := by rw [hij]; simp [sq]
+  have hq : sq Q i j = 0 := by simp [sq, hij]
   have hp := (hz i j).mp hq
   unfold sq at hp
   have h0 : P i 0 = P j 0 := by
