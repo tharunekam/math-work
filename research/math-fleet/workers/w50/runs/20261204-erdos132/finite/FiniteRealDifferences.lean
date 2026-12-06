@@ -9,15 +9,15 @@ namespace Erdos132.FiniteRealDifferences
 open Finset
 open scoped Classical
 
-/-- One rational linear functional separates any finite set of real numbers.
+/-- One rational linear functional separates any finite subset of a rational vector space.
 It only needs to avoid the kernels indexed by the finitely many nonzero differences. -/
-theorem separating (S : Finset ℝ) :
-    ∃ f : ℝ →ₗ[ℚ] ℚ, Set.InjOn f (S : Set ℝ) := by
+theorem separating {V : Type*} [AddCommGroup V] [Module ℚ V] (S : Finset V) :
+    ∃ f : V →ₗ[ℚ] ℚ, Set.InjOn f (S : Set V) := by
   classical
   let v (p : ↥S.offDiag) := p.val.1 - p.val.2
   have nonzero (p : ↥S.offDiag) : v p ≠ 0 :=
     sub_ne_zero.mpr (Finset.mem_offDiag.mp p.property).2.2
-  obtain ⟨f,hf⟩ : ∃ f : ℝ →ₗ[ℚ] ℚ, ∀ p, f (v p) ≠ 0 :=
+  obtain ⟨f,hf⟩ : ∃ f : V →ₗ[ℚ] ℚ, ∀ p, f (v p) ≠ 0 :=
     Module.exists_dual_forall_apply_ne_zero v nonzero
   refine ⟨f,?_⟩
   intro x hx y hy equal
