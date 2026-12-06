@@ -1,0 +1,498 @@
+{
+  "worker": "2c30ebe2373d324ebcb4121640ebfdc54dc6e939",
+  "scope": "All 201 W863*.lean source files in research/lefttosolve/wp-hodge-conjecture",
+  "native_verification": "Pinned source and Git tree audit. Compiling the corrected candidate still requires the native verifier.",
+  "method": {
+    "git_tree_count": 201,
+    "complete_addition_hunks_verified": 193,
+    "individual_blobs_verified": 8,
+    "glob": "research/lefttosolve/wp-hodge-conjecture/W863*.lean",
+    "git_oid_manifest": "1747cd6c987a26a874c28a6590f6be2f53e4a38e"
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_evidence": [
+    {
+      "path": "Mathlib/Init.lean",
+      "blob": "f80c0643d8d9d6441f28d1c1f0a81860a9faac8b",
+      "lines": [
+        {
+          "line": 16,
+          "text": "public import Mathlib.Tactic.Linter.HaveILetI"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Tactic.lean",
+      "blob": "32e81e1659ee120f8e716c0e905e6683656e0a63",
+      "lines": [
+        {
+          "line": 195,
+          "text": "public import Mathlib.Tactic.Linter.HaveILetI"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Tactic/Linter/HaveILetI.lean",
+      "blob": "91f579fa41c4fecff29a11da83cd7c1d9138e1e6",
+      "lines": [
+        {
+          "line": 43,
+          "text": "public register_option linter.style.haveILetI : Bool := {"
+        },
+        {
+          "line": 44,
+          "text": "  defValue := true"
+        },
+        {
+          "line": 53,
+          "text": "    if ← isProp (← getMainTarget) then"
+        },
+        {
+          "line": 68,
+          "text": "    if ← isProp (← getMainTarget) then"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "letI": 27,
+    "haveI": 0,
+    "prop_tactic": 24,
+    "term_level": 2,
+    "type_valued": 1
+  },
+  "occurrences": [
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863Bernstein.lean",
+      "blob": "cf34e0a2029249d5c42ec77e51484a5406c0e2cd",
+      "line": 29,
+      "declaration": "def node",
+      "classification": "type_valued",
+      "source": "  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩",
+      "surrounding_lines": [
+        "/-- Push the uniform measure on positions through the word. Degree zero has",
+        "no canonical empirical frequency and is deliberately excluded. -/",
+        "noncomputable def node {j m : ℕ} (hm : 0 < m) (w : Fin m → Fin (j+1)) : BarySimplex j := by",
+        "  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩",
+        "  exact _root_.stdSimplex.map w (_root_.stdSimplex.barycenter : _root_.stdSimplex ℝ (Fin m))",
+        ""
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863Bernstein.lean",
+      "blob": "cf34e0a2029249d5c42ec77e51484a5406c0e2cd",
+      "line": 35,
+      "declaration": "theorem node_coord",
+      "classification": "prop_tactic",
+      "source": "  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩",
+      "surrounding_lines": [
+        "theorem node_coord {j m : ℕ} (hm : 0 < m) (w : Fin m → Fin (j+1)) (i : Fin (j+1)) :",
+        "    (node hm w).val i = (∑ r : Fin m, if w r = i then (1 : ℝ) else 0) / (m : ℝ) := by",
+        "  classical",
+        "  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩",
+        "  change FunOnFinite.linearMap ℝ ℝ w (_root_.stdSimplex.barycenter : _root_.stdSimplex ℝ (Fin m)).val i = _",
+        "  rw [FunOnFinite.linearMap_apply_apply, div_eq_mul_inv, Finset.sum_mul]"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863Bernstein.lean",
+      "blob": "cf34e0a2029249d5c42ec77e51484a5406c0e2cd",
+      "line": 43,
+      "declaration": "theorem node_map",
+      "classification": "prop_tactic",
+      "source": "  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩",
+      "surrounding_lines": [
+        "",
+        "theorem node_map {j l m : ℕ} (hm : 0 < m) (u : Fin (j+1) → Fin (l+1)) (w : Fin m → Fin (j+1)) :",
+        "    _root_.stdSimplex.map u (node hm w) = node hm (u ∘ w) := by",
+        "  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩",
+        "  exact _root_.stdSimplex.map_comp_apply w u (_root_.stdSimplex.barycenter : _root_.stdSimplex ℝ (Fin m))",
+        ""
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863CertificateDegree.lean",
+      "blob": "96367df49f475a49f7dada8180a921ee5b23e80f",
+      "line": 86,
+      "declaration": "theorem bounded_neighborhood",
+      "classification": "prop_tactic",
+      "source": "  letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _",
+      "surrounding_lines": [
+        "      ∀ u : Parameters n k, MvPolynomial.eval u p ≠ 0 → ∀ q : Fin (n+1),",
+        "        (MvPolynomial.X q : Poly n)^D ∈ augmentedIdeal P u := by",
+        "  classical",
+        "  letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _",
+        "  obtain ⟨w, hw⟩ := normalized_witness good spans",
+        "  obtain ⟨norm, ne, region⟩ := certificate_spans entry w good hw"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ComplexAtlas.lean",
+      "blob": "6fc9c4f12a023f4449b8815e2744411af5965e0e",
+      "line": 111,
+      "declaration": "theorem manifold",
+      "classification": "term_level",
+      "source": "    letI := charted hX",
+      "surrounding_lines": [
+        "/-- The same registered charts form a complex manifold with holomorphic",
+        "transition maps. The Lean regularity index here is C∞ over the complex field. -/",
+        "theorem manifold (hX : SmoothProj n d X) :",
+        "    letI := charted hX",
+        "    IsManifold 𝓘(ℂ, HChartSpace d) ∞ X := by",
+        "  letI := charted hX"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ComplexAtlas.lean",
+      "blob": "6fc9c4f12a023f4449b8815e2744411af5965e0e",
+      "line": 113,
+      "declaration": "theorem manifold",
+      "classification": "prop_tactic",
+      "source": "  letI := charted hX",
+      "surrounding_lines": [
+        "theorem manifold (hX : SmoothProj n d X) :",
+        "    letI := charted hX",
+        "    IsManifold 𝓘(ℂ, HChartSpace d) ∞ X := by",
+        "  letI := charted hX",
+        "  apply isManifold_of_contDiffOn",
+        "  intro e e' hc hb"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ConnectedVertices.lean",
+      "blob": "0d36a2fed082e88c54ae0cd22b6f1c09d65667d0",
+      "line": 60,
+      "declaration": "theorem vertexClass_eq",
+      "classification": "prop_tactic",
+      "source": "  letI : PreconnectedSpace X := isPreconnected_iff_preconnectedSpace.mp hX.2.1.isPreconnected",
+      "surrounding_lines": [
+        "",
+        "theorem vertexClass_eq {d : ℕ} {X : Set E} (hX : SmoothProj n d X) (x y : X) :",
+        "    vertexClass X x = vertexClass X y := by",
+        "  letI : PreconnectedSpace X := isPreconnected_iff_preconnectedSpace.mp hX.2.1.isPreconnected",
+        "  exact (vertexClass_locallyConstant hX).apply_eq_of_preconnectedSpace x y",
+        ""
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863CoordinateRelations.lean",
+      "blob": "a65d67391a276c0ef39f0f48dce0bd390ea002f0",
+      "line": 44,
+      "declaration": "theorem domain_trdeg_le",
+      "classification": "prop_tactic",
+      "source": "  letI : Algebra.IsAlgebraic (Algebra.adjoin ℂ (Set.range y)) A :=",
+      "surrounding_lines": [
+        "    (q : ℕ) (dep : ∀ e : Fin (q+1) ↪ ι, ¬ AlgebraicIndependent ℂ (y ∘ e)) :",
+        "    Algebra.trdeg ℂ A ≤ (q : Cardinal) := by",
+        "  classical",
+        "  letI : Algebra.IsAlgebraic (Algebra.adjoin ℂ (Set.range y)) A :=",
+        "    ⟨fun a => by",
+        "      let z : Algebra.adjoin ℂ (Set.range y) := ⟨a, by rw [gen]; trivial⟩"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863CoordinateRelations.lean",
+      "blob": "a65d67391a276c0ef39f0f48dce0bd390ea002f0",
+      "line": 49,
+      "declaration": "theorem domain_trdeg_le",
+      "classification": "prop_tactic",
+      "source": "  letI : Fintype B := ((Set.finite_range y).subset sub).fintype",
+      "surrounding_lines": [
+        "      let z : Algebra.adjoin ℂ (Set.range y) := ⟨a, by rw [gen]; trivial⟩",
+        "      exact isAlgebraic_algebraMap (A := A) z⟩",
+        "  obtain ⟨B, sub, basis⟩ := exists_isTranscendenceBasis_subset (R := ℂ) (Set.range y)",
+        "  letI : Fintype B := ((Set.finite_range y).subset sub).fintype",
+        "  have bound : Fintype.card B ≤ q := by",
+        "    by_contra! h"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863CoordinateRelations.lean",
+      "blob": "a65d67391a276c0ef39f0f48dce0bd390ea002f0",
+      "line": 78,
+      "declaration": "theorem trdeg_le",
+      "classification": "prop_tactic",
+      "source": "  letI := hP",
+      "surrounding_lines": [
+        "  refine ciSup_le' ?_",
+        "  intro s",
+        "  obtain ⟨P, hP, hfamily⟩ := independent_mod_prime ((↑) : s.val → A) s.property",
+        "  letI := hP",
+        "  let π := Ideal.Quotient.mkₐ ℂ P",
+        "  have genQ : Algebra.adjoin ℂ (Set.range (π ∘ y)) = ⊤ := by"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863FinitePeriodTests.lean",
+      "blob": "316bd105c49fc2893cf2cb1e02dfcbb66d77d5e7",
+      "line": 72,
+      "declaration": "theorem finite_tests",
+      "classification": "prop_tactic",
+      "source": "  letI : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)",
+      "surrounding_lines": [
+        "      T.card + finrank ℚ (diagonal hX k) ≤ finrank ℚ (rationalHomology (2*k) X) ∧",
+        "        ∀ z : rationalHomology (2*k) X, z ∈ diagonal hX k ↔",
+        "          ∀ t ∈ T, ordinaryPeriod hX t.property z = 0 := by",
+        "  letI : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)",
+        "  apply select_kernels (fun t : Test X d k => ordinaryPeriod hX t.property) (diagonal hX k)",
+        "  intro z"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863FiniteRepresentatives.lean",
+      "blob": "62fd8f2a074e88d76359c031da15c8910b8c3490",
+      "line": 68,
+      "declaration": "theorem finite",
+      "classification": "prop_tactic",
+      "source": "  letI : FiniteDimensional ℚ (modelCycles j X S) :=",
+      "surrounding_lines": [
+        "    (rep : ∀ q : rationalHomology j X, ∃ (c : Chain j E) (hx : ChainIn X c)",
+        "      (hc : IsCycle c), c.support ⊆ S ∧ supportedClass j X c hx hc = q) :",
+        "    FiniteDimensional ℚ (rationalHomology j X) := by",
+        "  letI : FiniteDimensional ℚ (modelCycles j X S) :=",
+        "    FiniteDimensional.of_injective (coordinates j X S) (coordinates_injective j X S)",
+        "  exact FiniteDimensional.of_surjective (classMap j X S) (surjective_of_representatives j X S rep)"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearSections.lean",
+      "blob": "c903f9780c843884b110490c9902aad4b68324d3",
+      "line": 29,
+      "declaration": "theorem height_after_sections",
+      "classification": "prop_tactic",
+      "source": "    letI : Fintype S := finite.fintype",
+      "surrounding_lines": [
+        "    let S : Set (Ideal R) := {p | p ∈ J.minimalPrimes ∧ p < m}",
+        "    have finite : S.Finite :=",
+        "      (Ideal.finite_minimalPrimes_of_isNoetherianRing R J).subset fun _ hp => hp.1",
+        "    letI : Fintype S := finite.fintype",
+        "    let bad (p : S) : Submodule K V := (p.val.restrictScalars K).comap F",
+        "    have proper (p : S) : bad p ≠ ⊤ := by"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearSections.lean",
+      "blob": "c903f9780c843884b110490c9902aad4b68324d3",
+      "line": 44,
+      "declaration": "theorem height_after_sections",
+      "classification": "prop_tactic",
+      "source": "    letI : q.IsPrime := hq",
+      "surrounding_lines": [
+        "    let w : Fin (r+1) → V := Fin.cons a v",
+        "    refine ⟨w, ?_⟩",
+        "    intro q hq qm contains",
+        "    letI : q.IsPrime := hq",
+        "    have old (i : Fin r) : F (v i) ∈ q := by",
+        "      simpa only [w, Fin.cons_succ] using contains i.succ"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearSections.lean",
+      "blob": "c903f9780c843884b110490c9902aad4b68324d3",
+      "line": 53,
+      "declaration": "theorem height_after_sections",
+      "classification": "prop_tactic",
+      "source": "    letI : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp",
+      "surrounding_lines": [
+        "      rintro _ ⟨i, rfl⟩",
+        "      exact old i",
+        "    obtain ⟨p, hp, pq⟩ := Ideal.exists_minimalPrimes_le Jq",
+        "    letI : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp",
+        "    have pm : p < m := lt_of_le_of_lt pq qm",
+        "    have outside : F a ∉ p := avoids ⟨p, hp, pm⟩"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearSections.lean",
+      "blob": "c903f9780c843884b110490c9902aad4b68324d3",
+      "line": 70,
+      "declaration": "theorem exists_sections",
+      "classification": "prop_tactic",
+      "source": "  letI : m.IsPrime := hm",
+      "surrounding_lines": [
+        "    (span : Ideal.span (Set.range F) = m) (r : ℕ) (height : m.height ≤ (r : ℕ∞)) :",
+        "    ∃ v : Fin r → V, ∀ p : Ideal R, p.IsPrime → p < m → ∃ i, F (v i) ∉ p := by",
+        "  classical",
+        "  letI : m.IsPrime := hm",
+        "  obtain ⟨v, grows⟩ := height_after_sections F m span r",
+        "  refine ⟨v, ?_⟩"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearSections.lean",
+      "blob": "c903f9780c843884b110490c9902aad4b68324d3",
+      "line": 74,
+      "declaration": "theorem exists_sections",
+      "classification": "prop_tactic",
+      "source": "  letI : p.IsPrime := hp",
+      "surrounding_lines": [
+        "  obtain ⟨v, grows⟩ := height_after_sections F m span r",
+        "  refine ⟨v, ?_⟩",
+        "  intro p hp pm",
+        "  letI : p.IsPrime := hp",
+        "  by_contra! all",
+        "  have before := grows p hp pm all"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863MacaulayDeterminant.lean",
+      "blob": "30af0c78d930e0c21ba95dc223b04de51d627458",
+      "line": 124,
+      "declaration": "theorem neighborhood_of_spanning",
+      "classification": "prop_tactic",
+      "source": "  letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _",
+      "surrounding_lines": [
+        "      ∀ u : Parameters n k, MvPolynomial.eval u p ≠ 0 → ∀ q : Fin (n + 1),",
+        "        (MvPolynomial.X q : Poly n) ^ D ∈ augmentedIdeal P u := by",
+        "  classical",
+        "  letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _",
+        "  obtain ⟨w, hbase⟩ := normalized_witness good hgood",
+        "  obtain ⟨h1, hn, hspan⟩ := certificate_spans entry w good hbase"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863OrdinarySupport.lean",
+      "blob": "6ac59be52e27266db1015a30aecafc099e362f49",
+      "line": 23,
+      "declaration": "theorem uniform",
+      "classification": "prop_tactic",
+      "source": "  letI : Nonempty (BarySimplex j) := ⟨_root_.stdSimplex.vertex (0 : Fin (j+1))⟩",
+      "surrounding_lines": [
+        "          ∃ b : Chain (j+1) (HSpace n), ChainIn X b ∧ boundary j b = c-a := by",
+        "  apply uniform_support_of_controlled_word_bounds hX j",
+        "  intro P locus v _ s word control",
+        "  letI : Nonempty (BarySimplex j) := ⟨_root_.stdSimplex.vertex (0 : Fin (j+1))⟩",
+        "  have inside (t : BarySimplex j) : s t ∈ X := by",
+        "    rw [locus]"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ParameterizedSupport.lean",
+      "blob": "887888312a079f84c440bd890ff14d6218e2363c",
+      "line": 25,
+      "declaration": "theorem dimension_le_of_embedding",
+      "classification": "prop_tactic",
+      "source": "  letI : Nontrivial B := RingHom.domain_nontrivial embed.toRingHom",
+      "surrounding_lines": [
+        "    {q : ℕ} (embed : B →ₐ[ℂ] T) (inj : Function.Injective embed)",
+        "    (bound : Algebra.trdeg ℂ T ≤ (q : Cardinal)) :",
+        "    ringKrullDim B ≤ (q : WithBot ℕ∞) := by",
+        "  letI : Nontrivial B := RingHom.domain_nontrivial embed.toRingHom",
+        "  obtain ⟨s, g, hg, integral⟩ := exists_integral_inj_algHom_of_fg ℂ B",
+        "  have independent : (s : Cardinal) ≤ Algebra.trdeg ℂ T := by"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ParameterizedSupport.lean",
+      "blob": "887888312a079f84c440bd890ff14d6218e2363c",
+      "line": 32,
+      "declaration": "theorem dimension_le_of_embedding",
+      "classification": "prop_tactic",
+      "source": "  letI : Algebra (MvPolynomial (Fin s) ℂ) B := g.toRingHom.toAlgebra",
+      "surrounding_lines": [
+        "      Cardinal.nat_le_lift_iff] using",
+        "      lift_trdeg_le_of_injective (embed.comp g) (inj.comp hg)",
+        "  have hs : s ≤ q := by exact_mod_cast independent.trans bound",
+        "  letI : Algebra (MvPolynomial (Fin s) ℂ) B := g.toRingHom.toAlgebra",
+        "  letI : Algebra.IsIntegral (MvPolynomial (Fin s) ℂ) B := ⟨integral⟩",
+        "  have contraction : ringKrullDim B ≤ ringKrullDim (MvPolynomial (Fin s) ℂ) :="
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ParameterizedSupport.lean",
+      "blob": "887888312a079f84c440bd890ff14d6218e2363c",
+      "line": 33,
+      "declaration": "theorem dimension_le_of_embedding",
+      "classification": "prop_tactic",
+      "source": "  letI : Algebra.IsIntegral (MvPolynomial (Fin s) ℂ) B := ⟨integral⟩",
+      "surrounding_lines": [
+        "      lift_trdeg_le_of_injective (embed.comp g) (inj.comp hg)",
+        "  have hs : s ≤ q := by exact_mod_cast independent.trans bound",
+        "  letI : Algebra (MvPolynomial (Fin s) ℂ) B := g.toRingHom.toAlgebra",
+        "  letI : Algebra.IsIntegral (MvPolynomial (Fin s) ℂ) B := ⟨integral⟩",
+        "  have contraction : ringKrullDim B ≤ ringKrullDim (MvPolynomial (Fin s) ℂ) :=",
+        "    Order.krullDim_le_of_strictMono (PrimeSpectrum.comap g.toRingHom) (by"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ParameterizedSupport.lean",
+      "blob": "887888312a079f84c440bd890ff14d6218e2363c",
+      "line": 59,
+      "declaration": "theorem vertex_height_le_of_embedding",
+      "classification": "prop_tactic",
+      "source": "  letI : (vertex (Ideal.span P)).IsPrime := vertex_prime (Ideal.span P) origin",
+      "surrounding_lines": [
+        "  have origin (f : Poly n) (hf : f ∈ Ideal.span P) : MvPolynomial.eval 0 f = 0 := by",
+        "    have vanish : restrictLine z f = 0 := span_on_line P pres.1 z atPoint hf",
+        "    simpa only [zero_smul, vanish, Polynomial.eval_zero] using (eval_line z 0 f).symm",
+        "  letI : (vertex (Ideal.span P)).IsPrime := vertex_prime (Ideal.span P) origin",
+        "  have height := (Ideal.height_le_ringKrullDim_of_isPrime (I := vertex (Ideal.span P))).trans",
+        "    (dimension_le_of_embedding embed inj bound)"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ProjectiveAtlas.lean",
+      "blob": "0a8439a4783e09cadfa94c2e8682d8bd6ad667fe",
+      "line": 133,
+      "declaration": "theorem manifold",
+      "classification": "term_level",
+      "source": "    letI := charted hX",
+      "surrounding_lines": [
+        "/-- The chosen atlas is a real C∞ manifold modeled on the standard real",
+        "normed space underlying the d-fold product of complex lines. -/",
+        "theorem manifold (hX : SmoothProj n d X) :",
+        "    letI := charted hX",
+        "    IsManifold 𝓘(ℝ, HChartSpace d) ∞ X := by",
+        "  letI := charted hX"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ProjectiveAtlas.lean",
+      "blob": "0a8439a4783e09cadfa94c2e8682d8bd6ad667fe",
+      "line": 135,
+      "declaration": "theorem manifold",
+      "classification": "prop_tactic",
+      "source": "  letI := charted hX",
+      "surrounding_lines": [
+        "theorem manifold (hX : SmoothProj n d X) :",
+        "    letI := charted hX",
+        "    IsManifold 𝓘(ℝ, HChartSpace d) ∞ X := by",
+        "  letI := charted hX",
+        "  apply isManifold_of_contDiffOn",
+        "  intro e e' hc hb"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ProjectiveBetti.lean",
+      "blob": "40c16125386e1b757a42a4ceb70e163af216a6b1",
+      "line": 73,
+      "declaration": "theorem betti_bound",
+      "classification": "prop_tactic",
+      "source": "  letI : FiniteDimensional ℚ (W863FiniteRepresentatives.modelCycles j X S) :=",
+      "surrounding_lines": [
+        "  refine ⟨m, fun j => ?_⟩",
+        "  obtain ⟨S, size, spans⟩ := h j",
+        "  have inj := W863FiniteRepresentatives.coordinates_injective j X S",
+        "  letI : FiniteDimensional ℚ (W863FiniteRepresentatives.modelCycles j X S) :=",
+        "    FiniteDimensional.of_injective _ inj",
+        "  have onto := W863FiniteRepresentatives.surjective_of_representatives j X S spans"
+      ]
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863UniformAlgebraicSupport.lean",
+      "blob": "d35665817e32780e379b80397b1e7e4a0d2f028a",
+      "line": 42,
+      "declaration": "theorem range_eq_carried",
+      "classification": "prop_tactic",
+      "source": "  letI : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)",
+      "surrounding_lines": [
+        "    ∃ (Y : Set (HSpace n)) (hY : Y ⊆ X), SmallSupport n k Y ∧",
+        "      LinearMap.range (homologyInclusion (2*k) hY).hom = carried k X := by",
+        "  classical",
+        "  letI : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)",
+        "  obtain ⟨S, gens⟩ := (Submodule.FG.of_finite : (carried k X).FG)",
+        "  have hs (z) (hz : z ∈ S) : z ∈ carried k X := by"
+      ]
+    }
+  ]
+}

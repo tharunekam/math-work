@@ -65,7 +65,7 @@ theorem finite (j : ℕ) (X : Set E) (S : Finset (Simplex j E))
     (rep : ∀ q : rationalHomology j X, ∃ (c : Chain j E) (hx : ChainIn X c)
       (hc : IsCycle c), c.support ⊆ S ∧ supportedClass j X c hx hc = q) :
     FiniteDimensional ℚ (rationalHomology j X) := by
-  letI : FiniteDimensional ℚ (modelCycles j X S) :=
+  let : FiniteDimensional ℚ (modelCycles j X S) :=
     FiniteDimensional.of_injective (coordinates j X S) (coordinates_injective j X S)
   exact FiniteDimensional.of_surjective (classMap j X S) (surjective_of_representatives j X S rep)
 

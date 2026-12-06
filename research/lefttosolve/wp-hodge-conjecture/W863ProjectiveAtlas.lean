@@ -132,7 +132,7 @@ normed space underlying the d-fold product of complex lines. -/
 theorem manifold (hX : SmoothProj n d X) :
     letI := charted hX
     IsManifold 𝓘(ℝ, HChartSpace d) ∞ X := by
-  letI := charted hX
+  let := charted hX
   apply isManifold_of_contDiffOn
   intro e e' hc hb
   change e ∈ range (Data.chart (d := d) (X := X)) at hc

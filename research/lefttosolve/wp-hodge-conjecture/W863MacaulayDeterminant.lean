@@ -121,7 +121,7 @@ theorem neighborhood_of_spanning {n k D : ℕ} {P : Set (Poly n)} (good : Parame
       ∀ u : Parameters n k, MvPolynomial.eval u p ≠ 0 → ∀ q : Fin (n + 1),
         (MvPolynomial.X q : Poly n) ^ D ∈ augmentedIdeal P u := by
   classical
-  letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _
+  let : Fintype (DegreeIndex n D) := Fintype.ofFinite _
   obtain ⟨w, hbase⟩ := normalized_witness good hgood
   obtain ⟨h1, hn, hspan⟩ := certificate_spans entry w good hbase
   exact ⟨certificate entry w, h1, hn, fun u hu q =>

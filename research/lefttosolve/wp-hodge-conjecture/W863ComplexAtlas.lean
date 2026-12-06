@@ -110,7 +110,7 @@ transition maps. The Lean regularity index here is C∞ over the complex field. 
 theorem manifold (hX : SmoothProj n d X) :
     letI := charted hX
     IsManifold 𝓘(ℂ, HChartSpace d) ∞ X := by
-  letI := charted hX
+  let := charted hX
   apply isManifold_of_contDiffOn
   intro e e' hc hb
   change e ∈ range (Data.chart (d := d) (X := X)) at hc

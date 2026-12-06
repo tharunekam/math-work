@@ -44,7 +44,7 @@ theorem vectorToComplexPoint_eq_iff {n : ℕ} (v w : CoordinateSpace n)
       exact hempty
     let u := Proj.awayι (UniversalGrading n) (MvPolynomial.X i)
       (MvPolynomial.isHomogeneous_X (ULift ℤ) i) zero_lt_one
-    letI : IsOpenImmersion u := Proj.instIsOpenImmersionAwayι (UniversalGrading n)
+    let : IsOpenImmersion u := Proj.instIsOpenImmersionAwayι (UniversalGrading n)
       (MvPolynomial.X i) (MvPolynomial.isHomogeneous_X (ULift ℤ) i) zero_lt_one
     have chartEq : Spec.map (CommRingCat.ofHom (awayCoordinateEvaluation v i hi)) ≫ u =
         Spec.map (CommRingCat.ofHom (awayCoordinateEvaluation w i wi)) ≫ u := by

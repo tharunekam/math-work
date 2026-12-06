@@ -22,15 +22,15 @@ theorem dimension_le_of_embedding {B T : Type*} [CommRing B] [CommRing T]
     {q : ℕ} (embed : B →ₐ[ℂ] T) (inj : Function.Injective embed)
     (bound : Algebra.trdeg ℂ T ≤ (q : Cardinal)) :
     ringKrullDim B ≤ (q : WithBot ℕ∞) := by
-  letI : Nontrivial B := RingHom.domain_nontrivial embed.toRingHom
+  let : Nontrivial B := RingHom.domain_nontrivial embed.toRingHom
   obtain ⟨s, g, hg, integral⟩ := exists_integral_inj_algHom_of_fg ℂ B
   have independent : (s : Cardinal) ≤ Algebra.trdeg ℂ T := by
     simpa only [MvPolynomial.trdeg_of_isDomain, Cardinal.mk_fin, Cardinal.lift_natCast,
       Cardinal.nat_le_lift_iff] using
       lift_trdeg_le_of_injective (embed.comp g) (inj.comp hg)
   have hs : s ≤ q := by exact_mod_cast independent.trans bound
-  letI : Algebra (MvPolynomial (Fin s) ℂ) B := g.toRingHom.toAlgebra
-  letI : Algebra.IsIntegral (MvPolynomial (Fin s) ℂ) B := ⟨integral⟩
+  let : Algebra (MvPolynomial (Fin s) ℂ) B := g.toRingHom.toAlgebra
+  let : Algebra.IsIntegral (MvPolynomial (Fin s) ℂ) B := ⟨integral⟩
   have contraction : ringKrullDim B ≤ ringKrullDim (MvPolynomial (Fin s) ℂ) :=
     Order.krullDim_le_of_strictMono (PrimeSpectrum.comap g.toRingHom) (by
       intro I J h
@@ -56,7 +56,7 @@ theorem vertex_height_le_of_embedding {n q : ℕ} {P : Set (Poly n)}
   have origin (f : Poly n) (hf : f ∈ Ideal.span P) : MvPolynomial.eval 0 f = 0 := by
     have vanish : restrictLine z f = 0 := span_on_line P pres.1 z atPoint hf
     simpa only [zero_smul, vanish, Polynomial.eval_zero] using (eval_line z 0 f).symm
-  letI : (vertex (Ideal.span P)).IsPrime := vertex_prime (Ideal.span P) origin
+  let : (vertex (Ideal.span P)).IsPrime := vertex_prime (Ideal.span P) origin
   have height := (Ideal.height_le_ringKrullDim_of_isPrime (I := vertex (Ideal.span P))).trans
     (dimension_le_of_embedding embed inj bound)
   exact WithBot.coe_le_coe.mp (by simpa only [WithBot.coe_natCast] using height)

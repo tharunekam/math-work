@@ -70,7 +70,7 @@ theorem betti_bound {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X) :
   refine ⟨m, fun j => ?_⟩
   obtain ⟨S, size, spans⟩ := h j
   have inj := W863FiniteRepresentatives.coordinates_injective j X S
-  letI : FiniteDimensional ℚ (W863FiniteRepresentatives.modelCycles j X S) :=
+  let : FiniteDimensional ℚ (W863FiniteRepresentatives.modelCycles j X S) :=
     FiniteDimensional.of_injective _ inj
   have onto := W863FiniteRepresentatives.surjective_of_representatives j X S spans
   calc

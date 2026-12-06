@@ -57,7 +57,7 @@ theorem vertexClass_locallyConstant {d : ℕ} {X : Set E} (hX : SmoothProj n d X
 
 theorem vertexClass_eq {d : ℕ} {X : Set E} (hX : SmoothProj n d X) (x y : X) :
     vertexClass X x = vertexClass X y := by
-  letI : PreconnectedSpace X := isPreconnected_iff_preconnectedSpace.mp hX.2.1.isPreconnected
+  let : PreconnectedSpace X := isPreconnected_iff_preconnectedSpace.mp hX.2.1.isPreconnected
   exact (vertexClass_locallyConstant hX).apply_eq_of_preconnectedSpace x y
 
 /-- Every rational zero-cycle has precisely its coefficient sum times any

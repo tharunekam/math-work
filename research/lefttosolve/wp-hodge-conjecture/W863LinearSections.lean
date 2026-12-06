@@ -26,7 +26,7 @@ theorem height_after_sections (F : V →ₗ[K] R) (m : Ideal R)
     let S : Set (Ideal R) := {p | p ∈ J.minimalPrimes ∧ p < m}
     have finite : S.Finite :=
       (Ideal.finite_minimalPrimes_of_isNoetherianRing R J).subset fun _ hp => hp.1
-    letI : Fintype S := finite.fintype
+    let : Fintype S := finite.fintype
     let bad (p : S) : Submodule K V := (p.val.restrictScalars K).comap F
     have proper (p : S) : bad p ≠ ⊤ := by
       intro eqn
@@ -41,7 +41,7 @@ theorem height_after_sections (F : V →ₗ[K] R) (m : Ideal R)
     let w : Fin (r+1) → V := Fin.cons a v
     refine ⟨w, ?_⟩
     intro q hq qm contains
-    letI : q.IsPrime := hq
+    let : q.IsPrime := hq
     have old (i : Fin r) : F (v i) ∈ q := by
       simpa only [w, Fin.cons_succ] using contains i.succ
     have fresh : F a ∈ q := by simpa only [w, Fin.cons_zero] using contains 0
@@ -50,7 +50,7 @@ theorem height_after_sections (F : V →ₗ[K] R) (m : Ideal R)
       rintro _ ⟨i, rfl⟩
       exact old i
     obtain ⟨p, hp, pq⟩ := Ideal.exists_minimalPrimes_le Jq
-    letI : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp
+    let : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp
     have pm : p < m := lt_of_le_of_lt pq qm
     have outside : F a ∉ p := avoids ⟨p, hp, pm⟩
     have strict : p < q := lt_of_le_of_ne pq fun e => outside (e.symm ▸ fresh)
@@ -67,11 +67,11 @@ theorem exists_sections (F : V →ₗ[K] R) (m : Ideal R) (hm : m.IsPrime)
     (span : Ideal.span (Set.range F) = m) (r : ℕ) (height : m.height ≤ (r : ℕ∞)) :
     ∃ v : Fin r → V, ∀ p : Ideal R, p.IsPrime → p < m → ∃ i, F (v i) ∉ p := by
   classical
-  letI : m.IsPrime := hm
+  let : m.IsPrime := hm
   obtain ⟨v, grows⟩ := height_after_sections F m span r
   refine ⟨v, ?_⟩
   intro p hp pm
-  letI : p.IsPrime := hp
+  let : p.IsPrime := hp
   by_contra! all
   have before := grows p hp pm all
   have impossible : (r : ℕ∞) + 1 ≤ (r : ℕ∞) :=

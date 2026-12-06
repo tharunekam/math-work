@@ -41,12 +41,12 @@ theorem domain_trdeg_le {A ι : Type*} [CommRing A] [IsDomain A] [Algebra ℂ A]
     (q : ℕ) (dep : ∀ e : Fin (q+1) ↪ ι, ¬ AlgebraicIndependent ℂ (y ∘ e)) :
     Algebra.trdeg ℂ A ≤ (q : Cardinal) := by
   classical
-  letI : Algebra.IsAlgebraic (Algebra.adjoin ℂ (Set.range y)) A :=
+  let : Algebra.IsAlgebraic (Algebra.adjoin ℂ (Set.range y)) A :=
     ⟨fun a => by
       let z : Algebra.adjoin ℂ (Set.range y) := ⟨a, by rw [gen]; trivial⟩
       exact isAlgebraic_algebraMap (A := A) z⟩
   obtain ⟨B, sub, basis⟩ := exists_isTranscendenceBasis_subset (R := ℂ) (Set.range y)
-  letI : Fintype B := ((Set.finite_range y).subset sub).fintype
+  let : Fintype B := ((Set.finite_range y).subset sub).fintype
   have bound : Fintype.card B ≤ q := by
     by_contra! h
     obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le
@@ -75,7 +75,7 @@ theorem trdeg_le {A ι : Type*} [CommRing A] [Algebra ℂ A] [Finite ι]
   refine ciSup_le' ?_
   intro s
   obtain ⟨P, hP, hfamily⟩ := independent_mod_prime ((↑) : s.val → A) s.property
-  letI := hP
+  let := hP
   let π := Ideal.Quotient.mkₐ ℂ P
   have genQ : Algebra.adjoin ℂ (Set.range (π ∘ y)) = ⊤ := by
     rw [Set.range_comp, ← AlgHom.map_adjoin, gen, Algebra.map_top]

@@ -32,7 +32,7 @@ noncomputable def node {j m : ℕ} (hm : 0 < m) (w : Fin m → Fin (j+1)) : Bary
 theorem node_coord {j m : ℕ} (hm : 0 < m) (w : Fin m → Fin (j+1)) (i : Fin (j+1)) :
     (node hm w).val i = (∑ r : Fin m, if w r = i then (1 : ℝ) else 0) / (m : ℝ) := by
   classical
-  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   change FunOnFinite.linearMap ℝ ℝ w (_root_.stdSimplex.barycenter : _root_.stdSimplex ℝ (Fin m)).val i = _
   rw [FunOnFinite.linearMap_apply_apply, div_eq_mul_inv, Finset.sum_mul]
   simp only [_root_.stdSimplex.barycenter_apply, Fintype.card_fin, Finset.sum_filter,
@@ -40,7 +40,7 @@ theorem node_coord {j m : ℕ} (hm : 0 < m) (w : Fin m → Fin (j+1)) (i : Fin (
 
 theorem node_map {j l m : ℕ} (hm : 0 < m) (u : Fin (j+1) → Fin (l+1)) (w : Fin m → Fin (j+1)) :
     _root_.stdSimplex.map u (node hm w) = node hm (u ∘ w) := by
-  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   exact _root_.stdSimplex.map_comp_apply w u (_root_.stdSimplex.barycenter : _root_.stdSimplex ℝ (Fin m))
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

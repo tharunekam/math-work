@@ -83,7 +83,7 @@ theorem bounded_neighborhood {n k D : ℕ} {P : Set (Poly n)} (good : Parameters
       ∀ u : Parameters n k, MvPolynomial.eval u p ≠ 0 → ∀ q : Fin (n+1),
         (MvPolynomial.X q : Poly n)^D ∈ augmentedIdeal P u := by
   classical
-  letI : Fintype (DegreeIndex n D) := Fintype.ofFinite _
+  let : Fintype (DegreeIndex n D) := Fintype.ofFinite _
   obtain ⟨w, hw⟩ := normalized_witness good spans
   obtain ⟨norm, ne, region⟩ := certificate_spans entry w good hw
   have deg := (certificate_degree w).trans_eq (degreeIndex_card n D)

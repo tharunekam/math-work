@@ -20,7 +20,7 @@ theorem uniform {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X) (j : �
           ∃ b : Chain (j+1) (HSpace n), ChainIn X b ∧ boundary j b = c-a := by
   apply uniform_support_of_controlled_word_bounds hX j
   intro P locus v _ s word control
-  letI : Nonempty (BarySimplex j) := ⟨_root_.stdSimplex.vertex (0 : Fin (j+1))⟩
+  let : Nonempty (BarySimplex j) := ⟨_root_.stdSimplex.vertex (0 : Fin (j+1))⟩
   have inside (t : BarySimplex j) : s t ∈ X := by
     rw [locus]
     exact ((word t (s t)).mp rfl).1

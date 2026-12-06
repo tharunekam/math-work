@@ -69,7 +69,7 @@ theorem finite_tests {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X) (k
       T.card + finrank ℚ (diagonal hX k) ≤ finrank ℚ (rationalHomology (2*k) X) ∧
         ∀ z : rationalHomology (2*k) X, z ∈ diagonal hX k ↔
           ∀ t ∈ T, ordinaryPeriod hX t.property z = 0 := by
-  letI : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)
+  let : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)
   apply select_kernels (fun t : Test X d k => ordinaryPeriod hX t.property) (diagonal hX k)
   intro z
   rw [mem_diagonal]

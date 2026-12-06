@@ -39,7 +39,7 @@ theorem range_eq_carried {n d : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X
     ∃ (Y : Set (HSpace n)) (hY : Y ⊆ X), SmallSupport n k Y ∧
       LinearMap.range (homologyInclusion (2*k) hY).hom = carried k X := by
   classical
-  letI : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)
+  let : FiniteDimensional ℚ (rationalHomology (2*k) X) := W863ProjectiveBetti.finite hX (2*k)
   obtain ⟨S, gens⟩ := (Submodule.FG.of_finite : (carried k X).FG)
   have hs (z) (hz : z ∈ S) : z ∈ carried k X := by
     rw [← gens]
