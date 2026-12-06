@@ -103,7 +103,12 @@ def sources(args):
     for folder in args.directories:
         for path in folder.rglob("*.lean"):
             raw = path.read_bytes()
-            buckets[path.stem][sha256(raw).hexdigest()] = path
+            digest = sha256(raw).hexdigest()
+            parts = path.relative_to(folder).with_suffix("").parts
+            for start in range(len(parts)):
+                suffix = parts[start:]
+                if all(re.fullmatch(r"[\w']+", piece) for piece in suffix):
+                    buckets[".".join(suffix)][digest] = path
     seen, missing, external, entries = set(), set(), set(), {}
     stack = ["NineTenComplete"]
     while stack:
