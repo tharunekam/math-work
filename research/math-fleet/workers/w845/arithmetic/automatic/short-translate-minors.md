@@ -1,0 +1,9 @@
+# Short translate certificates for even digit bases
+
+Let T=10080 and let p be the 0/1 partition-parity sequence. If m=bᵉ and g=gcd(m,T), the functions n↦p(mn+j) and n↦p(gn+j), with j ranging over any fixed subset of {0,…,m−1}, have the same rank. Indeed n↦(m/g)n is a permutation of the column indices modulo T/g. A nonsingular minor of the latter matrix modulo a prime supplies the same lower bound over the rationals.
+
+Three explicit integer minors have dimension 1036. Their rows use indices j<1036 for g=4, j<1426 for g=6 and j<1158 for g=8. Two independent eliminations modulo 11 verify them. The first constructs the minor using packed bit lanes; the second reconstructs its entries from p and performs ordinary scalar Gaussian elimination on the supplied row and column lists. The determinants in the stored order are 5, 10 and 10, respectively. The CSV-like arrays in the JSON give the actual indices. These are sufficient prefix lengths; minimality over the rationals is unnecessary.
+
+For a flat signing with b-kernel rank r, the symmetric-square bound rank_b(p)≤r(r+1)/2 therefore gives r≥46 whenever one of these three applicable powers m reaches the stated threshold. A stationary single-digit rule at all nine weights gives rank at most 45. This excludes the corresponding bases, whether or not the signed product is rational.
+
+Combining with the large-dilate theorem: every odd base with gcd(b,10080)≤9 is excluded. For gcd(b,10080)=2 and b>2, one has b≥22, b³≥10080 and gcd(b³,10080)=8, so these are all excluded as well. The direct degree-22 binary-digit obstruction handles b=2. For gcd(b,10080)=4, 6 or 8, respectively, the first-level tests exclude b≥1036, 1426 or 1158. These tests leave smaller values in the last three classes and many other bases open. A row which uses a general finite-state machine lies outside the stationary one-state hypothesis.
