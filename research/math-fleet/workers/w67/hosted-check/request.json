@@ -1,27 +1,99 @@
 {
   "mode": "helpers",
-  "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+  "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "Mathlib"
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
   ],
   "expected_environment": {
-    "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+    "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Retry only corrected PG weighted-cover dual and actual seed 19812464 table pilot; line 22 specifies the sum function explicitly. No rebuild of prior successful modules.",
+  "purpose": "Prove the finite-length variance bound for at most ten sink-ordered colours, exact gap for one exceptional within-block arc, and unrestricted-weight upper on the heavy-pair ordered region. Native coefficient and order classifications are attached for all 225 E273/A76 templates.",
   "helpers": [
     {
-      "module": "FleetHelpers.FiveCoverPGWeightedDual",
-      "git_blob": "6e111f3873e021777de2891901d248833334a22b",
+      "module": "FleetHelpers.IncompleteTournament",
+      "git_blob": "6f754b98120712a95e745db9d6e983df91d5cec8",
       "exports": [
-        "FleetHelpers.FiveCoverPGWeightedDual.weighted_cover",
-        "FleetHelpers.FiveCoverPGWeightedDual.dual_impossible",
-        "FleetHelpers.FiveCoverPGWeightedDual.pilot_valid",
-        "FleetHelpers.FiveCoverPGWeightedDual.pilot_impossible"
+        "FleetHelpers.IncompleteTournament.gap",
+        "FleetHelpers.IncompleteTournament.upper",
+        "FleetHelpers.IncompleteTournament.large_missing"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlockDeficit",
+      "git_blob": "857ce6029107ddd5f80d8e88a572b0d159802b39",
+      "exports": [
+        "FleetHelpers.BlockDeficit.exact_gap",
+        "FleetHelpers.BlockDeficit.gap",
+        "FleetHelpers.BlockDeficit.cap",
+        "FleetHelpers.BlockDeficit.equality"
+      ]
+    },
+    {
+      "module": "FleetHelpers.TournamentWeights",
+      "git_blob": "84fe9242523d2440c9c21775410d69f0e022987e",
+      "exports": [
+        "FleetHelpers.TournamentWeights.diffuse_bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.TournamentPattern",
+      "git_blob": "8945ab198723218669a7211aadfe443b9a4e650e",
+      "exports": [
+        "FleetHelpers.TournamentPattern.pair_identity"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlockOrientation",
+      "git_blob": "d7061af48872f6a2e3f6b46e713cf7e2aee544a0",
+      "exports": [
+        "FleetHelpers.BlockOrientation.score_identity",
+        "FleetHelpers.BlockOrientation.pair_identity",
+        "FleetHelpers.BlockOrientation.exact_gap",
+        "FleetHelpers.BlockOrientation.cap",
+        "FleetHelpers.BlockOrientation.equality"
+      ]
+    },
+    {
+      "module": "FleetHelpers.ThreeBlockOrientation",
+      "git_blob": "4033198e1888bbafb28d50389d170fe74b2530a6",
+      "exports": [
+        "FleetHelpers.ThreeBlockOrientation.exact_gap",
+        "FleetHelpers.ThreeBlockOrientation.cap",
+        "FleetHelpers.ThreeBlockOrientation.quartic_lower"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SinkOrder",
+      "git_blob": "d0f4443a3f443b7db4a663908973977aa107d317",
+      "exports": [
+        "FleetHelpers.SinkOrder.rectangle",
+        "FleetHelpers.SinkOrder.out_le_complement",
+        "FleetHelpers.SinkOrder.tail",
+        "FleetHelpers.SinkOrder.variance"
+      ]
+    },
+    {
+      "module": "FleetHelpers.FiniteSinkVariance",
+      "git_blob": "0f397bff6694a172ca5623d69cd7c8ec8de7fc46",
+      "exports": [
+        "FleetHelpers.FiniteSinkVariance.variance"
+      ]
+    },
+    {
+      "module": "FleetHelpers.AnomalousBlankBlock",
+      "git_blob": "701ffcc00320a649c4dad667cc8fe8ecd4bd6293",
+      "exports": [
+        "FleetHelpers.AnomalousBlankBlock.gap_identity",
+        "FleetHelpers.AnomalousBlankBlock.anomaly_floor",
+        "FleetHelpers.AnomalousBlankBlock.heavy_polynomial",
+        "FleetHelpers.AnomalousBlankBlock.light",
+        "FleetHelpers.AnomalousBlankBlock.heavy",
+        "FleetHelpers.AnomalousBlankBlock.ordered_upper"
       ]
     }
   ]
