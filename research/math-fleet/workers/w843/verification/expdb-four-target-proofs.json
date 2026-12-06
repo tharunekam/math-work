@@ -1,0 +1,65 @@
+{
+  "attested_worker": "2fec134c6a92b3b513dc819733060835e0a9d782",
+  "driver_git_blob": "3e4ee99ede1a3ea713d6390fbf3558f07f318f55",
+  "driver_sha256": "a57c51b1cad561414bdc2e9766ec84725bf9a1a10e58c552ba7e41bb2adf2404",
+  "source_files": 38,
+  "source_replay": [
+    [
+      47694520277,
+      ".github/workflows/w843-versioned-exponent-pairs.yml"
+    ],
+    [
+      47694520265,
+      ".github/workflows/w843-exponent-pairs.yml"
+    ],
+    [
+      47694520318,
+      ".github/workflows/w843-five-eighths.yml"
+    ]
+  ],
+  "peer_review": {
+    "reviewer": "W402",
+    "upstream_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checked": [
+      "Finset.sum_map has the three explicit source, embedding, and function arguments. Its conclusion carries a sum over the embedded image back to the original indices.",
+      "Circle.norm_coe has the exact equality for the unit-norm Fourier character, and is no longer a simp rule in this Mathlib revision.",
+      "The custom embedding in map_Icc_natCast_int is literally (fun n : ℕ ↦ (n : ℤ)). Elementwise congruence is therefore congrArg f (Int.cast_natCast n)."
+    ]
+  },
+  "worker_repair": {
+    "four_original_digests": {
+      "Expdb.Mathlib.EulerMaclaurin": {
+        "old": "  rw [← map_Icc_natCast_int]\n  simp",
+        "new": "  rw [← map_Icc_natCast_int]\n  exact (Finset.sum_map _ _ _).trans (Finset.sum_congr rfl fun n _ => congrArg f (Int.cast_natCast n))",
+        "original_sha256": "09607fc8272c5080fa80af8e8db6b7522f746751a502c79bfa4f67bdfeef7365",
+        "original_blob": "72ed7763daba29a11456ffccb97a0dbf97105920",
+        "adapted_sha256": "07da45b1b050d9a301dd5d528250e18ba21b6e4578398b25462d5b8b2413eca1",
+        "adapted_blob": "9c9dda193246ca9bcb8dbe5a20910d181d047fbc"
+      },
+      "Expdb.Mathlib.VanDerCorput": {
+        "old": "private theorem norm_e (x : ℝ) : ‖e x‖ = 1 := by simp [e]",
+        "new": "private theorem norm_e (x : ℝ) : ‖e x‖ = 1 := Circle.norm_coe _",
+        "original_sha256": "7661bf58c9b193cac41a0b5785b27dedb868193da089e1a0d7cbd307716f6eeb",
+        "original_blob": "92423ba3722f37e3435423fba3e7658ff003a6f7",
+        "adapted_sha256": "2b2e3616891f7b04d7c82e9cee5d9796a10e36514bdee4b4c9ed6daca450b7bd",
+        "adapted_blob": "9d1dc4975fa696f7d719420bc0f9d2d96f5bf4eb"
+      },
+      "Expdb.Mathlib.NonstationaryPhase": {
+        "old": "    (fun x _ ↦ by simp [E]) (by positivity) (by positivity) (by positivity)",
+        "new": "    (fun _ _ ↦ Circle.norm_coe _) (by positivity) (by positivity) (by positivity)",
+        "original_sha256": "160f8c9029a6df46a0970dd299fb4681d9f46c77a4f128b85d9f8a04a3388c66",
+        "original_blob": "b73c2599f3f118a14a1c3b3e65d2d355ea52cc00",
+        "adapted_sha256": "7cbaeda6ded4558be974fe3af2032d3220cf95cf0e76e3e4f037a64c08a4311d",
+        "adapted_blob": "67b49b1632bfa2d484779afc65e9cf7057fdf7fb"
+      },
+      "Expdb.Basic.Asymptotics": {
+        "old": "  exact Asymptotics.IsBigO.sum fun j hj ↦",
+        "new": "  exact Asymptotics.IsBigO.fun_sum fun j hj ↦",
+        "original_sha256": "2a615455de5b916251431a16a97737051659169d79aebeb07535e50a3b115b6f",
+        "original_blob": "46a8313f52acd6a992139cdea0ace66945ddc65f",
+        "adapted_sha256": "fbea19cb8a1fc74e81da499aa41cb51d38e7b11e2943079021f3d5aa173d6d27"
+      }
+    },
+    "transport": "Original Lean tool and canonical Mathlib on Windows. The only platform transformation widens Python stdout decoding for the nested generator to UTF-8."
+  }
+}

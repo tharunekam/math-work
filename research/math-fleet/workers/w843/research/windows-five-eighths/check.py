@@ -16,7 +16,7 @@ canonical = root / "canonical"
 evidence = root / "evidence"
 worker = evidence / "research/math-fleet/workers/w843/research/exponent-pairs"
 critical = evidence / "research/math-fleet/workers/w843/research/critical-line"
-version = "2d9c4252e5d787d4d58cae7aa9d43c8167a24e51"
+version = "2fec134c6a92b3b513dc819733060835e0a9d782"
 pins = {provider:"b6152785cc500eb1cb893d6799883d1f5aaff41b", formal:"9097e2f90e66d2f6244209cb1c07f7120d17ec53", canonical:"61e934b0741523526a9391dd513c9c6f645735f1",
         evidence:version, root/"native-loader":"4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf"}
 head = lambda where: subprocess.check_output(["git","-C",str(where),"rev-parse","HEAD"],text=True).strip()
@@ -50,18 +50,15 @@ for package in manifest["packages"]:
 assert head(formal/".lake/packages/mathlib")=="0df444a360eaa60ab8c11dca51a86af692955474"
 run([lake,"build","FormalConjectures/ErdosProblems/687.lean"],"import-build")
 original = (critical/"check_full.py").read_bytes()
-compatible = (root/"harness/research/math-fleet/workers/w843/research/critical-line/check_full.py").read_bytes()
-assert sha256(compatible).hexdigest() == "bfb8a94510c0708f64eb1669690b3ba71cc389b3817ac5a21656b65b7ac71c8a"
-assert sha256(original).hexdigest() == "d556d4a8e2f6ee0caf58690aeb51594eb9b7a874fb8b7877f0768e5ac863412f"
+assert sha256(original).hexdigest() == "a57c51b1cad561414bdc2e9766ec84725bf9a1a10e58c552ba7e41bb2adf2404"
 old = b'[sys.executable, "-I", str(critical / "build_phases.py")'
 new = b'[sys.executable, "-X", "utf8", "-I", str(critical / "build_phases.py")'
-assert original.count(old)==compatible.count(old)==1
+assert original.count(old) == 1
 driver = results/"windows_driver.py"
-driver.write_bytes(compatible.replace(old,new))
+driver.write_bytes(original.replace(old,new))
 provenance = {"asset":module.ASSET,"kernel":actual,"worker":version,"workflow_head":os.environ["GITHUB_SHA"],
               "original_driver_sha256":sha256(original).hexdigest(),"effective_driver_sha256":sha256(driver.read_bytes()).hexdigest(),
-              "compatible_driver_sha256":sha256(compatible).hexdigest(),
-              "driver_changes":["Exact Mathlib finite-sum adapter in the checked 38-module graph.","Explicit UTF-8 for the nested generator on Windows."],
+              "driver_changes":["Four target-version proofs in the immutable source closure, including two explicit circle norms and the natural/integer finite sum.","Explicit UTF-8 for the nested generator on Windows."],
               "source_digests":json.loads((critical/"plan.json").read_bytes())["modules"]}
 (results/"windows-provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
 command = [lake,"env",sys.executable,"-X","utf8","-I",driver,provider,worker,results,canonical,critical]
