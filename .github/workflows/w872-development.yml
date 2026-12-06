@@ -1,0 +1,114 @@
+name: W872 Erdős 241 development check
+on:
+  push:
+    branches: [research/math-fleet/w872]
+    paths:
+      - .github/workflows/w872-development.yml
+      - research/math-fleet/workers/w872/checker/development-request.json
+      - research/math-fleet/workers/w872/lean/**
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w872-development
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w872'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w872
+            research/math-fleet/workers/w34/checker
+            research/math-fleet/workers/w34/runs/20261204-erdos241/lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_COMMIT }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean runtime and Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          test "$(git rev-parse HEAD)" = "$FORMAL_COMMIT"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          printf '%s  %s\n' "$MANIFEST_SHA256" lake-manifest.json | sha256sum --strict --check
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$release" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -F "$LEAN_COMMIT" "$GITHUB_WORKSPACE/results/lean-version.txt"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/results/cache.log"
+      - name: Stage worker sources for the pinned W34 driver
+        working-directory: evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w872
+          stage=research/math-fleet/workers/w34/runs/w872-check
+          mkdir -p "$stage"
+          for src in "$worker"/lean/*.lean; do
+            file=${src##*/}
+            git cat-file blob "HEAD:$src" > "$stage/$file"
+            cmp "$src" "$stage/$file"
+          done
+          results="$GITHUB_WORKSPACE/results"
+          git rev-parse HEAD > "$results/worker-commit.txt"
+          git -C ../formal rev-parse HEAD > "$results/formal-commit.txt"
+          test "$(cat "$results/worker-commit.txt")" = "$GITHUB_SHA"
+          test "$(cat "$results/formal-commit.txt")" = "$FORMAL_COMMIT"
+          sha256sum "$worker"/lean/*.lean "$worker/checker/development-request.json" > "$results/worker-files.sha256"
+      - name: Compile and audit every requested declaration
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          evidence="$GITHUB_WORKSPACE/evidence"
+          driver="$evidence/research/math-fleet/workers/w34/checker/check_development.py"
+          request=research/math-fleet/workers/w872/checker/development-request.json
+          command=(lake env python3 "$driver" --evidence "$evidence" --formal "$PWD" --request "$request" --results "$results")
+          printf '%q ' "${command[@]}" > "$results/checker-command.txt"
+          printf '\n' >> "$results/checker-command.txt"
+          status=0
+          "${command[@]}" > "$RUNNER_TEMP/w872-lean-console.log" 2>&1 || status=$?
+          cp "$RUNNER_TEMP/w872-lean-console.log" "$results/checker-console.log"
+          cat "$results/checker-console.log"
+          echo "$status" > "$results/checker.exit"
+          exit "$status"
+      - name: Hash receipt and all raw logs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd results
+          find . -type f ! -name artifact.sha256 -print0 | sort -z | xargs -0 -r sha256sum > artifact.sha256
+      - name: Preserve Lean sources, diagnostics, and development receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w872-development-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
