@@ -75,9 +75,9 @@ def main():
         if hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()!=entries[path]:
             raise ValueError("wrong Git object "+path)
         body=data.decode()
-        for match in re.finditer(r"^(?:noncomputable\s+)?def (H[1-4])\s*:\s*Prop\s*:=",body,re.M):
+        for match in re.finditer(r"^(?:noncomputable\s+)?(?:def|abbrev) (H[1-9]\d*)\s*:\s*Prop\s*:=",body,re.M):
             tail=body[match.end():]
-            last=re.search(r"^\s*?(?:/[-*]|--|(?:private\s+)?(?:def|lemma|theorem|end|namespace)\s)",tail,re.M)
+            last=re.search(r"^\s*?(?:/[-*]|--|(?:private\s+)?(?:def|abbrev|lemma|theorem|end|namespace)\s)",tail,re.M)
             typ=tail[:last.start() if last else len(tail)].strip()
             step=Path(path).stem+"."+match[1]
             declarations[step]={"reduction":path,"blob":entries[path],"type":typ,
@@ -106,8 +106,8 @@ def main():
         data=json.loads(p.stdout)
         if not isinstance(data.get("earliest"),dict):raise ValueError("invalid publication path response")
         return [kind,author,data]
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        for kind,author,data in pool.map(fetch,[("queue",""),("pending","tharunekam"),("pending","lefttosolve2")]):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for kind,author,data in pool.map(fetch,[("queue",""),("pending",""),("pending","tharunekam"),("pending","lefttosolve2")]):
             pending[kind+(":"+author if author else "")]=data
     req=subprocess.run(["curl","-fsSL","--max-time","40","--retry","1",
         "https://www.lefttosolve.com/api/submissions/fe43ccb89e449221d4f9f600"],capture_output=True)
