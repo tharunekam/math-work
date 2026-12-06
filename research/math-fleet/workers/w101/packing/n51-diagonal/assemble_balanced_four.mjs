@@ -1,7 +1,10 @@
 // Enumerate balanced four-leaf slicing trees for consequential square sides.
 // Within a side, materialize two-leaf recipes for one pair of complementary
 // strip heights at a time. Both horizontal and vertical inner cuts are allowed.
-export function balancedFourSquares(raw,n,minimumLabel,side,known) {
+export function balancedFourSquares(raw,n,minimumLabel,side,known,tileKind="oblong") {
+  if(tileKind!=="oblong"&&tileKind!=="domino")throw Error("Unsupported tile family");
+  const longer=k=>tileKind==="domino"?2*k:k+1;
+
   const key=(w,h)=>Math.min(w,h)+"/"+Math.max(w,h), limit=1n<<BigInt(n), highLimit=1n<<BigInt(minimumLabel-1);
   const shapes=new Map(),seenLeaf=new Set(),found=new Map();
   function add(w,h,m){
@@ -10,7 +13,7 @@ export function balancedFourSquares(raw,n,minimumLabel,side,known) {
     if(seenLeaf.has(id))return;seenLeaf.add(id);
     if(!shapes.has(type))shapes.set(type,[]);shapes.get(type).push(m);
   }
-  for(let k=1;k<=n;k++)add(k,k+1,1n<<BigInt(k-1));
+  for(let k=1;k<=n;k++)add(k,longer(k),1n<<BigInt(k-1));
   for(const [w,h,m] of raw)add(w,h,BigInt("0x"+m));
   let leafPairs=0,stripPairs=0,unknownPlacements=0;
   function strips(height){

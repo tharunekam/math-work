@@ -1,7 +1,10 @@
 // Assemble a square with one, two, or three actual rectangular leaves.
 // An outer straight cut separates one leaf because there are at most three.
 // The other part is a single leaf or the union of two rectangles across a cut.
-export function assembleThreeLeaves(raw, n, minimumLabel, maximumSide, known) {
+export function assembleThreeLeaves(raw, n, minimumLabel, maximumSide, known, tileKind="oblong") {
+  if(tileKind!=="oblong"&&tileKind!=="domino")throw Error("Unsupported tile family");
+  const longer=k=>tileKind==="domino"?2*k:k+1;
+
   const lower=(1n<<BigInt(minimumLabel-1))-1n, target=(1n<<BigInt(n))-1n;
   const types=new Map(), leaves=new Map(), winners=new Map();
   function shape(w,h){return Math.min(w,h)+"/"+Math.max(w,h);}
@@ -11,7 +14,7 @@ export function assembleThreeLeaves(raw, n, minimumLabel, maximumSide, known) {
     const leaf={w:Math.min(w,h),h:Math.max(w,h),m,high:!!(m&~lower)};
     leaves.set(key,leaf);if(!types.has(type))types.set(type,[]);types.get(type).push(leaf);
   }
-  for(let k=1;k<=n;k++)add(k,k+1,1n<<BigInt(k-1));
+  for(let k=1;k<=n;k++)add(k,longer(k),1n<<BigInt(k-1));
   for(const [w,h,m] of raw)add(w,h,BigInt("0x"+m));
   let comparisons=0,joins=0,covered=0;
   function accept(m,side,arrangement){
@@ -51,18 +54,21 @@ export function assembleThreeLeaves(raw, n, minimumLabel, maximumSide, known) {
 
 // Expand a rectangular recipe, transpose each leaf as required, and verify
 // the entire square by exact per-tile bounds, disjointness, area and inventory.
-export function verifyThreeLeafSquare(result, rectangularSources) {
+export function verifyThreeLeafSquare(result, rectangularSources, tileKind="oblong") {
+  if(tileKind!=="oblong"&&tileKind!=="domino")throw Error("Unsupported tile family");
+  const longer=k=>tileKind==="domino"?2*k:k+1;
+
   const shape=(w,h)=>Math.min(w,h)+"/"+Math.max(w,h);
   const placements=[], side=result.side;
   for(const [mask,left,bottom,w,h] of result.leaves){
     const bits=BigInt("0x"+mask), source=rectangularSources.get(shape(w,h)+"/"+mask);
     let geometry;
     if(source){const [sw,sh,,tiles]=source;
-      geometry=tiles.map(([k,x,y,f])=>[k,x,y,k+f,k+1-f]);
+      geometry=tiles.map(([k,x,y,f])=>[k,x,y,f?longer(k):k,f?k:longer(k)]);
       if(sw!==w){if(sh!==w||sw!==h)throw Error("Unsupported leaf orientation");
         geometry=geometry.map(([k,x,y,tw,th])=>[k,y,x,th,tw]);}
     }else{
-      if((bits&(bits-1n))!==0n||Math.min(w,h)!==bits.toString(2).length||Math.max(w,h)!==Math.min(w,h)+1)throw Error("Missing leaf coordinates");
+      if((bits&(bits-1n))!==0n||Math.min(w,h)!==bits.toString(2).length||Math.max(w,h)!==longer(Math.min(w,h)))throw Error("Missing leaf coordinates");
       geometry=[[Math.min(w,h),0,0,w,h]];
     }
     for(const [k,x,y,tw,th] of geometry)placements.push([k,x+left,y+bottom,tw,th]);
@@ -70,7 +76,7 @@ export function verifyThreeLeafSquare(result, rectangularSources) {
   let area=0,used=0n;
   for(let i=0;i<placements.length;i++){
     const [k,x,y,w,h]=placements[i],bit=1n<<BigInt(k-1);
-    if([x,y,w,h,k].some(v=>!Number.isInteger(v))||k<1||x<0||y<0||x+w>side||y+h>side||Math.min(w,h)!==k||Math.max(w,h)!==k+1||(bit&used))throw Error("Invalid oblong");
+    if([x,y,w,h,k].some(v=>!Number.isInteger(v))||k<1||x<0||y<0||x+w>side||y+h>side||Math.min(w,h)!==k||Math.max(w,h)!==longer(k)||(bit&used))throw Error("Invalid oblong");
     for(let j=0;j<i;j++){const [,u,v,p,q]=placements[j];if(x<u+p&&u<x+w&&y<v+q&&v<y+h)throw Error("Overlapping oblongs");}
     area+=w*h;used|=bit;
   }
