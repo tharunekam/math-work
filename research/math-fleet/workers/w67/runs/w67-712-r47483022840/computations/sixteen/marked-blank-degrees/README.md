@@ -1,0 +1,9 @@
+# Blank degrees in the E334/A89 sixteen-colour residual
+
+The complete high-deletion hole cut gives at most 272 ordinary triples on every fifteen-point restriction, so each ordinary vertex degree D is at least 62. The original has 31 blank pairs and, writing F for the total number of outgoing forks, F=226−h≤226.
+
+Let v have outdegree p and b blank neighbours. It receives k=15−p−b arcs. If S is the sum of the outdegrees of the incoming sources, the number of fork triples through v is choose(p,2)+S−k. There are 105 triples through v, including D ordinary triples, so this number is at most 43. The other 15−k vertices have total outdegree 89−p−S. Taking the balanced integer degree lists separately in these two groups gives a lower bound on F. Exhausting p and S shows its minimum is 227 for b=0, 214 for b=1, and 205 for b=2. An independent enumeration of all feasible integer degree multisets gives the same threshold implications.
+
+Consequently every vertex has a blank neighbour. Deleting a minimum ordinary-degree point leaves 272 ordinary triples and at most 30 blank pairs. The verified H16 hereditary bound 271 at order fifteen rules out original h≤16. Hence 17≤h≤21 and F≤209. The second local fork lower bound now shows that every vertex has at least two blank neighbours. Removing one, two or three points removes at least two, three or three distinct blank pairs respectively; this uses the degree sum on the removed set and subtracts each internal blank edge once. The corresponding fifteen-, fourteen- and thirteen-point restrictions require at least 76, 63 and 50 arcs.
+
+Run python3 verify.py to repeat both exact degree computations. Its hereditary input is the E334/A90 packet 0294ba814dac69b1c82c5c0fb586fde44082585d, which gives an E≤271 fifteen-point cap under H≤16 and at most thirty blanks. The attained maximum deletion size 272 follows by averaging 13·334/16 and the separate E273-or-higher high-deletion exclusion.
