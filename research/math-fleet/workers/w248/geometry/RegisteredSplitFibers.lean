@@ -41,8 +41,8 @@ private theorem represented_power {n : ℕ} (a : SL(2,ZMod n)) (ha : a ∈ gener
 
 theorem negate_in_two {n k : ℕ} {g : SL(2,ZMod n)}
     (hw : HasWordOfLength n g k) : HasWordOfLength n (-g) (k+2) := by
-  let r := rotation n
-  have hr : r ∈ generators n := by simp [r, rotation, generators]
+  let r := CentralSign.rotation n
+  have hr : r ∈ generators n := by simp [r, CentralSign.rotation, generators]
   have inv : r⁻¹ = -r := rotation_inv n
   have one : r * (-r) = 1 := by rw [←inv]; simp
   have sq : r*r = -(1 : SL(2,ZMod n)) := by
