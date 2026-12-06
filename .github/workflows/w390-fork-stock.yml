@@ -1,51 +1,35 @@
-name: Check the published W390 fork commit against upstream
-
+name: Recheck W390 on the current upstream checker
 'on':
   push:
     branches: ['research/math-fleet/w390']
-    paths:
-      - '.github/workflows/w390-fork-stock.yml'
-
+    paths: ['.github/workflows/w390-fork-stock.yml']
 permissions:
   contents: read
 concurrency:
   group: w390-remote-fork-stock
-  cancel-in-progress: true
-
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      CHECKER_REF: '2f2c4a5502cbd25aada872017c5c5df2e709dc1a'
+      BASE: '457623dfd15628f98cb1c71da1fea122a13cf67d'
       FORK_REF: '5340cab5edcc7912b0e2605c426536adf7966d24'
-      FORK_TREE: '20a981a598a6e1a6b04eadae4f49d5e311f608b4'
-      FORK_BRANCH: 'batch/w390-erdos500-induced-removal'
-      CANDIDATE_COMMIT: db22c6e51faa9dafc600391b88aa96e45173e64e
-      EXPECTED_SHA256: e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120
-      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      ITEM: proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean
-      SOURCE: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+      SOURCE_BLOB: 'f0a656fca1fac385d3a55379097b06f532c0a804'
+      EXPECTED_SHA256: 'e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120'
+      FORMAL: '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+      MATHLIB: '0df444a360eaa60ab8c11dca51a86af692955474'
+      ITEM: 'proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          path: worker
-          ref: ${{ env.CANDIDATE_COMMIT }}
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: '/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/'
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: tharunekam/open-math-agents
-          ref: ${{ env.FORK_REF }}
-          fetch-depth: 2
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
           path: checker
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/
-            /proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean
             /data/catalog.json
             /data/extra.json
             /data/extra2.json
@@ -53,61 +37,34 @@ jobs:
             /data/placeholders.json
             /reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.lean
             /reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean
+            /proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.FORK_REF }}
+          path: submission
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FORMAL }}
           path: formal
           persist-credentials: false
-      - name: Bind the published fork commit to the upstream parent and worker proof
+      - name: Rebuild the one-file submission from the frozen fork proof
+        working-directory: checker
         run: |
           set -euo pipefail
-          mkdir -p results
-          for oid in "$CHECKER_REF" "$FORK_REF" "$FORK_TREE"; do
-            [[ "$oid" =~ ^[0-9a-f]{40}$ ]]
-          done
-          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE_COMMIT"
-          test "$(git -C checker rev-parse HEAD)" = "$FORK_REF"
-          test "$(git -C checker rev-parse 'HEAD^{tree}')" = "$FORK_TREE"
-          git -C checker cat-file -p HEAD > results/submission-commit.txt
-          test "$(git -C checker show -s --format=%P HEAD)" = "$CHECKER_REF"
-          test "$(git -C checker rev-parse 'HEAD^')" = "$CHECKER_REF"
-          git ls-remote --exit-code https://github.com/tharunekam/open-math-agents.git \
-            "refs/heads/$FORK_BRANCH" > results/fork-ref.tsv
-          printf '%s\trefs/heads/%s\n' "$FORK_REF" "$FORK_BRANCH" | cmp - results/fork-ref.tsv
-          git ls-remote --exit-code https://github.com/lefttosolve2/open-math-agents.git \
-            refs/heads/main > results/current-main.tsv
-          read -r live_ref live_name < results/current-main.tsv
-          [[ "$live_ref" =~ ^[0-9a-f]{40}$ ]]
-          test "$live_name" = refs/heads/main
-          history="$RUNNER_TEMP/w390-canonical-history.git"
-          git init --quiet --bare "$history"
-          upstream=https://github.com/lefttosolve2/open-math-agents.git
-          depth=128
-          while true; do
-            git -C "$history" fetch --quiet --no-tags --filter=tree:0 --depth="$depth" "$upstream" "$live_ref"
-            test "$(git -C "$history" rev-parse FETCH_HEAD)" = "$live_ref"
-            if git -C "$history" cat-file -e "$CHECKER_REF^{commit}" 2>/dev/null &&
-                git -C "$history" merge-base --is-ancestor "$CHECKER_REF" "$live_ref"; then
-              break
-            fi
-            if test "$(git -C "$history" rev-parse --is-shallow-repository)" = false; then
-              echo "The pinned checker base is absent from the full ancestry of the observed upstream main." >&2
-              exit 1
-            fi
-            depth=$((depth * 4))
-          done
-          jq -n --arg base "$CHECKER_REF" --arg tip "$live_ref" --argjson depth "$depth" \
-            '{base:$base, upstream_main:$tip, verified_by:"git merge-base --is-ancestor", fetch_depth:$depth}' \
-            > results/base-ancestry.json
-          git -C checker ls-tree -z "$CHECKER_REF" -- "$ITEM" tools/step-disproofs-enabled \
-            > results/occupied-base-slots.bin
-          test ! -s results/occupied-base-slots.bin
-          while read -r expected name; do
-            test "$(git -C checker rev-parse "$CHECKER_REF:$name")" = "$expected"
-            test "$(git -C checker rev-parse "HEAD:$name")" = "$expected"
-          done <<'BLOBS'
-          86418813a1ec40ac6f59c89920c7201c5788af1a tools/check.sh
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git -C ../submission rev-parse HEAD)" = "$FORK_REF"
+          test "$(git -C ../submission rev-parse "HEAD:$ITEM")" = "$SOURCE_BLOB"
+          test -z "$(git ls-tree "$BASE" -- "$ITEM")"
+          while read -r sha path; do
+            test "$(git rev-parse "$BASE:$path")" = "$sha"
+          done <<'INPUTS'
+          6098833f653126b3398d5827a352e3c171291b22 tools/check.sh
           1de1860775096b64aa201a05483e73a5b8309d61 tools/lint.py
           9015b86e89b0de2725b18088f46a3bdc330b3a7b tools/oma_audit.lean
           e0e6064c6c70e6e184a9186571a4a4131bfc128b tools/oma_stage.lean
@@ -119,30 +76,24 @@ jobs:
           c7e3a90b0b2fa2534c58799709dbd2416c98ab3a data/placeholders.json
           ede40253cb2f972756e56689348b271482ae927d reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.lean
           150353c688c29e9b982a757a21896730c6c98c3d reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean
-          BLOBS
-          test "$(jq -r .meta.upstreamCommit checker/data/catalog.json)" = "$FORMAL"
-          git -C checker diff --no-renames --name-status "$CHECKER_REF" HEAD -- > results/fork-diff.tsv
-          printf 'A\t%s\n' "$ITEM" | cmp - results/fork-diff.tsv
-          git -C checker diff --check "$CHECKER_REF" HEAD --
-          assembled="$RUNNER_TEMP/w390-independent-assembly"
-          python3 -I "worker/$SOURCE/assemble.py" --source "worker/$SOURCE" --destination "$assembled" \
-            > results/assembly.json
-          cmp -- "worker/$SOURCE/candidate-binding.json" results/assembly.json
-          test "$(jq -r '.modules | length' results/assembly.json)" = 32
-          cmp -- "$assembled/$ITEM" "checker/$ITEM"
-          file_blob=$(git -C checker rev-parse "HEAD:$ITEM")
-          git -C checker cat-file blob "$file_blob" | cmp - "$assembled/$ITEM"
-          printf '100644 blob %s\t%s\n' "$file_blob" "$ITEM" | cmp - <(git -C checker ls-tree HEAD -- "$ITEM")
-          test "$(wc -c < "checker/$ITEM")" -eq 195797
-          sha256sum "checker/$ITEM" | tee results/candidate.sha256
-          echo "$EXPECTED_SHA256  checker/$ITEM" | sha256sum --check
-          git -C checker diff --exit-code HEAD --
-          (cd checker && python3 -I tools/lint.py "$ITEM" data/catalog.json) | tee results/lint.json
+          INPUTS
+          install -D -m 0644 "../submission/$ITEM" "$ITEM"
+          echo "$EXPECTED_SHA256  $ITEM" | sha256sum --check
+          test "$(wc -c < "$ITEM")" -eq 195797
+          git add --sparse -- "$ITEM"
+          git -c user.name="Math fleet verifier" -c user.email="verifier@users.noreply.github.com" commit -qm "Recheck the verified W390 proof on $BASE"
+          test "$(git show -s --format=%P HEAD)" = "$BASE"
+          git diff --no-renames --name-status "$BASE" HEAD > ../results/source-diff.tsv
+          printf 'A\t%s\n' "$ITEM" | cmp - ../results/source-diff.tsv
+          git diff --check "$BASE" HEAD
+          test "$(git rev-parse "HEAD:$ITEM")" = "$SOURCE_BLOB"
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"
+          git rev-parse HEAD > ../results/checked-commit.txt
+          git rev-parse 'HEAD^{tree}' > ../results/checked-tree.txt
       - name: Restore pinned Lean and Mathlib
         working-directory: formal
         run: |
           set -euo pipefail
-          test "$(git -C ../worker rev-parse HEAD)" = "$CANDIDATE_COMMIT"
           test "$(git rev-parse HEAD)" = "$FORMAL"
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
@@ -163,66 +114,54 @@ jobs:
           while read -r name revision; do
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
-      - name: Verify the target and its axioms
+      - name: Run the upstream checker and preserve its unedited output
+        working-directory: checker
         env:
           OMA_FC: ${{ github.workspace }}/formal
-        working-directory: checker
         run: |
           set -euo pipefail
-          cap=()
-          scope=(sudo -n systemd-run --quiet --scope -p MemoryMax=6G -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --)
-          if command -v systemd-run >/dev/null && "${scope[@]}" true >/dev/null 2>&1; then
-            cap=("${scope[@]}")
-            echo 'MemoryMax=6G MemorySwapMax=0' > ../results/memory-scope.txt
-          else
-            echo 'Default hosted runner limit' > ../results/memory-scope.txt
-          fi
           set +e
-          "${cap[@]}" env HOME="$HOME" PATH="$PATH" OMA_FC="$OMA_FC" LEAN_NUM_THREADS=2 bash tools/check.sh "$ITEM" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee ../results/check.log
-          rc=${PIPESTATUS[0]}
+          LEAN_NUM_THREADS=2 bash tools/check.sh "$ITEM" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr
+          status=$?
           set -e
-          echo "$rc" > ../results/exit-code.txt
+          echo "$status" > ../results/exit-code.txt
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          git diff --exit-code HEAD --
           python3 - <<'PY'
-          import hashlib, json, os
+          import hashlib, json, os, re
           from pathlib import Path
           out = Path("../results")
-          proof = Path(os.environ["ITEM"])
-          record = {
-              "proof_path": str(proof),
-              "proof_sha256": hashlib.sha256(proof.read_bytes()).hexdigest(),
-              "bytes": proof.stat().st_size,
-              "memory_scope": (out / "memory-scope.txt").read_text().strip(),
-              "checker": os.environ["CHECKER_REF"],
-              "workflow_commit": os.environ["GITHUB_SHA"],
-              "submission_commit": os.environ["FORK_REF"],
-              "source_commit": os.environ["CANDIDATE_COMMIT"],
-              "formal_conjectures": os.environ["FORMAL"],
-              "mathlib": os.environ["MATHLIB"],
+          result_path = out / "verdict.json"
+          verdict = json.loads(result_path.read_text()) if result_path.is_file() else {}
+          item = os.environ["ITEM"]
+          result = {
+              "event_commit": os.environ["GITHUB_SHA"], "upstream_base": os.environ["BASE"],
+              "fork_proof_commit": os.environ["FORK_REF"], "proof_path": item,
+              "proof_git_blob": os.environ["SOURCE_BLOB"], "proof_sha256": hashlib.sha256(Path(item).read_bytes()).hexdigest(),
+              "checked_commit": (out / "checked-commit.txt").read_text().strip(),
+              "checked_tree": (out / "checked-tree.txt").read_text().strip(),
+              "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "lean": (out / "lean-version.txt").read_text().strip(),
-              "command": ["bash", "tools/check.sh", str(proof), os.environ["GITHUB_WORKSPACE"] + "/results/verdict.json"],
+              "package_revisions": (out / "packages.tsv").read_text().splitlines(),
+              "command": ["bash","tools/check.sh",item,os.environ["GITHUB_WORKSPACE"]+"/results/verdict.json"],
               "exit_code": int((out / "exit-code.txt").read_text()),
-              "verdict": json.loads((out / "verdict.json").read_text()),
-              "run": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "stdout": (out / "check.stdout").read_text(), "stderr": (out / "check.stderr").read_text(),
+              "verdict": verdict, "run": os.environ["GITHUB_RUN_ID"],
           }
-          print(json.dumps(record, indent=2))
-          (out / "receipt.json").write_text(json.dumps(record, indent=2) + "\n")
-          assert record["exit_code"] == 0 and record["verdict"].get("verdict") == "accepted"
-          assert "warning:" not in record["verdict"].get("log", "").lower()
+          (out / "receipt.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
+          print("W390_CURRENT_STOCK "+json.dumps(result, ensure_ascii=True, separators=(",",":")))
+          assert result["exit_code"] == 0 and result["proof_sha256"] == os.environ["EXPECTED_SHA256"]
+          assert verdict.get("ok") and verdict.get("verdict") == "accepted" and verdict.get("errors") == []
+          assert verdict.get("target") == "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2"
+          assert verdict.get("theorem") == "OMA.solution"
+          ax = re.search(r"'OMA\.solution' depends on axioms: \[([^\]]*)\]", verdict.get("log", ""))
+          assert ax and set(a.strip() for a in ax[1].split(",")) <= {"propext","Classical.choice","Quot.sound"}
+          assert "warning:" not in (result["stdout"]+result["stderr"]+verdict.get("log","")).lower()
           PY
-      - name: Verify the full receipt against the exact published Git commit
-        run: |
-          set -euo pipefail
-          test "$(git -C checker rev-parse HEAD)" = "$FORK_REF"
-          test "$(git -C checker rev-parse 'HEAD^{tree}')" = "$FORK_TREE"
-          git -C checker diff --exit-code HEAD --
-          (cd "$GITHUB_WORKSPACE" && sha256sum --check results/candidate.sha256)
-          python3 -I "worker/$SOURCE/verification/validate_stock.py" results --mode clean-fork \
-            --proof "checker/$ITEM" --worker "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
-            --fork-repo checker --fork-head "$FORK_REF" --fork-base "$CHECKER_REF" \
-            > results/validated-clean-fork.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w390-remote-fork-${{ github.sha }}-${{ github.run_attempt }}
+          name: w390-current-base-${{ github.run_id }}
           path: results/
           retention-days: 14
