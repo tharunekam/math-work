@@ -26,7 +26,7 @@ private theorem mask_bit {m : Nat} (hm : m∈targets) (one two : Bool) :
   of_decide_eq_true (List.all_eq_true.mp (masks_correct one two) m hm)
 
 def rowMask (c : Nat) : Nat :=
-  baseMask (gaps.contains (c-1)) (gaps.contains (c-2)) % (2^c)
+  baseMask (gaps.contains (c-1)) (gaps.contains (c-2)) % ((1 : Nat) <<< c)
 
 structure WitnessRow where
   c : Nat
@@ -557,11 +557,10 @@ private theorem sparse_cover {c : Nat} (hc : c∈targets) : Covered c (rowMask c
   exact eq ▸ r.proof
 
 private theorem failed_shift {c m h : Nat} (no : ¬(m-h∈gaps ∧ c-h∉gaps)) :
-    (!gaps.contains (m-h) || gaps.contains (c-h)) = true := by
+    m-h ∉ gaps ∨ c-h ∈ gaps := by
   by_cases gap : m-h∈gaps
-  · have full : c-h∈gaps := Classical.byContradiction (fun miss => no ⟨gap,miss⟩)
-    simp [full]
-  · simp [gap]
+  · exact Or.inr (Classical.byContradiction (fun miss => no ⟨gap,miss⟩))
+  · exact Or.inl gap
 
 private theorem target_lower {m : Nat} (hm : m∈targets) : 3 ≤ m := by
   have lower : targets.all (fun j => decide (3≤j)) = true := by decide +kernel
@@ -588,10 +587,11 @@ theorem all_greater {c m : Nat} (hm : m ∈ targets) (mc : m<c) :
   by_cases two : m-2∈gaps ∧ c-2∉gaps
   · exact avoids (h:=2) (by omega) low mc (Or.inr rfl) two.2 two.1
   have needed : requiredAt m (gaps.contains (c-1)) (gaps.contains (c-2)) = true := by
-    simp [requiredAt,failed_shift one,failed_shift two]
+    simp [requiredAt]
+    exact ⟨failed_shift one, failed_shift two⟩
   have bit : (rowMask c).testBit m = true := by
-    rw [rowMask,Nat.testBit_mod_two_pow,mask_bit hm]
-    simp [mc,needed]
+    rw [rowMask,Nat.shiftLeft_eq,Nat.one_mul,Nat.testBit_mod_two_pow,mask_bit hm]
+    exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true mc, needed⟩
   obtain ⟨w,hw⟩ := sparse_cover (sparse_key hm mc one two) m bit
   exact homogeneous_avoids hw
 
