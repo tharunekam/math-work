@@ -73,11 +73,14 @@ theorem supportBound (n d : Nat) (f : List Bool → Bool)
           rw [hf]
           change 1 ≤ (2 : Nat)^d * 1
           rw [Nat.mul_one]
-          induction d with
-          | zero => decide
-          | succ d ih =>
-              rw [Nat.pow_succ]
-              omega
+          have hp : ∀ k : Nat, 1 ≤ (2 : Nat)^k := by
+            intro k
+            induction k with
+            | zero => decide
+            | succ k ih =>
+                rw [Nat.pow_succ]
+                omega
+          exact hp d
       | cons a xs => simp at hx
   | succ n ih =>
       let f0 : List Bool → Bool := fun xs => f (false :: xs)
@@ -143,6 +146,24 @@ theorem cutRectangle (a b c d : Bool) :
     ((((a ^^ b) ^^ (b ^^ c)) ^^ (c ^^ d)) ^^ (d ^^ a)) = false := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
+-- Equal rows of a zero-diagonal Boolean matrix form an independent set.
+theorem equalRowZero {V : Type} (p : V → V → Bool) (x y : V)
+    (diag : ∀ v, p v v = false)
+    (h : ∀ z, p x z = p y z) : p x y = false :=
+  (h y).trans (diag y)
+
+theorem constantCutTriangle (a b c k : Bool) :
+    (((a ^^ b ^^ k) ^^ (b ^^ c ^^ k)) ^^ (c ^^ a ^^ k)) = k := by
+  cases a <;> cases b <;> cases c <;> cases k <;> decide
+
+theorem constantCutRectangle (a b c d k : Bool) :
+    ((((a ^^ b ^^ k) ^^ (b ^^ c ^^ k)) ^^ (c ^^ d ^^ k)) ^^
+      (d ^^ a ^^ k)) = false := by
+  cases a <;> cases b <;> cases c <;> cases d <;> cases k <;> decide
+
+#print axioms equalRowZero
+#print axioms constantCutTriangle
+#print axioms constantCutRectangle
 #print axioms weightCongr
 #print axioms weightXorLe
 #print axioms nonzeroRestriction
