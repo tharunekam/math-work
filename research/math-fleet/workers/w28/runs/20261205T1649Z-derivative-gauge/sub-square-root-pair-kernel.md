@@ -1,5 +1,9 @@
 # The second largest prime below the square-root scale
 
+## Status of the exceptional-set input
+
+The unconditional numerical bound below is withdrawn pending a replacement estimate. Gafni and Tao identify a gap in Bazzanella's argument for 1/6 < θ ≤ 1/2 in the discussion of Lemma 1.1 and in Section 3 of *On the number of exceptional intervals to the prime number theorem in short intervals*. The determinant of the conclusion here is the exceptional-set exponent, and the rectangles or wedge below use that disputed range. The deterministic transfer, rational integrations and numerical receipts describe a conditional implication. They do not certify the missing prime estimate. [Published correction and replacement theorems](https://arxiv.org/abs/2505.24017).
+
 Suppose the Euler-log distribution has finite positive ordinary derivative at an interior point y. Under the two-sided or signed prefix window and notation of mixed-prime-ladder.md, there are additional open regions with the exact conditional transition density dv du/v for the largest two selected prime exponents v>u. Here u can be strictly below 1/2. On the five rectangles in the accompanying receipt the total limiting conditional probability is 0.004767659145674… . A separate lower transition at multiplicative density 1/200 is available with 20/39<v<15/28 and 1/2<u<v. Together with the prior disjoint transitions, the conditional entropy liminf divided by log H is at least 0.327549751129929… . Add one for the normalized conditional mean of the log reduced denominator at a nonattained rational center. The derivative hypothesis itself remains unresolved.
 
 ## Uniform two-prime estimate with separated inverse windows

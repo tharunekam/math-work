@@ -1,5 +1,9 @@
 # A continuous region for the largest two primes
 
+## Status of the exceptional-set input
+
+The unconditional numerical bound below is withdrawn pending a replacement estimate. Gafni and Tao identify a gap in Bazzanella's argument for 1/6 < θ ≤ 1/2 in the discussion of Lemma 1.1 and in Section 3 of *On the number of exceptional intervals to the prime number theorem in short intervals*. The determinant of the conclusion here is the exceptional-set exponent, and the rectangles or wedge below use that disputed range. The deterministic transfer, rational integrations and numerical receipts describe a conditional implication. They do not certify the missing prime estimate. [Published correction and replacement theorems](https://arxiv.org/abs/2505.24017).
+
 Assume the Euler-log distribution has a finite, strictly positive ordinary derivative at an interior ordinate. Use the conditional signed prefix windows and logarithmic prime exponents of mixed-prime-ladder.md. Write α=30/43, κ=40/59 and b=1/2. At the two largest selected exponents v and u, the full open region
 
     6/11 < v < α,      max(4/5−11v/20, αv) < u < 1/2
