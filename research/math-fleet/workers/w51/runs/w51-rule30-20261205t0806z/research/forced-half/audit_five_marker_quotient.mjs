@@ -18,4 +18,9 @@ for(const r of selected.slice(1)){live=live.filter(w=>run(w,physical[0],15)===ru
 if(live.join(",")!=="10922,22954")throw Error("incorrect 15-bit classification");
 let fourteen=0;for(let w=0;w<16384;w++)if(selected.every(r=>run(w,physical[r],14)===run(w,physical[0],14)))fourteen++;
 if(fourteen)throw Error("incomplete 14-bit witness set");
-console.log(JSON.stringify({states:physical.length,quotient_size:F[0].length,selected,remaining_by_witness:counts,admitted_words_15:live,admitted_words_14:fourteen},null,2));
+const physicalStep=(state,bit)=>{let out=0;for(let gate=0;gate<5;gate++){let x=state>>2*gate&3;out|=((x&1)*2+(bit^Number(!!x)))<<2*gate;bit=x&1}return out};
+const trajectory=(state,code,n)=>{for(let j=0;j<n;j++)state=physicalStep(state,code>>j&1);return state};
+const forms=live.map(code=>[...new Set(Array.from({length:1024},(_,s)=>trajectory(s,code,15)))].sort((a,b)=>a-b));
+const continuations=live.map((code,i)=>{let delay=0;for(;;delay++){if(delay>5)throw Error("claimed marker has an unresolved continuation");let ok=true;for(let tail=0;tail<2**delay;tail++)if(new Set(forms[i].map(s=>trajectory(s,tail,delay))).size>1){ok=false;break}if(ok)return delay}});
+if(forms[0].join()!=="85,341,725,853"||forms[1].join()!=="42,170,426,682"||continuations.join()!=="5,4")throw Error("physical witnesses disagree");
+console.log(JSON.stringify({states:physical.length,quotient_size:F[0].length,selected,remaining_by_witness:counts,admitted_words_15:live,admitted_words_14:fourteen,physical_forms:forms,least_free_suffix_lengths:continuations,actual_binary_words:result.markers_at_15},null,2));
