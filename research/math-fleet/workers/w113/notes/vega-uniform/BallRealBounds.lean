@@ -48,7 +48,9 @@ theorem ordered_edge_sum (x y : V → Int) :
       funext j
       by_cases edge : Vega13Colors.edge13 i j = true
       · simp only [if_pos edge]
+        split <;> first | rfl | contradiction
       · simp only [if_neg edge]
+        split <;> first | rfl | contradiction
 
 private theorem total_fin (x y : Profile) : total x y =
     ∑ r : R, ∑ i : V, ∑ j : V, if adj i j then x r i * y r j else 0 := by
