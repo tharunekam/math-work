@@ -21,8 +21,8 @@ theorem lower_of_forced_edit (c : V → I) (hpos : ∀ i, 0 < Fintype.card (Fibe
   obtain ⟨e, he, hw⟩ := force B hB hclean
   exact hw.trans (Finset.single_le_sum (f := weight c) (fun _ _ => Nat.zero_le _) he)
 
-/-- Each heavy label contributes a factor M and each other label a factor q. -/
 omit [Fintype I] [DecidableEq V] in
+/-- Each heavy label contributes a factor M and each other label a factor q. -/
 theorem weight_by_class (c : V → I) (heavy e : Finset I) (q M : ℕ)
     (sizes : ∀ i, Fintype.card (Fiber c i) = if i ∈ heavy then M else q) :
     weight c e = M^(e ∩ heavy).card * q^(e \ heavy).card := by

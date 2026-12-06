@@ -144,9 +144,11 @@ theorem weighted_repair (c : V → Vertex) (q M : ℕ)
   have light := inner_weight c q M sizes (triple 2 3 5) (by decide +kernel)
   have mixed : weight c (triple 2 3 4) = q^2*M := by
     unfold weight triple
-    rw [Finset.prod_insert (by decide : (2 : Vertex) ∉ {3, 4}),
-      Finset.prod_insert (by decide : (3 : Vertex) ∉ {4}), Finset.prod_singleton,
-      sizes, sizes, sizes, if_pos (by decide : (2 : Vertex) ∈ exceptional),
+    have h2 : (2 : Vertex) ∉ ({(3 : Vertex), (4 : Vertex)} : Finset Vertex) := by decide
+    have h3 : (3 : Vertex) ∉ ({(4 : Vertex)} : Finset Vertex) := by decide
+    rw [Finset.prod_insert h2, Finset.prod_insert h3, Finset.prod_singleton,
+      sizes (2 : Vertex), sizes (3 : Vertex), sizes (4 : Vertex),
+      if_pos (by decide : (2 : Vertex) ∈ exceptional),
       if_pos (by decide : (3 : Vertex) ∈ exceptional),
       if_neg (by decide : (4 : Vertex) ∉ exceptional)]
     ring

@@ -16,6 +16,8 @@ The theorem `W390Canonical.simultaneous_induced_removal` supplies the body of `O
 
 At `9a1e13c`, the pinned Windows run passed 20 registered modules cleanly. Two modules had compile errors, one had an unused-section-variable warning, and nine depended on a failed module. Commit `f099887` repairs the reported registered diagnostics. It assembles to 194,952 bytes with SHA-256 `441493e56a4678118aa045e2190934065d6c709e6d0fc6bb8a854dab5de682d8`. A passing stock-checker receipt is required for submission. [Run receipt](receipts/47583383946/result.json) · [Worker state](../../math-fleet/workers/w390/STATE.json)
 
+The Linux recheck of `f099887` passed 25 of the 32 registered modules cleanly. It reported one style warning in `W390PivotCount` and one typeclass mismatch in `W390Quartets`, leaving five downstream modules blocked. The same run checked the research theorem `W390Packing.approximate_link_covers_sharp`, including its four-column obstruction and explicit cubic row bound. [Linux run receipt](receipts/47569132844/result.json)
+
 ## Initial approaches
 
 The first decomposition used one-sided testability of the hereditary property that every four-set contains zero, two or three triples. Double-counting the four-subsets of a uniformly sampled vertex set gives the sampling bound. The general testability theorem gives a separate mathematical route to H2. [Sampling lemmas](W390Sampling.lean) · [Testability interface](W390Tester.lean) · [Rödl and Schacht](https://www.math.uni-hamburg.de/home/schacht/abstracts/07stoc.pdf) · [Austin and Tao](https://arxiv.org/abs/0801.2179)

@@ -1,0 +1,1426 @@
+﻿2026-12-06T02:06:59.9078447Z Current runner version: '2.338.2'
+2026-12-06T02:06:59.9104115Z ##[group]Runner Image Provisioner
+2026-12-06T02:06:59.9105253Z Hosted Compute Agent
+2026-12-06T02:06:59.9105897Z Version: 20261111.635
+2026-12-06T02:06:59.9106577Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:06:59.9107323Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:06:59.9108018Z Worker ID: {6c3e002a-a4c0-4677-85fb-0156e0b9c1cf}
+2026-12-06T02:06:59.9108709Z Region: eastus2
+2026-12-06T02:06:59.9109263Z Cloud: Azure
+2026-12-06T02:06:59.9109826Z ##[endgroup]
+2026-12-06T02:06:59.9111359Z ##[group]Operating System
+2026-12-06T02:06:59.9111974Z Ubuntu
+2026-12-06T02:06:59.9112552Z 26.04.1
+2026-12-06T02:06:59.9113070Z LTS
+2026-12-06T02:06:59.9113667Z ##[endgroup]
+2026-12-06T02:06:59.9114399Z ##[group]Runner Image
+2026-12-06T02:06:59.9115459Z Image: ubuntu-26.04
+2026-12-06T02:06:59.9116090Z Version: 20261129.15.1
+2026-12-06T02:06:59.9117348Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T02:06:59.9118854Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T02:06:59.9119777Z ##[endgroup]
+2026-12-06T02:06:59.9120854Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:06:59.9123300Z Contents: read
+2026-12-06T02:06:59.9123891Z Metadata: read
+2026-12-06T02:06:59.9124455Z ##[endgroup]
+2026-12-06T02:06:59.9127813Z Secret source: Actions
+2026-12-06T02:06:59.9128830Z Cache mode: write
+2026-12-06T02:06:59.9129616Z Prepare workflow directory
+2026-12-06T02:06:59.9532544Z Prepare all required actions
+2026-12-06T02:06:59.9603649Z Getting action download info
+2026-12-06T02:07:00.1473014Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:07:00.2422404Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:07:00.4657916Z Complete job name: check
+2026-12-06T02:07:00.5493370Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:07:00.5495494Z with:
+2026-12-06T02:07:00.5496303Z   ref: 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:07:00.5497205Z   path: evidence
+2026-12-06T02:07:00.5498073Z   persist-credentials: false
+2026-12-06T02:07:00.5498867Z   sparse-checkout-cone-mode: false
+2026-12-06T02:07:00.5500274Z   sparse-checkout: /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/
+2026-12-06T02:07:00.5501647Z   repository: tharunekam/math-work
+2026-12-06T02:07:00.5507491Z   token: ***
+2026-12-06T02:07:00.5508297Z   ssh-strict: true
+2026-12-06T02:07:00.5509088Z   ssh-user: git
+2026-12-06T02:07:00.5509781Z   clean: true
+2026-12-06T02:07:00.5510500Z   fetch-depth: 1
+2026-12-06T02:07:00.5511236Z   fetch-tags: false
+2026-12-06T02:07:00.5512021Z   show-progress: true
+2026-12-06T02:07:00.5512808Z   lfs: false
+2026-12-06T02:07:00.5513634Z   submodules: false
+2026-12-06T02:07:00.5514758Z   set-safe-directory: true
+2026-12-06T02:07:00.5515631Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:07:00.5517020Z env:
+2026-12-06T02:07:00.5518176Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:07:00.5519481Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:00.5520564Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:07:00.5521505Z ##[endgroup]
+2026-12-06T02:07:00.7981084Z Syncing repository: tharunekam/math-work
+2026-12-06T02:07:00.7983770Z ##[group]Getting Git version info
+2026-12-06T02:07:00.7985038Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T02:07:00.7986424Z [command]/usr/bin/git version
+2026-12-06T02:07:00.7987196Z git version 2.56.1
+2026-12-06T02:07:00.7999734Z ##[endgroup]
+2026-12-06T02:07:00.8011336Z Temporarily overriding HOME='/home/runner/work/_temp/539eca1e-c149-4daf-8b8c-13f718da2e8e' before making global git config changes
+2026-12-06T02:07:00.8013626Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:07:00.8015851Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T02:07:00.8070761Z ##[group]Initializing the repository
+2026-12-06T02:07:00.8074205Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T02:07:00.8152357Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:07:00.8154178Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:07:00.8155827Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:07:00.8156754Z hint: call:
+2026-12-06T02:07:00.8157438Z hint:
+2026-12-06T02:07:00.8158111Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:07:00.8158889Z hint:
+2026-12-06T02:07:00.8159610Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:07:00.8160809Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:07:00.8162055Z hint:
+2026-12-06T02:07:00.8162781Z hint: 	git branch -m <name>
+2026-12-06T02:07:00.8163769Z hint:
+2026-12-06T02:07:00.8165116Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:07:00.8167006Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T02:07:00.8173493Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:07:00.8219058Z ##[endgroup]
+2026-12-06T02:07:00.8220049Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:07:00.8222306Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:07:00.8250905Z ##[endgroup]
+2026-12-06T02:07:00.8251921Z ##[group]Setting up auth
+2026-12-06T02:07:00.8256322Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:07:00.8283723Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:07:00.8635557Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:07:00.8665631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:07:00.8894250Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:07:00.8924009Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:07:00.9158484Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:07:00.9203844Z ##[endgroup]
+2026-12-06T02:07:00.9205606Z ##[group]Fetching the repository
+2026-12-06T02:07:00.9215689Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:07:01.1915587Z From https://github.com/tharunekam/math-work
+2026-12-06T02:07:01.1918091Z  * branch            4b520e2aacda24ace992901df215d560be8e0337 -> FETCH_HEAD
+2026-12-06T02:07:01.1922794Z ##[endgroup]
+2026-12-06T02:07:01.1924736Z ##[group]Determining the checkout info
+2026-12-06T02:07:01.1926779Z ##[endgroup]
+2026-12-06T02:07:01.1928561Z ##[group]Setting up sparse checkout
+2026-12-06T02:07:01.1930078Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T02:07:01.1983485Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T02:07:01.2005612Z .git/info/sparse-checkout
+2026-12-06T02:07:01.2023757Z ##[endgroup]
+2026-12-06T02:07:01.2026204Z ##[group]Checking out the ref
+2026-12-06T02:07:01.2029137Z [command]/usr/bin/git checkout --progress --force 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:07:01.5025464Z Note: switching to '4b520e2aacda24ace992901df215d560be8e0337'.
+2026-12-06T02:07:01.5026884Z 
+2026-12-06T02:07:01.5027740Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:07:01.5030144Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:07:01.5032735Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:07:01.5034081Z 
+2026-12-06T02:07:01.5035291Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:07:01.5037835Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:07:01.5039306Z 
+2026-12-06T02:07:01.5039913Z   git switch -c <new-branch-name>
+2026-12-06T02:07:01.5041006Z 
+2026-12-06T02:07:01.5041644Z Or undo this operation with:
+2026-12-06T02:07:01.5042577Z 
+2026-12-06T02:07:01.5043252Z   git switch -
+2026-12-06T02:07:01.5043953Z 
+2026-12-06T02:07:01.5045455Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:07:01.5047222Z 
+2026-12-06T02:07:01.5049726Z HEAD is now at 4b520e2 Erdos500 H2: attain the abstract four-column bound on the smallest possible graph and check its 16 distinct traces (0 source placeholders)
+2026-12-06T02:07:01.5055832Z ##[endgroup]
+2026-12-06T02:07:01.5081360Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:07:01.5104382Z 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:07:01.5113197Z ##[group]Removing auth
+2026-12-06T02:07:01.5117770Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:07:01.5147863Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:07:01.5386357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:07:01.5405433Z http.https://github.com/.extraheader
+2026-12-06T02:07:01.5415869Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:07:01.5607383Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:07:01.5838929Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:07:01.5866632Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:07:01.6093221Z ##[endgroup]
+2026-12-06T02:07:01.6519899Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:07:01.6522208Z with:
+2026-12-06T02:07:01.6523373Z   repository: google-deepmind/formal-conjectures
+2026-12-06T02:07:01.6525067Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:01.6526550Z   path: formal
+2026-12-06T02:07:01.6527667Z   persist-credentials: false
+2026-12-06T02:07:01.6537914Z   token: ***
+2026-12-06T02:07:01.6538970Z   ssh-strict: true
+2026-12-06T02:07:01.6540046Z   ssh-user: git
+2026-12-06T02:07:01.6541125Z   clean: true
+2026-12-06T02:07:01.6542216Z   sparse-checkout-cone-mode: true
+2026-12-06T02:07:01.6543510Z   fetch-depth: 1
+2026-12-06T02:07:01.6544674Z   fetch-tags: false
+2026-12-06T02:07:01.6545772Z   show-progress: true
+2026-12-06T02:07:01.6546889Z   lfs: false
+2026-12-06T02:07:01.6547890Z   submodules: false
+2026-12-06T02:07:01.6548962Z   set-safe-directory: true
+2026-12-06T02:07:01.6550232Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:07:01.6551487Z env:
+2026-12-06T02:07:01.6553259Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:07:01.6555652Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:01.6557290Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:07:01.6558740Z ##[endgroup]
+2026-12-06T02:07:01.7437326Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T02:07:01.7441989Z ##[group]Getting Git version info
+2026-12-06T02:07:01.7443698Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T02:07:01.7470604Z [command]/usr/bin/git version
+2026-12-06T02:07:01.7505571Z git version 2.56.1
+2026-12-06T02:07:01.7523654Z ##[endgroup]
+2026-12-06T02:07:01.7536588Z Temporarily overriding HOME='/home/runner/work/_temp/4ed84baa-a90f-4877-a9d2-89e04578a36c' before making global git config changes
+2026-12-06T02:07:01.7540330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:07:01.7543594Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T02:07:01.7572540Z ##[group]Initializing the repository
+2026-12-06T02:07:01.7576777Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T02:07:01.7617796Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:07:01.7620809Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:07:01.7623454Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:07:01.7625919Z hint: call:
+2026-12-06T02:07:01.7627041Z hint:
+2026-12-06T02:07:01.7628271Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:07:01.7629938Z hint:
+2026-12-06T02:07:01.7631436Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:07:01.7633646Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:07:01.7635601Z hint:
+2026-12-06T02:07:01.7636653Z hint: 	git branch -m <name>
+2026-12-06T02:07:01.7637764Z hint:
+2026-12-06T02:07:01.7639622Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:07:01.7642037Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T02:07:01.7646322Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T02:07:01.7849121Z ##[endgroup]
+2026-12-06T02:07:01.7851558Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:07:01.7853676Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:07:01.7888809Z ##[endgroup]
+2026-12-06T02:07:01.7890649Z ##[group]Setting up auth
+2026-12-06T02:07:01.7893567Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:07:01.7925925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:07:01.8155685Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:07:01.8184870Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:07:01.8404291Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:07:01.8434801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:07:01.8656842Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:07:01.8696539Z ##[endgroup]
+2026-12-06T02:07:01.8698463Z ##[group]Fetching the repository
+2026-12-06T02:07:01.8704341Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:02.1774779Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T02:07:02.1777656Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T02:07:02.1782675Z ##[endgroup]
+2026-12-06T02:07:02.1785124Z ##[group]Determining the checkout info
+2026-12-06T02:07:02.1788080Z ##[endgroup]
+2026-12-06T02:07:02.1789278Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T02:07:02.1839287Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T02:07:02.1868977Z ##[group]Checking out the ref
+2026-12-06T02:07:02.1871428Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:02.2947038Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T02:07:02.2955426Z 
+2026-12-06T02:07:02.2957034Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:07:02.2959325Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:07:02.2961477Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:07:02.2962606Z 
+2026-12-06T02:07:02.2963525Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:07:02.2965658Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:07:02.2966817Z 
+2026-12-06T02:07:02.2967425Z   git switch -c <new-branch-name>
+2026-12-06T02:07:02.2968482Z 
+2026-12-06T02:07:02.2968977Z Or undo this operation with:
+2026-12-06T02:07:02.2969969Z 
+2026-12-06T02:07:02.2970729Z   git switch -
+2026-12-06T02:07:02.2971412Z 
+2026-12-06T02:07:02.2972612Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:07:02.2974216Z 
+2026-12-06T02:07:02.2976217Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T02:07:02.2981539Z ##[endgroup]
+2026-12-06T02:07:02.3007536Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:07:02.3033431Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:02.3043490Z ##[group]Removing auth
+2026-12-06T02:07:02.3048970Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:07:02.3081349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:07:02.3325064Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:07:02.3346858Z http.https://github.com/.extraheader
+2026-12-06T02:07:02.3352262Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:07:02.3382865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:07:02.3601534Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:07:02.3627233Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:07:02.3842603Z ##[endgroup]
+2026-12-06T02:07:02.3973179Z ##[group]Run set -euo pipefail
+2026-12-06T02:07:02.3973954Z [36;1mset -euo pipefail[0m
+2026-12-06T02:07:02.3974918Z [36;1mtest "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-06T02:07:02.3975518Z [36;1mtest "$(git rev-parse HEAD)" = "$FORMAL"[0m
+2026-12-06T02:07:02.3976409Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-06T02:07:02.3977202Z [36;1mecho 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check[0m
+2026-12-06T02:07:02.3977934Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-06T02:07:02.3978791Z [36;1mcurl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-06T02:07:02.3979730Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check[0m
+2026-12-06T02:07:02.3980554Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-06T02:07:02.3981201Z [36;1mrm -- "$archive"[0m
+2026-12-06T02:07:02.3981679Z [36;1mbin="$RUNNER_TEMP/lean-4.33.1-linux/bin"[0m
+2026-12-06T02:07:02.3982158Z [36;1mecho "$bin" >> "$GITHUB_PATH"[0m
+2026-12-06T02:07:02.3982588Z [36;1mexport PATH="$bin:$PATH"[0m
+2026-12-06T02:07:02.3983044Z [36;1mmkdir ../results[0m
+2026-12-06T02:07:02.3983500Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-06T02:07:02.3984136Z [36;1mgrep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-06T02:07:02.3985043Z [36;1mlake exe cache get > ../results/cache.log 2>&1[0m
+2026-12-06T02:07:02.3985600Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"[0m
+2026-12-06T02:07:02.3986312Z [36;1mjq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv[0m
+2026-12-06T02:07:02.3986899Z [36;1mwhile read -r name revision; do[0m
+2026-12-06T02:07:02.3987473Z [36;1m  test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"[0m
+2026-12-06T02:07:02.3988030Z [36;1mdone < ../results/packages.tsv[0m
+2026-12-06T02:07:02.4015782Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:07:02.4016267Z env:
+2026-12-06T02:07:02.4016894Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:07:02.4017516Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:07:02.4018003Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:07:02.4018494Z ##[endgroup]
+2026-12-06T02:07:02.4169897Z lake-manifest.json: OK
+2026-12-06T02:07:07.2319897Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-06T02:07:17.0717078Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T02:07:17.0745345Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T02:08:50.5221073Z ##[group]Run set -euo pipefail
+2026-12-06T02:08:50.5221469Z [36;1mset -euo pipefail[0m
+2026-12-06T02:08:50.5222183Z [36;1mpython3 -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/registered "$GITHUB_SHA" --registered-only[0m
+2026-12-06T02:08:50.5223028Z [36;1mjq -e '.scope == "registered" and .passed == true' ../results/registered/helper-receipt.json[0m
+2026-12-06T02:08:50.5249797Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:08:50.5250272Z env:
+2026-12-06T02:08:50.5250763Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:08:50.5251313Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:08:50.5251776Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:08:50.5252159Z ##[endgroup]
+2026-12-06T02:09:01.1969958Z W390PullInjective.lean passed
+2026-12-06T02:09:01.7321410Z W390SplitLink.lean passed
+2026-12-06T02:09:06.8989849Z W390Representatives.lean W390Representatives.lean:72:8: warning: automatically included section variable(s) unused in theorem `_private.W390Representatives.0.W390Representatives.allowed_one`:
+2026-12-06T02:09:06.8991259Z   [Fintype I]
+2026-12-06T02:09:06.8992038Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:06.9016278Z   omit [Fintype I] in theorem ...
+2026-12-06T02:09:06.9016737Z 
+2026-12-06T02:09:06.9017124Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:06.9018410Z W390Representatives.lean:87:8: warning: automatically included section variable(s) unused in theorem `_private.W390Representatives.0.W390Representatives.allowed_all`:
+2026-12-06T02:09:06.9019529Z   [Fintype I]
+2026-12-06T02:09:06.9020229Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:06.9020818Z   omit [Fintype I] in theorem ...
+2026-12-06T02:09:06.9021038Z 
+2026-12-06T02:09:06.9021309Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:06.9022004Z 
+2026-12-06T02:09:07.2149361Z W390Packing.lean passed
+2026-12-06T02:09:12.2017845Z W390LocalStructure.lean W390LocalStructure.lean:25:0: warning: automatically included section variable(s) unused in theorem `W390Structure.minority_from_charges`:
+2026-12-06T02:09:12.2018799Z   [DecidableEq V]
+2026-12-06T02:09:12.2019320Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:12.2019904Z   omit [DecidableEq V] in theorem ...
+2026-12-06T02:09:12.2020155Z 
+2026-12-06T02:09:12.2020394Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:12.2020771Z 
+2026-12-06T02:09:12.2020926Z W390SingleFour.lean passed
+2026-12-06T02:09:19.1871749Z W390LinkVC.lean passed
+2026-12-06T02:09:19.1873131Z W390Landmark.lean W390Landmark.lean:63:10: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.
+2026-12-06T02:09:19.1875119Z 
+2026-12-06T02:09:19.1886488Z Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+2026-12-06T02:09:19.1887827Z W390Landmark.lean:166:2: error: linarith failed to find a contradiction
+2026-12-06T02:09:19.1888791Z V : Type u_1
+2026-12-06T02:09:19.1889888Z inst✝¹ : DecidableEq V
+2026-12-06T02:09:19.1890531Z inst✝ : Fintype V
+2026-12-06T02:09:19.1891218Z A B : Finset V
+2026-12-06T02:09:19.1891710Z hd : Disjoint A B
+2026-12-06T02:09:19.1892256Z dflt : Bool
+2026-12-06T02:09:19.1892777Z l : ℕ
+2026-12-06T02:09:19.1893372Z u : ℕ := (Finset.univ \ (A ∪ B)).card
+2026-12-06T02:09:19.1894138Z hn : u + (A.card + B.card) = Fintype.card V
+2026-12-06T02:09:19.1895248Z hb : u ^ (l + 1) + (l + 1) * (A.card + B.card) * u ^ l ≤ Fintype.card V ^ l * Fintype.card V
+2026-12-06T02:09:19.1897099Z hc : (l + 1) * errorSum A B dflt l ≤ (l + 1) * (2 * min A.card B.card * Fintype.card V ^ l + (A.card + B.card) * u ^ l)
+2026-12-06T02:09:19.1898456Z a✝ : ((l + 1) * 2 * min A.card B.card + Fintype.card V) * Fintype.card V ^ l < (l + 1) * errorSum A B dflt l
+2026-12-06T02:09:19.1900118Z ⊢ False
+2026-12-06T02:09:19.1900593Z failed
+2026-12-06T02:09:19.1901320Z W390Landmark.lean:245:71: error: unsolved goals
+2026-12-06T02:09:19.1901907Z V : Type u_1
+2026-12-06T02:09:19.1902395Z inst✝¹ : Fintype V
+2026-12-06T02:09:19.1902961Z inst✝ : DecidableEq V
+2026-12-06T02:09:19.1903462Z w : V → V → ℕ
+2026-12-06T02:09:19.1903944Z r k : ℕ
+2026-12-06T02:09:19.1904349Z indicator :
+2026-12-06T02:09:19.1905597Z   ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (T : Finset α), (∑ x, if x ∈ T then 1 else 0) = T.card
+2026-12-06T02:09:19.1906330Z c : V
+2026-12-06T02:09:19.1906695Z large : r < (forceSet w c).card
+2026-12-06T02:09:19.1907557Z samples : Finset (Fin k → V) := Fintype.piFinset fun x => Finset.univ \ forceSet w c
+2026-12-06T02:09:19.1908288Z s : Fin k → V
+2026-12-06T02:09:19.1908899Z ⊢ (∀ (i : Fin k), w c (s i) = 2) → r < {x | ¬w c x = 2}.card
+2026-12-06T02:09:19.1910372Z W390Landmark.lean:248:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T02:09:19.1911491Z   ∑ x, if x ∈ ?T then 1 else 0
+2026-12-06T02:09:19.1912916Z in the target expression
+2026-12-06T02:09:19.1913665Z   (∑ x, if x ∈ samples then 1 else 0) ≤ (Fintype.card V - r) ^ k
+2026-12-06T02:09:19.1914106Z 
+2026-12-06T02:09:19.1914254Z case pos
+2026-12-06T02:09:19.1914848Z V : Type u_1
+2026-12-06T02:09:19.1915288Z inst✝¹ : Fintype V
+2026-12-06T02:09:19.1915746Z inst✝ : DecidableEq V
+2026-12-06T02:09:19.1916223Z w : V → V → ℕ
+2026-12-06T02:09:19.1916592Z r k : ℕ
+2026-12-06T02:09:19.1916948Z indicator :
+2026-12-06T02:09:19.1917870Z   ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (T : Finset α), (∑ x, if x ∈ T then 1 else 0) = T.card
+2026-12-06T02:09:19.1918701Z c : V
+2026-12-06T02:09:19.1919212Z large : r < (forceSet w c).card
+2026-12-06T02:09:19.1920032Z samples : Finset (Fin k → V) := Fintype.piFinset fun x => Finset.univ \ forceSet w c
+2026-12-06T02:09:19.1920827Z mem : ∀ (s : Fin k → V), c ∈ missedHigh w r s ↔ s ∈ samples
+2026-12-06T02:09:19.1921861Z ⊢ (∑ x, if x ∈ samples then 1 else 0) ≤ (Fintype.card V - r) ^ k
+2026-12-06T02:09:19.1922525Z W390Landmark.lean:256:39: error: Type mismatch
+2026-12-06T02:09:19.1923123Z   Eq.symm (indicator (missedHigh ?m.212 r ?m.215))
+2026-12-06T02:09:19.1923637Z has type
+2026-12-06T02:09:19.1924322Z   Finset.card.{u_2} (missedHigh ?m.212 r ?m.215) = ∑ x, if x ∈ missedHigh ?m.212 r ?m.215 then 1 else 0
+2026-12-06T02:09:19.1925374Z but is expected to have type
+2026-12-06T02:09:19.1926090Z   Finset.card.{u_1} (missedHigh w r s) = ∑ c, if c ∈ missedHigh w r s then 1 else 0
+2026-12-06T02:09:19.1927176Z W390Landmark.lean:231:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]
+2026-12-06T02:09:19.1928106Z W390Landmark.lean:246:26: warning: This simp argument is unused:
+2026-12-06T02:09:19.1928616Z   large
+2026-12-06T02:09:19.1928917Z 
+2026-12-06T02:09:19.1929103Z Hint: Omit it from the simp argument list.
+2026-12-06T02:09:19.1929751Z   [apply] simp [missedHigh, samples, Fintype.mem_piFinset, forceSet]
+2026-12-06T02:09:19.1930189Z 
+2026-12-06T02:09:19.1930610Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T02:09:19.1931274Z W390Landmark.lean:343:39: error: Type mismatch
+2026-12-06T02:09:19.1931765Z   Eq.symm (cnt ?m.109)
+2026-12-06T02:09:19.1932274Z has type
+2026-12-06T02:09:19.1932874Z   Finset.card.{u_3} ?m.109 = ∑ x, if x ∈ ?m.109 then 1 else 0
+2026-12-06T02:09:19.1933479Z but is expected to have type
+2026-12-06T02:09:19.1934144Z   Finset.card.{u_1} (F i) = ∑ v, if v ∈ F i then 1 else 0
+2026-12-06T02:09:19.1935368Z W390Landmark.lean:336:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3] but expected [u_1, u_2]
+2026-12-06T02:09:19.1936958Z W390Landmark.lean:352:8: error: (kernel) unknown constant '_private.W390Landmark.0.W390Landmark.sum_fiber_card'
+2026-12-06T02:09:19.1937791Z W390Landmark.lean:394:36: error: unsolved goals
+2026-12-06T02:09:19.1938342Z case false.false
+2026-12-06T02:09:19.1938737Z V : Type u_1
+2026-12-06T02:09:19.1939205Z inst✝¹ : Fintype V
+2026-12-06T02:09:19.1939718Z inst✝ : DecidableEq V
+2026-12-06T02:09:19.1940160Z color : V → Bool
+2026-12-06T02:09:19.1940616Z w : V → V → ℕ
+2026-12-06T02:09:19.1940991Z dflt : Bool
+2026-12-06T02:09:19.1941362Z k l : ℕ
+2026-12-06T02:09:19.1941786Z s : Fin k → V
+2026-12-06T02:09:19.1942503Z t : Fin l → V
+2026-12-06T02:09:19.1942909Z b : Bool := fallback color w dflt s t
+2026-12-06T02:09:19.1943429Z c : V
+2026-12-06T02:09:19.1943846Z hc : c ∈ mistakes color w dflt s t
+2026-12-06T02:09:19.1944423Z hwrong : ¬predict color w dflt s t c = color c
+2026-12-06T02:09:19.1945649Z hf : firstForce (w c) (List.ofFn s) = none
+2026-12-06T02:09:19.1946209Z hneq : ¬b = color c
+2026-12-06T02:09:19.1946658Z ⊢ False
+2026-12-06T02:09:19.1946829Z 
+2026-12-06T02:09:19.1947009Z case true.true
+2026-12-06T02:09:19.1947429Z V : Type u_1
+2026-12-06T02:09:19.1947844Z inst✝¹ : Fintype V
+2026-12-06T02:09:19.1948271Z inst✝ : DecidableEq V
+2026-12-06T02:09:19.1948736Z color : V → Bool
+2026-12-06T02:09:19.1949115Z w : V → V → ℕ
+2026-12-06T02:09:19.1949467Z dflt : Bool
+2026-12-06T02:09:19.1949853Z k l : ℕ
+2026-12-06T02:09:19.1950218Z s : Fin k → V
+2026-12-06T02:09:19.1950640Z t : Fin l → V
+2026-12-06T02:09:19.1951016Z b : Bool := fallback color w dflt s t
+2026-12-06T02:09:19.1951450Z c : V
+2026-12-06T02:09:19.1951895Z hc : c ∈ mistakes color w dflt s t
+2026-12-06T02:09:19.1952426Z hwrong : ¬predict color w dflt s t c = color c
+2026-12-06T02:09:19.1952930Z hf : firstForce (w c) (List.ofFn s) = none
+2026-12-06T02:09:19.1953422Z hneq : ¬b = color c
+2026-12-06T02:09:19.1953843Z ⊢ False
+2026-12-06T02:09:19.1954367Z W390Landmark.lean:432:6: error: Type mismatch: After simplification, term
+2026-12-06T02:09:19.1955179Z   point
+2026-12-06T02:09:19.1955585Z  has type
+2026-12-06T02:09:19.1956222Z   @LE.le ℕ Nat.instPreorder.toLE (∑ i, (mistakes color w dflt s i).card)
+2026-12-06T02:09:19.1957037Z     (↑(Fintype.card V ^ l) * (forcedWrong color w s).card +
+2026-12-06T02:09:19.1957895Z       ∑ x,
+2026-12-06T02:09:19.1958448Z         loss (unresolved color w s false).card (unresolved color w s true).card
+2026-12-06T02:09:19.1959277Z           (firstColor (unresolved color w s false) (unresolved color w s true) dflt l x))
+2026-12-06T02:09:19.1960011Z but is expected to have type
+2026-12-06T02:09:19.1960664Z   @LE.le ℕ instLENat (∑ t, (mistakes color w dflt s t).card)
+2026-12-06T02:09:19.1961830Z     (Fintype.card V ^ l * (forcedWrong color w s).card +
+2026-12-06T02:09:19.1962429Z       ∑ x,
+2026-12-06T02:09:19.1962963Z         loss (unresolved color w s false).card (unresolved color w s true).card
+2026-12-06T02:09:19.1963838Z           (firstColor (unresolved color w s false) (unresolved color w s true) dflt l x))
+2026-12-06T02:09:19.1965232Z W390Landmark.lean:409:8: error: (kernel) unknown constant 'W390Landmark.sum_missedHigh_le'
+2026-12-06T02:09:19.1965817Z 
+2026-12-06T02:09:22.6553265Z W390Blocks.lean W390Blocks.lean:36:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.remainder_color_lt`:
+2026-12-06T02:09:22.6554710Z   [Fintype I]
+2026-12-06T02:09:22.6555776Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:22.6556775Z   omit [Fintype I] in theorem ...
+2026-12-06T02:09:22.6557144Z 
+2026-12-06T02:09:22.6557652Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:22.6558921Z W390Blocks.lean:97:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.fiber_bounds`:
+2026-12-06T02:09:22.6559853Z   [Fintype I]
+2026-12-06T02:09:22.6560274Z   [DecidableEq I]
+2026-12-06T02:09:22.6561139Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:22.6562577Z   omit [Fintype I] [DecidableEq I] in theorem ...
+2026-12-06T02:09:22.6562873Z 
+2026-12-06T02:09:22.6563292Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:22.6564770Z W390Blocks.lean:125:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.original_color`:
+2026-12-06T02:09:22.6566099Z   [Fintype I]
+2026-12-06T02:09:22.6566545Z   [DecidableEq I]
+2026-12-06T02:09:22.6567422Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:22.6568372Z   omit [Fintype I] [DecidableEq I] in theorem ...
+2026-12-06T02:09:22.6568729Z 
+2026-12-06T02:09:22.6569144Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:22.6569644Z 
+2026-12-06T02:09:22.6570434Z W390PackingDensity.lean W390PackingDensity.lean:56:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.card_le_card_of_injOn fun a => Fin.cons a ?m.113`
+2026-12-06T02:09:22.6571899Z   @Finset.card (?m.111 0) ?m.105 ≤ Finset.card ?m.106
+2026-12-06T02:09:22.6572419Z with the goal
+2026-12-06T02:09:22.6572937Z   @Finset.card (Fin N) (uncovered rows d C) ≤ (fiber f).card
+2026-12-06T02:09:22.6573331Z 
+2026-12-06T02:09:22.6573677Z Note: The full type of `Finset.card_le_card_of_injOn fun a => Fin.cons a ?m.113` is
+2026-12-06T02:09:22.6574485Z   Set.MapsTo (fun a => Fin.cons a ?m.113) ↑?m.105 ↑?m.106 →
+2026-12-06T02:09:22.6575493Z     Set.InjOn (fun a => Fin.cons a ?m.113) ↑?m.105 → Finset.card ?m.105 ≤ Finset.card ?m.106
+2026-12-06T02:09:22.6576029Z 
+2026-12-06T02:09:22.6576186Z N n d t L : ℕ
+2026-12-06T02:09:22.6576645Z rows : Fin N → Finset (Fin n)
+2026-12-06T02:09:22.6577264Z hun : ∀ (C : Finset (Fin N)), C.card ≤ t → L ≤ (uncovered rows d C).card
+2026-12-06T02:09:22.6578003Z G : Finset (Fin (t + 1) → Fin N) := ⋯
+2026-12-06T02:09:22.6578829Z fiber : (Fin t → Fin N) → Finset (Fin (t + 1) → Fin N) := ⋯
+2026-12-06T02:09:22.6579428Z f : Fin t → Fin N
+2026-12-06T02:09:22.6579936Z hf : f ∈ rowSamples rows d t
+2026-12-06T02:09:22.6580401Z C : Finset (Fin N) := ⋯
+2026-12-06T02:09:22.6580833Z hC : C.card ≤ t
+2026-12-06T02:09:22.6581628Z ⊢ (uncovered rows d C).card ≤ (fiber f).card
+2026-12-06T02:09:22.6582360Z W390PackingDensity.lean:56:60: error: Application type mismatch: The argument
+2026-12-06T02:09:22.6583029Z   f
+2026-12-06T02:09:22.6583405Z has type
+2026-12-06T02:09:22.6583810Z   Fin t → Fin N
+2026-12-06T02:09:22.6584287Z but is expected to have type
+2026-12-06T02:09:22.6585051Z   (i : Fin ?m.110) → ?m.111 i.succ
+2026-12-06T02:09:22.6585544Z in the application
+2026-12-06T02:09:22.6585979Z   Fin.cons a f
+2026-12-06T02:09:22.6586603Z W390PackingDensity.lean:95:13: warning: Variable name `f` is not explicitly referenced.
+2026-12-06T02:09:22.6587182Z 
+2026-12-06T02:09:22.6587841Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-06T02:09:22.6588760Z   [apply] _f
+2026-12-06T02:09:22.6589007Z 
+2026-12-06T02:09:22.6589353Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-06T02:09:22.6589943Z 
+2026-12-06T02:09:28.3105071Z W390RepresentativeCost.lean passed
+2026-12-06T02:09:28.3106705Z W390PullClean.lean W390PullClean.lean:12:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullClean.0.W390Clone.image_erase_subset`:
+2026-12-06T02:09:28.3107792Z   [Fintype V]
+2026-12-06T02:09:28.3108584Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:28.3109429Z   omit [Fintype V] in theorem ...
+2026-12-06T02:09:28.3109747Z 
+2026-12-06T02:09:28.3110169Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:28.3111484Z W390PullClean.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullClean.0.W390Clone.eq_erase_of_missed`:
+2026-12-06T02:09:28.3112580Z   [Fintype V]
+2026-12-06T02:09:28.3113948Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:28.3115083Z   omit [Fintype V] in theorem ...
+2026-12-06T02:09:28.3115382Z 
+2026-12-06T02:09:28.3115828Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:28.3116358Z 
+2026-12-06T02:09:31.1182648Z W390FaceLaw.lean W390FaceLaw.lean:16:71: warning: This simp argument is unused:
+2026-12-06T02:09:31.1183496Z   or_left_comm
+2026-12-06T02:09:31.1183742Z 
+2026-12-06T02:09:31.1183918Z Hint: Omit it from the simp argument list.
+2026-12-06T02:09:31.1184443Z   [apply] simp [or_comm]
+2026-12-06T02:09:31.1184822Z 
+2026-12-06T02:09:31.1185228Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T02:09:31.1185903Z W390FaceLaw.lean:53:4: error: unsolved goals
+2026-12-06T02:09:31.1186380Z case neg
+2026-12-06T02:09:31.1186726Z V : Type u_1
+2026-12-06T02:09:31.1187485Z inst✝ : DecidableEq V
+2026-12-06T02:09:31.1187980Z G : Finset (Finset V)
+2026-12-06T02:09:31.1188394Z f : Fin 4 → V
+2026-12-06T02:09:31.1188838Z A : Finset (Finset (Fin 4)) := W390Clone.pull f G
+2026-12-06T02:09:31.1189605Z hset : A.hypergraphInduce Finset.univ = {x ∈ faces.toFinset | x ∈ A}
+2026-12-06T02:09:31.1190136Z i j k : Fin 4
+2026-12-06T02:09:31.1190585Z hs : {i, j, k}.card = 3
+2026-12-06T02:09:31.1191046Z eq : {i, j, k} ∈ A ↔ {f i, f j, f k} ∈ G
+2026-12-06T02:09:31.1191547Z h : {f i, f j, f k} ∉ G
+2026-12-06T02:09:31.1192090Z ⊢ {i, j, k} ∉ A
+2026-12-06T02:09:31.1192581Z W390FaceLaw.lean:53:20: warning: This simp argument is unused:
+2026-12-06T02:09:31.1193192Z   fun hm => h (eq.mp hm)
+2026-12-06T02:09:31.1193478Z 
+2026-12-06T02:09:31.1193667Z Hint: Omit it from the simp argument list.
+2026-12-06T02:09:31.1194183Z   [apply] simp [bit, h]
+2026-12-06T02:09:31.1194410Z 
+2026-12-06T02:09:31.1194892Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T02:09:31.1195311Z 
+2026-12-06T02:09:31.1195648Z W390PackingParameters.lean waiting for W390PackingDensity.lean
+2026-12-06T02:09:33.6213231Z W390LabelCounts.lean W390LabelCounts.lean:32:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.labelCell_card`:
+2026-12-06T02:09:33.6215156Z   [Fintype I]
+2026-12-06T02:09:33.6215568Z   [DecidableEq V]
+2026-12-06T02:09:33.6216361Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:33.6217310Z   omit [Fintype I] [DecidableEq V] in theorem ...
+2026-12-06T02:09:33.6217675Z 
+2026-12-06T02:09:33.6218017Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:33.6219211Z W390LabelCounts.lean:65:8: warning: automatically included section variable(s) unused in theorem `_private.W390LabelCounts.0.W390Representatives.mem_pairCover`:
+2026-12-06T02:09:33.6220286Z   [Fintype I]
+2026-12-06T02:09:33.6221101Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:33.6222083Z   omit [Fintype I] in theorem ...
+2026-12-06T02:09:33.6222345Z 
+2026-12-06T02:09:33.6222718Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:33.6223921Z W390LabelCounts.lean:71:8: warning: automatically included section variable(s) unused in theorem `_private.W390LabelCounts.0.W390Representatives.pairCover_bound`:
+2026-12-06T02:09:33.6225053Z   [Fintype I]
+2026-12-06T02:09:33.6225765Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:33.6226650Z   omit [Fintype I] in theorem ...
+2026-12-06T02:09:33.6226919Z 
+2026-12-06T02:09:33.6227296Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:33.6227748Z 
+2026-12-06T02:09:33.6228254Z W390AnchorBlocks.lean waiting for W390Landmark.lean, W390PackingDensity.lean
+2026-12-06T02:09:36.1113902Z W390CleanFacts.lean passed
+2026-12-06T02:09:41.5760023Z W390Selection.lean passed
+2026-12-06T02:09:41.5760752Z W390PackingBridge.lean waiting for W390PackingDensity.lean, W390FaceLaw.lean
+2026-12-06T02:09:41.5762264Z W390AggregateError.lean W390AggregateError.lean:75:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.sum_over_labelCells`:
+2026-12-06T02:09:41.5763154Z   [Fintype I]
+2026-12-06T02:09:41.5763573Z   [DecidableEq V]
+2026-12-06T02:09:41.5764140Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:09:41.5764873Z   omit [Fintype I] [DecidableEq V] in theorem ...
+2026-12-06T02:09:41.5765360Z 
+2026-12-06T02:09:41.5765679Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:09:41.5766575Z W390AggregateError.lean:115:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T02:09:41.5767540Z   ∑ i, ?f ↑i
+2026-12-06T02:09:41.5767966Z in the target expression
+2026-12-06T02:09:41.5768745Z   ∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p| = ∑ t, |atTriple signal ↑t - atTriple table p|
+2026-12-06T02:09:41.5769285Z 
+2026-12-06T02:09:41.5769451Z V : Type u_1
+2026-12-06T02:09:41.5769853Z I : Type u_2
+2026-12-06T02:09:41.5770294Z inst✝³ : Fintype V
+2026-12-06T02:09:41.5770715Z inst✝² : Fintype I
+2026-12-06T02:09:41.5773310Z inst✝¹ : DecidableEq V
+2026-12-06T02:09:41.5774139Z inst✝ : DecidableEq I
+2026-12-06T02:09:41.5774765Z c : V → I
+2026-12-06T02:09:41.5775277Z hpos : ∀ (i : I), 0 < Fintype.card (Fiber c i)
+2026-12-06T02:09:41.5775808Z signal : V → V → V → ℝ
+2026-12-06T02:09:41.5776241Z table : I → I → I → ℝ
+2026-12-06T02:09:41.5776686Z p : LabelTriple I
+2026-12-06T02:09:41.5777192Z a✝ : p ∈ distinctCells I
+2026-12-06T02:09:41.5777875Z w : Cell c p.1 p.2.1 p.2.2 → ℝ := fun t => |signal ↑t.1 ↑t.2.1 ↑t.2.2 - atTriple table p|
+2026-12-06T02:09:41.5778435Z pos : 0 < cellPopulation c p.1 p.2.1 p.2.2
+2026-12-06T02:09:41.5778939Z hp : ↑(cellPopulation c p.1 p.2.1 p.2.2) ≠ 0
+2026-12-06T02:09:41.5779647Z ⊢ ∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p| = ∑ t, |atTriple signal ↑t - atTriple table p|
+2026-12-06T02:09:41.5780504Z 
+2026-12-06T02:09:41.5780775Z W390TupleCover.lean waiting for W390PackingBridge.lean
+2026-12-06T02:09:41.5781238Z W390OrderedEdits.lean waiting for W390AggregateError.lean
+2026-12-06T02:09:41.5781829Z W390PivotCount.lean waiting for W390PackingParameters.lean, W390TupleCover.lean
+2026-12-06T02:09:41.5782415Z W390Quartets.lean waiting for W390PivotCount.lean, W390Landmark.lean
+2026-12-06T02:09:41.5782980Z W390CleanRepair.lean waiting for W390OrderedEdits.lean, W390PivotCount.lean
+2026-12-06T02:09:41.5783559Z W390ApproximateLinks.lean waiting for W390PivotCount.lean
+2026-12-06T02:09:41.5784117Z W390Approximation.lean waiting for W390Quartets.lean, W390AnchorBlocks.lean
+2026-12-06T02:09:41.5784915Z W390LandmarkParameters.lean waiting for W390ApproximateLinks.lean
+2026-12-06T02:09:41.5785517Z W390Bounded.lean waiting for W390Approximation.lean, W390LandmarkParameters.lean
+2026-12-06T02:09:41.5786146Z W390RefinedTable.lean waiting for W390OrderedEdits.lean, W390Approximation.lean
+2026-12-06T02:09:41.5786792Z W390RemovalProof.lean waiting for W390CleanRepair.lean, W390RefinedTable.lean
+2026-12-06T02:09:41.5787367Z W390Canonical.lean waiting for W390Bounded.lean, W390RemovalProof.lean
+2026-12-06T02:09:41.6173294Z Corrections required 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:09:41.6309010Z false
+2026-12-06T02:09:41.6323302Z ##[error]Process completed with exit code 1.
+2026-12-06T02:09:41.7081273Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:09:41.7081780Z with:
+2026-12-06T02:09:41.7082210Z   name: w390-registered-4b520e2aacda24ace992901df215d560be8e0337-1
+2026-12-06T02:09:41.7082845Z   path: results/registered/helper-receipt.json
+results/lean-version.txt
+results/packages.tsv
+
+2026-12-06T02:09:41.7083389Z   if-no-files-found: error
+2026-12-06T02:09:41.7083788Z   retention-days: 14
+2026-12-06T02:09:41.7084142Z   compression-level: 6
+2026-12-06T02:09:41.7084491Z   overwrite: false
+2026-12-06T02:09:41.7085112Z   include-hidden-files: false
+2026-12-06T02:09:41.7085447Z env:
+2026-12-06T02:09:41.7085977Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:09:41.7086540Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:09:41.7086970Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:09:41.7087372Z ##[endgroup]
+2026-12-06T02:09:41.8815018Z (node:5057) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:09:41.8816264Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:09:41.8872145Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-06T02:09:41.8874778Z The least common ancestor is /home/runner/work/math-work/math-work/results. This will be the root directory of the artifact
+2026-12-06T02:09:41.8876023Z With the provided path, there will be 3 files uploaded
+2026-12-06T02:09:41.8879027Z Artifact name is valid!
+2026-12-06T02:09:41.8880453Z Root directory input is valid!
+2026-12-06T02:09:42.1213819Z Beginning upload of artifact content to blob storage
+2026-12-06T02:09:42.1489192Z (node:5057) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:09:42.1846959Z Uploaded bytes 7529
+2026-12-06T02:09:42.1966687Z Finished uploading artifact content to blob storage!
+2026-12-06T02:09:42.1967547Z SHA256 digest of uploaded artifact zip is 8005ec4a7b6f21e2e607e18accef0eee9e7011edd4a1f062b31d096dc2bfa5b1
+2026-12-06T02:09:42.1969380Z Finalizing artifact upload
+2026-12-06T02:09:42.5141460Z Artifact w390-registered-4b520e2aacda24ace992901df215d560be8e0337-1.zip successfully finalized. Artifact ID 15964792839
+2026-12-06T02:09:42.5143036Z Artifact w390-registered-4b520e2aacda24ace992901df215d560be8e0337-1 has been successfully uploaded! Final size is 7529 bytes. Artifact ID is 15964792839
+2026-12-06T02:09:42.5147714Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47569132844/artifacts/15964792839
+2026-12-06T02:09:42.5276277Z ##[group]Run set -euo pipefail
+2026-12-06T02:09:42.5276680Z [36;1mset -euo pipefail[0m
+2026-12-06T02:09:42.5277226Z [36;1mpython3 -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/check "$GITHUB_SHA"[0m
+2026-12-06T02:09:42.5277997Z [36;1mjq -e '.passed == true' ../results/check/helper-receipt.json[0m
+2026-12-06T02:09:42.5299868Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:09:42.5300249Z env:
+2026-12-06T02:09:42.5300760Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:09:42.5301356Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:09:42.5301767Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:09:42.5302180Z ##[endgroup]
+2026-12-06T02:09:58.7926157Z W390Sampling.lean passed
+2026-12-06T02:09:58.7927354Z W390PullInjective.lean passed
+2026-12-06T02:09:59.1071949Z W390Counting.lean passed
+2026-12-06T02:10:07.1948233Z W390Iteration.lean passed
+2026-12-06T02:10:07.9677429Z W390Energy.lean passed
+2026-12-06T02:10:12.9783524Z W390Matching.lean passed
+2026-12-06T02:10:16.9213973Z W390SignTests.lean passed
+2026-12-06T02:10:16.9214974Z W390SplitLink.lean passed
+2026-12-06T02:10:16.9216605Z W390Representatives.lean W390Representatives.lean:72:8: warning: automatically included section variable(s) unused in theorem `_private.W390Representatives.0.W390Representatives.allowed_one`:
+2026-12-06T02:10:16.9217925Z   [Fintype I]
+2026-12-06T02:10:16.9219023Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:16.9220092Z   omit [Fintype I] in theorem ...
+2026-12-06T02:10:16.9220658Z 
+2026-12-06T02:10:16.9221282Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:16.9222819Z W390Representatives.lean:87:8: warning: automatically included section variable(s) unused in theorem `_private.W390Representatives.0.W390Representatives.allowed_all`:
+2026-12-06T02:10:16.9224047Z   [Fintype I]
+2026-12-06T02:10:16.9225137Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:16.9226170Z   omit [Fintype I] in theorem ...
+2026-12-06T02:10:16.9226608Z 
+2026-12-06T02:10:16.9227737Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:16.9228295Z 
+2026-12-06T02:10:16.9228608Z W390Packing.lean passed
+2026-12-06T02:10:16.9229786Z W390LocalStructure.lean W390LocalStructure.lean:25:0: warning: automatically included section variable(s) unused in theorem `W390Structure.minority_from_charges`:
+2026-12-06T02:10:16.9230889Z   [DecidableEq V]
+2026-12-06T02:10:16.9231792Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:16.9232764Z   omit [DecidableEq V] in theorem ...
+2026-12-06T02:10:16.9233177Z 
+2026-12-06T02:10:16.9233574Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:16.9234164Z 
+2026-12-06T02:10:16.9234421Z W390SingleFour.lean passed
+2026-12-06T02:10:16.9236013Z W390GeneralQuartic.lean W390GeneralQuartic.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+2026-12-06T02:10:16.9238261Z W390GeneralQuartic.lean:14:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+2026-12-06T02:10:16.9240350Z W390GeneralQuartic.lean:16:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+2026-12-06T02:10:16.9242121Z 
+2026-12-06T02:10:22.0083684Z W390CubicDistance.lean W390CubicDistance.lean:67:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T02:10:22.0085189Z 
+2026-12-06T02:10:22.0085841Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T02:10:22.0086444Z 
+2026-12-06T02:10:22.0086961Z W390FlipClauses.lean W390FlipClauses.lean:29:5: error: unexpected token 'prefix'; expected '_' or identifier
+2026-12-06T02:10:22.0088176Z W390FlipClauses.lean:29:13: error: unexpected identifier; expected prec
+2026-12-06T02:10:22.0088999Z W390FlipClauses.lean:35:31: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0089786Z W390FlipClauses.lean:39:64: error: unexpected token ')'; expected ':'
+2026-12-06T02:10:22.0090730Z W390FlipClauses.lean:76:5: error: unexpected token 'prefix'; expected '_' or identifier
+2026-12-06T02:10:22.0091670Z W390FlipClauses.lean:76:13: error: unexpected identifier; expected prec
+2026-12-06T02:10:22.0093015Z W390FlipClauses.lean:79:56: error: unexpected token ','; expected ':'
+2026-12-06T02:10:22.0093899Z W390FlipClauses.lean:88:46: error: unexpected token 'prefix'; expected '_' or identifier
+2026-12-06T02:10:22.0095018Z W390FlipClauses.lean:88:54: error: unexpected identifier; expected prec
+2026-12-06T02:10:22.0095847Z W390FlipClauses.lean:110:18: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0096567Z W390FlipClauses.lean:136:33: error: unsolved goals
+2026-12-06T02:10:22.0097405Z α : Type u_1
+2026-12-06T02:10:22.0097959Z inst✝ : DecidableEq α
+2026-12-06T02:10:22.0098474Z w : α → ℕ
+2026-12-06T02:10:22.0098875Z limit : ℕ
+2026-12-06T02:10:22.0099275Z G : Finset α
+2026-12-06T02:10:22.0099738Z Q : Finset (Finset α)
+2026-12-06T02:10:22.0100233Z P Z q : Finset α
+2026-12-06T02:10:22.0100813Z hq : q ∈ Q
+2026-12-06T02:10:22.0101275Z bad : ¬legal G P q
+2026-12-06T02:10:22.0101707Z xs : List α
+2026-12-06T02:10:22.0102304Z complete : ∀ t ∈ options w limit P Z q, t ∈ xs
+2026-12-06T02:10:22.0110487Z children : ∀ (l : List α) (t : α) (r : List α), xs = l ++ t :: r → Certified w limit G Q (insert t P) (Z ∪ l.toFinset)
+2026-12-06T02:10:22.0111468Z X : Finset α
+2026-12-06T02:10:22.0112186Z ⊢ P ⊆ X → Disjoint Z X → (∀ q ∈ Q, legal G X q) → limit ≤ weight w X
+2026-12-06T02:10:22.0113026Z W390FlipClauses.lean:137:16: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0113926Z W390FlipClauses.lean:139:67: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0114903Z W390FlipClauses.lean:141:42: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0115774Z W390FlipClauses.lean:152:80: error: unsolved goals
+2026-12-06T02:10:22.0116397Z α : Type u_1
+2026-12-06T02:10:22.0116856Z inst✝¹ : DecidableEq α
+2026-12-06T02:10:22.0117407Z ι : Type u_2
+2026-12-06T02:10:22.0117867Z inst✝ : Fintype ι
+2026-12-06T02:10:22.0118367Z w : α → ℕ
+2026-12-06T02:10:22.0118764Z limit : ℕ
+2026-12-06T02:10:22.0119120Z G : Finset α
+2026-12-06T02:10:22.0119637Z Q : Finset (Finset α)
+2026-12-06T02:10:22.0120142Z P Z : Finset α
+2026-12-06T02:10:22.0120594Z q : ι → Finset α
+2026-12-06T02:10:22.0121056Z member : ∀ (i : ι), q i ∈ Q
+2026-12-06T02:10:22.0121532Z bad : ∀ (i : ι), ¬legal G P (q i)
+2026-12-06T02:10:22.0122467Z apart : ∀ (i j : ι), i ≠ j → Disjoint (options w limit P Z (q i)) (options w limit P Z (q j))
+2026-12-06T02:10:22.0123264Z lower : ι → ℕ
+2026-12-06T02:10:22.0123858Z floor : ∀ (i : ι), ∀ t ∈ options w limit P Z (q i), lower i ≤ w t
+2026-12-06T02:10:22.0124522Z enough : limit ≤ weight w P + ∑ i, lower i
+2026-12-06T02:10:22.0125174Z X : Finset α
+2026-12-06T02:10:22.0125743Z ⊢ P ⊆ X → Disjoint Z X → (∀ q ∈ Q, legal G X q) → limit ≤ weight w X
+2026-12-06T02:10:22.0126536Z W390FlipClauses.lean:153:16: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0127351Z W390FlipClauses.lean:157:53: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0128195Z W390FlipClauses.lean:160:82: error: unexpected identifier; expected ':'
+2026-12-06T02:10:22.0129001Z 
+2026-12-06T02:10:23.8054131Z W390FiveTrace.lean W390FiveTrace.lean:167:13: error: Type mismatch
+2026-12-06T02:10:23.8055062Z   independent_four_forbids_pair_traces symm hm hs s
+2026-12-06T02:10:23.8055534Z has type
+2026-12-06T02:10:23.8056796Z   (∀ (i j : Fin 5), i < j → A (s i) (s j) = false) →
+2026-12-06T02:10:23.8057492Z     (∀ (i j : Fin 5), i < j → ∃ x, ∀ (k : Fin 5), A x (s k) = decide (k = i ∨ k = j)) → False
+2026-12-06T02:10:23.8057975Z but is expected to have type
+2026-12-06T02:10:23.8058332Z   False
+2026-12-06T02:10:23.8058763Z W390FiveTrace.lean:166:2: error: Alternative `true` has not been provided
+2026-12-06T02:10:23.8059409Z W390FiveTrace.lean:168:6: error: unexpected token '('; expected command
+2026-12-06T02:10:23.8059834Z 
+2026-12-06T02:10:29.0825638Z W390Removal.lean passed
+2026-12-06T02:10:29.0827018Z W390Structure.lean W390Structure.lean:167:4: error: omega could not prove the goal:
+2026-12-06T02:10:29.0828037Z a possible counterexample may satisfy the constraints
+2026-12-06T02:10:29.0829040Z   b ≥ 2
+2026-12-06T02:10:29.0829600Z   0 ≤ a ≤ 3
+2026-12-06T02:10:29.0830132Z where
+2026-12-06T02:10:29.0830689Z  a := ↑(U.hypergraphInduce S).card
+2026-12-06T02:10:29.0831406Z  b := ↑(U.hypergraphInduce S \ L.hypergraphInduce S).card
+2026-12-06T02:10:29.0831907Z 
+2026-12-06T02:10:35.7065145Z W390WeakRegularity.lean passed
+2026-12-06T02:10:35.7065718Z W390MatchingOptimal.lean passed
+2026-12-06T02:10:35.7066502Z W390LinkVC.lean passed
+2026-12-06T02:10:39.5195666Z W390Landmark.lean W390Landmark.lean:63:10: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.
+2026-12-06T02:10:39.5196966Z 
+2026-12-06T02:10:39.5198216Z Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+2026-12-06T02:10:39.5199303Z W390Landmark.lean:166:2: error: linarith failed to find a contradiction
+2026-12-06T02:10:39.5199952Z V : Type u_1
+2026-12-06T02:10:39.5201470Z inst✝¹ : DecidableEq V
+2026-12-06T02:10:39.5202171Z inst✝ : Fintype V
+2026-12-06T02:10:39.5202640Z A B : Finset V
+2026-12-06T02:10:39.5203074Z hd : Disjoint A B
+2026-12-06T02:10:39.5203489Z dflt : Bool
+2026-12-06T02:10:39.5204002Z l : ℕ
+2026-12-06T02:10:39.5204824Z u : ℕ := (Finset.univ \ (A ∪ B)).card
+2026-12-06T02:10:39.5205351Z hn : u + (A.card + B.card) = Fintype.card V
+2026-12-06T02:10:39.5206111Z hb : u ^ (l + 1) + (l + 1) * (A.card + B.card) * u ^ l ≤ Fintype.card V ^ l * Fintype.card V
+2026-12-06T02:10:39.5207113Z hc : (l + 1) * errorSum A B dflt l ≤ (l + 1) * (2 * min A.card B.card * Fintype.card V ^ l + (A.card + B.card) * u ^ l)
+2026-12-06T02:10:39.5208279Z a✝ : ((l + 1) * 2 * min A.card B.card + Fintype.card V) * Fintype.card V ^ l < (l + 1) * errorSum A B dflt l
+2026-12-06T02:10:39.5209089Z ⊢ False
+2026-12-06T02:10:39.5209444Z failed
+2026-12-06T02:10:39.5209908Z W390Landmark.lean:245:71: error: unsolved goals
+2026-12-06T02:10:39.5210382Z V : Type u_1
+2026-12-06T02:10:39.5210856Z inst✝¹ : Fintype V
+2026-12-06T02:10:39.5211282Z inst✝ : DecidableEq V
+2026-12-06T02:10:39.5211727Z w : V → V → ℕ
+2026-12-06T02:10:39.5212165Z r k : ℕ
+2026-12-06T02:10:39.5212495Z indicator :
+2026-12-06T02:10:39.5213343Z   ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (T : Finset α), (∑ x, if x ∈ T then 1 else 0) = T.card
+2026-12-06T02:10:39.5214059Z c : V
+2026-12-06T02:10:39.5214693Z large : r < (forceSet w c).card
+2026-12-06T02:10:39.5215553Z samples : Finset (Fin k → V) := Fintype.piFinset fun x => Finset.univ \ forceSet w c
+2026-12-06T02:10:39.5216209Z s : Fin k → V
+2026-12-06T02:10:39.5216852Z ⊢ (∀ (i : Fin k), w c (s i) = 2) → r < {x | ¬w c x = 2}.card
+2026-12-06T02:10:39.5217610Z W390Landmark.lean:248:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T02:10:39.5218482Z   ∑ x, if x ∈ ?T then 1 else 0
+2026-12-06T02:10:39.5218941Z in the target expression
+2026-12-06T02:10:39.5219637Z   (∑ x, if x ∈ samples then 1 else 0) ≤ (Fintype.card V - r) ^ k
+2026-12-06T02:10:39.5220113Z 
+2026-12-06T02:10:39.5220275Z case pos
+2026-12-06T02:10:39.5221164Z V : Type u_1
+2026-12-06T02:10:39.5221688Z inst✝¹ : Fintype V
+2026-12-06T02:10:39.5222192Z inst✝ : DecidableEq V
+2026-12-06T02:10:39.5222732Z w : V → V → ℕ
+2026-12-06T02:10:39.5223218Z r k : ℕ
+2026-12-06T02:10:39.5223787Z indicator :
+2026-12-06T02:10:39.5224864Z   ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (T : Finset α), (∑ x, if x ∈ T then 1 else 0) = T.card
+2026-12-06T02:10:39.5225843Z c : V
+2026-12-06T02:10:39.5226366Z large : r < (forceSet w c).card
+2026-12-06T02:10:39.5227189Z samples : Finset (Fin k → V) := Fintype.piFinset fun x => Finset.univ \ forceSet w c
+2026-12-06T02:10:39.5228047Z mem : ∀ (s : Fin k → V), c ∈ missedHigh w r s ↔ s ∈ samples
+2026-12-06T02:10:39.5229002Z ⊢ (∑ x, if x ∈ samples then 1 else 0) ≤ (Fintype.card V - r) ^ k
+2026-12-06T02:10:39.5229746Z W390Landmark.lean:256:39: error: Type mismatch
+2026-12-06T02:10:39.5230411Z   Eq.symm (indicator (missedHigh ?m.212 r ?m.215))
+2026-12-06T02:10:39.5230965Z has type
+2026-12-06T02:10:39.5231917Z   Finset.card.{u_2} (missedHigh ?m.212 r ?m.215) = ∑ x, if x ∈ missedHigh ?m.212 r ?m.215 then 1 else 0
+2026-12-06T02:10:39.5232775Z but is expected to have type
+2026-12-06T02:10:39.5233756Z   Finset.card.{u_1} (missedHigh w r s) = ∑ c, if c ∈ missedHigh w r s then 1 else 0
+2026-12-06T02:10:39.5235184Z W390Landmark.lean:231:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]
+2026-12-06T02:10:39.5236218Z W390Landmark.lean:246:26: warning: This simp argument is unused:
+2026-12-06T02:10:39.5236910Z   large
+2026-12-06T02:10:39.5237107Z 
+2026-12-06T02:10:39.5237397Z Hint: Omit it from the simp argument list.
+2026-12-06T02:10:39.5238158Z   [apply] simp [missedHigh, samples, Fintype.mem_piFinset, forceSet]
+2026-12-06T02:10:39.5238708Z 
+2026-12-06T02:10:39.5239122Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T02:10:39.5239896Z W390Landmark.lean:343:39: error: Type mismatch
+2026-12-06T02:10:39.5240480Z   Eq.symm (cnt ?m.109)
+2026-12-06T02:10:39.5241011Z has type
+2026-12-06T02:10:39.5241838Z   Finset.card.{u_3} ?m.109 = ∑ x, if x ∈ ?m.109 then 1 else 0
+2026-12-06T02:10:39.5242493Z but is expected to have type
+2026-12-06T02:10:39.5243184Z   Finset.card.{u_1} (F i) = ∑ v, if v ∈ F i then 1 else 0
+2026-12-06T02:10:39.5244321Z W390Landmark.lean:336:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3] but expected [u_1, u_2]
+2026-12-06T02:10:39.5245812Z W390Landmark.lean:352:8: error: (kernel) unknown constant '_private.W390Landmark.0.W390Landmark.sum_fiber_card'
+2026-12-06T02:10:39.5246633Z W390Landmark.lean:394:36: error: unsolved goals
+2026-12-06T02:10:39.5247206Z case false.false
+2026-12-06T02:10:39.5247643Z V : Type u_1
+2026-12-06T02:10:39.5248205Z inst✝¹ : Fintype V
+2026-12-06T02:10:39.5248688Z inst✝ : DecidableEq V
+2026-12-06T02:10:39.5249141Z color : V → Bool
+2026-12-06T02:10:39.5249587Z w : V → V → ℕ
+2026-12-06T02:10:39.5249999Z dflt : Bool
+2026-12-06T02:10:39.5250454Z k l : ℕ
+2026-12-06T02:10:39.5250861Z s : Fin k → V
+2026-12-06T02:10:39.5251263Z t : Fin l → V
+2026-12-06T02:10:39.5251730Z b : Bool := fallback color w dflt s t
+2026-12-06T02:10:39.5252300Z c : V
+2026-12-06T02:10:39.5252863Z hc : c ∈ mistakes color w dflt s t
+2026-12-06T02:10:39.5253544Z hwrong : ¬predict color w dflt s t c = color c
+2026-12-06T02:10:39.5254139Z hf : firstForce (w c) (List.ofFn s) = none
+2026-12-06T02:10:39.5254788Z hneq : ¬b = color c
+2026-12-06T02:10:39.5255648Z ⊢ False
+2026-12-06T02:10:39.5255974Z 
+2026-12-06T02:10:39.5256118Z case true.true
+2026-12-06T02:10:39.5256628Z V : Type u_1
+2026-12-06T02:10:39.5257200Z inst✝¹ : Fintype V
+2026-12-06T02:10:39.5257735Z inst✝ : DecidableEq V
+2026-12-06T02:10:39.5258319Z color : V → Bool
+2026-12-06T02:10:39.5259012Z w : V → V → ℕ
+2026-12-06T02:10:39.5259524Z dflt : Bool
+2026-12-06T02:10:39.5259914Z k l : ℕ
+2026-12-06T02:10:39.5260381Z s : Fin k → V
+2026-12-06T02:10:39.5260775Z t : Fin l → V
+2026-12-06T02:10:39.5261291Z b : Bool := fallback color w dflt s t
+2026-12-06T02:10:39.5262043Z c : V
+2026-12-06T02:10:39.5262512Z hc : c ∈ mistakes color w dflt s t
+2026-12-06T02:10:39.5263065Z hwrong : ¬predict color w dflt s t c = color c
+2026-12-06T02:10:39.5263692Z hf : firstForce (w c) (List.ofFn s) = none
+2026-12-06T02:10:39.5264343Z hneq : ¬b = color c
+2026-12-06T02:10:39.5264930Z ⊢ False
+2026-12-06T02:10:39.5265470Z W390Landmark.lean:432:6: error: Type mismatch: After simplification, term
+2026-12-06T02:10:39.5266168Z   point
+2026-12-06T02:10:39.5266541Z  has type
+2026-12-06T02:10:39.5267166Z   @LE.le ℕ Nat.instPreorder.toLE (∑ i, (mistakes color w dflt s i).card)
+2026-12-06T02:10:39.5267977Z     (↑(Fintype.card V ^ l) * (forcedWrong color w s).card +
+2026-12-06T02:10:39.5268661Z       ∑ x,
+2026-12-06T02:10:39.5269208Z         loss (unresolved color w s false).card (unresolved color w s true).card
+2026-12-06T02:10:39.5270018Z           (firstColor (unresolved color w s false) (unresolved color w s true) dflt l x))
+2026-12-06T02:10:39.5270829Z but is expected to have type
+2026-12-06T02:10:39.5271536Z   @LE.le ℕ instLENat (∑ t, (mistakes color w dflt s t).card)
+2026-12-06T02:10:39.5272310Z     (Fintype.card V ^ l * (forcedWrong color w s).card +
+2026-12-06T02:10:39.5272880Z       ∑ x,
+2026-12-06T02:10:39.5273424Z         loss (unresolved color w s false).card (unresolved color w s true).card
+2026-12-06T02:10:39.5274336Z           (firstColor (unresolved color w s false) (unresolved color w s true) dflt l x))
+2026-12-06T02:10:39.5275380Z W390Landmark.lean:409:8: error: (kernel) unknown constant 'W390Landmark.sum_missedHigh_le'
+2026-12-06T02:10:39.5275960Z 
+2026-12-06T02:10:39.5276528Z W390Blocks.lean W390Blocks.lean:36:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.remainder_color_lt`:
+2026-12-06T02:10:39.5277474Z   [Fintype I]
+2026-12-06T02:10:39.5278216Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:39.5278997Z   omit [Fintype I] in theorem ...
+2026-12-06T02:10:39.5279327Z 
+2026-12-06T02:10:39.5279642Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:39.5280726Z W390Blocks.lean:97:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.fiber_bounds`:
+2026-12-06T02:10:39.5281498Z   [Fintype I]
+2026-12-06T02:10:39.5281913Z   [DecidableEq I]
+2026-12-06T02:10:39.5282647Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:39.5283532Z   omit [Fintype I] [DecidableEq I] in theorem ...
+2026-12-06T02:10:39.5283938Z 
+2026-12-06T02:10:39.5284291Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:39.5285485Z W390Blocks.lean:125:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.original_color`:
+2026-12-06T02:10:39.5286532Z   [Fintype I]
+2026-12-06T02:10:39.5286900Z   [DecidableEq I]
+2026-12-06T02:10:39.5287668Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:39.5288499Z   omit [Fintype I] [DecidableEq I] in theorem ...
+2026-12-06T02:10:39.5288849Z 
+2026-12-06T02:10:39.5289167Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:39.5289693Z 
+2026-12-06T02:10:39.5290445Z W390PackingDensity.lean W390PackingDensity.lean:56:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.card_le_card_of_injOn fun a => Fin.cons a ?m.113`
+2026-12-06T02:10:39.5291672Z   @Finset.card (?m.111 0) ?m.105 ≤ Finset.card ?m.106
+2026-12-06T02:10:39.5292224Z with the goal
+2026-12-06T02:10:39.5292787Z   @Finset.card (Fin N) (uncovered rows d C) ≤ (fiber f).card
+2026-12-06T02:10:39.5293199Z 
+2026-12-06T02:10:39.5293677Z Note: The full type of `Finset.card_le_card_of_injOn fun a => Fin.cons a ?m.113` is
+2026-12-06T02:10:39.5294758Z   Set.MapsTo (fun a => Fin.cons a ?m.113) ↑?m.105 ↑?m.106 →
+2026-12-06T02:10:39.5295616Z     Set.InjOn (fun a => Fin.cons a ?m.113) ↑?m.105 → Finset.card ?m.105 ≤ Finset.card ?m.106
+2026-12-06T02:10:39.5296486Z 
+2026-12-06T02:10:39.5296790Z N n d t L : ℕ
+2026-12-06T02:10:39.5297234Z rows : Fin N → Finset (Fin n)
+2026-12-06T02:10:39.5298066Z hun : ∀ (C : Finset (Fin N)), C.card ≤ t → L ≤ (uncovered rows d C).card
+2026-12-06T02:10:39.5298799Z G : Finset (Fin (t + 1) → Fin N) := ⋯
+2026-12-06T02:10:39.5299488Z fiber : (Fin t → Fin N) → Finset (Fin (t + 1) → Fin N) := ⋯
+2026-12-06T02:10:39.5300141Z f : Fin t → Fin N
+2026-12-06T02:10:39.5300656Z hf : f ∈ rowSamples rows d t
+2026-12-06T02:10:39.5301183Z C : Finset (Fin N) := ⋯
+2026-12-06T02:10:39.5301733Z hC : C.card ≤ t
+2026-12-06T02:10:39.5302357Z ⊢ (uncovered rows d C).card ≤ (fiber f).card
+2026-12-06T02:10:39.5303141Z W390PackingDensity.lean:56:60: error: Application type mismatch: The argument
+2026-12-06T02:10:39.5303809Z   f
+2026-12-06T02:10:39.5304289Z has type
+2026-12-06T02:10:39.5304883Z   Fin t → Fin N
+2026-12-06T02:10:39.5305335Z but is expected to have type
+2026-12-06T02:10:39.5306028Z   (i : Fin ?m.110) → ?m.111 i.succ
+2026-12-06T02:10:39.5306534Z in the application
+2026-12-06T02:10:39.5306957Z   Fin.cons a f
+2026-12-06T02:10:39.5307569Z W390PackingDensity.lean:95:13: warning: Variable name `f` is not explicitly referenced.
+2026-12-06T02:10:39.5308160Z 
+2026-12-06T02:10:39.5308808Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-06T02:10:39.5309812Z   [apply] _f
+2026-12-06T02:10:39.5310002Z 
+2026-12-06T02:10:39.5310374Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-06T02:10:39.5310904Z 
+2026-12-06T02:10:39.5311111Z W390RepresentativeCost.lean passed
+2026-12-06T02:10:39.5312298Z W390PullClean.lean W390PullClean.lean:12:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullClean.0.W390Clone.image_erase_subset`:
+2026-12-06T02:10:39.5313418Z   [Fintype V]
+2026-12-06T02:10:39.5314181Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:39.5315231Z   omit [Fintype V] in theorem ...
+2026-12-06T02:10:39.5315577Z 
+2026-12-06T02:10:39.5316014Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:39.5317387Z W390PullClean.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullClean.0.W390Clone.eq_erase_of_missed`:
+2026-12-06T02:10:39.5318494Z   [Fintype V]
+2026-12-06T02:10:39.5319322Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:10:39.5320183Z   omit [Fintype V] in theorem ...
+2026-12-06T02:10:39.5320585Z 
+2026-12-06T02:10:39.5320929Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:10:39.5321504Z 
+2026-12-06T02:10:45.7153722Z W390SixVertexObstruction.lean passed
+2026-12-06T02:10:45.7155156Z W390WeightedTransversals.lean W390WeightedTransversals.lean:39:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T02:10:45.7156296Z   0 * ?a
+2026-12-06T02:10:45.7156737Z in the target expression
+2026-12-06T02:10:45.7157550Z   ↑0 * weight c (Finset.image c e) = 0
+2026-12-06T02:10:45.7157908Z 
+2026-12-06T02:10:45.7158116Z case neg
+2026-12-06T02:10:45.7158480Z V : Type u_1
+2026-12-06T02:10:45.7158846Z I : Type u_2
+2026-12-06T02:10:45.7159338Z inst✝³ : Fintype V
+2026-12-06T02:10:45.7159799Z inst✝² : Fintype I
+2026-12-06T02:10:45.7160287Z inst✝¹ : DecidableEq V
+2026-12-06T02:10:45.7160752Z inst✝ : DecidableEq I
+2026-12-06T02:10:45.7161267Z c : V → I
+2026-12-06T02:10:45.7161649Z D : Finset (Finset V)
+2026-12-06T02:10:45.7162082Z e : Finset V
+2026-12-06T02:10:45.7162675Z filter_eq : {r | r ∈ containing c e} = containing c e
+2026-12-06T02:10:45.7163321Z hi : ¬Set.InjOn c ↑e
+2026-12-06T02:10:45.7163862Z ⊢ ↑0 * weight c (Finset.image c e) = 0
+2026-12-06T02:10:45.7164472Z W390WeightedTransversals.lean:45:13: error: unsolved goals
+2026-12-06T02:10:45.7165688Z V : Type u_1
+2026-12-06T02:10:45.7166090Z I : Type u_2
+2026-12-06T02:10:45.7166553Z inst✝³ : Fintype V
+2026-12-06T02:10:45.7167168Z inst✝² : Fintype I
+2026-12-06T02:10:45.7167661Z inst✝¹ : DecidableEq V
+2026-12-06T02:10:45.7168116Z inst✝ : DecidableEq I
+2026-12-06T02:10:45.7168669Z c : V → I
+2026-12-06T02:10:45.7169052Z D : Finset (Finset V)
+2026-12-06T02:10:45.7169472Z count :
+2026-12-06T02:10:45.7169876Z   ∀ (e : Finset V),
+2026-12-06T02:10:45.7170548Z     (∑ r, if r ∈ containing c e then weight c (Finset.image c e) else 0) =
+2026-12-06T02:10:45.7171315Z       if Set.InjOn c ↑e then Fintype.card (Choice c) else 0
+2026-12-06T02:10:45.7172289Z ⊢ ↑{a ∈ D | Set.InjOn c ↑a}.card * Fintype.card (Choice c) = {e ∈ D | Set.InjOn c ↑e}.card * Fintype.card (Choice c)
+2026-12-06T02:10:45.7172913Z 
+2026-12-06T02:10:47.5461458Z W390PrescribedClasses.lean passed
+2026-12-06T02:10:47.5462542Z W390CertificateTree.lean waiting for W390FlipClauses.lean
+2026-12-06T02:10:47.5463350Z W390FourSharp.lean waiting for W390FiveTrace.lean
+2026-12-06T02:10:56.1142400Z W390Tester.lean passed
+2026-12-06T02:10:56.1143353Z W390Clone.lean passed
+2026-12-06T02:11:01.3386143Z W390SignPartition.lean passed
+2026-12-06T02:11:01.3387050Z W390FaceLaw.lean W390FaceLaw.lean:16:71: warning: This simp argument is unused:
+2026-12-06T02:11:01.3387540Z   or_left_comm
+2026-12-06T02:11:01.3387796Z 
+2026-12-06T02:11:01.3387956Z Hint: Omit it from the simp argument list.
+2026-12-06T02:11:01.3388352Z   [apply] simp [or_comm]
+2026-12-06T02:11:01.3388562Z 
+2026-12-06T02:11:01.3388796Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T02:11:01.3389333Z W390FaceLaw.lean:53:4: error: unsolved goals
+2026-12-06T02:11:01.3389711Z case neg
+2026-12-06T02:11:01.3389973Z V : Type u_1
+2026-12-06T02:11:01.3390522Z inst✝ : DecidableEq V
+2026-12-06T02:11:01.3390879Z G : Finset (Finset V)
+2026-12-06T02:11:01.3391231Z f : Fin 4 → V
+2026-12-06T02:11:01.3391599Z A : Finset (Finset (Fin 4)) := W390Clone.pull f G
+2026-12-06T02:11:01.3392104Z hset : A.hypergraphInduce Finset.univ = {x ∈ faces.toFinset | x ∈ A}
+2026-12-06T02:11:01.3392598Z i j k : Fin 4
+2026-12-06T02:11:01.3392897Z hs : {i, j, k}.card = 3
+2026-12-06T02:11:01.3393860Z eq : {i, j, k} ∈ A ↔ {f i, f j, f k} ∈ G
+2026-12-06T02:11:01.3394376Z h : {f i, f j, f k} ∉ G
+2026-12-06T02:11:01.3395086Z ⊢ {i, j, k} ∉ A
+2026-12-06T02:11:01.3395571Z W390FaceLaw.lean:53:20: warning: This simp argument is unused:
+2026-12-06T02:11:01.3396112Z   fun hm => h (eq.mp hm)
+2026-12-06T02:11:01.3396378Z 
+2026-12-06T02:11:01.3396568Z Hint: Omit it from the simp argument list.
+2026-12-06T02:11:01.3397108Z   [apply] simp [bit, h]
+2026-12-06T02:11:01.3397381Z 
+2026-12-06T02:11:01.3397654Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T02:11:01.3398103Z 
+2026-12-06T02:11:01.3398371Z W390PackingParameters.lean waiting for W390PackingDensity.lean
+2026-12-06T02:11:01.3399249Z W390LabelCounts.lean W390LabelCounts.lean:32:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.labelCell_card`:
+2026-12-06T02:11:01.3400421Z   [Fintype I]
+2026-12-06T02:11:01.3400828Z   [DecidableEq V]
+2026-12-06T02:11:01.3401534Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:11:01.3402193Z   omit [Fintype I] [DecidableEq V] in theorem ...
+2026-12-06T02:11:01.3402419Z 
+2026-12-06T02:11:01.3402738Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:11:01.3403976Z W390LabelCounts.lean:65:8: warning: automatically included section variable(s) unused in theorem `_private.W390LabelCounts.0.W390Representatives.mem_pairCover`:
+2026-12-06T02:11:01.3405117Z   [Fintype I]
+2026-12-06T02:11:01.3405916Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:11:01.3406717Z   omit [Fintype I] in theorem ...
+2026-12-06T02:11:01.3407469Z 
+2026-12-06T02:11:01.3407808Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:11:01.3409398Z W390LabelCounts.lean:71:8: warning: automatically included section variable(s) unused in theorem `_private.W390LabelCounts.0.W390Representatives.pairCover_bound`:
+2026-12-06T02:11:01.3410515Z   [Fintype I]
+2026-12-06T02:11:01.3411284Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:11:01.3412144Z   omit [Fintype I] in theorem ...
+2026-12-06T02:11:01.3412520Z 
+2026-12-06T02:11:01.3412921Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:11:01.3413400Z 
+2026-12-06T02:11:01.3413796Z W390AnchorBlocks.lean waiting for W390Landmark.lean, W390PackingDensity.lean
+2026-12-06T02:11:01.3414494Z W390CleanFacts.lean passed
+2026-12-06T02:11:01.3415399Z W390WeightedBlowup.lean waiting for W390WeightedTransversals.lean
+2026-12-06T02:11:01.3416274Z W390BlowupCounts.lean waiting for W390WeightedTransversals.lean
+2026-12-06T02:11:01.3417101Z W390NineCertificateData.lean waiting for W390CertificateTree.lean
+2026-12-06T02:11:06.4507067Z W390CloneBridge.lean passed
+2026-12-06T02:11:06.4507613Z W390Selection.lean passed
+2026-12-06T02:11:06.4508278Z W390PackingBridge.lean waiting for W390PackingDensity.lean, W390FaceLaw.lean
+2026-12-06T02:11:06.4509223Z W390AggregateError.lean W390AggregateError.lean:75:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.sum_over_labelCells`:
+2026-12-06T02:11:06.4510015Z   [Fintype I]
+2026-12-06T02:11:06.4510393Z   [DecidableEq V]
+2026-12-06T02:11:06.4510953Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:11:06.4511600Z   omit [Fintype I] [DecidableEq V] in theorem ...
+2026-12-06T02:11:06.4511902Z 
+2026-12-06T02:11:06.4512143Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:11:06.4512856Z W390AggregateError.lean:115:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T02:11:06.4513583Z   ∑ i, ?f ↑i
+2026-12-06T02:11:06.4513880Z in the target expression
+2026-12-06T02:11:06.4514743Z   ∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p| = ∑ t, |atTriple signal ↑t - atTriple table p|
+2026-12-06T02:11:06.4515189Z 
+2026-12-06T02:11:06.4515340Z V : Type u_1
+2026-12-06T02:11:06.4515650Z I : Type u_2
+2026-12-06T02:11:06.4515987Z inst✝³ : Fintype V
+2026-12-06T02:11:06.4516356Z inst✝² : Fintype I
+2026-12-06T02:11:06.4516720Z inst✝¹ : DecidableEq V
+2026-12-06T02:11:06.4517059Z inst✝ : DecidableEq I
+2026-12-06T02:11:06.4517397Z c : V → I
+2026-12-06T02:11:06.4517802Z hpos : ∀ (i : I), 0 < Fintype.card (Fiber c i)
+2026-12-06T02:11:06.4518199Z signal : V → V → V → ℝ
+2026-12-06T02:11:06.4518562Z table : I → I → I → ℝ
+2026-12-06T02:11:06.4518867Z p : LabelTriple I
+2026-12-06T02:11:06.4519214Z a✝ : p ∈ distinctCells I
+2026-12-06T02:11:06.4519776Z w : Cell c p.1 p.2.1 p.2.2 → ℝ := fun t => |signal ↑t.1 ↑t.2.1 ↑t.2.2 - atTriple table p|
+2026-12-06T02:11:06.4520257Z pos : 0 < cellPopulation c p.1 p.2.1 p.2.2
+2026-12-06T02:11:06.4520736Z hp : ↑(cellPopulation c p.1 p.2.1 p.2.2) ≠ 0
+2026-12-06T02:11:06.4521370Z ⊢ ∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p| = ∑ t, |atTriple signal ↑t - atTriple table p|
+2026-12-06T02:11:06.4521755Z 
+2026-12-06T02:11:06.4522006Z W390WeightedWitness.lean waiting for W390WeightedBlowup.lean
+2026-12-06T02:11:06.4522485Z W390HeavyTransfer.lean waiting for W390WeightedBlowup.lean
+2026-12-06T02:11:06.4522937Z W390AnchoredWitness.lean waiting for W390FaceLaw.lean
+2026-12-06T02:11:06.4523462Z W390UnequalWeights.lean waiting for W390WeightedBlowup.lean
+2026-12-06T02:11:06.4523955Z W390NineCertificateSmall.lean waiting for W390NineCertificateData.lean
+2026-12-06T02:11:06.4524676Z W390NineCertificateTail.lean waiting for W390NineCertificateData.lean
+2026-12-06T02:11:11.4739537Z W390SparseRepair.lean passed
+2026-12-06T02:11:11.4740057Z W390TupleCover.lean waiting for W390PackingBridge.lean
+2026-12-06T02:11:11.4740696Z W390OrderedEdits.lean waiting for W390AggregateError.lean
+2026-12-06T02:11:11.4741827Z W390AnchoredBlowup.lean waiting for W390AnchoredWitness.lean, W390BlowupCounts.lean, W390HeavyTransfer.lean
+2026-12-06T02:11:11.4742824Z W390AnchoredCharges.lean waiting for W390AnchoredWitness.lean
+2026-12-06T02:11:11.4743531Z W390ThreeCharges.lean waiting for W390HeavyTransfer.lean
+2026-12-06T02:11:11.4744221Z W390BoundaryRows.lean waiting for W390AnchoredWitness.lean
+2026-12-06T02:11:11.4745214Z W390PivotCount.lean waiting for W390PackingParameters.lean, W390TupleCover.lean
+2026-12-06T02:11:11.4745993Z W390ObstructionScale.lean waiting for W390AnchoredBlowup.lean
+2026-12-06T02:11:11.4746962Z W390AnchoredOptimum.lean waiting for W390ThreeCharges.lean, W390AnchoredCharges.lean, W390BlowupCounts.lean
+2026-12-06T02:11:11.4747710Z W390BoundaryProfiles.lean waiting for W390BoundaryRows.lean
+2026-12-06T02:11:11.4748228Z W390BoundaryNoExtension.lean waiting for W390BoundaryRows.lean
+2026-12-06T02:11:11.4749108Z W390BoundaryLayers.lean waiting for W390BoundaryRows.lean, W390AnchoredCharges.lean
+2026-12-06T02:11:11.4749959Z W390Quartets.lean waiting for W390PivotCount.lean, W390Landmark.lean
+2026-12-06T02:11:11.4750489Z W390CleanRepair.lean waiting for W390OrderedEdits.lean, W390PivotCount.lean
+2026-12-06T02:11:11.4751240Z W390ApproximateLinks.lean waiting for W390PivotCount.lean
+2026-12-06T02:11:11.4751854Z W390QuarticBound.lean waiting for W390ObstructionScale.lean
+2026-12-06T02:11:11.4752549Z W390WeightedBoundary.lean waiting for W390BoundaryProfiles.lean, W390BoundaryNoExtension.lean
+2026-12-06T02:11:11.4753515Z W390MiddleLaws.lean waiting for W390BoundaryProfiles.lean, W390BoundaryLayers.lean
+2026-12-06T02:11:11.4754111Z W390NineLabels.lean waiting for W390BoundaryLayers.lean
+2026-12-06T02:11:11.4754926Z W390Approximation.lean waiting for W390Quartets.lean, W390AnchorBlocks.lean
+2026-12-06T02:11:11.4755602Z W390LandmarkParameters.lean waiting for W390ApproximateLinks.lean
+2026-12-06T02:11:11.4756644Z W390UnequalHost.lean waiting for W390WeightedBoundary.lean, W390UnequalWeights.lean, W390BlowupCounts.lean, W390ObstructionScale.lean
+2026-12-06T02:11:11.4757705Z W390WeightedMinimum.lean waiting for W390WeightedBoundary.lean
+2026-12-06T02:11:11.4758489Z W390BoundaryEquality.lean waiting for W390WeightedBoundary.lean
+2026-12-06T02:11:11.4759189Z W390MiddleCases.lean waiting for W390MiddleLaws.lean
+2026-12-06T02:11:11.4759967Z W390NineBridge.lean waiting for W390NineLabels.lean, W390NineCertificateData.lean
+2026-12-06T02:11:11.4760871Z W390Bounded.lean waiting for W390Approximation.lean, W390LandmarkParameters.lean
+2026-12-06T02:11:11.4761679Z W390RefinedTable.lean waiting for W390OrderedEdits.lean, W390Approximation.lean
+2026-12-06T02:11:11.4762438Z W390UnequalQuartic.lean waiting for W390UnequalHost.lean, W390GeneralQuartic.lean
+2026-12-06T02:11:11.4763267Z W390SecondaryCost.lean waiting for W390BoundaryEquality.lean, W390MiddleCases.lean, W390WeightedMinimum.lean
+2026-12-06T02:11:11.4764191Z W390LayerPolynomial.lean waiting for W390BoundaryLayers.lean, W390UnequalWeights.lean, W390WeightedMinimum.lean
+2026-12-06T02:11:11.4765404Z W390RemovalProof.lean waiting for W390CleanRepair.lean, W390RefinedTable.lean
+2026-12-06T02:11:11.4766219Z W390UnequalAttainment.lean waiting for W390SecondaryCost.lean, W390LayerPolynomial.lean
+2026-12-06T02:11:11.4767085Z W390Canonical.lean waiting for W390Bounded.lean, W390RemovalProof.lean
+2026-12-06T02:11:11.4767805Z W390UnequalFallback.lean waiting for W390UnequalAttainment.lean
+2026-12-06T02:11:11.4768856Z W390NineOptimum.lean waiting for W390NineBridge.lean, W390NineCertificateSmall.lean, W390NineCertificateTail.lean, W390UnequalAttainment.lean
+2026-12-06T02:11:11.4769753Z W390ExactProfile.lean waiting for W390NineOptimum.lean, W390UnequalHost.lean
+2026-12-06T02:11:11.5157582Z Corrections required 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:11:11.5295691Z false
+2026-12-06T02:11:11.5302302Z ##[error]Process completed with exit code 1.
+2026-12-06T02:11:11.5362611Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:11:11.5363161Z with:
+2026-12-06T02:11:11.5363593Z   name: w390-modules-4b520e2aacda24ace992901df215d560be8e0337-1
+2026-12-06T02:11:11.5364252Z   path: results/check/helper-receipt.json
+results/lean-version.txt
+results/packages.tsv
+
+2026-12-06T02:11:11.5365077Z   if-no-files-found: error
+2026-12-06T02:11:11.5365446Z   retention-days: 14
+2026-12-06T02:11:11.5365830Z   compression-level: 6
+2026-12-06T02:11:11.5366148Z   overwrite: false
+2026-12-06T02:11:11.5366519Z   include-hidden-files: false
+2026-12-06T02:11:11.5366900Z env:
+2026-12-06T02:11:11.5367408Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:11:11.5367952Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:11:11.5368368Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:11:11.5368815Z ##[endgroup]
+2026-12-06T02:11:11.7023573Z (node:7631) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:11:11.7024478Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:11:11.7084491Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-06T02:11:11.7088041Z The least common ancestor is /home/runner/work/math-work/math-work/results. This will be the root directory of the artifact
+2026-12-06T02:11:11.7089160Z With the provided path, there will be 3 files uploaded
+2026-12-06T02:11:11.7092509Z Artifact name is valid!
+2026-12-06T02:11:11.7094159Z Root directory input is valid!
+2026-12-06T02:11:11.9009674Z Beginning upload of artifact content to blob storage
+2026-12-06T02:11:11.9233014Z (node:7631) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:11:11.9608819Z Uploaded bytes 13482
+2026-12-06T02:11:11.9729223Z Finished uploading artifact content to blob storage!
+2026-12-06T02:11:11.9730718Z SHA256 digest of uploaded artifact zip is e6366cfb194937941a736922bb6cc1598c3ed5e2300ab423041ab85e6dc41fba
+2026-12-06T02:11:11.9732038Z Finalizing artifact upload
+2026-12-06T02:11:12.2880933Z Artifact w390-modules-4b520e2aacda24ace992901df215d560be8e0337-1.zip successfully finalized. Artifact ID 15965231573
+2026-12-06T02:11:12.2882669Z Artifact w390-modules-4b520e2aacda24ace992901df215d560be8e0337-1 has been successfully uploaded! Final size is 13482 bytes. Artifact ID is 15965231573
+2026-12-06T02:11:12.2887766Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47569132844/artifacts/15965231573
+2026-12-06T02:11:12.3706661Z ##[group]Run python3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1
+2026-12-06T02:11:12.3707579Z [36;1mpython3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1[0m
+2026-12-06T02:11:12.3730856Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:11:12.3731144Z env:
+2026-12-06T02:11:12.3731526Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:11:12.3732003Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:11:12.3732353Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:11:12.3732730Z   PREVIOUS_REVISION: 4b520e2aacda24ace992901df215d560be8e0337
+2026-12-06T02:11:12.3733068Z ##[endgroup]
+2026-12-06T02:11:12.7001687Z From https://github.com/tharunekam/math-work
+2026-12-06T02:11:12.7002302Z  * branch            research/math-fleet/w390 -> FETCH_HEAD
+2026-12-06T02:11:12.7002964Z  * [new branch]      research/math-fleet/w390 -> origin/research/math-fleet/w390
+2026-12-06T02:11:12.9040740Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-06T02:11:12.9041346Z any of your branches:
+2026-12-06T02:11:12.9041571Z 
+2026-12-06T02:11:12.9042608Z   4b520e2 Erdos500 H2: attain the abstract four-column bound on the smallest possible graph and check its 16 distinct traces (0 source placeholders)
+2026-12-06T02:11:12.9043081Z 
+2026-12-06T02:11:12.9043278Z If you want to keep it by creating a new branch, this may be a good time
+2026-12-06T02:11:12.9043619Z to do so with:
+2026-12-06T02:11:12.9043748Z 
+2026-12-06T02:11:12.9043869Z  git branch <new-branch-name> 4b520e2
+2026-12-06T02:11:12.9044054Z 
+2026-12-06T02:11:12.9067073Z HEAD is now at f099887 Erdos500 H2 repairs Windows Lean diagnostics and binds complete failed-run log (0 sorry)
+2026-12-06T02:11:28.7205154Z W390Sampling.lean passed
+2026-12-06T02:11:28.7217506Z W390PullInjective.lean passed
+2026-12-06T02:11:34.3105107Z W390Counting.lean passed
+2026-12-06T02:11:37.4292383Z W390Iteration.lean passed
+2026-12-06T02:11:43.5679245Z W390Energy.lean passed
+2026-12-06T02:11:43.5679945Z W390Matching.lean passed
+2026-12-06T02:11:52.5492615Z W390SignTests.lean passed
+2026-12-06T02:11:52.5493086Z W390SplitLink.lean passed
+2026-12-06T02:11:55.2238512Z W390Representatives.lean passed
+2026-12-06T02:11:58.0882672Z W390Packing.lean passed
+2026-12-06T02:12:00.7281003Z W390LocalStructure.lean passed
+2026-12-06T02:12:03.2095921Z W390SingleFour.lean passed
+2026-12-06T02:12:06.9554284Z W390GeneralQuartic.lean passed
+2026-12-06T02:12:08.8683846Z W390CubicDistance.lean passed
+2026-12-06T02:12:15.9128172Z W390FlipClauses.lean passed
+2026-12-06T02:12:15.9128961Z W390FiveTrace.lean passed
+2026-12-06T02:12:19.6501881Z W390CNF.lean passed
+2026-12-06T02:12:32.7639578Z W390SharpLink.lean passed
+2026-12-06T02:12:32.7639979Z W390BinaryDecay.lean passed
+2026-12-06T02:12:32.7640464Z W390CubicSauer.lean passed
+2026-12-06T02:12:38.3085457Z W390Removal.lean passed
+2026-12-06T02:12:38.8156753Z W390Structure.lean passed
+2026-12-06T02:12:47.0976601Z W390WeakRegularity.lean passed
+2026-12-06T02:12:47.0978169Z W390MatchingOptimal.lean passed
+2026-12-06T02:12:51.0125684Z W390LinkVC.lean passed
+2026-12-06T02:12:54.5598798Z W390Landmark.lean passed
+2026-12-06T02:12:56.6408716Z W390Blocks.lean passed
+2026-12-06T02:13:00.0858954Z W390PackingDensity.lean passed
+2026-12-06T02:13:02.9657537Z W390RepresentativeCost.lean passed
+2026-12-06T02:13:05.3257528Z W390PullClean.lean passed
+2026-12-06T02:13:09.4174119Z W390SixVertexObstruction.lean passed
+2026-12-06T02:13:10.8870214Z W390WeightedTransversals.lean passed
+2026-12-06T02:13:14.5852106Z W390PrescribedClasses.lean passed
+2026-12-06T02:13:19.4799523Z W390CertificateTree.lean passed
+2026-12-06T02:14:08.2817536Z W390FourSharp.lean passed
+2026-12-06T02:14:08.2817912Z W390CleanFourCNF.lean passed
+2026-12-06T02:14:08.2818259Z W390FivePairs.lean passed
+2026-12-06T02:14:08.2818576Z W390Wheel.lean passed
+2026-12-06T02:14:08.2818906Z W390PackingDecay.lean passed
+2026-12-06T02:14:08.2819260Z W390SharpParameters.lean passed
+2026-12-06T02:14:16.9896971Z W390Tester.lean passed
+2026-12-06T02:14:16.9897649Z W390Clone.lean passed
+2026-12-06T02:14:22.2661763Z W390SignPartition.lean passed
+2026-12-06T02:14:22.3996106Z W390FaceLaw.lean passed
+2026-12-06T02:14:27.8497910Z W390PackingParameters.lean passed
+2026-12-06T02:14:27.8498429Z W390LabelCounts.lean passed
+2026-12-06T02:14:33.9349814Z W390AnchorBlocks.lean passed
+2026-12-06T02:14:33.9351648Z W390CleanFacts.lean passed
+2026-12-06T02:14:39.0566151Z W390WeightedBlowup.lean passed
+2026-12-06T02:14:39.0566899Z W390BlowupCounts.lean W390BlowupCounts.lean:92:6: error: `simp` made no progress
+2026-12-06T02:14:39.0567325Z 
+2026-12-06T02:14:46.6964125Z W390NineCertificateData.lean passed
+2026-12-06T02:15:07.9325578Z W390CleanFourCertificate.lean passed
+2026-12-06T02:15:07.9326119Z W390PartitionLink.lean passed
+2026-12-06T02:15:07.9326532Z W390SharpHalfParameters.lean passed
+2026-12-06T02:15:13.1124855Z W390CloneBridge.lean passed
+2026-12-06T02:15:13.5123771Z W390Selection.lean passed
+2026-12-06T02:15:18.7480292Z W390PackingBridge.lean passed
+2026-12-06T02:15:19.0026364Z W390AggregateError.lean passed
+2026-12-06T02:15:22.4927272Z W390WeightedWitness.lean W390WeightedWitness.lean:147:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-06T02:15:22.4929324Z   Singleton ℕ (Finset Vertex)
+2026-12-06T02:15:22.4929811Z 
+2026-12-06T02:15:22.4930525Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-06T02:15:22.4931572Z W390WeightedWitness.lean:147:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-06T02:15:22.4932330Z   Insert ℕ (Finset Vertex)
+2026-12-06T02:15:22.4932566Z 
+2026-12-06T02:15:22.4933100Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-06T02:15:22.4934192Z W390WeightedWitness.lean:147:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T02:15:22.4935192Z   ∏ x ∈ {2, 3, 4}, ?m.136 x
+2026-12-06T02:15:22.4935569Z in the target expression
+2026-12-06T02:15:22.4936059Z   ∏ i ∈ {2, 3, 4}, Fintype.card (Fiber c i) = q ^ 2 * M
+2026-12-06T02:15:22.4936414Z 
+2026-12-06T02:15:22.4936536Z V : Type u_1
+2026-12-06T02:15:22.4940966Z inst✝ : Fintype V
+2026-12-06T02:15:22.4941728Z c : V → Vertex
+2026-12-06T02:15:22.4942189Z q M : ℕ
+2026-12-06T02:15:22.4942606Z sizes : ∀ (i : Vertex), Fintype.card (Fiber c i) = if i ∈ exceptional then q else M
+2026-12-06T02:15:22.4943066Z changed : edits witness repair = {triple 2 3 4, triple 2 3 5}
+2026-12-06T02:15:22.4943464Z ne : triple 2 3 4 ≠ triple 2 3 5
+2026-12-06T02:15:22.4943742Z light : weight c (triple 2 3 5) = q ^ 3
+2026-12-06T02:15:22.4944122Z ⊢ ∏ i ∈ {2, 3, 4}, Fintype.card (Fiber c i) = q ^ 2 * M
+2026-12-06T02:15:22.4944717Z W390WeightedWitness.lean:147:31: error: Expected type must not contain metavariables
+2026-12-06T02:15:22.4945267Z   2 ∉ {3, 4}
+2026-12-06T02:15:22.4945642Z W390WeightedWitness.lean:147:31: error: Expected type must not contain metavariables
+2026-12-06T02:15:22.4946045Z   2 ∉ {3, 4}
+2026-12-06T02:15:22.4946167Z 
+2026-12-06T02:15:22.4946453Z W390HeavyTransfer.lean W390HeavyTransfer.lean:24:79: error: unexpected token 'omit'; expected 'lemma'
+2026-12-06T02:15:22.4946820Z 
+2026-12-06T02:15:48.1619041Z W390AnchoredWitness.lean passed
+2026-12-06T02:15:48.1619616Z W390UnequalWeights.lean passed
+2026-12-06T02:16:09.2525865Z W390NineCertificateSmall.lean passed
+2026-12-06T02:19:03.2047991Z W390NineCertificateTail.lean passed
+2026-12-06T02:19:03.2048569Z W390LinkThree.lean passed
+2026-12-06T02:19:03.2049207Z W390PuncturedLink.lean W390PuncturedLink.lean:81:51: error: not a positivity goal
+2026-12-06T02:19:03.2049686Z 
+2026-12-06T02:19:03.2049862Z W390FourTrace.lean passed
+2026-12-06T02:19:08.4822214Z W390SparseRepair.lean passed
+2026-12-06T02:19:08.5636261Z W390TupleCover.lean passed
+2026-12-06T02:19:13.9647960Z W390OrderedEdits.lean passed
+2026-12-06T02:19:13.9649373Z W390AnchoredBlowup.lean waiting for W390BlowupCounts.lean, W390HeavyTransfer.lean
+2026-12-06T02:19:25.2014281Z W390AnchoredCharges.lean W390AnchoredCharges.lean:22:4: error: maximum recursion depth has been reached
+2026-12-06T02:19:25.2017198Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T02:19:25.2018002Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T02:19:25.2018574Z 
+2026-12-06T02:19:25.2018914Z W390ThreeCharges.lean waiting for W390HeavyTransfer.lean
+2026-12-06T02:19:25.2019693Z W390BoundaryRows.lean W390BoundaryRows.lean:62:2: error: Type mismatch: After simplification, term
+2026-12-06T02:19:25.2020381Z   pack_lt (digits e a) (binary e a)
+2026-12-06T02:19:25.2020690Z  has type
+2026-12-06T02:19:25.2030146Z   @LT.lt ℕ instLTNat (pack (List.map (fun p => ↑(e (light a) p.1 p.2)) pairs)) (2 ^ 10)
+2026-12-06T02:19:25.2030588Z but is expected to have type
+2026-12-06T02:19:25.2031051Z   @LT.lt ℕ instLTNat (pack (List.map (fun p => ↑(e (light a) p.1 p.2)) pairs)) 1024
+2026-12-06T02:19:25.2031331Z 
+2026-12-06T02:19:32.4003564Z W390SharpLinkBridge.lean passed
+2026-12-06T02:19:32.4003986Z W390SharpPackingBridge.lean passed
+2026-12-06T02:19:37.6655262Z W390PivotCount.lean W390PivotCount.lean:71:6: warning: Try this: 
+2026-12-06T02:19:37.6656520Z   letI̵
+2026-12-06T02:19:37.6656672Z 
+2026-12-06T02:19:37.6656864Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T02:19:37.6657348Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T02:19:37.6657819Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T02:19:37.6658085Z 
+2026-12-06T02:19:37.6658325Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T02:19:37.6658619Z 
+2026-12-06T02:19:37.6658836Z W390ObstructionScale.lean waiting for W390AnchoredBlowup.lean
+2026-12-06T02:19:37.6659418Z W390AnchoredOptimum.lean waiting for W390ThreeCharges.lean, W390AnchoredCharges.lean, W390BlowupCounts.lean
+2026-12-06T02:19:37.6660028Z W390BoundaryProfiles.lean waiting for W390BoundaryRows.lean
+2026-12-06T02:19:37.6660472Z W390BoundaryNoExtension.lean waiting for W390BoundaryRows.lean
+2026-12-06T02:19:37.6660987Z W390BoundaryLayers.lean waiting for W390BoundaryRows.lean, W390AnchoredCharges.lean
+2026-12-06T02:19:40.5884689Z W390Quartets.lean W390Quartets.lean:82:64: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+2026-12-06T02:19:40.5885894Z   @Pi.instFintype (Fin 4) (fun a => Fin n) (instDecidableEqFin 4) (Fin.fintype 4) fun a => Fin.fintype n
+2026-12-06T02:19:40.5886608Z inferred
+2026-12-06T02:19:40.5887226Z   @Pi.instFintype (Fin 4) (fun a => Fin n) (fun a b => Classical.propDecidable (a = b)) (Fin.fintype 4) fun a =>
+2026-12-06T02:19:40.5887956Z     Fin.fintype n
+2026-12-06T02:19:40.5888164Z 
+2026-12-06T02:19:43.3526243Z W390CleanRepair.lean passed
+2026-12-06T02:19:46.0316543Z W390ApproximateLinks.lean passed
+2026-12-06T02:19:46.0317057Z W390QuarticBound.lean waiting for W390ObstructionScale.lean
+2026-12-06T02:19:46.0317640Z W390WeightedBoundary.lean waiting for W390BoundaryProfiles.lean, W390BoundaryNoExtension.lean
+2026-12-06T02:19:46.0318233Z W390MiddleLaws.lean waiting for W390BoundaryProfiles.lean, W390BoundaryLayers.lean
+2026-12-06T02:19:46.0318730Z W390NineLabels.lean waiting for W390BoundaryLayers.lean
+2026-12-06T02:19:48.6307707Z W390SharpPivotCount.lean W390SharpPivotCount.lean:51:6: warning: Try this: 
+2026-12-06T02:19:48.6308698Z   letI̵
+2026-12-06T02:19:48.6308940Z 
+2026-12-06T02:19:48.6309273Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T02:19:48.6310185Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T02:19:48.6310911Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T02:19:48.6311220Z 
+2026-12-06T02:19:48.6311501Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T02:19:48.6311935Z 
+2026-12-06T02:19:48.6312911Z W390Approximation.lean waiting for W390Quartets.lean
+2026-12-06T02:19:55.3997704Z W390LandmarkParameters.lean passed
+2026-12-06T02:19:55.3998709Z W390UnequalHost.lean waiting for W390WeightedBoundary.lean, W390BlowupCounts.lean, W390ObstructionScale.lean
+2026-12-06T02:19:55.3999698Z W390WeightedMinimum.lean waiting for W390WeightedBoundary.lean
+2026-12-06T02:19:55.4000455Z W390BoundaryEquality.lean waiting for W390WeightedBoundary.lean
+2026-12-06T02:19:55.4001170Z W390MiddleCases.lean waiting for W390MiddleLaws.lean
+2026-12-06T02:19:55.4001838Z W390NineBridge.lean waiting for W390NineLabels.lean
+2026-12-06T02:19:55.4002466Z W390SharpApproximateLinks.lean passed
+2026-12-06T02:19:55.4003028Z W390Bounded.lean waiting for W390Approximation.lean
+2026-12-06T02:19:55.4003625Z W390RefinedTable.lean waiting for W390Approximation.lean
+2026-12-06T02:19:55.4004223Z W390UnequalQuartic.lean waiting for W390UnequalHost.lean
+2026-12-06T02:19:55.4005225Z W390SecondaryCost.lean waiting for W390BoundaryEquality.lean, W390MiddleCases.lean, W390WeightedMinimum.lean
+2026-12-06T02:19:55.4006309Z W390LayerPolynomial.lean waiting for W390BoundaryLayers.lean, W390WeightedMinimum.lean
+2026-12-06T02:19:55.4007158Z W390RemovalProof.lean waiting for W390RefinedTable.lean
+2026-12-06T02:19:55.4008112Z W390UnequalAttainment.lean waiting for W390SecondaryCost.lean, W390LayerPolynomial.lean
+2026-12-06T02:19:55.4008702Z W390Canonical.lean waiting for W390Bounded.lean, W390RemovalProof.lean
+2026-12-06T02:19:55.4009198Z W390UnequalFallback.lean waiting for W390UnequalAttainment.lean
+2026-12-06T02:19:55.4009734Z W390NineOptimum.lean waiting for W390NineBridge.lean, W390UnequalAttainment.lean
+2026-12-06T02:19:55.4010333Z W390ExactProfile.lean waiting for W390NineOptimum.lean, W390UnequalHost.lean
+2026-12-06T02:19:55.4442347Z Corrections required f099887aa3744156063ef7bc6d5d72ad86d50661
+2026-12-06T02:19:55.4906349Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:19:55.4906774Z with:
+2026-12-06T02:19:55.4907118Z   name: w390-repair-f099887aa3744156063ef7bc6d5d72ad86d50661-1-1
+2026-12-06T02:19:55.4907639Z   path: results/repair-1/helper-receipt.json
+results/lean-version.txt
+results/packages.tsv
+
+2026-12-06T02:19:55.4908426Z   if-no-files-found: error
+2026-12-06T02:19:55.4908721Z   retention-days: 14
+2026-12-06T02:19:55.4908976Z   compression-level: 6
+2026-12-06T02:19:55.4909249Z   overwrite: false
+2026-12-06T02:19:55.4909511Z   include-hidden-files: false
+2026-12-06T02:19:55.4909783Z env:
+2026-12-06T02:19:55.4910178Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:19:55.4910646Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:19:55.4911016Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:19:55.4911332Z ##[endgroup]
+2026-12-06T02:19:55.6836421Z (node:17042) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:19:55.6837496Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:19:55.6892644Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-06T02:19:55.6895402Z The least common ancestor is /home/runner/work/math-work/math-work/results. This will be the root directory of the artifact
+2026-12-06T02:19:55.6896556Z With the provided path, there will be 3 files uploaded
+2026-12-06T02:19:55.6899948Z Artifact name is valid!
+2026-12-06T02:19:55.6900796Z Root directory input is valid!
+2026-12-06T02:19:55.9458233Z Beginning upload of artifact content to blob storage
+2026-12-06T02:19:55.9747583Z (node:17042) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:19:56.0175379Z Uploaded bytes 15428
+2026-12-06T02:19:56.0323053Z Finished uploading artifact content to blob storage!
+2026-12-06T02:19:56.0323892Z SHA256 digest of uploaded artifact zip is 5842901c95f6a071dc0e5b6dc37e13728e5371713f4541324e63d1523fb09018
+2026-12-06T02:19:56.0326194Z Finalizing artifact upload
+2026-12-06T02:19:56.3402856Z Artifact w390-repair-f099887aa3744156063ef7bc6d5d72ad86d50661-1-1.zip successfully finalized. Artifact ID 15965302214
+2026-12-06T02:19:56.3404030Z Artifact w390-repair-f099887aa3744156063ef7bc6d5d72ad86d50661-1-1 has been successfully uploaded! Final size is 15428 bytes. Artifact ID is 15965302214
+2026-12-06T02:19:56.3410349Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47569132844/artifacts/15965302214
+2026-12-06T02:19:56.3558348Z ##[group]Run python3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2
+2026-12-06T02:19:56.3558988Z [36;1mpython3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2[0m
+2026-12-06T02:19:56.4036403Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:19:56.4036786Z env:
+2026-12-06T02:19:56.4037234Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:19:56.4037770Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:19:56.4038178Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:19:56.4038586Z   PREVIOUS_REVISION: f099887aa3744156063ef7bc6d5d72ad86d50661
+2026-12-06T02:19:56.4039124Z ##[endgroup]
+2026-12-06T02:19:56.7804250Z From https://github.com/tharunekam/math-work
+2026-12-06T02:19:56.7805017Z  * branch            research/math-fleet/w390 -> FETCH_HEAD
+2026-12-06T02:19:56.7805874Z  + f099887...91a1b1f research/math-fleet/w390 -> origin/research/math-fleet/w390  (forced update)
+2026-12-06T02:31:59.5902581Z ##[group]Run exit 1
+2026-12-06T02:31:59.5902888Z [36;1mexit 1[0m
+2026-12-06T02:31:59.5923096Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:31:59.5923394Z env:
+2026-12-06T02:31:59.5923805Z   HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+2026-12-06T02:31:59.5924291Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:31:59.5924841Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:31:59.5925180Z ##[endgroup]
+2026-12-06T02:31:59.5967729Z ##[error]Process completed with exit code 1.
+2026-12-06T02:31:59.6059673Z Post job cleanup.
+2026-12-06T02:31:59.6926287Z [command]/usr/bin/git version
+2026-12-06T02:31:59.6966185Z git version 2.56.1
+2026-12-06T02:31:59.7001250Z Temporarily overriding HOME='/home/runner/work/_temp/fdd9e190-e006-4245-99b2-34d1ff409928' before making global git config changes
+2026-12-06T02:31:59.7002948Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:31:59.7006205Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T02:31:59.7041126Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:31:59.7071915Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:31:59.7325557Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:31:59.7356525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:31:59.7577213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:31:59.7636094Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:31:59.8028209Z Post job cleanup.
+2026-12-06T02:31:59.8945289Z [command]/usr/bin/git version
+2026-12-06T02:31:59.8985210Z git version 2.56.1
+2026-12-06T02:31:59.9018998Z Temporarily overriding HOME='/home/runner/work/_temp/4a69c3d5-fc89-47f1-844e-3f3d734f0f23' before making global git config changes
+2026-12-06T02:31:59.9020432Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:31:59.9025162Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T02:31:59.9064281Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:31:59.9097422Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:31:59.9336974Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:31:59.9368164Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:31:59.9594773Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:31:59.9630069Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:31:59.9997245Z Cleaning up orphan processes
+2026-12-06T02:32:00.0495328Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

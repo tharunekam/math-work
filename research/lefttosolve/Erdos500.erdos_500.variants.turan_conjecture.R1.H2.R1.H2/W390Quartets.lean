@@ -79,7 +79,9 @@ theorem sum_bad_pivots_le {n : ℕ} (G : Finset (Finset (Fin n)))
     obtain ⟨S, hs, hsub⟩ := bad_pivot_witness G hG
       (a := a) (b := b) (c := c) (d := d)
       (by simpa [Q] using hq)
-    exact Finset.mem_biUnion.mpr ⟨S, hs, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsub⟩⟩
+    refine Finset.mem_biUnion.mpr ⟨S, hs, Finset.mem_filter.mpr ⟨?_, hsub⟩⟩
+    let : DecidableEq (Fin 4) := fun a b => Classical.propDecidable (a = b)
+    exact Finset.mem_univ _
   have bound := (Finset.card_le_card maps).trans
     (W390Packing.four_set_union_bound (U := Fin 4) (W390Clone.violations G)
       (fun S hs => ((W390Clone.mem_violations G S).mp hs).1))

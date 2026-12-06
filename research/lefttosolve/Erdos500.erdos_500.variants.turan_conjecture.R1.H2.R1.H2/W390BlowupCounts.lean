@@ -88,8 +88,8 @@ theorem unique_single_count (c : V → I) (positive : ∀ i, 0 < Fintype.card (F
     have map_lift : lift.image c = T := by
       change (T.image (value r)).image c = T
       rw [Finset.image_image]
-      have eq : (fun i => c (value r i)) = id := funext inv
-      simp only [eq, Finset.image_id]
+      have eq : c ∘ value r = id := funext inv
+      rw [eq, Finset.image_id]
     have lift_inj : Set.InjOn c (↑lift : Set V) := by
       intro x hx y hy h
       obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx

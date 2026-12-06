@@ -59,7 +59,8 @@ private theorem binary (e : Signal) (a : Fin 4) : ∀ b ∈ digits e a, b ≤ 1 
   exact Nat.le_of_lt_succ (e (light a) p.1 p.2).isLt
 
 def rowMask (e : Signal) (a : Fin 4) : Fin 1024 := ⟨pack (digits e a), by
-  simpa only [digits, List.length_map, show pairs.length = 10 from rfl] using pack_lt (digits e a) (binary e a)⟩
+  simpa only [digits, List.length_map, show pairs.length = 10 from rfl,
+    show (2 : ℕ) ^ 10 = 1024 by decide] using pack_lt (digits e a) (binary e a)⟩
 
 theorem row_bit (e : Signal) (a : Fin 4) (j : Fin 10) :
     bit (rowMask e a).val j.val = (e (light a) (pairAt j).1 (pairAt j).2 : ℕ) := by

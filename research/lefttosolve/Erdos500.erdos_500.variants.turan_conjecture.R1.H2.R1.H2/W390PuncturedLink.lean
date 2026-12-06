@@ -78,7 +78,7 @@ private theorem vcDim_le_three_of_card_le_eight (F : Graph) (hF : F.card ≤ 8) 
     exact Finset.card_image_le.trans hF
   by_contra hlarge
   have four : 4 ≤ S.card := by omega
-  have positive : 1 ≤ (2 : ℕ) ^ (S.card - 4) := by positivity
+  have positive : 0 < (2 : ℕ) ^ (S.card - 4) := pow_pos (by decide) _
   have decompose : S.card = (S.card - 4) + 4 := (Nat.sub_add_cancel four).symm
   rw [decompose, pow_add, show (2 : ℕ)^4 = 16 by decide] at bound
   omega

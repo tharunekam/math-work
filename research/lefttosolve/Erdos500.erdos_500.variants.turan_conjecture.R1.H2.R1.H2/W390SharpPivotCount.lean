@@ -48,7 +48,7 @@ theorem total_pivot_bound_of_ordered_bad_four {n : ℕ}
     intro x hx
     obtain ⟨e, he⟩ := hbad x hx
     refine Finset.mem_biUnion.mpr ⟨_, he, Finset.mem_filter.mpr ⟨?_, ?_⟩⟩
-    · letI : DecidableEq (PivotSlots m q) := fun a b => Classical.propDecidable (a = b)
+    · let : DecidableEq (PivotSlots m q) := fun a b => Classical.propDecidable (a = b)
       exact Finset.mem_univ _
     · intro v hv
       obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hv

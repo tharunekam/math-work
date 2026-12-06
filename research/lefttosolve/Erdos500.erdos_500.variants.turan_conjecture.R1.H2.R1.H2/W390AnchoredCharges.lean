@@ -11,6 +11,7 @@ open W390AnchoredWitness
 private abbrev value (G : Graph) (a b c : Vertex) : ℕ :=
   (W390FaceLaw.bit G a b c : ℕ)
 
+set_option maxRecDepth 16384 in
 private theorem fixed_at (H : Graph) (j : ℕ)
     (none : ¬ ∃ t ∈ (witness \ H) ∪ (H \ witness), (t ∩ heavy).card = j)
     (a b c : Vertex) (h : (triple a b c ∩ heavy).card = j) :
