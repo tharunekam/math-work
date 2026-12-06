@@ -118,5 +118,34 @@
     "Rewrite testBit lemmas before numeral normalization",
     "Reduce the closed zero-conflict Boolean exactly"
   ],
-  "additional_target": "W51BoundedClock"
+  "additional_target": "W51BoundedClock",
+  "original_repaired_run": {
+    "run": 47625797338,
+    "job": 146006836240,
+    "source": "84ada30b093e358d1ee8ec6a3b04a10fa6306b0a",
+    "zip": 15984573586,
+    "bytes": 1491035,
+    "digest": "sha256:b670e6fcc309419d641497247ae14d7bb75bfa01e3f65a0426b1e29cdae27c05",
+    "module_count": 25,
+    "clean_modules": 23,
+    "verified_exports": 90,
+    "verified_critical_states": 48,
+    "verified_groups": 8,
+    "aggregate_passed": false,
+    "compiler_diagnostics": {
+      "W51BoundedClock": "Rewriting l+p in the dependent Walk length produced an ill-typed motive. Use congrArg on the fixed endpoint function instead.",
+      "W51RigidFront": "Lean 4.33.1 parses prefix as a reserved token in the parameter binder. Use word."
+    }
+  },
+  "latest_repairs": {
+    "W51BoundedClock": {
+      "old": "a13178c5d281ace1fb043e893e60f92eaaa94a36",
+      "new": "45180a5beffeb70ed5a97c2c72e1c3d33714557f"
+    },
+    "W51RigidFront": {
+      "old": "35e0e7ddec32864c296f595d67ed42eccfb4c320",
+      "new": "2e745ee42fb4f267ef50607b4d5b9b2335a1457c"
+    }
+  },
+  "all_ground_states_verified_in_immutable_original": true
 }

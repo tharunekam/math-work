@@ -72,7 +72,7 @@ theorem clock_or_signals (n : Nat) (E : Nat → Nat → Prop) (read : Nat → Bo
   let b : Walk F v v (l+p) := {
     vertex := alt.vertex
     first := alt.first
-    last := by rw [Nat.add_comm]; exact alt.last
+    last := (congrArg alt.vertex (Nat.add_comm l p)).trans alt.last
     step := fun i hi => alt.step i (by omega) }
   have before : j<l := by dsimp only [l,j]; omega
   have after : ¬ j<p := by dsimp only [j]; omega

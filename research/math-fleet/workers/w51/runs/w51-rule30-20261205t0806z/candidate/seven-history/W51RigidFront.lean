@@ -14,8 +14,8 @@ open W51.SevenHistory W51.Triangle W51.RigidTranslation
 
 def critical : List Nat := [44,3116,3667,28243,62259,69203,95027,148275,150572,166956,192083,200275,279347,281644,357171,412716,443187,448556,455475,462419,494636,522284,527404,527955,537004,586547,650835,672563,674860,724563,752044,756780,770867,783155,789548,803635,822316,855635,881459,937004,953388,978515,979763,986707,1012531,1018924,1019475,1046572]
 
-theorem certified (prefix : Nat) (member : prefix ∈ critical) :
-    check 32 20 (initial prefix)=true := by
+theorem certified (word : Nat) (member : word ∈ critical) :
+    check 32 20 (initial word)=true := by
   simp [critical] at member
   rcases member with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
   · simpa only [h] using W51.RigidBank1.seed44
