@@ -27,10 +27,9 @@ private theorem encode_sum (table : ℕ → ℕ) (test : ℕ → Bool) (x y z : 
     cases h : test p <;> by_cases hy : y < p <;> by_cases hz : p ≤ z <;>
       simp_all [encode, currentSum, rowValue, dense]
 
-private theorem sum_clipped (f : ℕ → ℕ) (z n : ℕ) (hz : z+1 ≤ n) :
-    ((List.range n).map (fun p => if p ≤ z then f p else 0)).sum =
+private theorem sum_clipped_add (f : ℕ → ℕ) (z d : ℕ) :
+    ((List.range (z+1+d)).map (fun p => if p ≤ z then f p else 0)).sum =
     ((List.range (z+1)).map f).sum := by
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hz
   induction d with
   | zero =>
     simp only [Nat.add_zero]
@@ -42,6 +41,12 @@ private theorem sum_clipped (f : ℕ → ℕ) (z n : ℕ) (hz : z+1 ≤ n) :
     rw [show z+1+(d+1) = (z+1+d)+1 by omega, List.range_succ, List.map_append,
       List.sum_append, ih]
     simp [show ¬ z+1+d ≤ z by omega]
+
+private theorem sum_clipped (f : ℕ → ℕ) (z n : ℕ) (hz : z+1 ≤ n) :
+    ((List.range n).map (fun p => if p ≤ z then f p else 0)).sum =
+    ((List.range (z+1)).map f).sum := by
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hz
+  exact sum_clipped_add f z d
 
 theorem encode_interval_join (table : ℕ → ℕ) (test : ℕ → Bool) (lo a b : ℕ)
     (left right : List (ℕ × ℕ))
