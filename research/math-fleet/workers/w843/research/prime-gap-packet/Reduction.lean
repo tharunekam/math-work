@@ -13,7 +13,8 @@ The height exponent is 799/2128. With zero-density exponent 133/50, their produc
 is 799/800. Also 1 - 799/2128 is strictly smaller than the interval exponent 5/8.
 These strict margins are what permit logarithmic losses in the two estimates.
 The underlying method is Ingham's prime-gap argument and the classical exponent-pair
-estimate of Montgomery and Vaughan, Multiplicative Number Theory I, Corollary 17.21.
+estimate of Montgomery and Vaughan, Multiplicative Number Theory II, Section 16.3
+(Corollary 16.27 in the authors' volume and 17.21 in the earlier Michigan notes).
 The elementary theta-to-prime lemma is from @The-Little-Bee's adjacent reduction.
 -/
 
