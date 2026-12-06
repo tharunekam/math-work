@@ -50,6 +50,29 @@ export function packRectangles(S, inventory, fixed, library, options = {}) {
     const wide=delta?variable():-one, b=options.bounds?.[id]??[0,S-k,0,S-k];
     return {k:id,short:k,long:l,wide,x:axis(b[0],b[1],k,delta,wide),y:axis(b[2],b[3],k,delta,-wide)};
   });
+  let coordinateClauses=0;
+  if(options.positionFactory){
+    if(inventory.reduce((v,r)=>v+r[1]*r[2],0)!==S*S)throw Error('line supports require exact area');
+    const directions=shapes.map(p=>p.fixed?[[p.fixed[3],p.fixed[4]]]:
+      p.short===p.long?[[p.short,p.long]]:[[p.short,p.long],[p.long,p.short]]);
+    const positions=options.positionFactory(S,inventory,directions);
+    for(let i=0;i<shapes.length;i++){
+      const p=shapes[i];
+      for(const [w,h] of directions[i]){
+        const active=w===p.short?-p.wide:p.wide;
+        for(const [axis,len,ord] of [[0,w,p.x],[1,h,p.y]]){
+          let low=-1;
+          for(let a=0;a<=S-len+1;a++){
+            if(a<=S-len&&!positions.permits(axis,i,len,a)){if(low<0)low=a;}
+            else if(low>=0){
+              clause(-active,-ord.start(low),ord.start(a));
+              coordinateClauses++;low=-1;
+            }
+          }
+        }
+      }
+    }
+  }
   function before(a,b) {
     const required=[];
     for(let t=1;t<=S;t++) {
@@ -99,7 +122,7 @@ export function packRectangles(S, inventory, fixed, library, options = {}) {
     }
   }
   const vars=solver.nvars(),encodedMs=Date.now()-begin;
-  const result={side:S,labels,fixed,vars,clauses,encodedMs};
+  const result={side:S,labels,fixed,vars,clauses,encodedMs,...(options.positionFactory?{coordinateClauses}:{})};
   try{
     options.beforeSolve?.();
     const sat=solver.solve();
