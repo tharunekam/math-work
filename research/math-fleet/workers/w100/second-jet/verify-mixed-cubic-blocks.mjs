@@ -1,4 +1,4 @@
-// Reproduce all fourteen exact unrestricted quartic minors.
+// Reproduce the unrestricted quartic minors and the explicit radical mode.
 function verifyBlocks() {
   const p=1009, mod=x=>((x%p)+p)%p;
   function inv(x){let result=1,n=p-2;while(n){if(n&1)result=result*x%p;x=x*x%p;n>>=1}return result}
@@ -46,8 +46,10 @@ function verifyBlocks() {
           for(let j=i;j<nr;j++)row[j]=mod(row[j]-a*pivot[i][j]);}
       });
     }
-    const det=rows.length===nr?determinant(rows):0;
-    return {blocks:types.join(''),columns:nr,rank:rows.length,determinantMod1009:det,witness};
+    const pivotColumns=[];for(let i=0;i<nr;i++)if(pivot[i])pivotColumns.push(i);
+    const square=rows.map(row=>pivotColumns.map(j=>row[j]));
+    const det=determinant(square);
+    return {blocks:types.join(''),columns:nr,rank:rows.length,determinantMod1009:det,witness,pivotColumns};
   }
   const result=[];
   for(let total=1;total<=4;total++)for(let c=0;c<=total;c++){
@@ -55,7 +57,30 @@ function verifyBlocks() {
     if(!r.determinantMod1009)throw Error('singular '+r.blocks);
     result.push(r);
   }
-  return {prime:p,seedPerBlock:5849,cases:result};
+  const radicalCases=[];
+  for(let total=1;total<=4;total++)for(let z=1;z<=total;z++)for(let c=0;c<=total-z;c++){
+    const types=[...Array(total-z-c).fill('R'),...Array(c).fill('C'),...Array(z).fill('Z')];
+    const r=check(types), expected=z===total?0:r.blocks==='CZ'?r.columns-1:r.columns;
+    if(r.rank!==expected||!r.determinantMod1009)throw Error('unexpected rank '+r.blocks);
+    radicalCases.push(r);
+  }
+  const c=(u,v)=>[u[0]*v[0]-u[1]*v[1],-u[0]*v[1]-u[1]*v[0]];
+  const quarterTurn=u=>[-u[1],u[0]];
+  const inner=(u,v)=>u[0]*v[0]+u[1]*v[1];
+  // The jet is scaled by three. Its only nonzero entries use one radical slot.
+  function jet(l,u,v,w) {
+    const normal=[u,v,w].filter(i=>i===2).length;
+    const e=[[1,0],[0,1]];
+    if(l===2&&normal===0)return -inner(quarterTurn(c(e[u],e[v])),e[w]);
+    if(l<2&&normal===1){const [i,j]=[u,v,w].filter(x=>x!==2);return 3*inner(c(quarterTurn(e[l]),e[i]),e[j]);}
+    return 0;
+  }
+  function applied(dir,u,v){return [0,1,2].map(k=>{let r=0;for(let l=0;l<3;l++)for(let i=0;i<3;i++)for(let j=0;j<3;j++)r+=jet(l,i,j,k)*dir[l]*u[i]*v[j];return r});}
+  for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)for(let n=-2;n<=2;n++){
+    const x=[a,b,n],f=[...c(x,x),0],g=applied(x,x,x),cg=[...c(x,g),0],hg=applied(f,x,x),gf=applied(x,x,f);
+    if(cg.some((v,i)=>2*v+5*hg[i]-4*gf[i]!==0))throw Error('explicit CZ mode');
+  }
+  return {prime:p,seedPerBlock:5849,cases:result,radicalCases,integerCZGridPoints:125};
 }
 
 console.log(JSON.stringify(verifyBlocks(), null, 2));

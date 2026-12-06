@@ -47,4 +47,33 @@ The first identity holds separately on each block. For the second one, lowering 
 
 Full column rank of the intrinsic matrix persists in an open neighborhood of such a value and is the nonvanishing of polynomial minors in the cubic coefficients. Near any point of the fiber over the given value the entire field derivative therefore vanishes. The fiber is open and closed, hence is the whole connected domain. The polynomial-minor condition remains nonempty upon restriction to real parts of holomorphic cubics because the pure complex-plane sum is one instance.
 
-The general deduction uses exact finite linear algebra and the block-set argument above. A Lean certification of these particular fourteen minors is pending.
+## The full kernel when a radical is present
+
+Allow a radical \(N\) of real dimension \(m\), and let \(t\) be the number of active complex planes. The unrestricted quartic kernel then has dimension
+\[
+ m\binom{m+2}{3}+mt.
+\]
+It is the direct sum of the arbitrary jets with direction and cubic inputs in \(N\), and one explicit mode for each active complex plane and each normal covector. This description is independent of the choice of orthonormal normal basis.
+
+In the exact-support computation take the new letter Z to be a null coordinate. The all-Z columns have zero image. Among all remaining supports containing Z, the only rank drop is for CZ, where a \(20\times20\) minor on 21 columns has determinant \(349\bmod 1009\). All other such column sets have a nonzero square minor on every column. The verifier checks all twenty additional support types and records the pivot columns as well as the selected rows for each minor.
+
+On a complex plane \(U\) take its quarter turn \(L\), and fix a unit normal \(n\). For the missing CZ mode prescribe
+\[
+ J_n(u,v,w)=-\tfrac13\langle L C(u,v),w\rangle,\qquad
+ J_a(n,u,v)=\langle C(La,u),v\rangle \quad (a,u,v,w\in U).
+\]
+Use symmetry in the three cubic slots and set all remaining entries to zero. This tensor is nonzero and uses precisely one normal slot. For the primitive product \(C(u,v)=\overline{uv}\), the [verifier](verify-mixed-cubic-blocks.mjs) directly substitutes three times this tensor in the original quartic on \(\{-2,-1,0,1,2\}^3\). Each output coordinate is a polynomial of degree at most four in each of the three variables, so vanishing on the whole grid proves the identity over the reals by repeated univariate interpolation. Alternatively the mode is the normal solution \(M=L,D=-LC/3\) from the [anticommuting construction](AnticommutingNormal.md). The minor bounds its dimension by one. Distinct normal coordinates and complex blocks have disjoint supports. Weights use the same change of variables as before with \(D\) set to the identity on \(N\).
+
+## Fields whose block decomposition varies
+
+Suppose every value of a smooth quartic solution is an orthogonal sum of real pure cubes and harmonic binary cubes, allowing zero modes, variable weights and variable factors. On a connected open domain the whole field is constant.
+
+On an open patch of constant active rank, let \(P\) be the smooth orthogonal projector onto the span of the products. Differentiating \(C=C(P\cdot,P\cdot,P\cdot)\) shows that every first jet with at least two normal cubic slots is zero. Thus all four-normal kernel components vanish on the patch. For a normal \(n\), the crossed cubic entries determine \(v\mapsto(dP_v)n\) on the active space by
+\[
+ J_v(n,u,w)=C((dP_v)n,u,w).
+\]
+The kernel description makes this map a sum of scalar quarter turns on the harmonic planes and zero on the real lines. It is skew. It also gives \(dP_n=0\), since the jet in direction \(n\) with one normal and two active cubic slots vanishes and the active cubic has full support on the active space.
+
+Consequently \(\langle(dP_w)w,w\rangle=0\) for every \(w\). The polarized Killing equation, constant trace and constant squared norm imply \(dP=0\), by the [dimension-independent projector calculation](../quartic-rigidity/MovingPlaneRigidity.md). The crossed kernels now vanish, and their associated normal derivatives vanish with them. The first jet is zero on every such patch. The locally constant rank locus is dense, and continuity gives \(DC=0\) everywhere. Connectedness concludes the proof.
+
+The general deductions use the exact finite minors and the support decomposition. A Lean certification of the finite minors is pending.
