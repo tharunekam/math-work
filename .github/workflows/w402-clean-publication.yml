@@ -87,6 +87,27 @@ jobs:
                    "head": head, "base": spec["base"], "objects": pack, "files":rows}
           (output / "clean-tree.json").write_text(json.dumps(clean, indent=2)+"\n", encoding="utf-8")
           print("W402_CLEAN_OBJECTS " + json.dumps(clean), flush=True)
+          # Replay a partial landing against a local fixture with the two separately accepted reductions.
+          # Every reconstructed final tree must match the original clean seven-file tree exactly.
+          publisher.git(canonical, "checkout", "--detach", spec["base"])
+          reductions = data["files"][:2]
+          for item in reductions:
+              target = canonical / item["path"]
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes((worker / item["source"]).read_bytes())
+          publisher.git(canonical, "add", "--", *(item["path"] for item in reductions))
+          publisher.git(canonical, "-c", "user.name=W402 regression", "-c", "user.email=w402@math-fleet.invalid",
+                        "commit", "-m", "Test fixture containing the two accepted reductions")
+          partial = publisher.oid(canonical, "HEAD")
+          scratch = output / "partial-landing-regression"
+          scratch.mkdir()
+          complete, transition = publisher.reconstruct_tree(canonical, worker, data, {**spec, "base": partial}, scratch)
+          result = publisher.check_tree(canonical, data, partial, complete)
+          assert result == rows and transition["tree"] == pack["tree"]
+          changes = publisher.git(canonical, "diff", "--name-only", partial, complete).decode().splitlines()
+          assert sorted(changes) == sorted(f["path"] for f in data["files"][2:])
+          (scratch/"result.json").write_text(json.dumps({"remaining":changes,"tree":transition["tree"]}, indent=2)+"\n")
+          print("W402_PARTIAL_LANDING_REGRESSION "+json.dumps({"remaining":len(changes),"tree":transition["tree"]}))
           PY
       - name: Retain the exact seven-file commit and all its new Git objects
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

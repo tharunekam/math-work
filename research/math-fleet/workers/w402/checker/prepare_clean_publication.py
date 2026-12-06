@@ -94,17 +94,25 @@ def reconstruct_tree(canonical, worker, manifest, spec, output):
         raise ValueError("reconstruction must start at the exact clean canonical base")
     stamp = datetime.strptime(spec["created_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%dT%H:%M:%SZ")
     files = manifest["files"]
-    paths = [item["path"] for item in files]
+    additions = []
     for item in files:
-        path = canonical / item["path"]
-        if path.exists() or git(canonical, "ls-tree", base, "--", item["path"]):
-            raise ValueError("submission path already present at the canonical base: " + item["path"])
+        name = item["path"]
+        path = canonical / name
         content = (worker / item["source"]).read_bytes()
         if len(content) != item["bytes"] or sha(content) != item["sha256"]:
-            raise ValueError("source changed before clean commit: " + item["path"])
+            raise ValueError("source changed before clean commit: " + name)
+        if git(canonical, "ls-tree", base, "--", name):
+            if git(canonical, "show", base+":"+name) != content:
+                raise ValueError("canonical source conflicts with the checked proof: " + name)
+            continue
+        if path.exists():
+            raise ValueError("untracked path would be overwritten: " + name)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    git(canonical, "add", "--", *paths)
+        additions.append(name)
+    if not additions:
+        raise ValueError("all seven exact sources are already canonical")
+    git(canonical, "add", "--", *additions)
     tree = git(canonical, "write-tree").decode().strip()
     identity = dict(os.environ)
     for role in ["AUTHOR", "COMMITTER"]:
@@ -130,13 +138,23 @@ def check_tree(canonical, manifest, base, head):
     parents = git(canonical, "show", "-s", "--format=%P", head).decode().strip().split()
     if parents != [base]:
         raise ValueError("the clean commit must have exactly the requested canonical parent")
-    expected = {f["path"] for f in manifest["files"]}
+    expected = set()
+    for item in manifest["files"]:
+        path = item["path"]
+        if git(canonical, "ls-tree", base, "--", path):
+            previous = git(canonical, "show", base+":"+path)
+            if len(previous) != item["bytes"] or sha(previous) != item["sha256"]:
+                raise ValueError("existing canonical file differs from the accepted source: " + path)
+        else:
+            expected.add(path)
+    if not expected:
+        raise ValueError("no new checked sources remain to submit")
     changed = git(canonical, "diff-tree", "-r", "--no-commit-id", "--name-status", "-z", base, head)
     fields = changed.decode().split("\0")
     if fields.pop() != "" or len(fields) != 2 * len(expected):
         raise ValueError("unexpected changes in the clean tree")
     if {p for status, p in zip(fields[::2], fields[1::2]) if status == "A"} != expected:
-        raise ValueError("the clean tree must contain only the seven new submission files")
+        raise ValueError("the clean tree must add exactly the remaining accepted files")
     for r in manifest["checked_paths"][:3]:
         if oid(canonical, base + ":" + r["p"]) != r["blob"]:
             raise ValueError("the registered upstream prerequisite or checker changed: " + r["p"])
