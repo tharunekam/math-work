@@ -1,0 +1,61 @@
+name: W104 quadratic trace collision orbit core
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-quadratic-trace-collision.yml'
+      - 'research/math-fleet/workers/w104/runs/rotation-self-inverse/quadratic-trace-collision/**'
+concurrency:
+  group: w104-quadratic-trace-collision
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Check out exact research core
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/rotation-self-inverse/quadratic-trace-collision
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/bootstrap"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/bootstrap/cache.log" 2>&1
+      - name: Compile, reimport and strictly audit orbit and closed arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/trace-collision-evidence"
+          cd formal
+          lake env python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/rotation-self-inverse/quadratic-trace-collision/check.py"
+      - name: Preserve arithmetic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-quadratic-trace-collision-${{ github.sha }}
+          path: trace-collision-evidence/
+          if-no-files-found: error
