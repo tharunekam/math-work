@@ -1,13 +1,16 @@
 "use strict";
 const {makeTangent}=require("./tangent");
+const {anchorCut}=require("./anchor-cut");
 const {naturalCut}=require("./natural-cut");
 const natural=require("../natural-normalized-21-169.json");
 const occupancies=require("../natural-occupancy-21-36.json");
 const {makePermanent}=require("./half-permanent");
-const {makePermanentLower}=require("./scaled-half-permanent");
+const {makeColexLower}=require("./colex-lower");
 function verifyShard(packet,options={}){
  let positiveOracle=null;
  const {n,first,groups}=packet;
+ const fixed=packet.fixedPrefix||[first];
+ if(fixed[0]!==first||fixed.length>n-1||new Set(fixed).size!==fixed.length||fixed.some(x=>!Number.isInteger(x)||x<1||x>=n))throw Error("invalid fixed prefix");
  if(!Number.isInteger(n)||n<4||n>69||!Number.isInteger(first)||first<1||first>=n)throw Error("shard");
  const row=natural.rows.find(r=>r.order===n),occ=occupancies.find(r=>r.n===n);
  if(!row||occ&&occ.naturalPermanent!==row.permanent)throw Error("natural reference");
@@ -20,7 +23,7 @@ function verifyShard(packet,options={}){
  let strict=0n,equal=0n,open=0n,leaves=0,min=null;
  function proof(c,unresolved){
    const f=Array(n).fill(0),prefix=c.prefix;
-   if(!prefix.length||prefix[0]!==first)throw Error("wrong first band");
+   if(prefix.length<fixed.length||fixed.some((v,i)=>v!==prefix[i]))throw Error("wrong first band");
    let node=root;for(let i=0;i<prefix.length;i++){
      const d=prefix[i];if(!Number.isInteger(d)||d<=0||d>=n||f[d]||node.leaf)throw Error("overlap");
      f[d]=i+1;node=node[d]||(node[d]={});
@@ -31,9 +34,11 @@ function verifyShard(packet,options={}){
    if(c.natural){
      if(!occ||naturalCut(f,occ)!==c.natural)throw Error("natural plane");
      if(c.natural==="identity minimum"){equal++;strict+=count-1n;}else strict+=count;
+   }else if(c.anchor){
+     if(anchorCut(f,row.permanent)!==c.anchor)throw Error("unverified cofactor anchor");strict+=count;
    }else if(c.certifiedLower){
      if(f.slice(1).some(x=>x===0))throw Error("incomplete lower-bound leaf");
-     const value=makePermanentLower(n)(f);if(String(value)!==c.certifiedLower||value<=BigInt(row.permanent))throw Error("unverified lower-bound leaf");
+     const value=makeColexLower(n)(f);if(String(value)!==c.certifiedLower||value<=BigInt(row.permanent))throw Error("unverified lower-bound leaf");
      strict+=count;
    }else if(c.exact){
      if(f.slice(1).some(x=>x===0))throw Error("incomplete exact leaf");
@@ -48,8 +53,8 @@ function verifyShard(packet,options={}){
  }
  for(const c of packet.cuts)proof(c,false);
  for(const prefix of packet.open)proof({prefix},true);
- if(strict+equal+open!==fac[n-2]||equal>1n||equal>0n&&first!==1)throw Error("coverage");
- return {n,first,leaves,strict:String(strict),identity:String(equal),open:String(open),references:planes.length,leastBlockLogLowerTrillionths:min===null?null:String(min)};
+ if(strict+equal+open!==fac[n-1-fixed.length]||equal>1n||equal>0n&&first!==1)throw Error("coverage");
+ return {n,first,...(fixed.length>1?{fixedPrefix:fixed}:{}),leaves,strict:String(strict),identity:String(equal),open:String(open),references:planes.length,leastBlockLogLowerTrillionths:min===null?null:String(min)};
 }
 module.exports={verifyShard};
 if(require.main===module){

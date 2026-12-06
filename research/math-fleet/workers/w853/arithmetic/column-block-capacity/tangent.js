@@ -17,7 +17,16 @@ function logMantissa(num,den){
   return [2n*lo,2n*hi+1n];
 }
 const log2=logMantissa(2n,1n);
+const smallLogCache=new Map();
 function logBounds(num,den){
+  if(num<=0n||den<=0n)throw Error("positive log inputs");
+  if(num>16777215n||den>16777215n)return calculateLogBounds(num,den);
+  const key=Number(num)*16777216+Number(den);
+  let value=smallLogCache.get(key);
+  if(value===undefined){value=calculateLogBounds(num,den);smallLogCache.set(key,value);}
+  return value;
+}
+function calculateLogBounds(num,den){
   if(num<=0n||den<=0n)throw Error("positive log inputs");
   if(num<den){let [lo,hi]=logBounds(den,num);return [-hi,-lo];}
   let k=BigInt(num.toString(2).length-den.toString(2).length);

@@ -2,17 +2,17 @@
 const {search}=require("./prefix-search");
 const {verifyShard}=require("./verify-prefix-shard");
 const {makePermanent}=require("./half-permanent");
-const {makePermanentLower}=require("./scaled-half-permanent");
+const {makeColexLower}=require("./colex-lower");
 const natural=require("../natural-normalized-21-169.json");
-function build(n,first){
-  const q=search(n,first,12000,n-3);
+function build(n,first,fixedPrefix=[first]){
+  const q=search(n,first,12000,n-3,fixedPrefix);
   const reference=natural.rows.find(r=>r.order===n);
   const exact=[];let oracle=null;
   for(const prefix of q.open){
     const rest=[];for(let d=1;d<n;d++)if(!prefix.includes(d))rest.push(d);
     if(rest.length!==2)throw Error("search budget left a prefix of depth "+prefix.length);
     if(!oracle){
-      oracle=n>=24?makePermanentLower(n):makePermanent(n);
+      oracle=n>=24?makeColexLower(n):makePermanent(n);
       const ref=BigInt(reference.permanent),baseline=oracle(Array.from({length:n},(_,i)=>i));
       if(baseline>ref||baseline*1000000n<ref*999999n||(n<24&&baseline!==ref))throw Error("natural calibration");
     }
