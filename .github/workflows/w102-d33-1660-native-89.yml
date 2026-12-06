@@ -1,0 +1,49 @@
+name: W102 D33 primary 1660 native arc census
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-native-1660-72/requests/*.json'
+permissions:
+  contents: write
+concurrency:
+  group: w102-d33-1660-native-89
+  cancel-in-progress: false
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[W102 D33 native 1660] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env:
+      REQUESTS: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-native-1660-72/requests
+      OPERATOR: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-native-1660-72/operator.mjs
+      SCIENCE: ca4744e78ff3302a5bf967b5a00978b4760d025a
+      NODE_OPTIONS: --max-old-space-size=1450
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Check out triggering W102 request for scoped checkpoints
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: operation
+          fetch-depth: 2
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-native-1660-72
+      - name: Check out immutable mathematical source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: science
+          ref: ca4744e78ff3302a5bf967b5a00978b4760d025a
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102
+      - name: Validate trigger and run physical native census
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C operation rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C science rev-parse HEAD)" = "$SCIENCE"
+          printf '%s  %s\n' 'd4de5ce1b4e3bb94f487e97f922d375693ba33d65fef4a637b6524748ff86884' "operation/$OPERATOR" | sha256sum --check -
+          mapfile -t changed < <(git -C operation diff-tree --no-commit-id -r --diff-filter=A --name-only "$GITHUB_SHA^" "$GITHUB_SHA" -- "$REQUESTS")
+          test "${#changed[@]}" -eq 1
+          node "operation/$OPERATOR" "$PWD/operation" "$PWD/science" "${changed[0]}"
