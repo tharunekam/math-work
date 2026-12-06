@@ -6,6 +6,7 @@ const natural=require("../natural-normalized-21-169.json");
 const occupancies=require("../natural-occupancy-21-36.json");
 const {makePermanent}=require("./half-permanent");
 const {makeColexLower}=require("./colex-lower");
+const {exact:twoEndedPermanent}=require("./two-ended-permanent");
 function verifyShard(packet,options={}){
  let positiveOracle=null;
  const {n,first,groups}=packet;
@@ -42,7 +43,7 @@ function verifyShard(packet,options={}){
      strict+=count;
    }else if(c.exact){
      if(f.slice(1).some(x=>x===0))throw Error("incomplete exact leaf");
-     if(!positiveOracle)positiveOracle=makePermanent(n);
+     if(!positiveOracle)positiveOracle=n>24?f=>BigInt(twoEndedPermanent(n,f).permanent):makePermanent(n);
      const value=positiveOracle(f);if(String(value)!==c.exact||value<=BigInt(row.permanent))throw Error("unverified full permutation");
      strict+=count;
    }else{

@@ -29,5 +29,5 @@ if(require.main===module){
    const n=Number(args[0]),rows=[];
    for(let d=2;d<n&&100*d*(d-1)<55*n*n;d++){const r=candidate(n,d);if(r)rows.push(r);}
    console.log(JSON.stringify(rows));
- }else if(mode==="replay")console.log(JSON.stringify(replay(JSON.parse(fs.readFileSync(args[0])))));
+ }else if(mode==="replay"){const data=JSON.parse(fs.readFileSync(args[0]));const rows=Array.isArray(data)?data:Object.values(data.certificates).flat();console.log(JSON.stringify(replay(rows)));}
 }
