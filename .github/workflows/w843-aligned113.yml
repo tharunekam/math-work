@@ -1,0 +1,23 @@
+name: W843 canonical aligned cutoff 113
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-aligned113.yml'
+      - '.github/workflows/w843-aligned-certificate.yml'
+      - 'research/math-fleet/workers/w843/finite113/compact/aligned-*'
+      - 'research/math-fleet/workers/w843/finite113/alignment.json'
+      - 'research/math-fleet/workers/w843/finite-next/Alignment113.lean'
+      - 'research/math-fleet/workers/w843/finite-next/Transport.lean'
+      - 'research/math-fleet/workers/w843/finite-next/export-aligned.py'
+      - 'research/math-fleet/workers/w843/finite-next/replay-aligned.mjs'
+      - 'research/math-fleet/workers/w843/finite-next/aligned-contract.py'
+      - 'research/math-fleet/workers/w843/finite-next/generate-alignment.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  canonical:
+    uses: ./.github/workflows/w843-aligned-certificate.yml
+    with:
+      cutoff: 113

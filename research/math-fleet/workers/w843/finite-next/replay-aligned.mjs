@@ -29,8 +29,8 @@ function assembleAligned(rows, plan) {
 
 const [compact,planFile,out]=process.argv.slice(2);
 const manifest=JSON.parse(readFileSync(join(compact,"aligned-manifest.json")));
-const plan=JSON.parse(readFileSync(planFile)).at(-1);
-if(plan.cutoff!==109||plan.length!==312||manifest.cutoff!==109||manifest.length!==312)throw Error("unexpected cutoff");
+const plan=JSON.parse(readFileSync(planFile));
+if(plan.cutoff!==manifest.cutoff||plan.length!==manifest.length||!Number.isSafeInteger(plan.cutoff)||!Number.isSafeInteger(plan.length))throw Error("unexpected cutoff");
 const rows=manifest.representatives.map(({label,bytes,sha256})=>{
  const raw=readFileSync(join(compact,"profiles",label+".json"));
  if(raw.length!==bytes||createHash("sha256").update(raw).digest("hex")!==sha256)throw Error("source profile differs");

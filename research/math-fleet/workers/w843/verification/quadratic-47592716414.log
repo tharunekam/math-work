@@ -1,0 +1,36 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/QuadraticResidual.lean:86:2: error: Tactic `apply` failed: could not unify the conclusion of `le_csSup ?m.14 h`
+  sSup Exists ?i
+with the goal
+  y ≤ sSup {k | Green46.IsCoveredByResidues x k}
+
+Note: The full type of `le_csSup ?m.14 h` is
+  (fun a => ∀ m ∈ Finset.Icc 1 y, ∃ p ≤ x, Nat.Prime p ∧ m ≡ a p [MOD p]) ≤ sSup Exists
+
+x y : ℕ
+h : Green46.IsCoveredByResidues x y
+⊢ y ≤ sSup {k | Green46.IsCoveredByResidues x k}
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/QuadraticResidual.lean:120:48: error: Application type mismatch: The argument
+  Nat.cast_nonneg ?m.88
+has type
+  @OfNat.ofNat ?m.84 0 (@Zero.toOfNat0 ?m.84 instMulZeroClassOfSemiring.toZero) ≤ ↑?m.88
+but is expected to have type
+  @OfNat.ofNat ?m.79 0 (@Zero.toOfNat0 ?m.79 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ ?m.82
+in the application
+  abs_of_nonneg (Nat.cast_nonneg ?m.88)
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/QuadraticResidual.lean:121:20: error: Application type mismatch: The argument
+  sq_nonneg ?m.90
+has type
+  @OfNat.ofNat ?m.84 0 (@Zero.toOfNat0 ?m.84 instMulZeroClassOfSemiring.toZero) ≤ ?m.90 ^ 2
+but is expected to have type
+  @OfNat.ofNat ?m.79 0 (@Zero.toOfNat0 ?m.79 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ ?m.82
+in the application
+  abs_of_nonneg (sq_nonneg ?m.90)
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/QuadraticResidual.lean:120:4: error: Type mismatch: After simplification, term
+  hx
+ has type
+  |↑(Erdos687.Y x)| ≤ |↑x ^ 2|
+but is expected to have type
+  ↑(Erdos687.Y x) ≤ ↑x ^ 2
+'Fleet687.Quadratic.residual_iff_eventual' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Fleet687.Quadratic.residual_of_little_o' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+##[error]Process completed with exit code 1.

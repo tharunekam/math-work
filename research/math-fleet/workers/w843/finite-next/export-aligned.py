@@ -1,4 +1,4 @@
-"""Emit the four-source cutoff-109 proof and its eleven checked transports.
+"""Emit the source-domain cutoff proof and its checked transports.
 
 The canonical Spec, Reflection, Witness and Exact modules are the original exact
 exporter's output. Only the finite no-cover tree is replaced.
@@ -24,17 +24,17 @@ def read_module(name, path):
 def main():
     baseline, compact, out = map(lambda arg: Path(arg).resolve(), sys.argv[1:])
     manifest = json.loads((compact / "aligned-manifest.json").read_bytes())
-    plan = json.loads((SOURCE / "alignment-audit.json").read_bytes())[-1]
+    plan = json.loads((compact.parent / "alignment.json").read_bytes())
     cutoff, width = plan["cutoff"], plan["length"]
-    if (cutoff, width) != (109, 312) or plan["representatives"] != ["00", "01", "11", "12"]:
+    if (cutoff, width) != (manifest["cutoff"], manifest["length"]):
         raise ValueError("unexpected alignment family")
-    original = json.loads((compact.parent / "verified109-bigint.json").read_bytes())
+    original = json.loads((compact.parent / f"verified{cutoff}-bigint.json").read_bytes())
     core = read_module("leaf_exporter", OLD / "export_lean.py")
-    core.NAMESPACE, core.LENGTH, core.PRIMES = "Fleet687.Exact109", width, tuple(original["primes"])
+    core.NAMESPACE, core.LENGTH, core.PRIMES = f"Fleet687.Exact{cutoff}", width, tuple(original["primes"])
     out.mkdir(parents=True)
-    for module in ("WeightedCover", "Spec109", "Reflection109", "Witness109", "Exact109"):
+    for module in ("WeightedCover", f"Spec{cutoff}", f"Reflection{cutoff}", f"Witness{cutoff}", f"Exact{cutoff}"):
         shutil.copyfile(baseline / (module + ".lean"), out / (module + ".lean"))
-    for module in ("Transport", "Alignment109"):
+    for module in ("Transport", f"Alignment{cutoff}"):
         shutil.copyfile(SOURCE / (module + ".lean"), out / (module + ".lean"))
     leaves, joins = [], []
 
@@ -62,7 +62,7 @@ def main():
         src, dst = fixed(origin), fixed(target)
         joins.append(f"theorem {core.name(dst)} : BlockedFromPrimes {core.literal(reversed(dst))} :=\n"
                      f"  Fleet687.Weighted.blocked_of_transport "
-                     f"Fleet687.Alignment109.transfer_{origin}_{target} {core.name(src)}")
+                     f"Fleet687.Alignment{cutoff}.transfer_{origin}_{target} {core.name(src)}")
     for b in range(3):
         joins.append(core.branch([(2, 0), (3, b)], 5))
     joins.append(core.branch([(2, 0)], 3))
@@ -71,12 +71,12 @@ def main():
     joins.append("#print axioms no_cover_from_primes")
     leaf_modules = []
     for i in range(0, len(leaves), core.LEAVES_PER_MODULE):
-        mod = "Leaves109_" + str(i // core.LEAVES_PER_MODULE).zfill(2)
-        core.module(out, mod, ["Spec109"], leaves[i:i + core.LEAVES_PER_MODULE])
+        mod = f"Leaves{cutoff}_" + str(i // core.LEAVES_PER_MODULE).zfill(2)
+        core.module(out, mod, [f"Spec{cutoff}"], leaves[i:i + core.LEAVES_PER_MODULE])
         leaf_modules.append(mod)
-    core.module(out, "Cases109", ["Reflection109", "Alignment109", "Init.Data.Fin.Lemmas", *leaf_modules], joins)
-    modules = ["WeightedCover", "Transport", "Alignment109", "Spec109", "Reflection109",
-               "Witness109", *leaf_modules, "Cases109", "Exact109"]
+    core.module(out, f"Cases{cutoff}", [f"Reflection{cutoff}", f"Alignment{cutoff}", "Init.Data.Fin.Lemmas", *leaf_modules], joins)
+    modules = ["WeightedCover", "Transport", f"Alignment{cutoff}", f"Spec{cutoff}", f"Reflection{cutoff}",
+               f"Witness{cutoff}", *leaf_modules, f"Cases{cutoff}", f"Exact{cutoff}"]
     (out / "modules.txt").write_text("\n".join(modules) + "\n", encoding="utf-8", newline="\n")
 
 
