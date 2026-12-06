@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const p='research/math-fleet/workers/w160/vega16/ten/';
+const data=JSON.parse(readFileSync(new URL('./both-representatives.json',import.meta.url)));
+const original=JSON.parse(execFileSync('git',['show','abcc0172b5f5cb2c46cdf628388db3fb38086b33:'+p+'representative-1728351682848/original-supports/support-maps.json']));const normalized=E=>E.map(e=>e.slice().sort((a,b)=>a-b).join(',')).sort();assert.deepEqual(normalized(data.registered_edges),normalized(original.original_edges));const P=JSON.parse(execFileSync('git',['show','fd0c2ae1484a56fde8df752d56540048f8eb9a5e:'+p+'polytope.json']));for(const r of data.templates)assert.deepEqual(normalized(r.edges),normalized(P.graphs.find(g=>g.key===r.representative).edges));
+function checkTemplates(q){const host=new Set(q.registered_edges.map(([x,y])=>[x,y].sort((a,b)=>a-b).join(",")));if(host.size!==41||q.templates.length!==2)throw Error("unexpected graphs");let checked=0;for(let g of q.templates){if(g.edges.length!==(g.representative===735071281600?17:16)||g.images.length!==16)throw Error("template");let ds=new Set;for(let r of g.images){if(ds.has(r.deleted_vertex)||!Number.isInteger(r.deleted_vertex)||r.deleted_vertex<0||r.deleted_vertex>=16||r.image.length!==10||r.image.some(y=>!Number.isInteger(y)||y<0||y>=16||y===r.deleted_vertex))throw Error("deletion map");ds.add(r.deleted_vertex);for(let [u,v]of g.edges){if(!host.has([r.image[u],r.image[v]].sort((a,b)=>a-b).join(",")))throw Error("image of edge");checked++;}}}if(checked!==q.verified_edges)throw Error("quantity");return {homomorphisms:32,checked_edges:checked};}
+console.log(JSON.stringify(checkTemplates(data)));
