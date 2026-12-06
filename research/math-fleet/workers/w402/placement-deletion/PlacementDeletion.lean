@@ -13,6 +13,47 @@ instance (n : ℕ) (E : EdgeList) : DecidableRel (patternGraph n E).Adj := fun i
   change Decidable (i ≠ j ∧ ((i.val, j.val) ∈ E ∨ (j.val, i.val) ∈ E))
   infer_instance
 
+/-- The certificate labels act by an embedding on the named vertices. -/
+def labelEmbedding {V : Type} {G : SimpleGraph V} {a b : V} {xs : List V} {n : ℕ} {E : EdgeList}
+    (p : Placement G a b xs n E) : Fin n ↪ V :=
+  ⟨fun i => name xs a i.val, fun {i j} eq => Fin.ext (placement_name_injective p i.isLt j.isLt eq)⟩
+
+theorem pattern_edge_holds {V : Type} {G : SimpleGraph V} {a b : V} {xs : List V} {n : ℕ}
+    {E : EdgeList} (p : Placement G a b xs n E) {i j : Fin n} (edge : (patternGraph n E).Adj i j) :
+    G.Adj (labelEmbedding p i) (labelEmbedding p j) := by
+  change i ≠ j ∧ ((i.val, j.val) ∈ E ∨ (j.val, i.val) ∈ E) at edge
+  rcases edge.2 with forward | backward
+  · exact (p.edges_hold _ forward).2.2
+  · exact (p.edges_hold _ backward).2.2.symm
+
+def highEdgeOK (n : ℕ) (E : EdgeList) (x y : ℕ) : Bool :=
+  if hx : x < n then
+    if hy : y < n then
+      let F := patternGraph n E
+      let u : Fin n := ⟨x,hx⟩
+      let v : Fin n := ⟨y,hy⟩
+      decide (F.Adj u v ∧ 4 ≤ F.degree u ∧ 4 ≤ F.degree v)
+    else false
+  else false
+
+theorem highEdgeOK_impossible {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} {xs : List V} {n x y : ℕ} {E : EdgeList} (p : Placement G a b xs n E)
+    (independent : ∀ u v, G.Adj u v → 4 ≤ G.degree u → 4 ≤ G.degree v → False)
+    (ok : highEdgeOK n E x y = true) : False := by
+  by_cases hx : x < n
+  · by_cases hy : y < n
+    · have facts : (patternGraph n E).Adj ⟨x,hx⟩ ⟨y,hy⟩ ∧
+          4 ≤ (patternGraph n E).degree ⟨x,hx⟩ ∧ 4 ≤ (patternGraph n E).degree ⟨y,hy⟩ := by
+        simpa only [highEdgeOK,dif_pos hx,dif_pos hy,decide_eq_true_eq] using ok
+      let f := labelEmbedding p
+      have cover {i j : Fin n} (e : (patternGraph n E).Adj i j) : G.Adj (f i) (f j) :=
+        pattern_edge_holds p e
+      exact independent _ _ (cover facts.1)
+        (facts.2.1.trans (degree_of_embedding _ G f (fun e => cover e) _))
+        (facts.2.2.trans (degree_of_embedding _ G f (fun e => cover e) _))
+    · simp only [highEdgeOK,dif_pos hx,dif_neg hy,Bool.false_eq_true] at ok
+  · simp only [highEdgeOK,dif_neg hx,Bool.false_eq_true] at ok
+
 def maskSet (n mask : ℕ) : Finset (Fin n) :=
   Finset.univ.filter fun i => mask.testBit i.val
 
@@ -43,13 +84,8 @@ theorem deletionOK_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRe
   let F := patternGraph n E
   let cut := maskSet n cutMask
   let marked := maskSet n markMask
-  let f : Fin n ↪ V :=
-    ⟨fun i => name xs a i.val, fun {i j} eq => Fin.ext (placement_name_injective p i.isLt j.isLt eq)⟩
-  have edges {i j : Fin n} (edge : F.Adj i j) : G.Adj (f i) (f j) := by
-    change i ≠ j ∧ ((i.val, j.val) ∈ E ∨ (j.val, i.val) ∈ E) at edge
-    rcases edge.2 with forward | backward
-    · exact (p.edges_hold _ forward).2.2
-    · exact (p.edges_hold _ backward).2.2.symm
+  let f := labelEmbedding p
+  have edges {i j : Fin n} (edge : F.Adj i j) : G.Adj (f i) (f j) := pattern_edge_holds p edge
   have labels := placement_names p
   have pairSize := congrArg List.length p.pair
   simp only [List.length_take, List.length_cons, List.length_nil] at pairSize
@@ -93,6 +129,8 @@ theorem deletionOK_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRe
     have zB : z ≠ b := fun eq => fresh ⟨1, by omega⟩ (labels.2.trans eq.symm)
     exact ordinary z zA zB
 
+#print axioms pattern_edge_holds
+#print axioms highEdgeOK_impossible
 #print axioms deletionOK_sound
 
 end W402.EdgeMinimal

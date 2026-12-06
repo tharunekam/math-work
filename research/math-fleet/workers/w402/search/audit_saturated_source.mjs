@@ -280,7 +280,7 @@ export function auditLean(source, supplied = {}) {
       const host=old.slice();
       if(j===n) host.push(0);
       host[p]|=1<<j;host[j]|=1<<p;
-      supplied.onExtension?.(i,host);
+      supplied.onExtension?.(i,host,j);
       const np=sequence(host[p],host.length),nj=sequence(host[j],host.length);
       let forced=false;
       for(const [center,neighbors] of [[p,np],[j,nj]]) if(center<2&&neighbors.length>=3) {
