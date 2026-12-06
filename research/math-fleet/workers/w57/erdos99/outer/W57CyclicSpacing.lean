@@ -5,7 +5,7 @@ import Mathlib.Data.Finset.Sort
 namespace W57.CyclicSpacing
 
 /-- The last-to-first step includes the missing turn at the argument cut. -/
-def gap {n : ℕ} (a : Fin (n + 1) → ℝ) (i : Fin (n + 1)) : ℝ :=
+noncomputable def gap {n : ℕ} (a : Fin (n + 1) → ℝ) (i : Fin (n + 1)) : ℝ :=
   a (finRotate _ i) - a i + if i = Fin.last n then 2 * Real.pi else 0
 
 theorem sum_gap {n : ℕ} (a : Fin (n + 1) → ℝ) :

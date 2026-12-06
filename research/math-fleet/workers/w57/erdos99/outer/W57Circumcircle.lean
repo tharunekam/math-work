@@ -3,7 +3,7 @@ import Mathlib
 namespace W57.Circumcircle
 
 /-- The signed determinant of two planar vectors in complex coordinates. -/
-def det (p q : ℂ) : ℝ := p.re * q.im - p.im * q.re
+noncomputable def det (p q : ℂ) : ℝ := p.re * q.im - p.im * q.re
 
 private theorem coordinate_identity (a b x y s t : ℝ)
     (hw : (a + x) ^ 2 + (b + y) ^ 2 = a ^ 2 + b ^ 2)

@@ -4,7 +4,7 @@ import W57LatticeGaps
 namespace W57.SharpBuckets
 
 /-- The bin index for arcs of length 13/2 on the radius-D circle. -/
-def arcBin (D : ℝ) (p : ℂ) : ℕ := ⌊(p.arg + Real.pi) * D / (13 / 2 : ℝ)⌋₊
+noncomputable def arcBin (D : ℝ) (p : ℂ) : ℕ := ⌊(p.arg + Real.pi) * D / (13 / 2 : ℝ)⌋₊
 
 private theorem ordered_three {α : Type*} {Q : α → Prop} (f : α → ℝ) {x y z : α}
     (hx : Q x) (hy : Q y) (hz : Q z) (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
