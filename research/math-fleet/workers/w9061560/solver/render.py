@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+from more_splits import additional_splits
 from pack_fixture import DECODER, parse, render
 
 DONOR='7ea864b5829ada58849c37774c02feb6ed683ee6'
@@ -28,18 +29,20 @@ def main(a):
     assert gitblob(donor)==DONOR
     text=donor.decode()
     support=text[text.index('namespace OMA.W315FirstRed'):text.index('lemma k (g h c : Nat)')]
+    depth=len(a.rounds)-1
+    support=additional_splits(support,depth)
     tree,stat=render(parse(a.tree.read_bytes()),a.mode)
     assert stat['slow_blocks']==0
     rounds=' '.join(str(x) for x in a.rounds)
     if a.mode=='base92':
         kernel=DECODER+f'''\nlemma kS (g h : Nat) (code : String) {{s : Nat × Nat}}
-    (hk : reject3 218 g {rounds} h (unpackCode code) s = true := by decide +kernel) : ClosedState 218 s :=
-  reject3_sound (by decide) hk
+    (hk : reject{depth} 218 g {rounds} h (unpackCode code) s = true := by decide +kernel) : ClosedState 218 s :=
+  reject{depth}_sound (by decide) hk
 '''
     else:
         kernel=f'''lemma k (g h c : Nat) {{s : Nat × Nat}}
-    (hk : reject3 218 g {rounds} h c s = true := by decide +kernel) : ClosedState 218 s :=
-  reject3_sound (by decide) hk
+    (hk : reject{depth} 218 g {rounds} h c s = true := by decide +kernel) : ClosedState 218 s :=
+  reject{depth}_sound (by decide) hk
 '''
     red=sum(1<<x for x in [108,110]);blue=sum(1<<x for x in [97,103,109,217])
     body=f'''
@@ -78,4 +81,4 @@ theorem OMA.solution : OMA.R_{PARENT}.H4 :=
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('donor',type=Path);p.add_argument('tree',type=Path);p.add_argument('out',type=Path)
-    p.add_argument('--mode',choices=['hex','base92'],default='base92');p.add_argument('--rounds',type=int,nargs=4,default=[3,2,2,5]);main(p.parse_args())
+    p.add_argument('--mode',choices=['hex','base92'],default='base92');p.add_argument('--rounds',type=int,nargs='+',default=[3,2,2,5]);main(p.parse_args())

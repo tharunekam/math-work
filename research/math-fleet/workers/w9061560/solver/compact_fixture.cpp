@@ -21,7 +21,7 @@ struct Bits {
     int first()const{for(int i=0;i<4;i++)if(w[i])return 64*i+__builtin_ctzll(w[i]);return N;}
 };
 struct State {Bits red,blue;};
-vector<Bits> wins;int rounds[]={3,2,2,5};
+vector<Bits> wins;vector<int> rounds;
 // False means the original checker has definitely generated a red/blue conflict.
 bool advance(State& s,int rounds){
     if(s.red.intersects(s.blue))return false;
@@ -47,7 +47,7 @@ int pick(const State&s){int p=N;
     if(p==N)for(int i=0;i<N;i++)if(!s.red.member(i)&&!s.blue.member(i))return i;
     return p;
 }
-bool closes(State s,int stage){if(!advance(s,rounds[stage]))return true;if(stage==3)return false;
+bool closes(State s,int stage){if(!advance(s,rounds[stage]))return true;if(stage+1==int(rounds.size()))return false;
     int p=pick(s);if(p==N)return false;State r=s;r.red.add(p);s.blue.add(p);
     return closes(r,stage+1)&&closes(s,stage+1);
 }
@@ -59,11 +59,11 @@ void compact(int i,State s){
     if(p==255){++failures;output.push_back(254);return;}
     output.push_back(p);State r=s;r.red.add(p);s.blue.add(p);compact(i+1,r);compact(stops[i+1],s);
 }
-int main(int argc,char**argv){if(argc!=9){cerr<<"units in.tree out.tree subtree_limit rounds0 rounds1 rounds2 rounds3\n";return 1;}
+int main(int argc,char**argv){if(argc<6||argc>16){cerr<<"units in.tree out.tree subtree_limit rounds0 rounds1 rounds2 rounds3\n";return 1;}
     for(int d=1;14*d<N;d++)for(int a=0;a+14*d<N;a++){Bits w;for(int k=0;k<15;k++)w.add(a+k*d);wins.push_back(w);}
     State state;ifstream u(argv[1]);int x,b;while(u>>x>>b)(b==1?state.red:state.blue).add(x);
     ifstream f(argv[2],ios::binary);selectors.assign(istreambuf_iterator<char>(f),istreambuf_iterator<char>());stops.resize(selectors.size());if(parse(0)!=int(selectors.size()))throw runtime_error("trailing decisions");
-    threshold=stoi(argv[4]);for(int i=0;i<4;i++)rounds[i]=stoi(argv[5+i]);compact(0,state);
+    threshold=stoi(argv[4]);for(int i=5;i<argc;i++)rounds.push_back(stoi(argv[i]));compact(0,state);
     ofstream o(argv[3],ios::binary);o.write(reinterpret_cast<char*>(output.data()),output.size());
     cout<<"initial "<<selectors.size()<<" compact "<<output.size()<<" tested "<<tests<<" leaves without closure "<<failures<<'\n';return failures?2:0;
 }

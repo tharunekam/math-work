@@ -14,7 +14,7 @@ def decode(source):
     prefix, _, expr = source_parts[0].partition('theorem closed')
     assert expr
     expr = expr.partition(':=')[2].strip()
-    rounds = list(map(int, re.search(r'reject3 218 g (\d+) (\d+) (\d+) (\d+) h', prefix).groups()))
+    rounds = list(map(int, re.search(r'reject[3-8] 218 g ([0-9 ]+) h', prefix)[1].split()))
     masks = [int(re.search(fr'def root{color}\d+ : Nat := (0x[0-9a-f]+)',prefix)[1],16) for color in 'RB']
     assert not masks[0] & masks[1]
     assert all(mask.bit_length() <= 218 for mask in masks)
