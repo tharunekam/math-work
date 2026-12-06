@@ -1,0 +1,43 @@
+# Reducing the marked support obstruction to three disjoint edges
+
+Use the notation of the marked-deficit certificate in the same directory. All restrictions considered here have even deficit. Write m(i) for the mark of i. For a color z, delete its marked vertices and consider only its effective edges. If two edges from a to x,y have color z, the marks of a,x,y are distinct and the edge xy has color z or m(a).
+
+Three neighbors of a have mutually distinct marks different from z and m(a). Their mutual edges all have color z or m(a). A triangle using both would have odd marked deficit, so they induce a monochromatic triangle. On a and its three neighbors the palette then consists of the four marks and z, giving odd deficit five. Every effective graph consequently has maximum degree two. A four-cycle is impossible: the two opposite centers force the same joining edge of their two common neighbors to be both centers' marks, although the centers themselves are neighbors of the same vertex and have different marks. Here a diagonal of the cycle cannot be z by the degree bound. In a five-cycle every pair of marks is distinct, and every diagonal is the intervening vertex's mark. Its palette consists of five marks and z, so its deficit is nine.
+
+## An induced path on five vertices is impossible
+
+Label the path 0,1,2,3,4 in order and its marks a,b,c,d,e. The distance-two edges 02,13,24 have colors b,c,d. Write x,y,w for the colors of 03,14,04. Marks at distance one or two are distinct.
+
+If a=d, adding 3 to the set {0,2,4} adds four available positions and only one new color, z. The mark d and edge 03 already have color a, and 32,34 both have color z, absent before. This contradicts evenness. Reversal excludes b=e. On either four consecutive vertices there are four distinct marks and z, and parity forces the remaining endpoint chord to be new. Thus x is outside a,b,c,d,z, and y outside b,c,d,e,z.
+
+If a=e then w=a, while x and y are fresh outside all marks and z. On {0,1,3,4}, its three marks and the colors z,c account for five colors before considering x,y. Evenness forces x=y. The full five anchors then have six colors and odd deficit nine.
+
+In the remaining case all five marks are distinct. The palette on {0,2,4} contains all five marks before considering w, so w is new. Since the path is induced, w is also distinct from z. On {0,1,2,4}, the four marks and z,d,w already give seven colors, and y must be new beyond these. Reversing the path gives the same conclusion for x. On {0,1,3,4}, excluding x,y, its four marks and z,c,w give seven colors. Thus x=y, and the full five anchors have eight colors and odd deficit seven.
+
+## An induced two-edge path and a separate edge are impossible
+
+Let 01,12,34 be precisely the z-edges and put b=m(1), x=color(13), y=color(14). Then 02=b. For j=3,4, adding 1 to {0,2,j} adds four positions. Its mark b was already present on 02, and z is new. Thus color(1j) must also be new beyond that entire side's palette and z. In particular b differs from m(3) and m(4), and those two differ because 34 is an effective z-edge.
+
+If x=y, their joining edge 34 would have color x or b by the wedge rule, a contradiction. On {1,3,4}, the three distinct marks and z give four existing colors; x can only equal the opposite mark m(4) among these four, and y can only equal m(3). Since x,y are distinct, evenness therefore forces both to equal their opposite marks, or both to be fresh outside all five marks and z. Adding 1 to {0,2,3,4} adds five positions, while b and z are both already present. Exactly one of x,y is new, so neither equals the opposite mark. Relabel 3,4 to make y new and x old.
+
+No edge ij with i in {0,2} and j in {3,4} can have color b. If their marks agree the edge equals their shared mark, which differs from b. Otherwise on {1,i,j} the three distinct marks and the colors z and fresh color(1j) would give exactly five colors. For each i in {0,2}, adding 1 to {i,3,4} therefore adds both b and y, while z is old. Four new positions require x to be old for each i. As x is fresh outside all marks and absent from {0,2,3}, both 04 and 24 have color x. Their joining edge 02 has color b, which differs from both x and m(4), contradicting the wedge rule.
+
+## Consequence for the universal pivot
+
+A color giving odd absence count has no isolated triangle component in its effective graph, since a triangle has four independent sets. Thus this graph is triangle-free and has maximum degree two. Its restriction to any five nonisolated vertices, when induced with no isolates, is a five-cycle, a five-vertex path or a three-vertex path plus an edge. All three are impossible by the preceding arguments. On six nonisolated vertices a path or cycle component of order at least five contains an induced five-vertex path (or is a five-cycle). A component of order three or four together with another edge gives an induced three-vertex path plus an edge. This leaves only three disjoint edges. The principal finite verifier rules out an all-even completion of these three disjoint edges; its larger five- and six-vertex catalogs offer an independent check of the handwritten steps.
+
+Consequently a pivotal color for a minimal odd witness of at least seven anchors can have at most four effective vertices and at most two marks, a contradiction. The remaining maximum deficit computation on six freely chosen anchors is unchanged.
+
+## Parity on six anchors
+
+Suppose every proper rooted restriction of six anchors has even deficit. Summing all restriction deficits modulo two now gives the full deficit modulo two. As before, a color contributes one if its effective graph, after deleting its own marks, has an odd number of independent sets. Such a graph has no isolated vertex and no triangle component. The preceding path obstructions apply to every proper restriction.
+
+A contributing color with no marks therefore consists of three matching edges on the six anchors: other triangle-free no-isolate graphs of maximum degree two on six vertices contain one of the forbidden proper patterns. A contributing color with one mark would have five nonisolated effective vertices, which is impossible. A contributing color with two marks has exactly four nonisolated effective vertices. They form two disjoint edges or a four-vertex path; a four-vertex path has eight independent sets. Two effective edges, together with the forced same-color edge joining the two marked anchors, constitute an ordinary perfect matching. Conversely an ordinary perfect-matching color marks either no anchors, or both endpoints of one of its three edges and no other anchors. Its effective graph comprises respectively three or two disjoint edges, both giving odd independent-set count. Hence the full deficit has the same parity as the number of ordinary perfect-matching colors.
+
+## The two remaining finite verifications
+
+If a fixed unmarked color induces three disjoint edges on six anchors and *all* rooted restrictions are even, there must therefore be a second ordinary perfect-matching color. The two disjoint perfect matchings form an alternating six-cycle. Label the vertices cyclically so the two matchings are 01/23/45 and 12/34/50. The first color is absent from the six marks. The second is either absent or marks both endpoints of one of its matching edges. The program six-matchings.mjs enumerates the marker partitions with classes of size one or two and these possibilities, fixes both matchings, and fills the nine remaining edge positions. It tests only the parity of proper restrictions. Across 106 starting cases and 476 search nodes there is exactly one solution up to the naming of fresh colors under these fixed labels: six distinct private marks, the six distance-two chords of one color, and the three antipodal chords of one other color. Its full deficit is eleven, excluding an all-even completion.
+
+For a six-anchor minimal odd deficit of at least thirteen, at most eight colors can occur. At least one ordinary perfect-matching color exists by the parity identity. Prescribe it on 01/23/45 and allow either a fresh color or the common mark of one pair. On these 106 starting cases six-matchings.mjs checks all proper restrictions for evenness and the full one for oddness. It visits 5,563 search nodes and finds no completion.
+
+The code standardizes a fresh color by the first edge that introduces it. The finite palette in the first calculation may have up to 21 colors, the actual number of positions. The stored output records the unique coloring and both full search counts. This replaces both uses of the larger principal enumeration; the independent larger results remain available for verification.
