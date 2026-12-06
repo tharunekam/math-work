@@ -1,0 +1,39 @@
+name: W47 exact dyadic primitive characteristic
+on:
+  push:
+    branches: [verification/w47-dyadic4096-certificate]
+    paths: ['.github/workflows/w47-dyadic4096.yml']
+permissions:
+  contents: read
+jobs:
+  prime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 4e09bd89fc3c640f1bbb5692d2d67f4e256dc29a
+      - name: Generate PARI certificate and check independently
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pari-gp
+          mkdir results
+          gp --version 2>&1 | tee results/version.txt
+          python3 -I -u research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/check-dyadic-4096.py results | tee results/receipt.json
+          python3 -I - <<'PY'
+          from pathlib import Path
+          from importlib.util import spec_from_file_location,module_from_spec
+          import json
+          spec=spec_from_file_location("affine","research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square/check_five_ecpp.py")
+          verifier=module_from_spec(spec)
+          spec.loader.exec_module(verifier)
+          r=json.loads(Path("results/receipt.json").read_text())
+          verifier.verify(int(r["prime"]),json.loads(Path("results/T4096.gp").read_text()))
+          print("AFFINE_ROOT_VERIFIED",r["curves"],r["sha256"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-dyadic-4096-ecpp
+          path: results
