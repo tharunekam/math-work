@@ -68,4 +68,32 @@ function faces(n) {
   }
   return {n,assignments,pairBounds,projections,zeroDefects,best};
 }
-console.log(JSON.stringify([2,3,4].map(faces),null,2));
+
+function tripleBudget() {
+  const n=3,N=4,even=[0,3,5,6];
+  let graphs=0,positiveRight=0,tightPositive=0;
+  for(let mask=0;mask<4096;mask++){
+    const f=Array.from({length:n},(_,i)=>even.reduce((t,x,bit)=>{
+      const slot=(x&((1<<i)-1))+((x>>>(i+1))<<i);
+      return t+(((mask>>(i*4+slot))&1)<<bit);
+    },0));
+    const flag=f.map((F,i)=>f.map((_,j)=>{
+      const v=((1<<i)^(1<<j))>>1;
+      let t=0;for(let x=0;x<N;x++)t+=(((F>>x)&(F>>(x^v))&1)<<x);return t;
+    }));
+    const U=f.reduce((a,F)=>a+Math.max(0,2*pop(F)-N),0);
+    let PF=0,jumps=0;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){
+      const k=3-i-j;
+      PF+=pop(flag[i][j]&flag[j][i]);
+      jumps+=Math.min(pop(flag[i][j]^flag[i][k]),pop(flag[j][i]^flag[j][k]));
+    }
+    // rho+Delta/2=(2PF+jumps)/(12*N); mu=U/(3*N), m=3.
+    const left=(2*PF+jumps)*N, right=2*U*Math.max(0,U-N);
+    check(left>=right,"random-face simultaneous pair discrepancy");
+    if(right>0){positiveRight++;if(left===right)tightPositive++;}
+    graphs++;
+  }
+  return {graphs,positiveRight,tightPositive};
+}
+console.log(JSON.stringify({directionalBounds:[2,3,4].map(faces),tripleBudget:tripleBudget()},null,2));
