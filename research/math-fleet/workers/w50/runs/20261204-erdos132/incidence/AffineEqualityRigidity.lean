@@ -9,7 +9,7 @@ open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 
 def coordinates (x : Plane) : ℝ × ℝ := (x 0,x 1)
-def displacement (e : Plane × Plane) : ℝ × ℝ := coordinates e.1-coordinates e.2
+noncomputable def displacement (e : Plane × Plane) : ℝ × ℝ := coordinates e.1-coordinates e.2
 
 private theorem coordinates_injective : Function.Injective coordinates := by
   intro x y same
@@ -51,6 +51,7 @@ def Preserves (A : Finset Plane) (T : Plane → Plane) : Prop :=
 theorem measured (a b c d tx ty : ℝ) (x y : Plane) :
     (dist (affine a b c d tx ty x) (affine a b c d tx ty y))^2 =
       gram (a^2+c^2) (2*(a*b+c*d)) (b^2+d^2) (displacement (x,y)) := by
+  change Erdos132.PlanarGram.sqDist (affine a b c d tx ty x) (affine a b c d tx ty y) = _
   rw [Erdos132.PlanarGram.sqDist_coords]
   change ((a*x 0+b*x 1+tx)-(a*y 0+b*y 1+tx))^2+
     ((c*x 0+d*x 1+ty)-(c*y 0+d*y 1+ty))^2 =
