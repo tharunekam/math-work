@@ -1,0 +1,71 @@
+name: W248 exact four-column cylinder arithmetic and signed profile replay
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-column-cylinder.yml'
+      - 'research/math-fleet/workers/w248/geometry/ColumnCylinder.lean'
+      - 'research/math-fleet/workers/w248/geometry/verify-column-cylinder.mjs'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248
+      - name: Replay the 97 full original radius profiles and 285 terminal proofs
+        run: |
+          cd research/math-fleet/workers/w248/geometry
+          mkdir -p "$GITHUB_WORKSPACE/receipt"
+          node verify-column-cylinder.mjs | tee "$GITHUB_WORKSPACE/receipt/local-certificate.log"
+          node verify-terminal-ladder-phases.mjs | tee "$GITHUB_WORKSPACE/receipt/ladder-certificate.log"
+      - name: Install the immutable stock Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean-4.33.1-linux.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-4.33.1-linux.tar.zst' | sha256sum --check
+          tar --zstd -xf lean-4.33.1-linux.tar.zst
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Compile the exact declaration and retain all axiom reports
+        env:
+          SOURCE: research/math-fleet/workers/w248/geometry/ColumnCylinder.lean
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p receipt
+          name=$(basename "$SOURCE" .lean)
+          cp "$SOURCE" "receipt/$name.lean"
+          git rev-parse HEAD > receipt/head.txt
+          cd receipt
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version > compiler.txt
+          sha256sum "$lean" > binary.sha256
+          rc=0
+          "$lean" -j1 -DElab.async=false -DwarningAsError=true -o "$name.olean" "$name.lean" > compiler.log 2>&1 || rc=$?
+          cat compiler.log
+          echo "$rc" > exit.txt
+          sha256sum "$name.lean" > source.sha256
+          if test "$rc" -eq 0; then
+            sha256sum "$name.olean" > object.sha256
+            if grep -Eq 'sorryAx|Lean.ofReduceBool|warning:|error:' compiler.log; then rc=1; fi
+          fi
+          python3 - "$name" <<'PY'
+          import base64,gzip,hashlib,json,pathlib,sys
+          name=sys.argv[1]
+          record={p.name:p.read_text() for p in pathlib.Path('.').iterdir() if p.suffix not in ['.olean','.lean']}
+          blob=gzip.compress(json.dumps(record,sort_keys=True).encode(),mtime=0)
+          print('W248_STOCK_CORE',name,len(blob),hashlib.sha256(blob).hexdigest(),base64.b64encode(blob).decode())
+          PY
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-column-cylinder-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
