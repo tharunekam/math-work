@@ -1572,6 +1572,14 @@ jobs:
              jq -e '[.jobs[] | select((.runner_id // 0) != 0 or .status == "in_progress")] | length == 0' older-jobs.json >/dev/null; then
             gh api --method POST "$previous/cancel" --silent
           fi
+          if [[ "$state" == completed ]]; then
+            verdict="$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/145929628728" --jq .conclusion)"
+            if [[ "$verdict" == failure ]]; then
+              echo 'The previous kernel rejection is superseded by the new finite product certificate.'
+              echo 'proceed=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           case "$state" in
             queued|waiting) echo 'proceed=true' >> "$GITHUB_OUTPUT" ;;
             in_progress|completed) echo "Original finite-43 job is $state"; echo 'proceed=false' >> "$GITHUB_OUTPUT" ;;

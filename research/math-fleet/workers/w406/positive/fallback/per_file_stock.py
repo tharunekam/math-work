@@ -11,9 +11,9 @@ import time
 from check_fallback import FILES, git, stage
 
 EXPECTED = {
-    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean": "844b85566167c42210b1b83607170018fe100976",
-    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean": "220a96a606f039dca75e05f816f7f874e1e76139",
-    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean": "106eecbb8e03746d283527d2ea0cb49168fabe61",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean": "049dd83f2080dd07546aec48ba77b7259a2de43b",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean": "bb6e3f84d4eed5d40d76adc8046c7027f6a8ed78",
     "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean": "66a841f3abaedd6563aa8b94884cfcca37f4f9aa"
 }
 SHORT = {name: "short/" + name for name in FILES if name.endswith((".H3.lean", ".H4.lean"))}

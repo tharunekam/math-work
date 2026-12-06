@@ -1,4 +1,7 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Prod
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # Four explicit witness branches of the finite prime-43 case
@@ -102,8 +105,24 @@ section
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 10000000 in
 theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1.H2 := by
-    have fromFinset {α : Type} (s : Finset α) (p : α → Prop)
-        (h : ∀ x : s, p x) : ∀ x ∈ s, p x := fun x hx => h ⟨x, hx⟩
+    have fromFinite {m n : ℕ} (S : Finset (Finset ℕ))
+        (P : Fin m → Fin n → Finset ℕ → Prop)
+        (d : ∀ k j U, Decidable (P k j U))
+        (empty : ((((Finset.univ : Finset (Fin m)).product
+          (Finset.univ : Finset (Fin n))).product S).filter
+            (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0) :
+        ∀ k j U, U ∈ S → P k j U := by
+      intro k j U member
+      letI : Decidable (P k j U) := d k j U
+      by_cases good : P k j U
+      · exact good
+      · have failed : @decide (P k j U) (d k j U) = false := by simp [good]
+        have found : ((k,j),U) ∈ (((Finset.univ : Finset (Fin m)).product
+            (Finset.univ : Finset (Fin n))).product S).filter
+              (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false) :=
+          Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+            ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,member⟩,failed⟩
+        exact False.elim ((Nat.ne_of_gt (Finset.card_pos.mpr ⟨_,found⟩)) empty)
     let Family := ℕ → ℕ → ℕ → ℕ → Finset ℕ → Prop
     let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1
     let step (W : Family) (l b c D : ℕ) (X : Finset ℕ) : Prop :=
@@ -158,10 +177,9 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
         (2^k.val*3^j.val*(∏f∈U,f)-1=127 ∧ (2-j.val)=2 ∧ (16777216*2^k.val)=2147483648 ∧
           insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,19,31,43} \ U)={13,19,31,43,127}) := by
         revert k j U hU hk hlo hhi hy hn
-        intro k j
-        apply fromFinset
-        revert k j
-        decide +kernel
+        refine fromFinite _ _ (fun k j U => ?_) ?_
+        · infer_instance
+        · decide +kernel
       rcases hmem with ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩
       · rw [hX,hy,hc,hD]
         exact h47
