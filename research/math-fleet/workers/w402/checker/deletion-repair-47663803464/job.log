@@ -1,0 +1,712 @@
+﻿2026-12-06T18:52:55.2986987Z Current runner version: '2.338.2'
+2026-12-06T18:52:55.3022974Z ##[group]Runner Image Provisioner
+2026-12-06T18:52:55.3024390Z Hosted Compute Agent
+2026-12-06T18:52:55.3024991Z Version: 20261111.635
+2026-12-06T18:52:55.3025690Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T18:52:55.3026440Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T18:52:55.3027139Z Worker ID: {2b17db08-814a-41b6-af92-d9fed081ef1b}
+2026-12-06T18:52:55.3028350Z Region: eastus
+2026-12-06T18:52:55.3028926Z Cloud: Azure
+2026-12-06T18:52:55.3029503Z ##[endgroup]
+2026-12-06T18:52:55.3031424Z ##[group]Operating System
+2026-12-06T18:52:55.3032503Z Ubuntu
+2026-12-06T18:52:55.3033240Z 26.04.1
+2026-12-06T18:52:55.3033776Z LTS
+2026-12-06T18:52:55.3034330Z ##[endgroup]
+2026-12-06T18:52:55.3034963Z ##[group]Runner Image
+2026-12-06T18:52:55.3035588Z Image: ubuntu-26.04
+2026-12-06T18:52:55.3036256Z Version: 20261129.15.1
+2026-12-06T18:52:55.3037552Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T18:52:55.3039155Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T18:52:55.3040146Z ##[endgroup]
+2026-12-06T18:52:55.3041388Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T18:52:55.3044258Z Actions: write
+2026-12-06T18:52:55.3045300Z Contents: read
+2026-12-06T18:52:55.3046169Z Metadata: read
+2026-12-06T18:52:55.3046814Z ##[endgroup]
+2026-12-06T18:52:55.3049048Z Secret source: Actions
+2026-12-06T18:52:55.3050036Z Cache mode: write
+2026-12-06T18:52:55.3051110Z Prepare workflow directory
+2026-12-06T18:52:55.3452529Z Prepare all required actions
+2026-12-06T18:52:55.3523440Z Getting action download info
+2026-12-06T18:52:55.5348606Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T18:52:55.6262636Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T18:52:55.8184995Z Complete job name: kernel
+2026-12-06T18:52:55.9114718Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T18:52:55.9115815Z with:
+2026-12-06T18:52:55.9116281Z   persist-credentials: false
+2026-12-06T18:52:55.9116810Z   path: evidence
+2026-12-06T18:52:55.9117607Z   sparse-checkout: research/math-fleet/workers/w402
+research/lefttosolve/oeis-a271648/checker
+
+2026-12-06T18:52:55.9118537Z   repository: tharunekam/math-work
+2026-12-06T18:52:55.9122998Z   token: ***
+2026-12-06T18:52:55.9123452Z   ssh-strict: true
+2026-12-06T18:52:55.9123897Z   ssh-user: git
+2026-12-06T18:52:55.9124329Z   clean: true
+2026-12-06T18:52:55.9124785Z   sparse-checkout-cone-mode: true
+2026-12-06T18:52:55.9125461Z   fetch-depth: 1
+2026-12-06T18:52:55.9125926Z   fetch-tags: false
+2026-12-06T18:52:55.9126382Z   show-progress: true
+2026-12-06T18:52:55.9126848Z   lfs: false
+2026-12-06T18:52:55.9127267Z   submodules: false
+2026-12-06T18:52:55.9127730Z   set-safe-directory: true
+2026-12-06T18:52:55.9128281Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:52:55.9129125Z env:
+2026-12-06T18:52:55.9129593Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:52:55.9130156Z ##[endgroup]
+2026-12-06T18:52:56.1996345Z Syncing repository: tharunekam/math-work
+2026-12-06T18:52:56.1999654Z ##[group]Getting Git version info
+2026-12-06T18:52:56.2001426Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T18:52:56.2004082Z [command]/usr/bin/git version
+2026-12-06T18:52:56.2005386Z git version 2.56.1
+2026-12-06T18:52:56.2021211Z ##[endgroup]
+2026-12-06T18:52:56.2035083Z Temporarily overriding HOME='/home/runner/work/_temp/e97daf7e-7d41-47b8-a017-af9a4b6aa2b4' before making global git config changes
+2026-12-06T18:52:56.2037299Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:52:56.2040711Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T18:52:56.2105802Z ##[group]Initializing the repository
+2026-12-06T18:52:56.2111242Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T18:52:56.2221527Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T18:52:56.2223980Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T18:52:56.2225515Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T18:52:56.2226820Z hint: call:
+2026-12-06T18:52:56.2227441Z hint:
+2026-12-06T18:52:56.2228203Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T18:52:56.2229241Z hint:
+2026-12-06T18:52:56.2230120Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T18:52:56.2231655Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T18:52:56.2233117Z hint:
+2026-12-06T18:52:56.2234160Z hint: 	git branch -m <name>
+2026-12-06T18:52:56.2235201Z hint:
+2026-12-06T18:52:56.2236426Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T18:52:56.2238099Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T18:52:56.2248321Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T18:52:56.2297257Z ##[endgroup]
+2026-12-06T18:52:56.2299083Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:52:56.2300892Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T18:52:56.2333881Z ##[endgroup]
+2026-12-06T18:52:56.2335588Z ##[group]Setting up auth
+2026-12-06T18:52:56.2341525Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:52:56.2375251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T18:52:56.2829537Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:52:56.2868126Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T18:52:56.3164788Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:52:56.3203927Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T18:52:56.3514389Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T18:52:56.3556688Z ##[endgroup]
+2026-12-06T18:52:56.3558450Z ##[group]Fetching the repository
+2026-12-06T18:52:56.3570112Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +56611ea65db2a172da1a9fd70c718c260f0669b1:refs/remotes/origin/research/math-fleet/w402
+2026-12-06T18:52:56.5377285Z From https://github.com/tharunekam/math-work
+2026-12-06T18:52:56.5379755Z  * [new ref]         56611ea65db2a172da1a9fd70c718c260f0669b1 -> origin/research/math-fleet/w402
+2026-12-06T18:52:56.5385981Z ##[endgroup]
+2026-12-06T18:52:56.5387884Z ##[group]Determining the checkout info
+2026-12-06T18:52:56.5390335Z ##[endgroup]
+2026-12-06T18:52:56.5391921Z ##[group]Setting up sparse checkout
+2026-12-06T18:52:56.5394846Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w402 research/lefttosolve/oeis-a271648/checker
+2026-12-06T18:52:56.5453700Z ##[endgroup]
+2026-12-06T18:52:56.5455307Z ##[group]Checking out the ref
+2026-12-06T18:52:56.5458732Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w402 refs/remotes/origin/research/math-fleet/w402
+2026-12-06T18:52:58.5467725Z Updating files:   0% (1/923)
+2026-12-06T18:52:58.5493537Z Updating files:   1% (10/923)
+2026-12-06T18:52:58.5494335Z Updating files:   2% (19/923)
+2026-12-06T18:52:58.5556143Z Updating files:   3% (28/923)
+2026-12-06T18:52:58.5601520Z Updating files:   3% (32/923)
+2026-12-06T18:52:58.5701514Z Updating files:   4% (37/923)
+2026-12-06T18:52:58.5766209Z Updating files:   5% (47/923)
+2026-12-06T18:52:58.5775459Z Updating files:   6% (56/923)
+2026-12-06T18:52:58.5791398Z Updating files:   7% (65/923)
+2026-12-06T18:52:58.5810901Z Updating files:   8% (74/923)
+2026-12-06T18:52:58.5837899Z Updating files:   9% (84/923)
+2026-12-06T18:52:58.5882858Z Updating files:  10% (93/923)
+2026-12-06T18:52:58.5897057Z Updating files:  11% (102/923)
+2026-12-06T18:52:58.5922748Z Updating files:  12% (111/923)
+2026-12-06T18:52:58.5933168Z Updating files:  13% (120/923)
+2026-12-06T18:52:58.5940403Z Updating files:  14% (130/923)
+2026-12-06T18:52:58.5949355Z Updating files:  15% (139/923)
+2026-12-06T18:52:58.5953500Z Updating files:  16% (148/923)
+2026-12-06T18:52:58.5957910Z Updating files:  17% (157/923)
+2026-12-06T18:52:58.5961826Z Updating files:  18% (167/923)
+2026-12-06T18:52:58.5966857Z Updating files:  19% (176/923)
+2026-12-06T18:52:58.5972662Z Updating files:  20% (185/923)
+2026-12-06T18:52:58.5986282Z Updating files:  21% (194/923)
+2026-12-06T18:52:58.5994807Z Updating files:  22% (204/923)
+2026-12-06T18:52:58.6031772Z Updating files:  23% (213/923)
+2026-12-06T18:52:58.6042798Z Updating files:  24% (222/923)
+2026-12-06T18:52:58.6055520Z Updating files:  25% (231/923)
+2026-12-06T18:52:58.6063153Z Updating files:  26% (240/923)
+2026-12-06T18:52:58.6074830Z Updating files:  27% (250/923)
+2026-12-06T18:52:58.6081594Z Updating files:  28% (259/923)
+2026-12-06T18:52:58.6092046Z Updating files:  29% (268/923)
+2026-12-06T18:52:58.6101948Z Updating files:  30% (277/923)
+2026-12-06T18:52:58.6108019Z Updating files:  31% (287/923)
+2026-12-06T18:52:58.6115539Z Updating files:  32% (296/923)
+2026-12-06T18:52:58.6128494Z Updating files:  33% (305/923)
+2026-12-06T18:52:58.6138292Z Updating files:  34% (314/923)
+2026-12-06T18:52:58.6144286Z Updating files:  35% (324/923)
+2026-12-06T18:52:58.6150925Z Updating files:  36% (333/923)
+2026-12-06T18:52:58.6168079Z Updating files:  37% (342/923)
+2026-12-06T18:52:58.6175669Z Updating files:  38% (351/923)
+2026-12-06T18:52:58.6181650Z Updating files:  39% (360/923)
+2026-12-06T18:52:58.6190296Z Updating files:  40% (370/923)
+2026-12-06T18:52:58.6197217Z Updating files:  41% (379/923)
+2026-12-06T18:52:58.6202905Z Updating files:  42% (388/923)
+2026-12-06T18:52:58.6208576Z Updating files:  43% (397/923)
+2026-12-06T18:52:58.6222578Z Updating files:  44% (407/923)
+2026-12-06T18:52:58.6230087Z Updating files:  45% (416/923)
+2026-12-06T18:52:58.6235075Z Updating files:  46% (425/923)
+2026-12-06T18:52:58.6246304Z Updating files:  47% (434/923)
+2026-12-06T18:52:58.6366063Z Updating files:  48% (444/923)
+2026-12-06T18:52:58.6374259Z Updating files:  49% (453/923)
+2026-12-06T18:52:58.6389885Z Updating files:  50% (462/923)
+2026-12-06T18:52:58.6480753Z Updating files:  51% (471/923)
+2026-12-06T18:52:58.6547182Z Updating files:  52% (480/923)
+2026-12-06T18:52:58.6570445Z Updating files:  53% (490/923)
+2026-12-06T18:52:58.6577370Z Updating files:  54% (499/923)
+2026-12-06T18:52:58.6584880Z Updating files:  55% (508/923)
+2026-12-06T18:52:58.6615927Z Updating files:  56% (517/923)
+2026-12-06T18:52:58.6632419Z Updating files:  57% (527/923)
+2026-12-06T18:52:58.6637952Z Updating files:  58% (536/923)
+2026-12-06T18:52:58.6645165Z Updating files:  59% (545/923)
+2026-12-06T18:52:58.6651787Z Updating files:  60% (554/923)
+2026-12-06T18:52:58.6659063Z Updating files:  61% (564/923)
+2026-12-06T18:52:58.6749041Z Updating files:  62% (573/923)
+2026-12-06T18:52:58.6784586Z Updating files:  63% (582/923)
+2026-12-06T18:52:58.6790675Z Updating files:  64% (591/923)
+2026-12-06T18:52:58.6797596Z Updating files:  65% (600/923)
+2026-12-06T18:52:58.6845790Z Updating files:  66% (610/923)
+2026-12-06T18:52:58.7003567Z Updating files:  67% (619/923)
+2026-12-06T18:52:58.7081207Z Updating files:  68% (628/923)
+2026-12-06T18:52:58.7088769Z Updating files:  69% (637/923)
+2026-12-06T18:52:58.7192575Z Updating files:  70% (647/923)
+2026-12-06T18:52:58.7211500Z Updating files:  71% (656/923)
+2026-12-06T18:52:58.7322857Z Updating files:  72% (665/923)
+2026-12-06T18:52:58.7327989Z Updating files:  73% (674/923)
+2026-12-06T18:52:58.7332446Z Updating files:  74% (684/923)
+2026-12-06T18:52:58.7337278Z Updating files:  75% (693/923)
+2026-12-06T18:52:58.7343219Z Updating files:  76% (702/923)
+2026-12-06T18:52:58.7348781Z Updating files:  77% (711/923)
+2026-12-06T18:52:58.7356387Z Updating files:  78% (720/923)
+2026-12-06T18:52:58.7394202Z Updating files:  79% (730/923)
+2026-12-06T18:52:58.7455497Z Updating files:  80% (739/923)
+2026-12-06T18:52:58.7526497Z Updating files:  81% (748/923)
+2026-12-06T18:52:58.7532649Z Updating files:  82% (757/923)
+2026-12-06T18:52:58.7538511Z Updating files:  83% (767/923)
+2026-12-06T18:52:58.7544090Z Updating files:  84% (776/923)
+2026-12-06T18:52:58.7549171Z Updating files:  85% (785/923)
+2026-12-06T18:52:58.7556776Z Updating files:  86% (794/923)
+2026-12-06T18:52:58.7562271Z Updating files:  87% (804/923)
+2026-12-06T18:52:58.7568928Z Updating files:  88% (813/923)
+2026-12-06T18:52:58.7576746Z Updating files:  89% (822/923)
+2026-12-06T18:52:58.7583801Z Updating files:  90% (831/923)
+2026-12-06T18:52:58.7588692Z Updating files:  91% (840/923)
+2026-12-06T18:52:58.7592405Z Updating files:  92% (850/923)
+2026-12-06T18:52:58.7598634Z Updating files:  93% (859/923)
+2026-12-06T18:52:58.7605716Z Updating files:  94% (868/923)
+2026-12-06T18:52:58.7613135Z Updating files:  95% (877/923)
+2026-12-06T18:52:58.7627162Z Updating files:  96% (887/923)
+2026-12-06T18:52:58.7727536Z Updating files:  97% (896/923)
+2026-12-06T18:52:58.7832428Z Updating files:  98% (905/923)
+2026-12-06T18:52:58.7913839Z Updating files:  99% (914/923)
+2026-12-06T18:52:58.7914501Z Updating files: 100% (923/923)
+2026-12-06T18:52:58.7915036Z Updating files: 100% (923/923), done.
+2026-12-06T18:52:58.7988817Z Switched to a new branch 'research/math-fleet/w402'
+2026-12-06T18:52:58.7995234Z branch 'research/math-fleet/w402' set up to track 'origin/research/math-fleet/w402'.
+2026-12-06T18:52:58.8013083Z ##[endgroup]
+2026-12-06T18:52:58.8064310Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T18:52:58.8090394Z 56611ea65db2a172da1a9fd70c718c260f0669b1
+2026-12-06T18:52:58.8100502Z ##[group]Removing auth
+2026-12-06T18:52:58.8104530Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:52:58.8137127Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T18:52:58.8423383Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:52:58.8448716Z http.https://github.com/.extraheader
+2026-12-06T18:52:58.8457245Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T18:52:58.8489240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T18:52:58.8768976Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:52:58.8799501Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T18:52:58.9072781Z ##[endgroup]
+2026-12-06T18:52:58.9358167Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T18:52:58.9358571Z with:
+2026-12-06T18:52:58.9358807Z   repository: leanprover-community/mathlib4
+2026-12-06T18:52:58.9359126Z   ref: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T18:52:58.9359416Z   path: mathlib
+2026-12-06T18:52:58.9359632Z   persist-credentials: false
+2026-12-06T18:52:58.9362498Z   token: ***
+2026-12-06T18:52:58.9362704Z   ssh-strict: true
+2026-12-06T18:52:58.9362906Z   ssh-user: git
+2026-12-06T18:52:58.9363095Z   clean: true
+2026-12-06T18:52:58.9363631Z   sparse-checkout-cone-mode: true
+2026-12-06T18:52:58.9363902Z   fetch-depth: 1
+2026-12-06T18:52:58.9364098Z   fetch-tags: false
+2026-12-06T18:52:58.9364300Z   show-progress: true
+2026-12-06T18:52:58.9364502Z   lfs: false
+2026-12-06T18:52:58.9364681Z   submodules: false
+2026-12-06T18:52:58.9364890Z   set-safe-directory: true
+2026-12-06T18:52:58.9365130Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:52:58.9365366Z env:
+2026-12-06T18:52:58.9365609Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:52:58.9365885Z ##[endgroup]
+2026-12-06T18:52:59.0204961Z Syncing repository: leanprover-community/mathlib4
+2026-12-06T18:52:59.0210704Z ##[group]Getting Git version info
+2026-12-06T18:52:59.0211314Z Working directory is '/home/runner/work/math-work/math-work/mathlib'
+2026-12-06T18:52:59.0246771Z [command]/usr/bin/git version
+2026-12-06T18:52:59.0286172Z git version 2.56.1
+2026-12-06T18:52:59.0307827Z ##[endgroup]
+2026-12-06T18:52:59.0322701Z Temporarily overriding HOME='/home/runner/work/_temp/38c493e7-a2c8-43d9-a735-ccdc4efea3a0' before making global git config changes
+2026-12-06T18:52:59.0324182Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:52:59.0327948Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/mathlib
+2026-12-06T18:52:59.0363619Z ##[group]Initializing the repository
+2026-12-06T18:52:59.0369783Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/mathlib
+2026-12-06T18:52:59.0410930Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T18:52:59.0412043Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T18:52:59.0413297Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T18:52:59.0414151Z hint: call:
+2026-12-06T18:52:59.0414508Z hint:
+2026-12-06T18:52:59.0414917Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T18:52:59.0415292Z hint:
+2026-12-06T18:52:59.0415679Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T18:52:59.0416686Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T18:52:59.0417603Z hint:
+2026-12-06T18:52:59.0417968Z hint: 	git branch -m <name>
+2026-12-06T18:52:59.0418227Z hint:
+2026-12-06T18:52:59.0418589Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T18:52:59.0419256Z Initialized empty Git repository in /home/runner/work/math-work/math-work/mathlib/.git/
+2026-12-06T18:52:59.0423377Z [command]/usr/bin/git remote add origin https://github.com/leanprover-community/mathlib4
+2026-12-06T18:52:59.0488444Z ##[endgroup]
+2026-12-06T18:52:59.0488947Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:52:59.0492408Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T18:52:59.0525064Z ##[endgroup]
+2026-12-06T18:52:59.0525973Z ##[group]Setting up auth
+2026-12-06T18:52:59.0533052Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:52:59.0565771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T18:52:59.0839430Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:52:59.0875391Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T18:52:59.1145701Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:52:59.1181147Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T18:52:59.1470939Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T18:52:59.1514580Z ##[endgroup]
+2026-12-06T18:52:59.1515321Z ##[group]Fetching the repository
+2026-12-06T18:52:59.1528185Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T18:53:06.3468516Z From https://github.com/leanprover-community/mathlib4
+2026-12-06T18:53:06.3469941Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-06T18:53:06.3475181Z ##[endgroup]
+2026-12-06T18:53:06.3476014Z ##[group]Determining the checkout info
+2026-12-06T18:53:06.3477830Z ##[endgroup]
+2026-12-06T18:53:06.3482988Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T18:53:06.3526993Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:53:06.3557188Z ##[group]Checking out the ref
+2026-12-06T18:53:06.3561126Z [command]/usr/bin/git checkout --progress --force 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T18:53:07.0873426Z Note: switching to '0df444a360eaa60ab8c11dca51a86af692955474'.
+2026-12-06T18:53:07.0874028Z 
+2026-12-06T18:53:07.0874353Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T18:53:07.0875167Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T18:53:07.0876024Z state without impacting any branches by switching back to a branch.
+2026-12-06T18:53:07.0876514Z 
+2026-12-06T18:53:07.0876856Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T18:53:07.0877613Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T18:53:07.0878060Z 
+2026-12-06T18:53:07.0878232Z   git switch -c <new-branch-name>
+2026-12-06T18:53:07.0878529Z 
+2026-12-06T18:53:07.0878702Z Or undo this operation with:
+2026-12-06T18:53:07.0879003Z 
+2026-12-06T18:53:07.0879154Z   git switch -
+2026-12-06T18:53:07.0879370Z 
+2026-12-06T18:53:07.0879765Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T18:53:07.0880385Z 
+2026-12-06T18:53:07.0880630Z HEAD is now at 0df444a chore: bump toolchain to v4.33.1
+2026-12-06T18:53:07.0894197Z ##[endgroup]
+2026-12-06T18:53:07.0939024Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T18:53:07.0964255Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T18:53:07.0974426Z ##[group]Removing auth
+2026-12-06T18:53:07.0977939Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:53:07.1016119Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T18:53:07.1309119Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:53:07.1334342Z http.https://github.com/.extraheader
+2026-12-06T18:53:07.1342880Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T18:53:07.1375103Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T18:53:07.1665135Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:53:07.1699708Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T18:53:07.1984669Z ##[endgroup]
+2026-12-06T18:53:07.2134817Z ##[group]Run set -euo pipefail
+2026-12-06T18:53:07.2135261Z [36;1mset -euo pipefail[0m
+2026-12-06T18:53:07.2135756Z [36;1minstaller=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh[0m
+2026-12-06T18:53:07.2136645Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c[0m
+2026-12-06T18:53:07.2137448Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T18:53:07.2138042Z [36;1m"$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-06T18:53:07.2138723Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T18:53:07.2175123Z shell: /usr/bin/bash -e {0}
+2026-12-06T18:53:07.2175441Z env:
+2026-12-06T18:53:07.2175724Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:53:07.2176094Z ##[endgroup]
+2026-12-06T18:53:07.2280317Z evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh: OK
+2026-12-06T18:53:07.2486697Z info: downloading installer
+2026-12-06T18:53:07.9057065Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-06T18:53:11.9984756Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T18:53:18.8415437Z 
+2026-12-06T18:53:18.8792702Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T18:53:18.8794015Z 
+2026-12-06T18:53:18.8954209Z ##[group]Run python3 - <<'PY'
+2026-12-06T18:53:18.8954745Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T18:53:18.8955206Z [36;1mimport json, os, subprocess[0m
+2026-12-06T18:53:18.8955688Z [36;1mold = 47609270944[0m
+2026-12-06T18:53:18.8956126Z [36;1mrepo = "tharunekam/math-work"[0m
+2026-12-06T18:53:18.8956616Z [36;1mdef read(run, tail=""):[0m
+2026-12-06T18:53:18.8957553Z [36;1m    return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}"+tail], timeout=30))[0m
+2026-12-06T18:53:18.8959294Z [36;1mearlier, current = read(old), read(os.environ["GITHUB_RUN_ID"])[0m
+2026-12-06T18:53:18.8960788Z [36;1mexpected = ".github/workflows/w402-tight-reduction.yml"[0m
+2026-12-06T18:53:18.8962216Z [36;1mif not (earlier["head_sha"] == "4555bee14b791e9d6fb483f555747b8db1c7d2bb" and[0m
+2026-12-06T18:53:18.8962869Z [36;1m        current["head_sha"] == os.environ["GITHUB_SHA"] and[0m
+2026-12-06T18:53:18.8964065Z [36;1m        earlier["head_branch"] == current["head_branch"] == "research/math-fleet/w402" and[0m
+2026-12-06T18:53:18.8965139Z [36;1m        earlier["path"] == current["path"] == expected):[0m
+2026-12-06T18:53:18.8966655Z [36;1m    raise ValueError("the structural proof runs do not match the worker")[0m
+2026-12-06T18:53:18.8967649Z [36;1mjobs = read(old, "/jobs")["jobs"][0m
+2026-12-06T18:53:18.8968963Z [36;1mif current["status"] == "in_progress" and earlier["status"] == "queued" and len(jobs) == 1 and jobs[0]["status"] == "queued":[0m
+2026-12-06T18:53:18.8970758Z [36;1m    subprocess.run(["gh", "api", "--method", "POST", f"repos/{repo}/actions/runs/{old}/cancel"], timeout=45, check=False)[0m
+2026-12-06T18:53:18.8971933Z [36;1mPY[0m
+2026-12-06T18:53:18.9018208Z shell: /usr/bin/bash -e {0}
+2026-12-06T18:53:18.9018492Z env:
+2026-12-06T18:53:18.9019008Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:53:18.9025004Z   GH_TOKEN: ***
+2026-12-06T18:53:18.9025332Z ##[endgroup]
+2026-12-06T18:53:20.2322654Z ##[group]Run python3 evidence/research/math-fleet/workers/w402/checker/replay_claim.py evidence/research/math-fleet/workers/w402/checker/claim-f67b4d8a.json tight/claim
+2026-12-06T18:53:20.2324254Z [36;1mpython3 evidence/research/math-fleet/workers/w402/checker/replay_claim.py evidence/research/math-fleet/workers/w402/checker/claim-f67b4d8a.json tight/claim[0m
+2026-12-06T18:53:20.2357075Z shell: /usr/bin/bash -e {0}
+2026-12-06T18:53:20.2357363Z env:
+2026-12-06T18:53:20.2357611Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:53:20.2361359Z   GH_TOKEN: ***
+2026-12-06T18:53:20.2361603Z ##[endgroup]
+2026-12-06T18:53:21.2279128Z W402_ORIGINAL_PLANNER {"bytes_compared": 199341, "command": ["/usr/bin/python3", "agent_claims.py", "--state", "state.json", "--head", "48b7754ab6764275b27822e26109e77d21beac61", "--blob", "bde11a0e56f6c51a2332b34f713616db686b672a", "--legacy-state", "legacy.json", "--legacy-head", "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa", "--legacy-blob", "988f64d314c66c59aaa8a613773b89acb512a0d9", "--action", "action.json"], "control": "f67b4d8a92364fc5ad5e33818b4b410598bd46c7", "exit": 0, "new_blob": "dac339e93b1b3fa59a61c53e9e68760589da638a", "source_planner": "542477b7681c3b2c082689038e4fd6d59bc5a66b"}
+2026-12-06T18:53:21.2435177Z ##[group]Run python3 evidence/research/math-fleet/workers/w402/search/check_deletion_cases.py evidence/research/math-fleet/workers/w402 mathlib tight
+2026-12-06T18:53:21.2436488Z [36;1mpython3 evidence/research/math-fleet/workers/w402/search/check_deletion_cases.py evidence/research/math-fleet/workers/w402 mathlib tight[0m
+2026-12-06T18:53:21.2468904Z shell: /usr/bin/bash -e {0}
+2026-12-06T18:53:21.2469191Z env:
+2026-12-06T18:53:21.2489552Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:53:21.2490042Z ##[endgroup]
+2026-12-06T18:53:22.2998155Z {"distance":2,"rows":14091,"changes":61698,"oldRankBits":375559,"directBits":493584,"oldScanSteps":1234981,"restored_original":true}
+2026-12-06T18:53:25.3535908Z lake exe cache get Mathlib.Combinatorics.Enumerative.DoubleCounting Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.DegreeSum Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.Metric Mathlib.Data.Finset.Card Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.List.OfFn Mathlib.Data.Nat.Choose.Basic Mathlib.Data.Set.Card Mathlib.Order.Minimal Mathlib.Tactic Mathlib.Tactic.Push
+2026-12-06T18:53:58.3791315Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T18:53:58.3793660Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T18:53:58.3795555Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T18:53:58.3796838Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T18:53:58.3798344Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T18:53:58.3800069Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T18:53:58.3801897Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T18:53:58.3803917Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T18:53:58.3805476Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T18:53:58.3806399Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T18:53:58.3807324Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T18:53:58.3808183Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T18:53:58.3809125Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T18:53:58.3810097Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T18:53:58.3811020Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T18:53:58.3811875Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T18:53:58.3813061Z ✔ [4/26] Built Cache.Cli (321ms)
+2026-12-06T18:53:58.3813678Z ✔ [5/26] Built Cache.Lean (415ms)
+2026-12-06T18:53:58.3814277Z ✔ [6/26] Built Cache.Cli:c.o (228ms)
+2026-12-06T18:53:58.3814936Z ✔ [7/26] Built Cache.Lean:c.o (241ms)
+2026-12-06T18:53:58.3815533Z ✔ [8/26] Built Cache.Infra (490ms)
+2026-12-06T18:53:58.3816075Z ✔ [9/26] Built Cache.Infra:c.o (236ms)
+2026-12-06T18:53:58.3816692Z ✔ [10/26] Built Batteries.Tactic.OpenPrivate (1.0s)
+2026-12-06T18:53:58.3817529Z ✔ [11/26] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+2026-12-06T18:53:58.3818157Z ✔ [12/26] Built Cache.IO (1.5s)
+2026-12-06T18:53:58.3818667Z ✔ [13/26] Built Cache.Hashing (828ms)
+2026-12-06T18:53:58.3819213Z ✔ [14/26] Built Cache.Hashing:c.o (462ms)
+2026-12-06T18:53:58.3819764Z ✔ [15/26] Built Cache.IO:c.o (1.9s)
+2026-12-06T18:53:58.3820293Z ✔ [16/26] Built Cache.Requests (2.2s)
+2026-12-06T18:53:58.3820828Z ✔ [17/26] Built Cache.Marker (572ms)
+2026-12-06T18:53:58.3821769Z ✔ [18/26] Built Cache.Marker:c.o (134ms)
+2026-12-06T18:53:58.3822927Z ✔ [19/26] Built Cache.Query (776ms)
+2026-12-06T18:53:58.3823518Z ✔ [20/26] Built Cache.Query:c.o (333ms)
+2026-12-06T18:53:58.3824078Z ✔ [21/26] Built Cache.Warning (810ms)
+2026-12-06T18:53:58.3824643Z ✔ [22/26] Built Cache.Warning:c.o (284ms)
+2026-12-06T18:53:58.3825205Z ✔ [23/26] Built Cache.Requests:c.o (3.3s)
+2026-12-06T18:53:58.3825735Z ✔ [24/26] Built Cache.Main (1.3s)
+2026-12-06T18:53:58.3826262Z ✔ [25/26] Built Cache.Main:c.o (999ms)
+2026-12-06T18:53:58.3826773Z ✔ [26/26] Built cache:exe (792ms)
+2026-12-06T18:53:58.3827155Z Current branch: HEAD
+2026-12-06T18:53:58.3827454Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T18:53:58.3828156Z Attempting to download 3024 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T18:53:58.3828694Z 
+2026-12-06T18:53:58.3828875Z Downloaded: 1 file(s) [attempted 1/3024 = 0%, 597 KB/s], Decompressed: 0
+2026-12-06T18:53:58.3829351Z Downloaded: 16 file(s) [attempted 16/3024 = 0%, 88 KB/s], Decompressed: 3
+2026-12-06T18:53:58.3829807Z Downloaded: 108 file(s) [attempted 108/3024 = 3%, 1578 KB/s], Decompressed: 16
+2026-12-06T18:53:58.3830284Z Downloaded: 226 file(s) [attempted 226/3024 = 7%, 4212 KB/s], Decompressed: 16
+2026-12-06T18:53:58.3830746Z Downloaded: 353 file(s) [attempted 353/3024 = 11%, 331 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3831214Z Downloaded: 471 file(s) [attempted 471/3024 = 15%, 1550 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3831680Z Downloaded: 595 file(s) [attempted 595/3024 = 19%, 2435 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3832440Z Downloaded: 720 file(s) [attempted 720/3024 = 23%, 4157 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3832949Z Downloaded: 822 file(s) [attempted 822/3024 = 27%, 2392 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3833405Z Downloaded: 944 file(s) [attempted 944/3024 = 31%, 1007 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3833884Z Downloaded: 1063 file(s) [attempted 1063/3024 = 35%, 2134 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3834375Z Downloaded: 1177 file(s) [attempted 1177/3024 = 38%, 146 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3834855Z Downloaded: 1324 file(s) [attempted 1324/3024 = 43%, 546 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3835321Z Downloaded: 1452 file(s) [attempted 1452/3024 = 48%, 475 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3835788Z Downloaded: 1572 file(s) [attempted 1572/3024 = 51%, 351 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3836252Z Downloaded: 1714 file(s) [attempted 1714/3024 = 56%, 357 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3836725Z Downloaded: 1841 file(s) [attempted 1841/3024 = 60%, 289 KB/s], Decompressed: 61
+2026-12-06T18:53:58.3837214Z Downloaded: 1974 file(s) [attempted 1974/3024 = 65%, 469 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3837698Z Downloaded: 2098 file(s) [attempted 2098/3024 = 69%, 202 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3838182Z Downloaded: 2251 file(s) [attempted 2251/3024 = 74%, 461 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3838677Z Downloaded: 2382 file(s) [attempted 2382/3024 = 78%, 5345 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3839181Z Downloaded: 2502 file(s) [attempted 2502/3024 = 82%, 4155 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3839661Z Downloaded: 2633 file(s) [attempted 2633/3024 = 87%, 983 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3840136Z Downloaded: 2767 file(s) [attempted 2767/3024 = 91%, 248 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3840610Z Downloaded: 2913 file(s) [attempted 2913/3024 = 96%, 1566 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3841084Z Downloaded: 3022 file(s) [attempted 3022/3024 = 99%, 640 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3841569Z Downloaded: 3024 file(s) [attempted 3024/3024 = 100%, 640 KB/s], Decompressed: 304
+2026-12-06T18:53:58.3841952Z Decompressed 3024 file(s)
+2026-12-06T18:53:58.3842434Z Already decompressed 3024 file(s)
+2026-12-06T18:53:58.3842607Z 
+2026-12-06T18:53:58.9927093Z lean -j1 -o NamedNeighborBudget.olean NamedNeighborBudget.lean
+2026-12-06T18:54:00.2598706Z 'W402.EdgeMinimal.named_neighbor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:00.2599773Z 'W402.EdgeMinimal.degree_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:00.2600753Z 'W402.EdgeMinimal.forced_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:00.2601311Z 
+2026-12-06T18:54:00.2605040Z W402_UNRESTRICTED_STAGE {"modules": 1, "first": "NamedNeighborBudget", "last": "NamedNeighborBudget"}
+2026-12-06T18:54:00.2618677Z W402_DELETION_KERNEL {"accepted": true, "axioms": {"W402.EdgeMinimal.degree_shortage": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.forced_neighbor": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.named_neighbor_bound": ["propext", "Classical.choice", "Quot.sound"]}, "command": {"arguments": ["lean", "-j1", "-o", "NamedNeighborBudget.olean", "NamedNeighborBudget.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "638f6ab387986afa19ed4cf46aafef29e974afd6e327c9f9d8502476470b3b9a", "seconds": 1.2668804090000094}, "exit": 0, "module": "NamedNeighborBudget", "objects": {"NamedNeighborBudget.olean": "997009f20dd905487a142474f0acff03837cb103444387aa11249fe7b96f3e27"}, "source_sha256": "cd857888cdcd124ee79346633c043792a23a491c286832dae29efe51cea80529"}
+2026-12-06T18:54:00.2624376Z lean -j1 -o EdgeMinimal.olean EdgeMinimal.lean
+2026-12-06T18:54:00.2624877Z lean -j1 -o SquareCounting.olean SquareCounting.lean
+2026-12-06T18:54:00.2627097Z lean -j1 -o DegreeGrowth.olean DegreeGrowth.lean
+2026-12-06T18:54:02.1318477Z 
+2026-12-06T18:54:02.1326638Z lean -j1 -o BitParallelReach.olean BitParallelReach.lean
+2026-12-06T18:54:02.7534806Z 
+2026-12-06T18:54:02.8387868Z 
+2026-12-06T18:54:02.9875254Z 'W402.EdgeMinimal.exists_tight_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:02.9876581Z 'W402.EdgeMinimal.independent_high_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:02.9877297Z 
+2026-12-06T18:54:02.9882415Z W402_UNRESTRICTED_STAGE {"modules": 4, "first": "EdgeMinimal", "last": "BitParallelReach"}
+2026-12-06T18:54:02.9943022Z W402_DELETION_KERNEL {"accepted": true, "axioms": {"W402.EdgeMinimal.exists_tight_spanning": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.independent_high_vertices": ["propext", "Classical.choice", "Quot.sound"]}, "command": {"arguments": ["lean", "-j1", "-o", "EdgeMinimal.olean", "EdgeMinimal.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "9600c1739731fff07d8033e3e7208f14e89bffd0ec7f401eb7f243bc23907f1b", "seconds": 2.725428935000025}, "exit": 0, "module": "EdgeMinimal", "objects": {"EdgeMinimal.olean": "7b9969b39bc8cb73ec0c9437dbbd5b06c38d2fc3aa4e4507e66269a91973fa6f"}, "source_sha256": "03c0d32cc9fc33a861c7e72a68372bea07681ff37e4a71e6e13375fbbc975bc5"}
+2026-12-06T18:54:02.9955034Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "SquareCounting.olean", "SquareCounting.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.575786956999991}, "exit": 0, "module": "SquareCounting", "objects": {"SquareCounting.olean": "c9198ca83094f516aec5282f7f9801b702e3aa3080a6fd486297fbd731a107c9"}, "source_sha256": "afdfdc4c25c2ea2083e57617d52a47992b8e1b0263d6efe6ae8a0716ce93afa2"}
+2026-12-06T18:54:02.9963202Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "DegreeGrowth.olean", "DegreeGrowth.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.8687699339999995}, "exit": 0, "module": "DegreeGrowth", "objects": {"DegreeGrowth.olean": "9969be2de7a3a37fac8cfb0365bef56d213c656dbb942566e25ce729cc07b41e"}, "source_sha256": "cc2c011ae24d1ff6f6ea1ceac6c086de4dcf6750a7e32a139fd28a48b2bdb6c2"}
+2026-12-06T18:54:02.9970941Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "BitParallelReach.olean", "BitParallelReach.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 0.6197728340000026}, "exit": 0, "module": "BitParallelReach", "objects": {"BitParallelReach.olean": "fb06e6a587512bc8ef250f4ddd4e29b80adf324b935f65243f6d3e9569be736f"}, "source_sha256": "0bd26cea50a052329a79db3004029ce2feb601889e6d8c4b0c2e3c6a2efc1610"}
+2026-12-06T18:54:02.9975233Z lean -j1 -o CycleWitness.olean CycleWitness.lean
+2026-12-06T18:54:02.9976086Z lean -j1 -o NamedSearch.olean NamedSearch.lean
+2026-12-06T18:54:02.9976939Z lean -j1 -o BitTriangle.olean BitTriangle.lean
+2026-12-06T18:54:03.4634176Z 
+2026-12-06T18:54:04.7143200Z 
+2026-12-06T18:54:04.8145164Z 
+2026-12-06T18:54:04.8152423Z W402_UNRESTRICTED_STAGE {"modules": 3, "first": "CycleWitness", "last": "BitTriangle"}
+2026-12-06T18:54:04.8157692Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "CycleWitness.olean", "CycleWitness.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.7200576480000223}, "exit": 0, "module": "CycleWitness", "objects": {"CycleWitness.olean": "d248d5302916359659e11885c69618296b2c027e4a4a1d8bad159cf3cee0e5c3"}, "source_sha256": "13435b292b6c43d8b116eb2b8549bf24b209e80b320a50c8d4142db1c2981679"}
+2026-12-06T18:54:04.8167800Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "NamedSearch.olean", "NamedSearch.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.819711634999976}, "exit": 0, "module": "NamedSearch", "objects": {"NamedSearch.olean": "6615ca0998c83d0e0a77989efa26b0871d434023d77eef5bd03a491a2a349bf4"}, "source_sha256": "5b533c04efa8f707e5b77df779409b1266f0a9e73d7e21b2b9a061e4c571237c"}
+2026-12-06T18:54:04.8176606Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "BitTriangle.olean", "BitTriangle.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 0.4677019599999994}, "exit": 0, "module": "BitTriangle", "objects": {"BitTriangle.olean": "b448cff60fc47f33fcfe0c65bd98a09c2885b111a9497dd37981e89972ab24e4"}, "source_sha256": "9a9ae683bd0c021a64f64a535ab44fa0fd799e8b21fb80f64fc3d505d286d1b2"}
+2026-12-06T18:54:04.8180332Z lean -j1 -o MarkedCopy.olean MarkedCopy.lean
+2026-12-06T18:54:04.8181006Z lean -j1 -o ExplicitGraphCore.olean ExplicitGraphCore.lean
+2026-12-06T18:54:06.1338572Z 
+2026-12-06T18:54:11.0945919Z 
+2026-12-06T18:54:11.0993265Z W402_UNRESTRICTED_STAGE {"modules": 2, "first": "MarkedCopy", "last": "ExplicitGraphCore"}
+2026-12-06T18:54:11.0997769Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "MarkedCopy.olean", "MarkedCopy.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.317835878999972}, "exit": 0, "module": "MarkedCopy", "objects": {"MarkedCopy.olean": "1e44082630c40444054cd7f119da3b011ac7fed7689121d4a2cc607865cff661"}, "source_sha256": "a4b51a1bf696f926847dcdec6c6c8641165fb592c97872ff55690a422cb386d8"}
+2026-12-06T18:54:11.1007357Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "ExplicitGraphCore.olean", "ExplicitGraphCore.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 6.278424310999981}, "exit": 0, "module": "ExplicitGraphCore", "objects": {"ExplicitGraphCore.olean": "3e9dfb0d6e141ce2f70dc6b9332ea4446d3381329dad74f8fa1047bc075c2465"}, "source_sha256": "f396bffbe2f55ba080016f6e58c685f7a64712e13850310f65b40df26762ae36"}
+2026-12-06T18:54:11.1010905Z lean -j1 -o RowCertificate.olean RowCertificate.lean
+2026-12-06T18:54:11.1011811Z lean -j1 -o EnhancedPaired.olean EnhancedPaired.lean
+2026-12-06T18:54:12.6179716Z 'Erdos64BoundedCycles.enhancedMaskedRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:12.6181452Z 'Erdos64BoundedCycles.enhancedPairedRow_sound' depends on axioms: [propext, Quot.sound]
+2026-12-06T18:54:12.6182604Z 
+2026-12-06T18:54:12.9193930Z 
+2026-12-06T18:54:12.9204533Z W402_UNRESTRICTED_STAGE {"modules": 2, "first": "RowCertificate", "last": "EnhancedPaired"}
+2026-12-06T18:54:12.9209500Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "RowCertificate.olean", "RowCertificate.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.8193389649999858}, "exit": 0, "module": "RowCertificate", "objects": {"RowCertificate.olean": "35f7d8b36cea31cf86fe0b9da2408631a83a0f38158266ec232c1e6a94bb6591"}, "source_sha256": "c85723f030cb69f8ae51144ef54ef259b16025a3af9eb2a92107a3531f0532b8"}
+2026-12-06T18:54:12.9220999Z W402_DELETION_KERNEL {"accepted": true, "axioms": {"Erdos64BoundedCycles.enhancedMaskedRow_sound": ["propext", "Classical.choice", "Quot.sound"], "Erdos64BoundedCycles.enhancedPairedRow_sound": ["propext", "Quot.sound"]}, "command": {"arguments": ["lean", "-j1", "-o", "EnhancedPaired.olean", "EnhancedPaired.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "d1ace72114e8d386d7d8cb91e6fe173e0c60b273822bc19bf2864ca00763dd49", "seconds": 1.5176343489999908}, "exit": 0, "module": "EnhancedPaired", "objects": {"EnhancedPaired.olean": "987f4e74a8f9bb53c68e9a105366b3ae942df244ba18ad519c6b58d199941461"}, "source_sha256": "bc09b9403093fba56ff508a6f5e84e050a45e0a86a8f67bad2754f6d5219fe8a"}
+2026-12-06T18:54:12.9226259Z lean -j1 -o ConnectedReduction.olean ConnectedReduction.lean
+2026-12-06T18:54:12.9227060Z lean -j1 -o Geodesic.olean Geodesic.lean
+2026-12-06T18:54:12.9227792Z lean -j1 -o Shortcuts.olean Shortcuts.lean
+2026-12-06T18:54:14.4912973Z 
+2026-12-06T18:54:14.7911488Z 
+2026-12-06T18:54:15.0416442Z 
+2026-12-06T18:54:15.0424743Z W402_UNRESTRICTED_STAGE {"modules": 3, "first": "ConnectedReduction", "last": "Shortcuts"}
+2026-12-06T18:54:15.0429895Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "ConnectedReduction.olean", "ConnectedReduction.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.5689822690000028}, "exit": 0, "module": "ConnectedReduction", "objects": {"ConnectedReduction.olean": "186ef76d7990cebe88a6dbe7fde1043fe9fef589b4e15fd873ea49cc712ba2fa"}, "source_sha256": "e0f966a61a6ef45722ac40757f54e833a2cba5a582719d64123f2744b803628a"}
+2026-12-06T18:54:15.0440920Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "Geodesic.olean", "Geodesic.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.1195491369999786}, "exit": 0, "module": "Geodesic", "objects": {"Geodesic.olean": "e966bc1be34a4955006382676f12252d966e970fad4049bb23a5ee57d4caca1e"}, "source_sha256": "b6d1ff8418368a9ac63f6aecb6ef90b3f8b1c38fdce0828da82670ede652f522"}
+2026-12-06T18:54:15.0450460Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "Shortcuts.olean", "Shortcuts.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.8682352559999913}, "exit": 0, "module": "Shortcuts", "objects": {"Shortcuts.olean": "f80ebd69c8df167c7aa70cde6077c7966ddaefef0ebfe221915d3a3fc2ce4779"}, "source_sha256": "40fa409de79260c82c9ac4485c60a2d46e7f7d680a54f08523e2f1091a08fdf9"}
+2026-12-06T18:54:15.0454929Z lean -j1 -o DisconnectedReduction.olean DisconnectedReduction.lean
+2026-12-06T18:54:15.0455696Z lean -j1 -o AdjacentLow.olean AdjacentLow.lean
+2026-12-06T18:54:15.0456398Z lean -j1 -o BoundaryReduction.olean BoundaryReduction.lean
+2026-12-06T18:54:16.6137195Z 
+2026-12-06T18:54:16.6138296Z lean -j1 -o GeodesicSeed.olean GeodesicSeed.lean
+2026-12-06T18:54:16.9643846Z 
+2026-12-06T18:54:16.9649580Z lean -j1 -o GuardedRows.olean GuardedRows.lean
+2026-12-06T18:54:17.2653461Z 
+2026-12-06T18:54:18.4819322Z 
+2026-12-06T18:54:18.6329739Z 
+2026-12-06T18:54:18.6337446Z W402_UNRESTRICTED_STAGE {"modules": 5, "first": "DisconnectedReduction", "last": "GuardedRows"}
+2026-12-06T18:54:18.6342554Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "DisconnectedReduction.olean", "DisconnectedReduction.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.9209173020000208}, "exit": 0, "module": "DisconnectedReduction", "objects": {"DisconnectedReduction.olean": "e6a27c8ab7fc41190bf0a5c0c096fd83a1dbd5366f36da303142bee805710d04"}, "source_sha256": "df0859c29f6584b0f38ee5f8ac4a27db7f7566680c3b456a2525d44fcbf12166"}
+2026-12-06T18:54:18.6351074Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "AdjacentLow.olean", "AdjacentLow.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.2218226699999946}, "exit": 0, "module": "AdjacentLow", "objects": {"AdjacentLow.olean": "3e9179eb5dc2584d767cddb1d5c96e1a67a71216d1ce23cf6ac896c77736ed57"}, "source_sha256": "6d2ed2e8c30b708e9521e6e43cb2ec741aae1b11e53ad7521a473effbd433b16"}
+2026-12-06T18:54:18.6359450Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "BoundaryReduction.olean", "BoundaryReduction.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.5690530119999835}, "exit": 0, "module": "BoundaryReduction", "objects": {"BoundaryReduction.olean": "b4d4e3201149f55392d89dcf53b9ee359584cd1a505c8a523d309cb8486d0808"}, "source_sha256": "aa6114a3a5689393aa0823384ec0ba2891ec6f7f23fd92541506f7569bf21731"}
+2026-12-06T18:54:18.6367004Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "GeodesicSeed.olean", "GeodesicSeed.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.8682738359999576}, "exit": 0, "module": "GeodesicSeed", "objects": {"GeodesicSeed.olean": "5dd35657d0e830517f46201a3e771b2c1c16a12af22422d44df0da5df582a3e0"}, "source_sha256": "d3e5e51d848b197ab46a5d4a44cc41085f2f1d764732ca991486f430f3b69ab8"}
+2026-12-06T18:54:18.6373744Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "GuardedRows.olean", "GuardedRows.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.6676972839999848}, "exit": 0, "module": "GuardedRows", "objects": {"GuardedRows.olean": "1e28f64d2c08cccbfe890229edebd4a96f84cab2c6aed91db8084096611eb3df"}, "source_sha256": "89cc9c3229f9443e540af21a2fbbd2de30f174a70e3f6c77e8d549a74272b0dc"}
+2026-12-06T18:54:18.6377865Z lean -j1 -o SingleDefect.olean SingleDefect.lean
+2026-12-06T18:54:18.6378541Z lean -j1 -o PendantTriangle.olean PendantTriangle.lean
+2026-12-06T18:54:18.6379247Z lean -j1 -o GeodesicPlacement.olean GeodesicPlacement.lean
+2026-12-06T18:54:20.4572872Z 
+2026-12-06T18:54:20.9578513Z 
+2026-12-06T18:54:21.0077675Z 
+2026-12-06T18:54:21.0085075Z W402_UNRESTRICTED_STAGE {"modules": 3, "first": "SingleDefect", "last": "GeodesicPlacement"}
+2026-12-06T18:54:21.0090425Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "SingleDefect.olean", "SingleDefect.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.3232659589999685}, "exit": 0, "module": "SingleDefect", "objects": {"SingleDefect.olean": "de2a057e46a25746f55d3f328d330c8373d7e849313c65ba385578ed96c4444b"}, "source_sha256": "4625a7d736a7cccae597265ff85a68516ca42b20a07a7ce5fb4e8d6fdf7a32c9"}
+2026-12-06T18:54:21.0102008Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "PendantTriangle.olean", "PendantTriangle.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.3729557139999997}, "exit": 0, "module": "PendantTriangle", "objects": {"PendantTriangle.olean": "5d2feeb06e814e7e9814b541f0355f1105950b7d6f9ccc1a1265ae858b010887"}, "source_sha256": "75c55a74e4fbc6cbeb5b9620c5aab30252c71cc08634f4dc576715848106d633"}
+2026-12-06T18:54:21.0110900Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "GeodesicPlacement.olean", "GeodesicPlacement.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.8219355269999937}, "exit": 0, "module": "GeodesicPlacement", "objects": {"GeodesicPlacement.olean": "002f4f736fc9724efb9e4e688dfded425fc1a6ac3f68640f039cdb5ab4e20960"}, "source_sha256": "a2d899613635788e3d3c04f1f9bfc5fb16807fb467e39a7f07a3ce666114935a"}
+2026-12-06T18:54:21.0115225Z lean -j1 -o NoDefects.olean NoDefects.lean
+2026-12-06T18:54:21.0115887Z lean -j1 -o LowClassification.olean LowClassification.lean
+2026-12-06T18:54:21.0116584Z lean -j1 -o ExactGuards.olean ExactGuards.lean
+2026-12-06T18:54:22.6804808Z 
+2026-12-06T18:54:23.1320926Z 
+2026-12-06T18:54:23.2329322Z 
+2026-12-06T18:54:23.2338720Z W402_UNRESTRICTED_STAGE {"modules": 3, "first": "NoDefects", "last": "ExactGuards"}
+2026-12-06T18:54:23.2346755Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "NoDefects.olean", "NoDefects.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.6711178209999957}, "exit": 0, "module": "NoDefects", "objects": {"NoDefects.olean": "7436ad28c72341438869a42a0887c380f6b1a16266e49c01164d7499da600b3b"}, "source_sha256": "568328fe03694f31e692f7c7708f1b8e26c2f072a7b2deb26b18ab42bce944dd"}
+2026-12-06T18:54:23.2354468Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "LowClassification.olean", "LowClassification.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.1219781610000155}, "exit": 0, "module": "LowClassification", "objects": {"LowClassification.olean": "d010d954f3d4ea0478fb265edc038742b2bca8f5f01221476bfb1713b6024e83"}, "source_sha256": "4406dc426a2b05a7a283aed345448cc5278a7fc3f4b6f4ae4e9a7225e3904c58"}
+2026-12-06T18:54:23.2359522Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "ExactGuards.olean", "ExactGuards.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 2.223138344000006}, "exit": 0, "module": "ExactGuards", "objects": {"ExactGuards.olean": "2d43c482ccc88755d4f2059987b8cbecddb71a2bcce2ec5d29df29927b10f297"}, "source_sha256": "cf3f6338e56fcd1d7fae834c258b1c5b8cfc599e4e42fa858c257975ca729778"}
+2026-12-06T18:54:23.2362737Z lean -j1 -o NearDefect.olean NearDefect.lean
+2026-12-06T18:54:24.9027139Z 
+2026-12-06T18:54:24.9034040Z W402_UNRESTRICTED_STAGE {"modules": 1, "first": "NearDefect", "last": "NearDefect"}
+2026-12-06T18:54:24.9038585Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "NearDefect.olean", "NearDefect.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.6680952159999833}, "exit": 0, "module": "NearDefect", "objects": {"NearDefect.olean": "5bd2d8d838882bab60ac14e5fa4b8b753e35abc8838ba7300aba163a1cbe8aeb"}, "source_sha256": "45865f83d1a315b5b090c9001e44852c28dfecb6d8b0c4e0d1375393ea920487"}
+2026-12-06T18:54:24.9042511Z lean -j1 -o BoundedMinimal.olean BoundedMinimal.lean
+2026-12-06T18:54:26.5220899Z 
+2026-12-06T18:54:26.5227717Z W402_UNRESTRICTED_STAGE {"modules": 1, "first": "BoundedMinimal", "last": "BoundedMinimal"}
+2026-12-06T18:54:26.5233307Z W402_DELETION_KERNEL {"accepted": true, "axioms": {}, "command": {"arguments": ["lean", "-j1", "-o", "BoundedMinimal.olean", "BoundedMinimal.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 1.6179998090000254}, "exit": 0, "module": "BoundedMinimal", "objects": {"BoundedMinimal.olean": "1b5fff0b6b023c7b30dd515cf1b84e3fca2b7884855a49d0f93cd73aca329ab6"}, "source_sha256": "10e5f927ff9c530b313ee4e386c3ef15a175a103cf40b4fde7d8ff2d77b114aa"}
+2026-12-06T18:54:26.5237507Z lean -j1 -o TightReduction.olean TightReduction.lean
+2026-12-06T18:54:29.0941931Z 'W402.EdgeMinimal.suffice_independent_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:29.0943233Z 
+2026-12-06T18:54:29.0947767Z W402_UNRESTRICTED_STAGE {"modules": 1, "first": "TightReduction", "last": "TightReduction"}
+2026-12-06T18:54:29.0958547Z W402_DELETION_KERNEL {"accepted": true, "axioms": {"W402.EdgeMinimal.suffice_independent_high": ["propext", "Classical.choice", "Quot.sound"]}, "command": {"arguments": ["lean", "-j1", "-o", "TightReduction.olean", "TightReduction.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "b62ea21705f311b933ee36262bb6c9d2213d85a521408e26b98ffe8b78a05917", "seconds": 2.5705870369999957}, "exit": 0, "module": "TightReduction", "objects": {"TightReduction.olean": "ef157134dda182891539ca98a3d4cb74f292ff9cfa1dac407af83ca9e99d69c2"}, "source_sha256": "734cda1e8dc0a34c2c193bf4916c6f72307de647632261166e81fa1b7b78225a"}
+2026-12-06T18:54:29.0963624Z lean -j1 -o DegreeBudget.olean DegreeBudget.lean
+2026-12-06T18:54:31.6660199Z 'W402.EdgeMinimal.degreeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:31.6661379Z 'W402.EdgeMinimal.delete_with_degree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:31.6663004Z 'W402.EdgeMinimal.suffice_independent_high_with_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:31.6663777Z 
+2026-12-06T18:54:31.6665500Z W402_UNRESTRICTED_STAGE {"modules": 1, "first": "DegreeBudget", "last": "DegreeBudget"}
+2026-12-06T18:54:31.6681420Z W402_DELETION_KERNEL {"accepted": true, "axioms": {"W402.EdgeMinimal.degreeLoss": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.delete_with_degree_budget": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.suffice_independent_high_with_smaller": ["propext", "Classical.choice", "Quot.sound"]}, "command": {"arguments": ["lean", "-j1", "-o", "DegreeBudget.olean", "DegreeBudget.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "717db80ffded3a2945d03dadf64988ab9f76cf6b53c772bc6da14a486dc4ddfc", "seconds": 2.5699222100000156}, "exit": 0, "module": "DegreeBudget", "objects": {"DegreeBudget.olean": "8c47c8595954cc10af46ecafbfcc4da92690e9b3f2a80902b7e81240415c8a24"}, "source_sha256": "5897c35503c54840a61da3042998bbc379c0a23f7b91e2d200a0aa6dbd348174"}
+2026-12-06T18:54:31.6685695Z lean -j1 -o SaturatedPlacement.olean SaturatedPlacement.lean
+2026-12-06T18:54:34.1379451Z 'W402.EdgeMinimal.degree_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:34.1380986Z 'W402.EdgeMinimal.neighbor_image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:34.1382789Z 'W402.EdgeMinimal.lost_neighbors_of_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:34.1384386Z 'W402.EdgeMinimal.no_loss_outside_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T18:54:34.1385566Z 
+2026-12-06T18:54:34.1386143Z W402_UNRESTRICTED_STAGE {"modules": 1, "first": "SaturatedPlacement", "last": "SaturatedPlacement"}
+2026-12-06T18:54:34.1402269Z W402_DELETION_KERNEL {"accepted": true, "axioms": {"W402.EdgeMinimal.degree_of_embedding": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.lost_neighbors_of_image": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.neighbor_image_eq": ["propext", "Classical.choice", "Quot.sound"], "W402.EdgeMinimal.no_loss_outside_image": ["propext", "Classical.choice", "Quot.sound"]}, "command": {"arguments": ["lean", "-j1", "-o", "SaturatedPlacement.olean", "SaturatedPlacement.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 0, "raw_output_sha256": "6e59492c3a8495e45d2bdc3b941f26e977d70a0b6488c21dfef6fdc38af1061d", "seconds": 2.46967451200004}, "exit": 0, "module": "SaturatedPlacement", "objects": {"SaturatedPlacement.olean": "81bc8ff8a7a9e3b8e1bc22a905873a14ba3c6b17ab622773b89ec4c44772a556"}, "source_sha256": "f25dedc2779f3aa6bf08f2d02163fbd07255eee677ab4cefe98579e5712348df"}
+2026-12-06T18:54:34.1409391Z lean -j1 -o CertifiedDeletion.olean CertifiedDeletion.lean
+2026-12-06T18:54:36.6609012Z CertifiedDeletion.lean:55:10: error: Tactic `rewrite` failed: motive is not type correct:
+2026-12-06T18:54:36.6611087Z   fun _a => (if _a then 2 else 3) + cost z ≤ G.degree ↑z
+2026-12-06T18:54:36.6612412Z Error: Application type mismatch: The argument
+2026-12-06T18:54:36.6613408Z   Finset.decidableMem z marked
+2026-12-06T18:54:36.6614172Z has type
+2026-12-06T18:54:36.6614797Z   Decidable (z ∈ marked)
+2026-12-06T18:54:36.6615261Z but is expected to have type
+2026-12-06T18:54:36.6615718Z   Decidable _a
+2026-12-06T18:54:36.6616028Z in the application
+2026-12-06T18:54:36.6616459Z   @ite ℕ _a (Finset.decidableMem z marked)
+2026-12-06T18:54:36.6616775Z 
+2026-12-06T18:54:36.6619780Z Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+2026-12-06T18:54:36.6623023Z 
+2026-12-06T18:54:36.6624935Z Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+2026-12-06T18:54:36.6626845Z 
+2026-12-06T18:54:36.6627266Z case pos
+2026-12-06T18:54:36.6627497Z A V : Type
+2026-12-06T18:54:36.6628105Z inst✝⁵ : Fintype A
+2026-12-06T18:54:36.6628600Z inst✝⁴ : Fintype V
+2026-12-06T18:54:36.6628907Z inst✝³ : DecidableEq A
+2026-12-06T18:54:36.6629237Z inst✝² : DecidableEq V
+2026-12-06T18:54:36.6629508Z F : SimpleGraph A
+2026-12-06T18:54:36.6629814Z inst✝¹ : DecidableRel F.Adj
+2026-12-06T18:54:36.6630116Z G : SimpleGraph V
+2026-12-06T18:54:36.6630433Z inst✝ : DecidableRel G.Adj
+2026-12-06T18:54:36.6630750Z f : A ↪ V
+2026-12-06T18:54:36.6631081Z edges : ∀ {x y : A}, F.Adj x y → G.Adj (f x) (f y)
+2026-12-06T18:54:36.6631468Z removed newMarks : Finset A
+2026-12-06T18:54:36.6631804Z few : newMarks.card ≤ 2
+2026-12-06T18:54:36.6632448Z saturated : ∀ x ∈ removed, G.degree (f x) ≤ F.degree x
+2026-12-06T18:54:36.6632876Z lower : A → ℕ
+2026-12-06T18:54:36.6633193Z floor : ∀ (y : A), lower y ≤ G.degree (f y)
+2026-12-06T18:54:36.6633725Z outsideOrdinary : ∀ (z : V), (∀ (y : A), f y ≠ z) → 3 ≤ G.degree z
+2026-12-06T18:54:36.6634202Z numeric :
+2026-12-06T18:54:36.6634875Z   ∀ y ∉ removed, (if y ∈ newMarks then 2 else 3) + (F.neighborFinset y ∩ removed).card ≤ max (lower y) (F.degree y)
+2026-12-06T18:54:36.6635512Z smaller :
+2026-12-06T18:54:36.6636064Z   ∀ (X : Type) [inst : Fintype X] (H : SimpleGraph X) [inst_1 : DecidableRel H.Adj] (D : Finset X),
+2026-12-06T18:54:36.6636614Z     3 ≤ Fintype.card X →
+2026-12-06T18:54:36.6637188Z       Fintype.card X < Fintype.card V → D.card ≤ 2 → (∀ (z : X), 2 ≤ H.degree z) → (∀ z ∉ D, 3 ≤ H.degree z) → Dyadic H
+2026-12-06T18:54:36.6637781Z s : Set V := {v | v ∉ Finset.map f removed}
+2026-12-06T18:54:36.6638197Z marked : Finset ↑s := {z | ↑z ∈ Finset.map f newMarks}
+2026-12-06T18:54:36.6638665Z embedding : ↑s ↪ V := { toFun := Subtype.val, inj' := ⋯ }
+2026-12-06T18:54:36.6639168Z included : Finset.map embedding marked ⊆ Finset.map f newMarks
+2026-12-06T18:54:36.6639596Z fewActual : marked.card ≤ 2
+2026-12-06T18:54:36.6639846Z inside : A
+2026-12-06T18:54:36.6640076Z hin : inside ∈ removed
+2026-12-06T18:54:36.6640320Z outside : A
+2026-12-06T18:54:36.6640560Z hout : outside ∉ removed
+2026-12-06T18:54:36.6640854Z omittedVertex : ∃ v, v ∉ s
+2026-12-06T18:54:36.6641149Z remains : ↑s := ⟨f outside, ⋯⟩
+2026-12-06T18:54:36.6641539Z cost : ↑s → ℕ := fun z => (G.neighborFinset ↑z \ s.toFinset).card
+2026-12-06T18:54:36.6642489Z complement : ∀ (v : V), G.neighborFinset v \ s.toFinset = G.neighborFinset v ∩ Finset.map f removed
+2026-12-06T18:54:36.6643034Z z : ↑s
+2026-12-06T18:54:36.6643227Z y : A
+2026-12-06T18:54:36.6643452Z hy : f y = ↑z
+2026-12-06T18:54:36.6643686Z yr : y ∉ removed
+2026-12-06T18:54:36.6643955Z inMarks : z ∈ marked ↔ y ∈ newMarks
+2026-12-06T18:54:36.6644358Z actualCost : cost z = (F.neighborFinset y ∩ removed).card
+2026-12-06T18:54:36.6644967Z bound : (if y ∈ newMarks then 2 else 3) + (F.neighborFinset y ∩ removed).card ≤ G.degree (f y)
+2026-12-06T18:54:36.6645538Z ⊢ (if z ∈ marked then 2 else 3) + cost z ≤ G.degree ↑z
+2026-12-06T18:54:36.6646169Z 'W402.EdgeMinimal.delete_certified_pattern' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T18:54:36.6646652Z 
+2026-12-06T18:54:36.6648244Z W402_UNRESTRICTED_DIAGNOSTIC {"accepted": false, "command": {"arguments": ["lean", "-j1", "-o", "CertifiedDeletion.olean", "CertifiedDeletion.lean"], "cwd": "/home/runner/work/math-work/math-work/tight/kernel", "exit": 1, "raw_output_sha256": "9e2d520fafe08b311666d7d3a3fa6aae2e38e9a52a1ab711a8b80947b59f4393", "seconds": 2.5205427779999923}, "exit": 1, "module": "CertifiedDeletion", "source_sha256": "7247ae5606bc5e33581bab0676ac5df8af440fcff248f8f760be3e0818446fdd"}
+2026-12-06T18:54:36.7061862Z Traceback (most recent call last):
+2026-12-06T18:54:36.7066795Z   File "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w402/search/check_deletion_cases.py", line 83, in <module>
+2026-12-06T18:54:36.7068644Z     raise SystemExit(main(**vars(parser.parse_args())))
+2026-12-06T18:54:36.7069533Z                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06T18:54:36.7071223Z   File "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w402/search/check_deletion_cases.py", line 69, in main
+2026-12-06T18:54:36.7072599Z     for record in compile_stages([stage], data, out, env):
+2026-12-06T18:54:36.7073134Z                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06T18:54:36.7074213Z   File "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w402/search/unrestricted_kernel.py", line 192, in compile_stages
+2026-12-06T18:54:36.7075399Z     raise ValueError("a bounded-graph module did not pass")
+2026-12-06T18:54:36.7075996Z ValueError: a bounded-graph module did not pass
+2026-12-06T18:54:36.7257733Z ##[error]Process completed with exit code 1.
+2026-12-06T18:54:36.7364722Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T18:54:36.7365155Z with:
+2026-12-06T18:54:36.7365374Z   name: w402-tight-reduction-47663803464
+2026-12-06T18:54:36.7365818Z   path: tight/receipts
+tight/claim/planner-receipt.json
+tight/claim/planner.stderr
+
+2026-12-06T18:54:36.7366269Z   retention-days: 30
+2026-12-06T18:54:36.7366493Z   if-no-files-found: warn
+2026-12-06T18:54:36.7366726Z   compression-level: 6
+2026-12-06T18:54:36.7366942Z   overwrite: false
+2026-12-06T18:54:36.7367156Z   include-hidden-files: false
+2026-12-06T18:54:36.7367388Z env:
+2026-12-06T18:54:36.7367597Z   ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+2026-12-06T18:54:36.7367870Z ##[endgroup]
+2026-12-06T18:54:36.9258693Z (node:3392) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T18:54:36.9260031Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T18:54:36.9498788Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-06T18:54:36.9501550Z The least common ancestor is /home/runner/work/math-work/math-work/tight. This will be the root directory of the artifact
+2026-12-06T18:54:36.9502770Z With the provided path, there will be 136 files uploaded
+2026-12-06T18:54:36.9507558Z Artifact name is valid!
+2026-12-06T18:54:36.9508046Z Root directory input is valid!
+2026-12-06T18:54:37.1645048Z Beginning upload of artifact content to blob storage
+2026-12-06T18:54:37.2963064Z (node:3392) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T18:54:37.3230706Z Uploaded bytes 45034
+2026-12-06T18:54:37.3425555Z Finished uploading artifact content to blob storage!
+2026-12-06T18:54:37.3427366Z SHA256 digest of uploaded artifact zip is e0b5002aea497eecc4b5d06c10ff3470b412224542866ab08075fc2227431e4c
+2026-12-06T18:54:37.3428672Z Finalizing artifact upload
+2026-12-06T18:54:37.6649603Z Artifact w402-tight-reduction-47663803464.zip successfully finalized. Artifact ID 16003897738
+2026-12-06T18:54:37.6650943Z Artifact w402-tight-reduction-47663803464 has been successfully uploaded! Final size is 45034 bytes. Artifact ID is 16003897738
+2026-12-06T18:54:37.6656458Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47663803464/artifacts/16003897738
+2026-12-06T18:54:37.6882839Z Post job cleanup.
+2026-12-06T18:54:37.7760708Z [command]/usr/bin/git version
+2026-12-06T18:54:37.7800871Z git version 2.56.1
+2026-12-06T18:54:37.7841074Z Temporarily overriding HOME='/home/runner/work/_temp/5463f837-360e-425f-9c04-b2201a69d777' before making global git config changes
+2026-12-06T18:54:37.7843096Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:54:37.7847670Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/mathlib
+2026-12-06T18:54:37.7888784Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:54:37.7924823Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T18:54:37.8224630Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:54:37.8262848Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T18:54:37.8564973Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:54:37.8601745Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T18:54:37.9126673Z Post job cleanup.
+2026-12-06T18:54:38.0046246Z [command]/usr/bin/git version
+2026-12-06T18:54:38.0091140Z git version 2.56.1
+2026-12-06T18:54:38.0130950Z Temporarily overriding HOME='/home/runner/work/_temp/9fd35a1a-4748-4513-81d7-ad27aa12ef3a' before making global git config changes
+2026-12-06T18:54:38.0132911Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:54:38.0136493Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T18:54:38.0180327Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:54:38.0217220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T18:54:38.0514181Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:54:38.0550936Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T18:54:38.0849778Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:54:38.0915602Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T18:54:38.1349659Z Cleaning up orphan processes
+2026-12-06T18:54:38.1741598Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

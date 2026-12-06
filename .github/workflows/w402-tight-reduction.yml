@@ -46,28 +46,11 @@ jobs:
           bash "$installer" -y --no-modify-path --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Preserve the current kernel result while retiring an entirely unstarted predecessor
+      - name: Retain the earlier four stock runs and retire their unstarted duplicate revisions
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess
-          old = 47609270944
-          repo = "tharunekam/math-work"
-          def read(run, tail=""):
-              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}"+tail], timeout=30))
-          earlier, current = read(old), read(os.environ["GITHUB_RUN_ID"])
-          expected = ".github/workflows/w402-tight-reduction.yml"
-          if not (earlier["head_sha"] == "4555bee14b791e9d6fb483f555747b8db1c7d2bb" and
-                  current["head_sha"] == os.environ["GITHUB_SHA"] and
-                  earlier["head_branch"] == current["head_branch"] == "research/math-fleet/w402" and
-                  earlier["path"] == current["path"] == expected):
-              raise ValueError("the structural proof runs do not match the worker")
-          jobs = read(old, "/jobs")["jobs"]
-          if current["status"] == "in_progress" and earlier["status"] == "queued" and len(jobs) == 1 and jobs[0]["status"] == "queued":
-              subprocess.run(["gh", "api", "--method", "POST", f"repos/{repo}/actions/runs/{old}/cancel"], timeout=45, check=False)
-          PY
+        run: python3 evidence/research/math-fleet/workers/w402/checker/retire_repeated_stock_jobs.py
       - name: Reproduce the guarded ownership checkpoint with the pinned source planner
         continue-on-error: true
         env:
