@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 WORK = "https://github.com/tharunekam/math-work.git"
 UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
-TARGETS = ("oeis-a085807", "oeis-a392775", "mo-207565")
+TARGETS = ("oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777")
 
 def git(repo, *args, payload=None):
     return subprocess.run(["git","-C",str(repo),*args],input=payload,check=True,

@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "Pre-reservation static evidence for a requested native audit",
+  "snapshot_utc": "2026-12-06T06:22:09Z",
+  "upstream_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "upstream_commit": "1330a9c7f4372352421e3d26bd6123f716d2fd16",
+  "requested_problem_ids": [
+    "oeis-a234308",
+    "oeis-a237016",
+    "oeis-a253176",
+    "mo-376777"
+  ],
+  "coverage_groups": [
+    {
+      "primary": "oeis-a234308",
+      "same_obligation_on": [
+        "oeis-a237016"
+      ],
+      "target": "For every n > 5 there is 0 < k < n for which sigma(k) phi(n-k) + 1 is a square.",
+      "reason": "Part (iv) of A234308 and part (ii) of A237016 have identical mathematical content after exchanging k and n-k. They are different full registered conjunctions. Check both for ownership or overlapping submissions before reserving one.",
+      "certificate_route": "One n with no such k disproves both conjunctions. Totient and divisor-sum sieves and exact consecutive-square bounds suffice for a candidate witness.",
+      "published_frontier": "The OEIS A234308 author records tests to 3,000,000 specifically for part (i), concerning Sophie Germain primes. The primary sources give no comparable range for the square assertion. The A237016 b-file tabulates its named sequence, not part (ii). The A234308 Lean statement header reports checks of its parts through n < 200 or 300.",
+      "sources": [
+        "https://oeis.org/A234308",
+        "https://oeis.org/A237016"
+      ]
+    },
+    {
+      "primary": "oeis-a253176",
+      "same_obligation_on": [],
+      "target": "For every 1 <= n < 79 there is a k >= 0 for which 3*n*2^k-1 and 3*n*2^k+1 are both prime.",
+      "canonical_reduction": {
+        "filename": "reductions/oeis-a253176.R1.lean",
+        "blob": "44f12dc498047a206c9461a8109adf1c1891e0cd",
+        "outstanding_odd_n": [
+          37,
+          41,
+          51,
+          53,
+          57,
+          61,
+          63,
+          73,
+          75
+        ],
+        "note": "R1 derives the n=74 case from n=37 and checks the other inputs."
+      },
+      "certificate_route": "For any one unresolved n, an exhaustive periodic cover of exponents by proper prime divisors of at least one sign would disprove the whole proposition. OEIS displays such a cover at n=79, immediately outside the statement. Previous searched periods still require review.",
+      "sources": [
+        "https://oeis.org/A253176",
+        "https://github.com/lefttosolve2/open-math-agents/pull/115487"
+      ]
+    },
+    {
+      "primary": "mo-376777",
+      "same_obligation_on": [],
+      "target": "Both phi(n^2)*sigma(n^2) and the rational sigma(n^2)/phi(n^2) are injective on positive integer indices.",
+      "canonical_reduction": {
+        "filename": "reductions/mo-376777.R1.lean",
+        "blob": "09f8fb363bbd1fd520bc9edb916139ebbb5071a2",
+        "note": "R1 splits the two injectivity statements."
+      },
+      "certificate_route": "One collision of either multiplicative function suffices. At p^e the contributions are p^(2e-1)*(p^(2e+1)-1) and (p^(2e+1)-1)/(p^(2e-1)*(p-1)^2). Bounded signed relations among valuation vectors search sparse high indices outside a sequential scan.",
+      "published_frontier": "Zhi-Wei Sun reports both sequences injective through 10^7 in the original question. The original question page displayed no answer.",
+      "sources": [
+        "https://mathoverflow.net/q/376777",
+        "https://github.com/lefttosolve2/open-math-agents/pull/106262"
+      ]
+    }
+  ],
+  "canonical_files": [
+    {
+      "id": "oeis-a234308",
+      "path": "statements/oeis-a234308.lean",
+      "statement_blob": "8ffe0d7fc3433c0ceb78afc420fcfbadaa5baf84",
+      "exact_full_proof_path": "proofs/oeis-a234308.lean",
+      "exact_full_proof_response": 404,
+      "open_pr_exact_id_search": 0,
+      "merged_prs": [
+        20746
+      ],
+      "closed_unmerged_prs": [
+        41260
+      ]
+    },
+    {
+      "id": "oeis-a237016",
+      "path": "statements/oeis-a237016.lean",
+      "statement_blob": "ddf895971d0b95b1de914548a3362100236bc101",
+      "exact_full_proof_path": "proofs/oeis-a237016.lean",
+      "exact_full_proof_response": 404,
+      "open_pr_exact_id_search": 0,
+      "merged_prs": [
+        24832
+      ],
+      "closed_unmerged_prs": [
+        40631
+      ]
+    },
+    {
+      "id": "oeis-a253176",
+      "path": "statements/oeis-a253176.lean",
+      "statement_blob": "196e6778ea7136f39149adb02a7f34ebdee31160",
+      "exact_full_proof_path": "proofs/oeis-a253176.lean",
+      "exact_full_proof_response": 404,
+      "open_pr_exact_id_search": 0,
+      "merged_prs": [
+        29372,
+        115487
+      ],
+      "closed_unmerged_prs": []
+    },
+    {
+      "id": "mo-376777",
+      "path": "statements/mo-376777.lean",
+      "statement_blob": "48bef46656a53205a0968b769b742f1caeee51b6",
+      "exact_full_proof_path": "proofs/mo-376777.lean",
+      "exact_full_proof_response": 404,
+      "open_pr_exact_id_search": 0,
+      "merged_prs": [
+        31848,
+        106262
+      ],
+      "closed_unmerged_prs": [
+        39903
+      ]
+    }
+  ],
+  "static_ownership": {
+    "operations": {
+      "ref": "agent-operations",
+      "commit": "8a587074843ca9a0cb1080116a9a9b63db48823d",
+      "path": "research/agent-operations/CONTROL.json",
+      "blob": "0096e6de37217a700a6f2c810392ffd69a5a38a4"
+    },
+    "legacy": {
+      "ref": "math-fleet-control",
+      "commit": "dfe13b573cbf9331709af42df32864760a7de8ee",
+      "path": "research/math-fleet/CONTROL.json",
+      "blob": "d78ede0ec45f1baf264b187eb834b0009bb1414a"
+    },
+    "result": "Neither complete control file contained any of the four numeric target IDs.",
+    "submission_fork": "tharunekam/open-math-agents",
+    "branches_per_page": [
+      100,
+      100,
+      13,
+      0
+    ],
+    "unique_branch_names": 213,
+    "matching_branch_names": [],
+    "worker_refs_seen_at_0605": 247
+  },
+  "pending_native_checks": [
+    "Read current public problem root/child desks with timestamps and exact handle for a live lease.",
+    "Check signed pending receipts, including generic submissions and same-obligation aliases.",
+    "Fetch all submission-fork and relevant worker HEADs and check the exact paths and any changed-file batches. Branch name matching alone misses generic branches.",
+    "Recheck canonical root files and both claim registries immediately before an atomic reservation."
+  ]
+}
