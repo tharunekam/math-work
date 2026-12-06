@@ -51,7 +51,7 @@ theorem joint_reduction {ι : Type*} (s t : ι → Nat) (row col : ι) (K B : Na
   obtain ⟨j,diff⟩ := common
   have sr := hs row
   have js := maxRow j
-  have rec : Nat.fib (s row) = Nat.fib (s row-2) + Nat.fib (s row-2+1) := by
+  have fibRec : Nat.fib (s row) = Nat.fib (s row-2) + Nat.fib (s row-2+1) := by
     simpa only [show s row-2+2=s row by omega] using (Nat.fib_add_two (n := s row-2))
   have prev : Nat.fib (s j) ≤ Nat.fib (s row-2+1) := Nat.fib_mono (by omega)
   have tcap (l : ι) : t l ≤ K := le_trans (maxCol l) (by omega)
