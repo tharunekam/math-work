@@ -1,0 +1,79 @@
+name: Verify Erdős 39 Sidon lemmas (W871)
+on:
+  push:
+    branches: [research/math-fleet/w871]
+    paths:
+      - 'research/lefttosolve/Erdos39.erdos_39/w871/*.lean'
+      - '.github/workflows/w871-sidon.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Check out the research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos39.erdos_39/w871
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the catalog's Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned toolchain and obtain Mathlib objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          exec > >(tee receipts/setup.log) 2>&1
+          installer=research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          git rev-parse HEAD
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib.Combinatorics.Basic
+      - name: Compile lemmas and inspect their axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipts="$GITHUB_WORKSPACE/receipts"
+          cd formal
+          exec > >(tee "$receipts/check.log") 2>&1
+          trap 'echo "$?" > "$receipts/exit-status.txt"' EXIT
+          git -C ../research rev-parse HEAD
+          git rev-parse HEAD
+          git -C .lake/packages/mathlib rev-parse HEAD
+          lake env lean --version
+          for source in ../research/research/lefttosolve/Erdos39.erdos_39/w871/*.lean; do
+            sha256sum "$source"
+            cp "$source" WorkerCheck.lean
+            if grep -En '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide)([^[:alnum:]_]|$)' WorkerCheck.lean; then exit 1; fi
+            if [[ "$(basename "$source")" = DifferenceAvoidance.lean ]]; then
+              echo '#print axioms Erdos39.positiveDifference_unique' >> WorkerCheck.lean
+              echo '#print axioms Erdos39.avoid_finite_differences' >> WorkerCheck.lean
+            fi
+            echo 'lake env lean -DwarningAsError=true WorkerCheck.lean'
+            lake env lean -DwarningAsError=true WorkerCheck.lean
+          done
+      - name: Save verification receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w871-sidon-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
