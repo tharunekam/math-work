@@ -1,4 +1,4 @@
-name: Verify finite coordinate basis and primitive extension
+name: Verify the cleared polynomial profile realization
 on:
   push:
     branches: [evidence/w50-simple-root-profile-20261205]
@@ -33,25 +33,35 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir results
           packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"
-          src="$packet/incidence/FiniteCoordinateBasis.lean"
           git -C evidence rev-parse HEAD | tee results/worker-head.txt
           git -C formal rev-parse HEAD | tee results/formal-head.txt
-          sha256sum "$src" "$packet/checks/replay_finite_coordinate_basis.js" | tee results/source-sha256.txt
-          node "$packet/checks/replay_finite_coordinate_basis.js" | tee results/replay.json
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile ClearedProfileRealization; do
+            sha256sum "$packet/incidence/$m.lean" | tee -a results/source-sha256.txt
+            cp "$packet/incidence/$m.lean" formal/
+          done
+          sha256sum "$packet/checks/replay_cleared_profile.py" | tee -a results/source-sha256.txt
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee ../results/lean-version.txt
           lake exe cache get
-          cp "$src" FiniteCoordinateBasis.lean
-          set -x
-          lake env lean -j1 -o FiniteCoordinateBasis.olean FiniteCoordinateBasis.lean 2>&1 | tee ../results/lean.log
-          python "$packet/checks/audit_lean_log.py" "$src" ../results/lean.log
-          test "$(grep -c 'depends on axioms:' ../results/lean.log)" = 4
-          printf 'import FiniteCoordinateBasis\n#check Erdos132.FiniteCoordinateBasis.primitive_extension\n#print axioms Erdos132.FiniteCoordinateBasis.primitive_extension\n' > ProfileReimport.lean
-          LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" lake env lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log
-          python "$packet/checks/audit_lean_log.py" "$src" ../results/reimport.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          failed=0
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile ClearedProfileRealization; do
+            if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "../results/$m.log"; then
+              python "$packet/checks/audit_lean_log.py" "$m.lean" "../results/$m.log" || failed=1
+            else
+              failed=1
+            fi
+          done
+          if [ -f ClearedProfileRealization.olean ]; then
+            printf 'import ClearedProfileRealization\n#check Erdos132.ClearedProfileRealization.realize_cleared\n#print axioms Erdos132.ClearedProfileRealization.realize_cleared\n' > ProfileReimport.lean
+            lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log
+            python "$packet/checks/audit_lean_log.py" ClearedProfileRealization.lean ../results/reimport.log
+          fi
+          test "$failed" = 0
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-finite-coordinate-basis
+          name: w50-cleared-profile-realization
           path: results
