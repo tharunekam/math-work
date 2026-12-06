@@ -1,0 +1,61 @@
+{
+  "source_ref": "71f28e787f43ca2adb1e341c0f0e0774425194ba",
+  "modules": [
+    {
+      "source": "PackedCount.lean",
+      "module": "W844PackedCount",
+      "deps": [],
+      "declarations": [
+        "W844.PackedCount.count_eq"
+      ],
+      "git_blob": "71ad72eb6045b55b8ad36e44e672764e1dac083b"
+    },
+    {
+      "source": "Shared.lean",
+      "module": "W844PackedShared",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.shared_eq",
+        "W844.PackedCount.shared_count"
+      ],
+      "git_blob": "cbefff2df61d95fa70e654db14a92d3648637df1"
+    },
+    {
+      "source": "Adaptive.lean",
+      "module": "W844PackedAdaptive",
+      "deps": [
+        "Shared.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.adaptive_eq"
+      ],
+      "git_blob": "4f386ed4cdcc70e570a7688aa034255e3e6dae6b"
+    },
+    {
+      "source": "RankWord.lean",
+      "module": "W844PackedRankWord",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.RankWord.quotient_suffix"
+      ],
+      "git_blob": "c165872c7301bd4f419179596c1203c91f385558"
+    },
+    {
+      "source": "RankIndex.lean",
+      "module": "W844PackedRankIndex",
+      "deps": [
+        "RankWord.lean",
+        "Shared.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.RankWord.complete_eq",
+        "W844.PackedCount.RankWord.rank_eq"
+      ],
+      "git_blob": "4b49787d7cc3f29059db67503476d2b92fbfd3a2"
+    }
+  ]
+}

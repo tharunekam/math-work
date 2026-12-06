@@ -1,10 +1,10 @@
-name: Check the signed prime-rank integration and its two closed cases
+name: Verify the exact shared quotient and adaptive W844 sieve rank lookups
 on:
   push:
     branches: [research/math-fleet/w844]
     paths: [.github/workflows/w844-joined-slices.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: windows-2025
@@ -12,7 +12,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: 779e7227de5388bf50a1c00f04d1a1f8cb3a238a
+      SOURCE_COMMIT: ${{ github.sha }}
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
@@ -52,18 +52,10 @@ jobs:
           if ($compiler.Count -ne 1) { throw "Ambiguous Lean executable" }
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
-          $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{PrefixSlices="1b6b5301cc67d866ec4ab2ccc686fae200045675"; RowEvents="fe2be32d0d48d381d56ae9b52d5e4183331623b2"; JoinedSlices="aba4690f56501aec880f8216df6299e8d01b823a"}
-          foreach ($m in $pins.Keys) {
-            if ($m -eq "RowEvents") { $from = $src } else { $from = "$src/../middle-slices" }
-            Copy-Item "$from/$m.lean" "formal/$m.lean"
-            if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
-          }
-          if ((git hash-object "$src/check_modules.py") -ne "267cff8c8fe77ee3f8df25d1b6697e1e6dbfd939") { throw "Checker source differs" }
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
           if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
-      - name: Fetch the exact Mathlib cache and compile both prefixes and their signed integration
+      - name: Compile the bounded rank modules and audit the original declarations
         working-directory: formal
         run: |
           $ErrorActionPreference = 'Stop'
@@ -71,14 +63,24 @@ jobs:
           lake exe cache get *> ../results/cache.log
           if ($LASTEXITCODE -ne 0) { Get-Content ../results/cache.log -Tail 90; throw "Cache resolution failed" }
           if ((git -C .lake/packages/mathlib rev-parse HEAD) -ne $env:MATHPIN) { throw "Actual Mathlib checkout differs" }
-          lake env python ../work/research/math-fleet/workers/w844/alternative/meissel/check_modules.py ../results PrefixSlices RowEvents JoinedSlices
+          lake env python ../work/research/math-fleet/workers/w844/alternative/middle-slices/packed-count/check_rank_index.py ../results
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Record the complete partial or passing kernel outcomes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python -I - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          p = pathlib.Path("results/rank-index-receipt.json")
+          if p.exists():
+              path = "research/math-fleet/workers/w844/alternative/middle-slices/verification/" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-rank-lookup.json"
+              body = {"branch":"research/math-fleet/w844","message":"A247824: record native quotient and adaptive rank checks " + os.environ["GITHUB_RUN_ID"],"content":base64.b64encode(p.read_bytes()).decode()}
+              subprocess.run(["gh","api","--method","PUT","repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+path,"--input","-","--silent"],input=json.dumps(body).encode(),check=True)
+          PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w844-joined-slices-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            formal/PrefixSlices.lean
-            formal/RowEvents.lean
-            formal/JoinedSlices.lean
-            results/
+          name: w844-rank-lookup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
