@@ -25,9 +25,8 @@ private theorem clone_for_strict_step {k : ℕ} (big : 2≤k) :
 
 theorem diagonal_strict_step (k : ℕ) : SimpleGraph.diagonalRamsey k<SimpleGraph.diagonalRamsey (k+1) :=by
   rcases k with _|k
-  · have z:=(diagonalRamsey_monotone (Nat.zero_le (guaranteed 0))).trans (at_guaranteed 0)
-    have p:=le_diagonalRamsey 1
-    omega
+  · exact (index_le_guaranteed.mp (Nat.zero_le (guaranteed 0))).trans_lt
+      (Nat.zero_lt_one.trans_le (le_diagonalRamsey 1))
   · rcases k with _|k
     · change SimpleGraph.diagonalRamsey 1<SimpleGraph.diagonalRamsey 2
       have upper : SimpleGraph.diagonalRamsey 1≤1:=by
@@ -55,7 +54,7 @@ theorem guaranteed_before_threshold {k : ℕ} (positive : 0<k) :
     by_contra! no
     have z : R≤R-1:=index_le_guaranteed.mp no
     omega
-  omega
+  exact Nat.le_antisymm (show guaranteed (R-1)≤k-1 by omega) left
 
 /-- Every original Ramsey root reappears at its exact inverse threshold,
 not just up to asymptotic error. -/
