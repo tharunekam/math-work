@@ -131,5 +131,7 @@ gather+='  rcases hs with '+'|'.join('rfl' for _ in seeds)+'\n'
 gather+=''.join(f'  · exact covers_{s} t ht\n' for s in seeds)
 gather+='#print axioms all_seeds\nend MathFleet.W104.Degree26Chart\n'
 (out/'Degree26Chart.lean').write_text(gather)
-assert (total,pos,direct,inv)==(158340,50,79146,79144)
+assert (total,pos,direct,inv)==(158340,50,79145,79145)
+# The raw cover's rotation-from-key tie order gives 79146/79144;
+# this chart rotates the queried exponent first, changing one valid orientation.
 print(f'unit rows={total} positive={pos} direct negative={direct} reciprocal negative={inv} unused={len(seeds)*8193-total}')
