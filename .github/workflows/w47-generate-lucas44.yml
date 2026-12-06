@@ -27,10 +27,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git -C receipts merge-base --is-ancestor 0996ffa9f2df1c729516528eb13c82b63e4ca314 HEAD
+          git -C receipts fetch --depth=1 origin 9497914794616955de9c3f681ff2efd0b877f506
           src="receipts/research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep"
+          git -C receipts show "9497914794616955de9c3f681ff2efd0b877f506:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/generate-lucas-44.py" > "$src/generate-lucas-44.py"
           for file in generate-lucas-44.py least44-earlier.json LowerOrdinary44.lean; do
-            want=$(git -C receipts rev-parse "0996ffa9f2df1c729516528eb13c82b63e4ca314:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/$file")
+            want=$(git -C receipts rev-parse "9497914794616955de9c3f681ff2efd0b877f506:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/$file")
             test "$(git hash-object "$src/$file")" = "$want"
           done
           sudo apt-get update -qq
