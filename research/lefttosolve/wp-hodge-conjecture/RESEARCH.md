@@ -12,7 +12,7 @@ The first Linux run accepted all 15 public declarations in `W863Periods` and `W8
 
 ## Geometric argument in the worker source
 
-The source at `a109df0b6779b86eda305e661d30aaf8989248c1` contains 171 modules and 1,288 named public declarations. The inventory checks Git contents, import order, all 328 explicitly qualified local references, and source-level proof placeholders. The native result above covers 15 declarations. [Source inventory](receipts/source-inventory-a109df0b.json)
+The source at `3cc3425847648e9e4e9513e063155638af9418dc` contains 182 modules and 1,345 named public declarations. The source inventory checks each Git blob and SHA-256, the dependency order, 347 qualified local references, and proof placeholders. Native checks cover the 15 declarations above. [Source inventory](receipts/source-inventory-3cc34258.json)
 
 | Construction | Mathematical endpoint |
 | --- | --- |
@@ -27,6 +27,19 @@ The source at `a109df0b6779b86eda305e661d30aaf8989248c1` contains 171 modules an
 
 The registered Hodge conjecture requires the diagonal subspace to lie in the algebraically carried subspace for every permitted variety and degree. Constructing a support for an arbitrary class in that subspace remains the unresolved step. [Exact equivalence](W863OrdinaryHodge.lean)
 
+## The low-degree support step
+
+The canonical reduction R2.H2 asks for a support of complex dimension at most \(j=2k\) for an ordinary rational \(j\)-cycle when \(j<d\). This step has no period hypothesis. The source now reduces it to a dimension bound for explicitly described simplices. [Canonical R2](https://github.com/lefttosolve2/open-math-agents/blob/1ad9f72985a34a31eeafcfe81c668e81f76f6c14/reductions/wp-hodge-conjecture.R2.lean)
+
+1. A trace equation and one system of column identities characterize the registered projector matrices. Any nonzero column reconstructs the projector. Evaluating the homogeneous equations of \(X\) on every column, applying Hilbert's basis theorem and splitting real and imaginary parts gives a finite real polynomial system for \(X\) in its matrix coordinates. [Matrix equations](W863MatrixEquations.lean)
+2. A global smooth neighborhood retraction has a uniform quadratic Taylor remainder on a ball containing \(X\). At a nearest point, the derivative of the squared-distance function vanishes in every tangent direction. Two resulting inequalities for the chord between minimizers prove that a unique nearest point exists on a uniform tube and varies with Lipschitz constant two in the Euclidean metric. [Quadratic estimate](W863QuadraticRemainder.lean) · [Nearest-point theorem](W863NearestPoints.lean) · [Euclidean coordinates](W863ProjectiveEuclidean.lean)
+3. The nearest matrix is the unique point of the real algebraic set minimizing the squared distance to the query. The finite-net construction supplies an explicit supported filling from every input cycle to a rounded cycle. On every surviving simplex, the query is an affine combination of the ordered vertices, the whole query stays in the uniqueness tube, and the simplex is determined by the minimizing formula. If each such simplex has a dimension-\(j\) algebraic support inside \(X\), a finite union supplies one fixed support for all \(j\)-cycles. [Minimizing formula](W863ProjectiveNearest.lean) · [Finite representatives and supported fillings](W863NearestRepresentatives.lean)
+4. The remaining work connects that formula to complex algebraic dimension. Its comparison with all competitors is still quantified. A finite scalar sign description would supply a nonzero polynomial vanishing on the scalar graph. A finite-type cone coordinate ring embedded in an algebra of transcendence degree at most \(j+1\) has the required vertex-height bound. The source has yet to construct this algebra for the minimizing simplices. [Scalar sign lemma](W863SignGraph.lean) · [Dimension criterion](W863ParameterizedSupport.lean)
+
+These developments await native verification. The original Hodge conclusion also requires the stronger dimension-\(k\) support for degree-\(2k\) classes satisfying the period tests.
+
 ## Independent arithmetic checks
 
 All 16,016 simplex-moment comparisons agreed in dimensions one through six and total degree through seven. An independent program also expanded 5,913 oriented barycentric subdivision cells through degree six and checked repeated vertices, affine naturality, and rounding weights. The records identify the programs and their inputs. [Simplex moments](examples/simplex-ftc-exact.json) · [Subdivision checks](verification/subdivision-exact-results.json)
+
+An exhaustive Gaussian-rational matrix check compared the column identities with the Hermitian idempotent criterion on 28,561 two-by-two matrices. Among the 845 with trace one, both criteria selected the same six projectors, including two with a zero column. Evaluating the homogeneous quadratic on a pivot column and on every column selected the same two points. [Exact script](verification/check_projector_columns.js) · [Receipt](receipts/projector-columns.json)
