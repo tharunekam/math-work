@@ -16,6 +16,12 @@ function verify(n,tiles){
  const m=tiles.length,N=2**n,vol=tiles.map(([b])=>N>>bits(b));let degrees=0;
  for(let i=0;i<m;i++)degrees+=vol[i]*bits(tiles[i][0]);
  const pairs=[];for(let i=0;i<m;i++)for(let j=0;j<i;j++)pairs.push({i,j,b:tiles[i][0]&tiles[j][0]&(tiles[i][1]^tiles[j][1])});
+ const c=vol.reduce((a,w)=>a+w*w,0), axes=Array(n).fill(0);for(let i=0;i<m;i++)for(let j=0;j<n;j++)if(tiles[i][0]&(1<<j))axes[j]+=vol[i];
+ const S2=axes.reduce((a,b)=>a+b*b,0),integerSeparation=pairs.reduce((s,z)=>s+2*vol[z.i]*vol[z.j]*bits(z.b),0);
+ if(S2!==2*integerSeparation)throw Error('literal second moment');
+ const R=n%4===0?2*n+1:n%4===1?2*n:2*n-1;
+ if((S2+8*c-2*N*N)*(n+1)*R < 4*N*N*R+2*N*N*(n+1))throw Error('directional and odd-clique bound');
+ tests.directionalChecks=(tests.directionalChecks||0)+1;
  const distances=new Set(pairs.map(z=>bits(z.b)));
  const integer=rankBound(n,distances.size);if(m>integer)throw Error('integer rank');tests.integerTests++;
  for(const p of [2,3,5,7]){const residues=new Set([...distances].map(u=>u%p));if(!residues.has(0)){
