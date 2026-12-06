@@ -36,7 +36,7 @@ For a pool \(H\) of size at least \(m\ge3\), put
 For arbitrary graphs (1) implies
 \[
  \rho_H+\frac{m-2}{2}\Delta_H\ \ge\
- \frac{\mu_H(m\mu_H-1)_+}{m-1}.                                           \tag{3}
+ \frac{\mu_H(m\mu_H-1)_+}{m-1}.                                           \tag{2}
 \]
 Choose an \(m\)-subset \(J\) of \(H\) uniformly, then the coset of \(E_J\) uniformly. The mean \(\theta\) of the \(b_i=(2q_i-1)_+\) over both choices and a uniform \(i\in J\) satisfies \(\theta\ge\mu_H\). Completing the diagonal gives an average distinct-pair product at least \((m\theta^2-\theta)/(m-1)\), since \(b_i^2\le b_i\). Apply Jensen to the squared mean taken across \(J\) and its coset. For \(m\mu_H\ge1\) this quadratic lower bound is increasing in \(\theta\ge\mu_H\). Otherwise use nonnegativity. The unconditional marginal of each selected distinct triple is uniform on \(H\), giving (2).
 
@@ -46,7 +46,7 @@ When the graph is square-free, \(\mu_H>0\), and \(|H|\ge\max(3,\lceil2/\mu_H\rce
 
 Fix \(0<\gamma<1\), \(m=\max(3,\lceil2/\gamma\rceil)\) and \(\delta=\gamma^2/(16m)\). Let \(H\) be a set of axes with \(2\mathbb E f_i-1\ge\gamma\). Suppose that for each \(i\in H\), all \(g_{ij}\) with \(j\in H\setminus\{i\}\) are within Hamming distance \(\delta\) of one of at most \(K\) Boolean functions chosen for that row. With \(q=\max(2,K^2)\), a square-free graph satisfies
 \[
- |H|<q^{q(m-1)+2}.                                                        \tag{2}
+ |H|<q^{q(m-1)+2}.                                                        \tag{3}
 \]
 
 Order \(H\) and color an unordered pair by the indices of the approximants at its two endpoints, smaller endpoint first. A pool of the displayed size contains a monochromatic \(m\)-subset \(J\). Indeed successively pick a vertex and keep its largest remaining color class. One can choose \(q(m-1)+1\) vertices this way, at least \(m\) with the same retained color. For \(i<j\) in \(J\), any third \(k\) lies above \(i\) or below \(j\). In the first case \(d_i(j,k)\le2\delta\) by the common lower-endpoint color. In the second \(d_j(i,k)\le2\delta\) by the upper-endpoint color. Thus (1) bounds each expected product by \((m-2)\delta\). On the other hand \(b_i=(2q_i-1)_+\in[0,1]\) has mean at least \(\gamma\). The diagonal estimate used in (2), now for this fixed \(J\) with \(\theta=\mathbb E_{i,x}b_i\ge\gamma\), gives
