@@ -1,0 +1,4 @@
+  ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj] (M : Finset W),
+    3 ≤ Fintype.card W → Fintype.card W ≤ 21 → M.card ≤ 2 →
+    (∀ w, 2 ≤ H.degree w) → (∀ w ∉ M, 3 ≤ H.degree w) →
+    ∃ k : ℕ, 2 ≤ k ∧ cycleGraph (2^k) ⊑ H
