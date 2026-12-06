@@ -68,11 +68,17 @@ theorem growth_between {z x : ℕ} (two : 2 ≤ z) (zx : z ≤ x) :
     rw [count_step]
     by_cases prime : (n + 1).Prime
     · rw [if_pos prime]
-      have step := growth_at_prime (two.trans zn) (Nat.lt_succ_self n) prime
-      omega
-    · rw [if_neg prime]
-      have step := monotone_Y (Nat.le_succ n)
-      omega
+      have step : Erdos687.Y n + 2 ≤ Erdos687.Y (n + 1) :=
+        growth_at_prime (two.trans zn) (Nat.lt_succ_self n) prime
+      have increment : n.primeCounting + 1 - z.primeCounting =
+          (n.primeCounting - z.primeCounting) + 1 := by omega
+      calc
+        _ = (Erdos687.Y z + 2 * (n.primeCounting - z.primeCounting)) + 2 := by
+          rw [increment, Nat.mul_add, Nat.mul_one, Nat.add_assoc]
+        _ ≤ Erdos687.Y n + 2 := Nat.add_le_add_right ih 2
+        _ ≤ Erdos687.Y (n + 1) := step
+    · rw [if_neg prime, Nat.add_zero]
+      exact ih.trans (monotone_Y (Nat.le_succ n))
 
 /-- After orienting the parity class, an interval of even length admits one
 extra covered site at one of its ends. A maximal covering length is thus odd. -/

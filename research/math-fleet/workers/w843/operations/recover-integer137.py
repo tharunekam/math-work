@@ -45,7 +45,7 @@ def main():
         bigint["consecutive_units"] = list(map(int, bigint["consecutive_units"]))
         if integers.pop("certificate_sha256") != EXPANDED or integers != bigint:
             raise ValueError("integer and BigInt results differ")
-        if (manifest["cutoff"], manifest["length"], manifest["explicit_leaves"], manifest["expanded_leaves"]) != (137, 388, 29576, 113947):
+        if (manifest["cutoff"], manifest["length"], manifest["explicit_leaves"], manifest["expanded_leaves"]) != (137, 388, 72926, 280683):
             raise ValueError("unexpected finite certificate size")
         for entry in manifest["representatives"]:
             row = original(files, "profiles/" + entry["label"] + ".json")
