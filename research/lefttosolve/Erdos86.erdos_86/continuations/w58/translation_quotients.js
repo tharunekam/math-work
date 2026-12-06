@@ -125,4 +125,131 @@ for(let n=1;n<=3;++n){
   }
   cubes.push(a);
 }
-console.log(JSON.stringify({squareFreeQuotientTables:bounds,cubeReplay:cubes},null,2));
+function replayAffinePlanes() {
+
+function must(value, label) { if (!value) throw Error(label); }
+function parity(x) { let v=0; for (;x;x&=x-1) v^=1; return v; }
+function weight(x) { let v=0; for (;x;x&=x-1) v++; return v; }
+function syndrome(x) { let s=0; for(let i=0;x;++i,x>>>=1) if(x&1)s^=i; return s; }
+function hadamard(a) {
+  const z=a.slice();
+  for(let d=1;d<z.length;d*=2)
+    for(let i=0;i<z.length;i+=2*d)
+      for(let j=0;j<d;++j) {
+        const x=z[i+j],y=z[i+j+d]; z[i+j]=x+y;z[i+j+d]=x-y;
+      }
+  return z;
+}
+function planes(m) {
+  const p=new Set();
+  for(let a=0;a<m;++a)for(let b=0;b<m;++b)for(let c=0;c<m;++c)
+    if(a!==b&&a!==c&&b!==c)p.add((1<<a)|(1<<b)|(1<<c)|(1<<(a^b^c)));
+  return [...p];
+}
+function basis(r,avoid) {
+  const m=2**r, shift=(m-1)^avoid, v=[];
+  for(let x=1;x<m-1;++x) if(weight(x)>=2){
+    const a=x&-x;
+    v.push((1<<shift)|(1<<(a^shift))|(1<<((x^a)^shift))|(1<<(x^shift)));
+  }
+  return v;
+}
+function linearSpan(v) {
+  let s=[0]; for(const t of v) s=s.concat(s.map(x=>x^t));return s;
+}
+function coordinateProof(r) {
+  const m=2**r,P=planes(m);
+  for(let i=0;i<m;++i) {
+    const b=basis(r,i), k=linearSpan(b);
+    must(b.every(p=>P.includes(p)&&!(p&(1<<i))),"basis is a transverse plane");
+    must(new Set(k).size===2**(m-r-2),"independent basis");
+    must(k.every(z=>(z&(1<<i))===0&&parity(z)===0&&syndrome(z)===0),"syndrome kernel");
+    let expected=0;
+    for(let z=0;z<2**m;++z)if(!(z&(1<<i))&&!parity(z)&&!syndrome(z))expected++;
+    must(k.length===expected,"basis spans full kernel");
+  }
+  return {axes:m,planes:P.length,transverseBasisSize:m-r-2};
+}
+const geom=[2,3,4].map(coordinateProof);
+const bits=8,N=1<<bits,P=planes(bits),K=Array.from({length:N},(_,x)=>x)
+  .filter(x=>!parity(x)&&!syndrome(x));
+const Q=Array.from({length:bits},(_,i)=>K.filter(z=>!(z&(1<<i))));
+const trans=Array.from({length:bits},(_,i)=>P.filter(p=>!(p&(1<<i))));
+const bCount=trans[0].length, size=Q[0].length;
+const haus=Array.from({length:N},(_,T)=>{
+  const g=Array.from({length:bits},(_,i)=>(T&(1<<i))?-1:1);
+  const a=hadamard(g),best=Math.max(...a.map(Math.abs)),distance=(bits-best)/2;
+  let bad=0;
+  for(let x=0;x<bits;++x)for(let b=0;b<bits;++b)for(let c=0;c<bits;++c)
+    if(g[x]*g[x^b]*g[x^c]*g[x^b^c]<0)bad++;
+  must(a.reduce((s,x)=>s+x**4,0)===bits**4-2*bits*bad,"fourth moment");
+  must(distance*bits**2<=bad&&bad<=4*distance*bits**2,"affine distance");
+  return {distance,bad,trans:trans.map(planes=>planes.reduce((s,p)=>s+parity(p&T),0))};
+});
+let random=0x54e319c7;
+function next(){random=(Math.imul(random,1664525)+1013904223)>>>0;return random;}
+function empty(){return Array.from({length:bits},()=>new Uint8Array(N));}
+function squareFree(f){
+  for(let i=0;i<bits;++i)for(let x=0;x<N;++x) {
+    if(f[i][x]!==f[i][x^(1<<i)])return false;
+    for(let j=0;j<i;++j)if(f[i][x]&&f[j][x]&&f[i][x^(1<<j)]&&f[j][x^(1<<i)])return false;
+  }
+  return true;
+}
+function greedy() {
+  const f=empty(), edges=[];
+  for(let i=0;i<bits;++i)for(let x=0;x<N;++x)if(!(x&(1<<i)))edges.push([i,x]);
+  for(let j=edges.length-1;j>0;--j){const k=next()%(j+1);[edges[j],edges[k]]=[edges[k],edges[j]];}
+  for(const [i,x] of edges){
+    let bad=false;
+    for(let j=0;j<bits&&!bad;++j)if(j!==i)
+      bad=!!(f[j][x]&&f[j][x^(1<<i)]&&f[i][x^(1<<j)]);
+    if(!bad)f[i][x]=f[i][x^(1<<i)]=1;
+  }
+  return f;
+}
+function checker(full,phase){
+  const f=empty();
+  for(let i=0;i<bits;++i)for(let x=0;x<N;++x)
+    f[i][x]=(i===full)?1:(parity(x&~(1<<i))^((phase>>i)&1));
+  return f;
+}
+let cases=0,nonemptyCores=0,zeroTransverseTests=0,rowTests=0;
+function verify(f) {
+  must(squareFree(f),"input");
+  const c=empty();let kept=0,core=0,kdiff=0,pdiff=0,through=0,coset=0;
+  for(let i=0;i<bits;++i) {
+    const row=Array.from(f[i]), hat=hadamard(row.map(b=>2*b-1));
+    let badPlanes=0;
+    for(let x=0;x<N;++x) {
+      kept+=row[x];
+      const r=Q[i].reduce((s,z)=>s+row[x^z],0);
+      for(const z of Q[i])kdiff+=row[x]^row[x^z];
+      for(const z of K)if(z&(1<<i))coset+=row[x]^row[x^z];
+      for(const p of P)if(p&(1<<i))through+=row[x]^row[x^p];
+      const z1=K.find(z=>(z&(1<<i))!==0);
+      const t=Q[i].reduce((s,z)=>s+row[x^z1^z],0);
+      if(4*Math.min(r,t)>3*size){c[i][x]=1;core++;}
+      for(const p of trans[i])badPlanes+=row[x]^row[x^p];
+    }
+    must(badPlanes*N===hat.reduce((a,h,t)=>a+h*h*haus[t].trans[i],0),"spectral mask readback");
+    pdiff+=badPlanes;rowTests++;
+  }
+  must(squareFree(c),"square in invariant core");
+  must(2*kept*size<=(bits*N+core)*size+4*kdiff,"two-half core budget");
+  must(2*bCount*kdiff<=size*(bits-3-2)*pdiff,"averaged transverse basis");
+  must(2*kept*bCount<=(bits*N+core)*bCount+2*(bits-3-2)*pdiff,"combined local test");
+  const throughCount=P.length-bCount;
+  must(2*kept*size-coset<=2*core*size+8*kdiff,"opposite-half overlap");
+  must(Math.abs(coset*throughCount-through*size)<=kdiff*throughCount,"through-plane transport");
+  must(through<=2*kept*throughCount,"two-event overlap nonnegative");
+  must(4*bCount*(2*kept*throughCount-through)<=
+       8*bCount*throughCount*core+18*(bits-3-2)*throughCount*pdiff,
+       "marked-plane overlap bound");
+  if(core)nonemptyCores++; if(!pdiff)zeroTransverseTests++; cases++;
+}
+verify(empty());for(let phase=0;phase<256;phase++)verify(checker(phase%9-1,phase));
+for(let t=0;t<120;++t)verify(greedy());
+return {geometry:geom,affineTruthTables:haus.length,graphs:cases,rowSpectralReadbacks:rowTests,nonemptyCores,zeroTransverseTests};
+}
+console.log(JSON.stringify({squareFreeQuotientTables:bounds,cubeReplay:cubes,affinePlaneReplay:replayAffinePlanes()},null,2));
