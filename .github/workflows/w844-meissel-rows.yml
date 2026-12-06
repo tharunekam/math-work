@@ -13,7 +13,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: 2a70278745d420b5aa45f33763410094f5a88ac9
+      SOURCE_COMMIT: 5de52304dc105913d71eefb389d747ee701dc01c
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
@@ -52,7 +52,7 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{BoundedMeissel="188a192e528802a0b249e7f576fe4562ad0d875c"; Wheel30030="15bf4a598f7a23cccda7db8cbc10713c22219e29"; InitialRoughRows="c08ca373746b40bbba73e0b94c0984c23f16b171"}
+          $pins = @{BoundedMeissel="ed4280135947cdb25384d020540e53a1191a0530"; Wheel30030="15bf4a598f7a23cccda7db8cbc10713c22219e29"; InitialRoughRows="c08ca373746b40bbba73e0b94c0984c23f16b171"}
           foreach ($m in $pins.Keys) {
             Copy-Item "$src/$m.lean" "formal/$m.lean"
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
