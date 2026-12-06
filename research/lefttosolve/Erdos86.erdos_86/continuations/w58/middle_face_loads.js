@@ -195,6 +195,85 @@ function slotStatistics() {
   return {slots,faceTypes,vertexDegrees};
 }
 
+function integerStability() {
+  const C=cube(3),V=C.vertices,scale=2*V;
+  let arrays=0,goodRows=0,badRows=0,repairedArrays=0;
+  for(let mask=0;mask<1<<C.edges.length;mask++){
+    const K=1;
+    const g=Array.from({length:C.n},(_,i)=>Array.from({length:V},(_,x)=>
+      character(x,V-1^(1<<i))*(2*((mask>>C.id[x][i])&1)-1)));
+    const raw=g.map(row=>Array.from({length:C.n},(_,j)=>row.reduce((s,t,x)=>s+t*character(x,1<<j),0)));
+    const A=g.map(row=>2*row.reduce((a,b)=>a+b,0));
+    const B=raw.map((row,i)=>row.map((v,j)=>v-raw[j][i]));
+    const b=B.map(row=>row.map(v=>Math.sign(v)*Math.floor(Math.abs(v)/scale+0.5)));
+    const err=g.map((row,i)=>row.reduce((v,t,x)=>{
+      const q=A[i]+B[i].reduce((s,c,j)=>s+c*character(x,1<<j),0);
+      return v+(q-scale*t)**2;
+    },0));
+    const good=err.map(e=>e*100*2**(K+2)<=V*scale**2);
+    goodRows+=good.filter(Boolean).length;badRows+=good.filter(v=>!v).length;
+    const a=good.map((yes,i)=>{
+      if(!yes)return K;
+      const degree=b[i].reduce((s,v)=>s+Math.abs(v),0);
+      let best=K-degree;
+      for(let t=K-degree-10;t<=K-degree+10;t+=2)
+        if(Math.abs(t*scale-A[i])<Math.abs(best*scale-A[i]))best=t;
+      check(Math.abs(best)+degree<=K,'integer capacity of good row');
+      return best+b[i].reduce((s,v,j)=>s+(good[j]?0:Math.abs(v)),0);
+    });
+    for(let i=0;i<C.n;i++)for(let j=0;j<C.n;j++) if(!good[i]||!good[j])b[i][j]=0;
+    const corrected=C.edges.map(({x,i})=>(K+character(x,V-1^(1<<i))*
+      (a[i]+b[i].reduce((s,v,j)=>s+v*character(x,1<<j),0)))/2);
+    check(corrected.every(c=>c===0||c===1)&&C.faces.every(F=>total(F,corrected)===2),'integer repaired middle profile');
+    if(C.faces.every(F=>F.reduce((s,e)=>s+((mask>>e)&1),0)===2))
+      check(corrected.every((v,e)=>v===((mask>>e)&1)),'zero-defect repair fixes the input');
+    else repairedArrays++;
+    arrays++;
+  }
+  const thresholds=[];
+  // Build flags directly; the general cube helper also enumerates all isometries.
+  for(const n of [3,6,9,12]){
+    const v=1<<n, all=v-1;
+    const signed=(x,i)=>i%3===2?character(x,all^(1<<i)):
+      (i%3===0?1:-1)*character(x,all^(7<<(i-i%3)));
+    let odd=0,faces=0;
+    for(let x=0;x<v;x++)for(let i=0;i<n;i++)for(let j=0;j<i;j++)
+      if(!(x&((1<<i)|(1<<j)))){
+        const w=signed(x,i)+signed(x^(1<<j),i)+signed(x,j)+signed(x^(1<<i),j);
+        check(Math.abs(w)<=2,'sharp threshold example is covered');
+        if(w)odd++;faces++;
+      }
+    check(odd*3*(n-1)===4*faces,'sharp integer-stability scale');
+    thresholds.push({n,faces,odd});
+  }
+  return {arrays,goodRows,badRows,repairedArrays,thresholds};
+}
+
+function clippingLower() {
+  const result=[];
+  for(let k=1;k<=9;k++){
+    const n=k+3,V=1<<n,all=V-1;
+    function count(x,i){
+      let affine;
+      if(i===0){
+        affine=0;
+        for(let j=1;j<n;j++)affine+=character(x,1<<j);
+        affine=Math.max(-k,Math.min(k,affine));
+      }else affine=(1-(k%2))-character(x,1);
+      return (k+character(x,all^(1<<i))*affine)/2;
+    }
+    let faces=0, squared=0;
+    for(let x=0;x<V;x++)for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(!(x&((1<<i)|(1<<j)))){
+      const D=count(x,i)+count(x^(1<<j),i)+count(x,j)+count(x^(1<<i),j)-2*k;
+      check(Number.isInteger(D)&&Math.abs(D)<=1,'clipped star square residual');
+      squared+=D*D;faces++;
+    }
+    check(squared*n*2**(k-1)===faces,'exponential coefficient obstruction');
+    result.push({k,n,faces,nonzeroDefects:squared});
+  }
+  return result;
+}
+
 const simple=census(3,1), pairs=new Set();
 for (const H of simple.binary) for (const J of simple.binary) pairs.add(encode(H.map((a,e)=>a+J[e]),3));
 const reports=Array.from({length:6},(_,j)=>census(2,j+1).report);
@@ -209,4 +288,4 @@ for(const {x,i} of C.edges) {
 const example=P.map((p,e)=>p+Q[e]);
 verify(C,2,example);check(!pairs.has(encode(example,3)),"triangle needs an odd face");
 console.log(JSON.stringify({census:reports,triangle:{n:3,k:2,loads:example},
-  constructed:largeChecks(),spectralGap:spectralGapChecks(),slotStatistics:slotStatistics()},null,2));
+  constructed:largeChecks(),spectralGap:spectralGapChecks(),slotStatistics:slotStatistics(),integerStability:integerStability(),clippingLower:clippingLower()},null,2));

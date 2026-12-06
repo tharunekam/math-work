@@ -71,3 +71,36 @@ For any real \(t\) a length-\(l\) cycle contributes \(\cosh(t)^l(1\pm\tanh(t)^l)
 When \(N=0\), every degree is exactly \(n/2\).
 
 There is also a limiting degree law. Whenever \(N\to\infty\), the empirical distribution of \((2D-n)/\sqrt N\) converges to the standard normal. First take \(T/\sqrt N\). Its characteristic function is that of \(N\) independent signs times the factors \(1\pm(i\tan(t/\sqrt N))^l\) for the cycles. At fixed \(t\) these have combined deviation \(o(1)\) from one, because there are at most \(N/3\) cycles and every \(l\ge3\). So \(T/\sqrt N\) has the normal limit. Its even moments converge by the uniform exponential tail just proved and are also the even moments of the normalized signed degree. Every fixed odd moment of the latter is eventually zero: the odd power of the full parity prefactor contributes \(\chi_{[n]}\), orthogonal to every product of that fixed number \(r\) of monomials of degree at most two as soon as \(n>2r\). Convergence of all moments to those of the moment-determinate normal distribution proves the assertion.
+
+## Stability for integer physical arrays at fixed \(K\)
+
+Write \(D_F=\sum_{e\in F}c_e-2K\), and measure edits by \(\mathbb E_e|c_e-c'_e|/K\). For every fixed positive integer \(K\), every integer array \(0\le c_e\le K\) is within
+\[
+                   O_K\!\left(n\,\mathbb E_F D_F^2\right)       \tag{6}
+\]
+of an **integer** array \(0\le c'_e\le K\) satisfying (1). In particular a defect frequency \(o(1/n)\) suffices for a vanishing edit fraction. This gives \(K\) covered outputs after these physical-count edits. For an actual ensemble the estimate counts multiplicities changed, so one suitable assignment of individual slot additions or deletions costs exactly the indicated number of edits.
+
+To pass from (5) to the integer solution, multiply each signed row by \(\chi_{\bar i}\). Call the actual row \(g_i\), taking values in \([-K,K]\cap(K+2\mathbb Z)\), and the projected affine row \(\ell_i=A_i+\sum_j B_{ij}\chi_j\), where \(B\) is skew. Put \(\varepsilon_i=\mathbb E|\ell_i-g_i|^2\). Its average is at most \((n-1)\mathbb E D_F^2/2\) by (5). Round \(B\) entrywise to the nearest integer \(b\) keeping skew symmetry, including at ties. Put \(\eta=2^{-(K+2)}/100\). On any row with \(\varepsilon_i\le\eta\), the cosine inequality gives
+\[
+ \Re\,\mathbb E e^{\pi i(\ell_i-K)}\ \ge\ 1-\pi^2\varepsilon_i/2=:r.
+\]
+The expectation has the form \(C\exp(\pi i[A_i+\sum_j b_{ij}-K])\), with \(C=\prod_j\cos(\pi(B_{ij}-b_{ij}))\in[0,1]\). Thus \(C\ge r\) and the cosine of the constant phase is at least \(r\). For \(|x|\le1/2\), \(\cos(\pi x)\le e^{-2x^2}\); for \(|x|\le1\), \(1-\cos(\pi x)\ge2x^2\). Since \(r\ge1/2\), these inequalities give
+\[
+ \sum_j (B_{ij}-b_{ij})^2\le-\tfrac12\log r\le\pi^2\varepsilon_i/2,
+ \quad |A_i-a_i|^2\le\pi^2\varepsilon_i/4,
+\]
+where \(a_i\) is the nearest integer congruent to \(K-\sum_j b_{ij}\) modulo two. By orthogonality the rounded row \(\ell'_i=a_i+\sum_j b_{ij}\chi_j\) therefore has \(\mathbb E|\ell'_i-g_i|^2\le20\varepsilon_i\). If its maximum absolute value exceeded \(K\), fix at most \(K+1\) input signs to align with the constant and raise the chosen signed partial sum to at least \(K+1\). This is possible since nonzero coefficients are integers. The remaining symmetric sum is nonnegative with probability at least \(1/2\), and parity then forces magnitude at least \(K+2\). Thus a violation costs probability at least \(2^{-(K+2)}\). This contradicts the error bound and proves the row capacity in (4).
+
+Set each bad row (\(\varepsilon_i>\eta\)) to the constant \(K\) in these transformed coordinates. Drop all incident interactions from good rows, adding their absolute integer weights to those rows' constants. This preserves capacity and parity on good rows and restores global skew. The total deleted interaction weight is bounded by
+\[
+  \sum_{i\ {\rm bad}}\sum_j |b_{ij}|
+     \le4\sum_{i\ {\rm bad}}\sum_j B_{ij}^2
+     \le8\sum_{i\ {\rm bad}}(K^2+\varepsilon_i).
+\]
+Here \(|\operatorname{round}(t)|\le4t^2\) for any nonzero rounded value. The number of bad rows is at most \(\sum_i\varepsilon_i/\eta\). On a good row the initial mean absolute error is at most \(10\varepsilon_i\) because the two rounded integer values have the same parity. The subsequent edit costs at most twice its discarded interaction weight. A bad row costs at most \(2K\) in the signed scale. These estimates give (6) after returning to physical counts.
+
+The scale \(o(1/n)\) cannot be replaced by \(O(1/n)\) in this approximation statement. Partition \(n=3m\) axes into triples. In each triple give its first two rows the opposite signed characters \(\pm\chi_{\rm outside\ the\ triple}\) and its third row full transverse parity. This is a covered square-free graph: between triples both pairs flip, within a triple the first two rows have opposite constant signs across their joint square, and on the other two pairs precisely one row flips. Use \(K\) identical copies. The fraction of squares with nonzero defect is exactly \(4/[3(n-1)]\). Nevertheless the first \(2n/3\) signed rows are orthogonal to every exact middle profile, since their Fourier level \(n-3\) is absent from (3). A row of the input has only the extreme physical values zero and \(K\), so its mean normalized absolute distance from any bounded orthogonal signed profile is exactly \(1/2\). The overall edit fraction to every integer middle array, or even a bounded real one, is at least \(1/3\).
+
+The dependence on \(K\) in (6) is necessarily exponential, up to polynomial factors. Indeed in \(n=K+3\) take one centre \(i\) and its \(K+2\) leaf axes \(j\), with \(B_{ij}=1,\ B_{ji}=-1\), and all other interactions zero. Give the centre affine constant zero, the leaves a constant in \(\{0,1\}\) congruent to \(K-1\) modulo two. This unbounded array satisfies the real middle equations. Its only capacity violation is at the centre's extreme transformed values \(\pm(K+2)\), of total probability \(2^{-(K+1)}\). Clip those values to \(\pm K\). This produces valid integer physical counts; on each centre-leaf pair a square has defect \(+1\) or \(-1\) exactly when the other \(K+1\) leaf bits all agree, an event of probability \(2^{-K}\). Hence \(\mathbb E D_F^2=2^{1-K}/n\).
+
+For any integer middle array its centre row must differ from the original unclipped affine row in some integer coefficient by at least one, by (4). Testing against the corresponding character shows that the mean absolute signed distance from the unclipped row is at least one. The clipping itself costs only \(2^{-K}\) in that mean. Therefore the overall normalized edit fraction to every integer middle array is at least \((1-2^{-K})/(2Kn)\). In a bound of the form (6) the coefficient must consequently be \(\Omega(2^K/K^2)\). The preceding proof gives \(O(K2^K)\).
