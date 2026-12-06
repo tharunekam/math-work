@@ -31,7 +31,7 @@ theorem all_four_steps {X} (ex : Evolves (fun _ => false) X)
   let code := W51.SevenHistory.pack (fun t => X t 0) 4 0
   let a : Fin 16 := ⟨code,W51.SevenHistory.packed_bound _ _ _⟩
   have edge (t : Nat) (ht : t<4) : X t 0=a.val.testBit t := by
-    exact (W51.SevenHistory.packed_value (fun t => X t 0) 4 0 t ht).symm
+    simpa only [Nat.zero_add] using (W51.SevenHistory.packed_value (fun t => X t 0) 4 0 t ht).symm
   refine ⟨a,?_,fun t => edge t.val t.isLt⟩
   apply rewind ex (physical (fun _ => false) (leaf a.val)) 4 0
   · intro t ht

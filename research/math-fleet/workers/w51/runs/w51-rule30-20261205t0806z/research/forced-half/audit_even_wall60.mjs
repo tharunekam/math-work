@@ -57,7 +57,9 @@ for(const [W,n] of [[12,4],[16,6]]){
 const start=Number(process.argv[2]??0);
 const count=Number(process.argv[3]??4096);
 assert.ok(Number.isInteger(start)&&Number.isInteger(count)&&start>=0&&count>0&&start+count<=4096);
-const groups=Array.from({length:count},(_,i)=>censusChunk(60,135,18,start+i));
-for(const g of groups)assert.equal(diagonalCheck(60,115,18,g.chunk),g.death);
+const W=Number(process.argv[4]??60);
+assert.ok(W===60||W===61);
+const groups=Array.from({length:count},(_,i)=>censusChunk(W,135,18,start+i));
+for(const g of groups)assert.equal(diagonalCheck(W,115,18,g.chunk),g.death);
 const max=Math.max(...groups.map(x=>x.death));
-console.log(JSON.stringify({pilots:pilot,start,count,choices:count*2**18,max,groups},null,2));
+console.log(JSON.stringify({pilots:pilot,width:W,start,count,choices:count*2**18,max,groups},null,2));
