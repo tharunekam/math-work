@@ -35,9 +35,9 @@ private theorem primesE_order (S k a b d : ℕ) :
   unfold primesE
   rw [lmapN_eq, List.pairwise_map]
   apply List.Pairwise.imp (l := enumAcc d _ 0 []) (R := (· < ·))
+  · exact (enum_order d _ 0 [] (by simp) (by simp)).1
   · intro i j hij
     omega
-  · exact (enum_order _ _ _ [] (by simp) (by simp)).1
 
 /-- The canonical ordered prime list obtains its order from the enumeration,
 independently of the numerical prime mask or the requested cutoff. -/
