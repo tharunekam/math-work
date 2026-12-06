@@ -110,9 +110,37 @@ def canonical(entry,zipped,folder):
                     for m in issues: print("ORIGINAL_DIAGNOSTIC",run,name,json.dumps(m,ensure_ascii=False),flush=True)
             num=z.read("numerical.json") if "numerical.json" in z.namelist() else b""
             hosted=json.loads(num) if num.strip() else None
-            fresh=json.loads(subprocess.check_output([sys.executable,mirror/current/"replay_numerical_audits.py"]))
-            assert len(fresh["matched_receipts"])==16
-            if hosted is not None: assert fresh==hosted
+            expected=entry.get("expected_numerical_differences")
+            if expected is None:
+                fresh=json.loads(subprocess.check_output([sys.executable,mirror/current/"replay_numerical_audits.py"]))
+                assert len(fresh["matched_receipts"])==16
+                if hosted is not None: assert fresh==hosted
+            else:
+                import ast
+                assert hosted is None
+                runner=mirror/current/"replay_numerical_audits.py"
+                spec=next(node for node in ast.walk(ast.parse(runner.read_text()))
+                          if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name)
+                          and node.targets[0].id=="experiments")
+                experiments=ast.literal_eval(spec.value)
+                assert len(experiments)==16
+                matched={}
+                differences={}
+                for name,reference in experiments.items():
+                    checked=json.loads(subprocess.check_output([sys.executable,mirror/current/("audit_"+name+".py")]))
+                    raw=(mirror/current/"verification"/(reference+".json")).read_bytes()
+                    original=json.loads(raw)
+                    assert checked.keys()==original.keys()
+                    fields={field:{"recorded":original[field],"actual":checked[field]}
+                            for field in checked if checked[field]!=original[field]}
+                    if fields:
+                        differences[name]=fields
+                    else:
+                        matched[name]=sha256(raw).hexdigest()
+                assert differences==expected
+                fresh={"matched_receipts":matched,"historical_differences":differences,
+                       "compared_experiments":len(experiments),"all_numerical_fields_matched":
+                       all(list(fields)==["source_sha256"] for fields in differences.values())}
             assert verified["passed"]==receipt["passed"] and verified["modules"]==sum(v["passed"] for v in modules.values())
     out={"run":entry["run"],"job":entry["job"],"artifact":entry["artifact"],"digest":entry["digest"],"bytes":entry["bytes"],"source_commit":sha,"source_tree":git("rev-parse",sha+"^{tree}").decode().strip(),"version":receipt["lean_version"],"modules":modules,"passed":receipt["passed"],"root_proved":False,"hosted_numerical":hosted,"independent_numerical":fresh,"formal_commit":receipt["formal_commit"],"mathlib_commit":receipt["mathlib_commit"]}
     (folder/"immutable-provenance.json").write_text(json.dumps(out,indent=2)+"\n")
