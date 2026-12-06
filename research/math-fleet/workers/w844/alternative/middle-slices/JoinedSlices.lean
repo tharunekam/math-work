@@ -139,6 +139,16 @@ theorem joined_weighted (mask width positiveCount negativeCount : ℕ)
   push_cast
   ring
 
+/-- Equal prefix endpoints cancel in the joined stream, while the full-segment coefficient is negative. -/
+theorem mixed_window : joined rank 36 24458471199 36 (-3)
+    [2,7,7,19,31] [3,7,19,20,29] = -70 := by decide +kernel
+
+/-- Unordered requests and endpoints beyond the local fast path retain their full-rank meaning. -/
+theorem unsorted_window : joined rank 24 5475216 24 2
+    [17,1,42,5] [14,9,4,31] = 20 := by decide +kernel
+
+#print axioms mixed_window
+#print axioms unsorted_window
 #print axioms joined_weighted
 
 #print axioms prefix_merge

@@ -24,6 +24,10 @@ TARGETS = {
     "HardRows": ["W844.HardRows.endpoint1_row", "W844.HardRows.endpoint2_row"],
     "SignedStages": ["W844.SignedStages." + name for name in
                      ("sift_step", "expand", "collect_correct", "differences_sift", "exact_count", "cached_correct", "concrete512", "concrete4096")],
+    "PrefixSlices": ["W844.PrefixSlices.weighted_correct"],
+    "JoinedSlices": ["W844.JoinedSlices." + name for name in
+                     ("prefix_merge", "difference_eq", "integrate_eq", "joined_correct",
+                      "joined_weighted", "mixed_window", "unsorted_window")],
     "BalancedRank": ["W844.BalancedRank." + name for name in
                      ("cumulative_spec", "prefix_spec", "rank_spec", "sample_queries", "label_balance", "rough_query", "three_ranges")],
     "SegmentDonor": [],
