@@ -1,0 +1,109 @@
+name: W843 exact stock check of the five-eighths zero-density proof with shared declarations
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-zero-density-shared.yml'
+      - 'research/math-fleet/workers/w843/research/zero-density-shared/**'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      MEMBER: H4
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/prime-gap-packet
+            research/math-fleet/workers/w843/research/zero-density-shared
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b445c9c2fd4ac652577f2b8a750bc9f18efd06e9
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - name: Confirm the five-file tree and every unmodified linter verdict
+        shell: bash
+        run: |
+          set -euo pipefail
+          sources=evidence/research/math-fleet/workers/w843/research
+          node "$sources/zero-density-shared/reproduce.mjs" "$sources/prime-gap-packet" shorter
+          python3 -I "$sources/prime-gap-packet/prepare.py" shorter canonical result
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install pinned Lean and restore locked Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) > result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Identify the exact checked file
+        shell: bash
+        run: |
+          set -euo pipefail
+          rel=$(jq -r --arg key "$MEMBER" '.files[$key].path' result/clean-tree.json)
+          test -f "canonical/$rel"
+          echo "REL=$rel" >> "$GITHUB_ENV"
+          printf '%s\n' "bash /repo/tools/check.sh $rel /out/verdict.json" > result/command.txt
+          git -C canonical log -1 --format='%H %P %T' > result/clean-commit.txt
+      - name: Run the original upstream checker in isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/w843-stock-rootfs"
+          out="$RUNNER_TEMP/w843-stock-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w843-stock-rootfs:local >/dev/null
+          container="w843-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          rc=0
+          timeout -k 20 3300 docker run --name "$container" --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w843-stock-rootfs:local bash /repo/tools/check.sh "$REL" /out/verdict.json \
+            > result/checker.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > result/checker.exit
+          docker inspect --format '{{json .State}}' "$container" > result/container-state.json
+          cat result/checker.log
+          if test -f "$out/verdict.json"; then cp "$out/verdict.json" result/verdict.json; cat result/verdict.json; fi
+          test "$rc" -eq 0
+          jq -e '.ok and .verdict=="accepted"' result/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-zero-density-shared-stock-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30

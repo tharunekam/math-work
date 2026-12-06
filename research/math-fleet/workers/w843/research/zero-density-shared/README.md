@@ -1,0 +1,5 @@
+# Sharing the zero-free and density arguments
+
+The original five-eighths zero-density file contains two independently assembled pieces of the same canonical analysis. Their initial 232 lines, including all 163 aliases, are identical. Their 66 common named declarations have identical bodies at the recorded original line pairs. This version shares one copy of each within a common namespace. The original public theorem statement, multiplicity-weighted zero sum, critical-line hypothesis, proof of the variation bound, and literature attribution are retained.
+
+The original H4 has 471,107 bytes. The shared source has 402,711 bytes. Rebuild it with `node reproduce.mjs ../prime-gap-packet OUTPUT` from this directory. The builder checks both input and output against the SHA-256 records and compares every intersecting declaration by its qualified name and full text. It rejects nonmatching overlaps and attached declaration attributes. The fresh upstream base, checker and two canonical prerequisites are recorded in the manifest. The original clean stock verdict remains pending.
