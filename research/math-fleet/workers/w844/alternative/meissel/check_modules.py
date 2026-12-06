@@ -22,6 +22,8 @@ TARGETS = {
                   ("sweep_correct", "from_zero", "two_factors_below_cut", "endpoint1_singles",
                    "endpoint1_products", "endpoint2_singles", "endpoint2_products")],
     "HardRows": ["W844.HardRows.endpoint1_row", "W844.HardRows.endpoint2_row"],
+    "SignedStages": ["W844.SignedStages." + name for name in
+                     ("sift_step", "expand", "collect_correct", "differences_sift", "exact_count")],
     "SegmentDonor": [],
     "SegmentedRank": ["W844.SegmentedRank." + name for name in
                       ("roughRank", "endpoint1_bounded_leaf", "endpoint2_bounded_leaf")],
