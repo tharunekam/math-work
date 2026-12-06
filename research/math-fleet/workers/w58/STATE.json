@@ -794,11 +794,27 @@
     "exact_root_verified": false
   },
   "face_graph_transfer": {
-    "modules": [
-      "CoordinateFaceGraph",
-      "CoordinateFaceEdges"
+    "recorded_at": "2026-12-06T05:44:30Z",
+    "claim": "Erdos86.erdos_86",
+    "source_pins": {
+      "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFaceGraph.lean": "587935d5a77604d14750e0a96b3e9324d82208f4",
+      "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFaceEdges.lean": "446136c9cb8fa416c34a7f316d8623ecb674c8c7",
+      "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateThree.lean": "25762b6115cc1beb1f9ef2acdc728f71b6c6fb25",
+      "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinatePrisms.lean": "adc355836b893368ed206011ed808f910fc43deb",
+      "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFour.lean": "7e2d9f6f46c3d9f9011b2e27c7d7d50c2b5d25dc",
+      "research/math-fleet/workers/w58/certificates/no_two_disjoint/CommonEmptyDirection.lean": "a93d9bcd8ce31920604164d9f9aa1f50ab59e29f"
+    },
+    "main_declaration": "MathFleet.W58.CommonEmptyDirection.common_axis",
+    "assumptions": [
+      "H is a simple graph on a finite Boolean cube",
+      "every geometric square retains 0, 1 or 3 edges",
+      "every vertex meets at most two empty squares",
+      "some empty square exists"
     ],
-    "status": "Formal source ready for native verification; arbitrary-dimensional 3- and 4-cube readbacks in progress"
+    "conclusion": "One axis is free in every empty square.",
+    "proof": "Restriction to actual 3-cubes gives partners. Sharp face localization reduces disjoint moving pairs to an actual 4-cube; its face certificate excludes them. The intersecting triangle case contradicts the incidence bound.",
+    "kernel_verified": false,
+    "root_verified": false
   },
   "incidence_four_witness": {
     "dimension": 5,
