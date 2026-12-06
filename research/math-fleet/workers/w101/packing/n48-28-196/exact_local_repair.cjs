@@ -1,5 +1,7 @@
 "use strict";
 
+const {makeCornerFilter} = require("./corner_repair_filter.cjs");
+
 // Complete DFS for a specified set of movable rectangles. The first uncovered
 // cell in row-major order must be the top-left corner of the tile covering it.
 function prepareRepair(side, labels, original) {
@@ -111,12 +113,15 @@ function enumerate(row, audit, radius) {
     return minimum[g] = best;
   }
   const solve = prepareRepair(row.side, row.tiles, original);
+  const corner = makeCornerFilter(row);
   const removed = new Set(), possible = choose(original.length, radius);
-  let tested = 0, nodes = 0, witness = null, chosen = null;
+  let tested = 0, geometric = 0, nodes = 0, witness = null, chosen = null;
   function visit(start, left, uncovered) {
     if ((uncovered & ~suffix[start]) || need(uncovered) > left) return false;
     if (!left) {
       tested++;
+      if (!corner.permits(removed)) return false;
+      geometric++;
       const r = solve(removed);
       nodes += r.nodes;
       if (r.witness) {
@@ -133,7 +138,8 @@ function enumerate(row, audit, radius) {
   }
   const found = visit(0, radius, complete);
   return {first_mask: row.first_mask, radius, placed: original.length, total_subsets: possible,
-    tested_after_contact: tested, rejected_by_contact: found ? null : possible - tested,
+    tested_after_contact: tested, exact_geometry_cases: geometric, corner_rules: corner.rules,
+    rejected_by_corner: tested - geometric, rejected_by_contact: found ? null : possible - tested,
     exact_search_nodes: nodes, complete: !found, witness, removed_for_witness: chosen};
 }
 
