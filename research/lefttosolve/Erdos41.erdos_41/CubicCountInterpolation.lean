@@ -11,9 +11,9 @@ open scoped Topology
 
 private theorem has_cube (N : ℕ) : ∃u : ℕ,N≤u^3 := ⟨N,Nat.le_self_pow (by decide) _⟩
 
-private noncomputable def ceiling (N : ℕ) := Nat.find (has_cube N)
+noncomputable def ceiling (N : ℕ) := Nat.find (has_cube N)
 
-private theorem ceiling_cofinal : Tendsto ceiling atTop atTop := by
+theorem ceiling_cofinal : Tendsto ceiling atTop atTop := by
   apply tendsto_atTop.2
   intro b
   filter_upwards [eventually_ge_atTop (b^3+1)] with N large
@@ -22,11 +22,11 @@ private theorem ceiling_cofinal : Tendsto ceiling atTop atTop := by
   have cap := Nat.pow_le_pow_left too_small.le 3
   omega
 
-private theorem cubert (n : ℕ) : ((n:ℝ)^3)^(1/3:ℝ)=(n:ℝ) := by
+theorem cubert (n : ℕ) : ((n:ℝ)^3)^(1/3:ℝ)=(n:ℝ) := by
   simpa only [one_div] using
     (Real.pow_rpow_inv_natCast (n:=3) (x:=(n:ℝ)) (by positivity) (by decide))
 
-private theorem compare (A : Set ℕ) (N : ℕ) (n0 : 1<N) :
+theorem compare (A : Set ℕ) (N : ℕ) (n0 : 1<N) :
     (A∩Icc 1 N).ncard/(N:ℝ)^(1/3:ℝ)≤2*density A (ceiling N) := by
   let u := ceiling N
   have hit : N≤u^3 := Nat.find_spec (has_cube N)
