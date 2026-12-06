@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Prod
 import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Card
