@@ -1,4 +1,4 @@
-"""Compile the canonical recurrence proofs and the first four exact specializations."""
+"""Compile the canonical recurrence proofs and the seven accepted exact specializations."""
 from hashlib import sha256
 import json
 import os
@@ -84,7 +84,7 @@ def main():
         original = (kernel if name == "Component" else late) / (name + ".lean")
         shutil.copyfile(original, source / (name + ".lean"))
         check(name, EXPECTED.get(name, []))
-    for gap in range(1, 5):
+    for gap in range(1, 8):
         subprocess.run(["node", str(kernel / "export.mjs"), str(gap), str(source)], check=True)
         subprocess.run([
             "node", str(late / "admissible-transfer/export.mjs"), str(gap), str(source)
