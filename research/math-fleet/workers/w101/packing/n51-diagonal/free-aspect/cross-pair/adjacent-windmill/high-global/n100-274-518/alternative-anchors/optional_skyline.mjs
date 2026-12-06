@@ -2,7 +2,7 @@
  * available rectangle has fixed dimensions and a raw-label bitmask.
  * A chosen panel occupies the first lowest uncovered cell. */
 function optionalSkyline(side, input, target, options={}) {
-  const {maxPanels=24,nodeLimit=100000,first=0,last=Infinity,hints=[]}=options;
+  const {maxPanels=24,nodeLimit=100000,first=0,last=Infinity,hints=[],fixed=[]}=options;
   const all=BigInt('0x'+target),labels=new Map(),worst=side+1;
   for(let k=1;k<=side;k++){const bit=1n<<BigInt(k-1);if(bit&all)labels.set(bit,k);}
   const boxes=input.map(([a,b,h],id)=>({id,a,b,m:BigInt('0x'+h),area:a*b}));
@@ -57,15 +57,24 @@ function optionalSkyline(side, input, target, options={}) {
     }
     if(hint)candidates.sort((a,b)=>Number(b[0].id===hint[0]&&b[1]===hint[3])-Number(a[0].id===hint[0]&&a[1]===hint[3]));
     for(const [r,w,h]of candidates){
-      if(!layout.length){const ix=rootOrdinal++;if(ix<first)continue;if(ix>=last)break;}
+      if(layout.length===fixed.length){const ix=rootOrdinal++;if(ix<first)continue;if(ix>=last)break;}
       horizon.fill(y+h,x,x+w);layout.push([r.id,x,y,w,h]);
       if(visit(rem^r.m,allowed.filter(t=>(t.m&r.m)===0n),usedArea+r.area))return true;
       layout.pop();horizon.fill(y,x,x+w);if(stopped)return false;
     }
     if(dead.size<50000)dead.add(key);return false;
   }
-  visit(all,order,0);
-  return {status:solution?'witness':stopped?'partial':'exhausted-range',maxPanels,first,
+  let free=all,seedArea=0;
+  for(const p of fixed){
+    const [id,x,y,w,h]=p,r=boxes[id];
+    if(!r||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||
+       x+w>side||y+h>side||!((w===r.a&&h===r.b)||(w===r.b&&h===r.a))||
+       (r.m&~free))throw Error('Invalid fixed panel');
+    for(let j=x;j<x+w;j++)if(horizon[j]!==y)throw Error('Unsupported fixed panel');
+    horizon.fill(y+h,x,x+w);free^=r.m;seedArea+=r.area;layout.push(p.slice());
+  }
+  visit(free,order.filter(r=>(r.m&~free)===0n),seedArea);
+  return {fixed:fixed.length,status:solution?'witness':stopped?'partial':'exhausted-range',maxPanels,first,
     last:Number.isFinite(last)?last:null,next:rootOrdinal-(stopped||solution?1:0),
     nodes,areaPrunes,coverPrunes,cacheHits,deepest,mostArea,closest,solution};
 }
