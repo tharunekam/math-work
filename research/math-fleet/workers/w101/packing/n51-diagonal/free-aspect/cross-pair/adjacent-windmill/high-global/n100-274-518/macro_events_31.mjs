@@ -18,7 +18,7 @@ function recoverX(side,trace){
   }
   const found=go(2**trace.length-1);return {solution:found?placed:null,nodes};
 }
-function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity,stripeFactory=null,reflectLargest=false}={}){
+function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity,stripeFactory=null,reflectLargest=false,eventGateFactory=null}={}){
   const boxes=input.slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2]),n=boxes.length;
   if(n<1||n>31||!Number.isSafeInteger(side)||side<=0||boxes.some(([id,a,b])=>
     !Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>side)||
@@ -26,6 +26,7 @@ function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity,stripeFactor
     throw Error('Invalid closed square macro inventory');
   const stripe=stripeFactory?stripeFactory(side,boxes):null;let stripeRejected=0;
   const dirs=boxes.map(([id,a,b],i)=>a===b||i===0?[[a,b]]:[[a,b],[b,a]]);
+  const eventGate=eventGateFactory?.(boxes,dirs);
   const half=n>>1,loMask=(1<<half)-1,full=2**n-1,bitsCap=(2n<<BigInt(side))-1n;
   function subsetTable(start,end,backward){
     const rows=Array(2**(end-start));rows[0]=backward?1n<<BigInt(side):1n;
@@ -68,6 +69,7 @@ function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity,stripeFactor
     for(let p=next;p<=side;p++)if(ends[p]){key+=String.fromCharCode(p,ends[p]);
       if(p<side){sum+=ends[p];if(!can(rem,sum)){prunes++;return false;}}}
     if(dead.has(key)){cacheHits++;return false;}
+    if(eventGate&&!eventGate.apply(next,rem,ends,can)){prunes++;return false;}
     const old=complete,ok=fill(next,ends[next],rem,0);
     if(!ok&&!capped&&old===complete&&dead.size<300000)dead.add(key);return ok;
   }
@@ -84,6 +86,6 @@ function macroEvents(side,input,{cap=Infinity,first=0,last=Infinity,stripeFactor
   const found=bottom(0,side,full);
   return {side,count:n,first,last:Number.isFinite(last)?last:null,available:count[0][side],attempted,
     nextUnexamined:ordinal-(capped||found?1:0),status:found?'witness':capped?'partial':'excluded',
-    visits,prunes,stripeRejected,complete,xNodes,maxDepth,cacheHits,solution};
+    visits,prunes,stripeRejected,complete,xNodes,maxDepth,cacheHits,solution,...(eventGate?{eventGate:eventGate.stats}:{})};
 }
 export {macroEvents};
