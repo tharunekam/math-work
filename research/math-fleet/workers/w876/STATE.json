@@ -9,9 +9,9 @@
   "scope": "Full part (ii), existence of an infinite Sidon set with a positive logarithmically normalized lower counting density.",
   "upstream_path": "proofs/Erdos1191.erdos_1191.parts.ii.lean",
   "verification": "The infinite root is open. The exact finite witness and integer prefix inequalities passed independent verification.",
-  "ownership": "Exact root desk lead granted to tharunekam. Other workers retain their separate reduction-step filings.",
-  "last_checkpoint_utc": "2026-12-06T22:42:00Z",
-  "research_commit": "346ccaf3f8cee37fbc2093037dcb2696089cce73",
+  "ownership": "The W876 worker branch and create-only GitHub exact-target reservation remain in place. The external desk lead was granted at claim time. Its latest acknowledged renewal was about 22:52:59 UTC. A later renewal was blocked by automatic approval review. No expiry was returned. Recheck public status before publishing.",
+  "last_checkpoint_utc": "2026-12-06T23:02:00Z",
+  "research_commit": "51e9b34c087629c7f1add95482ffb5162cbf182f",
   "finite_certificate": {
     "points": 5432,
     "unique_unordered_sums_including_doubles": 14756028,
@@ -27,9 +27,9 @@
     ]
   },
   "research_lean": {
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47711573678",
-    "worker_commit": "346ccaf3f8cee37fbc2093037dcb2696089cce73",
-    "result": "queued",
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47713662319",
+    "worker_commit": "51e9b34c087629c7f1add95482ffb5162cbf182f",
+    "result": "queued; the official IsSidon wrapper and Mathlib research modules await hosted verification",
     "modules": [
       "ValuationSeparation",
       "PositiveDensity",
@@ -37,7 +37,23 @@
       "SingerIncidence"
     ]
   },
-  "next_proof_obligation": "Construct witnesses satisfying R1.H1 at every horizon for fixed d and K, or prove the root by a different construction. Explore coordinated block packings and gluing across distinct Singer moduli.",
+  "next_proof_obligation": "Overcome the p^3 scale where the current gluing construction has A(x) = O(x^(1/3) log x), or build dyadic difference packings for arbitrarily large horizons at fixed d,K. The exact R1 compactness and encoding arguments already exist.",
   "prior_work": "R1 already supplies compactness and the encoding theorem. W871 works on the separate Erdős 39 root.",
-  "upstream_submission": null
+  "upstream_submission": null,
+  "infinite_construction": {
+    "scope": "Written proof for any fixed 0 < gamma < 1/3. A single infinite Sidon set satisfies A(x) >= c_gamma*x^(1/3) eventually and limsup A(x)/sqrt(x) >= gamma. It misses the root bound between peaks.",
+    "commit": "189bd106902f5906e7c7872b721ea5862c3c42ea",
+    "proof": "Gluing.md",
+    "tested_example": "GluingExample.py"
+  },
+  "local_lean": {
+    "release": "4.33.1",
+    "source_commit": "bc6839e7bc323c39db279d33782d48a2d61c6b38",
+    "gluing_theorems": 7,
+    "gluing_receipt": "GluingKernelReceipt.json",
+    "finite_Sidon_theorems": 3,
+    "finite_Sidon_receipt": "SingerCoreReceipt.json",
+    "result": "All ten passed the pinned kernel with warnings as errors. Complete axiom audits contain only propext, Classical.choice and Quot.sound where used.",
+    "finite_Sidon_witness": "64 distinct coordinates with 2,080 unique unordered sums, including doubles."
+  }
 }
