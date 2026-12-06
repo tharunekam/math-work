@@ -1,0 +1,117 @@
+name: W843 stock check of the explicit-formula split for the five-eighths gap
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-stock-window-split.yml'
+      - 'research/math-fleet/workers/w843/research/explicit-formula-split/Candidate.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      BASE: a92c1639e8243ec2e3f35508775c88b80df81f49
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      REL: reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/explicit-formula-split
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Build and lint the clean one-file tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 6098833f653126b3398d5827a352e3c171291b22
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean)" = 3ad861c296e3426a8c942e8afb679f5a3dd6c247
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos687.erdos_687.parts.iii.R3.lean)" = f4a910c71de93d91c9e57afcedd98fec9236aa67
+          if git -C canonical cat-file -e "$BASE:$REL" 2>/dev/null; then exit 2; fi
+          cp "evidence/research/math-fleet/workers/w843/research/explicit-formula-split/Candidate.lean" "canonical/$REL"
+          printf '%s  %s\n' 57deb673e62e5e5de6edefbd768eaf5afcba9bb109d7a7fabf195e9245cf416d "canonical/$REL" | sha256sum --check
+          git -C canonical add --sparse -- "$REL"
+          git -C canonical -c user.name='Math Fleet' -c user.email='math-fleet@users.noreply.github.com' commit --quiet -m 'Split the five-eighths prime gap into truncation and zero-sum estimates'
+          test "$(git -C canonical diff --name-only "$BASE" HEAD)" = "$REL"
+          test -z "$(git -C canonical status --porcelain)"
+          git -C canonical log -1 --format='%H %P %T' > result/clean-head.txt
+          git -C canonical diff "$BASE" HEAD > result/submission.patch
+          (cd canonical && python3 -I tools/lint.py "$REL" data/catalog.json) | tee result/lint.json
+          printf '%s\n' "$BASE" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          printf '%s\n' "bash /repo/tools/check.sh $REL /out/verdict.json" > result/command.txt
+      - name: Install pinned Lean and restore locked Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) > result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the original upstream checker in isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/w843-stock-rootfs"
+          out="$RUNNER_TEMP/w843-stock-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w843-stock-rootfs:local >/dev/null
+          container="w843-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          rc=0
+          timeout -k 20 3300 docker run --name "$container" --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w843-stock-rootfs:local bash /repo/tools/check.sh "$REL" /out/verdict.json \
+            > result/checker.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > result/checker.exit
+          docker inspect --format '{{json .State}}' "$container" > result/container-state.json
+          cat result/checker.log
+          if test -f "$out/verdict.json"; then cp "$out/verdict.json" result/verdict.json; cat result/verdict.json; fi
+          test "$rc" -eq 0
+          jq -e '.ok and .verdict=="accepted"' result/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-five-eighths-stock-split-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
