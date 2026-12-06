@@ -1,4 +1,4 @@
-"""Check the five bounded rank modules and preserve their full Lean output."""
+"""Check the bounded rank modules and preserve their full Lean output."""
 import hashlib
 import json
 import os
