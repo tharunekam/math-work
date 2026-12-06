@@ -7,18 +7,18 @@ namespace Fleet687.Bonferroni
 
 open Finset Nat Fleet687.DyadicWheel
 
-private def initialThree (j : ℕ) := 3+j
+def factorialBlockOrder (j : ℕ) := 3+j
 
-private theorem quarter_moments (x m : ℕ) :
+theorem factorial_block_moments (x m : ℕ) :
     let Q := reversedScaleBlock x m
     let v := fun p : ℕ => (p : ℝ)⁻¹
-    (∀ j < m, 0 < blockTrunc (Q j) v (2*initialThree j)) ∧
-    (∑ j ∈ range m, (blockTrunc (Q j) v (2*initialThree j) - blockTrunc (Q j) v (2*initialThree j+1)) /
-      blockTrunc (Q j) v (2*initialThree j) ≤ 3/4) := by
+    (∀ j < m, 0 < blockTrunc (Q j) v (2*factorialBlockOrder j)) ∧
+    (∑ j ∈ range m, (blockTrunc (Q j) v (2*factorialBlockOrder j) - blockTrunc (Q j) v (2*factorialBlockOrder j+1)) /
+      blockTrunc (Q j) v (2*factorialBlockOrder j) ≤ 3/4) := by
   let Q := reversedScaleBlock x m
   let v := fun p : ℕ => (p : ℝ)⁻¹
-  let u := fun j => blockTrunc (Q j) v (2*initialThree j)
-  let l := fun j => blockTrunc (Q j) v (2*initialThree j+1)
+  let u := fun j => blockTrunc (Q j) v (2*factorialBlockOrder j)
+  let l := fun j => blockTrunc (Q j) v (2*factorialBlockOrder j+1)
   have nonneg (p : ℕ) : 0 ≤ v p := by dsimp [v]; positivity
   have block_mass (j : ℕ) : ∑ p ∈ Q j, v p ≤ 2 := by
     let a := 2^(m-1-j)
@@ -40,9 +40,9 @@ private theorem quarter_moments (x m : ℕ) :
   have base (j : ℕ) : 1/27 ≤ u j := by
     apply (odd_block_density (Q j) v nonneg (small j) (block_mass j)).trans
     exact (block_trunc_envelopes (Q j) v
-      (fun p hp => ⟨nonneg p,(small j p hp).trans (by norm_num)⟩) (initialThree j)).2
+      (fun p hp => ⟨nonneg p,(small j p hp).trans (by norm_num)⟩) (factorialBlockOrder j)).2
   have gap (j : ℕ) : ((7+2*j).factorial : ℝ)*(u j-l j) ≤ 2^(7+2*j) := by
-    have equal : 7+2*j = 2*initialThree j+1 := by dsimp [initialThree]; omega
+    have equal : 7+2*j = 2*factorialBlockOrder j+1 := by dsimp [factorialBlockOrder]; omega
     have moment := factorial_rankMass (Q j) v nonneg (7+2*j)
     have power := pow_le_pow_left₀ (sum_nonneg fun p _ => nonneg p) (block_mass j) (7+2*j)
     dsimp only [u,l]
@@ -56,13 +56,13 @@ longer than 2^25 x^30 for the original canonical Jacobsthal quantity. -/
 theorem Y_polynomial_30 (x : ℕ) (hx : 2 ≤ x) : Erdos687.Y x ≤ 2^25*x^30 := by
   let m := (x.log2+1).log2+1
   have window := canonical_block_window x hx
-  have data := scale_setup x m initialThree hx window.1
+  have data := scale_setup x m factorialBlockOrder hx window.1
   let D := 2*(x^7*(blockScale m)^11)
   let H := 4*x*D+1
-  have moments := quarter_moments x m
+  have moments := factorial_block_moments x m
   have strict : Erdos687.Y x < H := by
     apply Y_lt_of_block_fraction (x := x) (H := H) (D := D) 4 (by decide) (by omega)
-      2 m (reversedScaleBlock x m) initialThree data.1 data.2
+      2 m (reversedScaleBlock x m) factorialBlockOrder data.1 data.2
       (capped_order_moduli x m 3 hx (by dsimp [m]; omega) data.1) moments.1 _ (by dsimp [H]; omega)
     convert moments.2 using 1 <;> norm_num
   have endpoint_bound : Erdos687.Y x ≤ 4*x*(2*(x^7*(blockScale m)^11)) := Nat.le_of_lt_succ strict

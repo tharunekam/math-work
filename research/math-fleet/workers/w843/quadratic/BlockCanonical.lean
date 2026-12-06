@@ -7,7 +7,7 @@ namespace Fleet687.Bonferroni
 
 open Finset Nat
 
-private theorem reciprocal_bounds (p : ℕ) : 0 ≤ (p : ℝ)⁻¹ ∧ (p : ℝ)⁻¹ ≤ 1 := by
+theorem reciprocal_unit_interval (p : ℕ) : 0 ≤ (p : ℝ)⁻¹ ∧ (p : ℝ)⁻¹ ≤ 1 := by
   cases p with
   | zero => norm_num
   | succ p =>
@@ -16,7 +16,7 @@ private theorem reciprocal_bounds (p : ℕ) : 0 ≤ (p : ℝ)⁻¹ ∧ (p : ℝ)
     · positivity
     · simpa only [one_div, inv_one] using one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 1) h
 
-private theorem model_sum (F : Finset (Finset ℕ)) :
+theorem block_model_sum (F : Finset (Finset ℕ)) :
     familySum F (fun p : ℕ => (p : ℝ)⁻¹) =
       ∑ T ∈ F, (-1 : ℝ)^T.card * subsetWeight T := by
   unfold familySum
@@ -26,7 +26,7 @@ private theorem model_sum (F : Finset (Finset ℕ)) :
     _ = ∏ p ∈ T, (-1 : ℝ) * (p : ℝ)⁻¹ := by simp
     _ = _ := by simp [prod_mul_distrib, subsetWeight]
 
-private theorem hit_product {x : ℕ} (a : ℕ → ℕ) (n : ℕ) :
+theorem hit_indicator_product {x : ℕ} (a : ℕ → ℕ) (n : ℕ) :
     (∏ p ∈ primesLE x, (1 - (if p ∈ hitSet x a n then 1 else 0 : ℝ))) =
       if (hitSet x a n).Nonempty then 0 else 1 := by
   classical
@@ -61,7 +61,7 @@ theorem Y_lt_of_block_fraction {x H D : ℕ} (C : ℕ) (hC : 0 < C) (hx : 1 ≤ 
     rcases mem_union.mp hT with lo | hi
     · exact valid.1 T lo
     · exact valid.2.1 T hi
-  have density := accumulated_fraction p Q k v reciprocal_bounds m separate positive (1/(C : ℝ)) (by positivity) budget
+  have density := accumulated_fraction p Q k v reciprocal_unit_interval m separate positive (1/(C : ℝ)) (by positivity) budget
   have all : 1 / (x : ℝ) ≤ ∏ i ∈ s.carrier, (1-v i) := by
     change 1 / (x : ℝ) ≤ ∏ i ∈ (accumulated p Q k m).carrier, (1-(i : ℝ)⁻¹)
     rw [carrier]
@@ -83,13 +83,13 @@ theorem Y_lt_of_block_fraction {x H D : ℕ} (C : ℕ) (hC : 0 < C) (hx : 1 ≤ 
       _ = _ := by
         change (∏ i ∈ (accumulated p Q k m).carrier, _) = _
         rw [carrier]
-        exact hit_product a n
+        exact hit_indicator_product a n
   · have xp : 0 < (x : ℝ) := by exact_mod_cast (show 0 < x by omega)
     have strict : (D : ℝ) < (H : ℝ) * (1/((C : ℝ)*(x : ℝ))) := by
       rw [mul_one_div, lt_div_iff₀ (by positivity)]
       have le : D * (C*x) < H := by simpa only [Nat.mul_comm D] using long
       exact_mod_cast le
-    rw [← model_sum]
+    rw [← block_model_sum]
     exact strict.trans_le (mul_le_mul_of_nonneg_left mean (Nat.cast_nonneg H))
 
 /-- Every finite block decomposition satisfying the displayed elementary
