@@ -31,7 +31,7 @@ private theorem col_extend (T : Table) (n : ℕ) (i : Phase) :
 
 private theorem diff_extend (T : Table) (n : ℕ) (d : Phase) :
     diff T d ≤ diff (extend T n) d := by
-  fin_cases d <;> simp [diff, extend] <;> omega
+  fin_cases d <;> (simp [diff, extend]; omega)
 
 def feasible (r c seen : Counts) : Prop :=
   ∃ T : Table, (∀ i, row T i = r i) ∧ (∀ i, col T i = c i) ∧
