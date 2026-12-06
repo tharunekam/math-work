@@ -1,0 +1,148 @@
+name: W403 one-time exact public filing readback
+on:
+  push:
+    branches:
+      - research/math-fleet/w403
+    paths:
+      - '.github/workflows/w403-read-public-filing-once.yml'
+permissions: {}
+jobs:
+  public-filing:
+    if: github.run_attempt == 1 && github.event.before == '8d830b724fe0a89a7286b77649eae09814f7dab9'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify the exact public W403 receipt after its normal signer interval
+        shell: python
+        run: |
+          # The main intake was published at 15:02:44 UTC. Keep its one signer interval.
+          import datetime
+          import time
+          lookup_after = datetime.datetime(2026, 12, 6, 15, 32, 45, tzinfo=datetime.timezone.utc)
+          delay = (lookup_after - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+          if delay > 0:
+              time.sleep(delay)
+          
+          import base64
+          import datetime
+          import hashlib
+          import json
+          import re
+          import struct
+          import subprocess
+          import tempfile
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+          
+          path = "reductions/oeis-a359795.R1.H2.R3.H1.R1.lean"
+          handle = "tharunekam"
+          blob = "86c4791a54e94c097cafdff4eb4e542acb29b317"
+          sha = "e7f7d718cf93c71bf2e2cdd15da69a3edceee7bc7a6f0d2b3a0dfcee509d39f8"
+          site = "https://www.lefttosolve.com"
+          def fetch(url):
+              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  assert response.status == 200
+                  return response.read()
+          def emit(name, raw):
+              print("W403_META", name, len(raw), hashlib.sha256(raw).hexdigest())
+              b64 = base64.b64encode(raw).decode()
+              for i in range(0, len(b64), 1000):
+                  print("W403_DATA", name, i, b64[i:i + 1000])
+          def report(state, **extra):
+              data = dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                          target=path, site_state=state, **extra)
+              emit("result.json", (json.dumps(data, indent=2) + "\n").encode())
+          def field(raw):
+              assert len(raw) >= 4
+              n, = struct.unpack(">I", raw[:4])
+              assert len(raw) >= 4 + n
+              return raw[4:4 + n], raw[4 + n:]
+          
+          query = {"view": "earliest", "paths": path}
+          queues = {}
+          for name, endpoint, args in [
+              ("all-author", "queue", query),
+              ("own-pending", "pending", dict(query, by=handle)),
+          ]:
+              raw = fetch(site + "/api/" + endpoint + "?" + urllib.parse.urlencode(args))
+              emit(name + ".json", raw)
+              body = json.loads(raw)
+              assert isinstance(body.get("earliest"), dict)
+              if endpoint == "queue":
+                  assert body.get("live") is True
+              queues[name] = body["earliest"]
+          row = queues["all-author"].get(path)
+          if row is None:
+              report("no exact live signed receipt returned", own_pending=queues["own-pending"])
+              raise SystemExit(0)
+          assert isinstance(row, dict)
+          author = row.get("handle") or row.get("by") or row.get("author")
+          if isinstance(author, str) and author.lower() != handle:
+              report("earlier different public contributor", earlier=author)
+              raise SystemExit(0)
+          num = row.get("seq") or row.get("receiptSeq") or row.get("receipt_seq")
+          batch = row.get("submission") or row.get("batch") or row.get("submissionId")
+          def read_receipt(number):
+              assert type(number) is int and number > 0
+              raw = fetch(site + "/api/receipts?" + urllib.parse.urlencode({"after":number - 1, "limit":1}))
+              emit("public-receipt.json", raw)
+              candidates = [x for x in json.loads(raw)["receipts"] if x["seq"] == number]
+              assert len(candidates) == 1
+              item = candidates[0]
+              parts = item["line"].split()
+              assert len(parts) == 10 and parts[0] == "r1" and int(parts[1]) == number and parts[4] == path
+              assert hashlib.sha256(item["line"].encode()).hexdigest() == item["entryHash"]
+              return item, parts
+          receipt = parts = None
+          if str(num).isdigit() and int(num) > 0:
+              num = int(num)
+              receipt, parts = read_receipt(num)
+              if parts[3] != handle:
+                  report("earlier different public contributor", earlier=parts[3], seq=num)
+                  raise SystemExit(0)
+              batch = parts[7]
+          if not isinstance(batch, str) or not re.fullmatch(r"[0-9a-f]{24}", batch):
+              report("public priority entry found without a signed batch locator", priority=row)
+              raise SystemExit(0)
+          raw = fetch(site + "/api/submissions/" + batch)
+          emit("submission.json", raw)
+          sub = json.loads(raw)
+          assert sub["id"] == batch
+          if sub["handle"] != handle:
+              report("earlier different public contributor", earlier=sub["handle"], batch=batch)
+              raise SystemExit(0)
+          matches = [r for r in sub["receipts"] if r["path"] == path]
+          assert len(matches) == 1
+          sr = matches[0]
+          if receipt is None:
+              num = sr["seq"]
+              receipt, parts = read_receipt(num)
+          if parts[5:7] != [blob, sha]:
+              report("same handle with different earlier bytes", seq=num, batch=batch,
+                     earlier_blob=parts[5], earlier_sha256=parts[6])
+              raise SystemExit(0)
+          assert [parts[2], parts[3], parts[4], parts[7]] == [sub["received_at"], handle, path, batch]
+          assert sr["entryHash"] == receipt["entryHash"] and sr["prevHash"] == parts[9]
+          assert sr["gitBlob"] == blob and sr["sha256"] == sha and sr["submission"] == batch
+          manifest, signature = sub["manifest"].encode(), sub["signature"].encode()
+          assert ("file " + " ".join((path, blob, sha)) + "\n").encode() in manifest
+          sig = base64.b64decode(b"".join(signature.strip().splitlines()[1:-1]))
+          assert sig.startswith(b"SSHSIG\x00\x00\x00\x01") and hashlib.sha256(sig).hexdigest() == parts[8] == sr["sigDigest"]
+          public, rest = field(sig[10:])
+          namespace, rest = field(rest)
+          assert namespace == b"lefttosolve-submit"
+          key_lines = fetch("https://github.com/" + handle + ".keys").splitlines()
+          key = next(line for line in key_lines if len(line.split()) >= 2 and base64.b64decode(line.split()[1]) == public)
+          with tempfile.TemporaryDirectory() as tmp:
+              folder = Path(tmp)
+              (folder / "allowed").write_bytes(handle.encode() + b" " + key + b"\n")
+              (folder / "sig").write_bytes(signature)
+              tag = subprocess.check_output(["ssh-keygen", "-Y", "verify", "-f", str(folder / "allowed"), "-I", handle,
+                                             "-n", "lefttosolve-submit", "-s", str(folder / "sig")], input=manifest).decode().strip()
+          assert "Good" in tag
+          report(sr["state"], seq=num, batch=batch, signature_check=tag, signed_at=parts[2],
+                 git_blob=blob, sha256=sha, entry_hash=receipt["entryHash"],
+                 manifest_sha256=hashlib.sha256(manifest).hexdigest())
+          
