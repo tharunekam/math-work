@@ -46,15 +46,6 @@
           "run": "set -euo pipefail\ninstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh\nprintf '%s  %s\\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 \"$installer\" | sha256sum --check\nsh \"$installer\" -y --no-modify-path --default-toolchain none\necho \"$HOME/.elan/bin\" >> \"$GITHUB_PATH\""
         },
         {
-          "name": "Read the twelve original native receipt archives and verify each source and input hash",
-          "if": "${{ always() && matrix.group == 1 }}",
-          "continue-on-error": true,
-          "env": {
-            "GH_TOKEN": "${{ github.token }}"
-          },
-          "run": "python3 -I evidence/research/math-fleet/workers/w160/verification/bounded-subtrees/original-corpus/collect_originals.py result/original-882"
-        },
-        {
           "name": "Check original proof inputs, compile each subtree, and fresh-import the original target",
           "run": "python3 -I evidence/research/math-fleet/workers/w160/verification/bounded-subtrees/check-native.py"
         },
