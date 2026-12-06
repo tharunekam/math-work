@@ -99,3 +99,18 @@ p.check_returncode()
 for theorem in ["W844AllEndpoints.registered","W844AllEndpoints.exact_counts"]:
     if f"'{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]" not in " ".join(log.split()):
         raise ValueError("Missing axiom audit of " + theorem)
+
+# Preserve the closed imports needed to consume the result in the 82-rank bridge.
+archive = results / "objects"
+archive.mkdir(exist_ok=True)
+for module in [*used, "W844AllEndpoints"]:
+    shutil.copy2(objects / (module+".olean"), archive / (module+".olean"))
+reduction_root = objects/"OMAReductions"
+for file in reduction_root.glob("R_OeisA247824_conjecture_2_R2*.olean"):
+    target=archive/"OMAReductions"/file.name
+    target.parent.mkdir(exist_ok=True)
+    shutil.copy2(file,target)
+inventory={str(p.relative_to(archive)).replace("\\\\","/"):digest(p) for p in sorted(archive.rglob("*.olean"))}
+if "W844AllEndpoints.olean" not in inventory or inventory["W844AllEndpoints.olean"] != record["olean_sha256"]:
+    raise RuntimeError("The final theorem object did not round-trip")
+(results/"object-sha256.json").write_text(json.dumps(inventory,indent=2)+"\n",encoding="utf-8")
