@@ -69,8 +69,15 @@ theorem supportBound (n d : Nat) (f : List Bool → Bool)
       obtain ⟨xs, hx, hf⟩ := hne
       cases xs with
       | nil =>
-          simp only [weight, hf, if_true, Nat.pow_zero, Nat.mul_one]
-          exact Nat.one_le_pow _ _ (by decide)
+          change 2^0 ≤ 2^d * (if f [] then 1 else 0)
+          rw [hf]
+          change 1 ≤ (2 : Nat)^d * 1
+          rw [Nat.mul_one]
+          induction d with
+          | zero => decide
+          | succ d ih =>
+              rw [Nat.pow_succ]
+              omega
       | cons a xs => simp at hx
   | succ n ih =>
       let f0 : List Bool → Bool := fun xs => f (false :: xs)
@@ -98,11 +105,9 @@ theorem supportBound (n d : Nat) (f : List Bool → Bool)
           by_cases he : ∀ xs, xs.length = n → f0 xs = f1 xs
           · exact equalCase (d+1) hd.1 he
           · have hwit : ∃ xs, xs.length = n ∧ f0 xs ≠ f1 xs := by
-              by_contra hh
-              apply he
-              intro xs hl
-              by_contra hn
-              exact hh ⟨xs, hl, hn⟩
+              exact Classical.byContradiction (fun hh =>
+                he (fun xs hl => Classical.byContradiction
+                  (fun hn => hh ⟨xs, hl, hn⟩)))
             obtain ⟨xs, hl, hneq⟩ := hwit
             have hdiff : diff xs = true := by
               unfold diff
