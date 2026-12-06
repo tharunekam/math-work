@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 from check_fallback import FILES, git, stage
@@ -46,6 +47,11 @@ def publish(relative, payload):
 
 def plan():
     root = FILES[0]
+    if os.environ.get("ADAPTIVE_61") == "yes":
+        leaf = FILES[-1]
+        if not leaf.endswith(".H2.lean"):
+            raise ValueError("unexpected registered prime-61 child")
+        return [root, leaf], [leaf], {leaf: "adaptive/" + leaf}, {**EXPECTED, leaf: "3d039fc60c11da539a1f3023a3dcd73528c9ee16"}
     if os.environ.get("VERIFIED_PARENT") == "yes":
         return FILES, FILES[1:], SHORT, EXPECTED
     if os.environ.get("WARM_FULL") == "yes":
@@ -58,6 +64,33 @@ def plan():
         return [root, *SHORT], list(SHORT), SHORT, EXPECTED
     return FILES, FILES, SHORT, EXPECTED
 
+
+def isolate_adaptive_child(workspace, names):
+    """Put the signed prerequisite in the parent of the one-file candidate commit."""
+    canonical = workspace / "canonical"
+    base = os.environ["BASE"]
+    signed, leaf = names
+    before = git(canonical, "rev-parse", "HEAD")
+    if git(canonical, "rev-parse", "HEAD:" + signed) != EXPECTED[signed]:
+        raise ValueError("signed prerequisite bytes differ from receipt 50488")
+    with tempfile.TemporaryDirectory() as directory:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(directory) / "index"))
+        def index(*args):
+            return subprocess.check_output(["git", *args], cwd=canonical, env=env, text=True).strip()
+        index("read-tree", base)
+        index("update-index", "--add", "--cacheinfo", "100644," + EXPECTED[signed] + "," + signed)
+        parent_tree = index("write-tree")
+    parent = git(canonical, "commit-tree", parent_tree, "-p", base, "-m", "Stage signed finite-43 reduction 50488")
+    candidate = git(canonical, "commit-tree", git(canonical, "rev-parse", "HEAD^{tree}"),
+                    "-p", parent, "-m", "Prove the registered outer prime-61 child")
+    if git(canonical, "diff", "--name-status", base, parent) != "A\t" + signed:
+        raise ValueError("unexpected prerequisite commit")
+    if git(canonical, "diff", "--name-status", parent, candidate) != "A\t" + leaf:
+        raise ValueError("unexpected child candidate commit")
+    git(canonical, "update-ref", "HEAD", candidate, before)
+    result = {"base": base, "parent": parent, "signed_file": signed, "signed_blob": EXPECTED[signed],
+              "candidate": candidate, "file": leaf, "blob": git(canonical, "rev-parse", "HEAD:" + leaf)}
+    (workspace / "results/adaptive-candidate.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 def check(workspace):
     results = workspace / "results"
@@ -120,6 +153,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "stage":
         staged, _, sources, _ = plan()
         stage(root, sources, staged)
+        if os.environ.get("ADAPTIVE_61") == "yes":
+            isolate_adaptive_child(root, staged)
     elif sys.argv[1] == "check":
         sys.exit(check(root))
     else:
