@@ -121,6 +121,12 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
+    if mode in ARM_BLOBS:
+        parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
+        original_verdict = parent_receipt.read_bytes()
+        if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
+            raise ValueError("changed original stock verdict for the prime61 prerequisite")
+        (results / "prime61-parent-verdict.json").write_bytes(original_verdict)
     inventory = []
     for repo, folder, name in selected_sources(workspace, mode):
         source_path = SOURCE_ROOT + "/" + folder + "/" + name
