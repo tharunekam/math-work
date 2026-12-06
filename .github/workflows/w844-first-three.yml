@@ -9,7 +9,9 @@ permissions:
   actions: write
 jobs:
   lookup:
-    runs-on: windows-2025
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
     timeout-minutes: 25
     steps:
       - name: Retire superseded queued preflights after the complete path audit starts
@@ -19,7 +21,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, subprocess
-          for run, source in [["47571330844","b548a778c0c3fb0bc66455fd7426801ea1ec8405"],["47594025774","134942fcfe2755c421a36cee49fbdc8232debce0"]]:
+          for run, source in [["47571330844","b548a778c0c3fb0bc66455fd7426801ea1ec8405"],["47594025774","134942fcfe2755c421a36cee49fbdc8232debce0"],["47596622807","3faae2dd48d598678882e1eaf76fd6b8a6fdd3ad"]]:
               endpoint = "repos/tharunekam/math-work/actions/runs/" + run
               prior = json.loads(subprocess.check_output(["gh", "api", endpoint]))
               assert prior["head_branch"] == "research/math-fleet/w844" and prior["head_sha"] == source

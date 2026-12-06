@@ -14,6 +14,10 @@ folder = Path(__file__).resolve().parent
 helpers = {}
 source = (folder / "audit.py").read_text().split("\ntasks={", 1)[0]
 exec(compile(source, "audit.py", "exec"), helpers)
+def read_git_utf8(repo, *args):
+    return helpers["cmd"]("git", "-C", repo, *args, encoding="utf-8").strip()
+
+helpers["git"] = read_git_utf8
 root = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1"
 problem_roots = [root + ".H3", root + ".H4"]
 ids = [name for parent in problem_roots
