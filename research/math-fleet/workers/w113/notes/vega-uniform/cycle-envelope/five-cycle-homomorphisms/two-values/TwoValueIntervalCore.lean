@@ -35,18 +35,18 @@ def halfNum (a : Classes) (k : Knot) (i : Nat) : Nat :=
 
 def Fits (a : Classes) (k : Knot) : Prop :=
   2*tabulateSum 13 (halfNum a k)=units a k ∧
-  ∀ i : Fin 13, halfNum a k i.val≤capacityNum a k i.val
+  ∀ i : Fin 13, halfNum a k i.val ≤ capacityNum a k i.val
 
 def Weak (a : Classes) (l r : Knot) : Prop :=
-  25*sparseMixed (halfNum a l) (halfNum a r)≤units a l*units a r
+  25*sparseMixed (halfNum a l) (halfNum a r) ≤ units a l*units a r
 
 def Strong (a : Classes) (l r : Knot) : Prop :=
-  176*sparseMixed (halfNum a l) (halfNum a r)≤7*(units a l*units a r)
+  176*sparseMixed (halfNum a l) (halfNum a r) ≤ 7*(units a l*units a r)
 
 /-- Exactly the physical endpoint/mixed conditions used in the real proof. -/
 def Checked (a : Classes) (l r : Knot) : Prop :=
-  0<count a.left ∧ 0<count a.right ∧ 0<l.d ∧ 0<r.d ∧ l.n≤l.d ∧ r.n≤r.d ∧
-  l.n*r.d<r.n*l.d ∧ Fits a l ∧ Fits a r ∧
+  0 < count a.left ∧ 0 < count a.right ∧ 0 < l.d ∧ 0 < r.d ∧ l.n ≤ l.d ∧ r.n ≤ r.d ∧
+  l.n*r.d < r.n*l.d ∧ Fits a l ∧ Fits a r ∧
   Weak a l l ∧ Weak a l r ∧ Weak a r r ∧
   (l.n=0 ∨ Strong a l l) ∧ (r.n=r.d ∨ Strong a r r) ∧
   (Strong a l l ∨ Strong a l r ∨ Strong a r r)
