@@ -19,5 +19,36 @@
       "EndpointCapacity"
     ],
     "exports": 2
+  },
+  "EndpointProgram": {
+    "source": "physical-replay/EndpointProgram.lean",
+    "sha256": "7ad115b5657dca71de72146e454075ac72baf50b17da6f56efd2382959eee577",
+    "imports": [],
+    "exports": 1
+  },
+  "EndpointPlacement": {
+    "source": "physical-replay/EndpointPlacement.lean",
+    "sha256": "87f352b7a0b9743d19a3fa3f7bd94f44a0a56839b69dd8482b84e78ff20697a8",
+    "imports": [
+      "EndpointProgram"
+    ],
+    "exports": 3
+  },
+  "EndpointSaturation": {
+    "source": "physical-replay/EndpointSaturation.lean",
+    "sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
+    "imports": [
+      "EndpointRows"
+    ],
+    "exports": 3
+  },
+  "EndpointInstantiation": {
+    "source": "physical-replay/EndpointInstantiation.lean",
+    "sha256": "7f4188ba7fc5166006aff75098207bce02819c0e144729a4edc08dba23ec33d7",
+    "imports": [
+      "EndpointPlacement",
+      "EndpointSaturation"
+    ],
+    "exports": 2
   }
 }

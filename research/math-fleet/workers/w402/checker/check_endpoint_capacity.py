@@ -53,7 +53,7 @@ def compile_one(name):
         elif "'"+declaration+"' does not depend on any axioms" in text:
             axioms[declaration] = []
     obj = out/(name+".olean")
-    accepted = exit_code == 0 and obj.is_file() and len(axioms) == len(exports) == manifest[name]["exports"] and all(set(a) <= allowed for a in axioms.values())
+    accepted = exit_code == 0 and obj.is_file() and obj.stat().st_size > 0 and len(axioms) == len(exports) == manifest[name]["exports"] and all(set(a) <= allowed for a in axioms.values())
     record = {"accepted": accepted, "command": args, "exit": exit_code, "version": version, "axioms": axioms,
               "source_sha256":manifest[name]["sha256"], "olean_sha256":hashlib.sha256(obj.read_bytes()).hexdigest() if obj.is_file() else None}
     print("W402_ENDPOINT_CAPACITY_KERNEL "+json.dumps({"module":name, **record}), flush=True)
