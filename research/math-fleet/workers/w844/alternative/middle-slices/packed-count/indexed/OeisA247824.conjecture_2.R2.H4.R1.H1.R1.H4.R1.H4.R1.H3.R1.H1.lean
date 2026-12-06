@@ -2256,7 +2256,7 @@ theorem pair_split (w n z : ℕ) :
   ring
 
 theorem fieldSum_lt {w : ℕ} (hw : 0 < w) (z : ℕ) : fieldSum w z < 2^(w+w) := by
-  have hb : 2 ≤ 2^w := Nat.one_lt_two_pow hw
+  have hb : 2 ≤ 2^w := Nat.one_lt_two_pow (Nat.ne_of_gt hw)
   have h₁ := Nat.mod_lt z (Nat.two_pow_pos w)
   have h₂ := Nat.mod_lt (z / 2^w) (Nat.two_pow_pos w)
   unfold fieldSum
@@ -2439,7 +2439,7 @@ theorem suffixWord_eq {w : ℕ} (hw : 0 < w) (k z : ℕ)
     have tail : digitSum w k (z/2^w) < 2^w-1 := by omega
     have r : (z/2^w) % (2^w-1) = digitSum w k (z/2^w) :=
       Eq.trans (digits_mod hw k (z/2^w) hq) (Nat.mod_eq_of_lt tail)
-    rw [step (Nat.one_lt_two_pow hw) (by simpa only [r] using small), r, suffixWord, ih _ hq tail]
+    rw [step (Nat.one_lt_two_pow (Nat.ne_of_gt hw)) (by simpa only [r] using small), r, suffixWord, ih _ hq tail]
 
 /-- Reading field i of the packed suffixes gives the remaining digit sum after i+1 fields. -/
 theorem get_suffix {w : ℕ} (hw : 0 < w) (k i z : ℕ) (hi : i < k)
