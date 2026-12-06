@@ -31,11 +31,11 @@ TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PINNED = {
-    "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
-    "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/FaceDerivativePrediction.lean": "abc5b48dc7a0a44814be4232622b69169cf22cb9",
-    "research/math-fleet/workers/w58/no_two/VacancyDirectionGram.lean": "75204a0e6c1466688ad7b6bbf6c0f003328e77fa",
-    "research/math-fleet/workers/w58/no_two/MissingStepVariation.lean": "7a6f6dc6bebc39ed541d0c9e948864fceb410d75"
+    "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/LocalRup.lean": "012cca2929c0e9196ac566630fac310e40795322",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
+    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerRup.lean": "1816ea01430e0f5a40955dc9fe37077dccbe3736",
+    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerFive.lean": "69626b32092294120bcd040fe057e5f64ee37616"
 }
 
 BOOTSTRAP = {
