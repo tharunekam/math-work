@@ -7,12 +7,12 @@ def sharpSites : List Nat := [0,1,16,33,38,55,62,71,84,88,93,107,122]
 def narrow (n : Nat) := narrowSites.contains n
 def sharp (n : Nat) := sharpSites.contains n
 
-private def scan (width m : Nat) (p : Bool) (g : Nat → Bool) : Bool :=
+def scan (width m : Nat) (p : Bool) (g : Nat → Bool) : Bool :=
   (List.range ((width-1)/m)).all fun q =>
     (List.range (width-m*(q+1))).all fun a =>
       (List.range (m+1)).any fun j => g (a+j*(q+1))!=p
 
-private theorem scan_free {width m : Nat} (mp : 0<m) {p : Bool} {g : Nat → Bool}
+theorem scan_free {width m : Nat} (mp : 0<m) {p : Bool} {g : Nat → Bool}
     (ok : scan width m p g=true) : FreeAt width g m p := by
   intro a d dp fit mono
   have times : d*m≤width-1 := by rw [Nat.mul_comm];omega

@@ -16,7 +16,7 @@ theorem monotone_population (g : Nat → Bool) : Monotone (population g) := by
   simp only [population]
   omega
 
-private theorem geometricAt_meets {width m : Nat} {p : Bool} {g : Nat → Bool} (size : width≤139)
+theorem geometricAt_meets {width m : Nat} {p : Bool} {g : Nat → Bool} (size : width≤139)
     (free : FreeAt width g m (!p)) {c : Clause} (hc : c∈geometricAt width m p) : meets g c := by
   obtain ⟨q,_,row⟩:=List.mem_flatMap.mp hc
   obtain ⟨a,am,rfl⟩:=List.mem_map.mp row
