@@ -1,0 +1,36 @@
+name: Retain original analytical and sieve compiler archives on the verified W843 ledger
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-preserve-analytics.yml'
+      - 'research/math-fleet/workers/w843/operations/archive_analytical_originals.py'
+      - 'research/math-fleet/workers/w843/operations/analytical-originals.json'
+permissions: {}
+jobs:
+  preserve:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/operations
+      - name: Validate original run metadata, complete ZIP digests and CRCs before appending the exact archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w843/operations/archive_analytical_originals.py | tee archive-receipts.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-analytical-originals-${{ github.sha }}
+          path: archive-receipts.jsonl
+          if-no-files-found: warn
+          retention-days: 30
