@@ -14,8 +14,9 @@ theorem certifyBlock (A S k c : ℕ) (rows : List (ℕ × ℕ))
       (k = 24301 ∨ k ≤ 24301 ∧ 24301 ≤ 2*A+1 ∧ 2*(A+S) < k^2))
     (start : F A = c)
     (ok : verify (segTab A S (filt k H2FL.FL)) S 0 c rows = true) : Good A rows :=
-  verify_correct (H2FL.okF (by omega) bounds.2.1) bounds.1 bounds.2.2.2
-    bounds.2.2.1 rows start ok
+  verify_correct (k := k) (o := 0) (c := c)
+    (H2FL.okF (k := k) (by omega) bounds.2.1) bounds.1 bounds.2.2.2
+    bounds.2.2.1 rows (by simpa only [Nat.add_zero] using start) ok
 
 theorem primeCut : Nat.primeCounting 24300 = 2700 :=
   (H2TargetRank.primeCount_list (H2FL.okF (k := 24301) (by decide) (by decide))).trans (by decide +kernel)
