@@ -5,6 +5,7 @@ on:
     paths: [.github/workflows/w844-consolidated-native.yml]
 permissions:
   contents: read
+  actions: write
 jobs:
   verify:
     runs-on: windows-2025
@@ -12,11 +13,46 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: 013476990b43f5ee86c72ae3abd1bbd87a0a368e
+      SOURCE_COMMIT: cda17ca18ba2d9bf9acf77ecc9c3384b20f06a4c
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
     steps:
+      - name: Retire exact superseded queued checks
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          expected = [
+              (47610072196,"30515b0522f8f255cb7e480483ad13b027374089",".github/workflows/w844-balanced-rank.yml"),
+              (47625736745,"b492d753c25837f9efababdce27311a9faff502c",".github/workflows/w844-consolidated-native.yml"),
+          ]
+          records = []
+          for number, head, workflow in expected:
+              path = "repos/tharunekam/math-work/actions/runs/" + str(number)
+              current = subprocess.run(["gh","api",path],text=True,capture_output=True)
+              entry = {"run":number,"expected_head":head,"read_exit":current.returncode}
+              if not current.returncode:
+                  before = json.loads(current.stdout)
+                  entry.update(head=before["head_sha"],path=before["path"],status=before["status"],branch=before["head_branch"])
+                  if (before["head_sha"] == head and before["path"] == workflow and
+                      before["head_branch"] == "research/math-fleet/w844" and before["status"] == "queued"):
+                      retire = subprocess.run(["gh","api","--method","POST",path+"/cancel"],text=True,capture_output=True)
+                      entry.update(cancel_exit=retire.returncode,cancel_stderr=retire.stderr)
+                      after = subprocess.run(["gh","api",path],text=True,capture_output=True)
+                      if not after.returncode:
+                          snapshot = json.loads(after.stdout)
+                          entry.update(readback_status=snapshot["status"],readback_conclusion=snapshot["conclusion"])
+              records.append(entry)
+          Path("results/retired-queued-jobs.json").write_text(json.dumps(records,indent=2))
+          print(json.dumps(records),flush=True)
+          PY
       - name: Preserve the canonical source bytes
         run: |
           git config --global core.autocrlf false
@@ -52,11 +88,12 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{RoughRank="25f05f63e589cf842a31c94f6bdf933ab9028f65"; SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; WeightedBlock="6d6b05d399b5bfd2818bc6dbb84fc0f15ef73c86"}
+          $pins = @{RoughRank="25f05f63e589cf842a31c94f6bdf933ab9028f65"; BalancedRank="5860dee295544a241463c5b44c40cda7f2e4448f"; SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; WeightedBlock="6d6b05d399b5bfd2818bc6dbb84fc0f15ef73c86"}
           foreach ($m in $pins.Keys) {
             Copy-Item "$src/$m.lean" "formal/$m.lean"
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
           }
+          if ((git hash-object "$src/run_grouped_checks.py") -ne "2461cf90851ea33d4d0a5121fb235258ec4454f1") { throw "Grouped dependency checker differs" }
           if ((git hash-object "$src/check_modules.py") -ne "868544abade44f1c5eeae86c7e257fb77180229e") { throw "Checker source differs" }
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
@@ -72,7 +109,7 @@ jobs:
       - name: Check independent modules and record every native stdout and exit
         working-directory: formal
         run: |
-          lake env python ../work/research/math-fleet/workers/w844/alternative/meissel/run_grouped_checks.py check RoughRank SegmentDonor WeightedBlock
+          lake env python ../work/research/math-fleet/workers/w844/alternative/meissel/run_grouped_checks.py check RoughRank BalancedRank SegmentDonor WeightedBlock
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
