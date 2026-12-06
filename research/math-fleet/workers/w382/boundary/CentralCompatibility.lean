@@ -13,7 +13,7 @@ def sample (word left : Nat) : Bool :=
 
 theorem sample_sound {word left : Nat} (checked : sample word left = true) : Realizes word := by
   let board := left + 2^45 * word
-  change PackedFree.check 90 board && decide (count board.testBit 0 45 = 20 ∧ mask board.testBit 45 45 = word) = true at checked
+  change (PackedFree.check 90 board && decide (count board.testBit 0 45 = 20 ∧ mask board.testBit 45 45 = word)) = true at checked
   have both := Bool.and_eq_true_iff.mp checked
   have sizes := of_decide_eq_true both.2
   exact ⟨board.testBit, PackedFree.sound 90 board both.1, sizes.1, sizes.2⟩
