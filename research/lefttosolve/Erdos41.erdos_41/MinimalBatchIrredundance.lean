@@ -71,14 +71,15 @@ theorem six : certified examples6=true := by decide +kernel
 
 private theorem realize (r : Nat) (xs : List Example) (labels : audit r xs=true)
     (proofs : certified xs=true) (v : List Int) (hv : v∈catalogue r) :
-    ∃w : Example,w.vector=v ∧ ¬B3 (fun x => x∈row w) ∧
+    ∃w : Example,w.vector=v ∧ valid w=true ∧ ¬B3 (fun x => x∈row w) ∧
       ∀X : Nat → Prop,(∀x,X x → x∈w.fresh) → (∃x∈w.fresh,¬X x) →
         B3 (fun x => x∈w.old ∨ X x) := by
   have same : xs.map Example.vector=catalogue r := beq_iff_eq.mp (Bool.and_eq_true_iff.mp labels).1
   rw [←same] at hv
   obtain ⟨w,member,id⟩ := List.mem_map.mp hv
   obtain ⟨bad,good⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp proofs w member)
-  refine ⟨w,id,reject_sound w bad,?_⟩
+  have exactProfile := List.all_eq_true.mp (Bool.and_eq_true_iff.mp labels).2 w member
+  refine ⟨w,id,exactProfile,reject_sound w bad,?_⟩
   intro X subset missing
   obtain ⟨x,hx,m⟩ := missing
   exact proper_subset w good X subset x hx m
@@ -86,11 +87,11 @@ private theorem realize (r : Nat) (xs : List Example) (labels : audit r xs=true)
 /-- Each individual catalogue label has a genuine non-B3 extension all of
 whose strict subextensions are B3, in the original permutation definition. -/
 theorem every_pattern (r : Nat) (lo : 2≤r) (hi : r≤6) (v : List Int) (hv : v∈catalogue r) :
-    ∃w : Example,w.vector=v ∧ ¬B3 (fun x => x∈row w) ∧
+    ∃w : Example,w.vector=v ∧ valid w=true ∧ ¬B3 (fun x => x∈row w) ∧
       ∀X : Nat → Prop,(∀x,X x → x∈w.fresh) → (∃x∈w.fresh,¬X x) →
         B3 (fun x => x∈w.old ∨ X x) := by
-  have cases : r=2 ∨ r=3 ∨ r=4 ∨ r=5 ∨ r=6 := by omega
-  rcases cases with rfl|rfl|rfl|rfl|rfl
+  have alternatives : r=2 ∨ r=3 ∨ r=4 ∨ r=5 ∨ r=6 := by omega
+  rcases alternatives with rfl|rfl|rfl|rfl|rfl
   · exact realize 2 examples2 all_2 two v hv
   · exact realize 3 examples3 all_3 three v hv
   · exact realize 4 examples4 all_4 four v hv
