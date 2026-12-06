@@ -46,7 +46,9 @@ export function enumerateLevelGraphs(n,onGraph,onlyLevel = null) {
   return stats;
 }
 
-export function squareNetworkCandidates(levels,edges) {
+export function squareNetworkCandidates(levels,edges, rectangleMax=null) {
+  const freeAspect = rectangleMax !== null;
+  if (freeAspect && (!Number.isSafeInteger(rectangleMax) || rectangleMax < 1)) throw Error("Invalid rectangle label bound");
   const n=edges.length,top=levels-1;
   function determinant(matrix) {
     if(!matrix.length)return 1n;
@@ -80,11 +82,11 @@ export function squareNetworkCandidates(levels,edges) {
   mat[top-1][top-1]-=2n;
   const stats={patterns:0,modular_prune:false,square:0,strict_levels:0,distinct:0};
   const candidates=[];
-  if(determinant(mat)%3n!==0n){stats.modular_prune=true;return {stats,candidates};}
+  if(!freeAspect && determinant(mat)%3n!==0n){stats.modular_prune=true;return {stats,candidates};}
   function solve(){
     stats.patterns++;
-    if(determinant(mat)!==0n)return;
-    stats.square++;
+    if(!freeAspect && determinant(mat)!==0n)return;
+    if(!freeAspect)stats.square++;
     const sub=mat.slice(0,-1).map(row=>row.slice(0,-1)),den=determinant(sub);
     if(den<=0n)throw Error("nonpositive Dirichlet determinant");
     const rhs=mat.slice(0,-1).map(r=>-r.at(-1));
@@ -104,12 +106,16 @@ export function squareNetworkCandidates(levels,edges) {
     stats.distinct++;
     function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a;}
     const divisor=strips.flat().reduce(gcd,2n*den);
+    if(freeAspect && strips.some(([k])=>k>BigInt(rectangleMax)*divisor))return;
     function exact(v){
       const z=v/divisor;
       if(v%divisor||z>BigInt(Number.MAX_SAFE_INTEGER))throw Error("nonintegral or unsafe output");
       return Number(z);
     }
-    candidates.push({side:exact(2n*den),strips:strips.map(t=>t.map(exact)),
+    const height=exact(2n*den);
+    const width=freeAspect?exact(strips.reduce((sum,t)=>sum+(t[1]===0n?t[2]:0n),0n)):height;
+    if(freeAspect&&width===height)stats.square++;
+    candidates.push({side:height,...(freeAspect?{width,height}:{}),strips:strips.map(t=>t.map(exact)),
       levels:y.map(p=>exact(2n*p)),conductances:c.slice()});
   }
   const incoming=Array.from({length:levels},()=>[]),outgoing=Array.from({length:levels},()=>[]);
@@ -128,7 +134,7 @@ export function squareNetworkCandidates(levels,edges) {
     different(outgoing[0][0],incoming[top][0]);
   }
   const lowerDet=determinant(mat), innerDet=determinant(mat.slice(0,-1).map(row=>row.slice(0,-1)));
-  if(lowerDet>0n || 4n*lowerDet+6n*innerDet<0n){stats.range_prune=true;return {stats,candidates};}
+  if(!freeAspect && (lowerDet>0n || 4n*lowerDet+6n*innerDet<0n)){stats.range_prune=true;return {stats,candidates};}
   const parity=new Int8Array(n).fill(-1),groups=[];
   for(let root=0;root<n;root++){
     if(parity[root]!==-1)continue;
