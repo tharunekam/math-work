@@ -70,6 +70,31 @@ export function packSquare(S, labels, fixed, library, options = {}) {
       clause(before(a.x,b.x),before(b.x,a.x),before(a.y,b.y),before(b.y,a.y));
     }
   }
+  // Every unit cell must have a covering tile when total tile area is S².
+  // Propagate selected cells explicitly. The disjointness clauses already
+  // ensure uniqueness. Any chosen subset of cells gives a necessary condition.
+  function conjunction(ls) {
+    if(ls.includes(-one))return -one;
+    const a=[...new Set(ls.filter(x=>x!==one))];
+    if(!a.length)return one;
+    if(a.length===1)return a[0];
+    const v=variable();
+    for(const l of a)clause(-v,l);
+    return v;
+  }
+  if(options.cells?.length) {
+    if(labels.reduce((a,k)=>a+k*(k+1),0)!==S*S)throw Error('coverage requires exact area');
+    const cachedX=new Map(),cachedY=new Map();
+    const stripe=(map,c,axis)=> {
+      if(!map.has(c))map.set(c,shapes.map(p=>conjunction([-p[axis].start(c+1),p[axis].end(c+1)])));
+      return map.get(c);
+    };
+    for(const [x,y] of options.cells) {
+      if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>=S||y<0||y>=S)throw Error('invalid cell');
+      const xs=stripe(cachedX,x,'x'),ys=stripe(cachedY,y,'y');
+      clause(...xs.map((a,i)=>conjunction([a,ys[i]])));
+    }
+  }
   const vars=solver.nvars(),encodedMs=Date.now()-begin;
   const result={side:S,labels,fixed,vars,clauses,encodedMs};
   try{
