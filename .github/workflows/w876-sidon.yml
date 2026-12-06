@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w876/ValuationSeparation.lean
       - research/math-fleet/workers/w876/PositiveDensity.lean
       - research/math-fleet/workers/w876/SingerWitness.lean
+      - research/math-fleet/workers/w876/SingerIncidence.lean
 
 permissions:
   contents: read
@@ -42,6 +43,11 @@ jobs:
             theorems: |
               SidonSingerWitness.card_marks
               SidonSingerWitness.isSidon_marks
+          - module: SingerIncidence
+            theorems: |
+              SingerIncidence.sum_window_card
+              SingerIncidence.pair_shifts
+              SingerIncidence.sum_window_ordered_pairs
     env:
       CANONICAL: 6844f13ce295ce0210b95de1690eb3bfbbe6f859
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
