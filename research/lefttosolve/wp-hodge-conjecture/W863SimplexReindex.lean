@@ -27,7 +27,7 @@ theorem lift_tail {n : ℕ} (c : ℝ) (v : Fin (n+1) → ℝ) (hv : ∑ i, v i =
     lift c (fun i => v i.succ) = v := by
   funext i
   refine Fin.cases ?_ (fun _ => rfl) i
-  change c - ∑ i, v i.succ = v 0
+  change c - ∑ i : Fin n, v i.succ = v 0
   rw [Fin.sum_univ_succ] at hv
   linarith
 

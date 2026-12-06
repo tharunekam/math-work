@@ -34,12 +34,12 @@ theorem displacement {j : ℕ} (d : Fin (j+2)) (v : Param j) :
   · funext b
     by_cases equal : b = i
     · subst b
-      change i.insertNth 0 v i - i.insertNth 0 (0 : Param j) i =
-        (i.insertNth (0 : Param j →L[ℝ] ℝ) (fun a => coord a) i) v
+      change i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 v i - i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 (0 : Param j) i =
+        (i.insertNth (α := fun _ : Fin (j+1) => Param j →L[ℝ] ℝ) (0 : Param j →L[ℝ] ℝ) (fun a => coord a) i) v
       simp
     · obtain ⟨a, rfl⟩ := Fin.exists_succAbove_eq equal
-      change i.insertNth 0 v (i.succAbove a) - i.insertNth 0 (0 : Param j) (i.succAbove a) =
-        (i.insertNth (0 : Param j →L[ℝ] ℝ) (fun a => coord a) (i.succAbove a)) v
+      change i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 v (i.succAbove a) - i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 (0 : Param j) (i.succAbove a) =
+        (i.insertNth (α := fun _ : Fin (j+1) => Param j →L[ℝ] ℝ) (0 : Param j →L[ℝ] ℝ) (fun a => coord a) (i.succAbove a)) v
       simp [coord]
 
 theorem face_hasFDerivAt {j : ℕ} (d : Fin (j+2)) (u : Param j) :

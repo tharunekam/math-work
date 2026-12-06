@@ -23,7 +23,7 @@ def prepend {j : ℕ} {V : Type*} (a : V) (v : Word j V) : Word (j + 1) V :=
 theorem drop_zero {j : ℕ} {V : Type*} (a : V) (v : Word j V) :
     drop (prepend a v) 0 = v := by
   funext i
-  change Fin.cons a v ((0 : Fin (j + 2)).succAbove i) = v i
+  change Fin.cons (α := fun _ : Fin (j+2) => V) a v ((0 : Fin (j + 2)).succAbove i) = v i
   rw [Fin.succAbove_zero, Fin.cons_succ]
 
 theorem drop_succ {j : ℕ} {V : Type*} (a : V) (v : Word (j + 1) V) (i : Fin (j + 2)) :

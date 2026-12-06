@@ -50,11 +50,11 @@ noncomputable def value {j m : ℕ} (hm : 0 < m) (f : BarySimplex j → E) (x : 
 
 /-- The affine barycentric coordinate functions on the entire parameter space. -/
 noncomputable def coord {j : ℕ} (i : Fin (j+1)) (u : Param j) : ℝ :=
-  Fin.cons (1 - ∑ a, u a) u i
+  Fin.cons (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ a, u a) u i
 
 theorem coord_affine {j : ℕ} (i : Fin (j+1)) (x : BarySimplex j) :
     coord i (affine x) = x.val i :=
-  congrFun (congrArg Subtype.val (bary_affine x)) i
+  congrFun (congrArg (fun y : BarySimplex j => y.val) (bary_affine x)) i
 
 theorem smooth_coord {j : ℕ} (i : Fin (j+1)) (r : ℕ) : ContDiff ℝ r (coord i) := by
   refine Fin.cases ?_ (fun a => ?_) i
@@ -81,7 +81,7 @@ theorem smooth_extension {j m : ℕ} (hm : 0 < m) (f : BarySimplex j → E) (r :
 noncomputable def approxSimplex {j m : ℕ} (hm : 0 < m) (s : Simplex j E) : Simplex j E :=
   ⟨value hm s, by
     have ha : Continuous (affine : BarySimplex j → Param j) :=
-      continuous_pi fun a => (continuous_apply a.succ).comp continuous_subtype_val
+      continuous_pi fun a : Fin j => (continuous_apply a.succ).comp continuous_subtype_val
     have he : (fun x => extension hm (fun t => s t) (affine x)) = value hm s :=
       funext (extension_affine hm s)
     exact he ▸ (smooth_extension hm (fun t => s t) 1).continuous.comp ha⟩

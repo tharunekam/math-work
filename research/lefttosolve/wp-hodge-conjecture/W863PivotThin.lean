@@ -61,7 +61,7 @@ theorem dimH_scaled {n j m : ℕ} (v : Fin (j+1) → HSpace n)
     rintro _ ⟨⟨t,b⟩,rfl⟩
     refine ⟨Fin.cons b (affine t), Prod.ext rfl ?_⟩
     apply congrArg (e n)
-    change (∑ i, W863Bernstein.coord i (Fin.tail (Fin.cons b (affine t))) • v i) =
+    change (∑ i, W863Bernstein.coord i (Fin.tail (Fin.cons (α := fun _ : Fin (j+1) => ℝ) b (affine t))) • v i) =
       ∑ i, t.val i • v i
     simp only [Fin.tail_cons, W863Bernstein.coord_affine]
   have pair (z w : BarySimplex j × ℝ) :

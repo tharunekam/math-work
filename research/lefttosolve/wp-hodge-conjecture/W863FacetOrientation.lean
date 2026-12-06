@@ -33,8 +33,8 @@ private theorem cofactor {j : ℕ} (A : Matrix (Fin (j+1)) (Fin (j+1)) ℝ)
 private theorem zero_minor (j : ℕ) :
     (edgeFrame (0 : Fin (j+2))).submatrix Fin.succ (0 : Fin (j+1)).succAbove = 1 := by
   ext a b
-  change Fin.cons (1 - ∑ i, Pi.single a (1 : ℝ) i) (Pi.single a (1 : ℝ)) b.succ -
-      Fin.cons (1 - ∑ i, (0 : Param j) i) (0 : Param j) b.succ = _
+  change Fin.cons (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ i, Pi.single a (1 : ℝ) i) (Pi.single a (1 : ℝ)) b.succ -
+      Fin.cons (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ i, (0 : Param j) i) (0 : Param j) b.succ = _
   rw [Fin.cons_succ, Fin.cons_succ]
   change (Pi.single a (1 : ℝ)) b - 0 = _
   rw [sub_zero]
@@ -43,8 +43,8 @@ private theorem zero_minor (j : ℕ) :
 private theorem succ_minor {j : ℕ} (i : Fin (j+1)) :
     (edgeFrame i.succ).submatrix Fin.succ i.succAbove = 1 := by
   ext a b
-  change i.insertNth 0 (Pi.single a (1 : ℝ)) (i.succAbove b) -
-    i.insertNth 0 (0 : Param j) (i.succAbove b) = _
+  change i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 (Pi.single a (1 : ℝ)) (i.succAbove b) -
+    i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 (0 : Param j) (i.succAbove b) = _
   rw [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_succAbove]
   change (Pi.single a (1 : ℝ)) b - 0 = _
   rw [sub_zero]
