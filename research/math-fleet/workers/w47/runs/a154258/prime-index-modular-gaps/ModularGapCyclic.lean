@@ -44,8 +44,8 @@ theorem linear_band_at {l : ℕ} (hl : 11≤l) :
 
 theorem tail_band {l i : ℕ} (hl : 11≤l) (hi : i≤l-5) : bounded (z l) (z i) 0 910 := by
   have h := (linear_band_at hl).2.2.2.2
-  have hm : z i ≤ z (l-5) := by exact_mod_cast Nat.fib_mono hi
-  have hp : 0 ≤ z i := Int.ofNat_nonneg _
+  have hm : z i ≤ z (l-5) := by unfold z; exact_mod_cast Nat.fib_mono hi
+  have hp : 0 ≤ z i := Int.natCast_nonneg _
   unfold bounded at *
   omega
 
@@ -76,7 +76,7 @@ theorem choice_even {k i : ℕ} {u : Bool} (hk : 11≤k) (hi : i<2*k) (hp : u=fa
     · simp [h]
     · simp [h]
     · have hx := tail_band (l:=2*k) (by omega) h
-      have hm : 0≤z (2*k) := Int.ofNat_nonneg _
+      have hm : 0≤z (2*k) := Int.natCast_nonneg _
       unfold bounded at *
       omega
   | false =>
@@ -89,7 +89,7 @@ theorem choice_even {k i : ℕ} {u : Bool} (hk : 11≤k) (hi : i<2*k) (hp : u=fa
     · omega
     · simp [h]
     · have hx := tail_band (l:=2*k) (by omega) h
-      have hm : 0≤z (2*k) := Int.ofNat_nonneg _
+      have hm : 0≤z (2*k) := Int.natCast_nonneg _
       unfold bounded at *
       omega
 
@@ -186,6 +186,7 @@ theorem odd_exact_window {k s t : ℕ} (hk : 11≤k) (r : ℤ)
     cases u <;> cases v <;> simp [signed,sub_eq_add_neg]
   have hm : 0<z l := by
     have hp := Nat.fib_pos.mpr (by omega : 0<l)
+    unfold z
     exact_mod_cast hp
   have rec1 := z_recur (l-2)
   rw [show l-2+2=l by omega,show l-2+1=l-1 by omega] at rec1
@@ -197,8 +198,8 @@ theorem odd_exact_window {k s t : ℕ} (hk : 11≤k) (r : ℤ)
   rw [show 2*(k-1)+1=l-2 by dsimp [l]; omega,show k-1+1=k by omega] at hz
   have bsum : z (l-2)=z k^2+z (k-1)^2 := by unfold z; exact_mod_cast hz
   have lower4 : z (l-4)+z k^2=lo k := by rw [id4]; exact common_endpoint (by omega)
-  have lower2 : z (l-2)+z (k-2)^2=lo k := by simp only [id2,lo,hi]
-  have upper2 : z (l-2)+z (k-1)^2=hi k := by simp only [id2,lo,hi]
+  have lower2 : z (l-2)+z (k-2)^2=lo k := by simp only [id2,lo]
+  have upper2 : z (l-2)+z (k-1)^2=hi k := by simp only [id2,hi]
   exact odd_window hm a1 a2 a3 a4 b0 b1 b2 (by omega) lower4 lower2 upper2 (by omega)
     (ordinary_option hl ih) (square_option jh bt) hsign hw hmod
 
@@ -215,6 +216,7 @@ theorem even_exact_window {k s t : ℕ} (hk : 11≤k) (r : ℤ)
   obtain ⟨b0,b1,b2,bt⟩ := even_bands_at hk
   have hm : 0<z l := by
     have hpos := Nat.fib_pos.mpr (by omega : 0<l)
+    unfold z
     exact_mod_cast hpos
   have rec1 := z_recur (l-2)
   rw [show l-2+2=l by omega,show l-2+1=l-1 by omega] at rec1
