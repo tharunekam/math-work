@@ -9,7 +9,7 @@ theorem scaled_fold_exponent (d m k : ℕ) :
   have hk : 2*(d*k) = d*(2*k) := by ac_rfl
   have hm : 2*(d*m) = d*(2*m) := by ac_rfl
   simp only [foldExponent, Nat.add_zero, hk, hm, Nat.mul_mod_mul_left]
-  let a := (2*k) % (2*m)
+  let a := 2 * (k % m)
   change min (d*a) (d*(2*m)-d*a) = d * min a (2*m-a)
   rw [← Nat.mul_sub_left_distrib d (2*m) a]
   by_cases h : a ≤ 2*m-a
