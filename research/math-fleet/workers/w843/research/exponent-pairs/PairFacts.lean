@@ -1,6 +1,8 @@
 import Expdb.ExponentialSums.ExponentPairsNonAsymptotic
 import Expdb.ExponentialSums.LogPhase
 
+/-! Two complementary exponent pairs give explicit bounds on logarithmic-phase sums. -/
+
 namespace Fleet687.ClassicalPairs
 
 open Expdb

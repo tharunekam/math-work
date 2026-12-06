@@ -77,13 +77,20 @@ def main():
         ledger["modules"].append(record)
         save()
         print(name, job.returncode, round(time.monotonic()-start, 1), flush=True)
-        for line in log.splitlines():
-            if "error:" in line or "depends on axioms:" in line:
-                print(line, flush=True)
+        if job.returncode:
+            print(log, flush=True)
+        else:
+            for line in log.splitlines():
+                if "depends on axioms:" in line:
+                    print(line, flush=True)
         if job.returncode == 0 and output.exists() and "uses 'sorry'" not in log:
             ok.add(name)
         return log
 
+    adapters = json.loads((critical / "provider-adapters.json").read_bytes())
+    if len(adapters) != 4:
+        raise ValueError("unexpected number of target-version proofs")
+    ledger["target_proof_sources"] = {}
     for entry in manifest["order"]:
         name = entry["module"]
         raw = (provider / entry["path"]).read_bytes()
@@ -97,21 +104,23 @@ def main():
             ledger["modules"].append({"name": name, "blocked_by": blocked})
             save()
             continue
-        if name == "Expdb.Basic.Asymptotics":
-            old = "  exact Asymptotics.IsBigO.sum fun j hj ↦".encode()
-            new = "  exact Asymptotics.IsBigO.fun_sum fun j hj ↦".encode()
-            if raw.count(old) != 1 or sha256(raw).hexdigest() != "2a615455de5b916251431a16a97737051659169d79aebeb07535e50a3b115b6f":
-                raise ValueError("unexpected finite-sum source")
+        if name in adapters:
+            spec = adapters[name]
+            old, new = spec["old"].encode(), spec["new"].encode()
+            if (raw.count(old) != 1 or entry["sha256"] != spec["original_sha256"] or
+                    entry["blob"] != spec["original_blob"]):
+                raise ValueError("unexpected input to target-version proof: " + name)
             adapted = raw.replace(old, new)
-            if sha256(adapted).hexdigest() != "fbea19cb8a1fc74e81da499aa41cb51d38e7b11e2943079021f3d5aa173d6d27":
-                raise ValueError("unexpected finite-sum adapter")
+            if sha256(adapted).hexdigest() != spec["adapted_sha256"]:
+                raise ValueError("target-version proof differs: " + name)
             adapted_root = results / "adapted-provider"
             adapted_file = adapted_root / entry["path"]
             adapted_file.parent.mkdir(parents=True, exist_ok=True)
             adapted_file.write_bytes(adapted)
-            ledger["mathlib_version_adapter"] = {"module": name, "original_blob": entry["blob"],
-                "original_sha256": entry["sha256"], "checked_sha256": sha256(adapted).hexdigest(),
-                "from": "Asymptotics.IsBigO.sum", "to": "Asymptotics.IsBigO.fun_sum"}
+            ledger["target_proof_sources"][name] = {
+                "provider_blob": entry["blob"], "provider_sha256": entry["sha256"],
+                "checked_sha256": spec["adapted_sha256"],
+            }
             compile_source(name, adapted_file, adapted_root)
         else:
             compile_source(name, provider / entry["path"], provider)

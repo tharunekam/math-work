@@ -2,6 +2,8 @@ import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1
 import DensityTail
 import IntegerWindow
 
+/-! The zero-density estimate gives positive prime mass in a five-eighths window, followed by the registered integral power bound. -/
+
 namespace Fleet687.ClassicalGap
 
 open Filter

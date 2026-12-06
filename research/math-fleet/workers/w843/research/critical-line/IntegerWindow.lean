@@ -1,6 +1,8 @@
 import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1
 import Mathlib.NumberTheory.Chebyshev
 
+/-! Taking the natural floor at the upper endpoint preserves the Chebyshev sum in the registered prime window. -/
+
 namespace Fleet687.ClassicalGap
 
 open Filter

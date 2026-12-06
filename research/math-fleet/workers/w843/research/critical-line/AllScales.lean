@@ -1,6 +1,8 @@
 import Normalized
 import CanonicalPhases
 
+/-! The logarithmic phase differs by a unit factor on each dyadic interval. Combining all scales gives the required global bound. -/
+
 namespace Fleet687.ClassicalPairs
 
 open Finset Expdb

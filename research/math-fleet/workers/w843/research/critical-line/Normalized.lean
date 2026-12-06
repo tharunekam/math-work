@@ -1,6 +1,8 @@
 import PairFacts
 import ExponentPairs
 
+/-! Removing the square-root normalization turns the two exponent-pair estimates into dyadic bounds on the critical line. -/
+
 namespace Fleet687.ClassicalPairs
 
 open Expdb
