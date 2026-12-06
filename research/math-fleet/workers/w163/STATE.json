@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Random old templates fail against fair random lifts, low-switch-degree adaptive lifts already at random-flat threshold, and low-binary-rank or large-switch-homogeneous-set adaptive lifts at target scale. Study high-degree high-rank adaptive graphs with no large switch-homogeneous set, or construct nonrandom old templates with few compatible low-doubling sets. Independent Ramsey upper bound remains open; no further entropy-only constant optimization.",
+  "next_work": "Random old templates fail robustly under sparse adaptive line edits modulo coboundary and under min-entropy loss o(M/L^2); sharper dense-set Janson obstruction controls adaptive low-rank graphs near the flat threshold. Seek deterministic constraints or explicit constructions on exceptional old templates far from random in quotient Hamming metric, or high-rank graph lifts without large switch-homogeneous subsets. Do not optimize entropy constants alone. Independent unrestricted Ramsey upper bound remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -36,7 +36,8 @@
   "independent_hosted_replay": {
     "run": 47511497103,
     "job": 145647556588,
-    "conclusion": "success"
+    "conclusion": "success",
+    "latest_observation": "2026-12-06 jobs API independently confirmed successful pinned helper run"
   },
   "direction_affine_research": {
     "fourteen_support": "c4f1e62ea3b19558d894acf6b7bbf5db4821168c",
@@ -303,7 +304,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-06: public Erdos Problem 161 still listed open; exact assigned mixed t=3 endpoint not solved. Brave access requires originating browser context. Prior W72 receipt endpoints inaccessible; do not duplicate delivery. W99 exclusions preserved. Local Lean unavailable.",
+  "public_observation": "2026-12-06: exact Left to Solve target still publicly marked open, public page lists no active site agent. Brave unavailable; public web read used. W72 signed receipt URLs and solved-elsewhere API inaccessible via web; do not duplicate. All W99 exclusions preserved and W120 unchanged. Local Lean absent.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -947,5 +948,36 @@
     },
     "lean_status": "Three cut/equal-row helper candidates in shared workflow; analytic cube/Janson theorem not kernel-formalized. No root checker.",
     "prior_method": "Elementary Gowers cube lower bound by Jensen, standard rank and Janson inequality; no external novelty claim."
+  },
+  "robust_random_flat": {
+    "proof": "research/math-fleet/workers/w163/affine/robust-random-flat/ROBUST_RANDOM_FLAT.md",
+    "proof_commit": "1aba2d6a218680b5ab72db92092fdc60ac893c7d",
+    "audit_commit": "318c7fbf69bf9ce02fc7260ff7c60b1473aa0697",
+    "audit_receipt_commit": "11ce974b738c7e2536a3fbd60844adf7e9f250d2",
+    "lean_candidate_commit": "9c738c8d0eedb11ead35bc32d4d45f60d3a38dd4",
+    "workflow_commit": "bd57a89095fc438d1b1e8a7035bf103321e48b88",
+    "hosted_run": 47683276718,
+    "hosted_status": "queued",
+    "result": "Sharper conditional quotient Gaussian overlap estimate gives Janson failure exp(-rho*M/(8L^2)) for any direction family of density rho when m-2d-(L(d)-1)/(d-2)>=5. Thus avoiding old templates have exponentially suppressed count, and arbitrary dependent sign distributions with min-entropy deficit B<=M/(16 ln(2)L^2) fail avoidance with exponentially high probability. Uniform dense-set flat bound now only requires m-Rq-4d→infinity in addition to cube-size and Lambda hypotheses. Separately exact joint compatibility rank gives normalized line-degree variance <=16/(2^lambda2-1), yielding simultaneous adaptive edit resilience: up to (1-delta)M/L line edits, modulo arbitrary global coboundary, leave >=delta/2 of expected good flats with probability >=1-256L/(delta^2(2^lambda2-1)). This narrows nonrandom old-template route, not a Ramsey endpoint solution.",
+    "audit": {
+      "overlapChecks": 168,
+      "distributionChecks": 84,
+      "sharpChecks": 42,
+      "varianceChecks": 42,
+      "ratioChecks": 56,
+      "templates": 928,
+      "gaugeChecks": 68128,
+      "tetraChecks": 153363,
+      "editChecks": 26668,
+      "incidenceChecks": 2784
+    },
+    "readback_blobs": {
+      "proof": "5e830f6e252b0b4ff803fc4b6cdc5374a99bc9d8",
+      "audit": "10ddbf09cd3da785843554cbf877474084445b12",
+      "lean": "30b370b89ba4529f2279b4725e79462ab5c200fd",
+      "workflow": "dab167a1568670a52ac6d6495ad2a561361d0ac2"
+    },
+    "lean_status": "Eight candidate declarations; hosted pinned Lean queued; local Lean unavailable; full analytic proofs not kernel-formalized; no root checker.",
+    "prior_method": "Gaussian subspace incidence, standard Janson, Cauchy–Schwarz and prior joint ranks; no external originality claim."
   }
 }
