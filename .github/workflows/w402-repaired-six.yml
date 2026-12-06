@@ -1,0 +1,92 @@
+name: Check repaired distance-six sources, original theorem and disjoint 449- and 600-row leaves
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-repaired-six.yml'
+      - 'research/math-fleet/workers/w402/checker/d6-interface-stock.json'
+      - 'research/math-fleet/workers/w402/checker/stage_repaired_six.py'
+permissions:
+  contents: read
+env:
+  CANONICAL: bc639d2533556dc6690c9d88b0ab36af376c8e62
+  W402_CHECKER_BLOB: 6098833f653126b3398d5827a352e3c171291b22
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - region: partition
+            runner: ubuntu-24.04-arm
+          - region: direct
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 175
+    env:
+      LANE: ${{ matrix.region }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the exact upstream base and reproduce the candidate with current canonical lint
+        run: |
+          python3 "$WORKER/checker/stage_repaired_six.py" "$WORKER" canonical packet
+      - name: Run upstream check.sh and retain its per-phase timings and original verdicts
+        run: bash "$WORKER/checker/check_public_packet.sh"
+      - name: Preserve accepted and rejected stock verdicts when a sibling file fails
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          selection = Path("packet") / (os.environ["LANE"] + ".txt")
+          candidates = selection.read_text().splitlines() if selection.exists() else []
+          for name in candidates:
+              verdict = Path("result") / (Path(name).stem + "-verdict.json")
+              if not verdict.is_file():
+                  print("W402_REPAIRED_SIX_MISSING", name)
+                  continue
+              raw = verdict.read_bytes()
+              result = json.loads(raw)
+              assert result["file"] == name and result["verdict"] in {"accepted", "rejected", "fault"}
+              print("W402_REPAIRED_SIX_STOCK " + json.dumps({
+                  "path": name, "verdict": result["verdict"], "sha256": hashlib.sha256(raw).hexdigest(),
+                  "base64": base64.b64encode(raw).decode()
+              }))
+          PY
+      - name: Archive exact source bytes, canonical lint and raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-repaired-six-${{ matrix.region }}-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+          retention-days: 30

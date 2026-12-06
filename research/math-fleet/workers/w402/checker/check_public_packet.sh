@@ -35,6 +35,7 @@ while IFS= read -r file; do
   rm -f "$out/verdict.json"
   printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"result/$tag-command.txt"
   rc=0
+  began=$(date -u +%s)
   timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
     --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
     --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
@@ -44,6 +45,9 @@ while IFS= read -r file; do
     -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
     -w /repo w402-lts-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
     >"result/$tag-checker.log" 2>&1 || rc=$?
+  ended=$(date -u +%s)
+  printf '{"elapsed_seconds":%d,"started_unix":%d,"ended_unix":%d,"exit":%d}\n' "$((ended-began))" "$began" "$ended" "$rc" > "result/$tag-timing.json"
+  cat "result/$tag-timing.json"
   cat "result/$tag-checker.log"
   printf '%s\n' "$rc" > "result/$tag-checker.exit"
   if test -f "$out/verdict.json"; then cp "$out/verdict.json" "result/$tag-verdict.json"; fi
