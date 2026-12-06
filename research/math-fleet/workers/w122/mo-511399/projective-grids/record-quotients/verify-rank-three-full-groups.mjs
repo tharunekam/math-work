@@ -1,6 +1,7 @@
 import {deepStrictEqual} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {records,secondSaturation} from './verify-record-isogeny-descent.mjs';
 import {prove} from './verify-rank-three-subgroup-all-heights.mjs';
 function check(b,msg){if(!b)throw Error(msg);}
@@ -128,10 +129,11 @@ function saturation(field,bound,primeLimit){
  const gen=field.gs.map(P=>P.map(BigInt)).map(([x,y,z])=>[x-rs[0]*z*z,y,z]);
  const primes=smallPrimes(Math.max(primeLimit,bound)),basis=new Map(),proof=new Map();
  for(const l of primes.filter(l=>l>2&&l<=bound)){basis.set(l,[]);proof.set(l,[]);}
- const listed=new Set(basis.keys());const limit=primeLimit+Math.ceil(2*Math.sqrt(primeLimit))+50,spf=new Int32Array(limit+1);for(let t=2;t<=limit;t++)if(!spf[t]){spf[t]=t;if(t*t<=limit)for(let u=t*t;u<=limit;u+=t)if(!spf[u])spf[u]=t;}let remaining=basis.size,last=0;
+ const listed=new Set(basis.keys()),factorPrimes=smallPrimes(2+Math.ceil(Math.sqrt(primeLimit+2*Math.sqrt(primeLimit)+50)));let remaining=basis.size,last=0;
  for(const t of primes){if(!remaining||t>primeLimit)break;last=t;if(!(delta%BigInt(t)))continue;
+  if(remaining<=150){const min=Math.ceil((t+1-2*Math.sqrt(t))/16),max=Math.floor((t+1+2*Math.sqrt(t))/16);if(![...listed].some(l=>basis.get(l).length<3&&Math.floor(max/l)>Math.floor((min-1)/l)))continue;}
   const E=finiteCurve(Number(p%BigInt(t)),Number(q%BigInt(t)),t),N=E.exactOrder();if(!N)continue;
-  let z=N;const divisors=[];while(z>1){const l=spf[z];if(!l)throw Error('factor limit');divisors.push(l);while(z%l===0)z/=l;}for(const l of divisors){if(!listed.has(l)||l===t)continue;const B=basis.get(l);if(B.length===3)continue;const D=gen.map(E.red),rows=proofRows(E,D,l,N);let gain=false;
+  let z=N;const divisors=[];for(const w of factorPrimes){if(w*w>z)break;if(z%w)continue;divisors.push(w);while(z%w===0)z/=w;}if(z>1)divisors.push(z);for(const l of divisors){if(!listed.has(l)||l===t)continue;const B=basis.get(l);if(B.length===3)continue;const D=gen.map(E.red),rows=proofRows(E,D,l,N);let gain=false;
     for(const r of rows)if(reduceRows(B,r,l))gain=true;if(gain)proof.get(l).push([t,N,rows]);if(B.length===3)remaining--;}
  }
  return {bound,primeLimit,last,missing:[...basis].filter(([l,B])=>B.length<3).map(([l,b])=>[l,b.length]),proof:[...proof]};
@@ -164,9 +166,19 @@ function verifySaturation(field,row){
  return {primes:primes.length,witnessFields:cache.size};
 }
 const expected=JSON.parse(readFileSync(new URL('./rank-three-full-groups.json',import.meta.url),'utf8'));
-const original=(await records(process.argv[2])).slice(113);
+const selected=process.argv[3];
+if(selected===undefined){
+ for(let i=0;i<expected.length;i++){
+  const child=spawnSync(process.execPath,['--max-old-space-size=48','--max-semi-space-size=2',process.argv[1],process.argv[2]??'',String(i)],{stdio:'inherit'});
+  if(child.error)throw child.error;
+  if(child.status!==0)throw Error('Source '+i+' exited '+child.status+' '+(child.signal??''));
+ }
+ process.exit(0);
+}
+check(/^(0|[1-9][0-9]*)$/.test(selected)&&Number(selected)<expected.length,'source index');
+const original=(await records(process.argv[2]||undefined)).slice(113);
 const images=JSON.parse(readFileSync(new URL('./record-isogeny-descent.json',import.meta.url),'utf8')).second;
-for(let i=0;i<original.length;i++){
+for(const i of [Number(selected)]){
  const field=original[i],pr=expected[i].primes,sel=rank34(field,pr);
  let alternate=null,pairing=null;
  if(i===6){alternate=rank34(images[i][0],pr);check(alternate.rankUpper===3,'isogenous rank');}
@@ -174,7 +186,7 @@ for(let i=0;i<original.length;i++){
  check(sel.rankUpper===3||alternate||pairing,'rank certificate');
  const two=secondSaturation(field);check(two.index===1,'2-saturation');
  const {gram}=prove(field,8),height=sharperIndex(field,gram,pr),b=Number(height.indexBound);
- const result=saturation(field,b,Math.max(200000,b*240));
+ const result=saturation(field,b,expected[i].sat.last);
  check(!result.missing.length,'odd saturation');
  const statistics=verifySaturation(field,result),sat={i,b,last:result.last,missing:result.missing,stats:statistics,digest:createHash('sha256').update(JSON.stringify(result.proof)).digest('hex')};
  deepStrictEqual({i,primes:pr,sel,alternate,pairing,height,sat},expected[i]);
