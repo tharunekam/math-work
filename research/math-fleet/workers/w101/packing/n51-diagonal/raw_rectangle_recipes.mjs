@@ -27,9 +27,9 @@ export function validateRectangle(width, height, expected, tiles) {
 
 // Source rectangles fix contact equalities. Fixing width and height kills
 // the remaining uniform scaling direction. The result must be integral.
-function replayRectangle(parent, source, leftSigns, rightSigns) {
+export function replayRectangle(parent, source, leftSigns, rightSigns, joinedCrossings) {
   const [oldSide, oldTiles] = source;
-  const { ids, bound, coord } = edgeSystem(oldSide, oldTiles);
+  const { ids, bound, coord } = edgeSystem(oldSide, oldTiles, joinedCrossings);
   const n = coord.length, half = Math.floor(oldTiles.length / 2);
   const matrix = [];
   function equation(terms, value) {
