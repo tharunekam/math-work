@@ -18,7 +18,7 @@ private theorem denPos {H : ℕ} (h : 2 ≤ H) : 0 < (H:ℚ)-1 := by
   have lower : (1:ℚ)<H := by exact_mod_cast (show 1<H by omega)
   linarith
 
-private theorem budgetParts {b c D z H e : ℕ} {X : Finset ℕ}
+theorem budgetParts {b c D z H e : ℕ} {X : Finset ℕ}
     {cost : ℕ→ℚ} {rate : ℚ} (row : Bounds b c D X z H e cost rate) :
     (c:ℚ)*rate + (∑ f∈X,cost f) <
       1 - ((D:ℚ)/(3^(c+1)*(∏ f∈X,f):ℕ))/2 ∧
