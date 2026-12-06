@@ -1,0 +1,88 @@
+name: W104 odd anchors 97-127 subfield followup original-field bounds
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-odd-involution-97-127-subfield-followup.yml'
+      - 'research/math-fleet/workers/w104/runs/rotation-self-inverse/odd-anchors-97-127-subfield-followup/**'
+concurrency:
+  group: w104-odd-involution-97-127-subfield-followup
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0]
+    env:
+      SHARD: ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Check out exact W104 candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/rotation-self-inverse/odd-anchors-97-127-subfield-followup
+            research/math-fleet/workers/w104/runs/norm-trace-census/canonical-fibres-extended
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out upstream checker and canonical prerequisite
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 154458a988e0dbc4c27c0f28eb020da0e9624429
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a401119.lean
+      - name: Check out the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and download Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/bootstrap"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/bootstrap/cache.log" 2>&1
+      - name: Retrieve the authenticated canonical packed arithmetic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p verified-archives
+          gh api repos/tharunekam/math-work/actions/artifacts/15932429566/zip > verified-archives/base.zip
+      - name: Compile each original lower bound and reimport the canonical statements
+        run: |
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs"
+          cp "$root/norm-trace-census/canonical-fibres-extended/generate.mjs" "$root/norm-trace-census/canonical-fibres-extended/check.py" "$root/rotation-self-inverse/odd-anchors-97-127-subfield-followup/"
+          python3 "$root/rotation-self-inverse/odd-anchors-97-127-subfield-followup/audit.py"
+          node "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/rotation-self-inverse/odd-anchors-97-127-subfield-followup/generate.mjs"
+          cd "$GITHUB_WORKSPACE/formal"
+          lake env python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/rotation-self-inverse/odd-anchors-97-127-subfield-followup/check.py"
+      - name: Preserve module evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-odd-involution-97-127-subfield-followup-${{ matrix.shard }}-${{ github.sha }}
+          path: anchor-evidence/
+          if-no-files-found: error
