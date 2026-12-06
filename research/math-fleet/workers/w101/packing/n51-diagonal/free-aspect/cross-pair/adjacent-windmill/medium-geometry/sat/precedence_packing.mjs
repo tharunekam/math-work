@@ -29,6 +29,39 @@ export function precedencePacking(side,inventory,library,options={}) {
   if(n>1&&options.breakSymmetry!==false){clause(-rel[0][1][0]);clause(-rel[1][1][0]);}
   for(const a of rel)for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(j!==i)
     for(let k=0;k<n;k++)if(k!==i&&k!==j)clause(-a[i][j],-a[j][k],a[i][k]);
+  if(options.intervalOrders!==false){
+    // In a real arrangement, a rectangle ending earlier precedes every
+    // rectangle preceded by one ending later. Thus the successor sets of
+    // any two rectangles are comparable by inclusion on each axis.
+    for(const a of rel)for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+      const early=variable();
+      for(let k=0;k<n;k++){
+        clause(-early,-a[j][k],a[i][k]);clause(early,-a[i][k],a[j][k]);
+      }
+    }
+  }
+  const through=options.throughAnchors??[],lineWork=[];
+  if(through.length){
+    if(inventory.reduce((s,p)=>s+p[1]*p[2],0)!==side*side)throw Error('through-lines require exact area');
+    if(!options.lineEncoder)throw Error('missing exact-sum encoder');
+    for(const i of through){
+      if(!Number.isInteger(i)||i<0||i>=n)throw Error('invalid anchor index');
+      for(const a of [0,1]){
+        // A line through the interior of this rectangle selects pairwise
+        // disjoint projections on a and overlapping projections on 1-a.
+        const hit=inventory.map((_,j)=>j===i?one:variable());
+        for(let j=0;j<n;j++)for(let k=0;k<j;k++){
+          clause(-hit[j],-hit[k],comparable[a][j][k]);
+          clause(-hit[j],-hit[k],-comparable[1-a][j][k]);
+        }
+        const shapes=inventory.map(([,short,long],j)=>{
+          const test={start:()=>-one,end:()=>hit[j]};
+          return {short,long,wide:wide[j],x:test,y:test};
+        });
+        lineWork.push(options.lineEncoder({S:side,shapes,variable,clause,one},[[1-a,0]]));
+      }
+    }
+  }
   let models=0,learned=0,preloaded=0;
   const seen=new Set;
   function overlong(axis,chain,dims){
@@ -101,5 +134,5 @@ export function precedencePacking(side,inventory,library,options={}) {
     }
   } catch(e) {if(e?.message!=='solver time limit')throw e;}
   finally{options.afterSolve?.();solver.delete();}
-  return {status,tiles,models,learned,preloaded,clauses,elapsedMs:Date.now()-begin};
+  return {status,tiles,models,learned,preloaded,clauses,...(lineWork.length?{lineWork}:{}),elapsedMs:Date.now()-begin};
 }
