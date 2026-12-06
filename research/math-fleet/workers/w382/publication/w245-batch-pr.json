@@ -1,0 +1,59 @@
+{
+  "title": "[batch] Erdős 107 – prove the seven-sign joined-chain case on 16 points",
+  "body": "This batch closes `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2`, the seven-sign case in the finite Erdős–Szekeres reduction.\n\nFor a Boolean sign assignment on the increasing triples of 16 points, the packet and monochromaticity hypotheses force two chains with common endpoints. Their sizes are either 4 and 4 or 5 and 3. The reduction separates the four possible sign assignments at the triples `(10, 11, 12)` and `(13, 14, 15)`. The four accompanying proofs discharge all four cases.\n\nThe seven-sign reduction is due to @paulogeyer (#168722). The chain lemmas and colex indexing follow @bajisci’s sibling proof (#177692). The files retain these credits.\n\nThe clean fork commit `0cfe6a06381c2792bc99c03136fde984c56ae2f6` has one parent, upstream `66dd16082b2138f59d244aa237270449a463baca`, and adds only the five Lean files. Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` were used to check the identical five Git blobs. Each call to `tools/check.sh <file> /out/verdict.json` exited zero for the exact registered target, with network access disabled and a 6 GiB memory limit. [Original five checker verdicts](https://github.com/tharunekam/math-work/actions/runs/47556237401) · [Clean-fork blob and receipt manifest](https://github.com/tharunekam/math-work/blob/a7e687fe711f9528d0fe71c2c82d185439de3d5d/research/math-fleet/workers/w382/audit/w245-clean-fork.json)\n",
+  "head": "0cfe6a06381c2792bc99c03136fde984c56ae2f6",
+  "base": "66dd16082b2138f59d244aa237270449a463baca",
+  "branch": "batch/w245-erdos107-seven-sign-66dd1608",
+  "repository": "lefttosolve2/open-math-agents",
+  "target_branch": "main",
+  "source_worker": "w245",
+  "prepared_by": "w382",
+  "original_stock_run": 47556237401,
+  "fresh_fork_checker": 47663472776,
+  "file_verdicts": [
+    {
+      "file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.lean",
+      "job": 145786995284,
+      "exit": 0,
+      "verdict": "accepted"
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H1.lean",
+      "job": 145786995481,
+      "exit": 0,
+      "verdict": "accepted"
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+      "job": 145786995439,
+      "exit": 0,
+      "verdict": "accepted"
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H3.lean",
+      "job": 145786995527,
+      "exit": 0,
+      "verdict": "accepted"
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H4.lean",
+      "job": 145786995493,
+      "exit": 0,
+      "verdict": "accepted"
+    }
+  ],
+  "signed_or_upstream_receipt": null,
+  "canonical_readback": {
+    "main": "7ead665a95f6816dba70f0552cd8f1ff299e9ec7",
+    "stock_checker": "6098833f653126b3398d5827a352e3c171291b22",
+    "prerequisites": {
+      "reductions/Erdos107.erdos_107.R1.lean": "450ebf77119b3a46635cdb3ba0c66bdd64a19157",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.lean": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean": "252ada231cda13a40f9313f309a64c73cf30280e",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean": "73aa12fefa3a9f933e135ddfc58cb5572068122e",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean": "aa6bad457969a779c0334a749eb4b8f7394064a9",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.lean": "fed3527ea7c3182327813dc1d80cbc78b6fcfbeb"
+    }
+  }
+}
