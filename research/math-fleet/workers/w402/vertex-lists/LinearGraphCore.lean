@@ -1136,7 +1136,7 @@ theorem sparseCopy_sound (k mask : ℕ) (adj : ℕ → ℕ → Bool) (child : Se
   simp only [coord,Bool.and_eq_true,decide_eq_true_eq] at validEdge
   obtain ⟨⟨ha,hb⟩,edge⟩ := validEdge
   refine ⟨⟨ha,hb⟩,?_⟩
-  rw [name_at names 0 a ha,name_at names 0 b hb]
+  rw [name_at names 0 ha, name_at names 0 hb]
   rwa [W402.VertexLists.digit_at names a ha small,W402.VertexLists.digit_at names b hb small] at edge
 
 def quickRing (k : ℕ) (adj : ℕ → ℕ → Bool) (i j : ℕ) (p : List ℕ) : Bool :=
