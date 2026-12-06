@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "complete finite exhaustive computational verification; not Lean or universal",
+  "generation": 10,
+  "run_id": "w39-recovery-20261206t1409z",
+  "lower_inclusive": "50004294967297",
+  "upper_inclusive": "50004831838208",
+  "targets": 536870912,
+  "previous_contiguous_endpoint": "50004294967296",
+  "previous_range_evidence_commit": "399107e627f86dc19521fddab516c21588279bf1",
+  "new_contiguous_total_beyond_published_limit": 4831838208,
+  "primary": {
+    "represented": 536870912,
+    "zeros": 0,
+    "shards": 32,
+    "shard_size": 16777216,
+    "fast_window": 16777216,
+    "fast_fallbacks": 186,
+    "algorithm": "odd-only Eratosthenes bit sieve, shift-union bitmap, complete deterministic 64-bit Miller-Rabin fallback",
+    "exit": 0,
+    "wall_seconds": 3.11
+  },
+  "independent": {
+    "represented": 536870912,
+    "zeros": 0,
+    "shards": 32,
+    "shard_size": 16777216,
+    "fast_window": 8388608,
+    "fast_fallbacks": 1990,
+    "algorithm": "fast-doubling Fibonacci and multiprecision binomial Catalan, linear base-prime sieve, segmented byte sieve, direct target lookup, complete first-twelve-base Miller-Rabin fallback",
+    "exit": 0,
+    "wall_seconds": 7.62
+  },
+  "third_verification": {
+    "method": "exact trial division by all primes up to sqrt(p) for each fallback, summand/range/uniqueness/thread and 32 contiguous shard checks",
+    "primary": 186,
+    "independent": 1990,
+    "exit": 0
+  },
+  "reproduction": [
+    "g++ -O3 -std=c++17 -pthread primary.cpp -o primary",
+    "g++ -O3 -std=c++17 -pthread independent.cpp -o independent",
+    "g++ -O3 -std=c++17 verify.cpp -o verify",
+    "./primary > primary.log",
+    "./independent > independent.log",
+    "./verify > verify.log",
+    "sha256sum -c SHA256SUMS (exclude timing files when rerunning)"
+  ],
+  "storage": "All three exact program sources, shard logs and original timings committed; per-thread fallback TSV files deterministically regenerable, SHA256 in manifest; raw TSVs not uploaded in this commit. No complete per-target witness stream is claimed."
+}
