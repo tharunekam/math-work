@@ -63,34 +63,53 @@ theorem first_pair (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (c 
   apply (physical_classification s update A c black _ (delay_le _)).mpr
   rw [←sample_delay s A c] <;> exact Nat.le_refl _
 
-theorem next_potential (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (c : Int)
-    (black : ∀ h, h<9 → s (A+h) c=true) :
-    potential (sample s (A+delay (sample s A c)) (c+2))=potential (reset (sample s A c)) := by
-  let word := sample s A c
-  let ticks := delay word
-  let clock := pack (fun h => s (A+h) c) 28 0
-  let following := sample s (A+ticks) (c+2)
-  have tick_bound : ticks≤9 := delay_le word
-  have wall (h : Nat) (hh : h<28) : clock.testBit h=s (A+h) c := by
-    simpa only [Nat.zero_add] using packed_value (fun h => s (A+h) c) 28 0 h hh
-  have seed (j : Nat) (hj : j≤28) :
+/-- The eastward readout after a pair forms needs eleven more initial
+cells than the number of retained output bits. -/
+def snapshot (retained : Nat) (s : Nat → Int → Bool) (A : Nat) (c : Int) : Nat :=
+  pack (fun j => s A (c+((j+1 : Nat) : Int))) (retained+11) 0
+
+theorem snapshot_delay (w : Nat) (s : Nat → Int → Bool) (A : Nat) (c : Int) :
+    delay (snapshot w s A c)=delay (sample s A c) := by
+  let f (j : Nat) := s A (c+((j+1 : Nat) : Int))
+  exact (delay_prefix f (w+11) (by omega)).trans (delay_prefix f 29 (by decide)).symm
+
+theorem next_prefix (w : Nat) (s : Nat → Int → Bool) (update : Evolves s)
+    (A : Nat) (c : Int) (black : ∀ h, h<9 → s (A+h) c=true) :
+    snapshot w s (A+delay (sample s A c)) (c+2)%2^w=
+      reset (snapshot w s A c)%2^w := by
+  let word := snapshot w s A c
+  let ticks := delay (sample s A c)
+  let clock := pack (fun h => s (A+h) c) (w+10) 0
+  let following := snapshot w s (A+ticks) (c+2)
+  have tick_bound : ticks≤9 := delay_le _
+  have wall (h : Nat) (hh : h<w+10) : clock.testBit h=s (A+h) c := by
+    simpa only [Nat.zero_add] using packed_value (fun h => s (A+h) c) (w+10) 0 h hh
+  have seed (j : Nat) (hj : j≤w+10) :
       word.testBit j=s A (c+((j+1 : Nat) : Int)) := by
-    simpa only [word,sample,Nat.zero_add] using
-      packed_value (fun j => s A (c+((j+1 : Nat) : Int))) 29 0 j (by omega)
+    simpa only [word,snapshot,Nat.zero_add] using
+      packed_value (fun j => s A (c+((j+1 : Nat) : Int))) (w+11) 0 j (by omega)
   have same : east clock word ticks=east 511 word ticks :=
     driver_prefix clock 511 word ticks (fun h hh =>
       (wall h (by omega)).trans ((black h (by omega)).trans (black_word ⟨h,by omega⟩).symm))
-  have bits (j : Nat) (hj : j<18) : (reset word).testBit j=following.testBit j := by
-    have oldReading := transfer s update A c 28 clock word wall seed ticks (j+2) (by omega)
-    have newReading : following.testBit j=s (A+ticks) ((c+2)+((j+1 : Nat) : Int)) := by
-      simpa only [following,sample,Nat.zero_add] using
-        packed_value (fun j => s (A+ticks) ((c+2)+((j+1 : Nat) : Int))) 29 0 j (by omega)
-    change (east 511 word ticks >>> 2).testBit j=following.testBit j
-    rw [Nat.testBit_shiftRight,show 2+j=j+2 by omega,←same,oldReading,newReading]
-    congr 1 <;> omega
-  have encoded := same_mod (reset word) following 18 bits
-  change potential following=potential (reset word)
-  rw [potential_mod following,potential_mod (reset word),encoded]
+  apply same_mod
+  intro j hj
+  have oldReading := transfer s update A c (w+10) clock word wall seed ticks (j+2) (by omega)
+  have newReading : following.testBit j=s (A+ticks) ((c+2)+((j+1 : Nat) : Int)) := by
+    simpa only [following,snapshot,Nat.zero_add] using
+      packed_value (fun j => s (A+ticks) ((c+2)+((j+1 : Nat) : Int))) (w+11) 0 j (by omega)
+  have delay_eq : delay word=ticks := snapshot_delay w s A c
+  change following.testBit j=(east 511 word (delay word) >>> 2).testBit j
+  rw [delay_eq,Nat.testBit_shiftRight,show 2+j=j+2 by omega,←same,oldReading,newReading]
+  congr 1 <;> omega
+
+theorem next_potential (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (c : Int)
+    (black : ∀ h, h<9 → s (A+h) c=true) :
+    potential (sample s (A+delay (sample s A c)) (c+2))=potential (reset (sample s A c)) := by
+  let following := sample s (A+delay (sample s A c)) (c+2)
+  have eq : following%2^18=reset (sample s A c)%2^18 := next_prefix 18 s update A c black
+  change potential following=potential (reset (sample s A c))
+  exact (potential_mod following).trans ((congrArg potential eq).trans
+    (potential_mod (reset (sample s A c))).symm)
 
 theorem physical_weighted (certificate : FiniteLaw) (s : Nat → Int → Bool)
     (update : Evolves s) (A : Nat) (c : Int)
@@ -105,6 +124,9 @@ theorem physical_weighted (certificate : FiniteLaw) (s : Nat → Int → Bool)
 #print axioms reset
 #print axioms FiniteLaw
 #print axioms first_pair
+#print axioms snapshot
+#print axioms snapshot_delay
+#print axioms next_prefix
 #print axioms next_potential
 #print axioms physical_weighted
 end W51.MovingPair
