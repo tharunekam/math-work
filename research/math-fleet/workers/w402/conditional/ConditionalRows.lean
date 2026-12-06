@@ -1,0 +1,75 @@
+import ExplicitGraphCore
+
+namespace Erdos64BoundedCycles
+
+open SimpleGraph
+
+/-- A certificate row only needs its Boolean verdict when the graph contains
+the marked configuration of that row. In a geometric case excluding a fixed
+configuration, its row can therefore serve as an induction boundary. -/
+theorem guarded_rows_of_realizable_checks {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (floor : ∀ x, 2 ≤ G.degree x) (ordinary : ∀ v, v ≠ a → v ≠ b → 3 ≤ G.degree v)
+    {bound : ℕ} (cap : Fintype.card V ≤ bound) (db : ℕ → SearchRow) (guard : ℕ → ℕ → ℕ → EdgeList → Bool) (total : ℕ)
+    (impossible : ∀ i j k E xs, Placement G a b xs k E → guard i j k E = true → False)
+    (checked : ∀ i : Fin total, (∃ xs, Placement G a b xs (db i).order (db i).edges) →
+      guardedRowValid db guard bound i = true) (none : ¬ Dyadic G) :
+    ∀ i < total, ∀ xs, Placement G a b xs (db i).order (db i).edges → False := by
+  intro i
+  refine Nat.strong_induction_on i ?_
+  intro i ih hi xs place
+  let r := db i
+  have good := checked ⟨i,hi⟩ ⟨xs,place⟩
+  change ((decide (r.pivot < r.order ∧ r.seen.length < required r.pivot) &&
+    (List.range r.order).all (fun j => decide (j = r.pivot ∨ j ∈ r.seen) ||
+      (guard i j r.order ((r.pivot,j)::r.edges) || actionValid db i r.order ((r.pivot,j)::r.edges) (r.action j)))) &&
+    (decide (bound ≤ r.order) ||
+      (guard i r.order (r.order+1) ((r.pivot,r.order)::r.edges) || actionValid db i (r.order+1) ((r.pivot,r.order)::r.edges) (r.action r.order)))) = true at good
+  simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, List.all_eq_true] at good
+  obtain ⟨⟨⟨hp,hfew⟩,old⟩,fresh⟩ := good
+  have act {k : ℕ} {E : EdgeList} {ys : List V} (s : Placement G a b ys k E)
+      (out : Outcome) (pass : actionValid db i k E out = true) : False := by
+    cases out with
+    | ring u v p => exact none (closed_sound s p pass)
+    | copy child names =>
+      simp only [actionValid, Bool.and_eq_true, decide_eq_true_eq] at pass
+      obtain ⟨ys, childPlace⟩ := checkedCopy_sound s (db child) names pass.2
+      exact ih child pass.1 (lt_trans pass.1 hi) ys childPlace
+    | previous child =>
+      simp only [actionValid, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at pass
+      obtain ⟨⟨lt, size⟩, links⟩ := pass
+      apply ih child lt (lt_trans lt hi) ys
+      rw [size]
+      refine ⟨s.size, s.distinct, s.pair, ?_⟩
+      intro e he
+      obtain ⟨⟨u,v⟩,adj⟩ := links e he
+      exact ⟨u, v, edgeBit_sound s adj⟩
+  apply resolve_row G floor ordinary cap place hp r.seen hfew
+  · intro j hj diff unused next
+    have checkedOld := old j (List.mem_range.mpr hj)
+    rcases checkedOld.resolve_left (by simp [diff,unused]) with excluded | pass
+    · exact impossible i j _ _ _ next excluded
+    · exact act next _ pass
+  · intro room ys next
+    rcases fresh.resolve_left (Nat.not_le_of_lt room) with excluded | pass
+    · exact impossible i r.order _ _ _ next excluded
+    · exact act next _ pass
+
+/-- The graph-theoretic case predicate needs only a marked nodup list and its
+specified adjacencies. The endpoint bounds depend solely on the finite diagram. -/
+theorem diagram_iff_marked_list {V : Type*} {G : SimpleGraph V} {a b : V} {n : ℕ}
+    {edges : EdgeList} (bounds : ∀ e ∈ edges, e.1 < n ∧ e.2 < n) :
+    (∃ xs, Placement G a b xs n edges) ↔
+      ∃ xs : List V, xs.length = n ∧ xs.Nodup ∧ xs.take 2 = [a,b] ∧
+        ∀ e ∈ edges, G.Adj ((xs[e.1]?).getD a) ((xs[e.2]?).getD a) := by
+  constructor
+  · rintro ⟨xs, placed⟩
+    exact ⟨xs, placed.size, placed.distinct, placed.pair,
+      fun e he => (placed.edges_hold e he).2.2⟩
+  · rintro ⟨xs, size, distinct, pair, adj⟩
+    exact ⟨xs, size, distinct, pair,
+      fun e he => ⟨(bounds e he).1, (bounds e he).2, adj e he⟩⟩
+
+end Erdos64BoundedCycles
+
+#print axioms Erdos64BoundedCycles.guarded_rows_of_realizable_checks
+#print axioms Erdos64BoundedCycles.diagram_iff_marked_list
