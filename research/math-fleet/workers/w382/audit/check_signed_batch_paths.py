@@ -16,8 +16,8 @@ for first in range(0,len(paths),13):
         params = {"view":"earliest","paths":",".join(part)}
         if endpoint == "/api/pending":
             params["by"] = "tharunekam"
-        url = "https://lefttosolve.com"+endpoint+"?"+urlencode(params)
-        request = Request(url,headers={"Accept":"application/json","Cache-Control":"no-cache"})
+        url = "https://www.lefttosolve.com"+endpoint+"?"+urlencode(params)
+        request = Request(url,headers={"Accept":"application/json","User-Agent":"fleet-publication-audit"})
         with urlopen(request,timeout=35) as response:
             assert response.status == 200
             raw = json.load(response)

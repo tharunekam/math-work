@@ -11,8 +11,8 @@ paths = sorted({path for group in seed["packets"].values() for path in
                 list(group["paths"])+["proofs/"+group["target"]+".lean"]})
 assert len(paths) == 20
 def request(path, params):
-    url = "https://lefttosolve.com"+path+"?"+urlencode(params)
-    with urlopen(Request(url,headers={"Accept":"application/json"}), timeout=35) as response:
+    url = "https://www.lefttosolve.com"+path+"?"+urlencode(params)
+    with urlopen(Request(url,headers={"Accept":"application/json","User-Agent":"erdos107-publication-audit"}), timeout=35) as response:
         assert response.status == 200
         return json.load(response)
 queue = {}
