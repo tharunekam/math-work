@@ -18,7 +18,7 @@ MODULES = {
     "RamseyRowBallAmbient": 3,
     "RamseyRowBallPacking": 4,
     "RamseyRowBallCritical": 2,
-    "RamseyRowBallSharp": 3,
+    "RamseyRowBallSharp": 4,
     "RamseyRowBallDegree": 4,
     "RamseyRowBallScale": 4,
     "RamseyRowBallEveryLevel": 2,
@@ -29,7 +29,10 @@ MODULES = {
     "RamseyRowBallCriticalStrict": 3,
     "RamseyRowBallMarked": 3,
     "RamseyRowBallGreedy": 3,
-    "RamseyRowBallCriticalLoss": 4
+    "RamseyRowBallCriticalLoss": 5,
+    "RamseyRowBallCoverSharp": 3,
+    "RamseyRowBallDiversity": 4,
+    "RamseyRowBallConference": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

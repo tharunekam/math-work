@@ -21,7 +21,7 @@ def graph (m D : ℕ) : SimpleGraph (Vertex m D) where
   symm := ⟨fun _ _ h => Ne.symm h⟩
   loopless := ⟨fun _ h => h rfl⟩
 
-private theorem cap_of_coloring {V C : Type*} [Fintype C] (G : SimpleGraph V) (color : V → C)
+theorem cap_of_coloring {V C : Type*} [Fintype C] (G : SimpleGraph V) (color : V → C)
     (proper : ∀ x y, G.Adj x y → color x ≠ color y) : G.CliqueFree (Fintype.card C+1) := by
   classical
   intro S clique
@@ -128,3 +128,5 @@ end Erdos77RowBalls
 #print axioms Erdos77RowBalls.Sharp.graph_caps
 #print axioms Erdos77RowBalls.Sharp.center_externalDistance
 #print axioms Erdos77RowBalls.Sharp.sharp_punctured_ball
+
+#print axioms Erdos77RowBalls.Sharp.cap_of_coloring

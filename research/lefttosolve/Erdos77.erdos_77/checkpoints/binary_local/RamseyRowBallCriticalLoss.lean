@@ -109,6 +109,27 @@ theorem square_bound_of_opposite_cover (G : SimpleGraph V) [DecidableRel G.Adj] 
 
 /-- Every positive radius loses m−1 vertices from the unconditioned sharp
 ball cap in every actual Ramsey-critical graph. -/
+theorem covered_ball_linear_loss {V : Type*} [Fintype V] (G : SimpleGraph V)
+    (v : V) (D : ℕ) {m : ℕ} (large : 3≤m) (dp : 0<D)
+    (red : G.CliqueFree (m+2)) (blue : Gᶜ.CliqueFree (m+2))
+    (rc : ∃P : Finset V,v∈P ∧ G.IsNClique (m+1) P)
+    (bc : ∃Q : Finset V,v∈Q ∧ Gᶜ.IsNClique (m+1) Q) :
+    (puncturedBall G v D).card≤m*D+1 := by
+  classical
+  obtain ⟨P,vP,p⟩ := rc
+  obtain ⟨Q,vQ,q⟩ := bc
+  have r := (bounds_of_opposite_cover G v D (by omega) red blue Q vQ q).2 dp
+  have b := (bounds_of_opposite_cover Gᶜ v D (by omega) blue
+    (by simpa only [compl_compl] using red) P vP (by simpa only [compl_compl] using p)).2 dp
+  have parts := punctured_ball_partition G v D
+  have cert := actual_profile_data G v D (a:=m) (b:=m)
+    (by simpa only [max_self] using (show 0<m by omega)) red blue
+  rw [max_self,←near_eq_redPart,←near_compl_eq_bluePart] at cert
+  have mixed := cert.sharp_marked_cap large dp r b
+  omega
+
+
+/-- Critical graphs give both anchoring cliques at each vertex. -/
 theorem critical_ball_linear_loss {V : Type*} [Fintype V] (G : SimpleGraph V)
     (v : V) (D : ℕ) {m : ℕ} (large : 3≤m) (dp : 0<D)
     (critical : SimpleGraph.diagonalRamsey (m+2)≤Fintype.card V+1)
@@ -119,16 +140,8 @@ theorem critical_ball_linear_loss {V : Type*} [Fintype V] (G : SimpleGraph V)
     intro H
     exact Erdos77Bounds.diagonalRamsey_property_of_card (m+2)
       (by simpa only [Fintype.card_option] using critical) H
-  obtain ⟨⟨P,vP,p⟩,⟨Q,vQ,q⟩⟩ := Erdos77Research.both_colors_cover_of_no_extension (n:=m+1) red blue ext v
-  have r := (bounds_of_opposite_cover G v D (by omega) red blue Q vQ q).2 dp
-  have b := (bounds_of_opposite_cover Gᶜ v D (by omega) blue
-    (by simpa only [compl_compl] using red) P vP (by simpa only [compl_compl] using p)).2 dp
-  have parts := punctured_ball_partition G v D
-  have cert := actual_profile_data G v D (a:=m) (b:=m)
-    (by simpa only [max_self] using (show 0<m by omega)) red blue
-  rw [max_self,←near_eq_redPart,←near_compl_eq_bluePart] at cert
-  have mixed := cert.sharp_marked_cap large dp r b
-  omega
+  obtain ⟨rc,bc⟩ := Erdos77Research.both_colors_cover_of_no_extension (n:=m+1) red blue ext v
+  exact covered_ball_linear_loss G v D large dp red blue rc bc
 
 /-- At a radius at least half the clique cap, every ball in every critical
 graph has at most mD+2 other vertices. For k=m+2 this saves m−2 vertices
@@ -165,3 +178,5 @@ end Erdos77RowBalls
 
 #print axioms Erdos77RowBalls.bounds_of_opposite_cover
 #print axioms Erdos77RowBalls.critical_ball_linear_loss
+
+#print axioms Erdos77RowBalls.covered_ball_linear_loss
