@@ -27,7 +27,7 @@ $$
  =\int_P N(t)\,dt
  \le \delta(|H|-1).
 $$
-The finite exchange is formalized. The integral calculation is a written proof.
+The finite exchange and the integral calculation are formalized. The theorem `W57.UnusedMeasure.convexHull_area` specializes the fundamental-domain integral to a triangular lattice with cell area √3/2. The complete Lean 4.37.0-rc2 development replay reported zero errors and only `propext`, `Classical.choice`, and `Quot.sound`. The pinned Lean 4.33.1 check is queued. [Lean source](outer/W57UnusedMeasure.lean) · [Reproducible development receipt](receipts/development-20261206/full-area-receipt.json)
 
 ## Consequences for the original sites
 
