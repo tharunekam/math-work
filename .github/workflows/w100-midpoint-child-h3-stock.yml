@@ -64,10 +64,10 @@ jobs:
           import hashlib, json, os, pathlib
           source = pathlib.Path("work") / os.environ["PACK"]
           data = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(data).hexdigest() == "2a4f402bcec258983c0f7d7ccd5bba7e1b6bded52a0013401cda04ddcc7902f9"
+          assert hashlib.sha256(data).hexdigest() == "f54b54377c4c4fd5fe4922d024006bf51628a36935d447bda0856dff640228f6"
           manifest = json.loads(data)
           assert len(manifest["files"]) == 22
-          assert manifest["registered_source_commit"] == "50400dbc95a06db55a055b7aa202da069fe34b81"
+          assert manifest["registered_source_commit"] == "c07dedd70e891beaffeb1c09aa971fbecefffe5b"
           assert {p.name for p in source.glob("arxiv-2609.07551.*.lean")} == {
               pathlib.Path(entry["path"]).name for entry in manifest["files"]}
           for entry in manifest["files"]:
@@ -77,7 +77,7 @@ jobs:
               header = b"blob " + str(len(raw)).encode() + b"\0"
               assert hashlib.sha1(header + raw).hexdigest() == entry["git_blob"], entry["path"]
           target = next(e for e in manifest["files"] if e["path"] == "proofs/arxiv-2609.07551.R1.H3.lean")
-          assert target["sha256"] == "59b51264237012737f803ae248f4154f40d446c596fbfeecf2a88fe0b8a66c34"
+          assert target["sha256"] == "0e14495db90bd415f738813fe437320ca8b07059e722209a02ea5ec047e7a011"
           results = pathlib.Path("results")
           results.mkdir(exist_ok=True)
           (results / "registered-proof-tree.json").write_bytes(data)
@@ -97,7 +97,7 @@ jobs:
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
           echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
-          echo "59b51264237012737f803ae248f4154f40d446c596fbfeecf2a88fe0b8a66c34  proofs/$PROBLEM.R1.H3.lean" | sha256sum -c -
+          echo "0e14495db90bd415f738813fe437320ca8b07059e722209a02ea5ec047e7a011  proofs/$PROBLEM.R1.H3.lean" | sha256sum -c -
           test -z "$(git diff --name-only -- tools)"
           echo "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh" | sha256sum -c -
           python3 -I tools/lint.py "proofs/$PROBLEM.R1.H3.lean" data/catalog.json > ../results/lint.json
