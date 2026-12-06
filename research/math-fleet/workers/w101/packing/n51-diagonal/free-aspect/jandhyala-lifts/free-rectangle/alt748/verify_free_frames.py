@@ -1,4 +1,4 @@
-"""Kernel-check 29 raw rectangle dissections and two projection theorems."""
+"""Kernel-check the listed geometry modules and audit every requested theorem."""
 import hashlib
 import json
 import os
@@ -92,7 +92,9 @@ def main():
         raise ValueError("W101Tables source boundary changed")
     tables = b"import OMARegistered.PriorH1\n" + bridge + shelf + seven.split(cut)[0] + b"end W101Side28\n"
     check("W101Tables",tables,env)
-    manifest = json.loads((GEOMETRY/"kernel-inputs.json").read_text())
+    manifest_path = os.environ.get("W101_KERNEL_MANIFEST")
+    manifest_file = WORK / manifest_path if manifest_path else GEOMETRY / "kernel-inputs.json"
+    manifest = json.loads(manifest_file.read_text())
     failures = []
     for row in manifest["declarations"]:
         try:
