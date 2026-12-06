@@ -44,6 +44,8 @@ jobs:
           set -euo pipefail
           test "$(git -C sponsor rev-parse HEAD)" = 86e18fa1a764f0b208cb6de174422dfcc345dfdd
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-two-sided/check_cones_independently.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-two-sided/observations-0-8.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-two-sided/observations-9-15.json | tee cone-receipt/independent-census.json
+          cmp cone-receipt/independent-census.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-two-sided/independent-small-budgets.json
           cd sponsor/lean
           lake build +Ruliology.CellularAutomata.Rule30PeriodTwoExclusions 2>&1 | tee ../../cone-receipt/sponsor-build.log
       - name: Check finite locality, warm realization, population bounds and the packed triangle
