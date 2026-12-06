@@ -199,15 +199,16 @@
   },
   "original_solver_state": "Prior W02 checkpoint has 352 outstanding outer-276 obligations and two open outer cubes in one frozen cover, plus 53 pending cubes in the independent search frontier.",
   "canonical_ownership": {
-    "registry_commit": "2af02433f216fc736475cb557ca44b99db62791c",
-    "generation": 4,
-    "expires_at": "2026-12-06T02:52:47.779217Z",
+    "registry_commit": "d38a19b66d0b6e89928cf7f604172d981f6b5389",
+    "registry_blob": "3f60fcce674b8991be14e3f013d57f1216997872",
+    "generation": 5,
+    "expires_at": "2026-12-06T07:58:12.618262Z",
     "run_id": "green17-h4-cont-3a5d",
     "checkpoint": {
-      "commit": "7a29825ba8ff9bd09f5fc758f1dfb40c4b0f4160",
-      "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/twolevel-kernels/TwoLevelAssembly.receipt"
+      "commit": "73a9307983abbb6d2cf3a86415774b73fc7c085e",
+      "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/emit-parent-prefix-kernels.cjs"
     },
-    "status_note": "Generation 4 expired at 2026-12-06T02:52:47.779217Z in read-back CONTROL.json. Original-planner claim in 47598249527 remains queued. No duplicate claim or solver work initiated."
+    "status_note": "Original planner generation 5 recovered by claim job 145920255298 in run 47598249527, authenticated from logs and live registry. Expired before current run; new renewal on genuine replay checkpoint in run 47628408720 is queued, not yet accepted."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -253,7 +254,7 @@
         }
       }
     },
-    "status_note": "V6 numeric candidate union 672, residual 1519. Thirteen additional original and compact RUP certificates independently replayed from exact published source; no new solver. First Lean module and reproducible generator archived. V5 and earlier compositions pending, no root proof. V2 actual run failed before Lean because LEAN_PATH unset; corrected retry only, original planner recovery remains separate.",
+    "status_note": "V6 672 candidate leaves unchanged. Two more exact certificate Lean sources retained in ArchiveNext01 and 522 unconditional RUP clauses derived and independently rechecked, with exact 1519 residual propagation audit. Original planner recovery generation 5 expired; generation recovery and V6 ordinary kernel workflow queued. No duplicate SAT searches.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -273,7 +274,9 @@
         "exit_status": 1,
         "numeric_replay": "529 distinct; 1662 remaining; 444 maximal closed prefixes",
         "artifact": 15973359472
-      }
+      },
+      "corrected_retry_run": 47618066725,
+      "corrected_retry_status": "queued"
     },
     "parent_prefix_composition": {
       "emitter_commit": "73a9307983abbb6d2cf3a86415774b73fc7c085e",
@@ -293,6 +296,12 @@
         {
           "id": 145920255298,
           "name": "claim",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145982645685,
+          "name": "prove",
           "status": "queued",
           "conclusion": null
         }
@@ -443,8 +452,23 @@
       "remaining_outside_v6": 1519,
       "original_and_sparse_RUP_replayed": true,
       "kernel_verdict": null,
-      "scope": "Thirteen exact disjoint relative to V5 original terminal certificates; first two retained Lean module; other module generator committed, not yet executed in Python; no global count increase claimed. Ownership and existing workflow verdicts still queued."
-    }
+      "scope": "13 original and sparse refutations remain numerically replayed; first two source modules now retained. For IDs 349,350 independent JS original and sparse replay and dependency-specific assumption discharge produced 522 unconditional RUP steps checked twice. Standalone propagation tested all 1519 residual guards and did not add exclusions. Seven module ordinary Lean verification queued; no root proof.",
+      "second_module_commit": "b961b8fec7ed0489583caf9551e8990b86959e67",
+      "lifted_standalone_commit": "d213bb8cd06e19b84f601e11f9058db2678739ed",
+      "lifted_standalone_steps": 522,
+      "lifted_standalone_hints_original": 17386,
+      "lifted_standalone_terminal_ids": [
+        349,
+        350
+      ],
+      "residual_replay_commit": "281927920f334adb345f8658e50bd4fba9312824",
+      "residual_replay_count": 1519,
+      "additional_coverage": 0,
+      "workflow_commit": "a56a83c4d3a0127e49007e72f0c23df6e153a331",
+      "workflow_run": 47628408720,
+      "workflow_status": "queued"
+    },
+    "active_original_search_status": "47501905923 all eight jobs completed success; not a solver UNSAT verdict for all assigned terminals"
   },
   "last_verified_canonical_reduction": {
     "theorem": "Green17Dyadic.h4_iff_twenty",
