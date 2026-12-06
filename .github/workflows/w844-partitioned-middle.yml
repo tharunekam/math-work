@@ -1,0 +1,102 @@
+name: Verify partitioned exact middle certificates for A247824
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - .github/workflows/w844-partitioned-middle.yml
+      - research/math-fleet/workers/w844/components-partitioned/check.py
+      - research/math-fleet/workers/w844/components-partitioned/reductions/**
+      - research/math-fleet/workers/w844/components-partitioned/proofs/**
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        endpoint: [3, 4]
+    env:
+      BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      WORKER: research/math-fleet/workers/w844/components-partitioned
+      ENDPOINT: ${{ matrix.endpoint }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact registered prerequisites and candidate files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean)" = ef16c23edab3e656240a53630b59f6b570b7de88
+          cp work/research/math-fleet/workers/w844/reductions/*.lean canonical/reductions/
+          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean)" = 1f55277f63deb7338ca87b396d3861d9edc8fc45
+          cp work/research/math-fleet/workers/w844/components/reductions/*.lean canonical/reductions/
+          cp work/research/math-fleet/workers/w844/components-3/reductions/*.lean canonical/reductions/
+          cp work/"$WORKER"/reductions/*.lean canonical/reductions/
+          cp work/"$WORKER"/proofs/*.lean canonical/proofs/
+          cd canonical
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- reductions/ proofs/
+          git diff --cached --check
+          git commit -qm 'Verify exact finite middle-sum partitions on the registered A247824 reduction'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+      - name: Install the pinned Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Run each stock check and preserve its original receipt immediately
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: python3 work/"$WORKER"/check.py
+      - name: Preserve complete diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-middle-partitions-${{ matrix.endpoint }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
