@@ -34,19 +34,20 @@ export function checkPrefix(input,n) {
   const bySide=new Map(),cases=[],full=(1n<<BigInt(n))-1n;
   for(const [prefix,left,right] of input.cases) {
     if(prefix!==n) continue;
-    for(const side of [left,right]) {
+    for(const side of [right,left]) {
+      if(n>52 && side===left && !bySide.get(right).outputs.size) break;
       if(bySide.has(side)) continue;
       const result=refineSquares(input.roots[side],n,domains);
       if(!result.stats.finished) throw Error("unfinished square side "+side);
       bySide.set(side,result);
     }
     const a=bySide.get(left),b=bySide.get(right),witnesses=[];
-    for(const [mask,recipe] of a.outputs) {
+    for(const [mask,recipe] of (a?.outputs??[])) {
       const rest=full^mask;
       if(b.outputs.has(rest)) witnesses.push({leftMask:mask.toString(16),rightMask:rest.toString(16),
         left:expandRecipe(recipe,recipes),right:expandRecipe(b.outputs.get(rest),recipes)});
     }
-    cases.push({left,right,leftSearch:a.stats,rightSearch:b.stats,witnesses});
+    cases.push({left,right,leftSearch:a?.stats??null,rightSearch:b.stats,witnesses});
   }
   return {n,catalogue:input.catalogue,rawOblongs:input.raw_oblongs,perSize,cases};
 }
@@ -57,6 +58,6 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
     const result=checkPrefix(input,n);
     writeFileSync(resolve(process.argv[3],"prefix-"+n+".json"),JSON.stringify(result));
     console.log(JSON.stringify({n,physicalOblongs:result.perSize.reduce((s,r)=>s+r.physical,0),
-      cases:result.cases.map(c=>[c.left,c.right,c.leftSearch.unique,c.rightSearch.unique,c.witnesses.length])}));
+      cases:result.cases.map(c=>[c.left,c.right,c.leftSearch?.unique??null,c.rightSearch.unique,c.witnesses.length])}));
   }
 }

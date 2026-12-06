@@ -31,7 +31,7 @@ def area(mask):
     return total
 
 
-def prepare():
+def prepare(extended=False):
     source = json.loads((HERE / "corpus-1445768.json").read_text())
     squares, _ = load_corpus(source, REPO)
     extension = json.loads((HERE / "two-square-1452589.json").read_text())
@@ -45,7 +45,7 @@ def prepare():
         raise ValueError(f"incorrect root count: {len(squares)}")
 
     old = json.loads((HERE / "independent-oblong-refinements-280.json").read_text())
-    cases = [row for row in old["coverage"] if row["n"] <= 52]
+    cases = [row for row in old["coverage"] if extended or row["n"] <= 52]
     roots = {side: [] for row in cases for side in row["sides"]}
     for mask in squares:
         area_value = area(mask)
@@ -79,10 +79,18 @@ def prepare():
     for k, expected in rectangles["oblong_shapes"]:
         if len(domains[k]) != expected or any(area(m) != k*(k+1) for m in domains[k]):
             raise ValueError(f"incorrect physical oblong domain for {k}")
+    if extended:
+        supplement = json.loads(blob("f435288b25e2dff21e7dbce23b97c609719094bd"))
+        for k, inventories in enumerate(supplement["rules"]):
+            if k:
+                domains[k].add(1 << (k - 1))
+                domains[k].update(int(mask,16) for mask in inventories)
+        if sum(map(len,domains.values())) != 28544:
+            raise ValueError("incorrect expanded oblong domain")
     return {"catalogue": len(squares), "raw_oblongs": sum(map(len,domains.values())),
             "cases": [[row["n"], *row["sides"]] for row in cases], "roots": roots,
             "rules": [[k, sorted(format(m,"x") for m in choices)] for k, choices in domains.items()]}
 
 
 if __name__ == "__main__":
-    Path(sys.argv[1]).write_text(json.dumps(prepare(), separators=(",", ":")))
+    Path(sys.argv[1]).write_text(json.dumps(prepare("--extended" in sys.argv[2:]), separators=(",", ":")))
