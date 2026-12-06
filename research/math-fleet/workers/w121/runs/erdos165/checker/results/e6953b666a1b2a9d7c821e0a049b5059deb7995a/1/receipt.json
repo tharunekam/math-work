@@ -1,0 +1,164 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "e6953b666a1b2a9d7c821e0a049b5059deb7995a",
+  "source_commit": "fcea6e9b13d31dbd2a0db375858cafcfccf29993",
+  "run_id": "47584183604",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseySignedPartialSplitting",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SignedPartialSplitting.lean",
+      "sha256": "cbfb6b588d50363be16f37941156022301a6f7efdf77edad8dc7eb3ad0033aac",
+      "bytes": 9221,
+      "axiom_audit": {
+        "Erdos165.SignedPartialSplitting.split_symm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.fiber_no_common": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.split_triangleFree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.splitVertices_card": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.projection_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.unsplit_label": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.projection_inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.projected_unsplit_independent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.projected_sign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SignedPartialSplitting.oversized_split_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseySplitHallCapacity",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SplitHallCapacity.lean",
+      "sha256": "09e14d5ea16041ab23d5dc680ec90f3b9c97c95ae92665fb36e9dfc7671ff097",
+      "bytes": 9298,
+      "axiom_audit": {
+        "Erdos165.SplitHallCapacity.mem_unsplitBlocked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SplitHallCapacity.mem_splitBlocked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SplitHallCapacity.projected_sign_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SplitHallCapacity.projected_hall_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SplitHallCapacity.rankLE_of_hall_signing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SplitHallCapacity.oversized_split_forces_hall_deficit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.SplitHallCapacity.avoid_of_restricted_card_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseyMinimalSignedCore",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MinimalSignedCore.lean",
+      "sha256": "715da78fa95bd347a11e3363f6dcf39d2c8a3e7b7955d1a3dad8220a9ad51be6",
+      "bytes": 3987
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseySignedPartialSplitting.olean",
+        "RamseySignedPartialSplitting.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseySplitHallCapacity.olean",
+        "RamseySplitHallCapacity.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyMinimalSignedCore.olean",
+        "RamseyMinimalSignedCore.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "dd9e070c9735d39c2b2b846ab31add2f431d128583e3e779c80a4dc70c744b75"
+}
