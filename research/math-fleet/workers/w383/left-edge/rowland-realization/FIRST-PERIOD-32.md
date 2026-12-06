@@ -1,0 +1,11 @@
+# The first period-32 moving column for all white-left Rule 30 rows
+
+Place the first black initial cell at column 1. Columns are measured in the left-justified frame. The first column whose eventual least temporal period exceeds 16 must lie at one of these sixteen locations. Each location occurs for a finite seed.
+
+87,868; 183,185; 196,190; 229,339; 253,538; 271,597; 291,258; 527,725; 551,911; 555,814; 575,212; 634,887; 645,656; 667,053; 770,533; 894,236.
+
+For a fixed finite prefix, let p be its joint eventual period and place time zero in its cycle. The next bit has two possible starting states. After p ticks the two end states describe a unary Boolean map. A constant map allows exactly one periodic continuation; an identity allows both; a flip has a unique 2p-cycle up to a time shift of p, which fixes the entire preceding prefix. A bit started outside the unique periodic continuation of a constant map enters it after one period. Consequently this recursion exhausts the eventual behavior of arbitrary rightful white-left initial rows, including rows with infinitely many black cells to the right. Conversely, every finite periodic prefix in the construction becomes a legal finite seed by using one time slice and setting all other cells white. The moving recurrence only looks left. At a flip from p=16, the new column satisfies c_(t+16)=1−c_t and c_(t+32)=c_t; its least period is exactly 32.
+
+`node first32.cjs` follows all branches, storing only the last two period words and the joint clock. Its 2,159,026 single-column steps find fifteen binary forks and sixteen leaves. The earliest fork is at 53,209; its next two branches first fork at 58,288 and 72,577, precisely as Rowland reported (2006, §5). The detailed path strings and all fork columns are in `tree16.json`. A second traversal fixed the target joint period at 16 from the outset, normalized the two active columns by time rotation, and compressed stretches ending in a white column. It found 35 reachable white-column predecessor words and reproduced the same complete set of terminal locations.
+
+This is a finite classification through the fifth period doubling. It supplies at least sixteen inequivalent eventual left sides. It leaves open whether their number is infinite and whether the singleton center is balanced.
