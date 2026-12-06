@@ -65,6 +65,20 @@ for row in secondary["results"]:
     assert row["complete"]
     cached_paths[(row["number"], row["before"]["head"], row["before"]["base"])] = row["paths"]
 
+# Reuse complete immutable PR file maps through the later joint clearance.
+# The live GraphQL roster is still traversed from its original cutoff.
+for receipt in approval["joint_file_maps"]:
+    relative = (folder / receipt["file"]).relative_to(repo).as_posix()
+    assert git("rev-parse", "HEAD:" + relative) == receipt["blob"]
+    source = json.loads((folder / receipt["file"]).read_text(encoding="utf-8"))
+    assert source["complete"] and len(source["results"]) == receipt["count"]
+    assert source["path_pairs"] == receipt["files"]
+    for row in source["results"]:
+        before, after = row["before"], row["after"]
+        assert row["complete"] and before["head"] == after["head"] and before["base"] == after["base"]
+        assert before["changed"] == after["changed"] == len(row["paths"])
+        cached_paths[row["number"], before["head"], before["base"]] = row["paths"]
+
 def inspect_head_tree(pr, reason):
     """Resolve a failing GitHub file list against its immutable commit's entire target directories."""
     worktree = Path("updated-batch-heads.git")
