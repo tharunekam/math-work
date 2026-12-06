@@ -1,0 +1,90 @@
+name: Kernel-check the other 109 prime-43 boundary roots in native Lean
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-native-reflection-groups.yml]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  verify:
+    name: Native ${{ matrix.group }}
+    runs-on: windows-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [group00, group01, group02, group03, group04, group05, group06, group07]
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      CHECKER_COMMIT: b1857b8e29782f46dcecfb45c014f7d6787c41f4
+      PROOF_COMMIT: 23307f8a60e05ceb8b28e91917fa3fc503b493ca
+      GROUP_ID: ${{ matrix.group }}
+    steps:
+      - name: Check existing native work for this exact group
+        id: ownership
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $api = "repos/$env:GITHUB_REPOSITORY/actions/runs/47588893008"
+          $prior = gh api $api | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $prior.head_sha -ne "51ea7c155086bfff7960ec9f936b4e39032a072a" -or $prior.head_branch -ne "research/math-fleet/w406") { throw "Original matrix identity differs" }
+          $jobs = (gh api "$api/jobs?per_page=100" | ConvertFrom-Json).jobs
+          $same = @($jobs | Where-Object { $_.name.StartsWith("reflect ($env:GROUP_ID,") })
+          if ($same.Count -ne 1) { throw "Cannot identify the original matching group" }
+          $run = ($same[0].status -ne "in_progress" -and $same[0].conclusion -ne "success")
+          "proceed=$($run.ToString().ToLowerInvariant())" | Out-File $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - if: steps.ownership.outputs.proceed == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PROOF_COMMIT }}
+          path: work
+          sparse-checkout: |
+            research/math-fleet/workers/w406/zero
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+          persist-credentials: false
+      - if: steps.ownership.outputs.proceed == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CHECKER_COMMIT }}
+          path: checker
+          sparse-checkout: research/math-fleet/workers/w406/zero/frontier/reflection
+          persist-credentials: false
+      - name: Install the exact pure-Init native compiler
+        if: steps.ownership.outputs.proceed == 'true'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP lean-w406.zip
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Lean download failed' }
+          $digest = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Lean archive digest mismatch" }
+          $native = Join-Path $env:RUNNER_TEMP w406-lean
+          New-Item -ItemType Directory -Force $native | Out-Null
+          tar -xf $archive -C $native
+          if ($LASTEXITCODE -ne 0) { throw "Lean unpack failed" }
+          $bins = @(Get-ChildItem $native -Filter lean.exe -File -Recurse)
+          if ($bins.Count -ne 1) { throw 'Unexpected compiler layout' }
+          "NATIVE_LEAN=$($bins[0].FullName)" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          Remove-Item $archive
+          New-Item -ItemType Directory -Force results | Out-Null
+          $digest | Set-Content results/toolchain-sha256 -Encoding utf8
+          $env:CHECKER_COMMIT | Set-Content results/checker-commit -Encoding utf8
+      - name: Compile every reflected module and check each boundary theorem's axioms
+        if: steps.ownership.outputs.proceed == 'true'
+        run: |
+          $script = "checker/research/math-fleet/workers/w406/zero/frontier/reflection/check_native_group.py"
+          if ((git hash-object $script) -ne "15671fe307eb9f47d81a14fa1eff7989e9edf1d4") { throw 'Checker bytes differ' }
+          python $script $env:GROUP_ID $env:NATIVE_LEAN
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: always() && steps.ownership.outputs.proceed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reflected-boundaries-${{ matrix.group }}
+          path: results/
+          retention-days: 30
