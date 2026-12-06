@@ -1,0 +1,33 @@
+{
+  "reviewer": "/root/chartfix",
+  "kind": "internal agent review",
+  "at_utc": "2026-12-06T07:59Z",
+  "verdict": "pass",
+  "fork_commit": "5340cab5edcc7912b0e2605c426536adf7966d24",
+  "proof_path": "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+  "proof_git_blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+  "proof_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
+  "bytes": 195797,
+  "registered_theorem": "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2",
+  "registered_parent": "reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean",
+  "registered_parent_blob": "150353c688c29e9b982a757a21896730c6c98c3d",
+  "kernel_evidence": {
+    "run": 47596330639,
+    "job": 145921730578,
+    "accepted": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked_base": "57007abd6621ae8eddf9e04ab1a387d3f6420bc1"
+  },
+  "findings": [
+    "The binders quantify over every positive edit tolerance, then a positive threshold and all sufficiently large vertex counts, before the input hypergraph. Bad four-sets and edited triples are normalized by the corresponding unordered binomial coefficients.",
+    "The distance adds the numbers of deleted and inserted triples. The repaired hypergraph is uniform and independently excludes a tetrahedron and a four-set inducing one edge.",
+    "The finite link-row covering, sampled vertex labeling, balanced partitions and representative selection are present at the cited source locations. Austin and Tao provide context. The proof imports no result from their paper.",
+    "The single-file submission contains 175 theorem and lemma declarations in 4199 lines, with 107 declaration docstrings. The worker branch retains the separate modules. The published file uses the broad Mathlib.Tactic import.",
+    "Revised the PR summary to state the sufficiently-large-n restriction and both binomial normalizations explicitly. The published commit's native check is pending."
+  ],
+  "declaration_count_includes_attributed_theorems": true
+}
