@@ -77,6 +77,16 @@ def verify():
         result["root_reduction"] = run(["lake", "env", "lean", "-o",
                                         str(lib / reduction.with_suffix(".olean")), str(reduction)])
         good = result["root_reduction"]["exit_code"] == 0
+    if good and "W863OrdinarySupport" in modules:
+        accepted = registration.parent.parent / "reductions/wp-hodge-conjecture.R2.lean"
+        if digest(accepted) != "717133331f4f73d3f34f15bb877cfcd1098f8f18aeccf99904e486603ba42d5c":
+            raise ValueError("Canonical ordinary support reduction differs from the registered R2")
+        reduction = Path("OMAReductions/R_wp_hodge_conjecture_R2.lean")
+        shutil.copyfile(accepted, reduction)
+        result["ordinary_reduction_sha256"] = digest(reduction)
+        result["ordinary_reduction"] = run(["lake", "env", "lean", "-o",
+                                            str(lib / reduction.with_suffix(".olean")), str(reduction)])
+        good = result["ordinary_reduction"]["exit_code"] == 0
     if good:
         for name, decls in modules.items():
             module = Path(name + ".lean")
