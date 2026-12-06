@@ -53,6 +53,8 @@ def originals():
                 (OUT / 'C00PrimitiveGuard.lean').write_bytes(code)
                 (OUT / 'C00PrimitiveGuard.olean').write_bytes(obj)
                 (OUT / 'original-graph.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
+            if not REQ.get("recover_compiler_diagnostics", True):
+                continue
             failed = []
             for member in names:
                 if '/' in member or not member.endswith('-failed.json'):
