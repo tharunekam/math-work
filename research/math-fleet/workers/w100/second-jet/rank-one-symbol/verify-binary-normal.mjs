@@ -183,10 +183,10 @@ for (const witness of witnesses) {
 // On J=0 take u=(AE-1)/4, A+E=2-27u^2 and AE=1+4u. All following
 // univariate coefficients are represented by polynomials in the first slot.
 const u = A
-const trace = add(constant(2),scale(product(u,u),-27))
-const norm = add(one,scale(u,4))
+let trace = add(constant(2),scale(product(u,u),-27))
+let norm = add(one,scale(u,4))
 const rootA = [zero,one]
-const rootE = [trace,constant(-1)]
+let rootE = [trace,constant(-1)]
 function multiplyPair([p,q],[r,s]) {
   return [
     add(product(p,r),product(norm,product(q,s)),-1n),
@@ -237,8 +237,95 @@ let expected = one
 for (let i=0; i<3; i++) expected = product(expected,u)
 for (let i=0; i<6; i++) expected = product(expected,add(constant(2),scale(u,9)))
 if (add(actual,primitive(expected),-1n).size) throw Error('Unexpected curve gcd')
+
+// A one-dimensional kernel is killed by the commutator itself.
+let determinantC = zero
+for (let j=0; j<4; j++) {
+  const minor = determinant(C.slice(1).map(row => row.filter((_,k) => k!==j)))
+  determinantC = add(determinantC,product(C[0][j],minor),j%2===0?1n:-1n)
+}
+const ae = product(A,E)
+const rankThreeCurve = sum([scale(product(ae,ae),729),scale(ae,-594),scale(add(A,E),-64),constant(-7)])
+if (add(determinantC,scale(product(product(F,F),rankThreeCurve),1215)).size) {
+  throw Error('Rank-three commutator determinant failed')
+}
+
+// Restrict to K=0 with u=(AE-1)/8, A+E=2+108u+729u^2 and AE=1+8u.
+trace = sum([constant(2),scale(u,108),scale(product(u,u),729)])
+norm = add(one,scale(u,8))
+rootE = [trace,constant(-1)]
+const multiplier = add(scale(ae,1458),constant(-594))
+const dk = [
+  add(product(multiplier,E),constant(-64)),
+  sum([scale(ae,-594),scale(E,-192),constant(-14)]),
+  sum([scale(ae,-594),scale(A,-192),constant(-14)]),
+  add(product(multiplier,A),constant(-64))
+].map(p => [p])
+const mdk = multiplyMatrices(M,dk)
+const qdk = multiplyMatrices(Q,dk)
+const tangent = dk.map((row,i) => [...row,...mdk[i],...qdk[i]])
+const rankThreeNorms = []
+for (let i=0;i<4;i++) {
+  for (let j=i+1;j<4;j++) {
+    for (let b=0;b<3;b++) {
+      for (let c=b+1;c<3;c++) {
+        const minor = add(product(tangent[i][b],tangent[j][c]),product(tangent[i][c],tangent[j][b]),-1n)
+        rankThreeNorms.push(normOnCurve(minor))
+      }
+    }
+  }
+}
+let rankThreeGcd = u
+for (let i=0;i<4;i++) rankThreeGcd=product(rankThreeGcd,add(scale(u,81),constant(10)))
+if (add(rankThreeNorms.reduce(polynomialGcd),primitive(rankThreeGcd),-1n).size) {
+  throw Error('Rank-three gradient gcd failed')
+}
+
+// Real frame at a maximizing axis, first variable mu and second delta.
+// Both coefficient matrices are multiplied by the same positive factor 3.
+const mu=A, delta=E
+const real1=[
+  [constant(3),zero,scale(mu,-4),zero],
+  [zero,add(constant(6),scale(mu,-3)),scale(delta,-4),scale(mu,-12)],
+  [zero,zero,add(constant(5),scale(mu,2)),scale(delta,-12)],
+  [zero,zero,zero,scale(mu,15)]
+]
+const real2=[
+  [zero,scale(mu,5),zero,zero],
+  [add(constant(-12),scale(mu,15)),scale(delta,5),scale(mu,6),zero],
+  [zero,add(constant(-4),scale(mu,2)),scale(delta,6),scale(mu,3)],
+  [zero,zero,scale(mu,-3),scale(delta,3)]
+]
+const realCoefficients=[one,zero,mu,delta]
+for (let output=0;output<2;output++) {
+  for(let order=0;order<4;order++) {
+    const sums=[zero,zero,zero,zero]
+    for(let i=0;i<2;i++) for(let j=0;j<2;j++) for(let k=0;k<2;k++) {
+      if (i+j+k!==order) continue
+      for(let m=0;m<2;m++) {
+        const left=i+m+output, right=j+k+m
+        sums[right]=add(sums[right],realCoefficients[left],3n)
+        sums[left]=add(sums[left],realCoefficients[right],-6n)
+      }
+      const action=i===0?real1:real2
+      for(let v=0;v<4;v++) sums[v]=add(sums[v],action[v][j+k+output])
+    }
+    if (sums.some(p=>p.size)) throw Error('Real-frame expansion failed')
+  }
+}
+const matrixTrace=m=>sum(m.map((row,i)=>row[i]))
+const covariance=(left,right)=>add(scale(matrixTrace(multiplyMatrices(left,right)),4),
+  product(matrixTrace(left),matrixTrace(right)),-1n)
+const a=covariance(real1,real1), b=covariance(real2,real2), c=covariance(real1,real2)
+const actualDet=add(product(a,b),product(c,c),-1n)
+const atZero=product(a,scale(product(mu,add(scale(mu,13),constant(-14))),48))
+const deltaCoefficient=add(scale(product(mu,add(mu,constant(-1))),56448),constant(-4608))
+const desiredDet=add(atZero,product(product(delta,delta),deltaCoefficient))
+if (add(actualDet,desiredDet,-1n).size) throw Error('Real covariance determinant failed')
 console.log(JSON.stringify({
-  normalCoefficientRows, quotientMinors:minors.length, quotientRowRank:basis.size,
-  rowSpanWitnesses:witnesses.length, tangentMinors:tangentMinors.length,
-  normDegrees:norms.map(p => maxTerm(p)/stride), primitiveGcd:'u^3(9u+2)^6'
+  normalCoefficientRows, realCoefficientRows:8, quotientMinors:minors.length,
+  quotientRowRank:basis.size, rowSpanWitnesses:witnesses.length,
+  tangentMinors:tangentMinors.length, normDegrees:norms.map(p=>maxTerm(p)/stride),
+  primitiveGcd:'u^3(9u+2)^6', rankThreeMinors:rankThreeNorms.length,
+  rankThreeGcd:'u(81u+10)^4', rankFourCovariance:'exact'
 }))
