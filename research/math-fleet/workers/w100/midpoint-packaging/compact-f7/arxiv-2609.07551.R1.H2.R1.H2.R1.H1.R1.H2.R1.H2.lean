@@ -10467,28 +10467,42 @@ private def checkedCatalogNode
     List (Space d) → Space d → Space d → Space d :=
   fun ds u v ↦ MidpointCatalogJets.symmetricJet G p ds u v
 
-set_option maxHeartbeats 1600000 in
+private theorem transportCheckedNodes {D A B U V W : Type*}
+    (n s : D → A) (c : D → B) (f : A → B)
+    (k : A → U → V → W) (b : B → U → V → W)
+    (hn : ∀ i, n i = s i) (hc : ∀ i, c i = f (s i))
+    (he : ∀ z u v, b (f z) u v = k z u v) :
+    (fun i u v ↦ k (n i) u v) = (fun i u v ↦ b (c i) u v) := by
+  funext i u v
+  exact (congrArg (fun z ↦ k z u v) (hn i)).trans
+    ((he (s i) u v).symm.trans (congrArg (fun z ↦ b z u v) (hc i).symm))
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 6400000 in
+private theorem checkedCatalogJet_mapPoint
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p)
+    (ds : List (Space d)) :
+    MidpointCatalogJets.symmetricJet (L ∘ F) p ds =
+      L (MidpointCatalogJets.symmetricJet F p ds) :=
+  @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
+    (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
+    (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
+    (EuclideanMidpointRigidity.cubicNormedSpace d) _ _ L F p smooth ds
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 6400000 in
 private theorem checkedNativeNode_map
     (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
     (evaluate : ∀ c u v, L c u v = K c u v)
     (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
-    checkedNativeNode F p = checkedCatalogNode (L ∘ F) p := by
-  funext ds u v
-  let n : Cubic d := listForm (fieldDerivatives F p) ds
-  let s : Cubic d := MidpointCatalogJets.symmetricJet F p ds
-  let c : OMA.S_arxiv_2609_07551.ConnectionTensor d :=
-    MidpointCatalogJets.symmetricJet (L ∘ F) p ds
-  change K n u v = c u v
-  have hn : n = s := listForm_eq_symmetricJet F p ds
-  have hc : c = L s :=
-    @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
-      (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
-      (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
-      (EuclideanMidpointRigidity.cubicNormedSpace d) _ _ L F p smooth ds
-  exact @Eq.trans (Space d) (K n u v) (K s u v) (c u v)
-    (congrArg (fun z : Cubic d ↦ K z u v) hn)
-    (@Eq.trans (Space d) (K s u v) (L s u v) (c u v) (evaluate s u v).symm
-      (congrArg (fun z : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ z u v) hc.symm))
+    checkedNativeNode F p = checkedCatalogNode (L ∘ F) p :=
+  @transportCheckedNodes (List (Space d)) (Cubic d)
+    (OMA.S_arxiv_2609_07551.ConnectionTensor d) (Space d) (Space d) (Space d)
+    (listForm (fieldDerivatives F p)) (MidpointCatalogJets.symmetricJet F p)
+    (MidpointCatalogJets.symmetricJet (L ∘ F) p) (fun z ↦ L z)
+    (fun z u v ↦ K z u v) (fun z u v ↦ z u v)
+    (listForm_eq_symmetricJet F p) (checkedCatalogJet_mapPoint L F p smooth) evaluate
 
 private theorem checkedNativeEndpoint (F : Space d → Cubic d) (p h : Space d) :
     value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
@@ -10627,8 +10641,6 @@ theorem raw_scalar_law_of_native (native : JetScalarAmplitudeLaw) : RawScalarJet
     simp only [amplitude, directionProfile_apply, K, agree p hp]
   exact level.symm.trans (height p hp)
 
-/-- The quartic and sixth-order catalog identities force constant scalar amplitude
-on every open preconnected domain. -/
 theorem raw_scalar_amplitude_of_midpoint_jets : RawScalarJetAmplitudeLaw :=
   raw_scalar_law_of_native fun _ _ _ hΩ connected smooth jets ↦
     EuclideanMidpointRigidity.scalar_amplitude_of_midpoint_jets hΩ connected smooth jets
@@ -10644,6 +10656,8 @@ open EuclideanMidpointRigidity (Cubic K amplitude amplitude_eq_zero_iff
   directionProfile directionProfile_apply directionProfile_le_amplitude exists_maximizing_direction)
 open MidpointCatalogJets
 
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 1600000 in
 theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 := by
   intro d E T rawLaw germ p w P polynomial neighborhoods
   have symmetric (t : ℝ) : CubicSymmetric (P t) := by
@@ -10658,7 +10672,12 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 := b
       simpa only [quarticTensor] using fourth p hp h
     have rawSixth : ∀ p ∈ U, ∀ h : Space d, sixthTensor G p h = 0 := by
       intro p hp h
-      exact (registeredLiteralSixth_iff G p h).mp (sixth p hp h)
+      have actual := sixth p hp h
+      dsimp (config := { zeta := false, zetaDelta := false, zetaUnused := false }) only [rawLaw] at actual
+      refine (registeredLiteralSixth_iff G p h).mp ?_
+      extract_lets -descend +merge +useContext at actual
+      extract_lets -descend +merge +useContext
+      exact actual
     obtain ⟨a, height⟩ := raw_scalar_amplitude_of_midpoint_jets d U G openU
       connected smooth sym rawFourth rawSixth
     have level (s : ℝ) (hs : p+s • w ∈ U) (matchG : G (p+s • w) = P s) : amplitude (C s) = a := by
