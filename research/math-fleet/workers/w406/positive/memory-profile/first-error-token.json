@@ -1,0 +1,44 @@
+{
+  "source": {
+    "commit": "f8aa34975f03fffdb9411f5b91f659a4d8f4f58e",
+    "blob": "1b3985e50498631e397e37f39416d84b1b78d6ef",
+    "line": 101,
+    "definition": "MathFleet.W406.PositiveNat.check",
+    "source_text": "  decide (xs.Nodup ∧ xs.length=p.numerators.length ∧ 0<m ∧ 2≤p.exponent ∧ 2≤H ∧ D≤2*K ∧"
+  },
+  "profile": {
+    "run": 47646080334,
+    "zip_artifact": 15991674396,
+    "zip_sha256": "e7a18386e2f5a5beb8382f5b6507b5dbf8f288a2800c1b0b9e1050f057545bf0",
+    "complete_log_member_sha256": "f659c692f10c9372316aeb80cf2f07dd9b6a37b253eae085078a06a5cb47ccf3",
+    "independent_extraction": "2b3b704a1988ef60a605cbf794c5bdcdfd72dd4b",
+    "instrumentation": "ad9bf374ea6bd51da9fdbadfe88676a93ea297d7",
+    "earlier_marker_lines": [
+      11,
+      41,
+      46
+    ],
+    "offset_per_marker": 5,
+    "profile_line": 116,
+    "reported_column": [
+      56,
+      58
+    ],
+    "message": "unexpected token '∧'; expected term"
+  },
+  "pinned_notation": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "umbrella_blob": "e5c0e22680d50c6bd8826b0b6bbb57e300473551",
+    "module": "Mathlib/Combinatorics/Matroid/Minor/Order.lean",
+    "line": 70,
+    "blob": "dbc447c661116d019222a061d4418b7f2b57a8fd",
+    "declaration": "infixl:50 \" <m \" => Matroid.IsStrictMinor"
+  },
+  "diagnosis": "Three run_cmd entries precede the unchanged source line. Under import Mathlib, the contiguous <m is the registered binary strict-minor token, leaving the following conjunction where its right operand must begin. The modular Std source does not import this notation.",
+  "repair": {
+    "before": "0<m",
+    "after": "0 < m",
+    "occurrences_in_original": 1,
+    "status": "Full-source retry owned by W406. Parser diagnosis and cgroup OOM are distinct observations. Native stock proof verdict remains outstanding."
+  }
+}
