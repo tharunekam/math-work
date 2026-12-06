@@ -1,12 +1,12 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="04e07dbd90a7bc62da6df47357b8608118fe9bb9"
+BASE="daa3e91189fad865c2fc410f681096cc4e79d5a7"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t1225z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t1535z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261206t1535z-carry-circuit"
+RUN="mo316208-cap-auto-20261206t1940z-carry-serialization-repair"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -64,6 +64,7 @@ def guard(ops,legacy,now,claim):
     if claim:
         support_known="refs/heads/research/mo316208-cap-host-20261205t1419z"
         support_this="refs/heads/research/mo316208-cap-host-20261205t1549z"
+        assert head(support_this.removeprefix("refs/heads/"))==os.environ["GITHUB_SHA"], "A different host source has been staged"
         support_refs=git(opsdir,"ls-remote","--heads","origin","refs/heads/research/mo316208-cap-host-*").stdout.splitlines()
         assert all(ref in (support_known,support_this) for sha,ref in (line.split() for line in support_refs))
         import urllib.parse
@@ -76,7 +77,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs):raise RuntimeError("Overlapping queued W09 continuation")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=12 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=13 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -166,13 +167,28 @@ with tempfile.TemporaryDirectory() as work:
                 for rec in records:
                     if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
+    # The previous job built eight validated models, then failed before Solve.
+    # Bind actual receipts and original binary models; this is the first solver
+    # execution on these domains, not a repeat of an exhausted experiment.
+    failed=root/"cap-search/successor-20261206t1535z"
+    previous_results=json.loads((failed/"results.json").read_text())
+    assert len(previous_results)==8
+    prior_build_by_mask={}
+    for r in previous_results:
+        m=r["mask"]
+        assert r["failure_stage"]=="build" and r["error"]=="TypeError: keys must be str, int, float, bool or None, not tuple"
+        assert "status" not in r and not r["exact_upper_verified"] and not r["cap_full_replay"]
+        assert json.loads((failed/f"carry-mask{m}.receipt.json").read_text())==r
+        assert sha((failed/f"carry-mask{m}.pb").read_bytes())==r["model_sha256"]
+        prior_build_by_mask[m]=r
+    assert len(prior_build_by_mask)==8
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261206t1535z"
+        out=root/"cap-search"/"successor-20261206t1940z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -267,7 +283,9 @@ with tempfile.TemporaryDirectory() as work:
             candidates=[x for x in scan if x["status"]=="HALL_SUPPORTED" and lo<=x["fixed_slots"]<hi and x["mask"] not in tested]
             candidates.sort(key=lambda x:(fractions.Fraction(x["supported_arcs"],x["remaining_per_shore"]),-x["fixed_slots"],x["mask"]))
             chosen.extend(candidates[:2])
-        assert len(chosen)>=6 and len({x["mask"] for x in chosen})==len(chosen)
+        assert len(chosen)==8 and len({x["mask"] for x in chosen})==len(chosen)
+        assert chosen==json.loads((failed/"domains.json").read_text())["chosen"]
+        assert {x["mask"] for x in chosen}==set(prior_build_by_mask)
         (out/"domains.json").write_text(json.dumps(dict(excluded_previously_tested=sorted(tested),chosen=chosen),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
@@ -335,8 +353,21 @@ with tempfile.TemporaryDirectory() as work:
                 pb=dest.with_suffix(".pb")
                 assert model.export_to_file(str(pb))
                 info.update(fixed_slots=2*len(flat),residual_arcs=len(arcs),residual_slots=2*len(rt),poles=len(pole_desc),carry_variables=carry_count,contracted_components=len(unique),model_sha256=sha(pb.read_bytes()),model_variables=len(model.proto.variables),model_constraints=len(model.proto.constraints))
-                desc=dict(fixed=fixed,arcs=arcs,poles=pole_desc,residual_tails=rt,residual_heads=rh,components=contracted,starts=start,ends=end)
-                dest.with_suffix(".model.json").write_text(json.dumps(desc,separators=(",",":"))+"\n")
+                # The frozen run exported the binary model but JSON rejected its
+                # tagged tuple keys. Keep typed labels as values, not keys.
+                stage="serialize_model"
+                old=prior_build_by_mask[mask]
+                info.update(prior_build_checkpoint=BASE,prior_build_model_sha256=old["model_sha256"],
+                            model_sha256_matches_previous=info["model_sha256"]==old["model_sha256"])
+                assert info["model_sha256_matches_previous"], "reconstructed model differs from previously exported binary"
+                assert all(type(k) in (int,tuple) and type(v) is int for k,v in contracted.items())
+                component_records=[[list(k) if type(k) is tuple else k,v] for k,v in sorted(contracted.items(),key=lambda kv:(type(kv[0]).__name__,repr(kv[0])))]
+                desc=dict(fixed=fixed,arcs=arcs,poles=pole_desc,residual_tails=rt,residual_heads=rh,components=component_records,starts=start,ends=end)
+                model_text=json.dumps(desc,separators=(",",":"))+"\n"
+                restored={tuple(k) if type(k) is list else k:v for k,v in json.loads(model_text)["components"]}
+                assert restored==contracted and len(restored)==len(component_records), "component-label roundtrip failed"
+                dest.with_suffix(".model.json").write_text(model_text)
+                info["component_label_roundtrip"]=True
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
                 stage="solve"
                 solver=cp.CpSolver()
@@ -384,11 +415,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_exact_carry_results"]="cap-search/successor-20261206t1535z/results.json"
+        state["latest_exact_carry_results"]="cap-search/successor-20261206t1940z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Inspect exact carry-circuit receipts and raw selected edges if present. No full original proof until independent 48 paths, prefix closure, unchanged official checker and upstream acceptance. If no candidate, do not repeat these masks with unchanged model."
+        state["next"]="Inspect actual solver receipts and raw selected edges. If a physical cap is verified, replay all 48 paths and Q orbits or obtain lower witnesses for its routing. If all eight models reached Solve without a candidate, do not repeat unchanged models; use a distinct construction. If a build or runtime failure prevented Solve, diagnose the exact stage before retrying. No canonical completion without official checking and matching upstream bytes."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Exact signed-digit carry/circuit cap construction\n\nPinned input "+BASE+". The earlier 12 Hall-supported catalogue searches were exhausted in their scopes. This run selects previously unattempted supported masks and avoids any finite neutral-row catalogue: every physical arc is a Boolean, each rational pole is an exact signed integer LCM equation split into base-16 digits, and a five-closure circuit excludes isolated cycles. Multiplying the digit equations by powers of 16 telescopes to the exact signed integer equality; integer carries bounded by the residual path-edge count suffice in the converse direction. All selected physical arcs are saved before independent Fraction and forest replay. A solver status alone is neither formal exclusion nor proof.\n\n"+json.dumps({"masks":[x["mask"] for x in chosen],"results":results},indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Repaired exact signed-digit carry/circuit cap construction\n\nPinned input "+BASE+". Generation 13 validated and exported eight models but failed during tuple-key JSON serialization before any solver call. This successor writes component labels as typed JSON values, verifies lossless roundtrip and identical prior binary model SHA-256, and attempts the first actual solve on those eight domains. It avoids any finite neutral-row catalogue: every physical arc is a Boolean, each rational pole is an exact signed integer LCM equation split into base-16 digits, and a five-closure circuit excludes isolated cycles. Multiplying the digit equations by powers of 16 telescopes to the exact signed integer equality; integer carries bounded by the residual path-edge count suffice in the converse direction. All selected physical arcs are saved before independent Fraction and forest replay. A solver status alone is neither formal exclusion nor proof.\n\n"+json.dumps({"masks":[x["mask"] for x in chosen],"results":results},indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
