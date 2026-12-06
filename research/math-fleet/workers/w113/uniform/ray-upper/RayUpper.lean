@@ -189,19 +189,87 @@ private theorem right_energy (t : ℝ) : energy graph (right t) / 2 = rightCost 
   simp only [right_0, right_1, right_2, right_3, right_4, right_5, right_6, right_7, right_8, right_9, right_10, right_11, right_12,high,low,rightPivot,rightCost]
   ring
 
+private theorem on13 (P : V → Prop) (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (h4 : P 4) (h5 : P 5) (h6 : P 6) (h7 : P 7) (h8 : P 8) (h9 : P 9) (h10 : P 10) (h11 : P 11) (h12 : P 12) :
+    ∀ i, P i := by
+  intro i
+  fin_cases i
+  · exact h0
+  · exact h1
+  · exact h2
+  · exact h3
+  · exact h4
+  · exact h5
+  · exact h6
+  · exact h7
+  · exact h8
+  · exact h9
+  · exact h10
+  · exact h11
+  · exact h12
+
 theorem left_attains (t : ℝ) (ht : 0 ≤ t) (hcut : t ≤ 13/18) :
     (∀ i, 0 ≤ left t i ∧ left t i ≤ ray t i) ∧
       (∑ i, left t i) = 1/2 ∧ energy graph (left t) / 2 = leftCost t := by
   refine ⟨?_,left_mass t,left_energy t⟩
-  intro i
-  fin_cases i <;> constructor <;> norm_num [ray_coord,cycleSupport,left,high,low,leftPivot] <;> linarith
+  apply on13 (fun i => 0 ≤ left t i ∧ left t i ≤ ray t i)
+  · simp only [left_0, ray_coord, if_pos (by decide : (0 : V) ∈ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_1, ray_coord, if_neg (by decide : (1 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_2, ray_coord, if_neg (by decide : (2 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_3, ray_coord, if_neg (by decide : (3 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_4, ray_coord, if_neg (by decide : (4 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_5, ray_coord, if_pos (by decide : (5 : V) ∈ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_6, ray_coord, if_pos (by decide : (6 : V) ∈ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_7, ray_coord, if_pos (by decide : (7 : V) ∈ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_8, ray_coord, if_pos (by decide : (8 : V) ∈ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_9, ray_coord, if_neg (by decide : (9 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_10, ray_coord, if_neg (by decide : (10 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_11, ray_coord, if_neg (by decide : (11 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
+  · simp only [left_12, ray_coord, if_neg (by decide : (12 : V) ∉ cycleSupport), high, low, leftPivot]
+    constructor <;> linarith
 
 theorem right_attains (t : ℝ) (hcut : 13/18 ≤ t) (ht : t ≤ 1) :
     (∀ i, 0 ≤ right t i ∧ right t i ≤ ray t i) ∧
       (∑ i, right t i) = 1/2 ∧ energy graph (right t) / 2 = rightCost t := by
   refine ⟨?_,right_mass t,right_energy t⟩
-  intro i
-  fin_cases i <;> constructor <;> norm_num [ray_coord,cycleSupport,right,high,low,rightPivot] <;> linarith
+  apply on13 (fun i => 0 ≤ right t i ∧ right t i ≤ ray t i)
+  · simp only [right_0, ray_coord, if_pos (by decide : (0 : V) ∈ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_1, ray_coord, if_neg (by decide : (1 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_2, ray_coord, if_neg (by decide : (2 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_3, ray_coord, if_neg (by decide : (3 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_4, ray_coord, if_neg (by decide : (4 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_5, ray_coord, if_pos (by decide : (5 : V) ∈ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_6, ray_coord, if_pos (by decide : (6 : V) ∈ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_7, ray_coord, if_pos (by decide : (7 : V) ∈ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_8, ray_coord, if_pos (by decide : (8 : V) ∈ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_9, ray_coord, if_neg (by decide : (9 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_10, ray_coord, if_neg (by decide : (10 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_11, ray_coord, if_neg (by decide : (11 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
+  · simp only [right_12, ray_coord, if_neg (by decide : (12 : V) ∉ cycleSupport), high, low, rightPivot]
+    constructor <;> linarith
 
 theorem same_at_switch : left (13/18) = right (13/18) := by
   funext i
