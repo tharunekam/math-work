@@ -52,7 +52,7 @@ let lastWidthTables = null;
 // puts this domino in the first square. Its coordinates remain unrestricted.
 export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino",
     firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false, gateFactory = null, acceptSubset = null) {
-  if (acceptSubset !== null && (typeof acceptSubset !== "function" || !singleRectangle || gateFactory)) {
+  if (acceptSubset !== null && (typeof acceptSubset !== "function" || !singleRectangle)) {
     throw Error("Subset search requires a single rectangle and an acceptance callback");
   }
   if (!Number.isSafeInteger(firstRowStart) || firstRowStart < 0 ||
@@ -79,6 +79,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   if (labels.length > (acceptSubset ? 96 : 40)) throw new Error("Unsupported inventory size for the subset tables");
   const area = labels.reduce((total, label) => total + label * longSide(label), 0);
   if (!Number.isSafeInteger(area) || (acceptSubset ? area < width * height : area !== width * height)) throw new Error("Area mismatch");
+  const allRequired = area === width*height;
+  if (acceptSubset && gateFactory && !allRequired) throw new Error("A fixed-inventory gate requires every available tile");
   if (labels.some(k=>k>Math.min(width,height)||longSide(k)>Math.max(width,height)||
       (!singleRectangle&&longSide(k)>width))) throw new Error("Tile exceeds the board dimensions");
   labels.reverse();
@@ -348,7 +350,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       if (labels[first] > height-next) { pruned++; return false; }
     }
     const available = acceptSubset ? suffix(remaining,firstFitting[height-next]) : remaining;
-    if(acceptSubset && firstFitting[height-next] >= areaIndex) {
+    if(acceptSubset && allRequired && available !== remaining) { pruned++; return false; }
+    if(acceptSubset && !allRequired && firstFitting[height-next] >= areaIndex) {
       const small = wide ? Number(available >> BigInt(areaIndex)) : Math.floor(available / areaDivisor);
       const missing = width*height-placedArea;
       if((missing%2) || !(smallAreaSums(small) & (1n << BigInt(missing/2)))) {
