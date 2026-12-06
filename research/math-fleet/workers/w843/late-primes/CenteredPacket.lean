@@ -31,11 +31,14 @@ theorem centered_packet {k b c : ℕ} (kb : k+1 < b) (bc : b < c) (t : ℕ) (sho
     ∃ q ∈ centerPrimes k b c, t ≡ centerResidue k b c q [MOD q] := by
   let m := k/2
   by_cases rightOne : t=m
-  · exact ⟨b, by simp [centerPrimes], by simpa [centerResidue, m] using congrArg (fun v => v%b) rightOne⟩
+  · refine ⟨b, by simp [centerPrimes], ?_⟩
+    change t % b = centerResidue k b c b % b
+    simpa only [centerResidue, if_pos rfl] using congrArg (fun v => v % b) rightOne
   by_cases leftOne : t+1=m
   · have value : t=k/2-1 := by dsimp [m] at leftOne; omega
-    exact ⟨c, by simp [centerPrimes], by
-      simpa [centerResidue, ne_of_gt bc] using congrArg (fun v => v%c) value⟩
+    refine ⟨c, by simp [centerPrimes], ?_⟩
+    change t % c = centerResidue k b c c % c
+    simpa only [centerResidue, if_neg (ne_of_gt bc), if_pos rfl] using congrArg (fun v => v % c) value
   have obtainPrime : ∃ q ∈ centerSmall k, 2*t+1 ≡ 2*m [MOD q] := by
     by_cases high : m ≤ t
     · let d := 2*(t-m)+1
@@ -102,7 +105,8 @@ theorem next_prime_bound_centered {x z p k : ℕ} (positive : 0 < k) (old : 4*(k
     rw [centerPrimes, Finset.prod_insert notb, Finset.prod_insert notc, ← Nat.mul_assoc]
     have factor := Nat.mul_le_mul blimit (show c ≤ 4*(k+1) by omega)
     have bound := Nat.mul_le_mul factor (product.trans (primorial_le_four_pow _))
-    convert bound using 1 <;> ring
+    convert bound using 1
+    ring
   have upper : (∏ q ∈ centerPrimes k b c, q)-k-1 ≤ 8*(k+1)^2*4^(k+1) := by omega
   exact result.trans_le (Nat.add_le_add_left (Nat.mul_le_mul_left (2*p) upper) _)
 
