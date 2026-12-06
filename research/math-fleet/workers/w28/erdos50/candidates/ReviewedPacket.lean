@@ -1,5 +1,59 @@
 import Mathlib
 
+namespace MathFleet.W28.PrimeWindows
+
+set_option maxRecDepth 24000
+set_option maxHeartbeats 8000000
+
+/-- Check a balanced block of possible divisors. The recursive depth is logarithmic
+    in the number of tested divisors, including during kernel reduction. -/
+def window (p : ℕ) : ℕ → ℕ → Bool
+  | 0, lo => decide (p % lo ≠ 0)
+  | depth + 1, lo =>
+      window p depth lo && window p depth (lo + 2^depth)
+
+private theorem window_sound (p depth : ℕ) :
+    ∀ lo, window p depth lo = true →
+      ∀ d, lo ≤ d → d < lo + 2^depth → p % d ≠ 0 := by
+  induction depth with
+  | zero =>
+    intro lo ok d lower upper
+    have eq : d = lo := by
+      simp only [pow_zero] at upper
+      omega
+    subst d
+    simpa only [window, decide_eq_true_eq] using ok
+  | succ depth ih =>
+    intro lo ok d lower upper
+    have both : window p depth lo = true ∧
+        window p depth (lo + 2^depth) = true := by
+      simpa only [window, Bool.and_eq_true] using ok
+    by_cases left : d < lo + 2^depth
+    · exact ih lo both.1 d lower left
+    · apply ih (lo + 2^depth) both.2 d (Nat.le_of_not_gt left)
+      rw [pow_succ, Nat.mul_two] at upper
+      omega
+
+theorem prime_of_window (p depth : ℕ) (hp : 2 ≤ p)
+    (cover : Nat.sqrt p < 2 + 2^depth) (ok : window p depth 2 = true) :
+    p.Prime := by
+  apply Nat.prime_def_le_sqrt.mpr
+  refine ⟨hp, ?_⟩
+  intro d hd small divides
+  exact window_sound p depth 2 ok d hd (lt_of_le_of_lt small cover)
+    (Nat.mod_eq_zero_of_dvd divides)
+
+theorem prime1148387 : Nat.Prime 1148387 := by
+  apply prime_of_window 1148387 11 <;> decide +kernel
+
+theorem prime15790321 : Nat.Prime 15790321 := by
+  apply prime_of_window 15790321 12 <;> decide +kernel
+
+theorem prime83623937 : Nat.Prime 83623937 := by
+  apply prime_of_window 83623937 14 <;> decide +kernel
+
+end MathFleet.W28.PrimeWindows
+
 namespace MathFleet.W28.RankTwoArithmetic
 
 set_option maxRecDepth 24000
@@ -43,10 +97,26 @@ private def factors : Bool → Bool → Bool → Bool → List ℕ
   | true, true, true, false => List.replicate 16 2
   | true, true, true, true => List.replicate 32 2
 
+/-- The two large factors have a short-depth kernel certificate. Testing their
+    names first leaves the ordinary primality decision to the small factors. -/
+private def certifiedPrime (p : ℕ) : Prop := p = 1148387 ∨ p = 15790321 ∨ p.Prime
+
+private instance (p : ℕ) : Decidable (certifiedPrime p) := by
+  unfold certifiedPrime
+  infer_instance
+
+private theorem certifiedPrime_sound {p : ℕ} (h : certifiedPrime p) : p.Prime := by
+  rcases h with h | h | h
+  · subst p
+    exact PrimeWindows.prime1148387
+  · subst p
+    exact PrimeWindows.prime15790321
+  · exact h
+
 private def checkFactors (D H : ℕ) : List ℕ → Bool
   | [] => true
   | p :: tail =>
-    if p.Prime ∧ (p = 2 ∨ hasMargin D H p) then checkFactors D H tail else false
+    if certifiedPrime p ∧ (p = 2 ∨ hasMargin D H p) then checkFactors D H tail else false
 
 private theorem table_ok (a b c d : Bool) :
     (factors a b c d).prod = 3*chosenProduct a b c d+1 ∧
@@ -64,11 +134,11 @@ private theorem transfer (D H q : ℕ) (hq : q.Prime) (hq2 : q ≠ 2) (xs : List
     omega
   | cons p tail ih =>
     intro hc hd
-    by_cases hp : p.Prime ∧ (p = 2 ∨ hasMargin D H p)
+    by_cases hp : certifiedPrime p ∧ (p = 2 ∨ hasMargin D H p)
     · have ht : checkFactors D H tail = true := by simpa [checkFactors, hp] using hc
       have hprod : q ∣ p * tail.prod := by simpa using hd
       rcases hq.dvd_mul.mp hprod with h | h
-      · have heq : q = p := (Nat.dvd_prime_two_le hp.1 hq.two_le).1 h
+      · have heq : q = p := (Nat.dvd_prime_two_le (certifiedPrime_sound hp.1) hq.two_le).1 h
         subst p
         exact hp.2.resolve_left hq2
       · exact ih ht h
@@ -111,6 +181,7 @@ private def witness : ℕ → ℕ
 private theorem witnesses_checked (j : ℕ) (hl : 5 ≤ j) (hu : j ≤ 13) :
     1 < witness j ∧ witness j ≤ 2^(min 64 (2^j)) ∧
       (residue (witness j) j + 1) % witness j = 0 := by
+  rw [← residue_correct]
   interval_cases j <;> decide +kernel
 
 theorem proper_fermat_divisors (j : ℕ) (hl : 5 ≤ j) (hu : j ≤ 13) :
@@ -150,7 +221,7 @@ private theorem first_totient : Nat.totient 27874645 = 20905984 := by
 
 private theorem second_totient : Nat.totient 2330987557377365 = 1748240668033024 := by
   change Nat.totient (27874645 * 83623937) = _
-  rw [append_prime 27874645 83623937 (by decide) (by decide +kernel),
+  rw [append_prime 27874645 83623937 (by decide) PrimeWindows.prime83623937,
     first_totient] <;> norm_num
 
 /-- For two fresh prime factors, the unit-defect equation becomes a divisor
