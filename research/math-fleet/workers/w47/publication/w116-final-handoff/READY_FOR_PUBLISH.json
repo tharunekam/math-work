@@ -1,5 +1,5 @@
 {
-  "status": "READY_FOR_PUBLISH",
+  "status": "HOLD_EARLIER_COVERING_BATCH_PR",
   "authoritative_packet": "tharunekam/math-work@9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589:research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json",
   "title": "[batch] Prove the two-positive-sign 16-point case of Erdős 107",
   "body_file": "upstream-pr.md",
@@ -433,5 +433,17 @@
     "browser_outcome": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.",
     "local_cli": "Registered executor offline. The main publisher is an authenticated user LaunchAgent; math-work Actions contains its regression suite only.",
     "authorized_cli_command": "python research/math-fleet/workers/w116/delivery/publish_verified_batch.py --manifest research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json --math-work ."
+  },
+  "prior_verification_status": "READY_FOR_PUBLISH",
+  "active_hold": {
+    "record": "research/math-fleet/workers/w47/publication/w116-final-handoff/hold-pr-206831.json",
+    "upstream": "https://github.com/lefttosolve2/open-math-agents/pull/206831",
+    "operations_ref": "2777d96304ade3722a8ba21ec2dacf8a7239bc9b",
+    "release_blocked_by": "verified_release_authorized",
+    "conditions": [
+      "If #206831 merges, verify the canonical parent proof and solver credit, then record the five-file alternate as superseded without claiming a landing for the packet.",
+      "If #206831 closes without a canonical landing, recheck the current upstream tree, all thirteen exclusion paths against open batches and regular PRs, and signed filing history. Resume only when those checks clear and current proof and release inputs are verified.",
+      "If the competing author revises the single-file PR, inspect its new changed paths and canonical status before changing this disposition."
+    ]
   }
 }

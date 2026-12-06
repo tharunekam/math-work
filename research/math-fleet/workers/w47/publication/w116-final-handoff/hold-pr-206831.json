@@ -1,0 +1,74 @@
+{
+  "observed_utc": "2026-12-06 22:57:50 UTC",
+  "status": "HOLD_EARLIER_COVERING_BATCH_PR",
+  "upstream": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/206831",
+    "state": "open",
+    "created": "2026-12-06T09:53:02Z",
+    "author": "manolosake",
+    "head": "a66c216cb195b48d1e592fe44695410b75805d62",
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.lean",
+    "blob": "d5b7f2f6b51807e86d9995da3e223abfdf9f0a7f",
+    "current_canonical": "759dc04327bb6070792d5a507e4486d543b44071"
+  },
+  "current_operations": {
+    "commit": "2777d96304ade3722a8ba21ec2dacf8a7239bc9b",
+    "revision": 3670,
+    "task": {
+      "checkpoint": {
+        "commit": "443ece5cebf71c44cf18b80aad9317b06db39d1a",
+        "path": "research/math-fleet/workers/w9061559/w116/PR-206831-DISPOSITION.json"
+      },
+      "expires_at": null,
+      "generation": 5,
+      "opened_at": "2026-12-05T08:58:06.416467Z",
+      "phase": "blocked",
+      "reason": "Earlier open upstream batch #206831 adds the exact covering direct proof at packet exclusion path proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.lean. Hold the five-file packet while that submission is pending. Re-evaluate only if the competing proof closes without landing and fresh exact-path, signed and batch checks clear, or reconcile canonical attribution if it lands.",
+      "run_id": "w9061559-w116-pr206831-reconciliation"
+    }
+  },
+  "pinned_release": {
+    "packet": "https://github.com/tharunekam/math-work/blob/9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589/research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json",
+    "head": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+    "base": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+    "branch": "batch/w116-erdos107-two-positive-signs",
+    "file_count": 5,
+    "task": "cleanup:publish-w116-erdos107-five-file-batch",
+    "claim_commit": "bc677a03993d1a19af41154f872dca8736af6af8"
+  },
+  "stock_release": {
+    "original_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47496891057",
+    "original_kernel_accepted": 5,
+    "previous_refreshed_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+    "fresh_base": "1743b4754a022edafe476417600df4c0e9a8c30c",
+    "fresh_candidate": "ba4b174c4dd64fa8cbefecb486ba36e6503be361",
+    "fresh_candidate_tree": "fe052505b66b58e1ca27328edf25793d5e7f9fa8",
+    "fresh_lint_passed": 5,
+    "replay": "https://github.com/tharunekam/math-work/actions/runs/47709636913",
+    "replay_observed_utc": "2026-12-06T22:41:26Z",
+    "replay_status_counts": {
+      "queued": 5,
+      "passed": 0,
+      "failed": 0
+    },
+    "replay_scope": "Baseline verification and archival evidence. Passing this replay does not clear the competing open filing."
+  },
+  "operator_disposition": "tharunekam/math-work@443ece5cebf71c44cf18b80aad9317b06db39d1a:research/math-fleet/workers/w9061559/w116/PR-206831-DISPOSITION.json",
+  "publisher": {
+    "repo": "tharunekam/math-work",
+    "main": "6b376fcff5cfd9d87c552b553dfc367e25d5bf65",
+    "path": "tools/oma_publish.py",
+    "git_blob": "856d1b602654165b2bf44158de02b16d30e8c7c0",
+    "authorization": "    operations = f\"{STATE_REF}/operations\"\n    git(math_work, \"fetch\", \"--no-tags\", \"--no-write-fetch-head\", \"origin\",\n        f\"+refs/heads/main:{STATE_REF}/main\", f\"+refs/heads/agent-operations:{operations}\", timeout=65)\n    current = tree(math_work, f\"{STATE_REF}/main\", [VERIFIED_FORK])\n    if current.get(VERIFIED_FORK) != entry[\"release_blob\"]:\n        return False\n    owner = repo_json(math_work, operations, OPERATIONS)[\"tasks\"].get(entry[\"task\"], {})\n    return (owner.get(\"phase\") == \"ready\" and owner.get(\"run_id\") == entry[\"operator\"]\n            and owner.get(\"generation\") == entry[\"generation\"] and owner.get(\"checkpoint\") == entry[\"checkpoint\"]\n            and (owner[\"expires_at\"] is None\n                 or dt.datetime.fromisoformat(owner[\"expires_at\"]) > dt.datetime.now(dt.UTC)))\n\n\ndef verified_fork_inputs_current(math_work, oma, entry, upstream):\n    if not entry[\"release_current\"]:\n        return False\n    paths = set(entry[\"exclusions\"])\n    return (verified_release_authorized(math_work, entry)\n            and not upstream.get(\"checker_changes\")\n            and upstream_paths_known(upstream, paths.union(entry[\"prerequisites\"]))\n            and paths.isdisjoint(upstream[\"files\"])\n            and all(upstream[\"files\"].get(path) == oid for path, oid in entry[\"prerequisites\"].items())\n            and fork_tip(oma, entry[\"branch\"]) == entry[\"head\"] and not existing_pr(entry[\"branch\"])\n            and check_batch_inputs(oma, upstream[\"head\"], entry)\n            and not earlier_paths(paths, include_owner=True) and not site_earliest(paths))\n\n",
+    "all_author_filter": "def verified_fork_current(math_work, oma, entry, upstream, state, state_dir=None, allow_tree_snapshot=False):\n    if not verified_fork_inputs_current(math_work, oma, entry, upstream):\n        return False\n    paths = set(entry[\"exclusions\"])\n    try:\n        return paths.isdisjoint(competing_batch_paths(state))\n    except Unavailable:\n        if state_dir is None:\n            raise\n    try:\n        competing = verified_git_batch_paths(oma, upstream[\"head\"], state_dir, state)\n    except (KeyError, TypeError, IndexError, AttributeError, ValueError) as error:\n        raise Unavailable(\"invalid native batch priority evidence\") from error\n    # A first native fetch can take minutes. Recheck custody, fork, upstream inputs,\n    # and the signed/PR priority indices before allowing the already-checked batch.\n    if not paths.isdisjoint(competing):\n        return False\n    fresh = fetch_upstream(oma, allow_tree_snapshot)\n    return (fresh.get(\"canonical\", fresh[\"head\"]) == upstream.get(\"canonical\", upstream[\"head\"])\n            and verified_fork_inputs_current(math_work, oma, entry, fresh))\n",
+    "pre_filing": "    if entry[\"status\"] in RECHECK and not entry.get(\"verified_fork\"):\n        return False\n    if not allow_submit or entry[\"next_attempt\"] > time.time():\n        return False\n    pinned = entry.get(\"verified_fork\")\n    state_dir = Path(state_file).parent if pinned and state_file is not None else None\n    if pinned and not verified_fork_current(math_work, oma, entry, upstream, state, state_dir, site is not None):\n        entry[\"status\"] = \"verified_fork_hold\"\n        return False\n    if open_paths and set(entry.get(\"exclusions\", entry[\"files\"])).intersection(open_paths):\n        entry[\"status\"] = \"overlapping_pr\"\n        return False\n    if site is None:",
+    "pre_signing": "    if site is not None:\n        if site_earliest(entry[\"files\"]):\n            entry[\"status\"] = \"site_overlap\"\n            return False\n        try:\n            before_post = site.get(\"before_post\")\n            if pinned:\n                def before_post():\n                    return verified_fork_current(math_work, oma, entry, fetch_upstream(oma, True), state, state_dir, True)\n            record = submit_site_batch(oma, entry, site[\"directory\"], site[\"key\"], site[\"limits\"],\n                                       before_post=before_post)\n        except (Unavailable, ValueError, KeyError) as error:\n            failure(entry, error)\n            return True\n        if record is None:\n            entry[\"status\"] = \"verified_fork_hold\" if pinned else \"dependency_recovery_hold\"\n            return False\n        if record[\"state\"] != \"live\":\n            failure(entry, Unavailable(\"Left to Solve switched away from live submission\"))\n            return True\n        entry[\"status\"] = \"site_tracked\"",
+    "pre_direct_pr": "            entry[\"status\"] = \"overlapping_pr\"\n            return False\n    if pinned and not verified_fork_current(math_work, oma, entry, fetch_upstream(oma), state, state_dir):\n        entry[\"status\"] = \"verified_fork_hold\"\n        return False\n    entry.update(status=\"checking_pr_response\", next_attempt=int(time.time()) + INTERVAL)\n    write_json(state_file, state)\n    try:\n        pr = create_pr(entry)",
+    "decision": "The latest operations task is blocked at generation 5 under a new run and checkpoint. The immutable release authorization requires ready, generation 4, and the former run and checkpoint. The machine publisher refreshes and checks all four prerequisites before using the existing intake. Its held disposition precedes either signing or opening a PR. The active all-author batch also covers an excluded ancestor path."
+  },
+  "restart": [
+    "If #206831 merges, verify the canonical parent proof and solver credit, then record the five-file alternate as superseded without claiming a landing for the packet.",
+    "If #206831 closes without a canonical landing, recheck the current upstream tree, all thirteen exclusion paths against open batches and regular PRs, and signed filing history. Resume only when those checks clear and current proof and release inputs are verified.",
+    "If the competing author revises the single-file PR, inspect its new changed paths and canonical status before changing this disposition."
+  ]
+}
