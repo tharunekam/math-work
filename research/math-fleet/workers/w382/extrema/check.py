@@ -79,20 +79,26 @@ def audit(build, name, declarations):
     return seen
 
 
+def pinned_input(name, prior):
+    """Validate the predecessor Git object before applying its accepted Lean 4.33.1 lint repair."""
+    relative, expected = BASE[name]
+    original = (prior / relative).read_bytes()
+    identity = hashlib.sha1(b"blob " + str(len(original)).encode() + b"\0" + original).hexdigest()
+    assert identity == expected, name
+    if name != "AffineCover":
+        return original, original
+    before = "cases e : s i <;> by_cases f : i ∈ points r <;> simp [coefficient, e, f]".encode("utf-8")
+    assert original.count(before) == 1
+    after = before.replace(b"coefficient, e, f", b"coefficient, f")
+    return original, original.replace(before, after)
+
+
 def base_project(data, build, exact):
     from classify import NAMESPACE, ROWS, atom, wrap
     from verify_tables import verify
     assert verify(data / "adaptive/beyond48/classification46.zip") == TABLE
-    for name, (path, blob) in BASE.items():
-        source = data / path
-        content = source.read_bytes()
-        assert hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest() == blob
-        # Lean 4.33.1 reports an unused simp argument in the pinned predecessor.
-        # Keep the original Git identity check above and compile the exact lint repair.
-        if name == "AffineCover":
-            old = "cases e : s i <;> by_cases f : i ∈ points r <;> simp [coefficient, e, f]".encode()
-            assert content.count(old) == 1
-            content = content.replace(old, old.replace(b"coefficient, e, f", b"coefficient, f"))
+    for name in BASE:
+        _, content = pinned_input(name, data)
         (build / (name + ".lean")).write_bytes(content)
     visited = set()
 

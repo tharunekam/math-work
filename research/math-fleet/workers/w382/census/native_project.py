@@ -1,5 +1,4 @@
 """Use the stock source gate and axiom auditor with the pinned native compiler."""
-import hashlib
 import importlib.util
 import json
 import os
@@ -36,14 +35,14 @@ def configure(build, prior, executable):
             return
         destination = build / (module + ".lean")
         if module in stock.BASE:
-            relative, expected = stock.BASE[module]
-            data = (prior / relative).read_bytes()
-            identity = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
-            assert identity == expected, module
+            original, content = stock.pinned_input(module, prior)
             if destination.is_file():
-                assert destination.read_bytes() == data, module
+                current = destination.read_bytes()
+                assert current == original or current == content, module
+                if current != content:
+                    destination.write_bytes(content)
             else:
-                destination.write_bytes(data)
+                destination.write_bytes(content)
         elif not destination.is_file():
             shutil.copyfile(here / (module + ".lean"), destination)
         for dependency in stock.imports(destination):
