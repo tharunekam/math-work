@@ -9,10 +9,10 @@ export function prepareRestrictedClosure(rules) {
     if(!child || child>=bit)throw Error("A substitution must strictly reduce its labels");
     by[k].push(child);indices.set(bit,k);ruleParents|=bit;
   }
-  return (seeds,allowed,eligible)=>{
+  return (seeds,allowed,eligible,possible)=>{
     const viable=by.map(list=>list.filter(child=>!(child&~eligible)));
     const values=[],ancestry=[],seen=new Map,positive=[];
-    function add(m,parent){if(seen.has(m))return;seen.set(m,values.length);values.push(m);ancestry.push(parent);}
+    function add(m,parent){if(seen.has(m)||(possible&&!possible(m)))return;seen.set(m,values.length);values.push(m);ancestry.push(parent);}
     for(const seed of seeds)add(seed,null);
     for(let i=0;i<values.length;i++) {
       const m=values[i];
