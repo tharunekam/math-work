@@ -102,15 +102,20 @@ private theorem representative (row u : List Nat)
   refine List.mem_flatMap.mpr ⟨b,List.mem_filter.mpr ⟨mem _ (by simp),by simpa using hab⟩,?_⟩
   exact List.mem_map.mpr ⟨c,List.mem_filter.mpr ⟨mem _ (by simp),by simpa using hbc⟩,rfl⟩
 
-theorem b3_of_run (row : List Nat) {final : Nat}
-    (hc : run 0 ((triples row).map List.sum)=some final) :
+/-- Any independent certificate of pairwise distinct canonical sums proves B₃. -/
+theorem b3_of_nodup (row : List Nat) (hd : ((triples row).map List.sum).Nodup) :
     PrefixTransplant.B3 (fun x => x ∈ row) := by
   intro u v hu hv hlu hlv he
   obtain ⟨a,ha,pa⟩ := representative row u hu hlu
   obtain ⟨b,hb,pb⟩ := representative row v hv hlv
-  have eq := map_injective List.sum (run_sound hc).1 ha hb (pa.sum_nat.trans (he.trans pb.sum_nat.symm))
+  have eq := map_injective List.sum hd ha hb (pa.sum_nat.trans (he.trans pb.sum_nat.symm))
   subst b
   exact pa.symm.trans pb
+
+theorem b3_of_run (row : List Nat) {final : Nat}
+    (hc : run 0 ((triples row).map List.sum)=some final) :
+    PrefixTransplant.B3 (fun x => x ∈ row) :=
+  b3_of_nodup row (run_sound hc).1
 
 theorem b3_of_pass (row : List Nat)
     (hp : (run 0 ((triples row).map List.sum)).isSome=true) :
@@ -127,4 +132,5 @@ theorem block_step (f : Nat → List (List Nat)) {a s t u : Nat} {xs : List Nat}
   exact h₂
 
 end Erdos41.SortedTripleMask
+#print axioms Erdos41.SortedTripleMask.b3_of_nodup
 #print axioms Erdos41.SortedTripleMask.b3_of_run
