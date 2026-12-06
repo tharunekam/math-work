@@ -4,7 +4,7 @@ import {realizeAxis} from "../n51-diagonal/two_fixed_boundary_projections.mjs";
 
 // Enumerate all first-axis interval schedules whose starts lie in the given
 // windows. A separate skyline reconstruction leaves the other axis free.
-export function largeWindow(side,tiles,radius,{axis="y",budget=200000}={}) {
+export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[]}={}) {
   if(!Number.isSafeInteger(side)||side<1||!Number.isSafeInteger(radius)||radius<0||
       !["x","y"].includes(axis)||!Number.isSafeInteger(budget)||budget<1) throw Error("Invalid bounds");
   const sorted=tiles.slice().sort((a,b)=>b[0]-a[0]);
@@ -13,8 +13,10 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000}={}) {
       labels.reduce((a,k)=>a+k*(k+1),0)!==side*side)throw Error("Invalid inventory");
   const bits=labels.map((_,i)=>1n<<BigInt(i)), id=new Map(bits.map((v,i)=>[v,i]));
   const all=(1n<<BigInt(n))-1n, cap=(1n<<BigInt(side+1))-1n;
-  const lo=sorted.map(t=>Math.max(0,t[at]-radius));
-  const hi=sorted.map(t=>Math.min(side-t[0],t[at]+radius));
+  const free = new Set(freeLabels);
+  if (free.size !== freeLabels.length || [...free].some(k => !labels.includes(k))) throw Error("Invalid unrestricted labels");
+  const lo=sorted.map(t=>free.has(t[0]) ? 0 : Math.max(0,t[at]-radius));
+  const hi=sorted.map(t=>free.has(t[0]) ? side-t[0] : Math.min(side-t[0],t[at]+radius));
   const start=new BigUint64Array(side),expired=new BigUint64Array(side),due=new BigUint64Array(side);
   const eligibleAcross=new BigUint64Array(side), guaranteed=Array.from({length:side},()=>new BigUint64Array(side));
   for(let j=0;j<n;j++) {
