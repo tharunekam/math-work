@@ -56,8 +56,7 @@ theorem translate_isotropic {V : Type} (add : V → V → V)
     (s a b : V) (hss : B s s = false) (hsb : B s b = false)
     (has : B a s = false) (hab : B a b = false) :
     B (add s a) (add s b) = false := by
-  rw [translate_bilinear add B left right s a b, hss, hsb, has, hab]
-  decide
+  rw [translate_bilinear add B left right s a b, hss, hsb, has, hab] <;> decide
 
 theorem zero_slice {I V : Type} (F : V → (I → Bool) → Bool)
     (B : I → V → V → Bool) (add : V → V → V) (s a b : V)
