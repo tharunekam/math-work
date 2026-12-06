@@ -111,7 +111,7 @@ theorem row_surplus_le {n : ℕ} (H : SimpleGraph (Cube n)) (T : Finset (Fin n))
       simpa only [one_mul] using (missing_bounds H x T hi).2
   · have ht : (∑ x : Cube n, missing H x T i) / partnerCount T = volume n - rowMass H i := by
       rw [total_missing H T hi]
-      field_simp [hk.ne'] <;> ring
+      field_simp [hk.ne']
     calc
       2 * rowMass H i - volume n =
           rowMass H i - (∑ x : Cube n, missing H x T i) / partnerCount T := by
