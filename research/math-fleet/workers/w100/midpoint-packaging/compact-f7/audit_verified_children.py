@@ -88,7 +88,7 @@ for path in paths:
     assert hashlib.sha256(data).hexdigest() == registered[path]["sha256"]
 responses = run_batch([
     ("all", base + urllib.parse.urlencode(query)),
-    ("own", base + urllib.parse.urlencode({**query, "by": handle})),
+    ("signed-with-by-filter", base + urllib.parse.urlencode({**query, "by": handle})),
     ("open-pr-all", "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode(query)),
     ("open-pr-others", "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode({**query, "by": handle})),
     ("original-receipt", "https://www.lefttosolve.com/r/44532"),
@@ -109,7 +109,9 @@ for i, path in enumerate(paths):
     status = record.get("status")
     rows[path] = {
         "local_sha256": source["sha256"], "bytes": source["utf8_bytes"], "parent": source["parent"],
-        "signed_all": priority(responses["all"], path), "signed_own": priority(responses["own"], path),
+        "signed_all": priority(responses["all"], path),
+        "signed_with_by_filter": priority(responses["signed-with-by-filter"], path),
+        "by_handle": handle,
         "open_pull_requests": open_pr(responses["open-pr-all"], path),
         "other_open_pull_requests": open_pr(responses["open-pr-others"], path),
         "canonical": "absent" if status == 404 else "present" if status == 200 else "unreadable",
