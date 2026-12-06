@@ -69,10 +69,10 @@ theorem every_subset_deficits {X : Type*} [Fintype X] (A : SimpleGraph X) (M : F
   have b:=SimpleGraph.CliqueFree.comap (SimpleGraph.Embedding.complEquiv emb).isContained blue
   have cv : Fintype.card V=T.card:=Fintype.card_of_finset' T (fun _=>Iff.rfl)
   have cw : Fintype.card W=M.card:=Fintype.card_of_finset' M (fun _=>Iff.rfl)
-  have partial : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+D.card+1:=by
+  have remaining_order : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+D.card+1:=by
     rw [cv,cw]
     omega
-  have internal:=module_order_deficit_le G H touch D.card partial r b
+  have internal:=module_order_deficit_le G H touch D.card remaining_order r b
   have external:=outside_order_bound G H touch r b
   rw [cw] at internal
   rw [cv] at external
