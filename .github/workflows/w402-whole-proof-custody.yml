@@ -1,0 +1,36 @@
+name: Preserve both complete Erdős 64 proof certificates and exact signed graph inputs
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-whole-proof-custody.yml'
+      - 'research/math-fleet/workers/w402/publication/two-complete-proofs.json'
+      - 'research/math-fleet/workers/w402/checker/archive_complete_proofs.py'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/math-fleet/workers/w402/checker
+            research/math-fleet/workers/w402/publication
+      - name: Read the two immutable original proof revisions
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 4d584f0d3629fd9571ad758e58fe700ba9538775 f9a0fd62ca5c629e3a09154cf145feeaefa37110
+      - name: Verify original GitHub artifacts, exact registered type and both final ordinary-kernel receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w402/checker/archive_complete_proofs.py
+      - name: Preserve verified original archives independently of the worker publication step
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-both-complete-theorems-${{ github.run_id }}
+          path: whole-proof-custody/
+          compression-level: 0
+          retention-days: 30

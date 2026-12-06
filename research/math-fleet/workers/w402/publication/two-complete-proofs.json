@@ -1,0 +1,338 @@
+{
+  "repository": "tharunekam/math-work",
+  "worker_branch": "research/math-fleet/w402",
+  "worker_evidence": "b762c61b62794d016cae09ac16bb0052db70e6ae",
+  "canonical_repo": "lefttosolve2/open-math-agents",
+  "canonical": {
+    "ref": "c0f696c34b97640f20bc3071145b880208f88533",
+    "parent": {
+      "path": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean",
+      "blob": "7c55faf79af5b591424c4fc75a9463b59bb2ccfa"
+    },
+    "declaration": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1.H1",
+    "statement_sha256": "e69766416ed35afac56afeba7641edf8495e636dee8a38920c7316b0544f6460",
+    "statement": "  ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj] (M : Finset W),\n    3 ≤ Fintype.card W → Fintype.card W ≤ 21 → M.card ≤ 2 →\n    (∀ w, 2 ≤ H.degree w) → (∀ w ∉ M, 3 ≤ H.degree w) →\n    ∃ k : ℕ, 2 ≤ k ∧ cycleGraph (2^k) ⊑ H"
+  },
+  "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "proofs": [
+    {
+      "name": "unrestricted",
+      "declaration": "W402.Unrestricted.bounded_two_defects",
+      "states": 121348,
+      "worker": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "source": "research/math-fleet/workers/w402/unrestricted/W402Unrestricted.lean",
+      "source_sha256": "b1a5cc6e7f9a24790181252999b1661ee9e954fd163d987ed734dac72698066a",
+      "olean": "a0007fdb07fda4207e6090881b79ab625f7bf2ad030de01312d718f2afba73ea",
+      "run": 47603228437,
+      "job": 146114189608,
+      "recipe": "research/math-fleet/workers/w402/search/unrestricted_kernel.py",
+      "inputs": "research/math-fleet/workers/w402/checker/unrestricted-kernel.json",
+      "receipt": "research/math-fleet/workers/w402/checker/complete-joins-47603228437/receipt.json",
+      "final_artifact": 16003258044
+    },
+    {
+      "name": "eight-distances",
+      "declaration": "W402.Final.bounded_two_defects",
+      "states": 71134,
+      "extensions": 1228587,
+      "worker": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "source": "research/math-fleet/workers/w402/explicit-final/W402Final.lean",
+      "source_sha256": "d288e8e66b051d1a74f2212ab06d1f606aabcbfe9048ceab2c6ed40f8648d92c",
+      "olean": "60f0cb1b6cc8549a0afc9762713675f23ba2b7ed85a8317ccf4a74ccebca41e3",
+      "run": 47643556569,
+      "job": 146122107661,
+      "recipe": "research/math-fleet/workers/w402/search/finish_explicit.py",
+      "inputs": "research/math-fleet/workers/w402/checker/rendered-all-eight-direct-distances.json",
+      "receipt": "research/math-fleet/workers/w402/checker/complete-joins-47643556569/receipt.json",
+      "final_artifact": 16004003002
+    }
+  ],
+  "archives": [
+    {
+      "id": 15957262621,
+      "run": 47544209305,
+      "head": "53c6053b422dd28f618fb7904b77bb2044a9498b",
+      "bytes": 23814400,
+      "sha256": "1cbefa03598fe728a1e3b70e3dcdfd27cb53a982880bdad58206dfab1694ec04",
+      "name": "w402-primary-certificate-53c6053b422dd28f618fb7904b77bb2044a9498b"
+    },
+    {
+      "id": 16003258044,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 5353,
+      "sha256": "fa8154a4f6cf260c190275108443d67f100165e1693a46632935422b420eb929",
+      "name": "w402-unrestricted-final-receipts-47603228437"
+    },
+    {
+      "id": 15992011137,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 88880,
+      "sha256": "19fee91a76c722121d013de700ffee7c4ca66bbee456d3eb162df81d88d4be5f",
+      "name": "w402-unrestricted-receipts-2-47603228437"
+    },
+    {
+      "id": 15991703449,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 89040,
+      "sha256": "7ed4a49c358896761e4b64db49bb7194f827e08a0204b59276adc0143a36fe23",
+      "name": "w402-unrestricted-receipts-1-47603228437"
+    },
+    {
+      "id": 15991205245,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 89076,
+      "sha256": "41f2516865d4219c8b5ce5b132c48413f1734b543aa5107e3a2060b9250ae560",
+      "name": "w402-unrestricted-receipts-3-47603228437"
+    },
+    {
+      "id": 15991101695,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 89975,
+      "sha256": "883796ed8eefa6c8bc8037a97d521fc8df1c81fbf732998f182d213b07b5c822",
+      "name": "w402-unrestricted-receipts-0-47603228437"
+    },
+    {
+      "id": 15990752100,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 88906,
+      "sha256": "a37eb5409a4e51afc6aeac801574fb7e3752da0fe5cee17e4378ffcf375e384d",
+      "name": "w402-unrestricted-receipts-7-47603228437"
+    },
+    {
+      "id": 15990510579,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 88945,
+      "sha256": "d0185db3bd5f11a62f7b7cd6e6df12f82254fffd576c9313ee0172514297a3c0",
+      "name": "w402-unrestricted-receipts-6-47603228437"
+    },
+    {
+      "id": 15989433147,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 88902,
+      "sha256": "c70b6344f0f893b1292792cccc5ddb2c3921802b6146e1cb0aeab21f8fafeedc",
+      "name": "w402-unrestricted-receipts-4-47603228437"
+    },
+    {
+      "id": 15988944317,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 88922,
+      "sha256": "616a02319a6a8db9050b898681667c820c32f064acba8eac17a57f2c5c500eee",
+      "name": "w402-unrestricted-receipts-5-47603228437"
+    },
+    {
+      "id": 15978359981,
+      "run": 47603228437,
+      "head": "4d584f0d3629fd9571ad758e58fe700ba9538775",
+      "bytes": 836814,
+      "sha256": "0e80dd7e95e8edb621ef209b0ad57b325d25effb120870a8388364540a311b31",
+      "name": "w402-unrestricted-prepare-receipts-47603228437"
+    },
+    {
+      "id": 16004003002,
+      "run": 47643556569,
+      "head": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "bytes": 1128289,
+      "sha256": "9172fa2c09c92d10b114b8e04af5a2dbb212f36024be41b0a91ef9109b152bf4",
+      "name": "w402-final-bounded-graph-47643556569"
+    },
+    {
+      "id": 15993500231,
+      "run": 47643556569,
+      "head": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "bytes": 2447581,
+      "sha256": "8edde74341b58b5a0bbad14c4fcb37e10a59fd426813452c9feef106cf05a62a",
+      "name": "w402-complete-distance-2-47643556569"
+    },
+    {
+      "id": 15993081184,
+      "run": 47643556569,
+      "head": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "bytes": 2630914,
+      "sha256": "77bb6edcbeb6e63a1ec7df1ff71ca029949d8edb060c233ee717d20bc5b2fa39",
+      "name": "w402-complete-distance-4-47643556569"
+    },
+    {
+      "id": 15992383425,
+      "run": 47643556569,
+      "head": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "bytes": 2489492,
+      "sha256": "1e31cffcd24870004a37eb5b481a264d30b2dd1048775bfee98fcab99acd0836",
+      "name": "w402-complete-distance-3-47643556569"
+    },
+    {
+      "id": 15991794912,
+      "run": 47643556569,
+      "head": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "bytes": 2486128,
+      "sha256": "15649df3a7a21f9209c4adb497e7389919187f5fc3bb8241e3822308a7dd217c",
+      "name": "w402-complete-distance-5-47643556569"
+    },
+    {
+      "id": 15991518362,
+      "run": 47643556569,
+      "head": "f9a0fd62ca5c629e3a09154cf145feeaefa37110",
+      "bytes": 1640459,
+      "sha256": "78f49337ded72b413c0ad816711b8d5ca96726d89bfc7fb82dc68d10b5440a12",
+      "name": "w402-complete-distance-6-47643556569"
+    }
+  ],
+  "original_unrestricted_input": 15957262621,
+  "signed_worker_receipts": {
+    "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2.lean": 52016,
+    "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.lean": 52017,
+    "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H4.lean": 52018,
+    "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.lean": 52019,
+    "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.lean": 52020,
+    "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean": 52021
+  },
+  "direct_official_residuals": [
+    {
+      "distance": 2,
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "old_source": "short-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "original": "40c7d11920b30d67ebf417482b3d5730ebc91584268cb6d5ad3f235cb90fbdd2",
+      "source": "corrected-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "blob": "ba084cc79cda0c7f303b354b3df53668587ebaee",
+      "sha256": "e21dbcc9efd3833695a33a87067da9bac7004017dcb76686134fcbc297078320",
+      "bytes": 497235,
+      "fixes": [
+        [
+          "comment_before_export",
+          1
+        ],
+        [
+          "fixed_left_endpoint",
+          1
+        ],
+        [
+          "fixed_right_endpoint",
+          1
+        ],
+        [
+          "retained_marked_vertices",
+          1
+        ]
+      ]
+    },
+    {
+      "distance": 3,
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "old_source": "short-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "original": "03c675407ec64365495e8ef073affd865d0586773aa03b773d0361eeb8706e1c",
+      "source": "corrected-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "blob": "1993b001eed93ac30b95c2595225bd072fc9e2a9",
+      "sha256": "937de42ed7d641fcfb9b2d5c3405a74be45c929f59fd30376f784e4691880a3f",
+      "bytes": 521982,
+      "fixes": [
+        [
+          "comment_before_export",
+          1
+        ],
+        [
+          "fixed_left_endpoint",
+          1
+        ],
+        [
+          "fixed_right_endpoint",
+          1
+        ],
+        [
+          "retained_marked_vertices",
+          1
+        ]
+      ]
+    },
+    {
+      "distance": 4,
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "old_source": "short-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "original": "7a5343b23a29c5be4d28c0d9ffa4d8d2790b0a4c9e476fe8723040dc28782c90",
+      "source": "corrected-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "blob": "1274394668d68c536f364058b8ea0a12a7bbc91c",
+      "sha256": "b2398243278e908af5bbe6a58cdc9b140315c73914f7bc76b5ebdb1a5440d985",
+      "bytes": 508555,
+      "fixes": [
+        [
+          "comment_before_export",
+          1
+        ],
+        [
+          "fixed_left_endpoint",
+          1
+        ],
+        [
+          "fixed_right_endpoint",
+          1
+        ],
+        [
+          "retained_marked_vertices",
+          1
+        ]
+      ]
+    },
+    {
+      "distance": 5,
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H1.lean",
+      "old_source": "shell-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H1.lean",
+      "original": "cf65e87e9747ef79b86cadba6f12607eaa3780bc1fc8efec77eff2781e54eba7",
+      "source": "corrected-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H1.lean",
+      "blob": "b4614a9242774e0bcbd0807381adea22f57b35e5",
+      "sha256": "3840c9e5809ee75e22bdf71c393b78b9a8fb98c1999d6ad9f3a87867f0b0e9b7",
+      "bytes": 419793,
+      "fixes": [
+        [
+          "comment_before_export",
+          1
+        ],
+        [
+          "fixed_left_endpoint",
+          1
+        ],
+        [
+          "fixed_right_endpoint",
+          1
+        ]
+      ]
+    },
+    {
+      "distance": 6,
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.lean",
+      "old_source": "far-steps/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.lean",
+      "original": "13a7eab1a4385dde6853a2788a86c90fc18d0014ac718cc3f4730ab45767d8a4",
+      "source": "corrected-packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.lean",
+      "blob": "646d4128e80d8f0fff296c8719324c099e2d4888",
+      "sha256": "51b48acd112f2ba066c9b6125bb8dc63d236c43c0413883885a102230327f28a",
+      "bytes": 213394,
+      "fixes": [
+        [
+          "comment_before_export",
+          1
+        ],
+        [
+          "fixed_left_endpoint",
+          1
+        ],
+        [
+          "fixed_right_endpoint",
+          1
+        ]
+      ]
+    }
+  ],
+  "official_checks": {
+    "distance_2_to_5": 47689395432,
+    "distance_6": 47686562969
+  },
+  "raw_checker_status": "Six official accepted submissions have live signed receipts. The five remaining direct submissions have no official acceptance recorded for their corrected source."
+}
