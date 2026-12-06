@@ -30,12 +30,19 @@ theorem adjacent_pair_forced_high_word (R b : Nat) (large : 4 ≤ R)
     rw [threeForcedPrefix_formula]
     dsimp [M]
     grind
+  have target_eq : A+B*2^(K+R+(R+4+b)) = adjacentPairTarget R b := by
+    have exponent : K+R+(R+4+b) = 5*R+8+b := by dsimp [K]; omega
+    dsimp only [adjacentPairTarget, A, B, M]
+    rw [exponent]
   have extension := adjacent_pair_skip_to_high R b (by omega) completion
+  have initial : Extends q K (A+B*2^(K+R+(R+4+b))) := by
+    rw [target_eq]
+    simpa only [q, K] using extension
   have high := high_word_offset_nine q K R (2*R+4) (R+4+b) A B 24
     (18+64*M+432*M*M+1536*M*M*M) large (by dsimp [K];omega)
-    first second
-    (by simpa only [K,show (3*R+4)+R+(R+4+b)=5*R+8+b by omega] using extension)
-  simpa only [K,show 3*R+4+R=4*R+4 by omega] using high
+    first second initial
+  rw [target_eq] at high
+  simpa only [q, K, show 3*R+4+R=4*R+4 by omega] using high
 
 theorem adjacent_pair_forced_leading (R b : Nat) (large : 4 ≤ R)
     (completion : Extends (fun _ => 1) 1 (adjacentPairTarget R b)) :
