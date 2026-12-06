@@ -55,10 +55,10 @@ abbrev AllowedCount (n : ℕ) := n ≠ 1 ∧ n ≠ 4
 abbrev RowLegal (m : Fin 1024) :=''']
 for j,q in enumerate(Q):
     idx=[PAIRS.index(p) for p in combinations(q,2)];sm=' + '.join([*(f'bit m.val {i}' for i in idx),str(int(q in EDGES))]);rows.append('  AllowedCount ('+sm+')'+(' ∧' if j+1<len(Q) else ''))
-rows+=['','theorem clean_row (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))', '    (fixed : HeavyFixed H) (a : Fin 4) : RowLegal (rowMask (W390FaceLaw.bit H) a) := by','  let e := W390FaceLaw.bit H', '  refine ⟨'+', '.join('?_ ' for q in Q).replace(' ,',',').strip()+'⟩']
+rows+=['','theorem clean_row (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))', '    (fixed : HeavyFixed H) (a : Fin 4) : RowLegal (rowMask (W390FaceLaw.bit H) a) := by','  let e := W390FaceLaw.bit H', '  have row (i : ℕ) (hi : i < 10) : bit (rowMask (W390FaceLaw.bit H) a).val i =', '      (e (light a) (pairAt ⟨i, hi⟩).1 (pairAt ⟨i, hi⟩).2 : ℕ) := row_bit _ a ⟨i, hi⟩', '  refine ⟨'+', '.join('?_ ' for q in Q).replace(' ,',',').strip()+'⟩']
 for q in Q:
     nums=numerals(q);b=int(q in EDGES);idx=[PAIRS.index(p) for p in combinations(q,2)];
-    rows.extend([f'  · have h : (e {nums} : ℕ) = {b} :=',f'      (heavy_bit H fixed {nums} (by decide) (by decide)).trans (by decide +kernel)',f'    have k := law (light a) {nums}',f'    change AllowedCount ('+' + '.join([*(f'(e (light a) {numerals(p)} : ℕ)' for p in combinations(q,2)),f'(e {nums} : ℕ)'])+') at k', '    rw [h] at k', '    rw ['+', '.join(f'row_bit (W390FaceLaw.bit H) a ({i} : Fin 10)' for i in idx)+']','    exact k'])
+    rows.extend([f'  · have h : (e {nums} : ℕ) = {b} :=',f'      (heavy_bit H fixed {nums} (by decide) (by decide)).trans (by decide +kernel)',f'    have k := law (light a) {nums}',f'    change AllowedCount ('+' + '.join([*(f'(e (light a) {numerals(p)} : ℕ)' for p in combinations(q,2)),f'(e {nums} : ℕ)'])+') at k', '    rw [h] at k', '    rw ['+', '.join(f'row {i} (by decide)' for i in idx)+']','    exact k'])
 for a,row in enumerate(ROWS):
     rows+=['',f'abbrev Allowed{a} (m : Fin 1024) := '+' ∨ '.join(f'm = {m}' for m,_ in row),f'theorem row_options_{a} : ∀ m : Fin 1024, RowLegal m → rowCost {a} m < {CAP} → Allowed{a} m := by', '  decide +kernel']
 rows+=['','/-- The twelve and only subthreshold combinations of the four affordable clean rows. -/','abbrev ShortProfile (a b c d : Fin 1024) :=']

@@ -144,12 +144,14 @@ private theorem reject {e : Signal} (law : W390LinkVC.CleanLaw e) (a b c d : Ver
   exact bad.elim legal.1 legal.2
 
 private theorem zero_of_not_one {b : Fin 2} (h : (b : ℕ) = 1 → False) : (b : ℕ) = 0 := by
-  have hb := b.isLt
-  omega
+  fin_cases b
+  · rfl
+  · exact (h rfl).elim
 
 private theorem one_of_not_zero {b : Fin 2} (h : (b : ℕ) = 0 → False) : (b : ℕ) = 1 := by
-  have hb := b.isLt
-  omega
+  fin_cases b
+  · exact (h rfl).elim
+  · rfl
 
 private theorem split_face (b : Fin 2) (z : (b : ℕ) = 0 → False)
     (o : (b : ℕ) = 1 → False) : False := o (one_of_not_zero z)
@@ -174,7 +176,10 @@ def generate(destination):
             raise ValueError(f'Certificate {index} used an unidentified initial bit')
         rows.append(f'theorem excluded_{index} (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))')
         rows.append('    (_fixed : HeavyFixed H)')
-        rows.extend(f'    (r{a} : rowMask (W390FaceLaw.bit H) {a} = {m})' for a, m in enumerate(profile))
+        used_rows = {t[0] for t in used}
+        for a, m in enumerate(profile):
+            name = f'r{a}' if a in used_rows else f'_r{a}'
+            rows.append(f'    ({name} : rowMask (W390FaceLaw.bit H) {a} = {m})')
         rows[-1] += ' : False := by'
         rows.append('  let e : Signal := W390FaceLaw.bit H')
         for t in sorted(used):

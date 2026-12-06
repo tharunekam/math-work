@@ -106,8 +106,17 @@ theorem single_edge_count {n : ℕ} (e : Finset (Fin n)) (he : e.card = 3) :
   have eqn : singleFour {e} =
       ((Finset.univ : Finset (Fin n)).powersetCard 4).filter (e ⊆ ·) := by
     ext S
-    by_cases sub : e ⊆ S <;>
-      simp [mem_singleFour, Finset.hypergraphInduce, Finset.mem_powersetCard, sub]
+    by_cases sub : e ⊆ S
+    · have hf : ({e} : Finset (Finset (Fin n))).filter (· ⊆ S) = {e} := by
+        apply Finset.filter_eq_self.mpr
+        intro t ht
+        simpa only [Finset.mem_singleton.mp ht] using sub
+      simp [mem_singleFour, Finset.hypergraphInduce, Finset.mem_powersetCard, hf, sub]
+    · have hf : ({e} : Finset (Finset (Fin n))).filter (· ⊆ S) = ∅ := by
+        apply Finset.filter_eq_empty_iff.mpr
+        intro t ht
+        simpa only [Finset.mem_singleton.mp ht] using sub
+      simp [mem_singleFour, Finset.hypergraphInduce, Finset.mem_powersetCard, hf, sub]
   rw [eqn]
   exact extensions e he
 

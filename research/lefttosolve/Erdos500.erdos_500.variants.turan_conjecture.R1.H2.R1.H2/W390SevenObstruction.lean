@@ -34,8 +34,44 @@ private theorem incompatible : ∀ a b c d u v s t : Fin 2,
     Legal (0 + s.val + t.val + 0) →
     Legal (c.val + s.val + 1 + 1) →
     Legal (d.val + t.val + 1 + 1) → False := by
-  unfold Legal
-  decide +kernel
+  intro a b c d u v s t hu hv hab hau hbv hcd hst hcs hdt
+  have same : s.val = t.val := by
+    have hs := s.isLt
+    have ht := t.isLt
+    have h := hst.1
+    omega
+  by_cases hs : s.val = 0
+  · have hu1 : u.val = 1 := by
+      have h := hu.1
+      have hi := u.isLt
+      omega
+    have hv1 : v.val = 1 := by
+      have h := hv.1
+      have hi := v.isLt
+      omega
+    have ha0 : a.val = 0 := by
+      have h := hau.2
+      have hi := a.isLt
+      omega
+    have hb0 : b.val = 0 := by
+      have h := hbv.2
+      have hi := b.isLt
+      omega
+    have h := hab.1
+    omega
+  · have hs1 : s.val = 1 := by
+      have hi := s.isLt
+      omega
+    have hc0 : c.val = 0 := by
+      have h := hcs.2
+      have hi := c.isLt
+      omega
+    have hd0 : d.val = 0 := by
+      have h := hdt.2
+      have hi := d.isLt
+      omega
+    have h := hcd.1
+    omega
 
 /-- Nine nonpivot quartets suffice to exclude the given pivot link. -/
 def coreQuartets : Finset (Finset (Fin 7)) :=

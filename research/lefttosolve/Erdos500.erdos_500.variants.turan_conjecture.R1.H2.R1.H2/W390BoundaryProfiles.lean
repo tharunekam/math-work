@@ -26,76 +26,78 @@ abbrev RowLegal (m : Fin 1024) :=
 theorem clean_row (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))
     (fixed : HeavyFixed H) (a : Fin 4) : RowLegal (rowMask (W390FaceLaw.bit H) a) := by
   let e := W390FaceLaw.bit H
+  have row (i : ℕ) (hi : i < 10) : bit (rowMask (W390FaceLaw.bit H) a).val i =
+      (e (light a) (pairAt ⟨i, hi⟩).1 (pairAt ⟨i, hi⟩).2 : ℕ) := row_bit _ a ⟨i, hi⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have h : (e 4 5 6 : ℕ) = 0 :=
       (heavy_bit H fixed 4 5 6 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 4 5 6
     change AllowedCount ((e (light a) 4 5 : ℕ) + (e (light a) 4 6 : ℕ) + (e (light a) 5 6 : ℕ) + (e 4 5 6 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (0 : Fin 10), row_bit (W390FaceLaw.bit H) a (1 : Fin 10), row_bit (W390FaceLaw.bit H) a (4 : Fin 10)]
+    rw [row 0 (by decide), row 1 (by decide), row 4 (by decide)]
     exact k
   · have h : (e 4 5 7 : ℕ) = 0 :=
       (heavy_bit H fixed 4 5 7 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 4 5 7
     change AllowedCount ((e (light a) 4 5 : ℕ) + (e (light a) 4 7 : ℕ) + (e (light a) 5 7 : ℕ) + (e 4 5 7 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (0 : Fin 10), row_bit (W390FaceLaw.bit H) a (2 : Fin 10), row_bit (W390FaceLaw.bit H) a (5 : Fin 10)]
+    rw [row 0 (by decide), row 2 (by decide), row 5 (by decide)]
     exact k
   · have h : (e 4 5 8 : ℕ) = 0 :=
       (heavy_bit H fixed 4 5 8 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 4 5 8
     change AllowedCount ((e (light a) 4 5 : ℕ) + (e (light a) 4 8 : ℕ) + (e (light a) 5 8 : ℕ) + (e 4 5 8 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (0 : Fin 10), row_bit (W390FaceLaw.bit H) a (3 : Fin 10), row_bit (W390FaceLaw.bit H) a (6 : Fin 10)]
+    rw [row 0 (by decide), row 3 (by decide), row 6 (by decide)]
     exact k
   · have h : (e 4 6 7 : ℕ) = 0 :=
       (heavy_bit H fixed 4 6 7 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 4 6 7
     change AllowedCount ((e (light a) 4 6 : ℕ) + (e (light a) 4 7 : ℕ) + (e (light a) 6 7 : ℕ) + (e 4 6 7 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (1 : Fin 10), row_bit (W390FaceLaw.bit H) a (2 : Fin 10), row_bit (W390FaceLaw.bit H) a (7 : Fin 10)]
+    rw [row 1 (by decide), row 2 (by decide), row 7 (by decide)]
     exact k
   · have h : (e 4 6 8 : ℕ) = 1 :=
       (heavy_bit H fixed 4 6 8 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 4 6 8
     change AllowedCount ((e (light a) 4 6 : ℕ) + (e (light a) 4 8 : ℕ) + (e (light a) 6 8 : ℕ) + (e 4 6 8 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (1 : Fin 10), row_bit (W390FaceLaw.bit H) a (3 : Fin 10), row_bit (W390FaceLaw.bit H) a (8 : Fin 10)]
+    rw [row 1 (by decide), row 3 (by decide), row 8 (by decide)]
     exact k
   · have h : (e 4 7 8 : ℕ) = 1 :=
       (heavy_bit H fixed 4 7 8 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 4 7 8
     change AllowedCount ((e (light a) 4 7 : ℕ) + (e (light a) 4 8 : ℕ) + (e (light a) 7 8 : ℕ) + (e 4 7 8 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (2 : Fin 10), row_bit (W390FaceLaw.bit H) a (3 : Fin 10), row_bit (W390FaceLaw.bit H) a (9 : Fin 10)]
+    rw [row 2 (by decide), row 3 (by decide), row 9 (by decide)]
     exact k
   · have h : (e 5 6 7 : ℕ) = 0 :=
       (heavy_bit H fixed 5 6 7 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 5 6 7
     change AllowedCount ((e (light a) 5 6 : ℕ) + (e (light a) 5 7 : ℕ) + (e (light a) 6 7 : ℕ) + (e 5 6 7 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (4 : Fin 10), row_bit (W390FaceLaw.bit H) a (5 : Fin 10), row_bit (W390FaceLaw.bit H) a (7 : Fin 10)]
+    rw [row 4 (by decide), row 5 (by decide), row 7 (by decide)]
     exact k
   · have h : (e 5 6 8 : ℕ) = 1 :=
       (heavy_bit H fixed 5 6 8 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 5 6 8
     change AllowedCount ((e (light a) 5 6 : ℕ) + (e (light a) 5 8 : ℕ) + (e (light a) 6 8 : ℕ) + (e 5 6 8 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (4 : Fin 10), row_bit (W390FaceLaw.bit H) a (6 : Fin 10), row_bit (W390FaceLaw.bit H) a (8 : Fin 10)]
+    rw [row 4 (by decide), row 6 (by decide), row 8 (by decide)]
     exact k
   · have h : (e 5 7 8 : ℕ) = 1 :=
       (heavy_bit H fixed 5 7 8 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 5 7 8
     change AllowedCount ((e (light a) 5 7 : ℕ) + (e (light a) 5 8 : ℕ) + (e (light a) 7 8 : ℕ) + (e 5 7 8 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (5 : Fin 10), row_bit (W390FaceLaw.bit H) a (6 : Fin 10), row_bit (W390FaceLaw.bit H) a (9 : Fin 10)]
+    rw [row 5 (by decide), row 6 (by decide), row 9 (by decide)]
     exact k
   · have h : (e 6 7 8 : ℕ) = 0 :=
       (heavy_bit H fixed 6 7 8 (by decide) (by decide)).trans (by decide +kernel)
     have k := law (light a) 6 7 8
     change AllowedCount ((e (light a) 6 7 : ℕ) + (e (light a) 6 8 : ℕ) + (e (light a) 7 8 : ℕ) + (e 6 7 8 : ℕ)) at k
     rw [h] at k
-    rw [row_bit (W390FaceLaw.bit H) a (7 : Fin 10), row_bit (W390FaceLaw.bit H) a (8 : Fin 10), row_bit (W390FaceLaw.bit H) a (9 : Fin 10)]
+    rw [row 7 (by decide), row 8 (by decide), row 9 (by decide)]
     exact k
 
 abbrev Allowed0 (m : Fin 1024) := m = 420 ∨ m = 492 ∨ m = 840 ∨ m = 932

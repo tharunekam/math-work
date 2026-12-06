@@ -132,6 +132,6 @@ theorem bad_count (c : V → Fin 4) (pos : ∀ i, 0 < Fintype.card (Fiber c i))
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro S hs
     have projected := ((W390BlowupCounts.mem_single_pull c A hA S).mp hs).2
-    simpa [singleFour_eq, h] using projected
+    simp [singleFour_eq, h] at projected
 
 end W390FourPart

@@ -59,8 +59,9 @@ theorem four_slot_single_mean {n : ℕ} (G : Finset (Finset (Fin n)))
       _ = ∑ s : Fin 4 → Fin n, ((if Finset.univ.image s ∈ W390.singleFour G then 1 else 0 : ℕ) : ℝ) := by
         apply Finset.sum_congr rfl
         intro s _
-        rw [four_pull_one s G hG]
-        split <;> norm_num
+        by_cases one : (W390Clone.pull s G).card = 1
+        · simp only [if_pos one, if_pos ((four_pull_one s G hG).mp one), Nat.cast_one]
+        · simp only [if_neg one, if_neg (fun h => one ((four_pull_one s G hG).mpr h)), Nat.cast_zero]
       _ = _ := by exact_mod_cast natural
   rw [W251Sampling.extensionAverage, eq]
 
@@ -109,7 +110,7 @@ private theorem sum_from_slots {n : ℕ} (B : Finset (Finset (Fin n)))
     _ = n ^ 2 * ∑ r : Fin 4 → Fin n, test r := by
       rw [Fintype.sum_prod_type]
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
-        hC, nsmul_eq_mul, ← Finset.mul_sum]
+        hC, nsmul_eq_mul, ← Finset.mul_sum, Nat.cast_id]
     _ = _ := congrArg (fun z => n ^ 2 * z) (sum_four_images B hB)
 
 /-- Count pairs of a six-slot map and an induced one-edge quartet of its pullback.
@@ -161,6 +162,5 @@ theorem mean_single_pull {n : ℕ} (hn : 0 < n) (G : Finset (Finset (Fin n)))
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   rw [W251Sampling.extensionAverage, sum]
   field_simp [hn']
-  ring
 
 end W390DefectExpectation

@@ -24,7 +24,7 @@ BASE_ROWS = (492, 658, 914, 121)
 SIZES = (564, 1081, 1081, 690, 237, 237, 395, 120, 288)
 CUTOFF = 122974560
 LEGAL = {0, 2, 3}
-HELPERS_SHA256 = 'c270327453d6d63c2355607d021436da268f517431c52ef7bbdb56fab2475654'
+HELPERS_SHA256 = '2dcc0c5b7f4b0319712896f6065f3141f408b0349f0aecdd8f61b85877a7831a'
 CLOSING = 'end W390WeightedBoundary\n'
 
 
@@ -166,7 +166,46 @@ def replay_source(source):
         lines = case.strip().splitlines()
         head = [f'{i} (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))',
                 '    (_fixed : HeavyFixed H)']
-        head.extend(f'    (r{a} : rowMask (W390FaceLaw.bit H) {a} = {m})' for a, m in enumerate(masks))
+        used_rows = set(re.findall(r'extract_bit e (\d) \d+ r\d
+        head[-1] += ' : False := by'
+        head.append('  let e : Signal := W390FaceLaw.bit H')
+        require(lines[:len(head)] == head, f'Incorrect statement of excluded_{i}')
+        counts = replay_body(lines[len(head):], masks)
+        middle, completed = completion_count(masks)
+        require(completed == 0, f'Found a completion of excluded_{i}')
+        rows.append(dict(index=i, masks=masks, **counts, middle_assignments=middle, clean_completions=completed))
+    totals = {k: sum(row[k] for row in rows) for k in ('boundary_bits', 'unit_steps', 'binary_splits',
+              'contradiction_leaves', 'middle_assignments', 'clean_completions')}
+    return dict(source=source.name, source_sha256=digest(contents), source_bytes=len(contents),
+                helpers_sha256=HELPERS_SHA256, valid_masks_per_row=valid, eligible_profiles=len(expected),
+                boundary_cost_strictly_below=CUTOFF, totals=totals, profiles=rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', nargs='?', type=Path, default=HERE.parent / 'W390BoundaryNoExtension.lean')
+    parser.add_argument('--generator', type=Path, default=HERE / 'boundary_no_extension.py')
+    parser.add_argument('--replay-only', action='store_true', help='Skip regeneration and inspect the supplied proof')
+    args = parser.parse_args()
+    result = replay_source(args.source)
+    if not args.replay_only:
+        generator = args.generator.resolve()
+        with TemporaryDirectory() as work:
+            copy = Path(work) / args.source.name
+            subprocess.run([sys.executable, str(generator), str(copy)], cwd=work, check=True,
+                           stdout=subprocess.DEVNULL)
+            require(copy.read_bytes() == args.source.read_bytes(), 'Generated Lean source differs')
+            result['regeneration'] = dict(generator=generator.name, generator_sha256=digest(generator.read_bytes()),
+                                          byte_identical=True)
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
+, case, re.MULTILINE))
+        for a, m in enumerate(masks):
+            name = f'r{a}' if str(a) in used_rows else f'_r{a}'
+            head.append(f'    ({name} : rowMask (W390FaceLaw.bit H) {a} = {m})')
         head[-1] += ' : False := by'
         head.append('  let e : Signal := W390FaceLaw.bit H')
         require(lines[:len(head)] == head, f'Incorrect statement of excluded_{i}')

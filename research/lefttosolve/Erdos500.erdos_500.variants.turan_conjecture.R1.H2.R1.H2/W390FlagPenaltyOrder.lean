@@ -103,7 +103,9 @@ private theorem high_nonempty {m : ℕ} (hm : nonemptyQuads m = true) :
   have hfull := List.all_eq_true.mp hm (shiftQuad q) hmem
   rcases q with ⟨a,b,c,d⟩
   change decide (0 < quadSize m (10+a,10+b,10+c,10+d)) = true at hfull
-  simpa only [quadSize, high_bit] using hfull
+  apply decide_eq_true
+  have positive : 0 < quadSize m (10+a,10+b,10+c,10+d) := of_decide_eq_true hfull
+  simpa only [quadSize, high_bit] using positive
 
 private theorem high_moves_valid : highMoves.all (fun v => decide
     (v.perm.Perm (List.range 6) ∧ v.lowBits.length = 10 ∧

@@ -84,7 +84,7 @@ theorem landmark_parameters_sharp {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     exact Nat.lt_floor_add_one _
   refine ⟨hk, hρ, hρ1, hτ, hm, hq, hm3, hδ, ?_⟩
   intro n hn
-  have hcast : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hcast : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (show N ≤ n from hn)
   have hng := ((le_max_left (1 / γ) (1 / ρ)).trans_lt hN).trans_le hcast
   have hnr := ((le_max_right (1 / γ) (1 / ρ)).trans_lt hN).trans_le hcast
   have hpos := (div_pos one_pos hγ).trans hng

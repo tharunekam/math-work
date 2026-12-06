@@ -54,7 +54,7 @@ private theorem symmetrize_pull {n : ℕ} (G : Finset (Finset (Fin n))) (s : Fin
   congr 1
   apply Finset.sum_congr rfl
   intro σ _
-  exact_mod_cast sample_score_pull G s σ
+  exact congrArg (fun z : ℤ => (z : ℝ)) (sample_score_pull G s σ)
 
 private theorem undo_image (f g : Fin 6 → Fin 6) (inv : ∀ x, g (f x) = x)
     (Q : Finset (Fin 6)) : (Q.image f).image g = Q := by

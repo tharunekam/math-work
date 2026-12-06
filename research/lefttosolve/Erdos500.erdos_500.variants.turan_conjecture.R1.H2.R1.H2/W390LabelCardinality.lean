@@ -17,7 +17,7 @@ theorem anchorLabel_card (k l m : ℕ) :
     Fintype.card (AnchorLabel k l m) =
       ((m + 1) * 2 ^ m) ^ (k + l) * 2 ^ (k * l) := by
   simp only [AnchorLabel, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin,
-    Fintype.card_bool, rowLabel_card]
+    Fintype.card_bool, Fintype.card_option]
   rw [pow_add ((m + 1) * 2 ^ m) k l, pow_mul (2 : ℕ) k l]
   exact (Nat.mul_assoc _ _ _).symm
 

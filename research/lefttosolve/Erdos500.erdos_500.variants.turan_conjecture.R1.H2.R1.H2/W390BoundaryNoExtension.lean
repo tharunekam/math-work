@@ -17,12 +17,14 @@ private theorem reject {e : Signal} (law : W390LinkVC.CleanLaw e) (a b c d : Ver
   exact bad.elim legal.1 legal.2
 
 private theorem zero_of_not_one {b : Fin 2} (h : (b : ℕ) = 1 → False) : (b : ℕ) = 0 := by
-  have hb := b.isLt
-  omega
+  fin_cases b
+  · rfl
+  · exact (h rfl).elim
 
 private theorem one_of_not_zero {b : Fin 2} (h : (b : ℕ) = 0 → False) : (b : ℕ) = 1 := by
-  have hb := b.isLt
-  omega
+  fin_cases b
+  · exact (h rfl).elim
+  · rfl
 
 private theorem split_face (b : Fin 2) (z : (b : ℕ) = 0 → False)
     (o : (b : ℕ) = 1 → False) : False := o (one_of_not_zero z)
@@ -496,9 +498,9 @@ theorem excluded_1 (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))
 theorem excluded_2 (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))
     (_fixed : HeavyFixed H)
     (r0 : rowMask (W390FaceLaw.bit H) 0 = 492)
-    (r1 : rowMask (W390FaceLaw.bit H) 1 = 658)
+    (_r1 : rowMask (W390FaceLaw.bit H) 1 = 658)
     (r2 : rowMask (W390FaceLaw.bit H) 2 = 822)
-    (r3 : rowMask (W390FaceLaw.bit H) 3 = 121) : False := by
+    (_r3 : rowMask (W390FaceLaw.bit H) 3 = 121) : False := by
   let e : Signal := W390FaceLaw.bit H
   have h046 : (e 0 4 6 : ℕ) = 0 := extract_bit e 0 1 r0
   have h047 : (e 0 4 7 : ℕ) = 1 := extract_bit e 0 2 r0
@@ -527,7 +529,7 @@ theorem excluded_3 (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))
     (_fixed : HeavyFixed H)
     (r0 : rowMask (W390FaceLaw.bit H) 0 = 492)
     (r1 : rowMask (W390FaceLaw.bit H) 1 = 658)
-    (r2 : rowMask (W390FaceLaw.bit H) 2 = 914)
+    (_r2 : rowMask (W390FaceLaw.bit H) 2 = 914)
     (r3 : rowMask (W390FaceLaw.bit H) 3 = 57) : False := by
   let e : Signal := W390FaceLaw.bit H
   have h045 : (e 0 4 5 : ℕ) = 0 := extract_bit e 0 0 r0
@@ -794,7 +796,7 @@ theorem excluded_5 (H : Graph) (law : W390LinkVC.CleanLaw (W390FaceLaw.bit H))
     (_fixed : HeavyFixed H)
     (r0 : rowMask (W390FaceLaw.bit H) 0 = 492)
     (r1 : rowMask (W390FaceLaw.bit H) 1 = 658)
-    (r2 : rowMask (W390FaceLaw.bit H) 2 = 914)
+    (_r2 : rowMask (W390FaceLaw.bit H) 2 = 914)
     (r3 : rowMask (W390FaceLaw.bit H) 3 = 127) : False := by
   let e : Signal := W390FaceLaw.bit H
   have h045 : (e 0 4 5 : ℕ) = 0 := extract_bit e 0 0 r0

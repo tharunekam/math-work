@@ -62,7 +62,8 @@ theorem vertexTriple_range :
 
 theorem vertexTriple_injective : Function.Injective vertexTriple := by
   have card : (Finset.univ.image vertexTriple).card = (Finset.univ : Finset (Fin 84)).card := by
-    rw [vertexTriple_range, Finset.card_powersetCard] <;> decide
+    rw [vertexTriple_range, Finset.card_powersetCard]
+    decide
   have inj := Finset.card_image_iff.mp card
   exact fun i j eq => inj (Finset.mem_univ i) (Finset.mem_univ j) eq
 

@@ -29,7 +29,9 @@ theorem total_isLeast (c : V → Fin 4) (A : Finset (Finset (Fin 4)))
     have largest (i : Fin 4) : Fintype.card (Fiber c i) ≤ Fintype.card (Fiber c m) :=
       peak i (Finset.mem_univ i)
     have maxeq : largestClass c = Fintype.card (Fiber c m) := by
-      exact le_antisymm (Finset.sup_le peak) (Finset.le_sup hm)
+      change (Finset.univ.sup (fun j : Fin 4 => Fintype.card (Fiber c j))) = _
+      exact le_antisymm (Finset.sup_le peak)
+        (Finset.le_sup (f := fun j : Fin 4 => Fintype.card (Fiber c j)) hm)
     obtain ⟨H, hH, clean, cost, lowerBound⟩ := exact_repair_cost c occupied m largest A hA
     have value :
         (if A.card = 1 ∨ A.card = 4 then weight c (face m) else 0) = repairDistance c A := by
@@ -38,7 +40,7 @@ theorem total_isLeast (c : V → Fin 4) (A : Finset (Finset (Fin 4)))
     refine ⟨⟨H, hH, clean, cost⟩, ?_⟩
     rintro t ⟨B, hB, hc, rfl⟩
     exact lowerBound B hB hc
-  · push_neg at occupied
+  · push Not at occupied
     obtain ⟨i, hi⟩ := occupied
     have zero : Fintype.card (Fiber c i) = 0 := by omega
     have missing (x : V) : c x ≠ i := by

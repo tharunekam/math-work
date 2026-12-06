@@ -44,7 +44,8 @@ theorem sum_deletions (w : ℕ → ℤ) (G : Finset (Finset (Fin 7))) :
     have q4 := (Finset.mem_powersetCard.mp hQ).2
     have h := Finset.card_filter_powersetCard_subset Q Finset.univ 6 (Finset.subset_univ _)
       (show Q.card ≤ 6 by omega)
-    simpa only [A, Finset.card_univ, Fintype.card_fin, q4] using h
+    simpa only [A, Finset.card_univ, Fintype.card_fin, q4,
+      show ((7 - 4 : ℕ).choose (6 - 4)) = 3 by decide] using h
   calc
     _ = ∑ U ∈ A, ∑ Q ∈ B, if Q ⊆ U then g Q else 0 :=
       Finset.sum_congr rfl fun U _ => inside U
@@ -53,8 +54,10 @@ theorem sum_deletions (w : ℕ → ℤ) (G : Finset (Finset (Fin 7))) :
       apply Finset.sum_congr rfl
       intro Q hQ
       rw [← Finset.sum_filter]
-      simp [mult Q hQ, nsmul_eq_mul]
-    _ = _ := by rw [← Finset.mul_sum]
+      simp [mult Q hQ]
+    _ = _ := by
+      change (∑ Q ∈ B, (3 : ℤ) * g Q) = 3 * ∑ Q ∈ B, g Q
+      rw [Finset.mul_sum]
 
 /-- A strictly negative seven-vertex value has a strictly negative six-vertex chart. -/
 theorem negative_chart (w : ℕ → ℤ) (G : Finset (Finset (Fin 7)))

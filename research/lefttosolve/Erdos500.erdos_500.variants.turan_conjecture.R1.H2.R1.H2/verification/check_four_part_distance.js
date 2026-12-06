@@ -95,8 +95,37 @@ function checkOrder(n) {
     pullbacksChecked: checks, positiveClassChecks, distinctPullbacks: observed.size};
 }
 
+function checkEnvelopes(maxOrder) {
+  let sizeProfiles = 0, occupiedProfiles = 0, lowerEqualities = 0, upperEqualities = 0;
+  for (let ia = 0; 4 * ia <= maxOrder; ia++) {
+    for (let ib = ia; ia + 3 * ib <= maxOrder; ib++) {
+      for (let ic = ib; ia + ib + 2 * ic <= maxOrder; ic++) {
+        for (let id = ic; ia + ib + ic + id <= maxOrder; id++) {
+          const [a, b, c, d] = [ia, ib, ic, id].map(BigInt);
+          const n = a + b + c + d, edits = a*b*c, quartets = edits*d;
+          const lower = edits**4n - (edits*n - 3n*quartets)*quartets**2n;
+          const upper = (edits*n - quartets)**3n - 27n*edits**4n;
+          const x = b-a, y = c-b;
+          const lowerFactors = edits**3n*((d-a)*(d-b)*c + d*(d-c)*((d-a)+(d-b)));
+          const upperFactors = edits**3n*(9n*a*(x*x+x*y+y*y) + (2n*x+y)**3n);
+          if (lower < 0n || upper < 0n || lower !== lowerFactors || upper !== upperFactors)
+            throw Error("invalid envelope at class sizes " + [a,b,c,d].join(","));
+          sizeProfiles++;
+          if (ia === 0) continue;
+          occupiedProfiles++;
+          if ((lower === 0n) !== (ib === id) || (upper === 0n) !== (ia === ic))
+            throw Error("unexpected equality at class sizes " + [a,b,c,d].join(","));
+          if (lower === 0n) lowerEqualities++;
+          if (upper === 0n) upperEqualities++;
+        }
+      }
+    }
+  }
+  return {maxOrder, sizeProfiles, occupiedProfiles, lowerEqualities, upperEqualities};
+}
+
 const rows = Array.from({length: 7}, (_, n) => checkOrder(n));
-const report = {schema: 1, rows,
+const report = {schema: 2, rows, countBounds: checkEnvelopes(100),
   totalGraphsInDistanceTransforms: rows.reduce((s, r) => s + r.graphCount, 0),
   totalPullbacksChecked: rows.reduce((s, r) => s + r.pullbacksChecked, 0),
   totalNonemptyFiberPullbacks: rows.reduce((s, r) => s + r.positiveClassChecks, 0)};

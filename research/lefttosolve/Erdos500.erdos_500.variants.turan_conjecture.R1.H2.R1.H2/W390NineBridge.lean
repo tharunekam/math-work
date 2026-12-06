@@ -94,6 +94,13 @@ private def actualPrice (d a b c : ℕ) (t : Finset Vertex) : ℕ :=
 private theorem price_binding (d a b c : ℕ) (i : Face) :
     price d a b c i = actualPrice d a b c (vertexTriple i) := by
   simp only [price, actualPrice, (label_binding i).2.1, (label_binding i).2.2]
+  generalize (vertexTriple i ∩ heavy).card = k
+  cases k with
+  | zero => rfl
+  | succ k =>
+    cases k with
+    | zero => rfl
+    | succ k => cases k <;> rfl
 
 /-- Numbering the flips preserves every linear combination of their four layer weights. -/
 theorem weight_layers (d a b c : ℕ) (H : Graph) (hH : H ⊆ Finset.univ.powersetCard 3) :
