@@ -79,7 +79,7 @@ theorem exchanged {α : Type} (entries : List α) (value weight : α → Int)
       rw [←total_left]
       apply congrArg (fun f => total f centers)
       funext t
-      cases h : band width (value e) t <;> simp [h]
+      cases band width (value e) t <;> simp
 
 /-- The complete dual estimate after supplying nonnegative weights and a
 per-entry count of the retained one-sided test values. -/
