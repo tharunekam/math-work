@@ -25,7 +25,6 @@ theorem common_denominator {R K I : Type*} [CommRing R] [Field K] [Fintype I]
   intro i
   rw [hc i, map_mul, map_mul, h i]
   field_simp [hb i]
-  <;> ring
 
 /-- The primitive element theorem gives actual rational expressions for every
 coordinate simultaneously. The zero-denominator convention in field division
@@ -55,10 +54,10 @@ theorem primitive_tuple {F E I : Type*} [Field F] [Field E] [Algebra F E]
 
 /-- The squared displacement numerator is homogeneous of degree two in the
 common scale. No ordering on the field extension is needed for this step. -/
-def numSq {F V : Type*} [Field F] (N : V × Fin 2 → F[X]) (i j : V) : F[X] :=
+noncomputable def numSq {F V : Type*} [Field F] (N : V × Fin 2 → F[X]) (i j : V) : F[X] :=
   (N (i,0) - N (j,0))^2 + (N (i,1) - N (j,1))^2
 
-def sq {E V : Type*} [Field E] (P : V × Fin 2 → E) (i j : V) : E :=
+noncomputable def sq {E V : Type*} [Field E] (P : V × Fin 2 → E) (i j : V) : E :=
   (P (i,0) - P (j,0))^2 + (P (i,1) - P (j,1))^2
 
 theorem numerator_scaled {F E V : Type*} [Field F] [Field E] [Algebra F E]
@@ -91,7 +90,7 @@ theorem primitive_distance_profile {F E V : Type*} [Field F] [Field E] [Algebra 
       (∀ i, aeval z (N i) = aeval z H * P i) ∧
       (∀ i j k l, sq P i j = sq P k l →
         minpoly F z ∣ numSq N i j - numSq N k l) := by
-  obtain ⟨z,H,N,_,hr,hs,hn,hc⟩ := primitive_tuple P
+  obtain ⟨z,H,N,_,hr,hs,hn,hc⟩ := primitive_tuple (F := F) P
   exact ⟨z,H,N,hr,hs,hn,hc,fun i j k l he =>
     equal_lengths_divisible P z H N hc i j k l he⟩
 

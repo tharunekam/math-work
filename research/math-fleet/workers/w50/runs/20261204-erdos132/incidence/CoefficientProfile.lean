@@ -50,7 +50,7 @@ theorem lift_family {R K I : Type*} [CommRing R] [IsDomain R] [Field K]
   simp only [map_mul]
   ring
 
-def dsq {R V : Type*} [CommRing R] (N : V × Fin 2 → R[X])
+noncomputable def dsq {R V : Type*} [CommRing R] (N : V × Fin 2 → R[X])
     (e : V × V) : R[X] :=
   (N (e.1,0) - N (e.2,0))^2 + (N (e.1,1) - N (e.2,1))^2
 

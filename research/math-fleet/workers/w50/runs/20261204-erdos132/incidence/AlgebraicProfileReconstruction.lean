@@ -25,11 +25,16 @@ theorem algebraic_eval (z : ℝ) (hz : IsAlgebraic ℚ z)
     simpa only [ev, map_add] using L.add_mem hp hq
   | monomial n a =>
     have ha : (algebraMap ℚ ℝ) a ∈ L := L.algebraMap_mem a
+    have hzpow : ∀ k : ℕ, z ^ k ∈ L := by
+      intro k
+      induction k with
+      | zero => simpa only [pow_zero] using L.one_mem
+      | succ k ih => rw [pow_succ]; exact L.mul_mem ih hzL
     simpa only [ev, Polynomial.aeval_monomial] using
-      L.mul_mem ha (L.pow_mem hzL n)
+      L.mul_mem ha (hzpow n)
 
 theorem algebraic_fraction (z : ℝ) (hz : IsAlgebraic ℚ z)
-    (p h : Polynomial ℚ) (hn : ev z h ≠ 0) :
+    (p h : Polynomial ℚ) (_hn : ev z h ≠ 0) :
     IsAlgebraic ℚ (ev z p / ev z h) := by
   let L := algebraicClosure ℚ ℝ
   have hp : ev z p ∈ L := mem_algebraicClosure_iff.mpr (algebraic_eval z hz p)
@@ -43,6 +48,7 @@ theorem minpoly_divides_difference (z : ℝ) (p q : Polynomial ℚ)
     (he : ev z p = ev z q) : minpoly ℚ z ∣ p - q := by
   apply minpoly.dvd ℚ z
   change aeval z (p - q) = 0
+  change aeval z p = aeval z q at he
   simpa only [map_sub, sub_eq_zero] using he
 
 /-- A cleared polynomial divisibility identity survives *any* coefficient
@@ -67,7 +73,7 @@ noncomputable def placement {V : Type*} (z : ℝ) (H : Polynomial ℚ)
     (N : V → Fin 2 → Polynomial ℚ) (i : V) (k : Fin 2) : ℝ :=
   ev z (N i k) / ev z H
 
-def numeratorSq {V : Type*} (N : V → Fin 2 → Polynomial ℚ)
+noncomputable def numeratorSq {V : Type*} (N : V → Fin 2 → Polynomial ℚ)
     (i j : V) : Polynomial ℚ :=
   (N i 0 - N j 0)^2 + (N i 1 - N j 1)^2
 
@@ -79,7 +85,6 @@ theorem sq_scaled {V : Type*} (z : ℝ) (H : Polynomial ℚ)
     sq (placement z H N) i j * (ev z H)^2 = ev z (numeratorSq N i j) := by
   simp only [sq, placement, numeratorSq, ev, map_add, map_sub, map_pow] at *
   field_simp
-  <;> ring
 
 /-- Common positive scaling does not change the exact strict/equal profile,
 including zero lengths, because the profile includes the diagonal labels. -/
@@ -102,7 +107,12 @@ theorem reconstruct {V : Type*} (P : V → Fin 2 → ℝ)
     have h := hprofile i j k l
     rw [← sq_scaled z H N hn i j, ← sq_scaled z H N hn k l] at h
     constructor
-    · exact (mul_lt_mul_right hpositive).symm.trans h.1
+    · constructor
+      · intro hlt
+        exact h.1.mp (mul_lt_mul_of_pos_right hlt hpositive)
+      · intro hlt
+        by_contra! hnlt
+        exact (not_lt_of_ge (mul_le_mul_of_nonneg_right hnlt hpositive.le)) (h.1.mpr hlt)
     · constructor
       · intro he
         exact h.2.mp (congrArg (fun x : ℝ => x * (ev z H)^2) he)
