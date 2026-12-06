@@ -1,0 +1,682 @@
+{
+  "source_commit": "e026b6592d9e33a76c1fa3f6a113ff5d2c85248a",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47638255910",
+  "targets": [
+    "EndpointTripleMomentNumerics",
+    "PairKernelSeries",
+    "UnitCubicSeparation",
+    "FiniteUnitCubicHorizon",
+    "QuarterCubicPrice",
+    "RmsCubicPrice"
+  ],
+  "lean_path": ".",
+  "modules": [
+    {
+      "module": "EndpointTripleMomentNumerics",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/EndpointTripleMomentNumerics.lean",
+      "source_sha256": "173496a38be3d93054480284f4fb8c0538bb282cf3277c74d27d58df476a1ae6",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "EndpointTripleMomentNumerics.olean",
+        "EndpointTripleMomentNumerics.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.EndpointTripleMomentNumerics.upper_bernstein' does not depend on any axioms\n'Erdos41.EndpointTripleMomentNumerics.covers_range' does not depend on any axioms\n'Erdos41.EndpointTripleMomentNumerics.lower_witness' does not depend on any axioms\n",
+      "axioms": [],
+      "olean_bytes": 128552,
+      "seconds": 0.247,
+      "validated": true
+    },
+    {
+      "module": "PairKernelSeries",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairKernelSeries.lean",
+      "source_sha256": "a0888abd7ee395566b4236d8c8f2d02365a8183d198d471613d0c00423b1060c",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PairKernelSeries.olean",
+        "PairKernelSeries.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PairKernelSeries.positive_denominator' depends on axioms: [propext, Quot.sound]\n'Erdos41.PairKernelSeries.lower_twenty_decimals' does not depend on any axioms\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 43824,
+      "seconds": 0.201,
+      "validated": true
+    },
+    {
+      "module": "UnitCubicSeparation",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/UnitCubicSeparation.lean",
+      "source_sha256": "3e9ad39a246fed2af5bee061530f08680e10bc1eb512dffefe75dabf97d74859",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "UnitCubicSeparation.olean",
+        "UnitCubicSeparation.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.UnitCubicSeparation.beta_two_terms_margin' does not depend on any axioms\n'Erdos41.UnitCubicSeparation.beta_six_terms_margin' does not depend on any axioms\n'Erdos41.UnitCubicSeparation.greater_than_509_over_500' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11528,
+      "seconds": 0.289,
+      "validated": true
+    },
+    {
+      "module": "IntegerHistogram",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/IntegerHistogram.lean",
+      "source_sha256": "fd6e30bfda1c7da722a99c9e26a600e20a4f74a3b062baada10d46ab9d61f78f",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "IntegerHistogram.olean",
+        "IntegerHistogram.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.IntegerHistogram.three_translate_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 35696,
+      "seconds": 0.304,
+      "validated": true
+    },
+    {
+      "module": "PrimitiveQuarticMass",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PrimitiveQuarticMass.lean",
+      "source_sha256": "e18332596be7a3f50914b9cfdb1a571e0c11db025394e9fa3cef9bc46ac69cd3",
+      "requires": [
+        "IntegerHistogram"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PrimitiveQuarticMass.olean",
+        "PrimitiveQuarticMass.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "PrimitiveQuarticMass.lean:63:18: warning: This simp argument is unused:\n  List.filter_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [total, eq, ih, Int.add_mul, Int.mul_add, Int.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPrimitiveQuarticMass.lean:63:53: warning: This simp argument is unused:\n  Int.mul_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp [total, List.filter_cons, eq, ih, Int.add_mul, Int.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPrimitiveQuarticMass.lean:64:18: warning: This simp argument is unused:\n  List.filter_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [total, eq, ih]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos41.PrimitiveQuarticMass.marginal' depends on axioms: [propext, Quot.sound]\n'Erdos41.PrimitiveQuarticMass.four_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PrimitiveQuarticMass.weighted_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PrimitiveQuarticMass.weighted_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 26616,
+      "seconds": 0.626,
+      "validated": false
+    },
+    {
+      "module": "FiniteWindowDuality",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FiniteWindowDuality.lean",
+      "source_sha256": "5555b061a125e43e63ead23b8f6a2243bf0f818a003ed6eb7be37e93bfb19f47",
+      "requires": [
+        "PrimitiveQuarticMass"
+      ],
+      "blocked_imports": [
+        "PrimitiveQuarticMass"
+      ]
+    },
+    {
+      "module": "WindowOverlapCapacity",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/WindowOverlapCapacity.lean",
+      "source_sha256": "65283b39b06e720bb8f0c07dc1dbde123c98e1d5377fd405fa03931dd814fc06",
+      "requires": [
+        "FiniteWindowDuality"
+      ],
+      "blocked_imports": [
+        "FiniteWindowDuality"
+      ]
+    },
+    {
+      "module": "WindowEnergyExpansion",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/WindowEnergyExpansion.lean",
+      "source_sha256": "56cbfa710676bda2f79d88abc4d7a039842fd74dbd5531af55039cb872a3ae6a",
+      "requires": [
+        "WindowOverlapCapacity"
+      ],
+      "blocked_imports": [
+        "WindowOverlapCapacity"
+      ]
+    },
+    {
+      "module": "ListTripleBridge",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/ListTripleBridge.lean",
+      "source_sha256": "8e3830f531f4a084ee20e7807e922dd9777e55b084aaea122dce04c25da6bc65",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "ListTripleBridge.olean",
+        "ListTripleBridge.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.ListTripleBridge.rectangle' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.quotient_iff' does not depend on any axioms\n'Erdos41.ListTripleBridge.permutation_quotient_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.list_iff_multiset_quotient' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 28880,
+      "seconds": 0.152,
+      "validated": true
+    },
+    {
+      "module": "CubicWindowPacking",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/CubicWindowPacking.lean",
+      "source_sha256": "5e191c2c4982089bf79dcf232dc91f3c0c48ce05514781ad45375b9faee03bdf",
+      "requires": [
+        "ListTripleBridge"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "CubicWindowPacking.olean",
+        "CubicWindowPacking.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.CubicWindowPacking.signed_injective' depends on axioms: [propext, Quot.sound]\n'Erdos41.CubicWindowPacking.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 40296,
+      "seconds": 0.269,
+      "validated": true
+    },
+    {
+      "module": "PairWindowBudget",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairWindowBudget.lean",
+      "source_sha256": "a52e6271a7d286e3701c79a7aa843d7a8771c7f0f7409bbc63e6646e04910f19",
+      "requires": [
+        "CubicWindowPacking"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PairWindowBudget.olean",
+        "PairWindowBudget.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PairWindowBudget.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 14360,
+      "seconds": 0.232,
+      "validated": true
+    },
+    {
+      "module": "PrimitiveQuadDegree",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PrimitiveQuadDegree.lean",
+      "source_sha256": "20d3cf337cd3209512fdfeb0a2d7295c168645cc7c806450fd78290b0e6fc07f",
+      "requires": [
+        "PairWindowBudget"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PrimitiveQuadDegree.olean",
+        "PrimitiveQuadDegree.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "PrimitiveQuadDegree.lean:47:33: warning: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp_all [side, canonical, h']\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPrimitiveQuadDegree.lean:47:35: warning: This simp argument is unused:\n  h'\n\nHint: Omit it from the simp argument list.\n  [apply] simp_all [side, canonical, h]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos41.PrimitiveQuadDegree.two_completions' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 43680,
+      "seconds": 0.191,
+      "validated": false
+    },
+    {
+      "module": "PrimitiveQuadFibres",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PrimitiveQuadFibres.lean",
+      "source_sha256": "94df546ceb14e859a1d09e3333ce869e7d980d97f1013869483f1c5b83a7090e",
+      "requires": [
+        "PrimitiveQuadDegree",
+        "PrimitiveQuarticMass"
+      ],
+      "blocked_imports": [
+        "PrimitiveQuadDegree",
+        "PrimitiveQuarticMass"
+      ]
+    },
+    {
+      "module": "QuadrupleEnumeration",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/QuadrupleEnumeration.lean",
+      "source_sha256": "22cf88e133ad845615e9bc6f5859791c71c941a5376a60593483617ad4a58ce0",
+      "requires": [
+        "WindowEnergyExpansion",
+        "PrimitiveQuadFibres"
+      ],
+      "blocked_imports": [
+        "WindowEnergyExpansion",
+        "PrimitiveQuadFibres"
+      ]
+    },
+    {
+      "module": "WindowTestLower",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/WindowTestLower.lean",
+      "source_sha256": "a00dba843f74618ce7964627aa203dd01b6607e845fb259da6cbc33ea4589a62",
+      "requires": [
+        "WindowEnergyExpansion"
+      ],
+      "blocked_imports": [
+        "WindowEnergyExpansion"
+      ]
+    },
+    {
+      "module": "CubicPairWeightBound",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/CubicPairWeightBound.lean",
+      "source_sha256": "bf4c60b863154ee9482a4e20a9fbe05fac7f8d0e9daddbd5beba7cc52649a27a",
+      "requires": [
+        "QuadrupleEnumeration",
+        "WindowTestLower"
+      ],
+      "blocked_imports": [
+        "QuadrupleEnumeration",
+        "WindowTestLower"
+      ]
+    },
+    {
+      "module": "FiniteRankWeightTest",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/FiniteRankWeightTest.lean",
+      "source_sha256": "887c9c23996e8eb10b414a28f0f7a5acb45094645b018a4511a1ae2ebe61d5ae",
+      "requires": [
+        "CubicPairWeightBound"
+      ],
+      "blocked_imports": [
+        "CubicPairWeightBound"
+      ]
+    },
+    {
+      "module": "CubicRankBins",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/CubicRankBins.lean",
+      "source_sha256": "d4fa759b223c474e1a10d482f72c034b0ac4215deaa3751702100edea9ed292d",
+      "requires": [
+        "FiniteRankWeightTest"
+      ],
+      "blocked_imports": [
+        "FiniteRankWeightTest"
+      ]
+    },
+    {
+      "module": "FiniteTestHistogram",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/FiniteTestHistogram.lean",
+      "source_sha256": "9f3b9e2760ef41e26ba79ea13b3e3beea7b25aef94b976134268022f6fd84098",
+      "requires": [
+        "CubicRankBins"
+      ],
+      "blocked_imports": [
+        "CubicRankBins"
+      ]
+    },
+    {
+      "module": "RankIntervals",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/RankIntervals.lean",
+      "source_sha256": "b550e91d057589303949d966c5b46e78961c618f2d9abf7a1819f39f6ecdf409",
+      "requires": [
+        "FiniteTestHistogram"
+      ],
+      "blocked_imports": [
+        "FiniteTestHistogram"
+      ]
+    },
+    {
+      "module": "CubicGeometricCertificate",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/CubicGeometricCertificate.lean",
+      "source_sha256": "fb81a3b16cbc1f6ca4b3b72dcca4247ffb9495df695b99f5a944dfce8e80fb70",
+      "requires": [
+        "RankIntervals"
+      ],
+      "blocked_imports": [
+        "RankIntervals"
+      ]
+    },
+    {
+      "module": "FiniteOffsetDiagonals",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/FiniteOffsetDiagonals.lean",
+      "source_sha256": "af168ebbaa475ecbc98001451703602d457b977b314a03dc843fa36f71d4734c",
+      "requires": [
+        "CubicGeometricCertificate"
+      ],
+      "blocked_imports": [
+        "CubicGeometricCertificate"
+      ]
+    },
+    {
+      "module": "GeometricBinPowers",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/GeometricBinPowers.lean",
+      "source_sha256": "895cc3063baea03e54669f12bf6095aae0a6c87d6f1a5555bf0ef660fda34a13",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "GeometricBinPowers.olean",
+        "GeometricBinPowers.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.GeometricBinPowers.decreasing' depends on axioms: [propext, Quot.sound]\n'Erdos41.GeometricBinPowers.increasing' depends on axioms: [propext, Quot.sound]\n'Erdos41.GeometricBinPowers.quartic' depends on axioms: [propext, Quot.sound]\n'Erdos41.GeometricBinPowers.testSquare' depends on axioms: [propext, Quot.sound]\n'Erdos41.GeometricBinPowers.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.GeometricBinPowers.scaled' depends on axioms: [propext, Quot.sound]\n'Erdos41.GeometricBinPowers.smoothing' depends on axioms: [propext, Quot.sound]\n'Erdos41.GeometricBinPowers.level_admissible' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 51960,
+      "seconds": 1.594,
+      "validated": true
+    },
+    {
+      "module": "GeometricBinLedger",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/GeometricBinLedger.lean",
+      "source_sha256": "649b96ea95d52dc6445ab93f44bbe4f1ae4baadebf1763e72713b726e05def62",
+      "requires": [
+        "FiniteOffsetDiagonals",
+        "GeometricBinPowers"
+      ],
+      "blocked_imports": [
+        "FiniteOffsetDiagonals"
+      ]
+    },
+    {
+      "module": "UnitGeometricScalar",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/UnitGeometricScalar.lean",
+      "source_sha256": "4a7961cc08bb6de979275f72d5d3f2655600e1424504c9b3a6e82ff1a6a0214e",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "UnitGeometricScalar.olean",
+        "UnitGeometricScalar.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.UnitGeometricScalar.safe_all' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.safe_of_le' depends on axioms: [propext, Quot.sound]\n'Erdos41.UnitGeometricScalar.smoothing' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.separated' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.shell_separated' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.persistence_scale' does not depend on any axioms\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 30664,
+      "seconds": 0.368,
+      "validated": true
+    },
+    {
+      "module": "FiniteUnitCubicHorizon",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/FiniteUnitCubicHorizon.lean",
+      "source_sha256": "fdd2ff85d37f8141dd4978d18ffa13e5493970ebb2c1c6c25207356f01cf7872",
+      "requires": [
+        "GeometricBinLedger",
+        "UnitGeometricScalar"
+      ],
+      "blocked_imports": [
+        "GeometricBinLedger"
+      ]
+    },
+    {
+      "module": "GeometricDilation",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/GeometricDilation.lean",
+      "source_sha256": "960fb47422ae87918a4df78cead35c0ac17c5c11f39deb9634a5f27763c99a66",
+      "requires": [
+        "GeometricBinLedger"
+      ],
+      "blocked_imports": [
+        "GeometricBinLedger"
+      ]
+    },
+    {
+      "module": "RationalCubicShell",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/RationalCubicShell.lean",
+      "source_sha256": "67a4bec4a05418066376413d3057fa285cb4c387093ff39058823d6a23e98b08",
+      "requires": [
+        "GeometricDilation",
+        "GeometricBinLedger"
+      ],
+      "blocked_imports": [
+        "GeometricDilation",
+        "GeometricBinLedger"
+      ]
+    },
+    {
+      "module": "GeometricPriceGrid",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/GeometricPriceGrid.lean",
+      "source_sha256": "0ad1e81d127beca03587d4a170bbcbc517c3e40ffb8623ba6ae2ff66196233ef",
+      "requires": [
+        "RationalCubicShell"
+      ],
+      "blocked_imports": [
+        "RationalCubicShell"
+      ]
+    },
+    {
+      "module": "GeometricSeparation",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/GeometricSeparation.lean",
+      "source_sha256": "fb213295b4088506db8f3e38cd1814d6c2e4cfc8bf89d591437327dd88a59491",
+      "requires": [
+        "GeometricDilation"
+      ],
+      "blocked_imports": [
+        "GeometricDilation"
+      ]
+    },
+    {
+      "module": "QuarterGeometricScalar",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/QuarterGeometricScalar.lean",
+      "source_sha256": "cd910b4a0a135beba11a2c30521941f23668afae4dfb73cb8db6dbf1326a50f9",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "QuarterGeometricScalar.olean",
+        "QuarterGeometricScalar.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.QuarterGeometricScalar.safe_all' does not depend on any axioms\n'Erdos41.QuarterGeometricScalar.safe_of_le' depends on axioms: [propext, Quot.sound]\n'Erdos41.QuarterGeometricScalar.quarter' does not depend on any axioms\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 38472,
+      "seconds": 6.408,
+      "validated": true
+    },
+    {
+      "module": "QuarterCubicPrice",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/QuarterCubicPrice.lean",
+      "source_sha256": "f8a5fcebdbf00650037898082df956d12df7427d53c9f5df7aab4327450d0e2d",
+      "requires": [
+        "GeometricPriceGrid",
+        "GeometricSeparation",
+        "QuarterGeometricScalar"
+      ],
+      "blocked_imports": [
+        "GeometricPriceGrid",
+        "GeometricSeparation"
+      ]
+    },
+    {
+      "module": "PairRowCharges",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairRowCharges.lean",
+      "source_sha256": "ba0776a22b41f82a3761808332d4396d225ded5999de42313c4f5feeaf25ea74",
+      "requires": [
+        "PrimitiveQuadFibres"
+      ],
+      "blocked_imports": [
+        "PrimitiveQuadFibres"
+      ]
+    },
+    {
+      "module": "PairChargeEnergy",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairChargeEnergy.lean",
+      "source_sha256": "b7859a6914beaa7a1029d7ef82f234193cd4c1432f1408af452587c0f9653d7d",
+      "requires": [
+        "CubicPairWeightBound",
+        "PairRowCharges"
+      ],
+      "blocked_imports": [
+        "CubicPairWeightBound",
+        "PairRowCharges"
+      ]
+    },
+    {
+      "module": "PairChargeRankTest",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairChargeRankTest.lean",
+      "source_sha256": "2de1f09cd301309359cb7ec91edd59cb7074905ff18cba8e518e040539e1b20b",
+      "requires": [
+        "PairChargeEnergy",
+        "FiniteRankWeightTest",
+        "CubicRankBins"
+      ],
+      "blocked_imports": [
+        "PairChargeEnergy",
+        "FiniteRankWeightTest",
+        "CubicRankBins"
+      ]
+    },
+    {
+      "module": "ChargedGeometricCertificate",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/ChargedGeometricCertificate.lean",
+      "source_sha256": "553c2b9de5921b8e2dcaa7864898ca1480460b4f9c9d49f3a7237a4706710b30",
+      "requires": [
+        "PairChargeRankTest",
+        "CubicGeometricCertificate",
+        "GeometricBinLedger"
+      ],
+      "blocked_imports": [
+        "PairChargeRankTest",
+        "CubicGeometricCertificate",
+        "GeometricBinLedger"
+      ]
+    },
+    {
+      "module": "MovingShellTransfer",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/MovingShellTransfer.lean",
+      "source_sha256": "9e14cf1171b4a7a58717b1181288dc60c5448c2ce6814fcff3565cba58570640",
+      "requires": [
+        "RankIntervals"
+      ],
+      "blocked_imports": [
+        "RankIntervals"
+      ]
+    },
+    {
+      "module": "ChargedCubicShell",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/ChargedCubicShell.lean",
+      "source_sha256": "9e2717899eff2d964887807929fee66d1031159d06db9f0b271d94a4e5190d03",
+      "requires": [
+        "GeometricDilation",
+        "ChargedGeometricCertificate",
+        "MovingShellTransfer"
+      ],
+      "blocked_imports": [
+        "GeometricDilation",
+        "ChargedGeometricCertificate",
+        "MovingShellTransfer"
+      ]
+    },
+    {
+      "module": "GeometricPairCoefficients",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/GeometricPairCoefficients.lean",
+      "source_sha256": "354562a6288d2d1316c063527122a4d454b8bce619b30b50d6bd7078a2a6265e",
+      "requires": [
+        "ChargedGeometricCertificate",
+        "GeometricDilation"
+      ],
+      "blocked_imports": [
+        "ChargedGeometricCertificate",
+        "GeometricDilation"
+      ]
+    },
+    {
+      "module": "ChargedDiagonalLedger",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/ChargedDiagonalLedger.lean",
+      "source_sha256": "aa9ade7c35cad89a020118f4c06a4c803398b73ca21e7cc3beec630a5491a5ef",
+      "requires": [
+        "GeometricPairCoefficients"
+      ],
+      "blocked_imports": [
+        "GeometricPairCoefficients"
+      ]
+    },
+    {
+      "module": "RmsGeometricScalar",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RmsGeometricScalar.lean",
+      "source_sha256": "6c28439a9a712999fd9c8896539f57ac4294cd4e4ab53fe483002dcbff70ad19",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RmsGeometricScalar.olean",
+        "RmsGeometricScalar.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RmsGeometricScalar.safe_all' does not depend on any axioms\n'Erdos41.RmsGeometricScalar.safe_of_le' depends on axioms: [propext, Quot.sound]\n'Erdos41.RmsGeometricScalar.three_halves' does not depend on any axioms\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 48240,
+      "seconds": 13.463,
+      "validated": true
+    },
+    {
+      "module": "RmsCubicPrice",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/RmsCubicPrice.lean",
+      "source_sha256": "b455ac54f57184bf2dfcd438e81d36fd283cca1930e092310ee6ac56e60741be",
+      "requires": [
+        "ChargedCubicShell",
+        "GeometricSeparation",
+        "GeometricPriceGrid",
+        "ChargedDiagonalLedger",
+        "RmsGeometricScalar"
+      ],
+      "blocked_imports": [
+        "ChargedCubicShell",
+        "GeometricSeparation",
+        "GeometricPriceGrid",
+        "ChargedDiagonalLedger"
+      ]
+    }
+  ],
+  "all_passed": false
+}
