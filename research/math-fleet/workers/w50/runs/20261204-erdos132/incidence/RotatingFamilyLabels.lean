@@ -31,7 +31,7 @@ private theorem valid_rows (L : Finset Label) (nonzero : ∀ x∈L,x.2≠0) :
   · rw [edgeRow,if_pos fwd]
     exact ⟨gap_pos fwd,mul_ne_zero (nonzero _ hy) (by simpa using nonzero _ hx)⟩
   · rw [edgeRow,if_neg fwd]
-    exact ⟨gap_pos (by omega : y.1<x.1),mul_ne_zero (nonzero _ hx) (by simpa using nonzero _ hy)⟩
+    exact ⟨gap_pos (show y.1 < x.1 by omega),mul_ne_zero (nonzero _ hx) (by simpa using nonzero _ hy)⟩
 
 theorem stationary_edge {L : Finset Label} {x y : Label} (hx : x∈L) (hy : y∈L) (eq : x.1=y.1)
     {u : ℂ} (unit : ‖u‖=1) : ‖point u x-point u y‖^2∈stationary L := by
