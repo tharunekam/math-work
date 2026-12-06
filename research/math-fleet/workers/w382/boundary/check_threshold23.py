@@ -70,7 +70,7 @@ def run(build, prior, exe):
     verified=[]
     def kernel(module, deps, lines):
         header=["import "+dep for dep in deps]+["", "namespace "+SPACE,
-            "open FourTermInterval FourTermInterval.Extrema FourTermInterval.GroupedMask",
+            "open FourTermInterval FourTermInterval.Extrema FourTermInterval.GroupedMask FourTermInterval.AvailabilityCatalogue",
             "open Erdos142Interval90.TruthColumns Erdos142Interval90.Boundary",
             "open Erdos142Interval90.SuffixSearch Erdos142Interval90.SuffixSearch.ThresholdCapacity",
             "set_option maxHeartbeats 0", "set_option maxRecDepth 131072", ""]

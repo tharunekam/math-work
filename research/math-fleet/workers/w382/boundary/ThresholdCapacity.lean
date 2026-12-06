@@ -2,7 +2,7 @@ import BoundaryComposition
 import SuffixCapacity
 
 namespace Erdos142Interval90.SuffixSearch.ThresholdCapacity
-open FourTermInterval FourTermInterval.Extrema FourTermInterval.GroupedMask
+open FourTermInterval FourTermInterval.Extrema FourTermInterval.GroupedMask FourTermInterval.AvailabilityCatalogue
 open Erdos142Interval90.TruthColumns Erdos142Interval90.Boundary
 
 /-- A single bit can certify an upper bound on every free selection contained
