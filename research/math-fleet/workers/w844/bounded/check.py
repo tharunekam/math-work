@@ -11,7 +11,7 @@ import time
 
 ROOT_ID = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4"
 FIRST = ROOT_ID + ".R1"
-selection = os.environ["MODE"].removeprefix("exact-middle-").split("-H")
+selection = os.environ["MODE"].split("-R1", 1)[0].removeprefix("exact-middle-").split("-H")
 ENDPOINT = int(selection[0])
 PART = int(selection[1]) if len(selection) == 2 else None
 if PART is not None and (ENDPOINT, PART) not in {(3, 1), (4, 1), (4, 2)}:
@@ -50,8 +50,30 @@ if PART is not None:
     if ENDPOINT == 4 and os.environ.get("W844_INDIVIDUAL_BLOCKS") == "1":
         proof = {1: "e59536c7d5a98aa118e6f3c8ba19321cc9198838", 2: "52a995c12676b8720962df01a3b0f78fb148f41e"}[PART]
         PROOF_FOLDER = "bounded/atomic-blocks"
+    if ENDPOINT == 4 and PART in (1, 2) and os.environ.get("W844_FIXED_PLANES") == "1":
+        proof = {1: "706e9cb9caff1935aae468e0b47f10d5cfe545c3",
+                 2: "c280371b448e49087545dca5264ad6b0fa29a196"}[PART]
+        PROOF_FOLDER = "alternative/middle-slices/fixed-planes"
     EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
     EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
+
+
+# Optional exact first-window subdivision. The reduction and each positive file
+# occupy their own one-file candidate and official sandbox.
+subdivision_value = os.environ.get("W844_FIRST_WINDOW_PIECE")
+SUBDIVISION = int(subdivision_value) if subdivision_value else None
+if SUBDIVISION is not None:
+    if (ENDPOINT, PART) != (4, 1) or not 0 <= SUBDIVISION <= 4:
+        raise ValueError("unrecognized first-window subdivision")
+    SPLIT_ROOT = SECOND + ".H3.R1.H1.R1"
+    SPLIT_FOLDER = "bounded/joined-window-partition"
+    EXPECTED_BLOBS.update({
+        "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.lean": "e794dde01d73153569a830e785fd8c721f2929c2",
+        "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H1.lean": "77fdd5d1879f19ad58b202186d4ff387fa359f0a",
+        "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H2.lean": "38468f4d9286e157265eaff3e29479a15d48a045",
+        "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H3.lean": "6cac5dbc0b6202b406f66f48c442b1249d998cd0",
+        "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H4.lean": "7d2af707cca27474947d5fa03ff527947bda1153",
+    })
 
 
 def git(repo, *args):
@@ -71,6 +93,15 @@ def selected_sources(workspace):
         (work, "components-3" if ENDPOINT == 3 else "components",
          "reductions/" + SECOND + ".lean"),
     ]
+    if SUBDIVISION is not None:
+        prerequisites += [
+            (work, "components-partitioned", "reductions/" + SECOND + ".H3.R1.lean"),
+            (work, SPLIT_FOLDER, "reductions/" + SPLIT_ROOT + ".lean"),
+        ]
+        if SUBDIVISION:
+            prerequisites += [(work, SPLIT_FOLDER,
+                               "proofs/" + SPLIT_ROOT + ".H" + str(SUBDIVISION) + ".lean")]
+        return prerequisites
     if PART is None:
         return prerequisites + [(work, "components-exact", "proofs/" + SECOND + ".H3.lean")]
     return prerequisites + [

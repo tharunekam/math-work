@@ -1,4 +1,7 @@
-import Lean
+module
+public import Init.Data.Nat.Bitwise.Lemmas
+
+@[expose] public section
 
 local notation "ℕ" => Nat
 
@@ -17,13 +20,13 @@ def classSum (s g W : ℕ) : ℕ → ℕ
   | r + 1 => Nat.add (classSum s g W r) (classPart s g W r)
 end H2Pop
 namespace W844FixedNative
-private theorem shift_cancel (z r : ℕ) : (z <<< r) >>> r = z := by
+theorem shift_cancel (z r : ℕ) : (z <<< r) >>> r = z := by
   apply Nat.eq_of_testBit_eq
   intro j
   rw [Nat.testBit_shiftRight, Nat.testBit_shiftLeft]
-  simp [show r ≤ r+j by omega]
+  simp [show r ≤ r+j from Nat.le_add_right r j]
 
-private def planeSum (z mask : ℕ) : ℕ → ℕ
+def planeSum (z mask : ℕ) : ℕ → ℕ
   | 0 => 0
   | i+1 => planeSum z mask i + ((z >>> i) &&& mask)
 
@@ -40,11 +43,11 @@ theorem planeSum_eq (z g depth : ℕ) : ∀ n,
 
 theorem chunk_transport (planePop ecnt : Nat → Nat → Nat)
     (planePop_eq : ∀ {z n : Nat}, z < 2^n → planePop z n = ecnt z n) (mask width : Nat) :
-    Bool.rec (planePop (mask % 2^width) width) 0 (Nat.beq width 0) =
-      Bool.rec (ecnt (Nat.mod mask (Nat.pow 2 width)) width) 0 (Nat.beq width 0) := by
-  change Bool.rec (planePop (mask % 2^width) width) 0 (Nat.beq width 0) =
-    Bool.rec (ecnt (mask % 2^width) width) 0 (Nat.beq width 0)
-  rw [planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width))]
+    Bool.rec (motive := fun _ => Nat) (planePop (mask % 2^width) width) 0 (Nat.beq width 0) =
+      Bool.rec (motive := fun _ => Nat) (ecnt (Nat.mod mask (Nat.pow 2 width)) width) 0 (Nat.beq width 0) :=
+  congrArg (fun v : Nat => Bool.rec (motive := fun _ => Nat) v 0 (Nat.beq width 0))
+    (planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width)))
 end W844FixedNative
-#print axioms W844FixedNative.planeSum_eq
 #print axioms W844FixedNative.chunk_transport
+
+#print axioms W844FixedNative.planeSum_eq

@@ -2602,9 +2602,8 @@ private noncomputable def planeChunk (mask width : ℕ) : ℕ :=
 private theorem planeChunk_eq : planeChunk = chunkExact := by
   funext mask width
   unfold planeChunk chunkExact
-  change Bool.rec (planePop (mask % 2^width) width) 0 (Nat.beq width 0) =
-    Bool.rec (H1P2E.ecnt (mask % 2^width) width) 0 (Nat.beq width 0)
-  rw [planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width))]
+  exact congrArg (fun v : ℕ => Bool.rec (motive := fun _ => Nat) v 0 (Nat.beq width 0))
+    (planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width)))
 
 /-- Combine the two sign masks already cached in this prepared prime row. -/
 noncomputable def piece (mask positive negative w a b A S : ℕ) : ℤ :=

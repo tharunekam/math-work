@@ -27,6 +27,8 @@ if os.environ.get("W844_PREWARM_INTERVAL") == "1":
     interval_parents = {3: "9783c7f920508377af265119ab185438868ffa79",
                         4: "dd91ffe3e8c7310ffdad032d5ad957592ac75e78"}
     chain.append((direct_parent + ".H3.R1", interval_parents[endpoint]))
+if os.environ.get("W844_FIRST_WINDOW_PIECE") in {"1", "2", "3", "4"}:
+    chain.append((direct_parent + ".H3.R1.H1.R1", "e794dde01d73153569a830e785fd8c721f2929c2"))
 if os.environ.get("W844_VERIFIED_FORK") == "1":
     # The public replay checks all five new reductions in their own right.
     chain = chain[:3]

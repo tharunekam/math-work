@@ -1,4 +1,4 @@
-name: Check W844’s individual 32768-position sieve blocks in the original 6 GiB sandbox
+name: Check the corrected W844 fixed-plane windows and four consecutive smaller proofs
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -10,25 +10,54 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [2, 1]
+        include:
+          - piece: "0"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-piece0
+            target: reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.lean
+          - piece: "1"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-piece1
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H1.lean
+          - piece: "2"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-piece2
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H2.lean
+          - piece: "3"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-piece3
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H3.lean
+          - piece: "4"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-piece4
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H4.lean
+          - piece: ""
+            fixed: "1"
+            mode: exact-middle-4-H1
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean
+          - piece: ""
+            fixed: "1"
+            mode: exact-middle-4-H2
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H2.lean
     permissions:
       contents: write
       actions: write
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
-      group: math-fleet-w844-individual-blocks-4-${{ matrix.part }}
+      group: math-fleet-w844-joined-or-fixed-${{ matrix.mode }}
       cancel-in-progress: false
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     env:
-      MODE: exact-middle-4-H${{ matrix.part }}
-      W844_INDIVIDUAL_BLOCKS: "1"
+      MODE: ${{ matrix.mode }}
+      W844_FIXED_PLANES: ${{ matrix.fixed }}
+      W844_FIRST_WINDOW_PIECE: ${{ matrix.piece }}
       ENDPOINT: "4"
       W844_PREWARM_INTERVAL: '1'
-      BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+      BASE: 0cfacbd48fc0d90d3236ffe53f4e83323110389d
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H${{ matrix.part }}.lean
+      PROOF: ${{ matrix.target }}
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
@@ -45,31 +74,6 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w844/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
-      - name: Record real publisher priority for the newly enrolled exact files
-        if: matrix.part == 2
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 work/research/math-fleet/workers/w844/publication/read_live.py
-      - name: Retire the previous accepted-file replay when its exact head is still unallocated
-        if: matrix.part == 2
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import json,os,subprocess
-          for n,sha,path in [(47696276396,"cc6317d0e8d222b2f3253da3d3b4b0e299c67698",".github/workflows/w844-partitioned-middle.yml"),
-                             (47678880548,"4246d52f2e78931215373adccd137be55c33778d",".github/workflows/w844-fixed-plane-window.yml")]:
-              end="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+str(n)
-              r=json.loads(subprocess.check_output(["gh","api",end]))
-              if r["head_sha"]==sha and r["head_branch"]=="research/math-fleet/w844" and r["path"]==path and r["status"]=="queued":
-                  subprocess.run(["gh","api","--method","POST",end+"/cancel"],check=False)
-          PY
-      - name: Rebuild both Lean inputs and verify all 800 independent block weights
-        run: |
-          node work/research/math-fleet/workers/w844/bounded/atomic-blocks/generate.mjs
-          node work/research/math-fleet/workers/w844/bounded/atomic-blocks/verify.mjs
       - name: Read the exact canonical checker and original prerequisite chain
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
