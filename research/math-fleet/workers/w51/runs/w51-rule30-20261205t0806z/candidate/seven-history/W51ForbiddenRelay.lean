@@ -41,7 +41,8 @@ private theorem to_white (i : Fin 8) (hi : Fin 8192) :
   have bit := congrArg (fun z : Nat => z.testBit hi.val) (white_table i)
   have matched := nibble_value 13 _ hi.val _ 8 hi.isLt same
     (plane_value 13 11 (seedA i.val) hi.val (seed_bounds.1 i) hi.isLt 9)
-  change (_ &&& _).testBit hi.val=(0 : Nat).testBit hi.val at bit
+  change (nibble 13 (plane 13 11 (seedA i.val) 9) 8 &&&
+    plane 13 11 (seedA i.val) 9 5).testBit hi.val=(0 : Nat).testBit hi.val at bit
   rw [Nat.testBit_and,matched,Bool.true_and,
     plane_value 13 11 (seedA i.val) hi.val (seed_bounds.1 i) hi.isLt 9 5,Nat.zero_testBit] at bit
   exact bit
@@ -54,7 +55,8 @@ private theorem to_black (i : Fin 4) (hi : Fin 1024) :
   have bit := congrArg (fun z : Nat => z.testBit hi.val) (black_table i)
   have matched := nibble_value 10 _ hi.val _ 10 hi.isLt same
     (plane_value 10 10 (seedB i.val) hi.val (seed_bounds.2 i) hi.isLt 8)
-  change (_ &&& _).testBit hi.val=(0 : Nat).testBit hi.val at bit
+  change (nibble 10 (plane 10 10 (seedB i.val) 8) 10 &&&
+    (mask 10 ^^^ seed 10 10 (seedB i.val) 11)).testBit hi.val=(0 : Nat).testBit hi.val at bit
   rw [Nat.testBit_and,matched,Bool.true_and,Nat.testBit_xor,mask_value 10 hi.val hi.isLt,
     seed_value 10 10 (seedB i.val) hi.val 11 (seed_bounds.2 i) hi.isLt,Nat.zero_testBit] at bit
   cases value : (seedB i.val + 1024*hi.val).testBit 11 <;> simp_all
