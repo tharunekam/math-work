@@ -1,0 +1,992 @@
+﻿2026-12-06T02:00:57.8465647Z Current runner version: '2.338.2'
+2026-12-06T02:00:57.8485642Z ##[group]Runner Image Provisioner
+2026-12-06T02:00:57.8486282Z Hosted Compute Agent
+2026-12-06T02:00:57.8486685Z Version: 20261111.635
+2026-12-06T02:00:57.8487147Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:00:57.8487662Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:00:57.8488143Z Worker ID: {4693b335-2738-4d62-9c7a-b01d2a06f5d0}
+2026-12-06T02:00:57.8488656Z Region: westus3
+2026-12-06T02:00:57.8489031Z Cloud: Azure
+2026-12-06T02:00:57.8489434Z ##[endgroup]
+2026-12-06T02:00:57.8490391Z ##[group]Operating System
+2026-12-06T02:00:57.8490848Z Microsoft Windows Server 2022
+2026-12-06T02:00:57.8491324Z 10.0.20348
+2026-12-06T02:00:57.8491684Z Datacenter
+2026-12-06T02:00:57.8492063Z ##[endgroup]
+2026-12-06T02:00:57.8492480Z ##[group]Runner Image
+2026-12-06T02:00:57.8492877Z Image: windows-2022
+2026-12-06T02:00:57.8493285Z Version: 20261129.381.1
+2026-12-06T02:00:57.8494357Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-06T02:00:57.8495517Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-06T02:00:57.8496192Z ##[endgroup]
+2026-12-06T02:00:57.8497069Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:00:57.8498470Z Actions: read
+2026-12-06T02:00:57.8498876Z Contents: read
+2026-12-06T02:00:57.8499269Z Metadata: read
+2026-12-06T02:00:57.8499649Z ##[endgroup]
+2026-12-06T02:00:57.8501174Z Secret source: Actions
+2026-12-06T02:00:57.8501847Z Cache mode: write
+2026-12-06T02:00:57.8502343Z Prepare workflow directory
+2026-12-06T02:00:57.8864193Z Prepare all required actions
+2026-12-06T02:00:57.8924438Z Getting action download info
+2026-12-06T02:00:58.2131576Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:00:58.3651852Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-06T02:00:59.0310343Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:00:59.4758650Z Complete job name: complete
+2026-12-06T02:00:59.5979665Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T02:00:59.5980350Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T02:00:59.6098542Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T02:00:59.6099223Z env:
+2026-12-06T02:00:59.6099560Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:00:59.6100039Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:00:59.6100457Z ##[endgroup]
+2026-12-06T02:01:00.3301689Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:01:00.3302310Z with:
+2026-12-06T02:01:00.3302628Z   ref: f0c628ba2a87b245b01bb32012dedd39b5be25b0
+2026-12-06T02:01:00.3303055Z   path: evidence
+2026-12-06T02:01:00.3303362Z   persist-credentials: false
+2026-12-06T02:01:00.3304030Z   sparse-checkout: research/math-fleet/workers/w241/sharpness
+research/lefttosolve/oeis-a271648/checker
+
+2026-12-06T02:01:00.3304734Z   repository: tharunekam/math-work
+2026-12-06T02:01:00.3307703Z   token: ***
+2026-12-06T02:01:00.3307998Z   ssh-strict: true
+2026-12-06T02:01:00.3308290Z   ssh-user: git
+2026-12-06T02:01:00.3308561Z   clean: true
+2026-12-06T02:01:00.3308854Z   sparse-checkout-cone-mode: true
+2026-12-06T02:01:00.3309206Z   fetch-depth: 1
+2026-12-06T02:01:00.3309485Z   fetch-tags: false
+2026-12-06T02:01:00.3309775Z   show-progress: true
+2026-12-06T02:01:00.3310067Z   lfs: false
+2026-12-06T02:01:00.3310329Z   submodules: false
+2026-12-06T02:01:00.3310653Z   set-safe-directory: true
+2026-12-06T02:01:00.3311000Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:01:00.3311342Z env:
+2026-12-06T02:01:00.3311654Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:00.3313311Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:00.3313725Z ##[endgroup]
+2026-12-06T02:01:00.4886115Z Syncing repository: tharunekam/math-work
+2026-12-06T02:01:00.4887387Z ##[group]Getting Git version info
+2026-12-06T02:01:00.4887871Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-06T02:01:00.5412525Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:01:00.5630865Z git version 2.56.1.windows.1
+2026-12-06T02:01:00.5661046Z ##[endgroup]
+2026-12-06T02:01:00.5669519Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9d91d314-4f51-4c27-a741-0ee169c9db38\.gitconfig'
+2026-12-06T02:01:00.5685936Z Temporarily overriding HOME='D:\a\_temp\9d91d314-4f51-4c27-a741-0ee169c9db38' before making global git config changes
+2026-12-06T02:01:00.5686927Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:01:00.5693730Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T02:01:00.5915936Z ##[group]Initializing the repository
+2026-12-06T02:01:00.5923142Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-06T02:01:00.6652353Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-06T02:01:00.6689817Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:01:00.7275042Z ##[endgroup]
+2026-12-06T02:01:00.7275615Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:01:00.7276212Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T02:01:00.7500840Z ##[endgroup]
+2026-12-06T02:01:00.7501344Z ##[group]Setting up auth
+2026-12-06T02:01:00.7510938Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:01:00.7743724Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:01:02.0023540Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:01:02.0251214Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:01:02.4070538Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:01:02.4306647Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:01:02.8140410Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T02:01:02.8382645Z ##[endgroup]
+2026-12-06T02:01:02.8383268Z ##[group]Fetching the repository
+2026-12-06T02:01:02.8392642Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f0c628ba2a87b245b01bb32012dedd39b5be25b0
+2026-12-06T02:01:03.9778898Z From https://github.com/tharunekam/math-work
+2026-12-06T02:01:03.9780008Z  * branch            f0c628ba2a87b245b01bb32012dedd39b5be25b0 -> FETCH_HEAD
+2026-12-06T02:01:03.9805885Z ##[endgroup]
+2026-12-06T02:01:03.9806296Z ##[group]Determining the checkout info
+2026-12-06T02:01:03.9807961Z ##[endgroup]
+2026-12-06T02:01:03.9833390Z ##[group]Setting up sparse checkout
+2026-12-06T02:01:03.9834359Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w241/sharpness research/lefttosolve/oeis-a271648/checker
+2026-12-06T02:01:04.0217177Z ##[endgroup]
+2026-12-06T02:01:04.0217563Z ##[group]Checking out the ref
+2026-12-06T02:01:04.0225391Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force f0c628ba2a87b245b01bb32012dedd39b5be25b0
+2026-12-06T02:01:04.8291456Z Note: switching to 'f0c628ba2a87b245b01bb32012dedd39b5be25b0'.
+2026-12-06T02:01:04.8291957Z 
+2026-12-06T02:01:04.8292250Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:01:04.8292716Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:01:04.8293073Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:01:04.8293343Z 
+2026-12-06T02:01:04.8293491Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:01:04.8293886Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:01:04.8294079Z 
+2026-12-06T02:01:04.8294216Z   git switch -c <new-branch-name>
+2026-12-06T02:01:04.8294419Z 
+2026-12-06T02:01:04.8294514Z Or undo this operation with:
+2026-12-06T02:01:04.8294679Z 
+2026-12-06T02:01:04.8294772Z   git switch -
+2026-12-06T02:01:04.8294885Z 
+2026-12-06T02:01:04.8295077Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:01:04.8295317Z 
+2026-12-06T02:01:04.8295569Z HEAD is now at f0c628b W241 preserve complete geometry objects and check clean proofs on Windows 2022, 0 sorry
+2026-12-06T02:01:04.8380002Z ##[endgroup]
+2026-12-06T02:01:04.8714959Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T02:01:04.8922928Z f0c628ba2a87b245b01bb32012dedd39b5be25b0
+2026-12-06T02:01:04.8948624Z ##[group]Removing auth
+2026-12-06T02:01:04.8954634Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:01:04.9178749Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:01:05.3019998Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:01:05.3223578Z http.https://github.com/.extraheader
+2026-12-06T02:01:05.3249796Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:01:05.3481056Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:01:05.7249006Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:01:05.7482503Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:01:06.1627991Z ##[endgroup]
+2026-12-06T02:01:06.1885608Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:01:06.1885991Z with:
+2026-12-06T02:01:06.1886174Z   repository: leanprover-community/mathlib4
+2026-12-06T02:01:06.1886431Z   ref: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:06.1886638Z   path: mathlib
+2026-12-06T02:01:06.1886788Z   persist-credentials: false
+2026-12-06T02:01:06.1888653Z   token: ***
+2026-12-06T02:01:06.1888806Z   ssh-strict: true
+2026-12-06T02:01:06.1888951Z   ssh-user: git
+2026-12-06T02:01:06.1889090Z   clean: true
+2026-12-06T02:01:06.1889248Z   sparse-checkout-cone-mode: true
+2026-12-06T02:01:06.1889435Z   fetch-depth: 1
+2026-12-06T02:01:06.1889588Z   fetch-tags: false
+2026-12-06T02:01:06.1889735Z   show-progress: true
+2026-12-06T02:01:06.1889884Z   lfs: false
+2026-12-06T02:01:06.1890021Z   submodules: false
+2026-12-06T02:01:06.1890174Z   set-safe-directory: true
+2026-12-06T02:01:06.1890354Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:01:06.1890581Z env:
+2026-12-06T02:01:06.1890746Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:06.1891158Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:06.1891366Z ##[endgroup]
+2026-12-06T02:01:06.2735614Z Syncing repository: leanprover-community/mathlib4
+2026-12-06T02:01:06.2740910Z ##[group]Getting Git version info
+2026-12-06T02:01:06.2741375Z Working directory is 'D:\a\math-work\math-work\mathlib'
+2026-12-06T02:01:06.3203481Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:01:06.3419414Z git version 2.56.1.windows.1
+2026-12-06T02:01:06.3449601Z ##[endgroup]
+2026-12-06T02:01:06.3458543Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\11e5174f-e69d-4526-a859-5be7d6842785\.gitconfig'
+2026-12-06T02:01:06.3474153Z Temporarily overriding HOME='D:\a\_temp\11e5174f-e69d-4526-a859-5be7d6842785' before making global git config changes
+2026-12-06T02:01:06.3474753Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:01:06.3482003Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\mathlib
+2026-12-06T02:01:06.3703115Z ##[group]Initializing the repository
+2026-12-06T02:01:06.3710240Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\mathlib
+2026-12-06T02:01:06.3960158Z Initialized empty Git repository in D:/a/math-work/math-work/mathlib/.git/
+2026-12-06T02:01:06.3988286Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/leanprover-community/mathlib4
+2026-12-06T02:01:06.4220419Z ##[endgroup]
+2026-12-06T02:01:06.4220759Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:01:06.4227772Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T02:01:06.4451761Z ##[endgroup]
+2026-12-06T02:01:06.4452086Z ##[group]Setting up auth
+2026-12-06T02:01:06.4461681Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:01:06.4688822Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:01:06.8977992Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:01:06.9205877Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:01:07.3199477Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:01:07.3430235Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:01:07.7585657Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T02:01:07.7825468Z ##[endgroup]
+2026-12-06T02:01:07.7825778Z ##[group]Fetching the repository
+2026-12-06T02:01:07.7835509Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:15.4623991Z From https://github.com/leanprover-community/mathlib4
+2026-12-06T02:01:15.4624579Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-06T02:01:15.4650123Z ##[endgroup]
+2026-12-06T02:01:15.4650696Z ##[group]Determining the checkout info
+2026-12-06T02:01:15.4652174Z ##[endgroup]
+2026-12-06T02:01:15.4660332Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T02:01:15.4913939Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T02:01:15.5142509Z ##[group]Checking out the ref
+2026-12-06T02:01:15.5149627Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:16.5487788Z Updating files:  61% (5581/9032)
+2026-12-06T02:01:16.5660445Z Updating files:  62% (5600/9032)
+2026-12-06T02:01:16.5836308Z Updating files:  63% (5691/9032)
+2026-12-06T02:01:16.6020973Z Updating files:  64% (5781/9032)
+2026-12-06T02:01:16.6192315Z Updating files:  65% (5871/9032)
+2026-12-06T02:01:16.6362966Z Updating files:  66% (5962/9032)
+2026-12-06T02:01:16.6523037Z Updating files:  67% (6052/9032)
+2026-12-06T02:01:16.6694951Z Updating files:  68% (6142/9032)
+2026-12-06T02:01:16.6851894Z Updating files:  69% (6233/9032)
+2026-12-06T02:01:16.7006320Z Updating files:  70% (6323/9032)
+2026-12-06T02:01:16.7169248Z Updating files:  71% (6413/9032)
+2026-12-06T02:01:16.7329223Z Updating files:  72% (6504/9032)
+2026-12-06T02:01:16.7506517Z Updating files:  73% (6594/9032)
+2026-12-06T02:01:16.7663901Z Updating files:  74% (6684/9032)
+2026-12-06T02:01:16.7828161Z Updating files:  75% (6774/9032)
+2026-12-06T02:01:16.7984558Z Updating files:  76% (6865/9032)
+2026-12-06T02:01:16.8140911Z Updating files:  77% (6955/9032)
+2026-12-06T02:01:16.8307623Z Updating files:  78% (7045/9032)
+2026-12-06T02:01:16.8467722Z Updating files:  79% (7136/9032)
+2026-12-06T02:01:16.8611686Z Updating files:  80% (7226/9032)
+2026-12-06T02:01:16.8769812Z Updating files:  81% (7316/9032)
+2026-12-06T02:01:16.8940275Z Updating files:  82% (7407/9032)
+2026-12-06T02:01:16.9092626Z Updating files:  83% (7497/9032)
+2026-12-06T02:01:16.9246378Z Updating files:  84% (7587/9032)
+2026-12-06T02:01:16.9392070Z Updating files:  85% (7678/9032)
+2026-12-06T02:01:16.9550531Z Updating files:  86% (7768/9032)
+2026-12-06T02:01:16.9709352Z Updating files:  87% (7858/9032)
+2026-12-06T02:01:16.9860676Z Updating files:  88% (7949/9032)
+2026-12-06T02:01:17.0023100Z Updating files:  89% (8039/9032)
+2026-12-06T02:01:17.0190811Z Updating files:  90% (8129/9032)
+2026-12-06T02:01:17.0356231Z Updating files:  91% (8220/9032)
+2026-12-06T02:01:17.0515745Z Updating files:  92% (8310/9032)
+2026-12-06T02:01:17.0678552Z Updating files:  93% (8400/9032)
+2026-12-06T02:01:17.0820574Z Updating files:  94% (8491/9032)
+2026-12-06T02:01:17.0944033Z Updating files:  95% (8581/9032)
+2026-12-06T02:01:17.1066269Z Updating files:  96% (8671/9032)
+2026-12-06T02:01:17.1189615Z Updating files:  97% (8762/9032)
+2026-12-06T02:01:17.1308456Z Updating files:  98% (8852/9032)
+2026-12-06T02:01:17.1471025Z Updating files:  99% (8942/9032)
+2026-12-06T02:01:17.1471362Z Updating files: 100% (9032/9032)
+2026-12-06T02:01:17.1471641Z Updating files: 100% (9032/9032), done.
+2026-12-06T02:01:17.1621680Z Note: switching to '0df444a360eaa60ab8c11dca51a86af692955474'.
+2026-12-06T02:01:17.1622037Z 
+2026-12-06T02:01:17.1622275Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:01:17.1623885Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:01:17.1624537Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:01:17.1624913Z 
+2026-12-06T02:01:17.1625147Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:01:17.1625707Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:01:17.1626024Z 
+2026-12-06T02:01:17.1626137Z   git switch -c <new-branch-name>
+2026-12-06T02:01:17.1626350Z 
+2026-12-06T02:01:17.1626457Z Or undo this operation with:
+2026-12-06T02:01:17.1626658Z 
+2026-12-06T02:01:17.1626746Z   git switch -
+2026-12-06T02:01:17.1626890Z 
+2026-12-06T02:01:17.1627157Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:01:17.1627550Z 
+2026-12-06T02:01:17.1627731Z HEAD is now at 0df444a chore: bump toolchain to v4.33.1
+2026-12-06T02:01:17.1686597Z ##[endgroup]
+2026-12-06T02:01:17.1937588Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T02:01:17.2143223Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:17.2168971Z ##[group]Removing auth
+2026-12-06T02:01:17.2175793Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:01:17.2399201Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:01:17.6019121Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:01:17.6221632Z http.https://github.com/.extraheader
+2026-12-06T02:01:17.6245938Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:01:17.6472177Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:01:18.0244165Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:01:18.0473128Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:01:18.4293223Z ##[endgroup]
+2026-12-06T02:01:18.4545174Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:01:18.4545523Z with:
+2026-12-06T02:01:18.4545697Z   ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-06T02:01:18.4545914Z   path: native-loader
+2026-12-06T02:01:18.4546090Z   persist-credentials: false
+2026-12-06T02:01:18.4546438Z   sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+2026-12-06T02:01:18.4546793Z   repository: tharunekam/math-work
+2026-12-06T02:01:18.4548685Z   token: ***
+2026-12-06T02:01:18.4548835Z   ssh-strict: true
+2026-12-06T02:01:18.4549003Z   ssh-user: git
+2026-12-06T02:01:18.4549144Z   clean: true
+2026-12-06T02:01:18.4549300Z   sparse-checkout-cone-mode: true
+2026-12-06T02:01:18.4549482Z   fetch-depth: 1
+2026-12-06T02:01:18.4549625Z   fetch-tags: false
+2026-12-06T02:01:18.4549774Z   show-progress: true
+2026-12-06T02:01:18.4549927Z   lfs: false
+2026-12-06T02:01:18.4550060Z   submodules: false
+2026-12-06T02:01:18.4550243Z   set-safe-directory: true
+2026-12-06T02:01:18.4550428Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:01:18.4550614Z env:
+2026-12-06T02:01:18.4550778Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:18.4551023Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:18.4551227Z ##[endgroup]
+2026-12-06T02:01:18.5371687Z Syncing repository: tharunekam/math-work
+2026-12-06T02:01:18.5376800Z ##[group]Getting Git version info
+2026-12-06T02:01:18.5377182Z Working directory is 'D:\a\math-work\math-work\native-loader'
+2026-12-06T02:01:18.5842289Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:01:18.6058512Z git version 2.56.1.windows.1
+2026-12-06T02:01:18.6085389Z ##[endgroup]
+2026-12-06T02:01:18.6093882Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c73242b4-8ca7-49e2-80f8-ef7f15c96655\.gitconfig'
+2026-12-06T02:01:18.6109540Z Temporarily overriding HOME='D:\a\_temp\c73242b4-8ca7-49e2-80f8-ef7f15c96655' before making global git config changes
+2026-12-06T02:01:18.6110099Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:01:18.6117400Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-06T02:01:18.6340206Z ##[group]Initializing the repository
+2026-12-06T02:01:18.6347334Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\native-loader
+2026-12-06T02:01:18.6595923Z Initialized empty Git repository in D:/a/math-work/math-work/native-loader/.git/
+2026-12-06T02:01:18.6622057Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:01:18.6851392Z ##[endgroup]
+2026-12-06T02:01:18.6851705Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:01:18.6858710Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T02:01:18.7079123Z ##[endgroup]
+2026-12-06T02:01:18.7079442Z ##[group]Setting up auth
+2026-12-06T02:01:18.7089119Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:01:18.7315211Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:01:19.1557926Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:01:19.1877873Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:01:19.5887564Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:01:19.6117962Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:01:19.9705122Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T02:01:19.9934100Z ##[endgroup]
+2026-12-06T02:01:19.9934704Z ##[group]Fetching the repository
+2026-12-06T02:01:19.9943722Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-06T02:01:20.5720491Z From https://github.com/tharunekam/math-work
+2026-12-06T02:01:20.5721015Z  * branch            4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf -> FETCH_HEAD
+2026-12-06T02:01:20.5742445Z ##[endgroup]
+2026-12-06T02:01:20.5742800Z ##[group]Determining the checkout info
+2026-12-06T02:01:20.5744561Z ##[endgroup]
+2026-12-06T02:01:20.5745092Z ##[group]Setting up sparse checkout
+2026-12-06T02:01:20.5753067Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+2026-12-06T02:01:20.5998940Z ##[endgroup]
+2026-12-06T02:01:20.5999235Z ##[group]Checking out the ref
+2026-12-06T02:01:20.6007648Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-06T02:01:21.1456899Z Note: switching to '4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf'.
+2026-12-06T02:01:21.1457451Z 
+2026-12-06T02:01:21.1457625Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:01:21.1458064Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:01:21.1458410Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:01:21.1458606Z 
+2026-12-06T02:01:21.1458745Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:01:21.1459078Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:01:21.1459265Z 
+2026-12-06T02:01:21.1459341Z   git switch -c <new-branch-name>
+2026-12-06T02:01:21.1459473Z 
+2026-12-06T02:01:21.1459542Z Or undo this operation with:
+2026-12-06T02:01:21.1459662Z 
+2026-12-06T02:01:21.1459719Z   git switch -
+2026-12-06T02:01:21.1459816Z 
+2026-12-06T02:01:21.1459980Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:01:21.1460207Z 
+2026-12-06T02:01:21.1460511Z HEAD is now at 4242bf1 Erdos687 verify unchanged admissible-tuple certificates on pinned native Windows kernel; 0 placeholders
+2026-12-06T02:01:21.1493468Z ##[endgroup]
+2026-12-06T02:01:21.1741562Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T02:01:21.1948999Z 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-06T02:01:21.1972315Z ##[group]Removing auth
+2026-12-06T02:01:21.1979015Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:01:21.2213188Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:01:21.6090857Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:01:21.6292430Z http.https://github.com/.extraheader
+2026-12-06T02:01:21.6316658Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:01:21.6541621Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:01:22.0320313Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:01:22.0546890Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:01:22.4382972Z ##[endgroup]
+2026-12-06T02:01:22.4591152Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:22.4591525Z with:
+2026-12-06T02:01:22.4591760Z   name: w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:22.4592039Z   run-id: 47529491823
+2026-12-06T02:01:22.4593929Z   github-token: ***
+2026-12-06T02:01:22.4594104Z   path: build
+2026-12-06T02:01:22.4594275Z   merge-multiple: false
+2026-12-06T02:01:22.4594479Z   repository: tharunekam/math-work
+2026-12-06T02:01:22.4594664Z env:
+2026-12-06T02:01:22.4594836Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:22.4595104Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:22.4595323Z ##[endgroup]
+2026-12-06T02:01:22.5929705Z Downloading single artifact
+2026-12-06T02:01:22.5997023Z (node:6280) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:22.5997634Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:22.6352942Z (node:6280) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:23.0449400Z Preparing to download the following artifacts:
+2026-12-06T02:01:23.0450293Z - w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15937071074, Size: 9895822, Expected Digest: sha256:ad90338ff1e3c746043584606c28298ed5ec922730d0087d45ea0b25616ac192)
+2026-12-06T02:01:23.0479161Z Downloading artifact '15937071074' from 'tharunekam/math-work'
+2026-12-06T02:01:23.3891275Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-6e69f894-65dd-5274-99ce-078e2f18253a/artifacts/5bad1b9371f1898b2ce0413f637600ec57581155cac6c85b4095bfe04e664fba.zip
+2026-12-06T02:01:23.3892328Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:23.6400855Z (node:6280) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:24.2356580Z SHA256 digest of downloaded artifact is ad90338ff1e3c746043584606c28298ed5ec922730d0087d45ea0b25616ac192
+2026-12-06T02:01:24.2357264Z Artifact download completed successfully.
+2026-12-06T02:01:24.2357496Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:24.2362141Z Download artifact has finished successfully
+2026-12-06T02:01:24.2583439Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:24.2583809Z with:
+2026-12-06T02:01:24.2584051Z   name: w241-bounded-block-0-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:24.2584328Z   run-id: 47529491823
+2026-12-06T02:01:24.2586236Z   github-token: ***
+2026-12-06T02:01:24.2586397Z   path: build
+2026-12-06T02:01:24.2586547Z   merge-multiple: false
+2026-12-06T02:01:24.2586724Z   repository: tharunekam/math-work
+2026-12-06T02:01:24.2586904Z env:
+2026-12-06T02:01:24.2587061Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:24.2587308Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:24.2587528Z ##[endgroup]
+2026-12-06T02:01:24.3878110Z Downloading single artifact
+2026-12-06T02:01:24.3952105Z (node:1468) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:24.3952842Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:24.4332136Z (node:1468) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:24.7979315Z Preparing to download the following artifacts:
+2026-12-06T02:01:24.7980008Z - w241-bounded-block-0-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15937955414, Size: 51672, Expected Digest: sha256:6e3bb3cba65741cfd4b8aa9422f2432de55a8901ed3397853fdd7b41baecaed7)
+2026-12-06T02:01:24.8004770Z Downloading artifact '15937955414' from 'tharunekam/math-work'
+2026-12-06T02:01:25.0857295Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-4b65dd86-3708-5216-aa31-3402cf599f2b/artifacts/d4cbd8702efce6cf0a166eccd51dd2b05df7f811abeb6c708d0a173c3d63cdb8.zip
+2026-12-06T02:01:25.0858337Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:25.3081151Z (node:1468) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:25.3612463Z SHA256 digest of downloaded artifact is 6e3bb3cba65741cfd4b8aa9422f2432de55a8901ed3397853fdd7b41baecaed7
+2026-12-06T02:01:25.3612899Z Artifact download completed successfully.
+2026-12-06T02:01:25.3613119Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:25.3617882Z Download artifact has finished successfully
+2026-12-06T02:01:25.3827790Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:25.3828171Z with:
+2026-12-06T02:01:25.3828408Z   name: w241-bounded-block-1-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:25.3828709Z   run-id: 47529491823
+2026-12-06T02:01:25.3830637Z   github-token: ***
+2026-12-06T02:01:25.3830798Z   path: build
+2026-12-06T02:01:25.3830946Z   merge-multiple: false
+2026-12-06T02:01:25.3831119Z   repository: tharunekam/math-work
+2026-12-06T02:01:25.3831299Z env:
+2026-12-06T02:01:25.3831460Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:25.3831710Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:25.3831921Z ##[endgroup]
+2026-12-06T02:01:25.5215998Z Downloading single artifact
+2026-12-06T02:01:25.5296679Z (node:4508) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:25.5297364Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:25.5639967Z (node:4508) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:25.8848460Z Preparing to download the following artifacts:
+2026-12-06T02:01:25.8849609Z - w241-bounded-block-1-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15939230274, Size: 51712, Expected Digest: sha256:85bf3e8fbabbe3802308f86038663ea6695769bebb5a8d69d68c6fb7c727db45)
+2026-12-06T02:01:25.8875504Z Downloading artifact '15939230274' from 'tharunekam/math-work'
+2026-12-06T02:01:26.1711369Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-2900bf36-3cae-562c-8948-f4de9df5c9d9/artifacts/16eed3f754ba4377f56478a511cfd1df56983bcea4a26f624470c2799d7cbdff.zip
+2026-12-06T02:01:26.1713184Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:26.3905830Z (node:4508) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:26.4439229Z SHA256 digest of downloaded artifact is 85bf3e8fbabbe3802308f86038663ea6695769bebb5a8d69d68c6fb7c727db45
+2026-12-06T02:01:26.4439834Z Artifact download completed successfully.
+2026-12-06T02:01:26.4440067Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:26.4445968Z Download artifact has finished successfully
+2026-12-06T02:01:26.4706985Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:26.4707551Z with:
+2026-12-06T02:01:26.4707929Z   name: w241-bounded-block-2-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:26.4708401Z   run-id: 47529491823
+2026-12-06T02:01:26.4711935Z   github-token: ***
+2026-12-06T02:01:26.4712185Z   path: build
+2026-12-06T02:01:26.4712420Z   merge-multiple: false
+2026-12-06T02:01:26.4712698Z   repository: tharunekam/math-work
+2026-12-06T02:01:26.4712988Z env:
+2026-12-06T02:01:26.4713246Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:26.4713677Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:26.4714030Z ##[endgroup]
+2026-12-06T02:01:26.6074835Z Downloading single artifact
+2026-12-06T02:01:26.6153807Z (node:2476) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:26.6210529Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:26.6551693Z (node:2476) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:27.0022057Z Preparing to download the following artifacts:
+2026-12-06T02:01:27.0023118Z - w241-bounded-block-2-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15939128112, Size: 41260, Expected Digest: sha256:dc19b5007db2904b3cdd1986f9fce66a3031a50d11494b25dc7dfc17018425e6)
+2026-12-06T02:01:27.0052127Z Downloading artifact '15939128112' from 'tharunekam/math-work'
+2026-12-06T02:01:27.3862542Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-d58763e5-9010-502b-81e7-1d2e264e5e02/artifacts/69af7541f785dffc48f5465f5915e28be1e3533a491d2375203ae8470f020f4a.zip
+2026-12-06T02:01:27.3863601Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:27.6067308Z (node:2476) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:27.6588234Z SHA256 digest of downloaded artifact is dc19b5007db2904b3cdd1986f9fce66a3031a50d11494b25dc7dfc17018425e6
+2026-12-06T02:01:27.6588673Z Artifact download completed successfully.
+2026-12-06T02:01:27.6588887Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:27.6593839Z Download artifact has finished successfully
+2026-12-06T02:01:27.6798832Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:27.6799201Z with:
+2026-12-06T02:01:27.6799438Z   name: w241-bounded-block-3-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:27.6799725Z   run-id: 47529491823
+2026-12-06T02:01:27.6801627Z   github-token: ***
+2026-12-06T02:01:27.6801787Z   path: build
+2026-12-06T02:01:27.6801937Z   merge-multiple: false
+2026-12-06T02:01:27.6802108Z   repository: tharunekam/math-work
+2026-12-06T02:01:27.6802286Z env:
+2026-12-06T02:01:27.6802448Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:27.6802704Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:27.6802911Z ##[endgroup]
+2026-12-06T02:01:27.8160693Z Downloading single artifact
+2026-12-06T02:01:27.8232370Z (node:4992) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:27.8232987Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:27.8781186Z (node:4992) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:28.2255541Z Preparing to download the following artifacts:
+2026-12-06T02:01:28.2256565Z - w241-bounded-block-3-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15939374701, Size: 33988, Expected Digest: sha256:41a6f1e194278a34a7c5c901bc50c29e978676f144be34b18084fb4c95452483)
+2026-12-06T02:01:28.2283188Z Downloading artifact '15939374701' from 'tharunekam/math-work'
+2026-12-06T02:01:28.5846059Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-14b734de-a0e2-5abb-acfc-47dc4fd703c5/artifacts/298768178cd7ace7175af70d11cc9a24c869786b6bdaba4529d085dfc79264ac.zip
+2026-12-06T02:01:28.5847120Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:28.8011532Z (node:4992) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:28.8521630Z SHA256 digest of downloaded artifact is 41a6f1e194278a34a7c5c901bc50c29e978676f144be34b18084fb4c95452483
+2026-12-06T02:01:28.8522079Z Artifact download completed successfully.
+2026-12-06T02:01:28.8522304Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:28.8527422Z Download artifact has finished successfully
+2026-12-06T02:01:28.8745694Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:28.8746056Z with:
+2026-12-06T02:01:28.8746292Z   name: w241-bounded-block-4-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:28.8746569Z   run-id: 47529491823
+2026-12-06T02:01:28.8748484Z   github-token: ***
+2026-12-06T02:01:28.8748647Z   path: build
+2026-12-06T02:01:28.8748819Z   merge-multiple: false
+2026-12-06T02:01:28.8748994Z   repository: tharunekam/math-work
+2026-12-06T02:01:28.8749176Z env:
+2026-12-06T02:01:28.8749347Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:28.8749600Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:28.8749879Z ##[endgroup]
+2026-12-06T02:01:29.0234137Z Downloading single artifact
+2026-12-06T02:01:29.0321059Z (node:4808) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:29.0322027Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:29.0836370Z (node:4808) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:29.3821423Z Preparing to download the following artifacts:
+2026-12-06T02:01:29.3822459Z - w241-bounded-block-4-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15940112726, Size: 34088, Expected Digest: sha256:d09fc526708334cab3f97b9c81cee013a3f7f2370d1f6c86ac6cb8f86c2c0bc4)
+2026-12-06T02:01:29.3845804Z Downloading artifact '15940112726' from 'tharunekam/math-work'
+2026-12-06T02:01:29.6678042Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-ea255173-f3e9-548c-a403-baf89ff983d9/artifacts/3dc07e17195b99abe3eb071cce2d2175c357e098a1c0512058979eddde93cbab.zip
+2026-12-06T02:01:29.6679125Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:29.8882929Z (node:4808) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:29.9397206Z SHA256 digest of downloaded artifact is d09fc526708334cab3f97b9c81cee013a3f7f2370d1f6c86ac6cb8f86c2c0bc4
+2026-12-06T02:01:29.9397872Z Artifact download completed successfully.
+2026-12-06T02:01:29.9398149Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:29.9403371Z Download artifact has finished successfully
+2026-12-06T02:01:29.9616755Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:29.9617186Z with:
+2026-12-06T02:01:29.9617494Z   name: w241-bounded-block-5-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:29.9617822Z   run-id: 47529491823
+2026-12-06T02:01:29.9619778Z   github-token: ***
+2026-12-06T02:01:29.9620037Z   path: build
+2026-12-06T02:01:29.9620246Z   merge-multiple: false
+2026-12-06T02:01:29.9620485Z   repository: tharunekam/math-work
+2026-12-06T02:01:29.9620726Z env:
+2026-12-06T02:01:29.9620933Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:29.9621256Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:29.9621517Z ##[endgroup]
+2026-12-06T02:01:30.0942992Z Downloading single artifact
+2026-12-06T02:01:30.1013082Z (node:4596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:30.1013842Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:30.1619766Z (node:4596) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:30.5235507Z Preparing to download the following artifacts:
+2026-12-06T02:01:30.5236244Z - w241-bounded-block-5-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15941301028, Size: 34120, Expected Digest: sha256:7748336c117e8301d0c6b126e643ebc683961c0e9b65cc4fb882d452cdef4a16)
+2026-12-06T02:01:30.5261459Z Downloading artifact '15941301028' from 'tharunekam/math-work'
+2026-12-06T02:01:30.8109193Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-e7786c0a-56b8-5908-8e37-36c13201df0e/artifacts/1a5bd699a4ab5d23c511500ea5d404c7def7f0a2d5e64259ba00efe9d6d69ca2.zip
+2026-12-06T02:01:30.8110304Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:31.0480277Z (node:4596) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:31.0990849Z SHA256 digest of downloaded artifact is 7748336c117e8301d0c6b126e643ebc683961c0e9b65cc4fb882d452cdef4a16
+2026-12-06T02:01:31.0991288Z Artifact download completed successfully.
+2026-12-06T02:01:31.0991509Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:31.0996465Z Download artifact has finished successfully
+2026-12-06T02:01:31.1199408Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:31.1199781Z with:
+2026-12-06T02:01:31.1200018Z   name: w241-bounded-block-6-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:31.1200464Z   run-id: 47529491823
+2026-12-06T02:01:31.1202359Z   github-token: ***
+2026-12-06T02:01:31.1202522Z   path: build
+2026-12-06T02:01:31.1202671Z   merge-multiple: false
+2026-12-06T02:01:31.1202854Z   repository: tharunekam/math-work
+2026-12-06T02:01:31.1203037Z env:
+2026-12-06T02:01:31.1203201Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:31.1203450Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:31.1203665Z ##[endgroup]
+2026-12-06T02:01:31.2529070Z Downloading single artifact
+2026-12-06T02:01:31.2598100Z (node:5892) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:31.2598734Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:31.3020811Z (node:5892) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:31.6333539Z Preparing to download the following artifacts:
+2026-12-06T02:01:31.6334702Z - w241-bounded-block-6-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15941422530, Size: 34073, Expected Digest: sha256:4de8c4a52dbb389c23eb3546143e981bbee5961bd4f72ade542b7544fea02d38)
+2026-12-06T02:01:31.6364311Z Downloading artifact '15941422530' from 'tharunekam/math-work'
+2026-12-06T02:01:31.9895697Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-20a18ad2-87c1-5073-9e86-80557705da2e/artifacts/843cad13282ae46caf0adecded19f33fff3ff606a6ac4fe7a334ebf2d4bd1daa.zip
+2026-12-06T02:01:31.9896749Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:32.2041061Z (node:5892) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:32.2555116Z SHA256 digest of downloaded artifact is 4de8c4a52dbb389c23eb3546143e981bbee5961bd4f72ade542b7544fea02d38
+2026-12-06T02:01:32.2555565Z Artifact download completed successfully.
+2026-12-06T02:01:32.2555794Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:32.2560935Z Download artifact has finished successfully
+2026-12-06T02:01:32.2789406Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:32.2789774Z with:
+2026-12-06T02:01:32.2790008Z   name: w241-bounded-block-7-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:32.2790292Z   run-id: 47529491823
+2026-12-06T02:01:32.2792313Z   github-token: ***
+2026-12-06T02:01:32.2792477Z   path: build
+2026-12-06T02:01:32.2792630Z   merge-multiple: false
+2026-12-06T02:01:32.2792812Z   repository: tharunekam/math-work
+2026-12-06T02:01:32.2792992Z env:
+2026-12-06T02:01:32.2793162Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:32.2793434Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:32.2793637Z ##[endgroup]
+2026-12-06T02:01:32.4079156Z Downloading single artifact
+2026-12-06T02:01:32.4149348Z (node:1088) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:32.4149955Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:32.4604624Z (node:1088) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:32.8070080Z Preparing to download the following artifacts:
+2026-12-06T02:01:32.8070765Z - w241-bounded-block-7-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15941823575, Size: 25768, Expected Digest: sha256:a4dff2d660a4e745755fa54a6c607d5a15f668509136464031dd8b700acbf0d5)
+2026-12-06T02:01:32.8096502Z Downloading artifact '15941823575' from 'tharunekam/math-work'
+2026-12-06T02:01:33.1006851Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-97a57502-6016-5757-8bf3-3bb0be87c7aa/artifacts/2d72431d4edd5d8cf002354322cf65bcf74e5c87ad1ffaac51648e5d6078e7e8.zip
+2026-12-06T02:01:33.1007922Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:33.3312845Z (node:1088) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:33.3821919Z SHA256 digest of downloaded artifact is a4dff2d660a4e745755fa54a6c607d5a15f668509136464031dd8b700acbf0d5
+2026-12-06T02:01:33.3822379Z Artifact download completed successfully.
+2026-12-06T02:01:33.3822602Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:33.3827209Z Download artifact has finished successfully
+2026-12-06T02:01:33.4036137Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:33.4036519Z with:
+2026-12-06T02:01:33.4036754Z   name: w241-bounded-block-9-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:33.4037027Z   run-id: 47529491823
+2026-12-06T02:01:33.4038949Z   github-token: ***
+2026-12-06T02:01:33.4039112Z   path: build
+2026-12-06T02:01:33.4039263Z   merge-multiple: false
+2026-12-06T02:01:33.4039434Z   repository: tharunekam/math-work
+2026-12-06T02:01:33.4039610Z env:
+2026-12-06T02:01:33.4039770Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:33.4040018Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:33.4040229Z ##[endgroup]
+2026-12-06T02:01:33.5332822Z Downloading single artifact
+2026-12-06T02:01:33.5400887Z (node:2152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:33.5401513Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:33.6018639Z (node:2152) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:33.9480262Z Preparing to download the following artifacts:
+2026-12-06T02:01:33.9481141Z - w241-bounded-block-9-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15944326803, Size: 17043, Expected Digest: sha256:bf11fc72ed504895d70d795cd75e3292f44c0a939fada7beb413100904acfccb)
+2026-12-06T02:01:33.9507716Z Downloading artifact '15944326803' from 'tharunekam/math-work'
+2026-12-06T02:01:34.3102180Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-ba6f2271-9989-558d-a453-4118a405fab3/artifacts/c1b7cb18bda219e327ce499507069f4ef15ab89912d90b18ef505f3d98c12f61.zip
+2026-12-06T02:01:34.3103247Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:34.5267283Z (node:2152) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:34.5315549Z SHA256 digest of downloaded artifact is bf11fc72ed504895d70d795cd75e3292f44c0a939fada7beb413100904acfccb
+2026-12-06T02:01:34.5316057Z Artifact download completed successfully.
+2026-12-06T02:01:34.5316278Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:34.5321672Z Download artifact has finished successfully
+2026-12-06T02:01:34.5645708Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:34.5646077Z with:
+2026-12-06T02:01:34.5646321Z   name: w241-bounded-block-10-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-06T02:01:34.5646604Z   run-id: 47529491823
+2026-12-06T02:01:34.5648524Z   github-token: ***
+2026-12-06T02:01:34.5649010Z   path: build
+2026-12-06T02:01:34.5649172Z   merge-multiple: false
+2026-12-06T02:01:34.5649358Z   repository: tharunekam/math-work
+2026-12-06T02:01:34.5649550Z env:
+2026-12-06T02:01:34.5649718Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:34.5649971Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:34.5650188Z ##[endgroup]
+2026-12-06T02:01:34.6929014Z Downloading single artifact
+2026-12-06T02:01:34.6993982Z (node:6400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:34.6994608Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:34.7485925Z (node:6400) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:35.1106720Z Preparing to download the following artifacts:
+2026-12-06T02:01:35.1107489Z - w241-bounded-block-10-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15944985111, Size: 34797, Expected Digest: sha256:2c49c4ece5e302807ecd4f1dc438f4907c4119d0464e89fc51ad9a6dcf12bdcc)
+2026-12-06T02:01:35.1133646Z Downloading artifact '15944985111' from 'tharunekam/math-work'
+2026-12-06T02:01:35.3713594Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-af57b9bf-be11-519c-9aa7-92b3b1e12798/artifacts/a4681bb03b29ff998d081f854115e9fa78047098da0650de79b79ce7903f7256.zip
+2026-12-06T02:01:35.3714611Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:35.5873050Z (node:6400) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:35.6381913Z SHA256 digest of downloaded artifact is 2c49c4ece5e302807ecd4f1dc438f4907c4119d0464e89fc51ad9a6dcf12bdcc
+2026-12-06T02:01:35.6382386Z Artifact download completed successfully.
+2026-12-06T02:01:35.6382615Z Total of 1 artifact(s) downloaded
+2026-12-06T02:01:35.6387880Z Download artifact has finished successfully
+2026-12-06T02:01:35.6589623Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:01:35.6589983Z with:
+2026-12-06T02:01:35.6590205Z   pattern: w241-sliced-*-bd674d63b4770eff70d0c19ec3d57fe1218c60e8
+2026-12-06T02:01:35.6590465Z   run-id: 47548895234
+2026-12-06T02:01:35.6592359Z   github-token: ***
+2026-12-06T02:01:35.6592523Z   path: build
+2026-12-06T02:01:35.6592670Z   merge-multiple: true
+2026-12-06T02:01:35.6592840Z   repository: tharunekam/math-work
+2026-12-06T02:01:35.6593038Z env:
+2026-12-06T02:01:35.6593204Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:35.6593457Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:35.6593663Z ##[endgroup]
+2026-12-06T02:01:35.7898583Z Fetching artifact list for workflow run 47548895234 in repository tharunekam/math-work
+2026-12-06T02:01:35.7964398Z (node:2524) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:01:35.7965007Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:01:35.8596071Z (node:2524) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:01:36.1890448Z Found 15 artifact(s)
+2026-12-06T02:01:36.1891205Z Filtering artifacts by pattern 'w241-sliced-*-bd674d63b4770eff70d0c19ec3d57fe1218c60e8'
+2026-12-06T02:01:36.1911063Z Preparing to download the following artifacts:
+2026-12-06T02:01:36.1912237Z - w241-sliced-SlicedConclusion-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15955283568, Size: 111158, Expected Digest: sha256:20a35846e219687fcf2c7244dab9e5be2abe75bc932594caf469222290a9044d)
+2026-12-06T02:01:36.1914378Z - w241-sliced-GeometricBlock03Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15948631053, Size: 11087, Expected Digest: sha256:ca11d1a23d93f7fba3a34911c571e4ae5e3fa4e91cb19a44b17befa26af1cefb)
+2026-12-06T02:01:36.1916269Z - w241-sliced-GeometricBlock03Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15948299273, Size: 11093, Expected Digest: sha256:fd181cc755eaebaa626efc18aeb322dcaefcb2e2411bdda39adc9cf8e747752a)
+2026-12-06T02:01:36.1918138Z - w241-sliced-GeometricBlock01Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15946868585, Size: 11090, Expected Digest: sha256:b4c32043b0e0e12f298feb1c4878c1f1f573633c2e7d774ce0177bcda12ed468)
+2026-12-06T02:01:36.1919848Z - w241-sliced-GeometricBlock00Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15946252280, Size: 10996, Expected Digest: sha256:7dc1811056052f78fd6ad6969c8f378e251bd2fd1c8a426a6243b7a3dc1bf572)
+2026-12-06T02:01:36.1921657Z - w241-sliced-GeometricBlock00Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15946004491, Size: 11075, Expected Digest: sha256:e07aad9900d812ce217bae1aac32f6c1323b87b9ae25c77b8fbe94b2ef503ec1)
+2026-12-06T02:01:36.1923542Z - w241-sliced-PropagationBlock11Part2-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945975889, Size: 7258, Expected Digest: sha256:6680de11f77be0447aaebe54fe1675ae401bc1d2bb5630aa17b0b81c904e4de0)
+2026-12-06T02:01:36.1925359Z - w241-sliced-GeometricBlock01Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945854299, Size: 11054, Expected Digest: sha256:f6960901e665c8cf7f93c56b3e2257f4d7f49d346ef5e67d61122523a85cabc1)
+2026-12-06T02:01:36.1927193Z - w241-sliced-PropagationBlock11Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945495884, Size: 7269, Expected Digest: sha256:64ecdbf154073665a49122b392ed2958dad9d347efdd93722ba7d025d95bdd56)
+2026-12-06T02:01:36.1929049Z - w241-sliced-PropagationBlock08Part2-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945270544, Size: 7287, Expected Digest: sha256:25be9d2df9a92ca2d5f900633b81aee09f4882ea0376c9e1fbb00e8e3fdf8b84)
+2026-12-06T02:01:36.1933128Z - w241-sliced-PropagationBlock11Part3-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945203708, Size: 7263, Expected Digest: sha256:666afab941701073b3039c645569d2fd0a271ba371da6229f1bb18fc2b1522ba)
+2026-12-06T02:01:36.1935083Z - w241-sliced-PropagationBlock11Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945046020, Size: 7286, Expected Digest: sha256:908572c8afbac81e9761a94ebd7461f9d0242432badfc16c527bc4a55a8b358b)
+2026-12-06T02:01:36.1936921Z - w241-sliced-PropagationBlock08Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945016759, Size: 7285, Expected Digest: sha256:838ee6bda0cc1c2b72b0646f9d0770c42f17503823fe6f766979978995093842)
+2026-12-06T02:01:36.1938717Z - w241-sliced-PropagationBlock08Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15944148781, Size: 7273, Expected Digest: sha256:1c277579820bb2d837a0abfa041f791f7ac4910ded6f572480312a16f6ebc379)
+2026-12-06T02:01:36.1939827Z - w241-sliced-PropagationBlock08Part3-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15944103818, Size: 7284, Expected Digest: sha256:1c2aded33e5ac9d15e1bd9b0358deb961110b46f1878ad091677709b01f98986)
+2026-12-06T02:01:36.1958223Z Downloading artifact '15955283568' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2000994Z Downloading artifact '15948631053' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2042469Z Downloading artifact '15948299273' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2087063Z Downloading artifact '15946868585' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2112803Z Downloading artifact '15946252280' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2138345Z Downloading artifact '15946004491' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2182361Z Downloading artifact '15945975889' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2204410Z Downloading artifact '15945854299' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2228004Z Downloading artifact '15945495884' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2270441Z Downloading artifact '15945270544' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2291181Z Downloading artifact '15945203708' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2309471Z Downloading artifact '15945046020' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2342299Z Downloading artifact '15945016759' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2370256Z Downloading artifact '15944148781' from 'tharunekam/math-work'
+2026-12-06T02:01:36.2402007Z Downloading artifact '15944103818' from 'tharunekam/math-work'
+2026-12-06T02:01:36.5717265Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-31f32112-8c0d-5a3b-ac86-1c5d3c8a0e18/artifacts/23872e4d48f9ffbd84582b8ec19a9dbf57964ed717618ede71e199d0c3a016c1.zip
+2026-12-06T02:01:36.5718273Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.5959748Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-3b4be382-686b-5376-a02a-a952ad6f5d53/artifacts/f9d33d6273a2bb538c9bba83a68b4c859dcb8ac76ea72edbfa586aec47cc57e9.zip
+2026-12-06T02:01:36.5960800Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.6200177Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-13080fa7-3dc5-5794-83c6-5ab33083729b/artifacts/8afc5a3ff83015ef411b933d295fa240eb5be2029693126a8e75ff3a556853db.zip
+2026-12-06T02:01:36.6201155Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.6318936Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-176579a6-03cb-595b-9aba-9f300126bc09/artifacts/3b98eaf14cfccd7678acc7b23eef5f7c9723065c4965a2583f8592f4f2122a9e.zip
+2026-12-06T02:01:36.6319940Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.6655317Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-7714a3d8-8d9d-5363-a249-920084d5c8c9/artifacts/fa9d0b2c72072f8668c7e47e64a3f37ad1e36a1b80cd5afbbcd529f7a1ad9ec9.zip
+2026-12-06T02:01:36.6656357Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.6964188Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-73267366-50fc-57cf-b60f-48b7d5d760f8/artifacts/7e4d2ba3fad9de0f9c4ceadc77d9234af0126fbba20f13471d0f8b876865746c.zip
+2026-12-06T02:01:36.6965206Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7017920Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-a26f141e-ccea-5600-84c2-0ee98923fb50/artifacts/4beb240bb5ea0174a77a87839a87e43e8d88951a043fc10f4325c8300adad726.zip
+2026-12-06T02:01:36.7018919Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7057067Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-6080e8d6-fa6b-514c-950a-ffb8424b055f/artifacts/4015732ce42fe97f4ccfb1a5a7450d3b20255f4ecfe37bc302592b3890fa94f6.zip
+2026-12-06T02:01:36.7058028Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7069343Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-ee08f2b9-bc57-59ff-902a-58d3a2c60f7d/artifacts/91b91b25566ac6cbace22e28216e2d425d0ca3709c6e2ef1906e4b26c7876738.zip
+2026-12-06T02:01:36.7070303Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7211500Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-2cea21cd-8a3a-5843-95f6-7350431f6223/artifacts/16628596038e04ec60ad48d835aac55964f690cb31169e56f47d256a32bdf82f.zip
+2026-12-06T02:01:36.7212450Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7362665Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-ec8212b0-6725-58cc-994f-ffb24fbb136c/artifacts/812135da574a39230956f8484a0328d6973a68bd8c21be033e247236c8d61afa.zip
+2026-12-06T02:01:36.7363847Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7382691Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-3c20ad91-4b49-5533-ae28-b571c428b23c/artifacts/ae2d8407d7d18a540044bbc73fedfeb54db9d48daaa7342a1a578bfb5fefd5fa.zip
+2026-12-06T02:01:36.7383641Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7623158Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-edb26893-afac-5c1e-8008-a9034b0ada15/artifacts/29debb673827207f1d4baaa7736ac104cd4aad5e017522290ca12262fc603523.zip
+2026-12-06T02:01:36.7624141Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7634729Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-0489e277-d094-5e5f-b278-d93dbd62cdc7/artifacts/b680092554196c669e1d437bc543853f9e90c07d053d472cec4d9ce2c80e8a7f.zip
+2026-12-06T02:01:36.7635676Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7686299Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-6cd53fc9-a0fb-596c-8b51-f0d68db6a66a/artifacts/228b1183d1450f52286ae98e7b42c3993a2fd590671f442682ea7b8312fdfff5.zip
+2026-12-06T02:01:36.7687538Z Starting download of artifact to: D:\a\math-work\math-work\build
+2026-12-06T02:01:36.7767060Z (node:2524) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:01:36.8080801Z SHA256 digest of downloaded artifact is 1c277579820bb2d837a0abfa041f791f7ac4910ded6f572480312a16f6ebc379
+2026-12-06T02:01:36.8081260Z Artifact download completed successfully.
+2026-12-06T02:01:36.8347430Z SHA256 digest of downloaded artifact is 25be9d2df9a92ca2d5f900633b81aee09f4882ea0376c9e1fbb00e8e3fdf8b84
+2026-12-06T02:01:36.8348012Z Artifact download completed successfully.
+2026-12-06T02:01:36.8349894Z SHA256 digest of downloaded artifact is b4c32043b0e0e12f298feb1c4878c1f1f573633c2e7d774ce0177bcda12ed468
+2026-12-06T02:01:36.8350343Z Artifact download completed successfully.
+2026-12-06T02:01:36.8603192Z SHA256 digest of downloaded artifact is 7dc1811056052f78fd6ad6969c8f378e251bd2fd1c8a426a6243b7a3dc1bf572
+2026-12-06T02:01:36.8603626Z Artifact download completed successfully.
+2026-12-06T02:01:36.8654935Z SHA256 digest of downloaded artifact is 20a35846e219687fcf2c7244dab9e5be2abe75bc932594caf469222290a9044d
+2026-12-06T02:01:36.8655376Z Artifact download completed successfully.
+2026-12-06T02:01:36.8908473Z SHA256 digest of downloaded artifact is e07aad9900d812ce217bae1aac32f6c1323b87b9ae25c77b8fbe94b2ef503ec1
+2026-12-06T02:01:36.8908905Z Artifact download completed successfully.
+2026-12-06T02:01:36.9143282Z SHA256 digest of downloaded artifact is 6680de11f77be0447aaebe54fe1675ae401bc1d2bb5630aa17b0b81c904e4de0
+2026-12-06T02:01:36.9143740Z Artifact download completed successfully.
+2026-12-06T02:01:36.9144409Z SHA256 digest of downloaded artifact is 666afab941701073b3039c645569d2fd0a271ba371da6229f1bb18fc2b1522ba
+2026-12-06T02:01:36.9145008Z Artifact download completed successfully.
+2026-12-06T02:01:36.9187890Z SHA256 digest of downloaded artifact is fd181cc755eaebaa626efc18aeb322dcaefcb2e2411bdda39adc9cf8e747752a
+2026-12-06T02:01:36.9188356Z Artifact download completed successfully.
+2026-12-06T02:01:36.9355611Z SHA256 digest of downloaded artifact is ca11d1a23d93f7fba3a34911c571e4ae5e3fa4e91cb19a44b17befa26af1cefb
+2026-12-06T02:01:36.9356098Z Artifact download completed successfully.
+2026-12-06T02:01:36.9356662Z SHA256 digest of downloaded artifact is 64ecdbf154073665a49122b392ed2958dad9d347efdd93722ba7d025d95bdd56
+2026-12-06T02:01:36.9357042Z Artifact download completed successfully.
+2026-12-06T02:01:36.9358626Z SHA256 digest of downloaded artifact is 1c2aded33e5ac9d15e1bd9b0358deb961110b46f1878ad091677709b01f98986
+2026-12-06T02:01:36.9359017Z Artifact download completed successfully.
+2026-12-06T02:01:36.9570240Z SHA256 digest of downloaded artifact is 908572c8afbac81e9761a94ebd7461f9d0242432badfc16c527bc4a55a8b358b
+2026-12-06T02:01:36.9570669Z Artifact download completed successfully.
+2026-12-06T02:01:36.9766127Z SHA256 digest of downloaded artifact is 838ee6bda0cc1c2b72b0646f9d0770c42f17503823fe6f766979978995093842
+2026-12-06T02:01:36.9978659Z Artifact download completed successfully.
+2026-12-06T02:01:36.9979153Z SHA256 digest of downloaded artifact is f6960901e665c8cf7f93c56b3e2257f4d7f49d346ef5e67d61122523a85cabc1
+2026-12-06T02:01:36.9979554Z Artifact download completed successfully.
+2026-12-06T02:01:36.9979774Z Total of 15 artifact(s) downloaded
+2026-12-06T02:01:36.9985184Z Download artifact has finished successfully
+2026-12-06T02:01:37.0216371Z ##[group]Run python evidence/research/math-fleet/workers/w241/sharpness/check_windows_optimal.py
+2026-12-06T02:01:37.0216971Z [36;1mpython evidence/research/math-fleet/workers/w241/sharpness/check_windows_optimal.py[0m
+2026-12-06T02:01:37.0217370Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T02:01:37.0245278Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T02:01:37.0245549Z env:
+2026-12-06T02:01:37.0245721Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:01:37.0245970Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:01:37.0247917Z   GH_TOKEN: ***
+2026-12-06T02:01:37.0248087Z ##[endgroup]
+2026-12-06T02:01:41.8201758Z Sharp witness replay matched 550e8f2b1a5674bfc8eea1edab159241270e8cf6543f30fe8f8a308737b350ef
+2026-12-06T02:01:46.4037927Z Original accepted conclusion {"command": ["elan", "run", "leanprover/lean4:v4.33.1", "lean", "-o", "SlicedConclusion.olean", "SlicedConclusion.lean"], "exit": 0, "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "name": "SlicedConclusion", "objects": {"SlicedConclusion.olean": "00b9ac1f7ea09615602777b4a893ad00a47000e85287ce09e2622acb06f2ec15"}, "outer_provenance": {"imports": ["PropagationBlock00", "PropagationBlock01", "PropagationBlock02", "PropagationBlock03", "PropagationBlock04", "PropagationBlock05", "PropagationBlock06", "PropagationBlock07", "PropagationBlock08Part0", "PropagationBlock08Part1", "PropagationBlock08Part2", "PropagationBlock08Part3", "PropagationBlock09", "PropagationBlock10", "PropagationBlock11Part0", "PropagationBlock11Part1", "PropagationBlock11Part2", "PropagationBlock11Part3", "PropagationBlock12", "PropagationBlock13", "PropagationBlock14", "PropagationBlock15", "PropagationBlock16", "PropagationBlock17", "PropagationBlock18", "PropagationBlock19", "GeometricBlock00Part0", "GeometricBlock00Part1", "GeometricBlock01Part0", "GeometricBlock01Part1", "GeometricBlock02", "GeometricBlock03Part0", "GeometricBlock03Part1", "GeometricBlock04", "GeometricBlock05", "GeometricBlock06"], "name": "SlicedConclusion", "original": "Conclusion", "original_checked_conclusion_sha256": "6ecce007b13873575182d59e8856b968c9e43b294d7e587f612e797beebdb618", "sha256": "7667f9b98cc73d9aea40c9be8e71c31138066b2105a7cefeeac0837c3fa6b854"}, "seconds": 1.106, "source_sha256": "7667f9b98cc73d9aea40c9be8e71c31138066b2105a7cefeeac0837c3fa6b854", "stderr": "", "stdout": "'W241Bounds.bounded_outcome_for_H2' depends on axioms: [propext, Classical.choice, Quot.sound]\n"}
+2026-12-06T02:02:21.4804275Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T02:03:05.5831119Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T02:03:05.5831776Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T02:03:05.5832503Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T02:03:05.5833368Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T02:03:05.5834261Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T02:03:05.5834928Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T02:03:05.5835549Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T02:03:05.5836218Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T02:03:05.5836817Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T02:03:05.5837375Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T02:03:05.5837929Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T02:03:05.5838458Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T02:03:05.5841182Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T02:03:05.5841908Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T02:03:05.5842472Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T02:03:05.5842952Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T02:03:05.5843685Z ✔ [1/5] Built Cache.Cli (900ms)
+2026-12-06T02:03:05.5844033Z ✔ [2/5] Built Cache.Lean (992ms)
+2026-12-06T02:03:05.5844338Z ✔ [6/26] Built Cache.Cli:c.o (234ms)
+2026-12-06T02:03:05.5844662Z ✔ [7/26] Built Cache.Lean:c.o (234ms)
+2026-12-06T02:03:05.5845594Z ✔ [8/26] Built Batteries.Tactic.OpenPrivate (1.4s)
+2026-12-06T02:03:05.5846035Z ✔ [9/26] Built Cache.Infra (1.4s)
+2026-12-06T02:03:05.5846381Z ✔ [10/26] Built Cache.Infra:c.o (214ms)
+2026-12-06T02:03:05.5846701Z ✔ [11/26] Built Cache.IO (1.0s)
+2026-12-06T02:03:05.5847079Z ✔ [12/26] Built Batteries.Tactic.OpenPrivate:c.o (1.9s)
+2026-12-06T02:03:05.5847498Z ✔ [13/26] Built Cache.IO:c.o (1.5s)
+2026-12-06T02:03:05.5847819Z ✔ [14/26] Built Cache.Hashing (1.6s)
+2026-12-06T02:03:05.5848152Z ✔ [15/26] Built Cache.Requests (2.4s)
+2026-12-06T02:03:05.5848488Z ✔ [16/26] Built Cache.Hashing:c.o (2.4s)
+2026-12-06T02:03:05.5848869Z ✔ [17/26] Built Cache.Marker (1.3s)
+2026-12-06T02:03:05.5849203Z ✔ [18/26] Built Cache.Requests:c.o (2.6s)
+2026-12-06T02:03:05.5849557Z ✔ [19/26] Built Cache.Query (1.4s)
+2026-12-06T02:03:05.5849787Z ✔ [20/26] Built Cache.Marker:c.o (1.4s)
+2026-12-06T02:03:05.5850037Z ✔ [21/26] Built Cache.Query:c.o (1.2s)
+2026-12-06T02:03:05.5850257Z ✔ [22/26] Built Cache.Warning (1.3s)
+2026-12-06T02:03:05.5850482Z ✔ [23/26] Built Cache.Main (1.9s)
+2026-12-06T02:03:05.5850718Z ✔ [24/26] Built Cache.Warning:c.o (1.9s)
+2026-12-06T02:03:05.5850955Z ✔ [25/26] Built Cache.Main:c.o (784ms)
+2026-12-06T02:03:05.5851172Z ✔ [26/26] Built cache:exe (1.5s)
+2026-12-06T02:03:05.5851343Z Current branch: HEAD
+2026-12-06T02:03:05.5851578Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T02:03:05.5852104Z Attempting to download 679 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T02:03:05.5852493Z 
+2026-12-06T02:03:05.5852826Z Downloaded: 1 file(s) [attempted 1/679 = 0%, 133 KB/s], Decompressed: 0
+2026-12-06T02:03:05.5853156Z Downloaded: 41 file(s) [attempted 41/679 = 6%, 274 KB/s], Decompressed: 18
+2026-12-06T02:03:05.5853491Z Downloaded: 93 file(s) [attempted 93/679 = 13%, 217 KB/s], Decompressed: 41
+2026-12-06T02:03:05.5853829Z Downloaded: 156 file(s) [attempted 156/679 = 22%, 483 KB/s], Decompressed: 41
+2026-12-06T02:03:05.5854171Z Downloaded: 205 file(s) [attempted 205/679 = 30%, 3222 KB/s], Decompressed: 90
+2026-12-06T02:03:05.5854505Z Downloaded: 256 file(s) [attempted 256/679 = 37%, 101 KB/s], Decompressed: 90
+2026-12-06T02:03:05.5854853Z Downloaded: 300 file(s) [attempted 300/679 = 44%, 2925 KB/s], Decompressed: 90
+2026-12-06T02:03:05.5855190Z Downloaded: 351 file(s) [attempted 351/679 = 51%, 262 KB/s], Decompressed: 90
+2026-12-06T02:03:05.5855529Z Downloaded: 400 file(s) [attempted 400/679 = 58%, 485 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5855880Z Downloaded: 467 file(s) [attempted 467/679 = 68%, 2165 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5856238Z Downloaded: 548 file(s) [attempted 548/679 = 80%, 3854 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5856585Z Downloaded: 597 file(s) [attempted 597/679 = 87%, 990 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5856938Z Downloaded: 659 file(s) [attempted 659/679 = 97%, 602 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5857281Z Downloaded: 678 file(s) [attempted 678/679 = 99%, 647 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5857666Z Downloaded: 679 file(s) [attempted 679/679 = 100%, 647 KB/s], Decompressed: 203
+2026-12-06T02:03:05.5857947Z Decompressed 679 file(s)
+2026-12-06T02:03:05.5858125Z Already decompressed 679 file(s)
+2026-12-06T02:03:05.5858869Z windows-cache.log exit 0 seconds 44.11
+2026-12-06T02:03:08.0524440Z SlicedConclusion exit 0 seconds 0.938
+2026-12-06T02:03:08.0524878Z 'W241Bounds.bounded_outcome_for_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:03:08.0525169Z 
+2026-12-06T02:03:08.0525276Z windows-numerical-join.log exit 0 seconds 1.14
+2026-12-06T02:05:47.5300360Z Conclusion exit 0 seconds 1.062
+2026-12-06T02:05:47.5301110Z 'W241Bounds.bounded_outcome_for_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5301612Z 
+2026-12-06T02:05:47.5301767Z OrderedRun exit 0 seconds 1.422
+2026-12-06T02:05:47.5302336Z 'W241Bounds.OrderedRun.allTriples_of_adjacent' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5303089Z 'W241Bounds.OrderedRun.joined_of_outcome' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5303514Z 
+2026-12-06T02:05:47.5303632Z ConvexUnion exit 0 seconds 1.094
+2026-12-06T02:05:47.5304227Z 'W241Bounds.ConvexGeometry.chain_union_triple' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5305049Z 'W241Bounds.ConvexGeometry.chain_union_convex' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5305477Z 
+2026-12-06T02:05:47.5305638Z SeparatedInteriors exit 0 seconds 1.234
+2026-12-06T02:05:47.5306238Z 'W241Bounds.OrderedRun.opposite_interiors_disjoint' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5307075Z 'W241Bounds.OrderedRun.shared_entry_is_common_endpoint' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5307585Z 
+2026-12-06T02:05:47.5307710Z ConvexWitness exit 0 seconds 1.297
+2026-12-06T02:05:47.5308261Z 'W241Bounds.OrderedRun.convex_witness_of_joined' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5309039Z 'W241Bounds.OrderedRun.six_vertices_of_H2_chains' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5309493Z 
+2026-12-06T02:05:47.5309643Z ParityWitness exit 0 seconds 2.968
+2026-12-06T02:05:47.5310243Z 'W241Bounds.OrderedRun.even_set_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5311104Z 'W241Bounds.OrderedRun.even_six_of_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5311632Z 
+2026-12-06T02:05:47.5311787Z SharpH2 exit 0 seconds 1.094
+2026-12-06T02:05:47.5312333Z 'W241Bounds.sharp_joined_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5313041Z 
+2026-12-06T02:05:47.5313159Z SharpHexagon exit 0 seconds 2.859
+2026-12-06T02:05:47.5313706Z 'W241Bounds.sharp_H2_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5314190Z 
+2026-12-06T02:05:47.5314339Z EndpointWitness exit 0 seconds 25.657
+2026-12-06T02:05:47.5314867Z 'W241EndpointWitness.choices_complete' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5315536Z 'W241EndpointWitness.sevenSigns' depends on axioms: [propext]
+2026-12-06T02:05:47.5316130Z 'W241EndpointWitness.packets' depends on axioms: [propext]
+2026-12-06T02:05:47.5316714Z 'W241EndpointWitness.avoidsTrueFive' depends on axioms: [propext]
+2026-12-06T02:05:47.5317330Z 'W241EndpointWitness.hasFalseFive' depends on axioms: [propext]
+2026-12-06T02:05:47.5317930Z 'W241EndpointWitness.avoidsFalseSix' depends on axioms: [propext]
+2026-12-06T02:05:47.5318566Z 'W241EndpointWitness.noJoinedFourFour' depends on axioms: [propext]
+2026-12-06T02:05:47.5319252Z 'W241EndpointWitness.onlyJoinedFiveThree' depends on axioms: [propext]
+2026-12-06T02:05:47.5319935Z 'W241EndpointWitness.explicitChains' depends on axioms: [propext]
+2026-12-06T02:05:47.5320523Z 'W241EndpointWitness.fourSigns' depends on axioms: [propext]
+2026-12-06T02:05:47.5321095Z 'W241EndpointWitness.fourPackets' depends on axioms: [propext]
+2026-12-06T02:05:47.5321719Z 'W241EndpointWitness.fourAvoidsTrueFive' depends on axioms: [propext]
+2026-12-06T02:05:47.5322377Z 'W241EndpointWitness.fourHasFalseFive' depends on axioms: [propext]
+2026-12-06T02:05:47.5323223Z 'W241EndpointWitness.fourAvoidsFalseSix' depends on axioms: [propext]
+2026-12-06T02:05:47.5324131Z 'W241EndpointWitness.fourNoJoinedFiveThree' depends on axioms: [propext]
+2026-12-06T02:05:47.5324799Z 'W241EndpointWitness.fourOnlyJoinedFourFour' depends on axioms: [propext]
+2026-12-06T02:05:47.5325455Z 'W241EndpointWitness.fourExplicitChains' depends on axioms: [propext]
+2026-12-06T02:05:47.5325800Z 
+2026-12-06T02:05:47.5325950Z HexagonLower exit 0 seconds 13.969
+2026-12-06T02:05:47.5326387Z 'W241EndpointWitness.fiveThreeSpans' depends on axioms: [propext]
+2026-12-06T02:05:47.5326942Z 'W241EndpointWitness.fourFourSpans' depends on axioms: [propext]
+2026-12-06T02:05:47.5327562Z 'W241EndpointWitness.diameter_in_spectrum' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5328241Z 'W241EndpointWitness.fiveThreeLower' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5328893Z 'W241EndpointWitness.fourFourLower' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5329297Z 
+2026-12-06T02:05:47.5329410Z FiniteLower exit 0 seconds 3.031
+2026-12-06T02:05:47.5330030Z '_private.FiniteLower.0.W241Bounds.OrderedRun.choices_sound' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5330877Z 'W241Bounds.OrderedRun.list_of_even_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5331706Z 'W241Bounds.OrderedRun.fiveThree_finset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5332548Z 'W241Bounds.OrderedRun.fourFour_finset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5333042Z 
+2026-12-06T02:05:47.5333152Z ExtremalH2 exit 0 seconds 52.312
+2026-12-06T02:05:47.5333628Z 'W241Bounds.Extremal.firstInstance' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5334297Z 'W241Bounds.Extremal.secondInstance' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5334746Z 
+2026-12-06T02:05:47.5334897Z OutcomeCriterion exit 0 seconds 2.922
+2026-12-06T02:05:47.5335319Z 'W241Bounds.units_of_H2_signs' depends on axioms: [propext]
+2026-12-06T02:05:47.5335995Z 'W241Bounds.sharp_H2_hexagon_iff_of_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5336453Z 
+2026-12-06T02:05:47.5336616Z SharpShapes exit 0 seconds 38.266
+2026-12-06T02:05:47.5337156Z 'W241Bounds.first_excludes_four_four' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5337941Z 'W241Bounds.second_excludes_five_three' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:05:47.5338675Z 'W241Bounds.sharp_H2_shapes_iff_of_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5339153Z 
+2026-12-06T02:05:47.5339284Z ParityConverse exit 0 seconds 4.281
+2026-12-06T02:05:47.5339950Z 'W241Bounds.OrderedRun.split_even_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5340833Z 'W241Bounds.OrderedRun.middle_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5341725Z 'W241Bounds.OrderedRun.all_even_iff_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5342658Z 'W241Bounds.OrderedRun.bounded_even_iff_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5343292Z 
+2026-12-06T02:05:47.5343425Z OptimalHexagon exit 0 seconds 2.906
+2026-12-06T02:05:47.5344261Z 'W241Bounds.sharp_H2_hexagon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5344699Z 
+2026-12-06T02:05:47.5344844Z OptimalShapes exit 0 seconds 2.891
+2026-12-06T02:05:47.5345377Z 'W241Bounds.sharp_H2_shapes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:05:47.5345831Z 
+2026-12-06T02:05:47.5346041Z windows-complete-geometry.log exit 0 seconds 159.469
+2026-12-06T02:05:47.6381871Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:05:47.6382331Z with:
+2026-12-06T02:05:47.6382674Z   name: w241-windows2022-unconditional-optimal-f0c628ba2a87b245b01bb32012dedd39b5be25b0
+2026-12-06T02:05:47.6383061Z   path: verified/
+2026-12-06T02:05:47.6383259Z   if-no-files-found: warn
+2026-12-06T02:05:47.6383470Z   retention-days: 30
+2026-12-06T02:05:47.6383672Z   compression-level: 6
+2026-12-06T02:05:47.6383880Z   overwrite: false
+2026-12-06T02:05:47.6384081Z   include-hidden-files: false
+2026-12-06T02:05:47.6384385Z env:
+2026-12-06T02:05:47.6384620Z   WORKER: evidence/research/math-fleet/workers/w241
+2026-12-06T02:05:47.6384914Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:05:47.6385175Z ##[endgroup]
+2026-12-06T02:05:47.7841058Z (node:2320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:05:47.7841767Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:05:47.7998611Z With the provided path, there will be 47 files uploaded
+2026-12-06T02:05:47.8002874Z Artifact name is valid!
+2026-12-06T02:05:47.8004040Z Root directory input is valid!
+2026-12-06T02:05:48.1352609Z Beginning upload of artifact content to blob storage
+2026-12-06T02:05:48.2973670Z (node:2320) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:05:49.0065055Z Uploaded bytes 1426845
+2026-12-06T02:05:49.0640441Z Finished uploading artifact content to blob storage!
+2026-12-06T02:05:49.0641236Z SHA256 digest of uploaded artifact zip is 8f08e8ae0088072c856e7248ca20e942c033c6a56ab4315e920237260bc2b01f
+2026-12-06T02:05:49.0642631Z Finalizing artifact upload
+2026-12-06T02:05:49.4433704Z Artifact w241-windows2022-unconditional-optimal-f0c628ba2a87b245b01bb32012dedd39b5be25b0.zip successfully finalized. Artifact ID 15964149140
+2026-12-06T02:05:49.4435066Z Artifact w241-windows2022-unconditional-optimal-f0c628ba2a87b245b01bb32012dedd39b5be25b0 has been successfully uploaded! Final size is 1426845 bytes. Artifact ID is 15964149140
+2026-12-06T02:05:49.4442358Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47584688819/artifacts/15964149140
+2026-12-06T02:05:49.4714437Z Post job cleanup.
+2026-12-06T02:05:49.5972080Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:05:49.6189532Z git version 2.56.1.windows.1
+2026-12-06T02:05:49.6229963Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\4af05063-d6fc-47d3-b6e3-a053960f50d8\.gitconfig'
+2026-12-06T02:05:49.6245991Z Temporarily overriding HOME='D:\a\_temp\4af05063-d6fc-47d3-b6e3-a053960f50d8' before making global git config changes
+2026-12-06T02:05:49.6246791Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:05:49.6254918Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-06T02:05:49.6496860Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:05:49.6730368Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:05:50.0707545Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:05:50.0939093Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:05:50.4766554Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:05:50.5011937Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:05:50.9040983Z Post job cleanup.
+2026-12-06T02:05:51.0288983Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:05:51.0504372Z git version 2.56.1.windows.1
+2026-12-06T02:05:51.0543316Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\45929057-80e3-4a4f-8196-147d67c65cab\.gitconfig'
+2026-12-06T02:05:51.0558819Z Temporarily overriding HOME='D:\a\_temp\45929057-80e3-4a4f-8196-147d67c65cab' before making global git config changes
+2026-12-06T02:05:51.0559588Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:05:51.0567736Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\mathlib
+2026-12-06T02:05:51.0800311Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:05:51.1025825Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:05:51.4781916Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:05:51.5010515Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:05:51.8858151Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:05:51.9095530Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:05:52.2965108Z Post job cleanup.
+2026-12-06T02:05:52.4206550Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:05:52.4420538Z git version 2.56.1.windows.1
+2026-12-06T02:05:52.4458418Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\85adf37d-8996-46fe-b40d-13f553874319\.gitconfig'
+2026-12-06T02:05:52.4473848Z Temporarily overriding HOME='D:\a\_temp\85adf37d-8996-46fe-b40d-13f553874319' before making global git config changes
+2026-12-06T02:05:52.4474617Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:05:52.4482573Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T02:05:52.4712296Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:05:52.4940578Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:05:52.8547219Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:05:52.8777066Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:05:53.2791985Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:05:53.3025277Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:05:53.6867433Z Cleaning up orphan processes
+2026-12-06T02:05:53.6951981Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
