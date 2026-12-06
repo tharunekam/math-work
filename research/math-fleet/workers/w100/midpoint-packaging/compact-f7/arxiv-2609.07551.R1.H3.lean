@@ -186,32 +186,57 @@ theorem smooth_field {p : (Space d)} {r : ℝ} {C : (Space d) → ConnectionTens
     ContDiffOn ℝ ∞ (field D C p) (ball 0 r) :=
   (restriction Dᗮ).contDiff.comp_contDiffOn (hC.comp ((contDiff_const.add (inclusion Dᗮ).contDiff).contDiffOn) (fun _ h ↦ lift_mem D h))
 
+private theorem restricted_derivative_of_constant
+    {U E F G : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (I : NormedCLM U E) (R : NormedCLM F G) (C : E → F) (p : E) (c : G)
+    (smooth : DifferentiableAt ℝ C p)
+    (flat : (fun a : U ↦ R (C (p + I a))) =ᶠ[𝓝 0] fun _ ↦ c) :
+    ∀ a : U, R (fderiv ℝ C p (I a)) = 0 := by
+  have center : p + I (0 : U) = p := by rw [map_zero, add_zero]
+  have liftDeriv : HasFDerivAt (fun a : U ↦ p + I a) I 0 := I.hasFDerivAt.const_add p
+  have composed : HasFDerivAt (R ∘ C) (R.comp (fderiv ℝ C p)) (p + I (0 : U)) := by
+    rw [center]
+    exact R.hasFDerivAt.comp p smooth.hasFDerivAt
+  have derivative : HasFDerivAt (fun a : U ↦ R (C (p + I a)))
+      ((R.comp (fderiv ℝ C p)).comp I) 0 := composed.comp 0 liftDeriv
+  have eq := derivative.unique ((hasFDerivAt_const c (0 : U)).congr_of_eventuallyEq flat)
+  exact fun a ↦ DFunLike.congr_fun eq a
+
+private theorem stationary_linear_factor
+    (J : NormedCLM (Space d) (ConnectionTensor d))
+    (sym : ∀ v, CubicSymmetric (J v))
+    (zeroDir : ∀ z ∈ D, J z = 0)
+    (slots : ∀ z ∈ D, ∀ l w, (J l) z w = 0)
+    (flat : ∀ a : Space (Module.finrank ℝ Dᗮ), restriction Dᗮ (J (inclusion Dᗮ a)) = 0) :
+    J = 0 := by
+  ext v : 1
+  apply zero_of_restriction D (sym v) (fun a ha b ↦ slots a ha v b)
+  have zeroResidual : J (v - inclusion Dᗮ (projection Dᗮ v)) = 0 :=
+    zeroDir _ (residual_mem D v)
+  have same := map_eq_of_sub_zero (E := Space d) (F := ConnectionTensor d) J v
+    (inclusion Dᗮ (projection Dᗮ v)) zeroResidual
+  exact (congrArg (restriction Dᗮ) same).trans (flat (projection Dᗮ v))
+
 theorem stationary_of_constant_factor {p : (Space d)} {r : ℝ} (hr : 0< r) {C : (Space d) → ConnectionTensor d} (hC : ContDiffOn ℝ ∞ C (ball p r))
     (sym : ∀ y ∈ ball p r, CubicSymmetric (C y))
     (hD : ∀ y ∈ ball p r, ∀ z ∈ D, fderiv ℝ C y z = 0 ∧ ∀ l w, (fderiv ℝ C y l) z w = 0) {c : ConnectionTensor (Module.finrank ℝ Dᗮ)} (hc : ∀ a ∈ ball 0 r, field D C p a=c) :
     fderiv ℝ C p=0 := by
-  let I := inclusion Dᗮ
-  let P := projection Dᗮ
-  let J := fderiv ℝ C p
-  have hp : p ∈ ball p r := mem_ball_self hr
-  have h₀ : liftPoint D p (0:(Space (Module.finrank ℝ Dᗮ)))=p := by simp [liftPoint]
-  have hd := ((hC.contDiffAt (isOpen_ball.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
-  have dl : HasFDerivAt (liftPoint D p) I 0 := I.hasFDerivAt.const_add p
-  have h₁ : HasFDerivAt ((restriction Dᗮ) ∘ C) ((restriction Dᗮ).comp J) (liftPoint D p 0) := by
-    rw [h₀]; exact (restriction Dᗮ).hasFDerivAt.comp p hd
-  have hF := h₁.comp 0 dl
-  have he : field D C p =ᶠ[𝓝 0] (fun _ ↦ c) :=
-    (show ∀ᶠ a in 𝓝 (0:(Space (Module.finrank ℝ Dᗮ))), a ∈ ball 0 r from ball_mem_nhds _ hr).mono hc
-  change HasFDerivAt (field D C p) (((restriction Dᗮ).comp J).comp I) (0:(Space (Module.finrank ℝ Dᗮ))) at hF
-  have hJ := hF.unique ((hasFDerivAt_const c (0:(Space (Module.finrank ℝ Dᗮ)))).congr_of_eventuallyEq he)
-  ext v : 1
-  apply zero_of_restriction D (derivative_symmetric (isOpen_ball.mem_nhds hp) hC sym v) (fun a ha b ↦ (hD p hp a ha).2 v b)
-  have h := DFunLike.congr_fun hJ (P v)
-  change restriction Dᗮ (J (I (P v)))=0 at h
-  have hh : J (v-I (P v))=0 := (hD p hp _ (residual_mem D v)).1
-  change restriction Dᗮ (J v) = 0
-  exact (congrArg (restriction Dᗮ)
-    (map_eq_of_sub_zero (E := Space d) (F := ConnectionTensor d) J v (I (P v)) hh)).trans h
+  have near : ball p r ∈ 𝓝 p := isOpen_ball.mem_nhds (mem_ball_self hr)
+  have flat : field D C p =ᶠ[𝓝 0] (fun _ ↦ c) :=
+    (show ∀ᶠ a in 𝓝 (0 : Space (Module.finrank ℝ Dᗮ)), a ∈ ball 0 r
+      from ball_mem_nhds _ hr).mono hc
+  exact stationary_linear_factor D (fderiv ℝ C p)
+    (derivative_symmetric near hC sym)
+    (fun z hz ↦ (hD p (mem_ball_self hr) z hz).1)
+    (fun z hz ↦ (hD p (mem_ball_self hr) z hz).2)
+    (restricted_derivative_of_constant
+      (U := Space (Module.finrank ℝ Dᗮ)) (E := Space d) (F := ConnectionTensor d)
+      (G := ConnectionTensor (Module.finrank ℝ Dᗮ))
+      (inclusion Dᗮ) (restriction Dᗮ) C p c
+      ((hC.contDiffAt near).differentiableAt (by simp)) flat)
 
 private theorem smaller_complement {D : Submodule ℝ (Space d)} {z : (Space d)} (hz : z ∈ D) (hn : z≠0) : Module.finrank ℝ Dᗮ< d := by
   let : Nontrivial D := ⟨⟨⟨z,hz⟩,0,fun h ↦ hn (congrArg Subtype.val h)⟩⟩
