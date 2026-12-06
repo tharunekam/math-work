@@ -128,7 +128,15 @@ function exactDistanceFile(family, distance, path) {
   const end="end "+label+"\n";
   const hi=family.indexOf(end,lo);
   if(first<0 || lo<first || hi<lo) throw Error("cannot extract exact distance "+distance);
-  const prefix=family.slice(0,first).replace(/^import OMAReductions\.[^\n]+/,"import "+parent.replace("OMA.","OMAReductions."));
+  const sharedStart=family.indexOf("namespace W402.BitParallelReach\n");
+  const coreStart=family.indexOf("namespace Erdos64BoundedCycles\n",sharedStart);
+  const sharedEnd=family.indexOf("namespace W402\n",coreStart);
+  const documentation=family.indexOf("/-! ");
+  if (sharedStart<0||coreStart<sharedStart||sharedEnd<coreStart||documentation<0) throw Error("missing generic graph checker");
+  const pre=distance===9 ? family.slice(0,first) :
+    family.slice(0,documentation)+"/-! The finite certificate for a pair of marked vertices at distance "+distance+". -/\n\n"+
+    family.slice(sharedStart,sharedEnd);
+  const prefix=pre.replace(/^import OMAReductions\.[^\n]+/,"import "+parent.replace("OMA.","OMAReductions."));
   return prefix+family.slice(lo,hi+end.length)+"\ntheorem OMA.solution : "+parent+"."+last+" := by\n"+
     "  intro V _ G _ a b conn distance cap floor ordinary atA atB near\n"+
     "  exact "+label+".complete G conn distance cap floor ordinary atA atB near\n";
@@ -199,7 +207,12 @@ function generate(worker,plans,output) {
   const record={canonical:manifest.canonical,parent_path:manifest.parent_path,parent_blob:manifest.parent_blob,
     checked_paths:manifest.checked_paths,rows:total,maximum:Math.max(...summaries.map(s=>s.maximum)),files,summaries};
   writeFileSync(join(output,"manifest.json"),JSON.stringify(record,null,2)+"\n");
-  writeFileSync(join(output,"sha256.txt"),files.map(f=>f.sha256+"  "+f.path+"\n").join(""));
+  const sourceHashes=files.map(f=>f.sha256+"  "+f.path+"\n").join("");
+  const replay=JSON.parse(read("checker/marked-budget-exact.json"));
+  if (sourceHashes!==read("checker/marked-budget-sha256.txt") || digest(sourceHashes)!==replay.source_hashes_sha256 ||
+      JSON.stringify(summaries)!==JSON.stringify(replay.summaries) || files.length!==replay.files || record.maximum!==replay.max_rows)
+    throw Error("generated packet differs from the independent dominator-tree and source replay");
+  writeFileSync(join(output,"sha256.txt"),sourceHashes);
   const measured=files.filter(f=>f.role==="marked graph proof"&&f.distance===5).sort((a,b)=>b.rows-a.rows)[0];
   if(!measured)throw Error("missing genuinely split distance-five proof");
   writeFileSync(join(output,"pilot.txt"),measured.path+"\n");
