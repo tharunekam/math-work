@@ -168,6 +168,86 @@ def stage(workspace):
     })
 
 
+def trace_sandbox(pid, started, stream, scopes):
+    """Collect process phases and cgroup limits without exposing raw command lines."""
+    children = {}
+    for stat in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            line = stat.read_text()
+            left, right = line.rsplit(")", 1)
+            process_id = int(stat.parent.name)
+            name = left.split("(", 1)[1]
+            parent = int(right.split()[1])
+            children.setdefault(parent, []).append((process_id, name))
+        except (OSError, ValueError, IndexError):
+            continue
+    queue = [pid]
+    records = []
+    groups = {}
+    while queue:
+        current = queue.pop()
+        for child, name in children.get(current, []):
+            queue.append(child)
+            if name not in {"bash", "bwrap", "cp", "lake", "lean", "systemd-run", "timeout"}:
+                continue
+            proc = Path("/proc") / str(child)
+            try:
+                cgroup = next(line[3:] for line in (proc / "cgroup").read_text().splitlines()
+                              if line.startswith("0::"))
+                args = (proc / "cmdline").read_bytes().split(b"\0")
+                phase = None
+                if name == "lean":
+                    phase = ("submission" if any(b"OMASubmission_" in arg for arg in args) else
+                             "staging" if any(b"oma_stage.lean" in arg for arg in args) else "dependency")
+                elif name == "lake":
+                    phase = "build" if b"build" in args else "environment"
+                records.append({"pid": child, "name": name, "phase": phase, "cgroup": cgroup})
+                scope = Path(cgroup).name
+                if scope.startswith("run-") and scope.endswith(".scope"):
+                    scopes.add(scope)
+                if cgroup not in groups:
+                    directory = Path("/sys/fs/cgroup") / cgroup.lstrip("/")
+                    groups[cgroup] = {}
+                    for key in ("memory.current", "memory.peak", "memory.max", "memory.events", "cpu.stat"):
+                        source = directory / key
+                        if source.is_file():
+                            groups[cgroup][key] = source.read_text().strip()
+            except (OSError, StopIteration):
+                continue
+    stream.write(json.dumps({"elapsed_seconds": round(time.monotonic()-started, 1),
+                             "processes": records, "cgroups": groups}) + "\n")
+    stream.flush()
+
+
+def run_sandbox(command, cwd, env, results):
+    scopes = set()
+    started = time.monotonic()
+    wall = datetime.now(timezone.utc).isoformat()
+    with (results / "batch.stdout.txt").open("w") as out, \
+            (results / "batch.stderr.txt").open("w") as err, \
+            (results / "sandbox-resource-trace.jsonl").open("w") as trace:
+        process = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=err)
+        while True:
+            try:
+                process.wait(timeout=15)
+                break
+            except subprocess.TimeoutExpired:
+                try:
+                    trace_sandbox(process.pid, started, trace, scopes)
+                except OSError as failure:
+                    trace.write(json.dumps({"observation_error": str(failure)}) + "\n")
+    if scopes:
+        arguments = ["journalctl", "--since", wall, "--no-pager", "-o", "short-iso-precise"]
+        for scope in sorted(scopes):
+            arguments.extend(["--unit", scope])
+        try:
+            journal = subprocess.run(arguments, capture_output=True, text=True, timeout=10)
+            (results / "sandbox-scope-journal.txt").write_text(journal.stdout + journal.stderr)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return process
+
+
 def check(workspace):
     results = workspace / "results"
     prepared = json.loads((results / "prepared.json").read_text())
@@ -188,9 +268,7 @@ def check(workspace):
         "scope": "Unchanged canonical commit-mode sandbox with its ordinary per-file check limits.",
     })
     started = datetime.now(timezone.utc).isoformat()
-    with (results / "batch.stdout.txt").open("w") as out, \
-            (results / "batch.stderr.txt").open("w") as err:
-        process = subprocess.run(command, cwd=canonical, env=env, stdout=out, stderr=err)
+    process = run_sandbox(command, canonical, env, results)
     for name in ("verdict.json", "sandbox.log", "lint.log", "lint.json", "diff.txt", "file"):
         path = work / name
         if path.exists():
