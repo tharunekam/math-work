@@ -53,7 +53,8 @@ theorem delete_certified_pattern {A V : Type} [Fintype A] [Fintype V]
         rw [complement, ← hy, lost_neighbors_of_image F G f edges removed saturated y, Finset.card_map]
       have bound := (numeric y yr).trans (max_le (floor y) (degree_of_embedding F G f edges y))
       rw [actualCost]
-      have atZ := bound.trans (congrArg G.degree hy).le
+      have atZ := bound
+      rw [hy] at atZ
       by_cases markedY : y ∈ newMarks
       · rw [if_pos (inMarks.mpr markedY)]
         simpa only [if_pos markedY] using atZ
