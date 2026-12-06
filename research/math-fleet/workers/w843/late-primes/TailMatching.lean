@@ -60,7 +60,7 @@ theorem matching_of_cover {S F : Finset ℕ}
       refine Finset.sum_le_sum fun p hp => ?_
       have h := small p hp
       split <;> omega
-    _ = F.card + D.card := by simp [D, Finset.sum_add_distrib, Finset.sum_ite]
+    _ = F.card + D.card := by simp [D, Finset.sum_add_distrib]
 
 theorem IsMatching.union_subset {S F D : Finset ℕ} {edges : ℕ → Finset ℕ} {a : ℕ → ℕ}
     (hm : IsMatching S F D edges a) : D.biUnion edges ⊆ S := by
