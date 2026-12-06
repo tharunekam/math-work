@@ -1,0 +1,49 @@
+name: W843 independently decode all 280683 width-388 integer proofs
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-expanded137.yml'
+      - 'research/math-fleet/workers/w843/finite137/manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integer:
+    runs-on: macos-15
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite137
+            research/math-fleet/workers/w843/finite-next
+      - name: Reconstruct the exact expanded bytes and compare two independent integer checkers
+        run: |
+          set -euo pipefail
+          src="$PWD/research/math-fleet/workers/w843/finite-next"
+          data="$PWD/research/math-fleet/workers/w843/finite137"
+          mkdir results
+          git rev-parse HEAD | tee results/commit.txt
+          test "$(cat results/commit.txt)" = "$GITHUB_SHA"
+          python3 -I "$src/assemble-transport.py" "$data/manifest.json" "$data/alignment.json" "$RUNNER_TEMP/expanded.json" | tee results/decoder.log
+          node --max-old-space-size=5000 "$src/replay-pair.mjs" "$RUNNER_TEMP/expanded.json" "$data/witness137.json" > results/bigint.json
+          cmp "$data/verified137-bigint.json" results/bigint.json
+          python3 -I "$src/replay-pair.py" "$RUNNER_TEMP/expanded.json" "$data/witness137.json" > results/python.json
+          python3 - "$data/manifest.json" <<'PY'
+          import json, pathlib, sys
+          a,b,m=(json.loads(pathlib.Path(p).read_bytes()) for p in ["results/bigint.json","results/python.json",sys.argv[1]])
+          a["primorial"]=int(a["primorial"])
+          a["consecutive_units"]=list(map(int,a["consecutive_units"]))
+          assert b.pop("certificate_sha256")==m["expanded_sha256"] and a==b
+          assert a["proof"]["leaves"]==m["expanded_leaves"]==280683
+          PY
+      - name: Retain independent original checker stdout and identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-expanded137-integers-${{ github.sha }}
+          path: results/
+          retention-days: 90
