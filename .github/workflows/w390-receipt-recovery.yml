@@ -1,0 +1,58 @@
+name: W390 registered receipt recovery
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w390
+    paths:
+      - .github/workflows/w390-receipt-recovery.yml
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/recover_registered_receipt.py
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/test_recover_registered_receipt.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: w390-registered-receipt-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/'
+      - name: Check cache, publication, and recovery fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -I -X utf8 "$HELPERS/check_batch_cache.py" "$HELPERS/check_batch.py" 2>&1 | tee results/cache-fixtures.log
+          python3 -I -X utf8 "$HELPERS/test_publish_receipt_blob.py" "$HELPERS/publish_receipt_blob.py" 2>&1 | tee results/publication-fixtures.log
+          python3 -I -X utf8 "$HELPERS/test_recover_registered_receipt.py" "$HELPERS/recover_registered_receipt.py" 2>&1 | tee results/recovery-fixtures.log
+      - name: Recover the source-bound registered report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -X utf8 "$HELPERS/recover_registered_receipt.py" "$HELPERS/candidate-binding.json" results/helper-receipt.json
+      - name: Publish the exact recovered receipt
+        id: receipt
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -X utf8 "$HELPERS/publish_receipt_blob.py" results/helper-receipt.json
+      - name: Preserve the recovered receipt and native fixture logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-recovered-9a1-${{ steps.receipt.outputs.blob_oid || 'unpublished' }}
+          path: results
+          if-no-files-found: error
+          retention-days: 14
