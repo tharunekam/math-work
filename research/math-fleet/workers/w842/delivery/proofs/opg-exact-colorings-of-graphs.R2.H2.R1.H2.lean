@@ -4660,6 +4660,7 @@ open EricksonSevenFinite EricksonFamily.FourSix
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
+set_option exponentiation.threshold 4096 in
 def witnessRows : List WitnessRow := [
   ⟨3, empty 3⟩,
   ⟨4, empty 4⟩,
@@ -5649,7 +5650,8 @@ theorem shifted_iff (m : Nat) : m ∈ targets ↔ ∃ j ∈ gaps, m=j+1 ∨ m=j+
     · exact h1
     · exact h2
 
-theorem counts : gaps.length=226 ∧ targets.length=432 := by decide
+set_option maxRecDepth 8192 in
+theorem counts : gaps.length=226 ∧ targets.length=432 := by decide +kernel
 
 end EricksonFamily.FourSix
 
@@ -5671,7 +5673,7 @@ private theorem failed_shift {c m h : Nat} (no : ¬(m-h∈gaps ∧ c-h∉gaps)) 
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
-private theorem target_lower {m : Nat} (hm : m∈targets) : 3≤m := by
+private theorem target_lower {m : Nat} (hm : m∈targets) : 3 ≤ m := by
   have lower : targets.all (fun j => decide (3≤j)) = true := by decide +kernel
   exact of_decide_eq_true (List.all_eq_true.mp lower m hm)
 
@@ -5696,7 +5698,7 @@ certified cases. The finite branch uses only homogeneous coloring templates. -/
 theorem dispatch {Q : Nat → Nat → Prop}
     (all77 : ∀ {c m : Nat}, m∈EricksonXorArithmetic.forbidden → m<c → Q c m)
     (sixteen : ∀ {c : Nat}, 16<c → Q c 16)
-    (shift : ∀ {c m h : Nat}, 4≤c → 3≤m → m<c → (h=1 ∨ h=2) →
+    (shift : ∀ {c m h : Nat}, 4≤c → 3 ≤ m → m<c → (h=1 ∨ h=2) →
       c-h∉gaps → m-h∈gaps → Q c m)
     (hom : ∀ {w : Template} {c m : Nat}, Fits w c m → Q c m)
     {c m : Nat} (hm : m∈targets) (mc : m<c) : Q c m := by
@@ -6220,7 +6222,7 @@ theorem xor_small (i j : Nat) (li : i<8) (lj : j<8) :
 theorem prefix_data {n c : Nat}
     (shape : (n=4 ∧ c=3) ∨ (n=6 ∧ c=7) ∨ (n=7 ∧ c=7) ∨ (n=8 ∧ c=7)) :
     n≤8 ∧ c≤7 ∧
-    (∀ i j : Fin n, i≠j → 1≤i.val ^^^ j.val ∧ (i.val ^^^ j.val)≤c) ∧
+    (∀ i j : Fin n, i≠j → 1 ≤ (i.val ^^^ j.val) ∧ (i.val ^^^ j.val) ≤ c) ∧
     (∀ z : Fin c, ∃ i j : Fin n, i≠j ∧ (i.val ^^^ j.val)=z.val+1) := by
   rcases shape with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> decide +kernel
 
@@ -6315,8 +6317,11 @@ theorem prefix_pattern {n c : Nat}
     Nonempty (Pattern (Fin n) (Fin c)) := by
   classical
   obtain ⟨n8,c7,bounds,onto⟩ := prefix_data shape
+  have edgeIndexLt (u v : Fin n) (ne : u ≠ v) : (u.val ^^^ v.val) - 1 < c := by
+    obtain ⟨lo, hi⟩ := bounds u v ne
+    omega
   let edge (u v : Fin n) : Option (Fin c) :=
-    if eq : u=v then none else some ⟨(u.val ^^^ v.val)-1,by have := bounds u v eq; omega⟩
+    if eq : u = v then none else some ⟨(u.val ^^^ v.val) - 1, edgeIndexLt u v eq⟩
   have symm (u v : Fin n) : edge u v=edge v u := by
     by_cases eq : u=v
     · subst v; rfl
@@ -6343,7 +6348,9 @@ theorem prefix_pattern {n c : Nat}
     simp only [pal,mem_filter,mem_univ,true_and]
   let vi (u : Fin n) : Fin 8 := ⟨u.val,Nat.lt_of_lt_of_le u.isLt n8⟩
   let ci (z : Fin c) : Fin 8 := ⟨z.val+1,by have := z.isLt; omega⟩
-  have vi_inj : Function.Injective vi := fun _ _ h => Fin.ext (congrArg Fin.val h)
+  have vi_inj : Function.Injective vi := by
+    intro u v h
+    exact Fin.ext (congrArg (fun w : Fin 8 => w.val) h)
   have ci_inj : Function.Injective ci := by
     intro s t e
     have h := congrArg Fin.val e
@@ -6351,8 +6358,11 @@ theorem prefix_pattern {n c : Nat}
     exact Fin.ext (by omega)
   refine ⟨⟨edge,symm,?_,pal,?_,?_,?_⟩⟩
   · intro u v ne
-    let z : Fin c := ⟨(u.val ^^^ v.val)-1,by have := bounds u v ne; omega⟩
-    exact ⟨z,(color u v ne z).mpr (by change _=_-1+1;have := bounds u v ne;omega)⟩
+    let z : Fin c := ⟨(u.val ^^^ v.val) - 1, edgeIndexLt u v ne⟩
+    refine ⟨z, (color u v ne z).mpr ?_⟩
+    change (u.val ^^^ v.val) = (u.val ^^^ v.val) - 1 + 1
+    have positive := (bounds u v ne).1
+    omega
   · intro S z
     rw [hit]
     constructor
@@ -6528,7 +6538,7 @@ theorem realize {n k : Nat} (h : Layout n k) : Indexed.Realized Layout n k := by
   · simpa using cap
   · simpa using eq
 
-theorem avoids {c m h : Nat} (hc : 4≤c) (hm : 3≤m) (mc : m<c) (sh : h=1 ∨ h=2)
+theorem avoids {c m h : Nat} (hc : 4≤c) (hm : 3 ≤ m) (mc : m<c) (sh : h=1 ∨ h=2)
     (full : c-h ∉ gaps) (gap : m-h ∈ gaps) :
     ¬OMA.S_opg_exact_colorings_of_graphs.P c m := by
   obtain ⟨n,hn⟩ := (classification (c-h)).mpr full
@@ -8967,11 +8977,10 @@ open EricksonFamily
 def ShiftWorks (c m h : Nat) : Prop := m-h ∈ bad ∧ c-h ∉ bad
 
 private theorem failed_shift {c m h : Nat} (no : ¬ShiftWorks c m h) :
-    (!bad.contains (m-h) || bad.contains (c-h)) = true := by
+    m-h ∉ bad ∨ c-h ∈ bad := by
   by_cases ex : m-h ∈ bad
-  · have avail : c-h ∈ bad := Classical.byContradiction (fun nx => no ⟨ex,nx⟩)
-    simp [avail]
-  · simp [ex]
+  · exact Or.inr (Classical.byContradiction (fun nx => no ⟨ex,nx⟩))
+  · exact Or.inl ex
 
 theorem alternatives {c m : Nat} (hm : m∈forbidden) (lt : m<c) :
     (∃ w : Template, Fits w c m) ∨ ShiftWorks c m 1 ∨ ShiftWorks c m 2 := by
@@ -8989,16 +8998,17 @@ theorem alternatives {c m : Nat} (hm : m∈forbidden) (lt : m<c) :
       exact two ⟨miss,not_bad (from_206 _ (by omega))⟩
   apply Or.inl
   apply finite_residual small
-  simp [required,hm,lt,failed_shift one,failed_shift two]
+  simp [required,hm,lt]
+  exact ⟨failed_shift one,failed_shift two⟩
 
 /-- A direct dispatcher for a graph realizability theorem over any predicate. -/
 theorem dispatch {Q : Nat → Nat → Prop}
     (hom : ∀ {w : Template} {c m : Nat}, Fits w c m → Q c m)
-    (shift : ∀ {c m h : Nat}, 4≤c → 3≤m → m<c → (h=1 ∨ h=2) →
+    (shift : ∀ {c m h : Nat}, 4≤c → 3 ≤ m → m<c → (h=1 ∨ h=2) →
       c-h∉bad → m-h∈bad → Q c m)
     {c m : Nat} (hm : m∈forbidden) (lt : m<c) : Q c m := by
   have minAll : (forbidden.all (fun j => decide (3≤j))) = true := by decide +kernel
-  have low : 3≤m := of_decide_eq_true (List.all_eq_true.mp minAll m hm)
+  have low : 3 ≤ m := of_decide_eq_true (List.all_eq_true.mp minAll m hm)
   obtain ⟨w,hw⟩ | ⟨gap,full⟩ | ⟨gap,full⟩ := alternatives hm lt
   · exact hom hw
   · exact shift (h:=1) (by omega) low lt (Or.inl rfl) full gap
@@ -9293,13 +9303,13 @@ namespace EricksonFamily
 open EricksonXorArithmetic
 
 /-- Use the background and an optional shared mark to translate both counts. -/
-theorem avoid_shift {c m h : Nat} (hc : 4≤c) (hm : 3≤m) (mc : m<c)
+theorem avoid_shift {c m h : Nat} (hc : 4≤c) (hm : 3 ≤ m) (mc : m<c)
     (shift : h=1 ∨ h=2) (full : c-h ∉ bad) (gap : m-h ∈ bad) :
     ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
   obtain ⟨n,hn⟩ : ∃ n, Spec n (c-h) := (classification _).mpr full
   have shiftBounds : 1≤h ∧ h≤2 := by omega
   have kpos : 0<c-h := by omega
-  have dpos : 0<m-h := by omega
+  have dpos : 0 < m-h := by omega
   have order := spec_budget hn kpos (Nat.sub_le c h) hc
   let b := h-1
   have be : b≤1 := by dsimp [b]; omega

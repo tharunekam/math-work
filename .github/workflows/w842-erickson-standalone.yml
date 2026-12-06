@@ -1,7 +1,7 @@
-name: Check standalone Erickson upper parent and both constructed proofs
+name: Check the two repaired Erickson upper-range children against the accepted reduction
 on:
   push:
-    branches: [research/math-fleet/w842]
+    branches: [verification/w842-upper-two-child-repair]
     paths:
       - 'research/math-fleet/workers/w842/delivery/verification/run.json'
 permissions:
@@ -9,8 +9,8 @@ permissions:
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 220
+    runs-on: ubuntu-26.04
+    timeout-minutes: 260
     env:
       TARGET: opg-exact-colorings-of-graphs.R2.H2.R1
       CANONICAL: 8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2
@@ -53,6 +53,8 @@ jobs:
           mkdir -p result
           python3 -I evidence/research/math-fleet/workers/w842/delivery/verification/prepare.py
           jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+      - name: Observe live public priority without mutation
+        run: python3 -I evidence/research/math-fleet/workers/w842/delivery/verification/observe_priority.py
       - name: Replay the independent finite graph certificates
         run: |
           set -euo pipefail
@@ -84,7 +86,7 @@ jobs:
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < result/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Check the parent and its two standalone proof files in isolation
+      - name: Check the two repaired child proof files in stock isolation
         run: |
           set -euo pipefail
           lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
@@ -95,13 +97,14 @@ jobs:
           for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
           tar -C "$base" -cf - . | docker import - w842-lts-rootfs:local >/dev/null
           rc=0
-          timeout -k 20 10700 docker run --rm --network none --read-only --cap-drop ALL \
+          timeout -k 20 12100 docker run --rm --network none --read-only --cap-drop ALL \
             --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
             --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
             -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
             -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
             -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
             -v "$PWD/evidence/research/math-fleet/workers/w842/delivery/verification/run_checks.py:/driver.py:ro" \
+            -v "$PWD/evidence/research/math-fleet/workers/w842/delivery/verification/retained-parent-verdict.json:/parent-verdict.json:ro" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
             -w /repo w842-lts-rootfs:local python3 -I /driver.py >result/driver.log 2>&1 || rc=$?
           cp -a "$out/." result/
@@ -114,6 +117,18 @@ jobs:
           printf '%s\n' "${{ job.status }}" > result/job-state.txt
           printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
           (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Print complete original stock verdicts and untruncated failure diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("result")
+          for path in sorted(root.iterdir()):
+              if path.is_file() and path.name != 'cache.log' and (path.suffix in ('.json','.log','.jsonl','.stderr','.exit') or path.name == 'SHA256SUMS'):
+                  print('BEGIN ORIGINAL FILE',path.name,flush=True)
+                  print(path.read_text(errors='replace'),end='',flush=True)
+                  print('\nEND ORIGINAL FILE',path.name,flush=True)
+          PY
       - name: Archive the exact checker outcome
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

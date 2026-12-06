@@ -7606,7 +7606,7 @@ theorem small_row {g p N : Nat} (earlier : Earlier g p) (cfg : SmallConfig p N) 
   · exact ⟨⟨23,4849845,2223916⟩,by decide,rfl,rfl,by decide,s23 (by decide)⟩
 
 /-- The two uniform sieve regimes and the complete finite remainder cover the strip. -/
-theorem dispatch {g c m p : Nat} (gap : c=m+g) (hc : 10<c) (hm : 3≤m)
+theorem dispatch {g c m p : Nat} (gap : c=m+g) (hc : 10<c) (hm : 3 ≤ m)
     (left : 2*m<c) (right : 2*c≤5*m) (miss : ¬p∣g) (earlier : Earlier g p)
     (bigPrime : 29≤p → TriangleWitness c m)
     (smallPrime : p<29 → ∃ N, SmallConfig p N ∧
