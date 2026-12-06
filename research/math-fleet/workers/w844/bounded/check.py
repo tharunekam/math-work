@@ -47,6 +47,9 @@ if PART is not None:
     if (ENDPOINT, PART) == (4, 2) and os.environ.get("W844_STRUCTURAL_ORDER") == "1":
         proof = "696768bc8dcd25a9e36d520ab84133b67042f592"
         PROOF_FOLDER = "bounded/structural"
+    if ENDPOINT == 4 and os.environ.get("W844_INDIVIDUAL_BLOCKS") == "1":
+        proof = {1: "e59536c7d5a98aa118e6f3c8ba19321cc9198838", 2: "52a995c12676b8720962df01a3b0f78fb148f41e"}[PART]
+        PROOF_FOLDER = "bounded/atomic-blocks"
     EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
     EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
 
