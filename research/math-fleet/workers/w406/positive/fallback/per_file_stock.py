@@ -78,12 +78,13 @@ def check(workspace):
         if git(canonical, "rev-parse", "HEAD:" + name) != pinned_blob:
             raise ValueError("staged source changed for " + name)
         verdict_path = results / ("verdict-" + str(index) + ".json")
-        # Windows normalizes environment keys to uppercase when Python rebuilds an environment.
-        # Declare the Git Bash path conversion in the invoking shell itself.
-        bridge = ('pwd() { builtin pwd -W "$@"; }; '
-                  'python3() { command python3 -X utf8 "$@"; }; '
-                  'export -f pwd python3; exec "$BASH" tools/check.sh "$@"')
-        args = [os.environ["GIT_BASH"], "-c", bridge, "w406-stock", name, verdict_path.as_posix()]
+        args = ["bash", "tools/check.sh", name, verdict_path.as_posix()]
+        if os.name == "nt":
+            # Pass the path and locale bridge through Git Bash on native Windows.
+            bridge = ('pwd() { builtin pwd -W "$@"; }; '
+                      'python3() { command python3 -X utf8 "$@"; }; '
+                      'export -f pwd python3; exec "$BASH" tools/check.sh "$@"')
+            args = [os.environ["GIT_BASH"], "-c", bridge, "w406-stock", name, verdict_path.as_posix()]
         proc = subprocess.run(args, cwd=canonical, env=env, capture_output=True)
         stdout = proc.stdout.decode("utf-8", errors="backslashreplace")
         stderr = proc.stderr.decode("utf-8", errors="backslashreplace")
