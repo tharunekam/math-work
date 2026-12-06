@@ -1,0 +1,58 @@
+name: Kernel-check the complete four-hole reflection certificate
+on:
+  push:
+    branches: [verify/w382-four-hole-theorem-20261206]
+    paths:
+      - '.github/workflows/w382-four-hole-proof.yml'
+      - 'research/math-fleet/workers/w382/stability/reflected-forty/ReflectedCover.lean'
+      - 'research/math-fleet/workers/w382/stability/reflected-forty/render-reflected-cover.mjs'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/stability/reflected-forty
+      - name: Install verified Elan and Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz --output elan.tar.gz
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 elan.tar.gz | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" +leanprover/lean4:v4.33.1 --version
+          printf '%s\n' "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebuild all 463 resolution proofs and generate the finite-cover modules
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w382/stability/reflected-forty
+          mkdir -p reports replay
+          node "$src/verify-463-reflection-obstructions.mjs" graphs | tee reports/resolution.log
+          node "$src/render-reflected-cover.mjs" graphs replay
+          cp research/math-fleet/workers/w382/lean/Resolution.lean "$src/ReflectedCover.lean" replay/
+      - name: Check physical soundness, all four-hole placements, and the composed theorem
+        run: |
+          set -euo pipefail
+          cd replay
+          export LEAN_PATH="$PWD"
+          for m in Resolution ReflectedCover; do
+            lean +leanprover/lean4:v4.33.1 -o "$m.olean" "$m.lean" 2>&1 | tee "../reports/$m.log"
+            echo "$m" >> ../reports/accepted-modules.txt
+          done
+          while IFS= read -r m; do
+            lean +leanprover/lean4:v4.33.1 -o "$m.olean" "$m.lean" 2>&1 | tee "../reports/$m.log"
+            echo "$m" >> ../reports/accepted-modules.txt
+          done < modules.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reflected-four-hole-kernel-${{ github.sha }}
+          path: reports/
+          retention-days: 30
