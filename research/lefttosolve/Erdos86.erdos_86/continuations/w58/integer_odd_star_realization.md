@@ -5,7 +5,7 @@ $$
  Z_n=\{\,\mathbb E[\epsilon g(\epsilon)] : |g|\le1\,\},
  \qquad \epsilon\text{ uniform on }\{-1,1\}^n.
 $$
-For every fixed $0<\delta<1$ and $q\ge C_\delta n\log(2n)$ these loads are realized by $q$ graphs **odd on every square**, provided that at every odd vertex $y$ the incident vector $(m_{y,i})_{i=1}^n$ lies in $(1-\delta)Z_n$. The same choice of even-vertex signs for all $q$ graphs works for every such load array. Odd-vertex signs depend on the demanded loads. The realization is an exact equality of integer edge multiplicities.
+For every fixed $0<\delta<1$ and $q\ge C_\delta n\log(2n)$ these loads are realized by $q$ graphs **odd on every square**, provided that at every odd vertex $y$ the incident vector $(m_{y,i})_{i=1}^n$ lies in $(1-\delta)Z_n$. The same choice of even-vertex signs for all $q$ graphs works for every such divisible load array. For arbitrary integer loads in the same interior, the parity of their sum on each square is the only obstruction to all $q$ children being odd. Every load array has a covered realization with at most $2n$ non-odd slots. Odd-vertex signs depend on the demanded loads. The realization is an exact equality of integer edge multiplicities.
 
 The $n\log n$ scale is necessary for a universal load theorem of this kind, already inside a uniform physical box of radius $c_\delta/\sqrt n$. The lower bound on universal load arrays does not assert a matching lower bound for the orbit of any one specified input graph.
 
@@ -31,6 +31,19 @@ Split the $n$ axes into two nearly equal blocks, then split each nonsingleton bl
 Round the root to residual norm at most $n$. Each child's restricted residual has norm at most its parent's size, which is at most three times the child's size even for an odd split. Recursively apply the allocated columns and round. A singleton receives an integer of absolute value at most three, so its three unit trits finish exactly. This procedure is available separately at every odd vertex. The four-graph implementation yields only odd square faces throughout.
 
 For a counting converse, $Z_n$ contains $B_2/\sqrt3$ by the support-function estimate. Thus every independent choice of edge load in the indicated parity lattice with $|2c_e/q-1|\le (1-\delta)/\sqrt{3n}$ qualifies. For $q\ge n$ this gives at least $(c_\delta q/\sqrt n)^{n2^{n-1}}$ demand arrays for large $n$. All odd signings number at most $2^{2^n}$: the quotient of two odd signings has product one around every square, hence equals a product of vertex signs (commute coordinate flips along cube paths). The number of ordered $q$-tuples is at most $2^{q2^n}$. For $n\le q\le c n\log n$ with sufficiently small fixed $c$ the arrays outnumber the tuples. This argument allows their even gauges to depend on the demands.
+
+
+### The exact parity criterion and arbitrary physical loads
+
+For an arbitrary integer $q$ and arbitrary integer counts $0\le c_e\le q$ under the same fixed star-interior hypothesis, the necessary and sufficient condition for all $q$ output graphs to be odd is
+$$
+ \sum_{e\in F} c_e\equiv q\pmod2
+ \qquad\text{for every coordinate square }F .
+ \tag{2}
+$$
+Necessity follows by adding the square counts of the $q$ graphs. To prove sufficiency, let $P$ be the edge-bit graph with entries $c_e\bmod2$. If $q$ is odd, (2) makes $P$ odd on squares; remove one such slot. If $q$ is even, choose any odd graph $G$ and remove $G$ and $G\mathbin{\mathsf{xor}}P$, both odd on squares. The residual counts are even. Remove two identical odd graphs if needed to leave a multiple of four slots. This uses at most four slots in total. Each residual star mean is $q/(q-O(1))$ times its old vector plus a perturbation of Euclidean norm $O(\sqrt n/q)$. A fixed smaller interior margin survives because $Z_n$ contains $B_2/\sqrt3$. In particular residual coordinate counts are in range. Apply the divisible version. For $n=1$ there are no square conditions and individual slots may be filled directly.
+
+Without (2), every such integer array still has a physical realization by $q$ covered square-free children in which at most $2n$ children can fail to be odd. Take $s\in\{0,1,2,3\}$ with $q-2n-s$ divisible by four and first remove $s$ arbitrary odd graphs. Reserve two more slots for each axis $i$. On every direction other than $i$, the slots in that pair are a transverse parity row and its complement. Each of the two slots is covered and square-free regardless of its $i$-row. At an $i$-edge, other axis pairs contribute exactly $n-1$. Choose the two flexible bits to contribute zero or one so the required residual becomes even at that edge. The $2n$ slots jointly contribute either $n-1$ or $n$ there. The remaining mean vector equals $q/(q-2n-s)$ times its original value plus an error of norm at most $5\sqrt n/(q-2n-s)$. For sufficiently large $C_\delta$, the fixed interior margin survives, and the divisible construction fills all remaining slots by odd signings. This conclusion can be applied to the original independent isometry samples without duplicating them, if the number of non-odd children is allowed.
 
 ### Exchanges from actual copies of an input
 

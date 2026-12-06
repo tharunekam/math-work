@@ -136,4 +136,43 @@ function localGrid(){
   }
   return {dimension:4,demands,starReconstructions};
 }
-console.log(JSON.stringify({format:'integer-odd-star-realization-v1',localGrid:localGrid(),cube:actualCube()},null,2));
+
+function parityAbsorption() {
+  const n=3,V=8,edge=(x,i)=>4*i+(x%(1<<i))+Math.floor(x/(1<<(i+1)))*(1<<i);
+  const F=[],axis=[],rowPhase=[];
+  let odd=0;
+  for(let x=0;x<V;x++)for(let i=0;i<n;i++)if(!((x>>i)&1)){
+    const e=edge(x,i);axis[e]=i;rowPhase[e]=parity(x&~(1<<i));
+    if(phase((1<<i)-1,x)===1)odd|=1<<e;
+    for(let j=i+1;j<n;j++)if(!((x>>j)&1))F.push([e,edge(x^(1<<j),i),edge(x,j),edge(x^(1<<i),j)]);
+  }
+  const bit=(G,e)=>(G>>e)&1,par=(G,f)=>f.reduce((s,e)=>s^bit(G,e),0);
+  let arbitrary=0,compatible=0,coveredSlots=0,oddSlots=0,edgeLoads=0;
+  for(let P=0;P<4096;P++)for(let q=12;q<16;q++){
+    if(F.every(f=>par(P,f)===(q%2))){
+      const slots=q%2?[P]:[odd,odd^P];
+      if((q-slots.length)%4)slots.push(odd,odd);
+      check((q-slots.length)%4===0,'odd residual slots');
+      slots.forEach(G=>{check(F.every(f=>par(G,f)===1),'all peeled slots odd');oddSlots++;});
+      for(let e=0;e<12;e++)check(slots.reduce((s,G)=>s^bit(G,e),0)===bit(P,e),'peeled edge parity');
+      compatible++;
+    }
+    const s=(q-2*n)%4,slots=Array(s).fill(odd);
+    for(let i=0;i<n;i++){
+      let A=0,B=0;
+      for(let e=0;e<12;e++){
+        if(axis[e]===i){
+          const needed=bit(P,e)^((s%2)*bit(odd,e))^((n-1)%2);
+          A|=needed<<e;
+        }else{A|=rowPhase[e]<<e;B|=(1-rowPhase[e])<<e;}
+      }
+      slots.push(A,B);
+    }
+    slots.forEach(G=>{check(F.every(f=>{const k=f.reduce((t,e)=>t+bit(G,e),0);return k>0&&k<4;}),'flexible parity absorbers');coveredSlots++;});
+    for(let e=0;e<12;e++){check(slots.reduce((t,G)=>t^bit(G,e),0)===bit(P,e),'arbitrary physical residual');edgeLoads++;}
+    check((q-slots.length)%4===0,'arbitrary residual slots');arbitrary++;
+  }
+  return {arbitrary,compatible,coveredSlots,oddSlots,edgeLoads};
+}
+
+console.log(JSON.stringify({format:'integer-odd-star-realization-v1',localGrid:localGrid(),cube:actualCube(),parityAbsorption:parityAbsorption()},null,2));
