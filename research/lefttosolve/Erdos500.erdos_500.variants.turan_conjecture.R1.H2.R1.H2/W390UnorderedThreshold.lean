@@ -58,7 +58,7 @@ theorem edge_density_bound {n : ℕ} (hn : 4 ≤ n) (G : Finset (Finset (Fin n))
   have collision := (edgeDensity_sub_orderedEdgeProbability (by omega : 3 ≤ n) hG).2
   calc
     edgeDensity G ≤ orderedEdgeProbability G + 3 / (n : ℝ) := by linarith only [collision]
-    _ ≤ (5 / 9 + (112 / 255 : ℝ) / n) + 3 / (n : ℝ) := add_le_add_right ordered _
+    _ ≤ (5 / 9 + (112 / 255 : ℝ) / n) + 3 / (n : ℝ) := add_le_add ordered le_rfl
     _ = _ := by ring
 
 /-- The H3 implication on its closed high-defect range. The cardinalities,
