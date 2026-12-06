@@ -1,0 +1,149 @@
+{
+  "head": "a096aa28d1303ae2328cfdc543aa240b35f3df4b",
+  "wide": {
+    "run": 47644707763,
+    "job": 146066847420,
+    "checkout": {
+      "id": 146066847420,
+      "name": "stock",
+      "conclusion": "failure",
+      "stages": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Stage the verified wide-block certificate on its clean canonical base",
+          "success"
+        ],
+        [
+          "Install the pinned compiler and Mathlib build",
+          "success"
+        ],
+        [
+          "Build the two unmodified canonical imports",
+          "success"
+        ],
+        [
+          "Check the registered theorem with the unmodified upstream checker",
+          "failure"
+        ],
+        [
+          "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "skipped"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "skipped"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "skipped"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "skipped"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    },
+    "stock_invocation": [
+      "2026-12-06T13:48:46.2210847Z bash tools/check.sh \"$PROOF\" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?"
+    ],
+    "terminal": [
+      "2026-12-06T13:53:56.4174168Z ##[error]Process completed with exit code 143.",
+      "2026-12-06T13:53:56.4181620Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    ],
+    "artifacts": [],
+    "disposition": "The upstream checker started, followed by a runner shutdown 310 seconds later. There is no checker verdict. The compact-cutoff edit does not resolve a lost host."
+  },
+  "modular": {
+    "run": 47644707703,
+    "job": 146066847444,
+    "artifact": 15991007085,
+    "compact_bands": {
+      "receipt_blob": "10e822916bb0ca48736d3768375f2ab3f528d80c",
+      "source_sha256": "7bdc9b4a3e0aec0cf3a05b51201bfb49dc3b07ee62bc509abfbabec7811dd2f3",
+      "exit": 134,
+      "seconds": 37.278,
+      "stderr": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n",
+      "open_cutoff_locations": [
+        229,
+        234,
+        239,
+        244,
+        249,
+        254,
+        259,
+        264,
+        269,
+        274,
+        279,
+        284,
+        289,
+        294,
+        299,
+        304,
+        309,
+        314,
+        319,
+        324,
+        329,
+        334,
+        339,
+        344,
+        349,
+        354,
+        359,
+        364,
+        369,
+        374,
+        379,
+        384,
+        389,
+        394,
+        399,
+        404,
+        409,
+        414,
+        419
+      ],
+      "repair": "da22b0826e14e7989f2f93d8b6117814ac101244"
+    },
+    "small_wheel": {
+      "receipt_blob": "9d92626efc480b42dbfb7b32b165c893abb8e555",
+      "source_sha256": "ebfcb796ab763684e57c12dfda9acd3ffb79155ec769d0734625d20c4b6be812",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-M",
+        "5200",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SmallWheel.olean",
+        "SmallWheel.lean"
+      ],
+      "exit": 134,
+      "seconds": 11.38,
+      "stderr": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n"
+    },
+    "disposition": "CompactBands began before the explicit-cutoff repair. SmallWheel exhausted its interpreter memory threshold; the smaller certificate and serial profiling belong to the W854 verifier owner."
+  }
+}
