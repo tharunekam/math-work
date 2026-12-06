@@ -24,7 +24,8 @@ theorem cutoff_minimal {z H e : ℕ} {cost : ℕ→ℚ} {rate : ℚ}
   by_contra! cutoff
   have bound := lt_trans (MathFleet.W406.ForcedPath.budgetParts row).1
     (show 1-((D:ℚ)/(3^(0+1)*(∏f∈X,f):ℕ))/2 < 1/270 by decide +kernel)
-  obtain ⟨_,hH,_,_,hc,_,_,_,_⟩ := row
+  have pricing := row
+  obtain ⟨_,hH,_,_,hc,_,_,_,_⟩ := pricing
   have pos : (1:ℚ) < H := by exact_mod_cast (show 1<H by omega)
   have nonneg : 0 ≤ 2/((H:ℚ)-1) := div_nonneg (by norm_num) (by linarith)
   have contained : ({13,43,61,383}:Finset ℕ) ⊆ X := by decide
