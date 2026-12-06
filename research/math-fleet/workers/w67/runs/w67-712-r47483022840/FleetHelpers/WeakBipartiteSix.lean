@@ -78,7 +78,10 @@ theorem six (X Y : Fin 3→Fin 3→Bool) (tetra : noTetra X Y) :
   rw [c1] at b1
   rw [c2] at b2
   dsimp only at b0 b1 b2 final
-  unfold three
+  change (size (x 0) + size (x 1) + size (x 2)) +
+      (size (y 0) + size (y 1) + size (y 2)) ≤ 13 ∧
+    2 * (size (x 0) + size (x 1) + size (x 2)) +
+      (size (y 0) + size (y 1) + size (y 2)) ≤ 21
   omega
 
 end FleetHelpers.WeakBipartiteSix

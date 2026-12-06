@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 noncomputable section
 namespace FleetHelpers.CopositiveFaces
 open Finset
-variable {I : Type*} [Fintype I] [DecidableEq I]
+variable {I : Type*} [Fintype I]
 abbrev Matrix (I : Type*) := I→I→ℝ
 
 def row (M : Matrix I) (x : I→ℝ) (i : I) := ∑ j,M i j*x j
@@ -40,7 +40,6 @@ theorem ray (M : Matrix I) (sym : ∀ i j,M i j=M j i) (x y : I→ℝ) (t : ℝ)
     simp only [← sum_add_distrib]
     apply sum_congr rfl
     intro i _
-    simp only [← sum_add_distrib]
     apply sum_congr rfl
     intro j _
     ring
@@ -63,6 +62,8 @@ private theorem paired_nonneg {M : Matrix I} {S : Finset I} {x y : I→ℝ}
   by_cases hi : i∈S
   · exact mul_nonneg (xn i) (rn i hi)
   · rw [xs i hi,zero_mul]
+
+variable [DecidableEq I]
 
 /-- A nonnegative direction meeting the cone and having nonnegative product
 with all of its rows reduces the cone to the faces that delete a positive
@@ -87,7 +88,9 @@ theorem positive_direction (M : Matrix I) (sym : ∀ i j,M i j=M j i) (S : Finse
       exact sub_nonneg.mpr ((le_div_iff₀ pos).mp h)
     · have eq : y j=0 := le_antisymm (le_of_not_gt pos) (yn j)
       simpa [z,eq] using xn j
-  have zi : z i=0 := by dsimp [z,t]; field_simp
+  have zi : z i = 0 := by
+    change x i - (x i / y i) * y i = 0
+    rw [div_mul_cancel₀ _ yi.ne', sub_self]
   have zs : supported S z := by
     intro k hk
     simp [z,xs k hk,ys k hk]
