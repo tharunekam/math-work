@@ -12,7 +12,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: c8e5cdd41d39c0d4190f1fa1f8762de0bc241884
+      SOURCE_COMMIT: bf306b717bdf0d08420bf52f942ef75d83239916
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
@@ -53,13 +53,13 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{PrefixSlices="504dea5f2724e77ddf1897d7ac5c926f2c64d7a5"; RowEvents="fe2be32d0d48d381d56ae9b52d5e4183331623b2"; JoinedSlices="944454fe797e8eab277db1c9c5d3e5f5e378f130"}
+          $pins = @{PrefixSlices="1b6b5301cc67d866ec4ab2ccc686fae200045675"; RowEvents="fe2be32d0d48d381d56ae9b52d5e4183331623b2"; JoinedSlices="944454fe797e8eab277db1c9c5d3e5f5e378f130"}
           foreach ($m in $pins.Keys) {
             if ($m -eq "RowEvents") { $from = $src } else { $from = "$src/../middle-slices" }
             Copy-Item "$from/$m.lean" "formal/$m.lean"
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
           }
-          if ((git hash-object "$src/check_modules.py") -ne "868544abade44f1c5eeae86c7e257fb77180229e") { throw "Checker source differs" }
+          if ((git hash-object "$src/check_modules.py") -ne "267cff8c8fe77ee3f8df25d1b6697e1e6dbfd939") { throw "Checker source differs" }
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
           if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
