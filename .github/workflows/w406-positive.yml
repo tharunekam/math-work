@@ -1601,10 +1601,10 @@ jobs:
     permissions:
       actions: write
       contents: write
-    runs-on: ubuntu-24.04
+    runs-on: ${{ contains(github.event.head_commit.message, '[adaptive-61]') && 'ubuntu-26.04' || 'ubuntu-24.04' }}
     timeout-minutes: 160
     concurrency:
-      group: ${{ contains(github.event.head_commit.message, '[verified-parent]') && 'math-fleet-w406-accepted-parent-siblings' || contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
+      group: ${{ contains(github.event.head_commit.message, '[adaptive-61]') && 'math-fleet-w406-explicit-prime61' || contains(github.event.head_commit.message, '[verified-parent]') && 'math-fleet-w406-accepted-parent-siblings' || contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
       cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
@@ -1612,6 +1612,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/fallback
       PYTHONUTF8: '1'
+      ADAPTIVE_61: ${{ contains(github.event.head_commit.message, '[adaptive-61]') && 'yes' || 'no' }}
       VERIFIED_PARENT: ${{ contains(github.event.head_commit.message, '[verified-parent]') && 'yes' || 'no' }}
       WARM_FULL: ${{ contains(github.event.head_commit.message, '[warm-imports]') && 'yes' || 'no' }}
       MERGED_RULE: ${{ contains(github.event.head_commit.message, '[merged-rule]') && 'yes' || 'no' }}
@@ -1712,6 +1713,11 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w406/positive/fallback/
+            /research/math-fleet/workers/w406/zero/direct/verify_847.cjs
+            /research/math-fleet/workers/w406/zero/frontier/render_adaptive.cjs
+            /research/math-fleet/workers/w406/zero/frontier/render_small.cjs
+            /research/math-fleet/workers/w406/zero/frontier/replay_frontier.cjs
+            /research/math-fleet/workers/w406/zero/frontier/retune_roots.cjs
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Read the upstream checker and the registered reduction chain
         if: steps.priority.outputs.proceed == 'true'
@@ -1743,7 +1749,14 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
-      - name: Stage and lint the pinned clean four-file contribution
+      - name: Reconstruct every adaptive price, successor and registered Lean byte
+        if: steps.priority.outputs.proceed == 'true' && env.ADAPTIVE_61 == 'yes'
+        shell: bash
+        run: |
+          mkdir -p results
+          node "work/$WORKER/adaptive/rebuild.cjs" > results/adaptive-reconstruction.json
+          jq -e '.states == 2923 and .edges == 2922 and .terminal == 712 and .prices == 2211 and (.chunks|length) == 110 and .candidate_blob == "3d039fc60c11da539a1f3023a3dcd73528c9ee16"' results/adaptive-reconstruction.json >/dev/null
+      - name: Stage and lint the pinned clean contribution
         if: steps.priority.outputs.proceed == 'true'
         shell: bash
         run: python3 "work/$WORKER/per_file_stock.py" stage "$GITHUB_WORKSPACE"
