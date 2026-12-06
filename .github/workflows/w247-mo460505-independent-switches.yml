@@ -1,0 +1,71 @@
+name: W247 all independent Steiner switches generate the whole table
+on:
+  push:
+    branches: [research/math-fleet/w247]
+    paths:
+      - '.github/workflows/w247-mo460505-independent-switches.yml'
+      - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/full-cyclic-systems/independent-pasch-switches/kernel/**'
+      - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/full-cyclic-systems/independent-pasch-switches/common-generation.json'
+      - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/full-cyclic-systems/independent-pasch-switches/verify.cjs'
+      - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/full-cyclic-systems/systems.json'
+permissions:
+  contents: read
+concurrency:
+  group: w247-mo460505-independent-switches
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify the pinned official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          release=lean-4.33.1-linux.tar.zst
+          curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release" -o "$release"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $release" | sha256sum -c -
+          tar --zstd -xf "$release"
+          echo "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  lean-4.33.1-linux/bin/lean" | sha256sum -c -
+      - name: Verify symbolic generation for all four base tables and every selector function
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/full-cyclic-systems/independent-pasch-switches
+          mkdir -p packet
+          node "$base/verify.cjs" > packet/independent-census.json
+          cmp packet/independent-census.json "$base/receipt.json"
+          node "$base/kernel/export-kernel.cjs" packet/ForcedGeneration.lean
+          cd packet
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee lean-version.txt
+          sha256sum ForcedGeneration.lean > source-sha256.txt
+          set +e
+          "$lean" -j1 -DwarningAsError=true -o ForcedGeneration.olean ForcedGeneration.lean > ForcedGeneration.stdout 2> ForcedGeneration.stderr
+          code=$?
+          set -e
+          echo "$code" > exit-code.txt
+          cat ForcedGeneration.stdout ForcedGeneration.stderr
+          test "$code" -eq 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          lines=[s for s in Path('ForcedGeneration.stdout').read_text().splitlines() if "'W247.IndependentSwitches.everySwitchStringGeneratesAll'" in s]
+          assert len(lines)==1,lines
+          axioms=re.search(r'\[([^]]*)\]',lines[0])
+          if axioms: assert set(s.strip() for s in axioms[1].split(',')) <= {'propext','Classical.choice','Quot.sound'}
+          else: assert 'does not depend on any axioms' in lines[0]
+          PY
+          sha256sum ForcedGeneration.olean > object-sha256.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w247-all-independent-switches
+          path: |
+            packet/*.lean
+            packet/*.stdout
+            packet/*.stderr
+            packet/*.txt
+            packet/*.json
