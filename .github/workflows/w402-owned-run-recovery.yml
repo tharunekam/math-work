@@ -1,0 +1,39 @@
+name: Remove four duplicate legacy graph runs and check live filing priority
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-owned-run-recovery.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  recover:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/checker/recover_duplicate_stock.py
+            /research/math-fleet/workers/w402/checker/audit_graph_filing.py
+            /research/math-fleet/workers/w402/publication/filing-audit-request.json
+      - name: Remove the four exact legacy duplicates if each is still queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/math-fleet/workers/w402/checker/recover_duplicate_stock.py
+      - name: Check current signed and GitHub filings on every registered path
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: python research/math-fleet/workers/w402/checker/audit_graph_filing.py research/math-fleet/workers/w402/publication/filing-audit-request.json result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-filing-recovery-${{ github.run_id }}
+          path: result/
+          retention-days: 30
