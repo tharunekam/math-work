@@ -1,0 +1,57 @@
+"use strict";
+function gcd(x,y){ x=x<0n?-x:x; while(y){const r=x%y;x=y;y=r;} return x; }
+function q(x,y=1n){if(Array.isArray(x))return x;x=BigInt(x);y=BigInt(y);if(y<0n){x=-x;y=-y;} const g=gcd(x,y);return [x/g,y/g];}
+function add(a,b){a=q(a);b=q(b);return q(a[0]*b[1]+a[1]*b[0],a[1]*b[1]);}
+function mul(...xs){return xs.map(x=>q(x)).reduce((a,b)=>q(a[0]*b[0],a[1]*b[1]),q(1));}
+function div(a,b){b=q(b);return mul(a,q(b[1],b[0]));}
+function sub(a,b){return add(a,mul(-1,b));}
+function le(a,b){return sub(a,b)[0]<=0n;}
+function power(a,k){a=q(a);return q(a[0]**BigInt(k),a[1]**BigInt(k));}
+function sqrtup(a){a=q(a);const base=1000000000n;let l=0n,h=base;
+ while(h*h*a[1]<a[0]*base*base)h*=2n;
+ while(h-l>1n){const y=(l+h)/2n;if(y*y*a[1]<a[0]*base*base)l=y;else h=y;}return q(h,base);}
+
+const unit=10n**35n;
+function ceilDiv(x,y){return (x+y-1n)/y;}
+function convert(x){return ceilDiv(x[0]*unit,x[1]);}
+function binom(n,k){let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-k+j)/BigInt(j);return x;}
+// Output[k] bounds the absolute total of Taylor orders >=2 in nonpaired degree k.
+function bounds(n,kmax,F,diagonal,sigma,quadraticMixed,minColor=2){
+ const naturalMoments=[0,2001,311223380,65937271,159972669,73651259,103263880,68151464,76549933,60492282,61725545,53464912,52392760,47606457,45941179,42847022,41175570,38988102,37489215,35837021,34543927,33237288,32135089,31068779,30130132,29240808,28438322,27684905,26994838,26348977,25751801,25192949,24672909,24185612,23730053,23302366,22901098], centeredPowers=[0,311223381,52546137,97068023,46536685,54446516,39481401,39794428,33866776,32651484,29671623,28348310,26558428,25430524,24220935,23314599,22435135,21715343,21046108];
+ const root=sqrtup(sigma),inv=sqrtup(q(1,n)),weights=[[],[]],P=[[unit]],D=[[0n]],out=[q(0)],fact=[1n],fall=[q(1)];
+ for(let k=1;k<=kmax;k++){fact[k]=BigInt(k)*fact[k-1];fall[k]=mul(fall[k-1],q(n,n-k+1));}
+ for(let l=2;l<=kmax;l++){
+  weights[l]=[];for(let j=0;j<=l;j++){
+   let cap;
+   if(j===0){cap=l===2?sigma:q(naturalMoments[l],1000000000);}
+   else if(j===1){cap=mul(l===2?root:sqrtup(q(centeredPowers[l-1],1000000000)),F);if(l===2&&quadraticMixed&&le(quadraticMixed,cap))cap=quadraticMixed;}
+   else{cap=mul(power(F,2),power(diagonal,j-2));}
+   weights[l][j]=convert(mul(binom(l,j),sqrtup(cap),power(inv,l-2)));
+  }
+ }
+ const tracePoly=[],paired=[ [unit] ];const lx=convert(q(501,1000)),ly=convert(F),sx=convert(sigma),sy=convert(power(F,2)),mixed=convert(quadraticMixed||mul(root,F)),four=convert(q(6535,100000));
+ const ceilMul=(x,y)=>ceilDiv(x*y,unit),xp=[unit],yp=[unit];for(let j=1;j<=kmax;j++){xp[j]=ceilMul(xp[j-1],lx);yp[j]=ceilMul(yp[j-1],ly);}
+ for(let m=2;m<=kmax;m+=2){const h=m/2,x=Array(m+1);x[0]=m===2?sx:ceilMul(four,xp[m-4]);x[m]=ceilMul(sy,yp[m-2]);
+  for(let j=1;j<m;j++)x[j]=binom(m,j)*ceilMul(ceilMul(mixed,xp[m-j-1]),yp[j-1]);tracePoly[h]=x;
+  const d=Array(m+1).fill(0n);
+  for(let e=1;e<=h;e++)for(let j=0;j<=2*e;j++)for(let l=0;l<=m-2*e;l++)d[j+l]+=tracePoly[e][j]*paired[h-e][l];
+  paired[h]=d.map(z=>ceilDiv(z,BigInt(m)*unit));
+ }
+ const cluster=[[unit]];for(let k=1;k<=kmax;k++){cluster[k]=[];for(let j=0;j<=k;j++){let a=0n;for(let l=3;l<=k;l++)for(let b=Math.max(0,j-k+l);b<=Math.min(j,l);b++)a+=weights[l][b]*cluster[k-l][j-b];cluster[k][j]=ceilDiv(a,BigInt(k)*unit);}}
+ function rootBound(z,d){if(z===0n)return 0n;const num=z*unit;let low=0n,high=1n<<BigInt(Math.ceil(num.toString(2).length/2));while(high-low>1n){const mid=(low+high)/2n;if(mid*mid*d<num)low=mid;else high=mid;}return high;}
+ for(let k=1;k<=kmax;k++){
+  P[k]=[];D[k]=[];let total=0n;
+  for(let j=0;j<=k;j++){
+   let pure=0n,other=0n;
+   for(let l=2;l<=k;l++)for(let s=Math.max(0,j-k+l);s<=Math.min(j,l);s++){
+    const z=weights[l][s],a=P[k-l][j-s],b=D[k-l][j-s];
+    if(l===2){pure+=z*a;other+=z*b;}else{other+=z*(a+b);}
+   }
+   P[k][j]=ceilDiv(pure,BigInt(k)*unit);if(k%2===0){const th=rootBound(paired[k/2][j],fact[k-j]*fact[j]);if(th<P[k][j])P[k][j]=th;}D[k][j]=ceilDiv(other,BigInt(k)*unit);let cl=0n;for(let h=0;2*h+3<=k;h++)for(let b=Math.max(0,j-k+2*h);b<=Math.min(j,2*h);b++)cl+=P[2*h][b]*cluster[k-2*h][j-b];const grouped=ceilDiv(cl,unit);if(grouped<D[k][j])D[k][j]=grouped;
+   if(j>=minColor){const p=P[k][j],d=D[k][j];total+=fact[k-j]*fact[j]*(2n*p*d+d*d);}
+  }
+  out[k]=mul(fall[k],q(total,unit*unit));
+ }
+ return out;
+}
+module.exports={bounds};

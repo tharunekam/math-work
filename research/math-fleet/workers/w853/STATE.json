@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T19:42:28.637Z",
+  "updated_at": "2026-12-06T20:04:17.227Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -408,8 +408,14 @@
         "universe_count": 0
       },
       "scope": "Scaling bridge for the analytic proof against the registered integer permanent.",
-      "status": "native_requested",
-      "official_root_verdict": null
+      "status": "standalone_lemma_checked",
+      "official_root_verdict": null,
+      "receipt": "lean/receipts/47667617027/receipt.json",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   },
   "outer_five": {
@@ -421,14 +427,14 @@
     "draft": "research-notes/asymptotic/eventual-strict-minimum.md",
     "status": "Independent paper review passed",
     "claim": "Natural order is uniquely minimizing for all sufficiently large n.",
-    "cutoff": 80,
+    "cutoff": 70,
     "lean_checked": false,
     "review": "research-notes/asymptotic/eventual-and-two-end-review.md",
     "manifest": "research-notes/asymptotic/manifest.json",
     "latest_unrestricted": {
-      "lower_order": 90,
-      "proof": "research-notes/asymptotic/cutoff-90.md",
-      "remaining_dimensions": "22 through 89",
+      "lower_order": 70,
+      "proof": "research-notes/asymptotic/cutoff-70.md",
+      "remaining_dimensions": "22 through 69",
       "official_root_verdict": null
     },
     "mixed_capacity_400": {
@@ -689,6 +695,20 @@
         "full_output_bytes": 95897,
         "output_sha256": "3b9563e8bfcf67db8e174755572440895de197228ff95d0b97e8b4ee0b830127"
       },
+      "official_root_verdict": null
+    },
+    "cutoff_70": {
+      "proof": "research-notes/asymptotic/cutoff-70.md",
+      "index": "research-notes/asymptotic/cutoff-70-index.json",
+      "receipt": "research-notes/asymptotic/cutoff-70.json",
+      "independent_lags_compared": 10,
+      "medium_cells": 138,
+      "conditional_panels": 7,
+      "minimum_conditional_slack_millionths": 51675,
+      "remaining_orders": [
+        22,
+        69
+      ],
       "official_root_verdict": null
     }
   },
@@ -1281,7 +1301,7 @@
     "status": "awaiting disjoint first-band certificates and exact replay",
     "original_root_verdict": null
   },
-  "next_action": "Close orders 22–79 and continue the original-root Lean formalization.",
+  "next_action": "Prove unrestricted orders 22–69 and formalize the remaining analytic comparison.",
   "signed_natural_minors": {
     "proof": "research-notes/asymptotic/natural-omitted-signed-quadratic.md",
     "calibration": "research-notes/asymptotic/natural-omitted-signed-200-219.json",
