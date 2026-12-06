@@ -1,0 +1,106 @@
+import {readFileSync} from "node:fs";
+import {pathToFileURL} from "node:url";
+import {realizeAxis} from "../n51-diagonal/two_fixed_boundary_projections.mjs";
+
+// Enumerate all first-axis interval schedules whose starts lie in the given
+// windows. A separate skyline reconstruction leaves the other axis free.
+export function largeWindow(side,tiles,radius,{axis="y",budget=200000}={}) {
+  if(!Number.isSafeInteger(side)||side<1||!Number.isSafeInteger(radius)||radius<0||
+      !["x","y"].includes(axis)||!Number.isSafeInteger(budget)||budget<1) throw Error("Invalid bounds");
+  const sorted=tiles.slice().sort((a,b)=>b[0]-a[0]);
+  const labels=sorted.map(t=>t[0]), n=labels.length, at=axis==="x"?1:2;
+  if(n>64||new Set(labels).size!==n||labels.some(k=>!Number.isSafeInteger(k)||k<=0)||
+      labels.reduce((a,k)=>a+k*(k+1),0)!==side*side)throw Error("Invalid inventory");
+  const bits=labels.map((_,i)=>1n<<BigInt(i)), id=new Map(bits.map((v,i)=>[v,i]));
+  const all=(1n<<BigInt(n))-1n, cap=(1n<<BigInt(side+1))-1n;
+  const lo=sorted.map(t=>Math.max(0,t[at]-radius));
+  const hi=sorted.map(t=>Math.min(side-t[0],t[at]+radius));
+  const start=new BigUint64Array(side),expired=new BigUint64Array(side),due=new BigUint64Array(side);
+  const eligibleAcross=new BigUint64Array(side), guaranteed=Array.from({length:side},()=>new BigUint64Array(side));
+  for(let j=0;j<n;j++) {
+    if(lo[j]>hi[j])return {status:"excluded",reason:"empty start window",nodes:0};
+    const bit=bits[j];
+    due[hi[j]]|=bit;
+    for(let y=0;y<side;y++) {
+      if(lo[j]<=y&&y<=hi[j])start[y]|=bit;
+      if(hi[j]<y)expired[y]|=bit;
+      if(lo[j]<=y&&y<hi[j]+labels[j]+1)eligibleAcross[y]|=bit;
+      for(let t=Math.max(hi[j],y);t<Math.min(side,Math.max(lo[j],y)+labels[j]);t++)
+        guaranteed[y][t]|=bit;
+    }
+  }
+  const profiles=new Map([[0n,{sums:1n,small:0,count:0}]]);
+  function profile(mask) {
+    const cached=profiles.get(mask);
+    if(cached)return cached;
+    const bit=mask&-mask,k=labels[id.get(bit)], prior=profile(mask^bit);
+    const result={sums:(prior.sums|(prior.sums<<BigInt(k))|(prior.sums<<BigInt(k+1)))&cap,
+                  small:prior.small+k,count:prior.count+1};
+    if(profiles.size<300000)profiles.set(mask,result);
+    return result;
+  }
+  const can=(mask,gap)=>gap>=0&&gap<=side&&!!((profile(mask).sums>>BigInt(gap))&1n);
+  const releases=new Int16Array(side+1),trace=[],dead=new Set();
+  let nodes=0, fillNodes=0, limited=false,schedules=0,geometryNodes=0,witness=null;
+  function fill(y,gap,remaining,allowed) {
+    if(++fillNodes>budget){limited=true;return false;}
+    if(!gap)return event(y,remaining);
+    const avail=start[y]&remaining&allowed,urgent=remaining&due[y];
+    if((urgent&~avail)||profile(urgent).small>gap||!can(avail,gap))return false;
+    for(let scan=avail;scan;scan&=scan-1n){
+      const bit=scan&-scan,j=id.get(bit),k=labels[j];
+      for(const w of [k,k+1]){
+        const h=2*k+1-w;
+        if(w>gap||y+h>side)continue;
+        trace.push([k,y,w,h]);releases[y+h]+=w;
+        if(fill(y,gap-w,remaining^bit,scan^bit))return true;
+        releases[y+h]-=w;trace.pop();
+        if(limited)return false;
+      }
+    }
+    return false;
+  }
+  function event(y,remaining) {
+    nodes++;
+    let next=y+1;
+    while(next<side && releases[next]===0)next++;
+    if(next===side){
+      if(remaining||releases[side]!==side)return false;
+      schedules++;
+      const solution=realizeAxis(side,trace);
+      geometryNodes+=solution.nodes;
+      if(solution.placements){
+        witness=axis==="y"?solution.placements:solution.placements.map(([k,x,y,w,h])=>[k,y,x,h,w]);
+        return true;
+      }
+      return false;
+    }
+    if(!remaining||(remaining&expired[next]))return false;
+    let available=0;
+    for(let i=next;i<side;i++){
+      available+=releases[i];
+      const forced=remaining&guaranteed[next][i];
+      const optional=remaining&eligibleAcross[i]&~forced,p=profile(forced);
+      const rest=available-p.small;
+      let feasible=false;
+      for(let extra=0;extra<=p.count&&extra<=rest;extra++)
+        if(can(optional,rest-extra)){feasible=true;break;}
+      if(!feasible)return false;
+    }
+    const key=remaining.toString(36)+"/"+next+"/"+String.fromCharCode(...releases.slice(next));
+    if(dead.has(key))return false;
+    const previous=schedules, found=fill(next,releases[next],remaining,remaining);
+    if(!found&&!limited&&previous===schedules&&dead.size<180000)dead.add(key);
+    return found;
+  }
+  fill(0,side,all,all);
+  return {status:witness?"witness":limited?"partial":"excluded",axis,radius,budget,
+          nodes,fillNodes,schedules,geometryNodes,subsetProfiles:profiles.size,witness};
+}
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  const [path,axis,radius,budget]=process.argv.slice(2),record=JSON.parse(readFileSync(path,"utf8"));
+  const {side,coordinates,after}=record;
+  const seed=coordinates.map(([k,x,y,w,h])=>[k,Math.max(0,Math.min(side-w,x-after.x)),
+                                              Math.max(0,Math.min(side-h,y-after.y)),w,h]);
+  console.log(JSON.stringify(largeWindow(side,seed,+radius,{axis,budget:+budget})));
+}
