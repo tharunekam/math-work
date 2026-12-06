@@ -1,0 +1,17 @@
+# Complete short-multiplier classification for the explicit eight-factor solution
+
+Let C(X)=Π(X)/(1−X^3360) be the explicit signed eight-factor product in blob 695a514efd02e9c7f6e065a21ed56f1307c21c97. Its seven geometric factors have common polynomial denominator D=(1−X²)(1−X³)(1+X⁴)(1−X⁵)(1+X⁶)(1−X⁷)(1+X⁸), of degree 35. The polynomial DΠ is a 3360-term Littlewood polynomial. The degree of the ternary polynomial Π is 3324.
+
+**Multiplier theorem.** The integer polynomials R of degree at most 35 such that ΠR is ternary are exactly zero, the 72 signed monomials ±X^j for 0≤j≤35, and ±D.
+
+Every such R must satisfy ∥ΠR∥₂²≤3360 since deg(ΠR)≤3359. The Gram matrix of X^jΠ, 0≤j≤35, is the exact integer autocorrelation matrix G. The checker exhausts this ellipsoid without floating-point operations. With d_i the leading principal minor of order i, d₀=1, fraction-free symmetric elimination records the integer column s_{ji} (matrix indices starting at zero) with s_{ii}=d_{i+1}. Completing squares gives
+
+    rᵀGr = Σ_i (Σ_{j≥i} s_{ji} r_j)² / (d_i d_{i+1}).
+
+It follows either by the Schur complement or directly by subtracting the first displayed square at every elimination step. The code uses the least common multiple of the denominators to keep all bounds integral. With higher coordinates fixed, it searches in both directions from the integer floor at the center of the next square, stopping each direction at its first overshoot. All leading minors are positive. The enumeration visited 45,031 nodes, reached 1,335 integer points, and direct multiplication accepted exactly the 75 vectors listed above. Run `node classify.js eight.json`; the eight-factor identity can be checked separately with 205b8e9c9e551098a785971ed3a6c2281c016578.
+
+**Transfer theorem.** For an integer scale b≥1, let P(0)=1 and deg(P)≤36b−45. Then P(X)C(X^b) is flat with the nine-weight coefficient parities if and only if 10080 divides b and P=A(X)D(X^b), where A has degree below b, coefficient ±1 on the ordinary nine-weight parity support in [0,b), zero elsewhere, and constant +1.
+
+To prove necessity write P=Σ_{r=0}^{b−1}X^rR_r(X^b), so every R_r has degree at most 35. Each residue is the periodic word with numerator R_rΠ and denominator 1−X^3360, with no wrapping of its finite numerator. The classification applies to every R_r. Reduction modulo two forces D₉(X) to divide D₈(X^b), where D_k=∏_{j≤k}(1+X^j) in the binary polynomial ring. Thus 6 divides b, by the multiplicity at 1 (21 for D₉ versus 20 for D₈ at odd b) and by a root of order 9. If R_r is a signed monomial, its eventual parity would have least period 3360. But the nine-weight parity sampled on r mod b has period dividing 10080/gcd(10080,b)≤1680. Therefore every R_r is zero or ±D. The latter produces the dense signed first-row period, so the entire parity depends only on the residue r modulo b. The least period of the nine-weight parity is 10080, hence 10080|b. The binary period checks and counts are in 45825ed3991f6f8d73b22d177f5a3bf45b26998c.
+
+Conversely the given form gives A(X) times the signed first row at X^b and has exactly the stated flatness and parity. For b a multiple of 10080 its last nonzero block index is b−45, as follows from the degree of (1+X^10080)/D₉ over the binary field; the degree hypothesis therefore holds. A nine-factor signing by this route would still require P to factor into the nine permitted signed raw blocks. The statement fixes this specific genuine eight-factor solution throughout.
