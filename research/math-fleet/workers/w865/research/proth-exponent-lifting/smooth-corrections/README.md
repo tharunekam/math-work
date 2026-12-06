@@ -1,6 +1,6 @@
 # A smooth multiplier propagates the cyclotomic obstruction through all valuations
 
-Assume the registered limit assertion for every fixed admissible signed base. Consider primes p=3·2^a+1 as a tends to infinity. The preceding exponent sieve shows a is eventually divisible by the stated finite seed and that its valuations at 2,3,5,7,11,13,19,23,29 tend to infinity. We prove the same conclusion at 17,31,37,41,43,47 and 53. This covers every prime through 53. All statements of eventuality include the case that there are only finitely many such p.
+Assume the registered limit assertion for every fixed admissible signed base. Consider primes p=3·2^a+1 as a tends to infinity. The preceding exponent sieve shows a is eventually divisible by the stated finite seed and that its valuations at 2,3,5,7,11,13,19,23,29 tend to infinity. We prove the same conclusion at 17,31,37,41,43,47,53,59,61,67,71 and 73. This covers every prime through 73. All statements of eventuality include the case that there are only finitely many such p.
 
 For any fixed odd T, the Jacobi symbol (p/T) eventually equals one. Indeed sufficiently large p are 1 modulo 8. For an odd prime r, use base r if r≡±3 modulo 8, or bases 3r and 3 otherwise. The necessary nonresidue-prime condition in the parent manuscript and reciprocity give (p/r)=1 eventually. Finitely many prime factors give the assertion for T.
 
