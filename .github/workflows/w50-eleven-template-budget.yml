@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-eleven-template-budget.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenTemplateBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenAssignments.lean
 permissions:
   contents: read
 jobs:
@@ -36,12 +37,16 @@ jobs:
           lean --version | tee verified/version.txt
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 verified/version.txt
           cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenTemplateBudget.lean verified/
+          cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenAssignments.lean verified/
           cd verified
           sha256sum ElevenTemplateBudget.lean
           set -x
           lean -j1 -s 65536 -o ElevenTemplateBudget.olean ElevenTemplateBudget.lean 2>&1 | tee kernel.log
           python3 ../research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py ElevenTemplateBudget.lean kernel.log
           grep -F "'Erdos132.ElevenTemplateBudget.two_rare'" kernel.log
+          LEAN_PATH=. lean -j1 -o ElevenAssignments.olean ElevenAssignments.lean 2>&1 | tee assignments.log
+          python3 ../research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py ElevenAssignments.lean assignments.log
+          grep -F "'Erdos132.ElevenTemplateBudget.two_rare_of_cards'" assignments.log
           echo "Lean exit 0"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
