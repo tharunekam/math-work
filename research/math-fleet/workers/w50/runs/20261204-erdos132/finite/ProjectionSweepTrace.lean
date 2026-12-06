@@ -8,13 +8,13 @@ open Erdos132.ProjectionSweepCoordinates
 open Erdos132.ProjectionSweepCut
 open scoped Classical
 
-private def flip (n : ℕ) : Fin n ≃ Fin n where
+def flip (n : ℕ) : Fin n ≃ Fin n where
   toFun i := ⟨n-1-i.val,by have h := i.isLt; omega⟩
   invFun i := ⟨n-1-i.val,by have h := i.isLt; omega⟩
   left_inv i := by apply Fin.ext; change n-1-(n-1-i.val) = i.val; have h := i.isLt; omega
   right_inv i := by apply Fin.ext; change n-1-(n-1-i.val) = i.val; have h := i.isLt; omega
 
-private theorem flip_lt {n : ℕ} {i j : Fin n} (ij : i < j) : flip n j < flip n i := by
+theorem flip_lt {n : ℕ} {i j : Fin n} (ij : i < j) : flip n j < flip n i := by
   change n-1-j.val < n-1-i.val
   have ib := i.isLt
   have jb := j.isLt
@@ -33,12 +33,13 @@ theorem Schedule.outer_samples {E : Finset ℚ} (S : Schedule E) {e : ℚ} (he :
 /-- A single choice of ranked sites in every chamber, including both extreme
 chambers in exactly reversed order. Thus any lower cut containing at most
 half the sites is disjoint from the terminal lower cut. -/
-theorem ranked_trace {α : Type*} {A : Finset α} {U V : α → ℚ}
+theorem ranked_trace_oriented {α : Type*} {A : Finset α} {U V : α → ℚ}
     (injective : Set.InjOn U (A : Set α)) (S : Schedule (eventTimes A U V))
     (positive : 0 < (eventTimes A U V).card) :
     ∃ P : ℕ → Fin A.card ≃ ↥A,
       (∀ i, i ≤ (eventTimes A U V).card → StrictMono (fun j => height U V (S.sample i) (P i j).val)) ∧
-      (∀ m, 2*m ≤ A.card → Disjoint (leftSites (P 0) m) (leftSites (P (eventTimes A U V).card) m)) := by
+      (∀ m, 2*m ≤ A.card → Disjoint (leftSites (P 0) m) (leftSites (P (eventTimes A U V).card) m)) ∧
+      P (eventTimes A U V).card=(flip A.card).trans (P 0) := by
   classical
   let E := eventTimes A U V
   let D := E.card
@@ -68,7 +69,7 @@ theorem ranked_trace {α : Type*} {A : Finset α} {U V : α → ℚ}
   have start : P 0=Q := by simp [P]
   have dz : D≠0 := Nat.ne_of_gt positive
   have finish : P D=R := by simp [P,dz]
-  refine ⟨P,?_,?_⟩
+  refine ⟨P,?_,?_,?_⟩
   · intro i bound
     change i ≤ D at bound
     by_cases iz : i=0
@@ -91,6 +92,18 @@ theorem ranked_trace {α : Type*} {A : Finset α} {U V : α → ℚ}
     have bound := (Q.symm x).isLt
     omega
 
+  · change P D=(flip A.card).trans (P 0)
+    rw [start,finish]
+
+theorem ranked_trace {α : Type*} {A : Finset α} {U V : α → ℚ}
+    (injective : Set.InjOn U (A : Set α)) (S : Schedule (eventTimes A U V))
+    (positive : 0 < (eventTimes A U V).card) :
+    ∃ P : ℕ → Fin A.card ≃ ↥A,
+      (∀ i, i ≤ (eventTimes A U V).card → StrictMono (fun j => height U V (S.sample i) (P i j).val)) ∧
+      (∀ m, 2*m ≤ A.card → Disjoint (leftSites (P 0) m) (leftSites (P (eventTimes A U V).card) m)) := by
+  obtain ⟨P,regular,opposite,_⟩ := ranked_trace_oriented injective S positive
+  exact ⟨P,regular,opposite⟩
+
 /-- The physical order immediately before and after the i-th event is weakly
 increasing on that event, including when other independent blocks also tie. -/
 theorem neighboring_orders {α : Type*} {A : Finset α} {U V : α → ℚ}
@@ -104,5 +117,6 @@ theorem neighboring_orders {α : Type*} {A : Finset α} {U V : α → ℚ}
     monotone_at_boundary injective (P (i+1)) _ _ (regular _ inside) (S.boundary_gaps inside).1⟩
 end Erdos132.ProjectionSweepSchedule
 
+#print axioms Erdos132.ProjectionSweepSchedule.ranked_trace_oriented
 #print axioms Erdos132.ProjectionSweepSchedule.ranked_trace
 #print axioms Erdos132.ProjectionSweepSchedule.neighboring_orders
