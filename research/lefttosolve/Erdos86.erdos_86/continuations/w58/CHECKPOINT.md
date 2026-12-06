@@ -483,3 +483,7 @@ An exact parametrization by singleton arcs and independent choices at triples gi
 ## Actual graph-level degree proof verified; harmonic and link repairs
 
 Canonical Windows run 47601056914 certified EmptySquareRungs and NoTwoDegree with nine approved-axiom reports, including the four-corner degree bound on actual cube graph vertices. It diagnosed two distinct source failures; both have targeted repairs. Cube signed-adjacency now imports only common face conditions and no longer depends on finite saturation-link proofs. Each sibling verifier also has a distinct entry script so replacing one check cannot change the other's source pins. All three prior job receipts and complete raw logs are archived. The Q9 and harmonic endpoint claims remain pending, and the root remains open.
+
+## Local radius-two constructions reach limiting degree 13/20
+
+At any prescribed center, a square-free graph exists with all geometric radius-two degrees ≥13n/20−3−√(2n log n). Two small tables choose compatible pair-to-triple edges; all five conditional pair probabilities exceed 13/20 and were checked by exact integer arithmetic. This bounds the new local limiting constant between 13/20 and 2/3−10⁻⁵. Almost all cube edges are absent in this construction, so it gives no global lower bound beyond one half. The repaired Q9 and unrestricted harmonic modules have verifier stage d0e5d94768d5ea098034ffc7c55298a7c6236460.
