@@ -1,0 +1,11 @@
+{
+  "run": 47609846896,
+  "job": 145956770994,
+  "source": "73ddc7c8a410eaf89c3987d876c76ac136331a8a",
+  "verdict": "NO_STOCK_VERDICT",
+  "stage": "original tools/lint.py preflight",
+  "native_exit": 1,
+  "observed": "2026-12-06T05:49:37.8585914Z",
+  "raw_diagnostic": "2026-12-06T05:49:37.8579085Z Traceback (most recent call last):\r\n2026-12-06T05:49:37.8584499Z   File \"D:\\a\\math-work\\math-work\\canonical\\tools\\lint.py\", line 705, in <module>\r\n2026-12-06T05:49:37.8584780Z     print(json.dumps(out, ensure_ascii=False))\r\n2026-12-06T05:49:37.8585083Z   File \"C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\encodings\\cp1252.py\", line 19, in encode\r\n2026-12-06T05:49:37.8585914Z UnicodeEncodeError: 'charmap' codec can't encode character '\\u2115' in position 260: character maps to <undefined>\r",
+  "recovery": "Preserve Python's -I isolation and pass -X utf8 to the stock linter in stage and through its Bash invocation. The original two running Linux stock checkers continue independently."
+}

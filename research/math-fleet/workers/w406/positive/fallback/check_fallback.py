@@ -22,7 +22,7 @@ def aggregate(results, accepted, reason):
              "reason":reason,"purpose":"four-file fallback stock validation"}
     (results/"verdict.json").write_text(json.dumps(value)+"\n")
 
-def stage(workspace, replacements=None):
+def stage(workspace, replacements=None, files=FILES):
     canonical = workspace/"canonical"
     source = workspace/"work"/os.environ["WORKER"]
     results = workspace/"results"
@@ -45,7 +45,7 @@ def stage(workspace, replacements=None):
         raise ValueError("wrong ancestor count")
     (results/"ancestor-blobs.txt").write_text("\n".join(ancestors)+"\n")
     blobs = []
-    for name in FILES:
+    for name in files:
         data = (source / (replacements or {}).get(name, name)).read_bytes()
         if len(data)>524288:
             raise ValueError("oversized "+name)
@@ -59,10 +59,10 @@ def stage(workspace, replacements=None):
     (results/"source-blobs.txt").write_text("\n".join(blobs)+"\n")
     git(canonical,"config","user.name","math-fleet Lean checker")
     git(canonical,"config","user.email","github-actions[bot]@users.noreply.github.com")
-    git(canonical,"add","--sparse","--",*FILES)
+    git(canonical,"add","--sparse","--",*files)
     git(canonical,"diff","--cached","--check")
     changed = git(canonical,"diff","--cached","--name-only").splitlines()
-    if set(changed) != set(FILES):
+    if set(changed) != set(files):
         raise ValueError("unexpected clean submission diff")
     git(canonical,"commit","-qm","Prove three exact sibling arms of the finite prime-43 reduction")
     for output, args in (("clean-commit.txt",["rev-parse","HEAD"]),
@@ -70,8 +70,8 @@ def stage(workspace, replacements=None):
                          ("clean.commit",["cat-file","commit","HEAD"])):
         (results/output).write_text(git(canonical,*args)+"\n")
     (results/"changed-files.txt").write_text("\n".join(changed)+"\n")
-    for name in FILES:
-        proc = subprocess.run(["python3","-I","tools/lint.py",name,"data/catalog.json"],
+    for name in files:
+        proc = subprocess.run(["python3","-X","utf8","-I","tools/lint.py",name,"data/catalog.json"],
                               cwd=canonical,text=True,capture_output=True)
         (results/("lint-"+Path(name).name+".json")).write_text(proc.stdout)
         if proc.returncode:

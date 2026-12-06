@@ -125,7 +125,7 @@ def stage(workspace):
         destination.write_bytes(data)
         parent = git(canonical, "rev-parse", "HEAD")
         lint = subprocess.run(
-            ["python3", "-I", "tools/lint.py", name, "data/catalog.json"],
+            ["python3", "-X", "utf8", "-I", "tools/lint.py", name, "data/catalog.json"],
             cwd=canonical, capture_output=True, text=True
         )
         (results / ("lint-" + destination.name + ".json")).write_text(lint.stdout)

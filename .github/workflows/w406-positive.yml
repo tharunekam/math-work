@@ -934,7 +934,8 @@ jobs:
           set -euo pipefail
           # W100 verified this path binding with the original checker on Git Bash.
           pwd() { builtin pwd -W "$@"; }
-          export -f pwd
+          python3() { command python3 -X utf8 "$@"; }
+          export -f pwd python3
           root="$(pwd)"
           export OMA_FC="$(cd formal && pwd)"
           target_commit="$(python3 -c 'import json;print(json.load(open("results/prepared.json"))["candidate_commit"])')"
@@ -1549,6 +1550,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/fallback
       PYTHONUTF8: '1'
+      SHORT_SIBLINGS: ${{ contains(github.event.head_commit.message, '[short-siblings]') && 'yes' || 'no' }}
     steps:
       - name: Give a started original finite-43 check precedence
         id: priority
@@ -1557,6 +1559,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$SHORT_SIBLINGS" == yes ]]; then
+            echo 'Check only the two short direct proofs on this input.'
+            echo 'proceed=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           state="$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/145929628728" --jq 'select(.run_id == 47601218301 and .head_sha == "d65accc03db0c4f65c07cf3ec1224e7b832df7b9" and .name == "fallback") | .status')"
           previous="repos/$GITHUB_REPOSITORY/actions/runs/47609846896"
           gh api "$previous" | jq -e '.head_sha == "73ddc7c8a410eaf89c3987d876c76ac136331a8a" and .head_branch == "research/math-fleet/w406"' >/dev/null

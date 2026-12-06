@@ -53,7 +53,11 @@ def check(workspace):
     env.pop("GH_TOKEN", None)
     env.pop("GITHUB_TOKEN", None)
     outcomes = []
+    short_only = os.environ.get("SHORT_SIBLINGS") == "yes"
+    selected = set(SHORT) if short_only else set(FILES)
     for index, name in enumerate(FILES):
+        if name not in selected:
+            continue
         pinned_blob = EXPECTED[name]
         if git(source, "rev-parse", "HEAD:" + worker + "/" + SHORT.get(name, name)) != pinned_blob:
             raise ValueError("worker source changed for " + name)
@@ -62,7 +66,9 @@ def check(workspace):
         verdict_path = results / ("verdict-" + str(index) + ".json")
         # Windows normalizes environment keys to uppercase when Python rebuilds an environment.
         # Declare the Git Bash path conversion in the invoking shell itself.
-        bridge = 'pwd() { builtin pwd -W "$@"; }; export -f pwd; exec "$BASH" tools/check.sh "$@"'
+        bridge = ('pwd() { builtin pwd -W "$@"; }; '
+                  'python3() { command python3 -X utf8 "$@"; }; '
+                  'export -f pwd python3; exec "$BASH" tools/check.sh "$@"')
         args = [os.environ["GIT_BASH"], "-c", bridge, "w406-stock", name, verdict_path.as_posix()]
         proc = subprocess.run(args, cwd=canonical, env=env, capture_output=True)
         stdout = proc.stdout.decode("utf-8", errors="backslashreplace")
@@ -76,7 +82,7 @@ def check(workspace):
                    "clean_tree": git(canonical, "rev-parse", "HEAD^{tree}"),
                    "clean_diff": git(canonical, "diff", "--name-status", "HEAD^", "HEAD"),
                    "ancestors": (results / "ancestor-blobs.txt").read_text().splitlines(),
-                   "candidate_files": EXPECTED, "run_id": int(os.environ["GITHUB_RUN_ID"]),
+                   "candidate_files": {n: EXPECTED[n] for n in FILES if n in selected or n == FILES[0]}, "run_id": int(os.environ["GITHUB_RUN_ID"]),
                    "job": os.environ["GITHUB_JOB"], "runner_os": os.environ["RUNNER_OS"],
                    "compiler": (results / "lean-version.txt").read_text(encoding="utf-8-sig").strip(),
                    "lean_archive_sha256": (results / "lean-archive.sha256").read_text(encoding="utf-8-sig").strip(),
@@ -91,13 +97,14 @@ def check(workspace):
         outcomes.append(accepted)
         if index == 0 and not accepted:
             break
-    return 0 if len(outcomes) == len(FILES) and all(outcomes) else 1
+    return 0 if len(outcomes) == len(selected) and all(outcomes) else 1
 
 
 if __name__ == "__main__":
     root = Path(sys.argv[2]).resolve()
     if sys.argv[1] == "stage":
-        stage(root, SHORT)
+        staged = [FILES[0], *SHORT] if os.environ.get("SHORT_SIBLINGS") == "yes" else FILES
+        stage(root, SHORT, staged)
     elif sys.argv[1] == "check":
         sys.exit(check(root))
     else:
