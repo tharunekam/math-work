@@ -1,0 +1,59 @@
+{
+  "name": "Search 24 assigned W160 sparse-half simplices and replay every retained leaf",
+  "on": {
+    "push": {
+      "branches": [
+        "research/math-fleet/w160-half-stability"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w160/verification/half-support-24/request.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "numeric": {
+      "name": "Single bounded exact-integer portfolio",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 175,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/half-support-24/\n/research/math-fleet/workers/w160/vega16/ten/polytope.json\n/research/math-fleet/workers/w160/vega16/ten/triangulation.json\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/"
+          }
+        },
+        {
+          "name": "Check exact source and Node inputs",
+          "run": "test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"\nnode --version\nnode --check research/math-fleet/workers/w160/verification/half-support-24/price.mjs\nnode --check research/math-fleet/workers/w160/verification/half-support-24/replay.mjs\nnode --check research/math-fleet/workers/w160/verification/half-support-24/run.mjs"
+        },
+        {
+          "name": "Resume all source-bound subtrees",
+          "run": "node research/math-fleet/workers/w160/verification/half-support-24/run.mjs --output result"
+        },
+        {
+          "name": "Fresh process checks all 24 output trees against all original inputs",
+          "run": "node research/math-fleet/workers/w160/verification/half-support-24/run.mjs --verify-only --resume result --output second\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\nfirst=json.loads(Path(\"result/ledger.json\").read_text())\nsecond=json.loads(Path(\"second/ledger.json\").read_text())\nassert first[\"source\"]==second[\"source\"] and first[\"root_count\"]==second[\"root_count\"]==24\nassert first[\"complete\"]==second[\"complete\"]\nfor a,b in zip(first[\"summaries\"],second[\"summaries\"],strict=True):\n    for key in (\"root\",\"git_blob\",\"sha256\",\"bytes\",\"leaves\",\"pending\",\"weighted_pairs\",\"policies\",\"max_depth\",\"open_volume\",\"complete\"):\n        assert a[key]==b[key],(a[\"root\"],key)\nPath(\"result/independent-ledger.json\").write_bytes(Path(\"second/ledger.json\").read_bytes())\nPY"
+        },
+        {
+          "name": "Checksum completed material",
+          "if": "always()",
+          "run": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path(\"result\");p.mkdir(exist_ok=True)\nrows=sorted(x for x in p.iterdir() if x.is_file() and x.name!=\"SHA256SUMS\")\n(p/\"SHA256SUMS\").write_text(\"\".join(hashlib.sha256(x.read_bytes()).hexdigest()+\"  \"+x.name+\"\\n\" for x in rows))\nPY"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w160-assigned-24-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "result",
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}
