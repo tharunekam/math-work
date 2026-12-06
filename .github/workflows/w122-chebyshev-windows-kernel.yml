@@ -5,9 +5,9 @@ on:
     paths:
       - '.github/workflows/w122-chebyshev-windows-kernel.yml'
       - 'research/math-fleet/workers/w122/mo-511399/ChebyshevSix.lean'
+      - 'research/math-fleet/workers/w122/mo-511399/CommonInputPell.lean'
 permissions:
   contents: read
-  actions: write
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
@@ -32,63 +32,27 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w122/mo-511399/ChebyshevFamilies.lean
             /research/math-fleet/workers/w122/mo-511399/ChebyshevSix.lean
+            /research/math-fleet/workers/w122/mo-511399/CommonInputPell.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Verify both immutable source files
+      - name: Verify the three immutable source files
         run: |
           set -euo pipefail
           mkdir -p results
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, pathlib, re
-          modules = [{"module":"ChebyshevFamilies","path":"research/math-fleet/workers/w122/mo-511399/ChebyshevFamilies.lean","sha256":"3baa420621501d44f6e67fe7185a1e73b329209bcd52587a26e13c01040d166e","bytes":3500,"names":["W122.ChebyshevFamilies.regular_square","W122.ChebyshevFamilies.regular_one","W122.ChebyshevFamilies.regular_four","W122.ChebyshevFamilies.regular_eight","W122.ChebyshevFamilies.pell_seed","W122.ChebyshevFamilies.pell_step","W122.ChebyshevFamilies.Rational.fixed_u","W122.ChebyshevFamilies.Rational.fixed_v","W122.ChebyshevFamilies.Rational.fixed_h","W122.ChebyshevFamilies.Rational.factor_u","W122.ChebyshevFamilies.Rational.factor_v","W122.ChebyshevFamilies.Rational.factor_h","W122.ChebyshevFamilies.Rational.square_u","W122.ChebyshevFamilies.Rational.square_v","W122.ChebyshevFamilies.Rational.square_h"]},{"module":"ChebyshevSix","path":"research/math-fleet/workers/w122/mo-511399/ChebyshevSix.lean","sha256":"f9d9657e03bdd5fe6971115c037b6bcd2f5a45bbe4304c6b1d74c02a35e4ad9c","bytes":3083,"names":["W122.ChebyshevSix.shift_plus","W122.ChebyshevSix.shift_minus","W122.ChebyshevSix.plus_divisor_identity","W122.ChebyshevSix.minus_divisor_identity","W122.ChebyshevSix.regular_identity","W122.ChebyshevSix.line_factor","W122.ChebyshevSix.line_square","W122.ChebyshevSix.parameter_plus","W122.ChebyshevSix.parameter_minus","W122.ChebyshevSix.upper_multiplier_identity","W122.ChebyshevSix.short_input_gap","W122.ChebyshevSix.fixed_input_divisor_identity","W122.ChebyshevSix.simultaneous_quartic","W122.ChebyshevSix.quartic_elliptic","W122.ChebyshevSix.minimal_model_identity"]}]
+          modules = [{"module":"ChebyshevFamilies","path":"research/math-fleet/workers/w122/mo-511399/ChebyshevFamilies.lean","sha256":"3baa420621501d44f6e67fe7185a1e73b329209bcd52587a26e13c01040d166e","bytes":3500,"names":["W122.ChebyshevFamilies.regular_square","W122.ChebyshevFamilies.regular_one","W122.ChebyshevFamilies.regular_four","W122.ChebyshevFamilies.regular_eight","W122.ChebyshevFamilies.pell_seed","W122.ChebyshevFamilies.pell_step","W122.ChebyshevFamilies.Rational.fixed_u","W122.ChebyshevFamilies.Rational.fixed_v","W122.ChebyshevFamilies.Rational.fixed_h","W122.ChebyshevFamilies.Rational.factor_u","W122.ChebyshevFamilies.Rational.factor_v","W122.ChebyshevFamilies.Rational.factor_h","W122.ChebyshevFamilies.Rational.square_u","W122.ChebyshevFamilies.Rational.square_v","W122.ChebyshevFamilies.Rational.square_h"]},{"module":"ChebyshevSix","path":"research/math-fleet/workers/w122/mo-511399/ChebyshevSix.lean","sha256":"f9d9657e03bdd5fe6971115c037b6bcd2f5a45bbe4304c6b1d74c02a35e4ad9c","bytes":3083,"names":["W122.ChebyshevSix.shift_plus","W122.ChebyshevSix.shift_minus","W122.ChebyshevSix.plus_divisor_identity","W122.ChebyshevSix.minus_divisor_identity","W122.ChebyshevSix.regular_identity","W122.ChebyshevSix.line_factor","W122.ChebyshevSix.line_square","W122.ChebyshevSix.parameter_plus","W122.ChebyshevSix.parameter_minus","W122.ChebyshevSix.upper_multiplier_identity","W122.ChebyshevSix.short_input_gap","W122.ChebyshevSix.fixed_input_divisor_identity","W122.ChebyshevSix.simultaneous_quartic","W122.ChebyshevSix.quartic_elliptic","W122.ChebyshevSix.minimal_model_identity"]},{"module":"CommonInputPell","path":"research/math-fleet/workers/w122/mo-511399/CommonInputPell.lean","sha256":"077293e686097d95ede351fc55de1643c1a42c43d1a668e29485edc9c1e4122c","bytes":2882,"names":["W122.CommonInputPell.seed_norm","W122.CommonInputPell.norm_step","W122.CommonInputPell.preserved_norm","W122.CommonInputPell.first_square","W122.CommonInputPell.second_square","W122.CommonInputPell.descent_gap","W122.CommonInputPell.inverse_first","W122.CommonInputPell.inverse_second","W122.CommonInputPell.split_factor","W122.CommonInputPell.triple_square"]}]
           for item in modules:
               data = (pathlib.Path("work") / item["path"]).read_bytes()
               assert len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"]
               assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", data.decode("utf-8"))
               (pathlib.Path("formal") / (item["module"] + ".lean")).write_bytes(data)
           pathlib.Path("results/source.json").write_text(json.dumps(modules, indent=2), encoding="utf-8")
-          PY
-      - name: Coordinate the original queued first-module job
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 -X utf8 -I - <<'PY'
-          import json, os, pathlib, urllib.request
-          base = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47589920831"
-          headers = {"Authorization":"Bearer " + os.environ["GH_TOKEN"],
-                     "Accept":"application/vnd.github+json"}
-          def read(url):
-              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
-                  return json.load(response)
-          def waiting():
-              run = read(base)
-              jobs = read(base + "/jobs?per_page=10")
-              return (run["id"] == 47589920831 and run["run_attempt"] == 1
-                      and run["repository"]["full_name"] == "tharunekam/math-work"
-                      and run["head_sha"] == "272587f5c3beecf42d08271288f99ab514a19aa8"
-                      and run["head_branch"] == "research/math-fleet/w122"
-                      and run["path"] == ".github/workflows/w122-chebyshev-stock.yml"
-                      and run["status"] == "queued" and run["conclusion"] is None
-                      and jobs["total_count"] == 1 and jobs["jobs"][0]["id"] == 145893626847
-                      and jobs["jobs"][0]["status"] == "queued" and not jobs["jobs"][0].get("runner_name"))
-          decision = "preserved_existing_run"
-          try:
-              if waiting() and waiting():
-                  request = urllib.request.Request(base + "/cancel", data=b"", headers=headers, method="POST")
-                  with urllib.request.urlopen(request, timeout=30) as response:
-                      assert response.status == 202
-                  decision = "requested_cancellation_of_exact_queued_first_module_check"
-          except (OSError, ValueError) as error:
-              decision = "preserved_existing_run_after_unavailable_status"
-          pathlib.Path("results/predecessor.json").write_text(json.dumps({
-              "run":47589920831,"job":145893626847,"decision":decision
-          }), encoding="utf-8")
           PY
       - name: Install the previously verified native Windows compiler
         shell: pwsh
@@ -120,7 +84,7 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Compile and reimport all thirty research identities
+      - name: Compile and reimport all forty research identities
         run: |
           set -euo pipefail
           cd formal
@@ -162,7 +126,7 @@ jobs:
                       deps = set()
                   assert deps <= allowed, (theorem,deps)
                   logs[theorem] = sorted(deps)
-          assert len(logs) == 30
+          assert len(logs) == 40
           receipt = {"source":os.environ["GITHUB_SHA"],"workflow":os.environ["GITHUB_RUN_ID"],
                      "formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53",
                      "mathlib":"0df444a360eaa60ab8c11dca51a86af692955474",
