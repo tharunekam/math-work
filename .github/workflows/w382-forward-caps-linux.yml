@@ -1,0 +1,63 @@
+name: Verify all interval capacities with cached geometric exclusions on Linux
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-forward-caps-linux.yml'
+      - 'research/math-fleet/workers/w382/census/ForwardCappedSearch.lean'
+      - 'research/math-fleet/workers/w382/census/check_forward_caps.py'
+      - 'research/math-fleet/workers/w382/census/CappedSearch.lean'
+      - 'research/math-fleet/workers/w382/census/maxima-through-45.json'
+permissions:
+  contents: read
+jobs:
+  capacities:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/extrema
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact Linux compiler and source heads
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Prove all capacities and audit every final dependency
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/census/check_forward_caps.py build prior/research/math-fleet/workers/w128 "$W382_LEAN"
+      - name: Preserve the complete commands, compiler output and generated proofs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-forward-caps-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.log
+            build/*.command
+            build/*.jsonl
+            build/*.olean
+            build/forward-core.receipt.json
+            build/forward-caps.progress.json
+            build/forward-caps.receipt.json
+          retention-days: 30

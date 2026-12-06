@@ -31,6 +31,15 @@ def Rule.forward (width start step : Nat) (positive : 0 < step)
       simp [Nat.testBit_or, Nat.testBit_two_pow]
     · simpa only [last] using chosen
 
+/-- Store literal masks while retaining the original rule's proof. -/
+def Rule.cached (row : Rule width) (required excluded : Nat)
+    (same : row.required = required ∧ row.excluded = excluded) : Rule width where
+  required := required
+  excluded := excluded
+  sound := by
+    rcases same with ⟨rfl, rfl⟩
+    exact row.sound
+
 private theorem selected_of_subset {selection : Nat → Bool} {prior required : Nat}
     (subset : prior &&& required = required)
     (past : ∀ point, prior.testBit point = true → selection point = true) :
@@ -75,7 +84,7 @@ theorem propagate_sound {selection : Nat → Bool} {width prior : Nat}
     exact ih (applyRule prior banned row) (applyRule_sound free past empty row)
 
 /-- The table can contain any sound rules. Their proofs justify every exclusion. -/
-def search (cap : Nat → Nat) (table : Array (List (Rule width))) :
+def search (cap : Nat → Nat) (table : Nat → List (Rule width)) :
     Nat → Nat → Nat → Nat → Nat → Bool
   | _, _, _, _, 0 => true
   | 0, _, _, _, _+1 => false
@@ -84,10 +93,10 @@ def search (cap : Nat → Nat) (table : Array (List (Rule width))) :
       (search cap table left (point+1) prior banned (need+1) ||
         (!banned.testBit point &&
           search cap table left (point+1) (prior ||| 2^point)
-            (propagate (prior ||| 2^point) table[point]! banned) need))
+            (propagate (prior ||| 2^point) (table point) banned) need))
 
 theorem complete {cap : Nat → Nat} {selection : Nat → Bool} {width : Nat}
-    (table : Array (List (Rule width))) (free : Free selection width)
+    (table : Nat → List (Rule width)) (free : Free selection width)
     (bounded : ∀ start length, start+length ≤ width → count selection start length ≤ cap length)
     (remaining start prior banned need : Nat) (inside : start+remaining ≤ width)
     (past : ∀ point, prior.testBit point = true → selection point = true)
@@ -130,15 +139,15 @@ theorem complete {cap : Nat → Nat} {selection : Nat → Bool} {width : Nat}
           · simp only [Nat.testBit_two_pow, decide_eq_true_eq] at added
             have same : point = start := by omega
             simpa only [same] using chosen
-        have nextEmpty := propagate_sound free nextPast table[start]! banned empty
+        have nextEmpty := propagate_sound free nextPast (table start) banned empty
         apply ih (start+1) (prior ||| 2^start)
-          (propagate (prior ||| 2^start) table[start]! banned) need
+          (propagate (prior ||| 2^start) (table start) banned) need
           (by omega) nextPast nextEmpty
         simp only [count, chosen, if_true] at enough
         omega
 
 theorem upper {capacities : List Nat} (known : CapsValid capacities) {bound : Nat}
-    (table : Array (List (Rule capacities.length)))
+    (table : Nat → List (Rule capacities.length))
     (checked : search (Capped.bound capacities) table capacities.length 0 0 0 (bound+1) = false) :
     ∀ selection : Nat → Bool, Free selection capacities.length →
       count selection 0 capacities.length ≤ bound := by
