@@ -199,7 +199,7 @@ def inspect_archive(root, spec, cache_root, profile):
         if not expected_files | {core} <= seen:
             raise ValueError("Some checked Lean sources are missing from the archive")
         if cached:
-            required = {str(Path(path).with_suffix(".olean")) for path in expected_files | {core}}
+            required = {Path(path).with_suffix(".olean").as_posix() for path in expected_files | {core}}
             if required != record["cached_oleans"].keys():
                 raise ValueError("The reflected architecture cache is incomplete")
     return record

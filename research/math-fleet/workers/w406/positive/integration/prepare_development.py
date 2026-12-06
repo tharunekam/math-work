@@ -74,7 +74,7 @@ def configure(root, evidence, targets):
         relative = DEVELOPMENT / (name.replace(".", "_") + ".lean")
         source = root / sources[name]["path"]
         shutil.copyfile(source, evidence / relative)
-        modules.append({"name": name, "path": str(relative), "axioms": AUDIT.get(name, [])})
+        modules.append({"name": name, "path": relative.as_posix(), "axioms": AUDIT.get(name, [])})
     request = {"upstream_base": CANONICAL, "worker_origin": ORIGINAL, "modules": modules,
                "purpose": "Check the original registered W114 mathematical types on the isolated W406 source graph"}
     (evidence / REQUEST).write_text(json.dumps(request, indent=2) + "\n")

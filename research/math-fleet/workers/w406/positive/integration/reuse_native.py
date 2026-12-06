@@ -28,7 +28,7 @@ def module_path(name):
 
 
 def source_path(olean):
-    return str(Path(olean).with_suffix(".lean"))
+    return str(PurePosixPath(olean).with_suffix(".lean"))
 
 
 def unpack_fact_package(archive, destination):
@@ -112,7 +112,7 @@ def restore(source_root, formal, evidence, first_receipt, results, reflection_ca
     if reflection_cache:
         boundary = json.loads((source_root / "boundary-source-manifest.json").read_text())
         for record in boundary["artifacts"]:
-            if record["kind"] not in {"pilot", "reflection"}:
+            if record["kind"] not in {"pilot", "reflection", "priority"}:
                 continue
             cache = reflection_cache / str(record["artifact_id"])
             hashes = record["cached_oleans"]

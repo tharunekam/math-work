@@ -30,7 +30,7 @@ def put(root, relative, text):
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists() and destination.read_text() != text:
         raise ValueError("Conflicting sources for module " + relative)
-    destination.write_text(text)
+    destination.write_bytes(text.encode("utf-8"))
 
 
 def module_path(name):
@@ -45,7 +45,7 @@ def graph(root):
         name = ".".join(relative.with_suffix("").parts)
         text = path.read_text()
         imports = re.findall(r"^import ([A-Za-z_0-9.]+)$", text, re.MULTILINE)
-        sources[name] = {"path": str(relative), "sha256": digest(text), "imports": imports}
+        sources[name] = {"path": relative.as_posix(), "sha256": digest(text), "imports": imports}
         local[name] = [dependency for dependency in imports if dependency.startswith("MathFleet.")]
     missing = sorted({dependency for imports in local.values() for dependency in imports} - sources.keys())
     if missing:

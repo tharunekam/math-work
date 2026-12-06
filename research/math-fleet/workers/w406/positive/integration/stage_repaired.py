@@ -93,14 +93,14 @@ def materialize(evidence, output):
             raise ValueError("The isolated import graph differs from the source plan")
         destination = output / entry["path"]
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(text)
+        destination.write_bytes(text.encode("utf-8"))
         inventory.append({"name": entry["module"], "path": entry["path"],
                           "source_sha256": entry["sha256"], "shared": entry["shared"]})
     wrapper = "MathFleet/W406/Repaired43/Transport.lean"
     target = output / wrapper
     target.parent.mkdir(parents=True, exist_ok=True)
     text = (HERE / "Repaired43Transport.lean").read_text()
-    target.write_text(text)
+    target.write_bytes(text.encode("utf-8"))
     inventory.append({"name": "MathFleet.W406.Repaired43.Transport", "path": wrapper,
                       "source_sha256": digest(text), "shared": False})
     result = {
