@@ -1,0 +1,61 @@
+{
+  "original_run": 47669464782,
+  "original_job": 146144949760,
+  "original_zip_sha256": "10cd90b32a444eec94585e2851d54d6e1a858aee024c002460655bc4eff9637b",
+  "original_verdict_commit": "90293231aaccd0bda1c760db5555cf720afb1049",
+  "compiler": "Lean 4.33.1 / 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "local_witness": {
+    "command": "lean -DwarningAsError=true DeferredCheck.lean",
+    "exit": 0,
+    "stdout": "@[reducible] private def packed : (code cursor : Nat) →\n  (cuts : List Nat) →\n    autoParam (code + cursor + cuts.length = 3) node._auto_1 → PLift (code + cursor + cuts.length = 3) :=\nfun code => @node code\n",
+    "negative_control": {
+      "replace": "@node code -> node code",
+      "exit": 1,
+      "excerpt": "could not synthesize default value for parameter 'ok' using tactics; Expected type must not contain free variables; code + cursor + cuts✝.length = 3"
+    }
+  },
+  "files": [
+    {
+      "mode": "ranked-parent",
+      "original": "4a345a47a8aa14f45aec44739146421dbad9847a",
+      "blob": "cff60c00c3e4c6f94f6e4c1741d335b64cdfb88a",
+      "bytes": 514243,
+      "changed_bytes": 1
+    },
+    {
+      "mode": "outer-61-cohorts",
+      "original": "c5d6b540cdccc9581d4be3b5bd2abab44d3acd8c",
+      "blob": "e80f8b7676c51b7c273e661ef0d9e16fcf3e1809",
+      "bytes": 172892,
+      "changed_bytes": -24
+    },
+    {
+      "mode": "outer-61-terminal",
+      "original": "2449045091c0eb289f208ef801d464b5b4240d82",
+      "blob": "f76ac681edb162f3fbe580484b9351ffe41dd475",
+      "bytes": 163282,
+      "changed_bytes": 1
+    },
+    {
+      "mode": "outer-61-direct",
+      "original": "4812a4a9e6e62116143fc08e93591d6bb7fef673",
+      "blob": "36abbe5425d7cb35c0274d021e7aeadcba7958bc",
+      "bytes": 138195,
+      "changed_bytes": 1
+    },
+    {
+      "mode": "lifted-parent",
+      "original": "899ebab3bdde399a345e292910779d2433b64c13",
+      "blob": "b3cddbc338ba3c5d3e1ca89e59b1245eda908628",
+      "bytes": 518082,
+      "changed_bytes": 1
+    },
+    {
+      "mode": "terminal-parent",
+      "original": "4ce96a071232b597569ae06b422a43a729586abb",
+      "blob": "205f41419401a7e028b56aed3b8034926b85f059",
+      "bytes": 522102,
+      "changed_bytes": 1
+    }
+  ]
+}
