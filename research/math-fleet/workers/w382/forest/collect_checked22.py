@@ -12,10 +12,11 @@ import struct
 import subprocess
 import tarfile
 import tempfile
+import time
 
 from check_full22 import (BASE_ID, COMPILER, NAMESPACE, artifact, assemble, configure, digest,
                           load_base, package, read_json, zip_entry)
-from compress_catalogue import MANIFEST, PREFIX, api
+from compress_catalogue import MANIFEST, PREFIX
 
 RUN = 47640793698
 SOURCE = "90c1125afdcd7e8f3b1c4a9347c358ba22483bbf"
@@ -25,8 +26,27 @@ ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 
 def stage(name, data):
     blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-    answer = api("git/blobs", {"encoding": "base64", "content": base64.b64encode(data).decode()})
-    assert answer["sha"] == blob
+    endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/git/blobs"
+    payload = json.dumps({"encoding": "base64", "content": base64.b64encode(data).decode()})
+    for attempt in range(4):
+        result = subprocess.run(["gh", "api", endpoint, "--method", "POST", "--input", "-"],
+                                input=payload, capture_output=True, text=True)
+        if result.returncode == 0:
+            assert json.loads(result.stdout)["sha"] == blob
+            break
+        message = result.stderr + result.stdout
+        if not re.search(r"HTTP 50[0234]|timed? ?out|TLS handshake timeout", message, re.I):
+            raise RuntimeError(f"Git blob upload failed for {name}: {message[-800:]}")
+        # Creating an identical Git object is idempotent. A failed response can follow a successful write.
+        readback = subprocess.run(["gh", "api", endpoint + "/" + blob, "--jq", ".sha"],
+                                  capture_output=True, text=True)
+        if readback.returncode == 0:
+            assert readback.stdout.strip() == blob
+            break
+        if attempt == 3 or not re.search(r"HTTP (?:404|50[0234])|timed? ?out",
+                                         readback.stderr + readback.stdout, re.I):
+            raise RuntimeError(f"Unconfirmed Git blob for {name}: {readback.stderr[-800:]}")
+        time.sleep(3 * 2**attempt)
     return {"path": PREFIX + "/checked/" + name, "blob": blob, "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest()}
 
