@@ -1,25 +1,16 @@
-import W844SecondInputPart1
-import W844SecondInputPart2
-import W844SecondInputPart4
-import W844SecondInputWindow1
-import W844SecondInputWindow2
-import W844SecondInputWindow3
-import W844SecondInputWindow4
-import W844SecondExactEndpoint
+import W844FifthBinding
+import W844JoinedBoth
 
-namespace W844SecondClosure
+/-! Combine the two original joined-window computations with the five other certified inputs. The counterexample is due to Khai-Hoan Nguyen-Dang. The original prime-count machinery is due to @tushargupta-hy, its endpoint reduction to @VestigeClub, and the absolute contributions and interval calculations to @tharunekam. -/
 
-theorem middle : OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1.H3 :=
-  OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1_H3_R1.main W844SecondInputWindow1.result W844SecondInputWindow2.result
-    W844SecondInputWindow3.result W844SecondInputWindow4.result
+namespace W844Fifth
 
-theorem registered : OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1.H4 :=
-  OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1.main W844SecondInputPart1.result W844SecondInputPart2.result middle W844SecondInputPart4.result
+theorem registered : OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1.H4 := (close W844JoinedValues.both).1
 
 theorem exact_count : Nat.primeCounting 30110134441897 = 1003670521508 :=
-  OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1.exact_absolute W844SecondInputPart1.result W844SecondInputPart2.result middle W844SecondInputPart4.result
+  (close W844JoinedValues.both).2
 
-end W844SecondClosure
+end W844Fifth
 
-#print axioms W844SecondClosure.registered
-#print axioms W844SecondClosure.exact_count
+#print axioms W844Fifth.registered
+#print axioms W844Fifth.exact_count
