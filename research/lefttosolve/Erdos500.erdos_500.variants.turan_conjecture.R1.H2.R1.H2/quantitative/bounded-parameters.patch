@@ -1,0 +1,52 @@
+--- a/W390Bounded.lean
++++ b/W390Bounded.lean
+@@ -141,13 +141,30 @@
+       field_simp
+       ring
+ 
+-/-- Uniform vertex-block approximation follows from the landmark error bound,
+-the bounded-VC packing theorem on the actual links, and finite averaging. -/
+-theorem bounded_approximation : BoundedApproximation := by
++/-- A finite family of landmark estimates yields the corresponding uniform
++vertex-table approximation with exactly the cardinality of the anchor labels. -/
++theorem approximation_of_landmark_parameters (ε : ℝ) (k l m N : ℕ) (δ : ℝ)
++    (hε : 0 < ε) (hk : 0 < k) (hδ : 0 < δ)
++    (params : ∀ n : ℕ, N ≤ n → 0 < n ∧ ∃ r d : ℕ, r ≤ n ∧ d ≤ n ∧
++      256 * (k : ℝ) * δ + 4 * (r : ℝ) / (n : ℝ) + 1 / ((l : ℝ) + 1) +
++          2 * (1 - (r : ℝ) / (n : ℝ)) ^ k < ε / 4 ∧
++      (3 * (k : ℝ) + (l : ℝ)) * (2 * (d : ℝ)) ≤ (ε / 2) * (n : ℝ) ∧
++      ∀ G : Finset (Finset (Fin n)), G ⊆ Finset.univ.powersetCard 3 →
++        ¬ G.ContainsCompleteHypergraph 3 4 →
++        ((W390.singleFour G).card : ℝ) ≤ δ * (n.choose 4 : ℝ) →
++        ∃ P : Finset (Fin n),
++          (P.card : ℝ) ≤ (1 / (8 * ((k : ℝ) + (l : ℝ) + 1))) * (n : ℝ) ∧
++          ∀ p ∉ P, ∃ C : Finset (Fin n), C.card < m ∧
++            (W390Packing.uncovered (W390Packing.pivotRows G p) d C).card < d) :
++    ∀ n : ℕ, N ≤ n → ∀ G : Finset (Finset (Fin n)), G ⊆ Finset.univ.powersetCard 3 →
++      ¬ G.ContainsCompleteHypergraph 3 4 →
++      ((W390.singleFour G).card : ℝ) ≤ δ * (n.choose 4 : ℝ) →
++      ∃ c : Fin n → Fin (Fintype.card (AnchorLabel k l m)),
++        ∃ table : Fin (Fintype.card (AnchorLabel k l m)) →
++          Fin (Fintype.card (AnchorLabel k l m)) → Fin (Fintype.card (AnchorLabel k l m)) → Bool,
++          (tripleError (W390Quartets.color G) (fun a b d => table (c a) (c b) (c d)) : ℝ) ≤
++            ε * (n : ℝ)^3 := by
+   classical
+-  intro ε hε
+-  obtain ⟨k,l,m,N,hk,_hm,δ,hδ,params⟩ := W390Packing.landmark_parameters ε hε
+-  refine ⟨Fintype.card (AnchorLabel k l m), δ, hδ, N, ?_⟩
+   intro n hN G hG hfree hfew
+   obtain ⟨hn,r,d,hr,_hd,hscalar,hblock,hcov⟩ := params n hN
+   obtain ⟨P,hP,hgood⟩ := hcov G hG hfree hfew
+@@ -191,4 +208,12 @@
+     have hscaled := mul_le_mul_of_nonneg_left hblock (sq_nonneg (n : ℝ))
+     nlinarith only [hscaled]
+ 
++/-- Uniform vertex-block approximation follows from the landmark error bound,
++the bounded-VC packing theorem on the actual links, and finite averaging. -/
++theorem bounded_approximation : BoundedApproximation := by
++  intro ε hε
++  obtain ⟨k,l,m,N,hk,_hm,δ,hδ,params⟩ := W390Packing.landmark_parameters ε hε
++  exact ⟨Fintype.card (AnchorLabel k l m), δ, hδ, N,
++    approximation_of_landmark_parameters ε k l m N δ hε hk hδ params⟩
++
+ end W390Approximation

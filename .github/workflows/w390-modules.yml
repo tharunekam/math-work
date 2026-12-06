@@ -12,6 +12,7 @@ name: Verify W390 induced-removal lemmas
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/helpers.json'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/candidate-binding.json'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390*.lean'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/quantitative/**'
 
 permissions:
   contents: read
@@ -200,6 +201,23 @@ jobs:
             results/repair-3/helper-receipt.json
             results/lean-version.txt
             results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check the explicit finite removal bounds in the existing Lean installation
+        id: quantitative
+        if: ${{ !cancelled() && hashFiles('results/registered/helper-receipt.json') != '' }}
+        working-directory: formal
+        run: |
+          python3 -I -X utf8 "../evidence/$HELPERS/quantitative/check_overlay.py" \
+            "../evidence/$HELPERS" ../results/quantitative "$GITHUB_SHA"
+      - name: Retain the explicit parameter sources and kernel audit bindings
+        if: ${{ always() && hashFiles('results/quantitative/overlay-manifest.json') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-explicit-removal-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/quantitative/overlay-manifest.json
+            results/quantitative/helper-receipt.json
           if-no-files-found: error
           retention-days: 14
       - name: Preserve the result for the triggering revision
