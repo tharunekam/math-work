@@ -17,16 +17,22 @@ env:
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-2025
+    runs-on: windows-latest
     timeout-minutes: 35
     permissions:
       actions: read
+      checks: read
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Recover the original full-forest failure annotation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I "$FOLDER/check_annotations.py"
       - name: Compare original archives, source blobs, audit commands, diagnostics and axioms
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: python "$FOLDER/replay.py"
@@ -40,7 +46,7 @@ jobs:
   objects:
     if: always() && needs.audit.result != 'cancelled' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     needs: audit
-    runs-on: windows-2025
+    runs-on: windows-latest
     timeout-minutes: 35
     permissions:
       actions: read

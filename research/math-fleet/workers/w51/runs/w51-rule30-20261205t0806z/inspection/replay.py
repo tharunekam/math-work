@@ -45,7 +45,7 @@ def inspect(entry):
     zipped.write_bytes(raw)
     review=folder/"immutable-provenance.json"
     profile=entry.get("profile","scoped")
-    assert profile in {"scoped","scoped-partial","center","canonical","canonical-native-companion","interrupted-three","native-preparation","sparse-preflight"}
+    assert profile in {"scoped","scoped-partial","center","canonical","canonical-native-companion","interrupted-three","native-preparation","sparse-preflight","strict-complete"}
     report=folder/"diagnostics.json"
     if profile in {"canonical","canonical-native-companion"}:
         from canonical_replay import canonical
@@ -61,7 +61,7 @@ def inspect(entry):
         findings={}
         with zipfile.ZipFile(zipped) as file:
             receipt_name="partial-receipt.json" if profile=="scoped-partial" else "receipt.json"
-            prefix="preflight/" if profile=="sparse-preflight" else ""
+            prefix={"sparse-preflight":"preflight/","strict-complete":"complete/"}.get(profile,"")
             receipt=json.loads(file.read(prefix+receipt_name))
             if profile=="scoped-partial":
                 assert "receipt.json" not in file.namelist() and receipt.get("complete") is False and receipt["passed"] is False
@@ -78,10 +78,13 @@ def inspect(entry):
         report=folder/"diagnostics.json"
         report.write_text(json.dumps(findings,indent=2)+"\n")
         subprocess.run([sys.executable,str(checker),str(zipped),str(ROOT),sha,entry["digest"],
-                        str(run),str(job),str(artifact),str(review)]+(["--partial"] if profile=="scoped-partial" else ["--subdir","preflight/"] if profile=="sparse-preflight" else []),check=True)
+                        str(run),str(job),str(artifact),str(review)]+(["--partial"] if profile=="scoped-partial" else ["--subdir","preflight/"] if profile=="sparse-preflight" else ["--subdir","complete/","--strict-forest"] if profile=="strict-complete" else []),check=True)
         audited=json.loads(review.read_bytes())
         assert audited["source_commit"]==sha and audited["run"]==run and audited["job"]==job
         assert all(module["passed"]==audited["modules"][name]["passed"] for name,module in receipt["files"].items())
+    if "expected_canonical_exports" in entry:
+        assert audited["passed"] and record["conclusion"]=="success"
+        assert sum(module["declarations"] for module in audited["modules"].values())==entry["expected_canonical_exports"]
     if "expect" in entry:
         expected=entry["expect"]
         observed={name:{"passed":m["passed"],"reports":m["declarations"],"exit":m["exit"]}

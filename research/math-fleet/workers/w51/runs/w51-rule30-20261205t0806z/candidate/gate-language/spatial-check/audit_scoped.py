@@ -19,7 +19,8 @@ p.add_argument('job')
 p.add_argument('artifact')
 p.add_argument('out',type=Path)
 p.add_argument('--partial',action='store_true')
-p.add_argument('--subdir',choices=['preflight/'],default='')
+p.add_argument('--subdir',choices=['preflight/','complete/'],default='')
+p.add_argument('--strict-forest',action='store_true')
 args=p.parse_args()
 def git(*argv):
     return subprocess.check_output(['git','-C',str(args.repository),*argv])
@@ -36,6 +37,35 @@ for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
         if leaf.endswith('.lean'):
             assert leaf not in objects or objects[leaf][0]==header.split()[2]
             objects[leaf]=(header.split()[2],name)
+# Reconstruct the generated sources from the immutable generator and inputs.
+# Each source in the original ZIP must also match the separately pinned manifest.
+generated = {}
+forest_stats = None
+if args.strict_forest:
+    assert args.subdir == 'complete/'
+    research = scope.rsplit('/', 1)[0] + '/research/black-shield/'
+    names = ('make_strict_banks.mjs', 'strict-bank-manifest.json', 'check_strict_sources.py')
+    with tempfile.TemporaryDirectory() as work:
+        folder = Path(work)
+        for name in names:
+            (folder/name).write_bytes(git('show',args.commit+':'+research+name))
+        for name in ('W51StrictPairPotential.lean','W51BlackPairDelay.lean'):
+            (folder/name).write_bytes(git('show',args.commit+':'+scope+'/seven-history/'+name))
+        forest_bytes = subprocess.check_output(['node',folder/names[0],folder/'W51StrictPairPotential.lean',
+                                                folder/'W51BlackPairDelay.lean',folder])
+        (folder/'forest-stats.json').write_bytes(forest_bytes)
+        subprocess.run([sys.executable,'-I',folder/names[2],folder/names[1],folder,folder/'forest-stats.json'],check=True)
+        forest_stats = json.loads(forest_bytes)
+        for target in json.loads((folder/names[1]).read_bytes())['targets']:
+            name = target['module']+'.lean'
+            data = (folder/name).read_bytes()
+            assert len(data)==target['bytes'] and sha256(data).hexdigest()==target['sha256']
+            blob = oid(data)
+            if name in objects:
+                assert objects[name][0] == blob
+            else:
+                objects[name]=(blob,'regenerated from '+research+names[0])
+            generated[target['module']] = {'git_blob':blob,'sha256':target['sha256']}
 class ReceiptMembers:
     def __init__(self, archive, prefix):
         self.archive = archive
@@ -60,6 +90,9 @@ with zipfile.ZipFile(args.archive) as original:
                'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d':'x86_64-w64-windows-gnu'}
     assert r['release_sha256'] in platforms and platforms[r['release_sha256']] in r['lean']
     assert '4.33.1' in r['lean'] and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in r['lean']
+    if args.strict_forest:
+        assert json.loads(original.read('forest-stats.json')) == forest_stats
+        assert set(generated) <= set(r['files']) and len(generated) == 34
     results={}
     for name,v in r['files'].items():
         source=z.read(name+'.source.lean')
@@ -103,6 +136,10 @@ with zipfile.ZipFile(args.archive) as original:
                and v['olean_sha256'] is not None)
         assert green==v['passed']
         results[name]={'matched_git_source':expected,'path':path,'passed':green,'declarations':len(replies),'exit':v['exit']}
+        if name in generated:
+            info=results[name]
+            info['independently_reconstructed_blob']=info.pop('matched_git_source')
+            info['source_sha256']=generated[name]['sha256']
     if not args.partial:
         assert r['passed']==all(a['passed'] for a in results.values())
     independent={}
@@ -213,6 +250,10 @@ with zipfile.ZipFile(args.archive) as original:
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
+if args.strict_forest:
+    record['independently_regenerated_sources']=generated
+    record['finite_forest']={'families':len(forest_stats),'leaves':sum(f['leaves'] for f in forest_stats),
+                             'fragments':sum(f['pieces'] for f in forest_stats)}
 if args.partial:
     record['complete']=False
 args.out.write_text(json.dumps(record,indent=2)+'\n')
