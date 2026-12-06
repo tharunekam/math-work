@@ -90,3 +90,35 @@ For each counted row \(i\), choose an approximating function and write \(K_i\) f
 Repeat the row-specific core argument above on these axes with \(W_i=K_i^\perp\), so \(\dim W_i\le r\). Each translated two-edge flag has Fourier support exactly contained in \(W_i\), and for a good pair the inner product equals its common-core projection without a spectral error. At any stage with pool size \(m\ge1+4/\gamma^2\), if the bad-pair fraction is at most \(\gamma^2/4\), the average of \(r_{ij}\) is at least \(\gamma^2-1/(m-1)-\gamma^2/4\ge\gamma^2/2\). This contradicts the preceding individual-pair bound. Otherwise the enlargement of a core of dimension \(d\) retains at least \(m(\gamma^2/16)2^{-(r-d)}\) axes with common label. Starting with \(M(\gamma,r)\) axes preserves the required pool size for all \(r\) enlargements. At dimension \(r\) every pair is good. This proves the finite bound, and \(\log_2 M(\gamma,r)=r^2/2+O_\gamma(r+1)\) gives its asymptotic form.
 
 There is a corresponding lower bound for individual-row Fourier entropy. Use Parseval normalization for \(X_i=2f_i-1\), so its squared Walsh coefficients form a probability measure. For any character subspace \(W\) of dimension at most \(r\), the optimal Boolean predictor from \(W\) has error \(\mathbb E(1-|P_WX_i|)/2\). The Walsh mass outside \(W\) is \(\mathbb E(1-(P_WX_i)^2)\), at least twice that error. Hence on every high-bias row outside the exceptional set, more than \(\gamma^2/16\) of the mass lies outside even the span of its \(r\) largest atoms. Each omitted atom has mass at most \(1/r\), so the Shannon entropy of its squared Walsh coefficients is at least \((\gamma^2/16)\log_2 r\) for \(r\ge1\). When \(p\ge1/2+\varepsilon\), at least \(\varepsilon n\) rows have \(2p_i-1\ge\varepsilon\). Taking \(\gamma=\varepsilon\) gives mean individual-row Fourier entropy \(\Omega_\varepsilon(\log\log n)\). The positive lower bound is for directional row functions themselves and requires neither auxiliary translation immunity nor a selected extremizing sequence.
+
+## Approximate translation symmetries and parity sketches
+
+For a Boolean function \(f\) on a finite binary vector space \(E\), let \(d(f,g)\) be normalized Hamming distance. Write \(R_f(e)\) for the least dimension of a parity sketch approximating \(f\) to distance \(e\), and put
+\[
+ D_f(h)=-\log_2\Pr_{z\in E}\{d(f,f(\cdot+z))\le h\}.
+\]
+For \(0<t<1\), set \(I(t)=1-H_2((1-t)/2)>0\), where \(H_2(u)\) is binary entropy. The two complexity measures satisfy
+\[
+ D_f(2e)\ \le\ R_f(e)\ \le\
+ \left\lfloor D_f((1-t)e)/I(t)\right\rfloor.
+\]
+For the first inequality the kernel of an \(r\)-dimensional sketch has measure \(2^{-r}\). Every shift in that kernel changes the row on at most twice the sketch's prediction error.
+
+For the converse take \(\nu\) uniform on the translation ball of radius \(h=(1-t)e\). Let \(W\) be the span of characters with \(\mathbb E_\nu\chi>t\). As in the entropy argument above, a basis of these characters uses at least \(I(t)\) entropy deficit per element by subadditivity, giving \(\dim W\le D_f(h)/I(t)\). For \(X=2f-1\), Parseval yields the exact identity
+\[
+ \mathbb E_{z\sim\nu} d(f,f(\cdot+z))
+ =\frac12\sum_\chi \widehat X(\chi)^2(1-\mathbb E_\nu\chi).
+\]
+Every character outside \(W\) contributes a factor at least \(1-t\), so the Walsh mass outside \(W\) is at most \(2h/(1-t)\). The best Boolean predictor from \(W\) has error \(\mathbb E(1-|P_WX|)/2\le\mathbb E(1-(P_WX)^2)/2\), at most \(h/(1-t)=e\). The proof equally permits an arbitrary nonempty set of shifts with mean disagreement at most \(h\), in place of the entire translation ball.
+
+With \(t=1/2\) and \(I=1-H_2(1/4)\), a square-free graph has fewer than \(M(\gamma,r)\) axes with signed bias at least \(\gamma\) whose \(\gamma^2/64\)-translation ball occupies at least \(2^{-Ir}\) of the even shore. Thus for every fixed \(c<\sqrt2\) and every fixed \(\gamma>0\), for all but \(o(n)\) high-bias axes this fraction is less than \(2^{-I\lfloor c\sqrt{\log_2 n}\rfloor}\). A maximal set of pairwise translates at mutual distance greater than \(\gamma^2/64\) covers the whole orbit by balls of that radius. Translation invariance gives every ball the same measure, so each such row has more than \(2^{I\lfloor c\sqrt{\log_2 n}\rfloor}\) pairwise separated translates. These are necessary conditions for the unmodified original graph.
+
+### Shattering and robustness under row edits
+
+Let \(d\) be the VC dimension of the family of translates of \(f\). For \(0<h\le1\),
+\[
+ D_f(h)\le 2d\log_2\!\bigl(\mathrm e(1+3/h)\bigr).
+\]
+Indeed a maximal \(h\)-separated family of size \(P\) covers all translates, giving \(D_f(h)\le\log_2 P\). For \(P\ge2\), sample \(k=\lceil 3\ln(P)/h\rceil\) uniform points independently. A fixed pair of translates agrees on all sampled points with probability at most \(\exp(-hk)\). The union bound gives a sample on which all \(P\) restrictions differ. The number of restrictions of a class of VC dimension \(d\) on \(k\) points is at most \(\sum_{j\le d}\binom{k}{j}\). This follows by splitting traces at one point: traces with both possible extensions form a class of VC dimension at most \(d-1\), and Pascal's identity completes induction. For \(1\le d\le k\) the sum is at most \((\mathrm e k/d)^d\), by multiplying each term by \((d/k)^{j-d}\ge1\) and using \((1+d/k)^k\le\exp(d)\). Put \(x=\ln(P)/d\). If \(x\ge1\), this gives \(x\le\ln(\mathrm e(1+3/h))+\ln x\), since \(k/d\le(1+3/h)x\). Using \(\ln x\le x/2\) proves the bound. The cases \(x<1\), \(d>k\), and \(P=1\) follow directly; \(P\ge2\) implies \(d\ge1\).
+
+Consequently, for every fixed \(\gamma>0\), all but \(o(n)\) directions with \(2p_i-1\ge\gamma\) in a square-free graph have translation families of VC dimension \(\Omega_\gamma(\sqrt{\log n})\). In concrete terms, each such row admits that many specified edges whose simultaneous retained/omitted labels can realize every binary pattern by translating the whole row. The same necessity holds after approximating a row by any template \(g\) at Hamming distance at most \(\gamma^2/256\): a packing of translates of \(f_i\) with separation \(h=\gamma^2/64\) produces an equally large packing of translates of \(g\) with separation greater than \(h/2\), by the triangle inequality and translation invariance. Thus an asymptotic density above one half requires many rows a fixed positive distance from every template whose translates have VC dimension \(o(\sqrt{\log n})\). The conclusion allows arbitrary nonlinear templates.
