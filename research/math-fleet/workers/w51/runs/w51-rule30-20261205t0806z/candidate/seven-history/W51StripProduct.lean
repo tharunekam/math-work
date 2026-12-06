@@ -74,9 +74,7 @@ theorem eastern_step (s : Nat → Int → Bool) (update : Evolves s) (t : Nat) :
       xor (s t ((j+1 : Nat) : Int))
         (s t (((j+1)+1 : Nat) : Int) || s t (((j+2)+1 : Nat) : Int))
     rw [update]
-    congr 1
-    · congr 1 <;> omega
-    · congr 1 <;> congr 1 <;> omega
+    congr 1 <;> congr 1 <;> omega
 
 theorem physical (src dst : Diagram) (k a b : Nat) (s : Nat → Int → Bool)
     (update : Evolves s) (t : Nat)
