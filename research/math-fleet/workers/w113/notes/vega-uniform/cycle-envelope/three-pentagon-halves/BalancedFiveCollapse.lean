@@ -179,14 +179,20 @@ theorem half_attained (f : V → Fin 5) (A : V → V → Prop) [DecidableRel A]
     (edges : ∀ v q, w v≠0 → w q≠0 → (A v q ↔ cycleAdj (f v) (f q))) :
     ∃ x : V → ℝ, (∀ v,0≤x v ∧ x v≤w v) ∧ (∑ v,x v)=1/2 ∧
       VegaTransport.form A x x/2 = 1/50 := by
-  let y : Fin 5 → ℝ := Fin.cases (1/5) (Fin.cases 0 (Fin.cases (1/5) (Fin.cases 0 (fun _ => 1/10))))
+  let y : Fin 5 → ℝ := fun i =>
+    if i.val = 4 then 1/10 else if i.val = 0 ∨ i.val = 2 then 1/5 else 0
+  have y0 : y 0 = 1/5 := rfl
+  have y1 : y 1 = 0 := rfl
+  have y2 : y 2 = 1/5 := rfl
+  have y3 : y 3 = 0 := rfl
+  have y4 : y 4 = 1/10 := rfl
   have box (i : Fin 5) : 0≤y i ∧ y i≤1/5 := by
-    fin_cases i <;> norm_num [y]
-  have mass : (∑ i,y i)=1/2 := by rw [sum_five]; norm_num [y]
+    by_cases h : i.val = 4 <;> by_cases k : i.val = 0 ∨ i.val = 2 <;> norm_num [y, h, k]
+  have mass : (∑ i,y i)=1/2 := by
+    rw [sum_five, y0, y1, y2, y3, y4] <;> norm_num
   obtain ⟨fit,hm,cost⟩ := lift_half f A w y nonneg balance edges box mass
   refine ⟨lift f w y,fit,hm,?_⟩
-  rw [cost,cycle_energy]
-  norm_num [y]
+  rw [cost, cycle_energy, y0, y1, y2, y3, y4] <;> norm_num
 
 /-- The exact minimum over all real halves, including attainment. -/
 theorem minimum_unordered (f : V → Fin 5) (A : V → V → Prop) [DecidableRel A]
