@@ -1,6 +1,7 @@
 """Reserve the cleared four-slope prime-count problem on two new Git refs."""
 import concurrent.futures
 import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,10 +20,21 @@ assert approval["problem"] == target
 helpers = {}
 audit_source = (folder / "audit.py").read_text().split("\ntasks={", 1)[0]
 exec(compile(audit_source, "audit.py", "exec"), helpers)
+
+def read_site(endpoint, **query):
+    url = "https://www.lefttosolve.com" + endpoint
+    if query:
+        url += "?" + helpers["urllib"].parse.urlencode(query)
+    request = helpers["urllib"].request.Request(url, headers={
+        "User-Agent": "math-work-proof-priority-audit/1.0", "Accept": "application/json"})
+    with helpers["urllib"].request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+helpers["site"] = read_site
 helpers["IDS"] = [target]
 helpers["names"] = {target.lower(): target}
 helpers["pattern"] = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(target) +
-                                r"(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b))", re.I)
+                                r"(?:(?=\.R[0-9]+\.lean\b)|(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b)))", re.I)
 data = helpers["result"]
 blob = approval["clearance_blob"]
 raw = subprocess.check_output(["gh", "api", "repos/tharunekam/math-work/git/blobs/" + blob,
@@ -36,22 +48,41 @@ since = clearance["final_delta"]["latest_search"]["observed"]
 def git(*args, inp=None, env=None):
     return subprocess.check_output(["git","-C",str(repo),*args],input=inp,text=True,env=env).strip()
 
+cache_bytes = (folder / "eight-components-post0028-delta.json").read_bytes()
+# Checked-in text is normalized by Git even when the Windows worktree uses CRLF.
+cache_bytes = cache_bytes.replace(b"\r\n", b"\n")
+assert hashlib.sha256(cache_bytes).hexdigest() == approval["recent_delta_sha256"]
+archived = json.loads(cache_bytes)
+assert archived["complete"] and len(archived["results"]) == 88
+cached_paths = {(row["number"], row["before"]["head"], row["before"]["base"]): row["paths"]
+                for row in archived["results"] if row["complete"]}
+assert len(cached_paths) == 88
+
 def fresh_changes():
     query = """query($cursor:String){repository(owner:"lefttosolve2",name:"open-math-agents"){
       pullRequests(states:[OPEN,MERGED],first:100,after:$cursor,orderBy:{field:UPDATED_AT,direction:DESC}){
-      pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText}}}}"""
+      pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText headRefOid baseRefOid}}}}"""
     cutoff = datetime.datetime.fromisoformat(since)
     after = None
     changed = 0
     batches = 0
+    reused = 0
     while True:
         response = helpers["gql"](query, cursor=after)
         page = response["data"]["repository"]["pullRequests"]
         for pr in page["nodes"]:
             if datetime.datetime.fromisoformat(pr["updatedAt"].replace("Z", "+00:00")) < cutoff:
-                return {"updated_prs": changed, "batch_file_lists": batches}
+                return {"updated_prs": changed, "batch_file_lists": batches, "reused_immutable_versions": reused}
             assert not helpers["pattern"].search(pr["title"] + " " + pr["bodyText"]), pr["number"]
             if re.search(r"\[batch\]", pr["title"], re.I):
+                key = (pr["number"], pr["headRefOid"], pr["baseRefOid"])
+                if key in cached_paths:
+                    names = [path for pair in cached_paths[key] for path in pair]
+                    assert not helpers["relevant"](names), pr["number"]
+                    reused += 1
+                    batches += 1
+                    changed += 1
+                    continue
                 records = []
                 for number in range(1, 601):
                     block = helpers["github"](
@@ -68,7 +99,7 @@ def fresh_changes():
                 batches += 1
             changed += 1
         if not page["pageInfo"]["hasNextPage"]:
-            return {"updated_prs": changed, "batch_file_lists": batches}
+            return {"updated_prs": changed, "batch_file_lists": batches, "reused_immutable_versions": reused}
         after = page["pageInfo"]["endCursor"]
         assert after
 
