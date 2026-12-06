@@ -1,0 +1,52 @@
+name: W843 weighted cutoff-139 source classes with ordinary Lean proofs
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-buckets139.yml'
+      - 'research/math-fleet/workers/w843/finite139/check-bucket.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        bucket: ["02-0","13-5","00-1"]
+    runs-on: windows-2025
+    timeout-minutes: 250
+    steps:
+      - shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite-next
+            research/math-fleet/workers/w843/finite139
+            research/math-fleet/workers/w843/exact61
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Rebuild one complete source-class certificate twice and check every kernel module
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/finite139/check-bucket.py "${{ matrix.bucket }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-bucket139-${{ matrix.bucket }}-${{ github.sha }}
+          path: |
+            phase-evidence/environment.json
+            phase-evidence/source-hashes.json
+            phase-evidence/contract.json
+            phase-evidence/sources/
+            phase-evidence/receipts/
+          if-no-files-found: warn
