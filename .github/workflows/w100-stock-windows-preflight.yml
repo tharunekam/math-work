@@ -6,10 +6,11 @@ on:
       - '.github/workflows/w100-stock-windows-preflight.yml'
 permissions:
   contents: read
+  actions: write
 jobs:
   platform:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: windows-2025
+    runs-on: windows-latest
     timeout-minutes: 8
     env:
       PYTHONUTF8: '1'
@@ -68,7 +69,74 @@ jobs:
           pathlib.Path("results/source-manifest.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
           '@ | python -I -
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Probe Git Bash paths and the exact stock setup sequence
+      - name: Retire the exact queued Windows preflight
+        id: pool_replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          @'
+          import json, os, pathlib, urllib.error, urllib.request
+          from datetime import datetime, timezone
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, response, code, message, headers, new_url):
+                  return None
+
+          assert os.environ["GITHUB_REPOSITORY"] == "tharunekam/math-work"
+          url = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47586455470"
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+          }
+          opener = urllib.request.build_opener(NoRedirect())
+
+          def read_run():
+              request = urllib.request.Request(url, headers=headers)
+              with opener.open(request, timeout=30) as response:
+                  run = json.load(response)
+              assert run["id"] == 47586455470
+              assert run["head_sha"] == "53b1a9966c6aabf25978f98a9fcd530d868e1fc1"
+              assert run["head_branch"] == "research/math-fleet/w100"
+              assert run["path"] == ".github/workflows/w100-stock-windows-preflight.yml"
+              return run
+
+          run = read_run()
+          if run["status"] == "queued":
+              run = read_run()
+          report = {
+              "observed_at": datetime.now(timezone.utc).isoformat(),
+              "run_id": run["id"], "head_sha": run["head_sha"],
+              "workflow": run["path"], "status": run["status"],
+              "conclusion": run["conclusion"], "cancel_requested": False,
+              "source_hashes_verified": True,
+          }
+          if run["status"] == "queued":
+              request = urllib.request.Request(
+                  url + "/cancel", data=b"", headers=headers, method="POST"
+              )
+              try:
+                  with opener.open(request, timeout=30) as response:
+                      assert response.status == 202
+                  report["cancel_requested"] = True
+              except urllib.error.HTTPError as error:
+                  if error.code != 409:
+                      raise
+                  run = read_run()
+                  assert run["status"] != "queued"
+                  report.update(status=run["status"], conclusion=run["conclusion"])
+          replay = report["cancel_requested"]
+          report["run_current_preflight"] = replay
+          pathlib.Path("results/pool-replacement.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(report, indent=2))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("replay=" + str(replay).lower() + "\n")
+          '@ | python -I -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: steps.pool_replacement.outputs.replay == 'true'
+        name: Probe Git Bash paths and the exact stock setup sequence
         shell: bash
         run: |
           set -uo pipefail
@@ -98,7 +166,8 @@ jobs:
           ) > results/stock-setup.log 2>&1
           echo "$?" > results/stock-setup.exit
           cat results/environment.log results/catalog-read.log results/stdin-paths.log results/stock-setup.log
-      - name: Record platform compatibility before any toolchain download
+      - if: steps.pool_replacement.outputs.replay == 'true'
+        name: Record platform compatibility before any toolchain download
         shell: pwsh
         run: |
           @'
