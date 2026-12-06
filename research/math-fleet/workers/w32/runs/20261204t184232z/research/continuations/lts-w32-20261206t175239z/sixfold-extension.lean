@@ -36,4 +36,11 @@ theorem sixthOrbit_certificate :
       ({68929,406999,745069} : Finset ℤ) := by
   decide
 
+theorem sixthOrbit_divisors :
+    7 ∣ (68929 : ℕ) ∧ 43 ∣ (68929 : ℕ) ∧
+    19 ∣ (406999 : ℕ) ∧ 31 ∣ (406999 : ℕ) ∧
+    13 ∣ (745069 : ℕ) ∧ 37 ∣ (745069 : ℕ) ∧
+    Nat.gcd (Nat.gcd 68929 406999) 745069 = 1 := by
+  decide
+
 end Fleet661
