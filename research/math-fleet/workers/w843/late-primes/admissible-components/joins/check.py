@@ -27,6 +27,9 @@ def digest(raw):
 def main():
     gap = int(sys.argv[1])
     spec = json.loads((HERE / "inputs.json").read_bytes())[str(gap)]
+    required_fields = {"run", "job", "artifact", "bytes", "digest", "source_commit"}
+    if not required_fields <= spec.keys() or not re.fullmatch(r"[0-9a-f]{40}", spec["source_commit"]):
+        raise ValueError("incomplete original artifact identity for case " + str(gap))
     result = Path("joined-results").resolve()
     result.mkdir()
     build = Path(os.environ["RUNNER_TEMP"]) / ("w843-joins-" + str(gap))
