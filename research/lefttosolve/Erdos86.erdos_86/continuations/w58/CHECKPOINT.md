@@ -519,3 +519,7 @@ A convex average of edge observations at adjacent radii r and r+1 now aligns exa
 ## 2026-12-06 04:49 UTC — actual five-cube prism witnesses
 
 The new DualPrismGraph source relates actual Q5 adjacency flags to every horizontal and side face of each marked prism. Unequal empty flags on the two ends force an empty side face. Its four corners each use at most one other empty incidence, and the common-axis condition on the relevant four-facets identifies its allowed coordinates. An independent replay checked all 80 Q5 faces, 384 marked corners and 4,096 local assignments. The bit-profile readback, four-facet common-axis hypothesis and pinned Lean compilation remain outstanding. Registry generation six was renewed at the verified price checkpoint, now valid through 06:18:32 UTC.
+
+## 2026-12-06 04:54 UTC — labelled-set Lean alignment
+
+RootedDimensionAlignment formalizes the identity directly for arbitrary real scores of labelled coordinate sets. The calculation takes place before sampling either old set, and its price bound handles every real coefficient. Three declarations are scheduled for explicit axiom audit. A separate pinned batch checks the Q5 numeric table and graph prism conditions, independent of the repaired Q4 certificate run. All new Lean assertions await compilation.
