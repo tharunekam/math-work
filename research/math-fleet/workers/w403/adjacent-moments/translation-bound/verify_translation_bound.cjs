@@ -147,3 +147,5 @@ function verify() {
     translationRule:"R >= 4*w + 1 + min(ceil(5*n/16),ceil(5*w/32))",requiredParity:"none"};
 }
 if(typeof module!=="undefined" && !module.parent) process.stdout.write(JSON.stringify(verify(),null,2)+"\n");
+
+if (typeof module!=="undefined") module.exports={bits,elementary,enclosure,newton,moment,lowMoment};
