@@ -1,0 +1,48 @@
+name: W864 remaining inverse-order certificates
+on:
+  push:
+    branches: [research/math-fleet/w864]
+    paths:
+      - 'research/math-fleet/workers/w864/arithmetic/inverse-700-completion/**'
+      - '.github/workflows/w864-inverse-completion.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w864/arithmetic
+      - run: node research/math-fleet/workers/w864/arithmetic/inverse-700-completion/run.js arithmetic
+  primality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w864/arithmetic
+      - name: Install PARI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          dpkg-query -W pari-gp
+      - name: Generate and check each exact primality certificate
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          node research/math-fleet/workers/w864/arithmetic/inverse-700-completion/run.js generate "$SHARD"
+          gp -q -f complete.gp > complete.log
+          node research/math-fleet/workers/w864/arithmetic/inverse-700-completion/run.js verify-log "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w864-supplemental-primes-${{ matrix.shard }}-${{ github.run_id }}
+          path: complete.log
