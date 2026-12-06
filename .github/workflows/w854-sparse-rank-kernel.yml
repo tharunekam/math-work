@@ -1,0 +1,84 @@
+name: Verify sieve propagation between sparse strict prime ranks
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths: [.github/workflows/w854-sparse-rank-kernel.yml]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 44
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: dd151ae3f57350a2f741dc495fe69cbddf6e4dd4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/rank/compact/CompactDonor.lean
+            /research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bf2b082acf718a496e3a802d73eb02451dc88f84
+          path: up
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/catalog.json
+      - name: Build both pure Lean modules from source and record their axiom dependencies
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          mkdir results
+          test "$(git -C work rev-parse HEAD)" = dd151ae3f57350a2f741dc495fe69cbddf6e4dd4
+          test "$(git -C up rev-parse HEAD)" = bf2b082acf718a496e3a802d73eb02451dc88f84
+          test "$(jq -r '.meta.upstreamCommit' up/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s\n' dd151ae3f57350a2f741dc495fe69cbddf6e4dd4 bf2b082acf718a496e3a802d73eb02451dc88f84 9097e2f90e66d2f6244209cb1c07f7120d17ec53 > results/revisions.txt
+          sha256sum work/research/math-fleet/workers/w854/rank/compact/CompactDonor.lean work/research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean > results/sources.sha256
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w854interval"
+          mkdir "$mods"
+          cp "$top/work/research/math-fleet/workers/w854/rank/compact/CompactDonor.lean" "$mods/"
+          cp "$top/work/research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean" "$mods/"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for name in CompactDonor PrimeRankInterval; do
+            printf 'lean -j1 -DwarningAsError=true --root=%s -o %s/%s.olean %s/%s.lean\n' "$mods" "$mods" "$name" "$mods" "$name" >> ../results/commands.txt
+            lean -j1 -DwarningAsError=true --root="$mods" -o "$mods/$name.olean" "$mods/$name.lean" 2>&1 | tee "../results/$name.stdout"
+            printf '%s 0\n' "$name" >> ../results/exits.txt
+          done
+          cat > "$mods/Audit.lean" <<'LEAN'
+          import PrimeRankInterval
+          #print axioms W854.SparseRanks.interval_le_sieve
+          #print axioms W854.SparseRanks.lower_from_anchor
+          LEAN
+          lean --root="$mods" "$mods/Audit.lean" | tee ../results/axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("../results/axioms.txt").read_text()
+          expected = {"W854.SparseRanks.interval_le_sieve", "W854.SparseRanks.lower_from_anchor"}
+          matches = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", text)
+          assert set(n for n, _ in matches) == expected, text
+          assert all(set(x.strip() for x in ax.split(",")) <= {"propext","Classical.choice","Quot.sound"} for _, ax in matches), text
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w854-sparse-rank-${{ github.run_id }}
+          path: results/
