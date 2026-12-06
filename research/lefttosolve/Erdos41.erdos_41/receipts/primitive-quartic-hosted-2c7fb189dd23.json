@@ -1,0 +1,319 @@
+{
+  "source_commit": "2c7fb189dd2341e5f8ffab677e0f80085d6c087b",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47567331725",
+  "targets": [
+    "CubicPairWeightBound",
+    "UnitGeometricScalar",
+    "UnitCubicSeparation",
+    "PairKernelSeries"
+  ],
+  "lean_path": ".",
+  "modules": [
+    {
+      "module": "IntegerHistogram",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/IntegerHistogram.lean",
+      "source_sha256": "fd6e30bfda1c7da722a99c9e26a600e20a4f74a3b062baada10d46ab9d61f78f",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "IntegerHistogram.olean",
+        "IntegerHistogram.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.IntegerHistogram.three_translate_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 35696,
+      "seconds": 0.3,
+      "validated": true
+    },
+    {
+      "module": "PrimitiveQuarticMass",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PrimitiveQuarticMass.lean",
+      "source_sha256": "c3ec6cd2b5d04575fecb9c73e790198b78393d2383f086c4653742c6476820ab",
+      "requires": [
+        "IntegerHistogram"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PrimitiveQuarticMass.olean",
+        "PrimitiveQuarticMass.lean"
+      ],
+      "exit_status": 1,
+      "stdout": "PrimitiveQuarticMass.lean:47:5: error: unknown tactic\nPrimitiveQuarticMass.lean:45:17: error: unsolved goals\ncase cons\nx : Nat\nc : Int\nhc : 0 \u2264 c\ny : Nat\nys : List Nat\none : x \u2208 ys \u2192 c \u2264 total (fun y => if x = y then c else 0) ys\nzero : 0 \u2264 total (fun y => if x = y then c else 0) ys\n\u22a2 (x \u2208 y :: ys \u2192 c \u2264 total (fun y => if x = y then c else 0) (y :: ys)) \u2227\n    0 \u2264 total (fun y => if x = y then c else 0) (y :: ys)\nPrimitiveQuarticMass.lean:62:5: error: unknown tactic\nPrimitiveQuarticMass.lean:61:17: error: unsolved goals\ncase cons\n\u03b1 : Type\ncoord : \u03b1 \u2192 Nat\nx : Nat\nc : Int\nr : \u03b1\nrs : List \u03b1\nih : total (fun r => if coord r = x then c else 0) rs = \u2191(List.filter (fun r => decide (coord r = x)) rs).length * c\n\u22a2 total (fun r => if coord r = x then c else 0) (r :: rs) =\n    \u2191(List.filter (fun r => decide (coord r = x)) (r :: rs)).length * c\nPrimitiveQuarticMass.lean:81:7: error: unknown tactic\nPrimitiveQuarticMass.lean:79:73: error: unsolved goals\n\u03b1 : Type\nrows : List \u03b1\nsites : List Nat\ncoord : \u03b1 \u2192 Nat\nw : Nat \u2192 Int\nnonneg : \u2200 (x : Nat), 0 \u2264 w x\ninside : \u2200 (r : \u03b1), r \u2208 rows \u2192 coord r \u2208 sites\ndegree : \u2200 (x : Nat), x \u2208 sites \u2192 (List.filter (fun r => decide (coord r = x)) rows).length \u2264 2\nf : \u03b1 \u2192 Nat \u2192 Int := fun r x => if coord r = x then w x else 0\nr : \u03b1\nhr : r \u2208 rows\nstep : w (coord r) \u2264 total (fun y => if coord r = y then w (coord r) else 0) sites\nx : Nat\n\u22a2 (if coord r = x then w (coord r) else 0) = f r x\nPrimitiveQuarticMass.lean:75:92: error: unsolved goals\n\u03b1 : Type\nrows : List \u03b1\nsites : List Nat\ncoord : \u03b1 \u2192 Nat\nw : Nat \u2192 Int\nnonneg : \u2200 (x : Nat), 0 \u2264 w x\ninside : \u2200 (r : \u03b1), r \u2208 rows \u2192 coord r \u2208 sites\ndegree : \u2200 (x : Nat), x \u2208 sites \u2192 (List.filter (fun r => decide (coord r = x)) rows).length \u2264 2\nf : \u03b1 \u2192 Nat \u2192 Int := fun r x => if coord r = x then w x else 0\nr : \u03b1\nhr : r \u2208 rows\nstep : w (coord r) \u2264 total (fun y => if coord r = y then w (coord r) else 0) sites\nsame : (fun x => if coord r = x then w (coord r) else 0) = f r\n\u22a2 w (coord r) \u2264 total (f r) sites\nPrimitiveQuarticMass.lean:73:59: error: unsolved goals\n\u03b1 : Type\nrows : List \u03b1\nsites : List Nat\ncoord : \u03b1 \u2192 Nat\nw : Nat \u2192 Int\nnonneg : \u2200 (x : Nat), 0 \u2264 w x\ninside : \u2200 (r : \u03b1), r \u2208 rows \u2192 coord r \u2208 sites\ndegree : \u2200 (x : Nat), x \u2208 sites \u2192 (List.filter (fun r => decide (coord r = x)) rows).length \u2264 2\nf : \u03b1 \u2192 Nat \u2192 Int := fun r x => if coord r = x then w x else 0\nlow : total (fun r => w (coord r)) rows \u2264 total (fun r => total (f r) sites) rows\n\u22a2 total (fun r => w (coord r)) rows \u2264 2 * total w sites\n'Erdos41.PrimitiveQuarticMass.marginal' depends on axioms: [sorryAx]\n'Erdos41.PrimitiveQuarticMass.four_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PrimitiveQuarticMass.weighted_primitive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos41.PrimitiveQuarticMass.weighted_pairs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "olean_bytes": 0,
+      "seconds": 0.574,
+      "validated": false
+    },
+    {
+      "module": "FiniteWindowDuality",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FiniteWindowDuality.lean",
+      "source_sha256": "5555b061a125e43e63ead23b8f6a2243bf0f818a003ed6eb7be37e93bfb19f47",
+      "requires": [
+        "PrimitiveQuarticMass"
+      ],
+      "blocked_imports": [
+        "PrimitiveQuarticMass"
+      ]
+    },
+    {
+      "module": "WindowOverlapCapacity",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/WindowOverlapCapacity.lean",
+      "source_sha256": "65283b39b06e720bb8f0c07dc1dbde123c98e1d5377fd405fa03931dd814fc06",
+      "requires": [
+        "FiniteWindowDuality"
+      ],
+      "blocked_imports": [
+        "FiniteWindowDuality"
+      ]
+    },
+    {
+      "module": "WindowEnergyExpansion",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/WindowEnergyExpansion.lean",
+      "source_sha256": "56cbfa710676bda2f79d88abc4d7a039842fd74dbd5531af55039cb872a3ae6a",
+      "requires": [
+        "WindowOverlapCapacity"
+      ],
+      "blocked_imports": [
+        "WindowOverlapCapacity"
+      ]
+    },
+    {
+      "module": "ListTripleBridge",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/ListTripleBridge.lean",
+      "source_sha256": "8e3830f531f4a084ee20e7807e922dd9777e55b084aaea122dce04c25da6bc65",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "ListTripleBridge.olean",
+        "ListTripleBridge.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.ListTripleBridge.rectangle' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.quotient_iff' does not depend on any axioms\n'Erdos41.ListTripleBridge.permutation_quotient_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.list_iff_multiset_quotient' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 28880,
+      "seconds": 0.152,
+      "validated": true
+    },
+    {
+      "module": "CubicWindowPacking",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/CubicWindowPacking.lean",
+      "source_sha256": "5e191c2c4982089bf79dcf232dc91f3c0c48ce05514781ad45375b9faee03bdf",
+      "requires": [
+        "ListTripleBridge"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "CubicWindowPacking.olean",
+        "CubicWindowPacking.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.CubicWindowPacking.signed_injective' depends on axioms: [propext, Quot.sound]\n'Erdos41.CubicWindowPacking.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 40296,
+      "seconds": 0.268,
+      "validated": true
+    },
+    {
+      "module": "PairWindowBudget",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairWindowBudget.lean",
+      "source_sha256": "a52e6271a7d286e3701c79a7aa843d7a8771c7f0f7409bbc63e6646e04910f19",
+      "requires": [
+        "CubicWindowPacking"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PairWindowBudget.olean",
+        "PairWindowBudget.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PairWindowBudget.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 14360,
+      "seconds": 0.231,
+      "validated": true
+    },
+    {
+      "module": "PrimitiveQuadDegree",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PrimitiveQuadDegree.lean",
+      "source_sha256": "7a53f823caf21ad70ba20114e8a9a3e56a77d0055a7cc96b475313cf2ef3a88b",
+      "requires": [
+        "PairWindowBudget"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PrimitiveQuadDegree.olean",
+        "PrimitiveQuadDegree.lean"
+      ],
+      "exit_status": 1,
+      "stdout": "PrimitiveQuadDegree.lean:26:3: error: unknown tactic\nPrimitiveQuadDegree.lean:24:46: error: unsolved goals\nP : Nat \u2192 Prop\nr : Completion\nhb : P r.partner\nhc : P r.left\nhe : P r.right\nhbc : r.partner \u2260 r.left\nhbe : r.partner \u2260 r.right\n\u22a2 PairWindowBudget.Valid P (canonical r)\nPrimitiveQuadDegree.lean:37:3: error: unknown tactic\nPrimitiveQuadDegree.lean:36:64: error: unsolved goals\nr : Completion\n\u22a2 (canonical r).signedValue = \u2191r.left + \u2191r.right - \u2191r.partner\nPrimitiveQuadDegree.lean:46:7: error: unknown tactic\nPrimitiveQuadDegree.lean:45:18: error: unsolved goals\ncase mk.mk\nb c e b' c' e' : Nat\nsame : canonical { partner := b, left := c, right := e } = canonical { partner := b', left := c', right := e' }\norientation : side { partner := b, left := c, right := e } = side { partner := b', left := c', right := e' }\n\u22a2 { partner := b, left := c, right := e } = { partner := b', left := c', right := e' }\nPrimitiveQuadDegree.lean:71:2: error: Type mismatch: After simplification, term\n  List.Nodup.length_le_of_subset codes cover\n has type\n  @LE.le Nat instLENat rows.length [false, true].length\nbut is expected to have type\n  @LE.le Nat instLENat rows.length 2\n'Erdos41.PrimitiveQuadDegree.two_completions' depends on axioms: [propext, sorryAx, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "olean_bytes": 0,
+      "seconds": 0.12,
+      "validated": false
+    },
+    {
+      "module": "PrimitiveQuadFibres",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PrimitiveQuadFibres.lean",
+      "source_sha256": "94df546ceb14e859a1d09e3333ce869e7d980d97f1013869483f1c5b83a7090e",
+      "requires": [
+        "PrimitiveQuadDegree",
+        "PrimitiveQuarticMass"
+      ],
+      "blocked_imports": [
+        "PrimitiveQuadDegree",
+        "PrimitiveQuarticMass"
+      ]
+    },
+    {
+      "module": "QuadrupleEnumeration",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/QuadrupleEnumeration.lean",
+      "source_sha256": "0582f41841083e6354c970fc6c7b06d8a05f2b34e8ef82e47c73ed0235543b74",
+      "requires": [
+        "WindowEnergyExpansion",
+        "PrimitiveQuadFibres"
+      ],
+      "blocked_imports": [
+        "WindowEnergyExpansion",
+        "PrimitiveQuadFibres"
+      ]
+    },
+    {
+      "module": "WindowTestLower",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/WindowTestLower.lean",
+      "source_sha256": "a00dba843f74618ce7964627aa203dd01b6607e845fb259da6cbc33ea4589a62",
+      "requires": [
+        "WindowEnergyExpansion"
+      ],
+      "blocked_imports": [
+        "WindowEnergyExpansion"
+      ]
+    },
+    {
+      "module": "CubicPairWeightBound",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/CubicPairWeightBound.lean",
+      "source_sha256": "bf4c60b863154ee9482a4e20a9fbe05fac7f8d0e9daddbd5beba7cc52649a27a",
+      "requires": [
+        "QuadrupleEnumeration",
+        "WindowTestLower"
+      ],
+      "blocked_imports": [
+        "QuadrupleEnumeration",
+        "WindowTestLower"
+      ]
+    },
+    {
+      "module": "UnitGeometricScalar",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/UnitGeometricScalar.lean",
+      "source_sha256": "4a7961cc08bb6de979275f72d5d3f2655600e1424504c9b3a6e82ff1a6a0214e",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "UnitGeometricScalar.olean",
+        "UnitGeometricScalar.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.UnitGeometricScalar.safe_all' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.safe_of_le' depends on axioms: [propext, Quot.sound]\n'Erdos41.UnitGeometricScalar.smoothing' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.separated' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.shell_separated' does not depend on any axioms\n'Erdos41.UnitGeometricScalar.persistence_scale' does not depend on any axioms\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 30664,
+      "seconds": 0.376,
+      "validated": true
+    },
+    {
+      "module": "UnitCubicSeparation",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/UnitCubicSeparation.lean",
+      "source_sha256": "3e9ad39a246fed2af5bee061530f08680e10bc1eb512dffefe75dabf97d74859",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "UnitCubicSeparation.olean",
+        "UnitCubicSeparation.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.UnitCubicSeparation.beta_two_terms_margin' does not depend on any axioms\n'Erdos41.UnitCubicSeparation.beta_six_terms_margin' does not depend on any axioms\n'Erdos41.UnitCubicSeparation.greater_than_509_over_500' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11528,
+      "seconds": 0.292,
+      "validated": true
+    },
+    {
+      "module": "PairKernelSeries",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PairKernelSeries.lean",
+      "source_sha256": "a0888abd7ee395566b4236d8c8f2d02365a8183d198d471613d0c00423b1060c",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PairKernelSeries.olean",
+        "PairKernelSeries.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PairKernelSeries.positive_denominator' depends on axioms: [propext, Quot.sound]\n'Erdos41.PairKernelSeries.lower_twenty_decimals' does not depend on any axioms\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 43824,
+      "seconds": 0.202,
+      "validated": true
+    }
+  ],
+  "all_passed": false
+}
