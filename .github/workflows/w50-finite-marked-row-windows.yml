@@ -1,0 +1,43 @@
+name: Check physical finite adjacency rows and every labelled seed on stock Windows
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-finite-marked-row-windows.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/finite-marked-row-windows.json
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Install and verify the official native release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          Invoke-WebRequest -Uri 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -OutFile $archive
+          $install = Join-Path $env:RUNNER_TEMP 'stock-lean'
+          New-Item -ItemType Directory -Force $install | Out-Null
+          & 7z x -y "-o$install" $archive | Select-Object -Last 5
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bin = Join-Path $install 'lean-4.33.1-windows/bin'
+          $version = (& (Join-Path $bin 'lean.exe') --version) -join ' '
+          Write-Host $version
+          if (!$version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'Unexpected Lean revision' }
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+      - name: Compile the exact five finite sources and check declaration axioms
+        shell: pwsh
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'physical-rows'
+          New-Item -ItemType Directory -Force $work | Out-Null
+          Set-Location $work
+          python (Join-Path $env:GITHUB_WORKSPACE 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_finite_marked_row_windows.py')
+          exit $LASTEXITCODE
