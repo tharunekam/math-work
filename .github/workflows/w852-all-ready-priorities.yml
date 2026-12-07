@@ -1,0 +1,43 @@
+name: Audit filing priority for the full archived proof registry
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-all-ready-priorities.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/official-open-batches
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3d4399500e3f807198a1a354bef9d21e55521e64
+          path: registry
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/batch-holds.json
+      - name: Read live signed and open pull request priorities
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          test "$(git -C registry rev-parse HEAD)" = 3d4399500e3f807198a1a354bef9d21e55521e64
+          git -C registry rev-parse HEAD > receipts/registry-commit.txt
+          git -C worker rev-parse HEAD > receipts/probe-commit.txt
+          python3 -I worker/research/math-fleet/workers/w852/publication/official-open-batches/all-ready-filing-priorities.py registry/verification/oma-publication/ready.json registry/verification/oma-publication/batch-holds.json receipts
+      - name: Preserve each public response and the combined disposition
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ready-registry-public-priorities
+          path: receipts
+          if-no-files-found: error
