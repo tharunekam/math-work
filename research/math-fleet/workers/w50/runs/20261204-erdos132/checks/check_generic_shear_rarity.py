@@ -1,4 +1,4 @@
-"""Replay the exact canonical statement and the seven source-pinned Lean modules."""
+"""Replay the exact canonical statement and each proof in a source-pinned manifest."""
 from pathlib import Path
 import hashlib
 import json
@@ -10,7 +10,8 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 root = Path(os.environ["GITHUB_WORKSPACE"])
 packet = root / "evidence" / "research/math-fleet/workers/w50/runs/20261204-erdos132"
-manifest = json.loads((packet / "checks/generic-shear-rarity-manifest.json").read_text(encoding="utf-8"))
+manifest_file = sys.argv[1] if len(sys.argv) > 1 else "generic-shear-rarity-manifest.json"
+manifest = json.loads((packet / "checks" / manifest_file).read_text(encoding="utf-8"))
 results = root / "results"
 results.mkdir(exist_ok=True)
 env = os.environ.copy()
