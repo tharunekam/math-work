@@ -121,7 +121,8 @@ theorem fixed_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod 
         have hterm := fixedTerminal_spec fs (right_valid hr).1 (right_valid hr).2 hh
         have hd := discharge hleft hterm.symm hinner
         rw [flipped_sign] at hd
-        simpa only [fixedTransition, he, ht, stack, leftReq, Request.sign] using hd
+        rcases r with ⟨ra, rx, rb⟩
+        cases rb <;> simpa [fixedTransition, he, ht, stack, leftReq, Request.sign] using hd
 
 theorem fixed_run_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod modulus} {w : ℕ}
     (hw : Represents target w) (n : ℕ) : Represents target (fixedRun small n w) := by

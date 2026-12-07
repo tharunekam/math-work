@@ -24,7 +24,7 @@ theorem fixedChild_correct {small : ℕ → ℕ} (fs : Facts small) (data : ℕ 
     have hv : fixedRun small (data j / xBound) (initial j (x / cutoff (j+1))) =
         data j % xBound := by simpa [checkedFixedChild, he] using h
     have hval := Nat.mod_lt (data j) positive_xBound
-    have hm : data j % xBound < modulus := by unfold modulus; unfold xBound at hval; omega
+    have hm : data j % xBound < modulus := lt_trans hval (by decide : xBound < modulus)
     simpa [fixedChild, he] using (fixed_accepted fs hj hy hm hv).symm
 
 def totalFixedLoss (small data : ℕ → ℕ) (x n : ℕ) : ℕ :=
