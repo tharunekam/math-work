@@ -4,6 +4,8 @@ For N=912056515272 the curve E: V²=U³−432N² has trivial rational torsion an
 
 ## Rank and parity
 
+The [prior weighted-gap analysis](../../../algebra2/rank_six_audit.md) already proved rank six and certified a basis modulo rational 3-torsion on the other side of the 3-isogeny. This packet independently reproduces that rank bound and proves that the six named positive-V points generate the torsion-free quotient model used in the 64-class descent. These are two isogenous models with different rational torsion groups.
+
 Scale (U,V) by (6²,6³) to the short model y²=x³+B, with k=N/216=4222483867=7·19·31·61·103·163, B=−432k²=−7702287843056518233648. Section 3 of Elkies–Rogers applied to this cubefree k gives a seven-row, six-column matrix over F₃, including its required row at 9 because k≡1 mod9. Its rank is three, so the Mordell–Weil rank is at most 7+6−2·3−1=6. The [independent rank packet](../global-rank-six/) gives the entries, a nonzero 3×3 minor, three independent kernel vectors, six independent mod-two characters and the argument for zero torsion. These six characters also rule out a factor two in the subgroup index.
 
 ## A bound for every possible index prime
