@@ -12,7 +12,7 @@ function rootMod(a,p){
     const b=modpow2(c,1n<<BigInt(m-i-1),p);x=x*b%p;c=b*b%p;t=t*c%p;m=i;
   }if(x*x%p!==a)throw Error("Invalid sqrt");return x;
 }
-function cmRepresent(n,d){
+function cmRepresent(n,d,sqrt=rootMod){
   const reps=new Map();
   function tryRoot(N,D,r,scale){
     let a=N,b=r;while(b*b>N){const c=a%b;a=b;b=c}
@@ -20,13 +20,13 @@ function cmRepresent(n,d){
     const v=rootFloor(rem/D);if(D*v*v!==rem)return;
     const x=b*scale,y=v*scale;if(x*x+d*y*y===4n*n)reps.set(x+","+y,[x,y]);
   }
-  const r=rootMod(-d,n);if(r===null)return [];
+  const r=sqrt(-d,n);if(r===null)return [];
   for(const t of [r,n-r]){
     tryRoot(n,d,t,2n);
     for(let i=0n;i<4n;i++){const s=t+i*n;if((s*s+d)%4n===0n)tryRoot(4n*n,d,s,1n)}
   }
   if(d%4n===0n){
-    const f=d/4n,v=rootMod(-f,n);if(v!==null)for(const t of [v,n-v]){
+    const f=d/4n,v=sqrt(-f,n);if(v!==null)for(const t of [v,n-v]){
       let a=n,b=t;while(b*b>n){const c=a%b;a=b;b=c}
       if(b===0n)continue;
       const rem=n-b*b;if(rem%f)continue;const y=rootFloor(rem/f);
@@ -147,9 +147,12 @@ function ellipticLink(step,poly) {
   }
   return null;
 }
+module.exports={modpow2,probable,rootFloor,rootMod,cmRepresent,primeList,discriminants,hilbertPoly,ellipticLink};
+if(require.main===module){
 const fs=require("node:fs"),path=require("node:path");
 const source=JSON.parse(fs.readFileSync(path.join(__dirname,"226-digit-orders.json"),"utf8"));
 const links=source.map(z=>{
   const h=hilbertPoly(z.D),link=ellipticLink(z,h);if(!link)throw Error("No point found for "+z.N);return link;
 });
 console.log(JSON.stringify({leaf:source.at(-1).q,links},null,2));
+}
