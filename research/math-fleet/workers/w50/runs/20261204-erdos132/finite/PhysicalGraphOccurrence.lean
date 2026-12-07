@@ -1,11 +1,9 @@
 import PhysicalGraphBits
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.List.Nodup
-import Mathlib.Tactic
+import Init.Data.List.Perm
+import Init.Data.List.Nat.Pairwise
 
 namespace Erdos132.PhysicalGraphOccurrence
-open Erdos132.PhysicalMinorCertificate Erdos132.PhysicalGraphBits Finset
+open Erdos132.PhysicalMinorCertificate Erdos132.PhysicalGraphBits
 
 /-- A list of distinct sites inside the same ten-point set whose actual edge
 predicate agrees on every ordered pair with the encoded finite graph. -/
@@ -23,13 +21,18 @@ theorem extendable {E : Fin 10→Fin 10→Bool} (sym : ∀i j,E i j=E j i)
     ∃k, k<2^n ∧ Occurs E (n+1) (extend g k) := by
   classical
   obtain ⟨L⟩ := body
-  have card : ((range n).image L.point).card<(univ : Finset (Fin 10)).card := by
-    have h := card_image_le (f:=L.point) (s:=range n)
-    simpa using (lt_of_le_of_lt (by simpa using h : ((range n).image L.point).card≤n) small)
-  obtain ⟨newPoint,_,fresh⟩ := exists_mem_notMem_of_card_lt_card card
+  let seen := (List.range n).map L.point
+  have unused : ∃w : Fin 10,w∉seen := Classical.byContradiction fun absent => by
+    have into : List.finRange 10 ⊆ seen := by
+      intro w _
+      exact Classical.byContradiction fun missing => absent ⟨w,missing⟩
+    have bound := (List.nodup_finRange 10).length_le_of_subset into
+    simp [seen] at bound
+    omega
+  obtain ⟨newPoint,fresh⟩ := unused
   have distinct (i : Nat) (hi : i<n) : L.point i≠newPoint := by
     intro eq
-    exact fresh (mem_image.mpr ⟨i,mem_range.mpr hi,eq⟩)
+    exact fresh (List.mem_map.mpr ⟨i,List.mem_range.mpr hi,eq⟩)
   let f : Nat→Bool := fun i => E (L.point i) newPoint
   let k := pack n f
   have kn : k<2^n := pack_lt _ _
@@ -109,7 +112,7 @@ theorem relabel {E : Fin 10→Fin 10→Bool} {n : Nat} {g dest : Graph}
   have nodup := nodup_of_full pr (unique.trans length.symm)
   have at_mem (i : Nat) (hi : i<n) : pr[i]!∈pr := by
     have bound : i<pr.length := by omega
-    rw [getElem!_pos _ _ bound]
+    rw [getElem!_pos pr i bound]
     exact List.getElem_mem _
   let q : Nat→Fin 10 := fun i => L.point pr[i]!
   refine ⟨⟨destSize,q,?_,?_⟩⟩
@@ -117,9 +120,7 @@ theorem relabel {E : Fin 10→Fin 10→Bool} {n : Nat} {g dest : Graph}
     have eq' := L.one _ (inside _ (at_mem i hi)) _ (inside _ (at_mem j hj)) eq
     have ib : i<pr.length := by omega
     have jb : j<pr.length := by omega
-    rw [getElem!_pos _ _ ib,getElem!_pos _ _ jb] at eq'
-    have hfin := (List.nodup_iff_injective_get.mp nodup) (a₁:=⟨i,ib⟩) (a₂:=⟨j,jb⟩) eq'
-    exact congrArg Fin.val hfin
+    exact (List.getElem!_inj ib jb nodup).mp eq'
   · intro i hi j hj
     exact (same i hi j hj).symm.trans (L.edge _ (inside _ (at_mem i hi)) _ (inside _ (at_mem j hj)))
 

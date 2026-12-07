@@ -2,7 +2,7 @@ import PhysicalCensusSelections
 
 namespace Erdos132.PhysicalCensusReadout
 open Erdos132.PhysicalMinorCertificate Erdos132.PhysicalGraphOccurrence
-open Erdos132.PhysicalCensusSelections Erdos132.PhysicalCensusLaws Erdos132.DyadicPhysicalMinors
+open Erdos132.PhysicalCensusSelections Erdos132.PhysicalCensusLaws
 
 theorem no_rectangle {E : V→V→Bool} {n : Nat} {g : Graph} (C : Laws E) (L : Labelling E n g)
     (i j a b c d : Nat) (ii : i<n) (jj : j<n) (aa : a<n) (bb : b<n) (cc : c<n) (dd : d<n)
@@ -47,7 +47,7 @@ theorem no_minor {E : V→V→Bool} {n : Nat} {g : Graph} (C : Laws E) (L : Labe
         (by
           intro i j
           rw [line]
-          simp only [gramInteger,indicator,L.edge _ (ri i) 0 positive,L.edge _ (cj j) 0 positive,
+          simp only [gramInteger,bitInt,L.edge _ (ri i) 0 positive,L.edge _ (cj j) 0 positive,
             L.edge _ (ri i) _ (cj j)])
       simpa [minor,lu,lv,tab,mat] using (congrArg (fun z : Int => !(z==0)) zero)
     · simp [minor,lv]
@@ -59,7 +59,18 @@ theorem terminal_star {E : V→V→Bool} {g : Graph} (C : Laws E) (L : Labelling
     (rowA : g[a]! = 2^hub) (rowB : g[b]! = 2^hub) (rowC : g[c]! = 2^hub) : Star E := by
   let f : Fin 10→Fin 10 := fun i => L.point i.val
   have inject : Function.Injective f := fun i j eq => Fin.ext (L.one _ i.isLt _ j.isLt eq)
-  have onto := Finite.surjective_of_injective inject
+  have onto : Function.Surjective f := fun z => Classical.byContradiction fun absent => by
+    let seen := (List.finRange 10).map f
+    have fresh : z∉seen := by
+      intro hz
+      obtain ⟨i,_,hi⟩ := List.mem_map.mp hz
+      exact absent ⟨i,hi⟩
+    have unique : seen.Nodup :=
+      List.Pairwise.map f (fun _ _ ne eq => ne (inject eq)) (List.nodup_finRange 10)
+    have allDistinct := List.nodup_cons.mpr ⟨fresh,unique⟩
+    have sub : z::seen ⊆ List.finRange 10 := fun k _ => List.mem_finRange k
+    have bound := allDistinct.length_le_of_subset sub
+    simp [seen] at bound
   have pend {i : Nat} (hi : i<10) (raw : g[i]! = 2^hub) (j : V) : E (L.point i) j=true ↔ j=L.point hub := by
     obtain ⟨k,rfl⟩ := onto j
     rw [←L.edge i hi k.val k.isLt]

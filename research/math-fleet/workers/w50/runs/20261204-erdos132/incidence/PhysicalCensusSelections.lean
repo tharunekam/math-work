@@ -1,6 +1,7 @@
 import PhysicalGraphOccurrence
-import PhysicalCensusLaws
-import Mathlib.Data.List.Range
+import PhysicalCensusSchema
+import Init.Data.List.Nat.Pairwise
+import Init.Data.List.Nat.Range
 
 namespace Erdos132.PhysicalCensusSelections
 open Erdos132.PhysicalMinorCertificate Erdos132.PhysicalGraphOccurrence Erdos132.PhysicalCensusLaws
@@ -18,11 +19,11 @@ def save {n k : Nat} {u : List Nat} (len : u.length=k) (clean : u.Nodup)
   bound i := inside _ (List.get_mem _ _)
   one := by
     intro i j eq
-    have same := (List.nodup_iff_injective_get.mp clean) eq
-    exact Fin.ext (congrArg Fin.val same)
+    apply Fin.ext
+    exact (List.getElem_inj clean).mp eq
 
 def pick (mask n k : Nat) (len : (selected mask n).length=k) : Pick n k (selected mask n) :=
-  save len (List.Nodup.filter _ List.nodup_range)
+  save len (List.Pairwise.filter _ List.nodup_range)
     (fun _ h => List.mem_range.mp (List.mem_filter.mp h).1)
 
 theorem pair_true {l : List Nat} {P : Nat→Nat→Bool} (h : pairTest l P=true)
