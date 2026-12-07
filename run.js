@@ -1,23 +1,3 @@
-'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
-const read=k=>fs.readFileSync(path.join(__dirname,k),'utf8');
-function originals(){const t={};for(let i=0;i<6;i++)for(const [k,s] of Object.entries(JSON.parse(read('initial/stock/part-'+i+'.json')))){if(Object.hasOwn(t,k))assert.equal(t[k],s);t[k]=s;}return t;}
-function verifyHigh(x){
- const unit=1193503045604n;
- assert.equal(x.order,46);assert.equal(x.naturalUpper,String(unit));
- assert.ok(x.shelves.shelves.every((r,i,a)=>r.cap>r.lo && (i?r.lo===a[i-1].cap:r.lo===52) && BigInt(Math.round(r.adjustedLower*10000000))*100000n>unit));
- assert.equal(x.shelves.shelves.at(-1).cap,126);
- assert.deepEqual(x.capacity.shelves.map(r=>[r.lo,r.cap]).sort((a,b)=>a[0]-b[0]),[[126,140],[140,160],[160,180]]);
- assert.equal(x.reflection.n,46);assert.equal(x.reflection.finalThreshold,382);
- assert.ok(112000>=52*46**2&&380000<=180*46**2);
-}
-function run(){
- const raw=originals(),base=require('./order46').open(raw);
- const a=cp.spawnSync(process.execPath,['run.js'],{cwd:path.join(__dirname,'initial'),stdio:'inherit'});
- if(a.status!==0)throw Error('initial natural signature failed');
- const q=base.prerequisites();
- assert.deepEqual(q.calibration,JSON.parse(read('calibration.json')));assert.deepEqual(q.geometry,JSON.parse(read('initial/geometry.json')));
- const h=base.high(q.g,52);verifyHigh(h);assert.deepEqual(h,JSON.parse(read('high.json')));
- console.log(JSON.stringify({n:46,energyFrom:112,intervalNormalized:['.052','.126'],weightedShelves:h.shelves.shelves.length,capacityShelves:h.capacity.shelves.length,reflectionFrom:382,originalSourceRecalculated:true}));
-}
-module.exports={originals,verifyHigh};if(require.main===module)run();
+'use strict';const fs=require('node:fs'),p=require('node:path'),a=require('node:assert/strict'),cp=require('node:child_process'),q=require('./inventory/scope.json'),want=require('./closure.json'),external=require('./external-seeds.json'),local=require('./local-shards.json'),op=require('./inventory/source/inventory'),z=require('./inventory/source/port/input/run').inputs(),g=op.construct(z,require('./inventory/source/port/graph'),require('./inventory/source/port/fast/fast'),fs.readFileSync(p.join(__dirname,'inventory/source/port/fast/four-block.js'),'utf8'),q.L),words=[];function launch(dir,args=[]){const x=cp.spawnSync(process.execPath,['run.js',...args],{cwd:p.join(__dirname,dir),stdio:'inherit'});a.equal(x.status,0);}if(process.argv.includes('--full')||process.argv.includes('--full-inputs')){launch('inventory',['--full-inputs']);launch('inventory/source/gibbs');launch('inventory/source/trained',['--full-inputs']);}for(let i=0;i<q.total;i+=q.stride)words.push(...require('./inventory/words-'+i+'.json'));a.deepEqual(want.words,words);a.deepEqual(require('./scalar.json'),require('./inventory/scalar.json'));a.equal(want.covered,true);a.equal(want.n,46);a.equal(want.L,q.L);a.equal(want.terminal,words.length);let live=words.map((_,i)=>i),minimum=null;function apply(plane,active,removed,low){const keep=[];let h=null;for(const id of active){const score=words[id].reduce((s,[i,j])=>s+BigInt(plane.cost[i][j]),BigInt(plane.base));if(256n*46n*46n*score>BigInt(q.L)*1000000000n){if(h===null||score<h)h=score;}else keep.push(id);}a.equal(active.length-keep.length,removed);a.equal(String(h),low);a.ok(removed>0);if(minimum===null||h<minimum)minimum=h;return keep;}
+for(const [bank,index,r,m]of want.external){const [f,k]=external[bank][index];a.equal(f.length,46);a.equal(f[0],0);a.equal(new Set(f).size,46);a.ok(f.every(v=>Number.isSafeInteger(v)&&v>=0&&v<46));live=apply(g.at(f,k),live,r,m);}
+let at=0;const all=[];for(const shard of local){a.equal(at,shard.first);a.ok(shard.last>at&&shard.last<=live.length);let current=live.slice(at,shard.last);for(const row of shard.steps){const [first,part,r,m]=row;a.equal(first,current[0]);current=apply(g.at(op.fullword(46,words[first]),part),current,r,m);all.push(row);}a.equal(current.length,0);at=shard.last;}a.equal(at,live.length);a.deepEqual(want.steps,all);a.equal(String(minimum),want.minimum);console.log(JSON.stringify({order:46,L:q.L,terminal:q.total,externalEvents:want.external.length,localEvents:all.length,minimum:want.minimum}));
