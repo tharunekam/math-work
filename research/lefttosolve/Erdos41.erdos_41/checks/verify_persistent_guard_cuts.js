@@ -86,5 +86,39 @@ for(let e=0;e<20;e++)for(const H of [pow(e),pow(e)+1n]){
   must(source.every(x=>x>H) && cross===count,'one point per straddling tail block');
   cutTests++;crossings+=cross;
 }
-console.log(JSON.stringify({parents,cliques,guardCopyFamilies:groups,plantedSites,
+let modularWindows=0, modularClasses=0;
+function modularAudit(Y){
+  const candidates=[[],[0],[0,1,4],[0,2,9]], DY=diffs(Y);
+  for(const base of candidates){
+    const old=diffs(base);
+    for(const d of [1,2,3,5,7])for(const G of [2,5,8]){
+      if(Array.from({length:G},(_,i)=>i+1).some(v=>DY.has(d*v)&&!old.has(v)))continue;
+      for(const start of Y){
+        const bins=new Map();
+        for(const y of Y)if(start<=y && y<=start+d*G){
+          const r=y%d; if(!bins.has(r))bins.set(r,[]); bins.get(r).push((y-r)/d);
+        }
+        let pairs=0,total=0;
+        for(const Q of bins.values()){
+          pairs+=Q.length*(Q.length-1)/2;total+=Q.length;
+          if(Q.length>1){
+            must([1,-1].some(sign=>base.some(anchor=>Q.every(q=>base.includes(anchor+sign*(q-Q[0]))))),
+              'modular fibre signed chart');
+          }
+          modularClasses++;
+        }
+        const n=base.length,limit=n*(n-1)/2;
+        must(pairs<=limit && total<=d+limit && (Math.max(0,total-d))**2<=d*n*(n-1),
+          'modular pair budget');
+        modularWindows++;
+      }
+    }
+  }
+}
+function modularParents(Y,start){
+  modularAudit(Y);
+  for(let z=start;z<=16;z++){const next=[...Y,z];if(isB3(next))modularParents(next,z+1);}
+}
+modularParents([0],1);
+console.log(JSON.stringify({parents,cliques,modularWindows,modularClasses,guardCopyFamilies:groups,plantedSites,
   taggedSites:testedSites,checkedDeletions,cutTests,crossings}));

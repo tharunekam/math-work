@@ -8,6 +8,8 @@ to the entire retained block. Assume each full image lies in the nonnegative int
 
 If Y(H)≥c H^(1/3) eventually for some c>0, then d_i→∞. Along *every* source density dip H→∞ with A(H)=o(H^(1/3)), for each sufficiently large fixed M at least c₁ M^(1/3) distinct image blocks of slope magnitude >M must have their smallest site ≤H and their largest site >H. In each counted block a site from the source side x>H has mapped to ≤H. Here c₁ depends only on c. In fact the lacunary source below has a stronger all-horizon property. At every large H, all but o(H^(1/3)) of the distinct target sites through H are supplied as sole sites of distinct later blocks meeting [0,H]. Each such block has minimum at that site and has maximum >H. Thus a positive-density target forces at least (c−o(1))H^(1/3) simultaneous, arbitrarily high-slope hull crossings at **every** large cut.
 
+A single block can in addition force near-injective reduction of the whole target modulo its slope on long intervals. With a prescribed test range G_i much larger than |F_(i−1)|⁴, positive density implies liminf d_i/sqrt(G_i)≥c^(3/2). The ranges may be chosen at construction time to force the slopes to outgrow any specified envelope.
+
 The same source has much stronger prescribed bands of cuts. Given δ_j↓0 one can pick increasing H_j from any supplied unbounded set of positive radii, and choose arbitrarily large finite U_j≥H_j after each H_j. On all H∈[H_j,U_j],
 
     sup_y |A∩[y−H,y+H]| ≤ δ_j H^(1/3).
@@ -18,7 +20,7 @@ If Y has the above positive lower density, then at every such sufficiently late 
 
 Use the dense extension theorem in DenseWholePairSumPatterns.md. For a finite B₃ source F and any finite pattern S with Δ⁺S disjoint from Δ⁺F, it appends, at an arbitrarily large prime p, a block E in [60000p³,70000p³] with (p−1)/2≤|E|≤p. At least η_(F,S)p copies of S occur in strict pair sums, vertex-disjoint across all positions and copies. The explicit construction gives a distinct field parameter t at every site, high digit B² cent_p(t), middle digit B cent_p(t³), and a low digit between 0 and 6p, with B=64p and common offset. Thus any two sites of E differ in absolute value by at least B²−B(p−1)−6p>4000p². These are inputs from the earlier dense extension, including its constant-price unmarked core.
 
-At stage i, let F be all old sites and take every integer v≤i, v≥1, absent from Δ⁺F. Form S by placing one pair {h,h+v} per such v far enough above every previously placed pair that all cross-pair differences exceed diam F (use 0 when F has fewer than two sites). If there are no missing v use a singleton. Then Δ⁺S is disjoint from Δ⁺F. Take p sufficiently large for the extension, with p≥i(1+|F|), and so ε(n)<η_(F,S)/2 for every n≥(p−1)/2. Any allowed deletion destroys at most one vertex-disjoint pattern copy per deleted site, leaving an intact entire copy. Consequently, for every fixed v outside Δ⁺A, every sufficiently late T_i has four distinct sites with pair-sum difference v. Indeed v is absent from every old source F and is tested at every i≥v. No completeness claim about source gaps lost upon deletion is needed.
+At stage i, let F be all old sites. Choose any integer G_i≥i, as large as desired in terms of the old data and the prescribed envelope, before choosing the new prime. Take every integer v≤G_i, v≥1, absent from Δ⁺F. Form S by placing one pair {h,h+v} per such v far enough above every previously placed pair that all cross-pair differences exceed diam F (use 0 when F has fewer than two sites). If there are no missing v use a singleton. Then Δ⁺S is disjoint from Δ⁺F. Take p sufficiently large for the extension, with p≥i(1+|F|), and so ε(n)<η_(F,S)/2 for every n≥(p−1)/2. Any allowed deletion destroys at most one vertex-disjoint pattern copy per deleted site, leaving an intact entire copy. Consequently, for every fixed v outside Δ⁺A, every sufficiently late T_i has four distinct sites with pair-sum difference v. Indeed v is absent from every old source F and is tested at every i≥v. No completeness claim about source gaps lost upon deletion is needed.
 
 To obtain the prescribed sparse bands, after stage j with old set F_j select H_j beyond its endpoint so large that |F_j|+1≤δ_j H_j^(1/3); also exceed all previous bands. Choose the desired finite U_j. In choosing the next prime and every later prime impose separation by more than 2U_j both within the new block and between it and all earlier sites. This follows from the displayed gap bound and the new block's distant physical location. Thus an interval of length 2U_j contains at most one source site from stages i>j. Every interval of radius H≤U_j contains at most |F_j|+1 sites. All the positive upper density conclusions follow along the block endpoints from their size and height; they still hold after the allowed deletions.
 
@@ -31,6 +33,25 @@ Suppose d occurs as slope magnitude on infinitely many indices. If a native targ
 For each nonempty residue r mod d let Q_r={(y−r)/d:y∈Y, y≡r mod d}. Its positive gaps lie in Δ⁺A. We include the elementary dictionary argument for this exact situation. Anchor at the minimum q₀ of Q_r. Each other q has a unique ordered pair a_q>b_q of A with q−q₀=a_q−b_q, since B₃ implies Sidonicity by padding. For q≠q', the difference of these two labelled gaps is again a signed native gap. If the two ordered source pairs share neither head nor tail, their four-term difference has disjoint positive and negative supports: a_q cannot equal b_q, b_q' cannot equal a_q', and the other equalities are precisely shared heads or shared tails. Even if a same-side site is repeated, equality to a signed native gap would give a three-sum equality in which both positive occurrences have to be supplied by just one extra opposite occurrence. This is impossible. Thus any two anchor labels share a head or a tail. The entire family shares one head or one tail: if two tails differ then those labels share a head and any third label with different head would need to have both tails. With the anchor included this puts Q_r inside a translate of A or of −A. Empty and singleton classes cause no problem.
 
 There are at most d such fixed copies. For a dip band, Y(H) is bounded by d times the supremum of the source count in an interval of length H (each class in fact needs only length H/d). The prescribed bands therefore contradict positive lower cubic density. It follows that any fold with positive lower density has only finitely many indices at each fixed slope magnitude, equivalently d_i→∞. This deduction allows arbitrarily many translations even when the slope is fixed.
+
+## A single guarded block tests the target modulo its dilation
+
+The availability of the arbitrary finite guard range G_i yields an obstruction before any slope recurs. For one retained block, write d=d_i, F=F_(i−1), n=|F| and G=G_i. Every target native gap of the form dv, 1≤v≤G, comes from a v in Δ⁺F. Otherwise this same block supplies its intact four-site guard, a contradiction. Let I be *any* interval of length at most dG and let m_r be the number of target sites inside it in residue r modulo d. All positive pair gaps within any residue, divided by d, belong to Δ⁺F. The target is Sidon, so these differences are distinct even between two different residue classes. Therefore
+
+    Σ_r binom(m_r,2) ≤ binom(n,2),
+    |Y∩I| ≤ d + min(binom(n,2), sqrt(d n(n−1))).
+
+Indeed the number of sites beyond one per occupied class is Σ_r(m_r−1)₊, bounded both by the pair count and by sqrt(d Σ_r m_r(m_r−1)). Deleting at most binom(n,2) sites in I gives an injective reduction modulo d. The anchored dictionary argument also shows that each divided residue class inside I lies in one signed translate of F when n≥1. For n=0 every such class has at most one site.
+
+Choose G_i so large that G_i/(1+n)^4→∞. If Y(H)≥c H^(1/3) eventually, apply the bound on [0,dG]. With X=d/sqrt(G) it implies
+
+    c ≤ X^(2/3) + (n/G^(1/4)) X^(1/6).
+
+Along any subsequence on which X stays bounded the second term tends to zero; an unbounded liminf already suffices. Hence
+
+    liminf_(i→∞) d_i/sqrt(G_i) ≥ c^(3/2).
+
+Consequently the constructive source can force d_i/D_i→∞ for *any prescribed positive finite sequence* D_i, by requiring also G_i≥i²(1+D_i)² at stage i. These lower bounds concern each individual stage, even when its affine map, translations and deletion choices depend on the full source. The constants in the dense planting can deteriorate with the finite guard pattern; its prime is chosen only after the pattern, so this does not affect the assertion.
 
 ## Localized counting and genuine image-hull crossings
 
@@ -64,4 +85,4 @@ This estimate requires no additive assumption on the image once d_i→∞ is kno
 
 This proof reconstructs the scheduled run's reported arbitrary-order crossing assertion from the published dense extension and gives the stronger simultaneous-band count. The scheduled run's private original proof and checker were unavailable for a statement-by-statement comparison. The result treats one affine map per entire retained block and leaves unrestricted Erdős #41 open.
 
-The independent checker exhausts normalized gap-dictionary cliques of small ordinary parents, tests actual mixed guard blocks after adaptive deletions, and constructs a genuine finite example with interleaved and reflected image hulls. The latter attains one target site per straddling block on the chosen cuts.
+The independent checker exhausts normalized gap-dictionary cliques of small ordinary parents, audits the modular-count condition on 19,614 windows with 32,793 occupied residue classes, tests actual mixed guard blocks after adaptive deletions, and constructs a genuine finite example with interleaved and reflected image hulls. The latter attains one target site per straddling block on the chosen cuts.
