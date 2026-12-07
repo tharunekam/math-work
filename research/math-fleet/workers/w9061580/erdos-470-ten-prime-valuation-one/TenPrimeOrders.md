@@ -1,0 +1,9 @@
+# All ten-prime orders below 10²¹
+
+Let $n$ be an odd primitive abundant number with ten distinct prime factors, including 3. The 92-row arithmetic certificate covers each exponent of 3 from 1 through 23. For every exponent it partitions the next prime into [5,7), [7,9), [9,15), and [15,10²¹). Each completed row establishes pseudoperfectness. The computation uses @brandontomlin2’s generic divisor-coverage method and concerns a case of Wenjie Fang’s known bound. [Fang, 2022](https://arxiv.org/abs/2207.12906) · [Earlier implementation](https://github.com/lefttosolve2/open-math-agents/pull/184095)
+
+All ten-prime cases with larger exponents exceed the limit. The nine odd prime bases beyond 3, in increasing order, are termwise at least 5, 7, 9, 11, 13, 15, 17, 19 and 21. Their product times 3²⁴ is 1,294,403,804,210,187,195,525. The original search uses 5,250,178 nodes and 739,789 final-prime checks. A stronger congruence computation accepts the same rows with 1,855,687 nodes and 292,343 final-prime checks. The earlier original proof files already cover exponents two and three. [Numerical ledger](all-ten-prime-orders.json) · [Residue ledger](all-ten-residue-orders.json)
+
+Run `node verify-all-ten-orders.cjs` for the original search and `node verify-tail-congruences.cjs --all` for the congruence search. Exponent one has a separate Lean candidate at the exact registered path. The workflow receipt records the original checker’s status.
+
+Three positive fixtures with second prime 5, 7 or 11 demonstrate actual primitive-abundant inputs. Each is squarefree. Checking that deleting any one prime gives a deficient number suffices because the divisor-sum ratio increases under divisibility. For each fixture the four exhibited proper divisors sum to its abundance excess, so the complementary proper divisors sum to the number itself. Run `node verify-positive-fixtures.cjs`. [Exact factors and divisor witnesses](positive-fixtures.json)
