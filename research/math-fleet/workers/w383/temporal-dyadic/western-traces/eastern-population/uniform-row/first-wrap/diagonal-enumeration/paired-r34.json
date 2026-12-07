@@ -1,0 +1,56 @@
+{
+  "kind": "independent-exhaustive-integer-computation",
+  "maximum_rank": 34,
+  "ranks_compared": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "period": 17179869184,
+  "result": {
+    "bits": 41,
+    "admissible_half_size_residues": [
+      0,
+      4,
+      1870659584,
+      7505707012,
+      10737418240,
+      12608077824,
+      12817793028,
+      13035896832,
+      13463715844,
+      13948157956,
+      15032385540
+    ]
+  },
+  "upper_natural_density_bound_for_positive_circumferences": {
+    "numerator": 11,
+    "denominator": 34359738368
+  },
+  "commands": [
+    "g++ -O3 -std=c++17 singleton-diagonal.cpp -o reverse",
+    "./reverse 34 > singleton-diagonal-r34.txt",
+    "g++ -O3 -std=c++17 rightfront-independent.cpp -o forward",
+    "./forward 34 > rightfront-r34.txt",
+    "python compare-diagonals.py . 21 34"
+  ],
+  "sources_and_results": {
+    "singleton-diagonal.cpp": "e1424a61829855168c5a69a339a8c6f5b1fa76d547950ea1bcea7ed9a88e4c3a",
+    "rightfront-independent.cpp": "290dd7dda634fd6a09bdf06c43343bb569c38cd513d1017298fa3413b2c383f3",
+    "singleton-diagonal-r34.txt": "fbde263963eba3e5488ccb72d0b5495a9c862ddba84863be7e3db2ec20c1a57b",
+    "rightfront-r34.txt": "0d6ba72d34b215dc4cf0db9e0926dfb1c521f02a1af8cd1b1ed2c571cbcb9716"
+  },
+  "numerical_lean_receipt": null,
+  "registered_frequency_root": "OPEN"
+}
