@@ -110,7 +110,7 @@ jobs:
           test "$(git -C canonical ls-tree HEAD -- "$item" | cut -f1)" = "100644 blob $(jq -r .source_blob "$meta")"
           test "$(git -C canonical hash-object "$item")" = "$(jq -r .source_blob "$meta")"
           test "$(sha256sum "canonical/$item" | cut -d' ' -f1)" = "$(jq -r .source_sha256 "$meta")"
-          test "$(wc -c < "canonical/$item" | tr -d '[:space:]')" = 279748
+          test "$(wc -c < "canonical/$item" | tr -d '[:space:]')" = "$(jq -er '.source_bytes | select(type == "number" and . > 0 and . <= 524288)' "$meta")"
           test "$(wc -c < "canonical/$item")" -le 524288
           jq -e --arg pin "$FORMAL" '.meta.upstreamCommit == $pin' canonical/data/catalog.json >/dev/null
           mkdir -p result
