@@ -1,0 +1,7 @@
+# Exact maximum-independent-set cases of the thirteen-site Vega core 24543
+
+The graph induced by physical mask 24543 has twenty maximal independent sets and a trivial automorphism group. The exact price decision reduces its arbitrary positive original capacities below independence ratio 2/5 to 238 strict exceptional systems. The forest verifies 984 binary price decisions and 766 strict infeasibilities using 3,813 positive integer Farkas coefficients. Each of the 238 remaining systems has an explicit strictly positive integer point. A second set of physical representatives has total integer weight between 26 and 284, inclusive. Neither representative in a strict system certifies arbitrary points of its cone.
+
+The 13-site core stands above 79 of the 108 residual original supports in the [homomorphism order](../residual-homomorphism-order/Residual-homomorphism-order.md). An unrestricted sparse-half theorem on this core would transfer to those 79 supports. The present decision forest provides input for such a theorem.
+
+The [decision forest](price-forest.json) can be checked with `node ../capacity-price-cones/generate-price-forest.mjs verify price-forest.json`. The [small integer capacities](integer-representatives.json) are in physical increasing-site order. The signed rows are the base positivity and independence constraints followed by the maximum-owner rows, all price comparison rows with the signs prescribed by U, and the final strict failure rows. The independent integer checker tests them all.
