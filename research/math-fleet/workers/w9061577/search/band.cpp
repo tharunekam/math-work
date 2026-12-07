@@ -129,6 +129,7 @@ static u128 isqrt(u128 x){
     for(;;){const u128 t=(y+x/y)/2;if(t>=y)return y;y=t;}
 }
 struct Factor{u64 p,pk;};
+struct FactorLink{Factor factor;std::uint32_t next;};
 struct Counts{u64 j=0,withRoots=0,oddZ=0,exact=0,square=0,witnesses=0;};
 struct Search{
     const u64 n,N,lowZ,highZ;
@@ -136,7 +137,8 @@ struct Search{
     Counts counts;
     i64 positiveEnd=0,negativeStart=0;
     std::unordered_map<u64,Roots> cache;
-    std::vector<u64> primes;
+    std::vector<u64> goodPrimes,badPrimes;
+    std::vector<Roots> smallRoots;
     static constexpr std::array<u64,16> sieveP{5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61};
     std::array<std::vector<unsigned char>,16> squareMask;
     Search(u64 n_,u64 jHi,u64 zLo,u64 zHi,bool height):n(n_),N(24*n),lowZ(zLo),highZ(zHi),heightMode(height){
@@ -144,8 +146,11 @@ struct Search{
         while(cubic(positiveEnd+1)<=N)positiveEnd++;
         negativeStart=cubic(positiveEnd)==N?(N?positiveEnd:-1):positiveEnd+1;
         const u64 s=static_cast<u64>(isqrt(jHi));std::vector<bool> composite(s+1);
+        smallRoots.resize(s+1);
         for(u64 p=2;p<=s;p++)if(!composite[p]){
-            primes.push_back(p);for(u64 k=p*p;k<=s;k+=p)composite[k]=true;
+            smallRoots[p]=primeRoots(p,N);
+            (smallRoots[p].empty()?badPrimes:goodPrimes).push_back(p);
+            for(u64 k=p*p;k<=s;k+=p)composite[k]=true;
         }
         for(std::size_t i=0;i<sieveP.size();i++){
             const u64 p=sieveP[i];auto& mask=squareMask[i];mask.resize(p*p);
@@ -157,6 +162,7 @@ struct Search{
         }
     }
     const Roots& base(u64 p){
+        if(p<smallRoots.size())return smallRoots[p];
         auto it=cache.find(p);
         if(it==cache.end())it=cache.emplace(p,primeRoots(p,N)).first;
         return it->second;
@@ -260,32 +266,45 @@ struct Search{
         counts.j+=hi-lo+1;
         std::vector<u64> remaining(hi-lo+1);
         std::iota(remaining.begin(),remaining.end(),lo);
-        std::vector<std::vector<Factor>> factors(remaining.size());
-        for(u64 p:primes){
+        constexpr std::uint32_t none=UINT32_MAX;
+        std::vector<std::uint32_t> head(remaining.size(),none);
+        std::vector<FactorLink> links;links.reserve(remaining.size());
+        // Discard every locally impossible modulus before building any factor list.
+        for(u64 p:badPrimes){
             if(p*p>hi)break;
-            const u64 offset=(p-lo%p)%p;const bool admissible=!base(p).empty();
-            for(u64 i=offset;i<remaining.size();i+=p){
+            for(u64 i=(p-lo%p)%p;i<remaining.size();i+=p)remaining[i]=0;
+        }
+        for(u64 p:goodPrimes){
+            if(p*p>hi)break;
+            for(u64 i=(p-lo%p)%p;i<remaining.size();i+=p){
                 auto& m=remaining[i];if(!m)continue;
-                if(!admissible){m=0;continue;}
-                u64 pk=1;while(m%p==0){m/=p;pk*=p;}factors[i].push_back({p,pk});
+                u64 pk=1;while(m%p==0){m/=p;pk*=p;}
+                links.push_back({{p,pk},head[i]});
+                head[i]=static_cast<std::uint32_t>(links.size()-1);
             }
         }
         for(std::size_t i=0;i<remaining.size();i++){
             if(!remaining[i])continue;
-            if(remaining[i]>1){const u64 p=remaining[i];if(base(p).empty())continue;factors[i].push_back({p,p});}
-            Roots all{0};u64 d=1;
-            for(Factor f:factors[i]){
-                Roots lifted;
+            u64 d=remaining[i];
+            Roots all=d==1?Roots{0}:base(d);
+            if(all.empty())continue;
+            for(std::uint32_t pos=head[i];pos!=none;pos=links[pos].next){
+                const Factor f=links[pos].factor;Roots lifted;
                 const Roots& roots=f.pk==f.p?base(f.p):(lifted=lift(f));
-                Roots next;
                 if(roots.empty()){all.clear();break;}
                 if(d==1){all=roots;d=f.pk;continue;}
                 const u64 inv=inverse(d%f.pk,f.pk);
-                for(u64 a:all)for(u64 b:roots){
-                    const u64 k=mulmod(modulo(static_cast<i128>(b)-a,f.pk),inv,f.pk);
-                    next.push_back(a+d*k);
+                if(roots.size()==1){
+                    for(u64& a:all)a+=d*mulmod(modulo(static_cast<i128>(roots[0])-a,f.pk),inv,f.pk);
+                }else{
+                    Roots next;next.reserve(all.size()*roots.size());
+                    for(u64 a:all)for(u64 b:roots){
+                        const u64 k=mulmod(modulo(static_cast<i128>(b)-a,f.pk),inv,f.pk);
+                        next.push_back(a+d*k);
+                    }
+                    all.swap(next);
                 }
-                all.swap(next);d*=f.pk;
+                d*=f.pk;
             }
             if(!all.empty()&&d!=lo+i)throw std::runtime_error("incomplete modulus");
             scanJ(lo+i,all);
