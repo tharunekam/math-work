@@ -98,8 +98,7 @@ def divisor (A : Int → Prop) (s h : Int) (nonzero : h≠0) (x : Fibre A s h) :
     unfold imbalance at ne ⊢
     omega
   · refine ⟨(x.val.b+x.val.d-x.val.a-x.val.c)*(x.val.a+x.val.d-x.val.b-x.val.c), ?_⟩
-    rw [←x.property.2.2]
-    simp [skew,Int.mul_assoc]
+    exact x.property.2.2.symm.trans (by simp [skew,Int.mul_assoc])
 
 theorem fibre_injection (A : Int → Prop) (hu : PairUnique A) (s h : Int)
     (nonzero : h≠0) (x y : Fibre A s h)
