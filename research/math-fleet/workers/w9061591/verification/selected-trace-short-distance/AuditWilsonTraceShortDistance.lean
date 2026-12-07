@@ -1,0 +1,7 @@
+import WilsonTraceShortDistance
+#print axioms W9061591.WilsonShortDistance.traceScale_nonneg
+#print axioms W9061591.WilsonShortDistance.traceScale_tendsto
+#print axioms W9061591.WilsonShortDistance.trace_product_limit
+#print axioms W9061591.WilsonShortDistance.trace_lower_bound
+#print axioms W9061591.WilsonShortDistance.trace_norm_diverges
+#print axioms W9061591.WilsonShortDistance.no_bounded_selected_profile
