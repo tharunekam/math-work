@@ -1,27 +1,52 @@
-# The upper half of an admissible set
+# A weighted upper-half estimate for Erdős 13
 
-Let (r\ge3), (N=(r+1)m), and let (A\subseteq[1,N]) contain no element dividing a sum of (r) strictly larger elements of (A), with repetitions allowed. Write (U=A\cap(N/2,N]) and (T=|U\cap(rm,N]|). We prove
-[
-(r+1)|U|-T\le rm+201r(r+1).
-]
-This is the mathematical argument for the exact reduction hypothesis `Erdos13.erdos_13.variants.general.R2.H4.R1.H1`. The upper cutoff on (r) in the catalog hypothesis is unnecessary. Lean verification is pending.
+Let $r\ge3$, let $N=(r+1)m$, and let $A\subseteq[1,N]$ be a set of integers. Assume no $a\in A$ divides a sum of $r$ strictly larger members of $A$, allowing repetitions. Put $U=A\cap(N/2,N]$ and $T=|A\cap(rm,N]|$. Then
 
-## Residues at the least surviving element
+$$
+(r+1)|U|\le rm+T+201r(r+1).
+$$
 
-Work with a nonempty suffix (S) of (U), write (s=|S|), (a=\min S), and (T_S=|S\cap(rm,N]|). If (a>rm), then (s=T_S\le m), giving the bound exactly. A singleton costs at most (r+1). Otherwise (a\le rm) and there is at least one larger member. The residues (D) of those larger members in the cyclic group of order (a) have cardinality (s-1): all members lie in ((a,2a)). Zero does not belong to the (r)-fold sumset (rD), by admissibility.
+This proves the mathematical statement of the upper-half reduction hypothesis. The exact Lean target is `Erdos13.erdos_13.variants.general.R2.H4.R1.H1`. It suffices to prove the inequality without the catalog's additional upper cutoff on $r$.
 
-Take the stabilizer of (rD), of order (h) and index (q), where (a=hq). The cyclic quotient can be identified with the residues modulo (q). Let (C) be the image of (D) in that quotient and let (c=|C|). The sumset (rC) is aperiodic, and is proper because (rD) is a union of stabilizer cosets missing zero. Kneser's addition theorem gives (r(c-1)+1\le |rC|\le q-1). Hence (rc\le q+r-2). Also (0\notin C), since (r) copies of zero would give (0\in rC).
+The residue argument follows Yi Yu's least-element and stabilizer method from [the interval estimates for the general Erdős 13 problem](https://zenodo.org/records/24752966). The calculation below retains the size of the terminal block as a separate term. The reduction statement and the suggested extremizers come from [the upstream reduction by McCune1](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean).
 
-## Three cases
+## Residues at the least element
 
-* **Small index.** If (q<100r), delete (a) and repeat on the suffix. The integer (q) divides (a), but it divides no larger surviving element by (0\notin C). Consequently the same index cannot occur at two deletions. There are at most (100r) deletions, each costing at most (r+1) in the weighted count ((r+1)s-T_S).
-* **Small stabilizer.** If (h<100r), each class contains at most (h) distinct residues modulo (a). Thus (r(s-1)\le rhc\le a+(r-2)h). There are at most (rm-a+1) surviving elements outside the terminal block. Adding the bounds yields (rs+(s-T_S)\le rm+r+1+(r-2)h).
-* **Both large.** If (q,h\ge 100r), each occupied residue class modulo (q) contains at most ((N-a)/q+1) larger elements. Using real division gives
-  [
-  s-1\le (q/r+1)((N-a)/q+1)
-  \le (1+1/100)(N/2+N/(100r))/r
-  \le (9/16)N/r \le rm/(r+1).
-  ]
-  Here (q\le N/(100r)), (a>N/2), and (r/(r+1)\ge3/4). This yields ((r+1)s-T_S\le rm+r+1).
+At any stage let $S$ be a nonempty suffix of $U$, write $s=|S|$, $a=\min S$, and let $T_S=|S\cap(rm,N]|$. If $a>rm$, then $s=T_S\le m$ and the desired estimate holds without any loss. A singleton has weighted size at most $r+1$. Otherwise suppose $a\le rm$ and $s\ge2$.
 
-The losses from all deletions and the terminal case are bounded by (201r(r+1)). The empty initial set and an exhausted suffix satisfy the same bound. The argument proves the upper-half step only.
+Let $D$ consist of the residues modulo $a$ of all members of $S$ larger than $a$. Those integers lie strictly between $a$ and $2a$, so $|D|=s-1$. Admissibility says exactly that $0$ is absent from the $r$-fold sumset $rD$.
+
+The stabilizer of $rD$ has order $h$ and index $q$, so $a=qh$. Write $C$ for the image of $D$ in the cyclic quotient of order $q$, and let $c=|C|$. The quotient identifies membership in the same class with congruence modulo $q$. The set $rC$ is aperiodic and omits zero because $rD$ is a union of stabilizer cosets omitting zero. Any period of $jC$ for $1\le j\le r$ is a period of $rC$. Applying [Kneser's addition theorem](https://www.sfu.ca/~mdevos/notes/misc/kneser.pdf) successively gives
+
+$$
+r(c-1)+1\le |rC|\le q-1,\qquad rc\le q+r-2.
+$$
+
+Also $0\notin C$, because $r$ copies of zero would place zero in $rC$.
+
+## Small indices can be removed at bounded cost
+
+When $q<100r$, delete $a$ and repeat. The index $q$ divides $a$ and divides no surviving member larger than $a$. It can therefore never occur again as the index of a deletion. At most $100r$ such deletions occur. Restoring one deleted member increases $(r+1)s-T_S$ by at most $r+1$.
+
+## Terminal estimates
+
+If $h<100r$, each quotient class contains at most $h$ distinct residues modulo $a$. It follows that
+
+$$
+r(s-1)\le rhc\le a+(r-2)h.
+$$
+
+The surviving elements outside the terminal block lie in $[a,rm]$, hence $s-T_S\le rm-a+1$. Adding the inequalities gives $(r+1)s-T_S\le rm+r+1+(r-2)h$.
+
+When $h,q\ge100r$, each occupied residue class modulo $q$ contains at most $(N-a)/q+1$ integers in $(a,N]$. Using ordinary real division, $a>N/2$, and $q\le N/(100r)$, we obtain
+
+$$
+s-1\le (q/r+1)((N-a)/q+1)
+ \le \frac{1.01}{r}\left(\frac{N}{2}+\frac{N}{100r}\right)
+ \le \frac{9N}{16r}
+ \le \frac{rm}{r+1}.
+$$
+
+The last inequality uses $r/(r+1)\ge3/4$. Thus $(r+1)s-T_S\le rm+(r+1)$.
+
+An empty suffix has weighted size zero. Combining the worst terminal loss and all deletion losses gives the explicit constant stated above. This proves the upper-half estimate. The lower-half hypothesis in the parent reduction is a separate open step.
