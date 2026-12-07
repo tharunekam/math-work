@@ -1,0 +1,80 @@
+name: Verify the exact five-file prime-gap fork on native Linux
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-fork-five-linux.yml'
+      - 'research/math-fleet/workers/w843/research/live-five-fork-linux/stock.sh'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 290
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/research/live-five-fork-windows/
+            /research/math-fleet/workers/w843/research/live-five-fork-linux/
+            /research/lefttosolve/oeis-a271648/checker/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          ref: ff993226cdfcdc5ee5390c16a973e897a2eb673d
+          fetch-depth: 2
+          repository: tharunekam/open-math-agents
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - name: Bind the five exact fork blobs and current checker before compiling
+        run: |
+          mkdir -p result
+          python3 -I harness/research/math-fleet/workers/w843/research/live-five-fork-windows/fork_check.py
+          git -C canonical log -1 --format='%H %P %T' > result/clean-head.txt
+      - name: Install pinned Lean and restore locked Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          (cd formal && lake exe cache get) > result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run and capture the original five canonical verdicts
+        run: bash harness/research/math-fleet/workers/w843/research/live-five-fork-linux/stock.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-fork-five-linux-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
