@@ -1,0 +1,36 @@
+{
+  "observed_utc": "2026-12-07T06:24:40.921Z",
+  "mathematical_source": "094f105b5195081994a5ae4171d8655d03085101",
+  "previous_run": 47762294828,
+  "previous_head": "b65c3cefb07d1cdf1550c16ab3c00dee9c7d576a",
+  "finding": "The default legacy check job also matched the new retained-primes trigger.",
+  "observed_jobs": [
+    {
+      "id": 146439357475,
+      "name": "retained_primes",
+      "status": "queued",
+      "steps": []
+    },
+    {
+      "id": 146439357641,
+      "name": "check (onestep)",
+      "status": "queued",
+      "steps": []
+    }
+  ],
+  "correction": "Exclude the retained-primes label in the default job. The replacement checks the exact predecessor head and preserves any started native predecessor. It runs the same mathematical sources only after retiring the still-queued original trigger.",
+  "independent_driver_review": {
+    "reviewer": "kernel_results",
+    "commit": "b65c3cefb07d1cdf1550c16ab3c00dee9c7d576a",
+    "verdict": "Static path and dependency checks passed. Native elaboration remains pending.",
+    "scope": [
+      "driver versus source checkout separation",
+      "71 unique module names and exact order",
+      "all source SHA256 values",
+      "native Windows LEAN_PATH separator and absolute paths",
+      "first-resolved dependency hashes",
+      "compiler and dependency pins",
+      "original axiom allowlist"
+    ]
+  }
+}
