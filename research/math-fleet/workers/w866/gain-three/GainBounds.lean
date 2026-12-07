@@ -31,8 +31,8 @@ theorem interval_of_orders
     (covered : ∀ m : ℕ, 100 ≤ m → m ≤ 1026 → m ≤ capacity ((m-3)^2))
     (N : ℕ) (low : 9409 ≤ N) (high : N ≤ 1048575) :
     N.sqrt + 3 ≤ capacity N := by
-  have hlo : 97 ≤ N.sqrt := Nat.le_sqrt'.2 (by norm_num at * <;> omega)
-  have hhi : N.sqrt < 1024 := Nat.sqrt_lt'.2 (by norm_num at * <;> omega)
+  have hlo : 97 ≤ N.sqrt := Nat.le_sqrt'.2 (by norm_num at *; omega)
+  have hhi : N.sqrt < 1024 := Nat.sqrt_lt'.2 (by norm_num at *; omega)
   have hfit := covered (N.sqrt+3) (by omega) (by omega)
   rw [Nat.add_sub_cancel] at hfit
   exact hfit.trans (capacity_mono (Nat.sqrt_le' N))
