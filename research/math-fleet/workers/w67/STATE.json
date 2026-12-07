@@ -34,7 +34,8 @@
     "substantive_only": true,
     "worker": "w67",
     "verification_requests": [
-      "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/core-recovery-20261207.json"
+      "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/core-recovery-20261207.json",
+      "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/twelve-row-histograms-20261207.json"
     ]
   },
   "historical_landing_cleanup": {
@@ -404,7 +405,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-07T06:09:04Z",
+  "updated_at": "2026-12-07T06:43:06Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -3487,7 +3488,8 @@
       "execution": {
         "workspace": "offline",
         "last_exec_error": "exec-server websocket HTTP 502",
-        "first_observed": "2026-12-07T05:13:00Z"
+        "first_observed": "2026-12-07T05:13:00Z",
+        "last_observed_utc": "2026-12-07T06:21:04Z"
       },
       "saved_lean_sources": [
         {
@@ -3530,18 +3532,36 @@
         "additional_notes": [
           "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/scc-interior/SINGLE_ACTIVE_CAPACITY.md",
           "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/scc-interior/SYMMETRIC_WALL_HESSIAN.md"
+        ],
+        "latest_packets": [
+          {
+            "tree": "d26e5c18ef80323a077d1e8ec488c12428df9e84",
+            "scope": "Recovered mixed-witness mass derivation and exact diagnostics"
+          },
+          {
+            "tree": "7d1171b16d48bd862bb5cc626a4082860f9dffed",
+            "scope": "Slack-strengthened witness and capacity inequalities"
+          },
+          {
+            "tree": "44d1dc2a3cd2b315a231545a073ef6052bbeeea5",
+            "scope": "Quantitative same-part merging inequalities at minimum support"
+          },
+          {
+            "tree": "9d3165b20afb271268ddeb9d538b71f00a6575a1",
+            "scope": "Conjectural numerical exploration of 60 complete active-face families; zero certified exclusions"
+          }
         ]
       },
       "hosted_checks": [
         {
           "run": 47736836721,
           "status": "queued",
-          "observed_at": "2026-12-07T05:39:52Z"
+          "observed_at": "2026-12-07T06:21:04Z"
         },
         {
           "run": 47745642225,
           "status": "queued",
-          "observed_at": "2026-12-07T05:39:52Z"
+          "observed_at": "2026-12-07T06:21:04Z"
         }
       ],
       "pending_native_sync": [
@@ -3586,15 +3606,50 @@
         "old_7208_status": "Interrupted search unknown; the separate marked-E94 certificate now excludes this case",
         "next_profile": "h5-7210-pair-cuts",
         "pair_note": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-thirteen/boolean-search/PAIR_CUTS.md",
-        "current_status": "Strengthened model and bounded engine checkpointed before execution"
+        "current_status": "Strengthened V3 profile 7210 reached its 30-second discovery budget with an unknown satisfiability result",
+        "last_result": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-thirteen/boolean-search/7210-v3-budget-result.json"
       },
       "row_lp_recovery": {
         "packet": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-thirteen/row-lp-v8/",
-        "tree": "2e9a61cf82755e8baf2f32642f207b2665466ebf",
-        "scope": "Row cap seven, complementary-subset bounds and full low-source-set convex hull",
-        "controls": "Five LP controls and the cyclic full-model control passed",
-        "exclusion_status": "Search pending; only an independently checked integer certificate will support an exclusion",
-        "latest_7210": "Fractionally feasible after 268 pivots in 30.8 seconds; no exclusion"
+        "tree": "7b13efe3222bc2c1a650dec5b2bafe5653913430",
+        "scope": "V7 with exact row domains, local monotone cuts, nonblank four-sets and normalized histogram convex hull",
+        "published_normalized_histograms": [
+          [
+            0,
+            0,
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            8
+          ]
+        ],
+        "latest_completed_lp": "V5 fractionally feasible after 553 pivots in 56.9 seconds; its point passes all 2554 V6 constraints",
+        "exclusion_status": "No LP certificate for profile 7210",
+        "normalization": "A zero outgoing row in V minus {12} can be replaced by a singleton along a blank pair, preserving every full thirteen-point fork, ordinary triple and hole"
       },
       "marked_e94": {
         "packet": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-twelve/marked94-hole/",
@@ -3610,7 +3665,37 @@
         "independent_replay": "Complete per-parent agreement, followed by a distinct exhaustive terminal replay",
         "consequence": "The supplied signed-degree and pair-codegree reduction excludes H5 profile 7208",
         "formal_status": "Lean combinatorial bridge pending"
-      }
+      },
+      "e127_disjoint": {
+        "packet": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-twelve/disjoint-three-hole-cuts/",
+        "tree": "8716f58e42b84f5b24dbe5f7b17433af47b0425e",
+        "result": "Isolated pair codegrees at most six, every outgoing row at most five, and every four-set contains an arc",
+        "prerequisite_directions": 2299,
+        "primary_incoming_masks": 2354176,
+        "independent_in_out_choices": 135753651,
+        "degree_compatible_candidates": 2486,
+        "survivors": 0,
+        "scope": "E127/H3 twelve-point restriction with three disjoint holes and all signed degrees 31",
+        "endpoint_status": "open",
+        "formal_status": "Lean combinatorial bridge pending"
+      },
+      "row_histogram_arithmetic": {
+        "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/FleetHelpers/TwelveRowHistograms.lean",
+        "source_blob": "d24e1ba9508a061fadd72e9288b0995e29acb6b7",
+        "exports": 5,
+        "placeholders": 0,
+        "status": "Awaiting exact Lean compilation",
+        "exact_integer_histograms": 11,
+        "consequences": [
+          "At least six rows of size five",
+          "2*n3 <= n4+6*n2",
+          "45 <= total arcs <= 52",
+          "At most three rows of size at most one",
+          "Exactly two such low rows is impossible"
+        ],
+        "checker_request": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/twelve-row-histograms-20261207.json"
+      },
+      "native_checkpoint": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen/dec7-native-restoration-checkpoint.md"
     }
   }
 }

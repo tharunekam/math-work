@@ -62,6 +62,19 @@ function buildSignedThirteenRowModel(entry,settings={}) {
       }
     }
   }
+  const restrictedProfiles=[];
+  if(score===161&&holes.length===5){
+    for(let removed=0;removed<n;removed++){
+      if(degrees[removed]!==37||holeDegree[removed]!==2)continue;
+      const universe=all^(1<<removed),localHoles=holes.filter(hole=>!(hole>>removed&1));
+      const support=localHoles.reduce((mask,hole)=>mask|hole,0);
+      if(localHoles.length!==3||pop(support)!==9)continue;
+      if(Array.from({length:n},(_,v)=>v).some(v=>v!==removed&&(
+        lower[pairIndex[v][removed]]!==degrees[v]-31||upper[pairIndex[v][removed]]!==degrees[v]-31)))continue;
+      restrictedProfiles.push({removed,universe,support,isolates:universe^support});
+    }
+  }
+  const normalizedZeroProfile=settings.normalize_restricted_zero_rows===false||restrictedProfiles.length!==1?null:restrictedProfiles[0];
   const targetFork=degrees.map((degree,v)=>66-degree-2*holeDegree[v]);
   const forkLower=upper.map((value,i)=>11-value-2*holePair[i]);
   const forkUpper=lower.map((value,i)=>11-value-2*holePair[i]);
@@ -113,6 +126,11 @@ function buildSignedThirteenRowModel(entry,settings={}) {
       if(mask>>v&1)continue;
       const size=pop(mask);
       if(size>maxRow||choose2(size)>targetFork[v])continue;
+      if(restrictedProfiles.some(profile=>{
+        if(v===profile.removed)return false;
+        const localMask=mask&profile.universe,localDegree=pop(localMask);
+        return localDegree>5||(profile===normalizedZeroProfile&&localDegree===0);
+      }))continue;
       if(holes.some(hole=>(hole>>v&1)&&pop(hole&mask)>=2))continue;
       const destinations=[];for(let w=0;w<n;w++)if(mask>>w&1)destinations.push(w);
       if(destinations.some(w=>size-1>forkUpper[pairIndex[v][w]]))continue;
@@ -211,7 +229,7 @@ function buildSignedThirteenRowModel(entry,settings={}) {
   let lowSetColumns=0;
   if(settings.source_polytope!==false){
     const total=new Map(),marginals=Array.from({length:n},()=>new Map()),setOrbits=new Map();
-    for(let mask=0;mask<=all;mask++)if(validLow[mask]){
+    for(let mask=0;mask<=all;mask++)if(score===161?(pop(mask)<=3&&contained(mask)===0):validLow[mask]){
       const key=subsetKey(mask);
       if(!setOrbits.has(key)){
         setOrbits.set(key,options.length);
@@ -228,6 +246,44 @@ function buildSignedThirteenRowModel(entry,settings={}) {
       equal(marginals[v],0,"low-source marginal "+v);
     }
   }
+  const allDeletionStar=score===161&&Array.from({length:n},(_,v)=>v).every(v=>
+    493-(4*(score-degrees[v])-(holes.length-holeDegree[v]))<5);
+  if(score===161){
+    const globalLow=new Map();
+    for(let u=0;u<n;u++)for(const option of actual[u])if(pop(option.mask)<=1)addValue(globalLow,option.column,1);
+    upperBound(globalLow,3,"maximum-F low-source count");
+    for(const hole of holes)for(let u=0;u<n;u++)if(hole>>u&1){
+      const row=new Map(),threshold=allDeletionStar?2:1;
+      for(const option of actual[u])if(pop(option.mask)<=threshold)addValue(row,option.column,1);
+      for(let v=0;v<n;v++)if(v!==u&&(hole>>v&1))add(row,arcs[v][u],-1);
+      upperBound(row,0,"low-row hole predecessors "+hole+" "+u);
+    }
+  }
+  for(let removed=0;removed<n;removed++){
+    const universe=all^(1<<removed),localHoles=holes.filter(hole=>!(hole>>removed&1));
+    const slack=493-(4*(score-degrees[removed])-localHoles.length);
+    if(slack>=5)continue;
+    const lowRows=Array.from({length:n},()=>new Map());
+    for(let u=0;u<n;u++)if(u!==removed)for(const option of actual[u])
+      if(pop(option.mask&universe)<=1)addValue(lowRows[u],option.column,1);
+    const total=new Map();for(const row of lowRows)add(total,row);
+    upperBound(total,3,"local low-source count "+removed);
+    for(const hole of localHoles)for(let u=0;u<n;u++)if(hole>>u&1){
+      const row=new Map(lowRows[u]);
+      for(let v=0;v<n;v++)if(v!==u&&(hole>>v&1))add(row,arcs[v][u],-1);
+      upperBound(row,0,"local low-row predecessors "+removed+" "+hole+" "+u);
+    }
+  }
+  const fullTiltSlack=800-(5*score-holes.length);
+  for(let u=0;u<n;u++)for(let v=0;v<n;v++)if(u!==v){
+    const row=new Map();
+    for(const option of actual[u])if(!(option.mask>>v&1)){
+      const k=pop(option.mask),t=holes.reduce((total,hole)=>total+(
+        (hole>>u&1)&&(hole>>v&1)&&Boolean(hole&option.mask)),0);
+      if(11*t-5*k>fullTiltSlack)addValue(row,option.column,1);
+    }
+    if(row.size){add(row,arcs[v][u],-1);upperBound(row,0,"blank-arc tilted addition "+u+" "+v);}
+  }
   const localVertices=settings.local_clone_vertices||(
     score===161&&holes.length===5?Array.from({length:n},(_,v)=>v).filter(v=>degrees[v]===37&&holeDegree[v]===2):[]);
   const tripleForkCache=new Map();
@@ -241,6 +297,16 @@ function buildSignedThirteenRowModel(entry,settings={}) {
       tripleForkCache.set(mask,row);
     }
     return tripleForkCache.get(mask);
+  }
+  for(const profile of restrictedProfiles){
+    const isolated=[];
+    for(let v=0;v<n;v++)if(profile.isolates>>v&1)isolated.push(v);
+    for(let a=0;a<isolated.length;a++)for(let b=a+1;b<isolated.length;b++){
+      const i=isolated[a],j=isolated[b],pair=pairIndex[i][j];
+      const row=new Map();add(row,pairForks[pair],-1);
+      add(row,tripleForkRow((1<<i)|(1<<j)|(1<<profile.removed)),1);
+      upperBound(row,-4,"E127 isolated pair fork lower "+profile.removed+" "+i+" "+j);
+    }
   }
   for(const removed of localVertices){
     const localScore=score-degrees[removed],localHoles=holes.length-holeDegree[removed];
@@ -261,8 +327,55 @@ function buildSignedThirteenRowModel(entry,settings={}) {
         "local tilted replacement "+removed+" "+i+" "+j);
     }
   }
+  for(const profile of restrictedProfiles){
+    for(let mask=0;mask<=all;mask++){
+      if((mask&profile.universe)!==mask||pop(mask)!==4||contained(mask)!==1)continue;
+      const row=new Map();
+      for(let u=0;u<n;u++)if(mask>>u&1)for(let v=0;v<n;v++)
+        if(v!==u&&(mask>>v&1))add(row,arcs[u][v],-1);
+      upperBound(row,-1,"E127 nonblank four-set "+profile.removed+" "+mask);
+    }
+  }
+  let histogramColumns=0;
+  for(const profile of restrictedProfiles){
+    const localHoles=holes.filter(hole=>!(hole>>profile.removed&1));
+    for(const hole of localHoles)for(let u=0;u<n;u++)if(hole>>u&1){
+      const row=new Map();
+      for(const option of actual[u])if(pop(option.mask&profile.universe)<=2)addValue(row,option.column,1);
+      for(let v=0;v<n;v++)if(v!==u&&(hole>>v&1))add(row,arcs[v][u],-1);
+      upperBound(row,0,"E127 low-two-row predecessors "+profile.removed+" "+hole+" "+u);
+    }
+    const histograms=[];
+    function enumerateHistograms(degree,remaining,forks,counts){
+      if(degree===5){
+        if(forks+10*remaining===90){
+          const histogram=counts.concat(remaining);
+          if(histogram[5]===9)return;
+          if(histogram[3]>histogram[2]+4*histogram[4])return;
+          if(profile===normalizedZeroProfile&&histogram[0]!==0)return;
+          histograms.push(histogram);
+        }
+        return;
+      }
+      for(let count=0;count<=remaining;count++)
+        enumerateHistograms(degree+1,remaining-count,forks+choose2(degree)*count,counts.concat(count));
+    }
+    enumerateHistograms(0,12,0,[]);
+    const normalization=new Map(),counts=Array.from({length:6},()=>new Map());
+    for(const histogram of histograms){
+      const column=options.length;
+      options.push({kind:"E127 histogram",removed:profile.removed,counts:histogram});
+      histogramColumns++;
+      addValue(normalization,column,1);
+      for(let degree=0;degree<=5;degree++)addValue(counts[degree],column,-histogram[degree]);
+    }
+    equal(normalization,1,"E127 histogram distribution "+profile.removed);
+    for(let u=0;u<n;u++)if(u!==profile.removed)for(const option of actual[u])
+      addValue(counts[pop(option.mask&profile.universe)],option.column,1);
+    for(let degree=0;degree<=5;degree++)equal(counts[degree],0,"E127 histogram degree "+profile.removed+" "+degree);
+  }
   return {index:entry.index,signatures,holes,degrees,score,maximum_row:maxRow,pair_lower:lower,pair_upper:upper,
-    transformations:transforms.length,row_options:options.length-lowSetColumns,low_set_columns:lowSetColumns,
+    restricted_profiles:restrictedProfiles,normalized_zero_profile:normalizedZeroProfile?.removed??null,all_deletion_star:allDeletionStar,transformations:transforms.length,row_options:options.length-lowSetColumns-histogramColumns,low_set_columns:lowSetColumns,histogram_columns:histogramColumns,
     options,constraints,actual};
 }
 module.exports=buildSignedThirteenRowModel;

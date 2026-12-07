@@ -1,0 +1,97 @@
+function checkMixedWitnessMass() {
+  let state=712623;
+  let fingerprint=14695981039346656037n;
+  const mask64=(1n<<64n)-1n;
+  const random=limit=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return(state>>>16)%limit;};
+  const check=(condition,message)=>{if(!condition)throw new Error(message);};
+  const combinations=(values,count)=>{
+    const result=[];
+    const visit=(start,chosen)=>{
+      if(chosen.length===count){result.push(chosen);return;}
+      for(let i=start;i<values.length;i++)visit(i+1,[...chosen,values[i]]);
+    };
+    visit(0,[]);return result;
+  };
+  const vertices=Array.from({length:9},(_,i)=>i);
+  const active=[0,1,2,3,4],left=[0,1,5,6],right=[2,3,4,7,8];
+  const quads=combinations(left,2).flatMap(pair=>combinations(right,2).map(other=>[...pair,...other].sort((a,b)=>a-b)));
+  const key=face=>[...face].sort((a,b)=>a-b).join(",");
+  let accepted=0,attempts=0,massChecks=0,coverChecks=0,positiveWitnesses=0,scalarChecks=0;
+  let smallestSlack=null,largestChecked=0;
+  while(accepted<512&&attempts<2000000){
+    attempts++;
+    const arcs=vertices.map(()=>vertices.map(()=>false));
+    const edges=[[0,2],[2,1],[1,3],[3,0],[0,4],[1,4],[4,5],[5,2],[5,3],
+      [3,6],[6,2],[0,7],[7,1],[1,8],[8,0],[7,5],[8,5],[6,7],[6,8]];
+    edges.push(random(2)?[4,6]:[6,4]);
+    for(const [i,j]of edges)arcs[i][j]=true;
+    const weights=[2+random(3),2+random(3),5+random(3),5+random(3),1+random(2),
+      7+random(3),1+random(2),1+random(3),1+random(3)];
+    const outgoing=vertices.map(i=>vertices.reduce((sum,j)=>sum+(arcs[i][j]?weights[j]:0),0));
+    const residual=outgoing.map(value=>Math.max(10-value,0));
+    if(!vertices.every(i=>(residual[i]>0)===active.includes(i)))continue;
+    if(!vertices.every(i=>active.some(u=>arcs[u][i])))continue;
+    const partA=left.reduce((sum,i)=>sum+weights[i],0);
+    const partB=right.reduce((sum,i)=>sum+weights[i],0);
+    if(partA<=10||partB<=10)continue;
+    const [A,C,B,D,E]=weights,[alpha,gamma,beta,delta,epsilon]=residual;
+    const q=10-alpha-gamma-E,u=beta+delta;
+    const W=left.filter(v=>!arcs[2][v]&&!arcs[3][v]);
+    check(W.every(v=>!active.includes(v)&&arcs[4][v]),"witness type");
+    const w=W.reduce((sum,v)=>sum+weights[v],0);
+    const Z=active.reduce((sum,i)=>sum+weights[i]*residual[i],0);
+    const coreZ=Z-E*epsilon;
+    check(q>0&&partB<=10+q,"opposite-part bound");
+    check(partA<=20-u+w,"witness-part bound");
+    check(coreZ<=10*(alpha+gamma)+q*u,"weighted active-edge caps");
+    check(Z>=10*(partA+partB)-partA*partB,"global first moment");
+    check(Z>=100-q*(10-u+w),"bounded first moment");
+    check(Z+q*(10-u)+E*(10-epsilon)<=100,"weighted core upper bound");
+    check(E*(10-epsilon)<=q*w,"witness mass lower bound");
+    massChecks+=7;
+    if(outgoing[4]>0){check(w>0,"positive witness mass");positiveWitnesses++;}
+    const slack=q*w-E*(10-epsilon);
+    smallestSlack=smallestSlack===null?slack:Math.min(smallestSlack,slack);
+    const missing=new Set();
+    for(const quad of quads){
+      if(!quad.every(i=>quad.filter(j=>arcs[i][j]).length===1))continue;
+      const faces=combinations(quad,3);
+      if(!faces.some(face=>missing.has(key(face))))missing.add(key(faces[random(4)]));
+    }
+    const faces=[...missing].map(face=>face.split(",").map(Number));
+    const g=(missing.has("0,3,4")?0:Math.min(A*D,A*E,D*E))+
+      (missing.has("1,2,4")?0:Math.min(C*B,C*E,B*E));
+    for(const v of W){
+      const marginal=faces.reduce((sum,face)=>sum+(face.includes(v)?
+        face.filter(i=>i!==v).reduce((product,i)=>product*weights[i],1):0),0);
+      check(g<=marginal,"per-witness square-cover charge");coverChecks++;
+    }
+    const activeBudget=faces.reduce((sum,face)=>sum+(face.every(i=>active.includes(i))?0:
+      face.filter(i=>active.includes(i)).length*face.reduce((product,i)=>product*weights[i],1)),0);
+    check(2*w*g<=activeBudget,"active marginal double count");coverChecks++;
+    largestChecked=Math.max(largestChecked,Z,coreZ,q*w,E*(10-epsilon),activeBudget,2*w*g);
+    const encoded=JSON.stringify({arcs,weights,missing:[...missing]})+"\n";
+    for(let i=0;i<encoded.length;i++)fingerprint=((fingerprint^BigInt(encoded.charCodeAt(i)))*1099511628211n)&mask64;
+    accepted++;
+  }
+  check(accepted===512,"accepted instance count");
+  for(let z=0;z<50;z++)for(let incoming=0;incoming<=z;incoming++)for(let epsilon=0;epsilon<=12;epsilon++){
+    if(epsilon*epsilon>2*incoming)continue;
+    check(epsilon<10,"strict active residual from stationary marginal and objective");
+    scalarChecks++;
+  }
+  return {
+    scope:"Exact reconstruction of the receiving-both witness mass bound and mixed-square cover charges",
+    integer_instances:accepted,
+    attempted_instances:attempts,
+    mass_bound_checks:massChecks,
+    positive_witness_instances:positiveWitnesses,
+    mixed_cover_and_marginal_checks:coverChecks,
+    stationary_residual_scalar_checks:scalarChecks,
+    smallest_witness_bound_slack:smallestSlack,
+    largest_checked_integer:largestChecked,
+    instance_fingerprint_fnv1a64:fingerprint.toString(16).padStart(16,"0"),
+    stationary_examples_assumed:false
+  };
+}
+console.log(JSON.stringify(checkMixedWitnessMass(), null, 2));
