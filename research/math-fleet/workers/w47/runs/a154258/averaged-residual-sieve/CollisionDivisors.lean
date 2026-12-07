@@ -2,12 +2,14 @@ module
 
 prelude
 public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.DivMod.Lemmas
 public import Init.Data.Int.Pow
 public import Init.Data.Fin.Lemmas
 public import Init.Data.Nat.Dvd
 public import Init.Data.List.Impl
 public import Init.Data.List.Pairwise
 public import Init.Data.List.Range
+public import Init.Data.List.MinMax
 public import Init.Data.List.Nat.Range
 public import Init.Data.List.Perm
 public import Init.Omega
@@ -121,14 +123,14 @@ private theorem mem_positiveDivisors {E : Int} (hne : E ≠ 0) (d : Divisors E) 
 
 private theorem count_keys {α β : Type} (key : α → β)
     (inj : ∀ p q, key p = key q → p = q)
-    (xs : List α) (distinct : xs.Nodup) (keys : List β) (covers : ∀ p, key p ∈ keys) :
+    (xs : List α) (distinct : xs.Nodup) (keys : List β) (covers : ∀ p ∈ xs, key p ∈ keys) :
     xs.length ≤ keys.length := by
   have uniq : (xs.map key).Nodup :=
     List.Pairwise.map key (fun p q ne eq => ne (inj p q eq)) distinct
   have sub : xs.map key ⊆ keys := by
     intro y hy
-    obtain ⟨x, _, eq⟩ := List.mem_map.mp hy
-    exact eq ▸ covers x
+    obtain ⟨x, hx, eq⟩ := List.mem_map.mp hy
+    exact eq ▸ covers x hx
   simpa only [List.length_map] using uniq.length_le_of_subset sub
 
 /-- Every finite list of distinct nonnegative ordered pairs giving a fixed
@@ -138,7 +140,7 @@ theorem nonzero_collision_count {E : Int} (hne : E ≠ 0)
     pairs.length ≤ (positiveDivisors E).length :=
   count_keys (fun p => (divisorParameter hne p).val)
     (fun p q eq => divisorParameter_injective hne p q (Subtype.ext eq))
-    pairs distinct (positiveDivisors E) (fun p => mem_positiveDivisors hne (divisorParameter hne p))
+    pairs distinct (positiveDivisors E) (fun p _ => mem_positiveDivisors hne (divisorParameter hne p))
 
 private def divisorGapGrid (ds : List Nat) (B : Nat) : List (Nat × Nat) :=
   ds.flatMap fun d => (List.range (B + 1)).map fun g => (d, g)
@@ -166,10 +168,78 @@ theorem diagonal_collision_count {E : Int} (hne : E ≠ 0) (B : Nat)
   have covers (p : SquarePairs E × Fin (B + 1)) : key p ∈ divisorGapGrid (positiveDivisors E) B :=
     List.mem_flatMap.mpr ⟨_, mem_positiveDivisors hne (divisorParameter hne p.1),
       List.mem_map.mpr ⟨p.2.val, List.mem_range.mpr p.2.isLt, rfl⟩⟩
-  have bound := count_keys key inj pairs distinct _ covers
+  have bound := count_keys key inj pairs distinct _ (fun p _ => covers p)
   rw [grid_size] at bound
   exact bound
 
+private theorem square_bounds {v B : Int} (hv : 0 ≤ v) (hb : v ≤ B) :
+    0 ≤ v ^ 2 ∧ v ^ 2 ≤ B ^ 2 := by
+  rw [sq, sq]
+  refine ⟨Int.mul_nonneg hv hv, ?_⟩
+  calc
+    v * v ≤ B * v := Int.mul_le_mul_of_nonneg_right hb hv
+    _ ≤ B * B := Int.mul_le_mul_of_nonneg_left hb (by omega)
+
+/-- For fixed first center and shifts, gaps bounded by `B` constrain the
+second squared center to an interval of width `2B²`. -/
+theorem collision_center_window {k k' v v' h h' B : Int}
+    (hv : 0 ≤ v) (hv' : 0 ≤ v') (hb : v ≤ B) (hb' : v' ≤ B)
+    (coll : k ^ 2 - v ^ 2 + h = k' ^ 2 - v' ^ 2 + h') :
+    k ^ 2 + h - h' - B ^ 2 ≤ k' ^ 2 ∧ k' ^ 2 ≤ k ^ 2 + h - h' + B ^ 2 := by
+  have lo := square_bounds hv hb
+  have hi := square_bounds hv' hb'
+  constructor <;> omega
+
+/-- Consecutive possible squared centers above `L` are separated by at least
+`2L+1`; the same lower bound multiplies the full center difference. -/
+theorem center_separation {L a b : Int} (ha : L ≤ a) (hab : a < b) :
+    (2 * L + 1) * (b - a) ≤ b ^ 2 - a ^ 2 := by
+  rw [difference_of_squares]
+  exact Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+
+private theorem center_offset {L A W a b : Int} (hL : 0 ≤ L) (ha : L ≤ a) (hab : a ≤ b)
+    (lo : A ≤ a ^ 2) (hi : b ^ 2 ≤ A + W) :
+    b - a ≤ W / (2 * L + 1) := by
+  apply Int.le_ediv_of_mul_le (by omega)
+  rw [Int.mul_comm (b - a)]
+  rcases Classical.em (a = b) with eq | ne
+  · subst b
+    rw [Int.sub_self, Int.mul_zero]
+    omega
+  · have sep := center_separation ha (show a < b by omega)
+    omega
+
+/-- An arbitrary finite set of integer centers at least `L ≥ 0` whose squares
+lie in a closed interval of width `W` has at most `1+⌊W/(2L+1)⌋` elements.
+The closed interval convention includes both endpoints. -/
+theorem center_window_count {L A W : Int} (hL : 0 ≤ L) (centers : List Int)
+    (distinct : centers.Nodup)
+    (window : ∀ k ∈ centers, L ≤ k ∧ A ≤ k ^ 2 ∧ k ^ 2 ≤ A + W) :
+    centers.length ≤ (W / (2 * L + 1)).toNat + 1 := by
+  rcases Classical.em (centers = []) with nil | nonempty
+  · subst centers
+    exact Nat.zero_le _
+  · let a := centers.min nonempty
+    have amin : a ∈ centers := List.min_mem nonempty
+    have ha := window a amin
+    let key (k : Int) := k - a
+    let width := (W / (2 * L + 1)).toNat + 1
+    have inj (p q : Int) (eq : key p = key q) : p = q := by
+      change p - a = q - a at eq
+      omega
+    have covers (k : Int) (hk : k ∈ centers) : key k ∈ (List.range width).map Int.ofNat := by
+      have ak : a ≤ k := List.min_le_of_mem hk
+      have hk' := window k hk
+      have top := center_offset hL ha.1 ak ha.2.1 hk'.2.2
+      have inside : (k - a).toNat < width := by
+        dsimp [width]
+        omega
+      exact List.mem_map.mpr ⟨_, List.mem_range.mpr inside, Int.toNat_of_nonneg (by omega)⟩
+    have total := count_keys key inj centers distinct _ covers
+    simpa only [List.length_map, List.length_range] using total
+
+#print axioms center_window_count
+#print axioms collision_center_window
 #print axioms nonzero_collision_count
 #print axioms diagonal_collision_count
 #print axioms divisorParameter_injective
