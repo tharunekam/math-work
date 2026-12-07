@@ -645,6 +645,11 @@ private theorem r46 : Run s46 w46 :=
 private theorem nt46 : NonterminalPrefixes s46 w46 :=
   NonterminalPrefixes.step (k := 19) (j := 0) (U := {1604445943}) nt45 r46 (by decide +kernel)
 
+def fullWord : List Nat := w46
+def endpoint : Position := s46
+theorem full_path : NonterminalPrefixes endpoint fullWord := nt46
+theorem endpoint_empty : endpoint.remaining = 0 := rfl
+
 theorem nonterminal_at_zero : ∃ (s : Position) (ps : List Nat),
     Run s ps ∧ NonterminalPrefixes s ps ∧ ps.length = 46 ∧ s.remaining = 0 ∧
     s.threes = 0 ∧ s.floor = 841191754563583 ∧ s.scale < twiceK s.threes s.support :=

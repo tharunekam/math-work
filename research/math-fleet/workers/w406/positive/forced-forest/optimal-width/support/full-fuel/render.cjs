@@ -56,7 +56,10 @@ function render(witness) {
       "private theorem nt"+n+" : NonterminalPrefixes s"+n+" w"+n+" :=",
       "  NonterminalPrefixes.step (k := "+r.k+") (j := "+r.j+") (U := "+U+") nt"+i+" r"+n+" (by decide +kernel)","");
   }
-  ls.push("theorem nonterminal_at_zero : ∃ (s : Position) (ps : List Nat),",
+  ls.push("def fullWord : List Nat := w46","def endpoint : Position := s46",
+    "theorem full_path : NonterminalPrefixes endpoint fullWord := nt46",
+    "theorem endpoint_empty : endpoint.remaining = 0 := rfl","",
+    "theorem nonterminal_at_zero : ∃ (s : Position) (ps : List Nat),",
     "    Run s ps ∧ NonterminalPrefixes s ps ∧ ps.length = 46 ∧ s.remaining = 0 ∧",
     "    s.threes = 0 ∧ s.floor = "+rows[45].p+" ∧ s.scale < twiceK s.threes s.support :=",
     "  ⟨s46, w46, r46, nt46, rfl, rfl, rfl, rfl, by decide +kernel⟩","",
