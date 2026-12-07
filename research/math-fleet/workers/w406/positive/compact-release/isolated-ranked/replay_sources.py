@@ -34,6 +34,8 @@ with tempfile.TemporaryDirectory() as tmp:
     copy(only_source(originals/'terminal-threshold'),top/'abstract-product/candidate.lean')
     for script in ['isolate.py','compare_codecs.py','cache_chunks.py','proper_cache.py','combine_threshold.py']:
         subprocess.run([sys.executable,str(work/script)],check=True)
+    if (work/'FactoredIsolated.lean').read_bytes()!=only_source(cache).read_bytes():
+        raise ValueError('Regenerated direct-factor candidate differs from its stored file')
     if (work/'Isolated.lean').read_bytes()!=only_source(here).read_bytes():
         raise ValueError('Regenerated PLift source differs from the registered file')
     subprocess.run([sys.executable,str(work/'combine_threshold.py'),'--factors'],check=True)
