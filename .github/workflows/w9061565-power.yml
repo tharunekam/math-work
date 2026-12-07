@@ -121,7 +121,8 @@ jobs:
           }
           set -x
           test "$(git hash-object W69Density.lean)" = 34a34839b43c963a9bd5837c237a874d02e28e61
-          lake build FormalConjecturesForMathlib.Combinatorics.Basic FormalConjectures.ErdosProblems.1191
+          test -f FormalConjectures/ErdosProblems/1191.lean
+          lake build FormalConjecturesForMathlib.Combinatorics.Basic FormalConjectures/ErdosProblems/1191.lean
           for relative in $SOURCE_FILES; do
             file="${relative##*/}"
             module="${file%.lean}"
