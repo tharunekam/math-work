@@ -11,7 +11,8 @@ theorem normalize (A B N X : ℚ) (hB : B ≠ 0) (h : source A B N X=0) :
     transformed (27*N^2-4) (X/B^2) (A/B^3)=0 := by
   have he : B^6*transformed (27*N^2-4) (X/B^2) (A/B^3) = source A B N X := by
     unfold transformed source
-    field_simp [hB] <;> ring
+    field_simp [hB]
+    ring
   exact (mul_eq_zero.mp (he.trans h)).resolve_left (pow_ne_zero _ hB)
 
 theorem fixed_curve (K w q : ℚ) (h : transformed K w q=0) :
