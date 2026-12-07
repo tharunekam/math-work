@@ -1,0 +1,137 @@
+name: Check the bounded graph theorem with 58263 literal pivot instructions
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-hinted-root-stock.yml'
+      - 'research/math-fleet/workers/w402/checker/hinted-root-stock/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/checker/hinted-root-stock
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 4fb14f33be04f62245470de0e0e105ca9e347ff7
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/reader.mjs
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/antichain/candidate.lean
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/direct-pivots/
+            /research/math-fleet/workers/w402/protected/replay-heartbeat.py
+            /research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1434.json
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 285e7c93eab5aa149971ea6954ed012d9f9c56dc
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: planner
+          ref: a36f154c75c00cfa217ab1576c3f61ab02f042c1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/agent_claims.py
+      - name: Replay the previous protected transition on its original immutable snapshots
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py evidence/research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1434.json planner/tools/agent_claims.py result/heartbeat
+      - name: Preserve the original explicit D4 lint output
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p result/d4-original
+          gh api repos/tharunekam/math-work/actions/artifacts/16057277005/zip > result/d4-original/original.zip
+          printf '%s  %s\n' fa0f1ac4e7519dcf41132485893bf75a47f5bd3817c20b6dea1f9b422a2d8c52 result/d4-original/original.zip | sha256sum --check
+          python3 -I -c 'from zipfile import ZipFile; from pathlib import Path; import base64,hashlib,json; z=ZipFile("result/d4-original/original.zip"); names=[n for n in z.namelist() if Path(n).name=="Leaf-lint.json"]; assert len(names)==1; raw=z.read(names[0]); Path("result/d4-original/Leaf-lint.json").write_bytes(raw); print("W402_ORIGINAL_LEAF_LINT "+json.dumps({"sha256":hashlib.sha256(raw).hexdigest(),"raw":base64.b64encode(raw).decode("ascii")}))'
+      - name: Reconstruct all 69806 positions and lint the exact public target
+        run: python3 -I harness/research/math-fleet/workers/w402/checker/hinted-root-stock/prepare.py
+      - name: Install pinned Lean and restore locked Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) > result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Record the exact canonical target and checker command
+        run: |
+          set -euo pipefail
+          rel=$(jq -r '.files.Root.path' result/clean-tree.json)
+          test -f "canonical/$rel"
+          echo "REL=$rel" >> "$GITHUB_ENV"
+          printf '%s\n' "bash /repo/tools/check.sh $rel /out/verdict.json" > result/command.txt
+          git -C canonical log -1 --format='%H %P %T' > result/clean-commit.txt
+      - name: Run the original upstream checker in isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/w402-stock-rootfs"
+          out="$RUNNER_TEMP/w402-stock-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w402-stock-rootfs:local >/dev/null
+          container="w402-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          rc=0
+          timeout -k 20 3300 docker run --name "$container" --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w402-stock-rootfs:local bash /repo/tools/check.sh "$REL" /out/verdict.json \
+            > result/checker.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > result/checker.exit
+          docker inspect --format '{{json .State}}' "$container" > result/container-state.json
+          cat result/checker.log
+          if test -f "$out/verdict.json"; then cp "$out/verdict.json" result/verdict.json; cat result/verdict.json; fi
+          if test -s result/verdict.json; then
+            python3 -I -c 'import base64,hashlib,json,pathlib; raw=pathlib.Path("result/verdict.json").read_bytes(); print("W402_HINTED_ROOT_STOCK "+json.dumps({"length":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode("ascii")}))'
+          fi
+          test "$rc" -eq 0
+          jq -e --arg target "$REL" '.ok and .verdict=="accepted" and .file==$target' result/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-hinted-root-stock-${{ github.sha }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
