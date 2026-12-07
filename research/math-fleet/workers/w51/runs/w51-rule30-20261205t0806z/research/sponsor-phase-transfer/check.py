@@ -1,4 +1,4 @@
-"""Compile the pinned sponsor definitions and the 60-lane two-spike witness."""
+"""Check the phase-transfer mass witness and its registered forced-half consequence."""
 from __future__ import annotations
 
 import hashlib
@@ -40,7 +40,7 @@ def stage(name):
     rel = name.replace(".", "/")
     if is_worker:
         item = spec["worker"][name]
-        data = original(root, project / item["path"])
+        data = original(root, (root / item["repository_path"]) if "repository_path" in item else (project / item["path"]))
         assert blob(data) == item["git"] and sha(data) == item["sha256"]
         assert not re.search(rb"\b(?:sorry|admit|sorryAx|native_decide)\b|^\s*axiom\s", data, re.M)
         wanted = item["exports"]
@@ -59,7 +59,7 @@ def stage(name):
             dependencies.append(dep)
             stage(dep)
     streams[name] = (rel, data, source_git, dependencies, wanted)
-stage("W51PhaseMass35")
+stage("W51CanonicalMassDeadline")
 assert set(streams) == set(spec["sponsor_modules"]) | set(spec["worker"])
 for name,(rel,data,source_git,deps,want) in streams.items():
     path = out / (rel+".lean")

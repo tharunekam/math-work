@@ -3,6 +3,8 @@ name: W51 Rule 30 phase transfer and mass intercept 35
   push:
     branches: [research/math-fleet/w51]
     paths:
+      - '.github/workflows/w51-phase-mass.yml'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-canonical-population/*.lean'
       - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-phase-transfer/*.lean'
       - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-phase-transfer/*.mjs'
       - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-phase-transfer/check.py'
@@ -18,7 +20,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-two-spike
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-phase-transfer
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-canonical-population
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
