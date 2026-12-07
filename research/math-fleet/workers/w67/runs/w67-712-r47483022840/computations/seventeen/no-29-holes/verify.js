@@ -1,0 +1,14 @@
+function replayRank(full,cert,categories,keep){
+ const C=(a,b)=>{if(b<0||a<b)return 0;let r=1;for(let j=0;j<b;j++)r=r*(a-j)/(j+1);return r;},M=[0,0,0,1,3,7,14,23,36,54,75,102,136,174,220,272,334],F={8:34,10:70,11:95,12:124,13:160,14:203,15:253,16:311},T={9:48,10:66,11:90,12:120,13:156,14:198,15:247,16:304},G={11:195,12:260,13:331,15:523,16:643},B={15:624,16:756};
+ const fullN=full.length,dMax=Math.max(...full),totalA=full.reduce((a,b)=>a+b),stat=[],cutMap={...categories};function inherited(r,k,z){let w=[];for(let d=0;d<=dMax;d++){let s=0;for(let j=0;j<z.a.length;j++)s+=z.a[j]*C(d,j)*C(r-1-d,k-1-j);w.push(s);}return {a:w,b:z.b*C(r,k),e:z.e*C(r-3,k-3)};}
+ for(let {n:r,cur:cut} of cert){const inheritedRows=[];for(let [id,list] of Object.entries(cutMap))if(+id<=r)for(let z of list)inheritedRows.push(inherited(r,+id,z));let considered=0,usePrior=0,worst=-1e10,violation=null;
+ function verify(ds){let D=ds.reduce((s,d)=>s+d,0);if(D>r*(r-1)/2||D<totalA-14*(17-r))return;let off=0;for(const d of ds){const i=full.findIndex((x,j)=>j>=off&&x>=d&&x<=d+17-r);if(i<0)return;off=i+1;}
+ for(let j=0;j<r;j++){let x=ds.slice(j);if(x.reduce((s,d)=>s+d,0)>C(x.length,2)+x.length*j)return;}
+ considered++;const forks=ds.reduce((s,d)=>s+C(d,2),0),trip=C(r,3),minNeed=Math.floor((cut.b-ds.reduce((s,d)=>s+(cut.a[d]||0),0))/cut.e)+1;
+ const bounds=[['ordinary',M[r]],['fork',trip-forks],['signed',F[r]===undefined?1e8:Math.floor((F[r]+trip-forks)/2)],['double',T[r]===undefined?1e8:Math.floor((T[r]+2*(trip-forks))/3)],['G',G[r]===undefined?1e8:Math.floor((G[r]+trip-forks)/3)],['uniform',B[r]===undefined?1e8:Math.floor((B[r]-D)/2)]];
+ if(bounds.some(([l,v])=>(!keep||keep.includes(l))&&v<minNeed))return;
+ let passed=false;for(const z of inheritedRows){let left=z.e*minNeed;for(let d of ds)left+=z.a[d];if(left>z.b){passed=true;break;}}if(passed){usePrior++;return;}if(!violation)violation={ds:ds.slice(),minNeed};}
+ const ds=[];function run(last){if(ds.length===r){verify(ds);return;}for(let d=last;d<=Math.min(dMax,r-1);d++){ds.push(d);run(d);ds.pop();}}run(0);stat.push({n:r,considered,usePrior,violation});if(violation)return {ok:false,stat};cutMap[r]=[cut,...(categories[r]||[])];}
+ let last=cert.at(-1),z=inherited(17,last.n,last.cur),lhs=full.reduce((s,d)=>s+z.a[d],0),ub=Math.floor((z.b-lhs)/z.e);return {ok:true,stat,upper:ub,numerator:z.b-lhs,denominator:z.e};}
+
+const fs=require('fs'),data=JSON.parse(fs.readFileSync(__dirname+'/inequalities.json','utf8'));const inputs={7:[{e:1,a:[0,0,0,1,3,6,11],b:25}],8:[{e:1,a:[0,0,0,1,3,6,10,16],b:41}]};const goal=[[28254,70],[11298,28]];for(const [i,p] of data.entries()){let q=replayRank(p.degrees,p.rows,inputs,['ordinary','fork','signed','G']);if(!q.ok||q.upper!==403||q.numerator!==goal[i][0]||q.denominator!==goal[i][1])throw Error(JSON.stringify(q));console.log(p.degrees.join(','),q.numerator,q.denominator,q.upper);}
