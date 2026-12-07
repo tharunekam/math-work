@@ -24,7 +24,7 @@ For necessity take a convergent subsequence of initial rows for which the cap at
 
 A full all-black d-step predecessor belongs to the strict extinction level d+1 of the earlier vacuum tree. Every such predecessor is periodic, by the four-state inverse. In a mixed cyclic row consider a black run of length l followed by g whites. At positions with the immediately preceding site within that run, possible cap heights take the values min(i,l−i+1[g=1]) for i=1,…,l. Together with height zero these include every integer through floor((l+1[g=1])/2). Hence for each time d the unbounded first heights form an initial integer interval. The endpoint is computed by one scan of each periodic inverse word.
 
-The independent inverse traversal through d=19,999 inspected 313,331 nonconstant necklaces and agreed with the previous 313,332 nonwhite necklaces through extinction depth 20,000 after including the all-black word at d=0. A second implementation evolving all states on rings of sizes 6,9,12,15,16 checked the exact full height masks against the inverse algorithm up to age 64. Through d=100,000 the earliest ages with unbounded later heights are:
+The independent inverse traversal through d=19,999 inspected 313,331 nonconstant necklaces and agreed with the previous 313,332 nonwhite necklaces through extinction depth 20,000 after including the all-black word at d=0. A second implementation evolving all states on rings of sizes 6,9,12,15,16 checked the exact full height masks against the inverse algorithm up to age 64. Through d=999,999 the earliest ages with unbounded later heights are:
 
 | First cap h | Earliest elapsed d |
 |---|---:|
@@ -38,9 +38,10 @@ The independent inverse traversal through d=19,999 inspected 313,331 nonconstant
 |10,11,12|6,933|
 |13|23,805|
 |14|44,275|
+|15,16,17|136,244|
 
 More generally, the first cap produces a white interval of length 2h−1 at age one. That row is a nonwhite ancestor of the vacuum at depth d, since it still reaches the all-black row at age d. Thus 2h−1≤G_d, where G_d is the earlier maximal white-gap statistic. The previous complete million-depth G_d≤33 already rules out unbounded later heights for h≥18 at any elapsed time up to one million. Compactness gives a finite bound whenever no such periodic ancestor exists. For an explicit crude bound, one can rewind the later black interval along the earlier preimage transport estimates until the interval of agreement contains the earlier cap's finite window.
 
-The in-progress full-million rerun has already found the earliest unbounded delay for heights 15, 16 and 17 at 136,244. Its completed aggregate is being tracked separately.
-
 The actual finite singleton always has finite caps. These time-dependent attainable spectra characterize a genuine obstruction to further bounding one cap solely from its predecessor height and age.
+
+The complete inverse traversal through d=999,999 visited 36,570,199 nonconstant necklaces, representing 3,636,105,216 distinct phase words. Adding back the constant branches reproduces the earlier independent million-extinction-depth totals of 36,570,200 nonwhite necklaces and 3,636,105,218 configurations including the vacuum. The per-delay histogram counts the initial constant-black d=0 case as well. No earlier height above 17 has unbounded later caps in these elapsed times. Run `node check-million-extinction-caps.mjs 999999` to reproduce the JSON, including 1,100 progress checkpoints. This is an exhaustive finite enumeration with two independent shorter cross-checks. The equivalence connecting the spectrum to exact cap attainability is given above.
