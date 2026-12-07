@@ -43,3 +43,72 @@ Values at \(X=0\) do not affect this inequality. In particular the actual finite
 Sending \(K\to\infty\) proves the claimed uniform lower separation. The sign observation here needs no additional randomness, independent tags or varying thresholds. The [earlier bounded scalar test](AngularFiltrationWiener.md) works with a single full-window intensity; this version uses the two disjoint rank groups and exactly their colored triple-pairing identity.
 
 The [native polynomial audit](verify_angular_sign.py) tests 424 disjoint rank-colorings on two genuine cubic rows and checks the exact colored third-order identities by integer convolution in both color orders. [Finite receipt](receipts/angular-sign.json). The sign-error bounds above are paper results.
+
+## A perfectly separated fair phase
+
+There is a phase observation with maximal binary separation, valid on the same windows. Form the complex polynomial
+\[
+ G(z)=\sum_{i\text{ left},j\text{ right}}c_j\overline{c_i}\,z^{a_j-a_i}.
+\]
+Its boundary values are \(V\overline U\) and its lowest exponent is exactly \(b=a_{2r}-a_r>0\). This smallest gap comes from one pair. Include all roots of \(G\) inside the open unit disk, with multiplicities, and define its finite Blaschke product
+\[
+ I(z)=\prod_{|\alpha|<1}\frac{z-\alpha}{1-\bar\alpha z}.
+\]
+The product includes the \(b\) zero roots, so \(I(z)=z^b J(z)\) where \(|J(z)|\le1\) in the disk. The remaining factor \(O=G/I\) is a polynomial and \(|O|=|G|\) on the circle, including at possible boundary zeros. Both \(G\) and \(I\) are unchanged by a common translation of all original integer frequencies.
+
+The continuous phase \(I(e(\theta))\) is **exactly Haar on the circle** for every input: its positive power moments are the constant terms of \(I^m\), all zero. Its negative moments are their conjugates. Predict the fair bit \(1_{\{\operatorname{Re}I(e(\theta))>0\}}\) from the same terminal cells.
+
+Under a uniform cubic cap, the phase itself is predictable in mean square:
+\[
+ \mathbb E|I(e(\theta))-P_q[I(e(\theta))]|^2\longrightarrow0
+\]
+uniformly over \(k\ge d\) as \(d\to\infty\). Its fair sign bit therefore has error tending to zero. On an unbounded-price row the extracted rectangles, for which \(b/q\to\infty\), instead have **conditional full phase law tending to Haar in \(L^2\) density, uniformly on every interval of length at least \(1/q\)**. Thus every terminal cell, including a cell selected by an observer, gives asymptotically fair error \(1/2-o(1)\). The observation is determined by the finite polynomial. Only its root factorization and the boundary phase enter; no independent auxiliary angles are used.
+
+### The high-gap bound, uniform on each interval
+
+For an angular interval \(K\) of normalized length \(\ell\), and any integer \(m\ge1\), the holomorphic primitive
+\[
+ H_m(z)=\int_0^1 I(tz)^m\,dt/t
+\]
+has \(z H'_m(z)=I(z)^m\) and \(\sup_{|z|\le1}|H_m(z)|\le1/(mb)\). Integration over the two endpoints of \(K\) gives
+\[
+ \left|\ell^{-1}\int_K I(e(\theta))^m\,d\theta\right|\le1/(\pi m b\ell).
+\]
+The conditional pushforward measure thus has square-summable Fourier coefficients. By the Fourier isometry it has a density; uniqueness follows by equality on the trigonometric polynomials. Counting both signs of \(m\) gives the explicit bound
+\[
+ \left\|\frac{d\mathcal L(I(e(\theta))\mid\theta\in K)}{d\mathrm{Haar}}-1\right\|_2
+ \le\frac1{\sqrt3\,b\ell}.
+\]
+In particular the conditional probability of its half-circle bit is within \(1/(2\sqrt3\,b\ell)\) of one half. This conclusion uses ordinary angular intervals and allows arbitrary placement and endpoints.
+
+### The low-frequency bound for the inner factor
+
+Let \(\rho=e^{-1/q}\) and \(P_\rho\) denote Poisson averaging on the circle. Since distinct cross gaps index the coefficients of \(G\), its boundary squared norm is one and
+\[
+ 1-\|G(\rho\,\cdot)\|_2^2
+ \le \frac2q\sum_{ij}|c_i|^2|c_j|^2 (a_j-a_i)
+ \le \frac{C_D}d .
+\]
+The last inequality uses \(\sum_{2r\le j\le N} j^{-1}a_j\le D\sum_{j\le N}j^2\le C D N^3\) and the right group's squared normalization denominator of order \(d\). The same estimate bounds \(\|G-G(\rho\,\cdot)\|_2^2\). In particular \(G(\rho\,\cdot)\) shares the full-circle weak limit \(Z_2\overline Z_1\), which gives no mass to zero.
+
+By the Poisson formula and Cauchy applied to the polynomial \(O\),
+\[
+ |G(\rho z)|^2\le |I(\rho z)|^2 P_\rho(|G|^2)(z),\qquad |z|=1.
+\]
+The nonnegative difference \(P_\rho(|G|^2)-|G(\rho\,\cdot)|^2\) has integral at most \(C_D/d\). On the event \(|G(\rho z)|^2>\tau\), the displayed inequality bounds \(1-|I(\rho z)|^2\) by that difference divided by \(\tau\). On its complement bound by one. Letting \(d\to\infty\) and then \(\tau\downarrow0\) proves \(1-\|I(\rho\,\cdot)\|_2^2\to0\), with no assumption on the locations of the complex roots.
+
+The analytic Fourier coefficients \(d_m\) of \(I\) satisfy \(\sum|d_m|^2=1\). The last estimate says \(\sum_m(1-e^{-2m/q})|d_m|^2\to0\). For any \(|u|\le1/q\), \(|e(mu)-1|^2\le C(1-e^{-2m/q})\); integrating the same-cell pair difference now proves the mean-square prediction statement. The half-circle boundary has uniformly negligible neighborhoods because the full-circle law of the inner phase is exactly Haar, so mean-square phase prediction also predicts its sign. This completes the fair-phase equivalence.
+
+### Quantitative information in the fair phase
+
+For a fixed cubic cap \(D\) the mean-square phase prediction error is \(O_D(d^{-1/10})\), the sign error is \(O_D(d^{-1/30})\), and the mutual information between the phase and terminal cell is at least \((\log d)/20-O_D(1)\) in natural logarithms. On the extracted expensive rectangles the mutual information is at most \(1/(3(b/q)^2)\). These are bounds on one continuously uniform phase, not on externally supplied randomness.
+
+For the small-ball rate, apply the [quantitative real projection estimate](QuantitativeOctaveIncidences.md) uniformly to all rotations of a normalized lane \(S\); its physical octave energy is \(O_D(1/d)\). For \(0<s\le1\) use \(1_{|S|\le s}\le e\exp(-|S|^2/s^2)\). The latter Gaussian is an average of the characteristic functions of two-dimensional projections at a Gaussian frequency of typical length \(O(1/s)\). The standard complex Gaussian comparison is \(O(s^2)\), while the mean projection error is
+\[
+ O_D\!\left(d^{-1/4}(s^{-2}+s^{-3})+d^{-1/2}s^{-4}\right).
+\]
+This follows by integrating the explicit polynomial projection error against that Gaussian. Set \(s=d^{-1/20}\) to get \(\mathbb P(|S|\le2s)=O_D(d^{-1/10})\) (enlarge constants for small \(d\)). Apply this to each independent-support lane, with no finite-row independence assumption. The probability that \(|G(\rho z)|\le s^2\) is \(O_D(d^{-1/10}+1/(ds^4))\) by the earlier radial mean-square error. Taking \(\tau=s^4\) in the Poisson variance argument gives \(1-\|I(\rho\,\cdot)\|_2^2=O_D(d^{-1/10})\), hence the same bound for cell prediction error. The Haar phase has probability \(O(t)\) to lie within distance \(t\) of the half-circle boundary. Choosing \(t=d^{-1/30}\) yields the stated sign error.
+
+For the entropy estimate, project the conditional mean to a nearest unit complex phase. The squared circular error (shortest signed angle measured in turns) has expectation \(O_D(d^{-1/10})\), by the elementary comparison of chord and shorter arc length. Conditional on the cell, this wrapped error has the same differential entropy as the original phase. Its entropy is at most that of a real normal with the same second moment; averaging and using concavity of the logarithm gives the desired information lower bound because the unconditional phase is uniform on an interval of length one. In the large-gap case the conditional density in each cell has squared chi-square distance from the uniform law at most \(q^2/(3b^2)\); \(x\log x\le x(x-1)\) bounds the relative entropy by this quantity. Averaging over cells completes the upper bound.
+
+The extended validator checks 459 exact rational inner-factor and Poisson inequalities and 30,240 exact half-circle predictions for monomial phases on shifted grids. The entropy comparison used here is the [Gaussian maximum-entropy bound](https://people.csail.mit.edu/madhu/ST06/scribe/L15_bcroy_main.pdf#page=3).
