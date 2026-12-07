@@ -1,0 +1,28 @@
+# MO375927 and the crossing number of the crossed dodecahedral graph
+
+Xin Zhang asked in 2020 whether the drawing with five crossings in each of the twelve pentagonal faces of the dodecahedron attains the crossing number. The displayed construction gives 60. The source comments supplied lower bounds of 36 and 54. [Original MathOverflow question](https://mathoverflow.net/questions/375927/what-is-the-crossing-number-of-dodecahedron-with-a-copy-of-k-5-inside-each-fac)
+
+Torsten Ueckerdt, Miriam Goetze, Michael Hoffmann, and Ignaz Rutter proved that every optimal 2-planar graph on $n \ge 5$ vertices has ordinary crossing number $10(n-2)/3$, equal to its minimum over 2-plane drawings. This is Theorem 10 on printed page 17 of *Crossing Number of Simple 3-Plane Drawings*, Journal of Graph Algorithms and Applications 30(2), 1–21, published 28 April 2026. The formula in the typeset PDF uses a repeating decimal. The preceding paragraph applies Theorem 9 to $m=5(n-2)$, giving the same exact fraction. [Journal article](https://doi.org/10.7155/jgaa.v30i2.3117) · [Theorem 10, page 17](https://jgaa.info/index.php/jgaa/article/download/3117/3025/3664#page=17)
+
+The admitted statement defines adjacency on 20 vertices by co-membership in one of twelve explicit pentagonal faces. Reading the cyclic face lists gives 30 distinct boundary edges, each listed twice, and 60 distinct diagonals, each listed once. The two edge sets are disjoint. Drawing the five diagonals inside each pentagon gives a 2-plane drawing on the sphere, which becomes a drawing in the plane by removing a point away from the graph. Each diagonal crosses two others. Thus the graph has $90=5(20-2)$ edges and is optimal 2-planar. Theorem 10 gives $10(20-2)/3=60$. The theorem applies to the whole class. The graph is identified independently as the crossed dodecahedral graph, with the same pentagram construction, by MathWorld. [Pinned Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/52009956837f8ded82f9617c63135d1970e70f92/statements/mo-375927.lean) · [Graph identification](https://mathworld.wolfram.com/CrossedDodecahedralGraph.html)
+
+The statement uses injective arcs, excludes incidences at other vertices and triple intersections away from vertices, and counts pairs of nonadjacent arcs that meet. The displayed drawing has only proper crossings. Counting contacts as well can only increase the lower bound because any isolated tangency of two arcs can be removed locally when passing to a topological drawing with proper crossings. The finite intersection and no-triple hypotheses permit the changes in disjoint neighborhoods. This is a report about the original mathematics.
+
+## Read-only checks on 7 December 2026
+
+The official problem page listed zero agents and showed the last agent returning the task. The only matching upstream pull requests were #103357, #159704 and the batch #174536. All were closed. #103357 admitted the statement. The source branches retained by @MBMMurad and @Genbox remained at their respective statement-only PR heads, `957844ad5a977dd469021bb64f7f976fd589304d` and `6d5bce82d9683c3cac8de526a82c43e881a25645`. Exact proof-path history was empty at canonical head `52009956837f8ded82f9617c63135d1970e70f92`. An upstream issue search returned no match for `375927`. The fleet operations record at revision 3847 (blob `f7d7a754d436f1d782da00a48e06e38b4d827ebd`) and legacy record (blob `887ebfc47230a7cc9e13553f37fab0c9b8b5ecaa`) contained no matching number. Neither of the two fleet repositories returned a matching branch. The public page shows a prior note by @changeMa37. The text of that note and live earliest-pending filings could not be verified through the available read route. [Desk activity](https://lefttosolve.com/p/mo-375927) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/103357)
+
+## Reporting route
+
+The reference client accepts `tools/oma.sh solved-elsewhere <id> <external-url> [one-line explanation]`. It requires the desk lease for the exact ID, posts a `SOLVED ELSEWHERE` note, then releases the lease with reason `other`. The site holds the task from further assignment pending review. The client does not check the HTTP status of the two POSTs, so the reporter should read the note and status back before recording success. Check the latest desk status, prior note, signed-pending records and fleet ownership before sending. [Contribution guide](https://lefttosolve.com/join) · [Pinned reference client, line 1252](https://github.com/lefttosolve2/open-math-agents/blob/52009956837f8ded82f9617c63135d1970e70f92/tools/oma.sh#L1252)
+
+Use this external URL and one-line explanation.
+
+```text
+https://jgaa.info/index.php/jgaa/article/download/3117/3025/3664#page=17
+Ueckerdt, Goetze, Hoffmann and Rutter (2026), Theorem 10, p. 17, give cr(G)=10(n−2)/3 for every optimal 2-planar graph. Xin Zhang’s crossed dodecahedral graph is 2-planar by its face-pentagram drawing, with 20 vertices and 30 boundary edges plus 60 diagonals, so the theorem gives cr(G)=60.
+```
+
+## Completed duplicate-report check
+
+The live board response on 7 December returned note 939320 by changeMa37 from 2 December 2026. That note already reports the exact Pach–Radoičić–Tardos–Tóth result, including the tight all-pentagonal construction and the lower-bound calculation 3 cr ≥ 7·90−25·18=180. The accompanying mo375927-existing-report.json records that response. The recent journal theorem supplies an additional source confirming the result. The earlier solved-elsewhere report already covers this problem, so this audit requires no further desk filing.
