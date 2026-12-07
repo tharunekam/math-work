@@ -2516,6 +2516,19 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       PYTHONUTF8: '1'
     steps:
+      - name: Retire the superseded concrete-product probe only while unallocated
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47723179585"
+          state=$(gh api "$old" --jq '[.head_branch,.head_sha,.status] | join("/")')
+          if [[ "$state" == "research/math-fleet/w406/9dbe1edf73317c16d956b5fe2c5f5aa518aea931/queued" ]]; then
+            gh api "$old/jobs?per_page=100" > concrete-product-jobs.json
+            if jq -e 'any(.jobs[]; .id == 146315316782 and .status == "queued") and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' concrete-product-jobs.json >/dev/null; then
+              gh api --method POST "$old/cancel" --silent
+            fi
+          fi
       - name: Preserve an allocated independent depth check and reuse its work
         id: prior
         env:
@@ -2549,7 +2562,7 @@ jobs:
       - name: Read the worker's exact mathematical statements and certificates
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 43b03e9ea5b3a6f4791e522da27de786e6f0fedd
+          ref: 855e9558666ae8f9b9d0053f1ebdb6161e3aea25
           path: work
           persist-credentials: false
           sparse-checkout: |
@@ -2560,6 +2573,7 @@ jobs:
             research/math-fleet/workers/w406/positive/fallback/smallest
             research/math-fleet/workers/w406/positive/compact-release/proofs
             research/math-fleet/workers/w406/positive/compact-release/predict-cutoffs/terminal-threshold
+            research/math-fleet/workers/w406/positive/fallback/separate-rows/subset-pruning
             research/math-fleet/workers/w406/positive/evaluator
             research/math-fleet/workers/w406/zero/direct
             research/math-fleet/workers/w406/zero/frontier
@@ -2653,6 +2667,27 @@ jobs:
       - name: Compile the height obstructions and all six forced children of the registered parent
         if: steps.prior.outputs.depth == 'true'
         run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/check-depth.py "$GITHUB_WORKSPACE"
+      - name: Check the two independent positive arithmetic projections on the installed Lean toolchain
+        if: always() && (steps.bridge.outcome == 'success' || steps.bridge.outcome == 'failure')
+        continue-on-error: true
+        working-directory: formal
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          base = pathlib.Path("../work/research/math-fleet/workers/w406/positive/fallback/separate-rows/subset-pruning").resolve()
+          results = pathlib.Path("../results")
+          verdicts = []
+          for name in ["ScaledPrices.lean", "SubsetPilot.lean"]:
+              source = base / name
+              argv = ["timeout", "--kill-after=10s", "360", "lake", "env", "lean", "-DwarningAsError=true", str(source)]
+              ret = subprocess.run(argv, capture_output=True, text=True)
+              (results / (name + ".log")).write_text(ret.stdout + ret.stderr)
+              verdicts.append({"source": name, "sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "argv": argv, "exit": ret.returncode, "stdout": ret.stdout, "stderr": ret.stderr})
+              print(name, ret.returncode, (ret.stdout + ret.stderr)[-1800:], flush=True)
+          (results / "positive-projections.json").write_text(json.dumps(verdicts, indent=2) + "\n")
+          raise SystemExit(int(any(row["exit"] != 0 for row in verdicts)))
+          PY
       - name: Preserve commands, unabridged Lean output and kernel axiom dependencies
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
