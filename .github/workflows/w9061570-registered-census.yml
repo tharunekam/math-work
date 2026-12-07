@@ -1,0 +1,27 @@
+name: W9061570 registered-step filing census
+on:
+  push:
+    branches: [research/math-fleet/w9061570]
+    paths:
+      - research/math-fleet/workers/w9061570/research/filing/dec7_candidate_guard.py
+      - .github/workflows/w9061570-registered-census.yml
+permissions:
+  contents: read
+jobs:
+  sites:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061570/research/filing/dec7_candidate_guard.py
+          sparse-checkout-cone-mode: false
+      - name: Read original signed records and exact public cards
+        run: python research/math-fleet/workers/w9061570/research/filing/dec7_candidate_guard.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registered-step-live-public-records
+          path: live-filing-guard.json
+          if-no-files-found: error
