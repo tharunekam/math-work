@@ -25,7 +25,7 @@ theorem trace_size : U.card=8 := by
 theorem radial_size {b : ℝ} (bn : b≠0) : (R b).card=8 := by
   have injective : Function.Injective (fun t : ℝ => 1+b^2-b*t) := by
     intro v w e
-    exact mul_left_cancel₀ bn (sub_right_injective e)
+    exact mul_left_cancel₀ bn (show b*v=b*w by linear_combination -e)
   unfold R
   rw [Finset.card_image_of_injective _ injective,trace_size]
 
@@ -104,8 +104,7 @@ theorem force (D I : Finset ℝ) (b : ℝ) (bn : b≠0) (nu : b^2≠1)
     obtain ⟨t,ht,e⟩ := Finset.mem_image.mp inR
     refine Finset.mem_image.mpr ⟨t,ht,?_⟩
     change 1+(b⁻¹)^2-b⁻¹*t=z
-    field_simp [bn]
-    nlinarith [e]
+    field_simp [bn] <;> nlinarith [e]
   have ni : (b⁻¹)^2≠1 := by
     intro e
     apply nu
