@@ -1,0 +1,7 @@
+# Further direction bounds
+
+The native search on the 881 new two-exchange representatives identifies a sharp maximum of 108, attained on 674. The 1,761 representatives with a unique 405-edge deletion have maximum 109, attained on ten. The 2,608 canonical representatives from 16,767 saturated-335 extension records give maximum 109 on 22. Taking the union of the input words leaves 4,887 distinct labelled words, with precisely 32 at 109 and zero at 110. Each input was rechecked to have 484 edges and no tetrahedron. The three input Git objects, output hashes, thresholds and witnesses are recorded in extended-rosters.json.
+
+For the still unclassified E484/A113 case, writing ordinary degree as 80+g and outdegree as 6+u, cloning the vertex produces 570+g+u ordinary triples on 19 colours. The established ordinary bound of 574 yields g+u≤4. Across all tested outdegree histograms this removes 43,094 local option occurrences. All 61 histograms still pass the relaxed marked-vertex sum equations. Applying the independent one-weight rational upper bound to the remaining options removes zero more. The reduced profiles are necessary conditions for a template.
+
+The independently replayed fifteen-vertex E274 roster has 280 representatives. Exactly 265 admit 75 arcs and none admits 76. Compile arc-filter.c from the adjacent ordinary-485-486 directory and run it at order 15 with each threshold on ordinary274.txt (SHA256 6ee9dd88f072b0959161b5f8d42242c657fda59be122ec384341e39c2e34f91e).
