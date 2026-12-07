@@ -72,7 +72,8 @@ theorem index_of_old {r : Model} {t d : ℝ} (four : r.palette.length=4)
   obtain ⟨i,hi,ei⟩ := List.mem_iff_getElem.mp hz
   refine ⟨i,by omega,?_⟩
   have e : r.palette.getD i zero=z := by simpa [List.getD_eq_getElem?_getD,hi] using ei
-  exact e ▸ ⟨closed z hz,eq⟩
+  rw [e]
+  exact ⟨closed z hz,eq⟩
 
 end Erdos132.FieldSpoke.PlaneFrame
 
