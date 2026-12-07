@@ -1,0 +1,128 @@
+name: W9061570 private prime factors on registered windows
+on:
+  push:
+    branches: [research/math-fleet/w9061570]
+    paths:
+      - '.github/workflows/w9061570-private-windows.yml'
+      - 'research/math-fleet/workers/w9061570/research/r2/CompositeWindow*.lean'
+      - 'research/math-fleet/workers/w9061570/research/r2/private/**'
+concurrency:
+  group: w9061570-private-windows
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061570/research
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Replay the private-prime certificate on the two original quotient families
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          src="$GITHUB_WORKSPACE/worker/research/math-fleet/workers/w9061570/research/r2/private"
+          python3 "$src/verify_private.py" "$src/certificate-128.json" | tee result/python.stdout
+          node "$src/verify_private.mjs" "$src/certificate-128.json" | tee result/node.stdout
+          python3 - "$src" <<'PY'
+          import json, sys
+          from pathlib import Path
+          source = Path(sys.argv[1])
+          p = json.load(open("result/python.stdout"))
+          j = json.load(open("result/node.stdout"))
+          expected = json.load(open(source / "receipt.json"))
+          expected.pop("negative_controls")
+          assert j == expected
+          assert p == {"sites": j["sites"], "distinct_private_primes": j["primes"],
+                       "prime_site_checks": j["prime_site_checks"],
+                       "largest_prime": j["largest_prime"], "progression_digits": j["period_digits"]}
+          PY
+      - name: Install exact Lean and pinned Mathlib artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          src=worker/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $src" | sha256sum -c
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C formal rev-parse HEAD:FormalConjectures/OEIS/67599.lean)" = 580394f0b1dfc5765a4eb2a1d4fa0bae9acdb5a9
+          bash "$src" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile exact helper source and audit axiom closures
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          dir=../worker/research/math-fleet/workers/w9061570/research
+          for mod in CompositeWindows CompositeWindowSuite PrivateWindows RegisteredPrivate; do
+            src="$dir/r2/$mod.lean"
+            case "$mod" in
+              PrivateWindows)
+                src="$dir/r2/private/$mod.lean"
+                decls='common_same_slope common_mixed_slope private_suite' ;;
+              RegisteredPrivate)
+                src="$dir/r2/private/$mod.lean"
+                decls='coefficient_pos coefficient_strict site_identity site_zero same_bound mixed_bound bounded_collision registered_private' ;;
+              CompositeWindows)
+                decls='euler_multiple quotient_shift base_coprime prime_on_refinement' ;;
+              CompositeWindowSuite)
+                decls='quotient_fresh fresh_shift finite_suite quotient_identity first_eq second_eq first_available second_available registered_windows' ;;
+            esac
+            cp "$src" "$mod.lean"
+            git hash-object "$mod.lean" > "../result/$mod.source-git"
+            for decl in $decls; do
+              printf '\n#print axioms W9061570.CompositeWindows.%s\n' "$decl" >> "$mod.lean"
+            done
+            echo "lake env lean -DautoImplicit=false -o $mod.olean $mod.lean" > "../result/$mod.command"
+            set +e
+            lake env lean -DautoImplicit=false -o "$mod.olean" "$mod.lean" > "../result/$mod.stdout" 2>&1
+            status=$?
+            set -e
+            echo "$status" > "../result/$mod.exit"
+            cat "../result/$mod.stdout"
+            test "$status" -eq 0
+            mkdir -p .lake/build/lib/lean
+            cp "$mod.olean" .lake/build/lib/lean/
+            if grep -E 'sorryAx|: (error|warning):' "../result/$mod.stdout"; then exit 1; fi
+            python3 - "$mod" $decls <<'PY'
+          import pathlib, re, sys
+          name, *names = sys.argv[1:]
+          raw = pathlib.Path(f"../result/{name}.stdout").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for decl in names:
+              fullname = "W9061570.CompositeWindows." + decl
+              s = re.search(r"'" + re.escape(fullname) + r"' depends on axioms: \[([^\]]*)\]", raw)
+              if s is None:
+                  assert f"'{fullname}' does not depend on any axioms" in raw
+              else:
+                  assert {v.strip() for v in s.group(1).split(",")} <= allowed
+          PY
+          done
+          echo "$GITHUB_SHA" > ../result/worker-commit
+      - name: Archive checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061570-private-windows-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
