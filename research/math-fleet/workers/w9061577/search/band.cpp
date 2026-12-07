@@ -52,33 +52,51 @@ static Poly polyGcd(Poly a,Poly b,u64 p){
     if(!a.empty()){const u64 inv=inverse(a.back(),p);for(auto& v:a)v=mulmod(v,inv,p);}
     return a;
 }
-// Arithmetic in F_p[X]/(X^3-X-N).
-static CubicResidue product(CubicResidue a,CubicResidue b,u64 p,u64 N){
-    if(p<=2000000000ULL){
-        const u64 m3=(a[1]*b[2]+a[2]*b[1])%p,m4=a[2]*b[2]%p;
-        return {(a[0]*b[0]+N*m3)%p,(a[0]*b[1]+a[1]*b[0]+m3+N*m4)%p,
-                (a[0]*b[2]+a[1]*b[1]+a[2]*b[0]+m4)%p};
+// Montgomery coordinates eliminate variable-divisor divisions inside the cubic-power loop.
+// Every supported p is < 10^12; even a sum of three products is < 2^64*p.
+struct CubicField {
+    const u64 p;
+    u64 negativeInverse,one,rSquared,constant;
+    CubicField(u64 modulus,u64 target):p(modulus){
+        u64 inv=1;
+        for(int i=0;i<6;i++)inv*=2-p*inv;
+        negativeInverse=0-inv;
+        one=(static_cast<u128>(1)<<64)%p;
+        rSquared=static_cast<u128>(one)*one%p;
+        constant=encode(target%p);
     }
-    const auto m=[p](u64 x,u64 y){return mulmod(x,y,p);};
-    const u64 m3=(m(a[1],b[2])+m(a[2],b[1]))%p,m4=m(a[2],b[2]);
-    return {(m(a[0],b[0])+m(N,m3))%p,(m(a[0],b[1])+m(a[1],b[0])+m3+m(N,m4))%p,
-            (m(a[0],b[2])+m(a[1],b[1])+m(a[2],b[0])+m4)%p};
-}
-static CubicResidue power(CubicResidue a,u64 k,u64 p,u64 N){
-    CubicResidue b{1,0,0};
-    while(k){if(k&1)b=product(a,b,p,N);k>>=1;if(k)a=product(a,a,p,N);}
-    return b;
-}
+    inline u64 reduce(u128 t)const{
+        const u64 m=static_cast<u64>(t)*negativeInverse;
+        const u64 r=static_cast<u64>((t+static_cast<u128>(m)*p)>>64);
+        return r>=p?r-p:r;
+    }
+    inline u64 encode(u64 x)const{return reduce(static_cast<u128>(x)*rSquared);}
+    inline u64 add(u64 x,u64 y)const{const u64 z=x+y;return z>=p?z-p:z;}
+    inline CubicResidue times(const CubicResidue& a,const CubicResidue& b)const{
+        const auto w=[](u64 x,u64 y){return static_cast<u128>(x)*y;};
+        const u64 m3=reduce(w(a[1],b[2])+w(a[2],b[1])),m4=reduce(w(a[2],b[2]));
+        return {reduce(w(a[0],b[0])+w(constant,m3)),
+                add(reduce(w(a[0],b[1])+w(a[1],b[0])+w(constant,m4)),m3),
+                add(reduce(w(a[0],b[2])+w(a[1],b[1])+w(a[2],b[0])),m4)};
+    }
+    CubicResidue power(u64 shift,u64 k)const{
+        CubicResidue a{encode(shift),one,0},b{one,0,0};
+        while(k){if(k&1)b=times(a,b);k>>=1;if(k)a=times(a,a);}
+        for(auto& x:b)x=reduce(x);
+        return b;
+    }
+};
 static Roots primeRoots(u64 p,u64 target){
     const u64 N=target%p;
     if(p<=31){Roots r;for(u64 z=0;z<p;z++)if(modulo(static_cast<i128>(z)*z*z-z-N,p)==0)r.push_back(z);return r;}
     const Poly f{(p-N)%p,p-1,0,1};
-    auto xp=power({0,1,0},p,p,N);xp[1]=(xp[1]+p-1)%p;
+    const CubicField field(p,N);
+    auto xp=field.power(0,p);xp[1]=(xp[1]+p-1)%p;
     Poly rem=polyGcd(f,Poly(xp.begin(),xp.end()),p);
     if(rem.size()<2)return {};
     Roots result;
     for(u64 shift=0;rem.size()>2&&shift<p;shift++){
-        auto test=power({shift,1,0},(p-1)/2,p,N);test[0]=(test[0]+p-1)%p;
+        auto test=field.power(shift,(p-1)/2);test[0]=(test[0]+p-1)%p;
         Poly h=polyGcd(rem,Poly(test.begin(),test.end()),p);
         if(h.size()<2||h.size()==rem.size())continue;
         Poly q(rem.size()-h.size()+1),a=rem;
@@ -158,13 +176,29 @@ struct Search{
         }
         return roots;
     }
+    using MaskPointers=std::array<const unsigned char*,sieveP.size()>;
+    template<std::size_t I=0>
+    inline void bindMasks(i64 j,MaskPointers& masks)const{
+        constexpr i64 p=sieveP[I];
+        const i64 k=j%p;
+        masks[I]=squareMask[I].data()+(k<0?k+p:k)*p;
+        if constexpr(I+1<sieveP.size())bindMasks<I+1>(j,masks);
+    }
+    template<std::size_t I=0>
+    static inline bool passes(i64 z,const MaskPointers& masks){
+        constexpr i64 p=sieveP[I];
+        const i64 k=z%p;
+        if(!masks[I][k<0?k+p:k])return false;
+        if constexpr(I+1<sieveP.size())return passes<I+1>(z,masks);
+        return true;
+    }
     void scanJ(u64 s,const Roots& roots){
         if(roots.empty())return;
         counts.withRoots++;
         for(int sign:{-1,1}){
             const i64 j=sign*static_cast<i64>(s);
-            std::array<const unsigned char*,16> masks{};
-            for(std::size_t i=0;i<sieveP.size();i++)masks[i]=squareMask[i].data()+modulo(j,sieveP[i])*sieveP[i];
+            MaskPointers masks;
+            bindMasks(j,masks);
             std::array<std::pair<i64,i64>,2> windows{};
             unsigned nWindows=0;
             if(heightMode){
@@ -198,12 +232,7 @@ struct Search{
                     if(z%2==0)z+=static_cast<i64>(s);
                     for(;z<=hi;z+=step){
                         counts.oddZ++;
-                        bool ok=true;
-                        for(std::size_t i=0;i<sieveP.size()&&ok;i++){
-                            const int p=static_cast<int>(sieveP[i]);
-                            const int k=static_cast<int>(z%p);ok=masks[i][k<0?k+p:k];
-                        }
-                        if(!ok)continue;
+                        if(!passes(z,masks))continue;
                         counts.exact++;
                         const i128 Z=z,J=j,T=static_cast<i128>(N)-Z*Z*Z+Z;
                         const i128 num=T-2*J*(J*J-1),den=6*J;
@@ -298,4 +327,5 @@ int main(int argc,char**argv){
     std::cout<<(height?"height ":"range ")<<n<<" "<<jLo<<" "<<jHi<<" "<<zLo<<" "<<zHi<<" unsignedJ="<<c.j
       <<" withRoots="<<c.withRoots<<" oddZ="<<c.oddZ<<" exact="<<c.exact<<" squares="<<c.square
       <<" witnesses="<<c.witnesses<<"\n";
+    return 0;
 }
