@@ -7,7 +7,26 @@ The exact [Erdős 25 statement](https://www.lefttosolve.com/p/Erdos25.erdos_25) 
 * **Arbitrary residues and restricted cofactors.** If \(q=d_qp_q\) with \(p_q\) prime, \((\log D(X))^4=o(\log X)\), and \(\sum_{q\le X,\,d_q>D(X)}1/q=o(1)\), then the delayed survivors have **ordinary natural density** equal to their limiting finite-prefix density. The note gives the proof, the cubic variant when prime digits have bounded multiplicity, and a construction showing where the unconditional counting estimate reaches its limit. [Proof](SoftCofactor.md) · [finite exponential estimates in Lean](SoftGuard.lean).
 * **Coherent residues and polynomial-size representatives.** If every prefix through \(2^{j+1}\) admits an integer representative of size at most \(2^{Cj}\) for a fixed \(C\), then the delayed survivors have their limiting finite-prefix **logarithmic density**. The proof uses a translated divisor-interval estimate, the coherent selected-cell bound, and the unshifted multiples theorem. Other coherent families can be handled without a representative-height bound when prime factors satisfy additional conditions. [Polynomial translates](PolynomialTranslates.md) · [coherent divisor criteria](CoherentEdge.md).
 
-These are mathematical proofs with cited analytic inputs. The Lean developments below verify the specified finite statements separately. No root proof or root PR has been filed.
+The two arguments above are written proofs with cited analytic inputs. The following Lean files formalize a separate density theorem for disjoint congruence classes.
+
+## Kernel-checked density results
+
+For a nonempty indexed family of positive moduli \(q_i\), choose normalized residues \(0\le r_i<q_i\). Suppose each integer belongs to at most one of the full congruence classes. Delete \(n\) in class \(i\) only when \(n\ge q_i\), as in Erdős 25. The survivors then have both natural and logarithmic density
+\[
+1-\sum_i\frac{1}{q_i}.
+\]
+The theorem derives summability of the reciprocal periods from disjointness. The unrestricted root permits overlapping classes.
+
+| Lean source | Proven statement |
+| --- | --- |
+| [SingleRayLimit.lean](SingleRayLimit.lean) | Counts one delayed arithmetic ray in a finite prefix and takes its normalized limit. |
+| [RayNatural.lean](RayNatural.lean) | Disjoint arithmetic rays with first terms \(\ell_i+q_i\) have natural density \(\sum_i 1/q_i\). A finite-subfamily bound supplies the summability needed to take the limit through the series. |
+| [HarmonicRecovery.lean](HarmonicRecovery.lean) | A finite summation identity transfers convergence of prefix means to convergence of harmonic means, including the logarithmic normalization used in the project. |
+| [CanonicalDensityRecovery.lean](CanonicalDensityRecovery.lean) | For every set of natural numbers, `A.HasDensity d` implies `A.HasLogDensity d` in the project's definitions. The proof supplies its own argument for the upstream `proof_wanted` implication. |
+| [DensityRemainder.lean](DensityRemainder.lean) | Removing a disjoint component of known density subtracts that density from the union. The file proves the precise equivalences for the ordinary and logarithmic predicates. |
+| [DisjointSieve.lean](DisjointSieve.lean) | Applies these results to the delayed congruence sieve. When a disjoint remainder is added to the arithmetic rays, existence of logarithmic density is equivalent to its existence for that remainder. |
+
+[AnalyticKernelReplay.json](AnalyticKernelReplay.json) records a fresh replay of these six files and their finite arithmetic companions. It includes the source commit, Git blob IDs, SHA-256 digests, toolchain and dependency revisions, compiler commands, exit codes, output, and axiom dependencies of the 32 inspected declarations. All eight files compiled with zero warnings. The [earlier finite replay](December7KernelReplay.json) is recorded independently.
 
 ## Where an unrestricted counterexample would have to live
 
