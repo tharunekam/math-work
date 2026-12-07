@@ -2,7 +2,7 @@ import WilsonDenseLimits
 import WilsonSmearCompactness
 
 namespace W9061591.WilsonLimits
-open W9061591.WilsonUV Filter Set
+open W9061591.WilsonUV Filter Set TopologicalSpace
 open scoped Topology
 
 theorem iterated_for_separable_tests {J : Type*} [Countable J] (X : J → Type*)
