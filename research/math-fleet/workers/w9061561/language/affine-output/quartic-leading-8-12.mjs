@@ -52,7 +52,14 @@ function forEachMiddleRow(s3,tops,visit) {
         if (u%2===0 || u%5!==0) continue;
         for (let d3=0;d3<10;d3++) {
           const [B3,d4]=decode(-4*u*v,d3);
-          if (B3%5!==0 || 75*s3*s2*s2 > 570*s3*v*v+361*B3) continue;
+          if (B3%5!==0) continue;
+          const left=75*s3*s2*s2, right=570*s3*v*v+361*B3;
+          if (Number.isSafeInteger(left) && Number.isSafeInteger(right)) {
+            if (left>right) continue;
+          } else {
+            const largeBound=570n*BigInt(s3)*BigInt(v)**2n+361n*BigInt(B3);
+            if (75n*BigInt(s3)*BigInt(s2)**2n>largeBound) continue;
+          }
           const ymax=Math.floor((B3/5-2*s2)/s3);
           if (ymax<1) continue;
           visit({u,v,s2,d3,d4,d5,B3,ymax});
