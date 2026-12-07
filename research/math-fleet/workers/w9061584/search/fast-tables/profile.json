@@ -1,0 +1,87 @@
+{
+  "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H3.R1.H1",
+  "worker": "research/math-fleet/w9061584",
+  "baseline": "7bd183c20a1f49a777c59f3cc524cf4caebb7b44",
+  "factorial": {
+    "n": 7001,
+    "termCount": 901,
+    "maxExponent": 6993,
+    "bits": 79334,
+    "hexSha256": "109ecdf096c33950cd60575d351f6c23925f48afa5733e6aeeba2d12827998ed"
+  },
+  "ordinary_expanded": {
+    "nodes": 156936,
+    "crtNodes": 53801,
+    "tailChecks": 58040,
+    "smallPrimeVisits": 259042,
+    "hit": 0,
+    "blockGcd": 101271
+  },
+  "semantics_preserving_floor": {
+    "certified_pairs": 448,
+    "actual_distinct_pairs": 302,
+    "witness_domain": "0 <= i < 64, 2 <= m <= 8",
+    "raw_lookup_multiplications": 1274942,
+    "avoided": 1159609,
+    "cache_calls": 261366,
+    "index": "7*i + (m-2)",
+    "word_layout": "Each 144-bit field contains a low 72-bit product of consecutive primes and a high 72-bit product of each prime minus one. Each scalar page holds 56 fields."
+  },
+  "low_product": {
+    "thresholds": [
+      3,
+      7,
+      13,
+      23,
+      37,
+      53,
+      97
+    ],
+    "upper_bound_requirement": "strictly smaller than the least remaining prime",
+    "expanded": {
+      "nodes": 156936,
+      "crtNodes": 53801,
+      "tailChecks": 22519,
+      "smallPrimeVisits": 123569,
+      "hit": 0,
+      "scanned": 58004,
+      "filtered": 35521,
+      "blockGcd": 67617
+    },
+    "cut_marks": 194,
+    "roots": 42
+  },
+  "two_budget_plus_low_product": {
+    "roots": 42,
+    "marks": 142,
+    "stats": {
+      "nodes": 109438,
+      "crtNodes": 38927,
+      "tailChecks": 15350,
+      "smallPrimeVisits": 94259,
+      "hit": 0,
+      "scanned": 38803,
+      "screen": 23659,
+      "blockGcd": 51603
+    }
+  },
+  "formal_status": "Independent integer replay. Record native Lean timing, diagnostics, and stock acceptance separately.",
+  "literal_replay": {
+    "primes_source_sha256": "54b38ff1476937d46801ab3f64fd3c9fadac2f3fc30c83f85fb5ca258e1aaf38",
+    "factorial_module_sha256": "9c429ef1aa01cdbe0f1e141bf31cd79c41cf811ef85444622b22efa4090c1774",
+    "prime_lookup_tokens": 393,
+    "parsed_prime_lookup_tokens": 393,
+    "prime_fields": 901,
+    "packed_primality_and_all_valuations_verified": true,
+    "maximum_exponent": 6993
+  },
+  "factorial_module": {
+    "sharded_utf8_bytes": 82470,
+    "sharded_sha256": "5260df93024d8b90cac33437ce45647d753f2f969324565d52241e4831c78a8d",
+    "unsharded_template_sha256": "9c429ef1aa01cdbe0f1e141bf31cd79c41cf811ef85444622b22efa4090c1774",
+    "lhs_blocks": 64,
+    "rhs_blocks": 128,
+    "native_wall_seconds": 26.61,
+    "native_user_seconds": 13.5
+  }
+}
