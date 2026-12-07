@@ -67,7 +67,10 @@ theorem edit_forced (k N t r s e : Nat) (more : reserve k t<N) (split : r+s≤t)
     _ ≤ (pivot k r*(2*e+N))*2^s := Nat.mul_le_mul_right _ density
     _ = (pivot k r*2^s)*(2*e+N) := by ac_rfl
     _ < _ := Nat.mul_lt_mul_of_pos_right cap pos
-  exact Nat.lt_of_mul_lt_mul_left h
+  by_cases good : N*2^s < 2*e+N
+  · exact good
+  have opposite := Nat.mul_le_mul_left N (show 2*e+N ≤ N*2^s by omega)
+  omega
 
 end Erdos77PivotReserve
 
