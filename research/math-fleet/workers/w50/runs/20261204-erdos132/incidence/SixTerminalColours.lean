@@ -4,6 +4,9 @@ public import Init
 public section
 namespace Erdos132.SixTerminalColours
 
+set_option maxRecDepth 30000
+set_option maxHeartbeats 4000000
+
 abbrev Site := Fin 6
 abbrev Colouring := Site → Site → Bool
 
@@ -76,7 +79,8 @@ private theorem framed {e : Colouring} (sym : ∀ i j, e i j=e j i)
     List.nodup_nil,and_true,or_false,not_or] at nd
   have redOutside {u v w : Site} (hu : Away u a b c) (hv : Away v a b c)
       (hw : Away w a b c) (uv : u≠v) (uw : u≠w) (vw : v≠w) : e u v=r := by
-    by_contra un
+    apply Classical.byContradiction
+    intro un
     have cut := opposite un
     have cu := opposite (unused u hu)
     have cv := opposite (unused v hv)

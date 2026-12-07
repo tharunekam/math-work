@@ -38,13 +38,13 @@ theorem choices_of_sublist {xs ys : List Nat} (h : xs.Sublist ys) :
     xs ∈ choices xs.length ys := by
   induction h with
   | slnil => simp [choices]
-  | @cons a xs ys h ih =>
+  | @cons xs ys a h ih =>
     cases xs with
     | nil => simp [choices]
     | cons x ts =>
       change x::ts ∈ choices (ts.length+1) ys ++ _
       exact List.mem_append_left _ ih
-  | cons₂ a h ih =>
+  | cons_cons a h ih =>
     change _ ∈ _ ++ (choices _ _).map (a::·)
     exact List.mem_append_right _ (List.mem_map.mpr ⟨_,ih,rfl⟩)
 
@@ -53,8 +53,8 @@ theorem choices_of_sublist {xs ys : List Nat} (h : xs.Sublist ys) :
 
 @[expose] def admissible (r : Root) (stars : List Nat) : Bool :=
   let t := 11-r.size
-  decide (r.observed stars 4 ≤ 7 ∧
-    ((List.range 4).map fun c => 12-r.observed stars c).foldl (·+·) 0 ≤ t*(t-1)/2)
+  decide (observed r stars 4 ≤ 7 ∧
+    ((List.range 4).map fun c => 12-observed r stars c).foldl (·+·) 0 ≤ t*(t-1)/2)
 
 @[expose] def hasPair (p : Pair) (words : List Nat) : Bool := words.contains p.1 && words.contains p.2
 
@@ -67,8 +67,10 @@ theorem hit {r : Root} {g : RadiusClass} (safe : covered r g=true)
     (quota : admissible r ws=true) : ∃ p∈g.forbidden, p.1∈ws ∧ p.2∈ws := by
   have mem := choices_of_sublist subset
   rw [size] at mem
-  have check := List.all_eq_true.mp safe ws mem
-  simp only [quota,Bool.not_true,Bool.false_or] at check
+  have check : (!admissible r ws || g.forbidden.any (fun p => hasPair p ws)) = true :=
+    List.all_eq_true.mp safe ws mem
+  rw [quota] at check
+  change g.forbidden.any (fun p => hasPair p ws)=true at check
   obtain ⟨p,hp,kept⟩ := List.any_eq_true.mp check
   exact ⟨p,hp,by simpa [hasPair] using kept⟩
 

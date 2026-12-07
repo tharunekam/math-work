@@ -69,7 +69,7 @@ theorem quartic_irreducible {p : ℤ[X]} (hm : p.Monic) (dg : p.natDegree=4)
 
 theorem rational_irreducible {p : ℤ[X]} (hm : p.Monic) (hi : Irreducible p) :
     Irreducible (p.map (Int.castRingHom ℚ)) :=
-  hm.isPrimitive.irreducible_iff_irreducible_map_cast.mp hi
+  (Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast hm.isPrimitive).mp hi
 
 /-- Distinct reduced rational polynomials have distinct values at every real
 root of the chosen irreducible modulus. -/
