@@ -1,0 +1,21 @@
+# Full five-input signatures with the third coefficient unrestricted
+
+Fix one of the twelve five-input lists in the companion census. Suppose positive integers a<b<c give squares at all five inputs, and b≤5000. Precisely eleven source models fit this bound, and each is the only solution for its own input list. Sadowski’s t=9932 list has no solution under this bound. The coefficient c has no upper bound.
+
+## Local restrictions
+
+Write N_i(a)=1+h_i a. For a prime p let ε_i(a) be its valuation modulo 2 and record the squareclass of the unit part of N_i(a) over the p-adic integers. At odd p one unit bit, its Legendre symbol, suffices. At 2 the odd residue modulo 8 supplies two unit bits. Multiplication of squareclasses adds the resulting bits modulo 2, independently at the five inputs. Every coefficient therefore has a short bit vector at each chosen prime.
+
+For every residue c modulo p^e the verifier records all five-tuples of local squareclasses d_i for which 1+h_i c belongs to d_i times a square modulo p^e. It enumerates the residue squares directly and includes zero. A solution can only use a pair whose bitwise sum is one of the permitted five-tuples. Indeed after removing the square factors from N_i(a)N_i(b), the original requirement becomes 1+h_i c=d_i y_i² with squarefree d_i. The local unit representatives used in the finite test differ from this global d_i by unit squares.
+
+We apply a separate Jacobi-symbol test at the primes of the coefficient columns. Fix i≠j and one of A=a,b. Put T=h_i(h_i−h_j)N_j(a)N_j(b). Starting from N_i(A), repeatedly divide by its gcd with 2(b−a)T until the odd denominator n is coprime to that factor. For every prime p of odd exponent in n, p divides exactly one of N_i(a),N_i(b) to odd exponent, and consequently divides 1+h_i c. Substituting c≡−1/h_i modulo p into the j-th equation shows that T is a nonzero square modulo p. Thus the Jacobi symbol (T/n) must be +1. This test does not require factoring n.
+
+For the remaining pairs the verifier factors the few surviving column values. It verifies prime factors recursively from complete factorizations of p−1 by the Lucas–Pocklington criterion. The modular identity and gcd checks certify that every prime factor of p−1 occurs to full exponent in the order of some unit. At an odd p dividing a squarefree d_i, the residue c₀=−1/h_i modulo p is forced. Unit d_j require (1+h_j c₀)d_j to be a square modulo p. A zero value forces 1+h_j c to vanish modulo p². For p dividing d_j the next lift c=c₀+p u requires ((1+h_j c₀)/p+h_j u)(d_j/p) to be a square modulo p. Enumerating feasible lifts or rejecting inconsistent fixed lifts yields further necessary conditions.
+
+## The remaining coefficient pairs
+
+There are 149,970,000 source/pair configurations. Exactly 59 survive these necessary tests. Of these, 23 pairs are made up of two source coefficients and are covered by the earlier unrestricted one-coefficient replacement graph. The other 36 are listed with complete multipliers and input order in the replay. Thirty-five close via the repository’s existing firstSieve function with all five local tests present. In total it performs 326 residue tests, terminates with no live orbits, and returns no positive coefficient on those fields.
+
+The remaining case is (a,b)=(5,3480) on the (1,5,26) signature. Its multipliers include 6 at h=1 and 1 at h=24. Hence (12u−v)(12u+v)=23 with u,v positive integers. The unique positive factor pair (1,23) gives u=1 and c=5, outside the ordered coefficient range. This completes the exclusion of every non-source pair.
+
+The verifier divides each stored norm variable by the gcd of its three prescribed heights, retaining integral coefficients, then intersects ten three-height certificates for each of the 23 original coefficient pairs in the immutable replacement graph at e05e1c5522afb4623028baada7bcf3ee4788b5c0, common-pell-triples/five-mark-coefficient-replacements/certificates.json. Run node verify-all-c.mjs. The constant periods [0,1,1] select the first chosen pair; the generalized Pell solver computes its actual unit and bound. The split and 35 orbit calls are reproduced from the shipped source. The conclusion concerns the twelve specified input lists.
