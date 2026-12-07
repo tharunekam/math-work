@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Bilateral trajectories of a finite deterministic map consist entirely
 of cyclic vertices. A single vertex determines the entire trajectory.
