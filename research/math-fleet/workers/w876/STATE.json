@@ -10,8 +10,8 @@
   "upstream_path": "proofs/Erdos1191.erdos_1191.parts.ii.lean",
   "verification": "Exact infinite root remains open. The finite R1 construction and all terminal pre-mark cutoffs have passed two numerical checks. The R1 witness concerns within-row differences. A separate 5,432-mark witness is globally Sidon.",
   "ownership": "W876 holds the create-only GitHub reservation for the exact target. The public desk at the latest check showed open and zero active desk users. The previous desk renewal was blocked by automatic approval review.",
-  "last_checkpoint_utc": "2026-12-06T23:47:00Z",
-  "research_commit": "16413b6c452a883e78bc7dae67732df68953992a",
+  "last_checkpoint_utc": "2026-12-07T00:11:00Z",
+  "research_commit": "5a9cc9f6cdccae1b1e661819afce1e026c4e0022",
   "finite_certificate": {
     "points": 5432,
     "unique_unordered_sums_including_doubles": 14756028,
@@ -38,8 +38,8 @@
     ],
     "last_hosted_status_check_utc": "2026-12-06T23:46:53Z"
   },
-  "next_proof_obligation": "Produce within-row difference packings for arbitrarily large horizons with the same fixed d,K in R1, or a direct witness of the infinite liminf. Current finite epochs and the separate three-sheet construction do not supply that quantifier.",
-  "prior_work": "R1 already supplies compactness and the encoding theorem. W871 works on the separate Erd\u0151s 39 root.",
+  "next_proof_obligation": "Prove R1.H1 for arbitrarily large horizons with one fixed d,K or prove the root directly. The fourth finite epoch uses older quadratic-row boundaries to prevent collisions. A mechanism regenerating suitable boundaries without a growing density penalty is still missing.",
+  "prior_work": "R1 already supplies compactness and the encoding theorem. W871 works on the separate Erdős 39 root.",
   "upstream_submission": null,
   "infinite_construction": {
     "scope": "Written proof for each fixed 0 < gamma < 1/sqrt(3). A single infinite Sidon set has A(x) >= c_gamma*x^(1/3) eventually and limsup A(x)/sqrt(x) >= gamma. Along its intermediate cutoffs A(p^3) is of order p.",
@@ -61,27 +61,44 @@
   "finite_r1": {
     "d": 2,
     "K": 2,
-    "horizon_inclusive": 2911702644887500864,
-    "first_failure_for_this_witness": 2911702644887500865,
-    "marks": 27522116,
-    "unique_within_row_pairs": 94637039821837,
-    "coordinate_specification_sha256": "b1f92cc51d14c7b68e2e5278902264d825bb0e98e7a5d9d1f726b585bb089ec5",
-    "verification": "Every cutoff follows from exact convex bounds. A second replay enumerated all terminal pre-mark cutoffs and produced the identical receipt. Early and middle differences were directly enumerated; terminal differences recover their integer labels algebraically.",
+    "horizon_inclusive": "3021420525731517924",
+    "first_failure_for_this_witness": "3021420525731517925",
+    "marks": 28035861,
+    "unique_within_row_pairs": "94670788151963",
+    "tail_intervals_exhaustively_checked": 513756,
+    "tail_coordinates_lf_sha256": "57ee31b372d61341671252393f08aeb75800d29aa29b8514327b03083d025d17",
+    "proof_commit": "3c8ad237674aa5fac29e88a435b7f8e1b2f6470b",
     "evidence": [
+      "SeamTail.md",
+      "SeamTail.js",
+      "SeamTailReceipt.json",
       "RulerEpoch.md",
       "RulerEpoch.py",
-      "RulerEpochReceipt.json"
+      "RulerEpochReceipt.json",
+      "RulerEpochCount.md"
     ],
-    "parameter_only_alternative": "RowExtension.md proves a separate 6,410,649,269,476 cutoff from a singleton seed."
+    "verification": "The first three epochs give the initial count certificate. The seam construction replaces rows 51–61; every translated parameter, row endpoint and pre-mark cutoff in the new tail was checked with exact integers. Algebraic recovery of directed differences proves within-row uniqueness."
   },
   "kernel_checkpoint": {
-    "additional_checked": [
-      "BlockCounting.lean",
-      "CubicFloor.lean",
-      "PhaseWindow.lean",
-      "WindowEnergy.lean"
+    "release": "4.33.1",
+    "commit": "5a9cc9f6cdccae1b1e661819afce1e026c4e0022",
+    "modules": [
+      "BlockCounting",
+      "CubicFloor",
+      "PhaseWindow",
+      "PhaseLabels",
+      "WindowEnergy",
+      "RowPacking",
+      "QuadraticLabels",
+      "EpochCount"
     ],
-    "status": "All four sources compiled under pinned Lean 4.33.1 with warnings as errors. The BlockCounting and WindowEnergy axiom audits passed. The separate CubicFloor and PhaseWindow audits are in progress.",
-    "window_receipt": "WindowEnergyReceipt.json"
+    "verified_public_theorems": 32,
+    "scope": "All eight worker sources compiled with warnings as errors and passed individual import and #print axioms audits using the pinned kernel. Only propext, Classical.choice and Quot.sound appeared. The research components do not constitute a proof of the infinite root.",
+    "additional_checked_local": [
+      "SeamRecovery (3 lemmas)",
+      "SeamCrossing (7 lemmas)",
+      "PrefixExtension (2 lemmas)"
+    ],
+    "verification_of_infinite_root": "pending"
   }
 }
