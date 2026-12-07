@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from graphlib import TopologicalSorter
 from hashlib import sha256
 from pathlib import Path
-import json,os,subprocess,sys
+import json,os,re,subprocess,sys
 
 workspace=Path(os.environ["GITHUB_WORKSPACE"])
 source=workspace/"degree30-chart"
@@ -28,8 +28,9 @@ def checked(m):
     (out/(m+".log")).write_text(log)
     yes=child.returncode==0 and obj.is_file() and not any(k in log for k in ["error:","warning:","sorryAx"])
     if m=="Degree30Chart":
-        audits=[l for l in log.splitlines() if "all_seeds" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
-        yes=yes and len(audits)==1 and ("does not depend" in audits[0] or set(audits[0].split("[")[-1].rstrip("]").split(", "))<={"propext","Classical.choice","Quot.sound"})
+        matches=re.findall(r"(?m)^'MathFleet\.W104\.Degree30Chart\.all_seeds' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",log)
+        names=[a.strip() for a in matches[0].split(",") if a.strip()] if len(matches)==1 else []
+        yes=yes and len(matches)==1 and len(names)==len(set(names)) and set(names)<={"propext","Classical.choice","Quot.sound"}
     record=dict(accepted=bool(yes),exit_code=child.returncode,source_sha256=sha256(p.read_bytes()).hexdigest())
     if yes: record["olean_sha256"]=sha256(obj.read_bytes()).hexdigest()
     if not yes: print(m,log,flush=True)
