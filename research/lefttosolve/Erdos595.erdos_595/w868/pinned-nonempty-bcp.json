@@ -1,7 +1,7 @@
 {
   "registry_commit": "57e6498604623018287e58d89b04ad0cab22a831",
   "upstream_base": "1a2df0ad7cafa9b1c04c903310e3f1a9ddf0e6c1",
-  "verified": 4,
+  "verified": 5,
   "expected": 11,
   "records": [
     {
@@ -174,6 +174,52 @@
       "generator_flags": [
         "--namespace",
         "W868.BCP28",
+        "--clausewise",
+        "--split-bcp",
+        "--segmented"
+      ],
+      "matched_rebuild": true,
+      "reconstructed_dimacs_hash_matches": true,
+      "checked_rup_steps": 1
+    },
+    {
+      "module": "W868Draft.BCP29Segmented",
+      "source": "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/critical-sat/reflect-sources/BCP29Segmented.lean",
+      "slug": "critical-bcp-29-segmented",
+      "command": [
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/withlean",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/formal-build/W868Draft/BCP29Segmented.olean",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/certificate-src/W868Draft/BCP29Segmented.lean"
+      ],
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "sha256": "f66a22bdb24eec22590f443b97452138133ff4ea2318a0be2984980914a65f62",
+      "source_identical": true,
+      "elapsed_seconds": 192.89,
+      "lean_exit": 0,
+      "axioms": {
+        "W868.BCP29.formula_unsat": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "passed": true,
+      "input_case": "n12-1x1-1x1-4x1-5x1",
+      "input_sha256": "855e36331dbe116211f665cd170450e281491751d76a97807b3e4ced073bf01c",
+      "input_clauses": 1374,
+      "input_variables": 614,
+      "raw_lrat_sha256": "a8ebfe67013110c9242bd847bd2af2f89358bcd1d9d8deac13b8671c93c67484",
+      "source_path": "research/math-fleet/workers/w868/experiments/BCP29Segmented.lean",
+      "stdout": "'W868.BCP29.formula_unsat' depends on axioms: [propext, Quot.sound]\n",
+      "generator_flags": [
+        "--namespace",
+        "W868.BCP29",
         "--clausewise",
         "--split-bcp",
         "--segmented"
