@@ -33,8 +33,11 @@ def stage(module):
         stage(dep)
     seen.add(module)
     inputs.append((sponsor,path,name,False))
-stage("Ruliology.CellularAutomata.Rule30ShieldDiodeMixtures")
-assert len(inputs)==20
+for module in manifest["roots"]:
+    worker_source = (study / (module + ".lean")).read_text(encoding="utf-8")
+    dependencies = re.findall(r"^(?:(?:public|meta|private)\s+)*import\s+(Ruliology\.[A-Za-z0-9_.]+)", worker_source, re.M)
+    for dependency in dependencies:
+        stage(dependency)
 inputs += [(root, study / (n+".lean"), n, True) for n in manifest["roots"]]
 for repo, original, module, worker in inputs:
     data = original.read_bytes()
