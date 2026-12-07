@@ -1,0 +1,13 @@
+# From an extremal cover to an ordinary primorial gap
+
+For the prime product through a cutoff $x\geq3$, the largest difference of consecutive coprime integers in the first period is one more than the longest interval covered by one residue class at each prime through (x). The registered Formal Conjectures statements describe this classical Jacobsthal interpretation. The files here connect their actual definitions and handle the missing gap across the period boundary.
+
+The strictly verified core is `ExtremalGap.lean`. It proves that in a maximal nonunit run both exterior sites are units. A possible anchor zero is handled by replacing it with a positive periodic translate. If the run length is at least two, normalization then supplies an ordinary first-period gap. In the other direction the entire open interior of any such gap is a nonunit run. The pinned 4.33.1 compiler emitted the three expected axiom audits and exited zero. The source, command, raw output, object digest and compiler version accompany the file.
+
+The exact imported assembly is `CanonicalExtremalGap.lean`. The Chinese remainder theorem translates a covering residue vector by its additive inverses modulo the primes. In the reverse direction each nonunit has a prime divisor of the primorial. The upstream finite bound and nonempty empty-interval cover give attainment of the supremum. The registered value at cutoff three shows that for every larger cutoff the maximal gap width is at least four, so the period seam (width two) cannot matter. The imported target reads `Erdos854.maxGap (primorial x) = Erdos687.Y x + 1`. At cutoff two the first ordinary coprime list has only one element, so the analogous equality would fail.
+
+The core was checked locally. The imported catalogue assembly requires a separate clean canonical build and is currently staged for that gate. The identity does not determine the asymptotic growth of either registered problem. The earlier E687 Jacobsthal upper-bound formalization and the catalogue's description of the classical numerical function are prior work.
+
+- [Pinned Erdős 687 definitions and attainment bound](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/687.lean)
+- [Pinned Erdős 854 gap definitions and classical references](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/854.lean)
+- [Earlier Jacobsthal upper-bound bridge](https://github.com/30k30/scholia/blob/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687/glue/JacobsthalTo687.lean)
