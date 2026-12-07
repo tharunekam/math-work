@@ -1,0 +1,10 @@
+import {allDirections} from './directions.mjs';
+import {deepStrictEqual} from 'node:assert';
+const r=allDirections();
+deepStrictEqual(r.divisors,[1,2,3,4,5,6,7,8,9,10,11]);
+deepStrictEqual(r.singles.map(x=>x.nodes),[4177,4177,2093407]);
+deepStrictEqual(r.pairs.map(x=>x.nodes),[110275,163423,163513,117649]);
+deepStrictEqual(r.thirdSteps.map(x=>[x.nodes,x.left]),[[76958,4],[6944,3],[3408,1]]);
+deepStrictEqual(r.fixed,[[{c:139968,v:[]},{c:419904,v:[]}]]);
+if(Math.max(...r.calls.map(c=>c.terms))!==24)throw Error('unexpected relation grade');
+console.log(JSON.stringify(r,null,2));
