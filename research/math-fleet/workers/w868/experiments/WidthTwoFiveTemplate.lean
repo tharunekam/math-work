@@ -66,7 +66,13 @@ theorem quartet_clash : ∀ i j k l : Vertex,
     i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →
     Clash (label i j) (label k l) ∨ Clash (label i k) (label j l) ∨
       Clash (label i l) (label j k) := by
-  decide
+  let test (i j k l : Vertex) : Bool :=
+    if i = j ∨ i = k ∨ i = l ∨ j = k ∨ j = l ∨ k = l then true
+    else decide (Clash (label i j) (label k l) ∨ Clash (label i k) (label j l) ∨
+      Clash (label i l) (label j k))
+  have checked : ∀ i j k l, test i j k l = true := by decide
+  intro i j k l ij ik il jk jl kl
+  simpa [test, ij, ik, il, jk, jl, kl] using checked i j k l
 
 theorem clash_excludes {e f : Label} {p : Coord → Bool} (h : Clash e f)
     (he : Accepts p e) (hf : Accepts p f) : False := by
