@@ -1,0 +1,10 @@
+# Positive rational rows on 24 diagonal cubic surfaces
+
+For each K in 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 26, 28, 30, 36, 43, 50, 91, 1729, search the projective cubic surface a³+b³+c³=Kd³. Each positive row gives a rational triple of roots with common cube sum K after division by d. In addition to all 1858 previously cataloged positive rows for these classes, select up to 42 of them for a chord/tangent construction. Add up to 42 distinct signed primitive seeds with |a|,|b|,|c|,d≤75 and at least one negative entry. For each pair use every coordinate permutation on one of the two points; the coordinate d has the distinguished coefficient −K and is preserved. Write T for the diagonal trilinear form of the cubic. For two points P,Q a third point is T(P,Q,Q)P−T(P,P,Q)Q. For a tangent direction V with T(P,P,V)=0 the residual point is T(V,V,V)P−3T(P,V,V)V. All normalized positive rows are checked by exact integer cubing.
+
+The union across the 24 classes contains 31,918 rows. The construction adds 25,589 by chords and 4,471 further by tangencies. Of the union, 29,810 have reduced denominator above the archived catalog limit of 2,500. Every alignment of two different rows within each class is tested, allowing the third row to have arbitrary positive rational roots. At primes dividing a row denominator the filter retains all its alignments. The 175,906,398 pair orientations give 34 seven-prime survivors, all evaluated with arbitrary-precision integer cube roots. None supplies a complete grid. The 63,836 cyclic permutations of each original row served as positive controls for the local and exact tests, and small direct comparisons checked the indexed enumeration independently. These counts concern the given pools. Other rational points on all of these surfaces remain possible.
+
+    node search.cjs ../../line_sum/catalog2500.tsv > replay.json
+    cmp result.json replay.json
+
+The field-signature indexing logic comes from the separate K=1 surface calculation on W14, with the field total and the exact residual both changed to K. The weighted chord and tangent constructions here use the four-coordinate form with coefficient −K.
