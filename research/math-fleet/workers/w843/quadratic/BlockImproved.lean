@@ -28,7 +28,7 @@ theorem short_order_moments (x m : ℕ) :
     rw [intervals]
     calc
       _ ≤ mass (2^a) (2^(2*a)) :=
-        sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by dsimp [v]; positivity)
+        sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun p _ _ => inv_nonneg.mpr (Nat.cast_nonneg p))
       _ ≤ 2 := doubling_shell_mass a (by dsimp [a]; positivity)
   have base (j : ℕ) : 1/81 ≤ u j := by
     have close : 1/81 ≤ ∏ p ∈ Q j, (1-v p) := by
@@ -44,7 +44,7 @@ theorem short_order_moments (x m : ℕ) :
   have gap (j : ℕ) : (3 : ℝ)^(11+2*j)*(u j-l j) ≤ 729 := by
     dsimp only [u, l]
     rw [block_trunc_gap, show 11+2*j = 2*shortOrder j+1 by dsimp [shortOrder]; omega]
-    exact triple_tilt (Q j) v (fun _ => by dsimp [v]; positivity) (massBound j) _
+    exact triple_tilt (Q j) v (fun p => inv_nonneg.mpr (Nat.cast_nonneg p)) (massBound j) _
   have total := smaller_block_budget m u l (fun j _ => base j) (fun j _ => gap j)
   exact ⟨fun j _ => lt_of_lt_of_le (by norm_num) (base j), total.trans (by norm_num)⟩
 

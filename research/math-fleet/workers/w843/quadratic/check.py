@@ -70,6 +70,57 @@ def main():
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",
         ]),
+        "BlockThreeHalves": ("Fleet687.DyadicWheel", [
+            "consecutive_shell_mass",
+            "power_two_block_mass",
+        ]),
+        "BlockSeventh": ("Fleet687.Bonferroni", [
+            "fifth_weight_density",
+            "scale_block_mass",
+            "scale_block_density",
+        ]),
+        "BlockPaired": ("Fleet687.Bonferroni", [
+            "paired_factorial_decay",
+            "paired_relative_budget",
+            "paired_block_moments",
+        ]),
+        "BlockNineteen": ("Fleet687.Bonferroni", [
+            "paired_exponent_identity",
+            "two_capped_order_moduli",
+            "canonical_second_block",
+            "Y_polynomial_19",
+        ]),
+        "SquareWheel": ("Fleet687.Bonferroni", [
+            "full_density_nonneg",
+            "full_density_square",
+        ]),
+        "BlockFifth": ("Fleet687.Bonferroni", [
+            "seventeenth_weight_density",
+            "scale_block_fifth",
+        ]),
+        "BlockShifted": ("Fleet687.Bonferroni", [
+            "shifted_relative_budget",
+            "shifted_block_moments",
+        ]),
+        "BlockShiftedRanks": ("Fleet687.Bonferroni", [
+            "shifted_exponent_identity",
+            "shifted_tail_exponents",
+        ]),
+        "BlockSingleExtra": ("Fleet687.Bonferroni", [
+            "accumulated_one_extra",
+        ]),
+        "BlockActualDensity": ("Fleet687.Bonferroni", [
+            "Y_lt_of_block_density",
+        ]),
+        "BlockCubeModulus": ("Fleet687.Bonferroni", [
+            "shifted_cubed_modulus",
+        ]),
+        "BlockWindowMargins": ("Fleet687.Bonferroni", [
+            "fifteenth_survivor_margin",
+        ]),
+        "BlockFifteen": ("Fleet687.Bonferroni", [
+            "Y_polynomial_15",
+        ]),
     }
     module = source.stem
     namespace, theorems = modules[module]
