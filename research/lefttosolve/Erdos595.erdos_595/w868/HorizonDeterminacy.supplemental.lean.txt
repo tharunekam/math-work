@@ -413,7 +413,8 @@ theorem stage_pair_embedding (code : (i : I) → Set (Set.Iic i × Set.Iic i) �
   have ij : i = j := congrArg Prod.fst eq
   subst j
   have localEq : localEdges i G = localEdges i H := (code i).injective (congrArg Prod.snd eq)
-  apply Stage.ext rfl
+  apply Stage.ext
+  · rfl
   ext x y
   constructor
   · intro h
@@ -439,7 +440,7 @@ theorem stage_fits [Infinite I]
     simpa using h
   obtain ⟨p : Stage I ↪ I × I⟩ := stage_pair_embedding (fun i => (part i).some)
   have pair : Nonempty ((I × I) ↪ I) := (Cardinal.le_def _ _).mp (by
-    simpa using Cardinal.mul_le_of_le inf (le_rfl : Cardinal.mk I ≤ _) le_rfl)
+    simp)
   exact ⟨p.trans pair.some⟩
 
 /-- Either a uniform Painter exists or Builder may precommit to a single
