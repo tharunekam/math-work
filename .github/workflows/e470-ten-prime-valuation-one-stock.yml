@@ -1,0 +1,96 @@
+name: Erdos 470 ten-prime valuation-one original checker
+on:
+  push:
+    branches: [prepared-erdos470-ten-prime-v3-one-stock-20261207]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PROOF: proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: dafacc593667af527eb47c5b68b8fe687a5885a3
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061580/erdos-470-ten-prime-valuation-one
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: 551425b8ad51df3a3c3ebea761ce6870406d3c42
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos470.erdos_470*.lean
+            /tools/
+            /data/
+            /statements/Erdos470.erdos_470*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify the original parent and proof bytes
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C worker rev-parse HEAD)" = dafacc593667af527eb47c5b68b8fe687a5885a3
+          test "$(git -C canonical rev-parse HEAD)" = 551425b8ad51df3a3c3ebea761ce6870406d3c42
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C canonical hash-object reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.lean)" = 205ae5c255dfe3de678aad6e55de49cb8aef11a2
+          cp "worker/research/math-fleet/workers/w9061580/erdos-470-ten-prime-valuation-one/proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H1.lean" "canonical/$PROOF"
+          test "$(wc -c < "canonical/$PROOF")" -eq 502528
+          cd canonical
+          printf '%s  %s\n' c76f0bbfe295225031caadb478de938cd68ae71cb49b260f722c53abb804b2eb "$PROOF" | sha256sum -c - | tee ../results/source.txt
+          git rev-parse HEAD >../results/canonical.sha
+          sha256sum tools/check.sh tools/lint.py >../results/checker.sha256
+          python3 -I tools/lint.py "$PROOF" data/catalog.json >../results/lint.json
+          cat ../results/lint.json
+      - name: Install the released compiler and restore the pinned package cache
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y elan
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../results/compiler.txt
+          grep -q 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/compiler.txt
+          lake exe cache get >../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Grade the exact valuation-one proof with the unmodified original checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          rc=0
+          bash tools/check.sh "$PROOF" ../results/verdict.json >../results/check.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" >../results/checker.exit
+          cat ../results/check.log
+          if test -f ../results/verdict.json; then cat ../results/verdict.json; fi
+          test "$rc" -eq 0 || exit "$rc"
+          python3 -I - "$PROOF" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path("../results")
+          lint = json.loads((path / "lint.json").read_bytes())
+          verdict = json.loads((path / "verdict.json").read_bytes())
+          assert verdict["file"] == sys.argv[1] and verdict["ok"] and verdict["verdict"] == "accepted", verdict
+          assert lint["ok"] and not lint["errors"] and not verdict["errors"], (lint, verdict)
+          for key in ("file", "type", "target", "theorem"):
+              assert lint[key] == verdict[key], (key, lint, verdict)
+          assert verdict["theorem"] == "OMA.solution", verdict
+          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          PY
+      - name: Preserve the original verdict and checker log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos470-valuation-one-original-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
