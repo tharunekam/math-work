@@ -1,0 +1,267 @@
+{
+  "source_sha256": "dd694919df48faf6b73a1b35e198020c05bd6b4c19115df1cf6d16adc89470d2",
+  "baseline": "615f9a19189eb971d6b7a1a005c904222ebc2811",
+  "full_candidate_bytes": 487861,
+  "protected_target": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+  "scopes": {
+    "symmetric_rows": "Every natural 21-bit word, either graph endpoint, and every assembled prefix.",
+    "headers": "All 1,064 six-byte headers.",
+    "roots": "Exact vertex order and both directed orientations on all 1,063 roots."
+  },
+  "plan": [
+    {
+      "name": "RootTables",
+      "sha256": "4be8e6ff4f83b355c2b72f4039d84d47d5d8fcf78f54fc20fb71bb8bed10d247",
+      "exports": [],
+      "dependencies": [],
+      "seconds": 150
+    },
+    {
+      "name": "RootHeader",
+      "sha256": "2771c5072b42f0e23256a1c18c95f699b4efc4604ff9c6ddfed447aad9ba88c1",
+      "exports": [],
+      "dependencies": [
+        "RootTables"
+      ],
+      "seconds": 180
+    },
+    {
+      "name": "Header0",
+      "sha256": "0001ab2ecf2ee8a7b4af040adb71da2fb5b1ac7845a67ca8d23fb4e06812983a",
+      "exports": [
+        "W402.RootProbe.header_0_256"
+      ],
+      "dependencies": [
+        "RootHeader"
+      ],
+      "seconds": 300
+    },
+    {
+      "name": "Header256",
+      "sha256": "1877e4c245864a0e9d8fa087c208b1b33f76c907be131cbe128f6cf4b7d11f86",
+      "exports": [
+        "W402.RootProbe.header_256_512"
+      ],
+      "dependencies": [
+        "RootHeader"
+      ],
+      "seconds": 300
+    },
+    {
+      "name": "Header512",
+      "sha256": "6d9d24f13524da7349cfb863d7479905519d5da09db0b061b541c5bd824ad336",
+      "exports": [
+        "W402.RootProbe.header_512_768"
+      ],
+      "dependencies": [
+        "RootHeader"
+      ],
+      "seconds": 300
+    },
+    {
+      "name": "Header768",
+      "sha256": "3a7aa2f41c705c337d0f6c80c0a92e572ce7f52057565729b96f6b517f696995",
+      "exports": [
+        "W402.RootProbe.header_768_1024"
+      ],
+      "dependencies": [
+        "RootHeader"
+      ],
+      "seconds": 300
+    },
+    {
+      "name": "Header1024",
+      "sha256": "2b21f02c9867c000776e590aa192f38cb97a6b226af0e8598d751e23bb8049c0",
+      "exports": [
+        "W402.RootProbe.header_1024_1064"
+      ],
+      "dependencies": [
+        "RootHeader"
+      ],
+      "seconds": 300
+    },
+    {
+      "name": "SymmetricRows",
+      "sha256": "6c3bb1c7d3aad706985ba637a75b33a370f498ebd8583ef2d1bf6e2d8bb50671",
+      "exports": [
+        "W402.SymmetricRows.copy_bit",
+        "W402.SymmetricRows.scatter_bit",
+        "W402.SymmetricRows.star_bit",
+        "W402.SymmetricRows.star_symmetric",
+        "W402.SymmetricRows.assembled_symmetric"
+      ],
+      "dependencies": [],
+      "seconds": 240
+    },
+    {
+      "name": "RootEquality",
+      "sha256": "ad843eb16a2ccb757b9519b1c28b89eb58716cdb388ebfefe4316f94e71a1e52",
+      "exports": [],
+      "dependencies": [
+        "RootHeader",
+        "SymmetricRows"
+      ],
+      "seconds": 180
+    },
+    {
+      "name": "Equality0",
+      "sha256": "32311474afef9221177275de3fcb4ef39b1061a113cb70f7d290f38fa194c684",
+      "exports": [
+        "W402.RootProbe.row_0_96"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality96",
+      "sha256": "cce446cdfe870a9c626505c38a39191f45abef70df19f370946882a1b708060f",
+      "exports": [
+        "W402.RootProbe.row_96_192"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality192",
+      "sha256": "eaf8d19b2949045e57512f578b79feb1c0662d453fa4a26869d52e66ea754308",
+      "exports": [
+        "W402.RootProbe.row_192_288"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality288",
+      "sha256": "f99675dd503daeda34d13fdc1f9a05e6ad4752e4ea1b84f660f8c351be23b427",
+      "exports": [
+        "W402.RootProbe.row_288_384"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality384",
+      "sha256": "78ef6d7f0d8e418c15d1474ca5d3c2ebd6f2b2ff89715ee20de2f8ce49e384e5",
+      "exports": [
+        "W402.RootProbe.row_384_480"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality480",
+      "sha256": "fb6417128423941bb7c953690a261950527383df2cb40eb12ffd70fffd5a80ff",
+      "exports": [
+        "W402.RootProbe.row_480_576"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality576",
+      "sha256": "7d3b8f3977aabe88c9e69b0e1d04f4822233496ced9bf44795b4e6b43a0776a5",
+      "exports": [
+        "W402.RootProbe.row_576_672"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality672",
+      "sha256": "7fd326998f881f5c6a65cc248f4e8eea47ed8a1bddaa701a5fa686932bba4126",
+      "exports": [
+        "W402.RootProbe.row_672_768"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality768",
+      "sha256": "1cec8e85044340bf26716a20cc4977d7dee85683eba9674a77949f3bdaec71ba",
+      "exports": [
+        "W402.RootProbe.row_768_864"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality864",
+      "sha256": "d6d609bb6be624ea35803988cce464b78ae1318785a11f20dec817bd520e8252",
+      "exports": [
+        "W402.RootProbe.row_864_960"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality960",
+      "sha256": "cbe7ffe9d9cb50fe966c567ea8dd0a8a8533a9d2d59a98b5eff092a21b5cbeb2",
+      "exports": [
+        "W402.RootProbe.row_960_1056"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "Equality1056",
+      "sha256": "19e7929b4534e5649ed2a10ace9ef33516fb1a75de79672ae0115984f1954f5e",
+      "exports": [
+        "W402.RootProbe.row_1056_1063"
+      ],
+      "dependencies": [
+        "RootEquality"
+      ],
+      "seconds": 420
+    },
+    {
+      "name": "RootReceipt",
+      "sha256": "0e9bca8ee1bd0f6e64ba94efc3f881b65cab5ce31d4e9ce270df7cddcc491ade",
+      "exports": [
+        "W402.RootProbe.all_headers",
+        "W402.RootProbe.all_roots"
+      ],
+      "dependencies": [
+        "Header0",
+        "Header256",
+        "Header512",
+        "Header768",
+        "Header1024",
+        "Equality0",
+        "Equality96",
+        "Equality192",
+        "Equality288",
+        "Equality384",
+        "Equality480",
+        "Equality576",
+        "Equality672",
+        "Equality768",
+        "Equality864",
+        "Equality960",
+        "Equality1056"
+      ],
+      "seconds": 120
+    }
+  ]
+}
