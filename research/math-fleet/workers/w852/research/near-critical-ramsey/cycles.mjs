@@ -56,7 +56,7 @@ function checkShiftedMinor(n, deleted) {
       assert(path[i] !== path[j+1] && !adjacent(n,path[i],path[j+1]), 'forced upper zero');
   }
 }
-function verify() {
+function verifyFiniteMatrices() {
   const out = {pivot_minors:0,constructed_matrix_ranks:0,two_error_ranks:0,
                all_single_pair_assignments:0,all_vertex_covers:0};
   for (let n=3; n<=128; ++n) for (let v=0; v<n; ++v) {
@@ -102,4 +102,102 @@ function verify() {
   }
   return out;
 }
-console.log(JSON.stringify(verify(),null,2));
+
+
+// Trusted forcing can use only correct unit edges as pivots. A potentially
+// nonzero error in either direction counts as a neighbor. Indices use n<=30.
+function force(n, edges, mask, seeds) {
+  const all=(1<<n)-1, possible=Array(n).fill(0), trusted=Array(n).fill(0);
+  for (const [i,j] of edges) {
+    possible[i]|=1<<j; possible[j]|=1<<i;
+    trusted[i]|=1<<j; trusted[j]|=1<<i;
+  }
+  for (const [i,j] of mask) {
+    possible[i]|=1<<j; possible[j]|=1<<i;
+    trusted[i]&=~(1<<j); trusted[j]&=~(1<<i);
+  }
+  let known=seeds;
+  const order=[];
+  for(let i=0;i<n;++i) if(seeds&(1<<i)) order.push(i);
+  while(known!==all) {
+    let newBit=0;
+    for(let i=0;i<n;++i) if(known&(1<<i)) {
+      const unk=possible[i]&~known;
+      if(unk && !(unk&(unk-1)) && (trusted[i]&unk)) { newBit=unk; break; }
+    }
+    if(!newBit) break;
+    known|=newBit; order.push(31-Math.clz32(newBit));
+  }
+  return known===all?order:null;
+}
+function crossing([i,j],[k,l]) { return i<k && k<j && j<l || k<i && i<l && l<j; }
+function subsets(items,k,visit,acc=[],at=0) {
+  if(!k) {visit(acc); return;}
+  for(let i=at;i<=items.length-k;++i) {
+    acc.push(items[i]); subsets(items,k-1,visit,acc,i+1); acc.pop();
+  }
+}
+function verifyForcing() {
+  const out={exhaustive_masks:0,exceptions_two:0,exceptions_three:0,
+    noncrossing_certificates:0,lifted_forcing_orders:0,four_seed_ladders:0,
+    six_vertex_subdivision_ranks:0};
+  for(let n=4;n<=9;++n) {
+    const cycle=Array.from({length:n},(_,i)=>[i,(i+1)%n]);
+    const pairs=[];for(let i=0;i<n;++i)for(let j=i+1;j<n;++j)pairs.push([i,j]);
+    const initial=new Map();
+    for(let t=2;t<=4;++t)subsets(pairs,t,mask=>{
+      ++out.exhaustive_masks;
+      let bad=null;
+      for(let i=0;!bad&&i<t;++i)for(let j=i+1;j<t;++j)
+        if(!crossing(mask[i],mask[j])) {bad=[mask[i],mask[j]];break;}
+      if(bad) {
+        const key=JSON.stringify(bad);
+        let seeds=initial.get(key);
+        if(seeds===undefined) {
+          for(const [i,j] of pairs)if(force(n,cycle,bad,(1<<i)|(1<<j))) {
+            seeds=(1<<i)|(1<<j);break;
+          }
+          assert(seeds!==undefined,'two noncrossing defects require more than two seeds');
+          initial.set(key,seeds);
+        }
+        const errors=bad.slice();
+        let ord=force(n,cycle,errors,seeds);
+        for(const e of mask) if(!errors.includes(e)) {
+          const later=ord.indexOf(e[0])>ord.indexOf(e[1])?e[0]:e[1];
+          seeds|=1<<later; errors.push(e);
+          ord=force(n,cycle,errors,seeds);
+          assert(ord,'failed to lift trusted forcing'); ++out.lifted_forcing_orders;
+        }
+        ++out.noncrossing_certificates;
+      } else {
+        if(t===2)++out.exceptions_two;
+        if(t===3)++out.exceptions_three;
+        if(t>=4) {
+          const ep=mask.flat().sort((x,y)=>x-y),a=ep[0],b=ep[t];
+          assert(force(n,cycle,mask,(1<<a)|(1<<((a+1)%n))|(1<<b)|(1<<((b+1)%n))),'ladder seeds');
+          ++out.four_seed_ladders;
+        }
+      }
+    });
+  }
+  // Check every mutually crossing matching on each choice of endpoints in C12,
+  // including unequal subdivisions and up to six chords.
+  const n=12,cycle=Array.from({length:n},(_,i)=>[i,(i+1)%n]);
+  for(let t=2;t<=6;++t)subsets(Array.from({length:n},(_,i)=>i),2*t,ends=>{
+    const err=Array.from({length:t},(_,i)=>[ends[i],ends[t+i]]);
+    const [a,b]=err[0];
+    assert(force(n,cycle,err,(1<<a)|(1<<((a+1)%n))|(1<<b)|(1<<((b+1)%n))),'unequal ladder arcs');
+    ++out.four_seed_ladders;
+  });
+  let a=rows(6,(i,j)=>Number((i+j)%2===1));
+  for(let n=6;n<=64;++n) {
+    for(const p of [2,3,5,7,11,17,31]) {
+      const e=errors(a,p);
+      assert(rank(a,p)===n-4 && e.length===3 && e.every((f,i)=>e.slice(i+1).every(g=>crossing(f,g))),'three-chord witness');
+      ++out.six_vertex_subdivision_ranks;
+    }
+    a=subdivide(a);
+  }
+  return out;
+}
+console.log(JSON.stringify({matrix:verifyFiniteMatrices(),forcing:verifyForcing()},null,2));
