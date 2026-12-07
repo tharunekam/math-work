@@ -1,4 +1,4 @@
-import Init
+import PhysicalSeedParameters
 
 namespace Erdos132.PhysicalMinorCertificate
 
@@ -115,19 +115,7 @@ def check (catalogue : Catalogue) (g : Graph) (packed : Nat) : Bool := Id.run do
 def extend (g : Graph) (k : Nat) : Graph :=
   ((indices g.size).toArray.map (fun j => g[j]! + (if k.testBit j then 2^g.size else 0))).push k
 
-def seed (matching : Bool) (k : Nat) : Graph := Id.run do
-  let n := if matching then 6 else 5
-  let forced : List (Nat × Nat) := if matching then [(0,1),(2,3),(4,5)] else [(0,1),(1,2),(3,4)]
-  let pairs := (indices n).flatMap (fun j => (indices j).map (fun i => (i,j)))
-  let mut r := Array.replicate n 0
-  let mut next := 0
-  for (i,j) in pairs do
-    let must := forced.contains (i,j)
-    if must || k.testBit next then
-      r := r.set! i (r[i]! + 2^j)
-      r := r.set! j (r[j]! + 2^i)
-    if !must then next := next+1
-  return r
+abbrev seed := Erdos132.PhysicalSeedParameters.seed
 
 def segment (cat : Catalogue) (graphAt : Nat → Graph) (start : Nat) (words : Array Nat) : Bool :=
   (indices words.size).all fun j => check cat (graphAt (start+j)) words[j]!
