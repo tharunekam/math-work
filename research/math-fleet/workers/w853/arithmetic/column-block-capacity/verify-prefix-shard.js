@@ -32,7 +32,10 @@ function verifyShard(packet,options={}){
    if(node.leaf||Object.keys(node).length)throw Error("non-disjoint leaves");
    node.leaf=true;const count=fac[n-1-prefix.length];leaves++;
    if(unresolved){open+=count;return;}
-   if(c.natural){
+   if(c.energy){
+     if(packet.analyticEnergy!=="reflection-scale-panel"||!require("./prefix-minimum-energy").certified(f,require("../../research-notes/asymptotic/reflection-scale-panel.json")))throw Error("unverified energy leaf");
+     strict+=count;
+   }else if(c.natural){
      if(!occ||naturalCut(f,occ)!==c.natural)throw Error("natural plane");
      if(c.natural==="identity minimum"){equal++;strict+=count-1n;}else strict+=count;
    }else if(c.anchor){

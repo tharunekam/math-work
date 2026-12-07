@@ -5,8 +5,8 @@ const {makePermanent}=require("./half-permanent");
 const {makeColexLower}=require("./colex-lower");
 const {exact:twoEndedPermanent}=require("./two-ended-permanent");
 const natural=require("../natural-normalized-21-169.json");
-function build(n,first,fixedPrefix=[first]){
-  const q=search(n,first,12000,n-3,fixedPrefix);
+function build(n,first,fixedPrefix=[first],energyTable=null){
+  const q=search(n,first,12000,n-3,fixedPrefix,energyTable);
   const reference=natural.rows.find(r=>r.order===n);
   const exact=[];let oracle=null;
   for(const prefix of q.open){
