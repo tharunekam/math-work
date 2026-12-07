@@ -1,0 +1,255 @@
+name: W117 original blue261 kernel and exact five-red implication from previous case 1932
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-blue-five-1932-ordinary.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+jobs:
+  numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 950
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c60bb92177dc62904052bb2ddc3b78939855b423
+          path: input
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/kernel/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.005
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.006
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.007
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.008
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.009
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/1932/blue261.u16.gz.010
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/0.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/1.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/2.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/3.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/4.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/5.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/6.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/7.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/8.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/9.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/10.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/11.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/12.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/209/suffix/13.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/267/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/267/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/0.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/1.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/2.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/3.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/4.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/5.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/6.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/7.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/8.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/9.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/10.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/11.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/12.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/13.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/265/suffix/14.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/259/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/259/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/259/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/214/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/214/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/214/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/0.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/1.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/2.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/3.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/4.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/5.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/6.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/7.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/8.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/9.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/10.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/11.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/12.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/13.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/14.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/15.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/16.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/17.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/18.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/274/suffix/19.0.u16
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/269/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/269/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/269/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/269/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/269/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/262/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/262/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/262/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/262/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/264/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/264/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/264/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/264/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/264/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/270/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/270/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/270/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/270/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/270/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.005
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/266/original.u16.006
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.005
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.006
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/275/original.u16.007
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.005
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.006
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.007
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/native/271/original.u16.008
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d0f34a473c3ae11210e6e1fd4b3108121a0cabce
+          path: producer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/kernel_case.py
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/emit_signed.py
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/Canonical.lean.in
+      - name: Restore the authenticated ordinary canonical dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C input rev-parse HEAD)" = 'c60bb92177dc62904052bb2ddc3b78939855b423'
+          test "$(git -C formal rev-parse HEAD)" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          gh api repos/tharunekam/math-work/actions/artifacts/15955117455/zip > "$RUNNER_TEMP/base.zip"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Check only the new authenticated signed witness components
+        run: |
+          python3 'input/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/kernel/check.py' '${{ matrix.lane }}' "$RUNNER_TEMP/base.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-bluefive1932-numeric-${{ matrix.lane }}
+          path: receipts
+          if-no-files-found: warn
+  join:
+    needs: numeric
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c60bb92177dc62904052bb2ddc3b78939855b423
+          path: input
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/kernel/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the authenticated ordinary canonical dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C input rev-parse HEAD)" = 'c60bb92177dc62904052bb2ddc3b78939855b423'
+          test "$(git -C formal rev-parse HEAD)" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          gh api repos/tharunekam/math-work/actions/artifacts/15955117455/zip > "$RUNNER_TEMP/base.zip"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Verify fourteen signed original objects and the blue261 theorem with the separate six-red hypothesis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p groups
+          gh api "repos/tharunekam/math-work/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > "$RUNNER_TEMP/metadata.json"
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          import os
+          m=json.loads((Path(os.environ['RUNNER_TEMP'])/'metadata.json').read_text())['artifacts']
+          for i in range(9):
+              (x,)=[a for a in m if a['name']=='w117-bluefive1932-numeric-'+str(i) and not a['expired']]
+              f=Path('groups')/(str(x['id'])+'.zip')
+              with f.open('wb') as target:subprocess.run(['gh','api','repos/tharunekam/math-work/actions/artifacts/'+str(x['id'])+'/zip'],check=True,stdout=target)
+              with f.open('rb') as data:assert hashlib.file_digest(data,'sha256').hexdigest()==x['digest'].split(':')[1]
+          PY
+          python3 'input/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/kernel/check.py' final "$RUNNER_TEMP/base.zip" groups
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-bluefive1932-original-theorem
+          path: receipts
+          if-no-files-found: warn
