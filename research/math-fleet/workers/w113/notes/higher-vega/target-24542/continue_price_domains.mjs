@@ -3,9 +3,9 @@ import {fileURLToPath} from 'node:url';
 import {weightPoly,rayHalves,midpoint} from '../minimal-capacity-triangles/capacity_geometry.mjs';
 import {certificateSearch} from '../minimal-capacity-triangles/refine_sharp_capacity_cells.mjs';
 import {physicalAdj,blocks} from '../capacity-price-cones/generate-price-forest.mjs';
+import {quickPriceCone} from './quick_price_cone.mjs';
 import {clipPoly} from '../target-22526/replay-positive-cones.mjs';
 import {faceFacets} from '../target-22526/replay-price-faces.mjs';
-import {solveIndependentPriceCone} from '../target-22526/independent-price-game.mjs';
 import {solveDiagonalPriceCone} from '../target-22526/diagonal-price-game.mjs';
 import {scaledPriceCone} from '../target-22526/scaled-price-game.mjs';
 
@@ -34,8 +34,8 @@ export function continueTarget(poly,seed,adj,index,previous=null,{budget=25}={})
   let attempted=0;
   function fit(W,P){
     const target={sites:poly.sites,vertices:W};
+    if(W.length<1050){const r=quickPriceCone(adj,target,{extended:W.length<=350});if(r)return r;}
     if(W.length<=25){const t=tinyCertificate(adj,poly.sites,W);if(t)return t;}
-    if(W.length<850){const r=solveIndependentPriceCone(adj,target,{iterations:120});if(r.terms)return r;}
     if(W.length<=140){const r=solveDiagonalPriceCone(adj,target,{palette:'independent',iterations:100});if(r.terms)return r;}
     if(W.length<=80){const r=scaledPriceCone(adj,target,{iters:90,cap:45,restarts:5});if(r.terms)return r;}
     return null;

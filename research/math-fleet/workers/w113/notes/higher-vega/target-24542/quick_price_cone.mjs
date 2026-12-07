@@ -1,0 +1,43 @@
+import {LP,rationalPhysical} from '../target-22526/search-price-portfolios.mjs';
+import {blocks} from '../capacity-price-cones/generate-price-forest.mjs';
+
+export function quickPriceCone(adj,poly,{extended=false}={}) {
+ const V=poly.vertices,N=V.length,n=poly.sites.length,idx=poly.sites.map((_,i)=>i),B=blocks(poly,adj),S=V.map(v=>v.reduce((s,x)=>s+x)),table=new Map();
+ function mass(m){if(!table.has(m))table.set(m,Int32Array.from(V,v=>v.reduce((s,x,j)=>s+x*(m>>j&1),0)));return table.get(m);}
+ const pol=[],signatures=new Set();
+ function insert(I,J,style){const inds=idx.filter(i=>I>>i&1),js=idx.filter(j=>J>>j&1),M=js.map(j=>mass(B.nb[j]&I)),Deg=js.map(j=>mass(B.nb[j]));
+ const Y=new Uint16Array(n*N),D=new Uint16Array(n*N);let h1=476721,h2=24073;
+ for(let i=0;i<N;i++){const w=V[i],z=i*n;let left=S[i];for(const k of inds){Y[z+k]=2*w[k];left-=2*w[k];}
+ const ord=js.map((_,k)=>k).sort((x,y)=>{const p=M[x][i]-M[y][i],d=Deg[x][i]-Deg[y][i],j=js[x]-js[y];return style===0?p||j:style===1?p||-j:style===2?p||d||j:style===3?p||-d||-j:style===4?4*p-d||p||j:4*p+d||p||-j;});
+ for(const t of ord){const k=js[t],u=Math.min(left,2*w[k]);Y[z+k]=u;left-=u;}
+ while(left>0){let v=-1,lo=Infinity;for(const j of idx)if(Y[z+j]<2*w[j]){let e=0;for(const k of idx)e+=Y[z+k]*(B.nb[j]>>k&1);if(e<lo||(e===lo&&(style%2?j>v:j<v))){lo=e;v=j;}}if(v<0)throw Error('short complement');const u=Math.min(left,2*w[v]-Y[z+v]);Y[z+v]+=u;left-=u;}
+ for(let j=0;j<n;j++){let d=0;for(let k=0;k<n;k++)d+=Y[z+k]*(B.nb[j]>>k&1);D[z+j]=d;if(d!==D[z+j])throw Error('endpoint integer overflow');h1=Math.imul(h1^Y[z+j],16777619);h2=Math.imul(h2+Y[z+j],709607);}
+ }
+ const key=h1+','+h2;if(signatures.has(key))return;signatures.add(key);pol.push({I,J,style,Y,D});}
+ const pairs=[];for(const I of B.inds)for(const J of B.inds)if(!(I&J)&&S.every((s,h)=>2*(mass(I)[h]+mass(J)[h])>=s))pairs.push([I,J]);
+ for(const [I,J] of pairs)insert(I,J,0);
+ function tryMaster(){
+ const m=pol.length,cache=new Map(),rows=[],cols=[],rowSet=new Set(),colSet=new Set();function ar(i,j){if(i<j)[i,j]=[j,i];const r=i*N+j;if(!rowSet.has(r)){rowSet.add(r);rows.push(r);}}
+ const ac=k=>{if(!colSet.has(k)){colSet.add(k);cols.push(k);}};
+ const raw=(i,j,k)=>{const {Y,D}=pol[k],u=i*n,v=j*n;let z=0;for(let t=0;t<n;t++)z+=Y[u+t]*D[v+t];return z;};
+ function price(r){if(!cache.has(r)){const i=Math.floor(r/N),j=r%N,den=4*S[i]*S[j];cache.set(r,Float64Array.from(pol,(_,k)=>25*raw(i,j,k)/den));}return cache.get(r);}
+ for(let i=0;i<N;i+=Math.max(1,N/12|0))ar(i,i);for(let k=0;k<m;k+=Math.max(1,m/14|0))ac(k);
+ let seq=546723;const random=()=>{seq=seq*16807%2147483647;return seq/2147483647;};
+ for(let it=0;it<110;it++){const mat=rows.map(r=>cols.map(k=>price(r)[k])),z=LP(mat,rows.map(()=>1),cols.map(()=>1));if(z.s!==0)return {top:[]};
+ const y=z.x.map((t,i)=>[cols[i],t/z.val]).filter(t=>t[1]>1e-9);
+ if(1/z.val>1+1e-8){const ranking=pol.map((_,k)=>[k,rows.reduce((s,r,j)=>s+z.dual[j]*price(r)[k]/z.val,0)]).sort((a,b)=>a[1]-b[1]);
+ const choices=ranking.filter(([k,c])=>!colSet.has(k)&&c<1/z.val-1e-8).slice(0,7);if(!choices.length)return {top:ranking.slice(0,32).map(t=>pol[t[0]])};for(const [k] of choices)ac(k);continue;}
+ const bad=[];function test(i,j){let u=0;for(const [k,w] of y)u+=w*raw(i,j,k);const v=25*u/(4*S[i]*S[j]);if(v>1+1e-8&&(bad.length<7||v>bad.at(-1)[0])){bad.push([v,i,j]);bad.sort((a,b)=>b[0]-a[0]);if(bad.length>7)bad.pop();}}
+ if(N>115){for(let i=0;i<N;i++)test(i,i);for(let q=0;q<2000;q++)test(random()*N|0,random()*N|0);}
+ if(!bad.length)for(let i=0;i<N;i++)for(let j=0;j<=i;j++)test(i,j);
+ if(bad.length){const old=rows.length;for(const [v,i,j] of bad)ar(i,j);if(rows.length===old)return {top:y.map(x=>pol[x[0]])};continue;}
+ function validate(weights){if(weights.some(v=>v<=0))return false;const den=weights.reduce((s,x)=>s+x,0),lim=Math.max(...S);if(!Number.isSafeInteger(25*den*lim*lim))return false;
+ for(let i=0;i<N;i++)for(let j=0;j<=i;j++){let u=0;for(let t=0;t<y.length;t++)u+=weights[t]*raw(i,j,y[t][0]);if(25*u>4*den*S[i]*S[j])return false;}return true;}
+ for(const d of [100,1000,10000,100000,1000000,10000000]){const weights=y.map(([k,w])=>Math.round(w*d));if(validate(weights))return {proof:{n:N,terms:y.map(([k],t)=>({kind:'greedy-pair',I:pol[k].I,J:pol[k].J,style:pol[k].style,weight:String(weights[t])}))}};}
+ const coded=y.map(([k,w])=>[V.map((v,i)=>{let mask=0,partial=n;for(let j=0;j<n;j++){const d=pol[k].Y[i*n+j];if(d&&d===2*v[j])mask|=1<<j;else if(d)partial=j;}return 13*mask+partial;}),w]);const rec=rationalPhysical(poly,adj,coded);if(rec.terms)return {proof:rec};return {top:y.map(x=>pol[x[0]])};
+ }return {top:[]};}
+ let res=tryMaster();if(res.proof||!extended)return res.proof||null;
+ for(const t of res.top||[])for(let s=1;s<=5;s++)insert(t.I,t.J,s);
+ for(const I of B.max)for(const J of B.inds)if(!(I&J)&&idx.every(k=>(I>>k&1)||(J>>k&1)||(J&B.nb[k]))){insert(I,J,0);insert(I,J,1);insert(I,J,4);}
+ res=tryMaster();return res.proof||null;
+}
