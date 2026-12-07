@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {physicalAdj,verifySeedForest} from '../capacity-price-cones/generate-price-forest.mjs';
 import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
-import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs';
+import {verifyPhysicalRoot} from './verified-physical-root.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const id=Number(process.argv[2]), summary=read('owners/owner-'+id+'.json');
 const seed=read('price-forest.json'), adj=physicalAdj(), p=weightPoly(adj,24543);
@@ -14,7 +14,7 @@ assert.deepEqual(seed.sites.filter((_,k)=>(id>>k)&1),summary.physical_sites);
 const checked=indices.map(index=>{
   const tree=read('checkpoints/root-'+index+'.json');
   assert.deepEqual([tree.index,tree.I,tree.U],[index,id,roots[index].U]);
-  const actual=verifyHardPricePacket({mask:24543,cores:[tree]},p,seed,adj);
+  const actual=verifyPhysicalRoot(tree,p,seed,adj);
   assert.equal(actual.pending,undefined);
   assert.deepEqual(actual,read('checkpoints/receipt-'+index+'.json'));
   return actual;

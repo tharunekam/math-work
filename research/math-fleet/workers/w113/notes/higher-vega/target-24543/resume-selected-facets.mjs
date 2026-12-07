@@ -8,6 +8,7 @@ import {faceFacets} from '../target-22526/replay-price-faces.mjs';
 import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs';
 import {rootSharpPolicies} from './sharp-price-menu.mjs';
 import {quickPriceCone} from './sharp-repaired-price.mjs';
+import {priceByEdgeSubdivision} from './price-edge-subdivision.mjs';
 
 const [sourceFile,dest,depthText='1',chunkText='4']=process.argv.slice(2);
 const depth=Number(depthText),chunk=Number(chunkText);
@@ -24,9 +25,12 @@ assert.deepEqual([tree.I,tree.U],[code>>13,code%8192]);
 verifySeedForest(seed,A);
 const {sharpPolicies}=rootSharpPolicies(A,P,tree.I,tree.U);
 const bankFile=process.env.W113_PRICE_BANK;
+const seedLimit=Number(process.env.W113_PRICE_BANK_LIMIT||400);
+const edgeDepth=Number(process.env.W113_PRICE_EDGE_DEPTH||0);
+assert.ok(Number.isSafeInteger(seedLimit)&&seedLimit>=0&&Number.isSafeInteger(edgeDepth)&&edgeDepth>=0);
 let seedPolicies=null;
 if(bankFile){
- const bank=read(bankFile),ordered=[...(bank.owners[String(tree.I)]||[]),...bank.all.slice(0,400)];
+ const bank=read(bankFile),ordered=[...(bank.owners[String(tree.I)]||[]),...bank.all.slice(0,seedLimit)];
  seedPolicies=[...new Map(ordered.map(row=>[row.slice(0,3).join(','),row.slice(0,3)])).values()];
  assert.ok(seedPolicies.length);
 }
@@ -34,12 +38,19 @@ const maxCorners=Number(process.env.W113_PRICE_MAX_CORNERS||Infinity);
 assert.ok(maxCorners>0);
 
 const extra=B.owner(tree.I).concat(B.choices(tree.I,1,10).map(([v,r])=>v&tree.U?r:r.map(x=>-x)),B.fail(tree.I,tree.U));
-const {vertices:V}=clipPoly(P,B.base,extra,5000);
+const limit=tree.geometry_limit||5000;
+assert.ok(Number.isSafeInteger(limit)&&limit>=5000&&limit<=32000);
+const {vertices:V}=clipPoly(P,B.base,extra,limit);
 assert.ok(V);
 const rows=B.base.concat(extra),queue=[];
 function collect(rec,face,anchors,path,remaining,parent,key){
  if(rec.terms)return;
- if(rec.pending){assert.equal(rec.n,face.length+anchors.length);queue.push({rec,face,anchors,path,remaining,parent,key});return;}
+ if(rec.bisect){
+   const complete=n=>Boolean(n.terms)||(Boolean(n.bisect)&&complete(n.left)&&complete(n.right));
+   assert.ok(complete(rec),'resuming an incomplete synthetic subdivision requires its own corner order');
+   return;
+ }
+ if(rec.pending){if(rec.n===undefined)rec.n=face.length+anchors.length;assert.equal(rec.n,face.length+anchors.length);queue.push({rec,face,anchors,path,remaining,parent,key});return;}
  if(!Number.isInteger(rec.pull)||!Array.isArray(rec.children))throw Error('unrecognized prior tree shape');
  const facets=faceFacets(V,rows,face);
  for(const child of rec.children){
@@ -56,7 +67,7 @@ if(requestedPath!==undefined){
 }
 queue.sort((a,b)=>a.rec.n-b.rec.n);
 function save(){
- const receipt=verifyHardPricePacket({mask:24543,allowPending:true,cores:[tree]},P,seed,A);
+ const receipt=verifyHardPricePacket({mask:24543,allowPending:true,cores:[tree]},P,seed,A,{[code]:V});
  for(const [file,record] of [[checkpoint,tree],[join(dest,'receipt-'+tree.index+'.json'),receipt]]){
    const temp=file+'.'+process.pid+'.tmp';
    writeFileSync(temp,JSON.stringify(record)+'\n');renameSync(temp,file);
@@ -67,7 +78,9 @@ let dirty=0;
 for(let at=0;at<queue.length;at++){
  const {rec,face,anchors,path,remaining,parent,key}=queue[at],idx=anchors.concat(face);
  if(idx.length>maxCorners)continue;
- const result=quickPriceCone(A,{sites:P.sites,vertices:idx.map(k=>V[k])},{extended:true,sharpPolicies,seedPolicies});
+ const chart={sites:P.sites,vertices:idx.map(k=>V[k])};
+ const pricing={extended:true,sharpPolicies,seedPolicies};
+ const result=edgeDepth?priceByEdgeSubdivision(A,chart,{...pricing,maxDepth:edgeDepth}):quickPriceCone(A,chart,pricing);
  if(result){
    if(parent===holder){delete tree.pending;delete tree.n;Object.assign(tree,result);}else parent[key]=result;
    dirty++;if(dirty>=chunk){save();dirty=0;}continue;

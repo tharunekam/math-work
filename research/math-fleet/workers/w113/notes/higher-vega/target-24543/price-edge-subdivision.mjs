@@ -13,7 +13,7 @@ function primitiveMidpoint(a, b, massLimit) {
 // Return only fully covered subdivisions. The exact stock price checker replays
 // each lottery and its two projective child hulls from the physical input.
 export function priceByEdgeSubdivision(adj, poly, options = {}) {
- const {maxDepth = 1, massLimit = 32000, onSplit, ...pricing} = options;
+ const {maxDepth = 1, massLimit = 32000, edgeChoices = 1, onSplit, ...pricing} = options;
  function solve(vertices, depth) {
   let dual = [];
   const priced = quickPriceCone(adj, {sites: poly.sites, vertices}, {
@@ -21,16 +21,18 @@ export function priceByEdgeSubdivision(adj, poly, options = {}) {
   });
   if (priced || depth === 0) return priced;
   const edges = dual.filter(x => x.i !== x.j).sort((a,b) => b.weight - a.weight);
+  let tried = 0;
   for (const {i, j} of edges) {
    const midpoint = primitiveMidpoint(vertices[i], vertices[j], massLimit);
    if (!midpoint) continue;
+   if (++tried > edgeChoices) break;
    const left = vertices.slice(), right = vertices.slice();
    left[i] = midpoint; right[j] = midpoint;
    if (onSplit) onSplit({depth,i,j,active:edges.length});
    const a = solve(left, depth-1);
-   if (!a) return null;
+   if (!a) continue;
    const b = solve(right, depth-1);
-   return b ? {bisect:[i,j],left:a,right:b} : null;
+   if (b) return {bisect:[i,j],left:a,right:b};
   }
   return null;
  }
