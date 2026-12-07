@@ -2,19 +2,24 @@
 const {sparseShapes}=require('./verify-terminal-through-32.cjs');
 function centered(K,cap,opts,even){
  if(K<1||(K%2===0)!==even)throw Error('wrong parity for center');
- const k=Math.floor(K/2)+1,g=sparseShapes(k),matrix=[],ids=new Map(),heights=[],inverses=[],rights=[];
+ const k=Math.floor(K/2)+1,g=sparseShapes(k),matrix=[],ids=new Map(),heights=[],inverses=[],rights=[],reflections=[],nearby=[],boundary=[],products=[];
  function put(a,b,c,d){if(a<0||!a&&(b<0||!b&&(c<0||!c&&d<0))){a=-a;b=-b;c=-c;d=-d;}
-   const h=Math.max(...[a,b,c,d].map(Math.abs)),key=[a,b,c,d].join(',');if(h>=33554432)throw Error('integer precision');
-   if(!ids.has(key)){ids.set(key,matrix.length);matrix.push([a,b,c,d]);heights.push(h);}return ids.get(key);}
+   const h=Math.max(Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d));
+   const key=h<1024?(((a+1024)*2048+b+1024)*2048+c+1024)*2048+d+1024:[a,b,c,d].join(',');if(h>=33554432)throw Error('integer precision');
+   const previous=ids.get(key);if(previous!==undefined)return previous;
+   const id=matrix.length;ids.set(key,id);matrix.push([a,b,c,d]);heights.push(h);return id;}
  const I=put(1,0,0,1),S=put(0,-1,1,0),T=put(1,1,0,1),V=put(1,-1,0,1),letters=[S,T,V];
  function mul(i,j){const [a,b,c,d]=matrix[i],[e,f,g,h]=matrix[j];return put(a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h);}
  function iv(i){const [a,b,c,d]=matrix[i];return inverses[i]??(inverses[i]=put(d,-b,-c,a));}
- function ref(i){let[a,b,c,d]=matrix[i];return put(a,-b,-c,d);}
+ function ref(i){if(reflections[i]!==undefined)return reflections[i];const [a,b,c,d]=matrix[i];return reflections[i]=put(a,-b,-c,d);}
+ function prepend(i,j){const row=products[i]??(products[i]=[]);return row[j]??(row[j]=mul(i,j));}
  function nbh(i){return rights[i]??(rights[i]=[i,...letters.map(t=>mul(i,t))]);}
  const tr=i=>Math.abs(matrix[i][0]+matrix[i][3]),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
  let wave=[I],seen=new Set(wave),near=[I],far=[];
  for(let d=1;d<=3;d++){let next=[];for(const x of wave)for(const v of nbh(x))if(!seen.has(v)){seen.add(v);next.push(v);}
    wave=next;if(d<=2)near.push(...wave);else far=wave;}
+ const nearAt=i=>nearby[i]??(nearby[i]=near.map(y=>mul(i,y)));
+ const boundaryAt=i=>boundary[i]??(boundary[i]=far.map(y=>mul(i,y)));
  const cache=new Map();
  function* branch(state,k,c,sign,root=false){
    if(!k){yield [];return;}
@@ -25,7 +30,7 @@ function centered(K,cap,opts,even){
      const [C,,,F]=g.states[q.mask];if(root&&(x!==F||y!==C))continue;
      for(const A of branch(l,i,z,-sign))for(const B of branch(r,j,w,-sign)){
        let row=[];if(a)row.push(I);if(b)row.push(S);
-       for(let h of A)row.push(mul(child0,h));for(let h of B)row.push(mul(child1,h));
+       for(let h of A)row.push(prepend(child0,h));for(let h of B)row.push(prepend(child1,h));
        if(!root&&k<=8)saved.push(row);yield row;}}
    if(!root&&k<=8)cache.set(key,saved);
  }
@@ -50,11 +55,11 @@ function centered(K,cap,opts,even){
    A=[...new Set(A)];const N=[...new Set(A.flatMap(nbh))],size=N.length,cnt=classes[kind];cnt.raw++;
    if(A.length!==K||size!==expected)throw Error('geometry '+[K,kind,A.length,size,expected]);
    const select=new Set(A),reached=new Set([A[0]]),queue=[A[0]];
-   for(let i=0;i<queue.length;i++)for(let w of near){let v=mul(queue[i],w);if(select.has(v)&&!reached.has(v)){queue.push(v);reached.add(v);}}
+   for(let i=0;i<queue.length;i++)for(let v of nearAt(queue[i])){if(select.has(v)&&!reached.has(v)){queue.push(v);reached.add(v);}}
    if(reached.size!==K)return;cnt.connected++;
    const row=rows[size]??=(new Array(5).fill(0));row[0]++;
-   const A2=new Set(A.flatMap(x=>near.map(y=>mul(x,y))));
-   if(!A.every(x=>far.some(y=>!A2.has(mul(x,y)))))return;row[1]++;cnt.exposed++;
+   const A2=new Set(A.flatMap(nearAt));
+   if(!A.every(x=>boundaryAt(x).some(v=>!A2.has(v))))return;row[1]++;cnt.exposed++;
    if(opts.shapes){shapes.push({size,A:A.map(i=>matrix[i])});return;}
    if(size>=2*K)return;
    const [u,t,b]=screen(A,N,2*K-1-size);row[2]+=u;row[3]+=t;row[4]+=b;
@@ -64,7 +69,7 @@ function centered(K,cap,opts,even){
    for(let c=1;2*c-h<=cap;c++)for(const half of branch(state,m,c,1,true))
      test([...half,...half.map(ref)],2*c-h,'fixed');
  }
- const flip=i=>mul(S,ref(i)),p0=mul(S,T),p1=mul(S,V);
+ const flip=i=>prepend(S,ref(i)),p0=mul(S,T),p1=mul(S,V);
  function params(a,i,limit){
   let vals=[];
   for(let C of [0,1])for(let D of [0,1]){
@@ -79,7 +84,7 @@ function centered(K,cap,opts,even){
     if(!a&&i&&j&&!(x.C&&y.C))continue;
     const h=a||x.C||y.C?2:0,cost=h+2*(x.cost+y.cost);if(cost>cap)continue;
     for(const A of branch(x.state,i,x.cost,-1))for(const B of branch(y.state,j,y.cost,1)){
-      const X=[...A.map(t=>mul(p0,t)),...B.map(t=>mul(p1,t))];
+      const X=[...A.map(t=>prepend(p0,t)),...B.map(t=>prepend(p1,t))];
       test([...(a?[I,S]:[]),...X,...X.map(flip)],cost,'swapped');
     }
   }
@@ -92,8 +97,8 @@ function centered(K,cap,opts,even){
      const A=[...new Set([...h,...h.map(ref)])],N=[...new Set(A.flatMap(nbh))],size=N.length;
      if(A.length!==K||size!==2*c-2||!A.includes(I)||A.includes(S))throw Error('half geometry '+[K,state,c,A.length,size]);
      const row=rows[size]??=(new Array(5).fill(0));row[0]++;
-     const A2=new Set(A.flatMap(x=>near.map(y=>mul(x,y))));
-     if(!A.every(x=>far.some(y=>!A2.has(mul(x,y)))))continue;row[1]++;
+     const A2=new Set(A.flatMap(nearAt));
+     if(!A.every(x=>boundaryAt(x).some(v=>!A2.has(v))))continue;row[1]++;
      if(opts.shapes){shapes.push({size,A:A.map(i=>matrix[i])});continue;}
      if(size>=2*K)continue;
      const [u,t,b]=screen(A,N,2*K-1-size);row[2]+=u;row[3]+=t;row[4]+=b;
