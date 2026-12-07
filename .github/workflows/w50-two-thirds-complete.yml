@@ -1,0 +1,184 @@
+name: Complete stock proof for a circle containing more than two thirds of the sites
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/manifest.json'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/grade.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/EndpointTypeAudit.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/restore-checkpoint.py'
+      - '.github/workflows/w50-two-thirds-complete.yml'
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Prior same-branch workflow run with a compatible audited module checkpoint
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-complete-majority-circle
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      GH_TOKEN: ${{ github.token }}
+      PKT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/
+      PYTHONUNBUFFERED: 1
+    steps:
+      - name: Read the immutable grader and provenance
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Make room for the pinned Mathlib and 13 stock providers
+        run: |
+          set -eu
+          df -h "$GITHUB_WORKSPACE"
+          for dir in /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if [ -d "$dir" ]; then sudo rm -rf -- "$dir"; fi
+          done
+          df -h "$GITHUB_WORKSPACE"
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Verify all source identities and absence of open proofs
+        run: python3 "evidence/${PKT}grade.py" prepare
+      - name: Recover compatible native module checkpoints
+        env:
+          RESUME_RUN: ${{ inputs.resume_run }}
+        run: python3 "evidence/${PKT}restore-checkpoint.py"
+      - name: Native algebraic, geometric, analytic, and center inputs
+        run: python3 "evidence/${PKT}grade.py" foundations
+      - name: Snapshot native foundations
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" checkpoint
+      - name: Preserve native foundation objects and receipts
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: circle-complete-checkpoint-foundations-${{ github.run_attempt }}
+          path: circle-checkpoint
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Restore 13 signed 9–10 providers and replay the actual stock theorem
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" providers
+      - name: Compile the actual unconditional five-through-eight result
+        if: always() && !cancelled()
+        run: |
+          python3 "evidence/${PKT}grade.py" small
+          python3 "evidence/${PKT}grade.py" checkpoint
+      - name: Preserve small stock checkpoint
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: circle-complete-checkpoint-small-${{ github.run_attempt }}
+          path: circle-checkpoint
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Compile the first four complete finite-row packets
+        if: always() && !cancelled()
+        run: |
+          python3 "evidence/${PKT}grade.py" rows-a
+          python3 "evidence/${PKT}grade.py" checkpoint
+      - name: Preserve rows-a stock checkpoint
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: circle-complete-checkpoint-rows-a-${{ github.run_attempt }}
+          path: circle-checkpoint
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Compile the next four complete finite-row packets
+        if: always() && !cancelled()
+        run: |
+          python3 "evidence/${PKT}grade.py" rows-b
+          python3 "evidence/${PKT}grade.py" checkpoint
+      - name: Preserve rows-b stock checkpoint
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: circle-complete-checkpoint-rows-b-${{ github.run_attempt }}
+          path: circle-checkpoint
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Complete the remaining five finite packets and join all 48 rows
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" finite
+      - name: Snapshot small-cardinality and finite-row closures
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" checkpoint
+      - name: Preserve all graded finite and symbolic dependencies
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: circle-complete-checkpoint-finite-${{ github.run_attempt }}
+          path: circle-checkpoint
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Check the complete endpoint in the same Lean environment
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" full
+      - name: Snapshot the complete typed dependency tree for independent consumers
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" checkpoint
+      - name: Preserve the complete native module closure
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: circle-complete-checkpoint-full-${{ github.run_attempt }}
+          path: circle-checkpoint
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require every input and all three endpoint axiom reports
+        if: always() && !cancelled()
+        run: python3 "evidence/${PKT}grade.py" finish
+      - name: Archive exact evidence, logs, verdict, and endpoint objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-complete-two-thirds-circle-${{ github.run_attempt }}
+          path: |
+            circle-aggregate/provenance.json
+            circle-aggregate/verdict.json
+            circle-aggregate/records
+            circle-aggregate/logs
+            circle-aggregate/sources
+            circle-aggregate/upstream-originals
+            circle-aggregate/objects/EndpointTypeAudit.olean*
+            circle-aggregate/objects/TwoThirdsCircle.olean*
+            circle-aggregate/objects/NineTenComplete.olean*
+            circle-aggregate/provider-paths.json
+            circle-checkpoint/origin.json
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/manifest.json
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/aggregate/EndpointTypeAudit.lean
+          if-no-files-found: warn
+          retention-days: 60
