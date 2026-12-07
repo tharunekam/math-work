@@ -1,0 +1,44 @@
+name: Generate and verify A154258 residual certificates
+on:
+  push:
+    branches: [verification/w47-residual-certificate-work-20261207]
+    paths: ['.github/workflows/w47-residual-certificate-work.yml']
+permissions:
+  contents: write
+jobs:
+  certificates:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [gaps, fields, aux]
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 341bd035b7de6403a07159e0a797edaa170f8e95
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs
+      - name: Check the pinned generators
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "341bd035b7de6403a07159e0a797edaa170f8e95"
+          cd research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs
+          node --version
+          python3 --version
+          node --check generate-residual-certificate.js
+          node --check fast-gaussian-root-search.js
+          node --check scan-synchronized-order-primes.js
+          python3 -m py_compile run-residual-certificate-work.py
+      - name: Compute both checkers and publish each missing arithmetic receipt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CERTIFICATE_FAMILY: ${{ matrix.mode }}
+          CERTIFICATE_SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs
+          python3 run-residual-certificate-work.py "$CERTIFICATE_FAMILY" "$CERTIFICATE_SHARD" 2
