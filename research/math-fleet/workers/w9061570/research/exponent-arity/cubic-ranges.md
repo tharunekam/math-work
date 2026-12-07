@@ -1,0 +1,7 @@
+# Five-prime inputs ending in a cubed prime
+
+Consider an input with five increasing distinct prime factors and terminal exponent three. Its decimal code ends in 3. Every fixed point of this form is odd and coprime to 5. Write D(a)=10^digits(a). The first prime p is at least 3. When its exponent a is one, the first block plus one divided by the first prime power is 10+2/p≤32/3. For a≥2, the first block plus one is at most (p+1)D(a), and D(a)≤10p^(a−2). The latter follows directly for a=2,…,9. For a≥10 use D(a)≤10a and a≤3^(a−2). This yields a first-block ratio at most 10(p+1)/p²≤40/9.
+
+Each of the following three ordinary blocks has width/product at most 10D(p)/p≤100. The terminal width is B=10D(q), where q is the final prime. Strict concatenation consequently gives 3q³<32·100³·B. This exact comparison prunes both traversals. Their other necessary inequalities and congruence reconstructions are derived in [the general calculation](congruence-diagonals.md). The original analytic prime horizon 40,000 is checked independently of each requested subinterval.
+
+Run `node check-cubic-ranges.mjs` to replay every recorded range. Two integer arguments request a new inclusive interval. The decimal method parses a congruent candidate into prime/exponent blocks. The cofactor method factors each compatible candidate quotient and re-encodes it. Both make exact integer comparisons. The adjacent receipt records completed intervals.
