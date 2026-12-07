@@ -42,7 +42,7 @@ private theorem mass_split (B : ℕ) (xs : List ℕ) :
   | cons x xs ih =>
     cases x with
     | zero => simp [mass, tally, lower, ih, Nat.add_assoc]
-    | succ x => simp only [mass, tally, lower, Nat.zero_ne_add_one, if_false, Nat.zero_add]
+    | succ x => simp only [mass, tally, lower, Nat.zero_ne_add_one, ite_false, Nat.zero_add]
                 rw [ih, pow_succ]
                 ring
 
@@ -95,7 +95,7 @@ theorem natural_fork {B a b c d i j : ℕ} (base : 4 ≤ B)
   have bal : W868.CayleyRootBalance.balanced 4 a b d c j i := by
     intro p
     have hc := tally_of_mass (by omega : 0 < B) (p+1)
-      (xs := [a+1,d+1,j+1]) (ys := [b+1,c+1,i+1]) (by simpa using base) (by simpa using base) enc
+      (xs := [a+1,d+1,j+1]) (ys := [b+1,c+1,i+1]) (by simp; omega) (by simp; omega) enc
     have same : W868.CayleyRootBalance.count p a d j = W868.CayleyRootBalance.count p b c i := by
       simpa [tally, W868.CayleyRootBalance.count, W868.CayleyRootBalance.hit, Nat.add_assoc] using hc
     exact congrArg (fun n => n % 4) same
@@ -148,7 +148,7 @@ theorem interlaced_reflection {J : Type u} [LinearOrder J] {V : Type v}
     (val : ∀ i, (rank i : ℤ) = gap B (index (pos i)) (index (neg i)))
     (radial : ∀ i, Interlaces t (rank i) anchor (row i))
     (inside : ∀ i, rank i + 1 < t)
-    (roles : ∀ i j, i < j → ∃ d a b, G.Adj a b ∧ (d : ℤ) = gap B (index a) (index b) ∧
+    (roles : ∀ i j, i < j → ∃ (d : ℕ) (a b : _), G.Adj a b ∧ (d : ℤ) = gap B (index a) (index b) ∧
       Interlaces t d (row i) (row j) ∧ rank i + d + 2 < t) :
     ((∀ i, pos i = pos q) ∧ CompleteMap G (fan (pos q) neg)) ∨
     ((∀ i, neg i = neg q) ∧ CompleteMap G (fan (neg q) pos)) := by
