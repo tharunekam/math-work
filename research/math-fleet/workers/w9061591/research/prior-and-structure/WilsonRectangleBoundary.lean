@@ -114,5 +114,27 @@ theorem rectangle_action_mean {g : GaugeGroup} (haar : Measure g.image) [IsProba
         (Finset.sum_le_sum fun j _ => strip_boundary_action haar β l (base j.val) d w) (Nat.cast_nonneg _)
     _ = _ := by simp; ring
 
+theorem rectangle_frobenius_moment {g : GaugeGroup} (haar : Measure g.image) [IsProbabilityMeasure haar]
+    (β : ℝ) (l : ℕ+) (x : Site l) (d : Directions) (w h : ℕ) :
+    (∫ U, length (rectangle x d w h U)^2 ∂wilsonLaw g l β haar) ≤
+      12*((g.n+1:ℕ):ℝ)*(((w:ℝ)*(h:ℝ))^2*averageAction l β haar) := by
+  simp_rw [length_sq]
+  rw [integral_const_mul]
+  calc
+    _ ≤ (2*((g.n+1:ℕ):ℝ))*(6*((w:ℝ)*(h:ℝ))^2*averageAction l β haar) :=
+      mul_le_mul_of_nonneg_left (rectangle_action_mean haar β l x d w h) (by positivity)
+    _ = _ := by ring
+
+theorem rectangle_mean_square_vanishes {g : GaugeGroup} (haar : Measure g.image) [IsProbabilityMeasure haar]
+    (β : ℕ → ℝ) (l : ℕ → ℕ+) (x : (n : ℕ) → Site (l n)) (d : ℕ → Directions)
+    (w h : ℕ → ℕ)
+    (budget : Filter.Tendsto (fun n => ((w n:ℝ)*(h n:ℝ))^2*averageAction (l n) (β n) haar)
+      Filter.atTop (nhds 0)) :
+    Filter.Tendsto (fun n => ∫ U, length (rectangle (x n) (d n) (w n) (h n) U)^2
+      ∂wilsonLaw g (l n) (β n) haar) Filter.atTop (nhds 0) := by
+  exact squeeze_zero (fun n => integral_nonneg (fun _ => sq_nonneg _))
+    (fun n => rectangle_frobenius_moment haar (β n) (l n) (x n) (d n) (w n) (h n))
+    (by simpa only [mul_zero] using budget.const_mul (12*((g.n+1:ℕ):ℝ)))
+
 end W9061591.WilsonOrdered
 end
