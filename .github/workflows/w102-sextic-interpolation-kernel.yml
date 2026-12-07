@@ -1,0 +1,129 @@
+name: W102 protected sextic interpolation kernel
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/signed-polynomial-degree/kernel-interpolation-requests/*.json']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      CAP: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
+      DEGREE: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/signed-polynomial-degree
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/signed-polynomial-degree/kernel-interpolation-requests
+      - name: Read the isolated verification request
+        id: input
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir stage receipts
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          prefix=os.environ['DEGREE']+'/kernel-interpolation-requests/'
+          paths=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','--diff-filter=A','-r','HEAD'],text=True).splitlines()
+          selected=[p for p in paths if p.startswith(prefix) and p.endswith('.json')]
+          assert len(selected)==1
+          raw=pathlib.Path(selected[0]).read_bytes()
+          q=json.loads(raw)
+          assert q['specimen']==323 and q['protected_signed_inputs']==216
+          assert re.fullmatch(r'[a-f0-9]{40}',q['source_commit'])
+          assert pathlib.Path(selected[0]).stem==q['source_commit']
+          pathlib.Path('receipts/request.json').write_bytes(raw)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as handle: print('pin='+q['source_commit'],file=handle)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.input.outputs.pin }}
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
+      - name: Authenticate the inputs and generate the 36 finite proof rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, hashlib, pathlib, subprocess
+          q=json.loads(pathlib.Path('receipts/request.json').read_bytes())
+          assert subprocess.check_output(['git','-C','frozen','rev-parse','HEAD'],text=True).strip()==q['source_commit']
+          entries=q['dependencies']; stage=pathlib.Path('stage'); receipts=pathlib.Path('receipts')
+          modules=[]
+          for e in [*entries,q['generator']]:
+              p=e['path']; assert p.startswith(os.environ['CAP']+'/') and '..' not in pathlib.PurePosixPath(p).parts
+              content=(pathlib.Path('frozen')/p).read_bytes()
+              assert hashlib.sha256(content).hexdigest()==e['sha256']
+              assert subprocess.check_output(['git','-C','frozen','rev-parse','HEAD:'+p],text=True).strip()==e['git_blob']
+              if e in entries:
+                  name=e['module']; assert re.fullmatch(r'[A-Z][A-Za-z0-9_]*',name) and p.endswith('/'+name+'.lean')
+                  assert name not in modules
+                  modules.append(name); (stage/(name+'.lean')).write_bytes(content)
+              else:
+                  assert p==os.environ['DEGREE']+'/generate-interpolation-kernel.py'
+                  subprocess.run(['python3',str(pathlib.Path('frozen')/p),'stage'],check=True)
+          assert len(modules)==11
+          modules += [f'SexticFitRows323_{k:02d}' for k in range(0,36,3)] + ['SexticInterpolation323']
+          assert set(modules)=={p.stem for p in stage.glob('*.lean')}
+          for mod in modules:
+              text=(stage/(mod+'.lean')).read_text()
+              assert not re.search(r'\b(sorry|admit|unsafe)\b|^\s*(?:private\s+)?axiom\s+',text,re.M)
+          alldec=[f'W102.Sextic323.Interpolant.fits{i}' for i in range(36)]
+          alldec += ['W102.Sextic323.Interpolant.'+x for x in ('every_row_fits','signed_sextic_interpolant','least_degree_six_for_nonzero_component')]
+          (stage/'Audit.lean').write_text('import SexticInterpolation323\n'+''.join('#print axioms '+d+'\n' for d in alldec))
+          (receipts/'modules').write_text('\n'.join(modules)+'\n')
+          (receipts/'declarations.json').write_text(json.dumps(alldec))
+          (receipts/'sources.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.glob('*.lean'))},indent=2))
+          PY
+      - name: Compile and reimport with the pinned release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan zstd
+          fi
+          tc=leanprover/lean4:v4.33.1
+          elan toolchain install "$tc"
+          elan run "$tc" lean --version | tee receipts/version.txt
+          elan run "$tc" lean --githash | tee -a receipts/version.txt
+          test "$(tail -n1 receipts/version.txt)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          cd stage
+          export LEAN_PATH="$PWD" LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=1
+          while read -r mod; do
+            echo "$mod" | tee -a ../receipts/attempted
+            printf '%q ' elan run "$tc" lean -DElab.async=false -j1 -M 5000 -o "$mod.olean" "$mod.lean" >> ../receipts/commands.txt
+            printf '\n' >> ../receipts/commands.txt
+            if elan run "$tc" lean -DElab.async=false -j1 -M 5000 -o "$mod.olean" "$mod.lean" > "../receipts/$mod.log" 2>&1; then rc=0; else rc=$?; fi
+            cat "../receipts/$mod.log"
+            echo "$mod $rc" | tee -a ../receipts/exit.tsv
+            test "$rc" = 0
+          done < ../receipts/modules
+          if elan run "$tc" lean -DElab.async=false -j1 -M 5000 Audit.lean > ../receipts/axioms.log 2>&1; then rc=0; else rc=$?; fi
+          cat ../receipts/axioms.log
+          echo "Audit $rc" | tee -a ../receipts/exit.tsv
+          test "$rc" = 0
+          sha256sum *.olean > ../receipts/olean-sha256.txt
+          python3 - <<'PY'
+          import json,pathlib,re
+          d=pathlib.Path('../receipts'); names=json.loads((d/'declarations.json').read_text())
+          rows=re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",(d/'axioms.log').read_text())
+          axioms={n:[a.strip() for a in vs.split(',') if a.strip()] for n,vs in rows}
+          assert len(rows)==len(names) and set(axioms)==set(names)
+          assert all(set(v)<={'Classical.choice','propext','Quot.sound'} for v in axioms.values())
+          (d/'axioms.json').write_text(json.dumps(axioms,indent=2)+'\n')
+          PY
+      - name: Save original proof sources and checker transcript
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-sextic-interpolation-${{ github.run_id }}
+          path: |
+            stage/*.lean
+            receipts
+          retention-days: 90
