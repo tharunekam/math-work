@@ -2,6 +2,7 @@ module
 prelude
 public import ListTripleBridge
 public import Init.Data.List.Range
+public import Init.Data.List.Nat.Range
 public import Init.Data.List.Pairwise
 public import Init.ByCases
 
@@ -55,8 +56,10 @@ private theorem injective {P : Nat → Prop} (B : Unique P) (r s : Incidence)
     · by_cases uv : u≤v
       · omega
       · simp only [if_pos ac,if_neg uv] at eo
+        omega
     · by_cases uv : u≤v
       · simp only [if_neg ac,if_pos uv] at eo
+        omega
       · omega
   have ec : c=v := by omega
   subst u
