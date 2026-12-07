@@ -1,0 +1,275 @@
+{
+  "id": "w67-physical-multiplicity-density-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "131b42e0a23cc9984eab08fe9cb1c8dcb6b33b58",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": []
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupDensity",
+      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
+      "imports_in_run": [
+        "FleetHelpers.BlowupCount"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtension",
+      "git_blob": "b9e915cbf5dc1bb22536e52f51332d8705725bc9",
+      "imports_in_run": [
+        "FleetHelpers.BlowupCount"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DoubleFiber",
+      "git_blob": "ec9dd86fc77eb41e41579f81895ec4f65d5d9c6b",
+      "imports_in_run": [
+        "FleetHelpers.LinkExtension"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionCount",
+      "git_blob": "02e1a7adbb54a50464915ef60a988357f8ca897c",
+      "imports_in_run": [
+        "FleetHelpers.DoubleFiber"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionRegistered",
+      "git_blob": "ce7009eddb1b1e1d677da0d77de3a646f75582fb",
+      "imports_in_run": [
+        "FleetHelpers.LinkExtensionCount",
+        "FleetHelpers.BlowupDensity"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "git_blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkCount",
+      "git_blob": "bd1aa3a779ae49b57cff722426e2b6ffe8d071d6",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink",
+        "FleetHelpers.DoubleFiber"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkInternal",
+      "git_blob": "8e778b5744c3300fe831c75a92526161f5d9d0ff",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLinkCount",
+        "FleetHelpers.LinkExtensionRegistered"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "git_blob": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkDensity",
+      "git_blob": "13fbfdd0f534b17ecaf57499f5389730ebd51072",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLinkInternal"
+      ]
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.PhysicalMultiplicityLink.uniform",
+    "FleetHelpers.PhysicalMultiplicityLink.clique_free",
+    "FleetHelpers.PhysicalMultiplicityLink.type_link_free",
+    "FleetHelpers.PhysicalMultiplicityLink.two_fibre_mem",
+    "FleetHelpers.PhysicalMultiplicityLink.ordinary_eq",
+    "FleetHelpers.MultiplicityLink.desc_normalized",
+    "FleetHelpers.MultiplicityLink.choose_normalized",
+    "FleetHelpers.MultiplicityLink.extremal_normalized",
+    "FleetHelpers.MultiplicityLink.registered_density"
+  ],
+  "prior_pending_audits": [
+    "FleetHelpers.MultiplicityLink.uniform",
+    "FleetHelpers.MultiplicityLink.clique_free",
+    "FleetHelpers.MultiplicityLink.lift_subset",
+    "FleetHelpers.MultiplicityLink.internal_mem",
+    "FleetHelpers.MultiplicityLink.mixed_mem",
+    "FleetHelpers.MultiplicityLink.finite_bound",
+    "FleetHelpers.MultiplicityLink.internalLift_subset",
+    "FleetHelpers.MultiplicityLink.internalLift_free",
+    "FleetHelpers.MultiplicityLink.internal_count",
+    "FleetHelpers.MultiplicityLink.finite_with_internal",
+    "FleetHelpers.MultiplicityLink.registered"
+  ],
+  "source_identity_checks": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "expected": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "actual": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports": [],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "expected": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "actual": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports": [
+        "FleetHelpers.Blowup"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.BlowupDensity",
+      "expected": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
+      "actual": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
+      "imports": [
+        "FleetHelpers.BlowupCount"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.LinkExtension",
+      "expected": "b9e915cbf5dc1bb22536e52f51332d8705725bc9",
+      "actual": "b9e915cbf5dc1bb22536e52f51332d8705725bc9",
+      "imports": [
+        "FleetHelpers.BlowupCount"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.DoubleFiber",
+      "expected": "ec9dd86fc77eb41e41579f81895ec4f65d5d9c6b",
+      "actual": "ec9dd86fc77eb41e41579f81895ec4f65d5d9c6b",
+      "imports": [
+        "FleetHelpers.LinkExtension"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionCount",
+      "expected": "02e1a7adbb54a50464915ef60a988357f8ca897c",
+      "actual": "02e1a7adbb54a50464915ef60a988357f8ca897c",
+      "imports": [
+        "FleetHelpers.DoubleFiber"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionRegistered",
+      "expected": "ce7009eddb1b1e1d677da0d77de3a646f75582fb",
+      "actual": "ce7009eddb1b1e1d677da0d77de3a646f75582fb",
+      "imports": [
+        "FleetHelpers.LinkExtensionCount",
+        "FleetHelpers.BlowupDensity"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "expected": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "actual": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports": [
+        "FleetHelpers.Blowup"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkCount",
+      "expected": "bd1aa3a779ae49b57cff722426e2b6ffe8d071d6",
+      "actual": "bd1aa3a779ae49b57cff722426e2b6ffe8d071d6",
+      "imports": [
+        "FleetHelpers.MultiplicityLink",
+        "FleetHelpers.DoubleFiber"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkInternal",
+      "expected": "8e778b5744c3300fe831c75a92526161f5d9d0ff",
+      "actual": "8e778b5744c3300fe831c75a92526161f5d9d0ff",
+      "imports": [
+        "FleetHelpers.MultiplicityLinkCount",
+        "FleetHelpers.LinkExtensionRegistered"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "expected": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "actual": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports": [
+        "FleetHelpers.MultiplicityLink"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkDensity",
+      "expected": "13fbfdd0f534b17ecaf57499f5389730ebd51072",
+      "actual": "13fbfdd0f534b17ecaf57499f5389730ebd51072",
+      "imports": [
+        "FleetHelpers.MultiplicityLinkInternal"
+      ],
+      "match": true
+    }
+  ],
+  "math_note": {
+    "commit": "b57da2cb9ec6c6053316875a6e5a22b2633a0bf7",
+    "blob": "9b6fa45c22868b0466ad4c81c44e9306a376d302"
+  },
+  "regression": {
+    "commit": "55d8f8cf6230c1599010eab3c9955e7067344f06",
+    "blob": "8b9cf7272039b410aa3028d76240734fb75a27b0",
+    "scope": "four labelled rank-four regressions and 1186 multiplicity partitions; not kernel verification"
+  },
+  "core_manifest": {
+    "blob": "9ec31957afa58de3886d52ee60b375dfcf1041c3",
+    "modules": 89,
+    "audits": 599,
+    "source_commit": "131b42e0a23cc9984eab08fe9cb1c8dcb6b33b58"
+  },
+  "native_transport": {
+    "requested_bootstrap_commit": "9071479cec208abe2060900d277cd207823576c8",
+    "curl_exit": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\n",
+    "bootstrap_exit": null,
+    "compiler_exit": null,
+    "axiom_reports": null,
+    "configured_proxy_or_git_mirror_found": false
+  },
+  "existing_runs_checked": [
+    47855561186,
+    47817529454,
+    47834728075,
+    47835734769,
+    47844048159,
+    47736836721,
+    47745642225
+  ],
+  "existing_runs_observation": "Each job queued, no conclusion and no artifacts; no new official receipt. Existing core receipt path README mentions was absent. No duplicate hosted job dispatched.",
+  "scope": "The two new modules are candidate source on the actual upstream hypergraph signature. Physical links admit two mutually compatible repeated fibres. The limit transport is for the previous simultaneous bound, not yet the matched-split counting bound. No exact density or root theorem claim.",
+  "next": "Replay candidate modules with pinned official Mathlib/Lean, capture genuine stdout and exit codes and all audits, correct actual failures, then specialize physical links to split clone labels and formalize the new matching count."
+}
