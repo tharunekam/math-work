@@ -41,7 +41,7 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
     let bits=single.a[a*z+i]&single.b[b*z+i]&single.c[c*z+i];
     for(;bits;bits&=bits-1)available&=~single.rows[32*i+31-Math.clz32(bits&-bits)][2];
   }
-  if(cap[available]+cap[ctx.full]<goal){stats.words++;stats.nearNodes++;return;}
+  if(cap[available]+cap[ctx.full]<goal || (prune&&prune(0,available,ctx.full,0))){stats.words++;stats.nearNodes++;return;}
   const bad=new Array(22),locks=new Array(22),adj=new Int32Array(22);
   const baseFar=ctx.full,rows=compiled.core,k=rows.stride;
   const n=available&2047,m=available>>>11;

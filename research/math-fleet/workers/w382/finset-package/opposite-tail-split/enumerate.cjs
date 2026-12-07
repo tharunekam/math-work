@@ -31,11 +31,10 @@ function fixedTrie(rows){
 }
 const spread12=Array.from({length:4096},(_,x)=>{let y=0;for(let i=0;i<12;i++)if(x&(1<<i))y+=2**(2*i);return y;});
 function spread(x){return spread12[x&4095]+2**24*spread12[x>>>12];}
-function enumerateMode(even,odd,part,parts,emit){
+function prepareMode(even,odd){
   const parities=[halfRows(23,even),halfRows(22,odd)],f=Number(parities[0].length>parities[1].length);
-  if(!Number.isInteger(part)||!Number.isInteger(parts)||part<0||part>=parts)throw Error('invalid partition');
-  const fixed=parities[f],other=parities[1-f],first=Math.floor(part*fixed.length/parts),stop=Math.floor((part+1)*fixed.length/parts);
-  const rows=fixed.slice(first,stop),planes=columns(other,22+f),guards=new Map();
+  const fixed=parities[f],other=parities[1-f];
+  const planes=columns(other,22+f),guards=new Map();
   for(let d=1;3*d<45;d+=2)for(let a=0;a+3*d<45;a++){
     const on=[],off=[];for(let j=0;j<4;j++){const x=a+d*j;(x%2===f?on:off).push(x>>>1);}
     const key=(1<<on[0])|(1<<on[1]);
@@ -44,6 +43,9 @@ function enumerateMode(even,odd,part,parts,emit){
   const digits=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4];
   function weight(z){let n=0;for(const c of z.toString(16))n+=digits[parseInt(c,16)];return n;}
   const order=[...guards].map(([key,excluded])=>({key,excluded,weight:weight(excluded)})).sort((a,b)=>b.weight-a.weight||a.key-b.key);
+  return function enumeratePart(part,parts,emit){
+  if(!Number.isInteger(part)||!Number.isInteger(parts)||part<0||part>=parts)throw Error('invalid partition');
+  const first=Math.floor(part*fixed.length/parts),stop=Math.floor((part+1)*fixed.length/parts),rows=fixed.slice(first,stop);
   let nodes=0,intersections=0,hits=0;
   function visit(t,last,survivors){
     nodes++;
@@ -60,5 +62,11 @@ function enumerateMode(even,odd,part,parts,emit){
   }
   if(rows.length)visit(fixedTrie(rows),0,(1n<<BigInt(other.length))-1n);
   return {even,odd,part,parts,first,stop,fixedParity:f,allFixedRows:fixed.length,columns:other.length,nodes,intersections,hits};
+}
+}
+let lastEven=-1,lastOdd=-1,current;
+function enumerateMode(even,odd,part,parts,emit){
+  if(even!==lastEven||odd!==lastOdd){current=prepareMode(even,odd);lastEven=even;lastOdd=odd;}
+  return current(part,parts,emit);
 }
 module.exports={enumerateMode,halfRows,columns,fixedTrie};
