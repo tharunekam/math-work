@@ -1,4 +1,6 @@
-function run() {
+import { pathToFileURL } from "node:url";
+
+export function run(inspect=()=>{}) {
   // Coordinates are exact pairs a+b*sqrt(2). Each coefficient in this finite test
   // is an integer far below the exact integer limit of a JavaScript Number.
   const add=(x,y)=>x.map((v,i)=>v+y[i]);
@@ -135,6 +137,7 @@ function run() {
     check(j*j*g<=Z*(2*j+H*(g-1)),"energy");
     check(P<=Math.max(H*s,Math.sqrt(H*n)),"deficit");
     check(R>=j-1-4*Math.sqrt(H*n),"final inequality");
+    inspect({sites,parts,partFor,word,evaluate,width,M,n,add,sub,mul,scaled,sq,same,key,check});
     stats.cases++;stats.sites+=n;stats.parts+=s;stats.components+=g;
     stats.maxObservedH=Math.max(stats.maxObservedH,H);
     if(lattice===1)stats.nonproperCases++;
@@ -143,4 +146,6 @@ function run() {
   return stats;
 }
 
-console.log(JSON.stringify(run(), null, 2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(run(), null, 2));
+}
