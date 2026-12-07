@@ -82,3 +82,7 @@ if(typeof module!=='undefined' && require.main===module){
   const row=prefix.split(',').map(Number);
   console.log(JSON.stringify(solve(row,[Number(p),Number(q)],Number(target))));
 }
+
+if (typeof module !== 'undefined') {
+  module.exports = {solve, signedState, candidates};
+}
