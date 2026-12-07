@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "d028282b591fba46e6400a0c3c261f88444e20e08bb6f209b7a9be32757b79e8",
+  "gitBlob": "d187e450a0a32c4fe6a45cbc88bed2c998bc69f3",
+  "oleanSHA256": "813c15bc077e97a548b5007d59092caa4c04bc06b0f7962bac30cd4e3ff3a082",
+  "objectBytes": 20872,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "FixedTotalCarries.olean",
+      "FixedTotalCarries.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 17.87
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "FixedTotalCarriesAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.FixedTotalCarries.digit_no_carry : \u2200 {b z c x : Nat},\n  z < b \u2192 c \u2264 1 \u2192 ((\u2203 y, y < b \u2227 x + y + c = z) \u2194 x < Erdos41.FixedTotalCarries.low z c)\n@Erdos41.FixedTotalCarries.digit_carry : \u2200 {b z c x : Nat},\n  c \u2264 1 \u2192 x < b \u2192 ((\u2203 y, y < b \u2227 x + y + c = z + b) \u2194 Erdos41.FixedTotalCarries.low z c \u2264 x)\n@Erdos41.FixedTotalCarries.reflected_mass : \u2200 {b z c e : Nat},\n  z < b \u2192\n    c \u2264 1 \u2192\n      e \u2264 1 \u2192 Erdos41.FixedTotalCarries.mass b (b - 1 - z) (1 - c) (1 - e) = Erdos41.FixedTotalCarries.mass b z c e\n@Erdos41.FixedTotalCarries.column_budget : \u2200 {b z x y c e : Nat},\n  z < b \u2192\n    x < b \u2192\n      y < b \u2192\n        c \u2264 1 \u2192\n          e \u2264 1 \u2192\n            x + y + c = z + b * e \u2192\n              (if e = 0 then x + y + (b - 1 - z) else b - 1 - x + (b - 1 - y) + z) =\n                b - 1 - Erdos41.FixedTotalCarries.turn c e\n'Erdos41.FixedTotalCarries.digit_no_carry' depends on axioms: [propext, Quot.sound]\n'Erdos41.FixedTotalCarries.digit_carry' depends on axioms: [propext, Quot.sound]\n'Erdos41.FixedTotalCarries.reflected_mass' depends on axioms: [propext, Quot.sound]\n'Erdos41.FixedTotalCarries.column_budget' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.24
+  }
+}
