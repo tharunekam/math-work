@@ -275,14 +275,14 @@
       "request_path": "research/math-fleet/workers/w67/atomic/request.json",
       "upstream_cutoff": "2026-12-05T11:30:02Z"
     },
-    "expires_at": "2026-12-07T06:16:53.756701Z",
+    "expires_at": "2026-12-07T06:27:05.000Z",
     "generation": 7,
     "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
     "problem_id": "Erdos712.erdos_712",
     "run_id": "w67-712-r47483022840",
     "status": "IN_PROGRESS",
     "timestamp": "2026-12-05T12:09:53.872769Z",
-    "updated_at": "2026-12-07T04:46:53Z",
+    "updated_at": "2026-12-07T05:02:00Z",
     "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
     "worker": "w67",
     "worker_branch": "research/math-fleet/w67",
@@ -290,7 +290,7 @@
       "commit": "cd2bd8f602e0807b2544aaa9b947ded5467adffa",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/marked-kernel/c404/kernel-404-receipts.json"
     },
-    "registry_commit": "7fd0f39646a96d3de11e1e7a82418b2ad00cb14b"
+    "registry_commit": "475930ed22737c2b0de252d950c55aa7b8257c33"
   },
   "newly_landed_fleet_work": {
     "canonical_main": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
@@ -401,7 +401,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-07T04:51:58Z",
+  "updated_at": "2026-12-07T05:02:00Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -3112,13 +3112,62 @@
         "stronger_corner": {
           "pairs": 12,
           "extras": 18,
-          "status": "interrupted child exit not captured; independent MILP timeout without verified witness; no exclusion"
+          "status": "Two canonical subcases excluded; three unresolved at explicit resource cutoff.",
+          "partitioned": {
+            "commit": "5a4730cc9749051ecf042eb54b43eb03c805d1bb",
+            "source_blob": "31b5405a0330d789b13acd28a3e7615f24208c67",
+            "canonical_second_indices": [
+              1,
+              5,
+              6,
+              8,
+              26
+            ],
+            "completed_exclusions": [
+              {
+                "index": 8,
+                "nodes": 1435,
+                "exit": 0
+              },
+              {
+                "index": 26,
+                "nodes": 169,
+                "exit": 0
+              }
+            ],
+            "unresolved": [
+              {
+                "index": 1,
+                "nodes": 2000001,
+                "exit": 2
+              },
+              {
+                "index": 5,
+                "nodes": 2000001,
+                "exit": 2
+              },
+              {
+                "index": 6,
+                "nodes": 2000001,
+                "exit": 2
+              }
+            ],
+            "scope": "Canonical pair-prefix partitions; only completed subcases excluded. Whole (12,18) corner remains open."
+          }
         },
         "lean": {
           "module": "FleetHelpers.FiveCoverPGThirteenDefect",
           "blob": "347f5b0c8cb0a3730e22ecb66a2a6b77f5d9212a",
           "request": "0a5de68d3939a166c614c304f9634dae92cc4544",
           "run": 47745363005,
+          "status": "queued"
+        },
+        "forced_cap_lean": {
+          "module": "FleetHelpers.FiveCoverPGForcedCaps",
+          "commit": "060a726e87617c40d250e6c52396a705ad017e0f",
+          "source_blob": "c4dd4ba5905cf89e1eaffdc654156bbc241dd50c",
+          "request": "f42d67eb85f67b35d8a08919ad2bd906beb640cc",
+          "run": 47752876656,
           "status": "queued"
         }
       },
@@ -3156,8 +3205,80 @@
           "internal_files": 41,
           "uploaded_to_github": false
         },
-        "next": "Extend through eight and later defects using exact integer certificate screening or sharpen the cap-only bound."
-      }
+        "next": "Integer-dual screen of 447865 nine-defect representatives before extending to ten; alternatively close remaining (12,18) cap-prefix partitions 1,5,6 to sharpen budget.",
+        "eight": {
+          "enumeration_commit": "cdc9276cb513a0745571f71b92b5c13cb7b577c8",
+          "enumeration_receipt": "9f2754adffddb23063682bd1685cfa74ce990a38",
+          "dual_commit": "9aabe3f514775528e896ba48e4c73e0e5422e231",
+          "classes": 137812,
+          "labelled": 751188282,
+          "excluded": 14383,
+          "excluded_labels": 77913186,
+          "remaining_classes": 123429,
+          "remaining_labelled": 673275096,
+          "compile_exit": 0,
+          "execution_exit": 0,
+          "dual_execution_exits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "independent_verifier_exit": 0,
+          "source_blob": "3d1bfade1834ca2cb9963effcce36dc50b555ba3",
+          "stdout_sha256": "a4c1ffe9b8a1d324cca869db559df79dadd922f18c16b4bfe67e3a8100ec426e",
+          "verified_dual_stdout_sha256": "25f098d9de271cae615b4449eccbfd7d61e23d39496cad8bb0763c0f5354b26a",
+          "filtered_sha256": "ca90c0b10b367d59c31e1f22665a69cb8f63685bc0e9fdab7d2c396a81bd9e50",
+          "archive": {
+            "name": "w67-budget18-eight-dual-receipts.tar.gz",
+            "sha256": "6bf0560d61144540a816722baf6917ffba334e7bc2b4c8a6328d625b819f9cd3",
+            "internal_files": 86,
+            "uploaded_to_github": false
+          }
+        },
+        "nine": {
+          "commit": "d1ba5add2e863cc99d7bf711b71a0b6e9949bf95",
+          "source_blob": "33ff7fac1003ded6f521806045e2de549fae3dd9",
+          "classes": 447865,
+          "labelled": 2475639712,
+          "excluded": 0,
+          "unknown": 447865,
+          "compile_exit": 0,
+          "execution_exit": 0,
+          "limit": 0,
+          "max_rows": 115,
+          "stdout_sha256": "501a571a02596c2b5e0c019279c59453bf56e5bac4242a49f2af9dd8a5e57b64",
+          "archive": {
+            "name": "w67-budget18-nine-native-receipts.tar.gz",
+            "sha256": "4ce0a9b67c346a79fdfd9209762284b0119919ed7e6dc393f3ed151ed500cc29",
+            "internal_files": 10,
+            "uploaded_to_github": false
+          }
+        }
+      },
+      "verified_retries_dec7": [
+        {
+          "module": "FleetHelpers.FiveCoverPGWeightedDual",
+          "run": 47712315092,
+          "artifact": 16027517281,
+          "receipt_commit": "89bdf5075c2e3bbe227df71fe125ebdf1757821b",
+          "receipt_blob": "b30eae1fba1963981cca73944e15bae6257752bf",
+          "exports": 4,
+          "compile_exit": 0,
+          "audit_exit": 0
+        },
+        {
+          "module": "FleetHelpers.FiveCoverPGTenLinkDual",
+          "run": 47713554139,
+          "artifact": 16029358804,
+          "receipt_commit": "77b2345c8859196941186ea06dacc961082efeda",
+          "receipt_blob": "13fe68aaff300a5cf62142e8901e548f5625a0c2",
+          "exports": 3,
+          "compile_exit": 0,
+          "audit_exit": 0
+        }
+      ]
     },
     "higher_rank_link_extension": {
       "scope": "For every k > r ≥ 4, double one base colour and admit its companion colours through an arbitrary clique-free lower-rank link. The new term in the finite blow-up count is n choose(t,2) t^(r−2) ex(n−1,r−2,k−2).",
