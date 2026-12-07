@@ -1,0 +1,56 @@
+name: Verify finite induced Ramsey universality
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/**'
+      - '.github/workflows/verify-induced-ramsey-universality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: induced-ramsey-universality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: work
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/
+          persist-credentials: false
+      - name: Install signed release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Replay each theorem and audit its axioms
+        run: python -I work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/verify_induced.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: induced-universality-${{ env.SOURCE_SHA }}
+          path: |
+            audit/*.json
+            audit/logs/
+            audit/sources/
+          if-no-files-found: warn
