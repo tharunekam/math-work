@@ -1,0 +1,144 @@
+name: "Verify the private Erdős 711 Hall child"
+'on':
+  push:
+    branches:
+      - "research/math-fleet/w9061559"
+    paths:
+      - ".github/workflows/w9061559-711-hall-h1.yml"
+      - "research/math-fleet/workers/w9061559/erdos711/kakeya/Erdos711.erdos_711.parts.i.R3.H2.R1.H1.lean"
+permissions:
+  contents: "read"
+jobs:
+  stock-h1:
+    runs-on: "ubuntu-24.04"
+    timeout-minutes: 150
+    env:
+      SOURCE_DIR: "research/math-fleet/workers/w9061559/erdos711/kakeya"
+      FILE: "proofs/Erdos711.erdos_711.parts.i.R3.H2.R1.H1.lean"
+      PARENT: "reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean"
+      GRANDPARENT: "reductions/Erdos711.erdos_711.parts.i.R3.lean"
+      TARGET: "OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1.H1"
+      FORMAL: "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+      MATHLIB: "0df444a360eaa60ab8c11dca51a86af692955474"
+      LEAN_REV: "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+      CHILD_SHA: "a8d9adce40b687fe650b5500aaa190a7a2f5a3ad87e65407e42bcaf2ad9271c4"
+      PARENT_SHA: "f0ea5f91f826a99fd1d0b6bc88ff824dabdf8772b329ea0351dce37d47f33d58"
+      GRANDPARENT_SHA: "3c27c5f9d3b74867793a90dbcc6abe1f09735a17844a0ec600a12de432e0775c"
+    steps:
+      - name: "Read the exact worker commit"
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        with:
+          ref: "${{ github.sha }}"
+          path: "worker"
+          sparse-checkout: "research/math-fleet/workers/w9061559/erdos711/kakeya"
+          persist-credentials: false
+      - name: "Read the public checker and prerequisites"
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        with:
+          repository: "lefttosolve2/open-math-agents"
+          ref: "main"
+          path: "checker"
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |-
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos711.erdos_711.parts.i.R3.lean
+            /reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean
+      - name: "Read the catalog-pinned formal project"
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        with:
+          repository: "google-deepmind/formal-conjectures"
+          ref: "${{ env.FORMAL }}"
+          path: "formal"
+          persist-credentials: false
+      - name: "Verify and stage exact prerequisite and proof"
+        shell: "bash"
+        run: |-
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+
+          def git(repo, *args):
+              return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          env = os.environ
+          source = Path("worker") / env["SOURCE_DIR"]
+          checker = Path("checker")
+          proof, parent, grandparent = (checker / env[key] for key in ("FILE", "PARENT", "GRANDPARENT"))
+          assert git("worker", "rev-parse", "HEAD") == env["GITHUB_SHA"]
+          assert git("formal", "rev-parse", "HEAD") == env["FORMAL"]
+          catalog = json.loads((checker / "data/catalog.json").read_text())
+          assert catalog["meta"]["upstreamCommit"] == env["FORMAL"]
+          packages = json.loads(Path("formal/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == env["MATHLIB"]
+          assert digest(grandparent) == env["GRANDPARENT_SHA"]
+          assert digest(source / proof.name) == env["CHILD_SHA"]
+          assert digest(source / parent.name) == env["PARENT_SHA"]
+          landed = bool(git("checker", "ls-tree", "HEAD", "--", env["PARENT"]))
+          if landed:
+              assert digest(parent) == env["PARENT_SHA"]
+          for src, dst in [(source / parent.name, parent), (source / proof.name, proof)]:
+              dst.parent.mkdir(exist_ok=True, parents=True)
+              shutil.copyfile(src, dst)
+              shutil.copyfile(src, Path("evidence") / src.name)
+          record = {"parent_already_on_upstream": landed, "checker_commit": git("checker", "rev-parse", "HEAD"),
+                    "worker_commit": env["GITHUB_SHA"], "formal_commit": env["FORMAL"], "mathlib_commit": env["MATHLIB"],
+                    "checker_sha256": digest(checker / "tools/check.sh"), "parent_sha256": digest(parent),
+                    "grandparent_sha256": digest(grandparent), "child_sha256": digest(proof)}
+          Path("evidence/inputs.json").write_text(json.dumps(record, indent=2) + "\n")
+          PY
+          (cd checker && bash tools/check.sh "$FILE" "$GITHUB_WORKSPACE/evidence/lint.json" --batch-lint-only)
+      - name: "Install pinned Lean and fetch Mathlib"
+        shell: "bash"
+        run: |-
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/install-elan.sh"
+          sh "$RUNNER_TEMP/install-elan.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../evidence/toolchain.txt
+          grep -F "$LEAN_REV" ../evidence/toolchain.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: "Run the stock checker on the exact child"
+        shell: "bash"
+        run: |-
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          (cd checker && bash tools/check.sh "$FILE" "$GITHUB_WORKSPACE/evidence/verdict.json") 2>&1 | tee evidence/check.log
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          v = json.loads(Path("evidence/verdict.json").read_text())
+          assert v.get("ok") is True and v.get("verdict") == "accepted", v
+          expected = {"file": os.environ["FILE"], "type": "step", "theorem": "OMA.solution",
+                      "target": os.environ["TARGET"], "prerequisite": os.environ["PARENT"]}
+          assert all(v.get(k) == val for k, val in expected.items()), v
+          pattern = r"'OMA\.solution' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+          groups = re.findall(pattern, v["log"])
+          assert len(groups) == 1, v
+          axioms = sorted(a.strip() for a in groups[0].split(",") if a.strip())
+          assert set(axioms) <= {"Classical.choice", "propext", "Quot.sound"}, axioms
+          for filekey, hashkey in (("FILE", "CHILD_SHA"), ("PARENT", "PARENT_SHA"), ("GRANDPARENT", "GRANDPARENT_SHA")):
+              assert hashlib.sha256((Path("checker") / os.environ[filekey]).read_bytes()).hexdigest() == os.environ[hashkey]
+          receipt = json.loads(Path("evidence/inputs.json").read_text()) | expected | {"axioms": axioms, "stock_verdict": "accepted"}
+          Path("evidence/private-h1-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - name: "Preserve the private replay evidence"
+        if: "always()"
+        uses: "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        with:
+          name: "private-stock-erdos711-hall-h1-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "evidence"
+          retention-days: 30
