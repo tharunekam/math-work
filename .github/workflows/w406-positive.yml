@@ -1304,13 +1304,11 @@ jobs:
   bounded_prime103_children:
     permissions:
       contents: write
-    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[prime103-children]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[prime103-children]') || contains(github.event.head_commit.message, '[prime103-remaining]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {mode: prime103-h3, child: H3}
-          - {mode: prime103-h4, child: H4}
+        include: ${{ fromJSON(contains(github.event.head_commit.message, '[prime103-remaining]') && '[{"mode":"prime103-h2","child":"H2"},{"mode":"prime103-h1","child":"H1"}]' || '[{"mode":"prime103-h3","child":"H3"},{"mode":"prime103-h4","child":"H4"}]') }}
     concurrency:
       group: math-fleet-w406-bounded-${{ matrix.mode }}
       cancel-in-progress: false
@@ -1318,7 +1316,7 @@ jobs:
     timeout-minutes: 100
     env:
       MODE: ${{ matrix.mode }}
-      BASE: c0ed9200316ba1e5d59b4ce03192a1894ddf8a02
+      BASE: ${{ contains(github.event.head_commit.message, '[prime103-remaining]') && '5f302851fdad06232e043f894cce5cc07b09bb80' || 'c0ed9200316ba1e5d59b4ce03192a1894ddf8a02' }}
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.${{ matrix.child }}.lean

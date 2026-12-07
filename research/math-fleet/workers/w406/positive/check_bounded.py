@@ -44,6 +44,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
+FOUR_PARENT_LEAVES = {"prime103-h1", "prime103-h2"}
 TWO_POSITIVE_MODES = {'prime103-two-h2', 'prime103-two-h1', 'prime103-two'}
 TWO_POSITIVE_SOURCES = {
     "reductions/" + PRIME103 + ".lean": ('3330b15155aad57666b5d7bdf699cbbcc6086e59', 'a0a8c0b463bce259ae3a9e5f31f08eafd0719fa660472246e40c1842857f2afe', 483928),
@@ -99,6 +100,10 @@ def selected_sources(workspace, mode):
         return [*chain[:2], (workspace / "work", "prime47/isolated/per-exponent", "proofs/" + SECOND + ".H2.lean")]
     if mode == "tail103":
         return [*chain[:2], (workspace / "work", "prime47/isolated", "proofs/" + SECOND + ".H2.lean")]
+    if mode in FOUR_PARENT_LEAVES:
+        child = "H" + mode[-1]
+        return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME103 + ".lean"),
+                (workspace / "work", "prime61/two-positive", "proofs/" + PRIME103 + "." + child + ".lean")]
     if mode in TWO_POSITIVE_MODES:
         chain.append((workspace / "work", "prime61/two-positive", "reductions/" + PRIME103 + ".lean"))
         if mode != "prime103-two":
@@ -133,7 +138,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "outer61-subset", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "outer61-subset", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES, *FOUR_PARENT_LEAVES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -194,7 +199,14 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
-    if mode in TWO_POSITIVE_MODES or mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated"}:
+    if mode in FOUR_PARENT_LEAVES:
+        proof = workspace / "work" / SOURCE_ROOT / "publication/prime103-four" / (PRIME103 + ".json")
+        raw = proof.read_bytes()
+        receipt = json.loads(raw)
+        if hashlib.sha256(raw).hexdigest() != "281b95ca1f14cc96782ac785c24e9aba16c2363b3f7d8d59fc5998a36d0a8923" or receipt["verdict"] != "accepted":
+            raise ValueError("The four-hypothesis prime103 original stock verdict changed")
+        (results / "prime103-parent-verdict.json").write_bytes(raw)
+    if mode in FOUR_PARENT_LEAVES or mode in TWO_POSITIVE_MODES or mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated"}:
         parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
         original_verdict = parent_receipt.read_bytes()
         if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
@@ -209,7 +221,10 @@ def stage(workspace):
         digest = hashlib.sha256(data).hexdigest()
         blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
         revision = git(repo, "rev-parse", "HEAD")
-        if mode in TWO_POSITIVE_MODES and name in TWO_POSITIVE_SOURCES:
+        if mode in FOUR_PARENT_LEAVES and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != TWO_POSITIVE_SOURCES[name]:
+                raise ValueError("The prime103 positive child source changed")
+        elif mode in TWO_POSITIVE_MODES and name in TWO_POSITIVE_SOURCES:
             if (blob, digest, len(data)) != TWO_POSITIVE_SOURCES[name]:
                 raise ValueError("The checked two-hypothesis source or its complete child was altered: " + name)
         elif name in REDUCTION_BLOBS and blob != REDUCTION_BLOBS[name]:
