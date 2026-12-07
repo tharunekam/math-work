@@ -1,0 +1,5 @@
+# Common-denominator evaluation of the existing rational tangent
+
+The exports certify, columnWeights, and tangent have the same signatures as ../four-block-certificate.js. For tangent, a nonzero marginal numerator and denominator can have a common factor. Each group g formerly contributed sums[d,g]/(Z×den[g]). The new tree forms H=∏den[g] and accumulates nums[d]=Σ sums[d,g] H/den[g]. It returns nums[d]/(ZH), checking the same nonnegativity, zero diagonal and total n. The block repair and exact lower base use the original formulas. A profile-search loader can substitute this file for four-block-certificate.js. The original verifier accepts the resulting profiles and weights unchanged.
+
+Eight order-31 pricing references were evaluated both ways. Every lower base was identical and each of the 248 pairs of exact marginals agreed by cross-multiplication. For these eight profiles the unreduced calculation took 57–99 milliseconds per profile, versus 1,610–2,546 milliseconds with individual fraction reduction in the same evaluation. Absolute timings depend on the runtime.
