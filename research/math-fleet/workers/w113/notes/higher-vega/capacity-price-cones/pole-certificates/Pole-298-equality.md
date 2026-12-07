@@ -1,0 +1,47 @@
+# Equality and a quantitative gap for the Vega16 pole cone
+
+Use the original sixteen vertex numbers and the primitive generator indices of pole cone 298. For a weighting w of positive total W, write β(w) for the minimum unordered edge mass of a physical half.
+
+On the certified 1,265-generator subcone of the facet-8 pyramid, the bound β(w) ≤ W²/50 is sharp precisely on the following five conical pieces. Their normalized sections W=1 are three parallelograms and two segments. Each row lists all extreme generator indices of that piece.
+
+| Generators | Normalized section | Classes of the occupied graph, in cyclic order |
+| --- | --- | --- |
+| 4800, 4802, 7290, 7292 | Parallelogram | {1,2,10}, {6}, {13}, {12,15}, {11} |
+| 7290, 7292, 7295, 7297 | Parallelogram | {2,10}, {6,7}, {13}, {12,15}, {11} |
+| 11465, 11467, 11470, 11472 | Parallelogram | {6,7}, {10}, {14}, {12,15}, {13} |
+| 11294, 11297 | Segment | {3,10}, {6,7}, {13}, {15}, {9} |
+| 10984, 11297 | Segment | {3,4,10}, {7}, {13}, {15}, {9} |
+
+For each parallelogram the opposite vertex sums agree, respectively 4800+7292 = 4802+7290, 7290+7297 = 7292+7295, and 11465+11472 = 11467+11470. The expressions here are sums of their original generator vectors. The vectors within each piece have the same total weight and each part in the displayed partition receives one fifth of the total.
+
+For the upper bound, let a verified finite distribution assign a doubled half z(t,v) to every generating ray v. Given rays u,v, let R(u,v) denote 4MᵤMᵥ minus 25 times the mean of z(t,u)ᵀ A z(t,v), with Mᵤ = ∑u. In the original 1,263-ray certificate all negative off-diagonal entries occur in four blocks whose comparison matrices are positive definite. Within these blocks the comparison keeps each diagonal and only the negative part of the off-diagonal entries. A retained principal block stays positive definite, and every reinserted generator has nonnegative mixed entries with all retained generators. All other coefficients are nonnegative. If the full average quadratic upper bound is attained, each coefficient at a remaining positive-definite block is therefore zero and every other generator carrying positive coefficient must have R(v,v)=0. Any two such occupied generators must also satisfy R(u,v)=0. Equality of β with W²/50 implies equality of the averaged upper bound.
+
+The final 1,265-ray source has thirteen zero diagonal indices. Their zero-product graph has exactly the five maximal cliques above. In every one the occupied physical graph is a complete blowup of a pentagon whose part weights are exactly W/5. Conversely, on such a graph a minimum half can be taken with all but one part empty or full. Indeed, moving mass between two partially selected parts has nonpositive second derivative, so some endpoint of that move has no greater cost. An extreme half has two full parts and one half-full part. If the two full parts are adjacent their product alone exceeds W²/50. If they are nonadjacent then the third part is adjacent to at least one of them, giving at least W²/50. Choosing two nonadjacent full parts and a third adjacent to exactly one attains this value.
+
+The physical subdivision certificates for the 243-generator child 20, the 282-generator child 6, and the 656-generator facet-8/facet-29 boundary also characterize equality by complete balanced pentagons. On each certified terminal region, keep only original generators with zero mean diagonal and require zero mixed entry between every occupied pair. Each additional control is a genuine half at every listed generator. Its polarized residual entries are all nonnegative and a designated diagonal or mixed entry is strictly positive. The former forces the corresponding generator coefficient to vanish. The latter forces at least one of the two generator coefficients to vanish. At every remaining case the equality support forms a complete balanced pentagon. Cases inherited across subdivisions use the corresponding already proved equality result.
+
+There is also an explicit quadratic loss away from the coordinate hyperplane w₈=0. The outer apex v₅₄₁ has coordinate 8 equal to three, and all base rays have that coordinate zero. Its coefficient in any of these cone decompositions is exactly w₈/3. On the 1,265-ray source R(541,541)=1600/3, with all mixed terms at 541 nonnegative. Multiplication by the factor 1/200 converting residual to unordered edge energy gives
+
+    β(w) ≤ W²/50 − (8/27)w₈².
+
+In fact every normalized mixed residual R(541,i)/(M₅₄₁Mᵢ) is at least 8/27 and the normalized diagonal is exactly 16/27. Writing xᵢ = λᵢMᵢ, the apex row and column together contribute at least (16/27)x₅₄₁∑xᵢ. Since x₅₄₁ = 10w₈, this gives the stronger linear loss (4/135)Ww₈.
+
+For each of the four original children 43–46, let L be its registered signed row, and let a be 2, 6, 8, or 0 respectively. The other apex v₁₁₄₇₆ has L(v₁₁₄₇₆)=1, while all inner base rays have L=0. Its coefficient is therefore L(w)−a w₈/3. This apex lies in a separate positive-definite block of order seven. Fixing its coefficient and minimizing the block quadratic form over the other six real coefficients yields the Schur complement. In unordered-energy units the exact determinant ratio is 1837629571868/9584400571425, exceeding 3/16. Consequently a stronger simultaneous estimate holds on each of these four full children.
+
+    β(w) ≤ W²/50 − (4/135)Ww₈ − (3/16)(L(w)−a w₈/3)².
+
+On child 20 the smallest mean apex residual in the 560 new local regions is 3764/25, so the corresponding loss is at least (941/11250)w₈². Both computations retain the exact original site weights.
+
+Run `node verify-pole-298-equality.mjs pole-298-20-equality.json.gz pole-298-6-apex50-equality.json.gz pole-298-boundary29-equality.json.gz`. The independent verifier checks the underlying physical proof sources, derives the original residuals, enumerates their zero cliques and checks each displayed structural and positive-product reduction. The strengthened child-6 replay checks a minimum apex residual of 160 and hence a loss of at least (4/45)w₈². Both full children use only the 1,265-ray cone as an external terminal bound. The facet-29 packet is a rank-fifteen boundary, so it does not increase the number of covered rank-sixteen inner subpyramids.
+
+## Stability in the original sixteen weight coordinates
+
+Let E be the five normalized pieces in the table. For every positive-mass weighting in the 1,265-ray cone,
+
+    β(w) ≤ W²/50 − dist₁(w, W·E)²/60543.
+
+Normalize W=1 and write w as a convex combination of the unit-mass rays, with coefficients xᵢ. Split the residual into a nonnegative contribution Q₊ from the positive diagonals and four positive-definite comparison blocks, and Q₀ from the positive mixed entries on the thirteen zero-diagonal rays. The full residual is at least Q₊+Q₀. For an isolated positive diagonal d the square of its total coefficient is at most its energy divided by d. For a positive-definite matrix H, the squared sum of its coefficients is at most (1ᵀH⁻¹1)(xᵀHx). Adding the four inverse-block budgets and the reciprocals of the remaining normalized positive diagonals gives an exact rational total below 2052. The verifier bounds every summand upwards to four decimal places and uses integer arithmetic to bound the sum. By Cauchy–Schwarz, the total mass on positive-diagonal rays is at most √(2052 Q₊).
+
+Order the thirteen zero-diagonal rays by decreasing coefficient. Greedily retain each ray compatible with all earlier retained rays. The resulting maximal zero-product clique has at least two members. Every discarded ray conflicts with a retained ray having at least as much mass. Charge the square of the discarded coefficient to that pair product. The charged pairs are distinct, and every positive normalized cross entry is at least 1/12. At most eleven rays are discarded, so their total mass is at most √(66 Q₀). Cauchy–Schwarz again bounds the total mass outside the selected clique by √(2118(Q₊+Q₀)). Renormalizing the remaining ray combination changes the original sixteen coordinates by at most twice the removed mass in ℓ¹. When the remaining mass is zero any normalized equality point is at distance at most two. Finally, the difference between the target energy and the mean certified energy is the full residual divided by 200. Scaling back to mass W gives the stated inequality.
+
+To get the displayed constant, use Carathéodory in the mass-one hyperplane and choose a representation using at most sixteen original rays. With k positive-diagonal rays available, consider every subset in each of the four blocks and use only the k largest reciprocal diagonals among singleton sites. For a block subset S its squared-sum budget is 1ᵀHₛ⁻¹1, obtained by a bordered determinant. A finite dynamic calculation maximizes the total subject to the support-size limit. For k=0 through 16 the successive integer ceilings are 0, 20, 34, 46, 55, 64, 71, 78, 83, 89, 94, 99, 104, 108, 113, 117 and 122. With m occupied sharp rays the greedy step discards at most min(11,max(0,m−1)) of positive mass. Its additional squared budget is at most six times this count. Maximizing their sum subject to k+m ≤ 16 gives a total less than 126. The exact maximal ℓ¹ distance between any normalized original ray in the cone and any of its thirteen sharp rays is 31/20. Transporting the discarded mass onto the retained equality combination therefore costs at most 31/20 times that mass. Combining these inequalities gives 200·126·(31/20)² = 60543.
