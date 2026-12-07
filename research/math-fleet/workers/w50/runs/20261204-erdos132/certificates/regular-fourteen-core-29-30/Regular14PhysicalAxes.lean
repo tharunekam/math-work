@@ -109,10 +109,15 @@ theorem signed_of_repeat {x y z : ℂ} (hx : x^14=1) (hy : y^14=1)
   change (((dist z x)^2:ℝ):ℂ)=(((dist z y)^2:ℝ):ℂ) at sq
   rw [squared z x ux,squared z y uy] at sq
   have fact : ((starRingEnd ℂ) z*x*y-z)*(x-y)=0 := by
-    have scaled := congrArg (fun t : ℂ => t*x*y) sq
-    dsimp only at scaled
-    field_simp [xn,yn] at scaled
-    linear_combination -scaled
+    let B := (starRingEnd ℂ) z
+    have row : B*x+z/x=B*y+z/y := by dsimp [B];linear_combination -sq
+    have scaled := congrArg (fun t : ℂ => t*x*y) row
+    change (B*x+z/x)*x*y=(B*y+z/y)*x*y at scaled
+    have lhs : (B*x+z/x)*x*y=(B*x^2+z)*y := by field_simp [xn] <;> ring
+    have rhs : (B*y+z/y)*x*y=(B*y^2+z)*x := by field_simp [yn] <;> ring
+    rw [lhs,rhs] at scaled
+    change (B*x*y-z)*(x-y)=0
+    linear_combination scaled
   have center := sub_eq_zero.mp ((mul_eq_zero.mp fact).resolve_right (sub_ne_zero.mpr ne))
   obtain ⟨ρ,half⟩ := IsAlgClosed.exists_pow_nat_eq (x*y) (by decide : 0<2)
   have root : ρ^28=1 := by rw [show 28=2*14 by decide,pow_mul,half,mul_pow,hx,hy,one_mul]
@@ -166,7 +171,7 @@ theorem axes {ζ : ℂ} (hz : IsPrimitiveRoot ζ 14) {A : Finset ℂ}
   change 7≤(chords G).card at seven
   by_cases unit : ‖z‖=1
   · rw [missing_unit (by decide : 0<14) unit out] at two
-    simp at two
+    rw [Finset.card_empty] at two
     omega
   · have upper := six hz nz unit
     change (matching G z).card≤6 at upper
