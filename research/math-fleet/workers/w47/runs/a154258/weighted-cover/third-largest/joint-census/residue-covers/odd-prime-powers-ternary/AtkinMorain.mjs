@@ -1,8 +1,8 @@
-function certifyEllipticPrime(n,certificate,smallPrime){
+function verifyEllipticRows(n,certificate){
  const positive=(v,n)=>((v%n)+n)%n;
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a<0n?-a:a;};
  function inverse(a,n){let x=1n,y=0n,u=a,v=n;while(v){const q=u/v;[u,v]=[v,u-q*v];[x,y]=[y,x-q*y];}if(u!==1n)throw Error('nonunit in curve addition');return positive(x,n);}
- n=BigInt(n);if(!Array.isArray(certificate))return String(n)===String(certificate)&&n<2n**64n&&smallPrime(String(n));
+ n=BigInt(n);if(!Array.isArray(certificate))throw Error('expected elliptic rows');
  let current=n;
  for(const row of certificate){
   const [sN,sT,sS,sA,point]=row,mod=BigInt(sN),t=BigInt(sT),s=BigInt(sS),a=BigInt(sA),P=point.map(BigInt);
@@ -16,6 +16,12 @@ function certifyEllipticPrime(n,certificate,smallPrime){
   function mul(R,j){let out=null;while(j){if(j%2n)out=add(out,R);j/=2n;if(j)R=add(R,R);}return out;}
   const Q=mul(P,s);if(Q===null||mul(Q,q)!==null)throw Error('elliptic point order');current=q;
  }
+ return current;
+}
+function certifyEllipticPrime(n,certificate,smallPrime){
+ n=BigInt(n);
+ if(!Array.isArray(certificate))return String(n)===String(certificate)&&n<2n**64n&&smallPrime(String(n));
+ const current=verifyEllipticRows(n,certificate);
  return current<2n**64n&&smallPrime(String(current));
 }
-export {certifyEllipticPrime};
+export {certifyEllipticPrime,verifyEllipticRows};

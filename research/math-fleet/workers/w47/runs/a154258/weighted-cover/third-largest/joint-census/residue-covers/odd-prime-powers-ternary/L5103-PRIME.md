@@ -1,0 +1,11 @@
+# An exact prime of Fibonacci pair period 10,206
+
+The compact Lucas table lists the 603-digit primitive residual at $L_{5103}$ after the factor 6,409,369. The complete numeric primality certificate is `L5103-PRIMO3.json`. Its root equals the cofactor in the immutable 29-period progression census. Reconstructing $G_t=\gcd(F_t,F_{t+1}-1)$ gives $G_{10206}\equiv0$ modulo the certified prime. The three values at $10206/2$, $10206/3$, and $10206/7$ are nonzero. Thus its full Fibonacci-pair period is exactly 10,206.
+
+The public certificate has 83 elliptic nodes, six multiplicative-group nodes, five quadratic-algebra nodes, and a final trial-division node at 326,384,677. Each node reduces primality of its input $n$ to primality of the next smaller integer $r$.
+
+* At an elliptic node the checker constructs a point on a nonsingular Weierstrass curve modulo $n$. For every prime divisor of $n$ the resulting point has an order divisible by $r$. The certified inequality $r>(n^{1/4}+1)^2$ and Hasse's bound rule out a prime divisor at most $\sqrt n$. All inversions used in the affine operations are required to be units.
+* At a multiplicative node $sr=n-1$. The witness has $(n-1)$st power one, and its $s$th power differs from one by a unit. Every prime divisor $p$ of $n$ therefore satisfies $r\mid p-1$. Here $r^2>n$.
+* At a quadratic node $sr=n+1$. Put $P=1+(Q\bmod2)$ and work in $(\mathbb Z/n)[x]/(x^2-Px+Q)$. The element $z=x/(P-x)=-1+(P/Q)x$ has norm one. The checker verifies $z^{n+1}=1$ and that the two coefficients of $z^s-1$ have no common prime divisor with $n$. For each prime $p\mid n$, $z$ has order divisible by $r$ in a norm-one group of order $p-1$ or $p+1$, depending on whether the quadratic splits. The discriminant, $2$, and $Q$ are required to be units. Hence $p\ge r-1$, and $(r-1)^2>n$.
+
+The last claimed prime is checked against every integer divisor through its square root. Run `node check-PRIMO-L5103.mjs` to verify the complete chain and the exact pair period. The numeric transcription retains all proof fields. The original certificate is publicly retrievable at [FactorDB](https://factordb.com/cert/1100000000216960859). The factor-table entry appears at [Mersennus](https://mersennus.net/fibonacci/lucas.txt).
