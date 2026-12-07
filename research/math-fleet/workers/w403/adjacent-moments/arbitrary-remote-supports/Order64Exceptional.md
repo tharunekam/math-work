@@ -2,6 +2,8 @@
 
 For \(K=64,\ Q=66\), an exceptional smaller side would have 61 exceptional and 65 ordinary moving marks. We exclude that orientation for every positive set of velocities and every height. Together with [the earlier gap test](StationarySupportDecision.md), order 64 can only remain at gap two with the smaller side ordinary. The argument below does not exclude that opposite orientation.
 
+The earlier [smaller-ordinary theorem](SmallerOrdinaryTerminal.md) excludes the opposite orientation at \(K=64\) because its binary exponent is even. Together with the [small-order table](MovingOrderBand.md), the two results exclude every possible orientation and gap at \(K=64\). The [separate divisibility and formalization note](OrdinaryTerminalCongruences.md) records the exact combination.
+
 Let \(c,b\) be the ordinary and exceptional stationary counts. They are positive and even. The prior [falling-factorial bound](StationarySupportDecision.md) gives \(c\le155808,\ b\le2c-1\); equivalently the first bound is the largest \(c\) such that \((c+65)(c+64)(c+63)(c+62)<2^{69}\). From [the order-localization identity](StationaryOrderLocalization.md) at gap two, the least larger-side stationary exponent is \(A-1=5\). The constant equation forces the same least exponent on the other side. Hence both sums of reciprocal weights are \(<1/16\).
 
 Put \(W_d(S)=(d)_m P_S A_d(S)\) for \(m=|S|\), as in [the general count estimate](StationaryCountGrowth.md). If \(n=d+m-1>0\), the complement expansion gives
