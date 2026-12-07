@@ -173,3 +173,17 @@ On any well-ordered set, every graph with a finite vertex cover has an independe
 In a rayless graph, a family of labelled vertex patterns of fixed finite positive size avoids every finite set exactly when it contains countably many vertex-disjoint copies with no edges between different copies. In particular, a rayless graph with no finite vertex cover contains an induced infinite matching. If a rayless graph on a limit ordinal has no independent subset of the full order type, every full suborder contains such an induced matching. The assertion includes the nonedges between all distinct matching edges in the original graph. See `FinitePatternPacking.lean` and `InducedMatchingObstructions.lean`.
 
 For each uncountable cardinal κ, the pattern sizes may vary without any finite upper bound. A family of nonempty finite vertex sets avoids every set of fewer than κ vertices if and only if it has κ pairwise disjoint members with no crossing edges. The result holds for singular cardinals as well. At countable cardinality there is an explicit rayless graph with disjoint rows of every positive finite size. Every finite set misses a row, yet every pair of rows is joined by an edge. See `UncountableFinitePatternPacking.lean` and `CountablePatternObstruction.lean`.
+
+## Minimum vertex covers and induced matchings
+
+If a rayless graph has no finite vertex cover, its least vertex-cover cardinal equals the cardinality of a largest induced matching. Both extrema are attained. More precisely, for every infinite κ there is an induced matching of κ edges if and only if every vertex cover has at least κ vertices. Any cover must meet each of the disjoint matching edges. For the converse, the countable case follows from finite-pattern packing, and the uncountable case follows by applying the cardinal packing theorem to two-vertex sets spanning an edge. See `InfiniteInducedMatchingDuality.lean`.
+
+For the cardinal bound for ordinary disjoint matchings, a maximal matching of finite edges has a union that meets every edge. The proof here uses the rayless hypothesis to obtain an induced matching of the same cardinality. [bof’s 2022 MathOverflow answer on finite hyperedges](https://mathoverflow.net/a/423527).
+
+## Contracting connected sets
+
+Contracting any collection of pairwise disjoint connected vertex sets in a rayless graph gives another rayless graph. A ray between the sets would lift to a ray by joining its entering and leaving vertices inside each visited set. Every infinite collection of such sets therefore has a subcollection of the same cardinality with no edges between different sets. This also holds for a countable family of connected sets of unbounded or infinite sizes. See `ConnectedPieceContractions.lean`.
+
+## Packing connected finite sets
+
+Let κ be any infinite cardinal. In a rayless graph, a family of nonempty finite connected vertex sets has a transversal of size less than κ or contains κ pairwise disjoint members with no edge between different members. The sizes of the members can be unbounded. `ConnectedFinitePatternPacking.lean` also proves the equivalence between the packing condition and the failure of every smaller transversal.
