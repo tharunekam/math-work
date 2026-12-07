@@ -38,11 +38,9 @@ structure Admissible (h : Histogram) : Prop where
 
 theorem defect (h : Histogram) (a : Admissible h) :
     20 * h.x9 + 24 * h.x10 + 18 * h.x11 + 8 * h.x12 + 14 * h.x15 + 48 * h.x16 + 108 * h.x17 + 200 * h.x18 + 162 * h.ell = 1296 := by
-  have h0 := a.m0
-  have h1 := a.m1
-  have h2 := a.m2
-  have h3 := a.m3
-  omega
+  calc
+    _ = 6 * (56 * h.x8 + 84 * h.x9 + 120 * h.x10 + 165 * h.x11 + 220 * h.x12 + 286 * h.x13 + 364 * h.x14 + 455 * h.x15 + 560 * h.x16 + 680 * h.x17 + 816 * h.x18 + 27 * h.ell) - 64 * (28 * h.x8 + 36 * h.x9 + 45 * h.x10 + 55 * h.x11 + 66 * h.x12 + 78 * h.x13 + 91 * h.x14 + 105 * h.x15 + 120 * h.x16 + 136 * h.x17 + 153 * h.x18) + 364 * (8 * h.x8 + 9 * h.x9 + 10 * h.x10 + 11 * h.x11 + 12 * h.x12 + 13 * h.x13 + 14 * h.x14 + 15 * h.x15 + 16 * h.x16 + 17 * h.x17 + 18 * h.x18) - 1456 * (1 * h.x8 + 1 * h.x9 + 1 * h.x10 + 1 * h.x11 + 1 * h.x12 + 1 * h.x13 + 1 * h.x14 + 1 * h.x15 + 1 * h.x16 + 1 * h.x17 + 1 * h.x18) := by omega
+    _ = 1296 := by rw [a.m3, a.m2, a.m1, a.m0]; decide
 
 theorem at_most_seven (h : Histogram) (a : Admissible h) : h.ell ≤ 7 := by
   have D := defect h a
@@ -82,10 +80,10 @@ theorem cubic_total_lower (h : Histogram) (a : Admissible h) :
 
 theorem many_high_charts (h : Histogram) (a : Admissible h) :
     3780 + 675 * h.ell ≤ 140 * (h.x14 + h.x15 + h.x16 + h.x17 + h.x18) := by
-  have h0 := a.m0
-  have h1 := a.m1
-  have h2 := a.m2
-  have h3 := a.m3
+  have exact_sum : (-140 : Int) * h.x9 + (-185 : Int) * h.x10 + (-160 : Int) * h.x11 + (-90 : Int) * h.x12 + (85 : Int) * h.x14 + (140 : Int) * h.x15 + (140 : Int) * h.x16 + (60 : Int) * h.x17 + (-125 : Int) * h.x18 = 3780 + 675 * h.ell := by
+    calc
+      _ = 7540 * (1 * h.x8 + 1 * h.x9 + 1 * h.x10 + 1 * h.x11 + 1 * h.x12 + 1 * h.x13 + 1 * h.x14 + 1 * h.x15 + 1 * h.x16 + 1 * h.x17 + 1 * h.x18) - 1800 * (8 * h.x8 + 9 * h.x9 + 10 * h.x10 + 11 * h.x11 + 12 * h.x12 + 13 * h.x13 + 14 * h.x14 + 15 * h.x15 + 16 * h.x16 + 17 * h.x17 + 18 * h.x18) + 295 * (28 * h.x8 + 36 * h.x9 + 45 * h.x10 + 55 * h.x11 + 66 * h.x12 + 78 * h.x13 + 91 * h.x14 + 105 * h.x15 + 120 * h.x16 + 136 * h.x17 + 153 * h.x18) - 25 * (56 * h.x8 + 84 * h.x9 + 120 * h.x10 + 165 * h.x11 + 220 * h.x12 + 286 * h.x13 + 364 * h.x14 + 455 * h.x15 + 560 * h.x16 + 680 * h.x17 + 816 * h.x18 + 27 * h.ell) + 675 * h.ell := by omega
+      _ = _ := by rw [a.m0, a.m1, a.m2, a.m3]; omega
   have p9 := a.nonneg9
   have p10 := a.nonneg10
   have p11 := a.nonneg11
