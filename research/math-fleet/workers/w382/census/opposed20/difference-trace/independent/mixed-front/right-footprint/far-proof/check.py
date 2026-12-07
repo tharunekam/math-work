@@ -7,14 +7,14 @@ import shutil
 import sys
 
 HERE = Path(__file__).resolve().parent
-worker, prior, executable, build, output = [Path(x).resolve() for x in sys.argv[1:]]
+original, current, prior, executable, build, output = [Path(x).resolve() for x in sys.argv[1:]]
 sys.path.insert(0,str(HERE))
-sys.path.insert(0,str(worker/"native/forty-with-fourteen-even/seed7576119"))
+sys.path.insert(0,str(current/"native/forty-with-fourteen-even/seed7576119"))
 from project import VERSION, prepare
 from pages import generate, NS
 
-stock, meta, original_hash, records = prepare(worker,prior,executable,build,output,foundations=())
-terminal = worker/"native/portable21/terminal-far/TerminalFar.lean"
+stock, meta, original_hash, records = prepare(original,prior,executable,build,output,foundations=())
+terminal = current/"native/portable21/terminal-far/TerminalFar.lean"
 for mod, source in (("TerminalFar",terminal),("CoreFar",HERE/"CoreFar.lean")):
     shutil.copyfile(source,build/(mod+".lean"))
     stock.kernel(build,mod)

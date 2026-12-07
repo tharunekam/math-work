@@ -29,11 +29,11 @@ def Classified (family : Nat → Prop) (need edge : Nat) : Prop :=
 
 /-- The three classes include the actual progressions, the positive near masks,
 and conditional upper bounds on the physical 23-site tail. -/
-theorem route_weight {s : Nat → Bool} {family : Nat → Prop} {need k : Nat}
+theorem route_weight_claim {s : Nat → Bool} {family : Nat → Prop} {need k : Nat}
     (free : Free s 90) (positive : 0 < k) (near : k ≤ count s 45 22)
     (far : need ≤ count s 67 23) (edge : Nat → Nat)
-    (classes : ∀ i, Classified family need (edge i)) (tree : NearHypergraph.Tree)
-    (cert : NearHypergraph.check edge (k-1) 0 0 tree = true) : HasFootprint s family := by
+    (classes : ∀ i, Classified family need (edge i))
+    (cert : NearHypergraph.Claim edge (k-1) 0 0) : HasFootprint s family := by
   by_contra no
   let sideNear := fun j => s (45+j)
   have freeNear : Free sideNear 22 := free_translate free (by decide : 45+22 ≤ 90)
@@ -45,10 +45,18 @@ theorem route_weight {s : Nat → Bool} {family : Nat → Prop} {need k : Nat}
     · apply not_contains
       intro h
       exact (excluded_of_enough free far bound) (known_of_contains small h)
-  have cap := NearHypergraph.root edge excluded tree (k-1) cert
+  have cap := cert sideNear excluded (by simp) (by simp)
   have shift : count sideNear 0 22 = count s 45 22 := by
     simpa only [sideNear, Nat.add_zero] using count_translate s 45 0 22
   omega
+
+theorem route_weight {s : Nat → Bool} {family : Nat → Prop} {need k : Nat}
+    (free : Free s 90) (positive : 0 < k) (near : k ≤ count s 45 22)
+    (far : need ≤ count s 67 23) (edge : Nat → Nat)
+    (classes : ∀ i, Classified family need (edge i)) (tree : NearHypergraph.Tree)
+    (cert : NearHypergraph.check edge (k-1) 0 0 tree = true) : HasFootprint s family :=
+  route_weight_claim free positive near far edge classes
+    (NearHypergraph.checked_claim edge tree (k-1) 0 0 cert)
 
 /-- Combine the four middle-weight certificates with the high-near route.
 The 23-site bound already excludes weights below six. -/
