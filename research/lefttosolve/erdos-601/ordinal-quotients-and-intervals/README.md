@@ -101,3 +101,11 @@ The row-interaction and coloring files now import the finite edge-list theorem, 
 The dedicated pull-request workflow validates all 151 Lean file hashes, compiles the requested theorem families transitively, treats warnings in the research modules as errors and audits 386 research declarations and 17 donor declarations. Each per-module receipt records the exact command, exit status, source and output hashes and axiom lists. The native result is reported by the attached workflow. Auxiliary public Lean 4.36.0 receipts and their exact scope are archived in the worker branch at `research/math-fleet/workers/w852/verification/ordinal-quotient-and-intervals/`.
 
 This contribution records partial progress on the general ordinal classification and proves the stated restricted classification and implications. These results give unconditional structural restrictions, including at ordinals for which the unrestricted partition relation is independent of ZFC.
+
+## Full independent families of rows
+
+For infinite row width κ, each prescribed family J of more than κ⁺ rows in a rayless graph contains |J| mutually noninteracting whole rows. There is no restriction on the cofinality of |J|. The graph on the rows admits lists of at most κ other rows covering each edge at one endpoint. Restricting those lists to J and applying Hajnal’s bounded free-set theorem supplies the required subfamily.
+
+At every index size from two through κ⁺, a star forest can have a crossing between every pair of rows. The empty and singleton index sets always work. These cases give the exact equivalence in `RowFreeThreshold.lean`. The finite and singular cases use the same definition of a whole row. The proof imports the formal free-set theorem from the pinned companion set-mapping development. [Hajnal’s set-mapping theorem](https://doi.org/10.4064/fm-50-2-123-128).
+
+For a specified subfamily J of an arbitrary ambient index set, the same sharp equivalence holds with |J| replacing the total number of rows. The negative construction embeds the complete-interaction example on J and leaves all outside vertices isolated. See `PrescribedRowThreshold.lean`.
