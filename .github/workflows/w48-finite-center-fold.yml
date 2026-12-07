@@ -1,0 +1,96 @@
+name: W48 finite center fold audit
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-finite-center-fold.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w48-finite-center-fold
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 49069bc40f6c5e2df9d5c2372ab1239bbf91b12d
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/lefttosolve/Erdos41.erdos_41
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee "$RUNNER_TEMP/w48-center-fold-version"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$RUNNER_TEMP/w48-center-fold-version"
+      - name: Verify immutable source, compile and audit both declarations
+        shell: python
+        run: |
+          import hashlib, json, os, re, shutil, subprocess, time
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          folder = root / "research/lefttosolve/Erdos41.erdos_41"
+          fixed = "49069bc40f6c5e2df9d5c2372ab1239bbf91b12d"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == fixed
+          temp = Path(os.environ["RUNNER_TEMP"])
+          stage = temp / "w48-center-fold-stage"
+          stage.mkdir()
+          compiler = str(Path.home() / ".elan/bin/lean")
+          env = dict(os.environ, LEAN_PATH=str(stage))
+          files = [
+              ("ListTripleBridge.lean", "67203b0cac0d25040b8fadd6714bfbd9127b6810"),
+              ("FiniteCenterFold.lean", "0d35bbc18aeff02e8e714efd6c448ca168493f26"),
+              ("checks/FiniteCenterFoldAudit.lean", "ccfef4f99c75f9cb1fda2682cc9e22fd4e3de3ce"),
+          ]
+          receipt = {"sourceCommit":fixed,"workflowCommit":os.environ["GITHUB_SHA"],
+                     "lean":(temp/"w48-center-fold-version").read_text().strip(),"modules":[]}
+          dest = temp / "w48-exact-center-fold-kernel.json"
+          allow = {"propext", "Classical.choice", "Quot.sound"}
+          names = ["reflect_triples","image_unique"]
+          for rel, blob in files:
+              original = folder / rel
+              assert subprocess.check_output(["git","hash-object",str(original)], cwd=root, text=True).strip() == blob
+              inp = stage / original.name
+              shutil.copy2(original, inp)
+              obj = inp.with_suffix(".olean")
+              cmd = [compiler,"-j1","-DwarningAsError=true","-o",obj.name,inp.name]
+              start = time.monotonic()
+              proc = subprocess.run(cmd,cwd=stage,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(proc.stdout,flush=True)
+              row = {"source":rel,"gitBlob":blob,"sourceSHA256":hashlib.sha256(inp.read_bytes()).hexdigest(),
+                     "command":cmd,"exit":proc.returncode,"seconds":round(time.monotonic()-start,3),"stdout":proc.stdout}
+              good = proc.returncode == 0 and obj.is_file() and obj.stat().st_size > 0
+              if obj.is_file():
+                  row["objectBytes"] = obj.stat().st_size
+                  row["objectSHA256"] = hashlib.sha256(obj.read_bytes()).hexdigest()
+              if rel.startswith("checks/"):
+                  audits = {}
+                  for short in names:
+                      full = "Erdos41.FiniteCenterFold."+short
+                      match = re.search(re.escape("'"+full+"'")+r"\s+depends on axioms:\s*\[([^\]]*)\]",proc.stdout)
+                      empty = "'"+full+"' does not depend on any axioms" in proc.stdout
+                      actual = sorted(t.strip() for t in match[1].split(",") if t.strip()) if match else []
+                      audits[full] = {"printed":bool(match or empty),"axioms":actual}
+                      good = good and bool(match or empty) and set(actual) <= allow
+                  row["audits"] = audits
+              row["passed"] = good
+              receipt["modules"].append(row)
+              dest.write_text(json.dumps(receipt,indent=2)+"\n")
+              if not good:
+                  raise SystemExit(1)
+      - name: Preserve exact source checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-exact-center-fold-49069bc4
+          path: ${{ runner.temp }}/w48-exact-center-fold-kernel.json
+          if-no-files-found: error
+          retention-days: 7
