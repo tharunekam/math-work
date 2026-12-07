@@ -3021,3 +3021,75 @@ end OMA.Erdos13Upper.Sharp
 
 
 #print axioms OMA.Erdos13Upper.Sharp.optimalUpperBoundsAtMOne
+
+namespace OMA.Erdos13Upper.Sharp
+open Finset
+private theorem common_of_index_le_r {q r : ℕ} (T : Finset ℕ)
+    (hq : q ≤ r) (count : r*(T.image (fun x => x%q)).card ≤ q+r-2)
+    (hr : 0 < r) : ∀ x ∈ T, ∀ y ∈ T, Nat.ModEq q x y := by
+  have hc : (T.image (fun x => x%q)).card ≤ 1 := by
+    by_contra h
+    have two : 2 ≤ (T.image (fun x => x%q)).card := by omega
+    have twice := Nat.mul_le_mul_left r two
+    rw [Nat.mul_two] at twice
+    omega
+  intro x hx y hy
+  exact Finset.card_le_one.mp hc _ (Finset.mem_image.mpr ⟨x, hx, rfl⟩)
+    _ (Finset.mem_image.mpr ⟨y, hy, rfl⟩)
+private theorem mOneMarkedCard {r : ℕ} (hr : 0 < r) :
+    ∀ S : Finset ℕ, ∀ (L : ℕ) (marks : Finset ℕ),
+      S ⊆ Ioc ((r+1)/2) (r+1) → Admissible r S →
+      PrimeDeletionState r L S marks → 0 < L → 2 ≤ S.card →
+      S.card+marks.card ≤ primeWeightCount r (r/2)+2 := by
+  classical
+  intro S
+  induction S using Finset.strongInductionOn
+  rename_i S ih
+  intro L marks interval adm st pos two
+  have hn : S.Nonempty := Finset.card_pos.mp (by omega)
+  let a := S.min' hn
+  have ha : a ∈ S := S.min'_mem hn
+  have least : ∀ x ∈ S, a ≤ x := fun x hx => S.min'_le x hx
+  obtain ⟨y, hy, hya⟩ := Finset.exists_mem_ne (by omega : 1 < S.card) a
+  have ay : a < y := lt_of_le_of_ne (least y hy) hya.symm
+  have lo := (Finset.mem_Ioc.mp (interval ha)).1
+  have hi := (Finset.mem_Ioc.mp (interval hy)).2
+  have sep := (st.common a ha y hy).add_le_of_lt ay
+  have smallL : L ≤ r/2 := by omega
+  have marked := primeWeightCount_budget r (r/2) marks st.primes ((st.product_le pos).trans smallL)
+  by_cases pair : S.card ≤ 2
+  · omega
+  · let T := S.erase a
+    have sub : T ⊆ S := Finset.erase_subset _ _
+    have cardS : T.card+1 = S.card := Finset.card_erase_add_one ha
+    have twoT : 2 ≤ T.card := by omega
+    have hne : T.Nonempty := Finset.card_pos.mp (by omega)
+    have apos : 0 < a := by omega
+    have free : ∀ b : Fin r → ℕ, (∀ i, b i ∈ T) → ¬a ∣ ∑ i, b i := by
+      intro b hb
+      apply adm a ha b
+      · exact fun i => sub (hb i)
+      · intro i
+        obtain ⟨ne, mem⟩ := Finset.mem_erase.mp (hb i)
+        exact lt_of_le_of_ne (least _ mem) ne.symm
+    obtain ⟨q, h, qpos, _, period, avoid, count⟩ := repeatedSumObstruction T apos hne free
+    have hqa : q ∣ a := ⟨h, period⟩
+    have aq := Nat.le_of_dvd apos hqa
+    have small : q ≤ r := by omega
+    obtain ⟨p, fresh, next⟩ := st.advance (Nat.ne_of_gt hr) ha sub hne hqa
+      (common_of_index_le_r T small count hr) avoid
+    have nextInterval : T ⊆ Ioc ((r+1)/2) (r+1) := fun x hx => interval (sub hx)
+    have admT : Admissible r T := fun x hx b hb hlt => adm x (sub hx) b (fun i => sub (hb i)) hlt
+    have again := ih T (Finset.erase_ssubset ha) (Nat.lcm L q) (insert p marks)
+      nextInterval admT next (Nat.lcm_pos pos qpos) twoT
+    rw [Finset.card_insert_of_notMem fresh] at again
+    omega
+theorem mOneCardAtMostPrimeWeightCountAddTwo {r : ℕ} (hr : 0 < r) (S : Finset ℕ)
+    (interval : S ⊆ Ioc ((r+1)/2) (r+1)) (adm : Admissible r S) :
+    S.card ≤ primeWeightCount r (r/2)+2 := by
+  by_cases two : 2 ≤ S.card
+  · simpa only [Finset.card_empty, Nat.add_zero] using
+      mOneMarkedCard hr S 1 ∅ interval adm (initial_prime_deletion_state r S) (by omega) two
+  · omega
+end OMA.Erdos13Upper.Sharp
+#print axioms OMA.Erdos13Upper.Sharp.mOneCardAtMostPrimeWeightCountAddTwo
