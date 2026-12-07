@@ -46,8 +46,7 @@ private theorem three_time (n j : Nat) : rows white n (3*j)=sample n j := by
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [show 3*(j+1)=3*j+3 by omega,add_time,ih]
-    rfl
+    rw [show 3*(j+1)=3*j+3 by omega,add_time,ih] <;> rfl
 
 private theorem sampled (n j u : Nat) :
     cells white n (3*j+u) 0=cells white (sample n j) u 0 := by
@@ -117,7 +116,8 @@ finite residue search alone cannot prove that a finite seed escapes at all
 depths: at each fixed depth all words, including the two surviving digits,
 occur in a genuinely finite starting row. -/
 theorem realizes {k : Nat} (digits : Fin k → Fin 8) :
-    ∃! n : Nat,n<2^(3*k) ∧ ∀ j : Fin k,sample n j.val%8=(digits j).val := by
+    ∃ n : Nat,(n<2^(3*k) ∧ ∀ j : Fin k,sample n j.val%8=(digits j).val) ∧
+      ∀ a : Nat,(a<2^(3*k) ∧ ∀ j : Fin k,sample a j.val%8=(digits j).val) → a=n := by
   refine ⟨seedFor digits,⟨seed_bound digits,seed_digit digits⟩,?_⟩
   intro n h
   exact unique_seed digits h.1 h.2
@@ -147,6 +147,25 @@ theorem both_offsets (k : Nat) (late : Bool) :
   rw [delay] at witness
   exact ⟨n,seed_bound digits,witness⟩
 
+/-- At a surviving block, the head triple is [b,b,!b], with b the
+indicator of residue one. This supplies the scalar specification for the
+transposed finite computation. -/
+theorem good_head (n j u : Nat) (valid : good (sample n j)=true) (small : u<3) :
+    cells (fun _ => false) n (3*j+u) 0 =
+      (if u=2 then !(decide (sample n j%8=1)) else decide (sample n j%8=1)) := by
+  have split : sample n j%8=1 ∨ sample n j%8=4 := of_decide_eq_true valid
+  have places : u=0 ∨ u=1 ∨ u=2 := by omega
+  change cells white n (3*j+u) 0=_
+  rw [sampled]
+  rcases split with h|h
+  · have same := (observation_iff (sample n j) 1 3).mpr (by exact h)
+    rw [same u small,h]
+    rcases places with rfl|rfl|rfl <;> decide
+  · have same := (observation_iff (sample n j) 4 3).mpr (by exact h)
+    rw [same u small,h]
+    rcases places with rfl|rfl|rfl <;> decide
+
+#print axioms good_head
 #print axioms same_digits
 #print axioms seed_bound
 #print axioms seed_digit
