@@ -1,0 +1,64 @@
+{
+  "tree_manifest_commit": "147179c210fe2f5bfc99e0d941114f9701b4f4ad",
+  "independent_python_commit": "542ead4ea21e5600b2c4f2e9888f24c8ea737cce",
+  "javascript_commit": "36c53ac4986503d1ef9e8ed7a778227b3a801a00",
+  "node": "v24.22.3",
+  "python": "3.12.16",
+  "runs": [
+    {
+      "argv": [
+        "node",
+        "verify-projective-cap-branches.mjs",
+        "projective-extension-35-ordered.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"required_points\":35,\"optional_points\":272,\"target_excluded\":112,\"upper_bound\":111,\"proof_nodes\":25873,\"last_point_branches\":25872,\"clique_capacity_leaves\":20388,\"verified_clique_edges\":4677817,\"largest_forced_set\":42}\n",
+      "stderr": "",
+      "stdout_sha256": "9d891468ab68de970d5e58a960806b8f3f5887f9898fdbcc7d6f35ef621e76f2"
+    },
+    {
+      "argv": [
+        "python",
+        "verify-projective-cap-branches.py",
+        "projective-extension-35-ordered.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"clique_capacity_leaves\": 20388, \"largest_forced_set\": 42, \"last_point_branches\": 25872, \"optional_points\": 272, \"proof_nodes\": 25873, \"required_points\": 35, \"target_excluded\": 112, \"upper_bound\": 111, \"verified_clique_edges\": 4677817}\n",
+      "stderr": "",
+      "stdout_sha256": "48480a3b73dc52e534fd64d20e78626f2906023e69184c93238585af16ec07dc"
+    },
+    {
+      "argv": [
+        "node",
+        "verify-projective-cap-branches.mjs",
+        "projective-extension-complete-83.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"base_points\":37,\"cap_size\":83,\"secant_lines\":3403,\"optional_points_after_secants\":0,\"complete\":true,\"points_on_secants_outside_cap\":1010,\"secant_count_histogram\":{\"1\":4,\"2\":36,\"3\":59,\"4\":109,\"5\":135,\"6\":163,\"7\":145,\"8\":125,\"9\":84,\"10\":67,\"11\":30,\"12\":25,\"13\":14,\"14\":6,\"15\":5,\"16\":1,\"17\":1,\"19\":1}}\n",
+      "stderr": "",
+      "stdout_sha256": "3918d9b294bdc3838746c4d8ff642ff718287e90a8291f443012f2ed08619598"
+    },
+    {
+      "argv": [
+        "python",
+        "verify-projective-cap-branches.py",
+        "projective-extension-complete-83.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"base_points\": 37, \"cap_size\": 83, \"complete\": true, \"optional_points_after_secants\": 0, \"points_on_secants_outside_cap\": 1010, \"secant_count_histogram\": {\"1\": 4, \"10\": 67, \"11\": 30, \"12\": 25, \"13\": 14, \"14\": 6, \"15\": 5, \"16\": 1, \"17\": 1, \"19\": 1, \"2\": 36, \"3\": 59, \"4\": 109, \"5\": 135, \"6\": 163, \"7\": 145, \"8\": 125, \"9\": 84}, \"secant_lines\": 3403}\n",
+      "stderr": "",
+      "stdout_sha256": "ff389147e74635b1f52741a29b8993eeda330269e9888201c4763ff0839b3aca"
+    },
+    {
+      "argv": [
+        "node",
+        "verify-projective-cap-branches.mjs",
+        "projective-extension-38-weighted.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"required_points\":38,\"optional_points\":225,\"integer_budget\":73492833,\"minimum_weight_per_point\":1000001,\"scale\":1000000,\"capacity_one_groups\":177,\"capacity_two_groups\":31,\"checked_pairs\":579,\"checked_triples\":310,\"upper_bound\":111}\n",
+      "stderr": "",
+      "stdout_sha256": "66bc8d583e16046f6b252f65c5af1abdc5a0e75b7b6eab26652dd4d9684dc636"
+    }
+  ]
+}
