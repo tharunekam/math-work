@@ -55,6 +55,6 @@ function verifyCover(raw, proof) {
 }
 
 const raw = readFileSync(process.argv[2]);
-const proof = JSON.parse(readFileSync(new URL('./lower27.json',import.meta.url),'utf8'));
+const proof = JSON.parse(readFileSync(process.argv[3] || new URL('./lower27.json',import.meta.url),'utf8'));
 if (createHash('sha256').update(raw).digest('hex') !== proof.domain_sha256) throw Error('unexpected physical input');
 console.log(JSON.stringify(verifyCover(raw.toString('utf8'),proof),null,2));
