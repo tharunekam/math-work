@@ -1,0 +1,11 @@
+# Erdős 470, twelve distinct prime divisors
+
+The registered statement is that an odd abundant n below 10^21 with twelve distinct prime divisors, divisible by 3, is pseudoperfect if every proper divisor is deficient. This is a formalization step toward the published computation by Fang (2022), arXiv:2207.12906. AndrewRegnier supplied the existing four-way reduction by number of distinct prime factors. The proposed solution uses brandontomlin2's Apache-2.0 divisor-coverage engine, with its original author and source identified in the Lean file, arithmetic record, license and notice.
+
+The eleven primes beyond 3 are bounded below by 5,7,11,13,17,19,23,29,31,37,41. Their product is 50,708,377,254,535. Multiplication by 3^16 exceeds 10^21, so the exact exponent of 3 lies from 1 through 15. For each exponent, the five disjoint second-prime ranges [5,7), [7,9), [9,13), [13,17), [17,10^21) cover every possibility. The independent numerical traversal verified all 75 ranges, with 653,709 recursive nodes and 0 final-prime nodes.
+
+The Lean source adds two layers to the existing verified recursion. It uses 578 arithmetic subranges, each with at most 6,795 recursive nodes in the numerical replay. An independent parser reads the literal Lean declarations and checks that every interval join is gapless, every exponent split includes its full tail, and all seventeen explicitly materialized exponent roots have matching prefix and support. The tests at exponents 16 and 17 allow a smaller formal size calculation: the eleven least successive odd candidates beginning at 5 have product 2,635,284,526,875, and this already exceeds the size bound after multiplication by 3^18. All 578 rows from the literal formal source were replayed, for 530,106 recursive nodes.
+
+Run `node verify.cjs` from this directory for the original 75-range traversal and the independent audit of the full candidate. Both model the existing Lean checker; the original external Lean stock run provides the actual formal verdict. A numerical pass alone does not establish a kernel verdict or a signed submission.
+
+Source SHA-256 `c909a89e8ade4d2ba43836117cfc155f52650969739a43b42c9ae882446c589e` over 497,815 UTF-8 bytes. Canonical parent blob `efef830785a8c4b1f3fa97d8d9497b4fa053e367`.
