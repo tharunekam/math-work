@@ -1,0 +1,3 @@
+# Lean 4.33.1 RUP execution semantics
+
+This independent replay mirrors the pinned `DefaultFormula.ofArray`, `confirmRupHint`, `performRupAdd` and `compactLratChecker` operations on the certificate. The initial formula contributes 14 persistent unit clauses. It accepts all 31 actions, consuming all 3,068 ordered hints. The sign/index smoke test also accepts in two steps. The formula implementation is Git blob e39db78893de5fadc3b6b5de70d7d1370645e196; the compact checker and integer converter are 29ed31774ba19d3fe44dcf43de3aa15017d5777f and 11b302583ed871b6cd60bd726186bc979d8015b3. Run `node replay.cjs`. The original Lean source and integer proof data sit under `kernel/`; compiler/kernel execution remains pending.

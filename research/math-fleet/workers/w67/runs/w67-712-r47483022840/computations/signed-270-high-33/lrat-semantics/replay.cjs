@@ -1,0 +1,1 @@
+const fs=require('node:fs'),p=require('node:path'),read=name=>JSON.parse(fs.readFileSync(p.join(__dirname,'kernel',name),'utf8')),check=require('./mirror.cjs');console.log(JSON.stringify(check(read('core.json'),read('certificate.json').actions)));
