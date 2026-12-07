@@ -10,7 +10,7 @@ def is_odd_prime(n):
 
 def classify(record):
     fib=[0,1]
-    while len(fib)<33: fib.append(fib[-1]+fib[-2])
+    while len(fib)<34: fib.append(fib[-1]+fib[-2])
     points={fib[s]+fib[t]**2 for s in range(2,33) for t in range(2,17) if s%3 or t%3}
     finite=record["finite"]
     width,parity=finite["W"],finite["parity"]
@@ -26,7 +26,8 @@ def classify(record):
             options.append(actual)
         for anchors in product(*options):
             if len(set(anchors))!=7: continue
-            assert max(anchors)+width-1<192
+            # Larger indices contribute at least F_33 or F_17 squared.
+            assert max(anchors)+width-1 < min(fib[33],fib[17]**2)
             if not all(any(a+j in points for a in anchors) for j in range(width)): continue
             anchors=tuple(sorted(anchors))
             q=next((p for p in (3,5,7) if len({a%p for a in anchors})==p),None)
