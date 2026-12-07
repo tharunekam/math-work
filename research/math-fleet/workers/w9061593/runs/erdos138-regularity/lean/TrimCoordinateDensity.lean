@@ -28,7 +28,7 @@ theorem frequencyFiber_subset {X Y Ω : Type*} [Fintype X] (e : Y × X ≃ Ω)
   simp only [frequencyFiber,mem_filter,mem_univ,true_and] at hx ⊢
   exact h hx
 
-private theorem sum_fiber_sizes {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype Ω]
+theorem sum_frequency_fiber_sizes {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype Ω]
     (e : Y × X ≃ Ω) (A : Finset Ω) :
     (∑ y, (frequencyFiber e A y).card) = A.card := by
   classical
@@ -66,7 +66,7 @@ theorem trim_dense_coordinate {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype 
     · rw [if_neg hy,zero_mul,add_zero]
       exact le_of_lt (lt_of_not_ge (fun h => hy (mem_filter.mpr ⟨mem_univ _,h⟩)))
   have sumA : (∑ y, ((frequencyFiber e A y).card:ℝ))=(A.card:ℝ) := by
-    exact_mod_cast sum_fiber_sizes e A
+    exact_mod_cast sum_frequency_fiber_sizes e A
   have total := Finset.sum_le_sum (s:=univ) (fun y _ => bar y)
   have one : (∑ y : Y, if y∈good then (1:ℝ) else 0)=(good.card:ℝ) := by
     simp [Finset.sum_boole]
@@ -93,7 +93,7 @@ theorem trim_dense_coordinate {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype 
     simpa [frequencyFiber] using fm
   have bw (y : Y) : frequencyFiber e B y=D y := fiber_of_pack e D y
   have sumB : (∑ y, ((D y).card:ℝ))=(B.card:ℝ) := by
-    have h := sum_fiber_sizes e B
+    have h := sum_frequency_fiber_sizes e B
     simp only [bw] at h
     exact_mod_cast h
   have selected := Finset.sum_le_sum (s:=univ) (fun y _ => sizes y)
