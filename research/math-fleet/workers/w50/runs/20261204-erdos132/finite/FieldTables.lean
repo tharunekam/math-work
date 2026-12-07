@@ -17,6 +17,11 @@ abbrev RationalData (m : Model) (q : Root) (g : RadiusGroup) : Prop :=
    FieldSpoke.edge m a c=constant (FieldQuota.edge q a c) ∧
    FieldSpoke.edge m b c=constant (FieldQuota.edge q b c))
 
+instance (m : Model) (q : Root) (g : RadiusGroup) : Decidable (RationalData m q g) := by
+  unfold RationalData
+  rcases q.anchor with ⟨a,b,c⟩
+  infer_instance
+
 def pairOK (m : Model) (q : Root) (g : RadiusGroup) (h : RadiusClass) : Bool :=
   g.words.all (fun w => h.stars.contains w) &&
     (h.forbidden.isEmpty || decide (RationalData m q g))

@@ -23,6 +23,7 @@ theorem second_difference (a b c p : Plane) {s : ℝ} (positive : 0<s)
     exact (pow_ne_zero 2 ne) sq
   linarith only [e]
 
+set_option maxHeartbeats 4000000 in
 theorem four_old_ranges {s x y z w : ℝ} (positive : 0<s)
     (hx : Old s x) (hy : Old s y) (hz : Old s z) (hw : Old s w)
     (first : x-2*y+z=2*s) (last : y-2*z+w=2*s) :
