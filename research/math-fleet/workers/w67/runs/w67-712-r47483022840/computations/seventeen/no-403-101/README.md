@@ -1,0 +1,9 @@
+# E403/A101 is impossible at order seventeen
+
+The fork partition with the outdegree tangent at five and F17≤377 gives H=27−k, where k is the sum of (d−5)(d−6)/2, and 0≤k≤1. At k=0 there are one five and sixteen sixes. At k=1, the lone deviation cannot be a four since the other sixteen rows could then supply at most sixteen of the seventeen required positive units. It is one seven, leaving two fives and fourteen sixes.
+
+At any vertex p≥403−335=68. Define I₅,I₇ as counts of incoming sources of these degrees. In either histogram p+h=40+5b+5d−C(d,2)+I₅−I₇≤55+5b+2. Therefore b≥3, so no deletion of one point can have E335: it would have A16=85+b≥88 but every E335 has at most85 arcs. The entire graph has 35 blank pairs, and every 14-subset has ≤35−3·3+3=29 blanks. Every 15-subset has at most H holes: E274/E275 require ≥30, and E273 requires ≥27. Thus E15≤273 at H27, or ≤272 at H26. Every 15-subset has minimum outdegree at least three, giving 2E−H≤523; summing yields 643 on 16. The rank-15 uniform bound 624 applies since every 625-point maximizer has E275.
+
+The integer checker uses the preceding bounds, the recorded global finite signed bounds and high-ordinary row/hole inputs of 4070cfddb8e5fab650317e3056d2e435698b9bf0, the universal blank-pair transfer 2e22bf388e486871bf48538a1845c91a5c817db2, and the newly computed marked-row companion 13c53bb643f55d0b549cc2ec4f0ac424bb224410. Explicitly, every r-subset of the seventeen vertices has at least 101−13(17−r) arcs. It enumerates every sorted degree sequence and every ordinary count which could violate the rank's target plane. Run `node verify.js`.
+
+At H27 the final integer bound is 112E≤44966, giving E≤401. At H26 it is 84E≤33651, giving E≤400. With the already excluded E404/A100, the previous E+A≤504 equality analysis at tree 31b949c150b0833214813f69d6c83fcd36b753c9 now gives E+A≤503. Among the 907 uniform-score cases only E404/A99 remains.
