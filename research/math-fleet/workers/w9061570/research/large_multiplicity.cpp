@@ -26,15 +26,18 @@ int main(int argc,char**argv) {
     if(argc!=2) return 2;
     U lim=std::stoul(argv[1]);
     if(lim>100000000) return 2;
-    std::vector<U> spf(lim+1);
-    for(U p=2;std::uint64_t(p)*p<=lim;++p) if(!spf[p])
-        for(U j=p*p;j<=lim;j+=p) if(!spf[j]) spf[j]=p;
+    std::vector<std::uint16_t> spf(lim / 2 + 1);
+    for (U p=3; std::uint64_t(p)*p<=lim; p+=2) {
+        if (spf[p/2]) continue;
+        for (U j=p*p; j<=lim; j+=2*p)
+            if (!spf[j/2]) spf[j/2]=p;
+    }
     std::uint64_t exp_pairs=0,length_cells=0,integral=0,probable=0;
     for(U f=1;f<=lim;++f){
         Z c=0;
         U largest=1;
         for(U v=f;v>1;){
-            U p=spf[v]?spf[v]:v,e=0;
+            U p=(v%2==0 ? 2 : (spf[v/2] ? spf[v/2] : v)),e=0;
             do{v/=p;++e;}while(v%p==0);
             largest=p;
             c=c*scale(p)+p;
