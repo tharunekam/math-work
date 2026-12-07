@@ -12,6 +12,7 @@ public import AdditiveGrid2048Rows112
 public import AdditiveGrid2048Rows126
 public import AdditiveGrid2048Rows140
 public import AdditiveRunExtraction
+public import AdditiveChargedShell
 
 @[expose] public section
 namespace Erdos41.AdditiveGrid2048
@@ -106,8 +107,10 @@ theorem every_prefix (image : Nat → Nat) (ordered : ∀i j,i≤j → image i�
     (unique : ListTripleBridge.Unique (fun x => ∃i,image i=x))
     (N : Nat) (long : 2252937086318400≤N) :
     ∃i,0<i ∧ i+N/2048≤N ∧ ∀j,i≤j → j≤i+N/2048 → j^3<image j := by
+  have start : 64*((2:Nat)^45+17769884893)=2252937086318400 := by decide +kernel
+  have late : 64*((2:Nat)^45+17769884893)≤N := by rw [start]; exact long
   apply AdditiveRunExtraction.prefix_block (2^45) 17769884893 2048 (by decide) (by decide) (by decide +kernel)
-    (fun j => j^3<image j) _ N long
+    (fun j => j^3<image j) _ N late
   intro t ht
   obtain ⟨i,lo,hi,large⟩ := displaced t ht image inj unique
   exact ⟨i,lo,hi,AdditiveRunExtraction.interval image ordered i _ large⟩
