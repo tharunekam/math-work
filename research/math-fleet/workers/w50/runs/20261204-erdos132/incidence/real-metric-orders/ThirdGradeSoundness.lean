@@ -37,7 +37,8 @@ theorem extensions_sound (m target : Nat) (allowed : List Nat)
         allExtensions m target allowed fuel (v::chosen)
           (vs.filter (fun w => allowed.any (fun d => matches m d v w)))
           (edges+(chosen.filter (matches m target v)).length)))=true at ok
-      obtain ⟨_,skip,take⟩ := (by simpa only [Bool.and_eq_true] using ok)
+      simp only [Bool.and_eq_true] at ok
+      obtain ⟨_,skip,take⟩ := ok
       rcases List.sublist_cons_iff.mp sub with no|⟨rest,rfl,hrest⟩
       · exact ih chosen vs wanted edges skip no clique
       · obtain ⟨all,tail⟩ := List.pairwise_cons.mp clique
