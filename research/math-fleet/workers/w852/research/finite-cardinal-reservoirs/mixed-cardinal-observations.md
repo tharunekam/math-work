@@ -1,0 +1,7 @@
+# Simultaneous intersections at unequal cardinalities
+
+For finitely many possibly overlapping vertex sets, color each vertex by its complete membership profile. There are finitely many such colors. Apply the existing disjoint-set selection theorem to the infinite cells. Every infinite union of cells has a single cell of the same cardinality, even when that cardinality is singular. One independent set therefore recovers the full cardinality of every infinite Boolean combination of the prescribed sets. The transfer uses no regularity, cofinality-gap or Martin’s axiom assumption.
+
+The two generic transfer declarations in FiniteColorObservations passed the auxiliary Lean 4.36.0 checker, with zero warnings or errors. The two one-line imports of the graph selection theorem are now being checked against the full donor dependency tree. The repository-pinned Lean 4.33.1 verification remains pending.
+
+A separate proof uses a finite list at each vertex covering every edge. If the small row has size below the larger target's cofinality, remove all outgoing finite lists of the small row, and thin the large row until the incoming pattern on the small row is constant. Removing that one finite pattern from the small row gives full cross-free sets. This finite-map thinning lemma works even when the graph presented by the lists has rays. The rayless case then uses two individual large independent subsets.
