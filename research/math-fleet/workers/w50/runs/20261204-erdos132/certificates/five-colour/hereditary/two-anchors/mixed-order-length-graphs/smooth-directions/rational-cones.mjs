@@ -1,5 +1,5 @@
-export function openBox(cos,colours,ineq){
- const D=6**8,U=12*D,n=colours.length,abs=(v)=>v.reduce((s,x)=>s+Math.abs(x),0),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+export function openBox(cos,colours,ineq,D=6**8){
+ const U=12*D,n=colours.length,abs=(v)=>v.reduce((s,x)=>s+Math.abs(x),0),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
  function shrink(r){let g=r.reduce((z,y)=>gcd(z,y),0)||1;return r.map(y=>y/g);}
  function feasible(eq){
  let R=[...ineq.map(([v,b,strict=true])=>({v:[...v,U*b/6],strict})),...eq.flatMap(([w,b])=>[{v:[...w,b],strict:false},{v:[...w.map(x=>-x),-b],strict:false}])];

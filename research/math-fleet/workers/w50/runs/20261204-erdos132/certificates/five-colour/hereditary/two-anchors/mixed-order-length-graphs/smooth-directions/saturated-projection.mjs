@@ -1,5 +1,5 @@
-export function coset(F){
- const D=6**8,n=F.length,d=F[0].v.length,mod=x=>(x%D+D)%D,id=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>Number(i===j)));
+export function coset(F,D=6**8){
+ const n=F.length,d=F[0].v.length,mod=x=>(x%D+D)%D,id=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>Number(i===j)));
  const dot=(v,w)=>v.reduce((s,x,i)=>s+x*w[i],0),comb=(a,v,b,w)=>v.map((x,i)=>a*x+b*w[i]);
  function bez(a,b){if(!b)return [Math.abs(a),Math.sign(a),0];const [g,p,q]=bez(b,a%b);return [g,q,p-Math.trunc(a/b)*q];}
  function kernel(row){let r=row.slice(),cols=id(row.length);for(let j=1;j<r.length;j++){if(!r[j])continue;let a=r[0],b=r[j],[g,p,q]=bez(a,b),u=cols[0],v=cols[j];cols[0]=comb(p,u,q,v);cols[j]=comb(-b/g,u,a/g,v);r[0]=g;r[j]=0;}if(r[0]<0){r[0]*=-1;cols[0]=cols[0].map(x=>-x);}return {g:r[0],cols};}

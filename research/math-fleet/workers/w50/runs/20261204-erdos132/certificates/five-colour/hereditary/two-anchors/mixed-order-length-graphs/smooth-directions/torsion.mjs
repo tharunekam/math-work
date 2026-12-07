@@ -1,7 +1,7 @@
 // Angles are turns modulo one. A constant c denotes c / denominator.
 export const denominator = 6 ** 8;
 export function smoothZero(terms, dimension, receive, options={}) {
- const D=denominator, slots=options.slots||6, nodesByDivisor=new Set();
+ const D=options.denominator||denominator, slots=options.slots||6, nodesByDivisor=new Set();
  const mod=(x,n)=>(x%n+n)%n, dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
  const id=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>Number(i===j)));
  const plus=(u,v)=>u.map((x,i)=>x+v[i]), scale=(n,u)=>u.map(x=>n*x);
@@ -29,7 +29,12 @@ export function smoothZero(terms, dimension, receive, options={}) {
    if(!g){g={t,coeff:Array(slots).fill(0)};groups.set(key,g);}
    g.coeff[Math.floor(t.c/(D/slots))]++;
   }
-  const nonzero=({coeff:c})=>slots===2?c[0]!==c[1]:(c[0]-c[2]-c[3]+c[5]!==0||c[1]+c[2]-c[4]-c[5]!==0);
+  const nonzero=({coeff:c})=>{
+   if(slots===2)return c[0]!==c[1];
+   const p=slots/2,first=c[0]-c[p];
+   for(let j=1;j<p;j++)if(c[j]-c[j+p]!==((j%2)?-first:first))return true;
+   return false;
+  };
   const witness=[...groups.values()].find(nonzero);
   if(!witness){total++;receive(original);return;}
   const seen=new Set(),t=witness.t;
