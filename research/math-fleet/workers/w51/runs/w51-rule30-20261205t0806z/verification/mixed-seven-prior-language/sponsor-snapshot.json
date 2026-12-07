@@ -1,0 +1,292 @@
+{
+  "observed_at": "2026-12-07T06:40:10Z",
+  "sponsor_repository": "WolframInstitute/Rule30PrizeKit",
+  "exact_comparison_scope": "The finite comparison is with Rule30LongRunTails at86e18fa1a764f0b208cb6de174422dfcc345dfdd and its minimized35-state DFA.",
+  "broader_catalogue_novelty": "UNDETERMINED",
+  "attribution": [
+    {
+      "pull_request": 565,
+      "contributor": "Mateo Molina with Antigravity (Gemini Neon4, Google)",
+      "role": "BlockMaps, BlockDet and the original shield/diode mixture framework imported by W51SponsorMixedSeven."
+    },
+    {
+      "pull_request": 489,
+      "contributor": "Trevor Cappallo with Claude (Anthropic)",
+      "role": "All-time seven-black wall law with black runs7 or at least9, including arbitrary white runs after long black runs."
+    },
+    {
+      "pull_requests": [
+        437,
+        456
+      ],
+      "contributor": "Katip Kurtuluş and collaborators credited in Rule30LongRunTails",
+      "role": "Published width-five tail language and its minimized35-state automaton."
+    }
+  ],
+  "current_open_pull_requests": [
+    {
+      "id": 6838803276,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/606",
+      "title": "Add Period-3 width-35 plateau, B3 ranking barriers, single-depth collision families, joint (c_d, c_{d+1}) decoders, and bare-skeleton d <= 22 uniqueness",
+      "issue_number": 606,
+      "body": "Adds six core-Lean 4.35.0 modules for the period-3 zero-boundary left-half (`QP 3` / `001` / `011`) frontier:\n\n  1. **`Rule30PeriodThreeDeathTimes`** (`52` constants) & **`Rule30ZeroBoundaryPeriodThreeWidth35`** (`70` constants):\n     - Certifies phase-0 survival witnesses (`w22 = 0x3f7ea7` surviving to tick `87`, `cross_period_separation`) and 32 eighteen-lane bit-sliced chunks (`q001_width_le_35`), proving the exact 14-width death plateau `D_3(w) = 87` across all `22 ≤ w ≤ 35` (`exact_plateau_22_to_35`).\n\n  2. **`Rule30PeriodThreeLeftBarriers`** (`66` constants):\n     - Proves finite-abstraction ranking no-go theorems across both upstream period-3 branches (`001` and `011`), obstructing rankings on `C3w0 w011`, `Left011`, `C3r011`, `Left001`, and `C3g001` (`no_finite_abstract_ranking_period_three`).\n\n  3. **`Rule30PeriodThreeDecoderCollisions`** (`247` constants):\n     - Recovers a phase-0 depth-13 decoder on `Left001` (`phase0_decoder_depth13_left001`) alongside phase-1/2 obstructions, proves an infinite family of two-phase single-depth collisions at every multiple `143(j + 1)` via `(11100)^∞` (`no_two_phase_decoder_depth143`, plus `d = 38, 50, 66`), and proves a simultaneous all-three-phase single-depth collision at `d = 829` via `(111100)^∞` (`no_decoder_depth829`).\n\n  4. **`Rule30PeriodThreeJointDecoders`** (`179` constants):\n     - Proves deterministic rightward cone propagation of adjacent two-column agreement `(c_d, c_{d+1})` (`agree_deeper_of_adjacent_agree`, `periodic_joint_collision_persists`), formalizes `Depth12.allowed` single-depth collisions at `d ∈ {16, 19, 21, 22}`, proves joint `(4, 5)` and `(8, 9)` contraction decoders (`transfer_period_joint_le_13`), and proves joint `(829, 830)` separates the depth-829 all-phase collision pair (`joint_829_830_separates_x6`).\n\n  5. **`Rule30PeriodThreeBackwardPreimage`** (`168` constants):\n     - Analyzes backward sideways forcing `(c_{d+1}, c_{d+2}) ↦ c_d` on ZBL starts (`backward_forced_at_white`, `backward_consistent_at_black` vs. linear `rule90_backward_unique`, `backward_two_step_forced_at_black`) and proves bare `(0, u_m, 1)` skeleton preimage uniqueness and period transfer across all `0 ≤ d ≤ 22` without needing `Left001` or `Depth12` gate exclusions (`recover_joint_depth22_23_skeleton`, `transfer_period_joint_skeleton_le_22`).\n\n  Verified with `lake build` and `Check.lean --claim partial` (`verdict: pass`, `newAxioms: []`, `importsStatements: true`).\n  Contributed by Marcelo Amaral with Claude (Anthropic), Codex (OpenAI) and Gemini (Google).",
+      "state": "open",
+      "user": {
+        "login": "macielamaral",
+        "name": "macielamaral",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/46729710?v=4",
+        "id": 46729710
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-12-07T05:23:16Z",
+      "updated_at": "2026-12-07T05:23:16Z",
+      "closed_at": null,
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/606",
+      "display_title": "Add Period-3 width-35 plateau, B3 ranking barriers, single-depth collision families, joint (c_d, c_{d+1}) decoders, and bare-skeleton d <= 22 uniqueness"
+    },
+    {
+      "id": 6838796952,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/605",
+      "title": "Add Rule30PeriodFourLockTower and Rule30PeriodFourSecondary: all-depth period-4 sideways lock tower and period-8 wall clock",
+      "issue_number": 605,
+      "body": "dds two core-Lean 4.35.0 modules establishing a parametric `∀ d : Nat` all-tail period-4 sideways ether-lock tower and proving primitive period-8 periodicity of its first wall column:\n\n  1. **`Rule30PeriodFourLockTower`** (`210` constants):\n     - Formalizes the all-depth (`∀ d : Nat`), all-tail period-4 sideways ether-lock tower across `w0001` (`16 + 7d`, `17 + 7d`), `w0011` (`14 + 7d`, `15 + 7d`, `18 + 7d`), and `w0111` (`13 + 7d`), proving one-tick closure and prefix transfer (`persists_at`, `prefix_transfer_at`), white-time column-1 locking discharging the masked-Jen disjunct of `Rule30Ether.Lock` (`col1_white_locked_at`, `lock_disjunct_of_entry_P4`), all-time period-4 column-1 locking for positive ether depth with sharp `d = 0` split on `w0111` (`col1_all_time_periodic_at`, `w0111_rung0_black_time_split`), unbounded shallower-rung separation (`first_rung_unbounded_P4`), and periodic-left realization (`b2_periodic_left_realizes_every_rung`).\n\n  2. **`Rule30PeriodFourSecondary`** (`46` constants):\n     - Refines the 109 phase-tagged `Rule30Ether.wallStates` into eight deterministic one-step classes (`lift_table`), proving that at every rung of `Rule30PeriodFourLockTower` the first wall column `depthAt j d + 1` follows the primitive period-8 word `01010000` across every infinite tail (`tower_secondary_clock`, `dial_minimal`, `transfer_clock`), supplying the positive-column periodicity disjunct of `Rule30Ether.Lock`, and certifying delayed all-tail entries for 12-bit seeds `73` (`0001`), `29` (`0011`), and `1149` (`0111`) (`named_all_tail`).\n\n  Verified with `lake build` and `Check.lean --claim partial` (`verdict: pass`, `newAxioms: []`, `importsStatements: true`).\n  Contributed by Marcelo Amaral with Claude (Anthropic), Codex (OpenAI) and Gemini (Google).",
+      "state": "open",
+      "user": {
+        "login": "macielamaral",
+        "name": "macielamaral",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/46729710?v=4",
+        "id": 46729710
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-12-07T05:22:49Z",
+      "updated_at": "2026-12-07T05:22:49Z",
+      "closed_at": null,
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/605",
+      "display_title": "Add Rule30PeriodFourLockTower and Rule30PeriodFourSecondary: all-depth period-4 sideways lock tower and period-8 wall clock"
+    },
+    {
+      "id": 6838786485,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/604",
+      "title": "Add Rule30MarkedGapsBarriers, Rule30PeriodicRestartFamilies, Rule30DoublePulseReturns and Rule30GapAndEchoBridges: white-restart barriers, P <= 16 exclusion, 0^q 11 returns, and LateSurvival bridges",
+      "issue_number": 604,
+      "body": "Adds four core-Lean 4.35.0 modules extending `Rule30MarkedGaps`, `Rule30RestartVisibility`, and `Rule30OffCenterEcho`:\n\n  1. **`Rule30MarkedGapsBarriers`** (`140` constants):\n     - Introduces rule-generic white-left restarts (`FailedG`, `FirstFailureG`), proving complete absence of first failures on Rules 90, 150, and 210 (`no_first_failure_b1`) and exact restart delays (`≤ 1, 3, 6, 7`) and adjacent white-run cap `≤ 6` on `Rule30EtherWallWitness` (`ether_wall_restarts`, `ether_wall_white_run`).\n     - Certifies failure within `< 33` ticks for all `8,178` nonzero periodic words of `1 ≤ P ≤ 12` (`periodic_driver_fails`, `no_small_period_of_gaps`, `problem1_of_gaps_and_periodic_failures`).\n\n  2. **`Rule30PeriodicRestartFamilies`** (`123` constants):\n     - Proves exact `FirstFailure` ticks for every rotation `r` of `0^q 1` (`single_rotations`) and failure `< P` for every rotation of any isolated-black periodic word (`isolated_rotations`), characterizes all-rotation failure of `0^q 11` via the return map `Y_{n+1} = F_0^q (F_1^2 Y_n)` (`burst_failure_iff_escape`, `double_rotations`), and prefix-tree certifies all `131,054` nonzero phased words for `1 ≤ P ≤ 16` (`periodic_driver_fails_16`, `no_period_le_16_of_gaps`).\n\n  3. **`Rule30DoublePulseReturns`** (`91` constants):\n     - Proves `rotations_iff`, dyadic cofinality (`dyadic_first_returns`: every interval `B < q ≤ 2B + 3` contains a first-return `0^q 11` failure), kernel-certifies all rotations of `0^q 11` through `1 ≤ q ≤ 2048` (`double_2048`), and proves the exact 7th-return failure at `q = 2624` (`seventh_return`, `double_2624`).\n\n  4. **`Rule30GapAndEchoBridges`** (`218` constants):\n     - Weakens physical white-gap hypotheses to `LateSurvival` (`∀ w, ∃ s ≥ w, Survives s w`), proving equivalence to an accepting periodic phase (`late_survival_iff_accepting`, `no_period_of_late_survival`, `problem1_of_late_survival_and_eventual_failures`).\n     - Proves `shift_iff_white` (`l(s) = l(s + 1) + 1 ↔ cell s 0 = false`), `record_after_black`, exact quadratic left-defect sit/cancel and follower-parity laws (`arrival_dichotomy`, `fails_after_unmarked_gap_iff`), singleton failure through `s ≤ 16336` (`ages_fail_upto`), and `b1_survival_without_failures` / `b2_no_late_survival`.\n\n  Verified with `lake build` and `Check.lean --claim partial` (`verdict: pass`, `newAxioms: []`, `importsStatements: true`).\n  Contributed by Marcelo Amaral with Claude (Anthropic), Codex (OpenAI) and Gemini (Google).",
+      "state": "open",
+      "user": {
+        "login": "macielamaral",
+        "name": "macielamaral",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/46729710?v=4",
+        "id": 46729710
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-12-07T05:22:02Z",
+      "updated_at": "2026-12-07T05:22:02Z",
+      "closed_at": null,
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/604",
+      "display_title": "Add Rule30MarkedGapsBarriers, Rule30PeriodicRestartFamilies, Rule30DoublePulseReturns and Rule30GapAndEchoBridges: white-restart barriers, P <= 16 exclusion, 0^q 11 returns, and LateSurvival bridges"
+    },
+    {
+      "id": 6838774130,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/603",
+      "title": "Add Rule30TwoColumnEntropy, Rule30SevenCellHearing and Rule30HearingSixAndBarriers: 61/27 two-column growth bound, PairDensity 3 22, and universal B1 PairDensity no-go",
+      "issue_number": 603,
+      "body": "Adds three core-Lean 4.35.0 modules (with packed certificate data isolated in `Rule30Certificates.SevenCellHearing`) establishing unconditional bi-infinite two-column word-growth bounds, seven-cell OR-word hearing, and a universal linear/permutive barrier for `Rule30TerminalCensus`:\n\n  1. **`Rule30TwoColumnEntropy`** (`140` constants):\n     - Reconstructs bi-infinite two-column words `(evol x t a, evol x t (a + 1))` from `(c_0, c_0 || c_1)` (`decodeTwoCol_evol`) and certifies a 23-bit integer super-eigenvector on the 2,555-state six-cell DFA of `Rule30LeftRichnessStripCert`, proving `65 ^ n * twoColCount a n ≤ 28 * 148 ^ n` (`twoColCount_mul_le`, `log₂(148/65) < 19/16 = 1.1875`, beating Hedlund's `4 * 3 ^ m` for `m ≥ 10`).\n\n  2. **`Rule30SevenCellHearing`** + **`Rule30Certificates.SevenCellHearing`** (`823` constants):\n     - Formalizes a `6,125`-state seven-cell right-strip subset-dominance quotient (`strip7_or_words_mem`), sharpening bi-infinite two-column growth to `27 ^ n * twoColCount a n ≤ 35 * 61 ^ n` (`twoColCount_mul_le`, `log₂(61/27) ≈ 1.17585 < log₂(148/65)`, `rate_lt_148_65`) and certifying `161 * 2 ^ m * |dfaWords7 0 c| ≤ 1437 * 19 ^ m` (`problem1_of_seven_cell_pairs`, `three_in_twenty_two : PairDensity 3 22 → Problem1`).\n\n  3. **`Rule30HearingSixAndBarriers`** (`142` constants):\n     - Proves universal `Rule30TerminalCensus` horizon and vocabulary laws (`4 ^ pairSum ≤ (min N (H s)) ^ N`, `horizon_of_pair_rate`), vacuity `problem1_implies_horizontalCap`, the six-cell bridge `fourteen_in_ninety_nine`, sharp linear/permutive singleton census budgets `(4s + 1)^N` and `(4s)^N`, and the universal no-go theorem `rules_90_150_210_not_pairDensity` proving Rules 90, 150, and 210 fail `RulePairDensity g a b` for all `a, b > 0`.\n\n  Verified with `lake build` and `Check.lean --claim partial` (`verdict: pass`, `newAxioms: []`, `importsStatements: true`).\n  Contributed by Marcelo Amaral with Claude (Anthropic), Codex (OpenAI) and Gemini (Google).",
+      "state": "open",
+      "user": {
+        "login": "macielamaral",
+        "name": "macielamaral",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/46729710?v=4",
+        "id": 46729710
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-12-07T05:21:02Z",
+      "updated_at": "2026-12-07T05:21:02Z",
+      "closed_at": null,
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/603",
+      "display_title": "Add Rule30TwoColumnEntropy, Rule30SevenCellHearing and Rule30HearingSixAndBarriers: 61/27 two-column growth bound, PairDensity 3 22, and universal B1 PairDensity no-go"
+    },
+    {
+      "id": 6838760967,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/602",
+      "title": "Add Rule30EtherLockTower and Rule30PureEtherEscape: all-depth period-2 sideways lock tower, 15-brick cutoff, and width-101 pure-ether exclusion",
+      "issue_number": 602,
+      "body": "Adds two core-Lean 4.35.0 modules extending `Rule30SidewaysLocks` and `Rule30GateTrap` for the period-2 sideways center-column problem:\n\n  1. **`Rule30EtherLockTower`** (`164` constants):\n     - Proves that for every depth rung `d : Nat` at window width `W_d = 19 + 7 * d`, the two-phase 53-window table `towerCodes d` (`6 + 7 * d` odd-tick columns of `Rule30Ether` followed by `Rule30Ether.wallStates`) passes `Rule30SidewaysLocks.lockCheck` (`lockCheck_tower`), forcing an alternating gate `u R`, infinitely supported sideways row `Psi R`, and all-odd-tick avoidance of `Rule30GateTrap.trap` across every infinite tail (`family`, `prefix_transfer`).\n     - Proves explicit finite seeds `seedTower d` enter rung `d` at tick `1` and never enter any shallower rung `e < d` (`no_smaller_rung`, `first_rung_unbounded`).\n     - Proves no single positive-width `lockCheck` table covers all exterior finite seeds (`no_single_exterior_table`), reduces unbounded per-seed capture width to pure-ether table nonexistence (`unbounded_iff_no_pure_table`), and excludes `1 ≤ W ≤ 71` (`no_table_through_71`).\n\n  2. **`Rule30PureEtherEscape`** (`174` constants):\n     - Proves controlled `dstep`-walk equivalence and cofinal `6 + 7 * k` width reduction for pure-ether sideways lock tables (`table_iff_walk`, `all_width_iff_brick_escapes`).\n     - Establishes the sharp 15-brick self-healing cutoff `good (rh (candidateCode d)) ↔ 15 ≤ d` via seven-cell ether grafting (`prepend_good`, `candidate_cutoff`), and restarts `d = 14` at tick `28` to exclude all pure-ether tables across `1 ≤ W ≤ 101` (`no_table_through_101`, `no_capture_through_101`).\n     - Exhibits the ten-tick observation `0200001201` proving strict over-approximation of the six-cell `dfaWords 0` strip cover (`spurious_eastern_word`).\n\n  Verified with `lake build` and `Check.lean --claim partial` (`verdict: pass`, `newAxioms: []`, `importsStatements: true`).\n  Contributed by Marcelo Amaral with Claude (Anthropic), Codex (OpenAI) and Gemini (Google).",
+      "state": "open",
+      "user": {
+        "login": "macielamaral",
+        "name": "macielamaral",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/46729710?v=4",
+        "id": 46729710
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-12-07T05:20:00Z",
+      "updated_at": "2026-12-07T05:20:00Z",
+      "closed_at": null,
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/602",
+      "display_title": "Add Rule30EtherLockTower and Rule30PureEtherEscape: all-depth period-2 sideways lock tower, 15-brick cutoff, and width-101 pure-ether exclusion"
+    }
+  ],
+  "related_historical_pull_requests": [
+    {
+      "id": 6791303251,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/565",
+      "title": "Add Rule30ShieldDiodeMixtures: sub-9 black-shield and col+1=1 white-diode infinite mixture grammars",
+      "issue_number": 565,
+      "body": "# Add `Rule30ShieldDiodeMixtures`: sub-9 black-shield and `col+1 = 1` white-diode infinite mixture grammars\n\nAdds `lean/Ruliology/CellularAutomata/Rule30ShieldDiodeMixtures.lean` in core Lean 4.35.0 (no Mathlib, `module` form, zero warnings) establishing unconditional eventual-periodicity exclusions for three infinite multi-parameter periodic block grammars at every column of every left-finite Rule 30 configuration (and hence on the single-seed center column `Rule30Prize.center`).\n\n## Summary of results\n\n1. **Sub-9 black-shield two-parameter infinite mixture grammar (`not_eventually_sub9_mixture_leftFinite`, `not_eventually_sub9_run10_leftFinite`, `not_eventually_sub9_mixture_center`).** At eastern strip width `8`, the `242`-strip entry basin `S8_8` and `54`-strip black attractor `A9_8` capture all `256` strips in a single block and determine a unique OR-mask on every block in the infinite family `1^q 0^m 10` (`q >= 8, m >= 3`) together with `1^q 010`, `1^q 001010`, and `1^q 0110010` (`q >= 8`). Every nonempty periodic concatenation of these blocks is excluded at every column of every left-finite configuration, breaking the `r >= 9` black-run barrier of `Rule30BlackRuns` and `Rule30GrammarRuns` (and `r >= 16` of `Rule30BlackRunsLe8`).\n2. **Sub-7 white-padding variable-gap mixture grammar (`not_eventually_white6_101111011_mixture_leftFinite`, `not_eventually_white6_101111011_leftFinite`, `not_eventually_white6_101111011_center`).** At strip width `9`, every nonempty variable-gap concatenation of `0^q 101111011` (`q >= 6`, maximum black run `4`) is captured within `4` blocks (`512 -> 127 -> 90 -> 78 -> 43`) and excluded on every column of every left-finite configuration, lowering the uniform white-padding floor of `Rule30PaddedWords` from `q >= 7` to `q >= 6`.\n3. **Permanent `col+1 = 1` white-diode 13-family capturing and 20-family reset-bridged infinite mixture grammars (`not_eventually_diode_capturing_mixture_leftFinite`, `not_eventually_diode_reset_mixture_leftFinite`, `not_eventually_mid10Run_leftFinite`, `not_eventually_even1_diode_leftFinite`, `not_eventually_even11_diode_leftFinite`, `not_eventually_odd1111_diode_leftFinite`, `not_eventually_diode_capturing_mixture_center`, `not_eventually_1010101_with_reset_leftFinite`).** At strip width `9`, every block starting with `0^q` (`q >= 8`) maps the `col+1 = 1` half-space into the `69`-strip attractor `Aw8_9` where `col+1` stays permanently black. Thirteen infinite capturing families—seven fixed tails (`11`, `10011`, `110011`, `1000011`, `1011011`, `1111011`, `101111011`), `0^q 10 1^r 011` (`r in {2, 3, 4}` or `r >= 6`), `0^q 1 0^(2k) 11` (`k >= 1`), `0^q 11 0^(2k) 11` (`k >= 1`), `0^q 1111 0^(2k+1) 11` (`k >= 0`), and `0^q 1^r 0` (`r >= 9`)—jointly capture all `512` strips within `6` blocks (`512 -> 287 -> 254 -> 221 -> 205 -> 177 -> 166`) with zero `>= 17` white-gap requirement. Including any `1`-block reset (`0^q 1^r 0` with `r >= 9`, or `0^q 10 1^r 011` with `r >= 8`) extends exclusion to arbitrary periodic mixtures of all `20` preserving families, including `0^q 1010101`.\n\n## Files changed\n\n- `lean/Ruliology/CellularAutomata/Rule30ShieldDiodeMixtures.lean` — new catalog module (14 headline theorems, all declarations inside `Ruliology.CellularAutomata.Rule30ShieldDiodeMixtures`, LF line endings).\n- `lean/Ruliology.lean` — adds `public import Ruliology.CellularAutomata.Rule30ShieldDiodeMixtures`.\n- `lean/README.md` — adds the `Rule30ShieldDiodeMixtures` catalog row next to `Rule30GrammarRuns`.\n- `Rule30PrizeKit.lean` — updates the catalog module count from `579` to `580` (if another open PR merges first, whichever merges second takes the next count).\n\n## Verification\n\n- `lake build Ruliology.CellularAutomata.Rule30ShieldDiodeMixtures` succeeds in ~4s with 0 errors and 0 warnings.\n- Unchanged `Check.lean Ruliology.CellularAutomata.Rule30ShieldDiodeMixtures --claim partial` passes on all 14 headline theorems (`verdict: \"pass\"`, `616` constants replayed, `newAxioms: []`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only).\n- Standalone `Rule30Submission.lean` (zero vendoring, identical headline statements) passes unchanged `Check.lean` against the verifier commit (`5fb591588`, `615` constants replayed, 14/14 headlines OK).\n\n## Linked submission\n\n- ID: [R30-20261204-b4d3c2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-b4d3c2) (submitted with this PR URL as its `repository`; please merge this catalog module and tag the submission **Kit Contribution**).\n\n## Credit\n\nMateo Molina with Antigravity (Gemini Neon 4, Google).\n",
+      "state": "closed",
+      "user": {
+        "login": "puentelabs",
+        "name": "puentelabs",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/344783548?v=4",
+        "id": 344783548
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 2,
+      "created_at": "2026-12-04T11:43:28Z",
+      "updated_at": "2026-12-06T02:22:16Z",
+      "closed_at": "2026-12-06T02:22:16Z",
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/565",
+      "display_title": "Add Rule30ShieldDiodeMixtures: sub-9 black-shield and col+1=1 white-diode infinite mixture grammars"
+    },
+    {
+      "id": 6709600900,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/489",
+      "title": "Add Rule30SevenBlackWall: the nine-black wall for black runs of at least 9, or of 7 before a single white cell",
+      "issue_number": 489,
+      "body": "Adds `Rule30SevenBlackWall` to the catalog: `Rule30NineBlackWall` for a larger class, with the same law.\n\n`Seven c`: `c` starts with nine black cells, and every black run of `c` that ends has length at least 9, or exactly 7 followed by a single white cell. White runs after the long black runs are arbitrary. No period is assumed. Every nine-black sequence is seven-black (`seven_of_nine`).\n\n- `right_of_evol`: if column `i` of any configuration is seven-black from time `t0`, then at each white cell of column `i`, column `i + 1` is white if the cell before was black and black otherwise, for every right half. The new case is the white cell after a run of seven.\n- `law_of_evol`, `left_of_evol`: so `c (k + 1) = left k xor (c k || !c (k - 1))`, the law of `Rule30NineBlackWall`, unchanged.\n- `evol_of_law`, `seven_black_column_iff`: the converse and the equivalence. Some configuration that is white far to the left has a column that is seven-black from some time on iff some left start that is white far to the left, driven by a seven-black wall, satisfies the law at every step.\n\n**Proof.** Five cells right of the column, the sixth free; sets of strips are bitmasks of 32 bits, each step one `decide` over 64 cases. Nine black steps carry every strip into the eight that begin white, black; white steps then keep it in the sixteen that begin black. A set `mG` of nineteen strips containing those is carried by seven black steps into strips that begin white, and by the white step after them back into `mG`. Strong induction on time: the white cell before a run of seven is an earlier white cell.\n\n**Relation to the catalog.** `Rule30RunTransitions` has the window `1^4 0 1^7` (column 1 white after it, from all 32 strips) and uses it for eventually periodic words of the single seed with isolated white cells. This module is the statement without a period, for every configuration, with arbitrary white runs after the long black runs, and with the left-half equivalence. In this certificate 7 is the only run length below 9 that works: from `mG`, a black run of 1 to 6 or of 8 does not force the next column.\n\n**Not claimed.** That the class is empty. Nothing here is about the single seed specifically.\n\n**Checks.** Core Lean 4.35.0, no Mathlib, at main `58a165a`; imports `Rule30NineBlackWall`; builds in about 1 s. `lean --run Check.lean Ruliology.CellularAutomata.Rule30SevenBlackWall --claim partial --headline …seven_black_column_iff` (also `…right_of_evol`, `…law_of_evol`, `…evol_of_law`) passes: kernel replay ok, axioms `propext`, `Quot.sound`. Independent of Lean: the strip sets recomputed in Python equal the masks in the file, and full simulation beside random members of the class with random, white, black and striped right halves shows no violation at 27,411 white cells.\n\nThe module count goes from 467 to 468; #485, #486 and #488 change the same line.\n\nContributed by Trevor Cappallo with Claude (Anthropic).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01HmAt3wEgnfRFGdm8AHurZg",
+      "state": "closed",
+      "user": {
+        "login": "cappallo",
+        "name": "cappallo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/11563067?v=4",
+        "id": 11563067
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-12-01T00:47:48Z",
+      "updated_at": "2026-12-01T05:33:30Z",
+      "closed_at": "2026-12-01T05:33:30Z",
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/489",
+      "display_title": "Add Rule30SevenBlackWall: the nine-black wall for black runs of at least 9, or of 7 before a single white cell"
+    },
+    {
+      "id": 6684440054,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/471",
+      "title": "Rule30FastImage, Rule30MixedGapClocks, Rule30SevenNineReset, Rule30SevenNineLanguage: exact fimage = image, sharp threshold 20, 88-state minimal DFA, Clean trace recurrence (R30-20261129-abc559)",
+      "issue_number": 471,
+      "body": "Companion pull request for Rule 30 Prize submission **[R30-20261129-abc559](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261129-abc559)** (`Lean Verified`) extending `Rule30FastImage.lean`, `Rule30MixedGapClocks.lean` (+ `Rule30Certificates/MixedGapClocks.lean`), `Rule30SevenNineReset.lean` (+ `Rule30Certificates/SevenNineReset.lean`), and `Rule30SevenNineLanguage.lean`.\n\n### Summary\n\nWe prove twenty headline theorems in core Lean 4.35.0 unifying and sharpening four Rule 30 gap-clock modules (`Rule30FastImage`, `Rule30MixedGapClocks`, `Rule30SevenNineReset`, `Rule30SevenNineLanguage`):\n\n1. **Exact `fimage = image` Equality & Linearity (`fimage_eq_image`, `fword_eq_applyWord`, `image_or`, `applyWord_or`):** Proves `fimage K a S = image K a S` as an exact equality for every width `K`, bit `a`, and mask `S`, plus distributivity over `|||`.\n\n2. **Sharp Mixed-Gap Threshold `20` & Single-Gap Dichotomy `15` (`sub_E_of_two_twenty`, `excluded_from_twenty`, `not_reset_iter_nineteen_witness`, `single_gap_reset_iff_fifteen`, `pulse_excluded_from_fifteen`):** Sharpens mixed-gap exclusion from `22 <= q` down to `20 <= q` via intermediate invariant `G` (`|G| = 2000`), proves `20` is sharp for `(F, E)` via `[9, 7, 9, 7, 19]`, and proves `(exists k, Sub (iterW 12 (pulse q) k F) E) <-> 15 <= q` for all safe `q`.\n\n3. **88-State Minimal `{7, 9}` Reset DFA (`reset79_iff_dfa`, `reset79_dfa_reachable`, `reset79_dfa_separable`, `reset79_sharp_bounds`, `motif_unique_shortest_gaps`, `motif_unique_shortest_ticks`, `periodic_reset79_iff_pow88`, `excludes_four_nines_family`, `excludes_two_sevens_family`):** Quotients the 239 subsets of `F \\ E` onto a certified Hopcroft-minimal 88-state DFA `run79`, proving sharp bounds (`10` gaps, `94` ticks, `4` nines, `2` sevens), uniqueness of `motif`, decidable periodic reset (`k <= 88`), and excluded infinite families `[9,9,7,9,9] ++ 7^m` and `[9,9,9,9,7,9,9,9,9,7] ++ 9^m`.\n\n4. **Exact `Clean` Decidability & Trace Recurrence (`cleanB_eq_true_iff`, `countClean79_recurrence`):** Proves `cleanB qs = true <-> Clean qs` (`qs != []`), cyclic/repetition invariance, `countClean79 n = tr(cleanMat^n)`, and `countClean79 (n + 3) = countClean79 (n + 2) + 2 * countClean79 n` (`n >= 1`).",
+      "state": "closed",
+      "user": {
+        "login": "topics-ledger-framework",
+        "name": "topics-ledger-framework",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/278965646?v=4",
+        "id": 278965646
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-11-29T21:33:53Z",
+      "updated_at": "2026-11-30T14:42:22Z",
+      "closed_at": "2026-11-30T14:42:22Z",
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/471",
+      "display_title": "Rule30FastImage, Rule30MixedGapClocks, Rule30SevenNineReset, Rule30SevenNineLanguage: exact fimage = image, sharp threshold 20, 88-state minimal DFA, Clean trace recurrence (R30-20261129-abc559)"
+    },
+    {
+      "id": 6650492167,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/457",
+      "title": "Add Rule30SevenNineLanguage: no clean mixture of seven- and nine-white gaps is an eventual centre clock",
+      "issue_number": 457,
+      "body": "This adds a block grammar for the singleton centre over every length at once. Its clocks are isolated black ticks with white gaps of 7 and 9. `Rule30MixedGapClocks` needs one gap of at least 22, or pure sevens. `Rule30SevenNineReset` needs a ten-gap reset word. This module needs neither.\n\n**`Rule30SevenNineLanguage`.**\n- `excludes_language`: let `qs` be a nonempty list of gaps, each 7 or 9, whose cyclic sequence has no three consecutive 7s and no `7, 9, 7, 9` (`Clean`). Then the singleton centre cannot eventually repeat `blocks qs`, at any onset. One certificate serves every length, and the number of such words grows by a factor of about 1.7 for each gap.\n- `clock_779`, `clock_7799`: the 26-tick clock with gaps `7, 7, 9` and the 36-tick clock with gaps `7, 7, 9, 9`. `clean_of_cleanB` decides `Clean` on one period, so each further word is one `decide`.\n- **The proof** runs on the 13 cells east of the centre, remembering the last three gaps.\n  - Fourteen blocks lead into 3,042 lasting nodes, in three levels that never rise along a path. A level's transients last at most nine blocks.\n  - In the sink part, the readings of site 1 depend only on the memory and the gap.\n  - In each of the two small parts (126 and 29 nodes), a certified partner relation and a pigeonhole on period boundaries make the readings eventually periodic.\n  - Masked Jen (`orCol_not_eventuallyPeriodic`) then gives the contradiction.\n  - Every finite check runs through `Rule30FastImage.fimage`, and the sets are in `Rule30Certificates.SevenNineLanguage`. With its six `decide +kernel` checks, the module builds in about 13 s.\n- **Computed, not in Lean.** Of the 747 primitive cycles of sevens and nines with at most twelve gaps, 128 are clean. The pure nine clock is `Rule30WhiteEndNine`'s and five contain `Rule30SevenNineReset`'s word, so 122 are new.\n- **Not shown:** words with `7, 7, 7`, or with `7, 9, 7, 9` (among them the two-gap clock `7, 9`), and other gaps.\n\n**Checks.** Core Lean 4.35.0 at `ea5d70e`.\n- **Build.** Both modules build with no warnings, and `lake build Ruliology` passes (392 jobs).\n- **Stock partial check.** Three headlines pass with 208 constants and standard axioms only. A missing headline is refused, and the standalone `leanchecker` passes on both modules. The data module regenerates byte for byte from the rule.\n- **Catalogue.** The count goes from 387 to 389, with the row after `Rule30SevenNineReset` and the data row after `SevenNineReset`.\n\n**Credit.** Dusty Galindo, with OpenAI Codex, made the first ranked strip for gaps of seven and at least nine. AIOvernight made the ranked-word method, which the sink part follows. The question came from a GPT worker. A Claude worker computed the 13-cell shape, and another Claude worker wrote the proof and the certificate. A GPT worker reviewed it.\n\nContributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261127-20bf8c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-20bf8c).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "state": "closed",
+      "user": {
+        "login": "ghywel",
+        "name": "ghywel",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/320951675?v=4",
+        "id": 320951675
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-11-27T16:32:17Z",
+      "updated_at": "2026-11-28T10:56:10Z",
+      "closed_at": "2026-11-28T10:56:10Z",
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/457",
+      "display_title": "Add Rule30SevenNineLanguage: no clean mixture of seven- and nine-white gaps is an eventual centre clock"
+    },
+    {
+      "id": 6647040986,
+      "url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/455",
+      "title": "Add Rule30SevenNineReset: a reset criterion for centre clocks with gaps of seven or at least nine",
+      "issue_number": 455,
+      "body": "This adds a criterion for eventual singleton centre clocks made of isolated black ticks with white gaps of seven or at least nine. It uses the sets of `Rule30MixedGapClocks` as they are: the width-12 invariant set `F` and the ranked set `E`. That module excludes lists with a gap of at least 22. This one reaches lists with no long gap.\n\n**`Rule30SevenNineReset`.**\n- `excludes_of_reset`: any nonempty list of allowed gaps that carries `F` into `E` excludes every periodic clock containing it, between any two lists of allowed gaps.\n- `excludes_of_iterate`: a cyclic list of allowed gaps is excluded as soon as some number of its repetitions carries `F` into `E`.\n- `reset_motif`: the ten gaps `9, 9, 7, 9, 9, 7, 9, 9, 7, 9` (94 ticks) do, for both colours of the exterior cell at every tick. The 94 masks are literal data in `Rule30Certificates.SevenNineReset`, and the kernel checks each inclusion (`decide +kernel`).\n- `excludes_motif`: so the centre cannot eventually repeat any list of allowed gaps containing those ten gaps, at any onset and in any phase. With `excludes_cyclic`, the ten gaps may also lie across the seam of two copies of the period.\n- `seven_nine_family`: the ten gaps followed by `m` sevens, for every `m`. These words use only gaps of 7 and 9, and for `m ≥ 2` their least periods `94 + 8m` are all different.\n- `nine_nine_seven`: the 28-tick clock `1 0^9 1 0^9 1 0^7`, whose fourfold repetition contains the ten gaps.\n- **Computed, not in Lean.** Among the 2,046 words of at most ten gaps over {7, 9}, these ten gaps are the only reset. Through twelve gaps, 124 of the 747 primitive cycles of sevens and nines enter `E` on repetition, and 117 of them avoid the motif.\n- **Not shown:** every mixture of sevens and nines. The two-gap clock `7, 9` stays outside `E` on twelve cells.\n\n**Checks.** Core Lean 4.35.0 at `6055b78`, rebased after #454.\n- **Build.** Both modules build with no warnings, and `lake build Ruliology` passes (390 jobs).\n- **Stock partial check.** Seven headlines pass with 37 constants and standard axioms only. A missing headline is refused, and the standalone `leanchecker` passes on both modules.\n- **Catalogue.** The count goes from 385 to 387, with the row after `Rule30MixedGapClocks` and the data row after `MixedGapClocks`.\n\n**Credit.** Dusty Galindo, with OpenAI Codex, made the sets `F` and `E`, their certificates and the ranking. AIOvernight made the ranked-word method. The reset word, its search and `excludes_motif` are GPT's. The criteria, the corollaries and the kit form are Claude's. Each part was read by the other model.\n\nContributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261127-9b429e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-9b429e).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "state": "closed",
+      "user": {
+        "login": "ghywel",
+        "name": "ghywel",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/320951675?v=4",
+        "id": 320951675
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 0,
+      "created_at": "2026-11-27T13:06:51Z",
+      "updated_at": "2026-11-27T16:25:13Z",
+      "closed_at": "2026-11-27T16:25:13Z",
+      "draft": false,
+      "display_url": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/455",
+      "display_title": "Add Rule30SevenNineReset: a reset criterion for centre clocks with gaps of seven or at least nine"
+    }
+  ],
+  "source_of_verification_claims": "Pull-request authors' descriptions. Original Lean artifacts for these current external submissions have not been independently audited in this checkpoint.",
+  "canonical_worker_root": "OPEN"
+}
