@@ -1,0 +1,74 @@
+{
+  "lean": "4.33.1",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    {
+      "module": "CyclotomicSplitModel",
+      "repo": "tharunekam/math-work",
+      "ref": "1cfefda9a8408e39561919d68cc548e13f9d7382",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicSplitModel.lean",
+      "sha256": "27eafbc39ab24cf05d719f3b2be5c5cc89236bda378e0d4acb814117198d2f36",
+      "blob": "dab8cdf8dad7f75d761178e619a2e511a27405b5",
+      "role": "research",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "CyclotomicPolynomialSieve",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/cyclotomic-observer-pilot/CyclotomicPolynomialSieve.lean",
+      "sha256": "20c996630e334348998627f6a1e5bbe83b22053be8a485e0fdcd4348b614e392",
+      "imports": [
+        "CyclotomicSplitModel",
+        "Mathlib.RingTheory.Polynomial.Resultant.Basic"
+      ]
+    },
+    {
+      "module": "ThirtyObserverPolynomials",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/cyclotomic-observer-pilot/ThirtyObserverPolynomials.lean",
+      "sha256": "48481d1717fc02402ecb8187898a309810b1e10fe18640dff47569bdef749f6d",
+      "imports": [
+        "CyclotomicPolynomialSieve",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "ThirtyObserverCertificate",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/cyclotomic-observer-pilot/ThirtyObserverCertificate.lean",
+      "sha256": "afdca153a9d6c41a56f258b5d48fb015d304daa1fc508e2e4c97844e3f4d2dec",
+      "imports": [
+        "ThirtyObserverPolynomials"
+      ]
+    },
+    {
+      "module": "ThirtyObserverPhysical",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/cyclotomic-observer-pilot/ThirtyObserverPhysical.lean",
+      "sha256": "66d596228acb492f9d89664136fbfa88ab61986de3abe9355ee80d8511ae5e54",
+      "imports": [
+        "ThirtyObserverCertificate"
+      ]
+    }
+  ],
+  "required": [
+    "Erdos132.CyclotomicPolynomialSieve.no_common_root",
+    "Erdos132.CyclotomicPolynomialSieve.saturated_root",
+    "Erdos132.CyclotomicPolynomialSieve.matrix_obstruction",
+    "Erdos132.ThirtyObserverPilot.match_bezout",
+    "Erdos132.ThirtyObserverPilot.map_poly",
+    "Erdos132.ThirtyObserverPilot.phase",
+    "Erdos132.ThirtyObserverPilot.finite_identities",
+    "Erdos132.ThirtyObserverPilot.excluded",
+    "Erdos132.ThirtyObserverPilot.impossible",
+    "Erdos132.ThirtyObserverPilot.old_dist",
+    "Erdos132.ThirtyObserverPilot.physical"
+  ]
+}
