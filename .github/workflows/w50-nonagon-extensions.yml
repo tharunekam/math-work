@@ -1,4 +1,4 @@
-name: Verify every exact integral nonagon chart, pair and triangle obstruction
+name: Bound every seven-distance nonagon extension by eleven actual planar points
 on:
   push:
     branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
@@ -26,6 +26,12 @@ jobs:
           path: paper
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
       - name: Install stock Lean 4.33.1
         shell: pwsh
         run: |
@@ -36,19 +42,24 @@ jobs:
           7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 5
           if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
           (Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows\bin') | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      - name: Check all normalized charts, candidate pairs, and triangle-free graph
+      - name: Fetch the pinned precompiled Mathlib import graph
+        working-directory: formal
         shell: pwsh
-        working-directory: paper/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions/
         run: |
-          if ((Get-FileHash -Algorithm SHA256 'NonagonCandidateGraph.lean').Hash.ToLower() -ne '60d81f5dbecb84d92edc86d85897adbd6380d4bc9b296f105f5cee99ab7c1bd3') { throw 'source digest mismatch' }
-          lean.exe --version | Tee-Object -FilePath kernel.txt
-          lean.exe -j1 -o NonagonCandidateGraph.olean NonagonCandidateGraph.lean 2>&1 | Tee-Object -FilePath kernel.txt -Append
+          if ((Get-Content lean-toolchain).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'wrong toolchain' }
+          lake.exe exe cache get Mathlib
           if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
-          python audit.py
-          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') {throw 'wrong Mathlib revision'}
+      - name: Check the actual nonagon plane, native coefficient realization, pair graph and size
+        working-directory: formal
+        shell: pwsh
+        run: |
+          lake.exe env python ../paper/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions/grade.py (Join-Path $env:RUNNER_TEMP 'w50-nonagon')
+          exit $LASTEXITCODE
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: nonagon-candidate-graph-kernel
-          path: paper/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions/kernel.txt
+          name: nonagon-physical-stock-kernel
+          path: ${{ runner.temp }}/w50-nonagon/receipt.json
           retention-days: 90
+          if-no-files-found: warn
