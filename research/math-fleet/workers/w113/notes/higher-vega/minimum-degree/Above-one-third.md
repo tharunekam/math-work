@@ -2,9 +2,17 @@
 
 **Theorem.** Let \(G\) be a finite triangle-free simple graph on \(n\) vertices. If \(\delta(G)>n/3\), then \(G\) contains a set of exactly \(\lfloor n/2\rfloor\) vertices spanning at most \(n^2/50\) edges. The edge constant \(1/50\) is attained by balanced complete blow-ups of the five-cycle with even part sizes.
 
-There is also a weighted theorem at the closed endpoint on every Vega host: whenever all host neighbourhoods have mass at least \(1/3\), a true half has unordered edge mass at most \(1/50\). For **all four host variants at every index \(i\ge3\)** it has mass at most \(359977/18000000=1/50-23/18000000\). A true half is a coordinatewise subweight of the given probability vector, of total mass \(1/2\).
+There is also a weighted theorem at the closed endpoint on every Vega host: whenever all host neighbourhoods have mass at least \(1/3\), a true half has unordered edge mass at most \(1/50\). For **all four host variants at every index \(i\ge2\)** it has mass at most \(359977/18000000=1/50-23/18000000\). A true half is a coordinatewise subweight of the given probability vector, of total mass \(1/2\).
 
 Bedenknecht, Mota, Reiher and Schacht establish the graph conclusion on all graphs homomorphic to an Andrásfai graph, in particular when the minimum degree exceeds \(10n/29\), or exceeds \(n/3\) under a three-colourability assumption. The present argument covers the four-chromatic maximal Vega blow-ups above \(n/3\). The strict inequality in the graph theorem comes from the structural theorem. The local degree-polytope argument itself includes the closed endpoint.
+
+## Quantitative four-chromatic theorem and inverse implication
+
+Let \(c=359977/18000000=1/50-23/18000000\). If \(\delta(G)>n/3\) and \(G\) is four-chromatic, it has a set of \(\lfloor n/2\rfloor\) vertices spanning at most \(cn^2\) edges. More generally this conclusion holds whenever some maximal triangle-free completion on the same vertex set is a Vega blow-up. If every such vertex set in \(G\) spans **more than** \(cn^2\) edges, every maximal completion is a proper Andrásfai blow-up. In particular \(G\) is three-colourable and admits an Andrásfai homomorphism. These implications also apply at closed minimum degree under the six-position condition in the [closed-threshold classification](endpoint/Extremal-D3-separators.md). In that case the exceptional twelve-slot family has the still smaller sharp upper bound \(n^2/64\).
+
+For the strict minimum-degree statement, saturate \(G\). A homomorphism to an Andrásfai graph would give a three-colouring, so a four-chromatic input can have only Vega completions. Every such completion satisfies the uniform weighted inequality below, and deleting added edges preserves it. For the converse, a single Vega completion would already yield a half with cost at most \(cn^2\), ruling out the strict lower assumption.
+
+The gap depends on the minimum-degree condition. The [two-fibre construction](../../vega-uniform/degree-two-separation/Two-fiber-profile.md) has proper four-chromatic triangle-free graphs of minimum degree exactly \(3n/10\) whose normalized best-half costs tend to \(1/50\). For positive-fibre sizes \(k\) and one, the examples have \(10(k+1)\) vertices and, for \(k\ge1\), minimum half edge count \(2k^2+2k+2\).
 
 ## Passage between finite graphs and weighted hosts
 
@@ -18,7 +26,9 @@ For sharpness, a balanced five-cycle blow-up has minimum degree \(2n/5\). In the
 
 Write \(P_i^{\mu\nu}=\{w\ge0:\sum w=1,\ Aw\ge\mathbf1/3\}\). The companion [signed-inverse theorem](Signed-inverse-and-degree-polytope.md) gives every vertex of this polytope explicitly. Its integer matrix \(D\) satisfies \(AD=I+\mathbf1\omega^\mathsf{T}\), where \(\omega\) is the regular weighting in integer units. Every vertex has the form \(w=Db/Z\), with \(Db\ge0,\ Z=\sum Db=3\omega^\mathsf{T}b\). The list of sparse integer \(b\)'s is constructive and has size \(3i+21,3i+11,3i+11,3i+5\), respectively. Its completeness follows from the explicit cone decomposition in that proof.
 
-At \(i=2\), all four hosts embed in the thirteen-vertex \(\Upsilon_2^{00}\). Extending a weighting by zeros and applying the project's unrestricted real-weight theorem gives the desired half. Its actual Lean objects and original kernel verdict are retained. [Original theorem and acceptance record](../../../release/all-weightings/native-47630315345/fully-weighted-verdict.json).
+At \(i=2\) the directly verified caps are \(4317601/216000000\) on the full host, \(4318919/216000000\) on either single deletion, and \(1071047/54000000\) on the double deletion. All are strictly below \(c\). The full and double cases require respectively 3,654 and 1,584 mixed controls, and 360 chambers provide 55,080 controls for the single deletion and its explicit isomorphic twin. In total the direct index-two proof compares 60,318 controls and uses only the original closed degree polytopes. [Four-host certificate](../../vega-uniform/degree-two-separation/All-four-index-two-hosts.md).
+
+Independently, at \(i=2\), all four hosts embed in the thirteen-vertex \(\Upsilon_2^{00}\). Extending a weighting by zeros and applying the project's unrestricted real-weight theorem gives the desired half. Its actual Lean objects and original kernel verdict are retained. [Original theorem and acceptance record](../../../release/all-weightings/native-47630315345/fully-weighted-verdict.json).
 
 At \(i=3\), use the independent exact packet `complete-vega-one-third-index-three.json`: for its four polytopes it interpolates physical greedy halves at all 30, 20, 20 and 14 corners. The 990 mixed inequalities give an overall bound \(5753233/288000000\). The fixed-index proof and exact replay appear in [the finite degree certificate](Minimum-degree-37-110.md).
 
