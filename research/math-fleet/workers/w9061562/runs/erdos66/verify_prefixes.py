@@ -59,3 +59,11 @@ for certificate in read('prefix-feasible.json')['witnesses']:
     new_count = counts(prefix + [next_member], n)[n]
     assert new_count == certified['overflow_count'] > band(n)[1] == certified['bound']
     print(f'The prefix through {cutoff} obeys every future upper cap; including {next_member} forces {new_count} at {n}.')
+
+last = read('prefix-feasible.json')['witnesses'][-1]
+assert last['horizon'] == 9864 and 9859 in last['elements']
+prior = [a for a in last['elements'] if a <= 9858]
+raw = counts(prior, 9865)
+assert raw[9859] == 4 and band(9859)[0] == 5
+assert raw[9865] == 22 and band(9865)[1] == 21
+print('This prefix at 9858 extends through 9864 by adding 9859 alone. Its old count 22 at 9865 precludes every extension through 9865.')
