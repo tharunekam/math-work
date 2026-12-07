@@ -53,6 +53,8 @@ function projectedModel(edgeNames,raw,allPerms){const rows=raw.map(q=>({f:q.f<0?
 function bothDirections(s){const eq=[],extra=[];for(let i=0;i<s.rows.length;i++)for(let j=0;j<i;j++){const common=s.rows[i].edges.filter(e=>s.rows[j].edges.includes(e));if(common.length>4)return null;if(common.length<3)continue;
  const v=common.map(e=>s.coeff[i][e]^s.coeff[j][e]);if(v.length===4)eq.push(v.reduce((u,w)=>u^w,0n));extra.push([v[0]^v[1],v[0]^v[2]]);}
  const basis=solve(eq,s.d).basis,n=basis.length,restrict=h=>basis.reduce((u,b,i)=>u|BigInt(dot(h,b))<<BigInt(i),0n),rest=s.forms.concat(extra).map(([a,b])=>[restrict(a),restrict(b)]);return{basis,d:n,forms:rest,extra:extra.length,rank:s.d-n};}
+export {projectedModel,bothDirections};
+if(import.meta.url===new URL(process.argv[1],'file:').href){
 const V=[0,1,2,3,4,5],perm=q=>q.length?q.flatMap(x=>perm(q.filter(y=>x!==y)).map(p=>[x,...p])):[[]],S=perm(V),g=[1,2,0,5,3,4],E=V.flatMap((a,i)=>V.slice(i+1).map(b=>''+a+b));
 const A=frameAlgebra(S),gh=A.index.get(g.join('')),H=A.group([gh]),N=S.map((_,i)=>i).filter(i=>H.includes(A.mul[A.mul[A.inv[i]][gh]][i]));
 const all=centralPartitions(S,H).rows,O=supportOrbits(E,H,S);
@@ -79,3 +81,4 @@ const known=z.matrices.find(m=>m.short.slice().sort((a,b)=>a-b).join('/')===fixe
 assert(known);assert.equal(z.matrices.length,47);assert.equal(realizeProfile(present,pent,known,z.layers).solutions.length,1);
 const x=0x59ef09b65ad36452n,y=0x36b65ba5b6d417e6bn,dual=bothDirections(publishedModel);assert.equal(dual.d,66);
 assert(dual.forms.every(([a,b])=>((dot(a,x)&dot(b,y))^(dot(a,y)&dot(b,x)))===1));
+}
