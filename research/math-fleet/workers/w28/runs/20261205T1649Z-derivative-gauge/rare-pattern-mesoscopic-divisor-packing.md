@@ -1,5 +1,7 @@
 # A joint bound for rare prime patterns and independent mesoscopic divisors
 
+The basic denominator-spacing argument also appears in `arithmetic/rational-window-dense-divisors-and-large-marks.md` for a rational moving target. Here Bernoulli deletion converts it into a probability bound that retains a rare-event factor at arbitrary real centres.
+
 Let \(X=\prod_p(1-1/p)^{B_p}\) be the ordinary Euler ratio, where the independent bits have \(\Pr(B_p=1)=1/p\). The same statements apply to any finite prefix containing the designated primes. Fix \(x\in(0,1)\), a bounded interval \(I\), \(H\to\infty\), and \(E_H=\{X\in x+I/H\}\). Let \(\mathcal B\) be any event on a designated set of prime bits, and \(\mathcal A\) be a disjoint set of primes. Suppose \(1\le W_0\le W_1\). Then
 \[
  \Pr(E_H,\mathcal B,\exists w\in[W_0,W_1]\ \text{made of selected }\mathcal A\text{-primes})
