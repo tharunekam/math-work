@@ -10208,14 +10208,19 @@ theorem variation : H1 → H2 → ShortWindow := by
  have hLT:Real.log T=(1-θ₁)*Real.log k:=Real.log_rpow Q _
  set F:=(finite_zeros T).toFinset with hF; set m:ℂ → ℝ:=λ ρ ↦ (analyticOrderNatAt riemannZeta ρ:ℝ)
  set η:=K*Real.log (Real.log T)/Real.log T; set S:=∑ ρ∈F,m ρ*k^(ρ.re-1); set J:=⌈Real.log k⌉₊
- have a3y:(J:ℝ) ≤ 6*Real.log T:=by rw[hLT]; nlinarith[Nat.ceil_lt_add_one (show 0 ≤ Real.log k by linarith),show (1:ℝ)/3 ≤ 1-θ₁ by linarith]
+ have a3y : (J : ℝ) ≤ 6 * Real.log T := by
+   have ceiling_bound : (J : ℝ) < Real.log k + 1 :=
+     Nat.ceil_lt_add_one (by linarith only [a8e])
+   rw [hLT]
+   dsimp only [θ₁]
+   linarith only [ceiling_bound, a8e]
  have hNj:∀ j∈(Finset.range J).filter (λ j:ℕ ↦ (j:ℝ)/J ≤ 1-η),
    k^((j:ℝ)/J-1)*∑ ρ∈F.filter (λ ρ ↦ (j:ℝ)/J ≤ ρ.re),m ρ ≤ M*(1/Real.log T^3):=λ j hj ↦ by
   rw[Finset.mem_filter] at hj; set σ:ℝ:=(j:ℝ)/J
   have abi:σ ≤ 1:=div_le_one_of_le₀ (by exact_mod_cast (Finset.mem_range.mp hj.1).le) (by positivity)
   have hN:=hCD σ T hT2
   have arl:{ρ:ℂ | riemannZeta ρ=0∧σ ≤ ρ.re∧0<ρ.re∧|ρ.im| ≤ T}=↑(F.filter (λ ρ ↦ σ ≤ ρ.re)):=by
-   ext ρ; simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_filter, hF, Set.Finite.mem_toFinset]; tauto
+   ext ρ; simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, hF, Set.Finite.mem_toFinset]; tauto
   rw[arl,finsum_mem_coe_finset] at hN
   have hN':∑ ρ∈F.filter (λ ρ ↦ σ ≤ ρ.re),m ρ ≤ M*(T^(A*(1-σ))*Real.log T^B):=hN.trans (by
    have hTA:T^(((133:ℝ)/50)*(1-σ)) ≤ T^(A*(1-σ)):=Real.rpow_le_rpow_of_exponent_le (by linarith) (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith))

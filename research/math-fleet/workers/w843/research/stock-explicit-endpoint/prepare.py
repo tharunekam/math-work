@@ -43,10 +43,8 @@ def main():
         raise ValueError("clean replay plan differs")
     import shutil
     for name, entry in CONTRACT["files"].items():
-        if name in ("H1","H4"):
+        if name in ("H1","H2","H3","H4"):
             src = AREA / (name+".lean")
-        elif name in ("H2","H3"):
-            src = ROOT / "accepted-pairs" / ("research/math-fleet/workers/w843/research/prime-gap-versioned/"+name+".lean")
         else:
             src = WORK / "prime-gap-packet/Reduction.lean"
         raw = src.read_bytes()

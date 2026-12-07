@@ -1,0 +1,52 @@
+{
+  "status": "REPAIR_PENDING_STOCK_VERIFICATION",
+  "original": {
+    "run": 47736269995,
+    "job": 146356930963,
+    "worker": "69dcc6b64b0d834dd4c3cab1b7f84ef68d2fb5a2",
+    "artifact": 16031413992,
+    "bytes": 160612,
+    "sha256": "f3f3a681b009032aded0e21babe0dfdb8031d5064f36ca41bb6a6996986dd60e",
+    "observed_verdicts": {
+      "Reduction": "accepted",
+      "H1": "accepted",
+      "H2": "accepted",
+      "H3": "accepted",
+      "H4": "rejected"
+    }
+  },
+  "H4": {
+    "bytes": 402761,
+    "sha256": "526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681",
+    "git_blob": "32548b70f6d43840966d134c91b5f1ae5d2d7e27",
+    "original": {
+      "bytes": 402691,
+      "sha256": "f470da8b777fb8fe3dafdf87ff5a682a95af918d4cd8218d14f22b397f6f9507",
+      "git_blob": "f8af1bf06e6727be54165aa53f19424cc4ee585d"
+    },
+    "changes": [
+      {
+        "before": " have a3y:(J:ℝ) ≤ 6*Real.log T:=by rw[hLT]; nlinarith[Nat.ceil_lt_add_one (show 0 ≤ Real.log k by linarith),show (1:ℝ)/3 ≤ 1-θ₁ by linarith]",
+        "after": " have a3y : (J : ℝ) ≤ 6 * Real.log T := by\n   have ceiling_bound : (J : ℝ) < Real.log k + 1 :=\n     Nat.ceil_lt_add_one (by linarith only [a8e])\n   rw [hLT]\n   dsimp only [θ₁]\n   linarith only [ceiling_bound, a8e]"
+      },
+      {
+        "before": "Set.mem_setOf_eq",
+        "after": "Set.mem_ofPred_eq"
+      }
+    ]
+  },
+  "H2": {
+    "bytes": 388349,
+    "sha256": "cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7",
+    "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean",
+    "git_blob": "1d07b183165b2eea4a24f12d8e2353ec90e48775"
+  },
+  "H3": {
+    "bytes": 410628,
+    "sha256": "46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8",
+    "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean",
+    "git_blob": "0bd838f93913b711aeafb071827763229acdb325"
+  },
+  "mathematics": "For L = log k ≥ 1 and J = ceil L, J < L + 1 ≤ 2L ≤ 6(1 − 1329/2128)L. The typed ceiling_bound identifies the local J before the linear arithmetic tactic. Unfolding the fixed rational exponent leaves a linear goal.",
+  "evidence": "The original decoded job log is retained verbatim. Original ZIP byte preservation is registered separately."
+}
