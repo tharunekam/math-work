@@ -20,3 +20,9 @@ The full certificate derives the actual singleton row at time 54,703 from the pr
 The extended modules also give the all-even distance flip estimate, monotonicity on odd western sites in a constant center cone, and at most one disagreement on its even western sites. Two explicit finite-support orbits attain the three flip endpoint bounds and the three static pair bounds simultaneously in their respective windows.
 
 Run `python3 check.py --full` to regenerate and audit the entire extended chain. The additional proof modules, including generated sources, are bound to their exact SHA-256 hashes in `late-receipt.json`.
+
+## Joint optimality at three sites
+
+For every choice of nonnegative integer weights u, v and w on western distances 1, 3 and 6, the least universal coefficient multiplying the corresponding center count is 2u+3v+5w. This holds for both temporal flips and adjacent-black pairs. A single spatial-period-155, temporal-period-10 orbit realizes the three leading ratios simultaneously. The respective least additive errors are 2u+4v+8w and u+3v+6w. The two finite seeds realize them with zero center count, so increasing the leading coefficient cannot lower those errors.
+
+The full checker includes the periodic orbit and all four optimality theorems. Across the original and extended modules the recorded total is 52 axiom audits in 25 modules.
