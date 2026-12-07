@@ -83,9 +83,18 @@ rays = [[(p,h,a%h,b%h,c%h) for p,h in factors(n)] for n,a,b,c in image(rows,z['s
 orig = [(x,y) for x,y in product(range(19),repeat=2) if [] not in restrict(rays,x,y)]
 assert len(orig) == 43
 used, closed = set(), set()
-packets = [(p, None) for p in sorted(base.glob('deep-19-v*.b64'))]
-packets += [(p, int(p.stem.split('-')[-1])) for p in sorted(base.glob('deep-19-17-case-*.b64'))]
-for packet, parent in packets:
+packets = [(p, None, None) for p in sorted(base.glob('deep-19-v*.b64'))]
+for path in sorted(base.glob('deep-19-*-case-*.b64')):
+    prefix, first, secondary, marker, parent = path.stem.split('-')
+    assert (prefix, first, marker) == ('deep', '19', 'case')
+    secondary = int(secondary)
+    assert secondary in primes and secondary != 19
+    packets.append((path, secondary, int(parent)))
+
+# All certificates refer to the same CRT multiplier. A later packet's
+# fixed phases can establish coverage for a packet earlier in filename order.
+case_tables = []
+for packet, secondary, parent in packets:
     phases, cases = decoded(packet.name)
     for p, phase19, c in phases:
         assert p not in used and modulus % p and all(p%i for i in range(2,isqrt(p)+1))
@@ -118,6 +127,9 @@ for packet, parent in packets:
                 X,Y=1,next(j for j in range(19) if pow(u,j,p)==v)
             ray.append((19,19,X,Y,phase19))
         rays.append(ray)
+    case_tables.append((packet, secondary, parent, cases, len(phases)))
+
+for packet, secondary, parent, cases, count in case_tables:
     if parent is None:
         for i,H in cases:
             assert i not in closed and 0<=i<len(orig) and H>0 and H%19
@@ -127,10 +139,14 @@ for packet, parent in packets:
         assert parent not in closed and 0<=parent<len(orig)
         local = restrict(rays,*orig[parent])
         levels = dict(cases)
-        assert len(levels)==len(cases) and all(0<=j<17*17 and H>0 and H%17 and H%19 for j,H in cases)
-        for j in range(17*17):
-            x,y=divmod(j,17)
-            check_projection(restrict(local,x,y,17),levels.get(j,1),(parent,j))
+        # A single residue fixes every test at this secondary prime.
+        assert all(n == secondary for ray in local for p,n,a,b,c in ray if p == secondary)
+        square = secondary**2
+        assert len(levels) == len(cases)
+        assert all(0 <= j < square and H > 0 and H % secondary and H % 19 for j,H in cases)
+        for j in range(square):
+            x,y = divmod(j,secondary)
+            check_projection(restrict(local,x,y,secondary),levels.get(j,1),(parent,j))
         closed.add(parent)
-    print(packet.name, len(phases), 'new primes;', len(closed), 'of 43 eliminated')
+    print(packet.name, count, 'new primes;', len(closed), 'of 43 eliminated')
 print('Residual positions', [(i,v) for i,v in enumerate(orig) if i not in closed])
