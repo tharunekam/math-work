@@ -47,14 +47,16 @@ def write_json(path, value):
             name.unlink(missing_ok=True)
 
 
-def solve(order, first, folder):
+def solve(order, first, folder, second=None):
+    if not 1 <= first < order or (second is not None and (not 1 <= second < order or second == first)):
+        raise ValueError("invalid fixed distance prefix")
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / f".order-{order}-first-{first}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        solve_locked(order, first, folder)
+        solve_locked(order, first, folder, second)
 
 
-def solve_locked(order, first, folder):
+def solve_locked(order, first, folder, second=None):
     rows = []
 
     def subdivide(prefix):
@@ -103,20 +105,25 @@ def solve_locked(order, first, folder):
 
         subdivide(prefix)
 
-    if first <= 3:
-        for second in range(order - 1, 0, -1):
-            if second != first:
-                visit((first, second))
+    fixed = (first,) if second is None else (first, second)
+    if second is not None:
+        visit(fixed)
+    elif first <= 3:
+        for distance in range(order - 1, 0, -1):
+            if distance != first:
+                visit((first, distance))
     else:
         visit((first,))
 
     total = sum(int(r["receipt"]["strict"]) + int(r["receipt"]["identity"]) for r in rows)
     identity = sum(int(r["receipt"]["identity"]) for r in rows)
-    if total != factorial(order - 2) or identity != int(first == 1):
+    if total != factorial(order - 1 - len(fixed)) or identity != int(fixed == tuple(range(1, len(fixed) + 1))):
         raise ValueError(f"incomplete sector for first distance {first}")
-    write_json(folder / f"first-{first}-index.json",
+    stem = f"first-{first}" if second is None else f"first-{first}-second-{second}"
+    write_json(folder / f"{stem}-index.json",
                {"n": order, "first": first, "covered": str(total), "identity": str(identity),
                 "strict": str(total - identity), "prefixes": [r["prefix"] for r in rows],
+                **({"second": second} if second is not None else {}),
                 "originalRootVerdict": None})
 
 
@@ -125,6 +132,7 @@ if __name__ == "__main__":
     parser.add_argument("order", type=int)
     parser.add_argument("folder", type=Path)
     parser.add_argument("first", type=int, nargs="+")
+    parser.add_argument("--second", type=int, help="restrict each first-distance sector to this second distance")
     args = parser.parse_args()
     for first_distance in args.first:
-        solve(args.order, first_distance, args.folder)
+        solve(args.order, first_distance, args.folder, args.second)
