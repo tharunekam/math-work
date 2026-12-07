@@ -1,0 +1,145 @@
+name: W101 high-prefix square families
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-high-prefix-families.yml'
+      - 'research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/high-prefix-run.json'
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Prior matching workflow run to resume
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKING: research/math-fleet/workers/w101/packing
+  WORK: research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+            /research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/
+            /research/math-fleet/workers/w101/packing/prefix-macro/affine-rectangles/pinwheel-squares.json
+            /research/math-fleet/workers/w101/packing/prefix-macro/affine-rectangles/compound-squares.json
+            /research/math-fleet/workers/w101/packing/prefix-macro/affine-rectangles/harvested-39.json
+            /research/math-fleet/workers/w101/packing/prefix-macro/affine-rectangles/nested-pinwheels.json
+      - name: Compile the solver and check a two-square fixture
+        run: |
+          set -euo pipefail
+          mkdir -p launch
+          c++ -O3 -std=c++20 -Wall -Wextra "$WORK/family_search.cpp" -o launch/solver
+          printf '22f07bcc 70 1\n22800d8032 72 0\n' > launch/fixture.tsv
+          launch/solver launch/fixture.tsv 39 39 13 0 1 1 > launch/control-positive.tsv
+          launch/solver launch/fixture.tsv 39 39 12 0 1 1 > launch/control-negative.tsv
+          python - <<'PY'
+          from pathlib import Path
+          pos = Path("launch/control-positive.tsv").read_text().splitlines()
+          neg = Path("launch/control-negative.tsv").read_text().splitlines()
+          assert pos[0].split() == ["R","39","106","13","5d5d020401","22f07bcc","22800d8032"], pos
+          assert not any(row.startswith("R") for row in neg), neg
+          assert len(pos) == 2 and len(neg) == 1
+          PY
+          c++ --version > launch/compiler.txt
+          git rev-parse HEAD > launch/commit.txt
+      - name: Verify complete physical census and row data
+        run: |
+          set -euo pipefail
+          python "$WORK/prepare_family_rows.py" --output launch/rows.tsv \
+            "$WORK/mixed-anchors-16.json" "$WORK/mixed-prefix-closures-and-next-145.json" \
+            "$WORK/additional-small-rotations.json" \
+            "$PACKING/prefix-macro/affine-rectangles/pinwheel-squares.json" \
+            "$PACKING/prefix-macro/affine-rectangles/compound-squares.json" \
+            "$PACKING/prefix-macro/affine-rectangles/harvested-39.json" \
+            "$PACKING/prefix-macro/affine-rectangles/nested-pinwheels.json" > launch/census.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("launch/census.json").read_text())
+          assert (result["eligible"],result["new"],result["limit"]) == (1446031,1964,160), result
+          PY
+          sha256sum launch/rows.tsv > launch/rows.sha256
+          cp "$WORK/run_family_shard.py" "$WORK/check_projected_partners.py" "$WORK/exact-square.mjs" "$WORK/high-prefix-run.json" launch/
+          gzip -1 launch/rows.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: high-prefix-launch
+          path: launch
+          retention-days: 30
+          compression-level: 0
+  search:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: high-prefix-launch
+          path: launch
+      - name: Fetch the prior shard if requested
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN: ${{ inputs.resume_run }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          prior="${INPUT_RUN:-$(python -c 'import json; print(json.load(open("launch/high-prefix-run.json"))["resume_run"])')}"
+          if [ -n "$prior" ]; then
+            [[ "$prior" =~ ^[0-9]+$ ]]
+            gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name "high-prefix-shard-$SHARD" --dir previous
+          fi
+      - name: Complete or checkpoint seventeen minutes of search
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          gzip -d launch/rows.tsv.gz
+          sha256sum --check launch/rows.sha256
+          chmod +x launch/solver
+          extra=()
+          if [ -d previous ]; then extra+=(--resume previous); fi
+          python launch/run_family_shard.py launch/rows.tsv launch/solver "$SHARD" --output result "${extra[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-prefix-shard-${{ matrix.shard }}
+          path: result
+          retention-days: 30
+          if-no-files-found: error
+  check-partners:
+    needs: [prepare, search]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: high-prefix-launch
+          path: launch
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: high-prefix-shard-*
+          path: shards
+      - name: Check new short residuals with the unrestricted solver
+        run: python launch/check_projected_partners.py shards launch/exact-square.mjs geometry
+      - uses: actions/upload-artifact@v4
+        with:
+          name: high-prefix-partner-geometry
+          path: geometry
+          retention-days: 30
