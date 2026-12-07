@@ -6,7 +6,7 @@ const canonical=A=>A.find(x=>x)<0?A.map(x=>-x):A;
 const multiply=([a,b,c,d],[e,f,g,h])=>canonical([a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h]);
 const inverse=([a,b,c,d])=>[d,-b,-c,a];
 const I=[1,0,0,1],S=[0,1,-1,0],T=[1,1,0,1],V=[1,-1,0,1],marks=[I,S,T,V];
-function rescue(v,wc){
+function rescue(v,wc,includeTransfer=false){
  const {s,j,q,n,cap,parts}=v;if(j+s/2>n)return {...v,capacityOnly:true};
  const shapes=enumerateCandidates(q,false,{closedMin:n,closedMax:n,slack:n-2*q+1,shapesOnly:true}).owned,records=[],unpaid=[];
  const R=Math.floor((cap-(s===2?6:4))/3),rest=parts.slice();rest.splice(rest.indexOf(q),1);rest.splice(rest.indexOf(q),1);
@@ -33,7 +33,8 @@ function rescue(v,wc){
    if(next<=cap)unpaid.push({index,sample,normalized:B,score,protected:all});
    cases.push({score,next,witnesses:used});
   }
-  records.push({index,diameter:diam,exposed:z.exposed,cases});
+  const {samples: _samples,...transfer}=z;
+  records.push({index,diameter:diam,exposed:z.exposed,...(includeTransfer?{transfer}:{}),cases});
  }return {...v,R,fixedDiameter,records,unpaid};
 }
 module.exports={rescue};

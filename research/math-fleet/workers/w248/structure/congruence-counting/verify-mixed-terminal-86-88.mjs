@@ -27,7 +27,7 @@ function verify(m,replay=false){
   if(2*R+1>=38||2*R+Math.max(diam,fixedDiameter)>=53){if(rest.length||!a.capacityOnly||diam+3+R>=38||2*diam+2>=53)throw Error('cusp propagation');}
   if(a.capacityOnly){if(j+s/2<=n)throw Error('target can hold sources');result.capacity++;continue;}
   if(a.unpaid.length||!a.records.length)throw Error('unresolved literal markings');
-  if(replay&&!eq(a,req('./verify-cusp-translation-rescues.cjs').rescue({m,s,j,q,n,cap,parts,gap},length)))throw Error('literal transfer replay');
+  if(replay&&!eq(a,req('./verify-cusp-translation-rescues.cjs').rescue({m,s,j,q,n,cap,parts,gap},length,m===86)))throw Error('literal transfer replay');
   for(const w of a.records){if(w.cases.length!==w.exposed)throw Error('exposed count');for(const v of w.cases){
     if(v.next<=cap||v.witnesses.reduce((z,x)=>z+x.gain,v.score)!==v.next||v.witnesses.some(x=>x.d+w.diameter>=38||rest.length&&2*x.d+fixedDiameter>=53||x.d+R+1>=53))throw Error('signed translation transport');}
    result.escapedMarkings+=w.exposed;}
