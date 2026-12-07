@@ -1,0 +1,20 @@
+open SimpleGraph in
+theorem OMA.solution : OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1_H2_R1.H1 := by
+  intro V _ G _ a b _reachable distance cap floor ordinary atA atB near independent missing actual
+  obtain ⟨xs, length, distinct, marks, positive⟩ := actual
+  by_contra absent
+  have apart : ¬ G.Adj a b := by
+    intro edge
+    have one : G.dist a b = 1 := SimpleGraph.dist_eq_one_iff_adj.mpr edge
+    omega
+  have world : W402.GrowthProgram.World G a b true := {
+    cap := cap
+    floor := floor
+    ordinary := ordinary
+    atA := atA
+    atB := atB
+    near := fun v edge => (near v edge).le
+    independent := fun _ u v hu hv edge => independent u v edge hu hv
+    free := fun exponent lower contained => absent ⟨exponent, lower, contained⟩
+  }
+  exact W402.Seeded.Diagram2139.excludes world apart missing xs length distinct marks positive
