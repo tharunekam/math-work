@@ -68,6 +68,10 @@ def main():
     rows=[list(map(int,l.split())) for l in (baseline/"exact_result.txt.slopes").read_text().splitlines()]
     if sum(x[3] for x in rows)!=COUNT or max(x[1] for x in rows)!=N:
         raise ValueError("incomplete slope partition")
+    reference=json.loads(Path(__file__).with_name('reference-slopes.json').read_text())
+    raw_histogram={row['slope']:row['raw'] for row in reference['rows']}
+    if {s:count for s,_,_,count,_ in rows} != raw_histogram:
+        raise ValueError('independent complete seven-vertex slope distribution differs')
     delta,n=minimum(rows)
     active=[(s,m) for s,y,m,*_ in rows if y+s*delta==n]
     tau=cert["stationarity"]["tau_numerator"]

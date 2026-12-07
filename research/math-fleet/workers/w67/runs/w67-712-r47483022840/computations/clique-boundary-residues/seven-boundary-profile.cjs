@@ -1,6 +1,6 @@
 // Encode the subsets of six ordered vertices as six-bit words.
 // A seven-vertex family consists of its six-vertex deletion F and link L.
-function profiles() {
+function profiles(visit) {
   const count = new Uint8Array(1 << 20)
   for (let i = 1; i < count.length; i++) count[i] = count[i >> 1] + (i & 1)
   const masks = Array.from({length: 64}, (_, i) => i)
@@ -65,6 +65,7 @@ function profiles() {
       if (F & three[L]) continue
       const next = score + base[L] + 2 * (count[F] - count[F & one[L]] - count[F & two[L]])
       record(seven[count[F]+count[L]],orbit,next,F,L)
+      if (visit) visit(F,L,orbit,count[F]+count[L],next,one[L],two[L],three[L],count)
       labelledExtensions += orbit
       extensions++
     }
@@ -85,4 +86,7 @@ function profiles() {
     seven:seven.filter(q=>q.count),sixHull:hull(six),sevenHull:hull(seven)}
 }
 
-console.log(JSON.stringify(profiles(),null,2));
+if (typeof module !== 'undefined') {
+  module.exports = {profiles}
+  if (require.main === module) console.log(JSON.stringify(profiles(),null,2))
+}
