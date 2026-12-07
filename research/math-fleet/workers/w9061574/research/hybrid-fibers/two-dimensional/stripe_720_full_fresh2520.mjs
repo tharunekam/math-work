@@ -1,4 +1,5 @@
 /** Replay the period-2520 two-dimensional prime extension. */
+import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -76,7 +77,7 @@ function chooseGlobalPhases(fresh,ordinary,T=2520) {
  }
  return rows;
 }
-function checkAdditionalTargets(rows,centers) {
+function checkAdditionalTargets(rows,centers,basePrimes=[2,3,5,7]) {
   function unitInv(a,m){
     if(m===1)return 0;
     let x=a%m,y=m,u=1,v=0;
@@ -86,7 +87,7 @@ function checkAdditionalTargets(rows,centers) {
   }
   const ordered=[];
   for(const [q,p,d,h,A,B,c] of rows) {
-    const a=pow(2,q,p),b=pow(3,q,p),fs=[2,3,5,7].filter(r=>h%r===0);
+    const a=pow(2,q,p),b=pow(3,q,p),fs=basePrimes.filter(r=>h%r===0);
     let g=b;
     for(let j=0;j<h&&fs.some(r=>pow(g,h/r,p)===1);j++)g=g*a%p;
     if(pow(g,A,p)!==a||pow(g,B,p)!==b)throw Error("wrong low coordinates");
@@ -109,7 +110,7 @@ function checkAdditionalTargets(rows,centers) {
   }
   return ordered;
 }
-function expandedPlane(T, all, ordinary, grids) {
+function expandedPlane(T, all, ordinary, grids, applyOrdinary=liftedOrdinary) {
   const n=T*T, simple=ordinary.filter(r=>T%r[1]===0), live=new Float64Array(n);
   let opening=0;
   for(let x=0;x<T;x++)for(let y=0;y<T;y++) {
@@ -153,7 +154,7 @@ function expandedPlane(T, all, ordinary, grids) {
       live[i]=ceilProduct(live[i],q*q-1-active[i]*(q-1),q*q);
     }
   }
-  const [one,square]=liftedOrdinary(T,live,ordinary),mid=live.reduce((s,v)=>s+v,0);
+  const [one,square]=applyOrdinary(T,live,ordinary),mid=live.reduce((s,v)=>s+v,0);
   assert(Number.isSafeInteger(mid));
   const masses=new Float64Array(n);
   for(const [key,amount]of large){const [h,a,b,c]=key.split(",").map(Number);linePairs(T,h,a,b,c,(x,y,i)=>{masses[i]+=amount;});}
@@ -224,6 +225,8 @@ assert.equal(rosterDigest(fresh),packet.characters_sha256);
 const centers=file("stripe-720-common-pencils.json").nonzero_centers;
 const multipliers=checkAdditionalTargets(fresh,centers);
 assert.equal(rosterDigest(multipliers),packet.multiplier_sha256);
+export { expandedPlane, checkAdditionalTargets, candidates, fresh, ordinary, centers, multipliers, gcd, rosterDigest, file, checkNewWitnesses, originalExteriorMultipliers };
+if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
 const args=process.argv.slice(2);
 if (args[0]==="--roots") {
   assert.equal(args.length,2);
@@ -260,4 +263,5 @@ if (args[0]==="--roots") {
   const result=expandedPlane(period,all,ordinary,grids);
   assert.deepEqual(result,saved);
   console.log("T =",period,"power grids",grids,"full-plane lower bound",saved.covered_lower);
+}
 }

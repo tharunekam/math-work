@@ -103,7 +103,7 @@ function prescribedRoots(ordinary,exterior) {
   for(const [q,pp,d,h,A,B,c]of exterior) {
     const p=BigInt(pp),H=BigInt(h),Q=BigInt(q),a=modPow(2n,Q,p),b=modPow(3n,Q,p);
     let g=b;
-    const f=[2n,3n,5n,7n].filter(r=>H%r===0n);
+    const f=primary.map(BigInt).filter(r=>H%r===0n);
     for(let i=0;i<h&&f.some(t=>modPow(g,H/t,p)===1n);i++)g=g*a%p;
     if(modPow(g,BigInt(A),p)!==a||modPow(g,BigInt(B),p)!==b)throw Error("incorrect low generator");
     const component=modPow(g,BigInt(c),p);
