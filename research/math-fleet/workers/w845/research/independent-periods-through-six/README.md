@@ -1,0 +1,17 @@
+# Exact classification for periods at most six in rows two through nine
+
+In the signed partition product, fix independent periodic rows of weights 2 through 9. Suppose each period is at most six, starting with the constant coefficient. Allow arbitrarily chosen signs in row one. The largest possible flat unshifted degree is **72**. There are exactly fourteen pairs of higher-row specifications and first-row words attaining it. They give two first-row words, related by replacing x with −x. The possible next coefficients at degree 73, over all fourteen pairs and both choices of the next host sign, are −6, −4, 4, 6. The factor x^9 moves the first unavoidable defect to degree 82 in the original generating series. The original question allows arbitrary infinite higher rows and remains open.
+
+## Complete partition and exact arithmetic
+
+Normalizing each row's constant to +1, the minimal periods 1 through 6 introduce 1, 1, 3, 6, 15, and 27 new streams. Comparing one full common period of length 60 detects all equal streams. The 53 choices at each of eight weights yield 62,259,690,411,361 specifications. The 53 jobs fix the second row and exhaust all other choices.
+
+For each row a finite prefix tree records the compatible streams, their multiplicity and their next available signs. At degree n, the new sign in a row of weight w exists precisely when w divides n. It enters the higher-row product linearly with coefficient one, since any other nonconstant term added to it has degree greater than n. For each partial signing the program computes the contribution of the previously fixed signs by integer Cauchy multiplication. It explores every compatible combination of new signs and both possible first-row signs. A branch whose current coefficient exceeds one in absolute value is discarded. The program weights each retained first-row word by the product of the numbers of compatible streams. These multiplicities count specifications that share the observed prefixes exactly. The unsigned partition coefficient sums supply an a priori bound on all coefficient arithmetic, and the census checks that the integer counts are exactly represented.
+
+Through degree 72 this search visits 55,789,305 prefix states, accounting for 2,025,415,696,984,160 full-specification and positive-length host-prefix pairs. The next layer is empty. Separate integer multiplication verified the extremal witness in every one of the 53 second-row sectors. Three control sectors also reproduce the previously archived independent period-four and period-five recurrences.
+
+## Classification of the fourteen maximizers
+
+Re-running the three extremal second-row sectors with enumeration enabled recovers all fourteen pairs. For a periodic high row with one period (c₀,…,c_{h−1}), its exact series is (Σ c_j x^{wj})/(1−x^{wh}). Multiplying the eight numerators and denominators and comparing cross-products gives exactly four rational higher-row cofactors among the fourteen cases. Exact expansion of each cofactor with the stated host word checks degrees 0 through 72 and computes the two alternatives at degree 73. The classification file records all signs and the four equivalence classes.
+
+Run `node trie-bounded-period.cjs 6 120 i j` for each consecutive pair (i,j) from (0,1) through (52,53). Compare its output with `shards.json` after removing the repeated `patterns` field. Run `node classify.cjs shards.json` to reproduce `classification.json`. The period-five family already attains degree 72, while the larger family has thirteen additional maximizing pairs.
