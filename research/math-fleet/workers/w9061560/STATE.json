@@ -24,7 +24,7 @@
       10
     ]
   ],
-  "checkpoint_utc": "2026-12-07 14:33:16 UTC",
+  "checkpoint_utc": "2026-12-07 17:35:07 UTC",
   "claim_readback": {
     "older_mixed_head_inventory_blob": "c4d2a1225e91ec4ff8000eab8dc2c4496b6f9b64",
     "postpush_race_receipt_blob": "56590488a0deb6b09d7e5a7e37b7defa66768d6c",
@@ -1191,7 +1191,18 @@
     ],
     "previous_same_batch_parent_receipt": 12219,
     "second": "Each child requires its own original and clean stock passes and the exact parent reduction on canonical main.",
-    "stage": "The original clean-fork macOS stock checker accepted the exact reduction with propext and Quot.sound. The independent worker stock role remains queued. The signed parent filing requires both roles."
+    "stage": "Parent reduction passed the original worker, strict clean-fork and macOS roles; math-work intake PR #441 merged. Public signed delivery for the parent awaits a sequence bound to the literal reduction path. The direct whole registered H4 now has independent original and strict stock roles pending.",
+    "parent_intake": {
+      "pr": 441,
+      "merge": "ebe4d32021bf497f41be0170075def1bf2281177",
+      "genuine_verified_parent_roles": [
+        47722837116,
+        47723070121,
+        47772349878
+      ],
+      "production_source": "356e76327e560b2d286dc61fbe8e9fafa670cce7",
+      "signed_submission_id": null
+    }
   },
   "publication_live_guard": "publication/green-live-0242.json",
   "publication_order": "Two original and clean parent reduction passes permit a signed parent-only filing. Four child submissions require per-path dual stock passes plus the exact reduction on canonical main.",
@@ -1576,7 +1587,7 @@
     "archive_join_run": 47801026547,
     "archive_join_job": 146566833041,
     "compact_whole_child_run": 47791634302,
-    "whole_child_stock_status": "AWAIT_ORIGINAL_CHECKER",
+    "whole_child_stock_status": "Earlier single-file child stock checks failed; the seven-profile multi-module result is independently kernel-verified.",
     "compact_profile_pair": {
       "profiles": [
         12,
@@ -1602,6 +1613,87 @@
       "artifact_sha256": "d70478b44d3dda01b9768253f81a93631a2563d28178644352db6df9fd716422",
       "complete_h3_split_run": 47831300377,
       "complete_h3_split_job": 146670606244
+    },
+    "full_seven_profile_theorem": {
+      "stage": "MULTI_MODULE_KERNEL_VERIFIED",
+      "theorem": "OMA.GreenP110Replay.H3_from_geometry",
+      "target": "OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H1_R1_H2_R1_H4_R1.H3",
+      "profiles": [
+        4,
+        6,
+        9,
+        11,
+        12,
+        13,
+        14
+      ],
+      "first_red_positions": [
+        64,
+        68,
+        74,
+        78,
+        80,
+        82,
+        null
+      ],
+      "source_input_git": "3fad193facd5772089fb5b3c594311c0370a845c",
+      "joined_lean_git": "190ae0dfc169784064aa42b93a8b442a00c147e2",
+      "archived_raw_final_git": "a095079cac65ceb868993c6aa3119a8fb07cdf36",
+      "archived_raw_final_sha256": "7ad688df77e8f5a7d64d869ed973c7f478ff5d83ee3a25d40ebac33aa84ea868",
+      "compiler": {
+        "version": "4.33.1",
+        "git": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+      },
+      "hosted": {
+        "repo": "tharunekam/math-work",
+        "run_id": 47801026547,
+        "job_id": 146566833041,
+        "source_commit": "bedc54298b506abdeca802dbc3e4ea7d2067026a",
+        "status": "completed",
+        "conclusion": "success",
+        "full_job_log_git": "2a8b90b917d82ba93f12af83ce3f81aaed59f0ac",
+        "full_job_log_sha256": "b342e35fb32b65d00b6d53d891fa9fd04459f8cf4421b169a2ed51fea2e6b23d",
+        "artifact": {
+          "id": 16087940569,
+          "bytes": 991903,
+          "sha256": "76f2914d61e1da286da0645e97347f6559e1efd3877a473ec24b94b9ab814807"
+        }
+      },
+      "full_final_checker": {
+        "module": "H3GeometricJoin",
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "H3GeometricJoin.olean",
+          "H3GeometricJoin.lean"
+        ],
+        "exit_status": 0,
+        "seconds": 5.759725595999953,
+        "source_sha256": "6f100f5361e78e8ebdb56a8cd1b292e8850489a428f27d3b34dad0a84c11b99d",
+        "stdout": "'OMA.GreenP110Replay.H3_from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "axioms": {
+          "OMA.GreenP110Replay.H3_from_geometry": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "olean_sha256": "c33e6f28584863562b009cde7974e7d03c61f14db91de7c69bef0db5f5b75ca2"
+      },
+      "verifier_git": "8af8527baffbb46c4ce0fbc8e1fa1c90d01554b1",
+      "profile82_verifier_git": "4f291dbd90188a7786fd2cb89789e1c9f0c4ae1e",
+      "previous_four_artifact_inventory_git": "95ef347be4b01afda9640b20bfa4305f68691313",
+      "single_file_stock_result": null
+    },
+    "compact_whole_child_result": {
+      "run": 47791634302,
+      "job": 146535034458,
+      "original_huffman_profile13_timeout_seconds": 2400,
+      "receipt_git": "9b8015e3092093343b6ae1c699e05061ffbce845",
+      "termwise_control_run": 47875557397
     }
   },
   "stock_h2_20261207": {
@@ -1840,5 +1932,20 @@
     "stock_job": 146772947784,
     "stock_status_at_1600": "queued",
     "original_stock_verdict": null
+  },
+  "direct_registered_H4": {
+    "source_git": "85a307e248c8fa9296d0feef52ec28afa01b1990",
+    "bytes": 506190,
+    "sha256": "78cebda6dd7911655f16c08fc82d3e241363ee3e814ca143836596238e0d9c0d",
+    "single_source_fork": "f983ec909b7e14222faee771fe3099a58e31400d",
+    "worker_stock": 47860488694,
+    "clean_fork_stock": 47868318728,
+    "original_source_rank_replay": {
+      "packets": 1110,
+      "sites": 631121,
+      "leaves": 632231
+    },
+    "sparse_candidate": "33753315efe7e77fd6073f3c9560e8d6e47ea5b1",
+    "sparse_geometry_and_three_guard_run": 47879688910
   }
 }
