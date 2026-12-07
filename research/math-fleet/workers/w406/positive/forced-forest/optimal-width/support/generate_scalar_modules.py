@@ -18,7 +18,7 @@ assignments = [node for node in tree.body if isinstance(node, ast.Assign)]
 header = next(ast.literal_eval(node.value) for node in assignments
               if any(isinstance(target, ast.Name) and target.id == "start"
                      for target in node.targets))
-header = header.replace("import Init", "module\npublic import Init\npublic section", 1)
+header = header.replace("import Init", "module\npublic import Init\n@[expose] public section", 1)
 prefix = "MathFleet.W406.LucasArithmetic"
 base = output / "MathFleet" / "W406" / "LucasArithmetic"
 base.mkdir(parents=True, exist_ok=True)
@@ -46,7 +46,7 @@ for index, start in enumerate(range(1, len(rows), 16)):
         for n, witness, factors in group
     )
     source = (
-        "module\npublic import " + prefix + ".Core\npublic section\n\n"
+        "module\npublic import " + prefix + ".Core\n@[expose] public section\n\n"
         "namespace MathFleet.W406.LucasScalars\n\n"
         "set_option maxRecDepth 65536\n"
         "set_option maxHeartbeats 15000000\n\n"

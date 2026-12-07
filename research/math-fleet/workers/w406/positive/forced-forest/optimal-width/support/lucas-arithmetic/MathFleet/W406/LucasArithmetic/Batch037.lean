@@ -1,6 +1,6 @@
 module
 public import MathFleet.W406.LucasArithmetic.Core
-public section
+@[expose] public section
 
 namespace MathFleet.W406.LucasScalars
 

@@ -1,6 +1,6 @@
 module
 public import Init
-public section
+@[expose] public section
 
 /- Arithmetic premises of the Lucas certificates for 395 prime entries used in the
 finite prime-43 certificate. Modular exponentiation is the base-256 definition
