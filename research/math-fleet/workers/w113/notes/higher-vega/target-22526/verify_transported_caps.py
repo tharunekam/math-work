@@ -1,0 +1,72 @@
+"""Check each actual integer half and all homogeneous quadratic coefficients on the entire clipped polytope."""
+import base64, hashlib, json, subprocess, sys, tempfile, zlib
+from fractions import Fraction as F
+from pathlib import Path
+import numpy as np
+HERE=Path(__file__).resolve().parent
+from verify_lower_independence_slabs import clipped_generators
+from verify_deficient_cover import read,PINS
+
+def verify(packet,work,binary):
+    flag=packet['flag']; cap=F(packet['cap']); origin=read(f'sharp-joins-{flag}.json',PINS[flag])
+    sources=json.loads((HERE/'signed-price-squares.json').read_bytes())
+    old=next(r for r in sources if r['flag']==flag); assert old['cap']==packet['source_cap']
+    oldProof=next(r for r in json.loads((HERE/'signed-price-squares-replay.json').read_bytes()) if r['flag']==flag)
+    oldCap=F(old['cap']);baseline,_=clipped_generators(origin,oldCap.numerator,oldCap.denominator)
+    assert hashlib.sha256(json.dumps(baseline,separators=(',',':')).encode()).hexdigest()==oldProof['generator_sha256']
+    vertices,nb=clipped_generators(origin,cap.numerator,cap.denominator)
+    V=np.array(vertices,np.int64);S=V.sum(axis=1);N=len(S);assert N==packet['rays']
+    A=np.array([[m>>i&1 for i in range(12)]for m in nb],np.int64)
+    unpack=lambda data,dtype:np.frombuffer(zlib.decompress(base64.b64decode(data,validate=True)),dtype=dtype)
+    old_ids=unpack(packet['old_indices_uint16le'],'<u2');assert len(old_ids)==N and max(old_ids)<len(baseline)
+    scales=unpack(packet['positive_scales'],'<u4');assert len(scales)==N and scales.min()>0
+    def fill(order):
+        assert sorted(order)==list(range(12))
+        c=2*V[:,order];rem=S[:,None]-c.cumsum(axis=1)+c
+        return np.maximum(0,np.minimum(c,rem))[:,np.argsort(order)]
+    ys=[];zs=[];lottery=old['lottery'];T=sum(r[0]for r in lottery)
+    assert len(packet['old_price_choices_bits'])==len(lottery)
+    for (w,o,b,_),encoded in zip(lottery,packet['old_price_choices_bits']):
+        assert type(w) is int and w>0
+        bits=unpack(encoded,'u1');assert len(bits)==(N+7)//8
+        bit=np.unpackbits(bits,bitorder='little');assert not bit[N:].any()
+        y=np.where(bit[:N,None],fill(b),fill(o))
+        assert np.array_equal(y.sum(axis=1),S) and np.all((y>=0)&(y<=2*V))
+        ys.append(y);zs.append(w*(y@A))
+    f=np.column_stack([unpack(s,'i1')[old_ids].astype(np.int64)*1000 for w,s in old['signed_squares']])
+    c=[w for w,s in old['signed_squares']];assert all(type(w) is int and w>0 for w in c)
+    used=set()
+    for i,v in packet.get('field_overrides',[]):
+        assert type(i) is int and 0<=i<N and i not in used and len(v)==len(c) and all(type(z) is int and abs(z)<2**31 for z in v)
+        f[i]=v;used.add(i)
+    marginDen=10**6;D=int(old['square_denominator']);mx=int(S.max())
+    assert 0<mx<2**31 and T*mx*mx<2**63 # every nonnegative physical partial dot sum fits
+    fieldbound=sum(w*int(np.max(abs(f[:,j])))**2 for j,w in enumerate(c))
+    assert fieldbound<2**63
+    q=D*127**2*10**6
+    assert (29*T*mx*mx*q+4*T*mx*mx*fieldbound)<2**126
+    path=work/'numeric.bin'
+    with path.open('wb') as out:
+        for x,ty in (([N,len(lottery),len(c),T,D,marginDen],'<i8'),(S,'<i8'),(np.column_stack(ys),'<i4'),(np.column_stack(zs),'<i8'),(f,'<i4'),(f*np.array(c)[None,:],'<i8')):
+            np.asarray(x,dtype=ty,order='C').tofile(out)
+    assert sys.byteorder=='little'; rows=subprocess.check_output([str(binary),str(path)]).splitlines()
+    residual=[None]*N; negative=[]; margin=F(1,marginDen)
+    for row in rows:
+        i,j,a,d=map(int,row.split());gap=F(a,d)-margin
+        if i==j:assert residual[i] is None;residual[i]=gap
+        else:assert i>j and gap<=0;negative.append((i,j,gap))
+    assert all(g is not None for g in residual)
+    for i,j,g in negative:
+        residual[i]+=g*int(scales[j])/int(scales[i]);residual[j]+=g*int(scales[i])/int(scales[j])
+    assert min(residual)>0
+    return {'flag':flag,'cap':str(cap),'original_source_sha256':PINS[flag],'geometric_generators':N,
+      'physical_half_assignments':N*len(lottery),'exact_mixed_tests':N*(N+1)//2,
+      'original_signed_squares':len(c),'changed_field_rows':len(used),'absorbed_pairs_after_fixed_margin':len(negative),
+      'minimum_diagonal_residual':str(min(residual)),'unordered_energy_upper':str((1-margin)/50)}
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        work=Path(tmp);binary=work/'cap_integer'
+        subprocess.run(['c++','-O3','-march=native','-std=c++17',str(HERE/'cap_integer.cpp'),'-o',str(binary)],check=True)
+        data=json.loads(Path(sys.argv[1]).read_bytes())
+        print(json.dumps([verify(r,work,binary) for r in (data if isinstance(data,list)else [data])],indent=2))
