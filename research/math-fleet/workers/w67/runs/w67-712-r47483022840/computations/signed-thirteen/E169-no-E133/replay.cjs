@@ -1,0 +1,16 @@
+function zeroFast(R,word,E,Ac,allowed){const n=12,N=4096,F=4095,pc=new Uint8Array(N);for(let m=1;m<N;m++)pc[m]=1+pc[m&(m-1)];const D=R.map(v=>pc[v]),oldA=D.reduce((a,b)=>a+b,0),ordinary=[],vs=[];let idx=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){const m=1<<i|1<<j|1<<k;if(word[idx++]==='0')continue;let src=0;for(let a of [i,j,k]){if(pc[m&R[a]]>1)throw Error('ordinary fork');if(m&R[a])src|=1<<a;}ordinary.push(m);vs.push(src);}
+ const lhs=66+ordinary.length-E,enc=(a)=>a.reduce((s,d)=>s+Math.pow(16,d),0),curr=enc(D),change=D.map(d=>15*Math.pow(16,d)),total=Ac-oldA,S=allowed.map(enc),cnt=[0,0,0],cost=new Uint8Array(N),delta=new Float64Array(N);let witness=null;
+ for(let I=0;I<N;I++){if(I){const bit=I&-I,k=31-Math.clz32(bit);cost[I]=cost[I^bit]+D[k];delta[I]=delta[I^bit]+change[k];}const out=total-pc[I];if(out<0||out>12-pc[I]||cost[I]+out*(out-1)/2!==lhs)continue;
+ cnt[0]++;if(!S.includes(curr+delta[I]+Math.pow(16,out)))continue;const req=[];for(let i=0;i<ordinary.length;i++)if(!(I&vs[i]))req.push(ordinary[i]);const free=F^I;
+ for(let O=free;;O=(O-1)&free){if(pc[O]===out){cnt[1]++;let ok=true;for(let m of req)if(pc[m&O]<2){ok=false;break;}if(ok){cnt[2]++;if(!witness)witness={I,O,R:R.map((r,i)=>r+(I>>i&1?N:0)).concat(O)};}}if(!O)break;}}
+ return {cnt,witness};}
+function universalZeroParent(R,word,targetE,targetA){
+ const n=12,N=4096,all=N-1,PC=new Uint8Array(N);for(let i=1;i<N;i++)PC[i]=PC[i&(i-1)]+1;const Q=[],c=[],d=R.map(v=>PC[v]);let idx=0;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let y=b+1;y<n;y++)if(word[idx++]==='1'){let tri=1<<a|1<<b|1<<y,src=0;for(let j of [a,b,y])if(R[j]&tri)src|=1<<j;Q.push(tri);c.push(src);}
+ const oldA=d.reduce((a,b)=>a+b,0),cost=new Uint8Array(N);for(let i=1;i<N;i++){const b=i&-i;cost[i]=cost[i^b]+d[31-Math.clz32(b)];}
+ const stats=[0,0,0];let mark=null;for(let O=0;O<N;O++){let k=PC[O],nI=targetA-oldA-k,w=66+Q.length-targetE-k*(k-1)/2,free=all^O;if(nI<0||nI>PC[free]||w<0||w>cost[free])continue;
+ let allcost=d.filter((_,j)=>free>>j&1).sort((a,b)=>a-b);if(w<allcost.slice(0,nI).reduce((a,b)=>a+b,0)||w>(nI?allcost.slice(-nI).reduce((a,b)=>a+b,0):0))continue;
+ let need=[],viable=true;for(let j=0;j<Q.length;j++)if(PC[O&Q[j]]<2){let opts=c[j]&free;if(!opts){viable=false;break;}need.push(opts);}
+ if(!viable)continue;stats[0]++;for(let I=free;;I=(I-1)&free){if(PC[I]===nI&&cost[I]===w){stats[1]++;if(need.every(s=>s&I)){stats[2]++;if(!mark)mark=[I,O];}}if(!I)break;}}
+ return {stats,mark};
+}
+const fs=require('fs'),assert=require('node:assert/strict'),path=require('path'),files=fs.readdirSync(path.join(__dirname,'parents')).sort();const D=['3444455555555','4444444555556'].map(s=>[...s].map(Number)),p=[0,0,0],q=[0,0,0];let dirs=0,parents=0;for(let name of files){const records=JSON.parse(fs.readFileSync(path.join(__dirname,'parents',name),'utf8'));for(let v of records){parents++;for(let R of v.rows){dirs++;let a=zeroFast(R,v.word,169,59,D),b=universalZeroParent(R,v.word,169,59);if(a.witness||b.mark)throw Error('restoration');for(let i=0;i<3;i++){p[i]+=a.cnt[i];q[i]+=b.stats[i];}}}}const got={parents,dirs,p,q};assert.deepEqual(got,require('./receipt.json'));console.log(JSON.stringify(got));
