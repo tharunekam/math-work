@@ -57,7 +57,9 @@ theorem sample_run (R : Nat → Nat → Bool)
     sample R k (t+n)=run n (sample R k t) := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [Nat.add_succ,sample_tick R rule k same alt,ih,run]
+  | succ n ih =>
+    change sample R k ((t+n)+1)=tick (run n (sample R k t))
+    rw [sample_tick R rule k same alt,ih]
 
 end Rule30FirstDefect
 #print axioms Rule30FirstDefect.exact
