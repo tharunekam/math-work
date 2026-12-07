@@ -1,4 +1,4 @@
-name: Verify the clique-component Schur pivot and equality cases
+name: Verify complete graph fitting distance and clique-component equality
 on:
   push:
     branches: [research/math-fleet/w852]
@@ -14,7 +14,7 @@ jobs:
       - name: Check out the frozen research files
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e09d2b27a33c5e64ae5138fb0b69d9608c88d879
+          ref: d90252fc605f5c539bb0e875629ef312b17f8751
           path: sources
           sparse-checkout: research/math-fleet/workers/w852/research/near-critical-ramsey
           persist-credentials: false
@@ -33,16 +33,21 @@ jobs:
           target=sources/research/math-fleet/workers/w852/research/near-critical-ramsey
           git -C sources rev-parse HEAD | tee receipts/source-commit.txt
           git -C formal rev-parse HEAD | tee receipts/formal-conjectures.txt
-          test "$(cat receipts/source-commit.txt)" = "e09d2b27a33c5e64ae5138fb0b69d9608c88d879"
+          test "$(cat receipts/source-commit.txt)" = "d90252fc605f5c539bb0e875629ef312b17f8751"
           test "$(cat receipts/formal-conjectures.txt)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
-          test "$(git hash-object "$target/clique-components.md")" = "71dc7420dd98372f22f3296b473d063ca108d941"
+          test "$(git hash-object "$target/clique-components.md")" = "ab7a21543ed31be9209d1db6a752ffea817e0172"
           test "$(git hash-object "$target/clique-components.mjs")" = "35dfbb8a50f5f688fe4ee45ab825780dc9b03acd"
           test "$(git hash-object "$target/clique-components-checks.json")" = "65e8a78ba03e9cb3dbbc1b03d71e7e753f022a0a"
           test "$(git hash-object "$target/CliqueComponents.lean")" = "92d7c27ec7c9d19190faef4ee23c35c2435bebbc"
+          test "$(git hash-object "$target/CliqueDistance.lean")" = "c23403a146e275f4d17e23ce43a39f271b85d068"
+          test "$(git hash-object "$target/CliqueSchurMatrix.lean")" = "c6f01c73884d8e1f773a89d09991d5e77139a013"
+          test "$(git hash-object "$target/CliqueSchurLift.lean")" = "43f9e5bf53d3d0dc59697fbc857f23467ea36f5a"
+          test "$(git hash-object "$target/CliqueOptimum.lean")" = "036a71732206b5453eb6a039d76e54936c935c7d"
+          test "$(git hash-object "$target/CliqueProfile.lean")" = "59c98505b7ee2c19b0430effe7e87b585053c26c"
           node "$target/clique-components.mjs" | tee receipts/clique-components.json
           jq -e '(map(.budgets)|add)==114 and (map(.optimumSupports)|add)==136 and ([.[].orders[].matrices]|add)==33882904' receipts/clique-components.json
-          cp "$target/CliqueComponents.lean" formal/
+          for mod in CliqueComponents CliqueDistance CliqueSchurMatrix CliqueSchurLift CliqueOptimum CliqueProfile; do cp "$target/$mod.lean" formal/; done
       - name: Install the exact Lean release
         shell: bash
         run: |
@@ -53,7 +58,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           rm "$RUNNER_TEMP/$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
-      - name: Compile the clique-component module and inspect the nine axiom reports
+      - name: Compile the six graph-level modules and audit all 32 declarations
         shell: bash
         run: |
           set -euo pipefail
@@ -64,7 +69,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "0df444a360eaa60ab8c11dca51a86af692955474"
           lake env bash -euo pipefail -c '
           export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
-          for mod in CliqueComponents; do
+          for mod in CliqueComponents CliqueDistance CliqueSchurMatrix CliqueSchurLift CliqueOptimum CliqueProfile; do
             echo "lean -j1 -DElab.async=false -DwarningAsError=true -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
             lean -j1 -DElab.async=false -DwarningAsError=true -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.log"
           done
@@ -73,7 +78,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import json, re
-          expected = ["CliqueComponents.pair_mass","CliqueComponents.cheap_pivot","CliqueComponents.pivot_degree_bound","CliqueComponents.changed_entry","CliqueComponents.rectangle_card","CliqueComponents.unitBlock_zero","CliqueComponents.schurKernelEquiv","CliqueComponents.rank_unitBlock","CliqueComponents.edit_dichotomy"]
+          expected = ["CliqueComponents.pair_mass","CliqueComponents.cheap_pivot","CliqueComponents.pivot_degree_bound","CliqueComponents.changed_entry","CliqueComponents.rectangle_card","CliqueComponents.unitBlock_zero","CliqueComponents.schurKernelEquiv","CliqueComponents.rank_unitBlock","CliqueComponents.edit_dichotomy","CliqueDistance.correction_subset","CliqueDistance.correction_card","CliqueDistance.double_ascending","CliqueDistance.card_inside_pairs","CliqueDistance.inside_partition","CliqueDistance.good_pair_fits","CliqueDistance.exists_schur","CliqueSchurMatrix.rank_schur_correction","CliqueSchurLift.pad_zero_rank_le","CliqueSchurLift.pad_clique_rank_le","CliqueDistance.has_score","CliqueDistance.attained","CliqueDistance.best_le","CliqueDistance.candidate_bound","CliqueDistance.old_attach","CliqueDistance.new_attach","CliqueDistance.cross_attach","CliqueDistance.cost_attach_one","CliqueDistance.cost_attach_zero","CliqueDistance.exact_clique","CliqueDistance.optimum_support","CliqueProfile.drop_step","CliqueProfile.sorted_cluster_cost"]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           reports = {}
           for name in expected:
@@ -92,6 +97,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: clique-component-schur-and-supports
+          name: complete-clique-distance-and-supports
           path: receipts/
           if-no-files-found: error
