@@ -6,7 +6,7 @@ namespace Erdos77PascalModel
 
 open Finset
 
-private theorem two_value_power (x y p : ℕ) (yx : y≤x) :
+theorem two_value_power (x y p : ℕ) (yx : y≤x) :
     x^p+(2^p-1)*y^p≤(x+y)^p := by
   induction p with
   | zero => simp
@@ -86,3 +86,4 @@ end Erdos77PascalModel
 
 #print axioms Erdos77PascalModel.pairwise_power_budget
 #print axioms Erdos77PascalModel.weighted_template_budget
+#print axioms Erdos77PascalModel.two_value_power
