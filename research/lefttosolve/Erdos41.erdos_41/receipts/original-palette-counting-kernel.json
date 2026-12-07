@@ -1,0 +1,144 @@
+{
+  "stock_lean": "Lean 4.33.1 (819816b2), exact mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+  "scope": "Conditional ordinary convergence and zero liminf with either all-budget residue certificate. The exact NtupleCondition definition and original set binder were replayed against the official public object. The broad frontend compilation of OriginalPaletteCounting.lean is separate.",
+  "frontend": [
+    {
+      "module": "CountCubicTendsto",
+      "exit_status": 0,
+      "stdout": "'Erdos41.CountCubicTendsto.zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup=CountCubicTendsto.setup.json",
+        "-j1",
+        "-M1300",
+        "-DwarningAsError=true",
+        "-o",
+        "CountCubicTendsto.olean",
+        "CountCubicTendsto.lean"
+      ],
+      "source_sha256": "0c3ae52fcf64192413c11c277bf995a0747e2b0649581579288ed22a3e8c3e4a",
+      "olean_sha256": "1245a700315cea3e291220eea1844d5a790dd44c6d80628dc8a4e5a933137873",
+      "setup_sha256": "61ae03bdcb94303e9407676ffad2318eef649ae88781acaa734ae1a5413cacfd"
+    },
+    {
+      "module": "UnfoldedPaletteCounting",
+      "exit_status": 0,
+      "stdout": "'Erdos41.UnfoldedPaletteCounting.list_unique' depends on axioms: [propext, Quot.sound]\n'Erdos41.UnfoldedPaletteCounting.counts_of_subrow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.UnfoldedPaletteCounting.individual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.UnfoldedPaletteCounting.global_palette' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.UnfoldedPaletteCounting.individual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.UnfoldedPaletteCounting.global_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup=UnfoldedPaletteCounting.setup.json",
+        "-j1",
+        "-M1500",
+        "-DwarningAsError=true",
+        "-o",
+        "UnfoldedPaletteCounting.olean",
+        "UnfoldedPaletteCounting.lean"
+      ],
+      "source_sha256": "30c78192f756e2838bcd5620ef9a6fbb550d860b3153d50e6ac55ce4fd52ccb4",
+      "olean_sha256": "1047a40f30dba58302322da29873aa737fa43a75326ce5152b197f78843d8e6d",
+      "setup_sha256": "f282fe08a4d9d2c1386e8a8983ecbc49b70eb6604f95c92a395f95533316a713"
+    }
+  ],
+  "original_kernel": [
+    {
+      "theorem": "Erdos41.OriginalPaletteCounting.individual",
+      "command": [
+        "/tmp/w48-formal-fc-slim/kernel-api/replay-original-j1",
+        "/tmp/w48-discrete-new/UnfoldedPaletteCounting.upstream.setup.json",
+        "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+        "Erdos41.erdos_41",
+        "UnfoldedPaletteCounting",
+        "Erdos41.UnfoldedPaletteCounting.individual",
+        "Erdos41.OriginalPaletteCounting.individual"
+      ],
+      "stock_lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "upstream_object_sha256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+      "checker_source_sha256": "075cb7e34a45e6ebb1ac1f3f15fb145e9e094089531fc4021987ab37444170fc",
+      "checker_sha256": "a2e2285935524d1b98b42db7da5556d591637209b2901b519e1f372b3e57c5e7",
+      "setup_sha256": "7681e61b3c5f8e6b77b2dbb777645a7916c849604f2d1b7ccc69c25493091a2c",
+      "proof_source_sha256": "30c78192f756e2838bcd5620ef9a6fbb550d860b3153d50e6ac55ce4fd52ccb4",
+      "proof_object_sha256": "1047a40f30dba58302322da29873aa737fa43a75326ce5152b197f78843d8e6d",
+      "exit_status": 0,
+      "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.OriginalPaletteCounting.individual\nPROOF CONSTANT Erdos41.UnfoldedPaletteCounting.individual\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (Erdos41.SoftPaletteZero.ExcludesCritical (fun (x : Nat) => Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A x)) -> (Filter.Tendsto.{0, 0} Nat Real (fun (N : Nat) => HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (Nat.cast.{0} Real Real.instNatCast (Set.ncard.{0} Nat (Inter.inter.{0} (Set.{0} Nat) (Set.instInter.{0} Nat) A (Set.Icc.{0} Nat Nat.instPreorder (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)))) (HPow.hPow.{0, 0, 0} Real Real Real (instHPow.{0, 0} Real Real Real.instPow) (Nat.cast.{0} Real Real.instNatCast N) (HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (OfNat.ofNat.{0} Real 1 (One.toOfNat1.{0} Real Real.instOne)) (OfNat.ofNat.{0} Real 3 (instOfNatAtLeastTwo.{0} Real 3 Real.instNatCast (Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))))) (Filter.atTop.{0} Nat Nat.instPreorder) (nhds.{0} Real (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero))))\nORIGINAL MODULE CONSTANT COUNT 3\n",
+      "seconds": 8.642,
+      "passed": true
+    },
+    {
+      "theorem": "Erdos41.OriginalPaletteCounting.global_palette",
+      "command": [
+        "/tmp/w48-formal-fc-slim/kernel-api/replay-original-j1",
+        "/tmp/w48-discrete-new/UnfoldedPaletteCounting.upstream.setup.json",
+        "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+        "Erdos41.erdos_41",
+        "UnfoldedPaletteCounting",
+        "Erdos41.UnfoldedPaletteCounting.global_palette",
+        "Erdos41.OriginalPaletteCounting.global_palette"
+      ],
+      "stock_lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "upstream_object_sha256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+      "checker_source_sha256": "075cb7e34a45e6ebb1ac1f3f15fb145e9e094089531fc4021987ab37444170fc",
+      "checker_sha256": "a2e2285935524d1b98b42db7da5556d591637209b2901b519e1f372b3e57c5e7",
+      "setup_sha256": "7681e61b3c5f8e6b77b2dbb777645a7916c849604f2d1b7ccc69c25493091a2c",
+      "proof_source_sha256": "30c78192f756e2838bcd5620ef9a6fbb550d860b3153d50e6ac55ce4fd52ccb4",
+      "proof_object_sha256": "1047a40f30dba58302322da29873aa737fa43a75326ce5152b197f78843d8e6d",
+      "exit_status": 0,
+      "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.OriginalPaletteCounting.global_palette\nPROOF CONSTANT Erdos41.UnfoldedPaletteCounting.global_palette\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (Erdos41.PaletteZeroDensity.UnboundedLoss (fun (x : Nat) => Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A x)) -> (Filter.Tendsto.{0, 0} Nat Real (fun (N : Nat) => HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (Nat.cast.{0} Real Real.instNatCast (Set.ncard.{0} Nat (Inter.inter.{0} (Set.{0} Nat) (Set.instInter.{0} Nat) A (Set.Icc.{0} Nat Nat.instPreorder (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)))) (HPow.hPow.{0, 0, 0} Real Real Real (instHPow.{0, 0} Real Real Real.instPow) (Nat.cast.{0} Real Real.instNatCast N) (HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (OfNat.ofNat.{0} Real 1 (One.toOfNat1.{0} Real Real.instOne)) (OfNat.ofNat.{0} Real 3 (instOfNatAtLeastTwo.{0} Real 3 Real.instNatCast (Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))))) (Filter.atTop.{0} Nat Nat.instPreorder) (nhds.{0} Real (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero))))\nORIGINAL MODULE CONSTANT COUNT 3\n",
+      "seconds": 2.327,
+      "passed": true
+    },
+    {
+      "theorem": "Erdos41.OriginalPaletteCounting.individual_zero",
+      "command": [
+        "/tmp/w48-formal-fc-slim/kernel-api/replay-original-j1",
+        "/tmp/w48-discrete-new/UnfoldedPaletteCounting.upstream.setup.json",
+        "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+        "Erdos41.erdos_41",
+        "UnfoldedPaletteCounting",
+        "Erdos41.UnfoldedPaletteCounting.individual_zero",
+        "Erdos41.OriginalPaletteCounting.individual_zero"
+      ],
+      "stock_lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "upstream_object_sha256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+      "checker_source_sha256": "075cb7e34a45e6ebb1ac1f3f15fb145e9e094089531fc4021987ab37444170fc",
+      "checker_sha256": "a2e2285935524d1b98b42db7da5556d591637209b2901b519e1f372b3e57c5e7",
+      "setup_sha256": "7681e61b3c5f8e6b77b2dbb777645a7916c849604f2d1b7ccc69c25493091a2c",
+      "proof_source_sha256": "30c78192f756e2838bcd5620ef9a6fbb550d860b3153d50e6ac55ce4fd52ccb4",
+      "proof_object_sha256": "1047a40f30dba58302322da29873aa737fa43a75326ce5152b197f78843d8e6d",
+      "exit_status": 0,
+      "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.OriginalPaletteCounting.individual_zero\nPROOF CONSTANT Erdos41.UnfoldedPaletteCounting.individual_zero\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (Erdos41.SoftPaletteZero.ExcludesCritical (fun (x : Nat) => Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A x)) -> (Eq.{1} Real (Filter.liminf.{0, 0} Real Nat (ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Real Real.instConditionallyCompleteLinearOrder) (fun (N : Nat) => HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (Nat.cast.{0} Real Real.instNatCast (Set.ncard.{0} Nat (Inter.inter.{0} (Set.{0} Nat) (Set.instInter.{0} Nat) A (Set.Icc.{0} Nat Nat.instPreorder (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)))) (HPow.hPow.{0, 0, 0} Real Real Real (instHPow.{0, 0} Real Real Real.instPow) (Nat.cast.{0} Real Real.instNatCast N) (HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (OfNat.ofNat.{0} Real 1 (One.toOfNat1.{0} Real Real.instOne)) (OfNat.ofNat.{0} Real 3 (instOfNatAtLeastTwo.{0} Real 3 Real.instNatCast (Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))))) (Filter.atTop.{0} Nat Nat.instPreorder)) (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)))\nORIGINAL MODULE CONSTANT COUNT 3\n",
+      "seconds": 3.327,
+      "passed": true
+    },
+    {
+      "theorem": "Erdos41.OriginalPaletteCounting.global_zero",
+      "command": [
+        "/tmp/w48-formal-fc-slim/kernel-api/replay-original-j1",
+        "/tmp/w48-discrete-new/UnfoldedPaletteCounting.upstream.setup.json",
+        "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+        "Erdos41.erdos_41",
+        "UnfoldedPaletteCounting",
+        "Erdos41.UnfoldedPaletteCounting.global_zero",
+        "Erdos41.OriginalPaletteCounting.global_zero"
+      ],
+      "stock_lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "upstream_object_sha256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+      "checker_source_sha256": "075cb7e34a45e6ebb1ac1f3f15fb145e9e094089531fc4021987ab37444170fc",
+      "checker_sha256": "a2e2285935524d1b98b42db7da5556d591637209b2901b519e1f372b3e57c5e7",
+      "setup_sha256": "7681e61b3c5f8e6b77b2dbb777645a7916c849604f2d1b7ccc69c25493091a2c",
+      "proof_source_sha256": "30c78192f756e2838bcd5620ef9a6fbb550d860b3153d50e6ac55ce4fd52ccb4",
+      "proof_object_sha256": "1047a40f30dba58302322da29873aa737fa43a75326ce5152b197f78843d8e6d",
+      "exit_status": 0,
+      "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.OriginalPaletteCounting.global_zero\nPROOF CONSTANT Erdos41.UnfoldedPaletteCounting.global_zero\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (Erdos41.PaletteZeroDensity.UnboundedLoss (fun (x : Nat) => Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A x)) -> (Eq.{1} Real (Filter.liminf.{0, 0} Real Nat (ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Real Real.instConditionallyCompleteLinearOrder) (fun (N : Nat) => HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (Nat.cast.{0} Real Real.instNatCast (Set.ncard.{0} Nat (Inter.inter.{0} (Set.{0} Nat) (Set.instInter.{0} Nat) A (Set.Icc.{0} Nat Nat.instPreorder (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)))) (HPow.hPow.{0, 0, 0} Real Real Real (instHPow.{0, 0} Real Real Real.instPow) (Nat.cast.{0} Real Real.instNatCast N) (HDiv.hDiv.{0, 0, 0} Real Real Real (instHDiv.{0} Real (DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (OfNat.ofNat.{0} Real 1 (One.toOfNat1.{0} Real Real.instOne)) (OfNat.ofNat.{0} Real 3 (instOfNatAtLeastTwo.{0} Real 3 Real.instNatCast (Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))))) (Filter.atTop.{0} Nat Nat.instPreorder)) (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)))\nORIGINAL MODULE CONSTANT COUNT 3\n",
+      "seconds": 2.896,
+      "passed": true
+    }
+  ]
+}

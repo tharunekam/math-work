@@ -30,7 +30,7 @@ theorem zero (c : ℕ → ℕ) (bounds : ∀P : ℕ, ∃b : ℕ,∀N,b≤N → P
   have root := Real.rpow_le_rpow (pow_nonneg (mul_nonneg rp.le (Nat.cast_nonneg _)) _) rr
     (by norm_num : (0:ℝ)≤1/3)
   have eq : (((p:ℝ)*(c N:ℝ))^3)^(1/3:ℝ)=(p:ℝ)*(c N:ℝ) := by
-    simpa only [one_div] using Real.pow_rpow_inv_natCast (n:=3) (x:=(p:ℝ)*(c N:ℝ))
+    simpa only [one_div, Nat.cast_ofNat] using Real.pow_rpow_inv_natCast (n:=3) (x:=(p:ℝ)*(c N:ℝ))
       (mul_nonneg rp.le (Nat.cast_nonneg _)) (by decide)
   rw [eq] at root
   have ratio : (c N:ℝ)/(N:ℝ)^(1/3:ℝ)≤(1:ℝ)/p :=
