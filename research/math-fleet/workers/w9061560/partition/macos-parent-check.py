@@ -54,12 +54,14 @@ def main():
     environment.pop("OMA_FC_TEMPLATE", None)
     environment.pop("OMA_FC_SHARED_SOURCES", None)
     environment.pop("OMA_CHECK_GIT_SOURCE", None)
+    elan = Path.home() / ".elan/bin/elan"
+    assert elan.is_file(), f"Missing the installed pinned elan executable {elan}"
     lean = subprocess.check_output(
-        ["elan", "which", "lean"], cwd=formal, env=environment, text=True
+        [str(elan), "which", "lean"], cwd=formal, env=environment, text=True
     ).strip()
     environment["PATH"] = str(Path(lean).parent) + os.pathsep + environment["PATH"]
     version_hash = subprocess.check_output(
-        ["lake", "env", "lean", "--githash"], cwd=formal, env=environment, text=True
+        [str(Path(lean).parent / "lake"), "env", lean, "--githash"], cwd=formal, env=environment, text=True
     ).strip()
     assert version_hash == os.environ["LEAN_COMMIT"]
 

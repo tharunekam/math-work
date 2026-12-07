@@ -154,6 +154,7 @@ jobs:
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           (cd formal && lean --version) | tee result/lean-version.txt
           grep -F "$LEAN_COMMIT" result/lean-version.txt
