@@ -1,0 +1,64 @@
+name: W9061560 single-source Green H3 profile-pair kernel
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/native-kernel/compact-profile-pair/manifest.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Regenerate 113917 windows and check the complete profile pair
+    runs-on: macos-15-intel
+    timeout-minutes: 65
+    steps:
+      - name: Read the exact source and the original checked archives
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/native-kernel/compact-profile-pair/
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/first-red80-kernel.tar.gz
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/all-initial-evens-blue-kernel.tar.gz
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Rebuild all 4415 original ground guards and retain exact source bytes
+        run: |
+          set -euo pipefail
+          dir=research/math-fleet/workers/w9061560/native-kernel
+          mkdir regenerated
+          node "$dir/compact-profile-pair/render_pair.cjs" "$dir/window-profiles" "$dir/compact-profile-pair/manifest.json" regenerated/GreenTwoProfiles.lean
+          cmp regenerated/GreenTwoProfiles.lean "$dir/compact-profile-pair/GreenTwoProfiles.lean"
+      - name: Install pinned Lean
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          python3 -c 'import hashlib,pathlib,sys; assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$installer"
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+      - name: Check the complete two-profile theorem
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          dir=research/math-fleet/workers/w9061560/native-kernel/compact-profile-pair
+          python3 "$dir/check.py" regenerated/GreenTwoProfiles.lean "$dir/manifest.json" receipts
+      - name: Retain original diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-compact-pair-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            receipts/*.json
+            receipts/lean.stdout
+            receipts/lean.stderr
+          if-no-files-found: warn
+          retention-days: 30
