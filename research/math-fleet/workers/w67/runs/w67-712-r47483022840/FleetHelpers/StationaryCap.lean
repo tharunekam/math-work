@@ -33,7 +33,7 @@ theorem overflow_cap_residual {k v : ℝ} (hk : 1 ≤ k) (hv : 0 ≤ v)
 theorem part_share {x y m d : ℝ} (hm : 0 ≤ m) (hd : 0 ≤ d)
     (he : 8*m=4*x-2*y-3*d) : x+y ≤ 3*x := by linarith
 
-theorem upper_side_capacity {a b k z : ℝ} (hk : 0 < k) (ha : k ≤ a)
+theorem upper_side_capacity {a b k z : ℝ} (_hk : 0 < k) (ha : k ≤ a)
     (hab : a ≤ b) (hm : a*b ≤ k*(a+b-z)) :
     k*z ≤ k^2-(a-k)^2 := by
   nlinarith only [hm,mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr hab)]

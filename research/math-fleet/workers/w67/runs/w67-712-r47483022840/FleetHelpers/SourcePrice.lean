@@ -26,6 +26,6 @@ theorem one_source : countBound (11/3) (11/3) 1 = 649/648 := by norm_num [countB
 theorem general_sources (n : ℝ) (hn : 0 < n) : countBound 4 (18*n/5) n = 1 := by
   unfold countBound
   field_simp [ne_of_gt hn]
-  <;> ring
+  ring
 
 end FleetHelpers.SourcePrice
