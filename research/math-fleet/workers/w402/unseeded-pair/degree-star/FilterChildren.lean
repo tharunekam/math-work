@@ -1,4 +1,4 @@
-import MemoProof
+import MemoResult
 
 /-! Restrict a verified split to a necessary computable condition on its children. -/
 
