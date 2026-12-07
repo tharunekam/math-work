@@ -1,5 +1,8 @@
 # A polygon-sector bound for four-point lines
 
+The final bound is **900t₄+756 ≤ 64n(n−1)** for n≥14. Thus the coefficient of n(n−1) is at most 16/225 = 1/14−1/3150. The last section strengthens the first polygon count by charging the ends of double-to-double sides. [Lean counting proof](deletion/WeightedPolygonSectors.lean) · [Checker receipt](deletion/WeightedPolygonSectors-receipt.json)
+
+
 If $n\ge14$ points in the real projective plane have at most four on each line, then their number $t_4$ of four-point lines satisfies
 $$
  1110t_4+846\ \le\ 79n(n-1).

@@ -1,0 +1,77 @@
+{
+  "cwd": "/tmp/419f-weighted-verify-8l4dwskw",
+  "environment": {
+    "LEAN_PATH": "/tmp/419f-weighted-verify-8l4dwskw:/dev/shm/w47-fast-lean/core",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "version": {
+    "command": [
+      "/dev/shm/w47-fast-lean/bin/lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "upstream_snapshot": "def3976f019e278b2142b7f9f83e6916f1589aff",
+  "modules": [
+    {
+      "source": "PolygonSectors.lean",
+      "source_git_blob": "5171a368b648142f6e55152a47cc0a7c303ee2d6",
+      "source_sha256": "1913c9ba7a718ada3bcc487de5f9315a8cf3a8ea00234587aef386a1576e22b1",
+      "compile": {
+        "command": [
+          "/dev/shm/w47-fast-lean/bin/lean",
+          "-j1",
+          "-M",
+          "350",
+          "-DwarningAsError=true",
+          "-o",
+          "PolygonSectors.olean",
+          "PolygonSectors.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'FourPointLines.PolygonSectors.spoiled_vertex' does not depend on any axioms\n'FourPointLines.PolygonSectors.local_polygon' depends on axioms: [propext, Quot.sound]\n'FourPointLines.PolygonSectors.polygon_sum' depends on axioms: [propext, Quot.sound]\n'FourPointLines.PolygonSectors.face_bound' depends on axioms: [propext, Quot.sound]\n'FourPointLines.PolygonSectors.four_point_coefficient' depends on axioms: [propext, Quot.sound]\n'FourPointLines.PolygonSectors.coefficient_gap' does not depend on any axioms\n",
+        "stderr": ""
+      },
+      "object_sha256": "63526f06548e05e79dc0d28ac03c3719511cdeabb842ace7197664616b78a3bd"
+    },
+    {
+      "source": "WeightedPolygonSectors.lean",
+      "source_git_blob": "17936d541ba57024412a67ba31bce2f62667f971",
+      "source_sha256": "e42d514d55465eb706bbda7fda4f8c524f705fb64cbd5a29cefb393a13deab3a",
+      "compile": {
+        "command": [
+          "/dev/shm/w47-fast-lean/bin/lean",
+          "-j1",
+          "-M",
+          "350",
+          "-DwarningAsError=true",
+          "-o",
+          "WeightedPolygonSectors.olean",
+          "WeightedPolygonSectors.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "object_sha256": "14060a684acb95250049b83687fda0772dd40e556402481153b9c0996ee32a14"
+    }
+  ],
+  "driver": "prelude\nimport WeightedPolygonSectors\n#print axioms FourPointLines.WeightedPolygonSectors.per_star\n#print axioms FourPointLines.WeightedPolygonSectors.sum_stars\n#print axioms FourPointLines.WeightedPolygonSectors.per_polygon\n#print axioms FourPointLines.WeightedPolygonSectors.sum_polygons\n#print axioms FourPointLines.WeightedPolygonSectors.face_bound\n#print axioms FourPointLines.WeightedPolygonSectors.four_point_coefficient\n#print axioms FourPointLines.WeightedPolygonSectors.gap\n",
+  "audit": {
+    "command": [
+      "/dev/shm/w47-fast-lean/bin/lean",
+      "-j1",
+      "-M",
+      "350",
+      "-DwarningAsError=true",
+      "WeightedPolygonSectorsAudit.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "'FourPointLines.WeightedPolygonSectors.per_star' depends on axioms: [propext]\n'FourPointLines.WeightedPolygonSectors.sum_stars' depends on axioms: [propext, Quot.sound]\n'FourPointLines.WeightedPolygonSectors.per_polygon' depends on axioms: [propext, Quot.sound]\n'FourPointLines.WeightedPolygonSectors.sum_polygons' depends on axioms: [propext, Quot.sound]\n'FourPointLines.WeightedPolygonSectors.face_bound' depends on axioms: [propext, Quot.sound]\n'FourPointLines.WeightedPolygonSectors.four_point_coefficient' depends on axioms: [propext, Quot.sound]\n'FourPointLines.WeightedPolygonSectors.gap' does not depend on any axioms\n",
+    "stderr": ""
+  },
+  "checked_at": "2026-12-07T02:13:45.272381+00:00",
+  "scope": "Conditional labeled-sector, polygon and chamber incidence theorem. Inputs include the frame packing, Euler identities and counts matching polygons to the four sectors at each double vertex."
+}
