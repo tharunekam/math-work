@@ -22,7 +22,8 @@ theorem finite_resistant_block_of (finiteCover : FiniteCoverTheorem.{u}) (A : Ty
   let : Fintype A := Fintype.ofFinite A
   let e := Fintype.equivFin (Option A)
   have positive : 1 ≤ Fintype.card (Option A) := by
-    simpa only [Fintype.card_option] using Nat.succ_pos (Fintype.card A)
+    rw [Fintype.card_option]
+    omega
   obtain ⟨Y, fy, F, clean, forbid⟩ :=
     finiteCover (Fintype.card (Option A)) positive
   refine ⟨Y, fy, F, clean, ?_⟩
