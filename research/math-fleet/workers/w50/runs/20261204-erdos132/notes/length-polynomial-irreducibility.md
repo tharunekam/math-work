@@ -1,0 +1,7 @@
+# Irreducibility of every finite-core length polynomial
+
+The 168 factors occurring among the 161 finite spectra use 39 distinct monic integer polynomials. Eight are linear. For each of the other 31 polynomials the attached small modulus is in {2,3,5,7,11}. Evaluation on every residue class is nonzero, so there is no integer root. For a monic polynomial this excludes a rational root. This settles all 21 quadratics and all six cubics.
+
+Each of the remaining four quartics has constant coefficient 1. A factorization into two monic integral quadratics would have the form (X²+aX+b)(X²+cX+d) with bd=1. The integers b,d must either both equal 1 or both equal −1. Consequently the linear coefficient must equal the cubic coefficient or its negative. The four pairs (linear,cubic) are (−16,−8), (−12,−8), (−7,−8) and (−8,−7). Each fails the required equality. The four quartics therefore have neither a linear nor a quadratic factor. Gauss's lemma excludes a factorization over the rationals.
+
+For every recorded primitive factor with leading coefficient L, the monic field modulus is obtained by replacing its argument y by t/L and multiplying by L to the power degree−1. The 168 coefficient lists pass this integer comparison. This verifies the irreducible-field premise used when a nonzero reduced Gram expression is transported to an actual real root. The Lean module covers the finite residue tests and compares the middle coefficients of a prospective monic quadratic pair. Its kernel check and the formal rational factorization interface are tracked separately.
