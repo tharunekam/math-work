@@ -1,0 +1,43 @@
+name: W67 exact multipartite box margin
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-box/request.json]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-box/
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: taeyool/tetrahedron-turan
+          ref: 28b83b6f215cb886d2abdc89b33fdae3f17a7e3f
+          path: published
+          sparse-checkout: |
+            certificate
+            search
+          persist-credentials: false
+      - name: Replay all exact marked box columns
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          node research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-box/verify.cjs published/certificate/K4_turan_order7_certificate.json | tee receipts/box.json
+      - name: Independently check tight columns in the released implementation
+        env:
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          python3 -m venv venv
+          venv/bin/pip install numpy==2.0.2 scipy==1.13.1
+          venv/bin/python research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-box/check_release.py published | tee receipts/ordered-roots.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-box-price
+          path: receipts/
