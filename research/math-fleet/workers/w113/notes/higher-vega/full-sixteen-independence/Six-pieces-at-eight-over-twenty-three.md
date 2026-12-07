@@ -33,3 +33,14 @@ More generally, the weak 1/50 bound holds whenever the pushed independence ratio
  1140793517989/3279780774358 = 0.3478261495\ldots.
 \]
 Indeed, let ρ=2115639125/2116002116, L=(1−ρ)/25 and a₀=21/62. Mix the original capacity with fraction L of the positive regular weighting from the single-region proof. By convexity of independence mass the mixture is in the 8/23 cap if α≤(8/23−La₀)/(1−L), which is the displayed rational. The mixture is within total variation L of the original capacity. Moving a half between two capacity vectors costs at most half their total variation: clip the old half to the new capacities and redistribute the deficit. The edge-cost gradient along the move is between zero and one half at every site. Therefore β at the original point is at most ρ/50+L/2=1/50. The same estimate leaves strict slack when the original independence ratio is strictly below that enlarged threshold, by taking a smaller mixing fraction whenever a mix is needed.
+
+## Radial extension using the actual six regions
+
+The weak bound extends to
+\[
+ \alpha\le\frac{26569640726249}{76387676387600}
+ =0.3478262722828684\ldots .
+\]
+It is strict below that threshold. Put a=8/23, a₀=21/62 and let c be the positive regular weighting. For α>a write u=c+(a−a₀)(w−c)/(α−a₀). Convexity of independence mass puts u in the closed cap α(u)≤a. Choose any certified piece j containing u. Let Dⱼ be the maximum TV(v,c) over its normalized extreme capacities and let ρⱼ be its exact checked relative cost. Convexity of total variation gives TV(u,c)≤Dⱼ. The radial identity TV(w,u)=(α−a)TV(u,c)/(a−a₀) bounds the energy loss by (α−a)Dⱼ/[2(a−a₀)]. Thus the weak bound holds through the minimum, over the six pieces, of a+(a−a₀)(1−ρⱼ)/(25Dⱼ). That minimum occurs in NN, with D=722/2139, and is the displayed rational. The finite-graph pullback and rounding above apply with the same enlarged independence hypothesis.
+
+The replay recomputes every Dⱼ from the original integer vertex list using all 36,616 vertex incidences. The cut and physical cost verifications are unchanged.
