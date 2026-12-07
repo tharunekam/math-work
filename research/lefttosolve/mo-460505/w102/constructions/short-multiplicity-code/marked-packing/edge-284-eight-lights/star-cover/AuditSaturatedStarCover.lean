@@ -1,0 +1,4 @@
+import SaturatedStarCover
+#print axioms W102.SaturatedStarCover.twelve_triples_cover
+#print axioms W102.SaturatedStarCover.unresolved_mate_requires_single
+#print axioms W102.SaturatedStarCover.quotient_ordinary_budget
