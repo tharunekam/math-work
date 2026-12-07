@@ -15,7 +15,7 @@ private theorem sq_mod_two (x : ℕ) : x ^ 2 % 2 = x % 2 := by
   have h : x % 2 = 0 ∨ x % 2 = 1 := by omega
   calc
     _ = (x % 2) ^ 2 % 2 := Nat.pow_mod x 2 2
-    _ = _ := by rcases h with h | h <;> rw [h] <;> decide
+    _ = _ := by rcases h with h | h <;> rw [h]
 
 private theorem not_three {p : ℕ} (hp : p.Prime) (h3 : p ≠ 3) : ¬ 3 ∣ p := by
   intro hd
@@ -38,7 +38,7 @@ theorem original_forces_classes {m p i j : ℕ} (hm : m.Prime) (hp : p.Prime)
   have hm9 : m ^ 2 % 3 = 1 := by
     calc
       _ = (m % 3) ^ 2 % 3 := Nat.pow_mod m 2 3
-      _ = _ := by rcases hmr with h | h <;> rw [h] <;> decide
+      _ = _ := by rcases hmr with h | h <;> rw [h]
   unfold candidate shift
   rcases eligible with ⟨v, hv⟩ | ⟨v, hv⟩ <;> omega
 
