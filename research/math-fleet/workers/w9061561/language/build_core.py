@@ -8,6 +8,6 @@ ROOT = Path(__file__).resolve().parent
 if __name__ == "__main__":
     subprocess.run([sys.executable, str(ROOT / "packed_kernel.py")], check=True)
     modules = ["PackedTransitions", *["PackedLayers" + str(k) for k in range(0, 28, 4)],
-               "PackedRecurrence", "PackedGrowth"]
+               "PackedRecurrence", "PackedGrowth", "AllLengths"]
     (ROOT / "CoreSuffixCertificate.lean").write_text(
         "prelude\n" + "".join("import " + module + "\n" for module in modules))

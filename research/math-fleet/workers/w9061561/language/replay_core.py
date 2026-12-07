@@ -14,7 +14,7 @@ work = ROOT / "kernel"
 lean = Path(sys.argv[1]).resolve()
 out = Path(sys.argv[2]).resolve()
 names = sys.argv[3:] or ["PackedData", "PackedTransitions", *["PackedLayers"+str(k) for k in range(0,28,4)],
-                          "PackedRecurrence", "PackedGrowth"]
+                          "PackedRecurrence", "PackedGrowth", "AllLengths"]
 env = dict(os.environ, LEAN_PATH=str(work))
 version = subprocess.check_output([lean, "--version"],text=True).strip()
 assert "4.33.1" in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
