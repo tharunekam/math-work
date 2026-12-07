@@ -20,7 +20,7 @@ structure Site (V : Type*) where
 structure PrivateRim (V T : Type*) where
   site : Site V
   rightEnd : Bool
-  omit : ℕ
+  excluded : ℕ
   place : T ↪ GuardSpace T
 
 inductive Past (V T : Type*) where
@@ -34,7 +34,7 @@ private def active (B : SimpleGraph V) (forbid : V → V → ℕ → Prop) (s : 
   B.Adj s.left s.right ∧ forbid s.left s.right s.number
 
 private def matched (s : Site V) (g : GuardSpace T) (p : PrivateRim V T) (t : T) : Prop :=
-  s = p.site ∧ g = p.place t ∧ p.omit ≠ s.number
+  s = p.site ∧ g = p.place t ∧ p.excluded ≠ s.number
 
 private def oldAdj (G : SimpleGraph T) : Past V T → Past V T → Prop
   | .guard _ _, .guard _ _ => False
@@ -83,13 +83,13 @@ def listHost (G : SimpleGraph T) (B : SimpleGraph V) (F : V → V → ℕ → Pr
 
 def historyLabel (q : T → T → ℕ) : Past V T → Past V T → ℕ
   | .guard _ _, .guard _ _ => 0
-  | .guard _ _, .cell p _ => p.omit
-  | .cell p _, .guard _ _ => p.omit
-  | .cell p t, .cell r u => skip (min p.omit r.omit) (q t u)
+  | .guard _ _, .cell p _ => p.excluded
+  | .cell p _, .guard _ _ => p.excluded
+  | .cell p t, .cell r u => skip (min p.excluded r.excluded) (q t u)
 
 private def boundaryColour : Past V T → ℕ
   | .guard s _ => s.number
-  | .cell p _ => p.omit
+  | .cell p _ => p.excluded
 
 private theorem match_common (G : SimpleGraph T) {s : Site V} {g : GuardSpace T}
     {p r : PrivateRim V T} {t u : T} (left : matched s g p t)
@@ -152,7 +152,7 @@ private theorem boundary_adapted (G : SimpleGraph T) (q : T → T → ℕ) :
     | cell r u =>
       obtain ⟨eq,_⟩ := edge
       subst r
-      have eq : p.omit = skip p.omit (q t u) := by simpa only [boundaryColour,historyLabel,min_self] using left
+      have eq : p.excluded = skip p.excluded (q t u) := by simpa only [boundaryColour,historyLabel,min_self] using left
       exact skip_ne _ _ eq.symm
 
 private theorem end_pin (G : SimpleGraph T) (B : SimpleGraph V) (F : V → V → ℕ → Prop)
