@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "da438472f46fede0f839c0fb59ce5325ade89470a15bfde38dac44dd34b3e9b4",
+  "gitBlob": "139fb0abfdf1c27c83b8db6496cf18c151804f3a",
+  "oleanSHA256": "6dbb85b6ec383fd8a2555f69d598444c4238f04a46ea85f23f66619f115e3cd9",
+  "objectBytes": 19384,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedDonorFibres.olean",
+      "SharedDonorFibres.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 3.51
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "SharedDonorFibresAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.SharedDonorFibres.contact : \u2200 {P : Nat \u2192 Prop} {k a b z : Nat},\n  Erdos41.NativeGapGram.UniqueAt P (k + 1) \u2192\n    P a \u2192\n      P b \u2192\n        a \u2260 b \u2192\n          \u2200 {xs ys : List Nat},\n            Erdos41.NativeGapGram.Supported P xs \u2192\n              Erdos41.NativeGapGram.Supported P ys \u2192\n                xs.length = k + 1 \u2192 ys.length = k + 1 \u2192 a + xs.sum = b + ys.sum \u2192 z \u2208 xs \u2192 z \u2208 ys \u2192 b \u2208 xs \u2227 a \u2208 ys\n@Erdos41.SharedDonorFibres.one_root : \u2200 {I : Type u_1} {P : Nat \u2192 Prop} {k z : Nat},\n  Erdos41.NativeGapGram.UniqueAt P (k + 1) \u2192\n    \u2200 (root : I \u2192 Nat) (donor : I \u2192 List Nat),\n      (\u2200 (i : I), P (root i)) \u2192\n        (\u2200 (i : I), Erdos41.NativeGapGram.Supported P (donor i)) \u2192\n          (\u2200 (i : I), (donor i).length = k + 1) \u2192\n            (\u2200 (i j : I), \u00acroot i \u2208 donor j) \u2192\n              (\u2200 (i j : I), root i = root j \u2192 i = j) \u2192\n                \u2200 {i j : I}, root i + (donor i).sum = root j + (donor j).sum \u2192 z \u2208 donor i \u2192 z \u2208 donor j \u2192 i = j\n@Erdos41.SharedDonorFibres.palette_fibres : \u2200 {P : Nat \u2192 Prop} {k z : Nat},\n  Erdos41.NativeGapGram.UniqueAt P (k + 1) \u2192\n    \u2200 (roots totals : List Nat),\n      roots.Nodup \u2192\n        \u2200 (donor : Nat \u2192 List Nat),\n          (\u2200 (a : Nat), a \u2208 roots \u2192 P a) \u2192\n            (\u2200 (a : Nat), a \u2208 roots \u2192 Erdos41.NativeGapGram.Supported P (donor a)) \u2192\n              (\u2200 (a : Nat), a \u2208 roots \u2192 (donor a).length = k + 1) \u2192\n                (\u2200 (a : Nat), a \u2208 roots \u2192 \u2200 (b : Nat), b \u2208 roots \u2192 \u00aca \u2208 donor b) \u2192\n                  (\u2200 (a : Nat), a \u2208 roots \u2192 z \u2208 donor a) \u2192\n                    (\u2200 (a : Nat), a \u2208 roots \u2192 a + (donor a).sum \u2208 totals) \u2192 roots.length \u2264 totals.length\n'Erdos41.SharedDonorFibres.contact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.SharedDonorFibres.one_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.SharedDonorFibres.palette_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 2.41
+  }
+}
