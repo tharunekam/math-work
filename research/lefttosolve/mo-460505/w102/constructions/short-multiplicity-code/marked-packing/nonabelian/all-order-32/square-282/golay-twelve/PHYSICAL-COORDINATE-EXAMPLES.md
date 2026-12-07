@@ -1,0 +1,10 @@
+# Physical cap and host witnesses on the two-medium quotient
+
+Both coordinate sets use the B=459 section and the fifth numbered two-medium hole orbit (orbit index 5). Each realizes a cap of 38 points in PG(6,3), including the pivot, the twelve Golay points and all 25 media. The actual plane incidences distinguish two intermediate construction targets.
+
+* physical-5-clean.json gives five ternary vector planes. Each meets the cap in exactly its named four shorts. Their 45 ordinary points are distinct across the planes. All 142 compulsory secants through the pivot or a maximum have been checked. Their ordinary points have no prohibited intersection with these five planes or with one another.
+* physical-17-initial.json gives the internal quadrangle plus sixteen external planes covering both full medium pencils and the three required maximum–B pairs. Their 153 ordinary points are distinct across the planes. The incomplete construction has 27 clashes between other compulsory secants and the prescribed planes, plus 18 conflicting pairs of compulsory secants.
+
+The full weighted hyperplane check rules out both specific choices of 38 physical coordinates. The five-plane witness violates 82 bounds among the 1,093 ambient hyperplanes, and the seventeen-plane witness violates 86. The two files suffixed weighted-check report every failure with its physical normal, required internal host count and number of prescribed planes already inside. These constructions establish simultaneous partial incidences and do not give completed regular models.
+
+The projective labels use little-endian ternary digits. In the arrays of marked points, indices 0–2 are the maxima, 3–11 are the lights, 12 and 13 are the two hyperplane media, 14 is the pivot, and 15–37 are exterior media. The verifier constructs each actual projective span in seven coordinates, checks each of the 703 point pairs for cap violations and enumerates every ordinary point of each named plane. Run verify_partial_chart.py on either JSON, and run weight_chart_check.py on the two coordinate files to reproduce their complete hyperplane spectra.
