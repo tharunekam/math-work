@@ -1,5 +1,5 @@
 "use strict";
-const {canonical,tenHoleMatchings,ordinaryIntervalProof}=require("./matching-terminal");
+const {canonical,ordinaryIntervalProof}=require("./matching-terminal");
 const expected=require("./subset-certificates.json");
 function integerRows(holes){
  const N=13,full=8191,pc=new Uint8Array(full+1);for(let m=1;m<=full;m++)pc[m]=pc[m&(m-1)]+1;
@@ -11,8 +11,7 @@ function integerRows(holes){
  for(let p=0;p<=full;p++)if(pc[p]===2){const m=pc[p&3],c=holes.filter(t=>(t&p)===p).length,q=m===2?-1:6+m;rows.push({lo:c+q,hi:c+q,vars:members(p,true),name:"pair "+p});}
  for(let U=0;U<=full;U++){const k=pc[U];if(k<3)continue;const m=pc[U&3],inside=holes.filter(t=>(t&U)===t).length,outside=holes.filter(t=>!(t&U)).length;const required=161-37*k+3*k*(k-1)+(k-2)*m-(m===2?9:0);
  rows.push({lo:Math.max(0,inside+required-cap(13-k,outside)),hi:inside+cap(k,inside),vars:members(U,false),name:"subset "+U});}
- return {rows,vars};let progress=true;while(progress){progress=false;for(const [index,row]of rows.entries()){let yes=0,unk=0;for(const q of row.vars){if(val[q]===1)yes++;else if(val[q]<0)unk++;}if(yes>row.hi||yes+unk<row.lo){trace.push({row:index,kind:"conflict",yes,unk,lo:row.lo,hi:row.hi});return {conflict:true,at:row.name,rows:rows.length,fixed:vars.filter((_,i)=>val[i]>=0).length,trace};}if(unk&&(yes===row.hi||yes+unk===row.lo)){const v=Number(yes+unk===row.lo),forced=[];for(const q of row.vars)if(val[q]===-1){val[q]=v;forced.push(vars[q]);}trace.push({row:index,kind:"force",value:v,triples:forced});progress=true;}}}
- return {conflict:false,rows:rows.length,fixed:vars.filter((_,i)=>val[i]>=0).length,trace};
+ return {rows,vars};
 }
 function extractCertificate(rows,vars,trace){
  const bounds=new Map(),index=new Map(vars.map((t,i)=>[t,i]));
@@ -36,4 +35,11 @@ function extractCertificate(rows,vars,trace){
  }
  throw Error("No conflict");
 }
-const assert=require("node:assert/strict");for(const p of expected){const {rows,vars}=integerRows(p.holes),trace=ordinaryIntervalProof(p.holes).trace;assert.equal(canonical(p.holes),p.key);const cert=extractCertificate(rows,vars,trace);assert.deepEqual(cert.selected,p.selected);assert.equal(cert.gap,p.gap);console.log(JSON.stringify({orbit:p.key,rows:p.selected.length,strictGap:p.gap}));}
+const assert=require("node:assert/strict");
+for(const p of expected){
+ const {rows,vars}=integerRows(p.holes),trace=ordinaryIntervalProof(p.holes).trace;
+ assert.equal(canonical(p.holes),p.key);
+ const cert=extractCertificate(rows,vars,trace);
+ assert.deepEqual(cert.selected,p.selected);assert.equal(cert.gap,p.gap);
+ console.log(JSON.stringify({orbit:p.key,rows:p.selected.length,strictGap:p.gap}));
+}

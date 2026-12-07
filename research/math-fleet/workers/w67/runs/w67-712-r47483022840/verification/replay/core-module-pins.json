@@ -184,6 +184,232 @@
       ]
     },
     {
+      "name": "FourHoleDeck",
+      "blob": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.FourHoleDeck.uncoveredDeletion",
+        "FleetHelpers.FourHoleDeck.equalityForcesTilt",
+        "FleetHelpers.FourHoleDeck.improvedTwelve",
+        "FleetHelpers.FourHoleDeck.equalityTwelve",
+        "FleetHelpers.FourHoleDeck.improvedThirteen",
+        "FleetHelpers.FourHoleDeck.equalityThirteen",
+        "FleetHelpers.FourHoleDeck.sevenHoleImprovement",
+        "FleetHelpers.FourHoleDeck.regularForkDegree",
+        "FleetHelpers.FourHoleDeck.regularPairDeficit",
+        "FleetHelpers.FourHoleDeck.deficitBudget"
+      ]
+    },
+    {
+      "name": "TenHoleDeck",
+      "blob": "35bed39f7b04aad37756de80c715119ac6664158",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.TenHoleDeck.slackPatterns",
+        "FleetHelpers.TenHoleDeck.tightFive",
+        "FleetHelpers.TenHoleDeck.separatedProfile",
+        "FleetHelpers.TenHoleDeck.retainedDegree",
+        "FleetHelpers.TenHoleDeck.retainedCeiling",
+        "FleetHelpers.TenHoleDeck.sharedHoleDegree",
+        "FleetHelpers.TenHoleDeck.pairDeletion",
+        "FleetHelpers.TenHoleDeck.twoDoubleParents",
+        "FleetHelpers.TenHoleDeck.mixedParents",
+        "FleetHelpers.TenHoleDeck.sharedHoleTriple"
+      ]
+    },
+    {
+      "name": "OneTypeSix",
+      "blob": "13a200bfc73db5eb9dfd76123ec509b416b5ca69",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.OneTypeSix.chosen_is_path",
+        "FleetHelpers.OneTypeSix.covers_every_square",
+        "FleetHelpers.OneTypeSix.weighted_totals",
+        "FleetHelpers.OneTypeSix.two_fails",
+        "FleetHelpers.OneTypeSix.normalized_ratio"
+      ]
+    },
+    {
+      "name": "TenHoleSubsetCertificate",
+      "blob": "f4525b5435f7020f8da5c1d6472b32f9c1ce92eb",
+      "imports_in_run": [
+        "IntegerBoxCertificate"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleSubsetCertificate.impossible"
+      ]
+    },
+    {
+      "name": "TenHoleOrbit1",
+      "blob": "964cef9ee727a7f3d270dfdd1e08d092dcf125f5",
+      "imports_in_run": [
+        "TenHoleSubsetCertificate"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleOrbit1.strictCertificate",
+        "FleetHelpers.TenHoleOrbit1.impossible"
+      ]
+    },
+    {
+      "name": "TenHoleOrbit2",
+      "blob": "9de14642c33babce5e0ccb6d9b9f5c9174e5874f",
+      "imports_in_run": [
+        "TenHoleSubsetCertificate"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleOrbit2.strictCertificate",
+        "FleetHelpers.TenHoleOrbit2.impossible"
+      ]
+    },
+    {
+      "name": "TenHoleOrbit3",
+      "blob": "42d4b38eb4597d787a03a172242142f4d5d6f052",
+      "imports_in_run": [
+        "TenHoleSubsetCertificate"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleOrbit3.strictCertificate",
+        "FleetHelpers.TenHoleOrbit3.impossible"
+      ]
+    },
+    {
+      "name": "TenHoleOrbit4",
+      "blob": "98150cdfa4c0468ff4ac69640613041bf1b0d5bb",
+      "imports_in_run": [
+        "TenHoleSubsetCertificate"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleOrbit4.strictCertificate",
+        "FleetHelpers.TenHoleOrbit4.impossible"
+      ]
+    },
+    {
+      "name": "TenHoleHereditaryBounds",
+      "blob": "0041c72f54bb61d887bd07565673772ebe8a7cf8",
+      "imports_in_run": [
+        "TenHoleOrbit1",
+        "TenHoleOrbit2",
+        "TenHoleOrbit3",
+        "TenHoleOrbit4"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleSubsetBounds.subsetSum",
+        "FleetHelpers.TenHoleSubsetBounds.rowSound",
+        "FleetHelpers.TenHoleSubsetBounds.excludes",
+        "FleetHelpers.TenHoleOrbit1.checkedSubsets",
+        "FleetHelpers.TenHoleOrbit1.excludedBySignedBounds",
+        "FleetHelpers.TenHoleOrbit2.checkedSubsets",
+        "FleetHelpers.TenHoleOrbit2.excludedBySignedBounds",
+        "FleetHelpers.TenHoleOrbit3.checkedSubsets",
+        "FleetHelpers.TenHoleOrbit3.excludedBySignedBounds",
+        "FleetHelpers.TenHoleOrbit4.checkedSubsets",
+        "FleetHelpers.TenHoleOrbit4.excludedBySignedBounds"
+      ]
+    },
+    {
+      "name": "TenHoleOrdinaryBounds",
+      "blob": "155d68c5c879fa9cecad853695b5ed005a360917",
+      "imports_in_run": [
+        "TenHoleHereditaryBounds"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleIncidence.selectedSum",
+        "FleetHelpers.TenHoleIncidence.rowSound",
+        "FleetHelpers.TenHoleIncidence.excludes",
+        "FleetHelpers.TenHoleOrbit1.validIncidenceRows",
+        "FleetHelpers.TenHoleOrbit1.strictIncidence",
+        "FleetHelpers.TenHoleOrbit1.excludedByOrdinaryCounts",
+        "FleetHelpers.TenHoleOrbit2.validIncidenceRows",
+        "FleetHelpers.TenHoleOrbit2.strictIncidence",
+        "FleetHelpers.TenHoleOrbit2.excludedByOrdinaryCounts",
+        "FleetHelpers.TenHoleOrbit3.validIncidenceRows",
+        "FleetHelpers.TenHoleOrbit3.strictIncidence",
+        "FleetHelpers.TenHoleOrbit3.excludedByOrdinaryCounts",
+        "FleetHelpers.TenHoleOrbit4.validIncidenceRows",
+        "FleetHelpers.TenHoleOrbit4.strictIncidence",
+        "FleetHelpers.TenHoleOrbit4.excludedByOrdinaryCounts"
+      ]
+    },
+    {
+      "name": "TenHoleMatchingRoster",
+      "blob": "05972e7394bff740eb150d9f2386ddcee26522f1",
+      "imports_in_run": [
+        "TenHoleHereditaryBounds"
+      ],
+      "audit": [
+        "FleetHelpers.TenHoleMatchingRoster.exhaustiveChoices",
+        "FleetHelpers.TenHoleMatchingRoster.survivingRelabelling",
+        "FleetHelpers.TenHoleMatchingRoster.covers",
+        "FleetHelpers.TenHoleMatchingRoster.bucket00",
+        "FleetHelpers.TenHoleMatchingRoster.bucket01",
+        "FleetHelpers.TenHoleMatchingRoster.bucket02",
+        "FleetHelpers.TenHoleMatchingRoster.bucket03",
+        "FleetHelpers.TenHoleMatchingRoster.bucket04",
+        "FleetHelpers.TenHoleMatchingRoster.bucket05",
+        "FleetHelpers.TenHoleMatchingRoster.bucket06",
+        "FleetHelpers.TenHoleMatchingRoster.bucket07",
+        "FleetHelpers.TenHoleMatchingRoster.bucket08",
+        "FleetHelpers.TenHoleMatchingRoster.bucket09",
+        "FleetHelpers.TenHoleMatchingRoster.bucket10",
+        "FleetHelpers.TenHoleMatchingRoster.bucket11",
+        "FleetHelpers.TenHoleMatchingRoster.bucket12",
+        "FleetHelpers.TenHoleMatchingRoster.bucket13",
+        "FleetHelpers.TenHoleMatchingRoster.bucket14",
+        "FleetHelpers.TenHoleMatchingRoster.bucket15",
+        "FleetHelpers.TenHoleMatchingRoster.bucket16",
+        "FleetHelpers.TenHoleMatchingRoster.bucket17",
+        "FleetHelpers.TenHoleMatchingRoster.bucket18",
+        "FleetHelpers.TenHoleMatchingRoster.bucket19",
+        "FleetHelpers.TenHoleMatchingRoster.bucket20",
+        "FleetHelpers.TenHoleMatchingRoster.bucket21",
+        "FleetHelpers.TenHoleMatchingRoster.bucket22",
+        "FleetHelpers.TenHoleMatchingRoster.bucket23",
+        "FleetHelpers.TenHoleMatchingRoster.bucket24",
+        "FleetHelpers.TenHoleMatchingRoster.bucket25",
+        "FleetHelpers.TenHoleMatchingRoster.bucket26",
+        "FleetHelpers.TenHoleMatchingRoster.bucket27",
+        "FleetHelpers.TenHoleMatchingRoster.bucket28",
+        "FleetHelpers.TenHoleMatchingRoster.bucket29",
+        "FleetHelpers.TenHoleMatchingRoster.bucket30",
+        "FleetHelpers.TenHoleMatchingRoster.bucket31",
+        "FleetHelpers.TenHoleMatchingRoster.bucket32",
+        "FleetHelpers.TenHoleMatchingRoster.bucket33",
+        "FleetHelpers.TenHoleMatchingRoster.bucket34",
+        "FleetHelpers.TenHoleMatchingRoster.bucket35",
+        "FleetHelpers.TenHoleMatchingRoster.bucket36",
+        "FleetHelpers.TenHoleMatchingRoster.bucket37",
+        "FleetHelpers.TenHoleMatchingRoster.bucket38",
+        "FleetHelpers.TenHoleMatchingRoster.bucket39",
+        "FleetHelpers.TenHoleMatchingRoster.bucket40",
+        "FleetHelpers.TenHoleMatchingRoster.bucket41",
+        "FleetHelpers.TenHoleMatchingRoster.bucket42",
+        "FleetHelpers.TenHoleMatchingRoster.bucket43",
+        "FleetHelpers.TenHoleMatchingRoster.bucket44",
+        "FleetHelpers.TenHoleMatchingRoster.verifiedBucket",
+        "FleetHelpers.TenHoleMatchingRoster.classify"
+      ]
+    },
+    {
+      "name": "ThirteenSignedEnvelope",
+      "blob": "2db3419d9782fd56cdfc58a0a5b20239353e9e07",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.ThirteenSignedEnvelope.signedBound",
+        "FleetHelpers.ThirteenSignedEnvelope.throughEighteen"
+      ]
+    },
+    {
+      "name": "SignedThirteen4096",
+      "blob": "a442d1d8648494c8522e50d4438f435c22dd599d",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.SignedThirteen4096.propagates",
+        "FleetHelpers.SignedThirteen4096.budget4096",
+        "FleetHelpers.SignedThirteen4096.tail",
+        "FleetHelpers.SignedThirteen4096.finite_weighted_gap"
+      ]
+    },
+    {
       "name": "TerminalFiveHole7758Rows",
       "blob": "a01b43ad7180170188f74d2f79b50a3a6af57341",
       "imports_in_run": [
@@ -606,106 +832,6 @@
       "audit": [
         "FleetHelpers.TerminalFiveHole8952.strictCertificate",
         "FleetHelpers.TerminalFiveHole8952.impossible"
-      ]
-    },
-    {
-      "name": "FourHoleDeck",
-      "blob": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
-      "imports_in_run": [],
-      "audit": [
-        "FleetHelpers.FourHoleDeck.uncoveredDeletion",
-        "FleetHelpers.FourHoleDeck.equalityForcesTilt",
-        "FleetHelpers.FourHoleDeck.improvedTwelve",
-        "FleetHelpers.FourHoleDeck.equalityTwelve",
-        "FleetHelpers.FourHoleDeck.improvedThirteen",
-        "FleetHelpers.FourHoleDeck.equalityThirteen",
-        "FleetHelpers.FourHoleDeck.sevenHoleImprovement",
-        "FleetHelpers.FourHoleDeck.regularForkDegree",
-        "FleetHelpers.FourHoleDeck.regularPairDeficit",
-        "FleetHelpers.FourHoleDeck.deficitBudget"
-      ]
-    },
-    {
-      "name": "TenHoleDeck",
-      "blob": "35bed39f7b04aad37756de80c715119ac6664158",
-      "imports_in_run": [],
-      "audit": [
-        "FleetHelpers.TenHoleDeck.slackPatterns",
-        "FleetHelpers.TenHoleDeck.tightFive",
-        "FleetHelpers.TenHoleDeck.separatedProfile",
-        "FleetHelpers.TenHoleDeck.retainedDegree",
-        "FleetHelpers.TenHoleDeck.retainedCeiling",
-        "FleetHelpers.TenHoleDeck.sharedHoleDegree",
-        "FleetHelpers.TenHoleDeck.pairDeletion",
-        "FleetHelpers.TenHoleDeck.twoDoubleParents",
-        "FleetHelpers.TenHoleDeck.mixedParents",
-        "FleetHelpers.TenHoleDeck.sharedHoleTriple"
-      ]
-    },
-    {
-      "name": "OneTypeSix",
-      "blob": "13a200bfc73db5eb9dfd76123ec509b416b5ca69",
-      "imports_in_run": [],
-      "audit": [
-        "FleetHelpers.OneTypeSix.chosen_is_path",
-        "FleetHelpers.OneTypeSix.covers_every_square",
-        "FleetHelpers.OneTypeSix.weighted_totals",
-        "FleetHelpers.OneTypeSix.two_fails",
-        "FleetHelpers.OneTypeSix.normalized_ratio"
-      ]
-    },
-    {
-      "name": "TenHoleSubsetCertificate",
-      "blob": "f4525b5435f7020f8da5c1d6472b32f9c1ce92eb",
-      "imports_in_run": [
-        "IntegerBoxCertificate"
-      ],
-      "audit": [
-        "FleetHelpers.TenHoleSubsetCertificate.impossible"
-      ]
-    },
-    {
-      "name": "TenHoleOrbit1",
-      "blob": "964cef9ee727a7f3d270dfdd1e08d092dcf125f5",
-      "imports_in_run": [
-        "TenHoleSubsetCertificate"
-      ],
-      "audit": [
-        "FleetHelpers.TenHoleOrbit1.strictCertificate",
-        "FleetHelpers.TenHoleOrbit1.impossible"
-      ]
-    },
-    {
-      "name": "TenHoleOrbit2",
-      "blob": "9de14642c33babce5e0ccb6d9b9f5c9174e5874f",
-      "imports_in_run": [
-        "TenHoleSubsetCertificate"
-      ],
-      "audit": [
-        "FleetHelpers.TenHoleOrbit2.strictCertificate",
-        "FleetHelpers.TenHoleOrbit2.impossible"
-      ]
-    },
-    {
-      "name": "TenHoleOrbit3",
-      "blob": "42d4b38eb4597d787a03a172242142f4d5d6f052",
-      "imports_in_run": [
-        "TenHoleSubsetCertificate"
-      ],
-      "audit": [
-        "FleetHelpers.TenHoleOrbit3.strictCertificate",
-        "FleetHelpers.TenHoleOrbit3.impossible"
-      ]
-    },
-    {
-      "name": "TenHoleOrbit4",
-      "blob": "98150cdfa4c0468ff4ac69640613041bf1b0d5bb",
-      "imports_in_run": [
-        "TenHoleSubsetCertificate"
-      ],
-      "audit": [
-        "FleetHelpers.TenHoleOrbit4.strictCertificate",
-        "FleetHelpers.TenHoleOrbit4.impossible"
       ]
     }
   ]

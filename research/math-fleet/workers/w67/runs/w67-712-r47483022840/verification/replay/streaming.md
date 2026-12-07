@@ -1,0 +1,3 @@
+Use `python3 bootstrap-core.py --commit COMMIT --workdir WORK --receipt RECEIPT --stream-modules` to emit a source-identified W67_START record and each complete W67_MODULE record as soon as both compiler and axiom auditor have run. The checker also updates its receipt file atomically after each module. This preserves completed compiler output when an executor disconnects. To replay just one target and its transitive dependencies, append `--module MODULE`; repeat that option for multiple targets. An individual run certifies only the modules recorded in its receipt.
+
+The manifest builds independent bound and incidence modules before the large terminal matrix groups. Its order is topological, so every module's imported W67 dependencies are already built.

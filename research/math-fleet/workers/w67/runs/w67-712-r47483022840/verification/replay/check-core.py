@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--receipt", required=True, type=Path)
     parser.add_argument("--module", action="append", default=[])
+    parser.add_argument("--stream-modules", action="store_true", help="Emit complete line-delimited module receipts")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     packets = json.loads(Path(__file__).with_name("core-module-pins.json").read_text())
@@ -55,6 +56,9 @@ def main():
     record = {"status": "RUNNING", "started": now(), "source_commit": git["stdout"].strip(),
               "compiler": version, "modules": []}
     write_record(receipt, record)
+    if args.stream_modules:
+        print("W67_START " + json.dumps({"source_commit": record["source_commit"], "compiler": version,
+              "requested_modules": args.module, "modules_in_plan": len(wanted)}, separators=(",", ":")), flush=True)
     with tempfile.TemporaryDirectory() as scratch:
         build = Path(scratch).resolve()
         (build / "FleetHelpers").mkdir()
@@ -89,6 +93,8 @@ def main():
                 module["unexpected_axioms"] = sorted(observed.difference(packets["permitted_axioms"]))
                 module["missing_audit_names"] = [s for s in item["audit"] if s not in stdout]
             module["finished"] = now()
+            if args.stream_modules:
+                print("W67_MODULE " + json.dumps(module, separators=(",", ":")), flush=True)
             if (module["compile"]["exit"] or module.get("audit", {}).get("exit", 1) or
                 module.get("unexpected_axioms") or module.get("missing_audit_names") or
                 "declaration uses 'sorry'" in module["compile"]["stdout"]):

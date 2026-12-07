@@ -92,6 +92,8 @@ def main():
     p.add_argument("--workdir", required=True, type=Path)
     p.add_argument("--receipt", required=True, type=Path)
     p.add_argument("--emit-receipt", action="store_true")
+    p.add_argument("--stream-modules", action="store_true", help="Emit each completed module and audit immediately")
+    p.add_argument("--module", action="append", default=[], help="Verify this module and its imported dependencies")
     args = p.parse_args()
     if not re.fullmatch("[0-9a-f]{40}", args.commit):
         p.error("--commit must name an immutable full Git commit")
@@ -107,7 +109,12 @@ def main():
         staged = workers.submit(sources, work, args.commit)
         lean, directory = tool.result(), staged.result()
     runner = directory / "verification/replay/check-core.py"
-    proc = subprocess.run([sys.executable, str(runner), "--lean", str(lean), "--receipt", str(receipt)])
+    argv = [sys.executable, str(runner), "--lean", str(lean), "--receipt", str(receipt)]
+    if args.stream_modules:
+        argv.append("--stream-modules")
+    for name in args.module:
+        argv.extend(["--module", name])
+    proc = subprocess.run(argv)
     if receipt.exists():
         data = json.loads(receipt.read_text())
         data["bootstrap"] = {"release": RELEASE, "sha256": SHA256, "lean_commit": LEAN_COMMIT,
