@@ -215,6 +215,48 @@ function transfer(eight) {
     elevenExtensionsOfMaximalTen: eleven.hist};
 }
 
+
+// For a genuine multiple row the start of a triple of step d must
+// coincide with -offset modulo d. Pairwise gcd compatibility is the
+// generalized Chinese remainder criterion for the selected congruences.
+function testDivisibleNine(shapes) {
+  function analyze(points) {
+    const sites=new Set(points);
+    const rows=positiveDifferences(points).map(step => ({
+      step, starts:points.filter(x => sites.has(plus(x,step)) &&
+        sites.has(plus(x,times(2,step))))
+    }));
+    const choices=[];
+    function consistent(i) {
+      if (i===rows.length) return true;
+      const row=rows[i];
+      for (const start of row.starts) {
+        if (choices.some(([d,a]) => minus(start,a)%gcd(d,row.step)!==0)) continue;
+        choices.push([row.step,start]);
+        if (consistent(i+1)) return true;
+        choices.pop();
+      }
+      return false;
+    }
+    let incompatiblePair=null;
+    for (let i=0;i<rows.length && !incompatiblePair;++i)
+      for (let j=i+1;j<rows.length && !incompatiblePair;++j) {
+        const a=rows[i], b=rows[j], divisor=gcd(a.step,b.step);
+        const residues=row=>[...new Set(row.starts.map(x=>x%divisor))].sort((x,y)=>x-y);
+        const left=residues(a), right=residues(b);
+        if (left.every(x=>!right.includes(x)))
+          incompatiblePair={steps:[a.step,b.step], gcd:divisor, startResidues:[left,right]};
+      }
+    return {least:rows[0].step, greatest:rows.at(-1).step,
+      commonOffset:consistent(0), incompatiblePair};
+  }
+  const records=shapes.map(analyze);
+  const best=records.reduce((a,b) => times(b.least,a.greatest)>times(a.least,b.greatest) ? b : a);
+  const divisor=gcd(best.least,best.greatest);
+  return {shapes:records.length, compatible:records.filter(r=>r.commonOffset).length,
+    largestMinMaxRatio:[quotient(best.least,divisor),quotient(best.greatest,divisor)], records};
+}
+
 function main() {
   const seven = classify(7, 100), eight = classify(8, 7);
   const extensionsResult = transfer(eight);
@@ -226,7 +268,9 @@ function main() {
     [0,10,16,20,21,22,24,27,32,44,64]
   ].map(points => ({points, steps: positiveDifferences(points)}));
   const {saved: save7, ...s7} = seven, {saved: save8, ...s8} = eight;
-  return {seven: s7, eight:s8, extension:extensionsResult, examples};
+  return {seven: s7, eight:s8, extension:extensionsResult, examples,
+    commonDivisibility:testDivisibleNine(extensionsResult.primitiveNineMaximizers)};
 }
 
+module.exports = {assert,plus,minus,times,quotient,gcd,cumulative,classify,positiveDifferences};
 if (require.main === module) process.stdout.write(JSON.stringify(main(), null, 2) + "\n");
