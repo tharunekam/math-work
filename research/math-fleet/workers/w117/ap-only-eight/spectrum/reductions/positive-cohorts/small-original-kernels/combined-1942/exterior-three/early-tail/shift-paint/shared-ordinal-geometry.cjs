@@ -1,0 +1,6 @@
+function fourMaskOrdinal(rows,g,raw){const bit=Array.from({length:557},(_,x)=>1n<<BigInt(x)),idx=Array.from({length:279},(_,i)=>BigInt(i)),edges=rows.filter(r=>r[0]>0).map(r=>r.map(x=>x-1)),masks=edges.map(r=>r.reduce((s,x)=>s|bit[x],0n));
+let initial=[0n,bit[276]|bit[277],0n,0n,0n,0n],at=0,forced=0,conflicts=0,branches=0,height=0;function paint(r,b,rev,tw,e,o,x){const mark=bit[x],k=idx[x],half=idx[x>>1];if((r|b)&mark)throw Error('invalid red ' +x);const m=((rev<<(k+k))>>278n)|(tw>>k)|(x&1?o<<(half+1n):e<<half);return [r|mark,b|(m^(m&mark)),rev|bit[278-x],tw|bit[2*x],x&1?e:e|bit[x>>1],x&1?o|bit[x>>1]:o]}
+initial=paint(...initial,278);for(const v of g)if(v<0)initial[1]|=bit[-v-1];for(const v of g)if(v>0)initial=paint(...initial,v-1);
+function visit(r,b,rev,tw,e,o,h){height=Math.max(h,height);if(2*at>=raw.length)throw Error('open');const w=(raw[2*at]|raw[2*at+1]<<8)-1;at++;if(!edges[w]||(masks[w]&r)!==0n)throw Error('source ordinal');if((masks[w]&~b)===0n){conflicts++;return}let n=0;for(const x of edges[w]){if(b&bit[x])continue;n++;visit(...paint(r,b,rev,tw,e,o,x),h+1);b|=bit[x]}if(n===1)forced++;else branches++}
+visit(...initial,1);if(at*2!==raw.length)throw Error('trailing');return{nodes:at,conflicts,forced,branches,height}}
+module.exports=fourMaskOrdinal;
