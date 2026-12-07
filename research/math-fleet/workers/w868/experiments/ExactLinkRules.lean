@@ -10,7 +10,7 @@ open SimpleGraph W868.TwoClosedLinks W868.TracePrecolouring
 variable {I : Type*} [LinearOrder I]
 
 private theorem swap {p q : Entry I} (h : Together p q) : Together q p :=
-  (exactHost I).symm h
+  (show (exactHost I).Adj p q from h).symm
 
 private theorem roots_ne {p q : Entry I} (h : Together p q) : root p ≠ root q := by
   obtain ⟨_,_,_,_,e⟩ := h
@@ -71,6 +71,9 @@ theorem covered_iff_links :
       · simpa only [eq,es] using c
     refine ⟨paint,sym,?_⟩
     intro p q s n pq ps qs av bv cv
+    change Together p q at pq
+    change Together p s at ps
+    change Together q s at qs
     have a : r p q = n := by simpa only [paint,ite_eq_left pq] using av
     have b : r p s = n := by simpa only [paint,ite_eq_left ps] using bv
     have c : r q s = n := by simpa only [paint,ite_eq_left qs] using cv
