@@ -36,7 +36,10 @@ private theorem later (K : Nat) (w : List Bool) (n a : Nat) :
   | succ a ih => exact fun x hx => ih x (descends K w (n+a) x hx)
 
 private theorem bounded (K : Nat) (w : List Bool) (n : Nat) :
-    Sub (orbit K w n) (fullSet K) := by simpa using later K w 0 n
+    Sub (orbit K w n) (fullSet K) := by
+  have bound := later K w 0 n
+  rw [Nat.zero_add] at bound
+  exact bound
 
 private theorem stationary (K : Nat) (w : List Bool) (n a : Nat)
     (same : orbit K w (n+1) = orbit K w n) : orbit K w (n+a) = orbit K w n := by
@@ -126,7 +129,8 @@ private theorem strict_loss (K : Nat) (w : List Bool) (n : Nat)
     count (orbit K w (n+1)) (2^K) < count (orbit K w n) (2^K) := by
   have sub := descends K w n
   have smaller := count_mono sub (2^K)
-  by_contra weak
+  apply Classical.byContradiction
+  intro weak
   apply different
   apply Nat.eq_of_testBit_eq
   intro i
@@ -140,7 +144,8 @@ theorem saturated (K : Nat) (w : List Bool) :
     iterW K w ((2^K-1)+1) (fullSet K) = iterW K w (2^K-1) (fullSet K) := by
   let B := 2^K-1
   change orbit K w (B+1)=orbit K w B
-  by_contra changed
+  apply Classical.byContradiction
+  intro changed
   have each (i : Nat) (hi : i≤B) : orbit K w (i+1)≠orbit K w i := by
     intro same
     have one := stationary K w i (B-i+1) same

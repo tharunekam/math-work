@@ -1,0 +1,151 @@
+{
+  "run": 47783398322,
+  "job": 146507558057,
+  "source": "988b9b0b01eb9a5986cb64ba4048530360c07935",
+  "source_blob": "24d2e9dfa059e865032b3bc020211cf9d62bb444",
+  "archive": 16076330178,
+  "archive_sha256": "be5fe752bb8b2e8ec0b257779932734c0bce5e39231e1dd02fe5a5e543b16547",
+  "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/cycle-warmup-original/47783398322/manifest.json",
+  "numerical_replay": "4,088 accepted width/word cases",
+  "repairs": [
+    "Expose orbit zero after Nat.zero_add in bounded.",
+    "Replace both unavailable by_contra syntax uses with core Classical.byContradiction."
+  ],
+  "scope": "Original failed Lean 4.35 check, 2 exported elaborations used recovery sorryAx; zero verified exports. The expanded revision requires its independent stock rerun.",
+  "original_record": {
+    "axioms": {
+      "W51.SponsorStripWarmup.saturated": [
+        "propext",
+        "sorryAx"
+      ],
+      "W51.SponsorStripWarmup.some_warmup_iff": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-o",
+      "W51SponsorStripWarmup.olean",
+      "W51SponsorStripWarmup.lean"
+    ],
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Type mismatch: After simplification, term\n  later K w 0 n\n has type\n  Rule30RunEnvelopes.Sub (orbit K w n) (orbit K w 0)\nbut is expected to have type\n  Rule30RunEnvelopes.Sub (orbit K w n) (fullSet K)",
+        "endPos": {
+          "column": 65,
+          "line": 38
+        },
+        "fileName": "W51SponsorStripWarmup.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 40,
+          "line": 38
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unknown tactic",
+        "endPos": null,
+        "fileName": "W51SponsorStripWarmup.lean",
+        "isSilent": false,
+        "keepFullRange": true,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 3,
+          "line": 128
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\nK : Nat\nw : List Bool\nn : Nat\ndifferent : orbit K w (n + 1) ≠ orbit K w n\nsub : Rule30RunEnvelopes.Sub (orbit K w (n + 1)) (orbit K w n)\nsmaller : count (orbit K w (n + 1)) (2 ^ K) ≤ count (orbit K w n) (2 ^ K)\n⊢ count (orbit K w (n + 1)) (2 ^ K) < count (orbit K w n) (2 ^ K)",
+        "endPos": {
+          "column": 11,
+          "line": 128
+        },
+        "fileName": "W51SponsorStripWarmup.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 65,
+          "line": 125
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unknown tactic",
+        "endPos": null,
+        "fileName": "W51SponsorStripWarmup.lean",
+        "isSilent": false,
+        "keepFullRange": true,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 3,
+          "line": 142
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\nK : Nat\nw : List Bool\nB : Nat := 2 ^ K - 1\n⊢ orbit K w (B + 1) = orbit K w B",
+        "endPos": {
+          "column": 11,
+          "line": 142
+        },
+        "fileName": "W51SponsorStripWarmup.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 73,
+          "line": 139
+        },
+        "severity": "error"
+      }
+    ],
+    "exit": 1,
+    "module": "W51SponsorStripWarmup",
+    "olean_bytes": 0,
+    "olean_sha256": null,
+    "passed": false,
+    "source_blob": "24d2e9dfa059e865032b3bc020211cf9d62bb444",
+    "source_sha256": "7185729818a38be7aba45e583eb07f792aa05bca119efa50e4269ceea89cabb4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6a1ac3fc0f154b6dba6aa897b173bb0946a29f35a6071d68851461c697fe46d3"
+  },
+  "job_log_sha256": "4fadb813bdb0b25931247c38a0563b2b2c1430b563ec6223e31b1592309e8db9",
+  "stdout_sha256": "6a1ac3fc0f154b6dba6aa897b173bb0946a29f35a6071d68851461c697fe46d3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_metadata": {
+    "id": 16076330178,
+    "node_id": "MDg6QXJ0aWZhY3QxNjA3NjMzMDE3OA==",
+    "name": "w51-cycle-warmup-988b9b0b01eb9a5986cb64ba4048530360c07935-1",
+    "size_in_bytes": 1555932,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16076330178",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16076330178/zip",
+    "expired": false,
+    "digest": "sha256:be5fe752bb8b2e8ec0b257779932734c0bce5e39231e1dd02fe5a5e543b16547",
+    "created_at": "2026-12-07T15:31:33Z",
+    "updated_at": "2026-12-07T15:31:33Z",
+    "expires_at": "2027-01-06T15:31:32Z",
+    "workflow_run": {
+      "id": 47783398322,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w51",
+      "head_sha": "988b9b0b01eb9a5986cb64ba4048530360c07935"
+    }
+  },
+  "archive_byte_status": "metadata only; raw Lean stdout and stderr independently decoded from original job and matched their SHA-256."
+}

@@ -6,9 +6,9 @@
     "W51SponsorStripWarmup"
   ],
   "source_sha256": {
-    "W51SponsorStripWarmup": "9a6f591f8f95e21a5ebfe59f0a99aad5784644f460662f9a184a052647f2c22c"
+    "W51SponsorStripWarmup": "2b2d4623b8fcd87349c5abc5b5462a5f7697eeb60611067c4a1e8a217cd8b3bf"
   },
-  "status": "KERNEL_CHECK_REQUESTED",
+  "status": "ORIGINAL_COMPILER_DIAGNOSTICS_REPAIRED_PENDING_STOCK_REPLAY",
   "scope": "At a fixed strip width K, the published cyclic certificate has some successful warmup iff it succeeds after 2^K−1 complete periods. The bound is uniform in the word, including the empty word and K=0. No claim of optimality for Rule 30 is made. Every repeated word gives the same Boolean result at the scaled warmup. Cyclic rotations agree at saturation, with at most one additional warmup needed before saturation.",
   "numerical_evidence": "4,088 exact width/word pairs and 9,004 complete-period reachability updates (all binary words of length at most eight; widths one through eight).",
   "active_canonical_claim": "open",
@@ -29,5 +29,19 @@
     "semantic_word_rotation": "Rule30WordRotation.lean treats eventual occurrence in an actual space-time diagram.",
     "parametric_saturation": "Rule30ParametricStripCertificates.lean treats the union of all run exponents above a threshold.",
     "tail_checks": "Rule30LongRunTails.tailOK and tailOK_append, reused directly."
+  },
+  "original_failure": {
+    "run": 47783398322,
+    "job": 146507558057,
+    "source": "988b9b0b01eb9a5986cb64ba4048530360c07935",
+    "source_blob": "24d2e9dfa059e865032b3bc020211cf9d62bb444",
+    "archive": 16076330178,
+    "archive_sha256": "be5fe752bb8b2e8ec0b257779932734c0bce5e39231e1dd02fe5a5e543b16547",
+    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/cycle-warmup-original/47783398322/manifest.json",
+    "numerical_replay": "4,088 accepted width/word cases",
+    "repairs": [
+      "Expose orbit zero after Nat.zero_add in bounded.",
+      "Replace both unavailable by_contra syntax uses with core Classical.byContradiction."
+    ]
   }
 }
