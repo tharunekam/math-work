@@ -1,0 +1,232 @@
+[
+  {
+    "module": "MarkedRelabelling",
+    "oid": "10fae5cc7d8a6a7ef5f622db6b0746dfa1c2da93",
+    "imports": [],
+    "bytes": 4398
+  },
+  {
+    "module": "FamilyIsomorphism",
+    "oid": "8c5de66deef6b38712b7fd69e49808fffaab2464",
+    "imports": [
+      "MarkedRelabelling"
+    ],
+    "bytes": 2517
+  },
+  {
+    "module": "MarkedCore",
+    "oid": "1a5e7bbfdb48008847943a8bbaa2d4bac8ca527d",
+    "imports": [],
+    "bytes": 21365
+  },
+  {
+    "module": "MarkedDeletion",
+    "oid": "fe21380acfbce6decd06f5139bde19168282840e",
+    "imports": [
+      "MarkedCore"
+    ],
+    "bytes": 5603
+  },
+  {
+    "module": "RootRestriction",
+    "oid": "7e067c4aa8513c282bb9b3a48783a1819319b984",
+    "imports": [
+      "MarkedDeletion"
+    ],
+    "bytes": 6070
+  },
+  {
+    "module": "MarkedAncestor",
+    "oid": "973b43026b7b98b16bfb44fd264119b3f6efa581",
+    "imports": [
+      "MarkedCore",
+      "MarkedRelabelling"
+    ],
+    "bytes": 5728
+  },
+  {
+    "module": "MarkedLinkTransport",
+    "oid": "e775e86e824ca13e1950fdcdf97a80f8a2538116",
+    "imports": [
+      "FamilyIsomorphism",
+      "RootRestriction",
+      "MarkedAncestor"
+    ],
+    "bytes": 4733
+  },
+  {
+    "module": "SemanticLink",
+    "oid": "9c5a9056149c547c5b22b01bb27bd89949d2f340",
+    "imports": [
+      "MarkedLinkTransport"
+    ],
+    "bytes": 1352
+  },
+  {
+    "module": "MarkedCoreEnvelope",
+    "oid": "465baacb7ce35a4044829039207efdefe1336a1b",
+    "imports": [
+      "MarkedAncestor"
+    ],
+    "bytes": 7191
+  },
+  {
+    "module": "SmallOrdinaryBounds",
+    "oid": "a70bb8520cadf0405bc7b0844670d737e526ae86",
+    "imports": [
+      "MarkedCoreEnvelope"
+    ],
+    "bytes": 14017
+  },
+  {
+    "module": "PhysicalEight",
+    "oid": "ece1fb912ca0c0da076267e5618bc2dbb1967f42",
+    "imports": [
+      "SmallOrdinaryBounds",
+      "RootRestriction"
+    ],
+    "bytes": 57010
+  },
+  {
+    "module": "PhysicalEightFamily",
+    "oid": "6e0589f0c1af53e1694d45ed2c9c667415de88f0",
+    "imports": [
+      "PhysicalEight",
+      "FamilyIsomorphism",
+      "MarkedLinkTransport"
+    ],
+    "bytes": 5884
+  },
+  {
+    "module": "UncoveredPairTerminal",
+    "oid": "d60f79f3ee8e990be678bcfa2f2e376086fa9edd",
+    "imports": [],
+    "bytes": 217619
+  },
+  {
+    "module": "MarkedTenTransfer",
+    "oid": "f0518421398b9767ccd9a4f0ce0a0169ae3ae8f4",
+    "imports": [
+      "UncoveredPairTerminal",
+      "MarkedRelabelling"
+    ],
+    "bytes": 23834
+  },
+  {
+    "module": "ActualTenRestriction",
+    "oid": "c772c1d782f16cf4d3c0f6ec2c92a2a33356f0bc",
+    "imports": [
+      "MarkedLinkTransport",
+      "MarkedTenTransfer"
+    ],
+    "bytes": 7607
+  },
+  {
+    "module": "OrdinaryRestriction",
+    "oid": "edb098e76f862742a0d8e4e0b1cba7749b9f5a8a",
+    "imports": [
+      "RootRestriction"
+    ],
+    "bytes": 3548
+  },
+  {
+    "module": "OrdinarySeven",
+    "oid": "662a502006c5b57690b3e8485409eded7fc1058d",
+    "imports": [],
+    "bytes": 43948
+  },
+  {
+    "module": "SevenPhysicalUpper",
+    "oid": "bcb93b0d815a84dd320ca22a89305712bbdb32a7",
+    "imports": [
+      "OrdinaryRestriction",
+      "OrdinarySeven"
+    ],
+    "bytes": 6585
+  },
+  {
+    "module": "MarkedFamilyBounds",
+    "oid": "654b116ebcc3e0ab58c147756b453da4427bc71b",
+    "imports": [
+      "PhysicalEightFamily",
+      "ActualTenRestriction",
+      "SevenPhysicalUpper"
+    ],
+    "bytes": 3900
+  },
+  {
+    "module": "PhysicalEightMap",
+    "oid": "41a0139f1ae26a8a59a710e539bd30bc372a4cc9",
+    "imports": [
+      "SemanticLink",
+      "MarkedFamilyBounds"
+    ],
+    "bytes": 4979
+  },
+  {
+    "module": "UncoveredPairNine",
+    "oid": "02118ad1dde7869bad455f07e9067571e0140e09",
+    "imports": [],
+    "bytes": 131708
+  },
+  {
+    "module": "MarkedNineTransfer",
+    "oid": "6d5214ac89330a0b024681deb396e02ecdfadd8d",
+    "imports": [
+      "UncoveredPairNine",
+      "MarkedRelabelling"
+    ],
+    "bytes": 35480
+  },
+  {
+    "module": "ActualEightLink",
+    "oid": "c9dc80fbe6409a5e73c8ea8e27755a9499c06ace",
+    "imports": [
+      "PhysicalEightMap",
+      "MarkedNineTransfer"
+    ],
+    "bytes": 6263
+  },
+  {
+    "module": "SparseTransport",
+    "oid": "e0532842ddc14c00207a66803469917530856481",
+    "imports": [
+      "MarkedLinkTransport"
+    ],
+    "bytes": 7440
+  },
+  {
+    "module": "RebuiltNine",
+    "oid": "ac9c717830ca8e45d9a16e5f641ee590cf488edf",
+    "imports": [
+      "ActualEightLink",
+      "SparseTransport"
+    ],
+    "bytes": 6120
+  },
+  {
+    "module": "MarkedNineGeometryChecks",
+    "oid": "a3b99b9b46bfc155d37a0841bc4e862135ff7362",
+    "imports": [
+      "RebuiltNine"
+    ],
+    "bytes": 70293
+  },
+  {
+    "module": "OrdinaryPairCoverTen",
+    "oid": "2e557f3926edf3887c6d14f5d3140bc2d968d1ba",
+    "imports": [
+      "MarkedNineGeometryChecks",
+      "SemanticLink"
+    ],
+    "bytes": 4287
+  },
+  {
+    "module": "ArbitraryPairCoverTen",
+    "oid": "377ad58a95eb9426e399a970aff3962899a0cddc",
+    "imports": [
+      "OrdinaryPairCoverTen"
+    ],
+    "bytes": 4627
+  }
+]

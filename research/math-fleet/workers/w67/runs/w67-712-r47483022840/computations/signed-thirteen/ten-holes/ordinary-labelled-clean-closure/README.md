@@ -1,0 +1,5 @@
+# Finite marked-pair kernel replay
+
+These Lean modules formalize the finite statement that every tetrahedron-free family of triples on ten vertices with at least 73 edges covers each of the 45 pairs. The top declaration quantifies over two distinct original vertices and returns an ordinary incident triple. These sources do not prove the original unrestricted Turán-density statement. Native relabelling receipts are separate from kernel compilation.
+
+Place the sources under `FleetHelpers/` in the submission toolchain and type-check them in the order in `lean-modules.json`. The order includes every FleetHelpers import that the final theorem needs. It uses only Lean core modules. `MarkedNineGeometryChecks` maintains separate checks for all 420 labelled six-core witnesses, covering 6,300 restored nine-point flags. `UncoveredPairTerminal` and `UncoveredPairNine` contain the exact linear certificate trees. Native receipts and the earlier source revision history are in W67's finite signed-thirteen working record.

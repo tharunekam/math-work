@@ -63,44 +63,9 @@ private theorem signedBit (p : Nat → Bool) (t : Nat) :
 
 theorem countIndexed (p : Nat → Bool) :
     (edgeCount 7 p : Int) = FleetHelpers.OrdinarySeven.ordinaryCount (indexed p) := by
-  have a0 := signedBit p 7
-  have a1 := signedBit p 11
-  have a2 := signedBit p 13
-  have a3 := signedBit p 14
-  have a4 := signedBit p 19
-  have a5 := signedBit p 21
-  have a6 := signedBit p 22
-  have a7 := signedBit p 25
-  have a8 := signedBit p 26
-  have a9 := signedBit p 28
-  have a10 := signedBit p 35
-  have a11 := signedBit p 37
-  have a12 := signedBit p 38
-  have a13 := signedBit p 41
-  have a14 := signedBit p 42
-  have a15 := signedBit p 44
-  have a16 := signedBit p 49
-  have a17 := signedBit p 50
-  have a18 := signedBit p 52
-  have a19 := signedBit p 56
-  have a20 := signedBit p 67
-  have a21 := signedBit p 69
-  have a22 := signedBit p 70
-  have a23 := signedBit p 73
-  have a24 := signedBit p 74
-  have a25 := signedBit p 76
-  have a26 := signedBit p 81
-  have a27 := signedBit p 82
-  have a28 := signedBit p 84
-  have a29 := signedBit p 88
-  have a30 := signedBit p 97
-  have a31 := signedBit p 98
-  have a32 := signedBit p 100
-  have a33 := signedBit p 104
-  have a34 := signedBit p 112
   change ((indicator p 7 + (indicator p 11 + (indicator p 13 + (indicator p 14 + (indicator p 19 + (indicator p 21 + (indicator p 22 + (indicator p 25 + (indicator p 26 + (indicator p 28 + (indicator p 35 + (indicator p 37 + (indicator p 38 + (indicator p 41 + (indicator p 42 + (indicator p 44 + (indicator p 49 + (indicator p 50 + (indicator p 52 + (indicator p 56 + (indicator p 67 + (indicator p 69 + (indicator p 70 + (indicator p 73 + (indicator p 74 + (indicator p 76 + (indicator p 81 + (indicator p 82 + (indicator p 84 + (indicator p 88 + (indicator p 97 + (indicator p 98 + (indicator p 100 + (indicator p 104 + (indicator p 112 + (0))))))))))))))))))))))))))))))))))) : Nat) : Int) =
     ((((((FleetHelpers.OrdinarySeven.bit (p 7)) + (FleetHelpers.OrdinarySeven.bit (p 11))) + ((FleetHelpers.OrdinarySeven.bit (p 13)) + (FleetHelpers.OrdinarySeven.bit (p 14)))) + (((FleetHelpers.OrdinarySeven.bit (p 19)) + (FleetHelpers.OrdinarySeven.bit (p 21))) + ((FleetHelpers.OrdinarySeven.bit (p 22)) + (FleetHelpers.OrdinarySeven.bit (p 25))))) + ((((FleetHelpers.OrdinarySeven.bit (p 26)) + (FleetHelpers.OrdinarySeven.bit (p 28))) + ((FleetHelpers.OrdinarySeven.bit (p 35)) + (FleetHelpers.OrdinarySeven.bit (p 37)))) + (((FleetHelpers.OrdinarySeven.bit (p 38)) + (FleetHelpers.OrdinarySeven.bit (p 41))) + ((FleetHelpers.OrdinarySeven.bit (p 42)) + ((FleetHelpers.OrdinarySeven.bit (p 44)) + (FleetHelpers.OrdinarySeven.bit (p 49))))))) + (((((FleetHelpers.OrdinarySeven.bit (p 50)) + (FleetHelpers.OrdinarySeven.bit (p 52))) + ((FleetHelpers.OrdinarySeven.bit (p 56)) + (FleetHelpers.OrdinarySeven.bit (p 67)))) + (((FleetHelpers.OrdinarySeven.bit (p 69)) + (FleetHelpers.OrdinarySeven.bit (p 70))) + ((FleetHelpers.OrdinarySeven.bit (p 73)) + ((FleetHelpers.OrdinarySeven.bit (p 74)) + (FleetHelpers.OrdinarySeven.bit (p 76)))))) + ((((FleetHelpers.OrdinarySeven.bit (p 81)) + (FleetHelpers.OrdinarySeven.bit (p 82))) + ((FleetHelpers.OrdinarySeven.bit (p 84)) + (FleetHelpers.OrdinarySeven.bit (p 88)))) + (((FleetHelpers.OrdinarySeven.bit (p 97)) + (FleetHelpers.OrdinarySeven.bit (p 98))) + ((FleetHelpers.OrdinarySeven.bit (p 100)) + ((FleetHelpers.OrdinarySeven.bit (p 104)) + (FleetHelpers.OrdinarySeven.bit (p 112))))))))
-  omega
+  simp only [Int.natCast_add, Int.natCast_zero, signedBit, Int.add_zero, Int.add_assoc]
 
 theorem seven : universalCap 7 23 := by
   intro p safe
