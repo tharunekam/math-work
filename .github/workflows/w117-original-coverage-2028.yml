@@ -1,0 +1,59 @@
+name: W117 ordinary conditional composition of 2028 original signed guards
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-original-coverage-2028.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0fe0cddc2a3bbda875bf8795a4af9ecdc5f762b6
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2028/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-1976.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-2028.json
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+      - name: Regenerate every signed premise, case suffix and split directly from the original roster
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '0fe0cddc2a3bbda875bf8795a4af9ecdc5f762b6'
+          mkdir checked
+          node 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2028/generate.cjs' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-1976.json' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-2028.json' > checked/Coverage2028.lean
+          cmp checked/Coverage2028.lean 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2028/Coverage2028.lean'
+          cp 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2028/CoverageCore.lean' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2028/source-bind.json' checked/
+      - name: Verify the full conditional coverage and exact canonical ID count in Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          export GITHUB_SHA=0fe0cddc2a3bbda875bf8795a4af9ecdc5f762b6
+          driver="$PWD/research/math-fleet/workers/w117/ap-only-eight/compile_module.py"
+          cd checked
+          lean --version | tee lean-version.txt
+          python3 "$driver" CoverageCore Coverage2028
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          doc=json.loads(Path('Coverage2028.json').read_text())
+          assert doc['exit']==0 and doc['object_sha256'] and 'W117Coverage2028.covered' in doc['stdout']
+          assert 'sorryAx' not in doc['stdout'] and 'native_decide' not in doc['stdout']
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-original-coverage-2028
+          path: checked/
+          if-no-files-found: error
