@@ -33,7 +33,9 @@ theorem separated_plaquette_event_bound {g : GaugeGroup} {l : ℕ+} (large : 1 <
     rw [Measure.map_apply mz MeasurableSet.univ]
     simp
   let K := (ENNReal.ofReal (Real.exp (12*|β|)))^2
-  have kreal : K.toReal = (Real.exp (12*|β|))^2 := by simp [K]
+  have kreal : K.toReal = (Real.exp (12*|β|))^2 := by
+    rw [show K = (ENNReal.ofReal (Real.exp (12*|β|)))^2 from rfl,
+      ENNReal.toReal_pow,ENNReal.toReal_ofReal (Real.exp_pos _).le]
   have one : 1 ≤ K.toReal := by
     rw [kreal]
     have h : 1 ≤ Real.exp (12*|β|) := Real.one_le_exp (by positivity)
@@ -63,8 +65,9 @@ theorem vanishing_coupling_pair_events {g : GaugeGroup} (haar : Measure g.image)
       Filter.atTop (nhds 0) := by
   let bound := fun r : ℝ => ((Real.exp (12*|r|))^2-1)/((Real.exp (12*|r|))^2+1)
   have cont : Continuous bound := by
-    dsimp only [bound]
-    fun_prop (disch := positivity)
+    have h : Continuous (fun r : ℝ => Real.exp (12*|r|)^2) := by fun_prop
+    exact (h.sub continuous_const).div (h.add continuous_const)
+      (fun r => ne_of_gt (add_pos_of_nonneg_of_pos (sq_nonneg _) zero_lt_one))
   have limit := (cont.tendsto 0).comp weak
   have zero : bound 0 = 0 := by norm_num [bound]
   rw [zero] at limit
