@@ -166,6 +166,8 @@ def main() -> int:
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=2)
     parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1,
+                        help="Maximum independent Lean modules checked concurrently")
     parser.add_argument("--generate-only", action="store_true")
     parser.add_argument("--catalogue-manifest", type=Path,
                         help="Optional complete core-only coverage manifest; requires all 14664 cores")
@@ -190,7 +192,7 @@ def main() -> int:
         "started_at": utc_now(), "source_generation_complete": False,
         "kernel_verification": "NOT_RUN", "graph_result_verified": False,
         "start": args.start, "stop": args.start + args.count,
-        "count": args.count, "batch_size": args.batch_size,
+        "count": args.count, "batch_size": args.batch_size, "jobs": args.jobs,
         "full_numeric_coverage": full, "generate_only": args.generate_only,
         "evidence": str(evidence), "output": str(output),
         "driver_sha256": digest(Path(__file__).read_bytes()), "command_count": 0,
@@ -428,7 +430,7 @@ def main() -> int:
         execution = launch(
             [sys.executable, str(checker_path), "--evidence", str(evidence),
              "--workdir", str(output / "kernel-project"), "--receipts", str(output / "receipts"),
-             "--manifest", str(manifest_path)],
+             "--manifest", str(manifest_path), "--jobs", str(args.jobs)],
             output, output / "logs/hosted-checker.stdout",
         )
         record_command(execution, "hosted-checker")

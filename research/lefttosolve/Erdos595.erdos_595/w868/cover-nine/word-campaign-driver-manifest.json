@@ -3,14 +3,17 @@
   "status": "PREPARED_UNVERIFIED",
   "component": "Portable indexed numerical certificate campaign",
   "source_file": "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
-  "source_sha256": "92546df296a6cf6a52e600400c7ff4806f79c94f7237a9ad9268211383a0910f",
-  "source_utf8_bytes": 23732,
-  "evidence_parent_commit": "aec3a5410e2d22aeff9db0bd49291d0416549125",
+  "source_sha256": "b5c421f90719948cb55b3b9cb98474a48cd8a6b20b90a88948139b1902c8bf2c",
+  "source_utf8_bytes": 23939,
+  "evidence_parent_commit": "6a9dd85b5ebbbd7b4e71d404bd1a3cff008a43f3",
   "checker": {
     "repository_path": "research/math-fleet/workers/w868/ci/hosted_modules.py",
-    "sha256": "2a5e40a7de5e5d1d4d018eaffb736567adfb8dc61ca7e2d7bce24d2db82c5cb2",
+    "sha256": "9961679743c405c7f0a894531c139de845e53a80e70037439b4b397773dd9b61",
     "schema_version": 1,
-    "required_exponentiation_threshold": 1024
+    "required_exponentiation_threshold": 1024,
+    "jobs_option": "--jobs",
+    "default_jobs": 1,
+    "maximum_jobs": 4
   },
   "runtime": {
     "python_minimum": "3.10",
@@ -30,7 +33,9 @@
     "count": 2,
     "batch_size": 2,
     "maximum_batch_size": 32,
-    "generate_only": false
+    "generate_only": false,
+    "jobs": 1,
+    "maximum_jobs": 4
   },
   "files": {
     "manifest": "numeric-manifest.json",
@@ -118,6 +123,22 @@
       "--batch-size",
       "8",
       "--generate-only"
+    ],
+    [
+      "python3",
+      "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
+      "--evidence",
+      ".",
+      "--out-dir",
+      "/tmp/w868-word-pivot-index-check",
+      "--start",
+      "8056",
+      "--count",
+      "1",
+      "--batch-size",
+      "1",
+      "--jobs",
+      "4"
     ]
   ],
   "safeguards": [
@@ -131,5 +152,39 @@
     "Large generator argument lists travel in a recorded JSON file, avoiding host argv size limits.",
     "Only exact kernel success can set a numeric verified status; graph_result_verified stays false.",
     "No STATE or claim record is changed by this publication."
+  ],
+  "previous_prepared_source": {
+    "commit": "6edb2e75045f54a1b26b88a2108b1af74866547c",
+    "sha256": "92546df296a6cf6a52e600400c7ff4806f79c94f7237a9ad9268211383a0910f"
+  },
+  "change": "Expose --jobs 1..4 and pass it explicitly to the committed hosted checker.",
+  "production_constructor_smoke": [
+    {
+      "kind": "constant",
+      "index": 1241,
+      "core": 17045626528,
+      "count": 1,
+      "batch_size": 1,
+      "status": "PREPARED_PENDING_INDEXED_PRODUCTION_CHECK",
+      "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
+    },
+    {
+      "kind": "signed",
+      "index": 349,
+      "core": 12799764998,
+      "count": 1,
+      "batch_size": 1,
+      "status": "PREPARED_PENDING_INDEXED_PRODUCTION_CHECK",
+      "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
+    },
+    {
+      "kind": "pivot",
+      "index": 8056,
+      "core": 49308035104,
+      "count": 1,
+      "batch_size": 1,
+      "status": "PREPARED_PENDING_INDEXED_PRODUCTION_CHECK",
+      "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
+    }
   ]
 }
