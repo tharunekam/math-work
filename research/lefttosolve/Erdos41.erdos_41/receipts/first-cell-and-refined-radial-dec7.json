@@ -1,0 +1,70 @@
+{
+  "problem": "Erdos41.erdos_41",
+  "worker": "research/math-fleet/w48",
+  "checked_at_utc": "2026-12-07T09:50:40Z",
+  "toolchain": {
+    "version": "Lean 4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "tar_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "environment": {
+    "LD_LIBRARY_PATH": "/dev/shm/w16-core-lib-4331",
+    "LEAN_PATH": ".:/dev/shm/w16-lean-core-4331:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean"
+  },
+  "working_directory": "/tmp/w48-discrete-new",
+  "scope": "Finite algebra, integer floors, scalar separation. Whole rank-window and exact upstream statements have their own verification requirements.",
+  "checks": [
+    {
+      "module": "RmsFirstCellScalar",
+      "source_commit": "0393ed7cdaf572d07e2c961092bab43572603277",
+      "source_blob_sha1": "994869dd6247f9c4b3550f841270913f884dfbf1",
+      "source_sha256": "872562a56411ccfa22c9bc41026768ab62e5ecfcae22832bedb51cf83dede4a4",
+      "source_bytes": 727,
+      "public_olean_sha256": "418c49ab61c50a9d07a0c93c8c1f6db4733a333a6de2af04ffc65bb107db8ff3",
+      "public_olean_bytes": 11400,
+      "setup_sha256": "88b82113a170be5fa64da26c7dee42460c6ced2898cb4d20689393d34b0bb2e2",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup RmsFirstCellScalar.new.setup.json -j1 -M320 -DwarningAsError=true -o RmsFirstCellScalar.olean RmsFirstCellScalar.lean",
+      "combined_stdout_stderr": "'Erdos41.RmsFirstCellScalar.moment_value' does not depend on any axioms\n'Erdos41.RmsFirstCellScalar.separates' does not depend on any axioms\n'Erdos41.RmsFirstCellScalar.above_three_halves' does not depend on any axioms\n",
+      "exit_status": 0
+    },
+    {
+      "module": "RmsFirstCell",
+      "source_commit": "d7698ab6b33a5faa7d721fbb93251ce04a85e95d",
+      "source_blob_sha1": "50b910a7de9566b1389e18d7f518f071f80fd50e",
+      "source_sha256": "a93607543f7aa5e15ebcaa5d5f6aa40432417dc803ddc3fdbcc4eb1ce9aeba70",
+      "source_bytes": 1472,
+      "public_olean_sha256": "6a5dc105fd704231f36bf9d86899773d95c8c6a326475d4747b78f0205dbcd52",
+      "public_olean_bytes": 21888,
+      "setup_sha256": "b3d5217c73804eb075b6da3bff5eea1d7dce7b357ef3a8f2d846d066c1ad0662",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup RmsFirstCell.new.setup.json -j1 -M320 -DwarningAsError=true -o RmsFirstCell.olean RmsFirstCell.lean",
+      "combined_stdout_stderr": "'Erdos41.RmsFirstCell.cell' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RmsFirstCell.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0
+    },
+    {
+      "module": "IntegerRadialCharge",
+      "source_commit": "15c3a9baf4d7d6429a6282f2887310baf182f849",
+      "source_blob_sha1": "d5db9c578b1278c992150512a2da0ac8bc979f5a",
+      "source_sha256": "55bdcf7a8a9a463ffca8aa70716ad27acb9916654afbe5a786ffc5c60cb369d0",
+      "source_bytes": 2964,
+      "public_olean_sha256": "5277e3a58eff4a882acf53a02ef9739ebacfa46619e80540850966b1386f623f",
+      "public_olean_bytes": 13320,
+      "setup_sha256": "96e420ae8cad7f0603a4976a63650312d52449f0aa4630840878630270cfb7ec",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup IntegerRadialCharge.new.setup.json -j1 -M320 -DwarningAsError=true -o IntegerRadialCharge.olean IntegerRadialCharge.lean",
+      "combined_stdout_stderr": "'Erdos41.IntegerRadialCharge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0
+    },
+    {
+      "module": "RefinedEllipticScalar",
+      "source_commit": "1ce97c689838c78fc5ebf99681d91e9d4e3327c2",
+      "source_blob_sha1": "85bb93912bf1133863a53fb483779059f44220be",
+      "source_sha256": "bb9323406aa8b05641cf172e275ab4f8e271a5d89ef6dcfa0513395ff521034b",
+      "source_bytes": 797,
+      "public_olean_sha256": "4724786bec8c8decbc58538749065dbfd7b60713776e53b46b238b44ae892642",
+      "public_olean_bytes": 24280,
+      "setup_sha256": "34490556c3e48a49b9e522e5c238f3e7a3ff0c4949ca10155558b16610bf8d88",
+      "command": "nice -n 10 timeout 180 /workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup RefinedEllipticScalar.kernel.setup.json -j1 -M180 -DwarningAsError=true -o RefinedEllipticScalar.olean RefinedEllipticScalar.lean",
+      "combined_stdout_stderr": "'Erdos41.RefinedEllipticScalar.five' does not depend on any axioms\n'Erdos41.RefinedEllipticScalar.rounding' does not depend on any axioms\n'Erdos41.RefinedEllipticScalar.separation' does not depend on any axioms\n",
+      "exit_status": 0
+    }
+  ]
+}
