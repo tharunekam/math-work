@@ -16,11 +16,11 @@ theorem diagonal_set {r : I → I → Prop} (wf : WellFounded r) (Q : I → Ultr
   classical
   let step (z : I) (prev : ∀ x, r x z → Prop) : Prop :=
     {x | ∃ h : r x z, prev x h} ∉ Q z
-  let A : Set I := fun z => wf.fix step z
+  let A : Set I := {z | wf.fix (C := fun _ : I => Prop) step z}
   refine ⟨A, ?_⟩
   intro z before
   have recEq : (z ∈ A) ↔ ({x | ∃ _h : r x z, x ∈ A} ∉ Q z) :=
-    Iff.of_eq (wf.fix_eq step z)
+    Iff.of_eq (wf.fix_eq (C := fun _ : I => Prop) step z)
   have eqSet : {x | ∃ _h : r x z, x ∈ A} = {x | r x z} ∩ A := by
     ext x
     exact ⟨fun ⟨h,ha⟩ => ⟨h,ha⟩, fun ⟨h,ha⟩ => ⟨h,ha⟩⟩
@@ -59,6 +59,8 @@ theorem equal_endpoint_marginals (G : SimpleGraph I) (U : Ultrafilter (I × I ×
     apply mem_of_superset (all (fun _ y => bit y) (fun _ x => bit x))
     rintro ⟨x,y,z⟩ ⟨_,_,_,_,_,left,right⟩
     change x ∈ A ↔ z ∈ A
+    change bit x = bit y at right
+    change bit y = bit z at left
     rw [← detects x, ← detects z, right.trans left]
   constructor
   · intro h
@@ -87,9 +89,12 @@ theorem no_maximum_disintegration (wf : WellFounded ((· < ·) : I → I → Pro
   intro A
   have outer : {t : I × I × I | t.2.2 ∈ A} ∈ U ↔ A ∈ P := by
     rw [mixture]
-    have h : {z : I | {p : I × I | (p.1,p.2,z).2.2 ∈ A} ∈ K z} = A := by
+    change {z : I | {_p : I × I | z ∈ A} ∈ K z} ∈ P ↔ A ∈ P
+    have h : {z : I | {_p : I × I | z ∈ A} ∈ K z} = A := by
       ext z
-      by_cases hz : z ∈ A <;> simp [hz]
+      by_cases hz : z ∈ A
+      · simpa [hz] using (show (Set.univ : Set (I × I)) ∈ K z from Filter.univ_mem)
+      · simp [hz]
     rw [h]
   exact outer.symm.trans ((equal_endpoint_marginals G U all A).symm.trans
     (mixture {t | t.1 ∈ A}))
