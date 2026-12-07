@@ -21,6 +21,7 @@ private theorem supported_sum {V : Type*} [AddCommMonoid V] (F : ℕ → V)
   apply off
   simpa only [mem_filter,hj,true_and] using h
 
+set_option maxHeartbeats 1600000 in
 /-- Summing the exact geometrized fibers bounds the correlation and its
 signed integer moment on the original, unclipped cyclic row. -/
 theorem cyclic_row_bound {M L r W : ℕ} (χ : ℕ → Fin 2) {θ X η : ℝ}
