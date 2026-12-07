@@ -22,8 +22,10 @@ private theorem prime_chart (n j : ℤ) (p k : ℕ) [Fact p.Prime] (h : solubleA
     obtain ⟨a,ha⟩ : ∃ a : ℤ, 2*a+1-j=r := ⟨(j+r-1)/2,by omega⟩
     obtain ⟨c,hc⟩ : ∃ c : ℤ, 2*c+1=z := ⟨(z-1)/2,by omega⟩
     refine ⟨(a:ZMod m),(c:ZMod m),?_⟩
-    have ha' : (2:ZMod m)*(a:ZMod m)+1-(j:ZMod m)=(r:ZMod m) := by exact_mod_cast ha
-    have hc' : (2:ZMod m)*(c:ZMod m)+1=(z:ZMod m) := by exact_mod_cast hc
+    have ha' : (2:ZMod m)*(a:ZMod m)+1-(j:ZMod m)=(r:ZMod m) := by
+      simpa using congrArg (fun t : ℤ => (t : ZMod m)) ha
+    have hc' : (2:ZMod m)*(c:ZMod m)+1=(z:ZMod m) := by
+      simpa using congrArg (fun t : ℤ => (t : ZMod m)) hc
     simpa only [expression,ha',hc'] using hh
   · have hc : Nat.Coprime 2 m := by
       simpa [m] using Nat.coprime_pow_primes 1 (k+1) Nat.prime_two (Fact.out : p.Prime) (Ne.symm hp)
@@ -47,7 +49,7 @@ theorem all_modular (n j : ℤ) (h : ∀ (p : ℕ) [Fact p.Prime], divisorTest n
   refine Nat.recOnPosPrimePosCoprime (motive := fun v => v≠0 → modular n j (ZMod v))
     ?_ (fun h0 => (h0 rfl).elim) ?_ ?_ m hm
   · intro p e hp he _
-    letI : Fact p.Prime := ⟨hp⟩
+    let _ : Fact p.Prime := ⟨hp⟩
     obtain ⟨k,rfl⟩ : ∃ k, e=k+1 := ⟨e-1,by omega⟩
     exact prime_chart n j p k ((integral_prime_powers_iff n j p).mpr (h p))
   · intro _
@@ -76,7 +78,7 @@ theorem expression_eq (n j a c : ℤ) :
 
 /-- Congruence solvability in the original integral square-pyramidal coordinates, with a+b+1=j. -/
 def allCongruences (n j : ℤ) : Prop :=
-  ∀ m : ℕ, 0<m → ∃ a c : ℤ, (m:ℤ) ∣ pyr a+pyr (j-a-1)+pyr c-n
+  ∀ (m : ℕ) (_hm : 0 < m), ∃ a c : ℤ, (m : ℤ) ∣ pyr a + pyr (j-a-1) + pyr c - n
 
 theorem from_divisor_tests (n j : ℤ)
     (h : ∀ (p : ℕ) [Fact p.Prime], divisorTest n j p) : allCongruences n j := by
