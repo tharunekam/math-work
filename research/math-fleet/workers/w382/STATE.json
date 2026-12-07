@@ -2664,15 +2664,15 @@
   "protected_current": {
     "generation": 3,
     "run_id": "w382-erdos142-interval90",
-    "expires_at": "2026-12-07T22:10:18Z",
-    "registry_commit": "0aabd198532a3ae854c13f7a09009ee08e3b7185",
-    "receipt": "research/math-fleet/workers/w382/checker/guarded-heartbeat-bilateral.json",
+    "expires_at": "2026-12-07T23:13:42Z",
+    "registry_commit": "8f1c2fe9c2f0fff2b59957da0dbafc821e283b2e",
+    "receipt": "research/math-fleet/workers/w382/checker/guarded-heartbeat-contiguous-ends.json",
     "checkpoint": {
-      "commit": "67c8d7c29a5d8febf7e253935653106927e6d55a",
-      "path": "research/math-fleet/workers/w382/native/forty-with-fourteen-even/bilateral/pairs.json"
+      "commit": "ef1cd7d1129164a021e808093a85f9155a7d9ee6",
+      "path": "research/math-fleet/workers/w382/native/outer-tail/both-ends/result.json"
     },
-    "validation": "The historical 219086-byte planner output reproduced exactly. The current main planner, registry state, legacy state and immutable checkpoint were verified before the guarded write and its live readback.",
-    "revision": 4474,
+    "validation": "The previous 219289-byte registry output was reproduced exactly, followed by current planner/blob and legacy checks, immutable checkpoint validation, pre-update blob readback, expected-SHA guarded update and live readback.",
+    "revision": 4491,
     "acquisition": "81a4c067a6472a54a347e4792979e90d6cfc00af",
     "original_replay": 146603869401,
     "guarded_commit": "8c2e6c6e505fbeac19998260a5c0fadfc3b106d7"
@@ -4051,5 +4051,61 @@
       "verdict": "PENDING"
     },
     "other_seeds_candidate": "aec2415142e966f6bb86074a682dc660312d41cc"
+  },
+  "contiguous_outer_fourteen": {
+    "population_bounds": {
+      "one_sided": 40,
+      "two_sided": 40
+    },
+    "one_sided": {
+      "right_halves": 35373,
+      "nodes": 10165153,
+      "commit": "0e77fc4ab416db42234090bba03c87b27ea4930b",
+      "evidence": "exhaustive numerical decision for every right size"
+    },
+    "right20": {
+      "words": 8445,
+      "opposite21": 0,
+      "opposite20_positive": 69,
+      "balanced40": 175,
+      "commit": "4b54bdd5a573d36963b86466a1dbb33e09f5ae66"
+    },
+    "both_ends": {
+      "attainers": 54,
+      "roots": 144,
+      "nodes": 31824,
+      "binary_bytes": 115064,
+      "native": "6690dbdd42a8c40030735c8ee4dfe9daf40c2a44",
+      "kernel_source": "ef1cd7d1129164a021e808093a85f9155a7d9ee6",
+      "kernel": 47925970409,
+      "status": "PENDING"
+    },
+    "sparse_left": {
+      "eligible": 2743730,
+      "physical_pairs": 0,
+      "commit": "a8b0628b40ebd23872383283e0f32d0cf6e2f9bb",
+      "kernel_reduction": 47924046928
+    }
+  },
+  "physical_coverage_checkpoint": {
+    "H1": {
+      "commit": "0fc0fae84c625d4036af2943fe09d09f626d98a8",
+      "eligible_left": 1271022,
+      "after_cut": 33840,
+      "right_free_terminals": 89,
+      "after_reverse_crossing": 0,
+      "lean_coverage": "PENDING"
+    },
+    "H2": {
+      "commit": "ab1c2e99f0f616c033765902bddb9e001938b80e",
+      "left_catalogue": 265779,
+      "compatible_near": 10235608,
+      "closed_by_masked20_and_suffix23": 10221713,
+      "obstructed_by_small_tree": 13895,
+      "tree_nodes": 53201,
+      "largest_tree": 25,
+      "physical_survivors": 0,
+      "lean_coverage": "PENDING"
+    }
   }
 }
