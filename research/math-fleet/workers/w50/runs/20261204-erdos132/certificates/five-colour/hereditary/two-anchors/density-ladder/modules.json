@@ -1,0 +1,418 @@
+{
+  "lean": "4.33.1",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "required": [
+    "Erdos132.KneserAngular.exists_stabilizer",
+    "Erdos132.PhysicalCircleDensityLadder.reconstruct",
+    "Erdos132.PhysicalCircleDensityLadder.three_fifths",
+    "Erdos132.CirclePhaseReconstruction.reconstruct"
+  ],
+  "modules": [
+    {
+      "module": "MiscYD.AddCombi.Kneser.MulStab",
+      "sha256": "8f6872914a8830fb89b8ff39fc609ef79cb16221ba4f45cc0ac0c6fee4bc7608",
+      "repo": "YaelDillies/misc-yd",
+      "ref": "8bf8e09b1d7f5175b4e7ac17d5db59176752eb7b",
+      "path": "MiscYD/AddCombi/Kneser/MulStab.lean",
+      "imports": [
+        "Mathlib.Algebra.Pointwise.Stabilizer",
+        "Mathlib.GroupTheory.Coset.Card",
+        "Mathlib.GroupTheory.GroupAction.Blocks",
+        "Mathlib.GroupTheory.GroupAction.Quotient"
+      ]
+    },
+    {
+      "module": "MiscYD.AddCombi.Kneser.Kneser",
+      "sha256": "f5eceed195ab0b909510eaceb010c856e3a25c25331ff94149527f3d6cf89789",
+      "repo": "YaelDillies/misc-yd",
+      "ref": "8bf8e09b1d7f5175b4e7ac17d5db59176752eb7b",
+      "path": "MiscYD/AddCombi/Kneser/Kneser.lean",
+      "imports": [
+        "Mathlib.Algebra.Ring.Divisibility.Basic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Linarith",
+        "MiscYD.AddCombi.Kneser.MulStab"
+      ]
+    },
+    {
+      "module": "ThreeAngularCosets",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "6a7a99b6b879278ce49afeb37b5c271cbbedad2eea48fdc7108c90338e981dda",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-phase-density/ThreeAngularCosets.lean",
+      "imports": [
+        "Mathlib.Combinatorics.Additive.VerySmallDoubling",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "IncidenceBudget",
+      "repo": "tharunekam/math-work",
+      "ref": "e27092fdbc5980831f626931a15f1a883f8d4f67",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "sha256": "d3c47dc0e057f56c137f1783eccda58eced8e5c7706c59e4c0e734246e157d7b",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "role": "prerequisite",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "CircleIncidence",
+      "repo": "tharunekam/math-work",
+      "ref": "e27092fdbc5980831f626931a15f1a883f8d4f67",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "sha256": "2f9282e2ed6d16fec21e0676a37f97f1acbdd131a50d7af4610f0b4285ac4207",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "role": "prerequisite",
+      "imports": [
+        "IncidenceBudget",
+        "Mathlib.Geometry.Euclidean.Sphere.Basic",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "OMAStatements.S_erdos_132",
+      "repo": "lefttosolve2/open-math-agents",
+      "ref": "fd56bd4e7fe6894aac9b412cd5ccce3ece352e42",
+      "path": "statements/erdos-132.lean",
+      "sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+      "blob": null,
+      "role": "canonical original",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "CollinearRare",
+      "repo": "tharunekam/math-work",
+      "ref": "e27092fdbc5980831f626931a15f1a883f8d4f67",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "sha256": "94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "role": "prerequisite",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "module": "SeparatedCircles",
+      "repo": "tharunekam/math-work",
+      "ref": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "sha256": "f5d96c5230d346b344c946474bdb1b882a97c1de28f1510405ac2241a084f76f",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "role": "prerequisite",
+      "imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "TwoRingGeometry",
+      "repo": "tharunekam/math-work",
+      "ref": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "sha256": "d4b72d02f863751bcc521328ae38f7525193151acf088a59e80d4185711f7f40",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "role": "prerequisite",
+      "imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "module": "PinnedIncidences",
+      "repo": "tharunekam/math-work",
+      "ref": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "sha256": "5bf373976ca4b9becc97bbd3fea9a7df13f4c457f47ccbbf1f06fcd48248bada",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "role": "prerequisite",
+      "imports": [
+        "TwoRingGeometry",
+        "Mathlib.Data.Fintype.EquivFin"
+      ]
+    },
+    {
+      "module": "RegularRingCoordinates",
+      "repo": "tharunekam/math-work",
+      "ref": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCoordinates.lean",
+      "sha256": "5ee7b0f6abcb9724da2d6bbffdbaa1d22c8a99aaf8acbfcfd0e4028dc02b28da",
+      "blob": "e51c78246ae0b9c6fe0185a493f44c4302fa469f",
+      "role": "prerequisite",
+      "imports": [
+        "TwoRingGeometry",
+        "Mathlib.RingTheory.RootsOfUnity.Complex"
+      ]
+    },
+    {
+      "module": "ConcyclicChordProduct",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/ConcyclicChordProduct.lean",
+      "sha256": "b0fe9c51165902294fb49a57541355c2233940a1eafe1b7fe0b84f8fced7d03c",
+      "blob": "355c247cfd9c7e2d5015ad4f81751bb633d6d9e0",
+      "role": "new",
+      "imports": [
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "RegularCoreRecognition",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/RegularCoreRecognition.lean",
+      "sha256": "c176d9cf74b7461521dedd2097b354fbf88690fbb6435e349825850197666412",
+      "blob": "3f4bbd59e5f13fbb71b2006f7ed9d39e4fd01581",
+      "role": "new",
+      "imports": [
+        "PinnedIncidences",
+        "RegularRingCoordinates",
+        "ConcyclicChordProduct"
+      ]
+    },
+    {
+      "module": "CircleMajority",
+      "repo": "tharunekam/math-work",
+      "ref": "8ca6993a9a006f69b544e6b4b966c69638c7241c",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/CircleMajority.lean",
+      "sha256": "320ebb2623cd0df34ec9f135909b074014725f2eb95f7fb68db590ca14f744d2",
+      "blob": "56d97bb49365ba8c28a9d8e1a7f656438cfd67ff",
+      "role": "prerequisite",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "CircleRootEnclosure",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/CircleRootEnclosure.lean",
+      "sha256": "de60ee3bfadbbe00d148e3d283a9d7460f68ab9c02e3ec2fd32fd87ccebaeeb4",
+      "blob": "f7e702d0e772ceb99ad6a149b51218d6437835e0",
+      "role": "new",
+      "imports": [
+        "RegularCoreRecognition",
+        "CircleMajority"
+      ]
+    },
+    {
+      "module": "AngularCosetStructure",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "ea57b55162eddd78b729c0296656c8fb833b6a8c4d2753b218362ae73d306f23",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-phase-density/AngularCosetStructure.lean",
+      "imports": [
+        "ThreeAngularCosets",
+        "CircleRootEnclosure"
+      ]
+    },
+    {
+      "module": "CircleDensityLadder",
+      "sha256": "4f803045373440f7fb11b93a3197a50e221196fbdec006c6eda305c2f477162d",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "imports": [
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/density-ladder/CircleDensityLadder.lean"
+    },
+    {
+      "module": "AngularStabilizer",
+      "sha256": "043a8bd83d44e6b57bd9d0240d265d28a647761e4e211e603f8dc1802c657c96",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "imports": [
+        "AngularCosetStructure",
+        "CircleDensityLadder"
+      ],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/density-ladder/AngularStabilizer.lean"
+    },
+    {
+      "module": "KneserAngular",
+      "sha256": "59d187183d7f7a8fcd21ce051dd1c70aa64b82b9069ac91e7380fe83960b6626",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "imports": [
+        "MiscYD.AddCombi.Kneser.Kneser",
+        "AngularStabilizer"
+      ],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/density-ladder/KneserAngular.lean"
+    },
+    {
+      "module": "CircleOrderSix",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/sharp-optional-center/CircleOrderSix.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "4f88789c0739705ab44e8568b00e6a66ef405a92e7d87dc91e98d9ddaa119663",
+      "imports": [
+        "CircleRootEnclosure"
+      ]
+    },
+    {
+      "module": "CircleSharpDefect",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/sharp-optional-center/CircleSharpDefect.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "2855cf8d758bc576e4003a73c428832e419481e79efc43aac53b26073f77fe83",
+      "imports": [
+        "CircleOrderSix"
+      ]
+    },
+    {
+      "module": "FrequencyBudget",
+      "repo": "tharunekam/math-work",
+      "ref": "e27092fdbc5980831f626931a15f1a883f8d4f67",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "sha256": "18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b",
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0",
+      "role": "prerequisite",
+      "imports": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "OddRareMass",
+      "repo": "tharunekam/math-work",
+      "ref": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OddRareMass.lean",
+      "sha256": "b6c0de2e9732c3957bb99886859371b15deb8aa1d97244272c1b26d8abc3c9f9",
+      "blob": "bdb611273bb2ef9154a5024b44f8da9b807dc7c2",
+      "role": "prerequisite",
+      "imports": [
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "module": "AngularChordMultiplicity",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/AngularChordMultiplicity.lean",
+      "sha256": "e81fb18c85d3fc5cc76ef244ca48b02c69ae6be6caf73ff7d8a3c72fd5c692ae",
+      "blob": "fb01e1e3c7e00595957afd43f541c5183cd0389a",
+      "role": "new",
+      "imports": [
+        "CircleRootEnclosure",
+        "OddRareMass"
+      ]
+    },
+    {
+      "module": "OldSpokeLower",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/OldSpokeLower.lean",
+      "sha256": "842f81653d3c1e5344712c75c040c6b452f53036281c63cad18d35a75f2cf980",
+      "blob": "48205de26d74a958a651cafdd193e291d58ba61e",
+      "role": "new",
+      "imports": [
+        "AngularChordMultiplicity"
+      ]
+    },
+    {
+      "module": "IndexedCircleSpokes",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/IndexedCircleSpokes.lean",
+      "sha256": "3c30caa22001a9241d5905a70dc69b208163a29381ab6646aca4b3f416990532",
+      "blob": "9a6be90aafc88c8dc9ac93e082ff65261102a7a6",
+      "role": "new",
+      "imports": [
+        "OldSpokeLower"
+      ]
+    },
+    {
+      "module": "OldSpokeCosines",
+      "repo": "tharunekam/math-work",
+      "ref": "026a458c45cf66909347c21d1c1285a80a7cb9c5",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/all-odd-regular/OldSpokeCosines.lean",
+      "sha256": "3ae9c683887dd5418e6a6e8b65054deffa6af1225eaf234e5321c137a549d083",
+      "blob": "66625714bed2bf626ed40c7dc977211c2c906d9e",
+      "role": "new",
+      "imports": [
+        "IndexedCircleSpokes",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg"
+      ]
+    },
+    {
+      "module": "RegularCircleWitness",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/sharp-optional-center/RegularCircleWitness.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "09c2e7c0bcf3ea4efa5c8ba0cf86f6f21af6d98c787dce849b198e362f6059b2",
+      "imports": [
+        "CircleSharpDefect",
+        "OldSpokeCosines"
+      ]
+    },
+    {
+      "module": "CircleCenterPairs",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/sharp-optional-center/CircleCenterPairs.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "ec9c388f1778b3347652ca7168e9702a1d17822feadb0af47f2b8a713acb44fc",
+      "imports": [
+        "CircleSharpDefect"
+      ]
+    },
+    {
+      "module": "OptionalCircleProfile",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/circle-minimizer-types/OptionalCircleProfile.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "6591c1b522a7793d14fa384ee1aefe79ab4109c8b96ef013016f58fbc6bc7f45",
+      "imports": [
+        "CircleCenterPairs",
+        "AngularChordMultiplicity"
+      ]
+    },
+    {
+      "module": "DenseRegularPolygon",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/circle-minimizer-types/DenseRegularPolygon.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "19104def203fc872ddd59768e4c20b7244e350307b673ed2097aec886de9be5a",
+      "imports": [
+        "RegularCircleWitness",
+        "OptionalCircleProfile"
+      ]
+    },
+    {
+      "module": "AngularGridCoordinates",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-phase-density/AngularGridCoordinates.lean",
+      "repo": "tharunekam/math-work",
+      "ref": "408aa49defd5e86fa55ac582caf0c74ebdddbcb7",
+      "sha256": "92ccae2941120132ab7dfcd0ba7c2af9b304fd7b7297f8bab968547b4e42908f",
+      "imports": [
+        "DenseRegularPolygon"
+      ]
+    },
+    {
+      "module": "CirclePhaseReconstruction",
+      "sha256": "c1ef6c7d4389433acecb44c3661e2c1599a563aa1155aa42a7835b3dc7260833",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "imports": [
+        "AngularStabilizer",
+        "AngularGridCoordinates"
+      ],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/density-ladder/CirclePhaseReconstruction.lean"
+    },
+    {
+      "module": "PhysicalCircleDensityLadder",
+      "sha256": "1f4f887e4ea106b728b33c8eb8afbe1b8cf51316e5d20013c92da2092ad9a364",
+      "repo": "tharunekam/math-work",
+      "ref": "HEAD",
+      "imports": [
+        "KneserAngular",
+        "CirclePhaseReconstruction"
+      ],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/density-ladder/PhysicalCircleDensityLadder.lean"
+    }
+  ]
+}
