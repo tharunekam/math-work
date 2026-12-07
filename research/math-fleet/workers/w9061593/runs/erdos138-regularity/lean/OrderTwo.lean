@@ -633,7 +633,12 @@ theorem cube_two (P : ℕ) (f : ZMod (P+1) → ℝ) :
           ∏ J : Finset (Fin 2), f (x + ∑ j ∈ J, h j) := by
   have h := cube_as_parallelograms (G := ZMod (P+1)) 0 f (fun _ x => f x)
     (by intro t x; simp)
-  simpa only [Finset.expect_const, normalized_cube_sum, cube_vertex_transport] using h.symm
+  have hconst (c : ℝ) : (𝔼 _t : Fin 0 → ZMod (P+1), c) = c := by
+    simp [Fintype.expect_eq_sum_div_card, Fintype.card_fun]
+  rw [hconst] at h
+  rw [← h, normalized_cube_sum]
+  apply congrArg (fun z : ℝ => (((P+1 : ℕ) : ℝ)^3)⁻¹ * z)
+  exact cube_vertex_transport (P := P) (s := 2) f
 
 /-- One density increment for the registered tolerance at length three. -/
 theorem at_three (M P : ℕ) (χ : ℕ → Fin 2) (hM : 0 < M) (hP : 2*M < P+1)

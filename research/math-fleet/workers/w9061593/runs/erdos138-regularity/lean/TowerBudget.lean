@@ -190,13 +190,14 @@ private theorem gain_exp_bound {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
   have hb : b = 128 * 2^k := by dsimp [b]; rw [pow_add]; ring
   have hdexp : 2^(d+10) ≤ 2*b := by
     have he : d+10 ≤ k+8 := by omega
-    have h : 2^(d+10) ≤ 2^(k+8) := Nat.pow_le_pow_right (by omega) he
-    rw [show k+8 = k+7+1 by omega, pow_succ] at h
-    simpa only [b, Nat.mul_comm] using h
+    calc
+      2^(d+10) ≤ 2^(k+8) := Nat.pow_le_pow_right (by omega) he
+      _ = 2^(k+7)*2 := pow_succ 2 (k+7)
+      _ = 2*b := Nat.mul_comm _ _
   have hsmall : 16+5*k ≤ 2^(k+3) := by rw [pow_add]; omega
   let e := (k+3)+(d+1+2^(d+10))
   have hge : 4 ≤ 2^e := by
-    have he : 2 ≤ e := by dsimp [e]; omega
+    have he : 2 ≤ e := (show 2 ≤ k+3 by omega).trans (Nat.le_add_right _ _)
     have hh : 2^2 ≤ 2^e := Nat.pow_le_pow_right (by omega) he
     simpa using hh
   have he : e+1 ≤ 3*b := by dsimp [e]; omega
