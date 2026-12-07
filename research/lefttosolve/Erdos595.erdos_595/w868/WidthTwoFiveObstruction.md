@@ -16,6 +16,16 @@ Assign every edge exactly two coordinates in increasing order, with the same req
 
 Two prescriptions conflict exactly when they are aᵣ and bᵣ for the same r. In a triangle, any two sides meet, so no conflicting pair occurs. All three can therefore be realized simultaneously, for example by setting their three 1-coordinates to 1 and all other coordinates to 0. In a quartet of vertices, the pair indexed by the unique missing vertex consists of two opposite sides; these two prescriptions disagree at cᵣ. Consequently **each of the ten triangles occurs for some assignment, but no assignment produces a K₄**. The accompanying Lean file checks the actual three-edge witnesses and the opposite-edge obstruction for arbitrary vertex order; it deduces the uniform four-vertex conclusion for an arbitrary Boolean assignment.
 
+## One three-coordinate template attains all three minima
+
+There is a sharper version of the example in which the six triangles through 0 are *all* the compatible triangles. Use source K₅, designate 0 as the centre, and place the other four vertices around the square 1,2,3,4. On just three ordered coordinates a<b<c give every spoke the pair (a,c), the four square sides the pair (a,b), and the two square diagonals the pair (b,c). Every pair still carries the same word (0,1).
+
+In an assignment, an active square side requires b=1; an active diagonal requires b=0. The graph induced on the leaves is thus a subgraph of either a four-cycle or a matching, both bipartite. No assignment supports a triangle wholly among the leaves, and adding the centre cannot create a K₄. Conversely the assignment (a,b,c)=(0,1,1) activates the four square sides together with all spokes; (0,0,1) activates both diagonals and all spokes. These two assignments already witness every possible triangle. Hence the full family of compatible unordered triangles is exactly the six through 0. It cannot be realized jointly by the four-spoke argument below.
+
+No obstruction can use at most two ordered coordinates. Indeed, the ground assignment `p(i) = (i ≠ 0)` satisfies every possible edge: with at most two coordinates, the strictly increasing 0-role/1-role pair, if it exists, can only be (0,1). All edges are therefore active at the same point. If every pointwise graph is K₄-free, the entire possible graph is K₄-free and represents all its own triangles by their usual endpoint pairs. This covers the zero- and one-coordinate cases as well.
+
+Thus one template attains all three lower bounds: **ten possible edges, six distinct compatible triangle constraints, and three coordinates**. These counts concern distinct unordered sides and triangles, irrespective of how many points realize them. The seven-coordinate construction above additionally shows that every triangle of K₅, not only the six spokes, can be individually compatible.
+
 ## Why even the six triangles through one vertex cannot be realized jointly
 
 A realization labels each possible edge by an edge of a simple target graph. The images of the three edges in every prescribed triangle must be the three distinct sides of one target triangle. There is no global injectivity requirement.
