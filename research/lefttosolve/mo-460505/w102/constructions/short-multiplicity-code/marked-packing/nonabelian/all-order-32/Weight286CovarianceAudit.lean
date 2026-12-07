@@ -1,0 +1,4 @@
+import Weight286Covariance
+#print axioms Weight286Covariance.two_outer_has_zero_minor
+#print axioms Weight286Covariance.determinants
+#print axioms Weight286Covariance.no_two_outer
