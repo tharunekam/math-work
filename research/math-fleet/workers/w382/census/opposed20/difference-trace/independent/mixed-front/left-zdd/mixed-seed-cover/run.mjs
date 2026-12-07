@@ -14,9 +14,10 @@ import {physicalUpper23,physicalCuts,physicalAudit} from './audit.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url)),zdd=dirname(here);
 const [mode,worker,begin='0',stop='127',specifiedTarget]=process.argv.slice(2);
-const target=specifiedTarget || (mode?.startsWith('hybrid') ? join(here,'hybrid','output') : join(here,'output'));
+const target=specifiedTarget || (mode==='partitions'?join(here,'partition-choice','output'):
+  (mode?.startsWith('hybrid')?join(here,'hybrid','output'):join(here,'output')));
 const first=Number(begin),last=Number(stop);
-if(!['audit','produce','hybrid','hybrid-audit'].includes(mode)||!worker||!Number.isInteger(first)||!Number.isInteger(last)||
+if(!['audit','produce','hybrid','hybrid-audit','partitions'].includes(mode)||!worker||!Number.isInteger(first)||!Number.isInteger(last)||
     first<0||first>=last||last>127)throw Error('mode, pinned footprint20 directory and range 0..127 required');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
@@ -37,7 +38,25 @@ for(const b of rawWords){gap+=(b&127)*place;if(b&128){place*=128;continue;}
 if(gap||place!==1||words.length!==33840)throw Error('incomplete survivor data');
 const cap=physicalUpper23();
 if(hash(cap)!=='511ce8dcfb0d3f8dddde86a7bafcba41d5185943ff7c9fc67d1538a937e3a110')throw Error('capacity table');
-if(mode==='hybrid'||mode==='hybrid-audit'){
+if(mode==='partitions'){
+  const {partitionObserver,encodeExceptions}=await import('./partition-choice/observer.mjs');
+  const observer=partitionObserver(),checker=physicalCuts(footprint.yes.map(r=>r[0]),cap,observer);
+  const verify=physicalAudit(tree,words,checker,observer.covered);
+  mkdirSync(target,{recursive:true});
+  for(let j=first;j<last;j++){
+    const name=String(j*65536).padStart(7,'0'),src=join(here,'output',name);
+    const r=json(src+'.json'),plan=Buffer.from(readFileSync(src+'.b64','utf8').trim(),'base64');
+    if(hash(plan)!==r.sha256)throw Error('source forest');
+    const result=verify.range(plan,r),choice=observer.take(),bytes=encodeExceptions(choice.records,r.lo);
+    if(choice.counts.seeds.reduce((a,b)=>a+b,0)!==result.shared_cuts||
+      choice.counts.words.reduce((a,b)=>a+b,0)!==result.mixed_words||
+      choice.counts.prefixes.reduce((a,b)=>a+b,0)!==result.geometric_work.physical_prefixes)throw Error('partition totals');
+    const info={lo:r.lo,hi:r.hi,counts:choice.counts,exceptions:choice.records.length,bytes:bytes.length,sha256:hash(bytes)};
+    writeFileSync(join(target,name+'.b64'),Buffer.from(bytes).toString('base64')+'\n');
+    writeFileSync(join(target,name+'.json'),JSON.stringify(info)+'\n');
+    console.log(JSON.stringify(info));
+  }
+}else if(mode==='hybrid'||mode==='hybrid-audit'){
   const up=Buffer.from(readFileSync(join(here,'upward','table.b64'),'utf8').trim(),'base64');
   if(hash(up)!=='053f8e20c4bfb26104dbf39589ada2637eaa295c1328a8a988118b1c19549192')throw Error('unary table');
   if(mode==='hybrid-audit'){

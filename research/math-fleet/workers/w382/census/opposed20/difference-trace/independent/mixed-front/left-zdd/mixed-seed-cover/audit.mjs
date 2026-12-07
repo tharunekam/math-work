@@ -48,7 +48,7 @@ function allowed(w,a,length){
   return ((1<<length)-1)&~forbid;
 }
 
-export function physicalCuts(positive,cap=physicalUpper23()){
+export function physicalCuts(positive,cap=physicalUpper23(),observer){
   const universe=1<<22,on=new Uint8Array(universe),q=crossingRows();
   if(q[1].length!==40||q[2].length!==121||q[3].length!==169)throw Error('crossing geometry');
   const pe=new Uint16Array(universe),po=new Uint16Array(universe);
@@ -72,7 +72,7 @@ export function physicalCuts(positive,cap=physicalUpper23()){
   const counts={seeds:0,empty_upward:0,candidates:0,physical_prefixes:0};
   const w=new Int32Array(3),conflict=new Int32Array(4);
   function excludes(seed){
-    counts.seeds++;
+    counts.seeds++;observer?.begin(seed);
     const lo=seed|0,hi=Math.floor(seed/2**32);
     let available=universe-1;
     for(const [l,h,mask] of q[3])if((lo&l)===l&&(hi&h)===h)available&=~mask;
@@ -92,7 +92,12 @@ export function physicalCuts(positive,cap=physicalUpper23()){
         w[0]=lo;w[1]=hi|(p<<13);w[2]=p>>>19;
         const near=allowed(w,45,22),far=allowed(w,67,23);
         if((near&p)!==p)throw Error('inconsistent physical prefix '+seed+','+p);
-        if(cap[near]+cap[far]>=20&&cap[near+(far%2)*2**22]+cap[far>>>1]>=20)return false;
+        const first=cap[near]+cap[far];
+        if(observer||first>=20){
+          const second=cap[near+(far%2)*2**22]+cap[far>>>1];
+          observer?.prefix(p,first,second);
+          if(first>=20&&second>=20)return false;
+        }
       }
     }
     return true;
@@ -100,7 +105,7 @@ export function physicalCuts(positive,cap=physicalUpper23()){
   return {excludes,counts};
 }
 
-export function physicalAudit(tree,bankWords,checker){
+export function physicalAudit(tree,bankWords,checker,covered){
   const {low,high,counts,level}=tree,root=low.length-1;
   const must=new Float64Array(low.length);
   for(let id=2;id<low.length;id++){
@@ -129,6 +134,7 @@ export function physicalAudit(tree,bankWords,checker){
       for(let j=a;j<stop;j++)if(((occupied[j>>>3]>>>(j&7))&1)!==1-tag)throw Error('bank partition');
       if(!tag){bankCount+=stop-a;return;}
       if(!checker.excludes(base+must[id]))throw Error('open physical seed '+(base+must[id]));
+      covered?.(base+must[id],a,stop);
       cuts++;mixedWords+=stop-a;maximum=Math.max(maximum,stop-a);
     }
     rec(root,0,0);if(at!==r.nodes||raw.length!==Math.ceil(at/4)||(at%4&&raw[raw.length-1]>>(2*(at%4))))throw Error('tag encoding');
