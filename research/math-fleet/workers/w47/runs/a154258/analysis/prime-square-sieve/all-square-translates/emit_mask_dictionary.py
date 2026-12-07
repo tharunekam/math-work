@@ -1,11 +1,13 @@
 """Compile the shared sparse displacement dictionary and a common original-offset grid."""
 import argparse,bisect,json
 from pathlib import Path
+from certified_menus import check_input
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('menus',type=Path)
 parser.add_argument('out',type=Path)
 args=parser.parse_args();out=args.out
+check_input(args.menus)
 fib=[0,1]
 while fib[-1]<2000001**2:fib.append(sum(fib[-2:]))
 sums={}
@@ -45,7 +47,7 @@ for i in range(r):
     name=f'SunAllMenuOrigin{i:02d}';originrows.append(name)
     if i<22:
         save(name,header([order[0]])+f'theorem origin_{i} : ∀ j : Fin {c}, OriginGrid.check 4000000 {c} {n} offset originIndex {i} j.val=true := by decide +kernel\n')
-    else:
+    elif i<25:
         save(name,header(['SunAllMenuFibonacci'])+f'''
 private theorem fast_{i} : ∀ j : Fin {c}, OriginGrid.checkUsing lookup 4000000 {c} {n}
     offset originIndex {i} j.val=true := by decide +kernel
@@ -53,6 +55,24 @@ theorem origin_{i} (j : Fin {c}) : OriginGrid.check 4000000 {c} {n} offset origi
   OriginGrid.from_lookup (fibonacci_value {i} (by decide))
     (fibonacci_value j.val (by have h:=j.isLt; omega)) (fast_{i} j)
 ''')
+    else:
+        sub=[]
+        for lo in range(0,c,3):
+            subname=f'{name}Cells{lo:02d}';sub.append(subname)
+            code=header(['SunAllMenuFibonacci'])
+            for j in range(lo,min(lo+3,c)):
+                code+=f'\ntheorem cell_{i}_{j} : OriginGrid.checkUsing lookup 4000000 {c} {n} offset originIndex {i} {j}=true := by decide +kernel\n'
+            save(subname,code)
+        order+=sub
+        s=header(sub)+f'''
+theorem origin_{i} (j : Fin {c}) : OriginGrid.check 4000000 {c} {n} offset originIndex {i} j.val=true := by
+  apply OriginGrid.from_lookup (fib:=lookup) (i:={i}) (j:=j.val)
+    (fibonacci_value {i} (by decide)) (fibonacci_value j.val (by have h:=j.isLt; omega))
+  have lim:=j.isLt
+'''
+        branches=tree(0,c,'  ',lambda j:f'exact cell_{i}_{j}')
+        s+='\n'.join(l.replace(' : i =',' : j.val =').replace(' : i<',' : j.val<').replace('subst i','rw [eq]') for l in branches)+'\n'
+        save(name,s)
 name='SunAllMenuOrigin';s=header(originrows)
 s+=f'''theorem origin_lookup (i j : Nat) (hi : 1<i) (hj : 1<j)
     (par : value i%2=1 ∨ value j%2=1) (low : value i+(value j)^2≤4000000) :

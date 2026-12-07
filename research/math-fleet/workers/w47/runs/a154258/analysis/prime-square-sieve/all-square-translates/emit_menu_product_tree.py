@@ -1,9 +1,11 @@
 """Link the numerically certified global product to the exact per-root prime menus."""
 import argparse, json, math
 from pathlib import Path
+from certified_menus import check_input
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("menus",type=Path);p.add_argument("out",type=Path);args=p.parse_args();out=args.out
+check_input(args.menus)
 rows=[]
 for line in args.menus.open():
     m,*ds=map(int,line.split())
@@ -27,18 +29,30 @@ for start_idx in range(0,len(chunks),8):
         value=math.prod(row[2] for row in chunks[i])
         s+=f"\ndef chunk{i} : Nat := 0x{value:x}\n"
     write(n,s);order.append(n)
-n='SunMenuAllProducts';s=start(order)
-def node(l,r):
-    global s
-    if r==l+1:return f"chunk{l}"
-    cut=(l+r)//2;a=node(l,cut);b=node(cut,r);n=f"node_{l}_{r}"
-    s+=f"\ndef {n} : Nat := {a}*{b}\n"
-    s+=f"theorem left_{l}_{r} : {a}∣{n} := Nat.dvd_mul_right _ _\n"
-    s+=f"theorem right_{l}_{r} : {b}∣{n} := Nat.dvd_mul_left _ _\n"
-    return n
-root=node(0,len(chunks))
-s+=f"\ndef allProducts : Nat := {root}\n"
-write(n,s);order.append(n)
+def node_name(lo,hi):return f'node_{lo}_{hi}' if hi>lo+1 else f'chunk{lo}'
+def node_facts(lo,hi):
+    mid=(lo+hi)//2
+    n=node_name(lo,hi);a=node_name(lo,mid);b=node_name(mid,hi)
+    return (f'\ndef {n} : Nat := {a}*{b}\n'
+            f'theorem left_{lo}_{hi} : {a}∣{n} := Nat.dvd_mul_right _ _\n'
+            f'theorem right_{lo}_{hi} : {b}∣{n} := Nat.dvd_mul_left _ _\n')
+def inner(lo,hi):
+    if hi==lo+1:return ''
+    mid=(lo+hi)//2
+    return inner(lo,mid)+inner(mid,hi)+node_facts(lo,hi)
+def tree(lo,hi):
+    n=f'SunMenuProductNode{lo:03d}To{hi:03d}'
+    if hi-lo<=16:
+        imps=sorted({seqname(i) for i in range(lo,hi)})
+        body=inner(lo,hi)
+    else:
+        mid=(lo+hi)//2
+        imps=[tree(lo,mid),tree(mid,hi)]
+        body=node_facts(lo,hi)
+    write(n,start(imps)+body);order.append(n);return n
+root_module=tree(0,len(chunks))
+n='SunMenuAllProducts'
+write(n,start([root_module])+f'\ndef allProducts : Nat := {node_name(0,len(chunks))}\n');order.append(n)
 def membership(i):
     l,r=0,len(chunks)
     steps=[]

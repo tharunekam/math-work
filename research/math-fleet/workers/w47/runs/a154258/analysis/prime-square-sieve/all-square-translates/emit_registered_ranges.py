@@ -1,11 +1,13 @@
 """Convert checked prime menus into exact square-clause statements for complete intervals of roots."""
 import argparse,bisect,json,math
 from pathlib import Path
+from certified_menus import check_input
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('menus',type=Path);p.add_argument('dictionary',type=Path);p.add_argument('out',type=Path)
 p.add_argument('--from-group',type=int,default=0);p.add_argument('--groups',type=int)
 a=p.parse_args();out=a.out
+check_input(a.menus)
 source=json.loads(a.dictionary.read_bytes());offsets=source['offsets']
 lookup={d:(mask,module) for d,mask,module in source['entries']}
 data=[(line[0],line[1:]) for line in (list(map(int,v.split())) for v in a.menus.open())]
