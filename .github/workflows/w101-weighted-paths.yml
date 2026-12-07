@@ -1,0 +1,100 @@
+name: Check weighted oblong path certificates
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: [.github/workflows/w101-weighted-paths.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SOURCE_DIR: research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/contact-deformation/n52-global-cpsat/fixed-order-search
+      SOURCE_REV: dab2c18675ab2ed0f3466c96dd2cc357c0186dd5
+      FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      UPSTREAM_REV: 43b93376863504b013d32a228979b5b85199cabd
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dab2c18675ab2ed0f3466c96dd2cc357c0186dd5
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/contact-deformation/n52-global-cpsat/fixed-order-search/slot-assignments/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/contact-deformation/n52-global-cpsat/fixed-order-search/skyline-frontiers-v4-6960000.json
+      - name: Replay all fixed-order certificates with Node
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C work rev-parse HEAD | tee results/source-revision
+          test "$(cat results/source-revision)" = "$SOURCE_REV"
+          node --version | tee results/node-version
+          node "work/$SOURCE_DIR/slot-assignments/verify.mjs" | tee results/replay.log
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 43b93376863504b013d32a228979b5b85199cabd
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/mo-314229.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile the weighted path bound against the registered oblong dimensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          git -C upstream rev-parse HEAD | tee results/upstream-revision
+          git -C formal rev-parse HEAD | tee results/formal-conjectures-revision
+          test "$(cat results/upstream-revision)" = "$UPSTREAM_REV"
+          test "$(cat results/formal-conjectures-revision)" = "$FC_REV"
+          mkdir -p modules/OMAStatements
+          cp upstream/statements/mo-314229.lean modules/OMAStatements/S_mo_314229.lean
+          cp "work/$SOURCE_DIR/slot-assignments/WeightedPaths.lean" modules/
+          echo 'bc55b1625cf997f5bce3a42712b4a7ab9b1383d68d50cd04ac28692b3ace23c0  modules/OMAStatements/S_mo_314229.lean' | sha256sum --check
+          echo '1edb6d77e1a3b8f596afb672e419a6e382bcf64511adde03026ab32a9db89726  modules/WeightedPaths.lean' | sha256sum --check
+          sha256sum modules/WeightedPaths.lean modules/OMAStatements/S_mo_314229.lean > results/sources.sha256
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$root/results/lean-version"
+          lake exe cache get >"$RUNNER_TEMP/math-cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/math-cache.log"; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$root/results/mathlib-revision"
+          test "$(cat "$root/results/mathlib-revision")" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$root/modules:$(lake env printenv LEAN_PATH)"
+          cd "$root/modules"
+          lean -j1 -o OMAStatements/S_mo_314229.olean OMAStatements/S_mo_314229.lean >"$root/results/registered-import.log" 2>&1
+          echo 'lean -j1 -DwarningAsError=true -o WeightedPaths.olean WeightedPaths.lean' | tee "$root/results/command"
+          rc=0
+          lean -j1 -DwarningAsError=true -o WeightedPaths.olean WeightedPaths.lean >"$root/results/stdout" 2>"$root/results/stderr" || rc=$?
+          echo "$rc" >"$root/results/exit"
+          cat "$root/results/stdout" "$root/results/stderr"
+          test "$rc" = 0
+          python3 - "$root/results/stdout" <<'PY'
+          import pathlib, re, sys
+          out = pathlib.Path(sys.argv[1]).read_text()
+          match = re.search(r"'OblongPacking\.WeightedPaths\.weighted_path_cut' depends on axioms:\s*\[([^\]]*)\]", out)
+          if not match:
+              assert "'OblongPacking.WeightedPaths.weighted_path_cut' does not depend on any axioms" in out
+          else:
+              axioms = {entry.strip() for entry in match[1].split(",") if entry.strip()}
+              assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, axioms
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: weighted-paths-verification
+          path: results/
+          if-no-files-found: error
