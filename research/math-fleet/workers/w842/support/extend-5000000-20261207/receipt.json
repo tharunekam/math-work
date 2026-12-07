@@ -1,0 +1,28 @@
+{
+  "scope": "New computational coverage only; owner integration and native Lean pending.",
+  "source_commit": "9774c87a05b1dda36b491f89a84f861afc1aa2d3",
+  "previous_support": "f9d5011c08b774654dde413ef41303bc25244097",
+  "source_blob": "248705041f94dbf549924b8def75d092d223d926",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build": "g++ -O3 -std=c++17 -Wall -Wextra extend.cpp -o extend",
+  "command": "/usr/bin/time -f 'elapsed=%e user=%U system=%S exit=%x' -o timings.txt timeout 35 ./extend 5499999 5000000 1800 >stdout.txt 2>stderr.txt",
+  "exit": 0,
+  "elapsed_seconds": 12.01,
+  "user_seconds": 11.91,
+  "system_seconds": 0.09,
+  "lower": 5000000,
+  "upper": 5499999,
+  "rows": 172,
+  "bands": 860,
+  "crt_candidates": 165800380,
+  "source_sha256": "30567e8dc5c582fda2919e937e25ea861f722558fa997adf7fe5d5dd62276a2a",
+  "stdout_sha256": "67174c8ef55bc8d2b767d37d459f05ce23a52dfec57947bd5b87735dda8f7fd2",
+  "git_blobs": {
+    "extend.cpp": "248705041f94dbf549924b8def75d092d223d926",
+    "stdout.txt": "9caa98b0971e0e245e1645d7dabd0ff68bd81789",
+    "stderr.txt": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "timings.txt": "2cd5fe9cc07ad0d644fcf3dfd0f67015027a3e5f",
+    "exit.txt": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+  },
+  "method": "Exact previous C++ verifier; disjoint interval. Depends on integrated ratio-400, ratio-512 and different-residue theorems plus earlier support intervals. Original construction attribution retained (Stacey–Weidl, Ranđelović, @ordinarybob, @Air-crypto, @i-qedaudit and W842 contributors)."
+}
