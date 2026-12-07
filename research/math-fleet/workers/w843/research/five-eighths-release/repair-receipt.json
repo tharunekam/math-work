@@ -1,0 +1,28 @@
+{
+  "checked_base": "4b7cf0041cbc4a0c3e8274dbe81208c7b68287f4",
+  "staged_commit": "fe41127f5dc868446fcd373350a431bf28a2723c",
+  "staged_tree": "0abf426b603680f40c97264b3174ddddccac312e",
+  "all_files": {
+    "Reduction": "6ccecd1c61a7917f93f97794e4f4a866e74cff6b",
+    "H1": "2b3d27ee11a84e0cf521d46402656a9ea2aa49ab",
+    "H2": "1bb7c35b24f8b33619f27caaef8d469a4e5661e8",
+    "H3": "18f6f2908743f22e61536570246d8aef8983e88d",
+    "H4": "f8af1bf06e6727be54165aa53f19424cc4ee585d"
+  },
+  "original_failures": {
+    "H4": {
+      "run": 47693613062,
+      "artifact": 16015844498,
+      "artifact_sha256": "e960042f4d4ef94d09ab1e94756d5f1392837974f03daf7c1757045fb61a8829",
+      "file_blob": "c038587dfb2023183f867fa3a70f167bbc5c7d5d",
+      "verdict": "rejected",
+      "diagnostic": "line 10195 did not unfold ShortWindow before eventually_atTop; one duplicated local namespace warning"
+    }
+  },
+  "repairs": [
+    "Explicitly unfold ShortWindow at the one original failing rewrite in the SummedZeros.variation proof.",
+    "Rename the inner Fleet687.Analysis namespace to Analysis and update its five relative references."
+  ],
+  "status": "Passed the original checker linter on all five exact source files; official kernel results for this clean five-file head are pending. H2/H3 are the exact previously accepted bytes. The shared proposed R2 is absent on this base.",
+  "lint_sha256": "cb2eddd055a0303778a04c1114e1c59d67015dd51f2d2fc44427fc00870ac240"
+}
