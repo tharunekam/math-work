@@ -1,0 +1,57 @@
+{
+  "original_run": 47732428995,
+  "original_job": 146344657147,
+  "original_receipt": "07dfb20a7c8c28bc1936fa9daaff0361eb981c13",
+  "original_artifact": 16083069001,
+  "original_artifact_sha256": "db94d3095e9e5018e9a47bcbf93f09669083679a304679b881a2d948a707f931",
+  "original_outcomes": [
+    {
+      "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+      "exit": 0,
+      "started_at": "2026-12-07T17:05:33.917312+00:00",
+      "finished_at": "2026-12-07T17:06:16.102708+00:00",
+      "verdict": {
+        "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+        "type": "step",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H2",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1",
+        "verdict": "rejected",
+        "reason": "does not compile",
+        "log": "OMASubmission_3.lean:1032:21: error: failed to synthesize\n  Decidable (family 44 103 1 2147483648 {19, 31, 43, 47, 103})\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nOMA_AUDIT_b6495c655d7f74c7bde297e691d34181\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "source": "research/math-fleet/workers/w406/positive/prime47/isolated/divisor-decisions/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+  "original_blob": "a7c1eb1d6b55ffe02976b5396f5c1914544c423d",
+  "corrected": {
+    "sha": "2b06be7326a43f174426466fb83cb4ffdac63c5c",
+    "hash": "4ba125b6047ba5db590950df8ab70c9a761fac86b4bc57eabc79a58d3647ddfc",
+    "bytes": 97211
+  },
+  "prerequisites": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+      "blob": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+      "sha256": "543d1364b0a4daab0a494fbdac997ac45070211c92eb01c2adbbc0e1f04d5d25"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+      "blob": "1ce2e027d15076584ddcfa6f388426afd6daffd3",
+      "sha256": "78dcd5b35fe3022a4f1dea33ae691b3ca3e476079c5d5e630e8f6123f9052bb1"
+    }
+  ],
+  "amendment": {
+    "line": 1032,
+    "old": "  refine ⟨family, by decide +kernel, ?_, ?_⟩",
+    "new": "  refine ⟨family, Or.inl ⟨rfl, rfl, rfl, rfl, rfl⟩, ?_, ?_⟩"
+  },
+  "explanation": "The registered H2 requires the tuple (44,103,1,2147483648,{19,31,43,47,103}). This is definitionally the first disjunct of family. Each of its five equalities is reflexive. The stock checker reported this one missing Decidable instance at the root witness, and reported no errors in the twelve priced-row declarations."
+}

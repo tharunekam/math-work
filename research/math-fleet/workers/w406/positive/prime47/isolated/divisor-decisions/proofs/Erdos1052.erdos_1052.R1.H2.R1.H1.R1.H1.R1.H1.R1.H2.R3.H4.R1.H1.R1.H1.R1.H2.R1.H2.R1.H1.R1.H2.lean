@@ -1029,7 +1029,7 @@ private noncomputable def checkedAt369512 : PLift (requiredRow 42 151 1 17179869
     by intro k j U hU; dsimp only; intro hk hlo hhi hp hx; omega⟩⟩
 
 theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H2 := by
-  refine ⟨family, by decide +kernel, ?_, ?_⟩
+  refine ⟨family, Or.inl ⟨rfl, rfl, rfl, rfl, rfl⟩, ?_, ?_⟩
   · intro b c D X h
     simp [family] at h
   · intro l b c D X h

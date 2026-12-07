@@ -284,7 +284,7 @@ def stage(workspace):
             if (blob, digest, len(data)) != ("a833864aa611cc9f44c1e353f682fb83a5add19d", "b613a6ba25bb626ef58a2fb9fe859e27fddae684596f89381120c0004b77b845", 181156):
                 raise ValueError("The 1193-state witness for the registered prime281 child differs")
         if mode == "tail103-divisors" and name.startswith("proofs/"):
-            if (blob, digest, len(data)) != ("a7c1eb1d6b55ffe02976b5396f5c1914544c423d", "1ea42c881b4a6579248e80e52167f900a016c2a2045f82e246ee445f0f3f795f", 97192):
+            if (blob, digest, len(data)) != ("2b06be7326a43f174426466fb83cb4ffdac63c5c", "4ba125b6047ba5db590950df8ab70c9a761fac86b4bc57eabc79a58d3647ddfc", 97211):
                 raise ValueError("The finite103 source differs from the twelve-state proper-divisor witness")
         if mode == "tail103-split" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("f5112b46e0bdca343f88638467795ab452d00648", "bcf61802b9970097c59dbd00fc18d18cd08043ae5c85369521c6e151f92e46b2", 98125):

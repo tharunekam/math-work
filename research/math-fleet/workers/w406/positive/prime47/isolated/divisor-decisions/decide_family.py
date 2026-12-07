@@ -43,6 +43,9 @@ pattern=r'\(edgeEvidence ([^\n()]+)\) \(fun _ => inferInstance\)'
 src,n=re.subn(pattern,r'(edgeEvidence \1) (edgeEvidenceDecision \1)',src)
 expected=sum(i['slices'].get('edge',0) for i in json.loads((folder/'slices.json').read_text())['rows'])
 assert n==expected+1,(n,expected)
+root_choice = "  refine ⟨family, by decide +kernel, ?_, ?_⟩"
+assert src.count(root_choice) == 1
+src = src.replace(root_choice, "  refine ⟨family, Or.inl ⟨rfl, rfl, rfl, rfl, rfl⟩, ?_, ?_⟩")
 out=folder/'Decidable103.lean';out.write_text(src)
 bits=src.encode()
 rec={'input_sha256':basehash,'output_sha256':hashlib.sha256(bits).hexdigest(),
