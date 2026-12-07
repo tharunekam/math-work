@@ -30,6 +30,16 @@ as asserted. No global monotonicity common to the two observers, no incidence ge
 
 The orbit count is also expressible by the finite direction subsets Uₜ on each occupied nonzero radius: K is the sum of |Uₜ/Uᵤ| over ordered radius pairs, minus one diagonal direction per occupied radius. This expresses the new conclusion in the quotient notation used elsewhere in W50.
 
+### Comparison with the earlier circle-to-generic-set theorem
+
+Alex McDonald, Brian McDonald, Jonathan Passant and Anurag Sahay, *Distinct distances from points on a circle to a generic set*, INTEGERS 21 (2021), paper A55, Theorem 1, applies immediately after selecting one observer per occupied outsider radius (https://math.colgate.edu/~integers/v55/v55.pdf; https://arxiv.org/abs/2005.02951). For every ε>0 it proves that the number of distinct distances between those s sites and the m core sites is at least a positive ε-dependent constant times
+
+    min(m s^(1/4−ε), (ms)^(2/3), m², s²).
+
+In particular their published m^(5/4−ε) estimate in the balanced m≈s case is stronger than the seventh-sixth-power specialization displayed here. Substituting the canonical rare-distance budget gives R ≥ cε min(m s^(1/4−ε), (ms)^(2/3), m², s²) − ⌊|A|/2⌋. This older theorem must be credited for that unrestricted-radius specialization. Our orbit estimate controls the full count of directed rotation classes without selecting one point per radius, gives explicit finite constants, and uses a different rigidity argument. The separate W50 mixed bound retains the internal core chord count d. In particular, for d≤Km it gives an order m^(4/3) alternative when the first linear-density branch fails, an additional hypothesis absent from the 2021 theorem.
+
+For further historical context on a circle subset and unrestricted external sites, see A. Sheffer, J. Zahl and F. de Zeeuw, *Few distinct distances implies no heavy lines or circles*, Combinatorica 36 (2016), 349–364, https://doi.org/10.1007/s00493-014-3180-6.
+
 ## Attribution and verification scope
 
 The rigidity classification used above is M. D. Kovalev and S. Yu. Orevkov, *Complete bipartite graphs flexible in the plane*, Sb. Math. 214 (2023), 1390–1414, Theorem 1; arXiv:2212.11231 (https://arxiv.org/abs/2212.11231), DOI https://doi.org/10.4213/sm9867e. The component estimate is John Milnor, *On the Betti numbers of real varieties*, Proc. Amer. Math. Soc. 15 (1964), 275–280, Theorem 2 (https://doi.org/10.1090/S0002-9939-1964-0161339-9). For the special setting in which the observers themselves lie on an irreducible algebraic curve, stronger classical bounds may be available; for instance a line and a circle fall under Pach–de Zeeuw, https://arxiv.org/abs/1308.0177. The general result here allows arbitrary observer locations.
