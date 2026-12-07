@@ -1,0 +1,4 @@
+"use strict";
+const nodefs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict"),{neutralLayer}=require("./neutral.js");
+const base=cp.execFileSync("git",["-C",process.argv[2]||".","cat-file","blob","0456c846f0a22c9c0357220858c9ae973484a7f7"],{maxBuffer:3000000});const get=n=>nodefs.readFileSync(path.join(__dirname,n)),receipt=JSON.parse(get("receipt.json")),moves=JSON.parse(get("moves.json"));const file=get("E334-extra.bin");
+let all=base,start=0,count=11357,at=0;for(let i=0;i<receipt.length;i++){const r=neutralLayer(all,start,count);assert.deepEqual(r.stats,receipt[i]);assert.deepEqual(r.moves,moves[i]);const bytes=Buffer.from(r.packed);assert(file.subarray(at,at+bytes.length).equals(bytes));at+=bytes.length;start=all.length/70;count=r.stats.new;all=Buffer.concat([all,bytes]);}assert.equal(at,file.length);assert.equal(count,0);assert.equal(all.length,13442*70);console.log(JSON.stringify(receipt));
