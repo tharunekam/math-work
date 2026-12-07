@@ -1,0 +1,65 @@
+name: W402 matrix transport and copy kernel
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths: ['.github/workflows/w402-matrix-transport-kernel.yml']
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out immutable sources and certificate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4b5fb0c3b3cd3fc874efff3d803f376da1f0211b
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402/checker/matrix-semantics
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/packed-images
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Replay all 11,104 physical embeddings and regenerate both packed tables
+        run: |
+          New-Item -ItemType Directory -Force result | Out-Null
+          node evidence/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/reproduce.mjs | Tee-Object -FilePath result/physical.json
+          if ($LASTEXITCODE -ne 0) { throw "Physical matrix replay failed" }
+      - name: Check matrix transport, containment, and ten signed examples
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w402/checker/matrix-semantics/check.py
+      - name: Preserve original kernel and physical results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-matrix-transport-4b5fb0c3
+          retention-days: 30
+          path: |
+            result
+            replay/receipts/toolchain-archive.json
