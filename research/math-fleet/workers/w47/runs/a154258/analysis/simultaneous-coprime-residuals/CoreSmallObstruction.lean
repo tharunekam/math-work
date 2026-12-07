@@ -50,6 +50,10 @@ private theorem from_finite_cover {n m h : Nat} (small : n≤91) (d : Fin m → 
   rw [←value] at positive odd ⊢
   exact cover ⟨s,sb⟩ ⟨t,tb⟩ hs ht eligible positive odd
 
+theorem finite_cover_has_factor {n m h : Nat} (small : n≤91) (d : Fin m → Nat)
+    (cover : CoversAt n m d) (allowed : Eligible h) (positive : 3≤n-h) (odd : (n-h)%2=1) :
+    ∃ j, 1<d j ∧ d j ∣ n-h := from_finite_cover small d cover allowed positive odd
+
 theorem no_candidates_covered {n m k bound : Nat} (small : n≤91) (less : m<k)
     (d : Fin m → Nat) (cover : CoversAt n m d) : ¬CandidateConclusion k bound n := by
   intro yes
