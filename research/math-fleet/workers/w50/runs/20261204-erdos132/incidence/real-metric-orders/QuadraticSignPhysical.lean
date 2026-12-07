@@ -41,7 +41,7 @@ theorem point_norm (d : ℕ) (a b : ℚ) :
     Complex.normSq (point d a b)=((form d a b:ℚ):ℝ) := by
   have sq := Real.sq_sqrt (show 0≤(d:ℝ) by positivity)
   simp [point,radical,form,Complex.normSq_apply,Complex.mul_re,Complex.mul_im]
-  linear_combination (b:ℝ)^2*sq
+  all_goals linear_combination (b:ℝ)^2*sq
 
 /-- Inverting one nonzero displacement and multiplying by an equal-length
 displacement stays in the rational quadratic chart, with rational norm

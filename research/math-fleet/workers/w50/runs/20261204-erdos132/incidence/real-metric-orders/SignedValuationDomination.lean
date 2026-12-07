@@ -35,7 +35,7 @@ theorem from_specialization (A : Subring K) (φ : A →+* F) :
       (∃ a : A, (a:K)*w=u ∧ (φ a=1 ∨ φ a= -1)) → SignedRatio V.valuation u w := by
   have proper : RingHom.ker φ≠⊤ := by
     intro e
-    have h : (1:A)∈RingHom.ker φ := by rw [e]; exact Submodule.mem_top
+    have h : (1:A)∈RingHom.ker φ := by simp [e]
     have z : φ 1=0 := h
     simpa using z
   obtain ⟨V,f,inc,kill⟩ := lift_ideal A (RingHom.ker φ) proper
@@ -51,7 +51,8 @@ theorem from_specialization (A : Subring K) (φ : A →+* F) :
   · right
     have h : a+1∈RingHom.ker φ := by change φ (a+1)=0; rw [map_add,neg,map_one,neg_add_cancel]
     have z := kill (a+1) h
-    simpa only [map_add,map_one,add_eq_zero_iff_eq_neg] using z
+    simp only [map_add,map_one] at z
+    linear_combination z
 
 /-- Equivalently, divisibility of all the rotation equations by a proper
 ideal of the *actual* subring directly supplies such a valuation. -/

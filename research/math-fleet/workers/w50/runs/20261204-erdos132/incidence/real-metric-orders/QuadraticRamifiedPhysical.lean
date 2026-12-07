@@ -35,7 +35,7 @@ theorem norm_of_equal (K : Type*) [Field K] (embed : K →+* ℂ) (g : K ≃+* K
   have unit : ‖embed (u/w)‖=1 := by rw [map_div₀,norm_div,equal,div_self (norm_ne_zero_iff.mpr wnz)]
   apply embed.injective
   rw [map_mul,conjugation,map_one,←Complex.normSq_eq_conj_mul_self,Complex.normSq_eq_norm_sq,unit]
-  norm_num
+  all_goals norm_num
 
 open IsDedekindDomain
 /-- A finite ramified place of the quadratic complex coordinate extension
