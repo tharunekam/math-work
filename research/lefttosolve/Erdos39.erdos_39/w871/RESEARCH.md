@@ -12,7 +12,7 @@ The same 124-band prefix extends to an infinite Sidon set. Membership agrees wit
 
 A separate infinite example gives a lower bound at every cutoff. Its first $k$ marks all lie in $[1,k^3]$, giving at least $\lfloor X^{1/3}\rfloor$ marks through every positive integer $X$. Erdős 39 asks for one sequence reaching every exponent below $1/2$. That claim remains open. [Greedy construction](infinite-greedy.md) · [Kernel receipt](infinite-greedy-kernel.json)
 
-The earlier Mathlib-dependent assembly through scale 113 has a separate workflow. The checked core proofs and paper constructions at later scales are recorded below.
+The earlier Mathlib-dependent assembly through scale 113 has a separate workflow. The full scale-123 result uses standalone core Lean proofs.
 
 ## All-scale criteria and necessary bounds
 
@@ -68,7 +68,7 @@ A cyclic Sidon ruler and an independent-set estimate extend the existence certif
 
 ## Lean 4.33.1 core proofs
 
-The pinned kernel checks the predecessor-window bound for sparse anchors, uniqueness of the alternating dyadic labels, and a capacity bound for disjoint binary branching levels. The binary theorem already rules out the modeled 29-scale configuration. The infinite construction remains open. [Sparse anchors](SparseAnchor.lean) · [Signed labels](SignedDyadicTags.lean) · [Binary capacity proof and verification](valuation-kernel.json)
+The pinned kernel checks the predecessor-window bound for sparse anchors, uniqueness of the alternating dyadic labels, and a capacity bound for disjoint binary branching levels. The binary theorem already rules out the modeled 29-scale configuration. The all-cutoff near-square-root construction remains open. [Sparse anchors](SparseAnchor.lean) · [Signed labels](SignedDyadicTags.lean) · [Binary capacity proof and verification](valuation-kernel.json)
 
 Lean checks the 123 exact dyadic quotas, 30 cyclic supply bounds and their scale permutation, five square-root intervals, 23 short-window bounds, and 25 final supply bounds. The smallest spare supply in the final windows is 380,746,982,823 at scale 116. The quotas sum to 533,499,700,275,615. This checks the arithmetic component of the finite construction. [Arithmetic certificate](Arc122Arithmetic.lean) · [Combinatorial construction](arc-horizon.md)
 
