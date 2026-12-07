@@ -1,5 +1,7 @@
 import WilsonJointPlaquette
 import Mathlib.MeasureTheory.Measure.Portmanteau
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
 noncomputable section
 namespace W9061591.WilsonFreeEnergy
@@ -14,12 +16,13 @@ private theorem image_second_countable (g : GaugeGroup) : SecondCountableTopolog
   have : SecondCountableTopology (UnitaryRepresentation g.n) := TopologicalSpace.Subtype.secondCountableTopology _
   exact TopologicalSpace.Subtype.secondCountableTopology _
 
+attribute [local instance] image_second_countable
+
 def patchMap {g : GaugeGroup} {l : ℕ+} {m : ℕ} (x : Fin m → Site l) (d : Fin m → Directions)
     (U : Configuration g l) : Fin m → g.image := fun i => plaquette U (x i) (d i).val.1 (d i).val.2
 
 private theorem patch_measurable {g : GaugeGroup} {l : ℕ+} {m : ℕ}
     (x : Fin m → Site l) (d : Fin m → Directions) : Measurable (patchMap (g := g) x d) := by
-  have := image_second_countable g
   have hc : Continuous (patchMap (g := g) x d) := by
     apply continuous_pi
     intro i
@@ -30,8 +33,8 @@ private theorem patch_measurable {g : GaugeGroup} {l : ℕ+} {m : ℕ}
 def patchLaw {g : GaugeGroup} (haar : Measure g.image) [IsProbabilityMeasure haar]
     {m : ℕ} (β : ℝ) (l : ℕ+) (x : Fin m → Site l) (d : Fin m → Directions) :
     ProbabilityMeasure (Fin m → g.image) :=
-  (⟨wilsonLaw g l β haar, WilsonNormalization.law_probability β haar⟩ :
-    ProbabilityMeasure (Configuration g l)).map (patch_measurable x d).aemeasurable
+  ProbabilityMeasure.map (⟨wilsonLaw g l β haar, WilsonNormalization.law_probability β haar⟩ :
+    ProbabilityMeasure (Configuration g l)) (patch_measurable (g := g) x d).aemeasurable
 
 theorem weak_dirac_of_concentration {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (a : X) (ν : ℕ → ProbabilityMeasure X)
@@ -80,7 +83,7 @@ theorem continuous_patch_expectation (g : GaugeGroup) (haar : Measure g.image)
       atTop (𝓝 (F (fun _ => 1))) := by
   have := image_second_countable g
   have := WilsonHaar.compact_image g
-  let f : (Fin m → g.image) →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact ⟨F,cont⟩
+  let f : BoundedContinuousFunction (Fin m → g.image) ℂ := BoundedContinuousFunction.mkOfCompact ⟨F,cont⟩
   have cv := (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℂ).mp
     (patch_law_weak_limit g haar β run l x d) f
   have eq (n : ℕ) :
