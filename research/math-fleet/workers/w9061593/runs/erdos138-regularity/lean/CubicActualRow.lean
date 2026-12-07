@@ -11,7 +11,7 @@ private theorem localPhase_norm (A B : ℝ) (j : ℕ) : ‖localPhase A B j‖=1
 private theorem supported_sum {V : Type*} [AddCommMonoid V] (F : ℕ → V)
     {a c p M : ℤ} {L r W : ℕ} {t d : ℤ}
     (hp : 0 < p) (hM : M < p) (hr : 0 < r) (hW : 0 < W)
-    (eqn : (r:ℤ)*c=t*p+d) (short : |d|*((W:ℤ)+1) ≤ p)
+    (eqn : (r:ℤ)*c=t*p+d) (short : |d| * ((W:ℤ)+1) ≤ p)
     (off : ∀ j : ℕ, ¬ (1 ≤ (a+(j:ℤ)*c)%p ∧ (a+(j:ℤ)*c)%p ≤ M) → F j=0) :
     (∑ l ∈ labels L r W, ∑ u ∈ slotPositions a c p d M L r W l,
       F (gridPosition r W (slotCoords l u))) = ∑ j ∈ range L, F j := by
@@ -30,7 +30,7 @@ theorem cyclic_row_bound {M L r W : ℕ} (χ : ℕ → Fin 2) {θ X η : ℝ}
     {a c p t d : ℤ} (hd : d ≠ 0) (hp : 0 < p) (hM : (M:ℤ) < p)
     (A B : ℝ) (hη : 0 < η) (hη1 : η ≤ 1)
     (hr : 0 < r) (hW : 0 < W) (rW : r ≤ W) (grid : L < (W+1)^2)
-    (eqn : (r:ℤ)*c=t*p+d) (small : |d|*((W:ℤ)+1) ≤ p)
+    (eqn : (r:ℤ)*c=t*p+d) (small : |d| * ((W:ℤ)+1) ≤ p)
     (hL : (1:ℝ) ≤ L) (hWreal : (W:ℝ) ≤ (L:ℝ)^(1/2:ℝ))
     (enough : 48 ≤ η*(L:ℝ)^(1/4:ℝ)) (pay : 64*θ ≤ η)
     (scale : 2/(η/8) ≤ X) (length : X ≤ (L:ℝ)^(1/(4*(2:ℝ)^64))) :
