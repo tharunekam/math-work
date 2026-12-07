@@ -1,0 +1,142 @@
+[
+  {
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "9801033444ab9bba684178e9ded8f17eba709bc01a5ac647aea3173424908f4a",
+    "code": 0,
+    "stdout": "{\"file\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean\", \"type\": \"reduction\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1\", \"hypotheses\": [\"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = false \u2192\\n  g 12 13 14 = false \u2192\\n  g 13 14 15 = false \u2192\\n  joined 4 4 \u2228 joined 5 3\", \"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = false \u2192\\n  g 12 13 14 = false \u2192\\n  g 13 14 15 = true \u2192\\n  joined 4 4 \u2228 joined 5 3\", \"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = false \u2192\\n  g 12 13 14 = true \u2192\\n  g 13 14 15 = false \u2192\\n  joined 4 4 \u2228 joined 5 3\", \"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = false \u2192\\n  g 12 13 14 = true \u2192\\n  g 13 14 15 = true \u2192\\n  joined 4 4 \u2228 joined 5 3\"], \"module\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1.main\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1.H1\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H1.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H1.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "1ecccc95fbfba7c8a9e7390d55768949c32f2ae48f727ab05cfb8fb0f1cf8f90",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H1.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1.H1\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "5810be2bf35bd6b9256b07e0c0b0e80e49f7f6fbd2fc6d9938d401b587490ab5",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1.H2\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H3.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H3.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "57d6a6967f2caa16f2f60e3d37497885183d9ecb08b416b7b79e2626088e782e",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H3.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H3\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1.H3\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H4.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H4.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "4abcc11f51c75c63576fe35e7b9a855845d1da42a79be35a30a50b1873bfc3af",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H4.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H4\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H1_R1.H4\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "737171d88555d8b9a4c9d452b8fa184dd6a25d54747da20d28e3e3aa5e746aeb",
+    "code": 0,
+    "stdout": "{\"file\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean\", \"type\": \"reduction\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1\", \"hypotheses\": [\"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = true \u2192\\n  g 12 13 14 = false \u2192\\n  g 13 14 15 = false \u2192\\n  joined 4 4 \u2228 joined 5 3\", \"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = true \u2192\\n  g 12 13 14 = false \u2192\\n  g 13 14 15 = true \u2192\\n  joined 4 4 \u2228 joined 5 3\", \"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = true \u2192\\n  g 12 13 14 = true \u2192\\n  g 13 14 15 = false \u2192\\n  joined 4 4 \u2228 joined 5 3\", \"\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\\n    (g a b d = g a c d \u2227 g a c d = g b c d)\\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\\n  (g 6 7 8 = true \u2227 g 7 8 9 = false \u2227 g 6 7 9 = true \u2227 g 6 8 9 = true \u2227 g 3 4 5 = false) \u2192\\n  (g 10 11 12 = false \u2227 g 7 9 10 = false) \u2192\\n  g 1 2 3 = true \u2192\\n  g 12 13 14 = true \u2192\\n  g 13 14 15 = true \u2192\\n  joined 4 4 \u2228 joined 5 3\"], \"module\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1.main\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1.H2\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H1.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H1.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "c75bf16dce04a338d73448d329c47862af2ab78b53e5acf2ec57253cc2bb1aca",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H1.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1.H1\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "a48818472df0fd9454ab5115ca61e7dda80abdff124bf682aabd6a159ea803b1",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1.H2\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H3.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H3.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "186e97e0643c7666cfb3bb347246a8c3f87c9fd3d9da49b6b32c259a5c6275ec",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H3.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H3\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1.H3\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1\"}\n",
+    "stderr": ""
+  },
+  {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H4.lean",
+    "cmd": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H4.lean",
+      "data/catalog.json"
+    ],
+    "sha256": "0b6c5c5627b47c82ae96b07a13581d4657aca71b391805a890afaabf9b431014",
+    "code": 0,
+    "stdout": "{\"file\": \"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H4.lean\", \"type\": \"step\", \"problem\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H4\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1_H2_R1.H4\", \"prerequisite\": \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1\"}\n",
+    "stderr": ""
+  }
+]
