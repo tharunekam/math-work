@@ -154,7 +154,7 @@ theorem covered_iff_winning_rule : Covered (host I) ↔ ∃ rule : Stage I → I
     · simpa only [hu,hw] using b
     · simpa only [hv,hw] using c
 
-private theorem covers_iff {V : Type*} (G : SimpleGraph V) :
+theorem covers_iff {V : Type*} (G : SimpleGraph V) :
     Covered G ↔ Erdos595.IsCountableUnionOfTriangleFree G := by
   classical
   constructor
