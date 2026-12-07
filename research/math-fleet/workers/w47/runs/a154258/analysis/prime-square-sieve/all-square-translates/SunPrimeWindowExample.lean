@@ -56,7 +56,7 @@ theorem sun_representation_and_obstruction (f : Nat → Nat) (z : f 0=0) (o : f 
     rw [show f 19 = f 17 + f 18 from rec 17, v17, v18]
   refine ⟨SquareWindowObstruction.root_irreducible, by decide, ?_, prime_factorization, ?_, ?_,
     SquareWindowObstruction.proper_divisor_in_preceding_interval f z o rec⟩
-  · rw [v19]; decide
+  · rw [v19]
   · rw [v19,v18,v12,v16]
   · exact ⟨2999994959677, by decide, by decide, by decide, prime_factorization, by rw [v19,v18]⟩
 
