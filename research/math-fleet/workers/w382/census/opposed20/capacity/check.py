@@ -36,9 +36,15 @@ namespaces = {
 if requested == "SharpWitnesses":
     exports = {"SharpWitnesses": ["examples"]}
     namespaces = {"SharpWitnesses": "SharpWitnesses"}
-elif requested == "CentralWindowCNF":
+elif requested in {"CentralWindowCNF","WindowFormula"}:
     exports["CentralWindowCNF"] = ["preceding_bound", "clause_sound", "incompatible_of_unsat"]
     namespaces["CentralWindowCNF"] = "CentralWindowCNF"
+    if requested == "WindowFormula":
+        stage_folders.append(Path(sys.argv[5]).resolve())
+        exports["WindowCertificate"] = ["page","append","exclude"]
+        exports["WindowFormula"] = ["coverage","exclusion"]
+        namespaces["WindowCertificate"] = "WindowCertificate"
+        namespaces["WindowFormula"] = "WindowFormula"
 elif requested != "OpposedCapacityCNF":
     raise ValueError("Unknown audit target "+requested)
 

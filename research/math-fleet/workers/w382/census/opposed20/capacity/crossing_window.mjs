@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 import {intervalCaps,buildCapacityCNF,verifyCapacityCNF,verifySmallBoards} from "./capacity_cnf.mjs";
 import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync} from "node:fs";
@@ -102,17 +103,21 @@ function verifyCentral(formula) {
   return {origins:rows.length-originalCount,feasible_count_tests:rawChecks};
 }
 
-const receipt=JSON.parse(readFileSync(new URL("../../../checker/forward-capacities-45.json",import.meta.url),"utf8"));
-const caps=receipt.capacities;
-assert.equal(caps.length,46);
-assert.deepEqual(caps.slice(0,intervalCaps.length),intervalCaps);
-const formula=buildCentralFormula(45,21,20,caps);
-const check=verifyCentral(formula);
-const sha256=createHash("sha256").update(formula.dimacs).digest("hex");
-const small=verifySmallBoards((w,l,r)=>buildCentralFormula(w,l,r,caps.slice(0,w+1)),verifyCentral);
-const report={variables:formula.tags.length,clauses:formula.rows.length,base_with_short_windows:formula.originalCount,
-  counts:formula.counts,independent_replay:check,sha256,bytes:Buffer.byteLength(formula.dimacs),small};
-const expected=JSON.parse(readFileSync(new URL("./crossing-window.json",import.meta.url),"utf8"));
-assert.deepEqual(report,expected);
-if(process.argv[2]) writeFileSync(process.argv[2],formula.dimacs);
-console.log(JSON.stringify(report));
+export {buildCentralFormula,verifyCentral};
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const receipt=JSON.parse(readFileSync(new URL("../../../checker/forward-capacities-45.json",import.meta.url),"utf8"));
+  const caps=receipt.capacities;
+  assert.equal(caps.length,46);
+  assert.deepEqual(caps.slice(0,intervalCaps.length),intervalCaps);
+  const formula=buildCentralFormula(45,21,20,caps);
+  const check=verifyCentral(formula);
+  const sha256=createHash("sha256").update(formula.dimacs).digest("hex");
+  const small=verifySmallBoards((w,l,r)=>buildCentralFormula(w,l,r,caps.slice(0,w+1)),verifyCentral);
+  const report={variables:formula.tags.length,clauses:formula.rows.length,base_with_short_windows:formula.originalCount,
+    counts:formula.counts,independent_replay:check,sha256,bytes:Buffer.byteLength(formula.dimacs),small};
+  const expected=JSON.parse(readFileSync(new URL("./crossing-window.json",import.meta.url),"utf8"));
+  assert.deepEqual(report,expected);
+  if(process.argv[2]) writeFileSync(process.argv[2],formula.dimacs);
+  console.log(JSON.stringify(report));
+}
