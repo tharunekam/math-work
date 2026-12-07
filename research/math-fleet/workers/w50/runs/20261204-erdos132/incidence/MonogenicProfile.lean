@@ -31,7 +31,7 @@ theorem rational_polynomial_tuple {I : Type*} [Fintype I]
   have hev (p : Polynomial ℚ) :
       aeval (z : ℝ) p = E.val (aeval z p) := by
     change aeval (E.val z) p = E.val (aeval z p)
-    rw [Polynomial.aeval_algHom_apply E.val]
+    rw [Polynomial.aeval_algHom_apply E.val] <;> rfl
   have hz : IsAlgebraic ℚ (z : ℝ) := by
     refine ⟨minpoly ℚ z,minpoly.ne_zero hzi,?_⟩
     rw [hev,hr,map_zero]

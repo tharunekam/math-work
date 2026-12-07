@@ -141,7 +141,7 @@ theorem all_large_prime_realization {I : Type*} [Fintype I]
   apply hT K (aeval z).toRingHom hz'
   intro d hd hb
   change aeval z (C d) ≠ 0
-  simpa only [Polynomial.aeval_C] using
+  simpa only [Polynomial.aeval_C, eq_intCast] using
     (small_cast_ne_zero p K d hd (lt_of_lt_of_le hb hpT))
 
 end
