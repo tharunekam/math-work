@@ -5,7 +5,7 @@ namespace FleetHelpers.CommonHeavySource
 theorem exclusive_transfer {p q rx ry : ℝ} (hp : p ≤ 3 * rx / 4)
     (he : q = p - rx + ry) : q + rx / 4 ≤ ry := by linarith
 
-theorem smaller_wall {p rx ry : ℝ} (h : p ≤ 3 * rx / 4) (hp : 0 < p) :
+theorem smaller_wall {p rx : ℝ} (h : p ≤ 3 * rx / 4) (hp : 0 < p) :
     0 < rx := by linarith
 
 theorem total_outside {a w q rx ry : ℝ} (he : a - w = 1 - ry + q)
@@ -47,7 +47,7 @@ theorem residual_ceiling {z r : ℝ} (hz : z < 32/121) (h : r^2 ≤ 2*z) :
   have hm := mul_nonneg (sub_nonneg.mpr hn) (show 0 ≤ r + 8/11 by linarith)
   nlinarith
 
-theorem expensive_predecessor {mass marginal incoming : ℝ} (h : 0 < mass)
+theorem expensive_predecessor {mass marginal incoming : ℝ} (_h : 0 < mass)
     (hcost : (6/11)*mass ≤ marginal) (hprice : marginal ≤ 3*incoming/4)
     (hsmall : incoming < (8/11)*mass) : False := by linarith
 

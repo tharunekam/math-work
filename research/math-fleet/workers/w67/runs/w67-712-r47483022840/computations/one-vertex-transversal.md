@@ -1,0 +1,3 @@
+# One added vertex at arbitrary rank
+
+Write an edge containing the new vertex as that vertex together with an old r-set. A forbidden (k+1)-clique either lies in the old core or contains the new vertex. In the latter case its old k vertices form an old clique, and every r-subset lies in the new link. Thus the omitted r-sets must meet the r-subsets of each old k-clique. Conversely any such hitting family gives a safe link when the old core was safe. The best extension of a fixed old core adds precisely binom(n,r) minus this minimum transversal size. The attached Lean source is a candidate, and the comparison editor reported a lost Lean connection before returning diagnostics. The limiting density is still open.
