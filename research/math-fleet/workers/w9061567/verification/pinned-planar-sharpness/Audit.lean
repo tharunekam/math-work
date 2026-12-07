@@ -1,0 +1,2 @@
+import CanonicalPlanarSharpness
+#print axioms H3CanonicalPlanar.all_fifteen_necessary
