@@ -74,7 +74,7 @@ theorem registered_synchronized_derivative_pair {k n M P : ℕ} (hk : 6 ≤ k)
     rcases w.property with hu | hv
     · simpa only [row,hu] using a
     · simpa only [row,hv] using b'
-  have structure (w : I) : IsAddFreimanHom 6 (D : Set (ZMod (P+1))) Set.univ (ψ w) := by
+  have lineLaw (w : I) : IsAddFreimanHom 6 (D : Set (ZMod (P+1))) Set.univ (ψ w) := by
     have sub : D ⊆ frequencyFiber (frequencyCoordinate e) A (row w) := by
       intro h hh
       apply mem_filter.mpr
@@ -104,7 +104,7 @@ theorem registered_synchronized_derivative_pair {k n M P : ℕ} (hk : 6 ≤ k)
       _ ≤ _ := densityD
   obtain ⟨N,q,hq,len,cap,rows⟩ := common_direction_quadratic_orbits F
     (fun w => derivative_bound f (fun x => balanced_one_bound χ M x.val) (row w))
-    ψ D hD τ τpos τone hden structure coeff
+    ψ D hD τ τpos τone hden lineLaw coeff
     (synchronized_orbit_size_budget k (n+2) (P+1) (by omega) sCap large)
   refine ⟨t,u,v,N,q,fresh,hq,len,cap,?_⟩
   intro w hw
