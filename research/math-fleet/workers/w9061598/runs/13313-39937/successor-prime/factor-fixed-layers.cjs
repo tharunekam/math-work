@@ -110,10 +110,11 @@ function factorCurves(n, firstSeed, lastSeed, b1, b2) {
 }
 
 if (require.main===module) {
- const [base,lo,hi,b1,b2]=process.argv.slice(2).map(Number);
- if(![13313,39937].includes(base)||![lo,hi,b1,b2].every(Number.isSafeInteger)||lo<6||lo>=hi||b1<2||b2<b1)
-   throw Error("usage: node factor-fixed-layers.cjs 13313|39937 firstSeed endSeed B1 B2");
- const n=(BigInt(base)**64n+1n)/2n;
+ const [selector,...limits]=process.argv.slice(2);
+ const [lo,hi,b1,b2]=limits.map(Number);
+ if(!["13313","39937","C"].includes(selector)||![lo,hi,b1,b2].every(Number.isSafeInteger)||lo<6||lo>=hi||b1<2||b2<b1)
+   throw Error("usage: node factor-fixed-layers.cjs 13313|39937|C firstSeed endSeed B1 B2");
+ const n=selector==="C"?(2n**3328n+1n)/((2n**256n+1n)*13313n*39937n):(BigInt(selector)**64n+1n)/2n;
  console.log(JSON.stringify(factorCurves(n,lo,hi,b1,b2)));
 }
 module.exports={factorCurves};
