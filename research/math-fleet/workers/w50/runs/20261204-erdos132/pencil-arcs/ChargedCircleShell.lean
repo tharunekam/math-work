@@ -1,0 +1,126 @@
+import SharpCircleExceptions
+import PencilResearchSupport
+
+namespace PinnedPencils.ArcIncidence
+open Finset
+open scoped Classical
+open Erdos132.DiskBoundaryOrder (Vec dot sq)
+open Erdos132.SharpCircleExceptions (circle_tight_card)
+
+private def vec (o x : Plane) : Vec := (x 0-o 0,x 1-o 1)
+
+private theorem vec_inj (o : Plane) : Function.Injective (vec o) := by
+  intro x y eq
+  have h₁ := congrArg Prod.fst eq
+  have h₂ := congrArg Prod.snd eq
+  change x 0-o 0=y 0-o 0 at h₁
+  change x 1-o 1=y 1-o 1 at h₂
+  ext i
+  fin_cases i
+  · linarith
+  · linarith
+
+private theorem vec_sq (o x : Plane) : sq (vec o x)=(dist x o)^2 := by
+  have id : dist x o^2=(x 0-o 0)^2+(x 1-o 1)^2 := by
+    simp [EuclideanSpace.dist_sq_eq,Fin.sum_univ_two,Real.dist_eq,sq_abs]
+  rw [id]
+  dsimp [sq,dot,vec]
+  ring
+
+private theorem power (o v x : Plane) :
+    2*dot (vec o v) (vec o x)=(dist x o)^2+(dist v o)^2-(dist x v)^2 := by
+  rw [←vec_sq o x,←vec_sq o v,←vec_sq v x]
+  dsimp [vec,sq,dot]
+  ring
+
+/-- At a fixed centre v, each longer value excludes at most two sites from
+one prescribed circle around a different centre o. -/
+private theorem missing_card (A : Finset Plane) {o v : Plane} (different : o≠v) (vA : v∈A)
+    (r s : ℝ) (s₀ : 0≤s) :
+    (A.filter (fun x=>dist x o=r ∧ s<dist x v)).card≤2*((lengths A).filter (s<·)).card := by
+  classical
+  let E := A.filter (fun x=>dist x o=r ∧ s<dist x v)
+  have into (x : Plane) (hx : x∈E) : dist x v∈(lengths A).filter (s<·) := by
+    obtain ⟨xA,_,lt⟩ := mem_filter.mp hx
+    exact mem_filter.mpr ⟨length_mem xA vA (dist_pos.mp (s₀.trans_lt lt)),lt⟩
+  have fibre (d : ℝ) (_ : d∈(lengths A).filter (s<·)) :
+      (E.filter (fun x=>dist x v=d)).card≤2 := by
+    by_contra! big
+    obtain ⟨a,b,z,ha,hb,hz,ab,az,bz⟩ := two_lt_card_iff.mp big
+    have metrics {x : Plane} (hx : x∈E.filter (fun y=>dist y v=d)) :
+        dist x o=r ∧ dist x v=d :=
+      ⟨(mem_filter.mp (mem_filter.mp hx).1).2.1,(mem_filter.mp hx).2⟩
+    obtain ⟨ao,av⟩ := metrics ha
+    obtain ⟨bo,bv⟩ := metrics hb
+    obtain ⟨zo,zv⟩ := metrics hz
+    exact (EuclideanGeometry.eq_of_dist_eq_of_dist_eq_of_finrank_eq_two
+      (V:=Plane) finrank_euclideanSpace_fin different ab ao bo zo av bv zv).elim
+      (Ne.symm az) (Ne.symm bz)
+  exact card_le_mul_card_image_of_maps_to into 2 fibre
+
+/-- A charged site on the r-shell of o has some other selected centre
+closer or equally far, whose distance is in the upper-ranked palette. -/
+noncomputable def charged (A W : Finset Plane) (P : Finset ℝ) (o : Plane) (r : ℝ) :=
+  A.filter (fun y=>dist y o=r ∧ ∃v∈W,v≠o ∧ dist y v∈P ∧ dist y v≤r)
+
+/-- Uniformly few sites can be charged to a fixed centre and radius. This
+uses ordinary circle intersections and the upper rank, with no sampling. -/
+theorem charged_card (A W : Finset Plane) (wa : W⊆A) (P : Finset ℝ) (K : ℕ)
+    (upper : P⊆top K (lengths A)) (o : Plane) (r : ℝ) :
+    (charged A W P o r).card≤2*(2*(K-1)+1) := by
+  classical
+  let E := A.filter (fun x=>dist x o=r)
+  let Y := charged A W P o r
+  let V := (vec o)
+  let X := E.image V
+  have sub : Y.image V⊆X := by
+    apply image_subset_image
+    intro x hx
+    obtain ⟨xA,rad,_⟩ := mem_filter.mp hx
+    exact mem_filter.mpr ⟨xA,rad⟩
+  have onCircle (z : Vec) (hz : z∈X) : sq z=r^2 := by
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hz
+    rw [vec_sq,(mem_filter.mp hx).2]
+  have cost (z : Vec) (hz : z∈Y.image V) :
+      ∃q t,0<t ∧ dot q z=t ∧ (X.filter (fun u=>dot q u<t)).card≤2*(K-1) := by
+    obtain ⟨y,hy,rfl⟩ := mem_image.mp hz
+    obtain ⟨yA,yr,v,vW,ne,pr,smaller⟩ := mem_filter.mp hy
+    let s := dist y v
+    let t := (r^2+(dist v o)^2-s^2)/2
+    have dpos := dist_pos.mpr ne
+    have rs : s^2≤r^2 := (sq_le_sq₀ dist_nonneg (dist_nonneg.trans smaller)).mpr smaller
+    have tp : 0<t := by
+      dsimp [t]
+      nlinarith only [rs,sq_pos_of_pos dpos]
+    have dotEq : dot (vec o v) (V y)=t := by
+      have h := power o v y
+      rw [yr] at h
+      change 2*dot (vec o v) (V y)=r^2+(dist v o)^2-s^2 at h
+      dsimp [t]
+      linarith
+    refine ⟨vec o v,t,tp,dotEq,?_⟩
+    let longer := A.filter (fun x=>dist x o=r ∧ s<dist x v)
+    have outside : X.filter (fun u=>dot (vec o v) u<t) ⊆ longer.image V := by
+      intro u hu
+      obtain ⟨ux,lt⟩ := mem_filter.mp hu
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp ux
+      obtain ⟨xA,xr⟩ := mem_filter.mp hx
+      have id := power o v x
+      rw [xr] at id
+      have more : s<dist x v := by
+        by_contra! rev
+        have less := (sq_le_sq₀ dist_nonneg (dist_nonneg : 0≤dist y v)).mpr rev
+        change dot (vec o v) (vec o x)<(r^2+(dist v o)^2-s^2)/2 at lt
+        nlinarith only [lt,id,less]
+      exact mem_image.mpr ⟨x,mem_filter.mpr ⟨xA,xr,more⟩,rfl⟩
+    have small := missing_card A (Ne.symm ne) (wa vW) r s dist_nonneg
+    have level := (mem_top.mp (upper pr)).2
+    change ((lengths A).filter (s<·)).card<K at level
+    have cap : ((lengths A).filter (s<·)).card≤K-1 := by omega
+    exact ((card_le_card outside).trans card_image_le).trans
+      (small.trans (Nat.mul_le_mul_left 2 cap))
+  have result := circle_tight_card X (Y.image V) sub (r^2) onCircle (2*(K-1)) cost
+  rwa [card_image_of_injective _ (vec_inj o)] at result
+
+end PinnedPencils.ArcIncidence
+#print axioms PinnedPencils.ArcIncidence.charged_card
