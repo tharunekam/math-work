@@ -40,7 +40,7 @@ roots = [
     "WilsonPhaseObstruction", "WilsonScalarRelabel", "WilsonBoundedPhaseGrowth", "WilsonJointPlaquette",
     "WilsonMeanActionRate", "WilsonGrowingPatch", "WilsonPatchWeakLimit", "WilsonPatchLogRate",
     "WilsonConstantMomentLimit", "WilsonNonlinearTrace", "WilsonFrobeniusIsometry",
-    "WilsonOrderedProduct", "WilsonSurfaceWord", "WilsonStripBoundary"
+    "WilsonOrderedProduct", "WilsonSurfaceWord", "WilsonStripBoundary", "WilsonRectangleBoundary", "WilsonRectangleRate", "WilsonLoopGauge", "WilsonEquivariantLaw", "WilsonRectangleMarginal"
 ]
 audits = {
     "WilsonTokenCardinality": ["W9061591.WilsonReconstruction.complex_token_embedding"],
@@ -55,6 +55,13 @@ audits = {
     "WilsonNonlinearTrace": ["W9061591.WilsonUV.nonlinear_converges"],
     "WilsonOrderedProduct": ["W9061591.WilsonOrdered.action_word"],
     "WilsonSurfaceWord": ["W9061591.WilsonOrdered.mean_surface_action"],
+    "WilsonRectangleTranslation": ["W9061591.WilsonOrdered.rectangle_translate"],
+    "WilsonEquivariantLaw": ["W9061591.WilsonLocalEnergy.equivariant_marginal_bounds"],
+    "WilsonRectangleMarginal": ["W9061591.WilsonOrdered.rectangle_marginal_bounds"],
+    "WilsonLoopGauge": ["W9061591.WilsonOrdered.forward_transform", "W9061591.WilsonOrdered.rectangle_transform", "W9061591.WilsonOrdered.rectangle_action_invariant"],
+    "WilsonRectangleRate": ["W9061591.WilsonOrdered.running_fixed_rectangle", "W9061591.WilsonOrdered.growing_rectangle_log_budget"],
+    "WilsonRectangleBoundary": ["W9061591.WilsonOrdered.stack_stokes", "W9061591.WilsonOrdered.rectangle_action_mean",
+        "W9061591.WilsonOrdered.rectangle_frobenius_moment", "W9061591.WilsonOrdered.rectangle_mean_square_vanishes"],
     "WilsonStripBoundary": ["W9061591.WilsonOrdered.strip_stokes", "W9061591.WilsonOrdered.strip_boundary_action"],
     "WilsonMeanActionRate": ["W9061591.WilsonQuantization.mean_action_rate"],
     "WilsonGrowingPatch": ["W9061591.WilsonFreeEnergy.growing_patch_flatness"],
@@ -125,6 +132,19 @@ def execute(stem):
             for decl in declarations:
                 assert set(a.strip() for a in decl.split(",")) <= {"propext", "Classical.choice", "Quot.sound"}, decl
     return status[stem]
+fixture = source / "check-rectangle.mjs"
+fixture_result = json.loads(subprocess.check_output(["node", str(fixture)], text=True))
+expected = {"groupOrder":24, "fields":332608, "rectangles":1663040,
+            "nontrivial":914063, "noncentral":775757, "wrongOrderDetected":554017}
+assert fixture_result == expected, fixture_result
+single_link = json.loads(subprocess.check_output(["node", str(fixture), "--single-link"], text=True))
+assert single_link == {"groupOrder":24,"fields":288,"translatedRectangles":129024,
+    "wrappedCounterexamples":[{"l":2,"w":3,"h":1,"expected":2,"actual":1},
+                              {"l":2,"w":1,"h":2,"expected":2,"actual":0}]}, single_link
+print("Binary tetrahedral rectangle check:", fixture_result, single_link, flush=True)
+(receipt / "rectangle-check.json").write_text(json.dumps({
+    "command":["node",fixture.name], "source_sha256":hashlib.sha256(fixture.read_bytes()).hexdigest(),
+    "result":fixture_result, "single_link":single_link}, indent=2) + "\n")
 for root in roots:
     execute(root)
 (receipt/"modules.json").write_text(json.dumps(records, indent=2) + "\n")

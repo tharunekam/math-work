@@ -56,7 +56,7 @@ theorem bounded_moments_force_phase_growth {g : GaugeGroup} {C : WilsonFamily g}
 theorem singleton_requires_unbounded_moments {g : GaugeGroup} {C : WilsonFamily g}
     {T : Hierarchy C} [Subsingleton T.Character] {order : ℕ → ℕ} (P : T.Properties order)
     (v : C.Token) (represents : T.project v = ⟨4,T.centeredTrace⟩) (M : ℝ) :
-    ∃ N p (x : Fin 2 → Site (C.period p*C.denominator N)),
+    ∃ N p : ℕ, ∃ x : Fin 2 → Site (C.period p*C.denominator N),
       M < ‖C.finiteMoment N p (fun _ : Fin 2 => v) x‖ := by
   by_contra! no
   let B := max M 0
@@ -87,6 +87,7 @@ theorem complex_weighted_bare_convergence (g : GaugeGroup) (s : ℝ) (hs : 0 < s
   let w : E → ℂ := Prod.fst
   refine ⟨relabel C E l w,WilsonRescaling.regular (bareTraceRegular g s hs haar) l w,
     Equiv.refl E,?_⟩
+  change (relabel (bareTraceFamily g s haar) E l w).Converges id (fun v _ => ∏ i, w (v i))
   simpa only [mul_one] using WilsonRescaling.converges (bareTraceConverges g s hs haar) l w
 
 end W9061591.WilsonUV
