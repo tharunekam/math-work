@@ -1,0 +1,7 @@
+# Four oblongs with repeated labels
+
+For a positive integer p, a 2(p+1)-square has two rows of height p+1. Each row has two rectangles of widths p and p+2. The left rectangles are copies of the p-oblong; the right rectangles are rotated copies of the (p+1)-oblong. For each of the four positions one may use its original tile or a verified physical dissection, transposing the dissection to fit. Accepting only disjoint final label sets yields a square tiled by distinct oblongs.
+
+The census enumerates all ways to fill two copies of each parent from the indicated rule index or a singleton, up to permuting the two copies. Grouping identical child-mask unions preserves every attainable square inventory. Joining disjoint choices for p and p+1 gives 47,182 distinct square inventories through raw label 160. Each child mask includes strictly smaller labels and has the correct parent area. A valid single dissection cannot fill both copies because the two resulting copies would intersect in labels.
+
+Each unsigned varint record contains the lower parent followed by four rule IDs. Zero retains that particular raw oblong. Other values are a one-based index in the immutable rules array. Decode with `decodeFourOblongs(archive, index)`, whose returned rows are [maskHex, squareSide, lowerParent, lowerRule1, lowerRule2, upperRule1, upperRule2]. Eight direct full coordinate arrays from the new 198-rule source were independently replayed through all 603,200 cells. The provenance of all other recipes is the listed physical index and its parent constructions.
