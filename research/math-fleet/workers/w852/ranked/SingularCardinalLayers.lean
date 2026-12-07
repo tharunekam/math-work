@@ -30,7 +30,7 @@ theorem union_below_cofinality {V I : Type u} (c : Cardinal.{u}) (inf : ℵ₀ �
     (width : #I < c.ord.cof) (sets : I → Set V) (small : ∀ i, #(sets i) < c) :
     #(⋃ i, sets i) < c :=
   (Cardinal.mk_iUnion_le sets).trans_lt
-    (Cardinal.mul_lt_of_lt inf (width.trans_le (Cardinal.cof_ord_le c))
+    (Cardinal.mul_lt_of_lt inf (width.trans_le (Ordinal.cof_ord_le c))
       (Cardinal.iSup_lt_of_lt_cof_ord width small))
 
 /-- Deleting fewer than c vertices leaves c vertices in an initially large set. -/

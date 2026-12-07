@@ -29,7 +29,7 @@ theorem free_set_of_countable_map {V : Type u} [LinearOrder V] [WellFoundedLT V]
     exact Cardinal.mul_eq_left Cardinal.aleph0_lt_aleph_one.le Cardinal.aleph0_lt_aleph_one.le
       Cardinal.aleph0_ne_zero
   have inf : ℵ₀ ≤ κ := Cardinal.aleph0_lt_aleph_one.le.trans
-    (cof.le.trans (Cardinal.cof_ord_le κ))
+    (cof.le.trans (Ordinal.cof_ord_le κ))
   obtain ⟨c, hc⟩ := Cardinal.infinite_pigeonhole_card color κ large inf (by rwa [palette])
   refine ⟨color ⁻¹' {c}, hc, ?_⟩
   intro x hx y hy xy edge

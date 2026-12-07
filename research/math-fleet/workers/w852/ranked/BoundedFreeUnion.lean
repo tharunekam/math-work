@@ -35,7 +35,7 @@ theorem free_set_from_bounded_rows {V I Z : Type} [LinearOrder V] [WellFoundedLT
   have thin (i : I) (rank : R i → Z) : ∃ C : HajnalColumns Z (R i),
       ∀ z x, rank (C.put z x) = C.cutoff := by
     apply full_monochromatic_columns _ _ rank
-    · have h := (infinite.trans (Order.le_succ μ)).trans ((cofRows i).le.trans (Cardinal.cof_ord_le _))
+    · have h := (infinite.trans (Order.le_succ μ)).trans ((cofRows i).le.trans (Ordinal.cof_ord_le _))
       simpa [R] using h
     · simpa [R] using wide i
   obtain ⟨keep, inj, free⟩ := free_union_of_indexed_rows

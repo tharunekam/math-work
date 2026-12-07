@@ -63,7 +63,7 @@ theorem countable_independent_columns (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord
     ∃ f : I → κ.ord.ToType → κ.ord.ToType,
       (∀ i, Function.Injective (f i)) ∧
       ∀ x y : I × κ.ord.ToType, x ≠ y → ¬ G.Adj (x.1, f x.1 x.2) (y.1, f y.1 y.2) := by
-  have inf : ℵ₀ ≤ κ := Cardinal.aleph0_lt_aleph_one.le.trans (cof.le.trans (Cardinal.cof_ord_le κ))
+  have inf : ℵ₀ ≤ κ := Cardinal.aleph0_lt_aleph_one.le.trans (cof.le.trans (Ordinal.cof_ord_le κ))
   apply independent_columns_of_free_projection κ inf I (Cardinal.mk_le_aleph0.trans inf) G F cover
   exact free_set_of_countable_map κ (by simp) cof (projectedNeighbors F) (countable_projectedNeighbors F)
 

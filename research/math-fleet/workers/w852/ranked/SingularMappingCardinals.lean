@@ -28,7 +28,7 @@ theorem full_monochromatic_columns {X Z : Type} (inf : ℵ₀ ≤ #X)
   have fit : #(Z × X) ≤ #A := by
     change #(Z × X) ≤ #(rank ⁻¹' {c})
     rw [size, Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.mul_le_of_le inf (small.le.trans (Cardinal.cof_ord_le _)) le_rfl
+    exact Cardinal.mul_le_of_le inf (small.le.trans (Ordinal.cof_ord_le _)) le_rfl
   obtain ⟨e⟩ := (Cardinal.le_def (Z × X) A).mp fit
   let C : HajnalColumns Z X :=
     { cutoff := c

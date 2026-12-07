@@ -31,7 +31,7 @@ theorem independent_columns_below_cofinality (μ κ : Cardinal.{0}) (infinite : 
     (cover : ∀ x y, G.Adj x y → y ∈ F x ∨ x ∈ F y) :
     ∃ f : I → κ.ord.ToType → κ.ord.ToType, (∀ i, Function.Injective (f i)) ∧
       ∀ x y : I × κ.ord.ToType, x ≠ y → ¬ G.Adj (x.1, f x.1 x.2) (y.1, f y.1 y.2) := by
-  have le : μ ≤ κ := (Order.le_succ μ).trans (cof.le.trans (Cardinal.cof_ord_le κ))
+  have le : μ ≤ κ := (Order.le_succ μ).trans (cof.le.trans (Ordinal.cof_ord_le κ))
   apply independent_columns_of_free_projection κ (infinite.trans le) I (width.trans le) G F cover
   exact free_set_of_bounded_map μ κ infinite (by simp) cof (projectedNeighbors F)
     (mk_projectedNeighbors_le μ infinite width F)

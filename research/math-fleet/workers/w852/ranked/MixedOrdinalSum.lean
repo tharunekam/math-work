@@ -47,7 +47,7 @@ theorem at_initial_add_smaller_limit (κ : Cardinal.{0}) (α : Ordinal.{0})
   apply ordinal_of_full_copy r _ value
   intro G noRay
   have tailInf := Ordinal.aleph0_le_card.mpr (Ordinal.omega0_le_of_isSuccLimit limit)
-  have initialInf : ℵ₀ ≤ κ := tailInf.trans (gap.le.trans (Cardinal.cof_ord_le _))
+  have initialInf : ℵ₀ ≤ κ := tailInf.trans (gap.le.trans (Ordinal.cof_ord_le _))
   obtain ⟨F, _, cover⟩ :=
     OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation _ G noRay
   obtain ⟨A, t, size, cross⟩ := cofinite_right_of_finite_orientation

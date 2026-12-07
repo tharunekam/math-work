@@ -50,7 +50,7 @@ theorem free_set_from_cofinal_rows {V I Z : Type} [LinearOrder V] [WellFoundedLT
   have thin (i : I) (rank : R i → Z) : ∃ C : HajnalColumns Z (R i),
       ∀ z x, rank (C.put z x) = C.cutoff := by
     apply full_monochromatic_columns _ _ rank
-    · have h := Cardinal.aleph0_lt_aleph_one.le.trans ((cofRows i).le.trans (Cardinal.cof_ord_le _))
+    · have h := Cardinal.aleph0_lt_aleph_one.le.trans ((cofRows i).le.trans (Ordinal.cof_ord_le _))
       simpa [R] using h
     · simpa [R] using wide i
   obtain ⟨keep, inj, free⟩ := free_union_of_disjoint_rows

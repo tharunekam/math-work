@@ -33,7 +33,7 @@ theorem full_rectangle_of_labeled_right {X Y J : Type} (nbr : X → Finset Y)
   let missing (x : X) := (finite_neighbors_miss_label nbr label seq x).choose
   have avoids (x : X) : ∀ y ∈ nbr x, label y ≠ seq (missing x) :=
     (finite_neighbors_miss_label nbr label seq x).choose_spec
-  have inf : ℵ₀ ≤ #X := cof.le.trans (Cardinal.cof_ord_le _)
+  have inf : ℵ₀ ≤ #X := cof.le.trans (Ordinal.cof_ord_le _)
   obtain ⟨n, big⟩ := Cardinal.infinite_pigeonhole missing inf (by simpa using cof)
   refine ⟨missing ⁻¹' {n}, label ⁻¹' {seq n}, big.ge, full n, ?_⟩
   intro x hx y hy hit
@@ -62,11 +62,11 @@ theorem full_rectangle_of_countably_bounded_left {X Y J : Type}
   let level (j : J) := (cofinal _ (small j)).choose
   have levelBound (j : J) : #(A j) ≤ bounds (level j) :=
     (cofinal _ (small j)).choose_spec
-  have infJ : ℵ₀ ≤ #J := indexLarge.le.trans (Cardinal.cof_ord_le _)
+  have infJ : ℵ₀ ≤ #J := indexLarge.le.trans (Ordinal.cof_ord_le _)
   obtain ⟨m, eqJ⟩ := Cardinal.infinite_pigeonhole level infJ (by simpa using indexLarge)
   let T := level ⁻¹' ({m} : Set ℕ)
   have infT : ℵ₀ ≤ #T := by change ℵ₀ ≤ #(level ⁻¹' {m}); rwa [eqJ]
-  letI : Infinite T := Cardinal.aleph0_le_mk_iff.mp infT
+  let : Infinite T := Cardinal.aleph0_le_mk_iff.mp infT
   let seqT := Infinite.natEmbedding T
   let seq : ℕ ↪ J := ⟨fun n => (seqT n).val, fun {_ _} h => seqT.injective (Subtype.ext h)⟩
   have sizes (n : ℕ) : #(A (seq n)) ≤ bounds m := by
@@ -78,7 +78,7 @@ theorem full_rectangle_of_countably_bounded_left {X Y J : Type}
     exact Set.mem_iUnion.mpr ⟨n, missing⟩
   let μ := max ℵ₀ (bounds m)
   have boundUnion : #(⋃ n, A (seq n)) ≤ μ := (Cardinal.mk_iUnion_le _).trans
-    (Cardinal.mul_le_of_le (le_max_left _ _) (by simpa [μ] using (le_max_left ℵ₀ (bounds m)))
+    (Cardinal.mul_le_of_le (le_max_left _ _) (by simp [μ])
       (ciSup_le' fun n => (sizes n).trans (le_max_right _ _)))
   have total : #X ≤ μ := by
     simpa only [Cardinal.mk_univ] using (Cardinal.mk_le_mk_of_subset cover).trans boundUnion

@@ -44,7 +44,7 @@ theorem free_set_of_bounded_map {V : Type} [LinearOrder V] [WellFoundedLT V]
   have palette : #(C × List J) = Order.succ μ := by
     simp only [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.mk_list_eq_mk, sizeC, sizeJ]
     exact Cardinal.mul_eq_left (infinite.trans larger.le) larger.le positive
-  have kinf : ℵ₀ ≤ κ := infinite.trans (larger.le.trans (cof.le.trans (Cardinal.cof_ord_le κ)))
+  have kinf : ℵ₀ ≤ κ := infinite.trans (larger.le.trans (cof.le.trans (Ordinal.cof_ord_le κ)))
   obtain ⟨c, hc⟩ := Cardinal.infinite_pigeonhole_card color κ large kinf (by rwa [palette])
   refine ⟨color ⁻¹' {c}, hc, ?_⟩
   intro x hx y hy ne h

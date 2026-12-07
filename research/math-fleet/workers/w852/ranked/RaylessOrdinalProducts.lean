@@ -49,8 +49,8 @@ theorem at_product_of_uncountable_cofinalities (κ ν : Cardinal.{0})
   have colors : #(ℕ × List ℕ) ≤ ℵ₀ := Cardinal.mk_le_aleph0
   apply at_of_homogeneous_points
   exact homogeneous_ordinal_mul _ _
-    (homogeneous_initial_ordinal _ κ (hk.le.trans (Cardinal.cof_ord_le _)) (colors.trans_lt hk))
-    (homogeneous_initial_ordinal _ ν (hl.le.trans (Cardinal.cof_ord_le _)) (colors.trans_lt hl))
+    (homogeneous_initial_ordinal _ κ (hk.le.trans (Ordinal.cof_ord_le _)) (colors.trans_lt hk))
+    (homogeneous_initial_ordinal _ ν (hl.le.trans (Ordinal.cof_ord_le _)) (colors.trans_lt hl))
 
 /-- Every nonzero finite power of an initial ordinal of uncountable cofinality
 has the registered graph property. -/
@@ -59,7 +59,7 @@ theorem at_finite_power_of_uncountable_cofinality (κ : Cardinal.{0})
     Erdos601.HasPathOrIndepSetOfType (κ.ord ^ (n+1)) := by
   have colors : #(ℕ × List ℕ) ≤ ℵ₀ := Cardinal.mk_le_aleph0
   have base := homogeneous_initial_ordinal (ℕ × List ℕ) κ
-    (hk.le.trans (Cardinal.cof_ord_le _)) (colors.trans_lt hk)
+    (hk.le.trans (Ordinal.cof_ord_le _)) (colors.trans_lt hk)
   apply at_of_homogeneous_points
   induction n with
   | zero => simpa only [Nat.zero_add, pow_one] using base
@@ -77,7 +77,7 @@ theorem at_finite_product_of_uncountable_cofinalities
   have colors : #(ℕ × List ℕ) ≤ ℵ₀ := Cardinal.mk_le_aleph0
   have each (ν : Cardinal.{0}) (h : ℵ₀ < ν.ord.cof) :=
     homogeneous_initial_ordinal (ℕ × List ℕ) ν
-      (h.le.trans (Cardinal.cof_ord_le _)) (colors.trans_lt h)
+      (h.le.trans (Ordinal.cof_ord_le _)) (colors.trans_lt h)
   apply at_of_homogeneous_points
   induction factors with
   | nil => exact each κ hκ
