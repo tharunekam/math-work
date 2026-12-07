@@ -1,0 +1,17 @@
+94991 459 1331 677
+theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4_R1_H1_R1.H1 := by
+  intro h hp h0 h1 h2 h3 _ hn4 h5 _ hn6 hn7 h89 h10
+  have neg (v : Bool) (hv : ¬v = true) : v = false := by
+    cases v with
+    | false => rfl
+    | true => exact False.elim (hv rfl)
+  have h4 := neg _ hn4
+  have h6 := neg _ hn6
+  have h7 := neg _ hn7
+  obtain ⟨h8, h9⟩ := h89
+  apply W241Geom.finiteOutcome h hp
+  intro u hu
+  simp only [W241Geom.units, List.mem_cons, List.not_mem_nil, or_false] at hu
+  rcases hu with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    first | exact h0 | exact h1 | exact h2 | exact h3 | exact h4 | exact h5 | exact h6 | exact h7 | exact h8 | exact h9 | exact h10
+
