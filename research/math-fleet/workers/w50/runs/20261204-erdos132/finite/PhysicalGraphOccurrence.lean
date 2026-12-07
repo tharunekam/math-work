@@ -87,7 +87,7 @@ private theorem erase_loop_full (xs seen : List Nat)
     · have rest : (List.eraseDupsBy.loop (· == ·) xs (a::seen)).length=xs.length+(a::seen).length := by
         simpa [List.eraseDupsBy.loop,h,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using full
       obtain ⟨nodup,disj⟩ := ih (a::seen) rest
-      have anew : a∉seen := by simpa using h
+      have anew : a∉seen := fun mem => List.any_eq_false.mp h a mem (by simp)
       refine ⟨List.nodup_cons.mpr ⟨fun ha => disj a ha (by simp),nodup⟩,?_⟩
       intro b hb
       rcases List.mem_cons.mp hb with rfl|hb

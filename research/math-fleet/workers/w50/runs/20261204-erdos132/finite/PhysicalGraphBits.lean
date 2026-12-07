@@ -46,14 +46,23 @@ theorem old_old {g : Graph} {i j : Nat} (k : Nat) (hi : i<g.size) (hj : j<g.size
     adjacent (extend g k) i j=adjacent g i j := by
   unfold adjacent
   rw [old_row _ _ hi]
-  cases h : k.testBit i <;> simp [h,Nat.add_comm _ (2^g.size),Nat.testBit_two_pow_add_gt hj]
+  cases h : k.testBit i with
+  | false => simp
+  | true =>
+    simp only [if_true]
+    rw [Nat.add_comm,Nat.testBit_two_pow_add_gt hj]
 
 theorem old_new {g : Graph} {i : Nat} (k : Nat) (hi : i<g.size)
     (hr : g[i]!<2^g.size) : adjacent (extend g k) i g.size=k.testBit i := by
   unfold adjacent
   rw [old_row _ _ hi]
   have b := Nat.testBit_lt_two_pow hr
-  cases h : k.testBit i <;> simp [h,Nat.add_comm _ (2^g.size),Nat.testBit_two_pow_add_eq,b]
+  cases h : k.testBit i with
+  | false => simp [b]
+  | true =>
+    simp only [if_true]
+    rw [Nat.add_comm,Nat.testBit_two_pow_add_eq,b]
+    rfl
 
 theorem new_old (g : Graph) (k j : Nat) : adjacent (extend g k) g.size j=k.testBit j := by
   simp only [adjacent,last_row]

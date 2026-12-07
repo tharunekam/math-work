@@ -104,7 +104,8 @@ private theorem g_true_4032 : (List.range 64).all (fun k => compare true (4032+k
 private theorem localize {p : Nat→Bool} {a k : Nat}
     (ok : (List.range 64).all (fun j => p (a+j))=true) (lo : a≤k) (hi : k<a+64) : p k=true := by
   have atK := List.all_eq_true.mp ok (k-a) (List.mem_range.mpr (by omega))
-  simpa only [Nat.add_sub_of_le lo] using atK
+  have index : a+(k-a)=k := by omega
+  rwa [index] at atK
 private theorem word_false (k : Nat) (hk : k<128) : compare false k=true := by
   by_cases split_64 : k<64
   · exact localize g_false_0 (by omega) (by omega)
