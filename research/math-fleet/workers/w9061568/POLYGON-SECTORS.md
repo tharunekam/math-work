@@ -4,7 +4,7 @@ If $n\ge14$ points in the real projective plane have at most four on each line, 
 $$
  1110t_4+846\ \le\ 79n(n-1).
 $$
-In particular the quadratic coefficient is at most $79/1110=1/14-1/3885$. The new local observation concerns opposite edges of a quadrilateral whose four vertices are double intersections, and the regular sectors that can surround a run of double-to-double edges. The required straight-grid obstruction has an elementary coordinate proof. [SQUARE-GRID-OBSTRUCTION.md](SQUARE-GRID-OBSTRUCTION.md)
+The final section sharpens this bound to $900t_4+756\le64n(n-1)$ by counting the ends of triangular-neighbor sides at corners flanked by two double-to-double sides. The initial quadratic coefficient is at most $79/1110=1/14-1/3885$. The new local observation concerns opposite edges of a quadrilateral whose four vertices are double intersections, and the regular sectors that can surround a run of double-to-double edges. The required straight-grid obstruction has an elementary coordinate proof. [SQUARE-GRID-OBSTRUCTION.md](SQUARE-GRID-OBSTRUCTION.md)
 
 ## The arrangement and its square chambers
 
@@ -82,3 +82,27 @@ $$
 The exact expression for $F$ now gives $4t_4+372\le158D+282t_3\le158(D+3t_3)$. Multiplying the pair-counting identity by 79 yields $1110t_4+846\le79n(n-1)$. Finally $1110-14\cdot79=4$ and $4\cdot3885=14\cdot1110$.
 
 The companion stock-Lean file checks the four-sector enumeration, the polygon inequalities from their explicit cyclic and geometric constraints, summation and the final implication. The straight-line arrangement, forbidden-grid and adjacency arguments above provide its geometric inputs. [PolygonSectors.lean](deletion/PolygonSectors.lean)
+
+## Counting triangular neighbors at wedge corners
+
+For a polygon $P$, call a corner flanked by two DD edges a *wedge*. Let $h(P)$ count pairs consisting of a wedge and an incident side whose opposite chamber is triangular, and put $H=\sum_P h(P)$. The same incidences can be counted around the double vertices. At a spoiled double vertex with $k$ irregular sectors and $e_v$ wedges, let $h_v$ be its incidence count. Then
+$$
+ 2(4-k)+2e_v+h_v \le 2k+4\mathbf1_{\{k=1\}} .
+$$
+For $k\le2$ no sector has an irregular neighbor on both sides and is itself irregular. Thus $e_v=h_v=0$. For $k=3$ only the middle of the run of three irregular sectors can be a wedge, giving $e_v\le1$ and $h_v\le2e_v$. For $k=4$, each counted incidence meets an irregular triangle. At most $4-e_v$ sectors can be such triangles and each contributes at most two incidences. Summation gives
+$$
+ 2r+2E+H\le 2C+4a_* .
+$$
+
+For a polygon with the counts defined above, the $2t$ ends of DD sides with triangular neighbors form a subset of the $2p$ DD side ends. Wedges account for exactly $2e$ DD ends, of which $h$ belong to triangular-neighbor sides. Thus $2t+2e\le h+2p$. The sharpened face inequality is
+$$
+ 32c+79t+15p+32a\le252(d-3)+16e+8h .
+$$
+For $d\ge6$ the earlier estimate $126c\le252(d-3)$ suffices. For $d=5,c\le4$ the same estimate suffices. If all five corners are double, $e=p=5$, $a=0$ and $h=2t$, so the left side minus $16e+8h$ is at most $470$. For quadrilaterals with at most two double corners it is at most $252$. With three double corners there are two DD sides and a single wedge shared by both, so $a=0$ and $h=t$. The resulting expression is $110+71t\le252$. With four double corners, $e=p=4$, $a=0$ and $h=2t$; the opposite-side obstruction gives $t\le2$ and the expression is $124+63t\le250$.
+
+In the prior elimination, the improved star count contributes $-8H$ and the sum of the new local polygon costs is at most $252D$. This gives $F+368\le129D+284t_3$. Substitution in the Euler and pair identities gives $4t_4+372\le128D+282t_3\le128(D+3t_3)$ and hence
+$$
+ 900t_4+756\le64n(n-1),\qquad
+ t_4\le\frac{16}{225}n(n-1)-\frac{21}{25}.
+$$
+Here $16/225=1/14-1/3150$. The supplemental Lean module checks all labelled four-sector patterns, the edge-end subset bound, the polygon inequalities, their sums and the coefficient calculation from the stated arrangement identities. [WeightedPolygonSectors.lean](deletion/WeightedPolygonSectors.lean)
