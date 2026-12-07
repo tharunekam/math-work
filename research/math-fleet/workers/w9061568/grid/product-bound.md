@@ -21,6 +21,8 @@ The constant is independent of the shape and ambient dimension. One can also red
 
 For the last term, bound t(P,C) uniformly when p≥q, sum t(Q,C) over C, and use h(C)≤2. Reverse P and Q if q>p. Thus the four-line density tends to zero whenever min(p,q) tends to infinity, even without any bound for the overall four-line density of either factor separately.
 
+The identity uses only the uniform bound for one shape. Consequently the stronger ratio estimate derived in convex-progression-bound.md from Raghavan's v2 preprint replaces the last term by O(exp(−c√(log M)/log log M)) for M=max(p,q) sufficiently large. The derivation using the published torsion-free Bogolyubov–Ruzsa theorem gives O(exp(−c(log M)^(1/5))) as an alternative.
+
 If X⊆P×Q with |X|≥δpq, any four-point line of X already contains four ambient points, and the ambient product is five-free. Hence t(X)≤t(P×Q), and its bound after division by |X|² is at most δ⁻² times the displayed factor. This proves the H2 conclusion for positive-density subsets of these products if both factor sizes diverge. It also allows a density δ tending to zero, provided the displayed factor is o(δ²). A generic planar projection of the finite ambient product preserves the four-point lines exactly. These results concern actual Cartesian products and their subsets and projections; there is no assertion that every five-free configuration has such a representation.
 
 As a check on constants, for the side-four d-cube compared with a side-four one-dimensional factor there is one centrally symmetric shape, t(Q)=1, and the identity gives t([4]^(d+1))=6t([4]^d)+4^d.

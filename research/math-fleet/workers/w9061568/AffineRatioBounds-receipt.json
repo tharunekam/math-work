@@ -1,0 +1,56 @@
+{
+  "scope": "Arithmetic helper lemmas; the unrestricted registered proposition remains open.",
+  "worker_base_commit": "14b3a71a5a991a4fb30d23ec110abc61cc853750",
+  "source": "AffineRatioBounds.lean",
+  "sha256": "8ef5c2922114cd8fc620f0783c214ca5ec0b64f3cb59952d21a4020c8f21fe2c",
+  "git_blob": "6bdf428e0e5e8022d9853fba4fdfef0e67e62716",
+  "theorems": [
+    "twice_mul_le_squares",
+    "restricted_sum_bound",
+    "mixed_difference_bound",
+    "side_bound",
+    "volume_bound",
+    "progression_obstruction",
+    "scaled_sum",
+    "scaled_squareSum",
+    "square_sum_le_length_mul_squareSum",
+    "affine_energy_bound",
+    "numerical_obstruction"
+  ],
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+        "--version"
+      ],
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "$BUILD/AffineRatioBounds.olean",
+        "AffineRatioBounds.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "stdout": "'FourPointLines.twice_mul_le_squares' depends on axioms: [propext, Quot.sound]\n'FourPointLines.restricted_sum_bound' depends on axioms: [propext, Quot.sound]\n'FourPointLines.mixed_difference_bound' depends on axioms: [propext, Quot.sound]\n'FourPointLines.side_bound' depends on axioms: [propext]\n'FourPointLines.volume_bound' depends on axioms: [propext]\n'FourPointLines.progression_obstruction' depends on axioms: [propext]\n'FourPointLines.scaled_sum' depends on axioms: [propext]\n'FourPointLines.scaled_squareSum' depends on axioms: [propext]\n'FourPointLines.square_sum_le_length_mul_squareSum' depends on axioms: [propext, Quot.sound]\n'FourPointLines.affine_energy_bound' depends on axioms: [propext, Quot.sound]\n'FourPointLines.numerical_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "verified_source_commit": "581a6c1f41ea946bbe53ec65f8e80dbe17a76ca2"
+}
