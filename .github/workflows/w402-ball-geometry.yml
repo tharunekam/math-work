@@ -1,4 +1,4 @@
-name: Check graph-ball labels, degrees, and lifting into the original simple graph
+name: Prove that distance nine forces a four-cycle or eight-cycle on at most 21 vertices
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -11,7 +11,7 @@ permissions:
 jobs:
   graph:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 130
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,7 +35,7 @@ jobs:
           tar --use-compress-program=unzstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check the physical rooted rows and induced terminal embeddings
+      - name: Join the physical graph proof to both original finite refutations
         working-directory: mathlib
         run: |
           set -euo pipefail

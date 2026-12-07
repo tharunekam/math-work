@@ -150,5 +150,79 @@
       "BallStem",
       "BallNamedRows"
     ]
+  },
+  "BallLabels": {
+    "path": "local-balls/sat/BallLabels.lean",
+    "sha256": "6a6acd21ec55b75173f5b2dc490211e1af4a2bc2a176ce97fbe12246e126fcb4",
+    "exports": [
+      "W402.BallLabels.pair_identity",
+      "W402.BallLabels.read_internal",
+      "W402.BallLabels.Table.to_model"
+    ],
+    "imports": [
+      "BallModel"
+    ]
+  },
+  "BallRing": {
+    "path": "local-balls/BallRing.lean",
+    "sha256": "b3dc80e444e585daf8fc2fcc54869e6e8dccfe1eb1746de0e6c64ddc87a3d995",
+    "exports": [
+      "W402.BallRing.endpoints",
+      "W402.BallRing.missing"
+    ],
+    "imports": [
+      "BallLift"
+    ]
+  },
+  "BallPositive": {
+    "path": "local-balls/BallPositive.lean",
+    "sha256": "ca33832a5304a180f6eb3c7e0fc0ec5a7f6d3ec6f4201e625f1a38dc05b6ab1a",
+    "exports": [
+      "W402.BallPositive.front_degree",
+      "W402.BallPositive.outer_degree"
+    ],
+    "imports": [
+      "BallNamedRows",
+      "BallDegrees",
+      "BallLabels"
+    ]
+  },
+  "BallObstruction": {
+    "path": "local-balls/BallObstruction.lean",
+    "sha256": "1e7f66f41ef01b2aba5f9d6e945f930d36d6b4b8b5edb948e025b29e9f115eb6",
+    "exports": [
+      "W402.BallObstruction.radius_four"
+    ],
+    "imports": [
+      "BallSeedRows",
+      "BallPositive",
+      "BallRing"
+    ]
+  },
+  "BallWitness": {
+    "path": "local-balls/BallWitness.lean",
+    "sha256": "134aad25227239fe0149594cbe1b1597842973b826f1fd6d28bceeb071601801",
+    "exports": [
+      "W402.BallWitness.cycle_of_ring",
+      "W402.BallWitness.square_of_four"
+    ],
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Copy",
+      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "Mathlib.Data.List.Chain",
+      "Mathlib.Data.List.Nodup"
+    ]
+  },
+  "BallDistance": {
+    "path": "local-balls/BallDistance.lean",
+    "sha256": "1226acca066591c3a1fbe2844cbfbdcadc13d4c99864100ecf544cd9d57a3724",
+    "exports": [
+      "W402.BallDistance.far_forces_short_cycle"
+    ],
+    "imports": [
+      "BallObstruction",
+      "BallWitness",
+      "TenSlotGraph"
+    ]
   }
 }
