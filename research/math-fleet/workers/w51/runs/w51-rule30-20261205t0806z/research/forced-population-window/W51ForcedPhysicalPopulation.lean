@@ -210,6 +210,104 @@ theorem physical_black_nearby (s : Nat → Int → Bool) (step : W51.SevenHistor
   | false => simp [b] at neq
   | true => rfl
 
+/-- Continue an arbitrary western initial half-line with a prescribed wall. -/
+private def driven (w : Nat → Bool) (b : Nat → Bool) : Nat → Nat → Bool
+  | 0, j => b j
+  | t+1, 0 => xor (driven w b t 1) (driven w b t 0 || w t)
+  | t+1, j+1 => xor (driven w b t (j+2)) (driven w b t (j+1) || driven w b t j)
+
+private theorem drives (w b : Nat → Bool) : W51.ForcedHalf.Evolves w (driven w b) :=
+  ⟨fun _ => rfl, fun _ _ => rfl⟩
+
+private theorem agreement {w v : Nat → Bool} {X Y : Nat → Nat → Bool}
+    (sx : W51.ForcedHalf.Evolves w X) (sy : W51.ForcedHalf.Evolves v Y)
+    (initial : ∀ j, X 0 j = Y 0 j) (N : Nat) (input : ∀ t, t < N → w t = v t)
+    (t : Nat) (ht : t ≤ N) (j : Nat) : X t j = Y t j := by
+  induction t generalizing j with
+  | zero => exact initial j
+  | succ t ih =>
+    have prev (j : Nat) := ih (by omega) j
+    cases j with
+    | zero => rw [sx.1, sy.1, prev, prev, input t (by omega)]
+    | succ j => rw [sx.2, sy.2, prev, prev, prev]
+
+private theorem factor_read {w : Nat → Bool} {p N : Nat} (pos : 0 < p)
+    (per : ∀ j, j+p ≤ N → w (j+p) = w j) (t : Nat) (bound : t ≤ N) :
+    w t = w (t%p) := by
+  induction t using Nat.strong_induction_on with
+  | h t ih =>
+    by_cases small : t < p
+    · rw [Nat.mod_eq_of_lt small]
+    · have sum : t-p+p=t := by omega
+      have lower := ih (t-p) (by omega) (by omega)
+      have shift := per (t-p) (by omega)
+      rw [sum] at shift
+      have rem : (t-p)%p = t%p := by
+        calc
+          (t-p)%p = ((t-p)+p)%p := (Nat.add_mod_right (t-p) p).symm
+          _ = t%p := by rw [sum]
+      exact shift.trans (lower.trans (congrArg w rem))
+
+private theorem contradiction_of_factor (s : Nat → Int → Bool)
+    (step : W51.SevenHistory.Evolves s) (A D p : Nat) (c : Int)
+    (pos : 0 < p) (period : ∀ j, j+p ≤ D+1 → wall s A c (j+p) = wall s A c j)
+    (t : Nat) (age : t ≤ D)
+    (on : wall s A c (t%p) = true)
+    (hit : driven (fun j => wall s A c (j%p)) (west s A c 0) t 0 =
+      wall s A c ((t+1)%p)) : False := by
+  let w := wall s A c
+  let v := fun j => w (j%p)
+  have sample (j : Nat) (h : j ≤ D+1) : w j = v j := factor_read pos period j h
+  have side := agreement (reflected s step c A) (drives v (west s A c 0))
+    (fun _ => rfl) D (fun j hj => sample j (by omega)) t age 0
+  exact no_hit s step A t c ((sample t (by omega)).trans on)
+    (side.trans (hit.trans (sample (t+1) (by omega)).symm))
+
+/-- The 188-cell bound already follows from 189 observed center bits. -/
+theorem density_of_189_bit_factor (s : Nat → Int → Bool) (step : W51.SevenHistory.Evolves s)
+    (c : Int) (A p : Nat) (pos : 0 < p) (small : p ≤ 9)
+    (period : ∀ j, j+p ≤ 188 → s (A+(j+p)) c = s (A+j) c)
+    (black : ∃ j, j < p ∧ s (A+j) c = true) :
+    4 ≤ (positions (fun j : Nat => s A (c-1-j)) 0 188).length := by
+  let v := fun j => wall s A c (j%p)
+  have repeats (j : Nat) : v (j+p) = v j := by simp only [v, Nat.add_mod_right]
+  obtain ⟨j, smallj, on⟩ := black
+  have active : ∃ j, v j = true := ⟨j, by simpa only [v, wall, Nat.mod_eq_of_lt smallj] using on⟩
+  apply Classical.byContradiction
+  intro absent
+  have few : (positions (driven v (west s A c 0) 0) 0 188).length ≤ 3 := by
+    change (positions (fun j : Nat => s (A+0) (c-1-j)) 0 188).length ≤ 3
+    omega
+  obtain ⟨t, _, age, active, hit⟩ := sparse_window pos small repeats active
+    (drives v (west s A c 0)) 0 few
+  exact contradiction_of_factor s step A 187 p c pos period t (by omega) active hit
+
+/-- Only 67 observed wall bits are needed for the zero seed through period 25;
+118 suffice for the seven other small seeds through period 16. -/
+theorem mismatch_of_short_factor (s : Nat → Int → Bool) (step : W51.SevenHistory.Evolves s)
+    (c : Int) (A p seed : Nat) (pos : 0 < p) (limit : p ≤ 25) (small : seed < 8)
+    (allowed : p ≤ 16 ∨ seed = 0)
+    (period : ∀ j, j+p ≤ (if seed=0 then 65 else 116)+1 → s (A+(j+p)) c = s (A+j) c)
+    (black : ∃ j, j < p ∧ s (A+j) c = true) :
+    ∃ j : Nat, j ≤ (if seed=0 then 65 else 116) ∧ s A (c-1-j) ≠ seed.testBit j := by
+  let D := if seed=0 then 65 else 116
+  let v := fun j => wall s A c (j%p)
+  have repeats (j : Nat) : v (j+p) = v j := by simp only [v, Nat.add_mod_right]
+  obtain ⟨j, smallj, on⟩ := black
+  have active : ∃ j, v j = true := ⟨j, by simpa only [v, wall, Nat.mod_eq_of_lt smallj] using on⟩
+  apply Classical.byContradiction
+  intro absent
+  have near (j : Nat) (hj : j ≤ D) : driven v (west s A c 0) 0 j = seed.testBit j := by
+    apply Classical.byContradiction
+    intro diff
+    exact absent ⟨j, hj, diff⟩
+  obtain ⟨t, _, age, active, hit⟩ := small_seed_window pos limit small allowed repeats active
+    (drives v (west s A c 0)) 0 near
+  exact contradiction_of_factor s step A D p c pos period t (by omega) active hit
+
+#print axioms density_of_189_bit_factor
+#print axioms mismatch_of_short_factor
+
 #print axioms sparse_window
 #print axioms small_seed_window
 #print axioms physical_density

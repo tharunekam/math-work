@@ -44,7 +44,7 @@ jobs:
         run: |
           node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/audit.mjs > "$RUNNER_TEMP/finite.json"
           cmp "$RUNNER_TEMP/finite.json" research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/finite.json
-      - name: Replay both kernel modules and audit the five physical declarations
+      - name: Replay both kernel modules and audit the seven physical declarations
         run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/replay.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window . donors result
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

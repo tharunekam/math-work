@@ -101,4 +101,65 @@ function densityAudit(maxWidth = 12) {
     per_width: perWidth
   };
 }
-console.log(JSON.stringify(densityAudit(),null,2));
+function transientFactors() {
+  const examples = [], keys = new Set();
+  for (let width = 1; width <= 12; width++) {
+    const mask = 2 ** width - 1;
+    for (let initial = 1; initial <= mask; initial++) {
+      let row = initial;
+      const cycle = [];
+      for (let t = 0; t < 16; t++) {
+        cycle.push(row);
+        const left = ((row << 1) & mask) | (row >> (width - 1));
+        const right = (row >> 1) | ((row & 1) << (width - 1));
+        row = (left ^ (row | right)) & mask;
+        if (row === initial) break;
+      }
+      if (row !== initial) continue;
+      for (let i = 0; i < width; i++) {
+        const bits = cycle.map(r => (r >> i) & 1);
+        if (!bits.some(Boolean)) continue;
+        let p = 1;
+        while (bits.length % p || !bits.every((x, t) => x === bits[(t + p) % bits.length])) p++;
+        const word = bits.slice(0, p).reduce((n, v, t) => n + (v << t), 0);
+        const key = p + "/" + word;
+        if (keys.has(key)) continue;
+        keys.add(key);
+        examples.push({width, initial, i, p, word});
+      }
+    }
+  }
+  let count = 0, updates = 0;
+  const lengths = {};
+  for (const {width, initial, i, p, word} of examples) {
+    for (const L of p <= 9 ? [67, 118, 189] : [67, 118]) {
+      let baseline = 0n;
+      for (let x = -L; x <= L; x++) {
+        const j = ((x + i) % width + width) % width;
+        if ((initial >> j) & 1) baseline |= 1n << BigInt(x + L);
+      }
+      let alternate = baseline ^ 1n;
+      const mask = (1n << BigInt(2 * L + 1)) - 1n;
+      for (let t = 0; t <= L; t++) {
+        const a = Number((baseline >> BigInt(L)) & 1n);
+        const b = Number((alternate >> BigInt(L)) & 1n);
+        const clock = (word >> (t % p)) & 1;
+        if (a !== clock || b !== (t === L ? 1 - clock : clock)) {
+          throw new Error("Finite physical factor mismatch");
+        }
+        if (t < L) {
+          baseline = ((baseline << 1n) ^ (baseline | (baseline >> 1n))) & mask;
+          alternate = ((alternate << 1n) ^ (alternate | (alternate >> 1n))) & mask;
+          updates += 2;
+        }
+      }
+      count++;
+      lengths[L] = (lengths[L] || 0) + 1;
+    }
+  }
+  return {underlying_ring_words: examples.length, physical_factors: count,
+    total_pair_trajectory_updates: updates, per_observed_length: lengths,
+    source: "arbitrary row changes at the left edge of the next light cone; direct periodic background and perturbed evolution agree for exactly the observed factor"};
+}
+
+console.log(JSON.stringify({...densityAudit(),finite_observed_factors:transientFactors()},null,2));
