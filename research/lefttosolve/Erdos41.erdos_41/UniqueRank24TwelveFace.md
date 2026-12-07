@@ -1,0 +1,7 @@
+# Unique optimum after the twelve-site rank-24 prefix
+
+The prefix [0,4,7,27,32,93,137,212,355,500,667,1121] has exactly one 24-site minimizer at price 3411/2662. Its full row is [0,4,7,27,32,93,137,212,355,500,667,1121,1810,3284,3856,4892,5891,7234,8742,10034,11394,13644,15017,16551]. All 2,600 unordered triple sums with repetitions are distinct.
+
+The strict minimax census at commit 4220a1e4b18c2c40f5aef4be69d1eafad775b34d covered 429 thirteenth-site choices and 703,948,190 native nodes. Exactly 237 of the choices in the fifteen grouped receipts and all four standalone choices were already refuted at thresholds strictly greater than 3411/2662, excluding equality as well. The other 188 choices were refuted only strictly below 3411/2662. They are precisely the recorded possible_children in rank24-twelve-equality-face.json.
+
+Equality at rank i requires 2662 to divide 3411·i³. Among ranks 1 through 24 only i=22 qualifies; the site there must be 13644. The independent fixed-anchor traversal signed_anchor_minimizers.js exhausted all 188 remaining children at the inclusive threshold, generating 125,270,756 one-copy candidates and visiting 87,746,862 nodes. It found one row. Its full child-level receipt is fixed at 5b97ce22416416cff158bf03509cfae012603571. This is a native exact uniqueness result for the specified prefix; the existing TwentyFour3411Upper.lean is its positive Lean certificate.
