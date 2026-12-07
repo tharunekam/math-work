@@ -1,0 +1,895 @@
+{
+  "result": "PASS",
+  "theorems": [
+    "W388BitNumerical10070.endpointLeft",
+    "W388BitNumerical10070.endpointRight"
+  ],
+  "scope": "The concrete anchor and the anchor plus 760696 both avoid every divisor from 2 through 105533 inclusive.",
+  "lean_release": "4.33.1",
+  "linux_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "pr435_merge": "784d135de55b5dfe9d7d5f3e96f650008658e899",
+  "worker_checkpoint": "56909050ccbe0a791e53b29de0db936b58f1a7ce",
+  "original_anchor_source_sha256": "cb3808237969d0cf1d9dfbf3eb862f250ed98f91a2e469654f5e9c3734606fad",
+  "original_anchor_hash_algorithm": "SHA-256",
+  "original_anchor_object": "1a3d150a87ad3e851463994a2fede5c7da3fcad99e369d877f23ff488e29e098",
+  "modules": 35,
+  "axiom_audits": 43,
+  "verification": "Earlier arithmetic soundness and array modules were checked independently. The final two local checks loaded the byte-exact original Bit10070Anchor source object from the merged PR 435 replay.",
+  "replay": [
+    {
+      "module": "CoverBlock",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "956684ffc70e05c7a36c337eafb7d8d181f56aee5d79183ce28beda6f5897533",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M1350",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "--root=/tmp/w388-clean-pr435/native",
+        "-o",
+        "CoverBlock.olean",
+        "CoverBlock.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388CoverCertificate.checkBlock_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":44},\"fileName\":\"CoverBlock.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":44},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388CoverCertificate.join' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":45},\"fileName\":\"CoverBlock.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":45},\"severity\":\"information\"}\n",
+      "stdout_sha256": "0832db5973d285c27772a65bffb7131d42e082aed287b890cd2be51080c5f043",
+      "olean_sha256": "4227a29c9c4a19f175dab16576413689923aa72bfbef5fc948c6d3bd151b1cdb",
+      "env": {
+        "LEAN_PATH": "/tmp/w388-clean-pr435/native"
+      },
+      "seconds": null
+    },
+    {
+      "module": "BitCover",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "26513ec38b04f63fe96eeeae509291b0ec2f66b21059ba1917f18d565142ffe5",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M1350",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "--root=/tmp/w388-clean-pr435/native",
+        "-o",
+        "BitCover.olean",
+        "BitCover.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388BitCover.Rows.coversFrom' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":90},\"fileName\":\"BitCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":90},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388BitCover.lattice_sound' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":91},\"fileName\":\"BitCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":91},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388BitCover.Rows.sound' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":92},\"fileName\":\"BitCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":92},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388BitCover.Rows.covers' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":93},\"fileName\":\"BitCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":93},\"severity\":\"information\"}\n",
+      "stdout_sha256": "b24e9d64da93cc87c55bea0d05a813f9568cb6a57d9122e850ec8aab70ded7e4",
+      "olean_sha256": "f0065191a144d6ba1782039dca4744e2dfda3c7e55c96acb01dcfc76a992f93e",
+      "env": {
+        "LEAN_PATH": "/tmp/w388-clean-pr435/native"
+      },
+      "seconds": null
+    },
+    {
+      "module": "Bit10070Anchor",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "cb3808237969d0cf1d9dfbf3eb862f250ed98f91a2e469654f5e9c3734606fad",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M1350",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "--root=/tmp/w388-clean-pr435/native",
+        "-o",
+        "/tmp/w388-clean-pr435/native/Bit10070Anchor.olean",
+        "/tmp/w388-clean-pr435/native/Bit10070Anchor.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "1a3d150a87ad3e851463994a2fede5c7da3fcad99e369d877f23ff488e29e098",
+      "env": {
+        "LEAN_PATH": "/tmp/w388-clean-pr435/native:/tmp/w388-clean-pr435/native:/tmp/w388-clean-pr435/native"
+      },
+      "seconds": 8.201
+    },
+    {
+      "module": "EndpointSieve",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "e02c176b528e6160d5963fcbf80d444358abdc5c319a2db8915278924de0c902",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointSieve.olean",
+        "EndpointSieve.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388EndpointSieve.not_dvd_at' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":61},\"fileName\":\"EndpointSieve.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":61},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388EndpointSieve.unit_block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":62},\"fileName\":\"EndpointSieve.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":62},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388EndpointSieve.join' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":63},\"fileName\":\"EndpointSieve.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":63},\"severity\":\"information\"}\n",
+      "stdout_sha256": "7e4330be9098695d6a1e85f5311a3a0d4880adfbbba5c905843b5513292bb888",
+      "olean_sha256": "9273bbb139b93c09c91bb3a63f273921c96a5b7dda0ce81eb495e46e5de5974c",
+      "env": {
+        "LEAN_PATH": ".:../sliced:..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 1.891
+    },
+    {
+      "module": "EndpointProductNarrow",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "cecc71116a994730309c5a7d48974a0dda35235ad2490138c2417341728f197f",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointProductNarrow.olean",
+        "EndpointProductNarrow.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpointProduct.excludes_factors' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":59},\"fileName\":\"EndpointProductNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":59},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388SmallEndpointProduct.rows_valid' depends on axioms: [propext]\",\"endPos\":{\"column\":6,\"line\":60},\"fileName\":\"EndpointProductNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":60},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388SmallEndpointProduct.unit_block_product' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":61},\"fileName\":\"EndpointProductNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":61},\"severity\":\"information\"}\n",
+      "stdout_sha256": "0318532e6e7a6b8a1a83293996cdb584e0b61d75df25c1d62a628f7f11edd075",
+      "olean_sha256": "19cdf458560fae9672374faedd48d3f9be10122c94f43603d70a90ca6eb6d2fd",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 2.646
+    },
+    {
+      "module": "EndpointAnchor",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "167f3c5f5027393edb8a47e2ab2c94216d4a0f2eab2fade39b66dcc6e77cd845",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointAnchor.olean",
+        "EndpointAnchor.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "ef59a489159b167280652fb3bcbce35cb4ef22de10ceccee906c8a3de445ee4d",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 4.41
+    },
+    {
+      "module": "EndpointRow000",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "e426e39d35fdb3f7c4bf1de03d2cd3d2433d932ada55d200d7a3ff00112b6cfb",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow000.olean",
+        "EndpointRow000.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow000.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow000.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "d2048be892abb15862a823eb0af5412ca3adc07eb21063f47d966fce9c437aa3",
+      "olean_sha256": "bed50a547bb7996c64d854970e59fe10e56d16e8095ccde64c572dfa3b87a642",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.366
+    },
+    {
+      "module": "EndpointRow001",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "fbb54c831b0e5a4c07ada247d019d7057e218a7322bed539762680a2cf8ca7af",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow001.olean",
+        "EndpointRow001.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow001.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow001.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "be5cc9ff191847acbf97ee9b0d652dd34e51facab61259d1e3b0053f5326095d",
+      "olean_sha256": "99644273a801c7dd2a45aaa94aafb37eeb764ec21734ebeb369a740f20eab8af",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 6.284
+    },
+    {
+      "module": "EndpointRow002",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "4cea8618135318e446106cb562e038fe1072fb2a82b6068cb8d14272ec7b4531",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow002.olean",
+        "EndpointRow002.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow002.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow002.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "ada8901b4e65374b9eadfc93aad5dc249afea2c01f3da08511125bf49ab393c8",
+      "olean_sha256": "f0b44723c4725d5a47d17b3afe18279843399b68beecd96ad9c9868fb2129672",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 8.487
+    },
+    {
+      "module": "EndpointRow003",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "396ee2388bfb528e3610385c45f00da13da1b5eb233d1bf0a5045209026f3c0a",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow003.olean",
+        "EndpointRow003.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow003.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow003.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "3fca03532ff88a02989cafc76d6568705c74c6f98102d0bdb5041b7cbbc731ed",
+      "olean_sha256": "2015d0f3a6ddf93394ebf6ab80c60ee277748f3d3774108edad6a23f282af643",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.289
+    },
+    {
+      "module": "EndpointRow004",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "7ac2628820ba6e582f937571c4e9313fe248a0a495f8a96db7127fc6f59604ba",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow004.olean",
+        "EndpointRow004.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow004.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow004.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "2664936d90a8bc830ed4a5a66083073e25d245cccd96df6454c05647ff9d9036",
+      "olean_sha256": "575022915e4e9b7d86b001674741058494c105e3a458c658f2f3990785b7ac50",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 7.362
+    },
+    {
+      "module": "EndpointRow005",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "0b0c5809f971f63b8ac949159a82ad37458e558349ea88ef97b76901a32a3d2f",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow005.olean",
+        "EndpointRow005.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow005.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow005.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "2312ba68fca8e4557f93a38bf1cec9dcfad0f0e0236cb619fd6bd4cec970bd26",
+      "olean_sha256": "b9883abbdfcc5624d96a05baa1e58dc19ad15d53698d921c2b3bd6c2fde7baab",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.837
+    },
+    {
+      "module": "EndpointRow006",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "fb604ad4e398b02ef079ac4f2253a09ea4bffde182edb1348821f1cc1767e11d",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow006.olean",
+        "EndpointRow006.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow006.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow006.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "c20aabcb87627da9cff5e231625e8487e8579e5b2f381bf3af6047c2e93a9b02",
+      "olean_sha256": "86fec3998b9bab70d29cb7ae58fd686ac93a411bb0f0a7bbfb8375792ea70ad7",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 3.549
+    },
+    {
+      "module": "EndpointRow007",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "d2b8a5b58365946416b68c76ef26e4be238cd652e97fc2a8f262304c94162279",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow007.olean",
+        "EndpointRow007.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow007.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow007.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "dc94cf7fdce22e8c3de3bfb6edc9948bf68ee5781e6686ec24cc108532aae7a5",
+      "olean_sha256": "1a05e93cf254929304de31f0a93c01a6c7bd58139e15fc50fdfe884fab56f780",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 9.642
+    },
+    {
+      "module": "EndpointRow008",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "85ad8c8ea8b0376e8cea0808d99660be0ad98ef09f9648295862f4770b196db6",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow008.olean",
+        "EndpointRow008.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow008.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow008.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "8afde2c5a8494e3619922a2366fa12851ea47996d730f41dcf8a73bd70e62bf9",
+      "olean_sha256": "8c417987f6898744f62dc999b8f6dbeab7681a07dfc6b9905e1ad15900eba577",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 7.203
+    },
+    {
+      "module": "EndpointRow009",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "26d58f88d485c3c5ff8ca8c88628ea9152834dee7ee22cce2e6b69679c6891bb",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow009.olean",
+        "EndpointRow009.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow009.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow009.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "13023bdaceb4c9e6f7f74eea3fc3ce1531c29a1968ab71c7c6c35992dd01339c",
+      "olean_sha256": "c99226902b4e50f6da6d86c06670ec80dbfe0e8b77d13cf4edb115bfefa1a358",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 6.732
+    },
+    {
+      "module": "EndpointRow010",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "69273a701b0e26f5b2c44aebb29d673f427c34e324f355e68983dbdcf7669a01",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow010.olean",
+        "EndpointRow010.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow010.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow010.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "c126a124a90d428847d7ff5210527d7c1f6343ddf25a9b5b5a6d1400ce79ff7a",
+      "olean_sha256": "e6a04d5e9fbe62a6c243c9207e3477b2d7bc5611fd76c788c09035b2e8ea240b",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.118
+    },
+    {
+      "module": "EndpointRow011",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "44530d8eecb85146c085d19b7bc81fb4c68dd295d28d646567bb6a55c1aef144",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow011.olean",
+        "EndpointRow011.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow011.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow011.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "257de1cda61f3075932a65317f88f7360acfe1dcfa24e08daeecb05c159dfbd0",
+      "olean_sha256": "3b44de5387ab774d223ac7cf1a711cc83782496c5fbb5669d2b9d57400c9586b",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.077
+    },
+    {
+      "module": "EndpointRow012",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "2785b55e8d18336d66d6fea7050db3004acb0d3f689525b40394948dd2857cb2",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow012.olean",
+        "EndpointRow012.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow012.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow012.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "37fe855b55882ad46a9f6817fe9a0739e89f63e6d375aed6fb588ff34477f11e",
+      "olean_sha256": "46d8060cc2cbd109b075ac93e60c13c0866fc19dde4c9c3d010cebbb90f21b4c",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 10.237
+    },
+    {
+      "module": "EndpointRow013",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "7e378b7e498d9958fa0e94429634b714d20b4885272ca5c9d6b4f24c377b37fb",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow013.olean",
+        "EndpointRow013.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow013.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow013.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "c53d177fcacbf319bd04cf3a3221bcadaba8fe32bce347480ce7b730d74a50e5",
+      "olean_sha256": "e993044e4b865dd79ead56ce2aef82994ee623941832dcf913182428ba4ef0fd",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 8.897
+    },
+    {
+      "module": "EndpointRow014",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "a2b49233a7c5e3b76b009c0d8b50443ff9e0efbb0b785bfe042add3b26ba40f6",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow014.olean",
+        "EndpointRow014.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow014.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow014.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "823841c98ad0d84e3787e1b923a2ba3108ca5a1395917b121a617aa851d07fd2",
+      "olean_sha256": "f9fecef5a9da336ca4eb86b32247f3ce7dc6928518fce4bc878db63230b01e28",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 7.035
+    },
+    {
+      "module": "EndpointRow015",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "c1751edee68cb1321629215a1094532b613ee2969e60c4b940b52265225969d1",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow015.olean",
+        "EndpointRow015.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow015.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow015.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "24f59073ef06479b0e3e07bad0b5584624074c6f4e793d11ab3f3116412d6793",
+      "olean_sha256": "3fb25091eade34cdf1f0a7d114d22f0b8141b1e12e5cab26665ec8ba7d5cbb06",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.588
+    },
+    {
+      "module": "EndpointRow016",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "9bc74b8e1de2eaef43ac72b0799a4f0c4ef29b6cc48e526fd68381b6584f5a9b",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow016.olean",
+        "EndpointRow016.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow016.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow016.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "33e8604b11c435db5aa944f410f3cd95f78b2b2a6506df4d158589e7cb088a61",
+      "olean_sha256": "f606bd20bd9b1f219eff46524fe8e408e982202963331a3d3aae6fe2ca6d4d2e",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 6.639
+    },
+    {
+      "module": "EndpointRow017",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "bd12e870a432a8ce0d604d1117fdfc48cf60ebf3bc15cb1eb466a68b0a1806af",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow017.olean",
+        "EndpointRow017.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow017.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow017.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "0db09cc66ac69b5443edece9f79b04b6429f38472f807f907af0fdeb17670bee",
+      "olean_sha256": "fd4a0a3c98c7f9839aa888078a43c9fcfc75121c8a34453892dff142200b7f82",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.39
+    },
+    {
+      "module": "EndpointRow018",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "1855824aa6b7b132c8220ebccff94483e148315bc2b766123da78c285b0ec3c5",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow018.olean",
+        "EndpointRow018.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow018.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow018.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "26c6c9f5ae6a4295d07f3470ec5db4269041d00fb71b9642162aac7cfc8eab04",
+      "olean_sha256": "0f899d31a61e903c62aa07d9ad310a9fec87b253b3238febd1f72169dafa64cf",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 7.786
+    },
+    {
+      "module": "EndpointRow019",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "f8b727431a1b9b240f8f95e18452dea5cb06bed994f01df1cbf158eaf264f58f",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow019.olean",
+        "EndpointRow019.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow019.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow019.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "fd33880662855023f3da9f8fdc91a17962bfb3281255405af58415b60a91ec20",
+      "olean_sha256": "526a3c03cd6e740c27d07e244e15568db5a7639c2f567d553c5fac6a3678e625",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.998
+    },
+    {
+      "module": "EndpointRow020",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "04f0d714aeeb310437e48a190d39358e111b915571daf4cbae710d86b5dac044",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow020.olean",
+        "EndpointRow020.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow020.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow020.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "c99f02ecd9137d3b3125a9fc1930bb779e74ac7a4ed16a71a192290ae86ba00c",
+      "olean_sha256": "e80c6233c268fb3c50d43814cbd531c766ba8a46f9aa0c02a1a7dbb0fbeaef36",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 5.266
+    },
+    {
+      "module": "EndpointRow021",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "359ed1de31ea0eda0c740b546cf8e2a8443117aa798b4058b8da732692b0e50e",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow021.olean",
+        "EndpointRow021.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow021.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow021.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "5f196763b63a2c70936ac6954cfcdb62f476ebd4e27bda8a096daaa62e9346ab",
+      "olean_sha256": "d0cd0571b81a7b77c499273be326b0fe2761e73fe83b9a96a2ca19d44bf1b6e8",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 3.868
+    },
+    {
+      "module": "EndpointRow022",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "b1236c99f6dc062b3d42c95e7d863a5d91a7af362906b0723e7ef93537a7178d",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow022.olean",
+        "EndpointRow022.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow022.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow022.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "341694de11734926405a7acfa7d38e2c117b5fe325989f32469cc7bd45fa6965",
+      "olean_sha256": "d305936f2102bbc78eb88f62f9beb46456995f1d2daf9d16c0cd27f8ccd85c85",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 4.814
+    },
+    {
+      "module": "EndpointRow023",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "0ed3f5d3126b92110f1d56de0d62b7af4f8825b9ab3c55c44cb6cb0f7a928fc9",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow023.olean",
+        "EndpointRow023.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow023.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow023.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "b1e0e432900121c373305056de39ef7217503df0ff822c9b82c855b704f0212d",
+      "olean_sha256": "6cbdb0858d4f01e8e76af45833c9fd8c06968e1c9e378492169f24dd67042427",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 7.055
+    },
+    {
+      "module": "EndpointRow024",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "d39bd97fe828a71635b81500f22fc8d28b87cc120ad61adce9d1a9c9cdfeee9c",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow024.olean",
+        "EndpointRow024.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow024.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow024.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "f8023272e9b113143db768e701c54aeecb7dd55ea4de7a66d82f0e15b48704c5",
+      "olean_sha256": "c5207deaf91303e0f8c87407ac44a5ec2d0a9976567705b17c4f7cc7e3afc712",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 7.096
+    },
+    {
+      "module": "EndpointRow025",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "ca3e8b40947f152c8a3443525ad13990592c11d198656550bce9013ab656d5a3",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointRow025.olean",
+        "EndpointRow025.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.EndpointRow025.block' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"EndpointRow025.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n",
+      "stdout_sha256": "997a54a03f4b0f559b317682b55009924cdc972c875dc2085b300002ea2b5fec",
+      "olean_sha256": "059b8b28e2d35926051fbbc0bbf5780fca5a01f3ce830e7fa6e1220323fa244a",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 4.821
+    },
+    {
+      "module": "EndpointPairNarrow",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "0ab99639b0bc148513884a2e8a1de8789e98b4a4f1dc5009b81b88b7979a04b8",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M480",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointPairNarrow.olean",
+        "EndpointPairNarrow.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.endpointLeft' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":42},\"fileName\":\"EndpointPairNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":42},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388SmallEndpoint.endpointRight' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":43},\"fileName\":\"EndpointPairNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":43},\"severity\":\"information\"}\n",
+      "stdout_sha256": "1322e9cc1066edbfaf4be9c3da46e668fd09b0c8474dd5cd59cc3b93d9301438",
+      "olean_sha256": "4f7ed8efbc635273d15f786b8dc0744854163513c87f26f9047bf0af519aa7cd",
+      "env": {
+        "LEAN_PATH": ".:..:../../sliced:../..:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 2.803
+    },
+    {
+      "module": "EndpointAnchorEquality",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "2526f3e2596f1aca7e507d4d0c70fdd473833d2e1345b2acd97c2a67e6cba98b",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M800",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointAnchorEquality.olean",
+        "EndpointAnchorEquality.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388BitNumerical10070.endpoint_anchor_eq' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":9},\"fileName\":\"EndpointAnchorEquality.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":9},\"severity\":\"information\"}\n",
+      "stdout_sha256": "a65d3858eb7faa8baf8fe79d357d5532074b00be76549ea7b1cb2723110ba0ee",
+      "olean_sha256": "a497a628a537f070309561b672d81533d99c656e4aa752c150bfb6fc49923268",
+      "env": {
+        "LEAN_PATH": ".:/tmp/w388-clean-pr435/native:/tmp/w388-dec7-1044-pr428/endpoint-arithmetic/narrow:/tmp/w388-dec7-1044-pr428/endpoint-arithmetic:/tmp/w388-dec7-1044-pr428:/dev/shm/w383-full-init:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 11.488
+    },
+    {
+      "module": "EndpointPair",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_sha256": "702507f25cfdaf97e0b69272b9d56919d5650b708fae3a39f1cadef498f647af",
+      "native_argv": [
+        "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M800",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointPair.olean",
+        "EndpointPair.lean"
+      ],
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'W388BitNumerical10070.endpointLeft' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":13},\"fileName\":\"EndpointPair.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":13},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W388BitNumerical10070.endpointRight' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":14},\"fileName\":\"EndpointPair.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":14},\"severity\":\"information\"}\n",
+      "stdout_sha256": "b78a2d531a53860bdefeb443ff68a285794ff49876017b439de71f3a51269af4",
+      "olean_sha256": "658d5f3fac0f0a4047c695109c96b520a7af77b9304bbf54e32c6fffba892e70",
+      "env": {
+        "LEAN_PATH": ".:/tmp/w388-clean-pr435/native:/tmp/w388-dec7-1044-pr428/endpoint-arithmetic/narrow:/tmp/w388-dec7-1044-pr428/endpoint-arithmetic:/tmp/w388-dec7-1044-pr428:/dev/shm/w383-full-init:/dev/shm/w16-lean-core-4331",
+        "LD_PRELOAD": "/dev/shm/w16-core-lib-4331/libleanshared.so"
+      },
+      "seconds": 46.819
+    }
+  ]
+}
