@@ -55,7 +55,7 @@ for begin in range(0,80,4):
         text+=f"def {label} : List (ℕ × ℕ × List (ℕ × ℕ × ℕ)) :=\n ["+",\n  ".join(terms)+"]\n"
         text+=f"theorem {label}_ok : {label}.all degree28LogRowCheck=true := by decide +kernel\n"
         text+=f"theorem {label}_keys : keysInGroup {shard} {g} {label}=true := by decide +kernel\n"
-        text+=f"theorem {label}_sound : groupSound {shard} {g} := checked_group _ _ {label}_ok {label}_keys\n"
+        text+=f"theorem {label}_sound : groupSound {shard} {g} := checked_group _ _ {label} {label}_ok {label}_keys\n"
     put(m,text+end)
 text="".join(f"import {m}\n" for m in parts)+ns
 text+=f"theorem shard{shard}_sound : shardSound {shard} :=\n  cases80 (P := groupSound {shard})\n"
