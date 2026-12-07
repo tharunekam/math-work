@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {physicalAdj,verifySeedForest} from '../capacity-price-cones/generate-price-forest.mjs';
+import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
+import {physicalRootGeometry,verifyPhysicalRoot} from './verified-physical-root.mjs';
+const index=Number(process.argv[2]),out=process.argv[3];
+const seed=JSON.parse(readFileSync(new URL('price-forest.json',import.meta.url))),A=physicalAdj(),P=weightPoly(A,24543);
+verifySeedForest(seed,A);
+const code=seed.orbits[index],small=physicalRootGeometry(P,seed,A,index,5000);
+assert.ok(small.overflow,'the ordinary bound already completed');
+const results=[6000,16000].map(limit=>{
+ const g=physicalRootGeometry(P,seed,A,index,limit);
+ assert.ok(g.vertices?.length);
+ return {limit,rounds:g.rounds,final:g.vertices.length,sha256:createHash('sha256').update(JSON.stringify(g.vertices)).digest('hex')};
+});
+assert.equal(results[0].sha256,results[1].sha256);
+assert.deepEqual(results[0].rounds,results[1].rounds);
+const root={index,I:code>>13,U:code%8192,n:results[0].final,pending:true,geometry_limit:results[0].limit};
+const pending=verifyPhysicalRoot(root,P,seed,A,{allowPending:true});
+const doc={index,original_stop:small,exact_original_runs:results,original_checker:pending};
+writeFileSync(out,JSON.stringify(doc)+'\n');console.log(JSON.stringify(doc));

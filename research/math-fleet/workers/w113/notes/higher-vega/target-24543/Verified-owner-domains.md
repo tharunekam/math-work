@@ -16,9 +16,10 @@ The vertex labels in the table are the original Vega16 labels. The owner mask us
 | [2688](certified-price-cores.json) | 8, 10, 12 | 113–115 | 28 | 1,928,341 |
 | [4419](owners/owner-4419.json) | 0, 1, 7, 9, 14 | 171–185 | 15 | 3,567,426 |
 | [4449](owners/owner-4449.json) | 0, 6, 7, 9, 14 | 186–196 | 11 | 4,486,238 |
+| [5144](owners/owner-5144.json) | 3, 4, 11, 14 | 197–207 | 161 | 10,743,644 |
 | [5168](owners/owner-5168.json) | 4, 6, 11, 14 | 208–220 | 13 | 2,465,948 |
 
-The 11 complete ownership domains account for 102 of the 238 exceptional roots. Their 178 charts have 86,518 corner occurrences and 31,661,966 distinct within-chart corner-pair checks counted with multiplicity across charts.
+The 12 complete ownership domains account for 113 of the 238 exceptional roots. Their 339 charts have 131,389 corner occurrences and 42,405,610 distinct within-chart corner-pair checks counted with multiplicity across charts.
 
 For maximum independent mass below 2/5, the original price forest covers each signed comparison except its listed exceptional roots. Each indicated root is certified on its full closed cone. In the forest’s strict generic part, a row outside the exceptional signs already gives a sparse half. For maximum independent mass at least 2/5 the independent-set bound applies. Any tied maximum can be approximated by uniquely favoring the listed maximal independent set with a small positive perturbation supported on its sites, followed by a smaller generic perturbation. The normalized weights converge to the original weights, and compactness gives a limiting feasible half.
 
@@ -38,5 +39,6 @@ node verify-w113-owner.mjs 2371
 node verify-w113-owner.mjs 2401
 node verify-w113-owner.mjs 4419
 node verify-w113-owner.mjs 4449
+node verify-w113-owner.mjs 5144
 node verify-w113-owner.mjs 5168
 ```
