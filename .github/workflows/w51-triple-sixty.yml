@@ -1,0 +1,159 @@
+name: W51 sharp period-three witness deadline for 62-bit western seeds
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/stock-sixty.json'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/sixty.py'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/W51Triple*.lean'
+      - '.github/workflows/w51-triple-sixty.yml'
+permissions:
+  contents: read
+jobs:
+  basis:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+      - name: Install and digest-check the unmodified Lean 4.33.1 binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'"  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude='*.a' --exclude='*.bc' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*'
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify the two original period-three source bindings
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c7d5d217d848696320e0b95815a2505311b98cee/reductions/Rule30.centerColumn_not_eventually_periodic.R2.lean' -o receipt/OriginalR2.lean
+          test "$(git hash-object receipt/OriginalR2.lean)" = 'effb7a0e1f8ca6adb64d778939d82c34700d9d71'
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/WolframInstitute/Rule30PrizeKit/cdb742411700418af2677971bc0923a26f25d69b/lean/Ruliology/CellularAutomata/Rule30PeriodThreeWestCut.lean' -o receipt/PeriodThreeWestCut.lean
+          test "$(git hash-object receipt/PeriodThreeWestCut.lean)" = '7af52a75bdf2279c938a4d025ff60ceb413b31c1'
+      - name: Compile the autonomous equivalence, arbitrary itinerary, ground soundness, and sharp lower witness
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/sixty.py basis
+      - name: Replay the original independent bit-parallel population and each extremizing row
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/parallel.mjs > receipt/parallel.json
+          cmp receipt/parallel.json source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/parallel.json
+          node source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/rotations.mjs > receipt/rotations.json
+          cmp receipt/rotations.json source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/rotations.json
+          node source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/preimages.mjs > receipt/physical-cross-check.json
+      - name: Reproduce the W51 and W382 lease proposals with the exact original Python planner
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/planner.py source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/planner-pins.json receipt/guarded-registry-python
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-three-base-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
+  pages:
+    needs: basis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+      - name: Install and digest-check the unmodified Lean 4.33.1 binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'"  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude='*.a' --exclude='*.bc' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*'
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-three-base-${{ github.run_id }}-*
+          path: imports/basis
+      - name: Check the complete disjoint residue ranges with the ordinary kernel
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/sixty.py pages ${{ matrix.group }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-three-pages-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
+  join:
+    needs: [basis, pages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+      - name: Install and digest-check the unmodified Lean 4.33.1 binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'"  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude='*.a' --exclude='*.bc' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*'
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-three-base-${{ github.run_id }}-*
+          path: imports/basis
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-three-pages-*-${{ github.run_id }}-*
+          path: imports/pages
+      - name: Assemble all 1,024 ranges and discharge the physical upper bound and its sharpness
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/sixty.py join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-three-join-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
