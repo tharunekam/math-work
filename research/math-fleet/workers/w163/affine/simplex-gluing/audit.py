@@ -39,6 +39,7 @@ def induced_cycles(n,edges):
             es=[(ids[i],ids[j]) for i,j in edges if i in ids and j in ids]
             if len(es)==k and all(x==2 for x in Counter(it.chain.from_iterable(es)).values()) and components(k,es)==1:
                 yield set(vs)
+
 def full_delta(A):
     ps=planes(A);pi={p:i for i,p in enumerate(ps)}
     ds={d:i for i,d in enumerate({x^y for x,y in it.combinations(A,2)})}
@@ -57,7 +58,9 @@ def check(B,C,full=False,cycles=True):
     assert 0<=d<=max(0,(min(len(B),len(C))-2)//3)
     counts['pair_checks']+=1;counts['positive_defects']+=d>0
     if cycles:
-        for cyc in induced_cycles(len(B),G):
+        cyclic_sets=list(induced_cycles(len(B),G))
+        assert len(cyclic_sets)==d
+        for cyc in cyclic_sets:
             assert len(cyc)>=5
             counts['induced_cycles']+=1
             outside=set(range(len(B)))-cyc
