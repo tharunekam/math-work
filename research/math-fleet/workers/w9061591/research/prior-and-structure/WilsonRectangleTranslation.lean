@@ -49,17 +49,17 @@ private theorem prefix_one_translation {G : Type*} [Monoid G] (a : G) (f v : ℕ
 theorem rectangle_translate {g : GaugeGroup} {l : ℕ+} (x : Site l) (d : Directions)
     (w h : ℕ) (wp : 0 < w) (wle : w ≤ l.val) (hp : 0 < h) (hlt : h < l.val)
     (a : g.image) (U : Configuration g l) :
-    rectangle x d w h (translate (x,d.val.1) a U) = a * rectangle x d w h U := by
-  let V := translate (x,d.val.1) a U
+    rectangle x d w h (WilsonLocalEnergy.translate (x,d.val.1) a U) = a * rectangle x d w h U := by
+  let V := WilsonLocalEnergy.translate (x,d.val.1) a U
   let top := stripSite x d.val.2 h
   have dirs : d.val.2 ≠ d.val.1 := ne_of_gt d.property
   have bottom : forward x d.val.1 w V = a * forward x d.val.1 w U := by
     apply prefix_one_translation _ _ _ _ wp
-    · simp [stripSite,V,translate]
+    · simp [stripSite,V,WilsonLocalEnergy.translate]
     · intro k kp kw
       have ne : (stripSite x d.val.1 k,d.val.1) ≠ (x,d.val.1) := fun e =>
         first_link_separate x d.val.1 k kp (kw.trans_le wle) (congrArg (fun z : Site l × Axis => z.1 d.val.1) e)
-      simp only [V,translate,if_neg ne,one_mul]
+      simp only [V,WilsonLocalEnergy.translate,if_neg ne,one_mul]
   have across : forward top d.val.1 w V = forward top d.val.1 w U := by
     apply prefix_agree
     intro k _
@@ -69,15 +69,15 @@ theorem rectangle_translate {g : GaugeGroup} {l : ℕ+} (x : Site l) (d : Direct
       change stripSite top d.val.1 k d.val.2 = x d.val.2 at ey
       rw [site_other top dirs k] at ey
       exact first_link_separate x d.val.2 h hp hlt ey
-    simp only [V,translate,if_neg ne,one_mul]
+    simp only [V,WilsonLocalEnergy.translate,if_neg ne,one_mul]
   have side (z : Site l) : forward z d.val.2 h V = forward z d.val.2 h U := by
     apply prefix_agree
     intro k _
     have ne : (stripSite z d.val.2 k,d.val.2) ≠ (x,d.val.1) := fun e => dirs (congrArg Prod.snd e)
-    simp only [V,translate,if_neg ne,one_mul]
+    simp only [V,WilsonLocalEnergy.translate,if_neg ne,one_mul]
   change rectangle x d w h V = _
   rw [rectangle_sides,rectangle_sides, bottom, across, side, side]
-  simp only [mul_assoc]
+  simp only [top,mul_assoc]
 
 end W9061591.WilsonOrdered
 end
