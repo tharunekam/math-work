@@ -1,0 +1,4 @@
+import Stripe720ConditionalPencils
+#print axioms Erdos203Work.ConditionalPencils.relative_loss
+#print axioms Erdos203Work.ConditionalPencils.first_pencil_loss
+#print axioms Erdos203Work.ConditionalPencils.weighted_threshold
