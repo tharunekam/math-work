@@ -22,9 +22,9 @@ open Finset
 namespace E1052SimultaneousSubmission
 
 set_option maxRecDepth 4096 in
-private theorem both_fermat_gcd :
-    Nat.gcd ((13313 ^ 64 + 1) / 2 : Nat) ((2 ^ (((13313 ^ 64 + 1) / 2 : Nat) - 1) % ((13313 ^ 64 + 1) / 2 : Nat)) - 1) = 1 ∧
-    Nat.gcd ((39937 ^ 64 + 1) / 2 : Nat) ((2 ^ (((39937 ^ 64 + 1) / 2 : Nat) - 1) % ((39937 ^ 64 + 1) / 2 : Nat)) - 1) = 1 := by
+private theorem both_fermat_gcd (a b : Nat) (ha : a = ((13313 ^ 64 + 1) / 2 : Nat)) (hb : b = ((39937 ^ 64 + 1) / 2 : Nat)) :
+    Nat.gcd a ((2 ^ (a - 1) % a) - 1) = 1 ∧
+    Nat.gcd b ((2 ^ (b - 1) % b) - 1) = 1 := by
   let residue16 (a m f : Nat) : Nat → Nat :=
     Nat.rec (fun _ => 1 % m)
       (fun _ ih e => ((ih (e / 16)) ^ 16 * a ^ (e % 16)) % m) f
@@ -55,35 +55,43 @@ private theorem both_fermat_gcd :
       (hc : Nat.gcd m (residue16 2 m f (m-1) - 1) = 1) :
       Nat.gcd m (2^(m-1) % m - 1) = 1 :=
     (congrArg (fun r => Nat.gcd m (r-1)) (correct 2 m f (m-1) hlen)).symm.trans hc
-  exact ⟨finish ((13313 ^ 64 + 1) / 2 : Nat) 220 (by decide +kernel) (by dsimp only [residue16]; decide +kernel),
-    finish ((39937 ^ 64 + 1) / 2 : Nat) 245 (by decide +kernel) (by dsimp only [residue16]; decide +kernel)⟩
+  refine ⟨finish a 220 ?_ ?_, finish b 245 ?_ ?_⟩
+  · subst a; decide +kernel
+  · subst a; dsimp only [residue16]; decide +kernel
+  · subst b; decide +kernel
+  · subst b; dsimp only [residue16]; decide +kernel
 
 set_option maxRecDepth 2048 in
 private theorem no_small_factor (k : Nat) (pos : 1 ≤ k) (hi : k < 4097) :
     ¬ (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) ∧ ¬ (128*k+1) ∣ ((39937 ^ 64 + 1) / 2 : Nat) := by
-  let clearAt (j : Nat) : Bool := decide (((13313 ^ 64 + 1) / 2 : Nat) % (128*j+1) ≠ 0) && decide (((39937 ^ 64 + 1) / 2 : Nat) % (128*j+1) ≠ 0)
-  let tree (h : Nat) : Nat → Bool := Nat.rec clearAt
-    (fun b ih start => ih start && ih (start+2^b)) h
-  have sound (h start j : Nat) (lo : start ≤ j) (bound : j < start+2^h)
-      (clear : tree h start = true) :
-      ¬ (128*j+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) ∧ ¬ (128*j+1) ∣ ((39937 ^ 64 + 1) / 2 : Nat) := by
+  let prod (h : Nat) : Nat → Nat := Nat.rec (fun j => 128*j+1)
+    (fun t ih j => ih j * ih (j+2^t)) h
+  have member (h start j : Nat) (lo : start ≤ j) (bound : j < start+2^h) :
+      (128*j+1) ∣ prod h start := by
     induction h generalizing start with
     | zero =>
       have eq : j = start := by simp only [Nat.pow_zero] at bound; omega
       subst j
-      change (decide (_ ≠ 0) && decide (_ ≠ 0)) = true at clear
-      simp only [Bool.and_eq_true, decide_eq_true_eq] at clear
-      exact ⟨fun hd => clear.1 (Nat.mod_eq_zero_of_dvd hd),
-        fun hd => clear.2 (Nat.mod_eq_zero_of_dvd hd)⟩
+      exact Nat.dvd_refl _
     | succ h ih =>
-      change (tree h start && tree h (start+2^h)) = true at clear
-      simp only [Bool.and_eq_true] at clear
-      by_cases left : j < start + 2^h
-      · exact ih start lo left clear.1
-      · exact ih (start+2^h) (by omega) (by rw [Nat.pow_succ] at bound; omega) clear.2
-  apply sound 12 1 k pos hi
-  dsimp only [tree, clearAt]
-  decide +kernel
+      change (128*j+1) ∣ prod h start * prod h (start+2^h)
+      by_cases left : j < start+2^h
+      · exact Nat.dvd_trans (ih start lo left) (Nat.dvd_mul_right _ _)
+      · exact Nat.dvd_trans (ih (start+2^h) (by omega) (by rw [Nat.pow_succ] at bound; omega))
+          (Nat.dvd_mul_left _ _)
+  have cop : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (prod 12 1) = 1 := by
+    change Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat))
+      (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1)
+        (fun t ih j => ih j * ih (j+2^t)) 12 1) = 1
+    decide +kernel
+  have hd := member 12 1 k pos hi
+  have cannot (divides : (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) : False := by
+    have both := Nat.dvd_gcd divides hd
+    rw [cop] at both
+    have eq := Nat.eq_one_of_dvd_one both
+    omega
+  exact ⟨fun h => cannot (Nat.dvd_trans h (Nat.dvd_mul_right _ _)),
+    fun h => cannot (Nat.dvd_trans h (Nat.dvd_mul_left _ _))⟩
 
 theorem first_odd_layer : 2 * ((13313 ^ 64 + 1) / 2 : ℕ) = 13313 ^ 64 + 1 := by decide +kernel
 
@@ -202,9 +210,9 @@ theorem four_new_primes {n : Nat}
   have hA : ((13313 ^ 64 + 1) / 2 : ℕ) ∣ n := Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 2) hfirst
   have hB : ((39937 ^ 64 + 1) / 2 : ℕ) ∣ n := Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 2) hsecond
   obtain ⟨p,q,hp,hq,hpa,hqa,hpq⟩ := two_in_layer (by decide +kernel : 1 < ((13313 ^ 64 + 1) / 2 : ℕ))
-    (by decide +kernel) both_fermat_gcd.1
+    (by decide +kernel) (both_fermat_gcd ((13313 ^ 64 + 1) / 2 : ℕ) ((39937 ^ 64 + 1) / 2 : ℕ) rfl rfl).1
   obtain ⟨r,s,hr,hs,hrb,hsb,hrs⟩ := two_in_layer (by decide +kernel : 1 < ((39937 ^ 64 + 1) / 2 : ℕ))
-    (by decide +kernel) both_fermat_gcd.2
+    (by decide +kernel) (both_fermat_gcd ((13313 ^ 64 + 1) / 2 : ℕ) ((39937 ^ 64 + 1) / 2 : ℕ) rfl rfl).2
   have separate {x u v : Nat} (hx : Nat.Prime x) (hu : x ∣ u) (hg : u.gcd v = 1) :
       ¬ x ∣ v := by
     intro hv
@@ -233,7 +241,10 @@ private theorem factor_shape {q b : ℕ} (hq : q.Prime) (hq2 : q ≠ 2)
 
 theorem large_shape {q : ℕ} (hq : q.Prime) (hqold : ¬q ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ))
     (hd : q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∨ q ∣ ((39937 ^ 64 + 1) / 2 : ℕ)) : 524289 < q ∧ q % 128 = 1 := by
-  have hq2 : q ≠ 2 := fun eq => hqold (eq ▸ (by decide +kernel))
+  have hq2 : q ≠ 2 := by
+    intro eq
+    subst q
+    exact hqold (by decide +kernel)
   obtain ⟨k, hk⟩ : ∃ k : ℕ, q = k * 128 + 1 := by
     rcases hd with h | h
     · exact factor_shape hq hq2 h first_odd_layer
