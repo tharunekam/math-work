@@ -27,6 +27,8 @@ for k in range(5, 418, 2):
     assert 2*D >= scale
     if k >= 187:
         assert 1000*D >= 694*K*scale
+    if 7 <= k <= 185:
+        assert D >= 2*scale and 12*D >= K*scale
     if k == 185:
         assert 1_000_000*D < 693147*K*(scale-1)
     if k<=15 or 181<=k<=191:
@@ -41,4 +43,20 @@ log_lower = 2*sum(Fraction(1,(2*j+1)*3**(2*j+1)) for j in range(6))
 log_upper = log_lower + Fraction(9,4*3**13)
 assert Fraction(693147,1_000_000) < log_lower < log_upper < Fraction(694,1000)
 assert 4077**416 >= 6*416*4000**416
+# Check the 600 rational boxes independently using exact Fraction arithmetic.
+lowest = None
+for i in range(2000,2600):
+    red = Fraction(i,4000)**10
+    blue = Fraction(3999-i,4000)**10
+    poly = sum(comb(603,j)*red**j for j in range(1,5))
+    slack = blue*(1+1287*poly)-1
+    assert slack > 0
+    if lowest is None or slack < lowest[0]:
+        lowest = slack,i
+cert = expected["covariance"]
+assert lowest == (Fraction(int(cert["k5_min_slack_numerator"]),
+                          int(cert["k5_min_slack_denominator"])), cert["k5_min_slack_bin"])
+assert Fraction(7,20)**10 >= (1-Fraction(13,20)**10)**881
+assert lowest[0] > Fraction(24,10000)
+print("90 covariance cases, all 600 exact bias intervals, and k=5 star endpoint passed")
 print("207 odd orders, 116 star exclusions, exact predecessor, rational constants and tail passed")
