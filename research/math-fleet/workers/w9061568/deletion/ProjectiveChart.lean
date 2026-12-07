@@ -88,6 +88,46 @@ theorem axis_mark_coordinates (xRow yRow infinityRow column : Triple K)
   ⟨mark_off_other_row _ _ _ offX, (mark_incident yRow column).1,
     mark_off_other_row _ _ _ finite⟩
 
+/-- Testing the determinant against the three basis vectors detects the
+vanishing of the homogeneous join. -/
+theorem join_zero_iff (p q : Triple K) :
+    cross p q = origin ↔ ∀ r, determinant p q r = 0 := by
+  have cyclic (r : Triple K) : determinant p q r = evaluate r (cross p q) := by
+    dsimp [determinant, evaluate, cross]
+    grind
+  constructor
+  · intro h r
+    rw [cyclic, h]
+    dsimp [evaluate, origin]
+    grind
+  · intro h
+    apply triple_eq
+    · have test := h (⟨1, 0, 0⟩ : Triple K)
+      rw [cyclic] at test
+      dsimp [evaluate, origin] at test ⊢
+      grind
+    · have test := h (⟨0, 1, 0⟩ : Triple K)
+      rw [cyclic] at test
+      dsimp [evaluate, origin] at test ⊢
+      grind
+    · have test := h (⟨0, 0, 1⟩ : Triple K)
+      rw [cyclic] at test
+      dsimp [evaluate, origin] at test ⊢
+      grind
+
+/-- Dual coordinate action on joining lines, written entirely in minors. -/
+theorem chart_join (a b c p q : Triple K) :
+    cross (coordinates a b c p) (coordinates a b c q) =
+      coordinates (cross b c) (cross c a) (cross a b) (cross p q) := by
+  apply triple_eq <;> dsimp [cross, coordinates, evaluate] <;> grind
+
+private theorem cross_scale (s t : K) (p q : Triple K) :
+    cross (scale s p) (scale t q) = scale (s*t) (cross p q) := by
+  apply triple_eq <;> dsimp [cross, scale] <;> grind
+
+private theorem scale_origin (s : K) : scale s (origin : Triple K) = origin := by
+  apply triple_eq <;> dsimp [scale, origin] <;> grind
+
 end Ring
 
 section Field
@@ -145,6 +185,74 @@ theorem finite_axis_intercept (xRow yRow infinityRow column : Triple K)
   · change Inv.inv p.z * p.y = 0
     rw [show p.y = 0 from hy, Semiring.mul_zero]
 
+/-- Under a nonconcurrent row frame, the two transformed representatives
+have the same projective point exactly when the original ones do. -/
+theorem chart_join_zero_iff (a b c p q : Triple K)
+    (frame : determinant a b c ≠ 0) :
+    cross (coordinates a b c p) (coordinates a b c q) = origin ↔ cross p q = origin := by
+  constructor
+  · intro h
+    apply (join_zero_iff p q).2
+    intro r
+    apply (collinear_iff a b c p q r frame).1
+    exact (join_zero_iff _ _).1 h (coordinates a b c r)
+  · intro h
+    rw [chart_join, h]
+    apply triple_eq <;> dsimp [coordinates, evaluate, origin] <;> grind
+
+/-- Ordered affine coordinates of a homogeneous representative. -/
+def affinePair (p : Triple K) : K × K :=
+  ((affineRepresentative p).x, (affineRepresentative p).y)
+
+private theorem restore_finite (p : Triple K) (hp : p.z ≠ 0) :
+    scale p.z (affineRepresentative p) = p := by
+  have hi := Field.mul_inv_cancel hp
+  apply triple_eq <;> dsimp [scale, affineRepresentative] <;>
+    rw [← Semiring.mul_assoc, hi, Semiring.one_mul]
+
+/-- Equality of finite affine coordinate pairs detects exactly the
+vanishing of the homogeneous join. -/
+theorem finite_pair_eq_iff (p q : Triple K) (hp : p.z ≠ 0) (hq : q.z ≠ 0) :
+    affinePair p = affinePair q ↔ cross p q = origin := by
+  have pz := affine_denominator p hp
+  have qz := affine_denominator q hq
+  constructor
+  · intro h
+    have he : affineRepresentative p = affineRepresentative q :=
+      triple_eq (congrArg Prod.fst h) (congrArg Prod.snd h) (pz.trans qz.symm)
+    calc
+      cross p q = cross (scale p.z (affineRepresentative p))
+        (scale q.z (affineRepresentative q)) := by rw [restore_finite p hp, restore_finite q hq]
+      _ = origin := by
+        rw [cross_scale, he]
+        have same : cross (affineRepresentative q) (affineRepresentative q) = origin := by
+          apply triple_eq <;> dsimp [cross, origin] <;> grind
+        rw [same, scale_origin]
+  · intro h
+    have normJoin : cross (affineRepresentative p) (affineRepresentative q) = origin := by
+      unfold affineRepresentative
+      rw [cross_scale, h, scale_origin]
+    have hx := congrArg Triple.y normJoin
+    have hy := congrArg Triple.x normJoin
+    change (affineRepresentative p).z * (affineRepresentative q).x -
+      (affineRepresentative p).x * (affineRepresentative q).z = 0 at hx
+    change (affineRepresentative p).y * (affineRepresentative q).z -
+      (affineRepresentative p).z * (affineRepresentative q).y = 0 at hy
+    rw [pz, qz] at hx hy
+    have eqx : (affineRepresentative p).x = (affineRepresentative q).x := by grind
+    have eqy : (affineRepresentative p).y = (affineRepresentative q).y := by grind
+    change ((affineRepresentative p).x, (affineRepresentative p).y) =
+      ((affineRepresentative q).x, (affineRepresentative q).y)
+    rw [eqx, eqy]
+
+/-- Distinct finite grid marks remain distinct after sending the selected
+row to infinity and normalizing affine coordinates. -/
+theorem marked_pair_eq_iff (a b c p q : Triple K)
+    (frame : determinant a b c ≠ 0) (hp : evaluate c p ≠ 0) (hq : evaluate c q ≠ 0) :
+    affinePair (coordinates a b c p) = affinePair (coordinates a b c q) ↔
+      cross p q = origin :=
+  (finite_pair_eq_iff _ _ hp hq).trans (chart_join_zero_iff a b c p q frame)
+
 end Field
 
 #print axioms mark_incident
@@ -155,5 +263,10 @@ end Field
 #print axioms collinear_iff
 #print axioms affine_denominator
 #print axioms finite_axis_intercept
+#print axioms join_zero_iff
+#print axioms chart_join
+#print axioms chart_join_zero_iff
+#print axioms finite_pair_eq_iff
+#print axioms marked_pair_eq_iff
 
 end FourPointLines.ProjectiveChart
