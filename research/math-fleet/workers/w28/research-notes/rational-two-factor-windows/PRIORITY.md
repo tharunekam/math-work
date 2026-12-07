@@ -1,0 +1,5 @@
+# Inputs and scope
+
+The W28 bounded-rough-prime estimate at 50ba6ff781fcaafa0edda29da7daa5573d99c11f handles every fixed rough rank and polylogarithmic cutoff, with exponent strictly above one half. The earlier denominator calculation at 8a81afdab0792c747234e7061cd5558c117435cd already uses factorization of a bilinear totient equation after deleting two primes. The present result uses this divisor-count mechanism together with the small size of the family of logarithmically smooth cores to obtain the stated mass exponents. It also permits two arbitrary-rank factors with polynomial heights, low-height rational approximants and subpower integer defects. Neither a first derivative verdict nor an unrestricted dimension-one bound at a nonattained rational follows.
+
+Run `node replay.js` in the tree and compare stdout with `expected.json`. The finite tests use exact integer arithmetic. They check the two-prime forward and inverse labels and the composite-factor identities, including strict right hits at an attained rational.
