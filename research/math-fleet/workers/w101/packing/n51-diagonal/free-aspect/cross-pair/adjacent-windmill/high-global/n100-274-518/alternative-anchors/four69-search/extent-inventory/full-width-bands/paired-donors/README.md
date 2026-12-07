@@ -1,0 +1,13 @@
+# Reusing the 470 × 172 and 470 × 178 bands
+
+The 350-square of owner 2 leaves 69 labeled oblongs with total area 470². Two physical width-470 donor bands use 52 distinct labels. Their heights are 172 and 178. The two bands both use labels 5, 17, 21, 29, and 92. This check allows all five to be placed anew. Seventeen additional labels must also be placed. The original physical bands are preserved on this branch at commit 9baa82681253479e08bccd9bcdde80e3f1228342 in `moews/full/owner-2-physical-bands.json` beneath the full-width-bands directory.
+
+**Any 470-square completion using these two donor frames must relocate at least three of the 47 labels that occur in exactly one frame.** The frames are disjoint, parallel and span the full width. Each may be reflected or translated within the square. The proof allows all 120 rows outside the frames to be distributed arbitrarily. The 350-square inventory stays fixed.
+
+The checker covers all 1,129 possible sets of zero, one or two released frame labels. For each set it deletes both occurrences of all five repeated labels. A deleted rectangular position surrounded on all sides by fixed tiles must be tiled with remaining labels. Distinct labels have to fit its dimensions and sum to its area. The checker enumerates every simultaneous assignment satisfying these necessary conditions, splitting by the set of labels used. In 972 cases no assignment satisfies those conditions. For the other 157 cases there are 161 assignments.
+
+For every surviving assignment, the receipt identifies a connected empty part of one donor frame. The checker reconstructs it directly from the occupied cells. When this region reaches a horizontal edge of the frame, tiles may extend arbitrarily far beyond that edge. The verifier starts at the opposite, closed end. The rightmost uncovered cell in the first uncovered row must be the upper-right corner of a remaining tile. Every allowed dimension and orientation is tested. A tile cannot enter across a fixed frame tile or through the left or right boundary of the 470-square. Exhaustion therefore rules out the local covering even if the rest of the board is unconstrained. The independently implemented leftmost and rightmost searches both reject every listed chamber. The rightmost verifier visits 28,606 nodes.
+
+For example, releasing only 40 and 42 leaves a 61 × 83 chamber of area 4,214 in the taller band at (352,95). This chamber reaches its lower edge. The leftmost search visits 183 nodes and finds no cover.
+
+Reproduce with `node verify.mjs` in this directory. The expected stdout is `{"cases":1129,"regions":161,"nodes":28606}`. This finite restriction leaves other donor frames and placements with more releases open. The registered problem mo-314229 remains open.
