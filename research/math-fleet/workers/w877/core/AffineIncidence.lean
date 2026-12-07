@@ -336,3 +336,141 @@ theorem independence_number_36 :
 #print axioms Erdos159Affine75.independence_number_36
 
 end Erdos159Affine75
+
+namespace Erdos159WeightedLayers
+
+open Erdos159AffineCore (total transpose_total)
+
+/-- Layer j uses the positive threshold j+1. -/
+def layer {V : Type} (U : List V) (b : V → Nat) (j : Nat) : List V :=
+  U.filter (fun x => decide (j < b x))
+
+/-- Each listed pair is counted once per occurrence when both endpoints belong to D. -/
+def edgesIn {V : Type} [DecidableEq V] (E : List (V × V)) (D : List V) : List (V × V) :=
+  E.filter (fun e => decide (e.1 ∈ D ∧ e.2 ∈ D))
+
+def maxHeight {V : Type} : List V → (V → Nat) → Nat
+  | [], _ => 0
+  | x :: xs, b => max (b x) (maxHeight xs b)
+
+private theorem height_le {V : Type} (U : List V) (b : V → Nat) (x : V) (hx : x ∈ U) :
+    b x ≤ maxHeight U b := by
+  induction U with
+  | nil => cases hx
+  | cons y ys ih =>
+    rcases List.mem_cons.mp hx with eq | tail
+    · subst x
+      exact Nat.le_max_left _ _
+    · exact Nat.le_trans (ih tail) (Nat.le_max_right _ _)
+
+private theorem total_mono {A : Type} (xs : List A) (f g : A → Nat)
+    (h : ∀ x ∈ xs, f x ≤ g x) : total xs f ≤ total xs g := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih => exact Nat.add_le_add (h x (.head _)) (ih (fun y hy => h y (.tail _ hy)))
+
+private theorem total_congr {A : Type} (xs : List A) (f g : A → Nat)
+    (h : ∀ x ∈ xs, f x = g x) : total xs f = total xs g := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    change f x + total xs f = g x + total xs g
+    rw [h x (.head _), ih (fun y hy => h y (.tail _ hy))]
+
+private theorem total_append {A : Type} (xs ys : List A) (f : A → Nat) :
+    total (xs ++ ys) f = total xs f + total ys f := by
+  induction xs with
+  | nil => exact (Nat.zero_add _).symm
+  | cons x xs ih => simp only [List.cons_append, total, ih, Nat.add_assoc]
+
+private theorem total_scale {A : Type} (xs : List A) (L : Nat) (f : A → Nat) :
+    total xs (fun x => L * f x) = L * total xs f := by
+  induction xs with
+  | nil => exact (Nat.mul_zero L).symm
+  | cons x xs ih => simp only [total, ih, Nat.mul_add]
+
+private theorem count_below (H n : Nat) :
+    total (List.range H) (fun j => if j < n then 1 else 0) = min H n := by
+  induction H with
+  | zero => simp [total]
+  | succ k ih =>
+    rw [List.range_succ, total_append, ih]
+    change min k n + ((if k < n then 1 else 0) + 0) = min (k + 1) n
+    by_cases lt : k < n
+    · have next : k + 1 ≤ n := lt
+      simp only [if_pos lt, Nat.min_eq_left (Nat.le_of_lt lt), Nat.min_eq_left next, Nat.add_zero]
+    · have le : n ≤ k := by omega
+      simp only [if_neg lt, Nat.min_eq_right le, Nat.min_eq_right (Nat.le_trans le (Nat.le_succ k)),
+        Nat.add_zero]
+
+private theorem layer_length {V : Type} (U : List V) (b : V → Nat) (j : Nat) :
+    (layer U b j).length = total U (fun x => if j < b x then 1 else 0) := by
+  induction U with
+  | nil => rfl
+  | cons x xs ih =>
+    unfold layer at ih ⊢
+    by_cases h : j < b x
+    · simp [h, ih, total, Nat.add_comm]
+    · simp [h, ih, total]
+
+/-- Vertical counting identity: each vertex appears in exactly b(x) threshold layers. -/
+theorem layer_cardinality_sum {V : Type} (U : List V) (b : V → Nat) (H : Nat)
+    (bounded : ∀ x ∈ U, b x ≤ H) :
+    total (List.range H) (fun j => (layer U b j).length) = total U b := by
+  calc
+    _ = total (List.range H) (fun j => total U (fun x => if j < b x then 1 else 0)) :=
+      total_congr _ _ _ (fun j _ => layer_length U b j)
+    _ = total U (fun x => total (List.range H) (fun j => if j < b x then 1 else 0)) :=
+      transpose_total _ _ _
+    _ = total U b := total_congr _ _ _ (fun x hx =>
+      (count_below H (b x)).trans (Nat.min_eq_right (bounded x hx)))
+
+private theorem induced_layer {V : Type} [DecidableEq V] (U : List V) (E : List (V × V))
+    (b : V → Nat) (located : ∀ e ∈ E, e.1 ∈ U ∧ e.2 ∈ U) (j : Nat) :
+    edgesIn E (layer U b j) = layer E (fun e => min (b e.1) (b e.2)) j := by
+  apply List.filter_congr
+  intro e he
+  obtain ⟨hx, hy⟩ := located e he
+  simp [layer, hx, hy, Nat.lt_min]
+
+/-- Each edge is counted once at every threshold reached by both endpoints. -/
+theorem edge_layer_sum {V : Type} [DecidableEq V] (U : List V) (E : List (V × V))
+    (b : V → Nat) (located : ∀ e ∈ E, e.1 ∈ U ∧ e.2 ∈ U) :
+    total (List.range (maxHeight U b)) (fun j => (edgesIn E (layer U b j)).length) =
+      total E (fun e => min (b e.1) (b e.2)) := by
+  calc
+    _ = total (List.range (maxHeight U b))
+        (fun j => (layer E (fun e => min (b e.1) (b e.2)) j).length) :=
+      total_congr _ _ _ (fun j _ => congrArg List.length (induced_layer U E b located j))
+    _ = _ := layer_cardinality_sum _ _ _ (fun e he =>
+      Nat.le_trans (Nat.min_le_left _ _) (height_le U b e.1 (located e he).1))
+
+theorem weighted_edges_le_layers {V : Type} [DecidableEq V] (U : List V) (E : List (V × V))
+    (b : V → Nat) (w : V × V → Nat) (located : ∀ e ∈ E, e.1 ∈ U ∧ e.2 ∈ U)
+    (weights : ∀ e ∈ E, w e ≤ min (b e.1) (b e.2)) :
+    total E w ≤ total (List.range (maxHeight U b)) (fun j => (edgesIn E (layer U b j)).length) := by
+  rw [edge_layer_sum U E b located]
+  exact total_mono E _ _ weights
+
+/-- A density bound on each induced threshold layer bounds the total weight. -/
+theorem weighted_layer_density_bound {V : Type} [DecidableEq V] (U : List V) (E : List (V × V))
+    (b : V → Nat) (w : V × V → Nat) (L : Nat)
+    (located : ∀ e ∈ E, e.1 ∈ U ∧ e.2 ∈ U)
+    (weights : ∀ e ∈ E, w e ≤ min (b e.1) (b e.2))
+    (density : ∀ j ∈ List.range (maxHeight U b),
+      (edgesIn E (layer U b j)).length ≤ L * (layer U b j).length) :
+    total E w ≤ L * total U b := by
+  calc
+    _ ≤ total (List.range (maxHeight U b)) (fun j => (edgesIn E (layer U b j)).length) :=
+      weighted_edges_le_layers U E b w located weights
+    _ ≤ total (List.range (maxHeight U b)) (fun j => L * (layer U b j).length) :=
+      total_mono _ _ _ density
+    _ = L * total (List.range (maxHeight U b)) (fun j => (layer U b j).length) := total_scale _ _ _
+    _ = _ := congrArg (fun n => L * n) (layer_cardinality_sum U b _ (height_le U b))
+
+#print axioms Erdos159WeightedLayers.layer_cardinality_sum
+#print axioms Erdos159WeightedLayers.edge_layer_sum
+#print axioms Erdos159WeightedLayers.weighted_edges_le_layers
+#print axioms Erdos159WeightedLayers.weighted_layer_density_bound
+
+end Erdos159WeightedLayers
