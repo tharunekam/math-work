@@ -44,7 +44,7 @@ theorem chord_one_order_six {z : K} (hz : z ≠ 0) (h2 : (2 : K) ≠ 0) (h3 : (3
     calc
       (3 : K) = (-1)^2-(-1)+1 := by ring
       _ = 0 := quad
-  apply orderOf_eq_of_pow_and_pow_div_prime six
+  apply orderOf_eq_of_pow_and_pow_div_prime (by decide : 0<6) six
   intro p hp hd
   have le := Nat.le_of_dvd (by decide : 0<6) hd
   have classify : ∀ k : Fin 7, Nat.Prime k.val → k.val ∣ 6 → k.val=2 ∨ k.val=3 := by
