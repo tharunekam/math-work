@@ -1,0 +1,82 @@
+name: Check the four exact forward fixed points
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths: [.github/workflows/w854-terminal-fixed-points.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69494c5bf86786cf35198976aaa9abc592b8e2b1
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w854/rank/terminal-fixed
+      - name: Bind the accepted trajectory files and original checker receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          gh api repos/tharunekam/math-work/actions/artifacts/16051814299/zip > results/accepted.zip
+          echo '8b0f8cac8dda9fad763ad4cfb55ef2aa08f5de779ecf686d5521e0ce1d0c216e  results/accepted.zip' | sha256sum --check
+          python3 - <<'PY'
+          import base64, hashlib, io, json, pathlib, subprocess, zipfile
+          root = pathlib.Path('work/research/math-fleet/workers/w854/rank/terminal-fixed')
+          rows = json.loads((root/'physical-replay.json').read_bytes())
+          assert rows['queried'] == 817 and not rows['errors']
+          for k, [group] in rows['terminal_proper_divisors'].items():
+              assert all(1 < d < n and n % d == 0 for n, d in group['window'])
+              assert group['pi'] + 1 == group['to'] == group['from']
+          data = pathlib.Path('results/accepted.zip').read_bytes()
+          with zipfile.ZipFile(io.BytesIO(data)) as stock:
+              for kind, target in [["split","reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean"],["slope18","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean"],["slope19","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean"]]:
+                  verdict = json.loads(stock.read(kind+'.verdict.json'))
+                  assert verdict['ok'] and verdict['verdict'] == 'accepted' and verdict['errors'] == [] and verdict['file'] == target
+                  assert int(stock.read(kind+'.exit')) == 0
+              commit = stock.read('clean.commit')
+              assert hashlib.sha1(b'commit '+str(len(commit)).encode()+b'\0'+commit).hexdigest() == stock.read('clean-commit.txt').decode().strip()
+              assert commit.splitlines()[0] == b'tree b2211a7c1b39f9c61bbdacf5f7b0cbe99dfde3ed'
+          print('W854_ORIGINAL_ZIP='+base64.b64encode(data).decode(), flush=True)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Check the 88 proper divisors and four iterate upper bounds
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd mathlib
+          lean --version | tee "$top/results/lean-version.txt"
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get Mathlib/NumberTheory/PrimeCounting.lean > "$top/results/cache.log" 2>&1 || { tail -40 "$top/results/cache.log"; exit 1; }
+          cp "$top/work/research/math-fleet/workers/w854/rank/terminal-fixed/TerminalFixedPoints.lean" .
+          echo 'f0c770c7ae017caf310e0718f194f31a279b046c243d1bd94819336f6e939c78  TerminalFixedPoints.lean' | sha256sum --check
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          lean -j1 -o "$top/results/TerminalFixedPoints.olean" TerminalFixedPoints.lean 2>&1 | tee "$top/results/lean.log"
+          python3 - <<'PY'
+          import pathlib, re
+          log = pathlib.Path('../results/lean.log').read_text()
+          matches = re.findall(r"'W854\.ExactTerminal\.exact(\d+)' depends on axioms:\s*\[([^\]]*)\]", log)
+          assert {k for k, _ in matches} == {'16', '17', '18', '19'}, log
+          assert all(set(a.strip() for a in axioms.split(',')) <= {'Classical.choice','propext','Quot.sound'} for _, axioms in matches)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w854-exact-terminals-${{ github.run_id }}
+          path: results
