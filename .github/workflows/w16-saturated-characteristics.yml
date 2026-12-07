@@ -40,6 +40,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/Support.lean
+            /research/lefttosolve/Erdos77.erdos_77/ExtensionPatterns.lean
             /research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/RamseyHollowRank.lean
             /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -78,14 +80,18 @@ jobs:
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
-      - name: Check the saturated reconstruction and all five named axioms
+          lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey > ../results/ramsey-import.log 2>&1 || { tail -100 ../results/ramsey-import.log; exit 1; }
+      - name: Check the critical graph specialization and all 16 named axiom audits
         working-directory: formal
         run: |
           set -euo pipefail
+          for name in Support ExtensionPatterns; do
+            git -C ../originals show "HEAD:research/lefttosolve/Erdos77.erdos_77/$name.lean" > "../staged/$name.lean"
+          done
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/RamseyHollowRank.lean > ../staged/RamseyHollowRank.lean
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/RamseySaturatedTrace.lean > ../staged/RamseySaturatedTrace.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/RamseyCriticalTrace.lean > ../staged/RamseyCriticalTrace.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
