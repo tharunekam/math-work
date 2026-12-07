@@ -10,6 +10,15 @@ on:
       - research/math-fleet/workers/w876/SingerWitness.lean
       - research/math-fleet/workers/w876/SingerCore.lean
       - research/math-fleet/workers/w876/SingerIncidence.lean
+      - research/math-fleet/workers/w876/BlockCounting.lean
+      - research/math-fleet/workers/w876/CubicFloor.lean
+      - research/math-fleet/workers/w876/PhaseWindow.lean
+      - research/math-fleet/workers/w876/PhaseLabels.lean
+      - research/math-fleet/workers/w876/WindowEnergy.lean
+      - research/math-fleet/workers/w876/QuadraticLabels.lean
+      - research/math-fleet/workers/w876/RowPacking.lean
+      - research/math-fleet/workers/w876/EpochCount.lean
+      - research/math-fleet/workers/w876/RulerEpoch.py
 
 permissions:
   contents: read
@@ -227,4 +236,36 @@ jobs:
           name: w876-${{ matrix.module }}-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 30
+          if-no-files-found: warn
+
+  density-kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the worker sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned standalone Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --silent --show-error --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --use-compress-program=unzstd -xf "$archive"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the finite density and packing theorems
+        working-directory: research/math-fleet/workers/w876
+        shell: bash
+        run: W876_SOURCE_COMMIT="$GITHUB_SHA" python3 RulerEpoch.py --lean > density-kernel-result.json
+      - name: Preserve all compiler and axiom outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w876-density-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: research/math-fleet/workers/w876/density-kernel-result.json
           if-no-files-found: warn
