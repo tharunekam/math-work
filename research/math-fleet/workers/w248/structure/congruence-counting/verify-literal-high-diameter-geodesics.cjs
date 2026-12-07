@@ -1,0 +1,7 @@
+'use strict';const {midpointDistances}=require('./count-physical-projective-geodesics.cjs');const stored=require('./literal-high-diameter-geodesics.json'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function verify(replay=false){const out=[];for(const r of stored){const n=r.n,mod=x=>(x%n+n)%n,G={'S':[0,-1,1,0],'s':[0,1,-1,0],'T':[1,1,0,1],'t':[1,-1,0,1]},mul=([a,b,c,d],[e,f,g,h])=>[mod(a*e+b*g),mod(a*f+b*h),mod(c*e+d*g),mod(c*f+d*h)],original=r.results.map(({signedExamples,...z})=>z);
+ if(replay&&!eq({...r,results:original},midpointDistances(n,r.cap,original.map(z=>z.matrix))))throw Error('physical half-ball');
+ for(const t of r.results){for(let j=0;j<=1;j++){const s=t.signedExamples[j],target=t.matrix.map(a=>mod((1-2*j)*a));if(s.length!==t.distance||!eq([...s].reduce((a,c)=>mul(a,G[c]),[1,0,0,1]),target))throw Error('signed endpoint');}if(BigInt(t.shortestPerSign)*2n!==BigInt(t.weightedProjectiveShortest))throw Error('sign fiber');out.push([n,t.distance,t.balancedCuts,t.shortestPerSign]);}}
+ const calibration=midpointDistances(1663,37,[[1613,825,1,50]]).results[0];if(calibration.shortestPerSign!=='6144'||calibration.distance!==37||calibration.balancedCuts!==2)throw Error('independent original calibration');
+ if(!eq(out,[[3209,60,152,'9953280'],[3633,58,360,'410517504'],[3633,58,296,'8552448'],[3237,59,712,'530694144'],[2489,55,19,'5087232'],[2489,55,19,'5087232']]))throw Error('original distances');return out;}
+if(require.main===module)console.log(JSON.stringify(verify(process.argv.includes('--replay'))));module.exports={verify};
