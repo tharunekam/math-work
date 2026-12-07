@@ -25,15 +25,17 @@ theorem four_colour_of_nine_edges {V : Type*} [Fintype V] (G : SimpleGraph V)
     (Nat.card_le_card_of_injective _ copy.mapEdgeSet.injective).trans edges
   have edgeCap : H.edgeFinset.card ≤ 9 := by
     simpa only [Nat.card_eq_fintype_card, H.card_edgeSet] using cap
-  have minDeg (v : s) : 4 ≤ H.degree v := by
+  have minDeg (v : (s : Set V)) : 4 ≤ H.degree v := by
     obtain ⟨_, _, _, d⟩ := deletions v
-    simpa only [Nat.card_eq_fintype_card, H.card_neighborSet_eq_degree] using d
-  have sum : (∑ _ : s, (4 : ℕ)) ≤ ∑ v : s, H.degree v :=
+    change 4 ≤ Nat.card (H.neighborSet v) at d
+    rw [Nat.card_eq_fintype_card, H.card_neighborSet_eq_degree] at d
+    exact d
+  have sum : (∑ _ : (s : Set V), (4 : ℕ)) ≤ ∑ v : (s : Set V), H.degree v :=
     Finset.sum_le_sum (fun v _ => minDeg v)
   rw [H.sum_degrees_eq_twice_card_edges] at sum
-  have bound : Fintype.card s * 4 ≤ 2 * H.edgeFinset.card := by simpa using sum
-  have short : Fintype.card s ≤ 4 := by omega
-  let idx : s ↪ Fin 4 := (Fintype.equivFin s).toEmbedding.trans (Fin.castLEEmb short)
+  have bound : Fintype.card ↥(s : Set V) * 4 ≤ 2 * H.edgeFinset.card := by simpa using sum
+  have short : Fintype.card ↥(s : Set V) ≤ 4 := by omega
+  let idx : ↥(s : Set V) ↪ Fin 4 := (Fintype.equivFin ↥(s : Set V)).toEmbedding.trans (Fin.castLEEmb short)
   exact hard ⟨SimpleGraph.Coloring.mk idx (fun {x y} xy h => xy.ne (idx.injective h))⟩
 
 /-- Three colours for unordered edges between four vertex colours, by
