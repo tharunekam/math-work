@@ -3,6 +3,11 @@
 import argparse
 import hashlib
 import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
 from math import isqrt
 
 
@@ -131,11 +136,78 @@ def verify_terminal(count, pairs, enumerate_all):
         j += 1
 
 
+def verify_lean():
+    """Compile the worker modules and report the full public-theorem axiom audit."""
+    directory = Path(__file__).resolve().parent
+    lean = os.environ.get("LEAN", "lean")
+    pin = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    modules = ("CyclicRotation", "SeparatedGluing", "BlockCounting", "CubicFloor",
+               "PhaseWindow", "PhaseLabels", "WindowEnergy", "QuadraticLabels",
+               "RowPacking", "EpochCount")
+
+    def execute(args, env):
+        p = subprocess.run(args, env=env, cwd=directory, capture_output=True, text=True)
+        return dict(argv=args, exit_status=p.returncode, stdout=p.stdout, stderr=p.stderr)
+
+    version = execute([lean, "--version"], os.environ)
+    require(version["exit_status"] == 0 and pin in version["stdout"], "unexpected Lean build")
+    record = {"worker_commit": os.environ.get("W876_SOURCE_COMMIT"), "version": version,
+              "scope": "Finite research modules, including the two gluing prerequisites.",
+              "modules": []}
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, LEAN_PATH=tmp)
+        flags = [lean, "-j1", "-DwarningAsError=true"]
+        for module in modules:
+            path = directory / (module + ".lean")
+            obj = Path(tmp, module + ".olean")
+            build = execute(flags + ["-o", str(obj), path.name], env)
+            row = {"module": module, "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                   "compile": build, "ok": build["exit_status"] == 0}
+            record["modules"].append(row)
+            if not row["ok"]:
+                continue
+            row["olean_sha256"] = hashlib.sha256(obj.read_bytes()).hexdigest()
+            names = []
+            namespace = None
+            for line in path.read_text().splitlines():
+                if line.startswith("namespace "):
+                    namespace = line.split()[1]
+                elif line.startswith("theorem "):
+                    require(namespace is not None, "theorem without a namespace")
+                    names.append(namespace + "." + line.split()[1])
+            require(names and len(names) == len(set(names)), "empty or duplicate theorem list")
+            audit = Path(tmp, "Audit" + module + ".lean")
+            commands = "import " + module + "\n" + "".join("#print axioms " + n + "\n" for n in names)
+            audit.write_text(commands)
+            output = execute(flags + [str(audit)], env)
+            axioms = {}
+            for line in output["stdout"].splitlines():
+                with_axioms = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
+                no_axioms = re.fullmatch(r"'([^']+)' does not depend on any axioms", line)
+                if with_axioms:
+                    axioms[with_axioms[1]] = [a.strip() for a in with_axioms[2].split(",") if a.strip()]
+                elif no_axioms:
+                    axioms[no_axioms[1]] = []
+            row.update(audit_source=commands, audit=output, axioms=axioms)
+            row["ok"] = output["exit_status"] == 0 and set(axioms) == set(names) and all(
+                set(dependencies) <= allowed for dependencies in axioms.values())
+    record["ok"] = all(row["ok"] for row in record["modules"])
+    record["public_theorems"] = sum(len(row.get("axioms", {})) for row in record["modules"])
+    print(json.dumps(record, indent=2))
+    if not record["ok"]:
+        raise SystemExit(1)
+
+
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--enumerate', action='store_true',
                         help='also check every exact terminal pre-mark breakpoint')
+    parser.add_argument('--lean', action='store_true', help='compile worker Lean modules and print an axiom receipt')
     args = parser.parse_args()
+    if args.lean:
+        verify_lean()
+        return
     require(prime(MIDDLE_PRIME) and prime(TERMINAL_PRIME), 'non-prime parameter')
     require((FIRST_TERMINAL-FIRST_MIDDLE)*LABELS_PER_MIDDLE <= MIDDLE_PRIME,
             'overlapping middle labels modulo the field prime')
