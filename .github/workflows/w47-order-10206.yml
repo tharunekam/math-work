@@ -1,0 +1,41 @@
+name: Certify the 603-digit Lucas cofactor at order 10206
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-order-10206.yml
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/certify-L5103.gp'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/convert-elliptic-certificate.py'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-L5103.mjs'
+permissions:
+  contents: read
+jobs:
+  ecpp:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+      - name: Generate and independently verify the elliptic chain
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp pari-seadata python3-sympy
+          gp --version
+          gp -qf certify-L5103.gp
+          test -s L5103-P603.gp
+          /usr/bin/python3 convert-elliptic-certificate.py L5103-P603.gp L5103-P603.json
+          node check-L5103.mjs
+          sha256sum L5103-P603.gp L5103-P603.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: L5103-ECPP
+          path: |
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/L5103-P603.gp
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/L5103-P603.json
+          if-no-files-found: error
