@@ -1,0 +1,11 @@
+# Six consecutive original upper-rank comparisons at all 176 levels 1025–1200
+
+For each individual modulus n in the closed interval, with D the true four-mark signed diameter, we now have an independent arithmetic certificate
+    
+    h_(D−6) ≥ lower_n ≥ h_(D−5).
+
+The preceding terminal-through-fifth results (through D−5 versus D−4) together give all six consecutive comparisons at every one of these 176 levels. The certificates are conditional only on their declared genuine input data, each with an original compressed BFS payload hash. They do not imply all ranks or all n.
+
+The evidence divides into 68 levels using only parabolic-site distance propagation, 34 using 157 additional fixed primitive-vector joins, and 74 using 3,175 disjoint Borel-chart evaluations. The largest fixed-vector certificate takes 11 joins. The largest Borel certificate takes 98 projective line charts. The physical source sets used for those Borel sums are disjoint by the first-column projective direction; the true twofold signed correction leaves out pure translations unless their signs have been separately authenticated. In particular the 98-chart witness at n=1182 proves 481,004≥478,060, while n=1198 gives 88,316≥87,374. The three million-scale comparisons use explicit 49–74 chart certificates. At n=1044 four fixed-vector joins prove 14,784≥14,122 and at n=1050 two give 13,382≥12,274.
+
+The all-176 JSON provides a single deterministic source for each integer level. It binds the numerical lower bound to its original per-level record, selected operation count and independent archived full coefficient. The stand-alone verification source decompresses and verifies the seven original row-fiber payloads against SHA-256, recreates each selected fixed-vector or Borel computation from the original marked halfwords, and checks every intermediate Borel count before validating the two inequalities. Run `node verify-all-sixth-comparisons.mjs` from the committed geometry folder for a full replay, or append a modulus to check a single level. The alternative eight-way native workflow uses C++ throughout and may take a different path to a valid lower bound. Both the C++ and JavaScript whole-orbit versions agreed exactly on all intermediate chart rows and all 452 true signed ranks across n=3,…,31 against a third independent ordinary signed Cayley BFS in native Node.
