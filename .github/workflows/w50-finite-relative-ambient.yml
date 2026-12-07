@@ -1,4 +1,4 @@
-name: Verify the canonical rare gain and intrinsic distance field of a retained core
+name: Verify the intrinsic field-rank obstruction for rare Euclidean distances
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -14,7 +14,7 @@ jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
     runs-on: windows-2022
-    timeout-minutes: 150
+    timeout-minutes: 180
     env:
       PYTHONUTF8: 1
     steps:
@@ -79,7 +79,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $rev = git -C .lake/packages/mathlib rev-parse HEAD
           if ($rev -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Wrong Mathlib pin" }
-      - name: Grade the physical extension, sharpness witness, and field-theoretic distance budget
+      - name: Grade the full ambient pair budget and normalized Euclidean rank
         shell: pwsh
         working-directory: formal
         run: |

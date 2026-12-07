@@ -12,7 +12,7 @@
       "checkout": "evidence",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
       "imports": [],
-      "blob": "d3a51ba7bbf00127498e2d7122a7e98ce7830abd"
+      "blob": "c7f66670ab0257744710532717e3366056ab51ff"
     },
     {
       "name": "CircleFieldStep",
@@ -186,10 +186,9 @@
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/FixedBaseRelativeBudget.lean",
       "imports": [
         "BaseReflectionCapacity",
-        "RelativeMirrorRare",
         "RelativeFieldGenerators"
       ],
-      "blob": "7182775cf313567d516e2c240e366cba8b05dc74"
+      "blob": "f19bdf51126ea0df01854133fdc404b1d7f2a25b"
     },
     {
       "name": "RelativeCoordinateRank",
@@ -248,13 +247,13 @@
     },
     {
       "name": "AmbientNewLabels",
-      "checkout": "evidence",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/AmbientNewLabels.lean",
       "imports": [
         "AmbientPairCharge",
         "RelativeAmbientLoss"
       ],
-      "blob": "a28fc5672b676b2d9811e6ae5852dc0987ddb4b4"
+      "blob": "c471d06c1cf0d43a848028ef58bb2f4ed73cedff",
+      "checkout": "evidence"
     },
     {
       "name": "RelativeAmbientRarity",
@@ -265,6 +264,100 @@
         "RelativeRarePersistence"
       ],
       "blob": "2296282b9abcf87b8d0c1c70d5bd766388acf479"
+    },
+    {
+      "name": "RelativeFieldGrowth",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeFieldGrowth.lean",
+      "imports": [
+        "RelativeCoordinateRank"
+      ],
+      "blob": "fd3a10b9059d4cc45777e29c9b2787f5a96080e4"
+    },
+    {
+      "name": "RelativeFiniteTower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeFiniteTower.lean",
+      "imports": [
+        "RelativeFieldGrowth"
+      ],
+      "blob": "323c22945a523d3be80ce49b1399b7af4292ea30"
+    },
+    {
+      "name": "IntrinsicRelativeRank",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/IntrinsicRelativeRank.lean",
+      "imports": [
+        "RelativeFiniteTower",
+        "RelativeSquaredDistanceField",
+        "FixedBaseRelativeBudget"
+      ],
+      "blob": "37f1a8d2eb85673da5c53a547f81040fd9500728"
+    },
+    {
+      "name": "RelativeSimilarity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeSimilarity.lean",
+      "imports": [
+        "IntrinsicRelativeRank"
+      ],
+      "blob": "dd5df107ce661f02c223471842fc16211526d3c1"
+    },
+    {
+      "name": "RelativeSimilarityCapacity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeSimilarityCapacity.lean",
+      "imports": [
+        "RelativeSimilarity"
+      ],
+      "blob": "73c4eb5364b4393fe28bb35e9ae2f621daa4f80c"
+    },
+    {
+      "name": "AmbientFieldRankCharge",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/AmbientFieldRankCharge.lean",
+      "imports": [],
+      "blob": "3d38488a54aa0d271cf57b36bb86011127dce552",
+      "checkout": "evidence"
+    },
+    {
+      "name": "RelativePhysicalCharge",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativePhysicalCharge.lean",
+      "imports": [
+        "RelativeAmbientRarity",
+        "AmbientFieldRankCharge"
+      ],
+      "blob": "3af0330a8573cb768c0a356aaa9465d3d452f828",
+      "checkout": "evidence"
+    },
+    {
+      "name": "AmbientIntrinsicCharge",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/AmbientIntrinsicCharge.lean",
+      "imports": [
+        "RelativePhysicalCharge",
+        "IntrinsicRelativeRank"
+      ],
+      "blob": "9abc26c5452d0de6a2beb93c4c0ed325186008c7",
+      "checkout": "evidence"
+    },
+    {
+      "name": "RareSimilarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RareSimilarity.lean",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ],
+      "blob": "e5a38513ba2657b1a70877e23b3d6d88b9591cc0",
+      "checkout": "fleet"
+    },
+    {
+      "name": "AmbientSimilarityCharge",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/AmbientSimilarityCharge.lean",
+      "imports": [
+        "AmbientIntrinsicCharge",
+        "RelativeSimilarity",
+        "RareSimilarity"
+      ],
+      "blob": "91afef10c985cfdeed55b4063aa42cae216d15cb",
+      "checkout": "evidence"
     }
   ],
   "targets": [
@@ -352,7 +445,36 @@
     "Erdos132.AmbientPairCharge.append_bound",
     "Erdos132.AmbientNewLabels.counted",
     "Erdos132.RelativeAmbientRarity.old_palette",
-    "Erdos132.RelativeAmbientRarity.weighted"
+    "Erdos132.RelativeAmbientRarity.weighted",
+    "Erdos132.RelativeFieldGrowth.grows",
+    "Erdos132.RelativeFieldGrowth.closed",
+    "Erdos132.RelativeFieldGrowth.minimal",
+    "Erdos132.RelativeFieldGrowth.stable",
+    "Erdos132.RelativeFieldGrowth.quadratic_algebraic",
+    "Erdos132.RelativeFieldGrowth.outside_quadratics",
+    "Erdos132.RelativeFiniteTower.exists_walk",
+    "Erdos132.IntrinsicRelativeRank.rank_le_closure",
+    "Erdos132.IntrinsicRelativeRank.normalized",
+    "Erdos132.RelativeSimilarity.injective",
+    "Erdos132.RelativeSimilarity.scales",
+    "Erdos132.RelativeSimilarity.labels",
+    "Erdos132.RelativeSimilarity.card_labels",
+    "Erdos132.RelativeSimilarity.chart_rank",
+    "Erdos132.RelativeSimilarity.arbitrary",
+    "Erdos132.RelativeSimilarityCapacity.commutes",
+    "Erdos132.RelativeSimilarityCapacity.representatives",
+    "Erdos132.RelativeSimilarityCapacity.capacity_eq",
+    "Erdos132.RelativeSimilarityCapacity.arbitrary_base",
+    "Erdos132.AmbientNewLabels.charge",
+    "Erdos132.AmbientFieldRankCharge.arithmetic",
+    "Erdos132.RelativeAmbientRarity.physical_charge",
+    "Erdos132.RelativeAmbientRarity.selected_mass",
+    "Erdos132.AmbientIntrinsicCharge.retained",
+    "Erdos132.RareSimilarity.multiplicity",
+    "Erdos132.RareSimilarity.rare_map",
+    "Erdos132.RareSimilarity.rare_card",
+    "Erdos132.AmbientSimilarityCharge.normalize_rare",
+    "Erdos132.AmbientSimilarityCharge.bound"
   ],
   "upstream_statement_note": "Official byte-for-byte statement file includes its own open main conjecture. The verifier audits the new targets and their transitive kernel axioms; the open main is never invoked."
 }
