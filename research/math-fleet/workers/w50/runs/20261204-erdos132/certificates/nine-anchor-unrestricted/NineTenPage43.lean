@@ -1,0 +1,33 @@
+import NineQuartetTenCover
+import NineQuartetPage43
+
+namespace Erdos132.NineQuartetCensus.Ten43
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 200000
+
+def cover308 : Covers := ⟨[],[0,0]⟩
+
+theorem row308_covered : Page43.row308.tenChecked cover308=true := by decide +kernel
+#print axioms row308_covered
+
+def cover310 : Covers := ⟨[519680,521728,522752],[0x40008001000000040000000000000000000000000000000000000000000000000000,0,0x8001000200000000000000000000000000000000000000000000000002100420080200802008001,0x10800100020000000000000000000000020004000800000020000000000000000000000000108001,0x210002100020004000001084000800000001080010800100020000000000010800,0x1084000800]⟩
+
+theorem row310_covered : Page43.row310.tenChecked cover310=true := by decide +kernel
+#print axioms row310_covered
+
+def cover311 : Covers := ⟨[519680,522752,521728],[0,0x40008020004010000000000080000802000000000010000000000002000000000000000000000,0,0]⟩
+
+theorem row311_covered : Page43.row311.tenChecked cover311=true := by decide +kernel
+#print axioms row311_covered
+
+def cover312 : Covers := ⟨[],[0,0]⟩
+
+theorem row312_covered : Page43.row312.tenChecked cover312=true := by decide +kernel
+#print axioms row312_covered
+
+def cover313 : Covers := ⟨[519680,522752,521728,911394,913442,523264],[0x8405180200084200840100021004000400008421084210802108420042000000000000000000000,0x842100421014800800000000000000000000042100420080010802000200002108401,0,0]⟩
+
+theorem row313_covered : Page43.row313.tenChecked cover313=true := by decide +kernel
+#print axioms row313_covered
+
+end Erdos132.NineQuartetCensus.Ten43
