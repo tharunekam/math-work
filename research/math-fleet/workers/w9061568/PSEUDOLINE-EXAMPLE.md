@@ -34,3 +34,17 @@ Direct enumeration of the integer conditions gives the following small checks.
 | 8 | 228 | 1857 |
 | 16 | 452 | 7297 |
 | 32 | 900 | 28929 |
+
+## Positive density even after removing every regular triangle
+
+Keep precisely the fourfold grid vertices with i+j even. At every other fourfold vertex choose a small disjoint disk and separate its four-way crossing into six ordinary crossings using the preceding disk construction. Every pseudoline is still simple; each pair still meets exactly once. Along each affected strand the original vertex is replaced by three simple vertices.
+
+There are exactly 14k²+6k+1 surviving fourfold vertices. For a fixed i, the eligible j range from −hᵢ to hᵢ, with hᵢ=min(3k,4k−|i|). The excess of even i+j over odd in that column is (−1)^(i+hᵢ). The central columns |i|≤k contribute a total of one; each of the 4k remaining columns contributes one. The difference is 4k+1, and the total before separation was 28k²+8k+1. Thus
+
+    t₄ = (N² + 4N + 24)/56.
+
+No arrangement edge has two surviving fourfold endpoints. Along horizontal and vertical lines two such lattice marks are separated by at least one intervening integer coordinate crossing. Along a diagonal a half-integer point strictly between successive integer marks meets a line of the other diagonal family: the corresponding intercept is an integer strictly between the two endpoint intercepts, both in [−4k,4k]. Both coordinates there are half-integers, so this crossing is double. The arc in the opposite direction that passes through an infinity disk also contains simple crossings. Local separation of discarded marks preserves every required intervening vertex. In particular, the arrangement has no triangle with multiplicities (2,4,4), even though t₄/N² tends to 1/56.
+
+There is also a version for any prescribed finite graph distance R≥1. In the original arrangement the graph of **all** vertices and edges has maximum degree eight. Choose a fourfold vertex, remove all candidate fourfolds at distance at most R from it, and repeat. Each choice removes at most Vᵣ=1+8(1+7+⋯+7^(R−1)) candidates. Keep the chosen vertices and resolve the other fourfolds into ordinary crossings. The resulting arrangement has at least (N²+12)/(28 Vᵣ) fourfold vertices, and any two are at graph distance greater than R. Indeed contracting each replacement disk's internal crossing graph to its old vertex sends every new path to an old walk of at most the same length. For fixed R the resulting fourfold density is positive.
+
+These examples satisfy the absence of the regular square patches used by the real-plane count, even at positive density. The stronger obstruction in a straight realization concerns collinear marked arrays that can be far apart on their lines. The examples give no straight-line counterexample to Erdős 101.

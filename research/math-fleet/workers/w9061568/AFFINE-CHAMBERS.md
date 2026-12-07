@@ -1,6 +1,6 @@
 # An affine route through the existing upstream chamber proof
 
-There is an affine version of the fixed-density argument that uses the line, chamber, wall and vertex definitions already present in the accepted proof of the sibling H1. For pairwise nonparallel dual lines it gives
+There is an affine version of the fixed-density argument that uses the line, chamber, wall and vertex definitions already present in the accepted proof of the sibling H1. For n≥14, in the five-free nonparallel dual arrangement it gives
 
     900 t₄ + 756 ≤ 64 n(n−1) + 786 n.
 
