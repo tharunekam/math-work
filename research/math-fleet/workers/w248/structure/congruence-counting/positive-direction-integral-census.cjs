@@ -3,7 +3,8 @@
 function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null,options={}){
  let F=0,G=1;for(let i=0;i<K+4;i++)[F,G]=[G,F+G];const maxCount=2*F-6;
  const link=new Int32Array(maxCount+1),topA=new Int32Array(maxCount+1),topB=new Int32Array(maxCount+1),depth=new Uint8Array(maxCount+1);
- const cx=new Int32Array(maxCount+1),cy=new Int32Array(maxCount+1),first=new Int32Array(maxCount+1),rowIds=new Map();
+ let a=0,b=1;for(let i=0;i<=K;i++)[a,b]=[b,a+b];const rowCapacity=2*a;
+ const cx=new Int32Array(rowCapacity+1),cy=new Int32Array(rowCapacity+1),first=new Int32Array(rowCapacity+1),rowIds=new Map();
  let count=0,nRows=0,height=0;
  function add(A,r){if(r>K)return;let [a,b,c,d]=A;if(c<0||!c&&d<0){a=-a;b=-b;c=-c;d=-d;}
   height=Math.max(height,Math.abs(c),Math.abs(d));if(height>=500000)throw Error('row encoding');
@@ -14,6 +15,7 @@ function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null,op
  function visit(A,r,s){if(r>=K)return;const x=T(A,s),y=S(x);add(x,r+1);add(y,r+2);visit(x,r+1,s);
   if(r+2>K)return;const z=T(y,s),w=S(z);add(w,r+2);add(z,r+3);visit(w,r+2,-s);}
  const I=[1,0,0,1];add(I,0);add(S(I),1);visit(I,0,1);visit(I,0,-1);if(count!==maxCount)throw Error('integral ball');
+ if(nRows!==rowCapacity)throw Error('primitive row count');
  rowIds.clear();const slope=Math.floor(2*height/minN),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),levels=new Map();
  const mod=(a,n)=>(a%n+n)%n,divisors=Array.from({length:2*height+1},()=>[]);
  for(let n=minN;n<=2*height;n++){if(options.acceptLevel&&!options.acceptLevel(n))continue;for(let gap=n;gap<=2*height;gap+=n)divisors[gap].push(n); }

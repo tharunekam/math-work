@@ -4,10 +4,10 @@ import {integralSignedWordCounts} from '../../geometry/signed-integral-word-coun
 function weightedLayers(K,minN,dense,wordCount,maxN=Infinity){
  let a=0,b=1;for(let i=0;i<K+4;i++)[a,b]=[b,a+b];const limit=2*a-6,stride=2*limit+1;
  if(!Number.isSafeInteger(stride*stride))throw Error('endpoint packing');
- const groups=new Map(),plusW=new Uint32Array(limit+1),minusW=new Uint32Array(limit+1),plusH=new Uint8Array(limit+1),minusH=new Uint8Array(limit+1);let pointCount=0;
+ const groups=new Map(),plusW=new Uint32Array(limit+1),plusH=new Uint8Array(limit+1),opposite=new Map();let pointCount=0;
  function put(id,A){const h=Math.abs(id);if(plusW[h])return;
   const plus=wordCount(A),minus=A.includes(0)?wordCount(A.map(x=>-x)):plus;
-  if(plus.signed>4294967295n||minus.signed>4294967295n)throw Error('word-count packing');plusW[h]=Number(plus.signed);minusW[h]=Number(minus.signed);plusH[h]=plus.h;minusH[h]=minus.h;pointCount++;}
+  if(plus.signed>4294967295n||minus.signed>4294967295n)throw Error('word-count packing');plusW[h]=Number(plus.signed);plusH[h]=plus.h;if(minus.h!==plus.h||minus.signed!==plus.signed)opposite.set(h,[minus.h,Number(minus.signed)]);pointCount++;}
  function collect(n,key,i,A,j,B){let t=groups.get(n);if(!t){groups.set(n,t=new Map());}let members=t.get(key);
   if(members===undefined)t.set(key,(i+limit)*stride+j+limit);
   else if(typeof members==='number'){const u=Math.floor(members/stride),x=u-limit,y=members-u*stride-limit;
@@ -20,7 +20,7 @@ function weightedLayers(K,minN,dense,wordCount,maxN=Infinity){
   const delta=Array.from({length:K+1},()=>[0,0n,0n]);let largest=0;
   for(let members of group.values()){if(typeof members==='number'){const u=Math.floor(members/stride);members=[u-limit,members-u*stride-limit];}largest=Math.max(largest,members.length);
    for(const sign of [-1,1]){let first=K+1,mass=0n;
-    for(const i of members){const id=Math.abs(i),pos=sign*i>0,h=pos?plusH[id]:minusH[id],w=BigInt(pos?plusW[id]:minusW[id]);if(h>K)continue;
+    for(const i of members){const id=Math.abs(i),v=sign*i<0?opposite.get(id):null,h=v?v[0]:plusH[id],w=BigInt(v?v[1]:plusW[id]);if(h>K)continue;
      delta[h][0]--;delta[h][1]-=w;delta[h][2]-=w*w;
      if(h<first){first=h;mass=w;}else if(h===first)mass+=w;
     }
