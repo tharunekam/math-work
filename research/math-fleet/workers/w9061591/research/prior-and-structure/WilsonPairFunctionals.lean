@@ -20,11 +20,14 @@ theorem smear_smul {g : GaugeGroup} (C : WilsonFamily g) {n : ℕ} (N p : ℕ)
     (v : Fin n → C.Token) (c : ℂ) (t : WilsonFamily.SeparatedTest n) :
     C.smear N p v (c • t) = c * C.smear N p v t := by
   unfold WilsonFamily.smear
-  rw [mul_left_comm c,Finset.mul_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro x _
-  exact mul_assoc _ _ _
+  have point (x : Fin n → Site (C.period p*C.denominator N)) :
+      (c • t) (WithLp.toLp 2 (fun i => C.place N p (x i))) * C.finiteMoment N p v x =
+      c * (t (WithLp.toLp 2 (fun i => C.place N p (x i))) * C.finiteMoment N p v x) := by
+    change (c * _) * _ = c * (_ * _)
+    exact mul_assoc _ _ _
+  simp_rw [point]
+  rw [← Finset.mul_sum]
+  ring
 
 theorem limiting_functional {g : GaugeGroup} (C : WilsonFamily g) {n : ℕ} (v : Fin n → C.Token)
     (ψ : ℕ → ℕ) (hb : ∀ N p x, ‖C.finiteMoment N p v x‖ ≤ 1)
