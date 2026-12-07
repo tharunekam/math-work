@@ -91,6 +91,7 @@ TARGETS = {
     "DensePrefixPowers": ("Erdos39.DensePrefixPowers", ["bound"]),
     "DensePrefixBound": ("Erdos39.DensePrefixBound", ["packing", "unspent_bound", "interval_bound"]),
     "DensePrefixScales": ("Erdos39.DensePrefixScales", ["interval_count", "initial_count", "arbitrarily_sparse", "below_four_ninths"]),
+    "SharedWindowBudget": ("Erdos39.SharedWindowBudget", ["pairWeight_append", "two_interval"]),
     "InfiniteGreedy": ("Erdos39.InfiniteGreedy",
                        ["mark_bounds", "mark_increasing", "range_sidon", "infinite_sidon_cubic", "cubic_cutoff"]),
     "SparseAnchorRatio": ("Erdos39.SparseAnchor",

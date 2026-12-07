@@ -1,0 +1,40 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T01:44:25.515593+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "SharedWindowBudget.lean": "3c35875bff9128478b4e23b7395fa276808c362e68bca0dbffe72b33598738c2",
+    "SharedWindowBudgetAudit.lean": "5ca81791c5b506dfa09e75ccdd11a772cb7be6e82774a0ae7d2447d8a1f045b4"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "SharedWindowBudget.olean",
+        "SharedWindowBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "b91bc080eaacfd033078c7b49780c6ba8a163ea228a30fe169040554dfbaf640"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "SharedWindowBudgetAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.SharedWindowBudget.pairWeight_append' depends on axioms: [propext, Quot.sound]\n'Erdos39.SharedWindowBudget.two_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -47,6 +47,37 @@ At \(X=\lfloor M^{3/2}\rfloor\), attaining \(|S\cap I|\ge cM^{3/4}\) for fixed \
 
 These estimates apply to each fixed prefix at its associated finite cutoff. Its extension may still satisfy an eventual lower bound. A guarantee uniform over arbitrary inherited near-extremal prefixes encounters the obstruction at arbitrarily large cutoffs. Constructing a coherent sequence of thinner prefixes with sufficiently many unused short differences remains open.
 
+## A uniform constraint on every interval
+
+Suppose disjoint finite lists of marks of one Sidon set lie in intervals of \(M\) and \(N\) integers and have sizes \(s,b\). The intervals themselves may overlap. With integer window width \(r\ge1\), put \(m=M+r-1\) and \(n=N+r-1\). Their exact joint bound is
+\[
+rn s^2+rm b^2\le mn(r-1+s+b).
+\]
+The positive distances within either list and those within the other list are all distinct. Their combined triangular weight is at most \(r(r-1)/2\). Apply the sliding-window first and second moments in each interval separately, add their Cauchy lower bounds, and use this one combined upper bound. Lean verifies the exact inequality for every positive even width, which includes the widths used below. [Two-interval theorem](SharedWindowBudget.lean) · [Axiom check](shared-window-kernel.json)
+
+This gives an every-scale restriction on the shape of any candidate. Write \(K=|S\cap[1,X]|\), let \(s=|S\cap J|\) for an arbitrary interval \(J\) of \(M\) integers, and take the second list to be \((S\cap[1,X])\setminus J\). Its size \(b\) satisfies \(0\le K-b\le s\). Pair counting gives \(s\le2\sqrt M\) and \(K\le2\sqrt X\) for positive \(M,X\). The exact bound gives
+\[
+\frac{s^2}{M}+\frac{K^2}{X}\le
+1+\frac{2\sqrt M+2\sqrt X}{r}
+  +\frac{4(r-1)}{M}+\frac{4(r-1)}{X}
+  +8\sqrt{M/X}.
+\]
+The two denominator corrections use \(s^2\le4M\) and \(b^2\le4X\). The last term bounds \((K^2-b^2)/X\le 2sK/X\). For \(X=\lfloor M^{4/3}\rfloor\) and \(r=2\lceil M^{5/6}/2\rceil\), the total error is \(O(M^{-1/6})\), uniformly in the location of \(J\). Consequently an eventual bound \(K\ge\sqrt X/L(X)\) with \(L(X)=X^{o(1)}\) forces
+\[
+\sqrt M-|S\cap J|\ \ge\ (1/2-o(1))\frac{\sqrt M}{L(X)^2}
+\]
+in every sufficiently large interval size \(M\). Indeed the error is \(o(L(X)^{-2})\) and \(1-\sqrt{1-u}\ge u/2\) for \(0\le u\le1\). These necessary conditions permit an all-scale exponent of \(1/2\) with suitably thin local configurations.
+
+The same counting argument can charge several disjoint intervals at once. For \(A(x)=|S\cap[1,x]|\), set \(a=\lceil(5/4)\log_2 M\rceil\), \(b=\lfloor(3/2)\log_2 M\rfloor\), and \(c=2(1-2^{-1/2})^2\). The resulting estimate is
+\[
+\frac{|S\cap J|^2}{M}+c\sum_{j=a}^b \frac{A(2^j)^2}{2^j}\le1+O(M^{-1/16}).
+\]
+For the derivation take \(i_0=\lceil(9/8)\log_2 M\rceil\). Along with the old marks in \(J\), use the genuinely new marks in each shell \((2^{i-1},2^i]\) for \(i_0<i\le b\), with counts \(b_i\). The shell lengths are \(2^{i-1}\). Use a common even window width \(r=2\lceil M^{7/8}/2\rceil\). All internal pair distances remain distinct across these lists. The summed diagonal divided by \(r\) is \(O(M^{-1/8})\) because all the shell marks together number at most \(2\sqrt{2^b}\). Replacing the enlarged interval denominators by the actual interval lengths costs \(O(r/M+r/2^{i_0})\) by pair counting and a geometric series. Thus
+\[
+ |S\cap J|^2/M+2\sum_{i=i_0+1}^{b} b_i^2/2^i\le 1+O(M^{-1/8}).
+\]
+Write \(x_i=b_i/2^{i/2}\) on the indicated shells and zero elsewhere. For \(a\le j\le b\), the sum \(y_j=\sum_{i\le j}2^{-(j-i)/2}x_i\) differs from \(A(2^j)/2^{j/2}\) by at most \((A(2^{i_0})+s)2^{-j/2}\). These errors sum to \(O(M^{-1/16})\), and both normalized counts are bounded by 2. Cauchy–Schwarz with geometric weights, summed in \(j\), gives \(\sum_j y_j^2\le(1-2^{-1/2})^{-2}\sum_i x_i^2\). This proves the stated bound. It constrains every translated interval using a sum of densities at different cutoffs.
+
 ## A sharper constant for one cut of Ruzsa’s cyclic ruler
 
 For a prime \(q\) and primitive root \(r\bmod q\), put \(M=q(q-1)\). In Chinese remainder coordinates modulo \(q-1\) and \(q\), take \((i,r^i)\) for \(i\in\mathbb Z/(q-1)\mathbb Z\). A difference between distinct marks has two nonzero coordinates. For each nonzero coordinate pair \((a,b)\), the difference from rank \(j\) to rank \(j+a\) has second coordinate \(r^j(r^a-1)\). There is a unique \(j\) making it equal to \(b\). Thus \(s=q-1=(1+o(1))\sqrt M\), and the unrepresented nonzero residues are precisely the multiples of \(q\) or \(q-1\). Every cut gives an ordinary Sidon set subject to (1). [Martin and O’Bryant, *Constructions of Generalized Sidon Sets*](https://www.math.ubc.ca/~gerg/papers/downloads/CGSS.pdf)
