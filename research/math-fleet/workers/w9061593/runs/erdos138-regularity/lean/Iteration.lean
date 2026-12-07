@@ -21,7 +21,7 @@ theorem uniform_window_of_steps
     induction i with
     | zero =>
       refine ⟨Window.full N, start, ?_⟩
-      simpa using density_nonneg ((Window.full N).colour χ) N
+      simpa only [Nat.cast_zero, zero_mul] using density_nonneg ((Window.full N).colour χ) (Window.full N).len
     | succ i ih =>
       obtain ⟨W,hw,hd⟩ := ih (by omega)
       obtain hg | ⟨V,hv,hδ⟩ := advance i (by omega) W.len hw (W.colour χ)
