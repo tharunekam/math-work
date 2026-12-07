@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "6e697e26e012508772100742ab124e481fb7b09c",
+  "source_commit": "585475e897e6073f03c347742fb1c34f9fc784c7",
+  "run_id": "47687705596",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyEdgeCriticalExterior",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/EdgeCriticalExterior.lean",
+      "sha256": "2847c3bdaae73e067166dbac1023166363863805f7091a87a3381ed05df1cb84",
+      "bytes": 6531
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyEdgeCriticalExterior.olean",
+        "RamseyEdgeCriticalExterior.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "ac6a0775138fcddd73f6d1728ba6e9ddeb2d8e9cc5f8e1e219c386e90c800d1e"
+}

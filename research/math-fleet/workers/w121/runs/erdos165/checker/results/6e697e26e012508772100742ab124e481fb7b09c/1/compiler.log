@@ -1,0 +1,31 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (574ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (593ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (658ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (840ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyEdgeCriticalExterior.olean RamseyEdgeCriticalExterior.lean
+RamseyEdgeCriticalExterior.lean:14:0: warning: automatically included section variable(s) unused in theorem `Erdos165.EdgeCriticalExterior.mem_pool`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyEdgeCriticalExterior.lean:63:22: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ insert y (T \ P ∪ X)
+but is expected to have type
+  x ∈ T \ P ∪ X
+in the application
+  huavoid x hx
+'Erdos165.EdgeCriticalExterior.mem_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.EdgeCriticalExterior.replacement_pool' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.EdgeCriticalExterior.edge_pool' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.EdgeCriticalExterior.complete_cross_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.EdgeCriticalExterior.biclique_exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.EdgeCriticalExterior.incidence_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.EdgeCriticalExterior.sum_incidence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyEdgeCriticalExterior.olean', 'RamseyEdgeCriticalExterior.lean']' returned non-zero exit status 1.
