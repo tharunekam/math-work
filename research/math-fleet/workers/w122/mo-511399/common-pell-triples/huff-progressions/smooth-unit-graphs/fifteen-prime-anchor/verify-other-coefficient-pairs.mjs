@@ -10,7 +10,8 @@ import {balancedOrbits} from '../../../../projective-grids/balanced-pell-orbits.
 import {genericCover} from '../../../../sadowski-special-fibers/verify_generic_norm_cover.mjs';
 
 const read=n=>JSON.parse(fs.readFileSync(new URL(n,import.meta.url),'utf8'));
-const receipt=read('./other-coefficient-pairs.json');
+const oneFive=process.argv.includes('--one-five');
+const receipt=read(oneFive?'./one-five-supported.json':'./other-coefficient-pairs.json');
 function pairHeights(raw,a,b,primes){const A=BigInt(a),B=BigInt(b),gap=B-A,out=new Map();for(const line of raw.trim().split('\n')){const [u,v]=line.trim().split(/\s+/).map(BigInt);for(const [q,p] of [[u,v],[v,u]]){if(gap%q)continue;const num=p*gap-A*q,den=A*B*q;if(num<=0n||num%den)continue;const h=num/den;let n=(1n+A*h)*(1n+B*h),d=1n;for(const f of primes.map(BigInt)){let e=0;while(n%f===0n){e^=1;n/=f;}if(e)d*=f;}if(n!==1n||h>BigInt(Number.MAX_SAFE_INTEGER)||d>BigInt(Number.MAX_SAFE_INTEGER))throw Error('support or size');out.set(Number(h),Number(d));}}return [...out].sort(([i],[j])=>i-j);}
 
 function oneField(t,r,short){
@@ -40,6 +41,7 @@ if(mode==='--batch'){
  if(mode!=='--all'&&mode!=='--projection')throw Error('use --all or --projection');
  const quarterFiber=read('./quarter-pell-first-fiber.json');
  assert.deepEqual(genericCover(quarterFiber.abc),quarterFiber);
+ if(oneFive){const control=read('./rubinstein-2-7-15853.json');assert.deepEqual(genericCover(control.abc),control);}
  for(const r of receipt){
    const [a,b]=r.pair,heights=pairHeights(raw,a,b,anchor.primes);assert.equal(heights.length,r.heightCount);
    const plan=threePlan({...anchor,heights},lower,common);assert.equal(plan.todo.length,r.records.length);
