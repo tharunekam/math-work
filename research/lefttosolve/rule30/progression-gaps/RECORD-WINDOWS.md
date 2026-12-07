@@ -14,6 +14,12 @@ For an exact integer length use T₀=265 and Tₙ₊₁=Tₙ+2^(Tₙ−1). Put s
 
 The previously checked interval test gives the following exact statement. If M is divisible by 2^s, M≥2L, and 2L≤e(s), every G(M−t) fails for 1≤t≤L. Indeed h=M−t is at least t, and h+t=M. In a window [a,a+N−1] choose M to be the first multiple of 2^s at least a+L. Since 2^s≤N/2 and L≤s+3≤2^(s−1), M≥2L and the entire interval [M−L,M−1] lies in the given window. Finally Tₙ₊₁−2≥2^(Tₙ−2), so the number of threshold crossings up to s is O(log* s). [Checked first-wrap interval lemma](../first-wrap/PredecessorGaps.lean)
 
+## Genuine circumferences and signed center sums
+
+In every interval of N≥2050 consecutive nonnegative circumferences, let M=⌊(N−2)/2⌋ and use the preceding bound L at half-size window length M. The interval contains **2L+1 consecutive circumferences** at which the true line and ring center bits are opposite. Thus the guaranteed contiguous length in circumference units is **2 log₂ N − O(log* log N)**.
+
+Indeed, for an interval starting at a, the M half-sizes starting at ⌈(a+1)/2⌉ have both neighboring odd circumferences in the interval. Choose a consecutive disagreement block b,…,b+L−1 among them. Every even circumference 2b,…,2b+2L−2 in this block has opposite center bits at its first wrap. Every odd circumference has opposite bits by the singleton ballistic boundary test. The consecutive block therefore extends from 2b−1 through 2b+2L−1 inclusively. With black scored +1 and white −1, the sum of the line scores equals the negative of the sum of the ring scores on every subinterval of this block. This transfer leaves the mean of either score sequence open.
+
 ## A common class for every offset in a finite interval
 
 Fix D,r≥0. Let K=2^r, choose a positive odd u, and start at a≥D+K. Suppose s≥r and 2(D+K)≤e(s). Then some j<2^(s−r) satisfies, for every c≥0 and every 0≤z≤D,

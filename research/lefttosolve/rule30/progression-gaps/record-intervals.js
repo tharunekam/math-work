@@ -1,6 +1,6 @@
 "use strict";
 
-const { agreesDirectly } = require("./progression.js");
+const { agreesDirectly, agreesAtCircumference } = require("./progression.js");
 
 function thresholdLoss(s) {
   let current = 265n;
@@ -94,7 +94,16 @@ function run() {
       }
     }
   }
-  return {rightFrontRecords:e, arithmeticChecks, physicalChecks,
+  let joinedCircumferences = 0;
+  for (const s of [5,6,7,8,9]) {
+    const multiple = 2 ** s;
+    const length = Math.floor(e[s]/2);
+    for (let n = 2*(multiple-length)-1; n <= 2*multiple-1; n++) {
+      if (agreesAtCircumference(n)) throw new Error("Unexpected first-wrap agreement at circumference " + n);
+      joinedCircumferences++;
+    }
+  }
+  return {rightFrontRecords:e, arithmeticChecks, physicalChecks, joinedCircumferences,
           valuationEightIndexExponent:Number(progression(8n,256n,1n,0n).s-8n)};
 }
 

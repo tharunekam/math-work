@@ -43,7 +43,10 @@ function oddIndex(a, odd, target, bits) {
 }
 
 function agreesDirectly(halfSize) {
-  const n = 2*halfSize;
+  return agreesAtCircumference(2*halfSize);
+}
+
+function agreesAtCircumference(n) {
   const nBig = BigInt(n);
   const ringMask = (1n << nBig)-1n;
   const lineMask = (1n << (2n*nBig+1n))-1n;
@@ -95,6 +98,6 @@ function run() {
     directHalfSizes:512,actualAgreements:actual,physicalTests};
 }
 if (typeof module !== "undefined") {
-  module.exports={refine,oddIndex,agreesDirectly,run};
+  module.exports={refine,oddIndex,agreesDirectly,agreesAtCircumference,run};
   if (require.main===module) console.log(JSON.stringify(run(),null,2));
 }
