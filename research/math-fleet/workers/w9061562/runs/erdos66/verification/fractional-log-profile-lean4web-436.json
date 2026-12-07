@@ -22,5 +22,18 @@
     "formal/registered/FractionalLogProfile.lean"
   ],
   "pinned_toolchain": "Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-  "pinned_replay": "Tracked independently, using the active split modules. This receipt records the 4.36.0 run."
+  "pinned_replay": "Tracked independently, using the active split modules. This receipt records the 4.36.0 run.",
+  "reproduction": {
+    "source_commit": "f5818c965bb241cafb4b27441464777b50693b8f",
+    "component_git_blobs": [
+      "47b05116438b2e8e1b0b4154f5247dc5d675e751",
+      "ae79b590964f072c2eab52c4dd1ac353774d7762"
+    ],
+    "component_sha256": [
+      "02a6c55979f0378591ccd9e5fce1dbd201d095163291fce1e63ac1e2dd07590e",
+      "a990263a89d90cd12be71514a2d10bc69de18e2a767019358bd83d4a0919960e"
+    ],
+    "procedure": "Read both UTF-8 sources with LF line endings and split each at its first blank line. In order, concatenate the construction import lines except Mathlib.Data.Real.Basic and the corollary import lines except FractionalRootConstruction, separated by LF. Append two LF, the unchanged construction body including its trailing LF, two more LF, and the unchanged corollary body including its trailing LF.",
+    "verification": "The reconstructed bytes matched the complete source independently recovered from the Lean4web run; SHA-256 was recomputed."
+  }
 }
