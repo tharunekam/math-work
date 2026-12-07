@@ -1,0 +1,17 @@
+# Every fixed difference is locally soluble
+
+Let n and r be arbitrary integers, N=24n, and f(x)=x³−x. Parametrize the two odd coordinates of fixed difference 2r by x=j+r, y=j−r. Their sum of cubics contributes 2j³+(6r²−2)j. For every prime p, the equation
+
+    f(z) + 2j³ + (6r²−2)j = N
+
+has an integral p-adic solution. At 2 it can be chosen with z and j+r odd. A real solution exists as well. Consequently every original square-pyramidal congruence of positive modulus has a solution with the prescribed difference of the two integer indices a−b=r. The result holds even for differences for which a separate rank or descent obstruction excludes a global integral point.
+
+For p>3 write S for the image of f over F_p. Its size is (2p+χ_p(−3))/3. This follows from counting the conic x²+xy+y²=1, as proved in `research/primitive-ratio-local/elementary.md`; the same count applies to x³+bx with b nonzero. When 6r²−2 is nonzero mod p, the second cubic also has this cardinality, so the two translated image sets overlap. If 6r²−2 vanishes, the second image is a scaled set of cubes. At p≡2 mod 3 it is all of F_p. At p≡1 mod 3 it has (p+2)/3 elements, which add to the (2p+1)/3 elements of S to give p+1. In all cases choose a common value and fix an integer representative of j. Every image value of f has a simple preimage, since f'(a)=0 implies f(−2a)=f(a) and f'(−2a)=3. Hensel then lifts z with j fixed.
+
+The finite-field coverage extends to every degree-three polynomial g in place of the second cubic. Translate the input to remove its quadratic term (the characteristic exceeds three), and translate the output by a constant. Its image is an odd-cardinality translate of the symmetric image of a nonzero odd cubic. There are no more than three preimages per value, so 3|im g|≥p. Also 3|S|≥2p−1. These imply |S|+|im g|≥p, and the sum of two odd integers cannot equal the odd integer p. Hence f(z)+g(j) attains every value. For degree one the claim is immediate, and for degree two the standard square-image cardinality suffices.
+
+At p=3 choose j=0. Then N≡0 and f'(0)=−1 is a unit. At p=2 choose j=0 if r is odd and j=1 if r is even. The target in f(z) is either N or N−6r², both divisible by 8 in the respective cases. Write z=1+4u; then f(z)/8=u+6u²+8u³ takes every 2-adic integral value. These small-prime lifts and the simple-preimage identity have pinned Lean proofs in `research/fixed-sum-descent/local-criterion/LocalCriterion.lean`. Choose j=0 and solve the odd-degree cubic over the reals. The Chinese remainder theorem in j,z assembles solutions at finitely many powers. To preserve literal midpoint/difference and parity, include the 2-adic branch and write a=(j+r−1)/2, b=(j−r−1)/2, c=(z−1)/2. Solving the odd-coordinate congruence modulo 24m ensures the original integer-valued pyramid sum is n mod m.
+
+This statement differs from the fixed-midpoint criterion: fixing r leaves no congruence obstruction for any target, whereas fixing j can fail at a prime dividing j. The genus-one rank, Selmer or integral-point constraints of the fixed-difference descent are global inputs.
+
+The accompanying finite audit exhausts every pair of a target residue and a difference residue modulo each prime through 251. It separately checks the sharp minimum p+1 of the two image cardinalities in the pure-cube case where it occurs, a nonzero derivative choice for every target, 2-adic parity for all residues r mod 128, and signed original-index relations.
