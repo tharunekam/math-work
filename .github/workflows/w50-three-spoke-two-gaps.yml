@@ -67,7 +67,7 @@ jobs:
           lake exe cache get
           export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
           failed=0
-          for m in PlanarGram ThreeSpokeAlgebra ThreeSpokeProfiles; do
+          for m in PlanarGram ThreeSpokeAlgebra ThreeSpokeProfiles ThreeSpokeNormTapes ThreeSpokeConditions; do
             if lean -o "$m.olean" "$m.lean" 2>&1 | tee "$(basename "$m").log"; then
               echo "$m exit=0"
             else
