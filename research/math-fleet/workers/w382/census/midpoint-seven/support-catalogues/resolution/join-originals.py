@@ -15,12 +15,17 @@ parser = ArgumentParser(description=__doc__)
 parser.add_argument("build", type=Path)
 parser.add_argument("compiler", type=Path)
 parser.add_argument("receipt", type=Path)
+parser.add_argument("--restore-run", type=int, help="Restore the 72 complement sources from this original run before another join.")
+parser.add_argument("--archives-only", action="store_true", help="Verify and extract all 78 sources, then return.")
 args = parser.parse_args()
 build = args.build.resolve()
 lean = args.compiler.resolve()
 out = args.receipt.resolve()
 out.mkdir(parents=True, exist_ok=True)
-assert (build/"SevenJoint.olean").is_file()
+if not args.archives_only:
+    assert (build/"SevenJoint.olean").is_file()
+else:
+    build.mkdir(parents=True, exist_ok=True)
 version = subprocess.check_output([str(lean),"--version"],text=True).strip()
 assert "version 4.33.1" in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 manifest = json.loads((here/"complete-sources.json").read_bytes())
@@ -57,7 +62,7 @@ def assets(run):
         page += 1
 
 inputs = []
-for run in [47802978888,native_run]:
+for run in [47802978888,args.restore_run or native_run]:
     wanted = pilots if run==47802978888 else set(records)-pilots
     available=assets(run)
     missing=sorted(wanted-available.keys())
@@ -104,6 +109,8 @@ for core,run,asset in inputs:
                          "source_sha256":meta["lean_sha256"],"object_sha256":meta["olean_sha256"],"axioms":meta["axioms"]})
         (out/"loaded-catalogues.json").write_text(json.dumps(verified,indent=2)+"\n")
 assert len(verified)==78
+if args.archives_only:
+    raise SystemExit(0)
 source=here/"SevenComplete.lean"
 shutil.copyfile(source,build/source.name)
 command=[str(lean),"-j1","-DwarningAsError=true","-o","SevenComplete.olean",source.name]
