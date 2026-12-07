@@ -1,5 +1,13 @@
 # Exponential-order Ramsey graphs with logarithmic binary rank and linear rank over every other field
 
+## Main result
+
+For every function ω(k) tending to infinity there exist ordinary (k,k)-avoiding graphs of order (1−o(1))(k/e)2^(k/2) whose zero-diagonal binary adjacency rank is at most k·ω(k), while **every** arbitrary-diagonal fit in **every** odd or zero characteristic has rank (1−o(1))n. For fixed γ<1 one may instead require at least γn and keep binary rank Oγ(k). The registered diagonal Ramsey limiting value remains open.
+
+The two-key construction proves this result at the full classical first-moment order, including the polynomial prefactor. It combines an exact signed rectangle factorization, the small-block Walsh rank theorem, and a collision estimate using partitions of the selected row and column positions. The simpler original construction below keeps the explicit binary bound 2k and certifies a smaller fixed odd-field rank fraction through one cut. [Full proof](two-key-full-order.md) · [Tensor rank input](tensor-lift.md) · [Exact key and rank checks](two-key-audit.json).
+
+## The original single-cut argument
+
 There exist graphs avoiding both a clique and an independent set of order k, on
 
     n = (1−o(1)) · (k/e) 2^(k/2)
