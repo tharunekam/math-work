@@ -1,5 +1,7 @@
 # Fourteen-site regular cores under a fourteen-distance cap
 
+The exact characteristic-zero classification is in [characteristic-zero-sharp-bounds.md](characteristic-zero-sharp-bounds.md). Every extension with a regular 14-gon either lies on the regular 28-gon or has at most 18 sites, and the latter bound is attained. A 14-site subset of the regular 15-gon has sharp ambient maximum 20. The earlier independent residue certificates follow below.
+
 A set of distinct planar sites with at most fourteen positive distances contains at most 28 points if it contains a regular fourteen-gon. Indeed every such extension of size at least 21 is contained in its regular 28-gon completion, and this is sharp. If it contains fourteen vertices of a regular fifteen-gon, its total size is at most 21. In particular these two cases of the inverse fourteen-site catalogue cannot give 29- or 30-site extensions at distance cap 14. The fourteen-site configuration consisting of a regular thirteen-gon with its center is a separate case.
 
 These are mathematical bounds with exact finite computations. The JavaScript is an independently replayed finite source; it is not by itself a Lean verification of the number-field or clique deductions.
