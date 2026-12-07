@@ -1,0 +1,9 @@
+# All-height obstruction on the final quartic for signed pair sum 43
+
+The binary quartic F(s,t) = 3601s⁴ + 52628s³t − 4926s²t² + 5612st³ + 20017t⁴ would have to equal 16641. Normalize with L=3601 and Q from the native receipt. The norm of Ls−θt is 46694890801 F(s,t). Enumerating degree-four number-field ideals of the target absolute norm gives 36 ideals.
+
+The group computation uses PARI's proposed three class generators of orders 4,2,2. It verifies the principal power relations as exact ideal factorizations. Reduction of −1, two integral units and the three relation generators at six degree-one primes yields full mod-two rank. This proves injectivity of the proposed subgroup. A nontrivial kernel would contain an element of order two and force a nonempty product of relation generators to be a unit times a square. Each local ideal's class coordinates are certified by a separate principal identity; the verified coordinates add under multiplication. Thus only six ideals have class zero. This argument requires no GRH assumption or bound on elliptic solutions.
+
+For each remaining ideal the integer kernel and Hermite normal form describe all integer pairs with Ls−θt in the ideal. The first four matrices force 277 to divide t. The other two force s ≡ 54t mod 277. Since 3601 and F(54,1)=38892478897 are both divisible by 277, every one of these lattices gives F(s,t) ≡ 0 mod 277. The target is 21 mod 277. This exhausts the last covering class at signed fixed sum 43. The original unrestricted 8782 existential requires its own witness.
+
+Replay the arithmetic with `gp -q -s 100000000 --default parisizemax=1000000000 <replay.gp`. The companion Lean theorem verifies the final polynomial and lattice argument. Its receipt includes Lean version, source SHA256, command, exit status and axiom audit. The general number-field ideal enumeration and the passage to these matrices are exact PARI arithmetic. They are separate from the Lean theorem's scope.
