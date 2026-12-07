@@ -16,6 +16,9 @@ function primesThrough(top) {
 }
 
 const PRIMES = primesThrough(7001);
+const STRIDE = process.argv.includes('--stride') ? 16 : 0;
+const PRIME_PRODUCTS = STRIDE ? Array.from({length:Math.ceil(PRIMES.length/STRIDE)},(_,j)=>
+  PRIMES.slice(j*STRIDE,(j+1)*STRIDE).reduce((product,p)=>product*p,1n)) : [];
 function gcd(a,b) { while(b) [a,b]=[b,a%b]; return a; }
 
 function inverse(a,m) {
@@ -60,10 +63,17 @@ function rejectTail(m,r,z,lo,stats) {
       if(q*q===D && (b-q)%2n===0n && (b-q)/2n>=lo)return false;
     }
   }
-  for (const p of PRIMES) {
+  for (let i=0;i<PRIMES.length;i++) {
+    const p=PRIMES[i];
     ++stats.smallPrimeVisits;
     if (r<p**BigInt(Math.max(3,m)))return true;
-    if (r%p!==0n)continue;
+    if (r%p!==0n) {
+      if (STRIDE && i%STRIDE===0 && i+STRIDE<=PRIMES.length) {
+        stats.blockGcd=(stats.blockGcd||0)+1;
+        if (gcd(r,PRIME_PRODUCTS[i/STRIDE])===1n) i+=STRIDE-1;
+      }
+      continue;
+    }
     if (p<lo)return true;
     const [rest,geo]=peel(p,r);
     return z%geo!==0n || rejectTail(m-1,rest,z/geo,p+1n,stats);
