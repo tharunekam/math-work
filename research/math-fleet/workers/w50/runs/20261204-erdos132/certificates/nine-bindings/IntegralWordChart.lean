@@ -78,10 +78,10 @@ theorem realized_chart (s : System) [NeZero s.palette] (m : Model) (old : List P
     (edges : d.oldEdges=true) (p : Fin 9 → Plane) (x : Fin s.palette → ℝ)
     (inj : Function.Injective x) (nz : ∀i,x i≠0)
     (pattern : ∀ i j,i<j → sqDist (p i) (p j)=x (colour (k:=s.palette) s.word i j)) :
-    ∃ β λ : ℝ, Irrational β ∧ β^2=(d.trace:ℝ)*β+d.constant ∧ λ≠0 ∧
+    ∃ β unitScale : ℝ, Irrational β ∧ β^2=(d.trace:ℝ)*β+d.constant ∧ unitScale≠0 ∧
       ∃ X : Plane → ℝ × ℝ, (∀ i : Fin 9,X (p i)=point β (pin d i.val)) ∧
         ∀ a b,Erdos132.FieldTrilateration.distance
-          (Erdos132.PlanarModelTransfer.scaleForm λ (metric d β)) (X a) (X b)=sqDist a b := by
+          (Erdos132.PlanarModelTransfer.scaleForm unitScale (metric d β)) (X a) (X b)=sqDist a b := by
   have allData : c.correct d=true ∧ s.palette=d.lengths.length ∧ s.word=d.word ∧
       m.lengths=d.lengths ∧ m.trace=d.trace ∧ m.constantTerm=d.constant ∧
       old=s.equations.map Equation.target ∧ d.trace^2+4*d.constant∈discriminants := by

@@ -59,16 +59,9 @@ open Erdos132.FieldTrilateration (distance gramDet)
 open Erdos132.IntegralAnchorGeometry (point metric distance_value)
 open Erdos132.PlanarModelTransfer (scaleForm distance_scaleForm det_scaleForm scaled_basis)
 
-/-- Every point of the original Euclidean plane receives real coordinates
-in the exact printed chart. The hypothesis `old` is solely the old distance
-matrix, including its common physical scale. -/
-theorem model_coordinates (d : Datum) (c : Pins) (correct : c.correct d=true)
-    {β λ : ℝ} (irr : Irrational β) (shape : β^2=(d.trace:ℝ)*β+d.constant)
-    (scale : λ≠0) (p : Fin 9 → Plane)
-    (old : ∀ i j : Fin 9,λ*value β (Erdos132.IntegralAnchor.distance d
-      (pin d i.val) (pin d j.val))=sqDist (p i) (p j)) :
-    ∃ X : Plane → ℝ × ℝ, (∀ i : Fin 9,X (p i)=point β (pin d i.val)) ∧
-      ∀ x y,distance (scaleForm λ (metric d β)) (X x) (X y)=sqDist x y := by
+theorem gram_regular (d : Datum) (c : Pins) (correct : c.correct d=true)
+    {β : ℝ} (irr : Irrational β) (shape : β^2=(d.trace:ℝ)*β+d.constant) :
+    gramDet (metric d β)≠0 := by
   have info : (0<c.denominator ∧ c.a<9 ∧ c.b<9 ∧ d.distanceScale≠0) ∧
       d.sites[0]?=some origin ∧ d.sites[c.a]?=some ((c.denominator,0),(0,0)) ∧
       d.sites[c.b]?=some ((0,0),(c.denominator,0)) ∧
@@ -86,8 +79,27 @@ theorem model_coordinates (d : Datum) (c : Pins) (correct : c.correct d=true)
       ring
     rw [eq]
     exact mul_ne_zero (pow_ne_zero _ scalar) (sub_ne_zero.mpr raw)
+  exact regular
+
+/-- Every point of the original Euclidean plane receives real coordinates
+in the exact printed chart. The hypothesis `old` is solely the old distance
+matrix, including its common physical scale. -/
+theorem model_coordinates (d : Datum) (c : Pins) (correct : c.correct d=true)
+    {β unitScale : ℝ} (irr : Irrational β) (shape : β^2=(d.trace:ℝ)*β+d.constant)
+    (scale : unitScale≠0) (p : Fin 9 → Plane)
+    (old : ∀ i j : Fin 9,unitScale*value β (Erdos132.IntegralAnchor.distance d
+      (pin d i.val) (pin d j.val))=sqDist (p i) (p j)) :
+    ∃ X : Plane → ℝ × ℝ, (∀ i : Fin 9,X (p i)=point β (pin d i.val)) ∧
+      ∀ x y,distance (scaleForm unitScale (metric d β)) (X x) (X y)=sqDist x y := by
+  have info : (0<c.denominator ∧ c.a<9 ∧ c.b<9 ∧ d.distanceScale≠0) ∧
+      d.sites[0]?=some origin ∧ d.sites[c.a]?=some ((c.denominator,0),(0,0)) ∧
+      d.sites[c.b]?=some ((0,0),(c.denominator,0)) ∧
+      multiply d d.metricXX d.metricYY ≠ multiply d d.metricXY d.metricXY := by
+    simpa [Pins.correct,and_assoc] using correct
+  obtain ⟨⟨positive,ha,hb,snon⟩,at0,atA,atB,diff⟩ := info
+  have regular := gram_regular d c correct irr shape
   let q := fun i : Fin 9 => point β (pin d i.val)
-  apply scaled_basis q p (0 : Fin 9) ⟨c.a,ha⟩ ⟨c.b,hb⟩ (scaleForm λ (metric d β))
+  apply scaled_basis q p (0 : Fin 9) ⟨c.a,ha⟩ ⟨c.b,hb⟩ (scaleForm unitScale (metric d β))
     (c.denominator:ℝ) (by exact_mod_cast positive.ne')
   · rw [det_scaleForm]
     exact mul_ne_zero (pow_ne_zero _ scale) regular
@@ -100,4 +112,5 @@ theorem model_coordinates (d : Datum) (c : Pins) (correct : c.correct d=true)
 
 end Erdos132.IntegralReference
 #print axioms Erdos132.PlanarModelTransfer.scaled_basis
+#print axioms Erdos132.IntegralReference.gram_regular
 #print axioms Erdos132.IntegralReference.model_coordinates

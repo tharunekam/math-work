@@ -13,7 +13,7 @@ workspace = Path(os.environ["GITHUB_WORKSPACE"])
 run = Path("research/math-fleet/workers/w50/runs/20261204-erdos132/")
 stage = Path.cwd()
 task = sys.argv[1]
-groups = {"native":[["fleet","finite",["PlanarGram","FieldTrilateration","GramChart","MixedGram","PatternSoundness"]],["evidence","finite",["ReflectedSparseCore","ReflectedGramCore","ReflectedSparseSoundness","ReflectedGramSoundness"]],["evidence","certificates/nine-projective",["NineSpectrumCore","SpectrumDimensions","SpectrumGeometry"]],["evidence","certificates/nine-anchor-charts",["IntegralAnchor","IntegralAnchorCover","IntegralAnchorFrame","IntegralAnchorTerminal","IntegralAnchorFrequencies","IntegralAnchorSeventeen","SeventeenWitness","IntegralAnchorReal","IntegralAnchorGeometry","IntegralEmbeddedSpokes","PlanarModelTransfer"]],["evidence","certificates/nine-projection",["IntegralProjection","NonSquareInputs","IntegralProjectionSound","IntegralPhysicalSpectrum"]],["evidence","certificates/nine-bindings",["IntegralReference","IntegralReferenceSound","IntegralReferencePlanes","IntegralWordChart"]]]}
+groups = {"native":[["fleet","finite",["PlanarGram","ExtensionAnchors","FieldTrilateration","GramChart","MixedGram","PatternSoundness"]],["evidence","finite",["ReflectedSparseCore","ReflectedGramCore","ReflectedSparseSoundness","ReflectedGramSoundness"]],["evidence","certificates/nine-projective",["NineSpectrumCore","SpectrumDimensions","SpectrumGeometry"]],["evidence","certificates/nine-anchor-charts",["IntegralAnchor","IntegralChartLookup","IntegralAnchorMasks","IntegralSpokeAlternatives","IntegralPhysicalCandidate","IntegralAnchorCover","IntegralAnchorFrame","IntegralAnchorTerminal","IntegralAnchorFrequencies","IntegralAnchorSeventeen","SeventeenWitness","IntegralAnchorReal","IntegralAnchorGeometry","IntegralEmbeddedSpokes","PlanarModelTransfer"]],["evidence","certificates/nine-projection",["IntegralProjection","NonSquareInputs","IntegralProjectionSound","IntegralPhysicalSpectrum"]],["evidence","certificates/nine-bindings",["IntegralReference","IntegralReferenceSound","IntegralReferencePlanes","IntegralWordChart"]]]}
 sources = {}
 for checkout, folder, names in groups[task]:
     for name in names:
@@ -46,7 +46,7 @@ def visit(name):
             if required in sources:
                 visit(required)
         ordered.append(name)
-for name in ["IntegralWordChart","IntegralReferenceSound","NonSquareInputs","PlanarModelTransfer","IntegralAnchorGeometry","IntegralEmbeddedSpokes","IntegralAnchorFrame","IntegralAnchorSeventeen","SeventeenWitness","IntegralAnchorFrequencies"]:
+for name in ["IntegralPhysicalCandidate","IntegralWordChart","IntegralReferenceSound","NonSquareInputs","PlanarModelTransfer","IntegralAnchorGeometry","IntegralEmbeddedSpokes","IntegralAnchorFrame","IntegralAnchorSeventeen","SeventeenWitness","IntegralAnchorFrequencies"]:
     visit(name)
 env = os.environ.copy()
 env["LEAN_PATH"] = str(stage) + os.pathsep + env.get("LEAN_PATH", "")
