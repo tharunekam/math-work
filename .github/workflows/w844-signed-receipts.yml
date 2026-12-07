@@ -1,18 +1,38 @@
-name: Read the three signed A247824 manifests and verify their original bytes
+name: Read official filing priority and preserve the original joint five-rank verdicts
 on:
   push:
     branches: [research/math-fleet/w844]
     paths: [.github/workflows/w844-signed-receipts.yml]
 permissions:
   contents: read
+  actions: read
 jobs:
   signed-receipts:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
+    runs-on: windows-2025
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: research/math-fleet/workers/w844/publication
           persist-credentials: false
+      - name: Read signed and ordinary public priority for 45 exact paths
+        run: python research/math-fleet/workers/w844/publication/read_current_and_archive.py signed
+      - name: Verify and recover original five-endpoint and residual proof receipts
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/math-fleet/workers/w844/publication/read_current_and_archive.py archive
       - name: Read the official receipt pages and verify the signed source manifest
-        run: python3 research/math-fleet/workers/w844/publication/check_signed_receipts.py
+        if: always()
+        run: python research/math-fleet/workers/w844/publication/check_signed_receipts.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w844-original-public-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: w844-original-receipts
+          if-no-files-found: error
