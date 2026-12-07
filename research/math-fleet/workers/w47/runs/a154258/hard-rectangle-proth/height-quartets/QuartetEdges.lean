@@ -9,9 +9,9 @@ theorem square_split (r : ℕ) :
   have sum := Nat.fib_add (r+3) (r+4)
   have eq : r+3+(r+4)+1 = 2*r+8 := by omega
   rw [eq] at sum
-  have rec : F (r+5) = F (r+3)+F (r+4) := Nat.fib_add_two
+  have recurrence : F (r+5) = F (r+3)+F (r+4) := Nat.fib_add_two
   change F (2*r+8) = F (r+3)*F (r+4) + F (r+4)*F (r+5) at sum
-  rw [sum,rec]
+  rw [sum,recurrence]
   ring
 
 theorem lower_gap (r : ℕ) :
