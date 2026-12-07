@@ -94,5 +94,5 @@ function verifyAdaptive(data,orientation,entry){
  if(covered.size!==sc.rows.length||covered.size!==entry.verified_coverage)throw Error("missing orientations");
  return covered.size;
 }
-module.exports={loadGlobalModel,verifyWide,verifyAdaptive,exactBudgetAt};
+module.exports={loadGlobalModel,verifyWide,verifyAdaptive,exactBudgetAt,addGlobalBounds};
 if(require.main===module){const {data,orientation}=loadGlobalModel(read);const {verifyBudgetRow}=require("./replay-all-budgets.js");for(const row of read("global-snapshot-census.json"))verifyBudgetRow(data,orientation,row);console.log(JSON.stringify(verifyWide(data,orientation,read("global-snapshot-48.json").wide_row)));for(const row of read("global-adaptive-rows.json"))console.log(verifyAdaptive(data,orientation,row));}
