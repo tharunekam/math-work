@@ -1,0 +1,9 @@
+import WilsonUnrestrictedTokens
+import WilsonRunningFlatness
+import WilsonTranslationWindows
+#print axioms W9061591.WilsonConstruction.separating_test
+#print axioms W9061591.WilsonConstruction.origin_smear
+#print axioms W9061591.WilsonConstruction.unrestricted_not_converges
+#print axioms W9061591.WilsonFreeEnergy.running_uniformly_large
+#print axioms W9061591.WilsonFreeEnergy.running_holonomy_flatness
+#print axioms WilsonTranslationWindows.exists_window
