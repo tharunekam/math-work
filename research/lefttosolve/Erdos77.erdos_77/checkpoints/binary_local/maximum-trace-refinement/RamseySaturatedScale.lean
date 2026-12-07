@@ -20,7 +20,7 @@ theorem rounding_square (n z : Nat) (order : 4≤n) (below : z*z≤n) :
 theorem enough_for_clique (k n L : Nat) (hk : 724≤k) (order : 0<n)
     (firstMoment : 2^((k-2)/2)≤n) (localError : L*L≤4*n) :
     20^k*(k*L)<17^k*n := by
-  have e := (exponential_threshold k hk).trans_le (Nat.mul_le_mul_right _ firstMoment)
+  have e := Nat.lt_of_lt_of_le (exponential_threshold k hk) (Nat.mul_le_mul_right _ firstMoment)
   have amplified := Nat.mul_lt_mul_of_pos_left e order
   have exponent : 2*k=k+k := by omega
   have low : (20^k*(k*L))*(20^k*(k*L))≤n*(4*(k*k)*20^(2*k)) := by

@@ -51,13 +51,17 @@ theorem mixed_block_total (D : ℕ) (cap : ∀ u v,mixedCount G u v≤D) (S : Fi
       exact off_diagonal_row D S u hu
     _ = _ := by simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Nat.mul_assoc]
 
-theorem block_le_rows (D K : ℕ) (rows : ∀ u,rowShortfall G D u≤K) (S : Finset V) :
+theorem block_le_rows_on (D K : ℕ) (S : Finset V) (rows : ∀ u∈S,rowShortfall G D u≤K) :
     blockShortfall G D S≤S.card*K := by
   classical
   have entry (u : V) : (∑ v∈S,pairShortfall G D u v)≤rowShortfall G D u :=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun _ _ _ => Nat.zero_le _)
-  have total := Finset.sum_le_sum (s:=S) (fun u _ => (entry u).trans (rows u))
+  have total := Finset.sum_le_sum (s:=S) (fun u hu => (entry u).trans (rows u hu))
   simpa only [blockShortfall,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] using total
+
+theorem block_le_rows (D K : ℕ) (rows : ∀ u,rowShortfall G D u≤K) (S : Finset V) :
+    blockShortfall G D S≤S.card*K :=
+  block_le_rows_on G D K S (fun u _ => rows u)
 
 /-- Exact localized two-walk identity in terms of the deficits from
 a common upper bound on the opposite-color intersections. -/
@@ -80,5 +84,6 @@ theorem block_moment_identity (D : ℕ) (cap : ∀ u v,mixedCount G u v≤D) (S 
 end Erdos77Overlap
 
 #print axioms Erdos77Overlap.mixed_block_total
+#print axioms Erdos77Overlap.block_le_rows_on
 #print axioms Erdos77Overlap.block_le_rows
 #print axioms Erdos77Overlap.block_moment_identity

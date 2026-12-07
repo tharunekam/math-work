@@ -11,11 +11,12 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 /-- The physical red graph has a vertex retaining at least 17/20 of
 every nonempty subset, up to L lost vertices, when the mixed moments
 and degree orientation satisfy the indicated finite constraints. -/
-theorem graph_subset_retention (d b D K L : ℕ)
+theorem graph_subset_retention_on (d b D K L : ℕ)
     (degrees : d+b=Fintype.card V-1) (major : b≤d) (minimum : ∀ v,d≤G.degree v)
     (anchored : d*b≤(Fintype.card V-1)*D) (dense : 17*Fintype.card V≤20*d)
-    (cap : ∀ u v,mixedCount G u v≤D) (rows : ∀ u,rowShortfall G D u≤K)
-    (positive : 1≤L) (radius : D+K≤L*(L-1)) (S : Finset V) (nonempty : S.Nonempty) :
+    (cap : ∀ u v,mixedCount G u v≤D)
+    (positive : 1≤L) (radius : D+K≤L*(L-1)) (S : Finset V) (nonempty : S.Nonempty)
+    (rows : ∀ u∈S,rowShortfall G D u≤K) :
     ∃ v∈S,17*S.card≤20*((G.neighborFinset v ∩ S).card+L) := by
   classical
   let n := Fintype.card V
@@ -38,7 +39,7 @@ theorem graph_subset_retention (d b D K L : ℕ)
     exact_mod_cast block_moment_identity G D cap S
   have local := Erdos77Greedy.anchored_mean (n:ℤ) s d b D T (by exact_mod_cast Nat.zero_le s) (by exact_mod_cast Nat.zero_le D)
     signedDegree (by exact_mod_cast major) (by exact_mod_cast dsum) signedCap
-  have block : (gap:ℤ)≤(s:ℤ)*K := by exact_mod_cast block_le_rows G D K rows S
+  have block : (gap:ℤ)≤(s:ℤ)*K := by exact_mod_cast block_le_rows_on G D K S rows
   have bound := Erdos77Greedy.centered_bound (n:ℤ) s T D K gap E U (by exact_mod_cast Nat.zero_le n) raw local block
   have first : (∑ x,(a x:ℤ))=(T:ℤ) := by exact_mod_cast internal_first_moment G S
   have second : (∑ x,(a x:ℤ)*(a x:ℤ))=(U:ℤ) := by
@@ -78,6 +79,16 @@ theorem graph_subset_retention (d b D K L : ℕ)
       _ = _ := by ac_rfl
   exact ⟨v,hv,Nat.le_of_mul_le_mul_left chain npos⟩
 
+theorem graph_subset_retention (d b D K L : ℕ)
+    (degrees : d+b=Fintype.card V-1) (major : b≤d) (minimum : ∀ v,d≤G.degree v)
+    (anchored : d*b≤(Fintype.card V-1)*D) (dense : 17*Fintype.card V≤20*d)
+    (cap : ∀ u v,mixedCount G u v≤D) (rows : ∀ u,rowShortfall G D u≤K)
+    (positive : 1≤L) (radius : D+K≤L*(L-1)) (S : Finset V) (nonempty : S.Nonempty) :
+    ∃ v∈S,17*S.card≤20*((G.neighborFinset v ∩ S).card+L) :=
+  graph_subset_retention_on G d b D K L degrees major minimum anchored dense cap positive radius
+    S nonempty (fun u _ => rows u)
+
 end Erdos77Overlap
 
+#print axioms Erdos77Overlap.graph_subset_retention_on
 #print axioms Erdos77Overlap.graph_subset_retention
