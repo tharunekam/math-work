@@ -1,0 +1,34 @@
+name: Reacquire the W382 interval task with the repository claim planner
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/math-fleet/w382']
+    paths: ['.github/workflows/w382-recover-interval-generation.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w382-recover-interval-generation
+  cancel-in-progress: false
+jobs:
+  original-planner:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          sparse-checkout: research/math-fleet/workers/w382/checker/recover_interval_generation.py
+          sparse-checkout-cone-mode: false
+      - name: Validate the original state and apply its fresh planner output
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 343efacb1d1fb95e3a7c0bf602a0f8c8ae13769c
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/math-fleet/workers/w382/checker/recover_interval_generation.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w382-original-planner-generation-receipt
+          path: ${{ runner.temp }}/w382-guard-receipt.json
