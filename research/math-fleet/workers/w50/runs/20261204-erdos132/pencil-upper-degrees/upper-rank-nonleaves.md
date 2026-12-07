@@ -1,0 +1,9 @@
+# Upper-ranked distance graphs after deleting degree-one neighbours
+
+Let d be among the k largest distinct positive distances of an arbitrary n-point planar set A, with k≥1. Let B be the b sites incident to at least two d-edges. The sharp cap sweep gives at most 4k−2 neighbours in B to each centre. Indeed, a neighbour x in B has a second d-neighbour v besides the given centre o. In the shell charging criterion, |x−v|=|x−o|=d is an admissible tie. Thus each such x is counted in the shell bound at (o,d).
+
+This proves that the number of unordered d-edges is at most n+(2k−2)b, in particular at most (2k−1)n. The induced graph on B contributes at most (2k−1)b, and all remaining edges together are at most n−b because every vertex outside B has degree zero or one. The argument controls adjacency to all nonleaves in the original set. No assumption that all vertices already lie in the 2-core or in convex position is needed.
+
+Historical comparison: Vesztergombi's paper [On large distances in planar sets](https://doi.org/10.1016/0012-365X(87)90027-6) established sharp bounds for the second-largest distance. Morić and Pritchard [state](https://arxiv.org/abs/1103.0412) the known general single-rank bound 2kn and a stronger total top-k bound for convex polygons. The latter concerns a different vertex class and a sum across lengths. The preceding elementary estimate strengthens the explicit (4k−3)n constant in the canonical OMA rank reduction. No claim of first publication is made. Our source uses the full finite circle sweep and the canonical unordered pairMultiplicity.
+
+The integer regression enumerates all subsets of a 4×4 Cartesian grid and a 4×3 triangular lattice coordinate patch having at least two sites. It tests 536,605 realized rank rows and 4,380,198 vertex/rank rows, including 20 exact diameter equalities in the triangular patch. These finite checks are independent of the stock Lean proof gate.

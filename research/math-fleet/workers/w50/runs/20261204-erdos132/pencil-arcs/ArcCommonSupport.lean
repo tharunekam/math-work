@@ -9,18 +9,18 @@ open Erdos132.RobustPencilIncidence (edges edge_cover_of_centre_cost)
 
 /-- Restricting the first-site sum preserves the original ranks even when a
 chosen value disappears inside the retained subset. -/
-theorem two_local (A X W : Finset Plane) (xa : X⊆A) (wa : W⊆A) (K : ℕ) (pos : 0<K)
-    {d e : ℝ} (ne : d≠e) (hd : d∈top K (lengths A)) (he : e∈top K (lengths A)) :
+theorem two_local (A X W : Finset Point) (xa : X⊆A) (wa : W⊆A) (K : ℕ) (pos : 0<K)
+    {d e : ℝ} (ne : d≠e) (hd : d∈top K (lengthSpectrum A)) (he : e∈top K (lengthSpectrum A)) :
     (∑x∈X,(W.filter (fun w=>dist x w∈({d,e}:Finset ℝ))).card) ≤
       X.card+(8*K-4)*W.card := by
   classical
   let P : Finset ℝ := {d,e}
-  have sub : P⊆top K (lengths A) := by
+  have sub : P⊆top K (lengthSpectrum A) := by
     intro r hr
     rcases mem_insert.mp hr with eq|eq
     · simpa [eq] using hd
     · simpa [mem_singleton.mp eq] using he
-  let n (x : Plane) := (W.filter (fun w=>dist x w∈P)).card
+  let n (x : Point) := (W.filter (fun w=>dist x w∈P)).card
   have h := upper_palette_excess A W wa P K sub
   have sz : P.card=2 := card_pair ne
   have coeff : 2*(2*(2*(K-1)+1))=8*K-4 := by omega
@@ -31,11 +31,11 @@ theorem two_local (A X W : Finset Plane) (xa : X⊆A) (wa : W⊆A) (K : ℕ) (po
     _=X.card+∑x∈X,(n x-1) := by rw [sum_add_distrib]; simp
     _≤_ := Nat.add_le_add_left (loc.trans h) _
 
-private theorem induced_rows (B : Finset Plane) {d e : ℝ} (ne : d≠e) :
+private theorem induced_rows (B : Finset Point) {d e : ℝ} (ne : d≠e) :
     (edges B d).card+(edges B e).card≤
       ∑x∈B,(B.filter (fun w=>dist x w∈({d,e}:Finset ℝ))).card := by
   classical
-  let row (x : Plane) := ({x}:Finset Plane) ×ˢ B.filter (fun w=>dist x w∈({d,e}:Finset ℝ))
+  let row (x : Point) := ({x}:Finset Point) ×ˢ B.filter (fun w=>dist x w∈({d,e}:Finset ℝ))
   have cap : edges B d∪edges B e ⊆ B.biUnion row := by
     intro p hp
     have both : p∈B.offDiag ∧ dist p.1 p.2∈({d,e}:Finset ℝ) := by
@@ -57,8 +57,8 @@ private theorem induced_rows (B : Finset Plane) {d e : ℝ} (ne : d≠e) :
 
 /-- Both globally frequent rows are counted jointly on their common support.
 The exceptional vertices lose one first-incidence per point of A. -/
-theorem common_support (A B W : Finset Plane) (ba : B⊆A) (wa : W⊆A) (K : ℕ) (pos : 0<K)
-    {d e : ℝ} (ne : d≠e) (hd : d∈top K (lengths A)) (he : e∈top K (lengths A))
+theorem common_support (A B W : Finset Point) (ba : B⊆A) (wa : W⊆A) (K : ℕ) (pos : 0<K)
+    {d e : ℝ} (ne : d≠e) (hd : d∈top K (lengthSpectrum A)) (he : e∈top K (lengthSpectrum A))
     (dp : A.card<pairMultiplicity A d) (ep : A.card<pairMultiplicity A e)
     (support : ∀x∈A,∀y∈A,x≠y→x∉W→y∉W→(dist x y=d ∨ dist x y=e)→x∈B ∧ y∈B) :
     2*(A.card+2)≤2*((8*K-4)*W.card)+(8*K-3)*B.card := by

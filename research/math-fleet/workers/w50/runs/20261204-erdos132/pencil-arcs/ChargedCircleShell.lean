@@ -1,5 +1,5 @@
 import SharpCircleExceptions
-import PencilResearchSupport
+import Ranking
 
 namespace PinnedPencils.ArcIncidence
 open Finset
@@ -7,9 +7,14 @@ open scoped Classical
 open Erdos132.DiskBoundaryOrder (Vec dot sq)
 open Erdos132.SharpCircleExceptions (circle_tight_card)
 
-private def vec (o x : Plane) : Vec := (x 0-o 0,x 1-o 1)
+abbrev Point := EuclideanSpace ℝ (Fin 2)
 
-private theorem vec_inj (o : Plane) : Function.Injective (vec o) := by
+noncomputable abbrev lengthSpectrum (A : Finset Point) : Finset ℝ :=
+  A.offDiag.image (fun p=>dist p.1 p.2)
+
+private def vec (o x : Point) : Vec := (x 0-o 0,x 1-o 1)
+
+private theorem vec_inj (o : Point) : Function.Injective (vec o) := by
   intro x y eq
   have h₁ := congrArg Prod.fst eq
   have h₂ := congrArg Prod.snd eq
@@ -20,14 +25,14 @@ private theorem vec_inj (o : Plane) : Function.Injective (vec o) := by
   · linarith
   · linarith
 
-private theorem vec_sq (o x : Plane) : sq (vec o x)=(dist x o)^2 := by
+private theorem vec_sq (o x : Point) : sq (vec o x)=(dist x o)^2 := by
   have id : dist x o^2=(x 0-o 0)^2+(x 1-o 1)^2 := by
     simp [EuclideanSpace.dist_sq_eq,Fin.sum_univ_two,Real.dist_eq,sq_abs]
   rw [id]
   dsimp [sq,dot,vec]
   ring
 
-private theorem power (o v x : Plane) :
+private theorem power (o v x : Point) :
     2*dot (vec o v) (vec o x)=(dist x o)^2+(dist v o)^2-(dist x v)^2 := by
   rw [←vec_sq o x,←vec_sq o v,←vec_sq v x]
   dsimp [vec,sq,dot]
@@ -35,38 +40,38 @@ private theorem power (o v x : Plane) :
 
 /-- At a fixed centre v, each longer value excludes at most two sites from
 one prescribed circle around a different centre o. -/
-private theorem missing_card (A : Finset Plane) {o v : Plane} (different : o≠v) (vA : v∈A)
+private theorem missing_card (A : Finset Point) {o v : Point} (different : o≠v) (vA : v∈A)
     (r s : ℝ) (s₀ : 0≤s) :
-    (A.filter (fun x=>dist x o=r ∧ s<dist x v)).card≤2*((lengths A).filter (s<·)).card := by
+    (A.filter (fun x=>dist x o=r ∧ s<dist x v)).card≤2*((lengthSpectrum A).filter (s<·)).card := by
   classical
   let E := A.filter (fun x=>dist x o=r ∧ s<dist x v)
-  have into (x : Plane) (hx : x∈E) : dist x v∈(lengths A).filter (s<·) := by
+  have into (x : Point) (hx : x∈E) : dist x v∈(lengthSpectrum A).filter (s<·) := by
     obtain ⟨xA,_,lt⟩ := mem_filter.mp hx
-    exact mem_filter.mpr ⟨length_mem xA vA (dist_pos.mp (s₀.trans_lt lt)),lt⟩
-  have fibre (d : ℝ) (_ : d∈(lengths A).filter (s<·)) :
+    exact mem_filter.mpr ⟨mem_image.mpr ⟨(x,v),mem_offDiag.mpr ⟨xA,vA,dist_pos.mp (s₀.trans_lt lt)⟩,rfl⟩,lt⟩
+  have fibre (d : ℝ) (_ : d∈(lengthSpectrum A).filter (s<·)) :
       (E.filter (fun x=>dist x v=d)).card≤2 := by
     by_contra! big
     obtain ⟨a,b,z,ha,hb,hz,ab,az,bz⟩ := two_lt_card_iff.mp big
-    have metrics {x : Plane} (hx : x∈E.filter (fun y=>dist y v=d)) :
+    have metrics {x : Point} (hx : x∈E.filter (fun y=>dist y v=d)) :
         dist x o=r ∧ dist x v=d :=
       ⟨(mem_filter.mp (mem_filter.mp hx).1).2.1,(mem_filter.mp hx).2⟩
     obtain ⟨ao,av⟩ := metrics ha
     obtain ⟨bo,bv⟩ := metrics hb
     obtain ⟨zo,zv⟩ := metrics hz
     exact (EuclideanGeometry.eq_of_dist_eq_of_dist_eq_of_finrank_eq_two
-      (V:=Plane) finrank_euclideanSpace_fin different ab ao bo zo av bv zv).elim
+      (V:=Point) finrank_euclideanSpace_fin different ab ao bo zo av bv zv).elim
       (Ne.symm az) (Ne.symm bz)
   exact card_le_mul_card_image_of_maps_to into 2 fibre
 
 /-- A charged site on the r-shell of o has some other selected centre
 closer or equally far, whose distance is in the upper-ranked palette. -/
-noncomputable def charged (A W : Finset Plane) (P : Finset ℝ) (o : Plane) (r : ℝ) :=
+noncomputable def charged (A W : Finset Point) (P : Finset ℝ) (o : Point) (r : ℝ) :=
   A.filter (fun y=>dist y o=r ∧ ∃v∈W,v≠o ∧ dist y v∈P ∧ dist y v≤r)
 
 /-- Uniformly few sites can be charged to a fixed centre and radius. This
 uses ordinary circle intersections and the upper rank, with no sampling. -/
-theorem charged_card (A W : Finset Plane) (wa : W⊆A) (P : Finset ℝ) (K : ℕ)
-    (upper : P⊆top K (lengths A)) (o : Plane) (r : ℝ) :
+theorem charged_card (A W : Finset Point) (wa : W⊆A) (P : Finset ℝ) (K : ℕ)
+    (upper : P⊆top K (lengthSpectrum A)) (o : Point) (r : ℝ) :
     (charged A W P o r).card≤2*(2*(K-1)+1) := by
   classical
   let E := A.filter (fun x=>dist x o=r)
@@ -115,8 +120,8 @@ theorem charged_card (A W : Finset Plane) (wa : W⊆A) (P : Finset ℝ) (K : ℕ
       exact mem_image.mpr ⟨x,mem_filter.mpr ⟨xA,xr,more⟩,rfl⟩
     have small := missing_card A (Ne.symm ne) (wa vW) r s dist_nonneg
     have level := (mem_top.mp (upper pr)).2
-    change ((lengths A).filter (s<·)).card<K at level
-    have cap : ((lengths A).filter (s<·)).card≤K-1 := by omega
+    change ((lengthSpectrum A).filter (s<·)).card<K at level
+    have cap : ((lengthSpectrum A).filter (s<·)).card≤K-1 := by omega
     exact ((card_le_card outside).trans card_image_le).trans
       (small.trans (Nat.mul_le_mul_left 2 cap))
   have result := circle_tight_card X (Y.image V) sub (r^2) onCircle (2*(K-1)) cost
