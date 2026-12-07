@@ -58,6 +58,11 @@ def main():
         assert hashlib.sha256(cube).hexdigest()=='fe33ed14f054ff325132db4837e4a1768179d9a9b0c343353beaaf5f0a32448c'
         bits=t/'conditional.bin'
         bits.write_bytes(cube)
+        direct_pairs=run(here/'verify-direct.py',short,bank)
+        assert direct_pairs['checked']==1201 and direct_pairs['open_pairs']==718
+        antecedents=run(here/'verify-compact-host-antecedents.py',here/'rare-four-physical.json',
+                        here/'roster.json',bank,catalog,here)
+        assert antecedents['physically_crossed_signed_native_choices']==10
         roots=run(here/'verify-rare-pairs.py',here/'rare-four-physical.json',short,catalog,absolute,bits)
         assert dict(roots['worlds'])[132]==['24:3125'] and dict(roots['worlds'])[138]==['24:557']
         initial=run(direct,here/'rare-worlds-132-138-third.json',here/'roster.json',catalog,bank,snapshot,short)
@@ -74,7 +79,7 @@ def main():
                 z/'nonvector-plane-1/conditional-39/native-host-check/marked-635162/bare-physical-class-4586-overlay.json',
                 deep/'primary-1660-physical.json')
         assert dict(end['worlds'])=={132:['13:3189'],138:[]}
-        print(json.dumps({'eliminated_worlds':[132,138],'prerequisite_worlds':roots,
+        print(json.dumps({'eliminated_worlds':[132,138],'direct_pairs':direct_pairs,'antecedents':antecedents,'prerequisite_worlds':roots,
                           'first_native_spaces':initial,'five_physical_leaves':end,'last_native_space':last},sort_keys=True))
 
 
