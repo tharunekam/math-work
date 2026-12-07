@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic
 
@@ -49,15 +50,20 @@ private theorem val_sq (n p : ℕ) : (n^2).factorization p = 2*n.factorization p
 private theorem val_forty : (40:ℕ).factorization 2 = 3 ∧ (40:ℕ).factorization 5 = 1 := by
   simp only [← Nat.primeFactorsList_count_eq] <;> decide
 
+private theorem positive_of_nondivisor {p n : ℕ} (hn : ¬p ∣ n) : 0 < n := by
+  apply Nat.pos_of_ne_zero
+  rintro rfl
+  exact hn (dvd_zero p)
+
 private theorem cross_impossible {p m z a b : ℕ} (hp : p=2 ∨ p=5)
     (hm : ¬p ∣ m) (hz : ¬p ∣ z) (ha : a^2 ≠ 0) (hb : b^2 ≠ 0)
     (he : a^2 * z = (40*m) * b^2) : False := by
-  have hm0 : m ≠ 0 := fun h => hm (h ▸ dvd_zero p)
-  have hz0 : z ≠ 0 := fun h => hz (h ▸ dvd_zero p)
+  have hm0 : m ≠ 0 := (positive_of_nondivisor hm).ne'
+  have hz0 : z ≠ 0 := (positive_of_nondivisor hz).ne'
   have h := congrArg (fun n : ℕ => n.factorization p) he
   change (a^2*z).factorization p = ((40*m)*b^2).factorization p at h
-  rw [val_mul p ha hz0, val_mul p (mul_ne_zero (by decide) hm0) hb,
-      val_mul p (by decide) hm0, val_sq a p, val_sq b p,
+  rw [val_mul p ha hz0, val_mul p (mul_ne_zero (by decide : (40:ℕ) ≠ 0) hm0) hb,
+      val_mul p (by decide : (40:ℕ) ≠ 0) hm0, val_sq a p, val_sq b p,
       Nat.factorization_eq_zero_of_not_dvd hm, Nat.factorization_eq_zero_of_not_dvd hz] at h
   rcases hp with rfl | rfl
   · rw [val_forty.1] at h
@@ -73,8 +79,8 @@ theorem no_square_for_terminal_run (r d k w : ℕ) (hd : d < 10) (hne : r%10 ≠
       2 * ((10*w + gap (r%10) d) * 10^k) = b^2 := by
   rintro ⟨a, b, hA, hB⟩
   obtain ⟨p, hp, hm, hz⟩ := terminal_prime r d w hd hne
-  have hm_pos : 0 < 9*r+d := Nat.pos_of_ne_zero (fun h => hm (h ▸ dvd_zero p))
-  have hz_pos : 0 < 10*w+gap (r%10) d := Nat.pos_of_ne_zero (fun h => hz (h ▸ dvd_zero p))
+  have hm_pos : 0 < 9*r+d := positive_of_nondivisor hm
+  have hz_pos : 0 < 10*w+gap (r%10) d := positive_of_nondivisor hz
   rw [append_identity, pow_succ] at hA
   have ha_pos : 0 < a^2 := by rw [← hA]; positivity
   have hb_pos : 0 < b^2 := by rw [← hB]; positivity
@@ -121,7 +127,7 @@ private theorem extract_terminal_run (edges n : ℕ) (hn : differences edges n �
 
 /-- No nonconstant decimal difference word can have both indicated square values.
 Taking `edges` to be one less than the ordinary word length reads its full transform. -/
-theorem no_simultaneous_squares (edges n : ℕ) (hn : differences edges n ≠ 0) :
+theorem no_squares_for_edges (edges n : ℕ) (hn : differences edges n ≠ 0) :
     ¬ ∃ a b : ℕ, 8*(9*n+n%10) = a^2 ∧ 2*differences edges n = b^2 := by
   obtain ⟨r, d, k, w, hd, hne, hword, hdiff⟩ := extract_terminal_run edges n hn
   rintro ⟨a, b, hA, hB⟩
@@ -130,6 +136,56 @@ theorem no_simultaneous_squares (edges n : ℕ) (hn : differences edges n ≠ 0)
   · rw [hword, last_digit r d k hd] at hA
     exact hA
   · simpa only [hdiff] using hB
+
+private def signedGap (a b : ℕ) : ℕ := ((a : ℤ) - (b : ℤ)).natAbs
+
+private theorem digit_gap : ∀ a b : Fin 10, gap b.val a.val = signedGap a.val b.val := by
+  decide
+
+/-- Decimal transform in the unpadded list-of-digits form used by A040115. -/
+def decimalDifference (n : ℕ) : ℕ :=
+  let ds := Nat.digits 10 n
+  Nat.ofDigits 10 (List.zipWith signedGap ds ds.tail)
+
+private theorem differences_ofDigits (ds : List ℕ) (bound : ∀ a ∈ ds, a < 10) :
+    differences (ds.length-1) (Nat.ofDigits 10 ds) =
+      Nat.ofDigits 10 (List.zipWith signedGap ds ds.tail) := by
+  induction ds with
+  | nil => rfl
+  | cons a ds ih =>
+    cases ds with
+    | nil => rfl
+    | cons b rest =>
+      have ha : a < 10 := bound a (by simp)
+      have hb : b < 10 := bound b (by simp)
+      have hi := ih (fun x hx => bound x (List.mem_cons_of_mem a hx))
+      have hdiv : Nat.ofDigits 10 (a::b::rest) / 10 = Nat.ofDigits 10 (b::rest) :=
+        Nat.ofDigits_div_eq_ofDigits_tail (by decide) _ bound
+      have hlow : Nat.ofDigits 10 (a::b::rest) % 10 = a := by
+        rw [Nat.ofDigits_cons]
+        omega
+      have hnext : Nat.ofDigits 10 (b::rest) % 10 = b := by
+        rw [Nat.ofDigits_cons]
+        omega
+      have hg : gap b a = signedGap a b := digit_gap ⟨a, ha⟩ ⟨b, hb⟩
+      change 10 * differences rest.length (Nat.ofDigits 10 (a::b::rest)/10) +
+          gap ((Nat.ofDigits 10 (a::b::rest)/10)%10) (Nat.ofDigits 10 (a::b::rest)%10) =
+        signedGap a b + 10 * Nat.ofDigits 10 (List.zipWith signedGap (b::rest) rest)
+      rw [hdiv, hlow, hnext, hi, hg, Nat.add_comm]
+
+theorem differences_eq_decimalDifference (n : ℕ) :
+    differences ((Nat.digits 10 n).length-1) n = decimalDifference n := by
+  have h := differences_ofDigits (Nat.digits 10 n)
+    (fun _ hx => Nat.digits_lt_base (by decide) hx)
+  simpa only [Nat.ofDigits_digits, decimalDifference] using h
+
+/-- For any ordinary input with nonzero decimal transform, the leading input
+coefficient and twice its digit-difference output cannot both be squares. -/
+theorem no_simultaneous_squares (n : ℕ) (hn : decimalDifference n ≠ 0) :
+    ¬ ∃ a b : ℕ, 8*(9*n+n%10) = a^2 ∧ 2*decimalDifference n = b^2 := by
+  have bridge := differences_eq_decimalDifference n
+  have hh : differences ((Nat.digits 10 n).length-1) n ≠ 0 := by rwa [bridge]
+  simpa only [bridge] using no_squares_for_edges ((Nat.digits 10 n).length-1) n hh
 
 #print axioms no_simultaneous_squares
 
