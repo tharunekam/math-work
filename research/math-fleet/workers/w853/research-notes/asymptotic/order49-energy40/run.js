@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const read=k=>{const p=path.join(__dirname,k);return fs.readFileSync(fs.existsSync(p)?p:path.join(__dirname,'implementation',k),'utf8');};
+const O=require('./implementation/solver'),scope=JSON.parse(read('scope.json')),L=scope.L,full=!process.argv.includes('--cached-inputs');
+let words;
+if(scope.mode==='original')words=O.fileGraph(read,L,full,!process.argv.includes('--cached-graph'));
+else if(scope.mode==='restricted')words=require('./implementation/restricted').verify(read,L,full).words;
+else throw Error('unknown graph mode');
+const answer=O.solveWords(read,L,words,JSON.parse(read('receipt.json')));if(answer.remaining.length||answer.verified!==words.length)throw Error('incomplete residual');
+console.log(JSON.stringify({n:49,L,wholeEnergy:true,graphWords:words.length,firstBins:answer.stage1.length,firstCovered:answer.stage1Passed,secondBins:answer.stage2.length,secondCovered:answer.stage2Passed,remaining:answer.remaining.length,fullInputs:full}));

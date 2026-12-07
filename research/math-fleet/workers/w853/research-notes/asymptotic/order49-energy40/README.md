@@ -1,0 +1,5 @@
+# Complete order 49, energy 40
+
+The original full permutation graph visited 147,072 states and retained 9,123 leaves. All 9,123 pass. Fifteen initial variance bins certify 6,808. The remaining 2,315 are in 24 finer bins; every one of those bins passes, with minimum normalized lower 1.1934965, above the original reference upper 1.193333115437. The proof of the original graph covers all words outside the residual.
+
+Run `node run.js` to reconstruct the original physical calibration, all supporting planes, the entire graph, the adaptive bins, their finite endpoint scaling and all recorded group verdicts. For an arithmetic-only repeat using the independently archived full original graph words, use `node run.js --cached-inputs --cached-graph`. The original word arrays are verified for the declared energy and full permutation membership in both modes. The JSON receipt records each second-pass band-word index and every cell verdict. Read implementation/proof.md for the scaling, spectral and strict comparison arguments.

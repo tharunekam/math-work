@@ -1,0 +1,5 @@
+# Order 29 for A085807
+
+Each prefix gives the distances receiving the successive labels 1,2,... . The manifest reports the count of strict, equal and unresolved labellings within the listed distinct scopes. Its complete flag records whether those scopes fill the original 28! permutations. The previously certified reflected energy cutoff 154 handles large displacements. The lower energy leaves use interval-certified support planes, exact natural or perturbed Gibbs occupancies, and direct rational block comparisons on individually retained full words.
+
+Run `node join.cjs PATH_TO_MATH_WORK_CHECKOUT` beside the manifest. All pinned verifier objects are present at W853 commit 9df3cf5f17844839deee2d51932bc9c5156d899c. The checker verifies the Git hash of every compressed parcel and recalculates each mathematical comparison and partial-permutation count. The independent two-recurrence histogram can be reproduced using `node energy-histogram/replay.cjs`. The original order-29 panel certified 49 individual swaps and the four legacy run 47711695094 jobs were queued at 10:45 UTC on 2026-12-07.
