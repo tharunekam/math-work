@@ -1,5 +1,5 @@
 prelude
-import PinnedFrontier
+import UniformRays
 
 namespace Rule30CenterGap
 open Rule30DyadicAnd (Orbit Law Seed)
@@ -18,22 +18,26 @@ private theorem cone_white (x : Orbit) (law : Law x) (p k : Nat) (z : Int)
       ih (z+1) (fun v lo hi=>clear v (by omega) (by omega))]
     rfl
 
-/-- The first different bit from the seed at a dyadic time bounds an actual white
-spatial interval immediately inside the right edge. -/
-theorem gap_row (x : Orbit) (seed : Seed x) (law : Law x) (r : Nat) (z : Int)
-    (lo : ((2^r:Nat):Int)-(ray x seed law r:Int)<z) (hi : z<((2^r:Nat):Int)) :
-    x (2^r) z=false := by
-  let j:=(((2^r:Nat):Int)-z).toNat
+private theorem gap_of_return (x : Orbit) (seed : Seed x) (p e : Nat)
+    (same : ∀i,i<e → cell x i p=cell x i 0) (z : Int)
+    (lo : (p:Int)-(e:Int)<z) (hi : z<(p:Int)) : x p z=false := by
+  let j:=((p:Int)-z).toNat
   have pos : 0<j:=by dsimp [j]; omega
-  have lim : j<ray x seed law r:=by dsimp [j]; omega
-  have a:=(spec x seed law r).2.2.2 j lim 0
-  rw [Nat.zero_add] at a
+  have lim : j<e:=by dsimp [j]; omega
+  have a:=same j lim
   have initial : cell x j 0=false := by
     unfold cell
     rw [seed,decide_eq_false (by omega)]
   rw [initial] at a
-  change x (2^r) (((2^r:Nat):Int)-(j:Int))=false at a
-  rwa [show ((2^r:Nat):Int)-(j:Int)=z by dsimp [j]; omega] at a
+  change x p ((p:Int)-(j:Int))=false at a
+  rwa [show (p:Int)-(j:Int)=z by dsimp [j]; omega] at a
+
+/-- A dyadically returning prefix gives a white interval just inside the right edge. -/
+theorem gap_row (x : Orbit) (seed : Seed x) (law : Law x) (r : Nat) (z : Int)
+    (lo : ((2^r:Nat):Int)-(ray x seed law r:Int)<z) (hi : z<((2^r:Nat):Int)) :
+    x (2^r) z=false :=
+  gap_of_return x seed (2^r) (ray x seed law r)
+    (fun i h=>by simpa only [Nat.zero_add] using (spec x seed law r).2.2.2 i h 0) z lo hi
 
 /-- If the right-edge white interval crosses the origin, it gives a full stationary
 white run between the dyadic age and that frontier offset. -/
@@ -89,8 +93,11 @@ theorem half_forces_frontier (x : Orbit) (seed : Seed x) (law : Law x)
     have flat : blackCount x e=blackCount x p:=equal_counts x seed law r large
     have atE:=(hN e (by change N≤e; omega)).1
     have atP:=(hN p size).2
-    rw [flat,Nat.add_mul,Nat.one_mul,Nat.mul_assoc] at atE
-    rw [Nat.add_mul,Nat.one_mul,Nat.mul_assoc] at atP
+    rw [flat] at atE
+    have combined : (2*k+1)*e≤(2*k+1)*p+p+e:=by omega
+    have norm (v : Nat) : (2*k+1)*v=k*v+k*v+v := by
+      rw [Nat.add_mul,Nat.one_mul,Nat.mul_assoc,Nat.two_mul]
+    rw [norm e,norm p] at combined
     have gap : k*e=k*p+k*(e-p) := by rw [←Nat.mul_add]; congr 1; omega
     omega
 
