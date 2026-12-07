@@ -38,7 +38,7 @@ theorem normal {u x : E} {r : E → E} {D : E →L[ℝ] E}
   have value := DFunLike.congr_fun zero v
   have twice : 2 * ⟪x-u, D v⟫_ℝ = 0 := by
     simpa only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-      ContinuousLinearMap.zero_apply, smul_eq_mul, fixes] using value
+      ContinuousLinearMap.zero_apply, smul_eq_mul, two_nsmul, two_smul, two_mul, fixes] using value
   rw [inner_sub_left] at twice ⊢
   linarith
 
@@ -47,7 +47,9 @@ theorem normal_chord {u x y : E} {D : E →L[ℝ] E} {C : ℝ}
     (error : ‖y-x-D (y-x)‖ ≤ C * ‖y-x‖^2) :
     ⟪u-x,y-x⟫_ℝ ≤ (‖u-x‖ * C) * ‖y-x‖^2 := by
   calc
-    ⟪u-x,y-x⟫_ℝ = ⟪u-x,y-x-D (y-x)⟫_ℝ := by rw [inner_sub_right, normalAt, sub_zero]
+    ⟪u-x,y-x⟫_ℝ = ⟪u-x,y-x-D (y-x)⟫_ℝ := by
+      symm
+      rw [inner_sub_right, normalAt, sub_zero]
     _ ≤ ‖u-x‖ * ‖y-x-D (y-x)‖ := real_inner_le_norm _ _
     _ ≤ ‖u-x‖ * (C * ‖y-x‖^2) := mul_le_mul_of_nonneg_left error (norm_nonneg _)
     _ = _ := (mul_assoc _ _ _).symm
