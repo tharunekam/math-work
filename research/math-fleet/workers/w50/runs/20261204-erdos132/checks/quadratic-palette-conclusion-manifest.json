@@ -1,0 +1,120 @@
+{
+  "problem": "erdos-132",
+  "status": "local structural lemmas, direct kernel check",
+  "target": "Erdos132.QuadraticPaletteConclusion.quadratic",
+  "exact_commit": "34871425d80b9edf5c656346330a61095a89427e",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    {
+      "module": "SixTerminalColours",
+      "checkout": "sixgraph",
+      "commit": "4443db98f3dab8ca4468b0ef5d58ab97003fc0b4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean",
+      "blob": "77de329baead029ee5e914102709a17ebc39b68d",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "module": "PlanarGram",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "QuadraticPaletteAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteAlgebra.lean",
+      "checkout": "evidence",
+      "blob": "5298a2d3d14a6d97968e3cdf8166e858c0732ae9",
+      "commit": "208ee59fc10ac4a055157c281fd35aa5eb0b8609",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "QuadraticPaletteField",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteField.lean",
+      "checkout": "evidence",
+      "blob": "dc44845ed71420a59ccc031d5ffced023552b469",
+      "commit": "208ee59fc10ac4a055157c281fd35aa5eb0b8609",
+      "internal_prerequisites": [
+        "QuadraticPaletteAlgebra"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteFrames",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteFrames.lean",
+      "checkout": "evidence",
+      "blob": "6aa1628687e30dad04c17e72bcb43cbf950864ea",
+      "commit": "208ee59fc10ac4a055157c281fd35aa5eb0b8609",
+      "internal_prerequisites": [
+        "QuadraticPaletteField"
+      ]
+    },
+    {
+      "module": "QuadraticPalettePlane",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPalettePlane.lean",
+      "checkout": "evidence",
+      "blob": "ae3da5fe300e0b159f8326f282917d4d12a33810",
+      "commit": "208ee59fc10ac4a055157c281fd35aa5eb0b8609",
+      "internal_prerequisites": [
+        "PlanarGram",
+        "QuadraticPaletteFrames"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteSites",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteSites.lean",
+      "blob": "ef2c504069a3444e6323ee52542c593309f11f02",
+      "checkout": "evidence",
+      "commit": "42a06a56d8b23fb80a6eeaf33befc9aadb446cd8",
+      "internal_prerequisites": [
+        "QuadraticPalettePlane"
+      ]
+    },
+    {
+      "module": "SixQuadraticPalette",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixQuadraticPalette.lean",
+      "blob": "942619131b61f0bad307aa1977b605e4bae9e298",
+      "checkout": "evidence",
+      "commit": "42a06a56d8b23fb80a6eeaf33befc9aadb446cd8",
+      "internal_prerequisites": [
+        "QuadraticPaletteSites",
+        "SixTerminalColours"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteGraph",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteGraph.lean",
+      "checkout": "evidence",
+      "commit": "616edb603cdbe6b927ea259b50b082e849409dd7",
+      "blob": "ef7de90138f2e4da8370b4b3c4020b5e86134712",
+      "internal_prerequisites": [
+        "SixTerminalColours"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteLines",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteLines.lean",
+      "checkout": "evidence",
+      "commit": "ee208cc43e709c485aa0a288e086ea50d285ef5f",
+      "blob": "211d826d3d438c6c3aece5fac65bceb122ea7711",
+      "internal_prerequisites": [
+        "QuadraticPaletteSites"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteConclusion",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteConclusion.lean",
+      "checkout": "evidence",
+      "commit": "34871425d80b9edf5c656346330a61095a89427e",
+      "blob": "7da33fe3fc1e861dbea97f1ff591cde6c1772ca3",
+      "internal_prerequisites": [
+        "QuadraticPaletteGraph",
+        "QuadraticPaletteLines",
+        "SixQuadraticPalette"
+      ]
+    }
+  ],
+  "scope": "Every real planar Euclidean two-scale configuration with at least six sites and both colours present, allowing arbitrary collinearities."
+}
