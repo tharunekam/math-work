@@ -17,7 +17,7 @@ private theorem old_cell (r : AffineFiber) {k l i j : ℕ}
 private theorem old_cells {k l i j : ℕ}
     (hk : k ≡ i [MOD 720]) (hl : l ≡ j [MOD 720]) (hh : baseHit i j = true) :
     Protected certModulus certResidue (2 ^ k * 3 ^ l) := by
-  simp only [baseHit, Bool.or_eq_true, beq_iff_eq] at hh
+  simp only [baseHit, Bool.or_eq_true, beq_iff_eq, or_assoc] at hh
   rcases hh with h | h | h | h | h | h | h | h | h | h | h | h | h
   · exact old_cell (fifteen 0) (fifteen_valid_fourth 0) (by decide) hk hl h
   · exact old_cell (fifteen 1) (fifteen_valid_fourth 1) (by decide) hk hl h
@@ -41,7 +41,8 @@ theorem certified_cell {k l i j t : ℕ}
     (hk : k ≡ i [MOD 720]) (hl : l ≡ j [MOD 720]) (ht : k+19*l ≡ t [MOD 253])
     (hit : (baseHit i j || extraHit t) = true) :
     Protected certModulus certResidue (2 ^ k * 3 ^ l) := by
-  rcases Bool.or_eq_true.mp hit with h | h
+  rw [Bool.or_eq_true] at hit
+  rcases hit with h | h
   · exact old_cells hk hl h
   simp only [extraHit, Bool.or_eq_true, beq_iff_eq] at h
   rcases h with h | h
