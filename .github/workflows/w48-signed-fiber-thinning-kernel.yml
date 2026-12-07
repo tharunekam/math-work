@@ -4,6 +4,9 @@ on:
     branches: [research/math-fleet/w48]
     paths:
       - .github/workflows/w48-signed-fiber-thinning-kernel.yml
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/GuardedWindowDigits.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/DigitEdgeCode.lean
+      - research/lefttosolve/Erdos41.erdos_41/ListTripleBridge.lean
       - research/lefttosolve/Erdos41.erdos_41/SignedRecordPivot.lean
       - research/lefttosolve/Erdos41.erdos_41/ForwardObligationThinning.lean
       - research/lefttosolve/Erdos41.erdos_41/NonconstantSumThinning.lean
@@ -41,6 +44,6 @@ jobs:
         run: |
           python - <<'PY'
           from check_quartic_closure import main
-          main(('SignedRecordPivot', 'NonconstantSumThinning', 'SixSiteRectangles'),
-               'signed-fiber-prefix-thinning-hosted', 'nonconstant sum thinning and the six-site rectangle counterexample')
+          main(('SignedRecordPivot', 'NonconstantSumThinning', 'SixSiteRectangles', 'GuardedWindowDigits'),
+               'signed-fiber-prefix-thinning-hosted', 'signed fibers, six-site rectangles, and guarded digit projection')
           PY
