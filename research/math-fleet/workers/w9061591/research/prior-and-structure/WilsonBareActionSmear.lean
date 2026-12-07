@@ -12,8 +12,12 @@ theorem mesh_cell_sum {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ) :
   let D : ℝ := (C.denominator N).val
   have hD : 0 < D := by dsimp [D]; exact_mod_cast (C.denominator N).property
   have hcard : (Fintype.card (Fin n → Site (C.period p*C.denominator N)) : ℝ) = (L*D)^(4*n) := by
-    simp only [Site,Axis,Fintype.card_fun,Fintype.card_fin,ZMod.card,PNat.mul_coe,
-      Nat.cast_pow,Nat.cast_mul,L,D,pow_mul]
+    have hc : Fintype.card (Fin n → Site (C.period p*C.denominator N)) =
+        (((C.period p).val*(C.denominator N).val)^4)^n := by
+      rw [← Nat.card_eq_fintype_card]
+      simp only [Site,Axis,Nat.card_fun,Nat.card_fin,Nat.card_zmod,PNat.mul_coe]
+    rw [hc]
+    simp only [L,D,Nat.cast_pow,Nat.cast_mul,pow_mul]
   rw [hcard]
   change (D⁻¹)^(4*n)*(L*D)^(4*n)=L^(4*n)
   rw [← mul_pow]
@@ -49,7 +53,7 @@ theorem bare_action_smear_vanishes (g : GaugeGroup) (s : ℝ) (hs : 0 < s)
     let C := family g s haar hprob hhaar
     Tendsto (fun N => C.smear N p (fun i => bareAction g (d i)) t) atTop (𝓝 0) := by
   let C := family g s haar hprob hhaar
-  obtain ⟨K,hK⟩ := (map_continuous t).bounded_above_of_compact_support (map_hasCompactSupport t)
+  obtain ⟨K,hK⟩ := (map_continuous t).bounded_above_of_compact_support (TestFunctionClass.map_hasCompactSupport t)
   have K0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
   let a := fun N => averageAction (C.period p*C.denominator N) (C.beta N p) haar
   have fac : Tendsto (fun N => C.beta N p) atTop atTop := by
