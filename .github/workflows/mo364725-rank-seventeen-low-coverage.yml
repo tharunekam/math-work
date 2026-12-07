@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d30e6892add4717a47653c8d091e869e329f2088
+          ref: e0c66c17db6132fc52aabb1f337118aaeeff055e
           path: worker
           persist-credentials: false
           sparse-checkout: /research/lefttosolve/mo-364725/order-seventeen-degree-four/
@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           mkdir -p results
           cd worker/research/lefttosolve/mo-364725/order-seventeen-degree-four
-          test "$(git hash-object SeventeenLowCoverage.lean)" = 5ae0e4ce3afb3b503d2c4caa26cbef97d674998a
+          test "$(git hash-object SeventeenLowCoverage.lean)" = 18978f8f96c277356f427299101de9a706e46394
           sha256sum SeventeenLowCoverage.lean ORDER-SEVENTEEN-LOW-COVERAGE.md ORDER-SEVENTEEN-TEN-HIGH-EXCLUSION.md > ../../../../../results/SHA256SUMS
           python3 - <<'PY' | tee ../../../../../results/local-check.txt
           from itertools import product
@@ -57,7 +57,7 @@ jobs:
           cp worker/research/lefttosolve/mo-364725/order-seventeen-degree-four/SeventeenLowCoverage.lean formal/
           git -C worker rev-parse HEAD > results/source-commit.txt
           git -C formal rev-parse HEAD > results/formal-commit.txt
-          test "$(cat results/source-commit.txt)" = d30e6892add4717a47653c8d091e869e329f2088
+          test "$(cat results/source-commit.txt)" = e0c66c17db6132fc52aabb1f337118aaeeff055e
           test "$(cat results/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c
       - name: Install pinned Lean and Mathlib cache
