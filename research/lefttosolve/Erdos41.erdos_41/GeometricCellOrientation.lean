@@ -46,7 +46,7 @@ def oriented (f : Nat → Nat) (n : Nat) :=
 private theorem after_zero (f : Nat → Nat) (n : Nat) :
     2*total f (n+1)=oriented f (n+1)+f 0 := by
   induction n with
-  | zero => simp [oriented,total]
+  | zero => simp [oriented,total]; omega
   | succ n ih =>
     change 2*(total f (n+1)+f (n+1)) =
       (oriented f (n+1)+(if n+1=0 then 1 else 2)*f (n+1))+f 0
@@ -56,12 +56,13 @@ private theorem after_zero (f : Nat → Nat) (n : Nat) :
 theorem zerocap (a b m : Nat) (ab : a≤b) :
     cellWeight a b m 0≤30*b^(5*(m+1)) := by
   have calc0 := FirstCellNumerator.certified a b 1 0 ab
-  simp only [Nat.one_pow,Nat.zero_pow (by decide : 2≠0),Nat.mul_zero,
-    Nat.one_add,Nat.add_zero,Nat.one_mul] at calc0
+  have sq : FirstCellNumerator.numerator a b 1 0^2≤FirstCellNumerator.denominator b 1 0^2 := by
+    simpa only [show 1^2+(1:Nat)*0+0^2=1 by decide,show (1+0:Nat)^2=1 by decide,
+      Nat.one_mul] using calc0
   have np : FirstCellNumerator.numerator a b 1 0≤FirstCellNumerator.denominator b 1 0 := by
-    by_contra h
-    have lt := Nat.pow_lt_pow_left (Nat.lt_of_not_ge h) (by decide : 0<2)
-    omega
+    rcases Nat.lt_or_ge (FirstCellNumerator.denominator b 1 0) (FirstCellNumerator.numerator a b 1 0) with bad|done
+    · exact False.elim ((Nat.not_lt_of_ge sq) (Nat.pow_lt_pow_left bad (by decide)))
+    · exact done
   have den : FirstCellNumerator.denominator b 1 0=30*b^5 := by
     simp [FirstCellNumerator.denominator]
   rw [den] at np
