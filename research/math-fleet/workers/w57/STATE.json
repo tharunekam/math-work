@@ -52,7 +52,7 @@
       "commit": "79376642cf4b353252f4f96fffa906bd3dc17d11",
       "path": "research/math-fleet/workers/w57/erdos99/receipts/bb991e4/helper-receipt.json"
     },
-    "scope": "The n\u226568 single-lattice unit triangle theorem, unique diameter-spanning unit component, labeled active-pair descent, and exact cardinality and unit separation of the oriented diameter displacements. Further packing and comparison helpers are recorded in the receipt. The verified exterior projection and combinatorial side-budget lemmas correctly count both incidences of an outside bridge."
+    "scope": "The n≥68 single-lattice unit triangle theorem, unique diameter-spanning unit component, labeled active-pair descent, and exact cardinality and unit separation of the oriented diameter displacements. Further packing and comparison helpers are recorded in the receipt. The verified exterior projection and combinatorial side-budget lemmas correctly count both incidences of an outside bridge."
   },
   "checked_mathematical_obstruction": {
     "commit": "f05ed170488080f5b2c05812e1b87ea3ca356070",
@@ -75,7 +75,7 @@
     "lattice_class": {
       "file": "research/math-fleet/workers/w57/erdos99/LATTICE-TRIANGLES.md",
       "candidate": "0cd366314e6c69037fef2ff2744479ee067be105",
-      "scope": "Every lattice-supported global minimizer with at least 68 points contains a unit equilateral triangle. Without all-lattice support, every triangle-free subset on that lattice satisfies 3m \u2264 2\u03ba(D+2)\u00b2. The 68-site bound follows from counting all touched elementary triangular faces.",
+      "scope": "Every lattice-supported global minimizer with at least 68 points contains a unit equilateral triangle. Without all-lattice support, every triangle-free subset on that lattice satisfies 3m ≤ 2κ(D+2)². The 68-site bound follows from counting all touched elementary triangular faces.",
       "kernel": "All 22 helper modules compiled, kernel-replayed and passed transitive axiom audit on df60f03. W57.SectorThreshold.large_lattice_optimizer_has_triangle proves the exact 68-site single-lattice claim.",
       "prior": "Hanchu Huang, 2026, Theorem 1.3 gives cutoff 179; the earlier independently encoded 283 cutoff is weaker.",
       "partial_receipt": {
@@ -99,15 +99,15 @@
     "gap": "The known constraints permit a connected ring of unit edges with free nonlattice sites. A proof must force an exact triangle for arbitrary sufficiently large global minimizers or exclude all such configurations. The FP19 free-site bound is one equivalent global route.",
     "no_two_directions": {
       "file": "research/math-fleet/workers/w57/erdos99/RHOMBIC-SHEARS.md",
-      "checked_scope": "Written and independently reviewed: for D\u22652400, the unique diameter-spanning contact component uses at least three unoriented unit directions. No proof of this corollary in Lean is claimed."
+      "checked_scope": "Written and independently reviewed: for D≥2400, the unique diameter-spanning contact component uses at least three unoriented unit directions. No proof of this corollary in Lean is claimed."
     },
     "gram": {
       "file": "research/math-fleet/workers/w57/erdos99/DIRECTION-RELATIONS.md",
-      "checked_scope": "Written and independently reviewed: any diameter-spanning component of b sites at D>1 enforces a nontrivial integer relation, of height at most 2b\u00b2, among 1 and the indexed pairwise unit-direction cosines."
+      "checked_scope": "Written and independently reviewed: any diameter-spanning component of b sites at D>1 enforces a nontrivial integer relation, of height at most 2b², among 1 and the indexed pairwise unit-direction cosines."
     },
     "diameter_chords": {
       "status": "VERIFIED: every original triangle-free global optimizer with at least three sites has a connected unit-contact subset of the full diameter D carrying at least ceil(D) distinct unordered diameter chords. Original sites outside that subset are arbitrary. Angular determinant, covolume and width consequences have written proofs only.",
-      "scope": "Any original triangle-free optimizer has k\u2265D internal diameter chords. Three oriented chords have positive determinant at most \u03c0\u00b3/D. If all internal oriented diameter vectors lie in a coset of a unit-separated lattice, D\u226435 and n\u22641241. The packing's sites may otherwise lie anywhere. A separate elementary proof gives k\u2265D/2 without the second-order stress chain.",
+      "scope": "Any original triangle-free optimizer has k≥D internal diameter chords. Three oriented chords have positive determinant at most π³/D. If all internal oriented diameter vectors lie in a coset of a unit-separated lattice, D≤35 and n≤1241. The packing's sites may otherwise lie anywhere. A separate elementary proof gives k≥D/2 without the second-order stress chain.",
       "source": {
         "commit": "fe4982837309e33874e221f461fe0a91ee9d96ae",
         "path": "research/math-fleet/workers/w57/erdos99/DIAMETER-COUNT.md"
@@ -154,7 +154,7 @@
       "degree_three": {
         "theorem": "W57.DegreeRows.diameter_le_twice_chords_add_three",
         "hypothesis": "Each original site has at most three neighbors at distance one",
-        "conclusion": "D \u2264 2*(number of original unordered diameter pairs)+3",
+        "conclusion": "D ≤ 2*(number of original unordered diameter pairs)+3",
         "status": "compiled; kernel replay and transitive axiom audit passed",
         "receipt": {
           "commit": "eb34c663a4082980fc96b7a3c83558b047bfb66c",
@@ -182,19 +182,19 @@
         "commit": "75864bef361a09c50f05b76012f4f0db972c4371",
         "run_id": 47706514435,
         "file": "family/W57FreeOrbits.lean",
-        "claim": "The exact Erd\u0151s 99 statement is equivalent to eventual finiteness of the triangle-free congruence classes."
+        "claim": "The exact Erdős 99 statement is equivalent to eventual finiteness of the triangle-free congruence classes."
       },
       "several_lattices": {
         "proof": "MULTIPLE-LATTICES.md",
         "file": "outer/W57Multigrain.lean",
-        "claim": "A triangle-free optimum whose diameter endpoints lie on k one-separated lattices of arbitrary orientations has diameter at most 2 k\u00b2 (26 k\u00b2 + 1)^4."
+        "claim": "A triangle-free optimum whose diameter endpoints lie on k one-separated lattices of arbitrary orientations has diameter at most 2 k² (26 k² + 1)^4."
       }
     },
     "regular_ring_lattice_core": {
       "commit": "5e8fcff9f980de00e37f3661ebab1372c735a16c",
       "path": "research/math-fleet/workers/w57/erdos99/REGULAR-RING-LATTICE-CORE.md",
       "status": "Written mathematics, external packing inputs from Jeong (Dec 3 2026), not pinned Lean-verified",
-      "scope": "A regular odd unit-side m-gon of full diameter D forces every nonring site into the concentric disk of radius R-sqrt(1-1/(4*cos(pi/(2m))^2)). For any translated full-rank one-separated lattice, if q nonring sites are off it, n <= \u03ba D\u00b2 + 5\u03ba + 4000(D+1)^(2/3) + q. For sufficiently large m, q <= 0.003 D yields an exactly n-point competitor of diameter <= D-0.001 by the external positive disk surplus. Uniform over varying lattices; arbitrary nonlattice cores and nonregular shells remain open.",
+      "scope": "A regular odd unit-side m-gon of full diameter D forces every nonring site into the concentric disk of radius R-sqrt(1-1/(4*cos(pi/(2m))^2)). For any translated full-rank one-separated lattice, if q nonring sites are off it, n <= κ D² + 5κ + 4000(D+1)^(2/3) + q. For sufficiently large m, q <= 0.003 D yields an exactly n-point competitor of diameter <= D-0.001 by the external positive disk surplus. Uniform over varying lattices; arbitrary nonlattice cores and nonregular shells remain open.",
       "verification": "No new pinned checker result. The two external inputs are Jeong Proposition 2.12 (6) and Theorem 1 (8)."
     }
   },
@@ -214,9 +214,9 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 2,
-    "source_checkpoint": "5781d2aff291bde9b198d3275a12e534a06ca3ef",
+    "source_checkpoint": "0908405b41cb0f8d0aba318d3279a62ac4da8025",
     "current_work": "All prior proof bodies have now been verified for the n/14 geometric packing result, the canonical conditional exact-triangle theorem, and the disjoint denominator-defect matching. The same generation owns the root, which remains open. Check the four distinct queued native runs and Alspach signed queue. Mathematically the remaining obligation is to rule out or construct a triangle-free optimal configuration carrying the arithmetic defect matching.",
-    "updated_at": "2026-12-07T01:46:00Z",
+    "updated_at": "2026-12-07T01:51:00Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -370,19 +370,19 @@
   "december_6_development_checks": {
     "url": "https://live.lean-lang.org/",
     "lean": "4.37.0-rc2",
-    "circle": "13 named declarations, including the D \u2264 35 one-coset circle bound.",
-    "disk": "Seven named declarations: actual normalized 9,078-point planar trial configuration and upper bound sqrt(9997) on every optimizer for 2 \u2264 n \u2264 9078. Full numerical proof and geometry with canonical minimum-distance definition.",
+    "circle": "13 named declarations, including the D ≤ 35 one-coset circle bound.",
+    "disk": "Seven named declarations: actual normalized 9,078-point planar trial configuration and upper bound sqrt(9997) on every optimizer for 2 ≤ n ≤ 9078. Full numerical proof and geometry with canonical minimum-distance definition.",
     "optimizer_tubes": "Fixed positive tolerance for every k and eventual unit-triangle conclusion for optimizers whose diameter endpoints are covered. The development replay supplies nine preceding interface theorems as explicit hypotheses.",
     "free_family": "Three named declarations, including the canonical target equivalence to eventual finiteness of triangle-free congruence classes. The development replay uses six preceding project results as explicit hypotheses.",
     "pinned_verification": "Queued on the actual 4.33.1 toolchain. The development diagnostics do not certify upstream submission readiness.",
     "contacts": "Complete independent nearest-neighbor slide plus terminal no-isolates result; triangle-free minimizers realize a long interval of contact counts. See CONTACT-COUNT-INTERVALS.md.",
-    "spectrum": "The one-contact diameter set at fixed n \u2265 3 is exactly the open ray above the globally minimal diameter, in any real normed space. See outer/W57OneContactSpectrum.lean.",
+    "spectrum": "The one-contact diameter set at fixed n ≥ 3 is exactly the open ray above the globally minimal diameter, in any real normed space. See outer/W57OneContactSpectrum.lean.",
     "exchange": "Each admissible family of independent pockets in an optimizer has excess capacity strictly below the size of every cover of the fixed diameter chords. See outer/W57PocketExchange.lean.",
     "sparse_sites": "All but fewer than the minimum diameter-vertex-cover number have a neighbor at distance below two in every planar optimum. Fully independent development replay with the canonical normalization proof, zero compiler warnings.",
     "weighted_sparse": "The total number of integral radial slots guaranteed by the nearest-neighbor distances is smaller than every diameter vertex cover. See outer/W57WeightedSparse.lean.",
     "active_graph": "There exists a canonical optimizer at the same n and D whose graph of unit and diametral pairs is connected and remains connected after deletion of any one vertex. This is an existence statement about the choice of optimizer.",
     "unused": "Every finite one-separated filling of the unoccupied convex-hull interior has strictly fewer points than a chosen diameter vertex cover, even if its deleted sites are disregarded.",
-    "available_area": "The available area inside the hull after deleting a diameter vertex cover H is bounded by (|H|\u22121)\u221a3/2. The full triangular-lattice averaging proof was replayed from actual definitions without extra hypotheses.",
+    "available_area": "The available area inside the hull after deleting a diameter vertex cover H is bounded by (|H|−1)√3/2. The full triangular-lattice averaging proof was replayed from actual definitions without extra hypotheses.",
     "available_area_source": "67a035356a5329157d4152c55a67b10ec6004ce8",
     "available_area_full_receipt": "1d43a71d46faae4b93336b7a1dcd6417ee0e865c",
     "unit_components": {
@@ -490,9 +490,9 @@
     },
     "conditional_exact": {
       "source": "erdos99/outer/W57QuantizedOptimizer.lean",
-      "condition": "For a positive integer q with D>8(q+sqrt(q\u00b2+q)), after discarding at most floor(n/19) exceptional sites, near-pair squared distances are integers divided by q. The allowable set of exceptions can be empty.",
+      "condition": "For a positive integer q with D>8(q+sqrt(q²+q)), after discarding at most floor(n/19) exceptional sites, near-pair squared distances are integers divided by q. The allowable set of exceptions can be empty.",
       "conclusion": "The original optimizer contains an exact unit equilateral triangle. General existence of such a q and small exceptional set remains unresolved.",
-      "scope": "Complete canonical 5,444-line Lean 4.36.0 replay after the finite-set equality repair. 73 warnings, zero errors, only propext, Classical.choice, Quot.sound.",
+      "scope": "Complete corrected source has 5,444 lines. The recorded Lean 4.36.0 input has 5,446 lines including the final version check. 73 warnings, zero errors, standard three axioms.",
       "notes": "erdos99/NEAR-TRIANGLE-GRAM.md",
       "receipt": "erdos99/receipts/full-quantized-optimizer-4.36.json"
     },
@@ -509,8 +509,24 @@
       "source": "erdos99/outer/W57DenominatorMatching.lean",
       "declaration": "W57.NearUnitQuantization.nonunit_matching_of_optimizer",
       "receipt": "erdos99/receipts/full-denominator-matching-4.36.json",
-      "result": "Every triangle-free canonical optimizer with n\u226523801 has >n/19 disjoint strictly nonunit sides in (1,1+8/D]. The same edges simultaneously exclude exact denominator levels q for all positive q < D\u00b2/(16D+64).",
-      "full_replay": "Lean 4.36.0, all 5353 lines; standard three axioms, 73 warnings, zero errors."
+      "result": "Every triangle-free canonical optimizer with n≥23801 has >n/19 disjoint strictly nonunit sides in (1,1+8/D]. The same edges simultaneously exclude exact denominator levels q for all positive q < D²/(16D+64).",
+      "full_replay": "5,353-line source and 5,355-line recorded Lean 4.36.0 input including the final version check. Standard three axioms, 73 warnings, zero errors."
+    },
+    "directional_arithmetic": {
+      "formal_sources": [
+        "erdos99/outer/W57GramProducts.lean",
+        "erdos99/outer/W57DirectionRotation.lean"
+      ],
+      "receipt": "erdos99/receipts/gram-and-rotations-4.36.json",
+      "formal_scope": "Equal lengths under Gram independence persist after changing unit directions. A locally length-minimizing rotatable summand is parallel to its resultant.",
+      "written_argument": "erdos99/QUADRATIC-NORM-SHELLS.md",
+      "status": "The ideal-counting and geometric assembly in the quadratic norm note await formalization.",
+      "stationarity": {
+        "declaration": "W57.GramProducts.parallel_of_local_min",
+        "source": "erdos99/outer/W57GramStationary.lean",
+        "receipt": "erdos99/receipts/gram-stationarity-4.36.json",
+        "verification": "Complete Lean 4.36.0 replay of the Gram and rotation sources, 17 warnings, no errors and only the standard axioms."
+      }
     }
   }
 }
