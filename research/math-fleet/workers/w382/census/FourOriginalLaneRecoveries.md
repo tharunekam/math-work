@@ -1,0 +1,18 @@
+# Resuming four interrupted original population-21 lanes
+
+The original native proof in run [47705347330](https://github.com/tharunekam/math-work/actions/runs/47705347330) uses exact source afaa22550b97ac63032f2a10f5b96afc83771980. The accepted base artifact [16016791668](https://github.com/tharunekam/math-work/actions/runs/47705347330/artifacts/16016791668), size 22,764,287, has SHA-256 3cebfd2e8454d2654fad02a8bb0d9a406061bbbea63857550ce8eae67d6d87cb. Every selected original job log records that exact artifact before cancellation during kernel compilation at the six-hour limit. No completed interval from these jobs was uploaded. The original proofs and worker credit are retained.
+
+| Original lane | Job | UTC cancellation in log, Dec 7 | Front keys | Physical words | Front nodes | Recovery intervals |
+|---:|---|---|---|---:|---:|---:|
+| 1 | [146304888043](https://github.com/tharunekam/math-work/actions/runs/47705347330/job/146304888043) | 08:30:46 | [103,152) | 68,827 | 4,370,101 | 11 |
+| 15 | [146304887906](https://github.com/tharunekam/math-work/actions/runs/47705347330/job/146304887906) | 08:16:38 | [668,695) | 84,821 | 3,523,144 | 9 |
+| 28 | [146304888054](https://github.com/tharunekam/math-work/actions/runs/47705347330/job/146304888054) | 08:33:22 | [952,1084) | 72,304 | 4,283,896 | 8 |
+| 31 | [146304888223](https://github.com/tharunekam/math-work/actions/runs/47705347330/job/146304888223) | 08:16:15 | [1208,1255) | 72,162 | 3,639,957 | 9 |
+
+This ordinary branch reuses the unmodified original front table, forest generator, per-key Lean kernel decisions, compiler archive, and three-axiom audit used in the prior recovery at 61073658fb257f734d8df20e24eaba6daeb93cc4. Lane 43 is deliberately absent: its own two known recovery routes already exist. The protected W382 work, independent LRAT proof, other original lanes, original accepted base, and worker lease are not modified.
+
+The 37 subranges are disjoint, contiguous within their original lanes, and cover exactly 298,114 physical words and 15,817,098 front nodes. The runner recomputes expected subtotals directly from the original 4,096-row table and the actual generated forest separately reproduces them. No subgroup is cut inside a physical front key. Each lane's subranges are balanced over three worker bundles; only three bundles can run concurrently across the entire recovery, and lane joins are serial.
+
+Before allocating any compiler the guard rechecks the public original run, base digest, job conclusion, complete run artifact inventory and protected workflow names. Already uploaded original parts, active original jobs or dedicated protected recovery workflows for the same lane are skipped. Each completed subrange produces a kernel-audited Segment lo hi archive and is uploaded immediately, before the next subrange. A subsequent failure cannot erase an earlier upload. Re-running a failed job in the same workflow run skips previously uploaded intervals. The final worker status fails unless every assigned necessary proof and upload succeeded. A lane join restores each expected interval in source order, including its original job, base artifact, compiler, proof declaration, word and node counts, before compiling and auditing that original lane's Segment theorem. Current receipts retain their own worker and run identity; they do not masquerade as outputs of the cancelled originals.
+
+A successful run proves only these four original segments. The full population-21 upper bound still needs the remaining original or compatibly verified segments and a genuine checked final join. A job being queued, or a workflow showing a successful guard, is not a mathematical verdict.

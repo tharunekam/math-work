@@ -1,0 +1,55 @@
+name: Recover four interrupted original population-21 lanes
+on:
+  push:
+    branches: [research-w382-original-failed-lanes-20261207]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      workers: ${{ steps.select.outputs.workers }}
+      joins: ${{ steps.select.outputs.joins }}
+      count: ${{ steps.select.outputs.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/census
+      - id: select
+        name: Verify original timeouts, accepted base and current owner coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile research/math-fleet/workers/w382/census/check_fibre21.py research/math-fleet/workers/w382/census/guard_original_intervals.py
+          python3 research/math-fleet/workers/w382/census/guard_original_intervals.py matrix
+  intervals:
+    needs: gate
+    if: ${{ needs.gate.outputs.count != '0' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.gate.outputs.workers) }}
+    uses: ./.github/workflows/w382-original-intervals-stage.yml
+    with:
+      stage: interval
+      lane: ${{ matrix.lane }}
+      worker: ${{ matrix.worker }}
+      g0: ${{ matrix.g0 }}
+      g1: ${{ matrix.g1 }}
+      g2: ${{ matrix.g2 }}
+      g3: ${{ matrix.g3 }}
+      g4: ${{ matrix.g4 }}
+  joins:
+    needs: [gate, intervals]
+    if: ${{ always() && !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.count != '0' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.gate.outputs.joins) }}
+    uses: ./.github/workflows/w382-original-intervals-stage.yml
+    with:
+      stage: join
+      lane: ${{ matrix.lane }}

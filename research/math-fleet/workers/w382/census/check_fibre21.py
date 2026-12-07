@@ -221,8 +221,65 @@ elif mode in ("recovery-slice", "recovery-join"):
     added = [p for p in build.iterdir() if p.name not in before
              and p.suffix in (".lean", ".olean", ".command", ".log", ".jsonl")]
     checksum = pack(output / archive_name, added, metadata)
+elif mode in ("guarded-interval", "guarded-lane"):
+    wave = json.loads((HERE/"fibre21-failed-lanes.json").read_bytes())
+    lane_number = int(sys.argv[7])
+    entry, = [e for e in wave["lanes"] if e["index"] == lane_number]
+    spec = entry["parent"]
+    assert spec == plan_rows[lane_number] and lane_number in (1, 15, 28, 31)
+    groups = entry["groups"]
+    assert groups[0]["first"] == spec["first"] and groups[-1]["stop"] == spec["stop"]
+    assert all(left["stop"] == right["first"] for left, right in zip(groups, groups[1:]))
+    assert sorted(i for worker in entry["workers"] for i in worker) == list(range(len(groups)))
+    for i, g in enumerate(groups):
+        assert g["index"] == i and g["first"] < g["stop"]
+        rows = front[g["first"]:g["stop"]]
+        assert sum(r[1] for r in rows) == g["words"] and sum(r[2] for r in rows) == g["nodes"]
+    assert sum(g["words"] for g in groups) == spec["expected_words"]
+    assert sum(g["nodes"] for g in groups) == spec["front_nodes"]
+    parent = dict(worker=wave["source"],run=str(wave["original_run"]),compiler=version)
+    restore(archives/"fibre21-base.zip",build,dict(parent,kind="base",exit_status=0))
+    before = {p.name for p in build.iterdir()}
+    origin = dict(original_worker=wave["source"],original_run=wave["original_run"],
+                  original_job=entry["job"],base_artifact=wave["base_artifact"],
+                  base_digest=wave["base_digest"],original_lane=lane_number)
+    if mode == "guarded-interval":
+        index = int(sys.argv[8])
+        assert 0 <= index < len(groups)
+        g = groups[index]
+        caps = json.loads((build/"caps.json").read_bytes())
+        small = (build/"small.bin").read_bytes()
+        assert len(small) == 2**20
+        name = f"Fibre21ResumeL{lane_number:02}I{index:02}"
+        checked = prove_keys(name,g["first"],g["stop"])
+        assert checked["words"] == g["words"] and checked["front_nodes"] == g["nodes"]
+        metadata = dict(identity,**origin,kind="verified-interval",index=index,root=name,exit_status=0,**checked)
+        filename = f"fibre21-L{lane_number:02}-I{index:02}.zip"
+    else:
+        restored = []
+        for g in groups:
+            i = g["index"]
+            path = archives/f"fibre21-L{lane_number:02}-I{i:02}.zip"
+            expected = dict(identity,**origin,kind="verified-interval",index=i,
+                         first=g["first"],stop=g["stop"],words=g["words"],front_nodes=g["nodes"],
+                         root=f"Fibre21ResumeL{lane_number:02}I{i:02}",
+                         declaration=f"checked{g['first']:04}to{g['stop']:04}",exit_status=0)
+            restored.append(restore(path,build,expected))
+        name = f"Fibre21ResumeLane{lane_number:02}"
+        decl = f"checked{spec['first']:04}to{spec['stop']:04}"
+        proof = fold([r["declaration"] for r in restored],lambda a,b:f"(combine {a} {b})")
+        emit(name,[r["root"] for r in restored],[f"theorem {decl} : Segment {spec['first']} {spec['stop']} := "+proof])
+        audit = stock.audit(build,"Audit"+name,[(name,space+"."+decl)])
+        metadata = dict(identity,**origin,kind="verified-lane",index=lane_number,root=name,
+                    first=spec["first"],stop=spec["stop"],words=spec["expected_words"],
+                    front_nodes=spec["front_nodes"],declaration=decl,axioms=audit,exit_status=0)
+        filename = f"fibre21-recovered-lane-{lane_number:02}.zip"
+    added = [p for p in build.iterdir() if p.name not in before
+             and p.suffix in (".lean",".olean",".command",".log",".jsonl")]
+    checksum = pack(output/filename,added,metadata)
 else:
     raise ValueError(mode)
 record=dict(metadata,command=sys.argv,archive_sha256=checksum)
-(output/("receipt-"+mode+(("-"+str(index)) if mode in ("part", "recovery-slice") else "")+".json")).write_text(json.dumps(record,indent=2)+"\n")
+tag = (f"-{lane_number:02}-{index:02}" if mode=="guarded-interval" else f"-{lane_number:02}" if mode=="guarded-lane" else "-"+str(index) if mode in ("part","recovery-slice") else "")
+(output/("receipt-"+mode+tag+".json")).write_text(json.dumps(record,indent=2)+"\n")
 print(json.dumps(record),flush=True)

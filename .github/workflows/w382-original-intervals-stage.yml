@@ -1,0 +1,242 @@
+name: Check and retain disjoint original fibre-21 intervals
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: string
+      lane:
+        required: true
+        type: number
+      worker:
+        required: false
+        type: number
+        default: 0
+      g0:
+        required: false
+        type: string
+        default: '-1'
+      g1:
+        required: false
+        type: string
+        default: '-1'
+      g2:
+        required: false
+        type: string
+        default: '-1'
+      g3:
+        required: false
+        type: string
+        default: '-1'
+      g4:
+        required: false
+        type: string
+        default: '-1'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the native compiler archive and pinned source heads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - id: base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fibre21-base
+          path: archives
+          run-id: 47705347330
+          github-token: ${{ github.token }}
+      - id: pending
+        if: ${{ inputs.stage == 'interval' }}
+        name: Reuse intervals already archived by this same run
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile current/research/math-fleet/workers/w382/census/check_fibre21.py current/research/math-fleet/workers/w382/census/guard_original_intervals.py
+          if ($LASTEXITCODE -ne 0) { throw 'Python source rejected' }
+          python current/research/math-fleet/workers/w382/census/guard_original_intervals.py pending ${{ inputs.lane }} ${{ inputs.g0 }} ${{ inputs.g1 }} ${{ inputs.g2 }} ${{ inputs.g3 }} ${{ inputs.g4 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot check interval identity' }
+      - id: prove0
+        name: Compile and audit assigned interval 1
+        if: ${{ !cancelled() && steps.pending.outcome == 'success' && steps.pending.outputs.g0 == '1' }}
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py guarded-interval build-0 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives proof-0 ${{ inputs.lane }} ${{ inputs.g0 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Original interval was not proved' }
+      - id: save0
+        if: ${{ !cancelled() && steps.prove0.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-L${{ inputs.lane }}-I${{ inputs.g0 }}
+          path: proof-0/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - id: prove1
+        name: Compile and audit assigned interval 2
+        if: ${{ !cancelled() && steps.pending.outcome == 'success' && steps.pending.outputs.g1 == '1' }}
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py guarded-interval build-1 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives proof-1 ${{ inputs.lane }} ${{ inputs.g1 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Original interval was not proved' }
+      - id: save1
+        if: ${{ !cancelled() && steps.prove1.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-L${{ inputs.lane }}-I${{ inputs.g1 }}
+          path: proof-1/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - id: prove2
+        name: Compile and audit assigned interval 3
+        if: ${{ !cancelled() && steps.pending.outcome == 'success' && steps.pending.outputs.g2 == '1' }}
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py guarded-interval build-2 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives proof-2 ${{ inputs.lane }} ${{ inputs.g2 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Original interval was not proved' }
+      - id: save2
+        if: ${{ !cancelled() && steps.prove2.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-L${{ inputs.lane }}-I${{ inputs.g2 }}
+          path: proof-2/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - id: prove3
+        name: Compile and audit assigned interval 4
+        if: ${{ !cancelled() && steps.pending.outcome == 'success' && steps.pending.outputs.g3 == '1' }}
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py guarded-interval build-3 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives proof-3 ${{ inputs.lane }} ${{ inputs.g3 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Original interval was not proved' }
+      - id: save3
+        if: ${{ !cancelled() && steps.prove3.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-L${{ inputs.lane }}-I${{ inputs.g3 }}
+          path: proof-3/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - id: prove4
+        name: Compile and audit assigned interval 5
+        if: ${{ !cancelled() && steps.pending.outcome == 'success' && steps.pending.outputs.g4 == '1' }}
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py guarded-interval build-4 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives proof-4 ${{ inputs.lane }} ${{ inputs.g4 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Original interval was not proved' }
+      - id: save4
+        if: ${{ !cancelled() && steps.prove4.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-L${{ inputs.lane }}-I${{ inputs.g4 }}
+          path: proof-4/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Require a preserved certificate for every assigned interval
+        if: ${{ !cancelled() && inputs.stage == 'interval' }}
+        shell: pwsh
+        run: |
+          if ('${{ steps.pending.outcome }}' -ne 'success') { throw 'Interval plan failed' }
+          if ('${{ steps.pending.outputs.g0 }}' -eq '1' -and ('${{ steps.prove0.outcome }}' -ne 'success' -or '${{ steps.save0.outcome }}' -ne 'success')) { throw 'Missing audited interval 1' }
+          if ('${{ steps.pending.outputs.g1 }}' -eq '1' -and ('${{ steps.prove1.outcome }}' -ne 'success' -or '${{ steps.save1.outcome }}' -ne 'success')) { throw 'Missing audited interval 2' }
+          if ('${{ steps.pending.outputs.g2 }}' -eq '1' -and ('${{ steps.prove2.outcome }}' -ne 'success' -or '${{ steps.save2.outcome }}' -ne 'success')) { throw 'Missing audited interval 3' }
+          if ('${{ steps.pending.outputs.g3 }}' -eq '1' -and ('${{ steps.prove3.outcome }}' -ne 'success' -or '${{ steps.save3.outcome }}' -ne 'success')) { throw 'Missing audited interval 4' }
+          if ('${{ steps.pending.outputs.g4 }}' -eq '1' -and ('${{ steps.prove4.outcome }}' -ne 'success' -or '${{ steps.save4.outcome }}' -ne 'success')) { throw 'Missing audited interval 5' }
+      - if: ${{ inputs.stage == 'join' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fibre21-L${{ inputs.lane }}-I*
+          path: archives
+          merge-multiple: true
+      - id: joined
+        if: ${{ inputs.stage == 'join' }}
+        name: Join every interval to the exact original segment and check axioms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          python current/research/math-fleet/workers/w382/census/check_fibre21.py guarded-lane joined-build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" archives joined-output ${{ inputs.lane }}
+          if ($LASTEXITCODE -ne 0) { throw 'Exact original segment is not accepted' }
+      - if: ${{ steps.joined.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-recovered-original-lane-${{ inputs.lane }}
+          path: joined-output/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - if: ${{ failure() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibre21-recovery-diagnostics-${{ inputs.stage }}-${{ inputs.lane }}-${{ inputs.worker }}
+          path: |
+            build-*/*.log
+            build-*/*.command
+            build-*/*.jsonl
+            joined-build/*.log
+            joined-build/*.command
+          retention-days: 14
