@@ -15,6 +15,11 @@ SPEC.loader.exec_module(solver)
 PRIMES = solver.PRIMES
 
 
+class CoverFound(Exception):
+    def __init__(self, residues):
+        self.residues = residues
+
+
 def inspect(node, prefix):
     if node.get("type") == "weights":
         used = {}
@@ -91,6 +96,12 @@ def main():
                 return known[prefix]
             if time.monotonic() >= deadline:
                 raise solver.Deadline
+            if not live:
+                residues = list(prefix) + [0] * (len(PRIMES) - len(prefix))
+                if not all(any(n % p == r for p, r in zip(PRIMES, residues, strict=True))
+                           for n in range(1, 433)):
+                    raise ValueError("empty complement did not validate as a cover")
+                raise CoverFound(residues)
             stats["new_lp_calls"] += 1
             w = solver.price(live, PRIMES[len(prefix):])
             if w is not None:
@@ -113,6 +124,9 @@ def main():
             stats["leaves"] = inspect(tree,fixed)
             stats["certificate"] = save_gz(destination/(label+".json.gz"),case)
             stats["complete"] = True
+        except CoverFound as evidence:
+            stats["counterexample"] = save_gz(destination/(label+".cover.json.gz"), {
+                "index":idx, "length":432, "cutoff":149, "residues":evidence.residues})
         except solver.Deadline:
             compact = {}
             for k,node in sorted(known.items(),key=lambda row: (len(row[0]),row[0])):
