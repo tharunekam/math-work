@@ -37,6 +37,16 @@ If r ≥ k² the asserted asymptotic lower bound follows at once. Otherwise disc
 
 Thus r/log₂(r+2) ≥ c′_p k, which implies r ≥ c_p k log₂ k. Erdős's first-moment lower bound supplies R(k,k)−1 ≥ 2^(k/3) for all sufficiently large k.
 
+## A quantitative bound below critical order
+
+The distinct-factor selection can be made once at the root. Compress equal full rows in an ordinary adjacency graph once, then retain the original factor vectors, which stay distinct across every later restriction even if some restricted rows agree. This removes repeated factors k−1 from the extraction cost. Let L=2+C_p r/log₂(r+2). A pair of disjoint halves of a current node then has homogeneous children of relative size at least 2^(−L), as long as the node has at least two vertices.
+
+For any integer j≥1 let s=2^j and q=ceil(k/s). At depth 2j the product bound gives s leaves joined in one color. The binomial Ramsey bound gives R(k,q)≤[e(s+1)]^(k/s), by C(k+u−1,u)≤[e(k+u−1)/u]^u at u=q−1 and monotonicity in u≤k/s (the case u=0 is immediate). Consequently the ordinary adjacency graph satisfies
+
+    log₂ N ≤ log₂(k−1) + 2j L + (k/s) log₂(e(s+1)).
+
+If the right side were strictly smaller, both recursive children would be available at each split, and the leaf joins would force a monochromatic k-clique. Choosing s between max(2,k/L) and twice that quantity yields log₂ N=O(log k + L log(2+k/L)). In particular a fixed odd field and rank r=O(k) give log₂ N=O_p(k log log k / log k) for arbitrary diagonal fits as well: apply the estimate to the two Boolean blocks and add at most r²+r exceptional vertices. Thus such a rank can support only subexponential order, even when k is restricted to an arbitrary sequence.
+
 ## Consequences across characteristics
 
 This proves superlinear growth separately for each fixed odd prime, including p=3. For a single absolute exclusion of rank ≤k−2 across all fields, only finitely many odd primes need this theorem. In the saturated trace argument in this directory, every equality in characteristic p≥11 has at most (k−1)·2·sum_{j≤(k−2)/p} C(k−1,j) vertices. Its uniform exponential rate is below sqrt(2) because the binary entropy H₂(1/11)<1/2. The remaining odd primes 3,5,7 are fixed here. The binary equality exclusion for even k≥194, the direct bound for odd k in characteristic two, and the nonexceptional bound in characteristic zero finish the following statement:

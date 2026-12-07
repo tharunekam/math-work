@@ -111,9 +111,23 @@ theorem tree_of_splits (G : SimpleGraph V) (q : ℕ) (M : ℕ → ℕ)
     · exact ⟨.node true l r,size true,A,B,au,bu,dis,red,rl,rr⟩
     · exact ⟨.node false l r,size false,A,B,au,bu,dis,blue,rl,rr⟩
 
+/-- A finite criterion in the original graph for producing a k-clique in
+one of the two colors from hereditary rectangular splitting. -/
+theorem forces_from_splits (G : SimpleGraph V) (q : ℕ) (M : ℕ → ℕ)
+    (base : ∀ U : Finset V, M 0 ≤ U.card → Witness G U q ∧ Witness Gᶜ U q)
+    (step : ∀ (j : ℕ) (U : Finset V), M (j+1) ≤ U.card →
+      ∃ A B : Finset V, A ⊆ U ∧ B ⊆ U ∧ Disjoint A B ∧
+        (Cross G A B ∨ Cross Gᶜ A B) ∧ M j ≤ A.card ∧ M j ≤ B.card)
+    (k : ℕ) (width : k ≤ q*64) (U : Finset V) (large : M 12 ≤ U.card) :
+    Witness G U k ∨ Witness Gᶜ U k := by
+  obtain ⟨T,size,real⟩ := tree_of_splits G q M base step 12 U large
+  apply realized_forces_clique G q k T U real _ width
+  exact size.ge
+
 end RamseyCographLeaves
 
 #print axioms RamseyCographLeaves.join_witness
 #print axioms RamseyCographLeaves.realized_witnesses
 #print axioms RamseyCographLeaves.realized_forces_clique
 #print axioms RamseyCographLeaves.tree_of_splits
+#print axioms RamseyCographLeaves.forces_from_splits
