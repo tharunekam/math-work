@@ -2,11 +2,11 @@
 const {denseCongruenceClasses}=require('./positive-direction-integral-census.cjs');
 const {cyclicDistances}=require('./verify-opposite-splits-through-46.cjs');
 function test(n,ks,mixed,threshold){
- const rows=[];for(const k of ks){
+ const cap=Math.max(...ks)+2,rows=[];for(const k of ks){
   if(mixed[k]<=k){rows.push([k,'mixed',mixed[k]]);continue;}
   const D=Math.min(k+2,mixed[k]);let preceding=0,terminal=0,far=null;
   for(let e=0;e<mixed.length;e++){const a=Math.min(e,mixed[e]),b=Math.min(e+2,mixed[e]);
-   if(b>D){far=[e,b===255?null:b];break;}
+   if(b>D){far=[e,Math.min(b,cap+1)];break;}
    const wt=e===0||2*e===n?1:2;
    for(const t of [a,b]){if(t===D)terminal+=wt;if(t+1===D)preceding+=wt;}
   }
