@@ -1,0 +1,3 @@
+Lean 4.33.1 compiled nine modules in dependency order with warnings treated as errors. The twenty-eight declaration audits include the conversion from local injections to indexed edges, coloring for arbitrary index types, and transport of the singular diagonal selection to its ambient graph. Five declarations use no axioms. Each other axiom set is a subset of `propext`, `Classical.choice`, and `Quot.sound`.
+
+The original compiler output and source hashes are in `receipt.json` and the module logs. `check-used.py` is the exact script for this run. The source hashes bind the receipt to this worker's source files. The full ordinal classification and the cardinal-arithmetic instantiation remain open in this work.

@@ -19,12 +19,8 @@ theorem wellFounded_of_predicate_minimum {V : Type u} (r : V → V → Prop)
 
 /-- The Boolean sequences escape every countable list by a diagonal choice. -/
 theorem boolean_sequences_escape (g : Nat → Nat → Bool) :
-    ∃ c : Nat → Bool, ∀ n, c ≠ g n := by
-  refine ⟨fun n => !(g n n), ?_⟩
-  intro n eq
-  have point := congrFun eq n
-  change (!(g n n)) = g n n at point
-  cases h : g n n <;> simp [h] at point
+    ∃ c : Nat → Bool, ∀ n, c ≠ g n :=
+  indexed_boolean_sequences_escape g
 
 /-- Every countably enumerated directed relation on a well-order can be colored
 by Boolean sequences and finite natural-number words. Each color class is free

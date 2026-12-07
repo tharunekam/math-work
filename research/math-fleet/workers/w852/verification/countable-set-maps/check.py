@@ -11,12 +11,20 @@ import subprocess
 import tempfile
 
 MODULES = {
-    "WellFoundedColoring": ["wellFounded_pair_coloring", "available_of_enumeration"],
-    "IndexedMapColoring": [
+    "WellFoundedColoring": [
+        "wellFounded_pair_coloring",
         "available_of_indexed_enumeration",
+        "available_of_enumeration",
+    ],
+    "IndexedMapColoring": [
         "color_indexed_map",
         "indexed_boolean_sequences_escape",
         "boolean_coloring_of_indexed_edges",
+    ],
+    "IndexedMapPresentation": [
+        "enumerate_injected_successors",
+        "color_locally_injected_map",
+        "free_class_of_local_injections",
     ],
     "EnumeratedMapColoring": ["color_enumerated_map"],
     "EnumeratedFreeClass": [
@@ -27,12 +35,23 @@ MODULES = {
     ],
     "ProjectedSlots": ["independent_of_projected_slots", "row_injective_of_slots"],
     "SingularMappingBounds": [
+        "bound_indexed_labels",
         "bound_countably_many_labels",
         "previous_hit_label_unique",
+        "bound_indexed_hits_in_previous_rows",
         "bound_hits_in_previous_rows",
     ],
-    "SingularMappingDiagonal": ["separate_previous_rows", "diagonal_free_rows"],
-    "SingularMappingTransport": ["restrictEntry_eq_some_iff", "free_union_of_disjoint_rows"],
+    "SingularMappingDiagonal": [
+        "separate_indexed_previous_rows",
+        "separate_previous_rows",
+        "diagonal_indexed_free_rows",
+        "diagonal_free_rows",
+    ],
+    "SingularMappingTransport": [
+        "restrictEntry_eq_some_iff",
+        "free_union_of_indexed_rows",
+        "free_union_of_disjoint_rows",
+    ],
 }
 VERSION = "4.33.1"
 REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"

@@ -8,29 +8,6 @@ namespace OrdinalRay
 
 universe u v w
 
-/-- A palette escaping every J-indexed family supplies a color at each earlier-neighbor set. -/
-theorem available_of_indexed_enumeration {V : Type u} {C : Type v} {J : Type w} (base : C)
-    (avoid : ∀ f : J → C, ∃ c : C, ∀ n, c ≠ f n)
-    (rel : V → V → Prop) (edge : V → V → Prop)
-    (enumerate : ∀ x, J → Option { y : V // rel y x ∧ edge x y })
-    (covers : ∀ x y (hy : rel y x) (e : edge x y), ∃ n, enumerate x n = some ⟨y, hy, e⟩) :
-    ∀ x (prev : ∀ y, rel y x → C), ∃ c : C,
-      ∀ y (hy : rel y x), edge x y → c ≠ prev y hy := by
-  intro x prev
-  let colors (n : J) : C := match enumerate x n with
-    | none => base
-    | some z => prev z.val z.property.left
-  cases avoid colors with
-  | intro c hc =>
-    refine ⟨c, ?_⟩
-    intro y hy e
-    cases covers x y hy e with
-    | intro n hn =>
-      have eq : colors n = prev y hy := by
-        change (match enumerate x n with | none => base | some z => prev z.val z.property.left) = _
-        rw [hn]
-      exact fun same => hc n (same.trans eq.symm)
-
 /-- Apply a finite word of edge labels, with the leading label applied last. -/
 def followWord {V : Type u} {J : Type w} (step : V → J → Option V) (i : V) : List J → Option V
   | [] => some i
@@ -117,7 +94,6 @@ theorem boolean_coloring_of_indexed_edges {V : Type u} {J : Type w}
 
 end OrdinalRay
 
-#print axioms OrdinalRay.available_of_indexed_enumeration
 #print axioms OrdinalRay.color_indexed_map
 #print axioms OrdinalRay.indexed_boolean_sequences_escape
 #print axioms OrdinalRay.boolean_coloring_of_indexed_edges
