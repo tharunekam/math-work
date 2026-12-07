@@ -30,7 +30,7 @@ theorem blocks (p q P Q k B m₀ : Nat) (qpos : 0<q) (two : 2≤k)
   have strict : (Q*k^3)*(p*j^3)<(Q*k^3)*(q*a j) := by
     calc (Q*k^3)*(p*j^3) = (p*Q)*(k*j)^3 := by rw [Nat.mul_pow]; ac_rfl
          _ ≤ (p*Q)*((k+1)*i)^3 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left scaled 3)
-         _ = (p*Q*(k+1)^3)*i^3 := by rw [Nat.mul_pow,Nat.mul_assoc]
+         _ = (p*Q*(k+1)^3)*i^3 := by rw [Nat.mul_pow]; ac_rfl
          _ ≤ (P*q*k^3)*i^3 := Nat.mul_le_mul_right _ margin
          _ = (q*k^3)*(P*i^3) := by ac_rfl
          _ < (q*k^3)*(Q*a i) := Nat.mul_lt_mul_of_pos_left price pos
