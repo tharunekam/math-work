@@ -1,0 +1,44 @@
+{
+  "source_commit": "146926a6fc55809b1a83e501577f43fd9765812f",
+  "source_path": "research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/",
+  "inputs": {
+    "Weight286Covariance.lean": "ec742872b29905a386cf8d95cecff253b8a7927d1a71bb436dae8c8ab0f2f480",
+    "Weight286CovarianceAudit.lean": "b3efabb87a01b446e26d4b1a9f8dc6d9e873e749bcda1de097c6b6287c92bc8e"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Weight286Covariance.olean",
+        "Weight286Covariance.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Weight286CovarianceAudit.lean"
+      ],
+      "stdout": "'Weight286Covariance.two_outer_has_zero_minor' depends on axioms: [propext]\n'Weight286Covariance.determinants' depends on axioms: [propext]\n'Weight286Covariance.no_two_outer' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0
+    }
+  ],
+  "olean_sha256": "4331fb6ff4fdaec2ea9e5dcb53b12b8a701b9799f28e8c3e5458c0cc2bbdc143"
+}
