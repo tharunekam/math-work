@@ -114,7 +114,7 @@ function prescribedRoots(ordinary,exterior) {
   for(let i=1;i<records.length;i++)if(records[i][0]===records[i-1][0])throw Error("duplicate prime");
   return {degrees:deg,exponent:E.toString(),records};
 }
-function analyze(T,all,ordinary) {
+function analyze(T,all,ordinary,usePowerGrids) {
   const coarse=ordinary.filter(r=>T%r[1]===0);
   const n=T*T, live=new Float64Array(n);
   let opening=0;
@@ -138,13 +138,13 @@ function analyze(T,all,ordinary) {
     }
   }
   for (let q=41; q<=2000; q+=2) {
-    if (q!==59 && least[q]===q && !small.has(q)) small.set(q,[]);
+    if (usePowerGrids && q!==59 && least[q]===q && !small.has(q)) small.set(q,[]);
   }
   for (const [q,rows] of small) {
     const active=new Uint16Array(n);
     for (const [h,a,b,c] of rows) linePairs(T,h,a,b,c,(x,y,i)=>active[i]++);
     for (let i=0; i<n; i++) {
-      if (!live[i]) continue;
+      if (!live[i] || (!active[i] && !usePowerGrids)) continue;
       assert(active[i]<=q+1);
       live[i]=ceilProduct(live[i],q*q-1-active[i]*(q-1),q*q);
     }
@@ -194,13 +194,15 @@ if (args[0]==="--roots") {
   assert.equal(hash.digest("hex"),fact.root_receipt.records_sha256);
   console.log("Verified root, multiplier and local character at",r.records.length,"distinct primes.");
 } else {
-  const T=args.length?Number(args[0]):null;
-  if (T!==null) assert(fact.covered.some(r=>r.T===T));
-  for (const saved of fact.covered) {
+  const usePowerGrids=!args.includes("--ordinary");
+  const raw=args.find(v=>v!=="--ordinary"),T=raw===undefined?null:Number(raw);
+  const receipts=usePowerGrids?fact.covered:fact.original_progression;
+  if (T!==null) assert(receipts.some(r=>r.T===T));
+  for (const saved of receipts) {
     if (T!==null && saved.T!==T) continue;
     const all=outside.concat(selectExtra(conditional,saved.T));
-    const result=analyze(saved.T,all,fact.ordinary_rows);
+    const result=analyze(saved.T,all,fact.ordinary_rows,usePowerGrids);
     assert.deepEqual(result,saved);
-    console.log("T =",saved.T,"whole-plane algebraic/affine lower bound",saved.covered_lower);
+    console.log("T =",saved.T,"whole-plane lower bound",saved.covered_lower);
   }
 }
