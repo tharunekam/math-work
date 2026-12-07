@@ -1,0 +1,10 @@
+D=299856261311; C=-(27*D^2+1)/4; M=ellinit([0,0,1,0,C]); G=[285979449,4773017430913];
+if(C!=-606917997770022329211367||!ellisoncurve(M,G)||gcd(M.disc,10)!=1,error("model or seed"));
+R=ellrank(M,0,[G]);print("rank ",R);if(R[1]!=1||R[2]!=1||elltors(M)[1]!=1,error("rank or torsion"));
+ss=4*G[1];tt=8*G[2]+4; U=(36*D+tt)/(6*ss);V=(36*D-tt)/(6*ss);
+if([U,V]!=[49953/7,-27934/7]||U^3+V^3!=D,error("generator normalization"));print("cube sum ",[U,V]);
+if(ellcard(M,2)!=3||ellcard(M,5)!=6||G[1]%2!=1||G[2]%2!=1,error("ordered reductions"));
+if(2^3%5!=(-2)%5||2^3/(Mod(27,5)*D^2)!=Mod(4,5),error("two-torsion x or q"));
+print("order-two polynomial at 5 ",vector(5,i,((i-1)^3+3*(i-1)+3)%5));print("surface values at 5 ",vector(5,i,((i-1)^3-(i-1))%5));
+if(sum(i=0,4,(i^3+3*i+3)%5==0)||sum(i=0,4,(i^3-i+210768)%5==0),error("false local exclusion"));
+print("diagonal rank and all finite checks passed");
