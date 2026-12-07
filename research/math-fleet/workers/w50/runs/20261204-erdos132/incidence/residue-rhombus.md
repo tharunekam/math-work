@@ -1,0 +1,7 @@
+# Residue rhombus and midpoint witness
+
+If four cyclic edges belong to one light coarse class, fewer than two exact rare labels forces their four squared lengths to coincide at t. For the opposite squared lengths u,v, the doubled anchored Gram determinant is 2uv(4t-u-v). In the real plane it vanishes. Distinct opposite sites imply uv ≠ 0, hence u+v=4t. Moreover the square norm of a+c-b-d is 4t-u-v, so the midpoints coincide. At every fifth site e one has 2(Dae+Dce-Dbe-Dde)=u-v. Both identities descend to the exact label ring and survive every ring homomorphism. A violation of either in a residue ring certifies two rare labels. This handles a light cycle without requiring a light triangle or any residue-coordinate realization.
+
+The source is an ungraded research candidate; no claim of universal existence of a witness, no canonical filing, and no claim to the externally established asymptotic result. Opposite distances must be nonzero in the original ring, not necessarily in the residue ring. The replay enumerates all 5- and 6-subsets of the 4×4 integer grid, all three unoriented Hamilton cycles of each four-site subset, six coarse moduli, and four residue moduli. The midpoint-only statistic counts configurations containing such a cycle, not configurations necessarily unavailable to every diagonal test.
+
+Replay: {"configurations":12376,"cycles":425880,"gramChecks":425880,"equalCycles":1716,"midpointChecks":10032,"lightCycles":26070,"certificates":8150,"midpointOnlyCertificates":1044,"extraOverLightCount":222,"failures":0}
