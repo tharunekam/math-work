@@ -1,0 +1,19 @@
+# Independent complete signed distance spectrum from exact low charts and a small tail
+
+The inputs are a modulus n≥3 and a nonnegative cutoff M. There is no diameter, reference coefficient or previously computed rank in the algorithm. For each finite projective first-column line choose a determinant-one matrix L taking e₁ there. Each projective matrix in that chart is uniquely
+
+    L [[u⁻¹,k],[0,u]],   u ∈ (ℤ/n)×/{±1},   k ∈ ℤ/n.
+
+Run the marked integral halfword join through cutoff M. Add each known distance to its exact projective histogram. Retain just the actual projective matrices whose entries in the chart table exceed M, inserting both mirror lines where distinct. The first two canonical charts simultaneously record distances to T^k and ST^k when these are within cutoff. Distinct chart coordinates are disjoint. No arithmetic identification is inferred from a comparison of histograms.
+
+The retained matrices form exactly P\B_M for P=SL₂(ℤ/n)/{±I}. Every retained vertex with a marked neighbor outside this finite table has exact distance M+1. Starting with precisely those vertices, breadth-first traversal *within the retained table* assigns every remaining vertex its exact distance: a shortest path from the identity crosses the cutoff layer, and conversely an in-table path from a verified M+1 point is an actual path in the marked group. This recovers all projective coefficients and every previously unknown pure or rotated translation distance. The exact original signed coefficients then follow from
+    
+    h^G_d = 2 h^P_d + #{k : 1+dist_P(ST^k)=d} − #{k : dist_P(T^k)=d}.
+
+Indeed a nonpure projective matrix has a shortest word with a rotation, whose two signed lifts cost the same. A positive pure translation lift has height dist_P(T^k); its negative lift has height 1+dist_P(ST^k), as proved in the earlier pure-sign classification. The code verifies the two total group orders and the identity count.
+
+**Operation and storage bounds.** In the range of the tested code the integral halfword ball has O(φ^r) elements. There are n^{1+o(1)} finite projective lines; each complete output chart has n·φ_Euler(n)/2 cells. Across *all* output lines a fixed left/right halfword pair (P,Q) can be joined on only one first-column line, namely that of PQ⁻¹. Consequently the sum of pair visits is O(φ^M), even when individual projective directions load unevenly. In unit-cost arithmetic with standard dictionary access this gives time O(n^{3+o(1)}+n^{1+o(1)}φ^(M/2)+φ^M) and space O(n^{2+o(1)}+φ^(M/2)+|P\B_M|), apart from output and integer word-size factors. An implementation using ordered dictionaries incurs logarithmic factors.
+
+The W248 all-level median estimate (9.223+o(1))log n and signed vertex expansion at least .0957−.108·|U|/|G| give a concrete time/space tradeoff. For any fixed density ε>0, expansion at least .0417 up to the median yields a tail of size ≤ε|G| within O_ε(1) more steps. After that each further tail contracts by a factor at least 1+.0957−.108ε. A projective point beyond M has both signed lifts beyond M. Writing τ=log(1.0957), μ=9.223 and c=(3+μτ)/(τ+(log φ)/2)=11.57509…, cutoff M≈c log n balances the half-ball size and the tail exponent as ε→0. The result is O(n^(2.786+o(1))) words of working memory and O(n^(5.571+o(1))) arithmetic time for this all-spectrum construction. These are time/space bounds for this concrete method, without any claim of complexity optimality. The median and expansion estimates are the project research result at fc0f75a225a87945e068b92cf4285af1b7accaaf.
+
+The JavaScript exact kernel is in the verified finite range n≤1200, M≤50 of the preceding halfword implementation. The full procedure uses genuine original four-mark distances; as a cross-check an independent original BFS verifies every signed rank for every n=3,…,31 at cutoffs 4,7,10. The finite computations do not settle the unrestricted all-modulus conjecture.
