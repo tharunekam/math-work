@@ -1,0 +1,54 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:07:01.694426+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "ShiftedArcGeometry.lean": "42b465b1921c532d5f9e2d2bfc41075a74f9bc94d358c593f5bf1c7d13c669b5",
+    "ArcEdgeBudget.lean": "4553d1b5aafe053e3c4cfeca00b3d8fdf2d860eeaa3faa4ef66280de6eb51adb",
+    "ArcEdgeAudit.lean": "c8c4f7c2bfbc22df88f456c96833780de231c9d2edbb4984ca9444dcdbdf4ce4"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "ShiftedArcGeometry.olean",
+        "ShiftedArcGeometry.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "c7903a8637c1bba788d81c67629d9380e3e9270fa211d86a29a6f94bd0bf0190"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "ArcEdgeBudget.olean",
+        "ArcEdgeBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "38ce82d3171805b091cd0cbce211e1cb02680943310aff821ab492ceaa37273e"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "ArcEdgeAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.ShiftedArcGeometry.adjacent_congr' depends on axioms: [propext, Quot.sound]\n'Erdos39.ShiftedArcGeometry.rank_from_increment' depends on axioms: [propext, Quot.sound]\n'Erdos39.ShiftedArcGeometry.slot_injective' depends on axioms: [propext, Quot.sound]\n'Erdos39.ShiftedArcGeometry.separated_ranks' depends on axioms: [propext, Quot.sound]\n'Erdos39.ShiftedArcGeometry.forbidden_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShiftedArcGeometry.edgeCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

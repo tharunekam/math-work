@@ -1,5 +1,6 @@
 prelude
 import Arc122Arithmetic
+import StationaryDigit
 import Init.Omega
 import Init.Data.Int.Pow
 
@@ -42,27 +43,27 @@ def p : Nat := 775000000000019
 def c : Nat := 376000000000000
 def old : Nat := 322000000000000
 
-private structure Site where
+structure Site where
   center : Int
   b : Int
   k : Int
   low : Int
   high : Int
 
-private def site : Nat → Site
+def site : Nat → Site
   | 0 => ⟨775000000000019, 1, 4, -6274605, 6274605⟩
   | 1 => ⟨193750000000005, 3, 1, -8638579, 8638579⟩
   | 2 => ⟨387500000000009, -3, 2, -40000000, 10000000⟩
   | 3 => ⟨581250000000014, -1, 3, -90000000, 10000000⟩
   | _ => ⟨0,0,0,0,0⟩
 
-private structure Piece where
+structure Piece where
   region : Nat
   low : Int
   high : Int
   turn : Int
 
-private def piece : Nat → Piece
+def piece : Nat → Piece
   | 0 => ⟨0, -6274605, -1, 0⟩
   | 1 => ⟨0, 0, 6274605, 0⟩
   | 2 => ⟨1, -8638579, -1, 0⟩
@@ -137,6 +138,21 @@ private instance (i : Nat) : Decidable (siteFits i) := by unfold siteFits; dsimp
 theorem four_sites (i : Nat) (hi : i < 4) : siteFits i := by
   have hc : allBelow (fun i => decide (siteFits i)) 4 = true := by decide
   exact of_decide_eq_true (from_allBelow hc hi)
+
+/-- Every integer in every certified piece is eligible in the physical
+window for its region. The origin is the polynomial at the center. -/
+theorem every_piece_eligible (i : Nat) (hi : i < 32) (t : Int)
+    (hl : (piece i).low ≤ t) (hu : t ≤ (piece i).high) :
+    let a := (site (piece i).region).center
+    (StationaryDigit.value 1 (a+t)-StationaryDigit.value 1 a) % (2*(p:Int)) < (c:Int) := by
+  obtain ⟨hr, _, _, _, hside, _, hlo, hhi, _, _⟩ := pieces i hi
+  let s := site (piece i).region
+  have hcenter : 8*s.center+1 = s.k*(2*(p:Int))+s.b := by
+    rw [← Int.mul_assoc,Int.mul_comm s.k 2]
+    exact (four_sites (piece i).region hr).1
+  change (StationaryDigit.value 1 (s.center+t)-StationaryDigit.value 1 s.center) % _ < _
+  rw [StationaryDigit.centered hcenter]
+  exact StationaryDigit.window hl hu hside (by decide : (c:Int) ≤ 2*(p:Int)) hlo hhi
 
 private def firstShort : Nat := 6274606
 private def shortLen (j : Nat) := (quota j-1)*(2*p)/c+1

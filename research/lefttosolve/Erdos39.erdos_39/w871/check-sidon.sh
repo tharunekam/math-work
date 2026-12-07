@@ -12,6 +12,9 @@ git rev-parse HEAD
 git -C .lake/packages/mathlib rev-parse HEAD
 lean --version
 export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+python3 "$src/check_core.py" "$(git -C "$GITHUB_WORKSPACE/research" rev-parse HEAD)" \
+  --repo "$GITHUB_WORKSPACE/research" --lean "$(lean --print-prefix)/bin/lean" > "$receipts/core-kernel.json"
+python3 "$src/lifted_horizon.py" > "$receipts/lifted-124.txt"
 failed=0
 modules=(DifferenceAvoidance SeparatedUnion GreedyExtension WindowPacking PrimeBlocks HalfPrimeBlocks RulerBlocks SeedBlocks BandNumbers Finite113 RankTransfer FiniteCodec CodedFinite113 CodecLowerBound CyclicWindow)
 for module in "${modules[@]}"; do

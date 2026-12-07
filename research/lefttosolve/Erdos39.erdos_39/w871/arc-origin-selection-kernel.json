@@ -1,0 +1,34 @@
+{
+  "scope": "Finite selection from explicitly listed arc origins. The code erases an endpoint from each listed bad edge, double-counts a Boolean eligibility mask, bounds edge incidences using an injective slot code, then takes an exact quota. The arithmetic geometry inputs remain hypotheses.",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source": "ArcOriginSelection.lean",
+  "source_sha256": "51c728c7ac2b0504d854b04327883cdad8bd1ee1852a0e067edd997e60a93068",
+  "compiled_olean_sha256": "741ed090b08eb9cbb87234c2b862039d78101b7a242bbec0c85d6d24df3bb23d",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "compile": {
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-DwarningAsError=true",
+      "-o",
+      "ArcOriginSelection.olean",
+      "ArcOriginSelection.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "audit": {
+    "input": "prelude\nimport ArcOriginSelection\n\n#print axioms Erdos39.ArcOriginSelection.prune_independent\n#print axioms Erdos39.ArcOriginSelection.prune_cost\n#print axioms Erdos39.ArcOriginSelection.terminal_selection\n#print axioms Erdos39.ArcOriginSelection.terminal_vertex_incidences\n#print axioms Erdos39.ArcOriginSelection.terminal_edge_incidences\n#print axioms Erdos39.ArcOriginSelection.select_exact_quota\n#eval Erdos39.ArcOriginSelection.prune [3,7,9,12,13] [(7,9),(7,12),(12,13)]\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-DwarningAsError=true",
+      "ArcOriginSelectionAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.ArcOriginSelection.prune_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ArcOriginSelection.prune_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ArcOriginSelection.terminal_selection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ArcOriginSelection.terminal_vertex_incidences' depends on axioms: [propext, Quot.sound]\n'Erdos39.ArcOriginSelection.terminal_edge_incidences' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ArcOriginSelection.select_exact_quota' depends on axioms: [propext, Classical.choice, Quot.sound]\n[3, 9, 13]\n",
+    "stderr": ""
+  }
+}

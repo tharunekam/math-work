@@ -6,7 +6,9 @@ For scales 0 through 71 use the greedy, ordinary-ruler and cyclic-ruler prefix d
 
 ## A parity check on rank differences
 
-Let $p=775,000,000,000,019$, $M=2p$, $c=376,000,000,000,000$ and $F(i)=4i^2+i$. The replay proves $p$ prime by recursive Lucas certificates. Its witness at $p$ is 2, with $p-1=2\cdot13\cdot91,139\cdot327,057,487$.
+Let $p=775,000,000,000,019$, $M=2p$, $c=376,000,000,000,000$ and $F(i)=4i^2+i$. The replay proves $p$ prime by recursive Lucas certificates. The native Lean kernel independently certifies the same prime by a chain of large multiplicative orders. [Lean primality certificate](LiftedPrime.lean)
+
+The integer replay’s witness at $p$ is 2, with $p-1=2\cdot13\cdot91,139\cdot327,057,487$.
 
 A block uses an origin $u\pmod M$ and width $w\le c<p$. For $0\le i<M$ retain only digits $z_i=(F(i)-u)\bmod M<w$, and give rank $i$ the mark $ci+z_i$. The two ranks $i,i+p$ of a class modulo $p$ have polynomial residues separated by $p\pmod M$. At most one lift of a class lies in the chosen arc. Once a block selects a class, no later block uses that class. Translation of the whole block preserves its differences.
 
@@ -70,4 +72,4 @@ E(x)=491x+123+(-1)^j j.
 $$
 The low digit lies in $[0,245]$. Thus $E$ is strictly increasing, and exactly $k_j$ images lie in the dilated interval $[491\cdot2^j,491\cdot2^{j+1})$. The single image set has **742,200,785,480,940** distinct positive integers. It is Sidon by the bounded assembly theorem at $J=123$. That theorem decodes equal pair sums into equal ordinary sums and equal unordered dyadic labels, then uses uniqueness of the within-block differences to recover the unordered pair of summands. Its hypotheses here follow from the joint finite construction. [Lean assembly theorem](BoundedSidonAssembly.lean)
 
-The [exact-arithmetic replay](lifted_horizon.py) verifies the complete 124-scale schedule beside the existing prefix files. The capacity and construction arguments above establish the finite statement. A complete Lean theorem constructing the family remains pending.
+The [exact-arithmetic replay](lifted_horizon.py) verifies the complete 124-scale schedule beside the existing prefix files. The capacity and construction arguments above establish the finite statement. The pinned kernel checks all 124 quotas, the unwrapped intervals, the 23 short-window inequalities, all 25 terminal capacities and their minimum slack. The kernel verifies every integer in each of the 32 stationary intervals and recovers both endpoints of any coincident pair in a disjoint class allocation. An injective code counts the bad adjacent pairs at terminal scales, and finite averaging constructs a list of exactly the required number of surviving vertices from the incidence totals. Constructing the block family in Lean remains open. [Arithmetic proof](Arc123Arithmetic.lean) · [Endpoint uniqueness](TwoLiftAllocation.lean) · [Independent arithmetic review](lifted-independent-check.json)

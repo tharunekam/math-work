@@ -1,0 +1,54 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:04:41.220613+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "SignedDyadicTags.lean": "35cc85fba00533ee53ad7ca166a018fa380da364092281b5a0cb498b386293cd",
+    "BoundedDyadicCodec.lean": "0143975acf9526e05e1782903c06f209a38b2eee57c253df07f4852f9f0537ef",
+    "NativeCodecAudit.lean": "6c1645d7b93afb5de7464bb77f2a7c3325e80211e60ecca533a9af29bbd95a78"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "SignedDyadicTags.olean",
+        "SignedDyadicTags.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "96f96f2fd8bf59c6eed2116c1e39d9f053c270b1a7288e6b17ad12c222c5ae3d"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "BoundedDyadicCodec.olean",
+        "BoundedDyadicCodec.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "915675f7738ff3f9f3e4a1ea46a6a0dd1154c7cd02c7580f2dbe80c2dc280bff"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "NativeCodecAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.SignedDyadicTags.tag_injective' depends on axioms: [propext, Quot.sound]\n'Erdos39.SignedDyadicTags.adjacent_tag_sums_ne' depends on axioms: [propext, Quot.sound]\n'Erdos39.SignedDyadicTags.recover' depends on axioms: [propext, Quot.sound]\n'Erdos39.BoundedDyadicCodec.decode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.BoundedDyadicCodec.scale122' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ]
+}

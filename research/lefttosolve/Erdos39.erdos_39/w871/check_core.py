@@ -1,0 +1,117 @@
+"""Replay the W871 core proofs from the exact requested research revision."""
+import argparse
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+SRC = "research/lefttosolve/Erdos39.erdos_39/w871"
+PIN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
+TARGETS = {
+    "SparseAnchor": ("Erdos39.SparseAnchor", ["triple_on_window", "far_index"]),
+    "SignedDyadicTags": ("Erdos39.SignedDyadicTags", ["tag_injective", "adjacent_tag_sums_ne", "recover"]),
+    "ValuationCapacity": ("Erdos39.ValuationCapacity",
+                          ["marks_le_capacity", "product_le_binary_width", "no_scale_29_assignment"]),
+    "Arc122Arithmetic": ("Erdos39.Arc122Arithmetic",
+                         ["quota_spec", "cyclic_rows", "cyclic_order", "square_intervals",
+                          "starter_spans", "short_rows", "full_rows", "totals"]),
+    "BoundedDyadicCodec": ("Erdos39.BoundedDyadicCodec", ["decode", "scale122"]),
+    "BoundedSidonAssembly": ("Erdos39.BoundedSidonAssembly", ["encoded_is_sidon"]),
+    "BinaryResidues": ("Erdos39.BinaryResidues",
+                       ["count_asTrie", "fits_actual", "product_le_power", "no_actual_scale_29_assignment"]),
+    "ShiftedArcGeometry": ("Erdos39.ShiftedArcGeometry",
+                           ["rank_from_increment", "slot_injective", "separated_ranks", "forbidden_adjacent"]),
+    "StationaryDigit": ("Erdos39.StationaryDigit", ["window", "centered"]),
+    "Arc123Arithmetic": ("Erdos39.Arc123Arithmetic",
+                         ["quota_spec", "pieces", "four_sites", "every_piece_eligible", "short_windows", "rank_pools", "full_windows", "totals"]),
+    "ArcEdgeBudget": ("Erdos39.ShiftedArcGeometry", ["edgeCode_injective"]),
+    "TwoLiftGap": ("Erdos39.TwoLiftGap", ["recover_lifted"]),
+    "TwoLiftEndpoints": ("Erdos39.TwoLiftGap", ["endpoint_classes_coprime", "endpoint_classes_prime"]),
+    "TwoLiftAllocation": ("Erdos39.TwoLiftGap", ["unique_lift", "allocated_pair_unique"]),
+    "PrimeOrderKernel": ("Erdos39.PrimeOrderKernel", ["large_order_certificate"]),
+    "PrimeOrderFacts": ("Erdos39.PrimeOrderFacts", ["small_prime", "first_power", "second_power", "third_power"]),
+    "LiftedPrime": ("Erdos39.LiftedPrime", ["prime", "actual_pair_unique"]),
+    "TwoLiftEdgeBudget": ("Erdos39.TwoLiftEdge", ["edgeCode_injective"]),
+    "ArcOriginSelection": ("Erdos39.ArcOriginSelection",
+                           ["terminal_selection", "terminal_vertex_incidences", "terminal_edge_incidences",
+                            "select_exact_quota"]),
+    "Horizon123Encoding": ("Erdos39.Horizon123Encoding", ["parameters", "encode_injective", "coded_band"]),
+    "InfiniteGreedy": ("Erdos39.InfiniteGreedy",
+                       ["mark_bounds", "mark_increasing", "range_sidon", "infinite_sidon_cubic", "cubic_cutoff"]),
+    "SparseAnchorRatio": ("Erdos39.SparseAnchor",
+                          ["eventual_relative_step", "schedule_for_budget", "exists_anchors"]),
+}
+
+
+def replay(repo, revision, lean, modules):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", repo, *args])
+
+    commit = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
+    version = subprocess.check_output([lean, "--version"], text=True).strip()
+    if PIN not in version or "version 4.33.1," not in version:
+        raise ValueError(f"unexpected Lean compiler: {version}")
+    receipt = {"scope": "Standalone core theorems for the Erdos 39 research branch.",
+               "source_commit": commit, "lean_version": version,
+               "environment": {"LEAN_PATH": "."}, "sha256": {}, "runs": []}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        env = dict(os.environ, LEAN_PATH=".")
+        def run(*args):
+            proc = subprocess.run([lean, *args], cwd=work, env=env, capture_output=True, text=True)
+            receipt["runs"].append({"argv": [lean, *args], "exit_code": proc.returncode,
+                                    "stdout": proc.stdout, "stderr": proc.stderr})
+            if proc.returncode:
+                sys.stderr.write(proc.stdout + proc.stderr)
+                raise RuntimeError(f"Lean exited with code {proc.returncode}: {args[-1]}")
+            return proc.stdout
+
+        declarations = []
+        for mod in modules:
+            filename = mod + ".lean"
+            src = git("show", f"{commit}:{SRC}/{filename}")
+            if re.search(rb"\b(?:sorry|admit|axiom|native_decide)\b", src):
+                raise ValueError(f"forbidden proof declaration or placeholder in {filename}")
+            (work / filename).write_bytes(src)
+            receipt["sha256"][filename] = hashlib.sha256(src).hexdigest()
+            run("-DwarningAsError=true", "-o", mod + ".olean", filename)
+            namespace, names = TARGETS[mod]
+            declarations.extend(namespace + "." + name for name in names)
+        audit = ["prelude", *("import " + m for m in modules),
+                 *("#print axioms " + decl for decl in declarations)]
+        receipt["audit_source"] = "\n".join(audit) + "\n"
+        (work / "Audit.lean").write_text(receipt["audit_source"])
+        reports = run("-DwarningAsError=true", "Audit.lean").splitlines()
+        for decl in declarations:
+            prefix = f"'{decl}' depends on axioms: "
+            if f"'{decl}' does not depend on any axioms" in reports:
+                continue
+            for line in reports:
+                if line.startswith(prefix + "[") and line.endswith("]"):
+                    if set(line[len(prefix)+1:-1].split(", ")) <= ALLOWED:
+                        break
+            else:
+                raise ValueError(f"unrecognized axiom report for {decl}")
+    return receipt
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("revision", help="a local Git revision with the research sources")
+    parser.add_argument("--repo", default=".", help="the math-work checkout")
+    parser.add_argument("--lean", default="lean", help="Lean 4.33.1 executable")
+    parser.add_argument("--modules", nargs="+", choices=TARGETS, default=list(TARGETS),
+                        help="in dependency order, including required imports")
+    args = parser.parse_args()
+    exe = shutil.which(args.lean)
+    if exe is None:
+        parser.error(f"compiler unavailable: {args.lean}")
+    result = replay(args.repo, args.revision, str(Path(exe).absolute()), args.modules)
+    print(json.dumps(result, ensure_ascii=False, indent=2))

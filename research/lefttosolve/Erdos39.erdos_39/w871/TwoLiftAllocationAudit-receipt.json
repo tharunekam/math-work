@@ -1,0 +1,68 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:18:18.921606+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "TwoLiftGap.lean": "e8d70fed905e93d8ab3d15d77697d696a55a8480eada3964f194b668bca95244",
+    "TwoLiftEndpoints.lean": "ad94d73d7569ec289d3022e0161e328c1240f917b4554347b4733d2fbd969874",
+    "TwoLiftAllocation.lean": "00317648d1f84a11749c49b710a192624ab743ef0656664f8f3437ce16d2e1d0",
+    "TwoLiftAllocationAudit.lean": "5d7103fa2d73a30f2efd47df2386d036dda7a5f23b9253bdced5847489b75fa8"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftGap.olean",
+        "TwoLiftGap.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "3aa837091efd0c20a9a7054043025912722492446ef8349307d51576c1bd309f"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftEndpoints.olean",
+        "TwoLiftEndpoints.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "b168879996343ec2901b5c23b307113ebcab4237d7fbc27f79672ab247310a06"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftAllocation.olean",
+        "TwoLiftAllocation.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "e0e6a8ad62d6f2f758871fa3cbdc340babcd077a62e534369ee2b26d1f0fa8d1"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "TwoLiftAllocationAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.TwoLiftGap.recover_lifted' depends on axioms: [propext, Quot.sound]\n'Erdos39.TwoLiftGap.endpoint_classes_coprime' depends on axioms: [propext, Quot.sound]\n'Erdos39.TwoLiftGap.endpoint_classes_prime' depends on axioms: [propext, Quot.sound]\n'Erdos39.TwoLiftGap.unique_lift' depends on axioms: [propext, Quot.sound]\n'Erdos39.TwoLiftGap.allocated_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

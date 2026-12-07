@@ -1,0 +1,54 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:14:04.308769+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "TwoLiftGap.lean": "e8d70fed905e93d8ab3d15d77697d696a55a8480eada3964f194b668bca95244",
+    "Horizon123Encoding.lean": "05d9df011bedfdd9acd6fb7b6491f47d1294bad43be6bfabaffb51c281d63bf4",
+    "Horizon123CodecAudit.lean": "083b57bed560e15a512ace9d1557c7e414831d7921e339600d45c92519c83d4b"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftGap.olean",
+        "TwoLiftGap.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "3aa837091efd0c20a9a7054043025912722492446ef8349307d51576c1bd309f"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Horizon123Encoding.olean",
+        "Horizon123Encoding.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "4bf2693988d84757098958906aa77a55e8583168c00be1913157b5ca91893986"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "Horizon123CodecAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.TwoLiftGap.recover_lifted' depends on axioms: [propext, Quot.sound]\n'Erdos39.Horizon123Encoding.parameters' does not depend on any axioms\n'Erdos39.Horizon123Encoding.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.Horizon123Encoding.coded_band' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

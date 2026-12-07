@@ -1,0 +1,40 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:22:52.360798+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "TwoLiftEdgeBudget.lean": "58eef8803979e9e5292d345e6804789189431997bb3657ea670d94caabdad711",
+    "TwoLiftEdgeBudgetAudit.lean": "b6d6978561765032888da2e66d0b0aec68807cee229d669d2ee32177dcce7b71"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftEdgeBudget.olean",
+        "TwoLiftEdgeBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "3dbcbc5664c33dee213a07161837f10e3b68e7013a39ca1777384e4164380ed4"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "TwoLiftEdgeBudgetAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.TwoLiftEdge.edgeCode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TwoLiftEdge.edgeCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
