@@ -1,0 +1,54 @@
+$ lean -j1 -o WilsonPatchWeakLimit.olean WilsonPatchWeakLimit.lean
+WilsonPatchWeakLimit.lean:33:2: error: Type mismatch
+  fun h => Subtype.map ?m.26 h ⟨wilsonLaw g l β haar, ⋯⟩
+has type
+  (∀ (a : Measure (Configuration g l)), IsProbabilityMeasure a → ?m.15 (?m.26 a)) → Subtype ?m.15
+but is expected to have type
+  ProbabilityMeasure (Fin m → ↥g.image)
+WilsonPatchWeakLimit.lean:34:48: error: Application type mismatch: The argument
+  Measurable.aemeasurable (patch_measurable x d)
+has type
+  AEMeasurable (patchMap x d) ?m.24
+but is expected to have type
+  Measure (Configuration g l) → ?m.13
+in the application
+  Subtype.map ⋯
+WilsonPatchWeakLimit.lean:64:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ProbabilityMeasure (Fin m → ↥g.image))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+WilsonPatchWeakLimit.lean:66:2: error: Tactic `apply` failed: failed to assign synthesized instance
+
+g : GaugeGroup
+haar : Measure ↥g.image
+inst✝¹ : IsProbabilityMeasure haar
+inst✝ : haar.IsOpenPosMeasure
+m : ℕ
+β : ℕ → ℝ
+run : Tendsto β atTop atTop
+l : ℕ → ℕ+
+x : (n : ℕ) → Fin m → Site (l n)
+d : ℕ → Fin m → Directions
+this : SecondCountableTopology ↥g.image
+⊢ Tendsto (fun n => patchLaw haar (β n) (l n) (x n) (d n)) atTop (𝓝 ⟨Measure.dirac fun x => 1, ⋯⟩)
+WilsonPatchWeakLimit.lean:83:29: error: elaboration function for `Mathlib.Tactic.superscriptTerm` has not been implemented
+  ᵇ
+WilsonPatchWeakLimit.lean:85:5: error(lean.unknownIdentifier): Unknown identifier `patch_law_weak_limit`
+WilsonPatchWeakLimit.lean:80:36: error: unsolved goals
+g : GaugeGroup
+haar : Measure ↥g.image
+inst✝¹ : IsProbabilityMeasure haar
+inst✝ : haar.IsOpenPosMeasure
+m : ℕ
+β : ℕ → ℝ
+run : Tendsto β atTop atTop
+l : ℕ → ℕ+
+x : (n : ℕ) → Fin m → Site (l n)
+d : ℕ → Fin m → Directions
+F : (Fin m → ↥g.image) → ℂ
+cont : Continuous F
+this✝ : SecondCountableTopology ↥g.image
+this : CompactSpace ↥g.image
+f : (Fin m → ↥g.image) → sorry := sorry
+⊢ Tendsto (fun n => ∫ (U : Configuration g (l n)), F (patchMap (x n) (d n) U) ∂wilsonLaw g (l n) (β n) haar) atTop
+    (𝓝 (F fun x => 1))

@@ -1,0 +1,46 @@
+$ lean -j1 -o WilsonQuantizedCells.olean WilsonQuantizedCells.lean
+WilsonQuantizedCells.lean:50:4: error: Tactic `apply` failed: could not unify the conclusion of `@Measurable.subtype_mk`
+  Measurable fun x => ⟨?f x, ⋯⟩
+with the goal
+  Measurable (bucket M)
+
+Note: The full type of `@Measurable.subtype_mk` is
+  ∀ {α : Type ?u.10} {β : Type ?u.9} {m : MeasurableSpace α} {mβ : MeasurableSpace β} {p : β → Prop} {f : α → β},
+    Measurable f → ∀ {h : ∀ (x : α), p (f x)}, Measurable fun x => ⟨f x, ⋯⟩
+
+g : GaugeGroup
+M : ℕ
+⊢ Measurable (bucket M)
+WilsonQuantizedCells.lean:58:86: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace ↥(UnitaryRepresentation g.n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+WilsonQuantizedCells.lean:58:58: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace ↥(UnitaryRepresentation g.n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+WilsonQuantizedCells.lean:78:6: error: linarith failed to find a contradiction
+g : GaugeGroup
+M : ℕ
+hM : 0 < M
+a b : ↥g.image
+h : code M a = code M b
+i j : Fin (g.n + 1)
+z : ℂ := ↑↑a i j
+w : ℂ := ↑↑b i j
+za : ‖z‖ ≤ 1
+wb : ‖w‖ ≤ 1
+sq : code M a i j = code M b i j
+hr : |z.re - w.re| ≤ 1 / ↑M
+hi : |z.im - w.im| ≤ 1 / ↑M
+a✝ : 2 / ↑M < |z.re - w.re| + |z.im - w.im|
+⊢ False
+failed
+WilsonQuantizedCells.lean:92:31: error: Application type mismatch: The argument
+  full
+has type
+  μ.real univ ≤ ∑ p, μ.real (f ⁻¹' {p})
+but is expected to have type
+  1 ≤ ∑ i, μ.real (f ⁻¹' {i})
+in the application
+  not_le_of_gt lt full

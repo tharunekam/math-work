@@ -1,0 +1,11 @@
+$ lean -j1 -o WilsonGrowingPatch.olean WilsonGrowingPatch.lean
+WilsonGrowingPatch.lean:46:19: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+WilsonGrowingPatch.lean:66:4: error: No goals to be solved
+WilsonGrowingPatch.lean:67:4: error: Type mismatch: After simplification, term
+  Tendsto.div_const (Tendsto.const_mul 6 budget) κ
+ has type
+  Tendsto (fun a => 6 * (↑(m a) * averageAction (l a) (β a) haar) / κ) atTop (𝓝 0)
+but is expected to have type
+  Tendsto
+    (fun n => κ * (wilsonLaw g (l n) (β n) haar).real {U | ∃ i, plaquette U (x n i) (↑(d n i)).1 (↑(d n i)).2 ∉ O} / κ)
+    atTop (𝓝 0)

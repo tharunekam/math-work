@@ -1,0 +1,31 @@
+$ lean -j1 -o WilsonPhaseObstruction.olean WilsonPhaseObstruction.lean
+WilsonPhaseObstruction.lean:12:4: error: 'change' tactic failed, pattern
+  Fin.snoc ?m.28 ?m.29 (Fin.last 3) = ?m.33
+is not definitionally equal to target
+  time ((Hierarchy.timePair r).ofLp 0) = -(r / 2)
+WilsonPhaseObstruction.lean:16:4: error: 'change' tactic failed, pattern
+  Fin.snoc ?m.50 ?m.51 (Fin.last 3) = ?m.55
+is not definitionally equal to target
+  time ((Hierarchy.timePair r).ofLp 1) = r / 2
+WilsonPhaseObstruction.lean:67:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+WilsonPhaseObstruction.lean:68:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+WilsonPhaseObstruction.lean:79:57: error: Type mismatch: After simplification, term
+  mix
+ has type
+  @Eq ℂ (T.traceTwo r) (T.correlation none a (Hierarchy.timePair r))
+but is expected to have type
+  @Eq ℂ (T.traceTwo r) (averagedTraceTwo T r)
