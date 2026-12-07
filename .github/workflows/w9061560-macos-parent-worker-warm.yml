@@ -1,0 +1,262 @@
+name: W9061560 original Green worker checker with its pinned dependency prebuilt
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/partition/parent-worker-cache-retry.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  TARGET: Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4
+  PARENT_BLOB: 1be1db069576aac9bbe0311415f2637c0dafa47b
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  WORKER: research/math-fleet/workers/w9061560
+jobs:
+  verify:
+    name: Original checker on the ${{ matrix.custody }} reduction
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - custody: worker
+            worker_sha: 356e76327e560b2d286dc61fbe8e9fafa670cce7
+            manifest_blob: 7529f8db9bb42684c429321310d3853fc1e5a4b4
+    runs-on: macos-15-intel
+    timeout-minutes: 185
+    env:
+      ROLE: reduction
+      CUSTODY: ${{ matrix.custody }}
+      SOURCE_WORKER: ${{ matrix.worker_sha }}
+      MANIFEST_BLOB: ${{ matrix.manifest_blob }}
+    steps:
+      - name: Check out immutable worker inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.worker_sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061560/partition
+            research/lefttosolve/oeis-a271648/checker
+      - name: Check out this run's exact portable driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/partition/macos-parent-check.py
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare native GNU command-line utilities
+        shell: bash
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          brew list coreutils >/dev/null 2>&1 || brew install coreutils
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          command -v jq
+      - name: Select pinned verification inputs
+        id: source
+        env:
+          PHASE: select
+        run: python3 "evidence/$WORKER/partition/bind_inputs.py"
+      - name: Check out the stock checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.source.outputs.base }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Green14.W_3_15*.lean
+      - name: Fetch the exact clean fork for the second check
+        if: steps.source.outputs.head != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.source.outputs.head }}
+          fetch-depth: 2
+          path: fork
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1*.lean
+            /reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.lean
+      - name: Verify the source and its canonical prerequisites
+        env:
+          PHASE: bind
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$SOURCE_WORKER"
+          test "$(git -C driver rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C evidence rev-parse "HEAD:$WORKER/partition/verification.json")" = "$MANIFEST_BLOB"
+          test "$(git -C canonical rev-parse HEAD)" = 7e6b05fc53cddc6821ff9ee689262533ae72e518
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 6098833f653126b3398d5827a352e3c171291b22
+          python3 "evidence/$WORKER/partition/bind_inputs.py"
+          jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
+      - name: Bind the exact parent bytes and the independent fork read
+        run: |
+          set -euo pipefail
+          item="reductions/$TARGET.R1.lean"
+          if [[ "$CUSTODY" == clean-fork ]]; then
+            test "$(git -C fork rev-parse HEAD)" = 6a859606b064819efe9b5243739e120a7cd291bd
+            cmp "fork/$item" "canonical/$item"
+            cp "fork/$item" "canonical/$item"
+          else
+            test "$CUSTODY" = worker
+            cmp "evidence/$WORKER/partition/$item" "canonical/$item"
+            test ! -d fork
+          fi
+          test "$(git -C canonical hash-object "$item")" = f38f52e2d00fa28e8c22e147411c0f9253682de4
+          test "$(git -C canonical hash-object tools/check.sh)" = 6098833f653126b3398d5827a352e3c171291b22
+          jq --arg source "$SOURCE_WORKER" --arg manifest "$MANIFEST_BLOB" --arg custody "$CUSTODY" \
+            '. + {source_worker_commit:$source,source_manifest_blob:$manifest,source_custody:$custody}' \
+            result/input.json >result/input-bound.json
+          mv result/input-bound.json result/input.json
+      - name: Run the original syntax checker on the registered target
+        run: |
+          set -euo pipefail
+          code=0
+          (cd canonical && python3 -I tools/lint.py "$ITEM" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
+          printf '%s\n' "$code" >result/lint.exit
+          cat result/lint.json
+          test "$code" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" '.ok and .errors == [] and .file == $file and .target == $target and .type == $kind and .theorem == $theorem' result/lint.json >/dev/null
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Read the original worker fault verdict and bind its full archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="repos/tharunekam/math-work/actions/artifacts/16049465446"
+          gh api "$base_url" >result/previous-fault-metadata.json
+          gh api "$base_url/zip" >result/previous-fault.zip
+          python3 - <<'PYTHON'
+          import base64, hashlib, io, json, pathlib, zipfile
+          root = pathlib.Path("result")
+          metadata = json.loads((root / "previous-fault-metadata.json").read_bytes())
+          raw = (root / "previous-fault.zip").read_bytes()
+          digest = hashlib.sha256(raw).hexdigest()
+          assert digest == "efafbca0b3fea0fd0e96b567de9504a23ae22d694c501651a1bf4af4def653e4"
+          assert metadata["digest"] == "sha256:" + digest
+          assert metadata["workflow_run"]["id"] == 47772349878 and metadata["id"] == 16049465446
+          assert metadata["name"] == "w9061560-parent-macos-worker-d964ee19f39cf4f0da8e3fe67bdb394bf3b96400-1"
+          with zipfile.ZipFile(io.BytesIO(raw)) as zipped:
+              assert zipped.testzip() is None and len(zipped.namelist()) == len(set(zipped.namelist()))
+              for line in zipped.read("SHA256SUMS").decode().splitlines():
+                  checksum, name = line.split("  ./", 1)
+                  assert hashlib.sha256(zipped.read(name)).hexdigest() == checksum
+              verdict = zipped.read("verdict.json")
+              assert json.loads(verdict)["verdict"] == "fault"
+              print("ORIGINAL_WORKER_FAULT_JSON", verdict.decode().strip())
+              print("ORIGINAL_WORKER_FAULT_ZIP", base64.b64encode(raw).decode())
+          PYTHON
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Prebuild the untouched pinned Formal Conjectures dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C formal hash-object FormalConjectures/GreensOpenProblems/14.lean)" = 5722a99ac326d0c33b5e1585d23860ff07a61603
+          test "$(git -C canonical hash-object reductions/Green14.W_3_15.R1.lean)" = 0606a2112a68884673db272b1bc8ec28829c34e0
+          grep -Fx 'import FormalConjectures.GreensOpenProblems.«14»' canonical/reductions/Green14.W_3_15.R1.lean
+          (cd formal && lake build FormalConjectures/GreensOpenProblems/14.lean) >result/formal-dependency-build.log 2>&1 || { tail -80 result/formal-dependency-build.log; exit 1; }
+          test -f formal/.lake/build/lib/lean/FormalConjectures/GreensOpenProblems/14.olean
+          git -C formal diff --exit-code -- '*.lean' lakefile.toml lean-toolchain lake-manifest.json
+          test "$(git -C canonical hash-object tools/check.sh)" = 6098833f653126b3398d5827a352e3c171291b22
+
+      - name: Run the unmodified official kernel checker on macOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          python3 "driver/$WORKER/partition/macos-parent-check.py" \
+            "$PWD/canonical" "$PWD/formal" "$PWD/result" || rc=$?
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          if test -f result/verdict.json; then cat result/verdict.json; fi
+          test "$rc" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" \
+            '.verdict == "accepted" and .ok and .errors == [] and .file == $file and .type == $kind and .theorem == $theorem and .target == $target' \
+            result/verdict.json >/dev/null
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 - <<'PYTHON'
+          import hashlib
+          from pathlib import Path
+          directory = Path("result")
+          lines = []
+          for path in sorted(directory.iterdir()):
+              if path.is_file() and path.name != "SHA256SUMS":
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  lines.append(f"{digest}  ./{path.name}\n")
+          (directory / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
+          PYTHON
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-parent-macos-${{ matrix.custody }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
