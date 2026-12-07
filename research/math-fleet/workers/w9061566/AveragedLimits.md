@@ -1,0 +1,15 @@
+# What follows from a bounded cap after averaging over a long interval
+
+Let A be an asymptotic additive basis of order two with ordered representation count at most M. This note studies the unrestricted problem and identifies a limitation of a continuum argument. It uses neither a digit program nor a grammar.
+
+For an interval of L consecutive integers, let K be the number of elements of A in it. The K² ordered pairs have at most 2L−1 possible sums, so K²≤M(2L−1). In particular A has O(√N) elements below N. If a sufficiently large integer is outside 2·A = {2a : a∈A}, every representation is off diagonal and pairs with its reverse. Its representation count is at least two. Here 2·A denotes dilation, not the sumset.
+
+For N→∞ define μ_N=N^{-1/2}∑_{a∈A}δ_{a/N} on the nonnegative real line. The interval bound gives uniform mass bounds on every compact interval. Every sequence of scales tending to infinity therefore has a vaguely convergent subsequence with Radon limit μ. For each continuous compactly supported nonnegative function φ,
+
+    ∫φ d(μ_N*μ_N) = N^{-1}∑_{s≥0} r_A(s) φ(s/N).
+
+The right hand side is at most M times its ordinary grid Riemann sum. Its lower bound is twice that Riemann sum, up to the finitely many early exceptions and the O(√N) diagonal targets in any interval [0,TN]. The total lower error tends to zero. For supports contained in [0,T], convolution passes to the vague limit because x,y≥0 and x+y≤T keep both operands in a compact set. Equivalently, approximate the continuous function φ(x+y) on the relevant compact square by finite sums of products, with a compact cutoff in each coordinate equal to one on [0,T]. Thus the convolution of every such limit with itself has a Lebesgue density lying between 2 and M almost everywhere. The interval count also gives μ((u,v))≤√(2M(v−u)) for 0≤u<v, and there are no atoms (including at 0 by the prefix bound).
+
+These necessary conditions are simultaneously consistent across dilations for every M≥2. On the positive half-line let dμ(x)=√(2/π) dx/√x. Its self-convolution has constant density two, since ∫₀ˢ dx/√(x(s−x))=π for s>0. Its mass in an interval of length L is at most 2√(2L/π)≤√(2ML), and rescaling both the axis by T and mass by √T preserves the measure. This continuous example explains precisely which information the limiting inequalities lose. It does not supply a discrete additive basis.
+
+The same inequalities recover Stöhr’s classical estimate limsup_{x→∞} |A∩[0,x]|/√x ≥√(8/π). Indeed the parity argument with the geometric weight e^{-t s} gives liminf_{t↓0} √t ∑_{a∈A}e^{-ta} ≥√2. To bound the missing diagonal weights use ∑_{a∈A}e^{-2ta}=O(t^{-1/2}) by the prefix estimate and summation by parts. If all large prefix counts are at most C√x, integration against t e^{-tx} gives limsup √t ∑ e^{-ta}≤CΓ(3/2)=C√π/2. The continuous example meets both inequalities with equality. The general density estimate and its attribution appear in Melvyn Nathanson, [Cassels Bases](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2010-138.pdf). The companion Fluctuations.md retains circle-norm information suppressed by this continuum comparison.
