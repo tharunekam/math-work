@@ -1,0 +1,87 @@
+name: W67 released flag algebra and target-toolchain bridge
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/external-release/request.json]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [release, target]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/external-release/
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: taeyool/tetrahedron-turan
+          ref: 28b83b6f215cb886d2abdc89b33fdae3f17a7e3f
+          path: release
+          persist-credentials: false
+      - name: Pin compiler, dependencies, and bridge source
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          src="worker/research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/external-release"
+          mkdir "$out"
+          cp "$src"/{RetainedMajorant.lean,request.json} "$out/"
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C release rev-parse HEAD)" = 28b83b6f215cb886d2abdc89b33fdae3f17a7e3f
+          cp "$src/RetainedMajorant.lean" release/RetainedMajorant.lean
+          cd release
+          if [ "$LANE" = target ]; then
+            echo leanprover/lean4:v4.33.1 > lean-toolchain
+            sed -i 's/@ "v4.27.0"/@ "0df444a360eaa60ab8c11dca51a86af692955474"/' lakefile.lean
+          fi
+          elan_installer="$RUNNER_TEMP/w67-elan"
+          mkdir -p "$elan_installer"
+          curl --fail --show-error --silent --location --retry 3 --max-time 180 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-aarch64-unknown-linux-gnu.tar.gz \
+            -o "$elan_installer/elan.tar.gz"
+          printf '%s  %s\n' bcbd317af7c5b6a14c55cbaa601045f4bd2513ec36ae38cc0764bd894e270695 "$elan_installer/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$elan_installer/elan.tar.gz" -C "$elan_installer"
+          export ELAN_HOME="$RUNNER_TEMP/w67-elan-home"
+          "$elan_installer/elan-init" -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$(cat lean-toolchain)"
+          compiler_bin=$(dirname "$("$ELAN_HOME/bin/elan" which lean)")
+          printf 'COMPILER_BIN=%s\n' "$compiler_bin" >> "$GITHUB_ENV"
+          export PATH="$compiler_bin:$PATH"
+          lean --version | tee "$out/lean-version.txt"
+          lake --version > "$out/lake-version.txt"
+          if [ "$LANE" = target ]; then lake update mathlib 2>&1 | tee "$out/update.log"; fi
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          cp lean-toolchain lake-manifest.json "$out/"
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib.txt"
+          if [ "$LANE" = target ]; then
+            test "$(cat "$out/mathlib.txt")" = 0df444a360eaa60ab8c11dca51a86af692955474
+            grep -F 819816b2e0a3 "$out/lean-version.txt"
+          fi
+      - name: Check source and record the actual transitive axioms
+        env:
+          LANE: ${{ matrix.lane }}
+          LEAN_NUM_THREADS: 2
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          export PATH="$COMPILER_BIN:$PATH"
+          cd release
+          printf '%s\n' 'lake build LeanFlagAlgebras.Core.Examples.FullSevenConverged.TetrahedronDifferential' > "$out/commands.txt"
+          printf '%s\n' 'lake env lean RetainedMajorant.lean' >> "$out/commands.txt"
+          lake build LeanFlagAlgebras.Core.Examples.FullSevenConverged.TetrahedronDifferential 2>&1 | tee "$out/build.log"
+          lake env lean RetainedMajorant.lean 2>&1 | tee "$out/bridge.log"
+          printf '0\n' > "$out/bridge-exit.txt"
+          python3 "$GITHUB_WORKSPACE/worker/research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/external-release/audit.py" "$out" "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: retained-stationary-majorant-${{ matrix.lane }}-${{ github.run_id }}
+          path: results/
