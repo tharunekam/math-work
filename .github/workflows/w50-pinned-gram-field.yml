@@ -1,0 +1,77 @@
+name: Verify reconstruction of the metric from one three-direction star
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths: [.github/workflows/w50-pinned-gram-field.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w50-pinned-gram-field
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read exact polynomial and subfield sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f010d5518aecd5cc3b89cb2eaf7917772c900c87
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+      - name: Check the Veronese determinant and Cramer identities in the stock kernel
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          cp "$base/finite/PinnedGramCramer.lean" .
+          test "$(git hash-object PinnedGramCramer.lean)" = "6acd327bc8fd468a48240da92acd13601eb19472"
+          sha256sum PinnedGramCramer.lean
+          echo '+ lean -j1 -o PinnedGramCramer.olean PinnedGramCramer.lean'
+          lean -j1 -o PinnedGramCramer.olean PinnedGramCramer.lean | tee pinned-cramer.log
+          python3 "$base/checks/audit_lean_log.py" PinnedGramCramer.lean pinned-cramer.log
+      - name: Read the two exact Mathlib imports
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Algebra.Field.Subfield.Basic Mathlib.Algebra.Ring.GrindInstances
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check all three normalized coefficients in the local subfield
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          cp "$base/finite/PinnedGramField.lean" .
+          test "$(git hash-object PinnedGramField.lean)" = "7e5fea0cc20335f3d9a985182d778500db89c33d"
+          sha256sum PinnedGramField.lean
+          echo '+ lake env lean -j1 -o PinnedGramField.olean PinnedGramField.lean'
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -j1 -o PinnedGramField.olean PinnedGramField.lean' | tee pinned-field.log
+          python3 "$base/checks/audit_lean_log.py" PinnedGramField.lean pinned-field.log
