@@ -58,6 +58,7 @@ def main():
     nbase = sum(len(values) for values in base.values())
     assert nbase==z["ordinary_primary_factors"]
     bit = 0
+    minimum_missing = None
     scale = int(z["survival_ceiling_denominator"])
     ceilings = [scale]*len(anchors)
     for q in qs:
@@ -92,8 +93,11 @@ def main():
         for j,ds in enumerate(directions):
             hits = 1+len(ds)*(q-1) if ds else 0
             assert hits<q*q
+            missing = q+1-len(ds)
+            minimum_missing = missing if minimum_missing is None else min(minimum_missing,missing)
             ceilings[j] = (ceilings[j]*(q*q-hits)+q*q-1)//(q*q)
     assert bit==len(choices)==z["conditional_factors"]
+    assert minimum_missing==z["minimum_missing_directions_per_cell"]
     assert list(map(str,ceilings))==z["survival_ceiling_numerators"]
     worst = max(ceilings)
     assert worst==int(z["old_gap_worst_ceiling_numerator"])
