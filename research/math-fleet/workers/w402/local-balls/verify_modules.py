@@ -22,7 +22,7 @@ STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 def digest(content):
     return hashlib.sha256(content).hexdigest()
 
-def verify(name, exports):
+def verify(name, exports, timeout_seconds=900):
     source = OUT / (name + ".lean")
     obj = OUT / (name + ".olean")
     obj.unlink(missing_ok=True)
@@ -30,7 +30,7 @@ def verify(name, exports):
     start = time.monotonic()
     env = dict(os.environ, LEAN_PATH=str(OUT) + os.pathsep + os.environ.get("LEAN_PATH", ""))
     try:
-        proc = subprocess.run(command, cwd=OUT, env=env, capture_output=True, timeout=900)
+        proc = subprocess.run(command, cwd=OUT, env=env, capture_output=True, timeout=timeout_seconds)
         status, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
     except subprocess.TimeoutExpired as timeout:
         status, stdout, stderr = 124, timeout.stdout or b"", timeout.stderr or b""
@@ -70,6 +70,6 @@ for name, spec in manifest.items():
         verdicts[name] = False
         print(name, "blocked by a failed dependency", flush=True)
     else:
-        verdicts[name] = verify(name,spec["exports"])
+        verdicts[name] = verify(name, spec["exports"], spec.get("timeout_seconds", 900))
 (OUT/"all-modules.json").write_text(json.dumps(verdicts,indent=2) + "\n")
 sys.exit(0 if all(verdicts.values()) else 1)

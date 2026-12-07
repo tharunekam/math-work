@@ -436,5 +436,109 @@
       "W402.GrowthProgram.Placement.cycle_of_labels",
       "W402.GrowthProgram.Placement.ringCheck_sound"
     ]
+  },
+  "MarkedCopy": {
+    "path": "physical-replay/MarkedCopy.lean",
+    "sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofCopy",
+      "W402.GrowthProgram.impossible_of_copy"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "MemoProof": {
+    "path": "unseeded-pair/memo/MemoProof.lean",
+    "sha256": "933cb93901c2335f3b85e2f7e8464c0803fd1b49911910b429fd6182439b3be8",
+    "exports": [
+      "W402.MemoProof.Cache.get_safe",
+      "W402.MemoProof.Cache.put_safe",
+      "W402.MemoProof.Program.visit_sound"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "MemoGraph": {
+    "path": "unseeded-pair/memo/MemoGraph.lean",
+    "sha256": "7c9b8926a09ae5a3dc6487543e0f45a9809c900da626fcb6fdf595bd77e56667",
+    "exports": [
+      "W402.MemoGraph.impossible"
+    ],
+    "imports": [
+      "MemoProof",
+      "MarkedCopy"
+    ]
+  },
+  "MemoInvariant": {
+    "path": "unseeded-pair/memo/MemoInvariant.lean",
+    "sha256": "dda1496247ef749ff99d0ff00d73150e24b332f0959d5ac0aa69247b696ddfbd",
+    "imports": [
+      "MemoProof"
+    ],
+    "exports": [
+      "W402.MemoProof.Program.visit_sound_on"
+    ]
+  },
+  "MemoResult": {
+    "path": "unseeded-pair/memo/MemoResult.lean",
+    "sha256": "b71d0109c339e2f1218cd899467127ebac0a6bf3c199c22ca019a11c5020434d",
+    "imports": [
+      "MemoInvariant"
+    ],
+    "exports": [
+      "W402.MemoProof.Program.check_sound_on"
+    ]
+  },
+  "PackedMemo": {
+    "path": "unseeded-pair/memo/data/PackedMemo.lean",
+    "sha256": "903854ec21b774f83da2fc929330874d6d7aca4014712ac95f8f6eb6b9bd25dd",
+    "imports": [
+      "Init"
+    ],
+    "exports": [
+      "W402.PackedMemo.varint_example",
+      "W402.PackedMemo.permutation_example",
+      "W402.PackedMemo.cursor_example"
+    ]
+  },
+  "GraphMemoData": {
+    "path": "unseeded-pair/memo/data/GraphMemoData.lean",
+    "sha256": "b93216b69cd57b14ea46f011b806bb65f9032826583be55b3de6642f7dce46da",
+    "imports": [
+      "Init"
+    ],
+    "exports": []
+  },
+  "ConcreteMemo": {
+    "path": "unseeded-pair/memo/ConcreteMemo.lean",
+    "sha256": "18b8d947b2d709404a7e370ec4ed75a45cf6a9d849388a6b6e76bf66801e3ffb",
+    "imports": [
+      "GuardedBundles",
+      "MemoGraph",
+      "MemoResult",
+      "PackedMemo"
+    ],
+    "exports": [
+      "W402.ConcreteMemo.highPair_impossible",
+      "W402.ConcreteMemo.decode_preserved",
+      "W402.ConcreteMemo.decode_covered",
+      "W402.ConcreteMemo.check_impossible"
+    ]
+  },
+  "FullMemoCheck": {
+    "path": "unseeded-pair/memo/FullMemoCheck.lean",
+    "sha256": "5f3f666023546f4cf2c416613f36d0e8bdd418c55cdcd0bcdbb04e61c8eb56c7",
+    "imports": [
+      "ConcreteMemo",
+      "GraphMemoData"
+    ],
+    "exports": [
+      "W402.ConcreteMemo.initial_stable",
+      "W402.ConcreteMemo.full_checked",
+      "W402.ConcreteMemo.bounded_unrealizable"
+    ],
+    "timeout_seconds": 1800
   }
 }
