@@ -27,6 +27,22 @@ jobs:
             research/math-fleet/workers/w50
             cleanup/issue84-divisor-density-proof-review/checker
           persist-credentials: false
+      - name: Read the verified canonical multiplicity budget
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1fdf25b2cfbbbe1f46b5be3d1b513e48d2a52f7a
+          path: fleet
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+          persist-credentials: false
+      - name: Read the canonical planar rare-distance definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 59d40954bce334e5dab6607ac79ec70648461fb2
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+          persist-credentials: false
       - name: Read the pinned theorem-proving project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

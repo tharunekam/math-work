@@ -69,6 +69,41 @@
         "RelativeDistanceBudget"
       ],
       "blob": "14f53fddcf77007d6cee13b1fb452c290fcb98be"
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "path": "statements/erdos-132.lean",
+      "checkout": "upstream",
+      "imports": [],
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57"
+    },
+    {
+      "name": "CollinearRare",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "checkout": "fleet",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ],
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c"
+    },
+    {
+      "name": "FrequencyBudget",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "checkout": "fleet",
+      "imports": [
+        "CollinearRare"
+      ],
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0"
+    },
+    {
+      "name": "ConstructibleRare",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ConstructibleRare.lean",
+      "checkout": "evidence",
+      "imports": [
+        "ConstructibleTower",
+        "FrequencyBudget"
+      ],
+      "blob": "d00fe04b7d3a6655592e566dc1a686e47b1207c6"
     }
   ],
   "targets": [
@@ -96,6 +131,16 @@
     "Erdos132.ArbitraryFieldRows.old_generator",
     "Erdos132.ConstructibleRows.cost",
     "Erdos132.ConstructibleRows.one_generator",
-    "Erdos132.ConstructibleTower.relative"
-  ]
+    "Erdos132.ConstructibleTower.relative",
+    "Erdos132.CollinearRare.line_coordinate",
+    "Erdos132.CollinearRare.ordered_edges_le_twice_pred",
+    "Erdos132.CollinearRare.multiplicity_le_pred",
+    "Erdos132.CollinearRare.rare_eq_realized",
+    "Erdos132.CollinearRare.pred_card_le_rare",
+    "Erdos132.FrequencyBudget.frequent_budget",
+    "Erdos132.FrequencyBudget.distinct_lt_rare_add_half",
+    "Erdos132.ConstructibleRare.from_budget",
+    "Erdos132.ConstructibleRare.relative"
+  ],
+  "upstream_statement_note": "Official byte-for-byte statement file includes its own open main conjecture. The verifier audits the new targets and their transitive kernel axioms; the open main is never invoked."
 }
