@@ -13,7 +13,7 @@ In particular, on any polynomial-diameter family $T\le n^C$, at most one directi
 
 At a fixed physical sum $S$, let $r_S$ count unordered multisets of four sites with that sum. Any two different such multisets have disjoint support: cancel a shared site and the $B_3$ property identifies the remaining triples. Thus $r_S\le n$ and $\sum_S r_S=\binom{n+3}{4}$.
 
-For one representation write $Q=\sum a_i^2$ and $C=\sum a_i^3$. At fixed $S,Q,C$, at most $M$ four-multisets occur. This is the divisor injection in [PhysicalFourSumMomentFibres.md](PhysicalFourSumMomentFibres.md) and [FourSumDivisorInjection.lean](FourSumDivisorInjection.lean). Concretely the product of the three complementary pair imbalances is determined by $S,Q,C$ and has absolute value at most $(2T)^3$. If nonzero, the absolute sorted outer-pair imbalance determines a positive divisor and, together with $S$, both complementary pair sums, whose unordered pairs are recovered by $B_2$. Use the canonical imbalance specified in the cited proof. The zero case is unique by $B_2$. Thus $M=T^{o(1)}$ as $T\to\infty$.
+For one representation write $Q=\sum a_i^2$ and $C=\sum a_i^3$. At fixed $S,Q,C$, at most $M$ four-multisets occur. This is the divisor injection in [PhysicalFourSumMomentFibres.md](PhysicalFourSumMomentFibres.md) and [FourSumDivisorInjection.lean](FourSumDivisorInjection.lean). Concretely the product of the three complementary pair imbalances is determined by $S,Q,C$ and has absolute value at most $(2T)^3$. If nonzero, the nonnegative imbalance $c+d-a-b$ of a sorted quadruple $a\le b\le c\le d$ determines a positive divisor and, together with $S$, both complementary pair sums, whose unordered pairs are recovered by $B_2$. The zero case is unique by $B_2$. Thus $M=T^{o(1)}$ as $T\to\infty$.
 
 Let $L_v(S)$ be the number of distinct marked totals above $S$. The values in two distinct directions determine $Q,C$ by inversion of a nonsingular real two-by-two matrix. Hence
 $$r_S\le M L_v(S)L_{v'}(S).$$
@@ -21,6 +21,10 @@ Using $r_S\le n$ and summing,
 $$\sqrt{|4G_v|\,|4G_{v'}|}\ \ge\ \sum_S\sqrt{L_v(S)L_{v'}(S)}
 \ \ge\ \frac{\binom{n+3}{4}}{\sqrt{Mn}}.$$
 Division by $C_3$ proves the stated finite bound. Restricting to four distinct sites additionally gives $|4G_v|\,|4G_{v'}|\ge4\binom n4^2/(Mn)$, since these four-site supports in each fibre are pairwise disjoint.
+
+An irrational ratio $u/w$ (with $w\ne0$) separates all joint integer labels outright: equality $u\Delta Q+w\Delta C=0$ then forces both differences to vanish. The same holds for any rational direction absent from the finite list perpendicular to a nonzero difference of two joint labels at equal physical total. Such a direction has exactly $J$ labels in the notation below.
+
+For any prime $p>3$ one can also mark in the finite height group $\mathbb F_p$. Distinct projective directions in $\mathbb P^1(\mathbb F_p)$ recover $Q,C$ modulo $p$. At fixed integer $S$ the identity for the product of the complementary pair imbalances determines that product modulo $p$. Its actual signed value lies in $[-(2T)^3,(2T)^3]$. Thus the same product inequality holds with $M$ replaced by $M(1+\lfloor2(2T)^3/p\rfloor)$. This costs only one residue-lifting factor, because the single product already controls the physical multiplicity.
 
 ## Simultaneous bounds in arbitrarily many directions
 
