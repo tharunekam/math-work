@@ -152,5 +152,17 @@ theorem cubic_square_exists (c k : K) (hk : k≠0) (h3 : (3:K)≠0) :
   rw [card_union_of_disjoint hd] at hU
   omega
 
+/-- The collision conic has at most q+1 affine points. -/
+theorem conic_card_le (h3 : (3:K)≠0) :
+    ((univ : Finset (K×K)).filter (fun t => t.1^2+t.1*t.2+t.2^2=1)).card ≤ Fintype.card K+1 := by
+  calc
+    _ ≤ ((univ : Finset (Option K)).image conicParam).card := by
+      apply card_le_card
+      intro t ht
+      obtain ⟨u,hu⟩ := conic_parametric h3 t.1 t.2 (mem_filter.mp ht).2
+      exact mem_image.mpr ⟨u,mem_univ _,hu⟩
+    _ ≤ (univ : Finset (Option K)).card := card_image_le
+    _ = _ := by simp
+
 end Field
 end W9061577.LocalFieldValues
