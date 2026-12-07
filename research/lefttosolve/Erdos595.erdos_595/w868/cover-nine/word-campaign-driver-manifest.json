@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_UNVERIFIED",
+  "component": "Portable indexed numerical certificate campaign",
+  "source_file": "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
+  "source_sha256": "92546df296a6cf6a52e600400c7ff4806f79c94f7237a9ad9268211383a0910f",
+  "source_utf8_bytes": 23732,
+  "evidence_parent_commit": "aec3a5410e2d22aeff9db0bd49291d0416549125",
+  "checker": {
+    "repository_path": "research/math-fleet/workers/w868/ci/hosted_modules.py",
+    "sha256": "2a5e40a7de5e5d1d4d018eaffb736567adfb8dc61ca7e2d7bce24d2db82c5cb2",
+    "schema_version": 1,
+    "required_exponentiation_threshold": 1024
+  },
+  "runtime": {
+    "python_minimum": "3.10",
+    "recommended_python": "3.12",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "status_scope": {
+    "python_execution": "NOT_RUN: workspace offline at preparation",
+    "generated_lean": "NOT_GENERATED_BY_THIS_DRIVER_YET",
+    "kernel_check": "NOT_RUN_FOR_THIS_DRIVER",
+    "finite_graph_result": "UNRESOLVED_PENDING_COMPLETE_PINNED_CLOSURE",
+    "original_erdos595": "UNRESOLVED"
+  },
+  "defaults": {
+    "start": 0,
+    "count": 2,
+    "batch_size": 2,
+    "maximum_batch_size": 32,
+    "generate_only": false
+  },
+  "files": {
+    "manifest": "numeric-manifest.json",
+    "campaign_receipt": "campaign.json",
+    "per_command_journal": "commands.jsonl",
+    "generated_sources": "sources/W868Draft",
+    "compiler_receipts": "receipts",
+    "graph_requirements_if_complete": "graph-stage-requirements.json"
+  },
+  "frozen_generators": [
+    {
+      "path": "nine_positive_lean.py",
+      "sha256": "86ace79d43e4906c6e5aeb3b2e7546c788a07758c9902e70e090ff51f0314140"
+    },
+    {
+      "path": "nine_positive_words.py",
+      "sha256": "d62131cef9dfad75d5ddec5840b635338df2553746611c22a13f1bd9ae01405c"
+    },
+    {
+      "path": "nine_word_batch.py",
+      "sha256": "d4c13b1ca17c76c1d67b663566315e4bf60a4aa9ce3379504065d7ad5f74f3d7"
+    },
+    {
+      "path": "nine_word_assemble.py",
+      "sha256": "95880d8889490d44446b649de73568cbdee21b3165e237088e8f325eb7af2cc3"
+    }
+  ],
+  "immutable_inputs": {
+    "certificate_sha256": "8cfeeee9ece3ead3c4d57131fb30313cbef23c13c1f624de5ca9f1b7dc589abf",
+    "sorted_cores_sha256": "a094c28ddb94931121ca6c6d98e81a22c6e84c12eb29817b1b447dbdc4cba3a9",
+    "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c",
+    "total_cores": 14664
+  },
+  "interfaces": {
+    "optional_catalogue_manifest": "Schema 1; arbitrary generated_root and source_path layouts are resolved then copied by module name and SHA.",
+    "coverage_module": "W868Draft.NineCatalogueStage9Coverage",
+    "coverage_theorem": "W868.NineCatalogue.Stage9Coverage.coverage",
+    "full_numeric_module": "W868Draft.NinePositiveVerified",
+    "full_numeric_theorem": "W868.NineMasks.all_cores",
+    "final_graph_module": "W868Draft.ExactTwentyNineVerified",
+    "final_graph_theorem": "W868.SmallestNonfold.minima",
+    "graph_scope": "Final graph source is emitted only for the whole interval and is excluded from the core-only checker. Its normal pinned Mathlib build remains mandatory."
+  },
+  "examples": [
+    [
+      "python3",
+      "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
+      "--evidence",
+      ".",
+      "--out-dir",
+      "/tmp/w868-word-index-calibration",
+      "--start",
+      "64",
+      "--count",
+      "2",
+      "--batch-size",
+      "2",
+      "--generate-only"
+    ],
+    [
+      "python3",
+      "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
+      "--evidence",
+      ".",
+      "--out-dir",
+      "/tmp/w868-word-index-check",
+      "--start",
+      "64",
+      "--count",
+      "2",
+      "--batch-size",
+      "2"
+    ],
+    [
+      "python3",
+      "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
+      "--evidence",
+      ".",
+      "--out-dir",
+      "/tmp/w868-word-full-sources",
+      "--start",
+      "0",
+      "--count",
+      "14664",
+      "--batch-size",
+      "8",
+      "--generate-only"
+    ]
+  ],
+  "safeguards": [
+    "A fresh output directory is required.",
+    "Archive and extracted member hashes are checked; archive paths are not extracted into the filesystem.",
+    "All four executable generators are copied from exact frozen source hashes.",
+    "The hosted checker and base manifest must equal committed evidence checkout bytes.",
+    "Every batch proves exact table-index transport; whole coverage rejects gaps and overlaps.",
+    "A binary ordinary-import tree assembles the complete numeric result.",
+    "Optional coverage merging rejects duplicate module names with unequal source hashes or axiom-print inventories.",
+    "Large generator argument lists travel in a recorded JSON file, avoiding host argv size limits.",
+    "Only exact kernel success can set a numeric verified status; graph_result_verified stays false.",
+    "No STATE or claim record is changed by this publication."
+  ]
+}
