@@ -4,7 +4,7 @@ namespace E138Regularity.Higher
 
 open Lean.Grind
 
-private theorem cyclic_translation_perm (n : Nat) [NeZero n] (q : Fin n) :
+theorem cyclic_translation_perm (n : Nat) [NeZero n] (q : Fin n) :
     ((List.finRange n).map (fun x => x+q)).Perm (List.finRange n) := by
   have inj : ∀ a b : Fin n, a ≠ b → a+q ≠ b+q := by
     intro a b h e
