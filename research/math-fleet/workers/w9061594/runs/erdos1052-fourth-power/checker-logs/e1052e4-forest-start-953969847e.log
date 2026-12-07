@@ -1,0 +1,18 @@
+Graham 0 
+Valuation 0 
+LargeExponent 1 LargeExponent.lean:19:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 ^ a + 1) * (∏ i ∈ T, ↑i + 1)
+in the target expression
+  (2 ^ a + 1) * ∏ x ∈ T, (↑x + 1) ≤ (2 ^ a + 1) * (16384 / 9765 * ∏ p ∈ T, ↑p)
+
+a : ℕ
+T : Finset ℕ
+ha : 9 ≤ a
+primes : ∀ p ∈ T, Nat.Prime p
+balance : (2 ^ a + 1) * (∏ p ∈ T, p + 1) = 2 ^ (a - 4) * 3 ^ 3 * ∏ p ∈ T, p
+upper : (∏ x ∈ T, (↑x + 1)) / ∏ i ∈ T, ↑i ≤ 16384 / 9765
+positiveProduct : 0 < ∏ p ∈ T, ↑p
+hbal : (2 ^ a + 1) * (∏ i ∈ T, ↑i + 1) = 2 ^ (a - 4) * 27 * ∏ i ∈ T, ↑i
+bound : (2 ^ a + 1) * ∏ x ∈ T, (↑x + 1) ≤ (2 ^ a + 1) * (16384 / 9765 * ∏ p ∈ T, ↑p)
+⊢ False
+

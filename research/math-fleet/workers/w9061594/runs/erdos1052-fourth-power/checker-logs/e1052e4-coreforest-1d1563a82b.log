@@ -1,0 +1,116 @@
+Weights 0 
+Core 1 Core.lean:25:54: error(lean.unknownIdentifier): Unknown identifier `p`
+
+Note: It is not possible to treat `p` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Core.lean:31:36: error: Type mismatch
+  Finset.dvd_prod_of_mem (fun p => p + 1) h41
+has type
+  41 + 1 ∣ ∏ i ∈ S, (i + 1)
+but is expected to have type
+  42 ∣ ∏ p ∈ S, p + 1
+Core.lean:46:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ x ∈ S, (x + 1)
+in the target expression
+  ∏ p ∈ S, p + 1 = 42 * (8 * (∏ p ∈ T, p + 1))
+
+a : ℕ
+S : Finset ℕ
+ha : 5 ≤ a
+hS : ∀ p ∈ S, Nat.Prime p ∧ p ≠ 2 ∧ p ≠ 3
+h41 : 41 ∈ S
+hbal : (1 + 2 ^ a) * (1 + 3 ^ 4) * (∏ p ∈ S, 1 + sorry) = 2 ^ (a + 1) * 3 ^ 4 * ∏ p ∈ S, p
+bal : (2 ^ a + 1) * 82 * (∏ p ∈ S, p + 1) = 2 ^ (a + 1) * 3 ^ 4 * ∏ p ∈ S, p
+h42 : 42 ∣ ∏ p ∈ S, p + 1
+h7 : 7 ∈ S
+R : Finset ℕ := S.erase 41
+T : Finset ℕ := R.erase 7
+h7R : 7 ∈ R
+prodp : ∏ p ∈ S, p = 41 * (7 * ∏ p ∈ T, p)
+⊢ ∏ p ∈ S, p + 1 = 42 * (8 * (∏ p ∈ T, p + 1))
+Core.lean:51:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ p ∈ S, p + 1
+in the target expression
+  (2 ^ a + 1) * 82 * (41 * (7 * ∏ p ∈ T, p) + 1) = 2 ^ (a + 1) * 3 ^ 4 * (41 * (7 * ∏ p ∈ T, p))
+
+case refine_2
+a : ℕ
+S : Finset ℕ
+ha : 5 ≤ a
+hS : ∀ p ∈ S, Nat.Prime p ∧ p ≠ 2 ∧ p ≠ 3
+h41 : 41 ∈ S
+hbal : (1 + 2 ^ a) * (1 + 3 ^ 4) * (∏ p ∈ S, 1 + sorry) = 2 ^ (a + 1) * 3 ^ 4 * ∏ p ∈ S, p
+h42 : 42 ∣ ∏ p ∈ S, p + 1
+h7 : 7 ∈ S
+R : Finset ℕ := S.erase 41
+T : Finset ℕ := R.erase 7
+bal : (2 ^ a + 1) * 82 * (41 * (7 * ∏ p ∈ T, p) + 1) = 2 ^ (a + 1) * 3 ^ 4 * (41 * (7 * ∏ p ∈ T, p))
+h7R : 7 ∈ R
+prodp : ∏ p ∈ S, p = 41 * (7 * ∏ p ∈ T, p)
+prods : ∏ p ∈ S, p + 1 = 42 * (8 * (∏ p ∈ T, p + 1))
+power : 2 ^ (a + 1) = 32 * 2 ^ (a - 4)
+⊢ (2 ^ a + 1) * (∏ p ∈ T, p + 1) = 2 ^ (a - 4) * 3 ^ 3 * ∏ p ∈ T, p
+Core.lean:63:30: error: Application type mismatch: The argument
+  bal
+has type
+  (2 ^ a + 1) * (∏ p ∈ T, p + 1) = 2 ^ (a - 4) * 3 ^ 3 * ∏ p ∈ T, p
+but is expected to have type
+  Nat.succ ?m.210 * ∏ p ∈ T, (p + 1) = 2 ^ ?m.205 * 3 ^ ?m.207 * ∏ p ∈ T, p
+in the application
+  balance_valuation (Nat.succ_ne_zero ?m.210) Nat.prime_three (of_decide_eq_true (id (Eq.refl true)))
+    (fun p hp => (hT p hp).left) bal
+Core.lean:83:38: error: Type mismatch
+  Finset.dvd_prod_of_mem (fun p => p + 1) h11
+has type
+  11 + 1 ∣ ∏ i ∈ T, (i + 1)
+but is expected to have type
+  12 ∣ ∏ p ∈ T, p + 1
+Core.lean:89:38: error: Type mismatch
+  Finset.dvd_prod_of_mem (fun p => p + 1) h43
+has type
+  43 + 1 ∣ ∏ i ∈ T, (i + 1)
+but is expected to have type
+  44 ∣ ∏ p ∈ T, p + 1
+Core.lean:95:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ x ∈ T, (x + 1)
+in the target expression
+  ∏ p ∈ T, p + 1 = 44 * (12 * (∏ p ∈ R.erase 11, p + 1))
+
+T : Finset ℕ
+hT : ∀ p ∈ T, Nat.Prime p ∧ p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 7
+hodd : ¬2 ∣ ∏ p ∈ T, p
+bal : (2 ^ 7 + 1) * (∏ p ∈ T, p + 1) = 2 ^ (7 - 4) * 3 ^ 3 * ∏ p ∈ T, p
+h43 : 43 ∈ T
+h44 : 44 ∣ ∏ p ∈ T, p + 1
+h11 : 11 ∈ T
+R : Finset ℕ := T.erase 43
+h11R : 11 ∈ R
+⊢ ∏ p ∈ T, p + 1 = 44 * (12 * (∏ p ∈ R.erase 11, p + 1))
+'E1052Fourth.strip_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'E1052Fourth.terminal_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'E1052Fourth.small_exponents' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+Forest 1 Forest.lean:32:62: error: Application type mismatch: The argument
+  hbal
+has type
+  (2 ^ a + 1) * (∏ p ∈ T, p + 1) = 2 ^ (a - 4) * 3 ^ 3 * ∏ p ∈ T, p
+but is expected to have type
+  (2 ^ a + 1) * ∏ p ∈ T, (p + 1) = 2 ^ ?m.191 * 3 ^ ?m.193 * ∏ p ∈ T, p
+in the application
+  balance_valuation hN Nat.prime_three hr2 hprime hbal
+Forest.lean:41:62: error: Application type mismatch: The argument
+  hbal
+has type
+  (2 ^ a + 1) * (∏ p ∈ T, p + 1) = 2 ^ (a - 4) * 3 ^ 3 * ∏ p ∈ T, p
+but is expected to have type
+  (2 ^ a + 1) * ∏ p ∈ T, (p + 1) = 2 ^ ?m.255 * 3 ^ ?m.257 * ∏ p ∈ T, p
+in the application
+  balance_valuation hN Nat.prime_three hr2 hprime hbal
+Forest.lean:46:78: error: Application type mismatch: The argument
+  hbal
+has type
+  (2 ^ a + 1) * (∏ p ∈ T, p + 1) = 2 ^ (a - 4) * 3 ^ 3 * ∏ p ∈ T, p
+but is expected to have type
+  (2 ^ a + 1) * ∏ p ∈ T, (p + 1) = 2 ^ ?m.296 * 3 ^ ?m.298 * ∏ p ∈ T, p
+in the application
+  balance_valuation hN Nat.prime_three ?m.307 hprime hbal
+
