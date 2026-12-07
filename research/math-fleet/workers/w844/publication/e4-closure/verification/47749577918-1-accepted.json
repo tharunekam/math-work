@@ -1,0 +1,90 @@
+{
+  "run_id": 47749577918,
+  "job_id": 146399091304,
+  "workflow": ".github/workflows/w844-two-middle-kernel.yml",
+  "source_commit": "b893f6a413c72ea248427da4787fa2d166f7d041",
+  "attempt": 1,
+  "conclusion": "success",
+  "completed": "2026-12-07T06:46:04Z",
+  "artifact": {
+    "id": 16036760394,
+    "node_id": "MDg6QXJ0aWZhY3QxNjAzNjc2MDM5NA==",
+    "name": "w844-absolute-fifth-resume-47749577918-1",
+    "size_in_bytes": 30069114,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16036760394",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16036760394/zip",
+    "expired": false,
+    "digest": "sha256:83877d8aab056f399e55b3fa03930c529ba9c80dbf3c7514faa6af304ccbc0aa",
+    "created_at": "2026-12-07T06:45:53Z",
+    "updated_at": "2026-12-07T06:45:53Z",
+    "expires_at": "2027-03-07T04:28:59Z",
+    "workflow_run": {
+      "id": 47749577918,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w844",
+      "head_sha": "b893f6a413c72ea248427da4787fa2d166f7d041"
+    }
+  },
+  "compiler": "Lean 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "original_checkpoint": {
+    "artifact_id": 16028201996,
+    "sha256": "0b2f5e071a57ec92e462c45ad457d97ef274f5265af1dc5282fa7fabea01b1b8",
+    "authenticated_reused_modules": 29
+  },
+  "newly_checked_modules": [
+    "W844JoinedWindow2Part11",
+    "W844JoinedWindow2",
+    "W844JoinedBoth",
+    "W844FifthClosed"
+  ],
+  "final_source": {
+    "path": "research/math-fleet/workers/w844/publication/e4-closure/ClosedCount.lean",
+    "blob": "cde6a4c42e8b408aca34e3f4a42664be8ba96274",
+    "content": "import W844FifthBinding\nimport W844JoinedBoth\n\n/-! Combine the two original joined-window computations with the five other certified inputs. The counterexample is due to Khai-Hoan Nguyen-Dang. The original prime-count machinery is due to @tushargupta-hy, its endpoint reduction to @VestigeClub, and the absolute contributions and interval calculations to @tharunekam. -/\n\nnamespace W844Fifth\n\ntheorem registered : OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1.H4 := (close W844JoinedValues.both).1\n\ntheorem exact_count : Nat.primeCounting 30110134441897 = 1003670521508 :=\n  (close W844JoinedValues.both).2\n\nend W844Fifth\n\n#print axioms W844Fifth.registered\n#print axioms W844Fifth.exact_count\n"
+  },
+  "theorems": [
+    {
+      "name": "W844Fifth.registered",
+      "type": "OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1.H4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "W844Fifth.exact_count",
+      "type": "Nat.primeCounting 30110134441897 = 1003670521508",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "original_command_template": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "2",
+    "-DautoImplicit=true",
+    "-DrelaxedAutoImplicit=true",
+    "-o",
+    "<original .olean path>",
+    "<original module>.lean"
+  ],
+  "original_log_path": "research/math-fleet/workers/w844/publication/e4-closure/verification/47749577918-1-original-job.log",
+  "original_receipts": {
+    "completion": "fifth-resume/completion.json",
+    "reused": "fifth-resume/reused-modules.json",
+    "new": "fifth-resume/new-modules.json",
+    "objects": "fifth-objects"
+  },
+  "validation": "The immutable resumer validates the 29 original source and object hashes and exact canonical parent hashes. It checks the exit status of all four new compiler processes and asserts the four final axiom reports before writing accepted completion. The entire original job succeeded and finalized the listed artifact. The final combined verifier will authenticate that ZIP and every object before import.",
+  "nonfatal_diagnostics": "The three joined-window modules retain module-docstring warnings.",
+  "scope": "This native graph proves the fifth inclusive prime count and its exact registered endpoint bound. The combined all82 import check and the original per-file 6GiB public stock checks have separate receipts."
+}
