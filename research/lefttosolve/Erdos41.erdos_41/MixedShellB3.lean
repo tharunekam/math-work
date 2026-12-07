@@ -25,6 +25,24 @@ private theorem pair_roles {P : Nat → Prop} (b3 : Unique P) {a b c d : Nat}
         (by omega : ((c + d : Nat) : Int) - a = ((b + c : Nat) : Int) - c)
       exact False.elim (ac bad.1)
 
+/-- The two ordered positive roles and the negative site are recovered from the value and one bit. -/
+theorem marked {P : Nat → Prop} (b3 : Unique P) {a b c d z w : Nat}
+    (ha : P a) (hb : P b) (hc : P c) (hd : P d) (hz : P z) (hw : P w)
+    (za : z ≠ a) (zb : z ≠ b)
+    (val : ((a+b : Nat) : Int)-z = ((c+d : Nat) : Int)-w)
+    (side : decide (a≤b) = decide (c≤d)) : a=c ∧ b=d ∧ z=w := by
+  obtain ⟨nz,sum⟩ := ProperPairShadow.signed_injective b3 ha hb hc hd hz hw za zb val
+  obtain same | swap := pair_roles b3 ha hb hc hd sum
+  · exact ⟨same.1,same.2,nz⟩
+  · have cmp : a≤b ↔ c≤d := by
+      constructor
+      · intro h
+        exact of_decide_eq_true (side ▸ decide_eq_true h)
+      · intro h
+        exact of_decide_eq_true (side.symm ▸ decide_eq_true h)
+    obtain ⟨x,y⟩ := swap
+    exact ⟨by omega,by omega,nz⟩
+
 /-- The integer output determines the negative site and the unordered positive pair. -/
 theorem b3_recover {σ : Type} {P : Nat → Prop} (b3 : Unique P) {rows : List (Record σ)}
     (sites : Sites P rows) : Recover rows := by
@@ -70,6 +88,7 @@ theorem b3_separated {σ : Type} {P : Nat → Prop} (b3 : Unique P) (rows : List
   separated rows palette distinct land (b3_recover b3 sites) tag roles
 
 end Erdos41.MixedShellCharge
+#print axioms Erdos41.MixedShellCharge.marked
 #print axioms Erdos41.MixedShellCharge.b3_recover
 #print axioms Erdos41.MixedShellCharge.avoids
 #print axioms Erdos41.MixedShellCharge.b3_two
