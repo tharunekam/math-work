@@ -1,5 +1,80 @@
 "use strict";
-// Counts are exact for this input; each squared Fibonacci residue is below 2^53.
-const grouped = function(S,mode,p){const D=S.reduce((a,b)=>a*b,1),period=2*mode*D,prime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};if(!prime(p))throw Error("composite");const fib=new Uint32Array(6*D+2);fib[1]=1;for(let i=2;i<fib.length;i++)fib[i]=(fib[i-1]+fib[i-2])%p;if(fib[period]!==0||fib[period+1]!==1)throw Error("period");let qdiv=[];for(let q=2;q<=period;q++)if(period%q===0&&prime(q)){if(fib[period/q]===0&&fib[period/q+1]===1)throw Error("not minimal");qdiv.push(q)}let ori=[2,4].map(h=>Array.from({length:D},(_,i)=>fib[6*i+h])),ct0=new Uint32Array(p),ct1=new Uint32Array(p),st=new Uint32Array(p),g=0,phases=[];for(let l=0;l<6;l++){let square=Array.from({length:D},(_,t)=>{let z=fib[6*t+l];return z*z%p}),masks=[];for(let mask=1;mask<8;mask++){let comp=S.reduce((a,v,i)=>mask>>i&1?a:a*v,1),best0=0,best1=0,best2=0;for(let k=0;k<comp;k++){g++;for(let t=k;t<D;t+=comp){let y=square[t];for(let h=0;h<2;h++){let xs=ori[h];for(let i=0;i<D;i++){let r=xs[i]+y;if(r>=p)r-=p;if(st[r]!==g){st[r]=g;ct0[r]=0;ct1[r]=0}if(h===0){const z=++ct0[r];if(z>best0)best0=z}else{const z=++ct1[r];if(z>best1)best1=z}let tot=ct0[r]+ct1[r];if(tot>best2)best2=tot}}}}masks.push([mask,best0,best1,best2])}phases.push(masks)}return {support:S,mode,prime:p,D,exact_period:period,period_prime_divisors:qdiv,phases,ordered_cells_per_phase:2*D*D}};
-const result = grouped([7,13,17],3,185641);
-process.stdout.write(JSON.stringify(result,null,2)+"\n");
+
+const fs = require("node:fs");
+
+function primeDivisors(value) {
+  const divisors = [];
+  for (let p = 2; p * p <= value; p++) {
+    if (value % p) continue;
+    divisors.push(p);
+    while (value % p === 0) value /= p;
+  }
+  if (value > 1) divisors.push(value);
+  return divisors;
+}
+
+function projectedMaxima(support, mode, prime) {
+  const D = support.reduce((product, value) => product * value, 1);
+  const period = 2 * mode * D;
+  if (primeDivisors(prime)[0] !== prime) throw Error("Expected a prime modulus");
+  if (!Number.isSafeInteger((prime - 1) ** 2)) throw Error("Squared residue exceeds exact integer arithmetic");
+
+  const fib = new Uint32Array(6 * D + 2);
+  fib[1] = 1;
+  for (let i = 2; i < fib.length; i++) fib[i] = (fib[i - 1] + fib[i - 2]) % prime;
+  const isPeriod = n => fib[n] === 0 && fib[n + 1] === 1;
+  const factors = primeDivisors(period);
+  if (!isPeriod(period) || factors.some(p => isPeriod(period / p))) throw Error("Incorrect period");
+
+  const sides = [2, 4].map(b => Array.from({length: D}, (_, i) => fib[6 * i + b]));
+  const left = new Uint32Array(prime);
+  const right = new Uint32Array(prime);
+  const lastGroup = new Uint32Array(prime);
+  let group = 0;
+  const phases = [];
+  for (let phase = 0; phase < 6; phase++) {
+    const squares = Array.from({length: D}, (_, i) => fib[6 * i + phase] ** 2 % prime);
+    const phaseMaxima = [];
+    for (let mask = 1; mask < 8; mask++) {
+      const complement = support.reduce((v, p, i) => mask & (1 << i) ? v : v * p, 1);
+      let bestLeft = 0, bestRight = 0, bestTotal = 0;
+      for (let start = 0; start < complement; start++) {
+        group++;
+        for (let t = start; t < D; t += complement) {
+          for (let side = 0; side < 2; side++) {
+            for (const x of sides[side]) {
+              let residue = x + squares[t];
+              if (residue >= prime) residue -= prime;
+              if (lastGroup[residue] !== group) {
+                lastGroup[residue] = group;
+                left[residue] = right[residue] = 0;
+              }
+              if (side === 0) bestLeft = Math.max(bestLeft, ++left[residue]);
+              else bestRight = Math.max(bestRight, ++right[residue]);
+              bestTotal = Math.max(bestTotal, left[residue] + right[residue]);
+            }
+          }
+        }
+      }
+      phaseMaxima.push([mask, bestLeft, bestRight, bestTotal]);
+    }
+    phases.push(phaseMaxima);
+  }
+  return {support, mode, prime, D, exact_period: period, period_prime_divisors: factors,
+          phases, ordered_cells_per_phase: 2 * D * D};
+}
+
+if (require.main === module) {
+  if (process.argv.length === 2) {
+    process.stdout.write(JSON.stringify(projectedMaxima([7, 13, 17], 3, 185641), null, 2) + "\n");
+  } else {
+    for (const path of process.argv.slice(2)) {
+      const stored = JSON.parse(fs.readFileSync(path, "utf8"));
+      for (const row of Array.isArray(stored) ? stored : [stored]) {
+        const actual = projectedMaxima(row.support, row.mode, row.prime);
+        if (JSON.stringify(actual) !== JSON.stringify(row)) throw Error("Projection mismatch in " + path);
+        process.stdout.write("Verified " + row.prime + "\n");
+      }
+    }
+  }
+}
