@@ -9,7 +9,7 @@ open Erdos132.PlanarGram (Plane)
 open Erdos132.FieldQuota (digit)
 open Erdos132.FieldQuota.PairIndices (pairs offset)
 
-private theorem core_mem {n i j : Nat} :
+theorem core_mem {n i j : Nat} :
     (i,j)∈pairs n ↔ i<j ∧ j<n := by
   constructor
   · intro h
