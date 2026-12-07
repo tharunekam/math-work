@@ -1,0 +1,80 @@
+name: W9061560 original whole Green P110 proof stock checker
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/diagnostics/direct-whole/stock/request.json'
+permissions:
+  contents: read
+jobs:
+  direct:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 130
+    steps:
+      - name: Read immutable worker source and exact request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/diagnostics/direct-whole/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: af027e9a8148d178a99f23eaf8e86b4453b211f3
+          path: canonical
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the registered direct source and run original lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          python3 -I work/research/math-fleet/workers/w9061560/diagnostics/direct-whole/stock/run.py prepare work/research/math-fleet/workers/w9061560/diagnostics/direct-whole/stock/request.json work canonical formal receipt
+      - name: Restore the pinned arm64 compiler and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
+          fi
+          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
+          command -v timeout
+          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
+          (cd formal && lake exe cache get) > receipt/cache.log 2>&1 || (cd formal && lake exe cache get) >> receipt/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > receipt/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < receipt/packages.tsv
+      - name: Run unmodified check.sh on the complete direct H4 proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I work/research/math-fleet/workers/w9061560/diagnostics/direct-whole/stock/run.py stock work/research/math-fleet/workers/w9061560/diagnostics/direct-whole/stock/request.json work canonical formal receipt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-direct-p110-${{ github.run_attempt }}
+          path: receipt
+          retention-days: 30

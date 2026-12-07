@@ -119,7 +119,9 @@ private theorem inferredTree_sound : ∀ (k code : Nat) (s : Nat × Nat),
     · simp only [inferredTree, if_neg ht] at h
       exact scalar_sound 6 s h
 
-private theorem checkedShape (k : Nat) (code : String) {s : Nat × Nat}
+private abbrev C := ClosedState 218
+
+private theorem ck (k : Nat) (code : String) {s : Nat × Nat}
     (h : (inferredTree k (shapeCode code) s).1 = true := by decide +kernel) :
     ClosedState 218 s := inferredTree_sound k _ s h
 `;
@@ -128,9 +130,9 @@ private theorem checkedShape (k : Nat) (code : String) {s : Nat × Nat}
  for(const [j,src]of srcs.entries()){
  let spec=src.slice(src.indexOf("def red0 : Nat"),src.indexOf("end OMA.W315FirstRed"));
  let n=0;spec=spec.replace(/set_option maxHeartbeats 0 in\nset_option maxRecDepth 100000 in\nprivate theorem (segment[0-9]+_[0-9]+) : ClosedState 218 \((0x[0-9a-f]+), (0x[0-9a-f]+)\) :=\s*\(chunk (\d+) (0x[0-9a-f]+|[0-9]+)\)/g,(_,name,red,blue,f,t)=>{
- const sites=[],flags=[];let bits=BigInt(t),depth=0,lc=0;function walk(z,l){if(!z)throw Error("outer");if(bits&1n){let p=Number(bits>>1n&255n);bits>>=9n;flags.push(1);sites.push(p);walk(z-1,l+1);walk(z-1,l+1);return;}let h=Number(bits>>4n&31n)+1,w=Number(bits>>9n&2047n);bits>>=20n;let c=bits&((1n<<BigInt(w))-1n);bits>>=BigInt(w);function local(k,j){if(k&&c&1n){let p=Number(c>>1n&255n);c>>=9n;sites.push(p);flags.push(1);local(k-1,j+1);local(k-1,j+1);return;}if(k)c>>=1n;flags.push(0);depth=Math.max(depth,j+1);lc++;}local(h,l);if(c)throw Error("trailing local");}walk(+f,0);if(bits||flags.length!==2*lc-1)throw Error("shape");let code=0n;for(let i=flags.length-1;i>=0;i--)code=(code<<1n)|BigInt(flags[i]);const text=encode(code),decode=[...text].reduce((v,c)=>(v<<6n)+BigInt(alphabet.indexOf(c)),0n);if(code!==decode)throw Error("roundtrip");let q=decode,used=0;function replay(k){if(!k)throw Error("depth");const b=Number(q&1n);q>>=1n;if(b!==flags[used++])throw Error("shape mismatch");if(b){replay(k-1);replay(k-1);}}replay(depth);if(q||used!==flags.length)throw Error("end");n++;meta.push({file:j+1,name,leaves:lc,depth,sites:sites.length,encoded:text.length});return `private theorem ${name} : ClosedState 218 (${red},${blue}) :=\n  checkedShape ${depth} "${text}"`;});
+ const sites=[],flags=[];let bits=BigInt(t),depth=0,lc=0;function walk(z,l){if(!z)throw Error("outer");if(bits&1n){let p=Number(bits>>1n&255n);bits>>=9n;flags.push(1);sites.push(p);walk(z-1,l+1);walk(z-1,l+1);return;}let h=Number(bits>>4n&31n)+1,w=Number(bits>>9n&2047n);bits>>=20n;let c=bits&((1n<<BigInt(w))-1n);bits>>=BigInt(w);function local(k,j){if(k&&c&1n){let p=Number(c>>1n&255n);c>>=9n;sites.push(p);flags.push(1);local(k-1,j+1);local(k-1,j+1);return;}if(k)c>>=1n;flags.push(0);depth=Math.max(depth,j+1);lc++;}local(h,l);if(c)throw Error("trailing local");}walk(+f,0);if(bits||flags.length!==2*lc-1)throw Error("shape");let code=0n;for(let i=flags.length-1;i>=0;i--)code=(code<<1n)|BigInt(flags[i]);const text=encode(code),decode=[...text].reduce((v,c)=>(v<<6n)+BigInt(alphabet.indexOf(c)),0n);if(code!==decode)throw Error("roundtrip");let q=decode,used=0;function replay(k){if(!k)throw Error("depth");const b=Number(q&1n);q>>=1n;if(b!==flags[used++])throw Error("shape mismatch");if(b){replay(k-1);replay(k-1);}}replay(depth);if(q||used!==flags.length)throw Error("end");n++;meta.push({file:j+1,name,leaves:lc,depth,sites:sites.length,encoded:text.length});return `set_option maxHeartbeats 0 in\nset_option maxRecDepth 100000 in\nlemma ${name} : C (${red},${blue}) :=\n  ck ${depth} "${text}"`;});
  if(!n||spec.includes("(chunk "))throw Error("unconverted");spec=spec.replaceAll(/segment(\d+)_(\d+)/g,"s$1_$2");let final=src.slice(src.indexOf("theorem OMA.solution :")).replace("theorem OMA.solution :",`private theorem proof${j+1} :`).replaceAll(rootNs,localNs).replaceAll("OMA.W315FirstRed.goal","OMA.W315FirstRed.P"+(j+1)+".goal");
- out+=`namespace P${j+1}\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n${spec}\nend P${j+1}\n${final}\n`;
+ out+=`namespace P${j+1}\n${spec}\nend P${j+1}\n${final}\n`;
  }
  out+=`end OMA.W315FirstRed\n\ntheorem OMA.solution : ${parentTarget} :=\n  ${localNs}.main OMA.W315FirstRed.proof1 OMA.W315FirstRed.proof2\n    OMA.W315FirstRed.proof3 OMA.W315FirstRed.proof4\n`;
  return {source:out,arithmetic,meta};
