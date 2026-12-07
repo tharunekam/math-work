@@ -1,4 +1,4 @@
-name: Stock-check the two exact E4 segments using sixteen bounded prime groups
+name: Stock-check three exact E4 children using kernel-proved word population counts
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -10,10 +10,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - piece: "2"
+          - piece: "1"
             fixed: "0"
-            mode: exact-middle-4-H1-R1-prime-groups
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H2.lean
+            mode: exact-middle-4-H1-R1-word-piece1
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H1.lean
+          - piece: "3"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-word-piece3
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H3.lean
+          - piece: "4"
+            fixed: "0"
+            mode: exact-middle-4-H1-R1-word-piece4
+            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H4.lean
     permissions:
       contents: write
       actions: write
@@ -29,7 +37,7 @@ jobs:
       W844_FIRST_WINDOW_PIECE: ${{ matrix.piece }}
       ENDPOINT: "4"
       W844_PREWARM_INTERVAL: '1'
-      BASE: 0cfacbd48fc0d90d3236ffe53f4e83323110389d
+      BASE: 43e162b16aa38187f2c167828afc153a905b500b
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: ${{ matrix.target }}
@@ -71,7 +79,7 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Construct exact single-file commits and return the worktree to the target parent
-        run: python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/numeric-core/check_sliced.py stage "$GITHUB_WORKSPACE"
+        run: python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/word-count/check.py stage "$GITHUB_WORKSPACE"
       - name: Reuse the canonical bubblewrap setup
         shell: bash
         run: |
@@ -96,7 +104,11 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
           lean --version | tee ../results/lean-version.txt
-          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          for attempt in 1 2 3; do
+            if lake exe cache get >> ../results/cache.log 2>&1; then break; fi
+            if test "$attempt" = 3; then tail -80 ../results/cache.log; exit 1; fi
+            sleep 5
+          done
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
           lake build FormalConjectures/OEIS/247824.lean 2>&1 | tee ../results/formal-build.log
           test -s .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean
@@ -106,12 +118,12 @@ jobs:
       - name: Checkpoint exact source, clean commit, ancestor oleans and checker inputs before Lean
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/numeric-core/check_sliced.py precheck "$GITHUB_WORKSPACE"
+        run: python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/word-count/check.py precheck "$GITHUB_WORKSPACE"
       - name: Run the unchanged official commit-mode sandbox
         shell: bash
         run: |
           date -u +'%Y-%m-%d %H:%M:%S UTC' > results/stock-start.txt
-          python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/numeric-core/check_sliced.py check "$GITHUB_WORKSPACE"
+          python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/word-count/check.py check "$GITHUB_WORKSPACE"
       - name: Preserve final resource observations
         if: always()
         shell: bash
@@ -128,7 +140,7 @@ jobs:
         if: always() && hashFiles('results/ancestor-blobs.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/numeric-core/check_sliced.py save "$GITHUB_WORKSPACE"
+        run: python3 work/research/math-fleet/workers/w844/bounded/joined-window-partition/word-count/check.py save "$GITHUB_WORKSPACE"
       - name: Retain source hashes and every checker diagnostic
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
