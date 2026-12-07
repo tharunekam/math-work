@@ -1,0 +1,61 @@
+name: W51 physical singleton period-three gate complexity
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate/check.py'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate/W51*.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate/source-pins.json'
+      - '.github/workflows/w51-physical-three-gate.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 100
+    env:
+      PROOF_SOURCE: b84047e94a2d7ce596c25981e90db58e93d89260
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/zero-wall-code-complexity
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: WolframInstitute/Rule30PrizeKit
+          ref: cdb742411700418af2677971bc0923a26f25d69b
+          path: sponsor
+          persist-credentials: false
+          sparse-checkout: lean
+      - name: Install the original ARM64 Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          archive="$RUNNER_TEMP/lean-4.35.0-linux_aarch64.tar.zst"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux_aarch64.tar.zst" -o "$archive"
+          echo "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude='*.a' --exclude='*.bc' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*'
+          echo "$RUNNER_TEMP/lean-4.35.0-linux_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Build the exact sponsor module and check the physical gate declarations
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate/check.py
+      - name: Independently reproduce the actual singleton spacetime coordinates
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          node source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate/replay.mjs > receipt/finite.json
+          cmp receipt/finite.json source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/physical-three-gate/numerical.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-physical-three-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
