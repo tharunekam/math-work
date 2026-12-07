@@ -1,0 +1,15 @@
+{
+  "owner": "W383",
+  "source_commit": "db7f0cf6fddc22de7623bc3c05f2b1eaf172022b",
+  "checker": "Lean 4.36.0 mathlib-stable, compiled exact module with appended #eval Lean.versionString",
+  "source_git_blob_sha1": "df4349c9c941dd42d17245f325d92bdb3f2ae96a",
+  "source_sha256": "8f640c5f5a300a6e65f65688078029f2b1f471ae2b80d59d6a4c4ddfd4f08d61",
+  "module_source": "prelude\nimport Init\n\nnamespace Rule30FourGate\n\nabbrev Cell := Bool × Bool\n\nstructure Window where\n  x0 : Cell\n  x1 : Cell\n  x2 : Cell\n  x3 : Cell\n  x4 : Cell\n  x5 : Cell\n\ndef advance (west here : Cell) : Cell :=\n  let a := here.1 ^^ (west.2 || west.1)\n  (a, here.2 ^^ (a || west.2))\n\ndef tick (w : Window) : Window :=\n  ⟨w.x0, advance w.x0 w.x1, advance w.x1 w.x2, advance w.x2 w.x3,\n   advance w.x3 w.x4, advance w.x4 w.x5⟩\n\ndef ticks : Nat → Window → Window\n  | 0, w => w\n  | n+1, w => ticks n (tick w)\n\ndef black (w : Window) : Bool :=\n  w.x0.1 || w.x1.1 || w.x2.1 || w.x3.1 || w.x4.1 || w.x5.1\n\ndef input (a b c d e : Bool) : Window :=\n  ⟨(false,true), (false,a), (false,b), (false,c), (false,d), (false,e)⟩\n\ndef defect (w : Window) : Bool :=\n  black (ticks 4 w) || black (ticks 8 w) || black (ticks 12 w)\n\ntheorem six_sites : ∀ a b c d e : Bool, defect (input a b c d e) = true := by\n  decide +kernel\n\nend Rule30FourGate\n#print axioms Rule30FourGate.six_sites\n",
+  "messages": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "complete_kernel_report": "  - generic \"All Messages (  2)  \":\n    - text: All Messages (\n    - generic: \n    - text: 2)\n    - generic \"Sort by message location\": \n    - generic \"Pause 'All Messages'\": \n  - generic \"mathlib-stable.lean:43:0 \":\n    - text: mathlib-stable.lean:43:0\n    - generic \"Go to source location of message\": \n  - generic: \"\\\"4.36.0\\\"\"\n  - generic \"mathlib-stable.lean:41:0 \":\n    - text: mathlib-stable.lean:41:0\n    - generic \"Go to source location of message\": \n  - generic: \"'Rule30FourGate.six_sites' does not depend on any axioms\"",
+  "audits": 1,
+  "axioms": []
+}
