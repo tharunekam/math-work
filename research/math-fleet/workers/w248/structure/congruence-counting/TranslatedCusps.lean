@@ -1,4 +1,7 @@
-import Lean
+prelude
+import Init.Omega
+import Init.Data.List.Lemmas
+import Init.TacticsExtra
 
 namespace MO515077.TranslatedCusps
 

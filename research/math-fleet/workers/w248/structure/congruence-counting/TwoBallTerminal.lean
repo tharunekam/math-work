@@ -1,4 +1,10 @@
-import Lean
+prelude
+import Init.Grind
+import Init.GrindInstances
+import Init.Omega
+import Init.Data.Int.Lemmas
+import Init.Data.List.Lemmas
+import Init.TacticsExtra
 open Lean Grind
 
 namespace MO515077.TwoBallTerminal
