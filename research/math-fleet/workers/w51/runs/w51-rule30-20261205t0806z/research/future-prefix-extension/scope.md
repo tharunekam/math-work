@@ -1,0 +1,11 @@
+# Finitely supported extensions meeting every periodic driver
+
+Fix any pattern on the western sites 0 through n−1. For a given positive period p, choose m so that 2^m ≥ 2p. One finite extension has a black-time witness for every nonzero p-periodic forcing word. All experiments start at time zero from the same initial row and use that word from time zero. Every witness lies in the single common interval [s,s+mp), where n ≤ s ≤ n+p. Every site at or beyond s+mp is white.
+
+The proof first fixes a prefix of length kp. For each driver, the next mp physical boundary observations are in bijection with the mp unconstrained initial sites. A first changed site at d propagates to the boundary at precisely time d, even after an arbitrary common prefix. For a missed word, the boundary bit at each black time is prescribed, and its other bits are free. Write a marker for each black phase and the m observed bits for each white phase. The table both identifies the driver and recovers the initial extension. Conversely each table selects a unique row and a word that it misses. The all-white word is vacuous and pairs with every extension.
+
+Consequently the exact sum of missed nonzero word–row pairs is (2^m+1)^p−(2^m)^p for every prescribed aligned prefix, including previously up to k complete periods of arbitrary dynamics. The number of distinct bad extensions is bounded by that sum. When x=2^m≥2p, (x+1)^p<2x^p, so a good extension exists. An arbitrary prefix can be padded to the next period boundary before applying the aligned statement.
+
+The exhaustive scalar audit covers 41,913 prefixes in 77 regimes, 297,789 tested extensions and 1,539,093 missed word–row pairs. A second scalar integer implementation supplies explicit finite extensions for periods 3, 5, 8, 12 and 16. All first witness times for the 69,923 nonzero forcing words across these examples were reproduced by an independent 32-lane evolution of individual physical sites. For the 16-period example, the 47 prescribed sites are padded to 48 and every one of the 65,535 nonzero words hits during the next 80 steps.
+
+The choice of extension depends on the prefix and period. Hee-San’s H1 and H2 quantify over each previously fixed finite-support row, so their full conclusions and the original singleton-center conjecture remain open. The two Lean sources currently await the stock checker.
