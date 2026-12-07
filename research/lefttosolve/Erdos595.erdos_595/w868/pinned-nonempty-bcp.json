@@ -1,7 +1,7 @@
 {
   "registry_commit": "57e6498604623018287e58d89b04ad0cab22a831",
   "upstream_base": "1a2df0ad7cafa9b1c04c903310e3f1a9ddf0e6c1",
-  "verified": 5,
+  "verified": 7,
   "expected": 11,
   "records": [
     {
@@ -220,6 +220,98 @@
       "generator_flags": [
         "--namespace",
         "W868.BCP29",
+        "--clausewise",
+        "--split-bcp",
+        "--segmented"
+      ],
+      "matched_rebuild": true,
+      "reconstructed_dimacs_hash_matches": true,
+      "checked_rup_steps": 1
+    },
+    {
+      "module": "W868Draft.BCP11Segmented",
+      "source": "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/critical-sat/reflect-sources/BCP11Segmented.lean",
+      "slug": "critical-bcp-11-segmented",
+      "command": [
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/withlean",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/formal-build/W868Draft/BCP11Segmented.olean",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/certificate-src/W868Draft/BCP11Segmented.lean"
+      ],
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "sha256": "7856378842bb0e58017dd6251b0fef4768750c9c5904363679dc35f402abb19d",
+      "source_identical": true,
+      "elapsed_seconds": 117.83,
+      "lean_exit": 0,
+      "axioms": {
+        "W868.BCP11.formula_unsat": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "passed": true,
+      "input_case": "n11-1x1-2x1-2x1-5x1",
+      "input_sha256": "82c83645c7602132910f39066163ce982adc3037f02e45724227e2621ee4e876",
+      "input_clauses": 863,
+      "input_variables": 403,
+      "raw_lrat_sha256": "f4f472d07fb27e7df19c39bb8d1f3dc0d236b6e556f4e1583733361f67c6b7e8",
+      "source_path": "research/math-fleet/workers/w868/experiments/BCP11Segmented.lean",
+      "stdout": "'W868.BCP11.formula_unsat' depends on axioms: [propext, Quot.sound]\n",
+      "generator_flags": [
+        "--namespace",
+        "W868.BCP11",
+        "--clausewise",
+        "--split-bcp",
+        "--segmented"
+      ],
+      "matched_rebuild": true,
+      "reconstructed_dimacs_hash_matches": true,
+      "checked_rup_steps": 9
+    },
+    {
+      "module": "W868Draft.BCP07Segmented",
+      "source": "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/critical-sat/reflect-sources/BCP07Segmented.lean",
+      "slug": "critical-bcp-07-segmented",
+      "command": [
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/withlean",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/formal-build/W868Draft/BCP07Segmented.olean",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/certificate-src/W868Draft/BCP07Segmented.lean"
+      ],
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "sha256": "fb39708ade628c546f1573e4bba1374396001a75b7ae740e2583aed281b20bd0",
+      "source_identical": true,
+      "elapsed_seconds": 93.32,
+      "lean_exit": 0,
+      "axioms": {
+        "W868.BCP07.formula_unsat": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "passed": true,
+      "input_case": "n11-1x1-1x1-3x1-5x2",
+      "input_sha256": "d52c4d4b5e1c73c19d444748c058380384efd5d56fda5299667b7c6463f5a9d7",
+      "input_clauses": 769,
+      "input_variables": 369,
+      "raw_lrat_sha256": "8f164d678049739de09ce3c736793ef735de5eda86fecef35983d266007983aa",
+      "source_path": "research/math-fleet/workers/w868/experiments/BCP07Segmented.lean",
+      "stdout": "'W868.BCP07.formula_unsat' depends on axioms: [propext, Quot.sound]\n",
+      "generator_flags": [
+        "--namespace",
+        "W868.BCP07",
         "--clausewise",
         "--split-bcp",
         "--segmented"
