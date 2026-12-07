@@ -1,0 +1,3 @@
+# Order 47 spectral energy comparisons
+
+Run `node run.js --full-inputs` to check all listed positive even energies from the original production inputs, the true natural spectral brackets and physical scales. Each accepted command writes the complete ever-refined variance grid, raw gradient partitions, antidiagonal assignment, trial and physical moment prices to stdout. The recorded smallest directed lower must be strictly above 1.193443547836 on every original variance cell through 696553 millionths. Each record includes its complete scope and its previously observed minimum and cell count. For one energy run `node run.js --full-inputs 50`. The current manuscript and row-operator proof are in gram/README.md.

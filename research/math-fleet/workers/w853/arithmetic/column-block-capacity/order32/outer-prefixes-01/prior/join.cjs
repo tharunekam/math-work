@@ -1,0 +1,15 @@
+"use strict";
+const fs=require("node:fs"),zlib=require("node:zlib"),assert=require("node:assert/strict");
+const prev=require("./prior/receipt.json"),previousRows=require("./prior/rows.json"),older=require("./prior/prior/stock-rows.json"),cheap=require("./prior/prior/directed-budget.json");
+const base="./prior/prior/prior",spec=require(base+"/manifest.json"),old=require(base+"/original-frontier.json").factorialFrontier,endpoints=require(base+"/endpoints37/rescues.json");
+const {subtract,contains}=require("./prior/prior/residual"),{lowCounter}=require(base+"/core/low-counter"),{countEnergies}=require(base+"/core/energy-histogram"),final=require("./packets.json");
+const C=lowCounter(32,184),low=p=>C.prefix(p,184)-C.prefix(p,4);let oldFront=old.missing.slice();
+for(const name of ["123","213"]){const r=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(__dirname+"/"+base+"/endpoints37/base-"+name+".b64","utf8"),"base64")));oldFront.push(...r.p.open);}
+for(const p of [[6,1],[1,3],[3,1],...spec.rows.map(x=>x.prefix),...endpoints.map(x=>x.prefix),...spec.cylinders,...older.map(x=>x[0]),...cheap.accepted.map(x=>x.p)])oldFront=subtract(32,oldFront,p);
+const previousStarts=new Set(previousRows.map(r=>r.prefix.join())),before=oldFront.filter(p=>!previousStarts.has(p.join())).concat(prev.unresolvedFragments);
+const all=new Map(before.map(p=>[p.join(),p]));assert.equal(before.length,all.size);const roots=[];
+for(const r of final){assert.equal(r.left,0);assert(all.delete(r.prefix.join()),"duplicate or previously covered prefix");roots.push(r.prefix);}
+const h=Array(93).fill(0n);for(let len=1;len<=31;len++){const ps=roots.filter(x=>x.length===len);if(!ps.length)continue;const v=countEnergies(32,184,ps).counts;for(let i=3;i<93;i++)h[i]+=BigInt(v[i]);}
+const gained=h.reduce((a,b)=>a+b,0n);assert.equal(gained,roots.reduce((s,p)=>s+low(p),0n));const byEnergyOpen=prev.byEnergyOpen.map((x,k)=>BigInt(x)-h[k]);assert(byEnergyOpen.every(x=>x>=0n));const open=byEnergyOpen.reduce((a,b)=>a+b,0n);assert.equal(open,BigInt(prev.lowOpen)-gained);assert.equal(open,[...all.values()].reduce((s,p)=>s+low(p),0n));
+const pairs=[];for(const prefix of [[1,2],[2,1]]){let remaining=0n;for(const p of all.values()){if(contains(p,prefix))remaining+=low(prefix);else if(contains(prefix,p))remaining+=low(p);}assert.equal(remaining,0n);let factorial=1n;for(let j=2;j<=29;j++)factorial*=BigInt(j);const equality=prefix[0]===1?1n:0n;pairs.push({prefix,all:String(factorial),low:String(C.prefix(prefix,184)),strict:String(factorial-equality),identity:String(equality),unresolved:"0"});}
+console.log(JSON.stringify({n:32,prior:"b5a42fc24cb674436ce720131b6c871e05d5ba21",packets:final.length,pairs,extraStrict:String(gained),lowStrict:String(BigInt(prev.lowStrict)+gained),allStrict:String(BigInt(prev.allStrict)+gained),lowOpen:String(open),identity:"1",byEnergyOpen:byEnergyOpen.map(String)}));

@@ -1,0 +1,1 @@
+Order 47 exact natural spectral and true-scale roots, physical-site inequalities at all interpolation amplitudes, and the high-energy reflection comparison. Run `node run.js` to regenerate and strictly compare every displayed result. The endpoint ladder proves every energy at least its final threshold.

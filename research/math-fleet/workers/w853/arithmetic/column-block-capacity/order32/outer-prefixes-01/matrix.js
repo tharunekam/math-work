@@ -1,0 +1,14 @@
+"use strict";
+const fs=require("node:fs"),zlib=require("node:zlib"),crypto=require("node:crypto"),assert=require("node:assert/strict");
+const base="./prior/prior/prior/prior",api=require(base+"/core/loader")(require(base+"/core/stock-inputs.json")),crit=require(base+"/core/budget-gibbs"),price=require(base+"/core/energy-score");
+const refs=[require(base+"/endpoints37/bank-swap12.json"),require(base+"/core/bank-swap23.json"),require(base+"/core/bank-cycle.json")],kernels=new Map();
+const natural=api.get("./natural-normalized-21-169.json").rows.find(r=>r.order===32).permanent,block=api.get("./four-block-certificate");
+function bytes(path,oid){const data=fs.readFileSync(__dirname+"/"+path);assert.equal(crypto.createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex"),oid);return data.toString("utf8");}
+function check(row,reprice){const m=JSON.parse(bytes(row.receiptFile,row.receipt));assert.equal(m.archive,row.archive);assert.deepEqual(m.prefix,row.prefix);
+ if(reprice){const z=JSON.parse(zlib.gunzipSync(Buffer.from(bytes(row.file,row.archive),"base64")));assert.equal(z.p.n,32);assert.equal(z.p.analyticEnergy,"reflection-scale-panel");assert.deepEqual(z.p.fixedPrefix,row.prefix);
+ let r;if(z.referenceInners){const key=JSON.stringify(z.referenceInners);if(!kernels.has(key)){const set=z.referenceInners.map(s=>refs.find(v=>JSON.stringify(s)===JSON.stringify(v.inner)));assert(set.every(Boolean));kernels.set(key,crit.kernel(api,price,set));}r=kernels.get(key).check(z.p);}else r=api.check(z.p);
+ assert.deepEqual(r,z.r);for(const k of Object.keys(r))assert.deepEqual(m[k],r[k]);assert.equal(r.identity,"0");let f=1n;for(let i=2;i<=31-row.prefix.length;i++)f*=BigInt(i);assert.equal(BigInt(r.strict)+BigInt(r.open),f);
+ assert.deepEqual(m.residual.map(x=>x.word),z.p.open);for(const t of m.residual){if(t.word.length<31){assert.equal(t.strict,false);continue;}const f=Array(32).fill(0);t.word.forEach((d,i)=>f[d]=i+1);const g=block.tangent(f,block.columnWeights(f),[8,5,3,3,5,8],natural);assert.equal(t.strict,g.status==="bound"&&g.base[0]>g.base[1]);}}
+ return {prefix:row.prefix,unresolved:m.residual.filter(x=>!x.strict).map(x=>x.word),leaves:m.leaves,references:m.references};}
+module.exports={check};
+if(require.main===module){const list=require("./packets.json").filter(r=>!process.argv[2]||r.prefix.join()===process.argv[2]);assert(list.length);let leaves=0,profiles=0;for(const r of list){const v=check(r,true);leaves+=v.leaves;profiles+=v.references;}console.log(JSON.stringify({n:32,packets:list.length,leaves,profiles,original:"315a7a421caf544a8a246dc639946009c7fdab19"}));}
