@@ -37,7 +37,13 @@ theorem translate_away_finite_blocks {I : Type u} (r : I → I → Prop) (bad : 
     let f (p : I × Nat) := (p.1, p.2 + k)
     refine ⟨f, ?_, ?_, ?_⟩
     · intro p q h
-      exact Prod.ext (congrArg Prod.fst h) (Nat.add_right_cancel (congrArg Prod.snd h))
+      cases p with
+      | mk i x =>
+        cases q with
+        | mk j y =>
+          have ij : i = j := congrArg Prod.fst h
+          cases ij
+          exact congrArg (Prod.mk i) (Nat.add_right_cancel (congrArg Prod.snd h))
     · intro p q
       exact or_congr Iff.rfl (and_congr Iff.rfl Nat.add_lt_add_iff_right)
     · intro p hit
