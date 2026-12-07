@@ -1,0 +1,114 @@
+name: Check the complete published explicit-formula prefix and the corrected density endpoint
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-explicit-endpoint-windows.yml'
+      - 'research/math-fleet/workers/w843/research/stock-explicit-endpoint/inputs.json'
+      - 'research/math-fleet/workers/w843/research/stock-explicit-endpoint/H1.lean'
+      - 'research/math-fleet/workers/w843/research/stock-explicit-endpoint/prepare.py'
+      - 'research/math-fleet/workers/w843/research/stock-explicit-endpoint/stock.sh'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-2025
+    timeout-minutes: 300
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact Lean source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/research/stock-explicit-endpoint/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 7e31e65c14facd4dc346094032d8d95d2fa414c6
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/research/prime-gap-packet/
+            /research/math-fleet/workers/w843/research/prime-gap-versioned/
+            /research/math-fleet/workers/w843/research/prime-gap-dependencies/
+            /research/math-fleet/workers/w843/research/zero-density-shared/
+            /research/math-fleet/workers/w843/research/critical-line/provider-adapters.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: accepted-pairs
+          ref: 97f88c6bccf837af8fbd98526037961f49e1f9da
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/research/prime-gap-versioned/H2.lean
+            /research/math-fleet/workers/w843/research/prime-gap-versioned/H3.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          ref: 2514378562ce578bd80416e5241b10a8b604a987
+          repository: lefttosolve2/open-math-agents
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: graph
+          ref: a130df80b6f9a03b8e5f244d9e6d1f5b5c6f709e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/physical-replay/EndpointCycles.lean
+      - name: Reconstruct the complete five-file tree, run canonical lint and restore exact dependencies
+        id: prepare
+        run: python -X utf8 -I harness/research/math-fleet/workers/w843/research/stock-explicit-endpoint/prepare.py
+      - name: Check the independent endpoint-cycle lemma
+        continue-on-error: true
+        run: python -X utf8 -I harness/research/math-fleet/workers/w843/research/stock-explicit-endpoint/prepare.py graph
+      - name: Install the POSIX Python and GNU timeout used by the original checker
+        run: |
+          $msys = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys)) { throw 'MSYS2 Bash is unavailable' }
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run each unmodified upstream checker and archive its exact verdict
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w843/research/stock-explicit-endpoint/stock.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-explicit-endpoint-msys-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
