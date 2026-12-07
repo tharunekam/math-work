@@ -53,7 +53,7 @@ private noncomputable def shells (A : Finset Plane) (o : Plane) (J : Finset ℝ)
   J.biUnion (fun d => sitesOn A ⟨o,d⟩)
 
 private theorem shell_bound (A : Finset Plane) (o : Plane) (J : Finset ℝ) (m : ℕ)
-    (limited : ∀ d ∈ J, (sitesOn A ⟨o,d⟩).card≤m) : (shells A o J).card≤J.card*m := by
+    (limited : ∀ d ∈ J, (sitesOn A ⟨o,d⟩).card ≤ m) : (shells A o J).card ≤ J.card * m := by
   classical
   calc
     _ ≤ ∑ d ∈ J, (sitesOn A ⟨o,d⟩).card := card_biUnion_le
