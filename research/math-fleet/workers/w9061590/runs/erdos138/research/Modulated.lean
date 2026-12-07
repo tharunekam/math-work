@@ -457,4 +457,66 @@ theorem modulated_bound [Fact p.Prime] {s : ℕ} (hs : 1 ≤ s)
       _ ≤ 2*ε := by linarith [hK (R α) (I β) (hR α) (hI β), hK (I α) (R β) (hI α) (hR β)]
   exact (Complex.norm_le_abs_re_add_abs_im (meanC Z)).trans (by linarith)
 
+/-- Start-variable form for an arbitrary surviving set of other progression
+coordinates. The telescope may erase one or two elements of the original set. -/
+theorem support_bound [Fact p.Prime] {k : ℕ} (hkp : k ≤ p) (i : Fin k)
+    (S : Finset (Fin k)) (hi : i ∉ S) (hs : 2 ≤ S.card)
+    (u : ZMod p → ℝ) {ε : ℝ} (hε : 0 ≤ ε) (hu : cube S.card u < ε ^ (2 ^ S.card))
+    (g : Fin k → ZMod p → ℝ) (hg : ∀ j ∈ S, ∀ z, |g j z| ≤ 1) (a b : ZMod p) :
+    ‖meanC (fun x r => ZMod.stdAddChar (a*x+b*r) *
+        ((u (x+(i.val : ZMod p)*r) * ∏ j ∈ S, g j (x+(j.val : ZMod p)*r) : ℝ) : ℂ))‖ ≤
+      4*ε := by
+  classical
+  let l (j : Fin k) : ZMod p := j.val
+  have hinj : Function.Injective l := by
+    intro j t heq
+    apply Fin.ext
+    have h := congrArg ZMod.val heq
+    simpa only [l, ZMod.val_natCast_of_lt (lt_of_lt_of_le j.isLt hkp),
+      ZMod.val_natCast_of_lt (lt_of_lt_of_le t.isLt hkp)] using h
+  let e : Fin S.card ≃ S := S.equivFin.symm
+  let c (t : Fin S.card) : ZMod p := l (e t).val - l i
+  let G (t : Fin S.card) := g (e t).val
+  have hc (t : Fin S.card) : c t ≠ 0 := by
+    intro hz
+    have h : (e t).val = i := hinj (sub_eq_zero.mp hz)
+    exact hi (h ▸ (e t).property)
+  let t₀ : Fin S.card := ⟨0, by omega⟩
+  let t₁ : Fin S.card := ⟨1, by omega⟩
+  have hneq : c t₀ ≠ c t₁ := by
+    intro heq
+    have h : l (e t₀).val = l (e t₁).val := by
+      simpa only [c, sub_add_cancel] using congrArg (fun z => z + l i) heq
+    have h' : t₀ = t₁ := e.injective (Subtype.ext (hinj h))
+    have := congrArg Fin.val h'
+    change 0 = 1 at this
+    omega
+  have enumerate (f : Fin k → ℝ) : (∏ t : Fin S.card, f (e t).val) = ∏ j ∈ S, f j := by
+    calc
+      _ = ∏ j : S, f j.val := Fintype.prod_equiv e _ _ fun t => rfl
+      _ = _ := by rw [← Finset.attach_eq_univ, Finset.prod_attach]
+  let T (x r : ZMod p) : ℂ :=
+    ZMod.stdAddChar (a*x+b*r) *
+      ((u (x+l i*r) * ∏ j ∈ S, g j (x+l j*r) : ℝ) : ℂ)
+  let D (y r : ZMod p) : ℂ :=
+    ZMod.stdAddChar (a*y+(b-a*l i)*r) * (profile c u G y r : ℂ)
+  have shift (x r : ZMod p) : T x r = D (x+l i*r) r := by
+    have hv : a*(x+l i*r)+(b-a*l i)*r = a*x+b*r := by ring
+    have hp (t : Fin S.card) : x+l i*r+c t*r = x+l (e t).val*r := by
+      dsimp [c]
+      ring
+    simp only [T, D, hv, profile, hp, G]
+    rw [enumerate (fun j => g j (x+l j*r))]
+  have hmean : meanC T = meanC D := by
+    unfold meanC
+    congr 1
+    rw [Finset.sum_comm (f := T), Finset.sum_comm (f := D)]
+    apply Finset.sum_congr rfl
+    intro r _
+    exact Fintype.sum_equiv (Equiv.addRight (l i*r)) _ _ fun x => shift x r
+  change ‖meanC T‖ ≤ _
+  rw [hmean]
+  exact modulated_bound (by omega) c hc u hε hu G
+    (fun t => hg (e t).val (e t).property) t₀ t₁ hneq a (b-a*l i)
+
 end E138.Modulated

@@ -38,6 +38,7 @@ private lemma energy_times_character (S : Finset (ZMod P)) (c x ξ : ZMod P) :
   simp_rw [map_sum, sum_mul, mul_sum]
   apply sum_congr rfl
   intro a ha
+  rw [sum_mul]
   apply sum_congr rfl
   intro b hb
   rw [← AddChar.map_neg_eq_conj, ← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul]
@@ -60,13 +61,16 @@ theorem translated_difference_synthesis (S : Finset (ZMod P)) (c x : ZMod P) :
   rw [char_orth]
   by_cases h : x = c + b - a
   · have hz : a - b + (x - c) = 0 := by rw [h]; ring
-    simp [h, hz]
+    rw [if_pos hz]
+    simp [h]
   · have hz : a - b + (x - c) ≠ 0 := by
       intro e
       apply h
       linear_combination e
-    simp [h, hz]
+    rw [if_neg hz]
+    simp [h]
 
+omit [NeZero P] in
 theorem difference_at_center (S : Finset (ZMod P)) (c : ZMod P) :
     differenceCount S c c = S.card := by
   classical

@@ -55,7 +55,7 @@ theorem product_difference_pivot {k : ℕ} (u v : Fin k → ℝ) :
 
 /-- The sum of the red and blue products with baseline density `δ`. -/
 def colourCount {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) : ℝ :=
-  (∏ j, δ + F j) + ∏ j, (1 - δ) - F j
+  (∏ j, (δ + F j)) + (∏ j, ((1 - δ) - F j))
 
 /-- Two sums of `k` terms, valid without any parity condition. -/
 theorem ordinary_telescope {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) :
@@ -75,12 +75,12 @@ def hole {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) (m j : Fin k) : ℝ :=
 
 private theorem odd_first_telescope {k : ℕ} (hk : Odd k) (δ : ℝ) (F : Fin k → ℝ) :
     colourCount δ F = ∑ m, ∏ j, hole δ F m j := by
-  have hneg : (∏ j, -(δ + F j)) = -(∏ j, δ + F j) := by
+  have hneg : (∏ j, -(δ + F j)) = -(∏ j, (δ + F j)) := by
     calc
-      (∏ j, -(δ + F j)) = ∏ j, (-1 : ℝ) * (δ + F j) := by simp
-      _ = -(∏ j, δ + F j) := by rw [prod_mul_distrib]; simp [hk.neg_one_pow]
+      (∏ j, -(δ + F j)) = (∏ j, ((-1 : ℝ) * (δ + F j))) := by simp
+      _ = -(∏ j, (δ + F j)) := by rw [prod_mul_distrib]; simp [hk.neg_one_pow]
   calc
-    colourCount δ F = (∏ j, (1 - δ) - F j) - (∏ j, -(δ + F j)) := by
+    colourCount δ F = (∏ j, ((1 - δ) - F j)) - (∏ j, -(δ + F j)) := by
       rw [hneg]; unfold colourCount; ring
     _ = _ := by
       rw [product_difference]
