@@ -1,0 +1,67 @@
+name: W117 link 28 ordinary original roots to the unconditional five-red theorem
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-link-original-global-five166.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 910ccc8066cb8ec6f85562058b3ef6a7efd1ef35
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-166-171/kernel-join/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-171-204/kernel-join/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/positive-167/kernel/SixRed/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Authenticate the 28 numerical proof roots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-166-171/kernel-join/final/download_verified.py" "source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-166-171/kernel-join" downloaded
+      - name: Check the unconditional theorem for the original five signed cells
+        run: |
+          set -euo pipefail
+          actual="$PWD/source"
+          archives="$PWD/downloaded"
+          artifacts="$PWD/verified"
+          export GITHUB_SHA="$(git -C "$actual" rev-parse HEAD)"
+          cd formal
+          lake env python3 "$actual/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-166-171/kernel-join/final/link_verified.py" "$actual" "$archives" "$artifacts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-unconditional-original-five166
+          path: |
+            derived/lean-version.txt
+            verified/receipt/
