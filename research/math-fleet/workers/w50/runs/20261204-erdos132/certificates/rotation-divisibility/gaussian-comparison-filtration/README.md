@@ -1,0 +1,37 @@
+# Universal binary comparisons, Gaussian contraction, and valued residue ranks
+
+Let A be a finite planar set of n≥2 points, write R for the number of realized positive lengths with at most n unordered pairs, and compare the two unordered endpoint pairs of every equal-length pair of edges. The needed geometric input is the largest-bichromatic-length bound: for any finite red–blue planar set of size b, the largest red–blue distance occurs on ≤b red–blue pairs. For the last unsplit block use the ordinary planar diameter bound ≤b. These two W50 inputs are independent of the algebraic argument below. Empty color classes have cost zero.
+
+## All compatible bits together
+
+Let V be the binary colorings f:A→F₂ subject to f(i)+f(j)=f(k)+f(l) on every comparison, modulo the constant functions. Put d=dim V. Fix a base site o, and write e_i∈V* for evaluation of f(i)+f(o). The vectors e_i−e_j span V*: their annihilator consists exactly of the constant class. For each label its realized difference vector is unique. Select a basis v₁,…,v_d of V* from these actual differences and split all surviving site blocks successively by the dual basis coordinates. For every step t the pair giving v_t has equal coordinates at every previous step and separates now. Every true label has all its pairs separated at one common step, or none are ever separated. Within a current block its crossing pairs are exactly the edges newly separated at this step. A largest original Euclidean length among all edges newly separated is globally rare: all of its edges occur in the current red–blue blocks and each block contributes at most its size by the geometric input. The d nonempty steps give d different rare lengths. If some e_i=e_j with i≠j, the final classes contain at least one edge; their largest length supplies a further rare label by the ordinary diameter bound. Consequently
+
+  R ≥ d + 1_{there is a distinct pair equal on every compatible coloring}.
+
+If n>2^d a terminal collision is automatic. For n≥3 and R=1, d must be zero: d≤1 and d=1 would necessarily have a collision. Thus the reduced comparison matrix has full column rank n−1 over F₂ in every proposed one-rare example. The preceding dimension bound for arbitrary R strengthens that rank-one-color conclusion. In a matrix with rank r over F₂ it yields R≥n−1−r, and the stronger R≥n−r whenever n>2^(n−1−r). The exhaustive independent script checks all 116184 abstract pair labelings for 2≤n≤5, including non-Euclidean ones, for the linear spanning, label constancy and grade-count assertions. It does not use the geometric incidence bound.
+
+## Approximate Gaussian realizations
+
+Suppose the binary comparisons above are rigid (only constant colorings). Let z_i∈Z[i] be arbitrary, allowing all collisions. For every comparison suppose
+
+  |z_i−z_j|² ≡ |z_k−z_l|² (mod 2^N).
+
+Then every z_i−z_j belongs to (1+i)^N Z[i], and every squared norm is divisible by 2^N. No lower bound on the precision relative to the coordinates is required. For N≥1, the reduced squared norm is just the parity of the two-coordinate sum, since a²≡a mod 2. Therefore that parity is constant across sites. Translate to a base site and divide by 1+i, giving Gaussian integer coordinates because the coordinate sums were even. Each norm is divided by 2, so the comparison precision drops from N to N−1. Induction gives the result including N=0. Over Z₂[i] the same argument at every N shows every exact realization is constant. A rational Gaussian configuration can be scaled and translated to such a model.
+
+GaussianCongruence.lean expresses the comparison system abstractly, giving `deep_of_comparisons` and `all_norms_dvd`. These are source candidates until a direct stock run reports its hash and axiom sets. The adjacent exact script independently checks all 17,895,697 anchored triangles over (Z/2^N)² with N≤6 for the equilateral comparison system, an elementary rigid example. It enumerates every coordinate pair, including repetitions. Every accepted triangle has zero common squared length at that precision.
+
+## General valued comparison theorem and simultaneous rank at all levels
+
+Let K carry a nonarchimedean real-valued additive valuation v and an isometric involution σ which acts trivially on its residue field k of characteristic two; v(0)=∞. Put Q(x)=xσ(x). For any real cutoff M and any finite collection z_i∈K, require v(Q(z_i−z_j)−Q(z_k−z_l))≥M on the comparisons. At each observed h<M/2 choose a difference α_h of valuation h and form
+
+  W_h = span over F₂ of { residue((z_i−z_j)/α_h) : v(z_i−z_j)=h } ⊆ k.
+
+Changing α_h only rescales this space. Let δ be one if some distinct sites have difference of valuation ≥M/2, zero otherwise. Then
+
+  R ≥ Σ_{h<M/2} dim_F₂(W_h) + δ.
+
+If there are no comparisons besides those coming from a planar A, this is a bound for its canonical pair multiplicity, for any such approximate realization of its labeled equalities. For the abstract rigid comparison system the above hypothesis precludes every difference of valuation <M/2.
+
+Proof. If one compared difference has valuation h<M/2, both have valuation h (ultrametricity and v(Qx)=2v(x)). Dividing both norms by Q(α_h) and reducing gives equal squares in k. Frobenius is injective; the difference residues themselves agree. Thus each true length wholly belongs to a unique h and a unique residue there, or all its edges lie above the cutoff. Treat the finitely many h in increasing order. Immediately before h the current blocks are the classes modulo v(z_i−z_j)≥h, since all earlier levels were fully refined. Choose a base in each block and reduce the coordinate differences divided by α_h; these coordinate residues all lie in W_h. Choose a basis of W_h from realized pair differences, then split by the dual F₂ coordinates as above. At each nonempty coordinate stage all crossing pairs in all blocks have this h and the prescribed first nonzero bit, and each label has all its pairs in a single grade. The basis supplies a witness for every bit. At completion of level h the new blocks are the classes modulo v(z_i−z_j)>h. The largest newly separated original length at each bit is globally rare by the same planar bound, and the terminal collision case supplies the final δ. This proves the assertion. For an arbitrary rigid comparison system with a shallow difference, simply reduce the whole model after centering and dividing by a minimum-valuation difference. The resulting nonconstant k-label coordinates have a nonconstant F₂-linear projection and yield a forbidden compatible coloring. This last conclusion needs no geometry, no finiteness of k, and no assumption that the z_i are noncollapsed.
+
+In particular, ramified quadratic norm charts over dyadic local fields, including extensions of arbitrary finite residue degree with trivial residue involution, carry this obstruction. Any one-rare Euclidean pattern on at least three sites has no nonconstant such exact local realization, even with arbitrary label mergers. At finite precision it fits inside a single valuation-M/2 ball. More generally if N_M is the number of occupied classes at the cutoff, N_M≤2^(Σ dim W_h)≤2^R. This refines the earlier well-resolved integral p-adic model by retaining each global residue span and allowing lack of resolution, singular models, and arbitrary collapses. It differs from an existence claim for a compatible dyadic place: the latter remains an additional condition on a global realization field.
