@@ -3,15 +3,20 @@ import FleetHelpers.TenHoleOrbit1
 import FleetHelpers.TenHoleOrbit2
 import FleetHelpers.TenHoleOrbit3
 import FleetHelpers.TenHoleOrbit4
+import Init.Data.List.Lemmas
 
 namespace FleetHelpers.TenHoleSubsetBounds
 open WordSampling TenHoleSubsetCertificate
 
 def inside (u t : Nat) : Bool := (t &&& u) == t
 
+private def concatMap {α β : Type} (f : α → List β) : List α → List β
+  | [] => []
+  | x :: xs => f x ++ concatMap f xs
+
 def triples13 : List Nat :=
-  (List.range 13).flatMap fun k => (List.range k).flatMap fun j =>
-    (List.range j).map fun i => 2^i + 2^j + 2^k
+  concatMap (fun k => concatMap (fun j =>
+    (List.range j).map fun i => 2^i + 2^j + 2^k) (List.range k)) (List.range 13)
 
 def faces (holes : List Nat) (u : Nat) : List Nat :=
   triples13.filter fun t => !holes.contains t && inside u t
@@ -72,7 +77,7 @@ theorem subsetSum (ts : List Nat) (r : Row) (v : Nat → Int) :
     change entry r t * v t + total ts (fun x => entry r x * v x) = _
     rw [ih]
     cases hu : r.upper <;> by_cases hm : t &&& r.mask = t <;>
-      simp [total, inside, entry, hu, hm] <;> omega
+      simp [List.filter_cons, total, inside, entry, hu, hm] <;> omega
 
 theorem rowSound (holes triples : List Nat) (r : Row) (v : Nat → Int)
     (h : checked holes triples r = true) (s : SignedBounds holes v) :
