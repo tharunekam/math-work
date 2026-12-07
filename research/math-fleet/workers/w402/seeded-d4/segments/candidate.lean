@@ -2254,8 +2254,7 @@ theorem pruneRows_removed (rows : Nat → Nat) (neighbors : Nat → List Nat)
     apply (member_unionMasks _ last).mpr
     by_cases terminal : depth = 0
     · subst depth
-      have lost : (withoutBits targets choices).testBit last = false := by
-        simpa only [pruneRows, if_pos rfl, choices] using removed
+      have lost : (withoutBits targets choices).testBit last = false := removed
       rw [withoutBits_bit, present, Bool.true_and] at lost
       have hit : choices.testBit last = true := by
         cases bit : choices.testBit last
@@ -2282,6 +2281,28 @@ def pruneRowCycles (long : Bool) (rows : Nat → Nat) (start targets : Nat) : Na
   let middle := pruneRows rows 7 start used (pruneRows rows 3 start used targets)
   if long then pruneRows rows 15 start used middle else middle
 
+private theorem threeCuts {P Q R : Prop} (long : Bool) (first second third : Nat → Nat)
+    (targets last : Nat)
+    (one : ∀ t, t.testBit last = true → (first t).testBit last = false → P)
+    (two : ∀ t, t.testBit last = true → (second t).testBit last = false → Q)
+    (three : ∀ t, t.testBit last = true → (third t).testBit last = false → R)
+    (present : targets.testBit last = true)
+    (removed : (if long then third (second (first targets)) else second (first targets)).testBit last = false) :
+    P ∨ Q ∨ R := by
+  cases a : (first targets).testBit last with
+  | false => exact Or.inl (one _ present a)
+  | true =>
+    cases b : (second (first targets)).testBit last with
+    | false => exact Or.inr (Or.inl (two _ a b))
+    | true =>
+      cases long with
+      | false =>
+        change (second (first targets)).testBit last = false at removed
+        rw [b] at removed
+        cases removed
+      | true => exact Or.inr (Or.inr (three _ b removed))
+
+set_option maxRecDepth 16384 in
 theorem pruneRowCycles_removed (long : Bool) (rows : Nat → Nat) (neighbors : Nat → List Nat)
     (edge : ∀ u v, (rows u).testBit v = true → v ∈ neighbors u)
     (start targets last : Nat) (present : targets.testBit last = true)
@@ -2290,20 +2311,12 @@ theorem pruneRowCycles_removed (long : Bool) (rows : Nat → Nat) (neighbors : N
     (endpoints neighbors 7 start (2^start)).testBit last = true ∨
     (endpoints neighbors 15 start (2^start)).testBit last = true := by
   let used := 2^start
-  let first := pruneRows rows 3 start used targets
-  let middle := pruneRows rows 7 start used first
-  cases one : first.testBit last with
-  | false => exact Or.inl (pruneRows_removed rows neighbors edge 3 start used targets last present one)
-  | true =>
-    cases two : middle.testBit last with
-    | false => exact Or.inr (Or.inl (pruneRows_removed rows neighbors edge 7 start used first last one two))
-    | true =>
-      cases long with
-      | false =>
-        change middle.testBit last = false at removed
-        rw [two] at removed
-        cases removed
-      | true => exact Or.inr (Or.inr (pruneRows_removed rows neighbors edge 15 start used middle last two removed))
+  exact threeCuts long (pruneRows rows 3 start used) (pruneRows rows 7 start used)
+    (pruneRows rows 15 start used) targets last
+    (fun t yes no => pruneRows_removed rows neighbors edge 3 start used t last yes no)
+    (fun t yes no => pruneRows_removed rows neighbors edge 7 start used t last yes no)
+    (fun t yes no => pruneRows_removed rows neighbors edge 15 start used t last yes no)
+    present removed
 
 end W402.EndpointMasks
 
@@ -3821,7 +3834,10 @@ theorem visit_split (p : Program α witness) (fuel : Nat) (board : α)
     (skip : p.retain position = false)
     (done : forest (p.visit fuel) children ⟨position+1, after, .empty⟩ = some result) :
     p.visit (fuel+1) board ⟨position, offset, .empty⟩ = some result := by
-  rw [Program.visit, instruction, done]
+  rw [Program.visit, instruction]
+  change Option.map (p.seal position board)
+    (forest (p.visit fuel) children ⟨position+1, after, .empty⟩) = some result
+  rw [done]
   change some (p.seal position board result) = some result
   simp only [Program.seal, skip, Bool.false_eq_true, if_false]
 

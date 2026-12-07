@@ -1,0 +1,15 @@
+MaskPaths.lean:81:8: error: Type mismatch: After simplification, term
+  removed
+ has type
+  @Eq Bool
+    ((if True then withoutBits targets (withoutBits (rows start) used)
+        else scanRow (fun w pending => eraseTarget pending w) 22 (withoutBits (rows start) used) targets).testBit
+      last)
+    false
+but is expected to have type
+  @Eq Bool ((withoutBits targets (withoutBits (rows start) used)).testBit last) false
+MaskPaths.lean:108:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+'W402.EndpointMasks.withoutBits_bit' depends on axioms: [propext, Quot.sound]
+'W402.EndpointMasks.scanRow_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W402.EndpointMasks.pruneRows_removed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W402.EndpointMasks.pruneRowCycles_removed' depends on axioms: [propext, W402.EndpointMasks.pruneRowCycles_removed]

@@ -82,7 +82,10 @@ theorem visit_split (p : Program α witness) (fuel : Nat) (board : α)
     (skip : p.retain position = false)
     (done : forest (p.visit fuel) children ⟨position+1, after, .empty⟩ = some result) :
     p.visit (fuel+1) board ⟨position, offset, .empty⟩ = some result := by
-  rw [Program.visit, instruction, done]
+  rw [Program.visit, instruction]
+  change Option.map (p.seal position board)
+    (forest (p.visit fuel) children ⟨position+1, after, .empty⟩) = some result
+  rw [done]
   change some (p.seal position board result) = some result
   simp only [Program.seal, skip, Bool.false_eq_true, if_false]
 

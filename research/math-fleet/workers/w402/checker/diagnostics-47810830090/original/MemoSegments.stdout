@@ -1,0 +1,54 @@
+MemoSegments.lean:85:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  forest (p.visit fuel) children { position := position + 1, offset := after, cache := Cache.empty }
+in the target expression
+  (match some (Action.split children, after) with
+    | none => none
+    | some (Action.split children, after) =>
+      Option.map (p.seal { position := position, offset := offset, cache := Cache.empty }.position board)
+        (forest (p.visit fuel) children
+          { position := { position := position, offset := offset, cache := Cache.empty }.position + 1, offset := after,
+            cache := { position := position, offset := offset, cache := Cache.empty }.cache })
+    | some (Action.reuse source image, after) =>
+      match Cache.get p.depth source { position := position, offset := offset, cache := Cache.empty }.cache with
+      | none => none
+      | some old =>
+        if p.embeds old board image = true then
+          some
+            (p.seal { position := position, offset := offset, cache := Cache.empty }.position board
+              { position := { position := position, offset := offset, cache := Cache.empty }.position + 1,
+                offset := after, cache := { position := position, offset := offset, cache := Cache.empty }.cache })
+        else none) =
+    some result
+
+α witness : Type
+p : Program α witness
+fuel : Nat
+board : α
+position offset after : Nat
+children : List α
+result : State α
+instruction : p.decode board position offset = some (Action.split children, after)
+skip : p.retain position = false
+done : forest (p.visit fuel) children { position := position + 1, offset := after, cache := Cache.empty } = some result
+⊢ (match some (Action.split children, after) with
+    | none => none
+    | some (Action.split children, after) =>
+      Option.map (p.seal { position := position, offset := offset, cache := Cache.empty }.position board)
+        (forest (p.visit fuel) children
+          { position := { position := position, offset := offset, cache := Cache.empty }.position + 1, offset := after,
+            cache := { position := position, offset := offset, cache := Cache.empty }.cache })
+    | some (Action.reuse source image, after) =>
+      match Cache.get p.depth source { position := position, offset := offset, cache := Cache.empty }.cache with
+      | none => none
+      | some old =>
+        if p.embeds old board image = true then
+          some
+            (p.seal { position := position, offset := offset, cache := Cache.empty }.position board
+              { position := { position := position, offset := offset, cache := Cache.empty }.position + 1,
+                offset := after, cache := { position := position, offset := offset, cache := Cache.empty }.cache })
+        else none) =
+    some result
+'W402.MemoSegments.splitMatches_sound' depends on axioms: [propext]
+'W402.MemoSegments.endsAt_sound' depends on axioms: [propext]
+'W402.MemoSegments.forest_cons' does not depend on any axioms
+'W402.MemoSegments.visit_split' depends on axioms: [propext, sorryAx]

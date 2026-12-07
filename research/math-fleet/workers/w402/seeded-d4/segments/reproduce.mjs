@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {repairMask} from "../../unseeded-pair/memo/positive-subgraphs/shared-mask-repair/repair.mjs";
 import {verifiedBoards} from "../forbidden/independent.mjs";
 
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -18,7 +19,7 @@ const helper=read("./MemoSegments.lean");
 exact(sha(original),"684772af5346bbf7b90d79fe0dbce14f3df9142816f5e077be0eed66d7172e92","seed");
 exact(sha(negative),"c6bb4eaabfab7054952de099c31a0e06fbb3929fdff8bc8e6b9932819843882f","missing diagram");
 exact(sha(previous),"7bbbb8a92f8df9682938085091bce9b3bf3b6e2f5c92ece1bbe596599d3b2c80","earlier complete candidate");
-exact(sha(helper),"7f7b775cef823029e314ba9f3e2445ae0bdf6b830116e0a978e5f4a532f95bae","generic composition");
+exact(sha(helper),"099cde66675d383525169628f7d34c5ad12027a3921cc290288c9e0654a13516","generic composition");
 const edgeText=negative.match(/def edges : List \(Nat × Nat\) := \[([^\n]+)\]/)[1];
 const missingEdges=Array.from(edgeText.matchAll(/\((\d+), (\d+)\)/g),m=>[Number(m[1]),Number(m[2])]);
 if(missingEdges.length!==13)throw Error("wrong excluded graph");
@@ -174,7 +175,7 @@ const clean=source=>source.split(/\r?\n/).filter(line=>!line.startsWith("import 
   .join("\n").trim().replaceAll("/-!","/-");
 const oldBody=clean(original);
 exact(previous.split(oldBody).length,2,"unique earlier seed");
-const candidate=previous.replace(oldBody,clean(helper)+"\n\n"+clean(segments.source));
+const candidate=repairMask(previous.replace(oldBody,clean(helper)+"\n\n"+clean(segments.source)));
 exact(candidate,read("./candidate.lean"),"complete upstream file");
 const proofManifest=JSON.parse(read("./manifest.json"));
 exact(sha(candidate),proofManifest.sha256,"upstream content digest");
