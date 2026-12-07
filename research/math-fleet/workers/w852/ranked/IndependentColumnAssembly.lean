@@ -30,19 +30,22 @@ theorem assemble_independent_column_copies {X : Type u} {I : Type v}
     rw [same] at changeRow
     exact oneToOne (column y) x y same rfl changeRow
   · intro x y
-    by_cases same : column x = column y
-    · change r (row (column x) x) (row (column y) y) ↔ r x y
+    cases Classical.em (column x = column y) with
+    | inl same =>
+      change r (row (column x) x) (row (column y) y) ↔ r x y
       rw [same]
       exact order (column y) x y same rfl
-    · have diff : column (f x) ≠ column (f y) :=
+    | inr same =>
+      have diff : column (f x) ≠ column (f y) :=
         fun eq => same ((fixed x).symm.trans (eq.trans (fixed y)))
       exact (between (f x) (f y) diff).trans (by rw [fixed x, fixed y]; exact (between x y same).symm)
   · intro x y ne
-    by_cases same : column x = column y
-    · change ¬ edge (row (column x) x) (row (column y) y)
+    cases Classical.em (column x = column y) with
+    | inl same =>
+      change ¬ edge (row (column x) x) (row (column y) y)
       rw [same]
       exact inside (column y) x y same rfl ne
-    · exact across x y same
+    | inr same => exact across x y same
 
 end OrdinalRay
 

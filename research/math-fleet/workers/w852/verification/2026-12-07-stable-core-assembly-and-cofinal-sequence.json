@@ -1,0 +1,37 @@
+{
+  "verified_on": "Lean Playground, stable Lean 4.36.0",
+  "checked_utc": "2026-12-07 03:42:21 UTC",
+  "project": "https://live.lean-lang.org/#project=mathlib-stable",
+  "status": "auxiliary independent elaboration and kernel axiom report; exact Lean 4.33.1 native replay tracked separately",
+  "modules": [
+    {
+      "name": "IndependentColumnAssembly",
+      "source_sha256": "4fd4663cd244a0aadd74aaec201c6cf34abc221d92f9147e72a61c8ee0767cb7",
+      "declaration": "OrdinalRay.assemble_independent_column_copies",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "errors": 0,
+      "warnings": 0,
+      "reported_messages": 1
+    },
+    {
+      "name": "CofinalBucketSequence",
+      "source_sha256": "76fd96d7e98a848ebe353e2f6ff982354426c38b5cfe91bcf2452a1bd146e904",
+      "declaration": "OrdinalRay.cofinal_sequence_of_joint_upper_terms",
+      "axioms": [
+        "Classical.choice"
+      ],
+      "errors": 0,
+      "warnings": 0,
+      "reported_messages": 1
+    }
+  ],
+  "diagnostics": [
+    "\n  - generic \"mathlib-stable.lean:53:0   \":\n    - text: mathlib-stable.lean:53:0\n    - generic \"Updating ...\": \n    - generic \"Pin state to top\": \n    - generic \"Pause state\": \n  - generic: \n  - text:  No info found.\n  - generic \"All Messages (  1)  \" [active]:\n    - text: All Messages (\n    - generic: \n    - text: 1)\n    - generic \"Sort by message location\": \n    - generic \"Pause 'All Messages'\": \n  - generic \"mathlib-stable.lean:52:0 \":\n    - text: mathlib-stable.lean:52:0\n    - generic \"Go to source location of message\": \n  - text: \"'OrdinalRay.assemble_independent_column_copies' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - button \"Restart File\":\n    - generic: Restart File\n- alert\n- alert",
+    "\n  - generic \"mathlib-stable.lean:60:0   \":\n    - text: mathlib-stable.lean:60:0\n    - generic \"Updating ...\": \n    - generic \"Pin state to top\": \n    - generic \"Pause state\": \n  - generic: \n  - text:  No info found.\n  - generic \"All Messages (  1)  \" [active]:\n    - text: All Messages (\n    - generic: \n    - text: 1)\n    - generic \"Sort by message location\": \n    - generic \"Pause 'All Messages'\": \n  - generic \"mathlib-stable.lean:59:0 \":\n    - text: mathlib-stable.lean:59:0\n    - generic \"Go to source location of message\": \n  - text: \"'OrdinalRay.cofinal_sequence_of_joint_upper_terms' depends on axioms: [\"\n  - generic: Classical.choice\n  - text: \"]\"\n  - button \"Restart File\":\n    - generic: Restart File\n- alert\n- alert"
+  ],
+  "fix": "The minimal prelude did not provide the by_cases tactic. Both splits now use cases on Classical.em with the same hypotheses and conclusion."
+}
