@@ -1,0 +1,55 @@
+name: Check the two-mark graph reductions and local ball bounds
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-local-balls.yml'
+      - 'research/math-fleet/workers/w402/local-balls/kernel-inputs.json'
+      - 'research/math-fleet/workers/w402/local-balls/verify_modules.py'
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/local-balls
+            research/math-fleet/workers/w402/unseeded-pair
+            research/math-fleet/workers/w402/ranked-advice
+            research/math-fleet/workers/w402/physical-replay
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the pinned ordinary Lean kernel
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/graph-lean.tar.zst"
+          curl --fail --location --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum -c -
+          tar --use-compress-program=unzstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check the thirteen exact pinned modules and their axiom audits
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get Mathlib.Combinatorics.SimpleGraph.Metric Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.Fintype.Card > ../mathlib-cache.log
+          worker=../evidence/research/math-fleet/workers/w402
+          lake env python3 "$worker/local-balls/verify_modules.py" "$(command -v lean)" ../graph-receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-local-graph-${{ github.sha }}
+          path: |
+            graph-receipts/
+            mathlib-cache.log
+          if-no-files-found: error
