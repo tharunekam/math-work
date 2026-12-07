@@ -158,7 +158,84 @@ theorem representations_product {M q r : Nat} (B D : List Nat)
   | zero => omega
   | succ q => exact representations_product_succ M q r B D hr hD
 
+private theorem total_const {α : Type} (xs : List α) (c : Nat) :
+    total (fun _ => c) xs = xs.length * c := by
+  induction xs with
+  | nil => simp [total]
+  | cons x xs ih => simp only [total, ih, List.length_cons, Nat.succ_mul]; omega
+
+private def atMost (n t : Nat) : Nat := if n ≤ t then 1 else 0
+
+private def before (n t : Nat) : Nat := if n < t then 1 else 0
+
+def cumulative (A : List Nat) (t : Nat) : Nat :=
+  total (fun a => total (fun b => atMost (a+b) t) A) A
+
+def strictlyBelow (A : List Nat) (t : Nat) : Nat :=
+  total (fun a => total (fun b => before (a+b) t) A) A
+
+private theorem cumulative_split {M q r d e : Nat} (hr : r < M) (hd : d < M)
+    (he : e < M) (i j : Nat) :
+    atMost ((i*M+d)+(j*M+e)) ((q+1)*M+r) =
+      before (i+j) q * 1 + hit (i+j) q * atMost (d+e) (M+r) +
+      hit (i+j) (q+1) * atMost (d+e) r := by
+  have hsplit : (i*M+d)+(j*M+e) = (i+j)*M+(d+e) := by rw [Nat.add_mul]; omega
+  rw [hsplit]
+  by_cases hlt : i+j < q
+  · have h : (i+j+2)*M ≤ (q+1)*M :=
+      Nat.mul_le_mul_right _ (by omega)
+    rw [Nat.add_mul, Nat.two_mul] at h
+    have hin : (i+j)*M+(d+e) ≤ (q+1)*M+r := by omega
+    have hn₀ : i+j ≠ q := by omega
+    have hn₁ : i+j ≠ q+1 := by omega
+    simp [atMost, before, hit, hlt, hin, hn₀, hn₁]
+  by_cases hq : i+j=q
+  · rw [hq, Nat.add_mul q 1, Nat.one_mul]
+    have heq : (q*M+(d+e) ≤ q*M+M+r) ↔ d+e ≤ M+r := by omega
+    simp [atMost, before, hit, heq]
+  by_cases hsucc : i+j=q+1
+  · rw [hsucc]
+    have heq : ((q+1)*M+(d+e) ≤ (q+1)*M+r) ↔ d+e ≤ r := by omega
+    simp [atMost, before, hit, heq]
+  have h : (q+1+1)*M ≤ (i+j)*M := Nat.mul_le_mul_right _ (by omega)
+  rw [Nat.add_mul (q+1) 1, Nat.one_mul] at h
+  have hout : ¬ ((i+j)*M+(d+e) ≤ (q+1)*M+r) := by omega
+  simp [atMost, before, hit, hout, hlt, hq, hsucc]
+
+/-- Count all ordered representations up to the target, including the
+target. Quotient sums below q accept every pair of residues. The two
+boundary quotient sums truncate the residue counts at M+r and at r. -/
+theorem cumulative_product_succ (M q r : Nat) (B D : List Nat)
+    (hr : r < M) (hD : ∀ d ∈ D, d < M) :
+    cumulative (productDigits M B D) ((q+1)*M+r) =
+      strictlyBelow B q * (D.length * D.length) +
+      representations B q * cumulative D (M+r) +
+      representations B (q+1) * cumulative D r := by
+  unfold cumulative strictlyBelow representations
+  simp only [total_product]
+  apply Eq.trans (b := total (fun i => total (fun j => total (fun d => total (fun e =>
+    atMost ((i*M+d)+(j*M+e)) ((q+1)*M+r)) D) D) B) B)
+  · apply total_congr
+    intro i _
+    exact total_swap D B (fun d j => total (fun e =>
+      atMost ((i*M+d)+(j*M+e)) ((q+1)*M+r)) D)
+  · apply Eq.trans (b := total (fun i => total (fun j => total (fun d => total (fun e =>
+      before (i+j) q * 1 + hit (i+j) q * atMost (d+e) (M+r) +
+      hit (i+j) (q+1) * atMost (d+e) r) D) D) B) B)
+    · apply total_congr
+      intro i _
+      apply total_congr
+      intro j _
+      apply total_congr
+      intro d hd
+      apply total_congr
+      intro e he
+      exact cumulative_split hr (hD d hd) (hD e he) i j
+    · simp only [total_add, total_lmul, total_rmul, total_const, Nat.mul_one] <;> ac_rfl
+
 end Erdos66.ProductCarry
 
 #print axioms Erdos66.ProductCarry.encoded_sum_iff
 #print axioms Erdos66.ProductCarry.representations_product
+
+#print axioms Erdos66.ProductCarry.cumulative_product_succ
