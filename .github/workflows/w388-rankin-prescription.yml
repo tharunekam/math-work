@@ -1,0 +1,42 @@
+name: W388 finite smooth support compression
+on:
+  push:
+    branches: [verification/w388-rankin-prescription-20261207]
+    paths:
+      - .github/workflows/w388-rankin-prescription.yml
+      - research/math-fleet/workers/w388/research/primorial-words/prescribed-rankin/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned ARM release and kernel-check the four declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail -sSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  lean.tar.zst' | sha256sum -c -
+          tar --use-compress-program=unzstd -xf lean.tar.zst
+          mkdir -p results
+          cp "$GITHUB_WORKSPACE/research/math-fleet/workers/w388/research/primorial-words/prescribed-rankin/SmoothAlphabet.lean" .
+          lean="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean"
+          "$lean" --version | tee results/version.txt
+          "$lean" -j1 -DwarningAsError=true -DElab.async=false -o results/SmoothAlphabet.olean SmoothAlphabet.lean 2>&1 | tee results/lean.log
+          test -s results/SmoothAlphabet.olean
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("results/lean.log").read_text()
+          names=("encode_monotone","encoded_word_stays_below","rank_compression_count","add_exceptional_survivors")
+          assert all("W388SmoothAlphabet."+name in p for name in names)
+          assert "sorryAx" not in p and "Lean.ofReduceBool" not in p
+          PY
+          sha256sum SmoothAlphabet.lean results/SmoothAlphabet.olean results/lean.log > results/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w388-smooth-alphabet
+          path: ${{ runner.temp }}/results
