@@ -45,6 +45,4 @@ theorem intersects_flags (row width : Nat) (test : Nat → Bool) :
       exact Bool.and_eq_true_iff.mpr ⟨edge, chosen⟩
     simpa [zero] using positive
 
-/-- The same high-vertex mask may serve every candidate in the current board. -/
-
 end W402.GrowthProgram.FastDegrees

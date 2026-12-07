@@ -1,0 +1,170 @@
+{
+  "candidate_sha256": "1cbb5b3803255913f6b4e4db63612c230b102ee2a52a6224d084a13b0df43e33",
+  "candidate_bytes": 474131,
+  "base_source": "4d2a78aa31a113daa2f9689db27c6105ce93ee8f",
+  "core_declarations": [
+    [
+      "structure Board where",
+      "93106efb09e47d673e49b03d0524f552df7b00b3c19db02f467a748e97959359"
+    ],
+    [
+      "def adjacent (board : Board) (x y : Nat) : Bool :=",
+      "4e0884022ceb84f9001310dcf89024f919ca8e613b36a0fccbf65cdcfdef43fb"
+    ],
+    [
+      "def addEdge (board : Board) (x y : Nat) : Board :=",
+      "0b3a91bfc88039d75ababa2ef013c8f64a7f5d7ca68efac954b4bff0d8d35264"
+    ],
+    [
+      "def required (x : Nat) : Nat := if x < 2 then 2 else 3",
+      "46741817f1510b18bc0552f34c594b9c4d55dbb953902ccac7bed3723f82fc17"
+    ],
+    [
+      "def count (flag : Nat → Bool) : Nat → Nat",
+      "6f50d857dd18e16dacd78cc727e9bd8eee3a16a086e97499f9e11acb8021f3f6"
+    ],
+    [
+      "def unionMasks (masks : List Nat) : Nat :=",
+      "00e23c00f0354378b42cc6dd411f9b711c132a3a00cfd0ca827e5282b51a3f5e"
+    ],
+    [
+      "def flagCount (allowed : Nat → Bool) : Nat → Nat",
+      "259e6c911ef575a0af7dbde220fbdf62a580f826c2fe7f1d9f8f5b53efde6551"
+    ],
+    [
+      "def visibleDegree (n : Nat) (known : Nat → Nat) (v : Nat) : Nat :=",
+      "a5632d19d3b463a2fd60428875df669ae7543c728313a6ea92bc8b07f65a58f7"
+    ],
+    [
+      "def highOrMarked (n : Nat) (known : Nat → Nat) (minimal : Bool) (u : Nat) : Bool :=",
+      "02cc85968b4100ccb4bfa3942242e81b49e5ed0acb1fca70f7d33bb8c6814f41"
+    ],
+    [
+      "def saturatedAt (n : Nat) (known : Nat → Nat) (minimal : Bool) (v : Nat) : Bool :=",
+      "d8ad972aa3ee47ce78c7f3b67bd0d46dfc6fa8a6263e5f8d5db775d546b91006"
+    ],
+    [
+      "def matrixRow (g : Board) (i : Nat) : Nat := g.bits >>> (22*i)",
+      "2d3fef72418b1df05a0da9c579002bb40459a279d87d116b83c3ba3342ff7d65"
+    ],
+    [
+      "def bundles : List (List Nat) → Nat → Nat → List (List Nat × Nat)",
+      "504c22995d843ebedddb2acf4a9663ada141f4f35b82c25af96f48acb00dacde"
+    ],
+    [
+      "def addNamed (board : Board) (pivot : Nat) : List Nat → Board",
+      "be334aa4f6bebaca5b7b1f3683645b454b40c0f99e67f64ece1b50866d9ccdd9"
+    ],
+    [
+      "def addFresh (board : Board) (pivot : Nat) : Nat → Board",
+      "6a3e61dfb7638a53f20e68c3061f14fa0c8e643a8e34c1ef2dfb524dcf9bd479"
+    ],
+    [
+      "def cluster (key : Nat → Nat) : Nat → List Nat → List (List Nat)",
+      "12503bfbe80e8b05493ce9784c038a63cf03805b6c8a046dea583ebc1ad18b75"
+    ],
+    [
+      "def rowKey (board : Board) (i : Nat) : Nat :=",
+      "0fb64094f3adbe6ab9bb65156a42020e8b58eca993c04bfab9668bbfdb8121fe"
+    ],
+    [
+      "def groups (board : Board) (labels : List Nat) : List (List Nat) :=",
+      "e76bed11e0fdc83b317b98ae10f9ea8073e12b84d5203c3d59a41a4158d93bb3"
+    ],
+    [
+      "def eraseTarget (targets vertex : Nat) : Nat :=",
+      "3f2d01c6f454a7ca407ba2783d05e00395fd6de90ab2b4ad2644862f0a706129"
+    ],
+    [
+      "def withoutBits (bits excluded : Nat) : Nat := bits ^^^ (bits &&& excluded)",
+      "3a7adb45a05491f512e8c76faefd263227b088358baba85a106750047b167d1f"
+    ],
+    [
+      "def scanRow (step : Nat → Nat → Nat) : Nat → Nat → Nat → Nat",
+      "a7d15533f356cc31428c73e343863940063d37430fc67c3e06fcf11ef3bcd891"
+    ],
+    [
+      "def pruneRows (rows : Nat → Nat) : Nat → Nat → Nat → Nat → Nat",
+      "6c0f33e94a4eec5df75074c4486920dcb8949c18034eb0e9f28e7246f95e8150"
+    ],
+    [
+      "def pruneRowCycles (long : Bool) (rows : Nat → Nat) (start targets : Nat) : Nat :=",
+      "c16a01eb67c486c1f05bcd74e8a27092999f3e3530ad10571d8c8caf5db124cd"
+    ],
+    [
+      "def initialLabels (minimal : Bool) (board : Board) (pivot : Nat) : List Nat :=",
+      "61e836740a697877485799a28299b3b2c9c4165f42ac747a589a34207644227e"
+    ],
+    [
+      "def initialMask (minimal : Bool) (board : Board) (pivot : Nat) : Nat :=",
+      "e59ebb4959199ed4eb6574a20a966dd664ffdb62961866f59fd76b96fc42d17b"
+    ],
+    [
+      "def namedRowBits (board : Board) (u : Nat) : Nat :=",
+      "3ddbb6d15cb0788a887a24c94a0487cc2b6196446206e33b3e73faa8d5f23987"
+    ],
+    [
+      "def prunedLabels (minimal : Bool) (board : Board) (pivot : Nat) (long : Bool := true) : List Nat :=",
+      "3e5c1e3828fbfd7dd5e531e4390383da1d7c998cfd3e94552efa0ef8b4e036ba"
+    ],
+    [
+      "def pastRows (board : Board) (pivot : Nat) (past : List Nat) (u : Nat) : Nat :=",
+      "6f4bc944b10ac3be5d79504a31f013f078eba0c49edbd6bf9176c724eb23da20"
+    ],
+    [
+      "def guardNamed (long : Bool) : Board → Nat → List Nat → List Nat → Bool",
+      "6fc9dded0c7c8e45e31ab934b1ac9fa88a756ccb9c7b4dbb46ec96763b0608e6"
+    ],
+    [
+      "def guardedChildren (minimal : Bool) (board : Board) (pivot : Nat) (long : Bool := true) : List Board :=",
+      "c7d97250cd0ba6332b2351a929c672a3530e59c105218c239a241ab137ec72b2"
+    ],
+    [
+      "def marksReady (board : Board) : Bool :=",
+      "73d0d9ecfd9b0e800f448974d464ed594be3c2a4e49ad17c2e165df6ba8b3e6c"
+    ]
+  ],
+  "member_unionMasks_sha256": "ee337bc5738b4c5db47c23a11d155d96bda8693e2f0f7b27e05623662bae9c8e",
+  "modules": {
+    "GraphCore": {
+      "sha256": "d6716ee0792b5d4c2ece66389cb0afab2318ee396cad5c1ffe37df5cd2fa0fec",
+      "bytes": 6712,
+      "exports": []
+    },
+    "ParallelDegrees": {
+      "sha256": "095b514a59fee059e08f529366e02fcdceb45e3835e73e28e128a234c3884e1d",
+      "bytes": 3515,
+      "exports": [
+        "W402.ParallelDegrees.counts_slot"
+      ]
+    },
+    "PackedDegreeFlags": {
+      "sha256": "fa15113a69965217fd8a02c0cfea734ef906281c965ec776a7afe3842cdf6fa4",
+      "bytes": 2290,
+      "exports": [
+        "W402.GrowthProgram.FastDegrees.flagsMask_member",
+        "W402.GrowthProgram.FastDegrees.intersects_flags"
+      ]
+    },
+    "ParallelLabels": {
+      "sha256": "41723abfa5eb5bec0e7f946b14ccd76294ff76ab5595bb9fa4092a8a42f8c4be",
+      "bytes": 3276,
+      "exports": [
+        "W402.GrowthProgram.ParallelLabels.degree_eq",
+        "W402.GrowthProgram.ParallelLabels.labels_eq",
+        "W402.GrowthProgram.ParallelLabels.pruned_eq",
+        "W402.GrowthProgram.ParallelLabels.children_eq"
+      ]
+    },
+    "DegreeCalibration": {
+      "sha256": "8ac15b6458f4cb9a3de1d0107e95ff3ae7ec395dff122bf9f86706684ebb8b46",
+      "bytes": 843,
+      "exports": [
+        "W402.GraphDegreeCalibration.boundary_row",
+        "W402.GraphDegreeCalibration.center",
+        "W402.GraphDegreeCalibration.label_sets"
+      ]
+    }
+  },
+  "check_type": "Init-only declaration replay of generic label equivalence; the registered full theorem has a separate official checker."
+}
