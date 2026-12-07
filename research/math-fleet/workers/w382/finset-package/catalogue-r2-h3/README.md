@@ -1,0 +1,7 @@
+# The 23-point catalogue on the independent four-case reduction
+
+The proposed R2.H3.R1 splits the 23-point Finset case into two finite statements. Every progression-free 23-point first half has one of the 2,892 listed masks. For each listed mask, a progression-free completion on 90 sites contains at most 17 opposite sites. The proof translates a Finset to a Boolean function, reverses the 90 physical sites when needed, then applies these statements. The catalogue is sorted by increasing physical mask.
+
+The numerical reconstruction partitions the 45-site board into parity boards of lengths 23 and 22. It enumerates internal progression-free masks and rejects the pairs containing a four-term progression of odd step. The five possible parity counts give 106, 866, 1,466, 432 and 22 masks in order. Run `node enumerate.mjs` to regenerate the complete list and compare its entries to the actual Lean definition.
+
+The separate 128-page Lean audit proved that a progression-free 90-site board with first-half count 23 has total count at most 40. Its 259 audited reports and final aggregate are captured by [run 47761764971](https://github.com/tharunekam/math-work/actions/runs/47761764971). Its source hash is 2578482c5234e4899275a647f53f845659eaa47dd3246b9393137cc7f074d047. The stock run for this distinct proposed R2.H3.R1 checks precisely the registered Finset reduction file with its proposed R2 parent staged as a dependency.
