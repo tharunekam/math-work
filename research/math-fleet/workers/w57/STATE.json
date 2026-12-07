@@ -204,6 +204,14 @@
       "scope": "Consistent integer labels on the diameter-spanning unit component: at least one diameter chord w must have w dot e >= D^2, where e is its signed count of rigid one-step marked gaps in each coordinate direction. For D>r the binary transverse run-sign system w dot E_w<=0 on every diameter chord is necessarily unsatisfiable; any feasible assignment yields exact unit-step interpolation with strict second-order diameter decrease. Includes private dominant-variable and sparse 2-SAT tests.",
       "verification": "Written mathematics only, no Lean proof. Neither label consistency nor sign-system feasibility is proved for arbitrary optimizers.",
       "remaining": "Explore geometric constraints on the signed rows, nonconsistent cycles and whether true optimality can force an exact triangle. Root remains open."
+    },
+    "diameter_hull_small_relation": {
+      "source": "erdos99/DIAMETER-HULL-SMALL-RELATION.md",
+      "commit": "538f0dbf29a664247538701ea941dc372aa85da2",
+      "blob": "46433d7581b56ddb8b51d59d68868c10cbaa26de",
+      "scope": "Original diameter-spanning component with r unoriented unit directions, D>r: either a nonzero signed contact cycle relation, or two distinct oriented diameter-endpoint hull edges of length <=3*pi*r/2 whose nonzero difference has norm <3*pi*r/(sqrt(1+D/(3*r))-1). Discrete endpoint support and common Gram denominator quantitative corollaries. Uses genuine global optimality through marked-chain contraction; does not prove exact triangles.",
+      "verification": "Written mathematics only; no Lean toolchain available in this session.",
+      "remaining": "Handle inconsistent cycles, or force a contradiction from direction count and Gram denominators under original optimality."
     }
   },
   "upstream_recheck": {
@@ -224,9 +232,9 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 2,
-    "source_checkpoint": "6db4437db29e84791ee0fb7955601f9e5b9caea4",
-    "current_work": "Marked-level contraction and transverse run-sign obstruction: exact unit-step interpolation, necessary diameter-chord rigid-gap projection and finite sign feasibility obstruction for consistent integer labels. Written mathematics only. All five native jobs remain queued; Alspach incumbent unchanged, original PR closed unmerged, signed predecessor and desk DNS/browser blocked. No new target or submission.",
-    "updated_at": "2026-12-07T10:42:31Z",
+    "source_checkpoint": "538f0dbf29a664247538701ea941dc372aa85da2",
+    "current_work": "Quantitative small-relation obstruction at diameter hull; discrete endpoint and Gram arithmetic corollaries. Written mathematics only. All five native jobs still queued. Alspach incumbent unchanged, PR closed; title-matched exact-file audit found no competing path. Signed queue and desk inaccessible. No new target or submission.",
+    "updated_at": "2026-12-07T11:38:11Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -242,7 +250,8 @@
       "Formalize TWO-RING-ZIGZAG-REPLACEMENT.md: explicit staggered rows preserve the arbitrary deep core with strict diameter improvement; seek weaker radial clearance or another unrestricted exchange. Poll exact native runs, reconcile signed predecessor before any Alspach submission.",
       "Review ONE-RING-THIN-ZIGZAG.md; formalize exact thin-shell comparison, or handle near-boundary sites in radial band obstructing core retention. Reconcile native runs and signed Alspach predecessor before submission.",
       "Review WEIGHTED-ANNULAR-EXCHANGE.md; quantify the actual weighted deletion cost or design multirow exchanges for dense annular interiors. Poll exact native jobs and reconcile signed predecessor before publication.",
-      "Review MARKED-RUN-CONTRACTION.md: prove or refute consistency and sign-system feasibility for unrestricted large triangle-free optimizers; formalize chain interpolation and strict second-order contraction. Poll existing native jobs and reconcile signed predecessor before filing."
+      "Review MARKED-RUN-CONTRACTION.md: prove or refute consistency and sign-system feasibility for unrestricted large triangle-free optimizers; formalize chain interpolation and strict second-order contraction. Poll existing native jobs and reconcile signed predecessor before filing.",
+      "Review DIAMETER-HULL-SMALL-RELATION.md; handle inconsistent cycles and use actual short-edge incidence toward exact equality. Poll all native checks; require separate full accepted Alspach receipt and settle signed predecessor before filing."
     ],
     "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
@@ -256,8 +265,8 @@
     "upstream_queue": "Signed receipt 51849 has priority for the same Alspach path; recheck live status and all 16 dependency blobs immediately before a clean batch submission.",
     "foreground_results": "Complete original-source 4.36 proofs of >n/14 disjoint near-unit triples, arbitrary-original connected completion, and clearing all external diameters. Read exact declaration hypotheses in the published files.",
     "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d",
-    "registry_expiry": "2026-12-07T11:18:42Z",
-    "registry_expiry_note": "Authoritative registry readback governs lease; renew on completion of this checkpoint.",
+    "registry_expiry": "2026-12-07T13:08:11Z",
+    "registry_expiry_note": "Generation 2 heartbeat applied by guarded registry blob update; authoritative readback governs renewal.",
     "native_poll_dec7_0947": {
       "observed_at": "2026-12-07T09:47:48Z",
       "entries": [
@@ -338,6 +347,36 @@
           "run": 47713670564,
           "job": 146449821158,
           "source": "7d8879530c5c9813295af93995da3757529e4fb1",
+          "status": "queued"
+        }
+      ]
+    },
+    "native_poll_dec7_1138": {
+      "observed_at": "2026-12-07T11:38:11Z",
+      "entries": [
+        {
+          "run": 47724129547,
+          "job": 146318331808,
+          "status": "queued"
+        },
+        {
+          "run": 47729014711,
+          "job": 146333808732,
+          "status": "queued"
+        },
+        {
+          "run": 47730768823,
+          "job": 146339380890,
+          "status": "queued"
+        },
+        {
+          "run": 47738123906,
+          "job": 146362854317,
+          "status": "queued"
+        },
+        {
+          "run": 47713670564,
+          "job": 146449821158,
           "status": "queued"
         }
       ]
@@ -473,15 +512,33 @@
       "record": "cleanup/pr181010/receipts/alspach-requalification-3dd9512.json"
     },
     "latest_recheck": {
-      "checked_at": "2026-12-07T10:42:31Z",
-      "original_pr_state": "closed unmerged, checked #181010",
+      "checked_at": "2026-12-07T11:38:11Z",
+      "original_pr_state": "closed (previous confirmed unmerged)",
       "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
       "normalized_characters": [
         345759,
         453705
       ],
-      "status": "Run 47713670564 attempt 2 job 146449821158 queued. No full native verdict for tighter candidate.",
-      "signed_51849": "Public pending API DNS failure, connected browser lacks originating context. No filing."
+      "status": "Attempt 2 queued; no native acceptance for 345759 proof. Baseline receipt distinct.",
+      "signed_51849": "Pending API not accessible; browser unavailable; do not file.",
+      "title_matched_prs_inspected": [
+        157379,
+        156968,
+        127912,
+        170191,
+        127726,
+        113091,
+        111263,
+        175952,
+        174270,
+        198132,
+        164000,
+        195456,
+        186887,
+        185336
+      ],
+      "exact_path_in_those_prs": false,
+      "scope": "Title-matched audit only, not exhaustive batch reconciliation."
     },
     "tighter_native_failure": {
       "source": "7d8879530c5c9813295af93995da3757529e4fb1",
