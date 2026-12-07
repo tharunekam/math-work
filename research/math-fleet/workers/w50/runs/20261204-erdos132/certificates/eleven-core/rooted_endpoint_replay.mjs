@@ -96,6 +96,11 @@ function rootedBank(models) {
 }
 const first=Number(process.argv[2]),last=Number(process.argv[3]);
 if(!Number.isInteger(first)||!Number.isInteger(last)||first>last)throw Error('Expected inclusive first and last root ID');
+if(process.argv[4]==='--allow-seven-residual') {
+  const extra='001122030112332132301';
+  models[7].push(extra);
+  roots.push({id:5470,n:7,word:extra});
+}
 const check=rootedBank(models);
 let count=0, survivors=0;
 for(const root of roots) if(first<=root.id&&root.id<=last) {
