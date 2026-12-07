@@ -99,3 +99,5 @@ Take independent angular samples in the same revealed cell and write \(Y,Y'\) fo
  |B-B'|=|Y-Y'|/[(1+Y)(1+Y')]\ge |Y-Y'|/17^2.
 \]
 The half-discrepancy identity proves the displayed bounded lower bound. Conversely, under the cap the same-cell fourth moment of the endpoint difference is \(O_{D,h}(L^{-2})\) by the low-phase argument. Applying Cauchy to \(|Y-Y'|\le |X-X'|(|X|+|X'|)\) gives \(O_{D,h}(1/L)\) for the mean-square intensity prediction error, and the bounded test is 1-Lipschitz in \(Y\).
+
+The deterministic cubic rank-extraction step in the last argument is kernel-verified in [DyadicGapWindow.lean](DyadicGapWindow.lean). `separated_rectangle` supplies the late cross-gap rectangle for any target dyadic width, height multiplier and starting scale. The [pinned receipt](receipts/dyadic-gap-window-kernel.json) covers this arithmetic step.
