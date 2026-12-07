@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
-def check(row):
+def check(row, endpoint_loss=24):
     t = row["points"]
     diameter = row["min_diameter"] - 1
     if diameter < t - 1:
@@ -37,7 +37,7 @@ def check(row):
         weight = u + v*max(0, w-h)
         cap = min(t-1, diameter+1-h)
         difference_minimum += min(scale*d*d - weight*d for d in range(cap+1))
-    difference_maximum = scale * ((5*t*t+7*t-24)//2)
+    difference_maximum = scale * ((5*t*t+7*t-endpoint_loss)//2)
     assert difference_minimum > difference_maximum, (t, difference_minimum, difference_maximum)
     return {"points": t, "min_diameter": diameter+1, "reason": "sliding-window energy",
             "window": w, "minimum_weighted_differences": window_minimum,
