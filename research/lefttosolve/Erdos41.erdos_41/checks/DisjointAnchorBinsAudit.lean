@@ -1,0 +1,5 @@
+module
+prelude
+public import DisjointAnchorBins
+#check @Erdos41.OrderedIntegralAnchors.three_sites_per_bin
+#print axioms Erdos41.OrderedIntegralAnchors.three_sites_per_bin

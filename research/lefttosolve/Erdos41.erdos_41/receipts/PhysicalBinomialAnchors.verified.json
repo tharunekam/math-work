@@ -1,0 +1,41 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjecturesRevision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "dependencyModules": 1944,
+  "sourceBlob": "69e37933f0cb457b7e5acfec9f77178f6c9f8ed6",
+  "sourceSHA256": "b62570ea66d51db328d3ae4573eca18fad0ab26c6582ddc06397fab77b530a95",
+  "build": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M1150",
+      "-DwarningAsError=true",
+      "--setup=PhysicalBinomialAnchors.setup.json",
+      "-o",
+      "PhysicalBinomialAnchors.olean",
+      "PhysicalBinomialAnchors.lean"
+    ],
+    "exit": 0,
+    "stdout": "'Erdos41.OrderedIntegralAnchors.binomial_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 2.435
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M1150",
+      "-DwarningAsError=true",
+      "--setup=PhysicalBinomialAnchorsTypeAudit.setup.json",
+      "PhysicalBinomialAnchorsTypeAudit.lean"
+    ],
+    "exit": 0,
+    "stdout": "@Erdos41.OrderedIntegralAnchors.binomial_capacity : \u2200 {G : Type u_1} [inst : AddGroup G] (sites : List G),\n  \u2203 a,\n    a.Sublist sites \u2227\n      (\u2200 (x : G), x \u2208 sites \u2192 Erdos41.OrderedIntegralAnchors.Span a x) \u2227\n        \u2200 (k : \u2115) (allowed : List G),\n          Erdos41.OrderedIntegralAnchors.level sites k \u2286 allowed \u2192 a.length.choose k \u2264 allowed.length\n'Erdos41.OrderedIntegralAnchors.binomial_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 2.313
+  },
+  "objectBytes": 12464,
+  "objectSHA256": "d6923b44dbb5a08199e301ec5e3a2a4b928430b294d14d5f0023f2b7caef6f85",
+  "stageOutput": "Actual source dependencies: 1944 external: 480 unresolved 0 setupBytes 345096\n"
+}

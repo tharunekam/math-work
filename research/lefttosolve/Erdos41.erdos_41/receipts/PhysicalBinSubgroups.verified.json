@@ -1,0 +1,41 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjecturesRevision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "dependencyModules": 1986,
+  "sourceBlob": "fbf8c63e405b96adad8b2ad42ea2dc9be0610162",
+  "sourceSHA256": "43c3e3e08f0a68358d35ccb997c82d5d241f4d8867a46a621498bfd822f577a4",
+  "build": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M1150",
+      "-DwarningAsError=true",
+      "--setup=PhysicalBinSubgroups.setup.json",
+      "-o",
+      "PhysicalBinSubgroups.olean",
+      "PhysicalBinSubgroups.lean"
+    ],
+    "exit": 0,
+    "stdout": "'Erdos41.OrderedIntegralAnchors.physical_bin_subgroups' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 5.309
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M1150",
+      "-DwarningAsError=true",
+      "--setup=PhysicalBinSubgroupsTypeAudit.setup.json",
+      "PhysicalBinSubgroupsTypeAudit.lean"
+    ],
+    "exit": 0,
+    "stdout": "@Erdos41.OrderedIntegralAnchors.physical_bin_subgroups : \u2200 {G : Type u_1} [inst : AddGroup G] {I : Type u_2}\n  {B : Type u_3} (value : I \u2192 G) (label : I \u2192 I \u2192 I \u2192 B) (sites : List I) (bins : List B),\n  (\u2200 (a b c : I), [a, b, c].Sublist sites \u2192 label a b c \u2208 bins) \u2192\n    (\u2200 (a b c d e f : I),\n        [a, b, c, d, e, f].Sublist sites \u2192\n          label a b c = label d e f \u2192 value a + (value b + value c) = value d + (value e + value f)) \u2192\n      \u2203 a,\n        a.Sublist sites \u2227\n          a.length \u2264 3 * bins.length + 2 \u2227\n            \u2200 (K : AddSubgroup G), (\u2200 (i : I), i \u2208 a \u2192 value i \u2208 K) \u2192 \u2200 (i : I), i \u2208 sites \u2192 value i \u2208 K\n'Erdos41.OrderedIntegralAnchors.physical_bin_subgroups' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 2.893
+  },
+  "objectBytes": 22288,
+  "objectSHA256": "395b80bc9f514c0cec5088bf4bfc276ef128de06573485d0022b8770a0e64c21",
+  "stageOutput": "Actual source dependencies: 1986 external: 520 unresolved 0 setupBytes 354299\n"
+}

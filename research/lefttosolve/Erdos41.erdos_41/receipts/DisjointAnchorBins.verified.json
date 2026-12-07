@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "55cadd0699158c633bc0d318e1e363f74ffababfdca04ef55c11be27ba55cc5d",
+  "gitBlob": "1dfe887939fe6a25697cf5b1142316d907bbd019",
+  "oleanSHA256": "f7e2dbe0346066fa98651b9b82179c52ef22c14f4e71a26861e3b553560a3311",
+  "objectBytes": 126560,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "DisjointAnchorBins.olean",
+      "DisjointAnchorBins.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.OrderedIntegralAnchors.three_sites_per_bin' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 2.95
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "DisjointAnchorBinsAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.OrderedIntegralAnchors.three_sites_per_bin : \u2200 {I : Type u_1} {G : Type u_2} {B : Type u_3} [inst : Zero G]\n  [inst_1 : Add G] [inst_2 : Sub G] (value : I \u2192 G) (label : I \u2192 I \u2192 I \u2192 B),\n  (\u2200 (a b : G), a + b - b = a) \u2192\n    \u2200 (sites : List I) (bins : List B),\n      (\u2200 (a b c : I), [a, b, c].Sublist sites \u2192 label a b c \u2208 bins) \u2192\n        (\u2200 (a b c d e f : I),\n            [a, b, c, d, e, f].Sublist sites \u2192\n              label a b c = label d e f \u2192 value a + (value b + value c) = value d + (value e + value f)) \u2192\n          \u2203 a,\n            a.Sublist sites \u2227\n              (\u2200 (i : I), i \u2208 sites \u2192 Erdos41.OrderedIntegralAnchors.Span (List.map value a) (value i)) \u2227\n                a.length \u2264 3 * bins.length + 2\n'Erdos41.OrderedIntegralAnchors.three_sites_per_bin' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.52
+  }
+}
