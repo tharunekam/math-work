@@ -81,20 +81,76 @@ function audit(){
    assert(g.every(x=>x>=R&&x<2*R)&&R*G<=m&&m<2*R*G,"dyadic groups");
    assert(BigInt(R)*BigInt(G)**3n<=BigInt(m)*BigInt(G)**2n,"weighted group bound");c.groupBalanceChecks++;
  }
- // Exact factorization residual: medium divisor exponent [1/14,163/500],
- // or prime power in [163/500,37/100]; only residual j<=2.
+ // Exact factorization residual: medium divisor [1/14,10/37],
+ // or prime power in [10/37,18/37]; only nearly balanced two-prime residual.
  function factor(n){let z=n,f=[];for(let p=2;p*p<=z;p++)while(z%p===0){f.push(p);z/=p}if(z>1)f.push(z);return f}
  const ns=Array.from({length:5000},(_,i)=>i+2);for(let i=0;i<1500;i++)ns.push(2+rnd(10000000));
  ns.push(101*103*107,101*101*103,1009*1013*1019,97*1009*1013,1009*1013);
  for(const n of ns){
-   const N=BigInt(n),N163=N**163n,N37=N**37n,fs=factor(n),divs=new Set([1]),powers=[];
+   const N=BigInt(n),N10=N**10n,N18=N**18n,N19=N**19n,fs=factor(n),divs=new Set([1]),powers=[];
    for(let i=0;i<fs.length;){let p=fs[i],j=i;while(j<fs.length&&fs[j]===p)j++;let old=[...divs],q=1;for(let k=i;k<j;k++){q*=p;powers.push(q);for(const v of old)divs.add(v*q)}i=j}
-   const medium=[...divs].some(v=>BigInt(v)**14n>=N&&BigInt(v)**500n<=N163);
-   const large=powers.some(v=>BigInt(v)**500n>=N163&&BigInt(v)**100n<=N37);
+   const medium=[...divs].some(v=>BigInt(v)**14n>=N&&BigInt(v)**37n<=N10);
+   const large=powers.some(v=>BigInt(v)**37n>=N10&&BigInt(v)**37n<=N18);
    c.residualChecks++;if(medium||large){c.residualCovered++;continue}
-   c.residualUncovered++;let r=1,j=0;for(const p of fs){if(BigInt(p)**14n<N)r*=p;else{assert(BigInt(p)**100n>N37,"remaining prime exceeds upper exponent");j++}}
-   assert(BigInt(r)**14n<N&&j<=2,"two-prime residual");c.uncoveredLargePrimeCounts[j]++;
+   c.residualUncovered++;let r=1,j=0;for(const p of fs){if(BigInt(p)**14n<N)r*=p;else{assert(BigInt(p)**37n>N18,"remaining prime exceeds upper exponent");j++}}
+   assert(BigInt(r)**14n<N&&j<=2,"two-prime residual");if(j===2){assert(BigInt(r)**37n<N,"balanced cofactor");for(const p of fs)if(BigInt(p)**14n>=N)assert(BigInt(p)**37n<N19,"balanced upper prime")}if(j===1){for(const p of fs)if(BigInt(p)**14n>=N)assert(BigInt(p)**14n>N**13n,"one large prime")}c.uncoveredLargePrimeCounts[j]++;
  }
+
+
+ // Non-strict CRT multiplicity: explicit actual integer APs in a single window,
+ // including tuples of labels realized at more than one site.
+ c.nonStrictFamilies=0;c.nonStrictMoments=0;c.nonStrictTupleChecks=0;c.repeatedTuples=0;c.maxTupleMultiplicity=0;
+ for(let rep=0;rep<64;rep++){
+   const Q=[4,5,7],X=120,L=8,H=X*L,D=[[64,68],[65,70],[77,84]];
+   const origin=rep%2?10n**85n:BigInt(-rep*1549),occ=new Map,seenD=new Set;
+   for(let i=0;i<Q.length;i++)for(let v=0;v<2;v++){
+    const q=Q[i],d=D[i][v],a=origin+BigInt(140*v);assert(d%q===0&&d>X/2&&d<=X&&!seenD.has(d),"nonstrict direction");seenD.add(d);
+    const key=q+":"+mod(a,BigInt(q));
+    for(let j=0;j<L;j++){let u=a+BigInt(j*d);assert(u-origin>=0n&&u-origin<BigInt(H),"nonstrict span");if(!occ.has(u))occ.set(u,new Set);occ.get(u).add(key)}
+   }
+   c.nonStrictFamilies++;
+   for(let t=2;t<=3;t++){
+    const tup=new Map;let moment=0n,total=0n;
+    for(const [u,ss] of occ){moment+=choose(ss.size,t);total+=BigInt(ss.size);subsets([...ss].sort(),t,arr=>{const key=arr.join("|"),p=arr.reduce((v,k)=>v*BigInt(k.split(":")[0]),1n);if(!tup.has(key))tup.set(key,{product:p,sites:[]});tup.get(key).sites.push(u);c.nonStrictTupleChecks++})}
+    let exact=0n;for(const {product,sites} of tup.values()){
+      exact+=BigInt(sites.length);assert(BigInt(sites.length)<=1n+BigInt(H-1)/product,"actual tuple multiplicity");
+      assert(sites.every(u=>(u-sites[0])%product===0n),"CRT difference");
+      if(sites.length>1)c.repeatedTuples++;c.maxTupleMultiplicity=Math.max(c.maxTupleMultiplicity,sites.length);
+    }
+    assert(exact===moment,"moment count");
+    const P=4n,pow=P**BigInt(t),numer=pow+BigInt(H),G=3n,site=BigInt(occ.size),ex=total-BigInt(t-1)*site;
+    assert(moment*pow<=numer*choose(Number(G),t),"nonstrict capacity");
+    if(ex>0n)assert(ex**BigInt(t)*pow<=numer*G**BigInt(t)*site**BigInt(t-1),"nonstrict power mean");
+    c.nonStrictMoments++;
+   }
+ }
+ // Whole-window eligibility for the conditional prime-width input.
+ c.primeWindowFamilies=0;c.primeWindowStarts=0;c.primeWindowChecks=0;c.primeWindowIdentityChecks=0;
+ for(let rep=0;rep<60;rep++){
+  const Y=53,ds=[29,31,37,41,43,47,53].slice(0,2+rnd(6)),H=Y*ds.length,L=8*ds.length+4+rnd(5);
+  const rows=ds.map(e=>{let a=rnd(2000)-1000;return {e,a,last:a+(L-1)*e,sites:Array.from({length:L},(_,j)=>a+j*e)}});
+  const site=new Set(rows.flatMap(r=>r.sites)),counts=rows.map(r=>0);
+  const lo=Math.min(...rows.map(r=>r.a)),hi=Math.max(...rows.map(r=>r.last-H+1));
+  for(let w=lo;w<=hi;w++){
+   let elig=0;
+   for(let i=0;i<rows.length;i++){let r=rows[i];if(w<r.a||w+H-1>r.last)continue;
+    counts[i]++;elig++;let hit=r.sites.filter(u=>u>=w&&u<w+H).length;
+    // Every congruent point in the whole window belongs to the actual finite row.
+    let all=0;for(let u=w;u<w+H;u++)if((u-r.a)%r.e===0){all++;assert(r.sites.includes(u),"contained prime window")};
+    assert(all===hit&&hit>=ds.length,"prime eligibility and local Hall");c.primeWindowChecks++;
+   }
+   let occ=0;for(const u of site)if(u>=w&&u<w+H)occ++;
+   assert(elig<=occ,"whole-window support");c.primeWindowStarts++;
+  }
+  for(let i=0;i<rows.length;i++){assert(counts[i]===(L-1)*rows[i].e-H+2&&4*counts[i]>=L*Y,"whole-window count");c.primeWindowIdentityChecks++}
+  assert(4*H*site.size>=L*Y*rows.length,"conditional group support");c.primeWindowFamilies++;
+ }
+ // Rational exponents in the stronger theorem.
+ assert(9*(2*37+10)===7*4*(37-10),"b=10/37 balance");
+ assert(97*37<12*300&&8*37<12*25,"t4 and t3 interior maxima");
+ assert(9*37<12*28,"medium first term 9/28 < 12/37");
+ assert(3*18*3>4*37,"balanced strict 3-wise product");
+ c.refinedExponentChecks=4;
 
  // Strict product condition cannot be replaced by <=; noncoprime labels cannot use product.
  assert([0n,6n].every(u=>u%2n===0n&&u%3n===0n),"strictness control");c.negativeControls++;
