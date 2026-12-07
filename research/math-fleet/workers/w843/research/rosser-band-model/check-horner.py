@@ -11,7 +11,7 @@ import time
 
 mode = sys.argv[1]
 src = Path('generated').resolve()
-out = Path('results').resolve()
+out = (Path('results')/('peers' if mode=='bounded-peers' else 'bounded-pilot') if mode in {'bounded-peers','bounded-pilot'} else Path('results')).resolve()
 objects = out/'objects'
 logs = out/'logs'
 for folder in (out, objects, logs):
@@ -99,7 +99,11 @@ def restore():
     if not edges<=set(records):
         raise ValueError('missing independent transition proof')
 
-if mode=='pilot':
+if mode=='bounded-peers':
+    todo=['MaskPaths','RowPopulation']
+elif mode=='bounded-pilot':
+    todo=['HornerBoundedEdge000','HornerBoundedEdge043','HornerBoundedEdge080']
+elif mode=='pilot':
     todo=['HornerEdge000','HornerEdge043','HornerEdge080']
 elif mode=='shard':
     index=int(sys.argv[2])

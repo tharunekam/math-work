@@ -1,0 +1,85 @@
+name: W843 bounded Horner transitions and independent graph lemmas
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-bounded-horner.yml']
+permissions:
+  contents: read
+env:
+  FAMILY: research/math-fleet/workers/w843/research/rosser-band-model
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/rosser-band-model
+            research/math-fleet/workers/w843/research/eleven-thirds/peer
+            research/math-fleet/workers/w843/research/prime-count-quadratic
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7804f1e080168e64ca8bf9385d7b23afec275edc
+          path: original-peer
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/physical-replay
+            research/math-fleet/workers/w402/unseeded-pair/memo
+      - name: Cross-check all table cells and both branches of the interval verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C original-peer rev-parse HEAD)" = 7804f1e080168e64ca8bf9385d7b23afec275edc
+          node "$FAMILY/bounded/replay.mjs"
+          node "$FAMILY/bounded/fixtures.mjs"
+          python3 -I "$FAMILY/bounded/generate.py" generated original-peer
+      - name: Restore the original macOS ARM64 kernel
+        id: compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-darwin_aarch64.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $asset" | shasum -a 256 -c -
+          if command -v zstd >/dev/null; then zstd -dc "$asset" | tar -xf -; else tar -xf "$asset"; fi
+          rm "$asset"
+          root="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64"
+          "$root/bin/lean" --version | tee "$GITHUB_WORKSPACE/compiler-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$GITHUB_WORKSPACE/compiler-version.txt"
+          echo "$root/bin" >> "$GITHUB_PATH"
+      - name: Check the original MaskPaths and RowPopulation declarations
+        id: peer
+        continue-on-error: true
+        run: python3 -I "$FAMILY/check-horner.py" bounded-peers
+      - name: Check six universal interval lemmas and three original target vectors
+        run: python3 -I "$FAMILY/check-horner.py" bounded-pilot
+      - name: Preserve the independent peer verdict
+        if: always() && steps.peer.outcome == 'failure'
+        run: exit 1
+      - name: Check out the published quadratic theorem's original sources
+        if: always()
+        id: provider
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openai/math
+          ref: adc7f1241b42e322a6451854ab7e4b4c146bf78a
+          path: public-provider
+          sparse-checkout: lean/OAI/NumberTheory/Jacobsthal
+          persist-credentials: false
+      - name: Measure the two original transitive source closures
+        if: always() && steps.provider.outcome == 'success'
+        run: python3 -I research/math-fleet/workers/w843/research/prime-count-quadratic/provider_imports.py public-provider results/provider-closure.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bounded-horner-pilot-${{ github.sha }}
+          path: |
+            results/
+            compiler-version.txt
+            generated/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
