@@ -1,0 +1,31 @@
+{
+  "status": "EXACT_INTERFACE_REVIEW_KERNEL_PENDING",
+  "source": {
+    "bytes": 1598,
+    "git_blob": "5b4848502343c620332267fe9c1491e7f112bff7",
+    "sha256": "7a2a5b646a15659e7233806d084fcd6a286468d1f601a461a4be1a1107a05127"
+  },
+  "canonical_source_head": "9757426f",
+  "dependencies": [
+    {
+      "path": "research/math-fleet/workers/w382/lean/CatalogueCNF.lean",
+      "git_blob": "72e226598e82597b08fe76a9034a5aca5be84cc2",
+      "read": "Exact exported declarations supplied by parent from its stored source during shared quota backoff."
+    },
+    {
+      "path": "research/math-fleet/workers/w382/census/CappedSearch.lean",
+      "git_blob": "fc39cb4839d6c9c22a7769b9e40213ad725ddb6d",
+      "read": "Full original source independently read and inspected."
+    },
+    {
+      "module": "WindowBound90",
+      "declaration": "count_append",
+      "signature": "(chosen : Nat → Bool) (start width tail : Nat) : count chosen start (width + tail) = count chosen start width + count chosen (start + width) tail",
+      "read": "Exact signature supplied by parent."
+    }
+  ],
+  "argument": "bound_sound bounds the middle interval. count_append expresses the end-prefix count as the start-prefix count plus that interval. Omega proves the natural-subtraction lower bound when the end-prefix threshold holds. Otherwise the first literal satisfies the row. normalize_sound transports the satisfied row to every emitted normalized clause.",
+  "boundary_cases": "Includes start=0, length=0, k=0 and k no greater than the capacity. The bound function also handles interval lengths beyond the known capacity list by returning length.",
+  "publication_scope": "Research helper for the owned W382 wrapper. No standalone upstream submission.",
+  "compiler_status": "No Lean invocation has checked this exact helper yet. Root will integrate and run the actual pinned kernel."
+}
