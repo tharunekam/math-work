@@ -13,6 +13,9 @@ from audit_submission_priority import PROBLEM, claims, get, now
 
 ROOT = PROBLEM + ".R1"
 def release_targets():
+    if os.environ.get("PRIME103_RELEASE") == "yes":
+        root = ROOT + ".H1.R1.H1.R1.H1.R1"
+        return [("reductions", root), ("proofs", root + ".H3"), ("proofs", root + ".H4")]
     targets = [("proofs", PROBLEM)]
     families = [(ROOT, 4)]
     if os.environ.get("CHILD_RELEASE") == "yes":

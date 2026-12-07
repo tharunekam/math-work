@@ -2424,12 +2424,13 @@ jobs:
           PY
   ready_priority:
     if: contains(github.event.head_commit.message, '[publish-priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ${{ contains(github.event.head_commit.message, '[child-release]') && 'ubuntu-24.04' || contains(github.event.head_commit.message, '[receipt-50488]') && 'windows-latest' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ (contains(github.event.head_commit.message, '[prime103-release]') || contains(github.event.head_commit.message, '[child-release]')) && 'ubuntu-24.04' || contains(github.event.head_commit.message, '[receipt-50488]') && 'windows-latest' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 25
     permissions:
       contents: write
     env:
       PYTHONUTF8: '1'
+      PRIME103_RELEASE: ${{ contains(github.event.head_commit.message, '[prime103-release]') && 'yes' || 'no' }}
       CHILD_RELEASE: ${{ contains(github.event.head_commit.message, '[child-release]') && 'yes' || 'no' }}
       SIGNED_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-50488]') && 'yes' || 'no' }}
     steps:
@@ -2509,7 +2510,7 @@ jobs:
           python3 - <<'PY'
           import base64, json, os, subprocess
           from pathlib import Path
-          prefix = "signed-50488-" if os.environ["SIGNED_ONLY"] == "yes" else "live-four-file-"
+          prefix = "prime103-three-" if os.environ["PRIME103_RELEASE"] == "yes" else ("signed-50488-" if os.environ["SIGNED_ONLY"] == "yes" else "live-four-file-")
           target = "research/math-fleet/workers/w406/positive/priority/" + prefix + os.environ["GITHUB_RUN_ID"] + ".json"
           data = Path("publish-priority.json").read_bytes()
           body = {"branch": "research/math-fleet/w406", "message": "Erdos1052: preserve signed priority and current worker and submission fork ownership", "content": base64.b64encode(data).decode()}
