@@ -1,0 +1,61 @@
+name: W14 cubic-field auxiliary ranks
+on:
+  push:
+    branches: [research/math-fleet/w14]
+    paths:
+      - research/magic-cubes/20261204/root/mixed36/elliptic-six-descent/rank-run/rank_case.py
+      - .github/workflows/w14-cubic-field-ranks.yml
+permissions:
+  contents: read
+jobs:
+  descent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        h: [57, 868]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/magic-cubes/20261204/root/mixed36/elliptic-six-descent/rank-run/rank_case.py
+      - name: Compute the number-field rank bounds
+        shell: bash
+        env:
+          H_VALUE: ${{ matrix.h }}
+          SOURCE_DIR: research/magic-cubes/20261204/root/mixed36/elliptic-six-descent/rank-run
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          git rev-parse HEAD > result/source-commit.txt
+          sha256sum "$SOURCE_DIR/rank_case.py" > result/source-sha256.txt
+          docker pull sagemath/sagemath:10.7
+          docker image inspect --format '{{index .RepoDigests 0}}' sagemath/sagemath:10.7 > result/image-digest.txt
+          printf 'sage -python /w14/rank_case.py %s\n' "$H_VALUE" > result/command.txt
+          set +e
+          timeout --kill-after=30s 75m docker run --rm --network none -e PYTHONUNBUFFERED=1 \
+            -v "$PWD/$SOURCE_DIR:/w14:ro" sagemath/sagemath:10.7 sage -python /w14/rank_case.py "$H_VALUE" \
+            2>&1 | tee result/descent.log
+          code="${PIPESTATUS[0]}"
+          set -e
+          echo "$code" > result/exit-code.txt
+          test "$code" = 0
+          python3 - <<'PY'
+          import json
+          import pathlib
+          folder = pathlib.Path("result")
+          start = "W14_RANK_RESULT "
+          lines = [s[len(start):] for s in (folder / "descent.log").read_text().splitlines() if s.startswith(start)]
+          if len(lines) != 1:
+              raise RuntimeError("missing or duplicate descent result")
+          (folder / "rank-result.json").write_text(json.dumps(json.loads(lines[0]), indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w14-auxiliary-rank-${{ matrix.h }}-${{ github.sha }}
+          path: result/
