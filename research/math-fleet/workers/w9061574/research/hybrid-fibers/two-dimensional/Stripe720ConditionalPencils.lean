@@ -24,19 +24,22 @@ theorem weighted_threshold {ι : Type*} [Fintype ι] (survive weight : ι → �
     (∑ i, survive i * weight i) ≤ T * M + ∑ i, max (weight i - T) 0 := by
   have point (i : ι) :
       survive i * weight i ≤ T * survive i + max (weight i - T) 0 := by
-    by_cases h : weight i ≤ T
-    · rw [max_eq_right (sub_nonpos.mpr h), add_zero, mul_comm T]
-      exact mul_le_mul_of_nonneg_left h (hlo i)
-    · have hp : 0 ≤ weight i - T := sub_nonneg.mpr (le_of_lt (lt_of_not_ge h))
-      rw [max_eq_left hp]
-      have hu := mul_le_mul_of_nonneg_right (hhi i) hp
-      nlinarith only [hu]
+    have nonneg : 0 ≤ max (weight i - T) 0 := le_max_right _ _
+    have bound : survive i * (weight i - T) ≤ max (weight i - T) 0 := calc
+      _ ≤ survive i * max (weight i - T) 0 :=
+        mul_le_mul_of_nonneg_left (le_max_left _ _) (hlo i)
+      _ ≤ 1 * max (weight i - T) 0 :=
+        mul_le_mul_of_nonneg_right (hhi i) nonneg
+      _ = _ := one_mul _
+    calc
+      _ = T * survive i + survive i * (weight i - T) := by ring
+      _ ≤ _ := add_le_add (le_refl (T * survive i)) bound
   calc
     (∑ i, survive i * weight i) ≤ ∑ i, (T * survive i + max (weight i - T) 0) :=
       Finset.sum_le_sum (fun i _ => point i)
     _ = T * (∑ i, survive i) + ∑ i, max (weight i - T) 0 := by
       rw [Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ T * M + ∑ i, max (weight i - T) 0 :=
-      add_le_add_right (mul_le_mul_of_nonneg_left budget hT) _
+      add_le_add (mul_le_mul_of_nonneg_left budget hT) (le_refl _)
 
 end Erdos203Work.ConditionalPencils
