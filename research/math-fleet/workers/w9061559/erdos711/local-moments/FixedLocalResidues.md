@@ -64,7 +64,13 @@ The upper estimate remains uniform because every nonzero product at a position $
 
 For the unrestricted bad shift $z$, use the same congruences for $j,v$ as in the embedding. The possible $L=uv$ have spacing $u^2P=N^{3t+o(1)}=o(N/n)$. Choose the largest feasible $L\le N/n$ in that progression before imposing the lower bound on $v$. Then $Ln/N\to1$ uniformly and $v=L/u=N^{1-t+o(1)}>|b|+1$, since $t<\eta$. Thus $A=b+vj$ lies strictly between 0 and $L$ as required. The original row neighborhoods are reproduced exactly, even for primes dividing the changing difference $\Delta$. Taking $n$ proportional to $\log N$ preserves the lower-bound coefficient $\tfrac12\log2$.
 
-This uniform result concerns at least two distinct labels. The singleton bound allows its additive constant to depend on the fixed label.
+There is also a uniform singleton estimate in the same height range. Put $T_N=\max_{1\le x\le2N}\tau(x)=N^{o(1)}$. For $0<c\le N^{1-\eta}$, one has $cT_N\le N$ at all sufficiently large $N$. Use the model start $c$, which has exactly the incidences of every permitted translate. Give each row $d>c$ the integer $d$. Reserve the tail from $N+1$ through $N+cT_N$ for the smaller rows. Every $d\le c$ has at least $T_N$ multiples in this tail, and each tail integer is incident with at most $T_N$ rows. Double counting every subfamily and applying Hall gives distinct representatives for all the small rows. The total width starting at $c$ is at most $N+c(T_N-1)$. For $c=0$ use the integers $1,\ldots,N$, and for $c<0$ the same targets have width $N+|c|$.
+
+Consequently, uniformly for every integer $|c|\le N^{1-\eta}$,
+\[
+ 1\le \frac{W_{\{c\}}(N)}{N}\le 1+N^{-\eta+o(1)}.
+\]
+Thus one local label gives asymptotic ratio one whereas every pair of distinct labels in the very same height range gives a divergent worst ratio. The earlier $N+O_c(1)$ estimate is sharper when the label is fixed.
 
 ## Sources and scope
 
