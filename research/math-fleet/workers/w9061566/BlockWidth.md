@@ -1,6 +1,6 @@
 # Digit blocks and bounded additive representation
 
-We work toward Erdős 28. The root concerns all asymptotic additive bases of order two in the natural numbers. This result restricts the complexity of any counterexample. The argument below is a finite combinatorial proof. The Lean file in this packet addresses the positional injection only.
+We work toward Erdős 28. The root concerns all asymptotic additive bases of order two in the natural numbers. This result restricts the complexity of any counterexample. The argument below is a finite combinatorial proof. The accompanying Lean modules verify the positional injection, concrete digit rectangles and the finite nondeterministic width inequality. BasisWidth.lean connects the inequality to a cofinite additive basis. The logarithmic corollaries and arbitrary position permutations below are mathematical arguments.
 
 ## Finite width inequality
 
