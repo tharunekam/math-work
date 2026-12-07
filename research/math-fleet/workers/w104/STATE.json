@@ -1936,7 +1936,8 @@
       "scope": "Research-only lower bounds and conditional bridges; no upper bound, no official submission, no kernel result yet",
       "workflow": ".github/workflows/w104-canonical-residue-retarget.yml",
       "workflow_commit": "766d74ffcbd129bd44aa9987058fac5aa27a0455",
-      "workflow_status": "workflow committed; run ID and actual kernel acceptance not yet observed"
+      "workflow_status": "pending at latest authorized GitHub read",
+      "workflow_run": 47736997361
     },
     "w95": {
       "state": "SUBMITTED",
@@ -1948,7 +1949,7 @@
     },
     "degree26_final_join": {
       "run": 47723229645,
-      "status": "queued"
+      "status": "queued at latest authorized GitHub read"
     },
     "cubic_norm_three_workflow": {
       "run": 47730742692,
@@ -1957,7 +1958,15 @@
     "root_proved": false,
     "attribution": "Credit thread3d for the landed reduction, max-otc for statement, W23/W104 for original helper work. No tharunekam landing claimed.",
     "record_commit": "133eabf191d188e043ae239789896b3ae3e73a77",
-    "dependents_update": "3b6bdbcaf4e42ce2f402a9e3ca756f7bd104540e"
+    "dependents_update": "3b6bdbcaf4e42ce2f402a9e3ca756f7bd104540e",
+    "latest_recheck": {
+      "date_utc": "2026-12-07",
+      "canonical_blob": "24a1973c80bfc3b5abe949d11951e4748d931007",
+      "dependents_blob": "90419d63df9d112e79b5b465ddda16a67549d9a8",
+      "w95_canonical_http_status": 404,
+      "public_receipts_accessible": false,
+      "decision": "HOLD_CANONICAL_PARENT_MISMATCH. No old child filing; W95 owner unchanged. Current canonical retarget and degree26 workflow still pending."
+    }
   },
   "cubic_norm_three_extension": {
     "status": "ORDINARY_PROOF_AND_EXACT_REPRODUCIBLE_SIEVE; TWO_ORIGINAL_GROUND_BOUND_CHECKS_STAGED",
@@ -1989,10 +1998,42 @@
     "packets_commit": "a48c44aba0f248b1f20a3129ac116503d2c23be4",
     "workflow": ".github/workflows/w104-cubic-norm-three-extension.yml",
     "workflow_commit": "a877a8c2e8d792e2cdddcc92b469f371ef00ab72",
-    "workflow_status": "committed, run ID not yet observed",
+    "workflow_status": "queued at latest authorized GitHub read",
     "local_archive_sha256": "664784dd694522a051c10c944aed56ba5bb25c5d15e1fcaa3fd1c596f4f8ecf7",
     "degree39_residual": "274844348418; attempted 1B prefix-filtered probe timed out with no completed scan",
     "canonical_transfer_in_Lean": false,
-    "root_proved": false
+    "root_proved": false,
+    "workflow_run": 47736920698
+  },
+  "cubic_norm_fixed_rational_geometry": {
+    "status": "ORDINARY_PROOF_AND_INDEPENDENT_FINITE_REPLAY; FULL_GEOMETRY_NOT_LEAN_VERIFIED",
+    "path": "runs/high-weight/cubic-norm-three-geometry",
+    "proof_commit": "e06ccfa9d97c217fa7cde86472f2c6fae6faca05",
+    "audit_commit": "29ff5bf29fc6e876ed08ed9a6fa48e1ec936f3dd",
+    "independent_commit": "8075fa9cef8a31ee595930b96625839976237293",
+    "scope": "For each fixed coprime rational shift k=-a/b, 0<a<b, b odd, (a,b) != (5,7), sufficiently large admissible odd ground degrees force an irreducible cubic and six equal derivative inputs. Explicit Hasse–Weil lower count, geometric irreducibility via local poles, three split parity covers with constant zero. Not unrestricted H4.",
+    "finite_audit": {
+      "m": [
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "eligible_parameter_triples": 5239,
+      "independent_witness_cubics": 5217,
+      "exhaustively_replayed_misses": 22,
+      "all_misses_m": 7,
+      "fixed_pairs_b_le_63": 823,
+      "sufficient_ground_degree_for_bound": 35,
+      "counts_are_not_distinct_exponents": true
+    },
+    "local_archive_sha256": "9ad262a26bd4b1d06adb9f868b788ed08db71074bdfa60985eaa89243c6ebcaa",
+    "witness_tsv_sha256": "9794c4363b126aeb2cadfdc7fd59002b4c87fd913437d1180ce5f912797dc292",
+    "root_proved": false,
+    "formal_transfer": "No Lean toolchain locally; Hasse–Weil/curve normalization and finite-field transfer not formalized. Keep existing canonical finite verification priority; no new CI job for overlapping finite sieve.",
+    "publication": "Research only; preserve signed priority and live owners. No duplicate or new official filing."
   }
 }
