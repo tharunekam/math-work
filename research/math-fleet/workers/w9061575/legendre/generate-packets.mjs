@@ -52,8 +52,19 @@ function renderPackets(source, rows, api, {gcd=false, width=128, budget=2048}={}
 }
 
 const args=process.argv.slice(2);
-if(args.some(a=>!["--gcd","--intervals"].includes(a)))throw Error("usage: node generate-packets.mjs [--gcd] [--intervals]");
+const options={gcd:false,width:128,budget:2048};
+let intervals=false;
+for(let i=0;i<args.length;i++) {
+  const key=args[i];
+  if(key==="--gcd")options.gcd=true;
+  else if(key==="--intervals")intervals=true;
+  else if(key==="--width" || key==="--budget") {
+    const value=Number(args[++i]);
+    if(!Number.isSafeInteger(value)||value<=0)throw Error(key+" needs a positive integer");
+    options[key.slice(2)]=value;
+  } else throw Error("usage: node generate-packets.mjs [--gcd] [--intervals] [--width N] [--budget N]");
+}
 const read=n=>readFileSync(new URL(n,import.meta.url),"utf8");
 const rows=divisorCover(JSON.parse(read("../search/witnesses.json")));
-const result=renderPackets(read("SolutionCover.lean"),rows,machine,{gcd:args.includes("--gcd")});
-process.stdout.write(args.includes("--intervals")?JSON.stringify(result.intervals,null,2)+"\n":result.source);
+const result=renderPackets(read("SolutionCover.lean"),rows,machine,options);
+process.stdout.write(intervals?JSON.stringify(result.intervals,null,2)+"\n":result.source);

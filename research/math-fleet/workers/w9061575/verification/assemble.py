@@ -70,13 +70,16 @@ def scope_options(lines: list[str]) -> list[str]:
     return out
 
 
-def assemble(worker: Path, entry: str = "Solution") -> str:
+def assemble(worker: Path, entry: str = "Solution", *, coarse_prefix: bool = False) -> str:
     modules: dict[str, Path] = {}
     for directory in (worker, worker / "legendre", worker / "byte-sieve"):
         for path in directory.glob("*.lean"):
             if path.stem in modules:
                 raise ValueError(f"duplicate module {path.stem}: {path}, {modules[path.stem]}")
             modules[path.stem] = path
+
+    if coarse_prefix:
+        modules["PrimePrefix"] = modules["CoarseAlias"]
 
     seen: set[str] = set()
     visiting: set[str] = set()
@@ -128,8 +131,9 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("--worker", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--entry", default="Solution", help="proof module containing the exact registered solution")
+    parser.add_argument("--coarse-prefix", action="store_true", help="verify 64-bit prime-count boundaries")
     args = parser.parse_args()
-    source = assemble(args.worker, args.entry).encode("utf-8")
+    source = assemble(args.worker, args.entry, coarse_prefix=args.coarse_prefix).encode("utf-8")
     args.destination.parent.mkdir(parents=True, exist_ok=True)
     args.destination.write_bytes(source)
     print(f"{sha256(source).hexdigest()}  {args.destination} ({len(source)} bytes)")
