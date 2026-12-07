@@ -1,0 +1,240 @@
+// Exact discriminant search in a disjoint rectangle of |a+b+1| and |2c+1|.
+// Build: g++ -O3 -std=c++17 band.cpp -lgmpxx -lgmp -o band
+// Run:   ./band n lowJ highJ lowZ highZ [segmentSize]
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <unordered_map>
+#include <vector>
+#include <gmpxx.h>
+using u64 = std::uint64_t;
+using i64 = std::int64_t;
+using u128 = __uint128_t;
+using i128 = __int128_t;
+using Roots = std::vector<u64>;
+using Poly = std::vector<u64>;
+using CubicResidue = std::array<u64,3>;
+
+static u64 modulo(i128 x,u64 m){
+    i128 r=x%static_cast<i128>(m);
+    return static_cast<u64>(r<0?r+m:r);
+}
+static u64 inverse(u64 a,u64 m){
+    i128 s=1,t=0;u64 x=a,y=m;
+    while(y){const u64 q=x/y,r=x%y;x=y;y=r;const i128 w=s-static_cast<i128>(q)*t;s=t;t=w;}
+    if(x!=1)throw std::runtime_error("nonunit in inverse");
+    return modulo(s,m);
+}
+static u64 mulmod(u64 a,u64 b,u64 p){
+    if(p<=4000000000ULL)return a*b%p;
+    return static_cast<u128>(a)*b%p;
+}
+static void trim(Poly& f){while(!f.empty()&&!f.back())f.pop_back();}
+static Poly polyGcd(Poly a,Poly b,u64 p){
+    trim(a);trim(b);
+    while(!b.empty()){
+        const u64 inv=inverse(b.back(),p);
+        while(a.size()>=b.size()){
+            const std::size_t s=a.size()-b.size();
+            const u64 q=mulmod(a.back(),inv,p);
+            for(std::size_t i=0;i<b.size();i++)a[i+s]=(a[i+s]+p-mulmod(q,b[i],p))%p;
+            trim(a);
+        }
+        a.swap(b);
+    }
+    if(!a.empty()){const u64 inv=inverse(a.back(),p);for(auto& v:a)v=mulmod(v,inv,p);}
+    return a;
+}
+// Arithmetic in F_p[X]/(X^3-X-N).
+static CubicResidue product(CubicResidue a,CubicResidue b,u64 p,u64 N){
+    if(p<=2000000000ULL){
+        const u64 m3=(a[1]*b[2]+a[2]*b[1])%p,m4=a[2]*b[2]%p;
+        return {(a[0]*b[0]+N*m3)%p,(a[0]*b[1]+a[1]*b[0]+m3+N*m4)%p,
+                (a[0]*b[2]+a[1]*b[1]+a[2]*b[0]+m4)%p};
+    }
+    const auto m=[p](u64 x,u64 y){return mulmod(x,y,p);};
+    const u64 m3=(m(a[1],b[2])+m(a[2],b[1]))%p,m4=m(a[2],b[2]);
+    return {(m(a[0],b[0])+m(N,m3))%p,(m(a[0],b[1])+m(a[1],b[0])+m3+m(N,m4))%p,
+            (m(a[0],b[2])+m(a[1],b[1])+m(a[2],b[0])+m4)%p};
+}
+static CubicResidue power(CubicResidue a,u64 k,u64 p,u64 N){
+    CubicResidue b{1,0,0};
+    while(k){if(k&1)b=product(a,b,p,N);k>>=1;if(k)a=product(a,a,p,N);}
+    return b;
+}
+static Roots primeRoots(u64 p,u64 target){
+    const u64 N=target%p;
+    if(p<=31){Roots r;for(u64 z=0;z<p;z++)if(modulo(static_cast<i128>(z)*z*z-z-N,p)==0)r.push_back(z);return r;}
+    const Poly f{(p-N)%p,p-1,0,1};
+    auto xp=power({0,1,0},p,p,N);xp[1]=(xp[1]+p-1)%p;
+    Poly rem=polyGcd(f,Poly(xp.begin(),xp.end()),p);
+    if(rem.size()<2)return {};
+    Roots result;
+    for(u64 shift=0;rem.size()>2&&shift<p;shift++){
+        auto test=power({shift,1,0},(p-1)/2,p,N);test[0]=(test[0]+p-1)%p;
+        Poly h=polyGcd(rem,Poly(test.begin(),test.end()),p);
+        if(h.size()<2||h.size()==rem.size())continue;
+        Poly q(rem.size()-h.size()+1),a=rem;
+        for(int i=static_cast<int>(q.size())-1;i>=0;i--){
+            q[i]=a[i+h.size()-1];
+            for(std::size_t j=0;j<h.size();j++)a[i+j]=(a[i+j]+p-mulmod(q[i],h[j],p))%p;
+        }
+        const Poly& line=h.size()==2?h:q;result.push_back((p-line[0])%p);
+        rem=h.size()==2?q:h;
+    }
+    if(rem.size()!=2)throw std::runtime_error("cubic split failed");
+    result.push_back((p-rem[0])%p);
+    for(const auto z:result)if(modulo(static_cast<i128>(z)*z*z-z-target,p))throw std::runtime_error("prime root mismatch");
+    return result;
+}
+static u128 isqrt(u128 x){
+    if(x<2)return x;
+    const u64 h=static_cast<u64>(x>>64),l=static_cast<u64>(x);
+    const unsigned bits=h?128-__builtin_clzll(h):64-__builtin_clzll(l);
+    u128 y=static_cast<u128>(1)<<((bits+1)/2);
+    for(;;){const u128 t=(y+x/y)/2;if(t>=y)return y;y=t;}
+}
+struct Factor{u64 p,pk;};
+struct Counts{u64 j=0,withRoots=0,oddZ=0,exact=0,square=0,witnesses=0;};
+struct Search{
+    const u64 n,N,lowZ,highZ;
+    Counts counts;
+    i64 positiveEnd=0,negativeStart=0;
+    std::unordered_map<u64,Roots> cache;
+    std::vector<u64> primes;
+    static constexpr std::array<u64,16> sieveP{5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61};
+    std::array<std::vector<unsigned char>,16> squareMask;
+    Search(u64 n_,u64 jHi,u64 zLo,u64 zHi):n(n_),N(24*n),lowZ(zLo),highZ(zHi){
+        auto cubic=[](i64 x){return static_cast<i128>(x)*x*x-x;};
+        while(cubic(positiveEnd+1)<=N)positiveEnd++;
+        negativeStart=cubic(positiveEnd)==N?(N?positiveEnd:-1):positiveEnd+1;
+        const u64 s=static_cast<u64>(isqrt(jHi));std::vector<bool> composite(s+1);
+        for(u64 p=2;p<=s;p++)if(!composite[p]){
+            primes.push_back(p);for(u64 k=p*p;k<=s;k+=p)composite[k]=true;
+        }
+        for(std::size_t i=0;i<sieveP.size();i++){
+            const u64 p=sieveP[i];auto& mask=squareMask[i];mask.resize(p*p);
+            std::vector<bool> sq(p);for(u64 t=0;t<p;t++)sq[t*t%p]=true;
+            for(u64 j=0;j<p;j++)for(u64 z=0;z<p;z++){
+                const i128 A=static_cast<i128>(N)-2*static_cast<i128>(j)*(static_cast<i128>(j)*j-1);
+                mask[j*p+z]=j==0||sq[modulo((A-static_cast<i128>(z)*z*z+z)*6*j,p)];
+            }
+        }
+    }
+    const Roots& base(u64 p){
+        auto it=cache.find(p);
+        if(it==cache.end())it=cache.emplace(p,primeRoots(p,N)).first;
+        return it->second;
+    }
+    Roots lift(Factor f){
+        Roots roots=base(f.p);u64 m=f.p;
+        while(m<f.pk){
+            const u64 p=f.p;Roots next;
+            for(const u64 t:roots){
+                const i128 T=t,poly=T*T*T-T-N;
+                if(poly%static_cast<i128>(m))throw std::runtime_error("bad Hensel input");
+                const u64 A=modulo(poly/static_cast<i128>(m),p),D=modulo(3*T*T-1,p);
+                if(D){const u64 k=mulmod((p-A)%p,inverse(D,p),p);next.push_back(t+m*k);}
+                else if(!A)for(u64 k=0;k<p;k++)next.push_back(t+m*k);
+            }
+            roots.swap(next);m*=p;
+        }
+        return roots;
+    }
+    void scanJ(u64 s,const Roots& roots){
+        if(roots.empty())return;
+        counts.withRoots++;
+        for(int sign:{-1,1}){
+            const i64 j=sign*static_cast<i64>(s);
+            std::array<const unsigned char*,16> masks{};
+            for(std::size_t i=0;i<sieveP.size();i++)masks[i]=squareMask[i].data()+modulo(j,sieveP[i])*sieveP[i];
+            for(int zsign:{-1,1}){
+                // z=0 is even and never enters an odd progression.
+                i64 lo=zsign>0?static_cast<i64>(lowZ):-static_cast<i64>(highZ);
+                i64 hi=zsign>0?static_cast<i64>(highZ):-static_cast<i64>(lowZ);
+                if(sign>0)hi=std::min(hi,positiveEnd);else lo=std::max(lo,negativeStart);
+                if(lo>hi)continue;
+                for(u64 zroot:roots){
+                    if(!(s&1)&&!(zroot&1))continue;
+                    const i64 step=static_cast<i64>((s&1)?2*s:s);
+                    i64 z=lo+static_cast<i64>(modulo(static_cast<i128>(zroot)-lo,s));
+                    if(z%2==0)z+=static_cast<i64>(s);
+                    for(;z<=hi;z+=step){
+                        counts.oddZ++;
+                        bool ok=true;
+                        for(std::size_t i=0;i<sieveP.size()&&ok;i++){
+                            const int p=static_cast<int>(sieveP[i]);
+                            const int k=static_cast<int>(z%p);ok=masks[i][k<0?k+p:k];
+                        }
+                        if(!ok)continue;
+                        counts.exact++;
+                        const i128 Z=z,J=j,T=static_cast<i128>(N)-Z*Z*Z+Z;
+                        const i128 num=T-2*J*(J*J-1),den=6*J;
+                        if(num%den)continue;
+                        const i128 q=num/den;
+                        if(q<0||q%4!=((s&1)?0:1))continue;
+                        counts.square++;
+                        const u128 r=isqrt(q);if(r*r!=static_cast<u128>(q))continue;
+                        const i128 R=r;
+                        const i64 a=static_cast<i64>((J+R-1)/2),b=static_cast<i64>((J-R-1)/2),c=(z-1)/2;
+                        auto P=[](i64 v){mpz_class x(std::to_string(v));return mpz_class(x*(x+1)*(2*x+1)/6);};
+                        if(P(a)+P(b)+P(c)!=mpz_class(std::to_string(n)))throw std::runtime_error("incorrect recovered triple");
+                        std::array<i64,3> tuple{a,b,c};std::sort(tuple.begin(),tuple.end());
+                        std::cout<<"witness "<<tuple[0]<<" "<<tuple[1]<<" "<<tuple[2]<<" j="<<j<<" z="<<z<<"\n";counts.witnesses++;
+                    }
+                }
+            }
+        }
+    }
+    void segment(u64 lo,u64 hi){
+        counts.j+=hi-lo+1;
+        std::vector<u64> remaining(hi-lo+1);
+        std::iota(remaining.begin(),remaining.end(),lo);
+        std::vector<std::vector<Factor>> factors(remaining.size());
+        for(u64 p:primes){
+            if(p*p>hi)break;
+            const u64 offset=(p-lo%p)%p;const bool admissible=!base(p).empty();
+            for(u64 i=offset;i<remaining.size();i+=p){
+                auto& m=remaining[i];if(!m)continue;
+                if(!admissible){m=0;continue;}
+                u64 pk=1;while(m%p==0){m/=p;pk*=p;}factors[i].push_back({p,pk});
+            }
+        }
+        for(std::size_t i=0;i<remaining.size();i++){
+            if(!remaining[i])continue;
+            if(remaining[i]>1){const u64 p=remaining[i];if(base(p).empty())continue;factors[i].push_back({p,p});}
+            Roots all{0};u64 d=1;
+            for(Factor f:factors[i]){
+                auto roots=lift(f);Roots next;
+                if(roots.empty()){all.clear();break;}
+                const u64 inv=inverse(d%f.pk,f.pk);
+                for(u64 a:all)for(u64 b:roots){
+                    const u64 k=mulmod(modulo(static_cast<i128>(b)-a,f.pk),inv,f.pk);
+                    next.push_back(a+d*k);
+                }
+                all.swap(next);d*=f.pk;
+            }
+            if(!all.empty()&&d!=lo+i)throw std::runtime_error("incomplete modulus");
+            scanJ(lo+i,all);
+        }
+        if(cache.size()>1000000)cache.clear();
+    }
+};
+int main(int argc,char**argv){
+    if(argc!=6&&argc!=7){std::cerr<<"band n jLo jHi zLo zHi [segmentSize]\n";return 2;}
+    const u64 n=std::stoull(argv[1]),jLo=std::stoull(argv[2]),jHi=std::stoull(argv[3]),
+        zLo=std::stoull(argv[4]),zHi=std::stoull(argv[5]),chunk=argc==7?std::stoull(argv[6]):65536;
+    if(n>100000000||!jLo||jHi<jLo||jHi>1000000000000ULL||zLo>zHi||zHi>1000000000000ULL||chunk<1||chunk>1000000)return 2;
+    Search search(n,jHi,zLo,zHi);
+    for(u64 lo=jLo;lo<=jHi;lo+=chunk)search.segment(lo,std::min(jHi,lo+chunk-1));
+    const Counts c=search.counts;
+    std::cout<<"range "<<n<<" "<<jLo<<" "<<jHi<<" "<<zLo<<" "<<zHi<<" unsignedJ="<<c.j
+      <<" withRoots="<<c.withRoots<<" oddZ="<<c.oddZ<<" exact="<<c.exact<<" squares="<<c.square
+      <<" witnesses="<<c.witnesses<<"\n";
+}
