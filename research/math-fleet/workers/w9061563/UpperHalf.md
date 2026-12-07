@@ -58,3 +58,9 @@ The unrestricted estimate cannot hold with $C_r\le Kr$ for a single absolute $K$
 Choose any $k$ distinct primes $p_1,\ldots,p_k$. Let $P_0=1$, $P_i=p_1\cdots p_i$, and $L=P_k$. The Chinese remainder theorem gives arbitrarily large $r$ satisfying $r\equiv -P_{i-1}\pmod{p_i}$ for every $i$. Take $r>2L$ and set $m=1$ and $a_i=r-L+P_{i-1}$. These $k$ distinct points lie in $((r+1)/2,r]$. For each $i$, $p_i$ divides $a_i$, whereas every $a_j$ with $j>i$ is congruent to $r$ modulo $p_i$. A sum of $r$ such larger elements is congruent to $r^2\ne0\pmod{p_i}$. It cannot be divisible by $a_i$.
 
 Here $T=0$ and $|U|=k$, so $C_r\ge (r+1)k-r$. Because $k$ is arbitrary, $C_r/r$ is unbounded along a sequence of arities in the unrestricted formulation. For a concrete instance inside the catalog's stated range, take $r=649$, $m=1$, and $U=\{440,441,445,469\}$, using primes $2,3,5,7$. This forces $C_{649}\ge1951$.
+
+## A lower bound for each odd arity
+
+For every odd \(r\ge 5\), take \(m=r\), \(a=r(r-1)\), and \(A=\{a\}\cup\{a+1,a+3,\ldots,a+2r-1\}\). All \(r+1\) elements are in the upper half. The only even member is \(a\), and every sum of \(r\) larger members is odd. For any odd member \(b\), such a sum is odd, strictly exceeds \(rb\), and is at most \(r(a+2r-1)=(r+2)(a+1)-2<(r+2)b\). It lies strictly between consecutive odd multiples of \(b\). Thus \(A\) is admissible, including repeated summands.
+
+Precisely \((r-1)/2\) members exceed \(r^2\). Substitution gives \(C_r\ge (r+1)^2-r^2-(r-1)/2=3(r+1)/2\). This family gives the bound at every allowed odd arity. The construction with primes above gives larger ratios along a sequence. Independent enumeration attained maximum excess \(9,12,15\) in the individual cases \(r=m=5,7,9\), respectively.
