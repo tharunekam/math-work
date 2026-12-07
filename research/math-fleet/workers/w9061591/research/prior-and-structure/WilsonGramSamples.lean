@@ -36,12 +36,15 @@ set_option maxHeartbeats 4000000 in
 theorem interpolation : inverseDesign * design = 1 := by
   let lhs : Matrix Label Label ℤ := inverseDesign * design
   let rhs : Matrix Label Label ℤ := 1
-  have checked : (Finset.univ : Finset Label).all (fun i =>
-      (Finset.univ : Finset Label).all fun j => decide (lhs i j = rhs i j)) = true := by
-    decide +kernel
+  let bad := (Finset.univ : Finset (Label × Label)).filter fun p => lhs p.1 p.2 ≠ rhs p.1 p.2
+  have checked : bad = ∅ := by decide +kernel
   apply Matrix.ext
   intro i j
-  exact of_decide_eq_true (Finset.all_eq_true.mp (Finset.all_eq_true.mp checked i (Finset.mem_univ i)) j (Finset.mem_univ j))
+  change lhs i j = rhs i j
+  by_contra h
+  have hm : (i,j) ∈ bad := Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩
+  rw [checked] at hm
+  exact Finset.notMem_empty _ hm
 
 theorem zero_of_samples {w : Label → ℂ}
     (hw : ∀ r, ∑ i, (tests r i : ℂ)*w i = 0) : w=0 := by
