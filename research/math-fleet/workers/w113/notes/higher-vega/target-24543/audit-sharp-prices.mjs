@@ -5,7 +5,7 @@ import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
 
 // All vectors are in the registered physical site order. A doubled choice
 // totals sum(capacities); divide it by twice that sum to obtain a real half.
-function endpointMinimum(weights, neighbors) {
+export function endpointMinimum(weights, neighbors) {
   const total = weights.reduce((a,b) => a+b, 0);
   const sites = weights.flatMap((w,i) => w ? [i] : []);
   const size = 1 << sites.length;

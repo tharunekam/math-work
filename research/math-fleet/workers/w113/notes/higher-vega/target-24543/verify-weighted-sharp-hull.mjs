@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
+import {physicalAdj,blocks,verifySeedForest} from '../capacity-price-cones/generate-price-forest.mjs';
+import {physicalRootGeometry} from './verified-physical-root.mjs';
+import {extremeMinima} from './extreme-minima.mjs';
+import {weightedPentagonMenu} from './weighted-pentagon-menu.mjs';
+const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
+const index=Number(process.argv[2]),seed=read('price-forest.json'),A=physicalAdj(),P=weightPoly(A,24543),B=blocks(P,A);
+verifySeedForest(seed,A);
+const code=seed.orbits[index],I=code>>13,U=code%8192,V=physicalRootGeometry(P,seed,A,index,16000).vertices;
+const actual=extremeMinima(V,B.nb),menu=weightedPentagonMenu(actual.sharp.map(x=>x.vector),B.nb,I);
+assert.deepEqual({index,I,U,...actual},read('extreme-minima-'+index+'.json'));
+assert.deepEqual({index,owner:I,...menu},read('weighted-pentagon-menu-'+index+'.json'));
+assert.ok(menu.ok);assert.equal(menu.sharp_points,actual.sharp_points);
+console.log(JSON.stringify({index,original_extreme_points:V.length,sharp_points:actual.sharp_points,weighted_blowup_points:actual.sharp_beyond_balanced_pentagons.length,largest_strict_cost:actual.largest_strict_cost,sharp_hull_pairs:menu.checked_pairs,source:'original physical signed rows',node:process.version}));
