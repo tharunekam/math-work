@@ -26,9 +26,9 @@ theorem rectangle_action_mean {g : GaugeGroup} (haar : Measure g.image) [IsProba
   have : IsProbabilityMeasure μ := WilsonNormalization.law_probability β haar
   let base := fun j => stripSite x d.val.2 j
   have cb (j k : ℕ) : Continuous fun U : Configuration g l => «prefix» (stripBottom (base j) d U) k :=
-    prefix_continuous _ (fun _ => continuous_apply _) _
+    prefix_continuous (fun (U : Configuration g l) => stripBottom (base j) d U) (fun n => continuous_apply _) k
   have ct (j k : ℕ) : Continuous fun U : Configuration g l => «prefix» (stripTop (base j) d U) k :=
-    prefix_continuous _ (fun _ => continuous_apply _) _
+    prefix_continuous (fun (U : Configuration g l) => stripTop (base j) d U) (fun n => continuous_apply _) k
   have cside (j k : ℕ) : Continuous fun U : Configuration g l => stripSide (base j) d U k := continuous_apply _
   have cs (j : ℕ) : Continuous fun U : Configuration g l => stripBoundary (base j) d w U :=
     (((cb j w).mul (cside j w)).mul (ct j w).inv).mul (cside j 0).inv
