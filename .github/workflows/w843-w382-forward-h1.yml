@@ -1,0 +1,110 @@
+name: Reconstruct and stock-check the exact W382 forward-capacity child
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-w382-forward-h1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  SOURCE: research/math-fleet/workers/w843/shared/w382-forward-h1
+  W382: research/math-fleet/workers/w382
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+jobs:
+  original:
+    runs-on: ubuntu-slim
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/shared/w382-forward-h1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b8bdf14d31155b93f43d9e1e2133921344b2b83a
+          path: original
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/checker
+            research/math-fleet/workers/w382/finset-package
+      - name: Recover the original ZIP and verify its CRC, all 183 source hashes and the single-file reconstruction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir result
+          gh api repos/tharunekam/math-work/actions/artifacts/15966876837/zip > result/original.zip
+          inputs="original/$W382"
+          receipt="$inputs/checker/forward-capacities-45.json"
+          template="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["files"]["half-capacity"]["file"])' "$inputs/finset-package/windows/contract.json")"
+          python3 -I "evidence/$SOURCE/verify_archive.py" result/original.zip "$receipt" result/sources | tee result/original.json
+          node "evidence/$SOURCE/flatten.js" result/sources "$receipt" "$inputs/finset-package/$template" result/Candidate.lean > result/reconstruction.json
+          cmp "evidence/$SOURCE/candidate/$template" result/Candidate.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-w382-forward-original-${{ github.sha }}
+          path: result/
+          retention-days: 30
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/shared/w382-forward-h1/
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b8bdf14d31155b93f43d9e1e2133921344b2b83a
+          path: original
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f214650ff54ec3381ae5051c35b1ad2fdf6460cc
+          path: canonical
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify prerequisites and stage the candidate on a clean canonical fork
+        run: python3 -I "evidence/$SOURCE/prepare.py"
+      - name: Restore pinned stock Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer="evidence/research/lefttosolve/oeis-a353709/checker/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../result/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../result/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../result/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the unmodified upstream checker with the original time budgets
+        run: bash "evidence/$SOURCE/stock.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-w382-forward-stock-${{ github.sha }}
+          path: result/
+          retention-days: 30
