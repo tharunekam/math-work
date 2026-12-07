@@ -1,0 +1,137 @@
+{
+  "filter": {
+    "command": [
+      "joint-filter",
+      "14",
+      "0",
+      "24"
+    ],
+    "exit": 0,
+    "stderr": "parents=34458 feasible=5581 calls=5560265\n",
+    "count": 5581,
+    "sha256": "3c83ada989b94cef078dfaca1c7852a89b49a0d9a5394408e9b9a01de254920a",
+    "same_as_enumerated": true
+  },
+  "enumeration": {
+    "command": [
+      "reconcile/h24-new/high-directed/conflicts-stream",
+      "121"
+    ],
+    "exit": 0,
+    "parents": 5581,
+    "nodes": 76516508,
+    "assignments": 1793257,
+    "sha256": "73b61b9db08bdfa830557a181ad939f54a201b6d53fe0ecb8213a98715c1a4ae",
+    "bytes": 134776863,
+    "input_sha256": "3c83ada989b94cef078dfaca1c7852a89b49a0d9a5394408e9b9a01de254920a"
+  },
+  "restoration": {
+    "totals": {
+      "rows": 1793257,
+      "incoming": 9033948,
+      "outgoing": 49056172,
+      "repairs": 300707952,
+      "valid": 0,
+      "distinct_words": 0
+    },
+    "lanes": [
+      {
+        "lane": 0,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-0.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=224605 incoming=1122837 outgoing=5902626 repairs=35933286 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 1,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-1.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=222592 incoming=1140381 outgoing=6250329 repairs=36699669 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 2,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-2.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=228895 incoming=1124788 outgoing=6167284 repairs=40872816 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 3,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-3.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=242873 incoming=1183255 outgoing=6520142 repairs=39518469 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 4,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-4.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=201955 incoming=1078907 outgoing=5962137 repairs=36139413 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 5,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-5.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=215026 incoming=1084731 outgoing=5700773 repairs=33560961 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 6,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-6.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=240365 incoming=1183108 outgoing=6622109 repairs=42277914 valid=0 distinct_words=0\n"
+      },
+      {
+        "lane": 7,
+        "command": [
+          "reconcile/h24-new/high-directed/restore24-fast",
+          "reconcile/h24-new/high-directed/ordinary219-h24.words",
+          "/dev/stdin",
+          "reconcile/h24-new/high-directed/shards24/children-7.words"
+        ],
+        "exit": 0,
+        "stdout": "rows=216946 incoming=1115941 outgoing=5930772 repairs=35705424 valid=0 distinct_words=0\n"
+      }
+    ]
+  },
+  "sources": {
+    "enumerate_rows.cpp": "43c7a9d77571da082a8b1466e06078f7d4d690349003af3272a69b4020f30e72",
+    "restore.cpp": "390df7c042356b2facdcf5c81a9f263363a6899e406102e4b1bb2ebb9e6791fe",
+    "joint-filter.c": "01719a37fa9af2889bfd644e0de963bcfb81bccb864c0e5e191b0107a0c99c00"
+  },
+  "compilers": {
+    "enumerator": "g++ -std=c++20 -O3 conflicts-stream.cpp -o conflicts-stream",
+    "restoration": "g++ -pipe -std=c++20 -O3 -mpopcnt restore24-fast.cpp -o restore24-fast"
+  }
+}
