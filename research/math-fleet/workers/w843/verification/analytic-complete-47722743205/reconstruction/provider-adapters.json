@@ -1,0 +1,186 @@
+{
+  "Expdb.Mathlib.EulerMaclaurin": {
+    "original_sha256": "09607fc8272c5080fa80af8e8db6b7522f746751a502c79bfa4f67bdfeef7365",
+    "original_blob": "72ed7763daba29a11456ffccb97a0dbf97105920",
+    "adapted_sha256": "07da45b1b050d9a301dd5d528250e18ba21b6e4578398b25462d5b8b2413eca1",
+    "adapted_blob": "9c9dda193246ca9bcb8dbe5a20910d181d047fbc",
+    "edits": [
+      {
+        "old": "  rw [← map_Icc_natCast_int]\n  simp",
+        "new": "  rw [← map_Icc_natCast_int]\n  exact (Finset.sum_map _ _ _).trans (Finset.sum_congr rfl fun n _ => congrArg f (Int.cast_natCast n))",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.Mathlib.VanDerCorput": {
+    "original_sha256": "7661bf58c9b193cac41a0b5785b27dedb868193da089e1a0d7cbd307716f6eeb",
+    "original_blob": "92423ba3722f37e3435423fba3e7658ff003a6f7",
+    "adapted_sha256": "2b2e3616891f7b04d7c82e9cee5d9796a10e36514bdee4b4c9ed6daca450b7bd",
+    "adapted_blob": "9d1dc4975fa696f7d719420bc0f9d2d96f5bf4eb",
+    "edits": [
+      {
+        "old": "private theorem norm_e (x : ℝ) : ‖e x‖ = 1 := by simp [e]",
+        "new": "private theorem norm_e (x : ℝ) : ‖e x‖ = 1 := Circle.norm_coe _",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.Mathlib.NonstationaryPhase": {
+    "original_sha256": "160f8c9029a6df46a0970dd299fb4681d9f46c77a4f128b85d9f8a04a3388c66",
+    "original_blob": "b73c2599f3f118a14a1c3b3e65d2d355ea52cc00",
+    "adapted_sha256": "7cbaeda6ded4558be974fe3af2032d3220cf95cf0e76e3e4f037a64c08a4311d",
+    "adapted_blob": "67b49b1632bfa2d484779afc65e9cf7057fdf7fb",
+    "edits": [
+      {
+        "old": "    (fun x _ ↦ by simp [E]) (by positivity) (by positivity) (by positivity)",
+        "new": "    (fun _ _ ↦ Circle.norm_coe _) (by positivity) (by positivity) (by positivity)",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.Basic.Asymptotics": {
+    "original_sha256": "2a615455de5b916251431a16a97737051659169d79aebeb07535e50a3b115b6f",
+    "original_blob": "46a8313f52acd6a992139cdea0ace66945ddc65f",
+    "adapted_sha256": "fbea19cb8a1fc74e81da499aa41cb51d38e7b11e2943079021f3d5aa173d6d27",
+    "edits": [
+      {
+        "old": "  exact Asymptotics.IsBigO.sum fun j hj ↦",
+        "new": "  exact Asymptotics.IsBigO.fun_sum fun j hj ↦",
+        "count": 1
+      }
+    ],
+    "adapted_blob": "a1b8f0d805e530c9a2017c3228c5d9157cb49022"
+  },
+  "Expdb.ExponentialSums.LogPhase": {
+    "original_sha256": "09f3989fc9a631ca06f76e438320a54754181e80293842fa9c26d76600c70844",
+    "original_blob": "8d2b710f4b8a4f684199467fe5addb0530d4f908",
+    "adapted_sha256": "74bf170c3aab8527b90577b41839705b5c62438a0d0d92be30834e157b5f5f32",
+    "adapted_blob": "3bf768769da6b6bef02e858ef9336df068a2b1ed",
+    "edits": [
+      {
+        "old": "1 = ‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ - ‖(1 : ℂ)‖ := by norm_num",
+        "new": "1 = ‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ - ‖(1 : ℂ)‖ := by norm_num [norm_mul, Circle.norm_coe]",
+        "count": 1
+      },
+      {
+        "old": "‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _\n      _ = 3 := by norm_num",
+        "new": "‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _\n      _ = 3 := by norm_num [norm_mul, Circle.norm_coe]",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.ExponentialSums.FixedExponentialSum": {
+    "original_sha256": "26e64e97369501d706d4671a28c72f77ecdadae225122e2591481b1553c6f974",
+    "original_blob": "f17a983912422f36f6d57ed70437f13837acf5f4",
+    "adapted_sha256": "6c981f3d3fdf8960fc2b42dc26a179e15bdfe1bf29863fdd585cc50f9396ec3f",
+    "adapted_blob": "a626dd30d6d7fe21845a21625772e29d946db99a",
+    "edits": [
+      {
+        "old": "‖oscillatory F T N x‖ = 1 := by\n  simp [oscillatory]",
+        "new": "‖oscillatory F T N x‖ = 1 := by\n  exact Circle.norm_coe _",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.ExponentialSums.OscillatoryBounds": {
+    "original_sha256": "4eb850c4652c4272994c70e433d3bf3bb51c63139a6f107e190f4f753ce8d328",
+    "original_blob": "e0fda76f9972a918037f133120df9c31a06290eb",
+    "adapted_sha256": "744fed412bd777e9c484dfdf08abfd4cf16020d74e2dc410fc111bb4fd71479a",
+    "adapted_blob": "77b39313a80c1d04749c15017fa6039a8b2f7151",
+    "edits": [
+      {
+        "old": "  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg Real.pi_pos.le]",
+        "new": "  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg Real.pi_pos.le, Circle.norm_coe]",
+        "count": 1
+      },
+      {
+        "old": "_ = _ := by simp [v]",
+        "new": "_ = _ := by simp [v, Circle.norm_coe]",
+        "count": 1
+      },
+      {
+        "old": "‖up x * v x‖ = ‖up x‖ := by simp [v]",
+        "new": "‖up x * v x‖ = ‖up x‖ := by simp [v, Circle.norm_coe]",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.Fourier.L2Integral": {
+    "original_sha256": "af94cb8651903fa233548a381ac27969b8dc22a4a6f67774fb385e05a1e7c395",
+    "original_blob": "d07d70c2cfc4f42e9f1790e6797ea32181d5f00c",
+    "adapted_sha256": "797d598f0528a054823fd976cf0896105a848acd7a615d8f318d591c5a955d03",
+    "adapted_blob": "a48b45c0f97227a97378391a796535f212fe0d09",
+    "edits": [
+      {
+        "old": "Set.mem_setOf_eq",
+        "new": "Set.mem_ofPred_eq",
+        "count": 2
+      }
+    ]
+  },
+  "Expdb.ExponentialSums.ExponentPairs": {
+    "original_sha256": "6effc84c7919cee3ad708beaed7848dbd04a1a8709924021f37c4a80c305d0d1",
+    "original_blob": "b428f6cf235cc2e98699a310b28f5ab3f9fd2e02",
+    "adapted_sha256": "eadefd7dbb4c8cdc81c7371a2488fc46c724921b216792130240c298df8fbe0e",
+    "adapted_blob": "c3c659625de6d103bf915cfbe8467c2240b5a085",
+    "edits": [
+      {
+        "old": "Set.mem_setOf_eq",
+        "new": "Set.mem_ofPred_eq",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.Fourier.Bump": {
+    "original_sha256": "facef88cad85e6983c5c595a2d34a6ab7c73e94dc725d8541c3b12282f525ae0",
+    "original_blob": "b07218aff0bfe376f3e876c3e8ebb3978d075ef7",
+    "adapted_sha256": "ca24ffd7b97fa55823b3885dbe2085eea204f107a8374df319cf1825c8c96e25",
+    "adapted_blob": "e723fb207f99832c614e1bf5c6319ee8d12992ef",
+    "edits": [
+      {
+        "old": "  letI := Fintype.ofFinite ι",
+        "new": "  let := Fintype.ofFinite ι",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.Mathlib.FourierCompletion": {
+    "original_sha256": "de90612afc441ee7fd7884bfcdbabf0478c9e20b420eacb52371435f4bab4ca7",
+    "original_blob": "18d9de6e921040bf89d93e26c688bef54233ea64",
+    "adapted_sha256": "76a31c235c7e0f697a94ad4c8abd55a77bbe0f8dcff70f25b32e28a5d0cba952",
+    "adapted_blob": "517782ffb12e84fc5dc01e670d2f62b25d072304",
+    "edits": [
+      {
+        "old": "  letI : NeZero q := ⟨hq.ne'⟩",
+        "new": "  let : NeZero q := ⟨hq.ne'⟩",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.ExponentialSums.ExponentialSumTransformation": {
+    "original_sha256": "1ebbfc65acbede58b2c09dd7d85a5bb71b6b2a2ad1b68ba973e77b416c4e0788",
+    "original_blob": "874c13f8a75e35980ebac6dc78103376e0ccac69",
+    "adapted_sha256": "71587d64d170f362896a80f2d9fea73203c6805f7819a29b133b14849d31ff6d",
+    "adapted_blob": "6a29503e0da883b23acce1a22260e99e8cd0c3c2",
+    "edits": [
+      {
+        "old": "  haveI : Nonempty P := ⟨(⟨0, by simpa using hM⟩, 0)⟩",
+        "new": "  have : Nonempty P := ⟨(⟨0, by simpa using hM⟩, 0)⟩",
+        "count": 1
+      }
+    ]
+  },
+  "Expdb.ExponentialSums.UpperSemicontinuity": {
+    "original_sha256": "272dfc9ae17ef015ba2e5999b83b6eddc5769ba0ac4348f583e2e924a93d0c0f",
+    "original_blob": "ce8233ab86453d8aefc990b7b605237ae74312ec",
+    "adapted_sha256": "29a88c7829640296e865e33261fab8683178ef2a1f74e8f77dd2be6565c29d50",
+    "adapted_blob": "9a20cbb699874c7fd0401866f686eb67e89b30d7",
+    "edits": [
+      {
+        "old": "  letI : NeZero (q i) := ⟨hqi.ne'⟩",
+        "new": "  let : NeZero (q i) := ⟨hqi.ne'⟩",
+        "count": 1
+      }
+    ]
+  }
+}
