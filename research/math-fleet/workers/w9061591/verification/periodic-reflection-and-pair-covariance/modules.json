@@ -1,0 +1,545 @@
+{
+  "WilsonZeroCouplingCovariance": {
+    "state": "not_at_snapshot"
+  },
+  "WilsonGaugeCovariance": {
+    "source": "WilsonGaugeCovariance.lean",
+    "sha256": "4022e368b4c226862504e7af1695a13600d96b10234325f12d0345e399ed8594",
+    "closure": "3730be1e29a5f7d41f3bbd1c43f81b0b5b29aa7a5a0839e14ca6e96da07588bc",
+    "deps": [],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonNormalization": {
+    "source": "WilsonNormalization.lean",
+    "sha256": "5bad382154762e2d6e1c925cf7e92d3cd4ae4408e31cf907a02a54a5015db8b0",
+    "closure": "57e8941765b7359bc406f5c9c67d9a66219773258b1fc3ba44c9ecdf51b310bc",
+    "deps": [],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonGaugeLaw": {
+    "source": "WilsonGaugeLaw.lean",
+    "sha256": "7af1e01d8846167ada0ac4cd4da809059e9183e887e4dcd638b48a0193f4a286",
+    "closure": "e068003ccf29bff426692cab1927b9e0f4dce69959ee6d839da79d9d572aa33a",
+    "deps": [
+      "WilsonGaugeCovariance",
+      "WilsonNormalization"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonLocalEnergy": {
+    "source": "WilsonLocalEnergy.lean",
+    "sha256": "0e7a2132ad6747c9747aa1d5d0c0cbcdf3329ad5d3fb4506c340a514a88e8b61",
+    "closure": "bc31d07014724d45e71723544a3dff175d1ac3e216de3df5b4253273930df97c",
+    "deps": [
+      "WilsonNormalization"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonOneLinkTranslation": {
+    "source": "WilsonOneLinkTranslation.lean",
+    "sha256": "ef621c67f520aab1538bf613cc28eb1ed25b850d13e044c422a484db7d90efe8",
+    "closure": "2782bd2c8b5917425dd62e9a5152fecf5aab1532dc23d3825bd1e6ff6d8d8e91",
+    "deps": [
+      "WilsonGaugeLaw",
+      "WilsonLocalEnergy"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonEquivariantLaw": {
+    "source": "WilsonEquivariantLaw.lean",
+    "sha256": "de37082dad35418ca154cf8eaad90ad717a4dbb1f6fd2ef9fe4cc4100d7467d0",
+    "closure": "2e6fe7b30d800e10243656f909f4f053192d71423c0031a74881d34a349bc987",
+    "deps": [
+      "WilsonOneLinkTranslation"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonPlaquetteMarginal": {
+    "source": "WilsonPlaquetteMarginal.lean",
+    "sha256": "72c3d07d5d3be980fe70f2dc2c896390db5abb5fd7be332dfcd02808fc9ed88b",
+    "closure": "313ab3e3d11359ee713e4e638a1e2444b80ed0b14745dc1c226808839c5fe54f",
+    "deps": [
+      "WilsonEquivariantLaw"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonHaar": {
+    "source": "WilsonHaar.lean",
+    "sha256": "753634bb19f15bb1335481987de8332d27ead76aed37e1a4701dc7eeedc94a40",
+    "closure": "466d9654f2182ea0499c1d34ab5c9b91ae7299bf30686d1d2afc245ae0a7beb2",
+    "deps": [],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonPlaquetteVariance": {
+    "source": "WilsonPlaquetteVariance.lean",
+    "sha256": "69ea08f82062a88e49b7f2ba8f17746751fc5dd9c61fa104bf9159e9132ca4dd",
+    "closure": "c64127e94a81967612b261c51e75a81717c02df4458e7b220bae213d190a7293",
+    "deps": [
+      "WilsonPlaquetteMarginal",
+      "WilsonHaar"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonFamilyConstruction": {
+    "source": "WilsonFamilyConstruction.lean",
+    "sha256": "60f5bd1134683a5d470a691df418b2beff11730e2338082f229a9120b6b0e492",
+    "closure": "fe2a0dd5f22d237e7c4a26ce1c105ad1726c819cdc872836f432de556e0e9d95",
+    "deps": [
+      "WilsonHaar",
+      "WilsonGaugeCovariance"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonPlaquetteObservable": {
+    "source": "WilsonPlaquetteObservable.lean",
+    "sha256": "ef85ea55ea63d24d64387c16fe8caac5e6b53d058451755db8070df429e64e36",
+    "closure": "65bb87f9b5cc7520cd56970d09598386790abe065a46a05e1f1c725321d3fe7c",
+    "deps": [
+      "WilsonFamilyConstruction"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonHolonomy": {
+    "source": "WilsonHolonomy.lean",
+    "sha256": "3eba905c094c1c2627cbf4fd66c71200e86a1b5fa8987421d0f41870bb51bd88",
+    "closure": "61a86878ce7ef88073e39d5172033e44a2c9812c0ca2977cbfdaabbc93205670",
+    "deps": [
+      "WilsonPlaquetteObservable"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonRigidity": {
+    "source": "WilsonRigidity.lean",
+    "sha256": "caeb5fb86ce7ce8b44b483127380bf904b37a2c53db985c0343bb0f0ed85a0c6",
+    "closure": "ad68281b478e3ebb6df400c0566305867942ede405a1cedf48275847fa61741a",
+    "deps": [
+      "WilsonNormalization"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonTraceVariance": {
+    "source": "WilsonTraceVariance.lean",
+    "sha256": "69b2fd274048448938a1433eb0c5610bcdc10721d72d41c0330d1c335bf7cb95",
+    "closure": "fae6be4ab12013dca876331af02da3909999d3ba541c9350bb959cffb94a0c7b",
+    "deps": [
+      "WilsonPlaquetteVariance",
+      "WilsonHolonomy",
+      "WilsonRigidity"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonStandardizedTrace": {
+    "source": "WilsonStandardizedTrace.lean",
+    "sha256": "d9e9a2445e516ec40ed4d39cd498dafe3abea6ab1e15af6fe147ff0b73610dcc",
+    "closure": "dbd90bb58a3da84eca243f62b1afa2b7a7734308013aa1db40e81764489f1437",
+    "deps": [
+      "WilsonTraceVariance",
+      "WilsonPlaquetteObservable"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonUVStatistics": {
+    "source": "WilsonUVStatistics.lean",
+    "sha256": "41b741689100815807da6a36d6d07b5daa08923b22b40b3d784aa4277126f11f",
+    "closure": "4a050cb24e8feb098c15176468c716bdb55d94d75973ef27935176d2082da8f3",
+    "deps": [
+      "WilsonStandardizedTrace"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonNormalizedPairs": {
+    "source": "WilsonNormalizedPairs.lean",
+    "sha256": "265e3f4d317d77d9134da0a28f3f3a5a255dd7729d738fce76b53011c1dd662e",
+    "closure": "e860ec6194a8beb5372ac712e4f6777c63c9bc2307bbe0be5645baeba9b8a538",
+    "deps": [
+      "WilsonUVStatistics"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonFreeEnergy": {
+    "source": "WilsonFreeEnergy.lean",
+    "sha256": "6f41da089e240f9b5990e40557f3ef04791d8c0a811b47ba27e7ef5fe89073ea",
+    "closure": "220177639c15a51a1eda4926c425852d89fe70b04907cc01095ae845612f2b39",
+    "deps": [
+      "WilsonNormalization",
+      "WilsonHaar"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonPartitionLower": {
+    "source": "WilsonPartitionLower.lean",
+    "sha256": "e9a9bfa37ba37e5dffae80af7ab4903b302ebffb8e06ed6c4d5ea3450280f97b",
+    "closure": "ae0334de51498246ef6575ff283bdb8a035c5a84f90c7a094500dbf56c3ab7f5",
+    "deps": [
+      "WilsonFreeEnergy"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonBareConcentration": {
+    "source": "WilsonBareConcentration.lean",
+    "sha256": "4221329bac839aa438764bbf93ed47322d2fb61ad79eeb98fe8bf135a2d5d4f0",
+    "closure": "d00904673ec9080f586eebe5a6b2ae980b7332b2b83b1a5ff977ea714b7abb2d",
+    "deps": [
+      "WilsonPartitionLower"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonSiteTranslations": {
+    "source": "WilsonSiteTranslations.lean",
+    "sha256": "4e1ccd4f49d8fd9c7cb999aa91037d3656017eab3c80c7c220e9188fc38182fc",
+    "closure": "fae158a503e9ca4f7911854ca0bccdeec400ed724c67cd0569e839e96e6c1f3a",
+    "deps": [
+      "WilsonNormalization"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonBareHolonomy": {
+    "source": "WilsonBareHolonomy.lean",
+    "sha256": "02902ff89207c5c09a22df3ddb2ae7b6e9278941519560b442ce2686d2b24c72",
+    "closure": "f5c2dce6fa8088e0186fdb3859215f2df67fc7292e3bbd3f9fafbfc23e0b8fb9",
+    "deps": [
+      "WilsonBareConcentration",
+      "WilsonSiteTranslations",
+      "WilsonRigidity"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonRunningFlatness": {
+    "source": "WilsonRunningFlatness.lean",
+    "sha256": "774f660b402c2b9d5e293200d1599c7ca1137376ab5d98ed49facbbc2b58428a",
+    "closure": "86ec2587d3e9232e2903a1f5412a0adc917d9dc523dba645d9cb54a0462316b8",
+    "deps": [
+      "WilsonBareHolonomy"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonBareActionMoments": {
+    "source": "WilsonBareActionMoments.lean",
+    "sha256": "c3e60a7933409579cb6707f3a0740d6778b62b49160eb5238c2076f6edff0821",
+    "closure": "e112f9989d318650ae9caa92a550b9f29cb56a8352b7df448565cf92f266214a",
+    "deps": [
+      "WilsonRunningFlatness",
+      "WilsonPlaquetteObservable"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonBareActionSmear": {
+    "source": "WilsonBareActionSmear.lean",
+    "sha256": "d96843ff4c6001f8eb7516900c84b7ce070d38e9936764c19a7f2c67ba10386d",
+    "closure": "e15583fbdcd8c80a9a5655dc238ab266f8b91e9a7835507935fb8bc6cbae4fd3",
+    "deps": [
+      "WilsonBareActionMoments"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonSmearCompactness": {
+    "source": "WilsonSmearCompactness.lean",
+    "sha256": "9e19fba5c09a7b87dd1a4f9a1f6b98f06fb2bf588202779f83f7277cd155c53d",
+    "closure": "b6d081f8c6192ca0104074b72e28b3ee45e74155bae2d963c06914ac94a04d7c",
+    "deps": [
+      "WilsonNormalizedPairs",
+      "WilsonBareActionSmear"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonLocalGridCount": {
+    "source": "WilsonLocalGridCount.lean",
+    "sha256": "a49c69217cb6faa7ecc377cdfc7ed7359b6e0ef8c1a7bdc47009468b904f98e3",
+    "closure": "e074b9b2a66d4003d57bba5dcf351d0bf3c67823ef89857752e8c36ca7bd40f4",
+    "deps": [
+      "WilsonBareActionSmear"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonLocalSmearBound": {
+    "source": "WilsonLocalSmearBound.lean",
+    "sha256": "9857ccdcc874e5e962f52b6c3c31e3f4ec773cfc0fcfeae578dbe7dcdec1175a",
+    "closure": "66e69fd50f80b0eea773ea5989c5b6691a9cffe8a0aa6da162dac28441099c5f",
+    "deps": [
+      "WilsonLocalGridCount"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonMovingBoxLimits": {
+    "source": "WilsonMovingBoxLimits.lean",
+    "sha256": "f1d58798ebd48c36444d71b7c3ed9ecef9e6d0078c923a8544659413b54abba9",
+    "closure": "485466104356d341a46e0c25d5e1df9e14c5bd875f856ee1ebbe71f078a5bf87",
+    "deps": [
+      "WilsonSmearCompactness",
+      "WilsonLocalSmearBound"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonSuitableTests": {
+    "source": "WilsonSuitableTests.lean",
+    "sha256": "7161f0a47b21d78c134f53cbe0d1cf62b8ca62831a1a398cb442941b1ab8dce8",
+    "closure": "3f5d3fba667dbabba7d8b5b5537ed9b39ed33acfd887808ea1284f60def2ece8",
+    "deps": [
+      "WilsonFamilyConstruction"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonActualMovingLimits": {
+    "source": "WilsonActualMovingLimits.lean",
+    "sha256": "0948cdff94b9f6a89960d962c917d72978e8f93d54e474553f0c632541fb5d39",
+    "closure": "22a484d250139b89a22059344915c0819e6a4e1fe4fae8fceb6797b76c767b3f",
+    "deps": [
+      "WilsonMovingBoxLimits",
+      "WilsonSuitableTests"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonTestBlocks": {
+    "source": "WilsonTestBlocks.lean",
+    "sha256": "3c748dc3879f5e39aa3944bed4c70c2f26ce4208fa905c8eec39656ca5c510e6",
+    "closure": "57936f23f3da117d45bf1baeabc1b317255e93707e5df1ba6f46db0148bbdebc",
+    "deps": [
+      "WilsonActualMovingLimits"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonMeshSubsequence": {
+    "source": "WilsonMeshSubsequence.lean",
+    "sha256": "b7bdf8da1d4d24d5eed1511f4e38186c67985b15cab84dab39b3bc413b766ba4",
+    "closure": "00f5e293b897d5121565332623522fe03cb0c89c6f3fc695d3a0c1a7b6f77745",
+    "deps": [
+      "WilsonFamilyConstruction"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonProbeLipschitz": {
+    "source": "WilsonProbeLipschitz.lean",
+    "sha256": "fbcd7262d61c519ce3a94f3641ec05c1c9ffab395b04d55d70464196a6fa9dae",
+    "closure": "a03fa4c3a3c4697588f93dd2baf2d67a38569b67842c52a18b5b2845ec2b867a",
+    "deps": [
+      "WilsonTestBlocks",
+      "WilsonMeshSubsequence"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonDenseLimits": {
+    "source": "WilsonDenseLimits.lean",
+    "sha256": "35b8f0b98f624c7c02b362d7e5beb73e3328b23d3ae39e6683fb68ccf654c9d1",
+    "closure": "6144dc2f336b74876c65a8905590db4adb87e9433e7e71749912b42b8380311f",
+    "deps": [],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonSeparableLimits": {
+    "source": "WilsonSeparableLimits.lean",
+    "sha256": "66059d658d3c107701add00bc680089c05e17edf5c57f33516c7df89d0c5f1fe",
+    "closure": "4fcfa7c08f5f1ffac814104c3af06691e4d64b8d91833f262337466e5d55f1ff",
+    "deps": [
+      "WilsonDenseLimits",
+      "WilsonSmearCompactness"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonAllPairLimits": {
+    "source": "WilsonAllPairLimits.lean",
+    "sha256": "91883d6e1958df2f98fb4e05db164899d0c52b753c80a659d2bf56cc249eb706",
+    "closure": "b61bcff9b17e16caed3a8709ca3435578e6d64cc489e9ac27b824da2460c8559",
+    "deps": [
+      "WilsonProbeLipschitz",
+      "WilsonSeparableLimits"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonQuadratureGrid": {
+    "source": "WilsonQuadratureGrid.lean",
+    "sha256": "0573bc07be86c456ab1a927df53ee1fc06d9eff0f23d9c414dfd235326b7f4ff",
+    "closure": "e97a5f50cc90c431ed06b55796c501652e9b50a4e4e8950a1b35aa7d4acb99e1",
+    "deps": [
+      "WilsonFamilyConstruction"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonQuadratureL1": {
+    "source": "WilsonQuadratureL1.lean",
+    "sha256": "16115cc720b9791fdca807b72d7fcd3cd16d67a8959282b7bf2774cda40eaf41",
+    "closure": "fd31c95e4db63fc3cd047b8ce3de5270419f3c71dd623d1ffd9d2435018bb09d",
+    "deps": [
+      "WilsonQuadratureGrid"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c"
+  },
+  "WilsonPairFunctionals": {
+    "source": "WilsonPairFunctionals.lean",
+    "sha256": "cf36b1ae013d233c3d0c56c29dc21cd6f1da4a9b3109ad3cbe5895820a513b78",
+    "closure": "d5cc5c232baae4c394ab08f4fce9c70325151072b7753a5a9c385ceddd2e6cfe",
+    "deps": [
+      "WilsonAllPairLimits",
+      "WilsonQuadratureL1"
+    ],
+    "reused_from": "055c3ecdf757ec9f448e6a01deb12d2d84341b6c",
+    "audit_exit": 0,
+    "audited": true,
+    "names": [
+      "W9061591.WilsonQuadrature.smear_add",
+      "W9061591.WilsonQuadrature.smear_smul",
+      "W9061591.WilsonQuadrature.limiting_functional",
+      "W9061591.WilsonUV.all_L1_pair_functionals"
+    ]
+  },
+  "WilsonMatrixNorm": {
+    "source": "WilsonMatrixNorm.lean",
+    "sha256": "915903f75452bcba10a6f90f6bfd13c88dbf6b22fc457a395c9c85a3c2001de4",
+    "closure": "5d9eb07dec13928577799d252c110a485b3dc040725c50aaaa8233611b24965e",
+    "deps": [],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonMatrixNorm.olean",
+      "WilsonMatrixNorm.lean"
+    ],
+    "exit": 0,
+    "seconds": 9.73
+  },
+  "WilsonFrobenius": {
+    "source": "WilsonFrobenius.lean",
+    "sha256": "7548454c57d8b1da5a7090b4eb19467a0456ba9dff6df8c47fe560458f28cb84",
+    "closure": "828a1a7ee59bca7f7d09a14dc2f2fc32e01dab8e4f32191fa59ac16d40c2d9c2",
+    "deps": [
+      "WilsonPartitionLower",
+      "WilsonMatrixNorm"
+    ],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonFrobenius.olean",
+      "WilsonFrobenius.lean"
+    ],
+    "exit": 0,
+    "seconds": 9.14
+  },
+  "WilsonFrobeniusIsometry": {
+    "source": "WilsonFrobeniusIsometry.lean",
+    "sha256": "a63e0646496b84417f52b583d2d6211c8cabbfd5bcacfe0200ac35aa75879f17",
+    "closure": "d9178058a8b4f8522cd103a6f2da718608434d436f740b2e6373397f618c9539",
+    "deps": [
+      "WilsonFrobenius"
+    ],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonFrobeniusIsometry.olean",
+      "WilsonFrobeniusIsometry.lean"
+    ],
+    "exit": 0,
+    "seconds": 9.25
+  },
+  "WilsonWord": {
+    "source": "WilsonWord.lean",
+    "sha256": "82b993ea61864f75cfff27675ad1794089ce5601403e5dfa0dda50154ae89b2a",
+    "closure": "42fadf2b318cc6b446eca191190e2873502ba7e8cc9f22e1ff1a1bf7703069fb",
+    "deps": [],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonWord.olean",
+      "WilsonWord.lean"
+    ],
+    "exit": 0,
+    "seconds": 8.61
+  },
+  "WilsonOrderedProduct": {
+    "source": "WilsonOrderedProduct.lean",
+    "sha256": "6474c34fbfc13a88e0d4353df6bf32e8286fa99211999b9e09b5babecc8fe432",
+    "closure": "e9e40d6c4c61bb4a18db3f9b710bcacf272d8aa7469e65a5bed75913cded5c19",
+    "deps": [
+      "WilsonBareHolonomy",
+      "WilsonFrobeniusIsometry",
+      "WilsonWord",
+      "WilsonGaugeCovariance"
+    ],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonOrderedProduct.olean",
+      "WilsonOrderedProduct.lean"
+    ],
+    "exit": 0,
+    "seconds": 11.88
+  },
+  "WilsonLatticeReflection": {
+    "source": "WilsonLatticeReflection.lean",
+    "sha256": "762ded7ce51f3e07ba00f81e6d7a1e438b7e69f405f47bc843b4ea1276d358bd",
+    "closure": "82e47dd348f0d7e287cb73116e4561579bf4650a67cf931aaddc07ab5f5f3543",
+    "deps": [
+      "WilsonOrderedProduct",
+      "WilsonSiteTranslations"
+    ],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonLatticeReflection.olean",
+      "WilsonLatticeReflection.lean"
+    ],
+    "exit": 1,
+    "seconds": 13.86
+  },
+  "WilsonHalfIndex": {
+    "source": "WilsonHalfIndex.lean",
+    "sha256": "c90854af3b3e39cddb0c271ebed2fd83c48f1fe99df81f95a0a8d08bbb40bc81",
+    "closure": "09e5cae7b8b21f670b747c82dc134cbb6364151d27e629c643695b2ad273fe83",
+    "deps": [],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonHalfIndex.olean",
+      "WilsonHalfIndex.lean"
+    ],
+    "exit": 0,
+    "seconds": 7.78,
+    "audit_exit": 0,
+    "audited": true,
+    "names": [
+      "W9061591.WilsonReflection.bottom_compatible",
+      "W9061591.WilsonReflection.top_compatible",
+      "W9061591.WilsonReflection.complement_site",
+      "W9061591.WilsonReflection.complement_time",
+      "W9061591.WilsonReflection.fixed_reflection"
+    ]
+  },
+  "WilsonHalfGeometry": {
+    "state": "blocked_by_dependency",
+    "deps": [
+      "WilsonHalfIndex",
+      "WilsonLatticeReflection"
+    ]
+  },
+  "WilsonSiteGluing": {
+    "state": "blocked_by_dependency",
+    "deps": [
+      "WilsonHalfGeometry"
+    ]
+  },
+  "WilsonReflectionLaw": {
+    "state": "blocked_by_dependency",
+    "deps": [
+      "WilsonLatticeReflection",
+      "WilsonHaar"
+    ]
+  },
+  "WilsonIndependentLinks": {
+    "source": "WilsonIndependentLinks.lean",
+    "sha256": "0f3c736a5be848d5d3a1baf5654a00daa70d006d393a88b9221d11e25731c779",
+    "closure": "5cd17fa4d69577b0e128505b258fc24f056d322a24b19abe489405d6530903c8",
+    "deps": [],
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "WilsonIndependentLinks.olean",
+      "WilsonIndependentLinks.lean"
+    ],
+    "exit": 1,
+    "seconds": 3.14
+  }
+}

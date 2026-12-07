@@ -1,0 +1,45 @@
+WilsonLatticeReflection.lean:31:23: warning: This simp argument is unused:
+  Pi.single_eq_of_ne hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reflected, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonLatticeReflection.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WilsonLatticeReflection.lean:49:29: warning: This simp argument is unused:
+  Pi.single_eq_of_ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [corner, reflected, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonLatticeReflection.lean:48:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+WilsonLatticeReflection.lean:48:8: warning: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WilsonLatticeReflection.lean:70:84: error: unsolved goals
+g : GaugeGroup
+l : ℕ+
+t i : Axis
+hi : i ≠ t
+U : Configuration g l
+x : Site l
+⊢ (U (reflected t x, i) *
+          if True then U (reflected t x - Pi.single t 1 + Pi.single i 1, t) ^ (-1)
+          else U (reflected t (Pi.single i 1 + x), t)) *
+        U (reflected t x - Pi.single t 1, i) ^ (-1) *
+      (if True then U (reflected t x - Pi.single t 1, t) ^ (-1) else U (reflected t x, t)) ^ (-1) =
+    U (reflected t x, i) * U (reflected t x - Pi.single t 1 + Pi.single i 1, t) ^ (-1) *
+        U (reflected t x - Pi.single t 1, i) ^ (-1) *
+      U (reflected t x - Pi.single t 1, t)
+WilsonLatticeReflection.lean:71:47: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [plaquette, reflectConfig, if_neg hi, reflected_time, corner_spatial t i hi, corner_time]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
