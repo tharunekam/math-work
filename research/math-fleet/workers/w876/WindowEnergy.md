@@ -79,3 +79,64 @@ To see this, the lower bound for \(\sum b_i^2/L\) tends to one. Cauchy–Schwarz
 ## Exact finite checks
 
 Run `python3 WindowEnergy.py` to exhaust two small rows at eight window lengths. The checker verifies 671 admissible cases and detects all 353 short-distance collisions. It evaluates window occupancy by an event sweep and independently counts every positive internal difference below \(H\). The optional command `python3 WindowEnergy.py --witness extended.json` accepts the coordinate file generated in `Construction.md`. On the 5,432-mark certificate, at \(H=16,384\) the checker finds 477 distinct short internal differences and total squared window occupancy 97,125,164.
+
+## How many small distances must remain available?
+
+Fix real numbers $1\le a<b<2$, $d\ge0$ and $c>0$. For an integer $L\ge2$ put $H=2^L$, $s=\lceil aL\rceil$ and $t=\lfloor bL\rfloor-1$. Choose a finite set $S_L\subseteq[1,N_L]\cap\mathbb Z$ with $N_L\ge 2^{t+1}-1$. Row $i$ consists of its points in $[2^i,2^{i+1})$, for $i\ge0$. Suppose every positive difference of two points in one row identifies its ordered pair among all such pairs. Write $A(x)=|S_L\cap[1,x]|$. At the integer cutoffs under consideration assume
+
+$$A(x)\ge c\frac{\sqrt{x}}{(\log_2 x)^{d/2}}.$$
+
+A common threshold $K\ge2$ with this bound for $K\le x\le N_L$ suffices. The proof uses it only at the indicated right endpoints of dyadic rows. The same result holds for the denominator $(1+\lfloor\log_2 x\rfloor)^{d/2}$, the convention in R1.
+
+Let $D_L$ be the set of integers $1\le\delta<H$ realized by two points in the same row $i$ for some $s\le i\le t$. For any sequence of such witnesses with $L\to\infty$,
+
+$$
+\liminf_{L\to\infty}\frac{|D_L|}{H L^{1-d}}
+\ \ge\ C(a,b,c,d)
+:= c^2(1-2^{-1/2})^2\int_a^b u^{-d}\,du.
+$$
+
+For $d=1$ the integral is $\ln(b/a)$. For $d\ne1$ it is $(b^{1-d}-a^{1-d})/(1-d)$. In particular, at least $\tfrac12 C(a,b,c,d)H L^{1-d}$ distances below $H$ must still be available after rows $0,\ldots,s-1$ for every sufficiently large $L$. A distance used in those earlier rows cannot be one of the distinct distances in $D_L$. The witnesses may change with $L$, and the constants and sufficiently-large threshold depend only on $a,b,c,d,K$.
+
+**Prefix contribution.** Let $n_i$ be the size of row $i$. Its positive differences belong to $[1,2^i-1]$, so $n_i(n_i-1)/2\le2^i-1$. In particular $n_i\le(1+\sqrt2)2^{i/2}$. Summing this geometric bound gives
+
+$$A(2^k-1)=\sum_{i<k}n_i\le6\,2^{k/2}.$$
+
+Trim the first rows of the band by putting $s_0=s+\lceil\log_2 L\rceil$. Put $J=\lceil(d+2)\log_2 L\rceil$. For $s_0+J\le j\le t$, use the density bound at $x=2^{j+1}-1$, where $\log_2 x\le j+1$ and $1+\lfloor\log_2 x\rfloor=j+1$. Subtract the count up to $2^{s_0}-1$ and divide by $2^{j/2}$. This gives
+
+$$
+y_j:=\sum_{i=s_0}^j 2^{-j/2}n_i
+\ \ge\ v_j:=
+\frac{c\sqrt{2-2^{-j}}}{(j+1)^{d/2}}-6\,2^{(s_0-j)/2}.
+$$
+
+The last term is at most $6L^{-(d+2)/2}$. Thus $y_j\ge(\sqrt2 c-o(1))(j+1)^{-d/2}$ uniformly for these $j$.
+
+**Energy of the rows.** Put $q=2^{-1/2}$ and $f_i=2^{-i/2}n_i$. Then $y_j=\sum_{i=s_0}^j q^{j-i}f_i$. By Cauchy–Schwarz,
+
+$$y_j^2\le\frac{1}{1-q}\sum_{i=s_0}^j q^{j-i}f_i^2.$$
+
+Summing in $j$ and bounding the second geometric series by $1/(1-q)$ yields
+$\sum_{i=s_0}^t n_i^2/2^i\ge(1-q)^2\sum_{j=s_0+J}^t (v_j)_+^2$, where $v_+=\max(v,0)$. The discarded endpoints cover $O(\log L)$ row indices. The remaining sum of $(j+1)^{-d}$ equals $(\int_a^b u^{-d}\,du+o(1))L^{1-d}$ by Riemann summation.
+
+**Distances below $H$.** Slide a window of $H$ consecutive integer sites across one row. If $w_z$ counts its row points in the window starting at $z$, the $2^i+H-1$ possible starts have $\sum_z w_z=Hn_i$. Each pair of row points at positive distance $\delta<H$ belongs to exactly $H-\delta$ windows. Consequently Cauchy–Schwarz and the global distinctness of the within-row differences give
+
+$$
+H^2\sum_{i=s_0}^t\frac{n_i^2}{2^i+H-1}
+\ \le\ H\sum_{i=s_0}^t n_i+2H|D_L|.
+$$
+
+Since $i\ge s_0$, one has $H/2^i\le1/L$, including when $a=1$. For $s_0+J\le t$, the preceding estimates give the following finite bound whenever the specified cutoffs meet the density hypothesis.
+
+$$
+|D_L|\ \ge\
+\frac{H(1-q)^2}{2(1+H/2^{s_0})}
+       \sum_{j=s_0+J}^t (v_j)_+^2
+       -3\,2^{(t+1)/2}.
+$$
+
+The subtracted term is $O(H^{b/2})=o(H L^{1-d})$, which proves the stated constant. For $d<1$ the bound contradicts $|D_L|\le H-1$ at large $L$. At $d=1$ it specifies a positive fraction of the available distances, and at $d>1$ it gives the stated decaying fraction.
+
+For the endpoint $b=2$, take $t'=2L-1-\lceil(2d+4)\log_2 L\rceil$ in the lower estimate. Then $2^{(t'+1)/2}\le H L^{-(d+2)}$, while $t'/L\to2$, so the integral extends to $2$.
+
+For the parameters of the W876 finite witnesses, take $d=2$, $c=1$, $a=1$ and $b=2$. The resulting lower coefficient of $H/\log_2 H$ is $(1-1/\sqrt{2})^2/2$, approximately $0.0428932$. This is a necessary reserve for extending such witnesses to arbitrarily large horizons.
