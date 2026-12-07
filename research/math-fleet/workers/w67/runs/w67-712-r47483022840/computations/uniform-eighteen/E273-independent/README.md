@@ -1,0 +1,9 @@
+# Fifteen-deletion cap for the E484/A113/H32 candidate
+
+Every fifteen-vertex restriction has at most 272 ordinary triples. The complete ordinary catalogue at order 15 gives minimum hole counts 27/30/30 at E273/274/275 (sharp data tree 41264bbccb092906ea5a9e334011a9754ca17c49). Removing three points from the eighteen-point endpoint leaves at most 28 holes, as shown in ff93666202c44128da5a850d19084a8ccf1ea770. This already excludes E274 and E275.
+
+At E273/H27, each of the 225 directions has two disjoint blank five-sets whose ten triples on each set are holes. The verification below checks each direction and its indexed parent. These ten vertices have h≥6, forcing g≥1+s and b≥5. Their high-source incoming count exceeds the maximum possible by the two-blank-five-set argument in the preceding tree. Consequently H27 cannot be induced.
+
+At E273 no row can have size 7, by the independently established marked bound F(15,7)=272. For every one of the 23,712 ordinary 15-point input words, the checker independently generates all outgoing 6-sets and tests compatibility as a clique problem. It extends each prospective destination set as long as there is some outside centre incident to none of the pairs completed by ordinary triples. It detects a triangle among row choices exactly when three distinct compatible rows exist. There are 33,212 row choices, 7,282 compatible pairs and zero compatible triples in 6,431,417 prefix nodes. Thus with k=0,1,2 six-rows, the fork total is at most 150+5k. Starting at that value with all other rows of size five, possible decrements per row are 0,4,7,9,10. Since 154 can never be reached, E273/H28 is impossible without any arc-count or heredity mark. This closes E273, independently of the earlier marked H28 projections.
+
+Run node replay.js. All integers are exact. This result leaves E272 open. Native finite enumerations and the imported ordinary-roster scope remain distinct from the scalar Lean helper in the earlier tree.
