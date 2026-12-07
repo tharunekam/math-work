@@ -39,19 +39,28 @@ static int scan(const mpz_t residual, unsigned long h, unsigned long cutoff,
         const unsigned long hi = count - lo + 1 < block_size ? count : lo + block_size - 1;
         block_product(block, stride, sign, lo, hi);
         mpz_mod(block, block, residual);
-        mpz_gcd(g, block, residual);
-        if (mpz_cmp_ui(g, 1)) {
-            for (unsigned long j = lo; j <= hi; ++j) {
-                unsigned long n = term(stride, j, sign);
-                unsigned long factor = mpz_gcd_ui(g, residual, n);
-                if (factor > 1) printf("hit %d %lu %lu %lu\n", sign, j, n, factor);
-            }
-        }
+
         mpz_mul(accumulated, accumulated, block);
         mpz_mod(accumulated, accumulated, residual);
         lo = hi + 1;
     }
     mpz_gcd(g, accumulated, residual);
+    if (mpz_cmp_ui(g, 1)) {
+        for (unsigned long lo = 1; lo <= count; ) {
+            const unsigned long hi = count-lo+1<block_size ? count : lo+block_size-1;
+            block_product(block,stride,sign,lo,hi);
+            mpz_gcd(g,block,residual);
+            if (mpz_cmp_ui(g,1)) {
+                for (unsigned long j=lo;j<=hi;++j) {
+                    unsigned long n=term(stride,j,sign);
+                    unsigned long factor=mpz_gcd_ui(g,residual,n);
+                    if(factor>1)printf("hit %d %lu %lu %lu\n",sign,j,n,factor);
+                }
+            }
+            lo=hi+1;
+        }
+        mpz_gcd(g,accumulated,residual);
+    }
     gmp_printf("progression %d %lu %lu %Zd %Zd\n", sign, count, cutoff, accumulated, g);
     int coprime = mpz_cmp_ui(g, 1) == 0;
     mpz_clears(accumulated, block, g, NULL);

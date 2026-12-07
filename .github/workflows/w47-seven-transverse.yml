@@ -7,12 +7,19 @@ on:
       - .github/workflows/w47-seven-transverse.yml
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-7-unbounded.mjs'
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-partial-residue-caps.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-seven-progression-bounds.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-progression-products-22.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-additional-products.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-product-bounds.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-new-order-certificates.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/powers-arithmetic.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/ProgressionCutoff.mjs'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -20,12 +27,14 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
-      - name: Recompute all five conductor profiles and all partial residue spectra
+      - name: Check the 29 full progression products, both parities, and the unbounded tails
         working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
         run: |
           set -euo pipefail
           node --version
-          node --max-old-space-size=512 check-7-unbounded.mjs
+          node check-period-divisor.mjs
+          node check-seven-prime-orders.mjs
+          node --max-old-space-size=512 check-seven-progression-bounds.mjs
       - name: Independently confirm the 21 partially factored characteristics with GMP
         working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
         run: |

@@ -1,3 +1,15 @@
+function periodDivisor(index) {
+ const t=BigInt(index);
+ if(t%2n) return t%3n===0n ? 2n : 1n;
+ const n=t/2n;
+ let a=0n,b=1n;
+ for(const bit of n.toString(2)){
+  const c=a*(2n*b-a);
+  const d=a*a+b*b;
+  if(bit==='1'){a=d;b=c+d;}else{a=c;b=d;}
+ }
+ return n%2n===0n ? a : 2n*b-a;
+}
 function uniformMixedSharp(Q=1100n,I=1500n) {
  const D=1n<<80n,ceil=(a,b)=>(a+b-1n)/b,lg=n=>BigInt(n.toString(2).length-1);
  function cubeCeil(n){let a=0n,b=1n;while(b**3n<n)b*=2n;while(a+1n<b){const m=(a+b)/2n;if(m**3n<n)a=m;else b=m;}return b;}
@@ -33,7 +45,7 @@ function tailPower(q,e){
 function exactMixedLow(q,records,core,limit=3500,window=240,exponent=1) {
 const unit=1n<<80n, reg=30774088320338620953867n, up=(a,b)=>(a+b-1n)/b,gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a;},rt=n=>{let a=0n,b=1n;while(b**3n<=n)b*=2n;while(a+1n<b){let m=(a+b)/2n;if(m**3n<=n)a=m;else b=m;}return a;};
 const index=Object.fromEntries(records.map(r=>[r.a+'-'+r.k,r])),parts=[],periodCache=new Map;
-function allPeriod(T){if(periodCache.has(T))return periodCache.get(T);let a=0n,b=1n;for(const w of T.toString(2)){const c=a*(2n*b-a),d=a*a+b*b;if(w==='1'){a=d;b=c+d}else{a=c;b=d;}}const z=gcd(a,b-1n);periodCache.set(T,z);return z;}
+function allPeriod(T){if(!periodCache.has(T))periodCache.set(T,periodDivisor(T));return periodCache.get(T);}
 function primitiveT(T){let R=allPeriod(T);for(const p of [2,3,q])if(T%p===0){let g=allPeriod(T/p),x;while((x=gcd(R,g))>1n)R/=x;}return R;}
 function isPrimeSmall(p){if(p>4e9)throw Error('explicit primality range');if(p<2)return false;for(let l=2;l*l<=p;l++)if(p%l===0)return false;return true;}
 function quota(R,L){let n=0n,x=L+1n;while(x<=R){n++;x*=L+1n;}return n;}
@@ -70,12 +82,11 @@ function certifyHints(cert){
 function factorGroups(q,m,records,hints,proven,window=210){
  const D=1n<<80n,up=(a,b)=>(a+b-1n)/b,gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
  function root(n,e){let l=0n,h=1n;while(h**e<=n)h*=2n;while(l+1n<h){const t=(l+h)/2n;if(t**e<=n)l=t;else h=t;}return l;}
- function gp(T){let a=0n,b=1n;for(const bit of T.toString(2)){const c=a*(2n*b-a),d=a*a+b*b;if(bit==='1'){a=d;b=d+c;}else{a=c;b=d;}}return gcd(a,b-1n);}
  function masks(p,t,d){const shapes=[[[0,2],[2,0],[0,4],[4,0]],[[2,2],[2,4],[4,2],[4,4]]];const F=[0n,1n];for(let i=2;i<6*d;i++)F.push((F.at(-1)+F.at(-2))%p);return shapes.map(shape=>{const freq=new Map;let mx=0;for(let sheet=0;sheet<4;sheet++)for(const [a,b] of shape){const s=(a+3*(sheet>>1))%6,t=(b+3*(sheet&1))%6;const A=new Map,B=new Map;for(let i=0;i<d;i++){const x=F[s+6*i],y=F[t+6*i]**2n%p;A.set(x,(A.get(x)??0)+1);B.set(y,(B.get(y)??0)+1);}for(const [x,n] of A)for(const [y,m] of B){const z=(x+y)%p,v=(freq.get(z)??0)+n*m;freq.set(z,v);if(v>mx)mx=v;}}return mx;});}
 
  const out=[];
  for(const r of records){const a=r.a,k=r.k,h=BigInt(r.h),T=2n*h,entries=hints[String(T)];if(!entries)continue;
-  let R=gp(T);for(const p of [2n,3n,BigInt(q)])if(T%p===0n){const d=gp(T/p);let g;while((g=gcd(R,d))>1n)R/=g;}
+  let R=periodDivisor(T);for(const p of [2n,3n,BigInt(q)])if(T%p===0n){const d=periodDivisor(T/p);let g;while((g=gcd(R,d))>1n)R/=g;}
   const L=BigInt(r.bound),c=root(864n*BigInt(a*a)*h*h,3n),wa=k?9n:1n,wb=k?4n:1n;
   const load=p=>{let z=48n*h*h/p;z=c>z?c:z;return z<2n*h?z:2n*h;},real=new Set;
   for(const s of r.candidates){const p=BigInt(s);if(p>1000000000n)throw Error('direct primality input');let prime=true;for(let j=2n;j*j<=p;j++)if(p%j===0n){prime=false;break;}if(prime){if(R%p)throw Error('period');while(R%p===0n)R/=p;real.add(p);}}
@@ -120,4 +131,4 @@ function combinePowers(q,linear,powers,old,exact,cores,oldProofs,extra=new Map()
  const tail=tailPower(qs,BigInt(e));for(const side of [0,1])charges[side]+=tail;
  return {q,e,rows,tail:String(tail),linear:previous,fractions:previous.map((p,side)=>ratio(BigInt(p.num)*D-BigInt(p.den)*charges[side],BigInt(p.den)*D))};
 }
-export {uniformMixedSharp,tailPower,exactMixedLow,certifyHints,factorGroups,combinePowers};
+export {periodDivisor,uniformMixedSharp,tailPower,exactMixedLow,certifyHints,factorGroups,combinePowers};

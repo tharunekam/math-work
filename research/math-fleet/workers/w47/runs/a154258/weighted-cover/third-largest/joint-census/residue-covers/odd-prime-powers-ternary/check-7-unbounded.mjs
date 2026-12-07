@@ -44,7 +44,7 @@ function pricePartial(group, cap, window){
 }
 
 const pairs=rows=>new Map(rows.map(r=>[[r.a,r.k].join('/'),r]));
-const maxJ=8;
+const maxJ=64;
 const results=new Map;
 for(let m=1;m<15;m++){
   const records=sieveRows.filter(r=>r.m===m);
@@ -104,3 +104,5 @@ assert.deepEqual(claims,output);
 assert(claims.slice(0,3).every(r=>r.numerators.every(n=>BigInt(n)>0n)));
 assert(claims.slice(3).every(r=>BigInt(r.numerators[1])>0n));
 console.log('Exact restricted 7-adic / 3-adic bounds',JSON.stringify(claims));
+
+export {results as retainedPrices, readCore, sieveRows, certifiedPrime, hints};
