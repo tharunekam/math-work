@@ -1,0 +1,1 @@
+Run node run.js to recreate this even-order original calibration. The actual order-46 moment bounds include second trace [.31166,.31167], fourth trace [.06541,.06544], fourth scale moment at most 16.431, and signed odd-trial residual below .000169. This is calibration input to the band-order comparisons.

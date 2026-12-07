@@ -1,0 +1,1 @@
+All active scalar cells on the explicitly listed graph interval IDs are handled by the finite assignment proof. The signed angular checks cover the complement that meets the exact feasible variance range. A zero missing list proves the full order-47 energy-36 prefix. Run node run.js --full-inputs to reconstruct all inputs and both original kernels.

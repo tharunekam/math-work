@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07 19:53:21 UTC",
+  "updated_at": "2026-12-07T20:02:00Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -1530,7 +1530,7 @@
     "receipt": "arithmetic/column-block-capacity/order22/receipt.json",
     "strict": "51090942171709439999"
   },
-  "next_action": "Resolve orders 30 through 47, consolidate exact proofs, and verify the full registered Lean statement.",
+  "next_action": "Combine the order-47 ledgers and replay the original arithmetic. Resolve orders 30 through 46, then verify the registered all-orders Lean statement.",
   "signed_natural_minors": {
     "proof": "research-notes/asymptotic/natural-omitted-signed-quadratic.md",
     "calibration": "research-notes/asymptotic/natural-omitted-signed-200-219.json",
@@ -3500,10 +3500,8 @@
       "directory": "research-notes/asymptotic/order47-verified-frontier",
       "tree": "d63d28c7357d03d310e86d7c44db3c712eb01983",
       "receipt": "6d644a53938960dfe303c4458659cea5cf380bf1",
-      "checkedFiniteClasses": 61,
-      "openPositiveEnergies": [
-        36
-      ],
+      "checkedFiniteClasses": 62,
+      "openPositiveEnergies": [],
       "highFrom": 126,
       "energy26": {
         "directory": "research-notes/asymptotic/order47-energy26",
@@ -3654,6 +3652,17 @@
           ]
         ],
         "totalWords": "2216286629440"
+      },
+      "energy36": {
+        "directory": "research-notes/asymptotic/order47-energy36-complete",
+        "tree": "a05136dd82c854f47ca41ad5345bfed7d24d27fc",
+        "strict": "2216286629440",
+        "open": "0",
+        "priorStrict": "2117423956756",
+        "finalSixStrict": "98862672684",
+        "standard": "node run.js",
+        "fullReplay": "node run.js --full-inputs",
+        "independentThreshold": "967ac670a472cd1002660d82e60ef666231fee3b"
       }
     },
     "commonDenominator": {
@@ -3661,7 +3670,8 @@
       "tree": "14ff25127659638cf4a33017cf23b96c59a90376",
       "entries": 11045,
       "planes": 5
-    }
+    },
+    "coverage": "All 62 finite positive even energies and all energies ≥126 have arithmetic certificates; the zero-energy labeling is the identity."
   },
   "energyPolynomial": {
     "directory": "arithmetic/column-block-capacity/energy-polynomial",
@@ -3670,5 +3680,14 @@
     "energyCap": 200,
     "independentCoefficients": 10302,
     "universalStabilization": "e labels for half energy e; first failure (-1)^e at e-1"
+  },
+  "order46": {
+    "newEvenEnergyCutoff": 372,
+    "previousEvenEnergyCutoff": 382,
+    "directory": "research-notes/asymptotic/order46-foundations",
+    "naturalUpperTrillionths": "1193503045604",
+    "independentEigenvalueCount": 46,
+    "intermediateCalibration": "d1068872a2fb972da077af72cc3b74e7b54a3995",
+    "originalRootChecked": false
   }
 }

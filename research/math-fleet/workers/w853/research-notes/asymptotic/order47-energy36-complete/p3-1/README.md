@@ -1,0 +1,1 @@
+The full child partition is strict. Every continuous residual is contained in the certified original scalar intervals searched by its surviving child graph. The native driver checks inclusions, word counts, and all strict terminal verdicts.

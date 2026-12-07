@@ -1,0 +1,1 @@
+Six disjoint order-47 energy-36 prefixes are strict. Two have a full signed angular cover. In each of the other four, all remaining active variance intervals are covered by the exact stock graph. Use `node run.js --full-inputs` to replay all inherited leaves and their positive matrix bounds.
