@@ -1,4 +1,5 @@
 "use strict";
+const {remainingRegion}=require("./torus-fiber-caps.js");
 function readModel(read) {
   const summary=read("support-and-singletons.json");
   const R=Object.fromEntries(summary.support_caps.map(row=>[row.S.join(","),[row.mode1,row.mode3]]));
@@ -79,8 +80,15 @@ function buildProblem(data,p,u,free,loss,j,exactComplement=false,multiPair=false
     const residualCaps=data.mode3ResidualFiberCaps?.[U.join(",")]?.[j];
     const residualCap=residualCaps?.[freeMask]??d;
     if(!Number.isSafeInteger(residualCap)||residualCap<1||residualCap>d)throw Error("invalid residual fiber bound");
-    const side=modes[0]*d+modes[1]*residualCap;
-    let shape=capPolygon(side,side,2*modes[0]*d+modes[1]*residualCap);
+    let side=modes[0]*d+modes[1]*residualCap;
+    let joint=2*modes[0]*d+modes[1]*residualCap;
+    const screen=data.torusScreens?.[U.join(",")];
+    if(screen&&F.length){
+      const bound=remainingRegion(U,d,modes,data.known[U.join(",")]??[],screen);
+      side=Math.min(side,bound.side);
+      joint=Math.min(joint,bound.joint);
+    }
+    let shape=capPolygon(side,side,joint);
     for(const piece of pieces)shape=upperHull(shape.flatMap(a=>piece.map(b=>[a[0]+b[0],a[1]+b[1]])));
     points[s]=shape;
     if(U.length===2&&shape.length>2&&!multiPair)throw Error("multi-vertex pair funding requires additional endpoints");
