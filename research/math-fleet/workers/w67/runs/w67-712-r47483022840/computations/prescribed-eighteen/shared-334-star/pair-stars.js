@@ -1,0 +1,29 @@
+function prepare16(){const tri=[],idx=new Int16Array(65536).fill(-1),T=[];for(let i=0;i<16;i++)for(let j=i+1;j<16;j++)for(let k=j+1;k<16;k++){const m=1<<i|1<<j|1<<k;idx[m]=T.length;tri.push(m);T.push([i,j,k]);}return {T,tri,idx};}
+function ordinaryFeature(k,W){const D=new Uint8Array(16),C=new Uint8Array(256),S=[];
+ for(let j=0;j<560;j++)if(W[j]){const [a,b,c]=k.T[j];D[a]++;D[b]++;D[c]++;C[16*a+b]++;C[16*a+c]++;C[16*b+a]++;C[16*b+c]++;C[16*c+a]++;C[16*c+b]++;}
+ for(let i=0;i<16;i++){const rows=[];for(let j=0;j<16;j++)if(i!==j)rows.push(16*D[j]+C[16*i+j]);rows.sort((a,b)=>a-b);S.push(String.fromCharCode(D[i],...rows));}
+ const key=S.slice().sort().join('~');return {key,S,D,C,W};}
+function ordinaryIso(k,X,Y){const perm=Array(16).fill(-1),used=new Uint8Array(16),groups=X.S.map(s=>{const l=[];for(let i=0;i<16;i++)if(Y.S[i]===s)l.push(i);return l;}),order=Array.from({length:16},(_,i)=>i).sort((a,b)=>groups[a].length-groups[b].length||a-b);if(groups.some(l=>!l.length))return false;
+ function go(q){if(q===16)return true;const u=order[q];for(const v of groups[u]){if(used[v])continue;let yes=true;for(let a=0;a<q&&yes;a++){const i=order[a],j=perm[i];if(X.C[16*u+i]!==Y.C[16*v+j]){yes=false;break;}for(let b=0;b<a;b++){const h=order[b],z=perm[h];if(X.W[k.idx[(1<<u)|(1<<i)|(1<<h)]]!==Y.W[k.idx[(1<<v)|(1<<j)|(1<<z)]]){yes=false;break;}}}if(!yes)continue;perm[u]=v;used[v]=1;if(go(q+1))return true;used[v]=0;perm[u]=-1;}return false;}return go(0);}
+function reduceOps(words,ops){const k=prepare16(),ws=words.map(w=>Uint8Array.from(w,c=>c==='1'?1:0)),buckets=new Map(),out=[],hashes=[],hist=[];let comparisons=0,maxBucket=0,maxBound=0;
+ for(const [id,t,x,y]of ops){const W=ws[id].slice();W[t]=1;W[x]=W[y]=0;const F=ordinaryFeature(k,W),bucket=buckets.get(F.key)||[];
+ let hit=-1;for(let i=0;i<bucket.length;i++){comparisons++;if(ordinaryIso(k,F,bucket[i].f)){hit=bucket[i].index;break;}}
+ if(hit>=0){hist[hit]++;continue;}const index=out.length;hist.push(1);out.push([id,t,x,y]);bucket.push({f:F,index});buckets.set(F.key,bucket);maxBucket=Math.max(maxBucket,bucket.length);
+ }return {ops:out,hist,stats:{labelled:ops.length,types:out.length,invariantBuckets:buckets.size,maxBucket,exactIsomorphismTests:comparisons}};}
+function scorePairStars(words,opts={}){const k=prepare16(),n=16,V=Array.from({length:n},(_,i)=>i),pc=m=>{let r=0;while(m){m&=m-1;r++;}return r;},stats={parents:0,pairs:0,maximal:0,near:0,reachable:0,boundary:0,threeTwo:0},unknown=[];
+for(const [id,w]of words){stats.parents++;const M=ordinaryFeature(k,Uint8Array.from(w,x=>x==='1'?1:0));const old=new Uint8Array(65536);for(let j=0;j<560;j++)old[k.tri[j]]=M.W[j];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const N=V.filter(z=>z!==a&&z!==b),nodes=(1<<14)-1,al=1<<a,bl=1<<b,mark=al|bl,D=new Uint16Array(14);let cur=0;for(let i=0;i<14;i++){const im=1<<N[i];if(old[mark|im])cur|=1<<i;for(let j=0;j<i;j++){const q=im|1<<N[j];if(old[al|q]&&old[bl|q]){D[i]|=1<<j;D[j]|=1<<i;}}}
+ const c=pc(cur),big=[],small=[];function walk(set,can,no){if(pc(set)+pc(can)<c-1)return;if(!can&&!no){const sz=pc(set);if(sz>c)throw Error("greater star");if(sz===c)big.push(set);else if(sz===c-1)small.push(set);return;}
+ let u=-1,count=-1;for(let m=can|no;m;m&=m-1){const p=31-Math.clz32(m&-m),g=pc(can&~(D[p]|1<<p));if(g>count){count=g;u=p;}}
+ for(let z=can&(D[u]|1<<u);z;z&=z-1){const bit=z&-z,i=31-Math.clz32(bit),adj=nodes&~(D[i]|bit);walk(set|bit,can&adj,no&adj);can^=bit;no|=bit;}}
+ walk(0,nodes,0);if(!big.includes(cur))throw Error("original is not maximum");stats.pairs++;stats.maximal+=big.length;stats.near+=small.length;
+ const visited=small.map(s=>big.some(t=>pc(s&~t)<=1));for(let change=true;change;){change=false;for(let i=0;i<small.length;i++)if(!visited[i]&&small.some((s,j)=>visited[j]&&pc(s&~small[i])===1)){visited[i]=true;change=true;}}
+ for(let j=0;j<small.length;j++){if(visited[j]){stats.reachable++;continue;}stats.boundary++;if(pc(small[j]&~cur)===2)stats.threeTwo++;unknown.push([id,a,b,small[j]]);}
+}}return {stats,unknown};}
+function reduceStars(base,high,rows){const k=prepare16(),V=Array.from({length:16},(_,i)=>i),bs=V.map(z=>1<<z),qs=k.tri.map(m=>V.filter(z=>!(m>>z&1)).map(z=>V.filter(i=>m>>i&1).map(i=>k.idx[m^1<<i^1<<z]))),pc=x=>{let y=0;while(x){x&=x-1;y++;}return y;};const pack=W=>{const v=new Uint8Array(70);for(let i=0;i<560;i++)if(W[i])v[i>>3]|=1<<(i&7);return v;},unpack=p=>{const w=new Uint8Array(560);for(let j=0;j<560;j++)w[j]=p[j>>3]>>(j&7)&1;return w;};
+const words=[], buckets=new Map(),newOps=[],baseN=base.length/70,stat={};for(let i=0;i<baseN;i++){const p=base.subarray(70*i,70*(i+1)),f=ordinaryFeature(k,unpack(p));words.push(p);const b=buckets.get(f.key)||[];b.push(i);buckets.set(f.key,b);}
+const hi=high.map(w=>Uint8Array.from(w,v=>v==='1'?1:0)),ops=rows.map(op=>{const [id,a,b,S]=op,N=V.filter(i=>i!==a&&i!==b),pair=bs[a]|bs[b];let T=0;for(let i=0;i<14;i++)if(hi[id][k.idx[pair|bs[N[i]]]])T|=1<<i;return [pc(S&~T),...op];}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]||a[4]-b[4]);
+for(const [radius,id,a,b,S]of ops){const sc=stat[radius]||={candidates:0,augmentable:0,old:0,duplicate:0,new:0};stat[radius]=sc;sc.candidates++;const W=hi[id].slice(),N=V.filter(i=>i!==a&&i!==b),pair=bs[a]|bs[b];for(let i=0;i<14;i++)W[k.idx[pair|bs[N[i]]]]=(S>>i)&1;
+ let aug=false;for(let e=0;e<560;e++)if(!W[e]&&!qs[e].some(q=>W[q[0]]&&W[q[1]]&&W[q[2]])){aug=true;break;}if(aug){sc.augmentable++;continue;}const f=ordinaryFeature(k,W),buc=buckets.get(f.key)||[];let hit=-1;for(const j of buc)if(ordinaryIso(k,f,ordinaryFeature(k,unpack(words[j])))){hit=j;break;}if(hit>=0){if(hit<baseN)sc.old++;else sc.duplicate++;continue;}
+ buc.push(words.length);buckets.set(f.key,buc);newOps.push([radius,id,a,b,S]);words.push(pack(W));sc.new++;}
+const output=new Uint8Array((words.length-baseN)*70);for(let i=baseN;i<words.length;i++)output.set(words[i],(i-baseN)*70);return {stat,ops:newOps,packed:output};}
+module.exports={scorePairStars,reduceStars};

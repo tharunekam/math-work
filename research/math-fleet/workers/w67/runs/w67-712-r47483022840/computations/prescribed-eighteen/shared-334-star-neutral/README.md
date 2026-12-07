@@ -1,0 +1,5 @@
+# Saturated neutral boundary of all E335 single-pair stars
+
+The initial 27,889 saturated E334 families consist of the first closed 13,442 types plus the 14,447 additional pair-star types from 8431e1ddf0a7130c6ecbec473fa2088372c2e20e. Each neutral expansion is the exact blocker/ordinary-isomorphism enumeration from 79c4f4563743057dd06cebf10bb7b149b493e97e. Only the newest 14,447 types require expansion on the first pass, since the earlier 13,442 are already closed under saturated neutrals. Additional layers contain 5,565, 529, 19 and zero new E334 isomorphism types. The resulting saturated union has exactly 34,002 types. Every saturated one-edge replacement stays in the union. Any augmentable outcome lies under the complete E335 catalogue.
+
+The 6,113 new physical families have 70-byte words in E334-stars-neutral.bin. The combined order is base 11,357, neutral 2,085, star 14,447, then these 6,113. moves.json holds [parent,insert,remove] per layer. To reproduce the complete boundary run node verify.js /path/to/math-work. Other disconnected high-density components are outside this result.
