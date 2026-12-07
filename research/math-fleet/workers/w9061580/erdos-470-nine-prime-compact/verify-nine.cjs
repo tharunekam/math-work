@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const {auditLiteral} = require('./audit-nine.cjs');
+const {buildCandidate} = require('./assemble-nine.cjs');
+const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
+const inputs = JSON.parse(read('input-census.json')).rows;
+inputs.push(JSON.parse(read('boundary-exponent-26.json')));
+const layout = JSON.parse(read('blocked-range-layout.json'));
+const source = read(layout.target);
+const old = '../erdos-470-ten-prime-valuation-one/';
+const original = read(old + 'proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H1.lean');
+const adapter = read('CompactRange.lean.fragment');
+assert.equal(buildCandidate(original, adapter, inputs, layout.trees).candidate, source);
+assert.equal(crypto.createHash('sha256').update(source).digest('hex'), layout.sha256);
+const literal = auditLiteral(source);
+const driver = read(old + 'verify-valuation-one.cjs').split('// The last endpoint is')[0];
+const run = new Function(driver + ';return runOdd;')();
+let nodes = 0;
+const byWindow = {};
+for (const {fs: prefix, r, p, z, K} of literal.blocks) {
+  const result = run(prefix, r, p, z, 24000, K);
+  assert.equal(result.ok, true);
+  nodes += result.calls;
+  byWindow[K] = (byWindow[K] || 0) + 1;
+}
+const saved = JSON.parse(read('arithmetic-replay.json'));
+assert.equal(literal.blocks.length, saved.blocks);
+assert.equal(nodes, saved.originalNodes);
+assert.deepEqual(byWindow, saved.byWindow);
+console.log(JSON.stringify({blocks: literal.blocks.length, nodes, byWindow, sha256: layout.sha256}));
