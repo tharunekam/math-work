@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 /*
- * Run with node projective-profile-orbits.mjs. The sibling input file is
+ * Run with node projective-profile-orbits.mjs. The default input is a frozen copy of
  * planar-profiles.json from worker commit e4015fec5e017554a8b90a0c9b0ad07242afc29e.
+ * With --span-six the program checks the two additional fixtures in commit
+ * 238d9092164af8c1f602abc6df3b6386d24b824d solely for profile 1144.
  *
  * A projective view with pairwise distinct abscissae has a vertical point at
  * infinity Q. It lies on none of the 120 lines through pairs of input points.
@@ -20,7 +22,9 @@ import { createHash } from "node:crypto";
 
 const size = 16;
 const points = Array.from({ length: size }, (_, i) => i);
-const targets = new Set([644, 653, 1144]);
+const spanSix = process.argv.slice(2).join(" ") === "--span-six";
+assert(process.argv.length === 2 || (process.argv.length === 3 && spanSix));
+const targets = new Set(spanSix ? [1144] : [644, 653, 1144]);
 const pins = [
   [6, 7, 8, 1], [7, 8, 9, 1],
   [5, 6, 7, -1], [8, 9, 10, -1], [2, 3, 4, -1], [11, 12, 13, 1],
@@ -195,9 +199,10 @@ function inspect(data) {
   return { sourceProfile: expected, cells, views, allPins, missingHits };
 }
 
-const raw = readFileSync(new URL("./planar-profiles.json", import.meta.url));
+const input = spanSix ? "./projective-span-six.input.json" : "./projective-profile-orbits.input.json";
+const raw = readFileSync(new URL(input, import.meta.url));
 const blob = createHash("sha1").update("blob " + raw.length + "\0").update(raw).digest("hex");
-assert.equal(blob, "dcd138fe1fc7aff4a0eb45f0f5fba39f3e277173");
+assert.equal(blob, spanSix ? "c5f2c3b73627d38aec39c22a0cce5153f0132359" : "dcd138fe1fc7aff4a0eb45f0f5fba39f3e277173");
 const inputs = JSON.parse(raw.toString("utf8"));
 const result = inputs.map(inspect);
 console.log(JSON.stringify(result, null, 2));
