@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-07 05:02:24 UTC",
+    "updated_at": "2026-12-07 05:37:46 UTC",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -47,12 +47,13 @@
       "url": "https://github.com/tharunekam/math-work/actions/workflows/w868-erdos595.yml",
       "native_replay": "All 23 modules of the sharp seven-vertex-cover theorem passed Lean 4.33.1. The finite tetrahedron and coordinate-core components of the five-coordinate graph also passed. Full graph, ultrafilter and product replay continues in the exact pinned toolchain.",
       "latest_main_replay": {
-        "status": "SMALL_MODULE_REPLAY_IN_PROGRESS",
-        "linked_attempt_exit": -9,
-        "linked_attempt_elapsed_seconds": 508.41,
-        "linked_attempt_peak_rss_kb": 311192,
+        "status": "INTERRUPTED_ENVIRONMENT_OFFLINE",
+        "completed_module": "W868Pinned.PaletteDefinitions",
+        "completed_receipt": "research/lefttosolve/Erdos595.erdos_595/w868/native/native-modular-PaletteDefinitions.json",
+        "interrupted_module": "W868Pinned.UltrafilterProof",
+        "interrupted_result": "UNKNOWN",
         "proof_verified": false,
-        "resource_diagnosis": "The whole linked replay was externally killed during cold imports. The runner is inspecting actual limits and splitting remaining original proof sections."
+        "recovery": "Preserve and inspect the interrupted logs before a serialized retry."
       }
     },
     "research_frontier": "Determine whether a K4-free graph can require uncountably many triangle-free graphs to cover its edges. The finite-colour theorem and finite test classification do not answer this.",
@@ -347,6 +348,40 @@
         "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/nine-mask-words-receipt.json",
         "pinned_4_33_1_verified": false,
         "complete_numeric_corpus_verified": false
+      },
+      "catalogue_boolean_native": {
+        "compiler": "Lean 4.33.1",
+        "passed": true,
+        "source_sha256": "fc116ef5f61a0917746c94a7d3b91bcae5a5f9f9b5a4db61bc76b8b9a9cec40d",
+        "axiom_audits": 5,
+        "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/nine-catalogue-boolean-fin-values-restored.json",
+        "stdout_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/nine-catalogue-boolean-fin-values-restored.stdout"
+      },
+      "word_core_pilots": {
+        "compiler": "Lean 4.37.0-rc2",
+        "passed": true,
+        "cores": [
+          8421893796,
+          8421893636
+        ],
+        "axiom_audits_per_input": 8,
+        "receipts": [
+          "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/word-pilot-receipt.json",
+          "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/word-heavy-pilot-receipt.json"
+        ],
+        "pinned_4_33_1_verified": false,
+        "full_catalogue_kernel_verified": false
+      },
+      "numeric_runtime_control": {
+        "unchanged_pilot_passed": true,
+        "isolated_public_import_passed": true,
+        "pilot_receipt": "research/lefttosolve/Erdos595.erdos_595/w868/native/native-NineMaskPilot-restored-repeat.json",
+        "isolated_receipt": "research/lefttosolve/Erdos595.erdos_595/w868/native/native-public-pilot-isolated.json",
+        "pilot_extra_flags": [
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000"
+        ],
+        "effective_command_supplements_pending": true
       }
     },
     "local_home_conflicts": {
@@ -436,6 +471,30 @@
       "source_sha256": "0bee11398cf6fc6bc5275694558679fe3f18119a00ad5f95c6b6690fe94bc3b7",
       "pinned_lean_verified": false,
       "root_verified": false
+    },
+    "proof_recovery": {
+      "packet_commit": "c7a36899b6fccd579014f4ea65be20fd0a942da3",
+      "packet_path": "research/lefttosolve/Erdos595.erdos_595/w868/proof-checkpoint-20261207.json",
+      "packet_sha256": "9261a9609b7b0a0d0b1e21372be393d36e79215b150ee43c5d1ea6b0bf1f7945",
+      "exact_committed_bytes_verified": true,
+      "materialized_files": 14,
+      "source_hashes_verified": 14,
+      "pending_raw_records": [
+        "PaletteDefinitions complete stdout",
+        "PublicPilotIsolated complete stdout",
+        "Runtime effective-command supplements"
+      ],
+      "interrupted_build": "UltrafilterProof result unknown after environment disconnect.",
+      "native_environment_status": "OFFLINE"
+    },
+    "coherent_random_supports": {
+      "path": "research/lefttosolve/Erdos595.erdos_595/w868/CoherentRandomSupports.md",
+      "source_sha256": "7332cc8d813b949f929d5aef2ddc0a328bf856241bd09a123708603306c34396",
+      "status": "WRITTEN_CONDITIONAL_SUPPORTING_THEOREM",
+      "result": "Eventual synchronized finite exhaustions are equivalent to coherent finite-to-one support ranks. A self-contained construction handles supports on omega-one, and cited primary theorems extend the criterion to each fixed finite aleph.",
+      "pinned_lean_verified": false,
+      "root_verified": false,
+      "remaining": "An actual forced countably Ramsey K4-free graph satisfying the support hypotheses."
     }
   },
   "upstream_submission": null

@@ -32,8 +32,18 @@ def permutationValue (n w i : Nat) : Nat := ((w >>> (4*i)) % 16) % (n+1)
 
 def colourValue (w i : Nat) : Nat := ((w >>> (2*i+2)) % 4) % 3
 
+theorem bits_eq_raw {n : Nat} (E : Nat) (i j : Fin n) :
+    bits E i j = rawAdjacent E i.val j.val := by
+  have comparison : (i != j) = (i.val != j.val) :=
+    Bool.eq_iff_iff.mpr
+      (bne_iff_ne.trans ((not_congr Fin.ext_iff).trans bne_iff_ne.symm))
+  unfold bits rawAdjacent
+  rw [comparison]
+
 theorem extension_eq_raw (n old m : Nat) (i j : Fin (n+1)) :
-    extension n old m i j = rawExtension n old m i.val j.val := rfl
+    extension n old m i j = rawExtension n old m i.val j.val := by
+  unfold extension rawExtension
+  rw [bits_eq_raw]
 
 def permutationCheck (n old m new p inv : Nat) : Bool :=
   every (n+1) (fun i => permutationValue n p (permutationValue n inv i) == i) &&
@@ -51,6 +61,7 @@ theorem permutationCheck_sound {n old m new p inv : Nat}
     apply Fin.ext
     exact beq_iff_eq.mp (every_sound inverse x.val x.isLt)
   · intro i j
+    rw [extension_eq_raw,bits_eq_raw]
     exact beq_iff_eq.mp (every_sound (every_sound edges i.val i.isLt) j.val j.isLt)
 
 def terminalCheck (allowThree : Bool) (n old w : Nat) : Bool :=
@@ -81,7 +92,8 @@ theorem terminalCheck_sound {allowThree : Bool} {n old w : Nat}
     intro i j adjacent same
     have h := every_sound (every_sound edges i.val i.isLt) j.val j.isLt
     have colours : colourValue w i.val = colourValue w j.val := congrArg Fin.val same
-    have edge : rawAdjacent old i.val j.val = true := adjacent
+    have edge : rawAdjacent old i.val j.val = true :=
+      (bits_eq_raw old i j).symm.trans adjacent
     simp [edge,colours] at h
 
 def terminalFitsCheck (n m w : Nat) : Bool :=
