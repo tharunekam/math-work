@@ -1,0 +1,104 @@
+"""Rebuild and audit the opposed-half encoding source and its interval-capacity extension."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+here = Path(__file__).resolve().parent
+worker = here.parents[2]
+build, prior, executable = (Path(value).resolve() for value in sys.argv[1:4])
+build.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(worker / "census"))
+from native_project import configure
+
+stock, version, _ = configure(build, prior, executable)
+records = []
+sources = {}
+checked = set()
+visiting = set()
+stage_folders = [here.parent, worker / "census", worker / "lean"]
+exports = {
+    "OpposedCNF": ["embed_eval", "point_value", "clause_sound", "eval_permutation",
+                  "incompatible_of_unsat"],
+    "CapacityClause": ["capacity_clause", "normalized_capacity_clause"],
+    "OpposedCapacityCNF": ["clause_sound", "incompatible_of_unsat"],
+}
+namespaces = {
+    "OpposedCNF": "OpposedCNF",
+    "CapacityClause": "CatalogueCNF",
+    "OpposedCapacityCNF": "OpposedCapacityCNF",
+}
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def process(working, log, *arguments):
+    command = [str(executable), "-DwarningAsError=true", "-M4096", *arguments]
+    target = working / arguments[arguments.index("-o") + 1] if "-o" in arguments else None
+    if target is not None:
+        target.unlink(missing_ok=True)
+    source = working / arguments[-1]
+    start = time.monotonic()
+    code = None
+    timeout = False
+    with log.open("w", encoding="utf-8", newline="\n") as stream:
+        try:
+            code = subprocess.run(command, cwd=working, env=os.environ | {"LEAN_PATH": str(working)},
+                                  stdout=stream, stderr=subprocess.STDOUT, timeout=1800).returncode
+        except subprocess.TimeoutExpired:
+            timeout = True
+    result = {
+        "source_commit":os.environ["GITHUB_SHA"], "run_id":os.environ["GITHUB_RUN_ID"],
+        "module":source.stem, "compiler":version, "command":command,
+        "source_sha256":digest(source.read_bytes()), "exit_status":code,
+        "timed_out":timeout, "seconds":time.monotonic()-start,
+        "stdout":log.read_text(encoding="utf-8"),
+    }
+    if target is not None and target.is_file():
+        result.update(object_bytes=target.stat().st_size, object_sha256=digest(target.read_bytes()))
+    result["accepted"] = code == 0 and (target is None or result.get("object_bytes", 0) > 64)
+    records.append(result)
+    log.with_suffix(".execution.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
+    print("W382_CAPACITY_RESULT "+json.dumps(result), flush=True)
+    if not result["accepted"]:
+        raise RuntimeError("Kernel process failed for "+source.name)
+
+stock.checked_process = process
+
+def compile_module(name):
+    if name == "Std" or name in checked:
+        return
+    if name in visiting:
+        raise ValueError("Cyclic source import at "+name)
+    visiting.add(name)
+    path = build / (name+".lean")
+    if name in stock.BASE:
+        _, content = stock.pinned_input(name, prior)
+    else:
+        candidates = [folder/path.name for folder in stage_folders if (folder/path.name).is_file()]
+        assert candidates, name
+        content = candidates[0].read_bytes()
+        assert all(p.read_bytes()==content for p in candidates), name
+    path.write_bytes(content)
+    sources[name] = digest(content)
+    for dependency in stock.imports(path):
+        compile_module(dependency)
+    stock.kernel(build, name)
+    checked.add(name)
+    visiting.remove(name)
+
+compile_module("OpposedCapacityCNF")
+targets = [(name,"Erdos142Interval90."+namespaces[name]+"."+decl)
+           for name, declarations in exports.items() for decl in declarations]
+axioms = stock.audit(build, "AuditOpposedCapacityCNF", targets)
+assert len(axioms) == 9
+receipt = {
+    "source_commit":os.environ["GITHUB_SHA"], "run_id":os.environ["GITHUB_RUN_ID"],
+    "compiler":version, "modules":sources, "processes":records, "axioms":axioms,
+    "exit_status":0, "full_formula_refuted":False, "global_upper_40_accepted":False,
+}
+(build/"capacity-complete.json").write_text(json.dumps(receipt,indent=2)+"\n", encoding="utf-8")
+print("W382_CAPACITY_COMPLETE "+json.dumps({"axioms":axioms,"exit_status":0}), flush=True)

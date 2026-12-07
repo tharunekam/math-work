@@ -4,7 +4,7 @@ import WindowBound90
 
 namespace Erdos142Interval90.CatalogueCNF
 
-open FourTermInterval FourTermInterval.Capped
+open FourTermInterval FourTermInterval.Capped Std.Sat
 
 /-- An upper bound on an interval forces a lower bound on its preceding prefix. -/
 theorem capacity_clause {cs : List Nat} (known : CapsValid cs)
