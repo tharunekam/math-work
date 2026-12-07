@@ -1,3 +1,0 @@
-# Lower bound on the squared Frobenius norm
-
-For a doubly stochastic matrix S set B=J−S, where every entry of J is 1/n. Then tr(B²)=n⁻²∑_{ij}(nSij−1)², since S is real symmetric. Apply the exact global row-gradient enclosure to φ(x)=−(x−1)². The Taylor remainder is nonpositive by concavity, so its upper bound is zero. Negating the upper result for the negative moment gives a lower bound on tr(B²). All raw energy prices and the row-gradient maxima are calculated before this change of sign. The common multiplier four followed by outward division by four reproduces the scaling of the original reflected-row implementation with constant weight.

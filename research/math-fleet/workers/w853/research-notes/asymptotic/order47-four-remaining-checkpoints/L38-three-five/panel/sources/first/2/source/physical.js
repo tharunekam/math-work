@@ -1,4 +1,0 @@
-'use strict';
-function restricted(path,n,L,prefix){const tag='function paths(n,L){',from='for(let j=Math.max(1,i-r);j<=Math.min(m,i+r);j++){const d=j-i',target="for(let j=Math.max(1,i-r);j<=Math.min(m,i+r);j++){if(i<=prefix.length&&j!==prefix[i-1])continue;const d=j-i";if(path.split(tag).length!==2||path.split(from).length!==2)throw Error('exact path');const M={exports:{}};new Function('module',path.replace(tag,'function paths(n,L,prefix){').replace(from,target))(M);return M.exports.paths(n,L,prefix);}
-function price(n,L,prefix,c,path,lo,hi,D,G,S,R,rowSites=false){const g=restricted(path,n,L,prefix),global=G.globalMoments(n,L,c,g,lo,hi,D),negative=S.energyMoments(n,L,c,g,lo,hi,D).negative2,rows=rowSites?Array.from({length:Math.ceil(n/2)},(_,i)=>{const t=R.rowMoments(n,L,c,g,lo,hi,D,i);return [-t.negative2.upper,t.a2.upper];}):null;return {n,L,prefix,D,lo,hi,global,globalLower2:-negative.upper,lowerRecord:negative,rows};}
-module.exports={restricted,price};

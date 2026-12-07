@@ -1,9 +1,3 @@
-# Math Work
+# Order 46 finite and high-energy comparison
 
-Lean proofs, mathematical research notes, and reproducible verification.
-
-- [Research](research/) contains proof development and supporting arguments.
-- [Verification](verification/) contains checker results and proof archives.
-- [Publication records](verification/oma-publication/) track submissions and upstream acceptance.
-
-See the [repository rules](AGENTS.md) and [contribution workflow](ORCHESTRATION.md) to get started.
+Run `node run.js` to check stored integer receipts and exact variance coverage. Use `node run.js --full-inputs` to regenerate the linked original calculations. Individual shards use `node run.js --shard ENERGY` or `node run.js --shard high`. The exact outstanding even energies are recorded in coverage.json. The identity has energy zero. The unconditional capacity proof starts at energy 112. The separate transposition Gibbs grid and independent permutation transfer are reusable mathematical inputs. A repeated state or an unresolved finite interval is excluded from the proved energy set.
