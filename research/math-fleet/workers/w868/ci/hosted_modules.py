@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+"""Stage and kernel-check a hash-pinned, core-only Lean module manifest."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+try:
+    import resource
+except ImportError:
+    resource = None
+
+
+TOOLCHAIN = "leanprover/lean4:v4.33.1"
+COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+NAME = r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
+PRINT_AXIOMS = re.compile(r"^[ \t]*#print[ \t]+axioms[ \t]+(" + NAME + r")[ \t]*$", re.M)
+AXIOM_REPORT = re.compile(
+    r"'([^'\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+)
+LEAN_FLAGS = [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "-DmaxRecDepth=8192",
+    "-DmaxHeartbeats=4000000",
+]
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write_json(path: Path, value: object) -> None:
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def within(base: Path, candidate: str) -> Path:
+    resolved = (base / candidate).resolve()
+    if not resolved.is_relative_to(base.resolve()):
+        raise ValueError(f"Source path escapes its declared root: {candidate}")
+    return resolved
+
+
+def lean_code(text: str) -> str:
+    """Mask nested Lean comments and string contents while retaining newlines."""
+    result = list(text)
+    position = 0
+    depth = 0
+    quoted = False
+    while position < len(text):
+        pair = text[position:position + 2]
+        if depth:
+            if pair == "/-":
+                depth += 1
+                result[position:position + 2] = [" ", " "]
+                position += 2
+                continue
+            if pair == "-/":
+                depth -= 1
+                result[position:position + 2] = [" ", " "]
+                position += 2
+                continue
+            if text[position] != "\n":
+                result[position] = " "
+            position += 1
+            continue
+        if quoted:
+            if text[position] == "\\" and position + 1 < len(text):
+                result[position] = " "
+                result[position + 1] = "\n" if text[position + 1] == "\n" else " "
+                position += 2
+                continue
+            if text[position] == '"':
+                quoted = False
+            if text[position] != "\n":
+                result[position] = " "
+            position += 1
+            continue
+        if pair == "/-":
+            depth = 1
+            result[position:position + 2] = [" ", " "]
+            position += 2
+        elif pair == "--":
+            end = text.find("\n", position)
+            if end < 0:
+                end = len(text)
+            result[position:end] = [" "] * (end - position)
+            position = end
+        elif text[position] == '"':
+            quoted = True
+            result[position] = " "
+            position += 1
+        else:
+            position += 1
+    if depth or quoted:
+        raise ValueError("Unterminated Lean comment or string")
+    return "".join(result)
+
+
+def source_metadata(data: bytes) -> dict:
+    code = lean_code(data.decode("utf-8"))
+    forbidden = re.findall(r"\b(?:sorry|admit|sorryAx|axiom)\b", code)
+    if forbidden:
+        raise ValueError(f"Unapproved proof tokens: {sorted(set(forbidden))}")
+    if re.search(r"\bset_option\s+(?:autoImplicit\s+true|warningAsError\s+false)\b", code):
+        raise ValueError("Source disables a required strict elaboration option")
+    imports = []
+    for line in code.splitlines():
+        match = re.fullmatch(r"\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(.+?)\s*", line)
+        if match:
+            for name in match.group(1).split():
+                if not re.fullmatch(NAME, name):
+                    raise ValueError(f"Unsupported import syntax: {line.strip()}")
+                imports.append(name)
+    return {"imports": imports, "expected_declarations": PRINT_AXIOMS.findall(code)}
+
+
+def audit_stdout(stdout: str, expected: list[str]) -> tuple[dict, list[str]]:
+    reports = list(AXIOM_REPORT.finditer(stdout))
+    names = [report.group(1) for report in reports]
+    failures = []
+    if names != expected:
+        failures.append(f"Axiom reports differ from source manifest: {names!r} != {expected!r}")
+    axioms = {}
+    for report in reports:
+        used = [name.strip() for name in (report.group(2) or "").split(",") if name.strip()]
+        axioms[report.group(1)] = used
+        rejected = set(used) - ALLOWED_AXIOMS
+        if rejected:
+            failures.append(f"{report.group(1)} uses unapproved axioms: {sorted(rejected)}")
+    residual = AXIOM_REPORT.sub("", stdout).strip()
+    if residual:
+        failures.append("Compiler emitted output outside the expected axiom reports")
+    return axioms, failures
+
+
+def child_usage():
+    if resource is None:
+        return None
+    return resource.getrusage(resource.RUSAGE_CHILDREN)
+
+
+def run_command(command: list[str], cwd: Path, env: dict, stdout_path: Path) -> dict:
+    started = utc_now()
+    before = child_usage()
+    monotonic_start = time.monotonic()
+    print("+ " + " ".join(command), flush=True)
+    with stdout_path.open("wb") as output:
+        process = subprocess.Popen(
+            command, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        )
+        assert process.stdout is not None
+        for chunk in iter(lambda: process.stdout.read1(65536), b""):
+            output.write(chunk)
+            output.flush()
+            sys.stdout.buffer.write(chunk)
+            sys.stdout.buffer.flush()
+        exit_code = process.wait()
+    after = child_usage()
+    result = {
+        "command": command,
+        "cwd": str(cwd),
+        "started_at": started,
+        "finished_at": utc_now(),
+        "elapsed_seconds": round(time.monotonic() - monotonic_start, 6),
+        "stdout_path": str(stdout_path),
+        "stdout_sha256": sha256(stdout_path.read_bytes()),
+        "exit_code": exit_code,
+    }
+    if before is not None and after is not None:
+        result["child_user_seconds"] = after.ru_utime - before.ru_utime
+        result["child_system_seconds"] = after.ru_stime - before.ru_stime
+        result["children_peak_rss_after"] = after.ru_maxrss
+        result["children_peak_rss_unit"] = "bytes" if sys.platform == "darwin" else "KiB"
+        result["children_peak_rss_scope"] = "Cumulative maximum across this driver invocation"
+    return result
+
+
+def load_sources(manifest: dict, manifest_path: Path, evidence: Path) -> list[dict]:
+    if manifest.get("schema_version") != 1:
+        raise ValueError("Unsupported manifest schema")
+    if manifest.get("toolchain") != TOOLCHAIN or manifest.get("compiler_commit") != COMPILER_COMMIT:
+        raise ValueError("Manifest does not select the required exact compiler")
+    if set(manifest.get("allowed_axioms", [])) != ALLOWED_AXIOMS:
+        raise ValueError("Manifest axiom policy differs from the fixed checker policy")
+    generated_root = manifest.get("generated_root")
+    generated = (manifest_path.parent / generated_root).resolve() if generated_root else None
+    sources = []
+    seen = set()
+    for row in manifest["modules"]:
+        module = row["module"]
+        if not re.fullmatch(r"W868Draft(?:\.[A-Za-z_][A-Za-z0-9_]*)+", module):
+            raise ValueError(f"Unsupported module name: {module}")
+        if module in seen:
+            raise ValueError(f"Duplicate module entry: {module}")
+        seen.add(module)
+        if ("repository_path" in row) == ("source_path" in row):
+            raise ValueError(f"{module} must have exactly one source path field")
+        if "repository_path" in row:
+            source_path = within(evidence, row["repository_path"])
+        else:
+            if generated is None:
+                raise ValueError(f"{module} needs a declared generated_root")
+            source_path = within(generated, row["source_path"])
+        data = source_path.read_bytes()
+        if sha256(data) != row["sha256"]:
+            raise ValueError(f"Source hash mismatch for {module}")
+        if not re.fullmatch(r"[0-9a-f]{40}", row["source_commit"]):
+            raise ValueError(f"Missing immutable evidence commit for {module}")
+        metadata = source_metadata(data)
+        if metadata["expected_declarations"] != row["expected_declarations"]:
+            raise ValueError(f"Source axiom-print names differ for {module}")
+        sources.append({
+            **row, **metadata, "resolved_source_path": source_path, "data": data
+        })
+    modules = {source["module"] for source in sources}
+    for source in sources:
+        dependencies = []
+        for imported in source["imports"]:
+            if imported in modules:
+                dependencies.append(imported)
+            elif imported.split(".")[0] not in {"Init", "Std", "Lean"}:
+                raise ValueError(f"Unstaged or non-core import in {source['module']}: {imported}")
+        source["dependencies"] = list(dict.fromkeys(dependencies))
+    ordered = []
+    completed = set()
+    remaining = list(sources)
+    while remaining:
+        ready = [source for source in remaining if set(source["dependencies"]) <= completed]
+        if not ready:
+            raise ValueError("Module imports contain a dependency cycle")
+        for source in ready:
+            ordered.append(source)
+            completed.add(source["module"])
+            remaining.remove(source)
+    if not ordered:
+        raise ValueError("Manifest contains no modules")
+    return ordered
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--workdir", type=Path, required=True)
+    parser.add_argument("--receipts", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, required=True)
+    args = parser.parse_args()
+    evidence = args.evidence.resolve()
+    workdir = args.workdir.resolve()
+    receipts = args.receipts.resolve()
+    manifest_path = args.manifest.resolve()
+    receipts.mkdir(parents=True, exist_ok=True)
+    if any(receipts.iterdir()):
+        raise ValueError("Use a fresh receipt directory to preserve earlier attempts")
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    sources = load_sources(manifest, manifest_path, evidence)
+    workdir.mkdir(parents=True, exist_ok=True)
+    if any(workdir.iterdir()):
+        raise ValueError("Use a fresh project directory to exclude stale compiled objects")
+    object_root = workdir / ".lake/build/lib/lean"
+    object_root.mkdir(parents=True)
+    (workdir / "lean-toolchain").write_text(TOOLCHAIN + "\n", encoding="utf-8")
+    (workdir / "lakefile.lean").write_text(
+        "import Lake\nopen Lake DSL\n\n"
+        "package w868_core_checks where\n"
+        "  leanOptions := #[\n"
+        "    \u27e8\x60autoImplicit, false\u27e9,\n"
+        "    \u27e8\x60warningAsError, true\u27e9]\n\n"
+        "lean_lib W868Draft\n",
+        encoding="utf-8",
+    )
+    for source in sources:
+        relative = Path(*source["module"].split(".")).with_suffix(".lean")
+        staged = workdir / relative
+        staged.parent.mkdir(parents=True, exist_ok=True)
+        staged.write_bytes(source["data"])
+        source["staged_path"] = staged
+        source["staged_relative_path"] = str(relative)
+    (receipts / "input-manifest.json").write_bytes(manifest_bytes)
+    environment = os.environ.copy()
+    environment.pop("LEAN_SRC_PATH", None)
+    environment["LEAN_PATH"] = str(object_root)
+    environment["ELAN_TOOLCHAIN"] = TOOLCHAIN
+    git_result = run_command(
+        ["git", "rev-parse", "HEAD"], evidence, environment, receipts / "git-head.stdout"
+    )
+    if git_result["exit_code"] != 0:
+        raise RuntimeError("Cannot identify the evidence checkout commit")
+    git_head = (receipts / "git-head.stdout").read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", git_head):
+        raise RuntimeError("Invalid evidence checkout commit")
+    version_result = run_command(
+        ["lake", "env", "lean", "--version"], workdir, environment, receipts / "lean-version.stdout"
+    )
+    hash_result = run_command(
+        ["lake", "env", "lean", "--githash"], workdir, environment, receipts / "lean-githash.stdout"
+    )
+    version = (receipts / "lean-version.stdout").read_text(encoding="utf-8").strip()
+    compiler_hash = (receipts / "lean-githash.stdout").read_text(encoding="utf-8").strip()
+    compiler = {"version": version, "commit": compiler_hash, "toolchain": TOOLCHAIN}
+    run_info = {
+        "schema_version": 1,
+        "git_head": git_head,
+        "driver_sha256": sha256(Path(__file__).read_bytes()),
+        "manifest_sha256": sha256(manifest_bytes),
+        "compiler": compiler,
+        "platform": {
+            "system": platform.system(), "release": platform.release(),
+            "machine": platform.machine(), "python": platform.python_version(),
+        },
+        "mathlib_used": False,
+        "environment_overrides": {"LEAN_PATH": str(object_root), "ELAN_TOOLCHAIN": TOOLCHAIN},
+        "preflight_commands": [git_result, version_result, hash_result],
+        "lakefile_sha256": sha256((workdir / "lakefile.lean").read_bytes()),
+        "toolchain_file_sha256": sha256((workdir / "lean-toolchain").read_bytes()),
+    }
+    write_json(receipts / "run.json", run_info)
+    if (
+        version_result["exit_code"] != 0 or hash_result["exit_code"] != 0
+        or not re.search(r"\bversion 4\.33\.1(?:,|\s|\))", version)
+        or compiler_hash != COMPILER_COMMIT
+    ):
+        raise RuntimeError("Compiler identity does not match the pinned Lean release")
+    staged_manifest = {
+        **manifest,
+        "git_head": git_head,
+        "module_order": [source["module"] for source in sources],
+        "staged_sources": [{
+            key: value for key, value in source.items()
+            if key not in {"data", "resolved_source_path", "staged_path"}
+        } for source in sources],
+    }
+    write_json(receipts / "staged-manifest.json", staged_manifest)
+    results = {}
+    for source in sources:
+        module = source["module"]
+        stem = module.replace(".", "-")
+        receipt_path = receipts / f"{stem}.json"
+        object_path = object_root / Path(*module.split(".")).with_suffix(".olean")
+        object_path.parent.mkdir(parents=True, exist_ok=True)
+        command = [
+            "lake", "env", "lean", *LEAN_FLAGS,
+            "-o", str(object_path.relative_to(workdir)), source["staged_relative_path"],
+        ]
+        blocked = [dependency for dependency in source["dependencies"] if not results[dependency]["passed"]]
+        result = {
+            "schema_version": 1,
+            "module": module,
+            "source": {
+                key: source[key] for key in ("repository_path", "source_path", "sha256", "source_commit")
+                if key in source
+            },
+            "staged_source": source["staged_relative_path"],
+            "git_head": git_head,
+            "compiler": compiler,
+            "platform": run_info["platform"],
+            "dependencies": source["dependencies"],
+            "expected_declarations": source["expected_declarations"],
+            "allowed_axioms": sorted(ALLOWED_AXIOMS),
+            "axioms": {},
+            "passed": False,
+            "source_identical": False,
+            "status": "BLOCKED" if blocked else "RUNNING",
+            "failures": [f"Dependency did not pass: {dependency}" for dependency in blocked],
+            "exit_code": None,
+            "command": [],
+            "planned_command": command,
+            "cwd": str(workdir),
+            "stdout_path": None,
+        }
+        write_json(receipt_path, result)
+        if not blocked:
+            execution = run_command(command, workdir, environment, receipts / f"{stem}.stdout")
+            result.update(execution)
+            stdout = Path(result["stdout_path"]).read_text(encoding="utf-8", errors="replace")
+            axioms, failures = audit_stdout(stdout, source["expected_declarations"])
+            result["axioms"] = axioms
+            result["failures"].extend(failures)
+            if result["exit_code"] != 0:
+                result["failures"].append(f"Compiler exited with status {result['exit_code']}")
+            source_identical = (
+                sha256(source["staged_path"].read_bytes()) == source["sha256"]
+                and sha256(source["resolved_source_path"].read_bytes()) == source["sha256"]
+            )
+            result["source_identical"] = source_identical
+            if not source_identical:
+                result["failures"].append("Source bytes changed during checking")
+            result["compiled_artifacts"] = []
+            for suffix in (".olean", ".olean.private", ".olean.server", ".ir"):
+                artifact = object_path.with_suffix(suffix)
+                if artifact.exists():
+                    result["compiled_artifacts"].append({
+                        "path": str(artifact), "sha256": sha256(artifact.read_bytes()),
+                        "bytes": artifact.stat().st_size,
+                    })
+            if not object_path.is_file():
+                result["failures"].append("Compiler produced no public module object")
+            result["passed"] = not result["failures"]
+            result["status"] = "PASSED" if result["passed"] else "FAILED"
+        results[module] = result
+        write_json(receipt_path, result)
+        summary = {
+            **run_info,
+            "passed": len(results) == len(sources) and all(item["passed"] for item in results.values()),
+            "expected_modules": len(sources),
+            "completed_modules": len(results),
+            "passed_modules": sum(item["passed"] for item in results.values()),
+            "expected_axiom_reports": sum(len(item["expected_declarations"]) for item in sources),
+            "modules": [{
+                "module": name, "status": value["status"], "passed": value["passed"],
+                "receipt": str(receipts / f"{name.replace('.', '-')}.json"),
+            } for name, value in results.items()],
+        }
+        write_json(receipts / "summary.json", summary)
+        print(f"{module}: {result['status']}", flush=True)
+    return 0 if summary["passed"] else 1
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, RuntimeError, KeyError) as error:
+        print(f"Checker setup failed: {error}", file=sys.stderr)
+        raise SystemExit(1)
