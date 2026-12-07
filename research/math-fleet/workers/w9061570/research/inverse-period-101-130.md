@@ -1,6 +1,6 @@
 # Terminal singleton prefixes of multiplicative order 101 through 130
 
-For a fixed point with last prime having exponent one, write F for the product of all earlier prime powers and C for their decimal factorization code. The necessary congruence uses d = F − 10. The full argument and the bound through order 100 are in [complete-inverse-period-bound.md](complete-inverse-period-bound.md). For a nontrivial earlier prefix with d ≥ 100 coprime to 10, the order of 10 modulo d must now exceed 119. Among orders 121 through 130, only 126 remains unchecked. The scans documented here cover 28 orders, 2,914,213 exact-order denominators and 14,786,417 eligible widths, with zero compatible factorization encodings. Orders 120 and 126 retain complete prime factorizations for further enumeration. Nothing here supplies a full fixed point.
+For any fixed point ending in a prime of exponent one, the multiplicative order of ten modulo the preceding cofactor minus ten now exceeds 130. The complete 30-order range from 101 through 130 covers 197,871,893 exact denominators and 1,103,524,768 eligible widths, with zero compatible prefix encodings. [Full accounting and earlier bounds](inverse-period-120-complete.md)
 
 The factorizations of 10^k − 1 at all 30 orders were reconstructed from the public repunit table and checked by multiplying their prime powers. Its raw SHA-256 was 7c8e84ccb44fdcdf465e4e550910edff1bb833a8b8305822a79100620bdd0664. [Repunit table, second page](https://stdkmd.net/nrr/repunit/tm.cgi?p=2)
 
