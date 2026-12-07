@@ -1,0 +1,84 @@
+name: W91 independent Wilson research kernel
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061591
+    paths:
+      - .github/workflows/w9061591-independent-wilson.yml
+      - research/math-fleet/workers/w9061591/research/prior-and-structure/independent-kernel.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      CANONICAL: 09518746442dcbfde04d611de003bac0c157f8c3
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      STUDY: research/math-fleet/workers/w9061591/research/prior-and-structure
+    steps:
+      - name: Check out research and independent canonical inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061591/research/prior-and-structure
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/wpc-yang-mills-existence-and-mass-gap.lean
+      - name: Bind source, toolchain and dependency pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result "$RUNNER_TEMP/lean4331"
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sha256sum formal/lake-manifest.json > result/manifest.sha256
+          test "$(cut -d' ' -f1 result/manifest.sha256)" = c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+          printf '%s\n' "worker=$GITHUB_SHA" "canonical=$CANONICAL" "formal=$FORMAL" "mathlib=$MATHLIB" "arch=$(uname -m)" > result/pins.txt
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst --output "$archive"
+          printf '%s  %s\n' f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/lean4331" --strip-components=1
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean4331/bin" >> "$GITHUB_PATH"
+      - name: Restore the precisely pinned Mathlib oleans
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee result/lean.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean.txt
+          df -h . | tee result/disk-before.txt
+          (cd formal && lake exe cache get) > result/cache.log 2>&1 || { tail -n 40 result/cache.log; exit 1; }
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > result/package-pins.tsv
+          while read -r package revision; do test "$(git -C "formal/.lake/packages/$package" rev-parse HEAD)" = "$revision"; done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          df -h . | tee result/disk-after.txt
+      - name: Compile each reachable research target and audit actual axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "worker/$STUDY/independent-kernel.py" "worker/$STUDY" canonical/statements/wpc-yang-mills-existence-and-mass-gap.lean formal result
+      - name: Store actual command lines, source hashes and compiler exits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061591-arm-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: warn
