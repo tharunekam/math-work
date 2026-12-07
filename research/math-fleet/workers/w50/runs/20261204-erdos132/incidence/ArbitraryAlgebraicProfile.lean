@@ -24,7 +24,7 @@ theorem coefficient_field {s : Set ℝ}
   let R := MvPolynomial s ℚ
   let gen : s → K := fun i => ⟨i.1, IntermediateField.subset_adjoin ℚ s i.2⟩
   let toK : R →ₐ[ℚ] K := MvPolynomial.aeval gen
-  letI : Algebra R K := toK.toRingHom.toAlgebra
+  let : Algebra R K := toK.toRingHom.toAlgebra
   have hK (r : R) : ((algebraMap R K r : K) : ℝ) =
       MvPolynomial.aeval ((↑) : s → ℝ) r := by
     change K.val (MvPolynomial.aeval gen r) = _
@@ -33,7 +33,7 @@ theorem coefficient_field {s : Set ℝ}
     intro p q hp
     apply hind
     rw [← hK p, ← hK q, hp]
-  letI : FaithfulSMul R K :=
+  let : FaithfulSMul R K :=
     (faithfulSMul_iff_algebraMap_injective R K).mpr hinj
   have hf : IsFractionRing R K := by
     apply IsFractionRing.of_field
@@ -68,15 +68,15 @@ theorem realize {V : Type*} [Fintype V] (P : V → Fin 2 → ℝ) :
   classical
   let x : V × Fin 2 → ℝ := fun u => P u.1 u.2
   obtain ⟨s,hsub,hfin,hind,hfd⟩ := FiniteCoordinateBasis.finite_extension x
-  letI : Fintype s := hfin.fintype
+  let : Fintype s := hfin.fintype
   let K := IntermediateField.adjoin ℚ s
   let E := IntermediateField.adjoin K (Set.range x)
   let R := MvPolynomial s ℚ
   obtain ⟨aR,hR,hK⟩ := coefficient_field hind
-  letI : Algebra R K := aR
-  letI : IsFractionRing R K := hR
-  letI : FiniteDimensional K E := hfd
-  letI : Algebra.IsSeparable K E := inferInstance
+  let : Algebra R K := aR
+  let : IsFractionRing R K := hR
+  let : FiniteDimensional K E := hfd
+  let : Algebra.IsSeparable K E := inferInstance
   let PE : V × Fin 2 → E := fun u =>
     ⟨x u, IntermediateField.subset_adjoin K (Set.range x) (Set.mem_range_self u)⟩
   let a : s → ℝ := Subtype.val

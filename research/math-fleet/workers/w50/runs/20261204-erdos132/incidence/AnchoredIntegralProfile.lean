@@ -110,7 +110,8 @@ theorem align_integral_pair {V : Type*} (Q : V → Fin 2 → ℝ) (a b : V)
   have hdy : IsIntegral ℤ dy := (hQ b 1).sub (hQ a 1)
   have hZ (i j : V) : IntegralCoordinateProfile.sq Z i j =
       s * IntegralCoordinateProfile.sq Q i j := by
-    simp [IntegralCoordinateProfile.sq, Z, s] <;> ring
+    simp [IntegralCoordinateProfile.sq, Z, s]
+    ring
   refine ⟨Z,s,hs,?_,?_,?_,?_,hZ,?_⟩
   · intro k
     simp [Z]
