@@ -27,79 +27,79 @@ def optional_table (m : Bool) : Bool :=
 theorem optional_correct (m : Bool) (i j : Nat) (hi : i<nSites m) (hj : j<nSites m)
     (ne : i≠j) (h : forced m i j=false) :
     position m i j<nBits m ∧ (optional m)[position m i j]! = (min i j,max i j) := by
-  have table : optional_table m=true := by cases m <;> decide
+  have table : optional_table m=true := by cases m <;> decide +kernel
   have row := List.all_eq_true.mp table i (List.mem_range.mpr hi)
   have cell := List.all_eq_true.mp row j (List.mem_range.mpr hj)
   simpa [ne,h] using cell
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-private theorem g_false_0 : (List.range 64).all (fun k => compare false (0+k))=true := by decide
-private theorem g_false_64 : (List.range 64).all (fun k => compare false (64+k))=true := by decide
-private theorem g_true_0 : (List.range 64).all (fun k => compare true (0+k))=true := by decide
-private theorem g_true_64 : (List.range 64).all (fun k => compare true (64+k))=true := by decide
-private theorem g_true_128 : (List.range 64).all (fun k => compare true (128+k))=true := by decide
-private theorem g_true_192 : (List.range 64).all (fun k => compare true (192+k))=true := by decide
-private theorem g_true_256 : (List.range 64).all (fun k => compare true (256+k))=true := by decide
-private theorem g_true_320 : (List.range 64).all (fun k => compare true (320+k))=true := by decide
-private theorem g_true_384 : (List.range 64).all (fun k => compare true (384+k))=true := by decide
-private theorem g_true_448 : (List.range 64).all (fun k => compare true (448+k))=true := by decide
-private theorem g_true_512 : (List.range 64).all (fun k => compare true (512+k))=true := by decide
-private theorem g_true_576 : (List.range 64).all (fun k => compare true (576+k))=true := by decide
-private theorem g_true_640 : (List.range 64).all (fun k => compare true (640+k))=true := by decide
-private theorem g_true_704 : (List.range 64).all (fun k => compare true (704+k))=true := by decide
-private theorem g_true_768 : (List.range 64).all (fun k => compare true (768+k))=true := by decide
-private theorem g_true_832 : (List.range 64).all (fun k => compare true (832+k))=true := by decide
-private theorem g_true_896 : (List.range 64).all (fun k => compare true (896+k))=true := by decide
-private theorem g_true_960 : (List.range 64).all (fun k => compare true (960+k))=true := by decide
-private theorem g_true_1024 : (List.range 64).all (fun k => compare true (1024+k))=true := by decide
-private theorem g_true_1088 : (List.range 64).all (fun k => compare true (1088+k))=true := by decide
-private theorem g_true_1152 : (List.range 64).all (fun k => compare true (1152+k))=true := by decide
-private theorem g_true_1216 : (List.range 64).all (fun k => compare true (1216+k))=true := by decide
-private theorem g_true_1280 : (List.range 64).all (fun k => compare true (1280+k))=true := by decide
-private theorem g_true_1344 : (List.range 64).all (fun k => compare true (1344+k))=true := by decide
-private theorem g_true_1408 : (List.range 64).all (fun k => compare true (1408+k))=true := by decide
-private theorem g_true_1472 : (List.range 64).all (fun k => compare true (1472+k))=true := by decide
-private theorem g_true_1536 : (List.range 64).all (fun k => compare true (1536+k))=true := by decide
-private theorem g_true_1600 : (List.range 64).all (fun k => compare true (1600+k))=true := by decide
-private theorem g_true_1664 : (List.range 64).all (fun k => compare true (1664+k))=true := by decide
-private theorem g_true_1728 : (List.range 64).all (fun k => compare true (1728+k))=true := by decide
-private theorem g_true_1792 : (List.range 64).all (fun k => compare true (1792+k))=true := by decide
-private theorem g_true_1856 : (List.range 64).all (fun k => compare true (1856+k))=true := by decide
-private theorem g_true_1920 : (List.range 64).all (fun k => compare true (1920+k))=true := by decide
-private theorem g_true_1984 : (List.range 64).all (fun k => compare true (1984+k))=true := by decide
-private theorem g_true_2048 : (List.range 64).all (fun k => compare true (2048+k))=true := by decide
-private theorem g_true_2112 : (List.range 64).all (fun k => compare true (2112+k))=true := by decide
-private theorem g_true_2176 : (List.range 64).all (fun k => compare true (2176+k))=true := by decide
-private theorem g_true_2240 : (List.range 64).all (fun k => compare true (2240+k))=true := by decide
-private theorem g_true_2304 : (List.range 64).all (fun k => compare true (2304+k))=true := by decide
-private theorem g_true_2368 : (List.range 64).all (fun k => compare true (2368+k))=true := by decide
-private theorem g_true_2432 : (List.range 64).all (fun k => compare true (2432+k))=true := by decide
-private theorem g_true_2496 : (List.range 64).all (fun k => compare true (2496+k))=true := by decide
-private theorem g_true_2560 : (List.range 64).all (fun k => compare true (2560+k))=true := by decide
-private theorem g_true_2624 : (List.range 64).all (fun k => compare true (2624+k))=true := by decide
-private theorem g_true_2688 : (List.range 64).all (fun k => compare true (2688+k))=true := by decide
-private theorem g_true_2752 : (List.range 64).all (fun k => compare true (2752+k))=true := by decide
-private theorem g_true_2816 : (List.range 64).all (fun k => compare true (2816+k))=true := by decide
-private theorem g_true_2880 : (List.range 64).all (fun k => compare true (2880+k))=true := by decide
-private theorem g_true_2944 : (List.range 64).all (fun k => compare true (2944+k))=true := by decide
-private theorem g_true_3008 : (List.range 64).all (fun k => compare true (3008+k))=true := by decide
-private theorem g_true_3072 : (List.range 64).all (fun k => compare true (3072+k))=true := by decide
-private theorem g_true_3136 : (List.range 64).all (fun k => compare true (3136+k))=true := by decide
-private theorem g_true_3200 : (List.range 64).all (fun k => compare true (3200+k))=true := by decide
-private theorem g_true_3264 : (List.range 64).all (fun k => compare true (3264+k))=true := by decide
-private theorem g_true_3328 : (List.range 64).all (fun k => compare true (3328+k))=true := by decide
-private theorem g_true_3392 : (List.range 64).all (fun k => compare true (3392+k))=true := by decide
-private theorem g_true_3456 : (List.range 64).all (fun k => compare true (3456+k))=true := by decide
-private theorem g_true_3520 : (List.range 64).all (fun k => compare true (3520+k))=true := by decide
-private theorem g_true_3584 : (List.range 64).all (fun k => compare true (3584+k))=true := by decide
-private theorem g_true_3648 : (List.range 64).all (fun k => compare true (3648+k))=true := by decide
-private theorem g_true_3712 : (List.range 64).all (fun k => compare true (3712+k))=true := by decide
-private theorem g_true_3776 : (List.range 64).all (fun k => compare true (3776+k))=true := by decide
-private theorem g_true_3840 : (List.range 64).all (fun k => compare true (3840+k))=true := by decide
-private theorem g_true_3904 : (List.range 64).all (fun k => compare true (3904+k))=true := by decide
-private theorem g_true_3968 : (List.range 64).all (fun k => compare true (3968+k))=true := by decide
-private theorem g_true_4032 : (List.range 64).all (fun k => compare true (4032+k))=true := by decide
+private theorem g_false_0 : (List.range 64).all (fun k => compare false (0+k))=true := by decide +kernel
+private theorem g_false_64 : (List.range 64).all (fun k => compare false (64+k))=true := by decide +kernel
+private theorem g_true_0 : (List.range 64).all (fun k => compare true (0+k))=true := by decide +kernel
+private theorem g_true_64 : (List.range 64).all (fun k => compare true (64+k))=true := by decide +kernel
+private theorem g_true_128 : (List.range 64).all (fun k => compare true (128+k))=true := by decide +kernel
+private theorem g_true_192 : (List.range 64).all (fun k => compare true (192+k))=true := by decide +kernel
+private theorem g_true_256 : (List.range 64).all (fun k => compare true (256+k))=true := by decide +kernel
+private theorem g_true_320 : (List.range 64).all (fun k => compare true (320+k))=true := by decide +kernel
+private theorem g_true_384 : (List.range 64).all (fun k => compare true (384+k))=true := by decide +kernel
+private theorem g_true_448 : (List.range 64).all (fun k => compare true (448+k))=true := by decide +kernel
+private theorem g_true_512 : (List.range 64).all (fun k => compare true (512+k))=true := by decide +kernel
+private theorem g_true_576 : (List.range 64).all (fun k => compare true (576+k))=true := by decide +kernel
+private theorem g_true_640 : (List.range 64).all (fun k => compare true (640+k))=true := by decide +kernel
+private theorem g_true_704 : (List.range 64).all (fun k => compare true (704+k))=true := by decide +kernel
+private theorem g_true_768 : (List.range 64).all (fun k => compare true (768+k))=true := by decide +kernel
+private theorem g_true_832 : (List.range 64).all (fun k => compare true (832+k))=true := by decide +kernel
+private theorem g_true_896 : (List.range 64).all (fun k => compare true (896+k))=true := by decide +kernel
+private theorem g_true_960 : (List.range 64).all (fun k => compare true (960+k))=true := by decide +kernel
+private theorem g_true_1024 : (List.range 64).all (fun k => compare true (1024+k))=true := by decide +kernel
+private theorem g_true_1088 : (List.range 64).all (fun k => compare true (1088+k))=true := by decide +kernel
+private theorem g_true_1152 : (List.range 64).all (fun k => compare true (1152+k))=true := by decide +kernel
+private theorem g_true_1216 : (List.range 64).all (fun k => compare true (1216+k))=true := by decide +kernel
+private theorem g_true_1280 : (List.range 64).all (fun k => compare true (1280+k))=true := by decide +kernel
+private theorem g_true_1344 : (List.range 64).all (fun k => compare true (1344+k))=true := by decide +kernel
+private theorem g_true_1408 : (List.range 64).all (fun k => compare true (1408+k))=true := by decide +kernel
+private theorem g_true_1472 : (List.range 64).all (fun k => compare true (1472+k))=true := by decide +kernel
+private theorem g_true_1536 : (List.range 64).all (fun k => compare true (1536+k))=true := by decide +kernel
+private theorem g_true_1600 : (List.range 64).all (fun k => compare true (1600+k))=true := by decide +kernel
+private theorem g_true_1664 : (List.range 64).all (fun k => compare true (1664+k))=true := by decide +kernel
+private theorem g_true_1728 : (List.range 64).all (fun k => compare true (1728+k))=true := by decide +kernel
+private theorem g_true_1792 : (List.range 64).all (fun k => compare true (1792+k))=true := by decide +kernel
+private theorem g_true_1856 : (List.range 64).all (fun k => compare true (1856+k))=true := by decide +kernel
+private theorem g_true_1920 : (List.range 64).all (fun k => compare true (1920+k))=true := by decide +kernel
+private theorem g_true_1984 : (List.range 64).all (fun k => compare true (1984+k))=true := by decide +kernel
+private theorem g_true_2048 : (List.range 64).all (fun k => compare true (2048+k))=true := by decide +kernel
+private theorem g_true_2112 : (List.range 64).all (fun k => compare true (2112+k))=true := by decide +kernel
+private theorem g_true_2176 : (List.range 64).all (fun k => compare true (2176+k))=true := by decide +kernel
+private theorem g_true_2240 : (List.range 64).all (fun k => compare true (2240+k))=true := by decide +kernel
+private theorem g_true_2304 : (List.range 64).all (fun k => compare true (2304+k))=true := by decide +kernel
+private theorem g_true_2368 : (List.range 64).all (fun k => compare true (2368+k))=true := by decide +kernel
+private theorem g_true_2432 : (List.range 64).all (fun k => compare true (2432+k))=true := by decide +kernel
+private theorem g_true_2496 : (List.range 64).all (fun k => compare true (2496+k))=true := by decide +kernel
+private theorem g_true_2560 : (List.range 64).all (fun k => compare true (2560+k))=true := by decide +kernel
+private theorem g_true_2624 : (List.range 64).all (fun k => compare true (2624+k))=true := by decide +kernel
+private theorem g_true_2688 : (List.range 64).all (fun k => compare true (2688+k))=true := by decide +kernel
+private theorem g_true_2752 : (List.range 64).all (fun k => compare true (2752+k))=true := by decide +kernel
+private theorem g_true_2816 : (List.range 64).all (fun k => compare true (2816+k))=true := by decide +kernel
+private theorem g_true_2880 : (List.range 64).all (fun k => compare true (2880+k))=true := by decide +kernel
+private theorem g_true_2944 : (List.range 64).all (fun k => compare true (2944+k))=true := by decide +kernel
+private theorem g_true_3008 : (List.range 64).all (fun k => compare true (3008+k))=true := by decide +kernel
+private theorem g_true_3072 : (List.range 64).all (fun k => compare true (3072+k))=true := by decide +kernel
+private theorem g_true_3136 : (List.range 64).all (fun k => compare true (3136+k))=true := by decide +kernel
+private theorem g_true_3200 : (List.range 64).all (fun k => compare true (3200+k))=true := by decide +kernel
+private theorem g_true_3264 : (List.range 64).all (fun k => compare true (3264+k))=true := by decide +kernel
+private theorem g_true_3328 : (List.range 64).all (fun k => compare true (3328+k))=true := by decide +kernel
+private theorem g_true_3392 : (List.range 64).all (fun k => compare true (3392+k))=true := by decide +kernel
+private theorem g_true_3456 : (List.range 64).all (fun k => compare true (3456+k))=true := by decide +kernel
+private theorem g_true_3520 : (List.range 64).all (fun k => compare true (3520+k))=true := by decide +kernel
+private theorem g_true_3584 : (List.range 64).all (fun k => compare true (3584+k))=true := by decide +kernel
+private theorem g_true_3648 : (List.range 64).all (fun k => compare true (3648+k))=true := by decide +kernel
+private theorem g_true_3712 : (List.range 64).all (fun k => compare true (3712+k))=true := by decide +kernel
+private theorem g_true_3776 : (List.range 64).all (fun k => compare true (3776+k))=true := by decide +kernel
+private theorem g_true_3840 : (List.range 64).all (fun k => compare true (3840+k))=true := by decide +kernel
+private theorem g_true_3904 : (List.range 64).all (fun k => compare true (3904+k))=true := by decide +kernel
+private theorem g_true_3968 : (List.range 64).all (fun k => compare true (3968+k))=true := by decide +kernel
+private theorem g_true_4032 : (List.range 64).all (fun k => compare true (4032+k))=true := by decide +kernel
 
 private theorem localize {p : Nat→Bool} {a k : Nat}
     (ok : (List.range 64).all (fun j => p (a+j))=true) (lo : a≤k) (hi : k<a+64) : p k=true := by
