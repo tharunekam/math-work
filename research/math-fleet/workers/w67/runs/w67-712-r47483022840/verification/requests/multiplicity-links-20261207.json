@@ -1,0 +1,123 @@
+{
+  "id": "w67-multiplicity-links-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "3823acc72c85eef7280d56b38b8ab7a6001f48eb",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": []
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupDensity",
+      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
+      "imports_in_run": [
+        "FleetHelpers.BlowupCount"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtension",
+      "git_blob": "b9e915cbf5dc1bb22536e52f51332d8705725bc9",
+      "imports_in_run": [
+        "FleetHelpers.BlowupCount"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DoubleFiber",
+      "git_blob": "ec9dd86fc77eb41e41579f81895ec4f65d5d9c6b",
+      "imports_in_run": [
+        "FleetHelpers.LinkExtension"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionCount",
+      "git_blob": "02e1a7adbb54a50464915ef60a988357f8ca897c",
+      "imports_in_run": [
+        "FleetHelpers.DoubleFiber"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionRegistered",
+      "git_blob": "ce7009eddb1b1e1d677da0d77de3a646f75582fb",
+      "imports_in_run": [
+        "FleetHelpers.LinkExtensionCount",
+        "FleetHelpers.BlowupDensity"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "git_blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkCount",
+      "git_blob": "bd1aa3a779ae49b57cff722426e2b6ffe8d071d6",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink",
+        "FleetHelpers.DoubleFiber"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLinkInternal",
+      "git_blob": "8e778b5744c3300fe831c75a92526161f5d9d0ff",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLinkCount",
+        "FleetHelpers.LinkExtensionRegistered"
+      ]
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.MultiplicityLink.uniform",
+    "FleetHelpers.MultiplicityLink.clique_free",
+    "FleetHelpers.MultiplicityLink.lift_subset",
+    "FleetHelpers.MultiplicityLink.internal_mem",
+    "FleetHelpers.MultiplicityLink.mixed_mem",
+    "FleetHelpers.MultiplicityLink.finite_bound",
+    "FleetHelpers.MultiplicityLink.internalLift_subset",
+    "FleetHelpers.MultiplicityLink.internalLift_free",
+    "FleetHelpers.MultiplicityLink.internal_count",
+    "FleetHelpers.MultiplicityLink.finite_with_internal",
+    "FleetHelpers.MultiplicityLink.registered"
+  ],
+  "scope": "Candidate finite lower bound, not a kernel result or an explicit limiting density. The new source paths are disjoint from the foreground finite and weighted proofs. Reuse matching dependency receipts when possible. Build on the upstream Mathlib signature, not the core-only replay.",
+  "native_transport": {
+    "immutable_bootstrap_commit": "9071479cec208abe2060900d277cd207823576c8",
+    "curl_exit": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\n",
+    "bootstrap_exit": null,
+    "compiler_exit": null,
+    "axiom_reports": null,
+    "configured_proxy_or_git_mirror_found": false
+  },
+  "existing_runs_checked": [
+    47817529454,
+    47834728075,
+    47844048159,
+    47835734769,
+    47736836721,
+    47745642225
+  ],
+  "existing_runs_observation": "All queued with no artifacts; no duplicate native job dispatched. No new official 4.33.1 receipt observed. 71 old pin records unchanged; the live core manifest contains 86 modules and 583 audits (blob 03159da877ea72ff0c31fb82bb7cfd24fe45e6d2).",
+  "next": "Replay the three new Mathlib modules in dependency order, capture genuine per-module exits/stdout/axioms, repair any actual errors, then formalize the finite-to-limit transfer using the established density existence theorem. Do not add the Mathlib modules to the core-only manifest."
+}
