@@ -11,6 +11,8 @@ On the right, the first five cell words are 65535, 43690, 43690, 52428, and 4626
 | `Rule30DeepCut.true_53450`, `Rule30DeepCut.true_53451` | The two physical left diagonals have the stated absolute-phase values at every time from 71,609 onward. |
 | `Rule30SeedFlux.actual_left` | The true 53,451-pair left Green sum vanishes at every output phase. |
 | `Rule30TrueRight.actual_right` | The true three-pair right Green sum vanishes at every output phase. |
+| `Rule30SeedFlux.settled_physical` | Every sampled column through index 53,562 agrees with the real unbounded singleton at every age from 71,609 onward. |
+| `Rule30SeedFlux.actual_both` | Both finite sums vanish on the same physical singleton at every output phase. |
 
 The scalar estimate for the strictly interior terms in the center-density conjecture remains open.
 

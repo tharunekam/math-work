@@ -10,7 +10,9 @@
     "Rule30DeepCut.true_53450",
     "Rule30DeepCut.true_53451",
     "Rule30SeedFlux.actual_left",
-    "Rule30TrueRight.actual_right"
+    "Rule30TrueRight.actual_right",
+    "Rule30SeedFlux.settled_physical",
+    "Rule30SeedFlux.actual_both"
   ],
   "scope": "The cyclic Green pair contributions of each of the two actual singleton flanks vanish in every phase. Large-time strict-interior degree control and the density conjecture are open.",
   "directed": [
@@ -1965,6 +1967,40 @@
       "stdout": "'Rule30TrueRight.trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30TrueRight.actual_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "exit": 0,
       "wall_seconds": 1.454
+    },
+    {
+      "source": "SettledPhysical.lean",
+      "sha256": "f071e784bd479a144397693d73d8403f87b0a548c77863a16a46d0313c6602e4",
+      "blob": "d14bc2d905378b0c98f22b7835e9e6c7065d3f67",
+      "command": [
+        "/workspace/scratch/67dd7de704d1/five-colour-local/toolchain/bin/lean",
+        "-j1",
+        "-M1600",
+        "-DwarningAsError=true",
+        "-o",
+        "SettledPhysical.olean",
+        "SettledPhysical.lean"
+      ],
+      "stdout": "'Rule30SeedFlux.settled_physical_of_return' depends on axioms: [propext, Quot.sound]\n",
+      "exit": 0,
+      "wall_seconds": 1.821
+    },
+    {
+      "source": "ActualSingletonStrips.lean",
+      "sha256": "11a0c06c204ce54a6e368ec106f327610386b932e649f9b7e428ebd90fa8b604",
+      "blob": "10cc707f1bcef17e2ec5019a2b97a25f3c3ddafb",
+      "command": [
+        "/workspace/scratch/67dd7de704d1/five-colour-local/toolchain/bin/lean",
+        "-j1",
+        "-M1600",
+        "-DwarningAsError=true",
+        "-o",
+        "ActualSingletonStrips.olean",
+        "ActualSingletonStrips.lean"
+      ],
+      "stdout": "'Rule30SeedFlux.settled_physical' depends on axioms: [propext, Quot.sound]\n'Rule30SeedFlux.actual_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0,
+      "wall_seconds": 1.633
     }
   ]
 }

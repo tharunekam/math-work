@@ -34,7 +34,7 @@ def main():
                    "DeepRun", "PackedOrbit", "LeftSeed", "SeedFluxBasics", "SeedFluxLeft",
                    *names, "ActualSilentLeft", "DyadicAnd", "EdgeForcing", "InteriorCenter",
                    "NewtonFrontier", "NewtonMasks", "NewtonOrbit", "NewtonPhysical",
-                   "ActualSilentRight"]
+                   "ActualSilentRight", "SettledPhysical", "ActualSingletonStrips"]
         env = dict(os.environ, LEAN_PATH=str(work))
         for name in modules:
             filename = name + ".lean"
@@ -54,11 +54,14 @@ def main():
             print(name, verdict.returncode, flush=True)
             expected_names = re.findall(r"^#print axioms (\S+)", target.read_text(), re.M)
             audits = re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", diag)
-            if (verdict.returncode or [n for n, _ in audits] != expected_names or
+            obj = work / (name + ".olean")
+            if (verdict.returncode or not obj.is_file() or obj.stat().st_size == 0 or
+                    [n for n, _ in audits] != expected_names or
                     any(a and not set(a.split(", ")) <= {"propext", "Quot.sound", "Classical.choice"} for _, a in audits) or
                     any(item in diag for item in ("warning:", "error:", "sorryAx"))):
                 raise RuntimeError(filename + "\n" + diag)
-            checks.append({"file": filename, "sha256": digest, "command": cmd, "exit": 0, "stdout": diag})
+            checks.append({"file": filename, "sha256": digest, "command": cmd, "exit": 0, "stdout": diag,
+                           "olean_sha256": hashlib.sha256(obj.read_bytes()).hexdigest()})
     if args.output:
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "receipt.json").write_text(json.dumps({"lean":version,"checks":checks}, indent=2)+"\n")
