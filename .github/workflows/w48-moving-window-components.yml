@@ -7,6 +7,8 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/TaperedAutocorrelation.lean
       - research/lefttosolve/Erdos41.erdos_41/ClampedCubicRun.lean
       - research/lefttosolve/Erdos41.erdos_41/ClampedPhysicalShortfall.lean
+      - research/lefttosolve/Erdos41.erdos_41/PrincipalPeakResidues.lean
+      - research/lefttosolve/Erdos41.erdos_41/verify_shifted_cubic_budget.js
       - research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
 permissions:
   contents: read
@@ -26,12 +28,16 @@ jobs:
             /research/lefttosolve/Erdos41.erdos_41/TaperedAutocorrelation.lean
             /research/lefttosolve/Erdos41.erdos_41/ClampedCubicRun.lean
             /research/lefttosolve/Erdos41.erdos_41/ClampedPhysicalShortfall.lean
+            /research/lefttosolve/Erdos41.erdos_41/PrincipalPeakResidues.lean
+            /research/lefttosolve/Erdos41.erdos_41/verify_shifted_cubic_budget.js
             /research/lefttosolve/Erdos41.erdos_41/check_frontier_modules.py
             /research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
             /research/lefttosolve/Erdos41.erdos_41/receipts/clamped-cubic-windows.json
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Cross-check each individual rank pair
-        run: node research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
+        run: |
+          node research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
+          node research/lefttosolve/Erdos41.erdos_41/verify_shifted_cubic_budget.js
       - name: Check the autocorrelation, rank extraction and counting conversion
         run: |
           set -euo pipefail
@@ -42,7 +48,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
           checker=$("$HOME/.elan/bin/elan" which lean)
           cd research/lefttosolve/Erdos41.erdos_41
-          python3 check_frontier_modules.py TaperedAutocorrelation ClampedPhysicalShortfall \
+          python3 check_frontier_modules.py TaperedAutocorrelation ClampedPhysicalShortfall PrincipalPeakResidues \
             --lean "$checker" --memory 1600 --build-dir "$RUNNER_TEMP/window-core" \
             | tee "$RUNNER_TEMP/window-core.jsonl"
       - name: Keep source hashes, compiler output and exit codes
