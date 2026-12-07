@@ -1,0 +1,26 @@
+{
+  "run": 47714067360,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47714067360",
+  "head": "f03d5dd4d93e311bc3d1a0e5f779bbbccf81a67d",
+  "workflow": ".github/workflows/w50-retained-joined-geometry.yml",
+  "conclusion": "success",
+  "completed_at": "2026-12-07T04:47:49Z",
+  "artifacts": [
+    {
+      "id": 16030357225,
+      "name": "w50-retained-joined-geometry",
+      "sha256": "sha256:62d6eb3534357349c2ac19013fd31115a58f30809de8db74791081207907367c"
+    }
+  ],
+  "jobs": [
+    {
+      "job": 146286127907,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47714067360/job/146286127907",
+      "status": "success",
+      "version": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "full_job_log_sha256": "27f2e04f082a0de433cb84e711b62d7b4aff8448884bf76e53129cc2e0226271",
+      "declaration_count": 5,
+      "checker_transcript": "##[group]Run set -euo pipefail\nset -euo pipefail\ncd formal\npacket=\"$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132\"\ngit -C ../evidence rev-parse HEAD\ntest \"$(cat lean-toolchain)\" = leanprover/lean4:v4.33.1\nexport ELAN_TOOLCHAIN=\"$(cat lean-toolchain)\"\nlean --version\nexport LEAN_PATH=\"$(lake env printenv LEAN_PATH)\"\npython \"$packet/certificates/assemble_nine_ten.py\" \"$packet/certificates/retained-joined-inputs.json\" \"$RUNNER_TEMP/nine-ten\" \"$packet\" --retained-join | tee \"$GITHUB_WORKSPACE/assembly.log\"\nmkdir \"$GITHUB_WORKSPACE/verified\"\ncp \"$RUNNER_TEMP/nine-ten/RetainedJoinedGeometry.\"* \"$GITHUB_WORKSPACE/verified/\"\ncp \"$packet/certificates/retained-joined-inputs.json\" \"$GITHUB_WORKSPACE/verified/\"\ncp \"$GITHUB_WORKSPACE/assembly.log\" \"$GITHUB_WORKSPACE/verified/\"\nlean --version > \"$GITHUB_WORKSPACE/verified/lean-version.txt\"\ngit -C ../evidence rev-parse HEAD > \"$GITHUB_WORKSPACE/verified/worker-source.txt\"\nshell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\nenv:\n  GH_TOKEN: ***\n##[endgroup]\nf03d5dd4d93e311bc3d1a0e5f779bbbccf81a67d\nLean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\nw50-realized-six-geometry run=47535095833 commit=9a45df90509f30f0c48910ed4435dc08bbe0da73 ZIP=72d2ea8c91c6f79ab6b4d4fa8e33aa19f3d3889b16bf76377946b8c8122cbd87\nRetained classifier restored with 1955 private sources and 7893 compiled facets\nw50-git-111-traditional-and-modular run=47557699978 commit=385499fdce772ede8df7d08b1eae1c8d809a4dc8 ZIP=e4bb9ce4fc1a7df07d7e03a7aa637c19a0f5931c318299d65d5aa4425f8b5aed\n+ lean -j1 -o RetainedSixPublicClassification.olean RetainedSixPublicClassification.lean \nsource SHA256 ba1be98b8d650064a2c9109dbd6f00578fb10c1856ba39464c02d9176175e2cb\n'Erdos132.Coverage.RetainedSixPublicClassification.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\nAxiom audit passed for RetainedSixPublicClassification.lean\nLean exit 0\n+ lean -j1 -o RetainedSixPublicIsolated.olean RetainedSixPublicIsolated.lean \nsource SHA256 9f3f5b46fde45d013cc546741702e7fb89e50fa34b700f7908ae3c8b7b27d53d\n'Erdos132.Coverage.RetainedSixPublicIsolated.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\nAxiom audit passed for RetainedSixPublicIsolated.lean\nLean exit 0\n+ lean -j1 -o RetainedJoinedGeometry.olean RetainedJoinedGeometry.lean \nsource SHA256 e62d82bb64fd03762a7cf9c4141b1f374e3be795a1957951d02849e445ee8fc1\n'Erdos132.RetainedJoinedGeometry.checked_joins' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RetainedJoinedGeometry.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RetainedJoinedGeometry.nine_and_ten' depends on axioms: [propext, Classical.choice, Quot.sound]\nAxiom audit passed for RetainedJoinedGeometry.lean\nLean exit 0\n"
+    }
+  ]
+}
