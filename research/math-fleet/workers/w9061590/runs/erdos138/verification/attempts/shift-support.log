@@ -1,0 +1,59 @@
+To https://github.com/tharunekam/math-work.git
+   7ff925e..8a75bb4  8a75bb4fb1a1a4eb64aa60b2172bc1df0c9b53f3 -> research/math-fleet/w9061590
+PUSHED 8a75bb4fb1a1a4eb64aa60b2172bc1df0c9b53f3 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/research/Modulated.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/Spectrum.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/Telescope.lean']
+
+Spectrum 0 
+To https://github.com/tharunekam/math-work.git
+   38cc5d6..cf67f4e  cf67f4e3355aba281c143b84d1ef2f90d250ae69 -> research/math-fleet/w9061590
+PUSHED cf67f4e3355aba281c143b84d1ef2f90d250ae69 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/Spectrum-b3bede63a0ab.json']
+
+cf67f4e3355aba281c143b84d1ef2f90d250ae69
+Modulated 1 Modulated.lean:351:52: error: unsolved goals
+p : ℕ
+inst✝ : NeZero p
+f : ZMod p → ZMod p → ℂ
+⊢ (↑p ^ 2).re / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).re - -(↑p ^ 2).im / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).im =
+    (↑p ^ 2)⁻¹ * ∑ x, ∑ i, (f x i).re
+Modulated.lean:355:52: error: unsolved goals
+p : ℕ
+inst✝ : NeZero p
+f : ZMod p → ZMod p → ℂ
+⊢ (↑p ^ 2).re / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).im + -(↑p ^ 2).im / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).re =
+    (↑p ^ 2)⁻¹ * ∑ x, ∑ i, (f x i).im
+Modulated.lean:386:63: error: unsolved goals
+p : ℕ
+inst✝ : NeZero p
+s : ℕ
+c : Fin s → ZMod p
+u : ZMod p → ℝ
+g : Fin s → ZMod p → ℝ
+hg : ∀ (i : Fin s) (z : ZMod p), |g i z| ≤ 1
+i j : Fin s
+v w : ZMod p → ℝ
+hv : ∀ (z : ZMod p), |v z| ≤ 1
+hw : ∀ (z : ZMod p), |w z| ≤ 1
+ε : ℝ
+test : ∀ (h : Fin s → ZMod p → ℝ), (∀ (t : Fin s) (z : ZMod p), |h t z| ≤ 1) → |meanR (profile c u h)| ≤ ε
+h : Fin s → ZMod p → ℝ := fun t z => (g t z * if t = i then v z else 1) * if t = j then w z else 1
+hh : ∀ (t : Fin s) (z : ZMod p), |h t z| ≤ 1
+y r : ZMod p
+⊢ (∏ x,
+        if x = j then
+          if x = i then g x (y + c x * r) * (v (y + c x * r) * w (y + c x * r)) else g x (y + c x * r) * w (y + c x * r)
+        else if x = i then g x (y + c x * r) * v (y + c x * r) else g x (y + c x * r)) =
+      (∏ i, g i (y + c i * r)) * (v (y + c i * r) * w (y + c j * r)) ∨
+    u y = 0
+Modulated.lean:388:22: error: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [profile, h, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+Telescope 0 
+To https://github.com/tharunekam/math-work.git
+   cf67f4e..7d2e9c6  7d2e9c63595c7a317742eac4c8219b63f44a1e51 -> research/math-fleet/w9061590
+PUSHED 7d2e9c63595c7a317742eac4c8219b63f44a1e51 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/Telescope-98b6f2f4f83d.json']
+
+7d2e9c63595c7a317742eac4c8219b63f44a1e51
