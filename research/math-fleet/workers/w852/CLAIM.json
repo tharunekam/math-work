@@ -10,5 +10,706 @@
   "working_base": "3d9c22c1cc71cf92ae8f4450d07be1be4be29d47",
   "upstream_base": "cf472618b14dee3ed459c3421924c73fc4228b7e",
   "operations_key": "lefttosolve:Erdos601.erdos_601",
-  "deconfliction": "DECONFLICTION.json"
+  "deconfliction": "DECONFLICTION.json",
+  "phase": "verify",
+  "canonical_proof_verified": false,
+  "upstream_pr": null,
+  "proof_progress": "All countable ordinals have been classified for the graph predicate. At any limit ordinal, deleting the countable remainder preserves the predicate in both directions. In addition, negative instances at an omega power propagate across all finite increments in its exponent. The new sources passed auxiliary Lean 4.36.0 tests with documented imported results. The official 4.33.1 audit of these new modules is pending. The general value at arbitrary uncountable multiples remains unresolved. A negative instance at any nonzero additively principal κ propagates throughout [κ,κ·ω^ω), including the explicit implication for the EHM boundary. If the EHM boundary λ=ω₁^(ω+2) is negative, positivity among limit β<ω₁^(ω+ω) is equivalent to β<λ. This follows from negative propagation throughout [κ,κ·ord(cof κ)^ω) for principal κ of infinite regular cofinality. Every rayless graph with carrier type ≥λ realizes every proper ordinal below λ. On λ both possible spectra have supremum λ. An open spectrum characterizes a counterexample exactly. For every limit ordinal α, the partition relation now holds for all graphs on α with countable neighborhoods. For an unrestricted negative graph on the EHM boundary, every uncountable family of rows of size ω₁^(ω+1) induces a ray in the row-interaction graph. The locally countable relation is now classified for all α, including successors: α mod ω₁ must be 0, 1, or a limit. A rayless negative witness at a principal limit retains full order type after every finite iteration of deleting countable-degree vertices.",
+  "operations_claim": {
+    "sha": "889dcd654678f6266557ce2ffa05000e8e72422f",
+    "tree": "a9e1c0f830f00d8f9e382d2b21c179d4de632e45",
+    "branch": "agent-operations",
+    "rec": {
+      "phase": "work",
+      "generation": 1,
+      "run_id": "w852-erdos601-20261205t2315z",
+      "opened_at": "2026-12-05T23:15:24Z",
+      "expires_at": "2026-12-06T00:45:24.000Z",
+      "reason": "W852 owns the $500 Erdős 601 root ordinal classification after the current worker, upstream/fork and signed-priority checks.",
+      "checkpoint": {
+        "commit": "9e39bb49410289d2490e25c3ae0d28b9b14b80e0",
+        "path": "research/math-fleet/workers/w852/CLAIM.json"
+      }
+    }
+  },
+  "post_claim_refs": {
+    "new": [
+      "refs/heads/research/math-fleet/w852"
+    ],
+    "worker_head": "9e39bb49410289d2490e25c3ae0d28b9b14b80e0"
+  },
+  "checks": {
+    "native_workflow": ".github/workflows/w852-ordinal.yml",
+    "exact_formal_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source_placeholders": 0,
+    "strict_verdict": null,
+    "original_run": 47582596372,
+    "locally_finite_source": "d3b755af4802ecdf5d2f30e0ba8042bc525d2964",
+    "finite_degree_refinement": "blocks/refinements/ThinGoodColumns.lean",
+    "refinement_verdict": null,
+    "candidate_at_omega_times_nat": "blocks/refinements/FiniteOmegaOrdinal.lean",
+    "previous_native_gates": [
+      47582596372,
+      47586193361
+    ],
+    "omega_squared_source": "bb99d79b8e47cd5bfa141ebf28634fd0939b4fe5",
+    "omega_squared_files": {
+      "OmegaSquared.lean": "54e077f50fb5bb6cda2fa462324b2d3cec965429",
+      "PlaneLimit.lean": "eb45f601e38fb559e1ce09f24c9b2c8c3bdd88c4",
+      "PlaneRound.lean": "f09a3eff9cfebb37bd2fe43d3dc509e22b57fe9b",
+      "PlaneStep.lean": "e121c99ccaacfda8f39e725f2f1dc4b6f757fb94",
+      "RankTree.lean": "84a817293ae8d2f682da03e1f9d841080b2ab1bc",
+      "RayReservoir.lean": "321a2ac3b73059217b69f0a057e325d0036a194a",
+      "ReservoirChoice.lean": "2bbd4045a2dc7ce5d216626914960c5ccd18203d"
+    },
+    "superseded_native_gate": 47584044139,
+    "reservoir_native_verdict": null,
+    "first_native_diagnostics": [
+      47582596372,
+      47586193361
+    ],
+    "first_error": "The only primary graph error was rewriting a state-tip equality to a fresh neighbor; the canonical library target also required building the named utility and invoking Lean on its numeric source file.",
+    "ranked_requests": "ranked/RankedRequests.lean",
+    "indexed_map_native": {
+      "modules": 9,
+      "audits": 28,
+      "axiom_free": 5,
+      "receipt": "verification/indexed-maps-28/receipt.json",
+      "previous_verified_checkpoint": "4174c86e2d4936b806e5c5c2ccd555aeebbd3c5a"
+    },
+    "countable_remainder_and_negative_intervals": {
+      "latest_source": "451888c2f89433ec71b668acca8825f9869d0cd1",
+      "modules": [
+        "ShortTailGraphReflection",
+        "UncountablePartCriterion",
+        "SuccessorStar",
+        "OrdinalClassificationReduction",
+        "FinalSegmentPartition",
+        "GraphRows",
+        "NatLexSubsetType",
+        "OmegaProductReflection",
+        "PrincipalIntervalReflection",
+        "UniformLexRows",
+        "RestrictedLexRows",
+        "SmallIndexOrdinalProduct",
+        "CofinalityIntervalReflection",
+        "CofinalityEndpoint",
+        "RegularCofinalityPropagation",
+        "EHMBoundaryInterval",
+        "IndependentSpectrum",
+        "RowInteraction",
+        "UncountableReservoirs",
+        "AllUncountableRows",
+        "LocallyCountableOrdinalBlocks",
+        "LocallyCountableOrdinals",
+        "LocallyCountableClassification",
+        "UncountableDegreeCore"
+      ],
+      "receipt": "verification/ordinal-quotient-and-intervals/auxiliary.json",
+      "exact_status": "PENDING",
+      "full_statement_classified": false,
+      "research_pr": {
+        "repo": "tharunekam/math-work",
+        "number": 406,
+        "url": "https://github.com/tharunekam/math-work/pull/406",
+        "head": "2590f0018323f3da8da215bb652631c210829e49",
+        "native_run": 47767209325,
+        "native_job": 146455033485,
+        "exact_status": "QUEUED"
+      }
+    }
+  },
+  "ranked_sweep": {
+    "source": "ranked/RankedSweep.lean",
+    "historical_checker": "verification/47587904592/result.json",
+    "accepted_modules": [
+      "Ray",
+      "RayReservoir",
+      "ReservoirChoice",
+      "PlaneStep"
+    ],
+    "remaining": "Limit realization and tree-to-ordinal instantiation; new source awaits native verification."
+  },
+  "native_graded_modules": {
+    "source": "c632a3df48e43807974df3c2db67ffb9c731c77e",
+    "run": 47621793541,
+    "verification": "verification/47621793541/result.json",
+    "modules": 11,
+    "declaration_audits": 32,
+    "registered_root_solved": false
+  },
+  "ranked_family_kernel_verified": {
+    "source": "659ebb82b4b53145eee466850b0eb27791cb4984",
+    "run": 47626020154,
+    "accepted_modules": 13,
+    "audits": 37,
+    "new_theorems": {
+      "OrdinalRay.RankedRequests.independent_positive_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OrdinalRay.RankedRequests.independent_positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "receipt": "verification/47626020154/result.json"
+  },
+  "registered_finite_multiple": {
+    "theorem": "OrdinalRay.at_omega_times_nat",
+    "statement": "For every natural k, Erdos601.HasPathOrIndepSetOfType (ω * k).",
+    "source": "d3ba2bcf1914e2d681335c98f25963fc05b4cf68",
+    "run": 47635792085,
+    "job": 146038532109,
+    "receipt": "verification/47635792085/result.json",
+    "module": {
+      "source_commit": "d3ba2bcf1914e2d681335c98f25963fc05b4cf68",
+      "canonical_base": "cf472618b14dee3ed459c3421924c73fc4228b7e",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "FiniteOmegaOrdinal.olean",
+        "FiniteOmegaOrdinal.lean"
+      ],
+      "module": "FiniteOmegaOrdinal",
+      "source_sha256": "c1da620428917e653b5d28efc36d8fcbe8afd564349a0fa097bbff4fba58f1d6",
+      "stdout_sha256": "51879c9449f11a14c82870fbc50b7b65a99d6fa91ae910e65a46f46f56d4d139",
+      "exit": 0,
+      "audits": {
+        "OrdinalRay.at_omega_times_nat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "expected": [
+        "OrdinalRay.at_omega_times_nat"
+      ],
+      "accepted": true
+    },
+    "full_root": false
+  },
+  "registered_omega_squared": {
+    "source": "6c9e939b8fc5a1e0fac5c5be0be8292f108ab8f7",
+    "job": 146066150550,
+    "run": 47644484681,
+    "theorems": {
+      "OrdinalRay.embed_in_positive_plane": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OrdinalRay.at_omega_squared": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "status": "native accepted",
+    "root_completed": false,
+    "receipt": "verification/47644484681/result.json"
+  },
+  "research_pr": {
+    "number": 366,
+    "url": "https://github.com/tharunekam/math-work/pull/366",
+    "repo": "tharunekam/math-work",
+    "clean_head": "6a1d2363885f3f91cbb4d56b6742953ad3222050",
+    "native_origin": 47644484681,
+    "accepted_modules": 18,
+    "axiom_audits": 43,
+    "clean_replay": 47662951804,
+    "status": "MERGED",
+    "scope": "Mathematical families at ω*k and ω²; original problem 601 remains open.",
+    "merge_commit": "86627030d3efa4d6397e26bfdfbb8aa1373411ec",
+    "merged_at": "2026-12-06T19:58:53Z",
+    "clean_artifact": [
+      [
+        16005996742,
+        "sha256:556ec4630dd44735b0a1a036df995f3cabc366a6d95224c2a4e5868093c1cf71"
+      ]
+    ],
+    "main_blob_comparison": "18 of 18 correct; all 20 PR paths found"
+  },
+  "registered_initial_ordinals": {
+    "source": "ff906e0decc5b0521ea9b0e21972e733596e233f",
+    "run": 47652950339,
+    "job": 146092871295,
+    "receipt": "verification/47652950339/result.json",
+    "arbitrary_cardinal_universe": true,
+    "scope": "Every infinite initial ordinal, including singular cardinals, has the registered path-or-full-independent-set property.",
+    "checked_modules": [
+      {
+        "module": "InitialOrdinal",
+        "source_sha256": "e07ca051ffcbbabd907598b0975c9fa447584e4d59b77c35b65d588e7912ac6a",
+        "audits": {
+          "OrdinalRay.outside_finite_family": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OrdinalRay.at_initial_ordinal": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "LocallyFiniteColumns",
+        "source_sha256": "421ded452ac73ca3693b423783264fd9d8b485141301c4d798d7e6166111324e",
+        "audits": {
+          "OrdinalRay.simultaneous_countable_thinning": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OrdinalRay.component_countable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OrdinalRay.block_neighbors_countable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OrdinalRay.simultaneous_all_columns": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    ]
+  },
+  "infinite_cardinal_research_pr": {
+    "number": 370,
+    "url": "https://github.com/tharunekam/math-work/pull/370",
+    "base_research_pr": 366,
+    "clean_source": "ce1e23cb39d315bbff6ce1fab1a8562895b22ed1",
+    "native_witness": 47652950339,
+    "clean_replay": 47681971276,
+    "added_native_declarations": 6,
+    "status": "MERGED",
+    "target_branch": "main",
+    "base_research_pr_merged": "86627030d3efa4d6397e26bfdfbb8aa1373411ec",
+    "changed_files": 4,
+    "merge_commit": "c9e547c3ed0f230ca6c63a6d39b25d6705abec3e",
+    "merged_at": "2026-12-06T22:30:17Z",
+    "receipt": "1bbf3b0ca9f4e36013a61c4f096c9014ed9a9585",
+    "independently_hash_matched_files": 20,
+    "clean_audits": 49
+  },
+  "next_native": {
+    "general_source": "19aa32d3d71df419c2c157e2691e916d244873d6",
+    "full_linux": 47711848164,
+    "cardinal_layer_linux": 47711771743,
+    "windows_milestone_source": "5a194d4a04adb95968f28b87da421b9dd456485a",
+    "existing_canonical_countable": "proofs/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.H2.lean",
+    "original_1970_proof": "https://github.com/lefttosolve2/open-math-agents/pull/5299",
+    "goal": "Independent constructive proofs for reusable graph and set-theoretic lemmas, including unbounded families above the existing initial-segment theorem."
+  },
+  "countable_mapping_research_pr": {
+    "url": "https://github.com/tharunekam/math-work/pull/382",
+    "status": "SUBMITTED",
+    "research_repository": "tharunekam/math-work",
+    "base": "6b376fcff5cfd9d87c552b553dfc367e25d5bf65",
+    "head": "3b4a64513ea78b57e765980235e4302aae36bb6e",
+    "primary": "80363cccb26ee4f4025f1ac158709aef6faedaa8",
+    "native_worker_receipt": "ed07340a6744242b9c0141d4bb66c9111a91dd0e",
+    "clean_replay": "All nine source files were read back from the immutable PR head and rebuilt with warnings as errors. All 28 axiom audits passed; five were axiom-free.",
+    "declarations": 28,
+    "clean_native_exit": 0,
+    "structure": "Proper colorings for every countably enumerated directed set mapping on a well-order, independent color classes under an explicit pigeonhole hypothesis, and product selections.",
+    "upstream_problem": "Erdos601.erdos_601",
+    "upstream_root_status": "IN_PROGRESS",
+    "broader_candidate": {
+      "source_commit": "7c35db62f0e995afa6e9292f1a35b2cdfb4a7bc1",
+      "registered_predicate": "Erdos601.HasPathOrIndepSetOfType (κ.ord * β)",
+      "hypotheses": "ℵ₀ ≤ μ, Order.succ μ < κ, β.card ≤ μ",
+      "status": "Candidate with full-cardinal native verification pending",
+      "jobs": [
+        47724578857,
+        47724578841
+      ]
+    },
+    "initial_head": "557e7ecb00147bce9e937b71f2b27f201cb92f23",
+    "new_result": "diagonal_free_rows chooses full injective subrows with no directed edges across them under explicit boundedness, thinning, and forward-freedom hypotheses.",
+    "hosted_checks": [
+      47722919443,
+      47722925612
+    ],
+    "modules": 9,
+    "verified_head": "3b4a64513ea78b57e765980235e4302aae36bb6e"
+  },
+  "upstream_proof_step_reconciliation": {
+    "commit": "ebf656eb8d31ac184ff8b7a62c5d321875b510c7",
+    "path": "verification/upstream/2026-12-07-site-intakes.json",
+    "historical_deliveries": 5,
+    "current_exact_files": 4
+  },
+  "countable_ordinal_product_frontier": {
+    "fiberwise_source": "e6c6f61f66357dd84296846a990248c934b6e83a",
+    "fiberwise_receipt": "bd6f432378b6b357b1dec45ce042bd09e815abc6",
+    "fiberwise_audited_axioms": [],
+    "pending": [
+      "Graph-level finite products with the exact registered Erdős 601 predicate",
+      "Full-size rectangles between every pair of infinite sets under raylessness",
+      "Positive ordinal sums across arbitrary infinite initial ordinals",
+      "Small-order countable cover obstructions"
+    ],
+    "literature_note": "countable-colors-and-the-EHM-boundary.md",
+    "native_transfer_receipt": "verification/finite-lists-independent-copy-seven-modules.json",
+    "graph_transfer": {
+      "modules": 7,
+      "declarations": 13,
+      "commit": "2edfa43ef5b0023056364b0e09937797f11977f0",
+      "full_copy_of_finite_lists": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "monochromatic_order_product_research_pr": {
+      "pr": 393,
+      "repository": "tharunekam/math-work",
+      "url": "https://github.com/tharunekam/math-work/pull/393",
+      "source": "0374562e4313ea87fbc5c82c4dfcf484c2f3586a",
+      "head": "6656f134c7cbfd6179e41bf4e5609c576054effc",
+      "merge": "7688d5c623292f7c6a8cafd652e77ba60f016687",
+      "verified_files": [
+        {
+          "path": "research/lefttosolve/erdos-601/point-partitions/ConstantOrderCopy.lean",
+          "blob": "d94f228c8e39021c21f13b0943b609522b2cb58b",
+          "bytes": 2037
+        },
+        {
+          "path": "research/lefttosolve/erdos-601/point-partitions/FiberwiseLex.lean",
+          "blob": "205c1d68809ea34f6959159365bd03437b1ba79e",
+          "bytes": 2185
+        },
+        {
+          "path": "research/lefttosolve/erdos-601/point-partitions/README.md",
+          "blob": "3829f10529340b8a77ca0d871d69979134e4e2f3",
+          "bytes": 1275
+        },
+        {
+          "path": "research/lefttosolve/erdos-601/point-partitions/lean-toolchain",
+          "blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+          "bytes": 25
+        },
+        {
+          "path": "research/lefttosolve/erdos-601/point-partitions/verification/receipt.json",
+          "blob": "696888e788be8a9dcd460b47a6ede4959dee5645",
+          "bytes": 3253
+        }
+      ]
+    },
+    "finite_deletion_receipt": "verification/finite-block-translation.json",
+    "unequal_initial_sums": {
+      "mathematical_proof": "92b1a9444d817f2f5935d238f07aa8ffb9a9e7f2",
+      "status": "paper_proof_cardinal_and_graph_kernel_composition_pending"
+    },
+    "stage_native": {
+      "source_and_receipts": "293dd5f2106abab0598106b955a30aac64e0a431",
+      "homogeneous_ordinal_products": {
+        "theorems": 5,
+        "olean_bytes": 124216,
+        "pr": 397,
+        "source_head": "281be261ec496f71e689f062e69a2961deef9ca5",
+        "clean_prerequisites": "Two separately compiled clean prerequisites have the exact same object hashes as on the original accepted run.",
+        "isolated_rebuilds": "Two later cold native recompilations of the final module ended with signal 9 and no Lean diagnostic; a separate kernel-object replay is underway."
+      },
+      "successor_sharpness": {
+        "olean_bytes": 33336,
+        "receipt": "verification/successor-predecessor-map.json"
+      },
+      "simultaneous_rectangles": {
+        "receipt": "verification/finite-simultaneous-rectangles.json",
+        "commit": "b51b9a6272245ba8d6a2fdf82e7f7d3f208291eb",
+        "theorems": 3,
+        "axiom_free": 1,
+        "olean_sha256": "32d41fb1bd845c6dbb5500999b451ccad0ba757aa8ce99d53c1da7a8ed67b54d"
+      },
+      "arbitrary_initial_pair": {
+        "source": "009947f709e86f05b287a58dd060db998631150e",
+        "general_rectangle_source": "68b282ec81459f4f628dbd255401b25a7f151921",
+        "status": "Written without placeholders; awaiting kernel verification of the full dependency chain."
+      }
+    }
+  },
+  "reconciliation_20261207": {
+    "verified_boundary_backport": {
+      "research_pr": 399,
+      "branch_head": "4dedaaf52c3d2ced9faf526b79651cfad5ef7667",
+      "signed": 46951,
+      "sha256": "715ece0144aeab7bda0f5b57dad59ce1b80809d5f48e5070b035731f66c6c977",
+      "source_and_stock_lint": "b51b9a6272245ba8d6a2fdf82e7f7d3f208291eb"
+    },
+    "endpoint_component_repair": {
+      "research_pr": 398,
+      "stock_run": 47736301717,
+      "earlier_competing_pr": 199101
+    },
+    "actual_upstream_open_proof": {
+      "pr": 193210,
+      "head": "ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8",
+      "accepted_stock_run": 47696805584,
+      "documentation_cleanup_run": 47731475590
+    },
+    "earlier_erdos1052_submissions": {
+      "receipt": "cleanup/2026-12-07-0600-open-author-reconciliation.json",
+      "canonical": "19b52dac9c7a9075e061c57aae0fa105e1450563",
+      "canonical_paths": 2,
+      "earlier_author_prs": [
+        150826,
+        150919
+      ],
+      "merged_other_author_prs": [
+        214603,
+        214604
+      ]
+    }
+  },
+  "finite_ordinal_sums_20261207": {
+    "complete_source": "ranked/FiniteInitialOrdinalSums.lean",
+    "finite_graph_selection": "ranked/FiniteGraphSelection.lean",
+    "two_sided_rectangles": "ranked/TwoSidedRectangle.lean",
+    "separate_graph_transports": {
+      "head": "83b3c6d2f097b1c77c6a7c871d831440b6707cbc",
+      "path": "ranked/GraphSubsetTransport.lean"
+    },
+    "checked_models": {
+      "head": "92a24dd5af9645f920374aeee9d5e7e99791a5ca",
+      "receipt": "verification/20261207-finite-block-models-stable.json"
+    },
+    "auxiliary_graph_receipt": "verification/20261207-rayless-rectangle-auxiliary-checks.json",
+    "native_exact_pin": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+    "native_windows_receipt": "verification/20261207-native-windows-first-pass.json",
+    "full_new_family_native_verdict": null,
+    "registered_root_solved": false
+  },
+  "all_cardinal_remainder_pr": {
+    "scope": "All-cardinal neighborhood-union ordinal remainder equivalence, singular uniform-bound characterization, full isolated-prefix spectrum",
+    "pr": 406,
+    "head": "bb09c8bb248f74d6107a43c34a90b6a1ff2a46ee",
+    "worker_source": "7563119ca87642844afd80069967ff6c7ffdb33f",
+    "lean_manifest": 44,
+    "expected_research_declarations": 131,
+    "expected_donor_declarations": 12,
+    "changed_paths": 47,
+    "tree_and_pr_blob_readback": 47,
+    "workflow_run": 47769357163,
+    "job": 146461856687,
+    "pinned_status": "queued",
+    "compatibility": "Stock public Lean 4.36.0 accepted all new bodies, with the published signatures supplied as parameters in tests that use them. Pinned CI separately recompiles the canonical donor.",
+    "root_status": "IN_PROGRESS"
+  },
+  "ordinal_degree_thresholds_pr": {
+    "pr": "https://github.com/tharunekam/math-work/pull/406",
+    "clean_head": "a3d541210d06a987a1d9e8475c7ed168ce02d256",
+    "worker_source": "94181ff9e6e5fef9db1a855573f0b130d17176fb",
+    "run": 47772286245,
+    "job": 146471319393,
+    "status": "queued",
+    "changed_files": 53,
+    "verified_tree_blobs": 53,
+    "verified_pr_file_blobs": 53,
+    "manifest_lean_sources": 50,
+    "expected_audits": {
+      "research": 151,
+      "donor": 12
+    },
+    "proof_families": [
+      "finite and infinite degree thresholds",
+      "terminal-region localization",
+      "equivalence of sparse graph classes",
+      "threshold monotonicity and continuity"
+    ],
+    "canonical_root": "IN_PROGRESS"
+  },
+  "chromatic_obstruction_pr": {
+    "head": "43a4f17766ac05bb4dab5cb8f7868b3b256e0cb7",
+    "worker_source": "3996b3cbb3f0679873e078b491e1fdd4cd342e59",
+    "pr": 406,
+    "workflow_run": 47774047786,
+    "job": 146476957027,
+    "native_status": "queued",
+    "verified_tree_and_diff_blobs": 56,
+    "manifest_files": 53,
+    "audits": 161,
+    "donor_audits": 13,
+    "specialization": "Each missing principal independent order type has finite chromatic obstructions in every suborder of its type. A principal carrier missing its full independent type admits a full cardinality of disjoint finite obstructions with arbitrarily prescribed finite palettes."
+  },
+  "forest_universality_pr": {
+    "head": "6b8a9730173fb67ddeab256974893c6c91d489f8",
+    "source": "af4637414269f2bf5be16f534a3c7a3ede5cecf1",
+    "pr": 406,
+    "changed_blobs_verified_twice": 60,
+    "manifest": 57,
+    "audits": 168,
+    "donor_audits": 14,
+    "workflow": 47776359257,
+    "job": 146484482943,
+    "native_status": "queued",
+    "result": "Every rayless negative graph on an uncountable principal limit contains every bounded-height forest of cardinal at most aleph-one, even off a prescribed countable set. All positive finite and degree-zero cases included."
+  },
+  "countable_coloring_and_products": {
+    "observed_utc": "2026-12-07 08:30:29 UTC",
+    "pr": 406,
+    "clean_head": "a73342f95aa5bd393a1e093df52d7a535aa11d7d",
+    "worker_sources": [
+      "155f1e88659b8c5e5fe8f46c7ed346b3edd13c9d",
+      "9423aeb9bd2f2c2eb4968bff82d8d9f09d5f94ff",
+      "d02d3041b97ce7e661d5f8f1e1119b5e26067b43",
+      "6ea27816b88794b32e4721952003d38554196482",
+      "4a6b7d8d2aea63c3ce41df07ebb94a147b5b436d"
+    ],
+    "source_hashes": {
+      "RegularCardinalDegreeCore": "70f306676e32ef9b1a789272d0284c64741d876370aa574c4b33bf71c2b36369",
+      "RaylessColorComponents": "6d0dc47faf4f9a5d80ffef9e389aae66136cad2ce019f6969c913cf625d05449",
+      "RaylessNatColoring": "9221cf007cffd1a89d65b8e635d5a8ef8d17e5bed7462783dcae6c7fe1b51013",
+      "CountablePointPartitions": "6fec12665da8619a4d45689d3d5139075315fd2a8beab2a717865f659d9d7540",
+      "MixedCardinalProducts": "ef9311183aaadba3abc78a24e5903bd0762cb13ab17bfdeabb6d7a69f48b231d"
+    },
+    "validation": {
+      "immutable_pr_diff_blobs": 65,
+      "immutable_branch_tree_blobs": 65,
+      "match": true,
+      "native_source_manifest": 65,
+      "native_research_declarations": 194,
+      "native_donor_declarations": 14,
+      "native_workflow_run": 47780495877,
+      "native_job": 146498014396,
+      "native_status": "queued",
+      "repaired_early_workflow_and_docs": true
+    },
+    "auxiliary": {
+      "compiler": "public Lean 4.36.0 mathlib-stable",
+      "sessions": {
+        "rayless_and_coloring": "1807345266"
+      },
+      "scope": "Proof bodies for all five modules, including the actual three point-partition dependency sources at 281be261ec496f71e689f062e69a2961deef9ca5. Axiom audits contained only propext, Classical.choice, and Quot.sound. Earlier checked ordinal dependencies were replayed in the combined harness, which has deprecation messages on preexisting names. Exact pinned whole-package verification is separate."
+    },
+    "result": "Unrestricted ray partition relation for every finite nonempty ordered product of initial ordinals of uncountable cofinality, including singular and unequal factors. Exact countable-colorable graph criterion and exact countably infinite chromatic cardinal on every full principal counterexample suborder.",
+    "root": "IN_PROGRESS"
+  },
+  "short_component_reduction_pr": {
+    "verified_utc": "2026-12-07 08:43:06 UTC",
+    "pr": 406,
+    "head": "dbe273fd781e66e42edcd983effc433b615c6a43",
+    "source_worker": "d4cb962200dba931c61d43f1c1daf13ba6de5292",
+    "checked_paths": 74,
+    "all_pr_and_tree_blobs_match": true,
+    "native_source_count": 74,
+    "expected_research_audits": 216,
+    "expected_donor_audits": 17,
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47782602321/job/146504934674",
+    "status": "queued",
+    "independent_graph_point_job": "https://github.com/tharunekam/math-work/actions/runs/47782296834/job/146503941060",
+    "root_status": "IN_PROGRESS",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "donor_sha256": "e8deff443595e3d23dc152b2392bfc0adcd11ea39ecbf42e931457ce908c3865"
+  },
+  "singular_forest_packing_pr": {
+    "verified_utc": "2026-12-07 08:54:27 UTC",
+    "pr": 406,
+    "head": "c96a7238e3cc1e1d797340d218304bbb8d7d9979",
+    "source_worker": "57dfd05b212544ba8c4c6b843aef4bdbea465343",
+    "checked_paths": 78,
+    "all_pr_and_tree_blobs_match": true,
+    "native_source_count": 78,
+    "expected_research_audits": 220,
+    "expected_donor_audits": 17,
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47784378271/job/146510820053",
+    "status": "queued",
+    "independent_graph_point_job": "https://github.com/tharunekam/math-work/actions/runs/47782296834/job/146503941060",
+    "root_status": "IN_PROGRESS",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "donor_sha256": "e8deff443595e3d23dc152b2392bfc0adcd11ea39ecbf42e931457ce908c3865",
+    "result": "At singular as well as regular uncountable cardinal κ every family of at most κ individual forests of size below κ embeds disjointly away from any fixed smaller set. Forests carry a natural level and a decreasing finite remaining height on each component."
+  },
+  "transfinite_pruning_and_clique_partition_pr": {
+    "verified_utc": "2026-12-07 09:07:42 UTC",
+    "pr": 406,
+    "head": "e504c5c0963c1d5c1817535f94ed36bc478e2db4",
+    "source_worker": "6e2df52c94f6d683efb12dbf6fbccf32cec78feb",
+    "checked_paths": 85,
+    "all_pr_and_tree_blobs_match": true,
+    "native_source_count": 85,
+    "expected_research_audits": 240,
+    "expected_donor_audits": 17,
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47786689589/job/146518540881",
+    "status": "queued",
+    "independent_graph_point_job": "https://github.com/tharunekam/math-work/actions/runs/47782296834/job/146503941060",
+    "root_status": "IN_PROGRESS",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "donor_sha256": "e8deff443595e3d23dc152b2392bfc0adcd11ea39ecbf42e931457ce908c3865",
+    "result": "Transfinite internal-degree pruning empties every rayless graph strictly before the first ordinal of the successor of its vertex cardinality. For a negative principal ordinal and each regular threshold no larger than its cardinality, the first loss of the full order type occurs at a nonzero limit. Every individual band removed in a single step has smaller order type.\n\nEvery rayless graph has a rayless supergraph on the same vertices in which each nonempty connected induced region contains a dominating vertex. In any graph with that property every ray contains an infinite clique subsequence. Consequently, for every pair of source and target ordinals, the unrestricted ray-versus-independent-set relation is exactly the infinite-clique-versus-independent-set relation on this graph class."
+  },
+  "universal_rayless_forest_pr": {
+    "verified_utc": "2026-12-07 09:49:32 UTC",
+    "pr": 406,
+    "head": "cbb6a4f6a9eb9ca20152eda2e80ab0493b242568",
+    "source_worker": "35b3be997e1f2557a90594026fc85ea3b9ebb61b",
+    "checked_paths": 100,
+    "all_pr_and_tree_blobs_match": true,
+    "native_source_count": 100,
+    "expected_research_audits": 283,
+    "expected_donor_audits": 17,
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47793721111/job/146542122195",
+    "status": "queued",
+    "independent_graph_point_job": "https://github.com/tharunekam/math-work/actions/runs/47782296834/job/146503941060",
+    "root_status": "IN_PROGRESS",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "donor_sha256": "e8deff443595e3d23dc152b2392bfc0adcd11ea39ecbf42e931457ce908c3865",
+    "result": "At each carrier cardinal κ there is one explicit rayless test forest. Its vertices are the finite subsets of the initial ordinal of κ⁺. A descendant extends an ancestor by adding only elements smaller than all the old ones. For any target order type β, the unrestricted graph alternative on a well-order of size κ is equivalent to the statement that every injective assignment of these finite labels has a subset of order type β whose labels are pairwise incomparable. The whole test forest is rayless, so the assignments require no extra hypothesis. The proof first represents rayless counterexamples by forest orders with finite chains of ancestors, extends the well-founded strict order to a well-order, and labels each vertex by its finitely many ancestors. A separate equivalence uses ordinary finite words with the prefix order.",
+    "build_roots": 22,
+    "reachable_manifest_files": 100,
+    "strong_universality": "For every infinite cardinal κ, precisely the index sets of cardinality at least κ⁺ support a universal family of rayless graphs on κ vertices. The same threshold holds for induced embeddings and injective edge-preserving maps. A finite set of ordinal labels records the ancestors of a vertex, and a mask selects the exact edges to those ancestors. A finite-fiber graph projection proves the resulting host is rayless. For the lower bound, the disjoint union of the cones over any κ proposed hosts escapes each of them. An embedding of a cone into its base would generate an infinite clique.",
+    "auxiliary_kernel": {
+      "version": "4.36.0",
+      "messages": 61,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "ordinal_sums_and_set_mappings_pr": {
+    "pr": 426,
+    "head": "ec360ac1e5a23d2cfcc3f322415d2001a4f0183f",
+    "changed_paths": 75,
+    "all_blobs_match": true,
+    "manifest_count": 99,
+    "manifest_hashes_match": true,
+    "roots": 15,
+    "reachable": 99,
+    "compiled_research_audits": 159,
+    "expected_total_audits": 234,
+    "checks": [
+      [
+        146566983852,
+        "queued",
+        "https://github.com/tharunekam/math-work/actions/runs/47801070160/job/146566983852"
+      ]
+    ],
+    "workflow_runs": [
+      [
+        47801070160,
+        "queued",
+        "https://github.com/tharunekam/math-work/actions/runs/47801070160"
+      ]
+    ],
+    "root_status": "IN_PROGRESS"
+  }
 }
