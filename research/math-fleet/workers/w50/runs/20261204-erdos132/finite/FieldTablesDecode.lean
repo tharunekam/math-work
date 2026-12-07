@@ -25,7 +25,7 @@ theorem digit_encode (cs : List Nat) (small : ∀ c∈cs, c<8) {i : Nat} (hi : i
       rw [pow_succ',←Nat.div_div_eq_div_mul,cut]
       exact ih hs (by simpa using hi)
 
-private theorem range_get (old : List ℝ) (D y : ℝ) (inside : y∈old ∨ y=D) :
+theorem range_get (old : List ℝ) (D y : ℝ) (inside : y∈old ∨ y=D) :
     (old++[D]).getD (old.findIdx (fun v => decide (v=y))) 0=y := by
   classical
   induction old with
