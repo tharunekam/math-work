@@ -1,0 +1,304 @@
+name: W51 four-site Rule 30 deadlines through period nine
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/*.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock.py'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock-manifest.json'
+      - '.github/workflows/w51-four-site.yml'
+permissions:
+  contents: read
+jobs:
+  basis:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/short-walls-original-47792224019
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy/original
+          persist-credentials: false
+      - name: Verify and install the original Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 600 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Independently reproduce all 424203 sparse recursion nodes and generated checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          cd 'source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers'
+          node enumerate.mjs > "$GITHUB_WORKSPACE/receipt/word-trees.json"
+          cmp word-trees.json "$GITHUB_WORKSPACE/receipt/word-trees.json"
+          node verify-physical.mjs > "$GITHUB_WORKSPACE/receipt/physical.json"
+          cmp physical.json "$GITHUB_WORKSPACE/receipt/physical.json"
+          node verify-generated.mjs > "$GITHUB_WORKSPACE/receipt/generation.json"
+      - name: Verify causal soundness and the independent three-clock physical calibration
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock.py base
+      - name: Inspect the original 47792224019 ZIP and preserve its content-addressed blob
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I 'source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/recover-original.py' 'source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/short-walls-original-47792224019/original-python.json' receipt/short-wall-original
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-four-base-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
+  pages:
+    needs: basis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy/original
+          persist-credentials: false
+      - name: Verify and install the original Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 600 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-base-${{ github.run_id }}-*
+          path: imports/base
+      - name: Check bounded ground pages with the ordinary kernel
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock.py group ${{ matrix.group }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-four-group-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
+  join:
+    needs: [basis, pages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy/original
+          persist-credentials: false
+      - name: Verify and install the original Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 600 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-base-${{ github.run_id }}-*
+          path: imports/base
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-group-*-${{ github.run_id }}-*
+          path: imports/groups
+      - name: Assemble the 85 pages and prove the unbounded-position physical result and exact maxima
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock.py join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-four-join-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
+  canonical:
+    needs: [basis, pages, join]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy/original
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the original Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 600 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-base-${{ github.run_id }}-*
+          path: imports/base
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-group-*-${{ github.run_id }}-*
+          path: imports/groups
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-join-${{ github.run_id }}-*
+          path: imports/join
+      - name: Rebuild the exact upstream project and compare Hee-San’s canonical original
+        shell: bash
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          run="$GITHUB_WORKSPACE/receipt"
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c7d5d217d848696320e0b95815a2505311b98cee/data/catalog.json' -o "$RUNNER_TEMP/catalog.json"
+          test "$(git hash-object "$RUNNER_TEMP/catalog.json")" = '9c9b1d20803851094031450fef9edfa7c1ff393a'
+          test "$(jq -er '.meta.upstreamCommit' "$RUNNER_TEMP/catalog.json")" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c7d5d217d848696320e0b95815a2505311b98cee/reductions/Rule30.centerColumn_not_eventually_periodic.R2.lean' -o "$run/OriginalR2.lean"
+          test "$(git hash-object "$run/OriginalR2.lean")" = 'effb7a0e1f8ca6adb64d778939d82c34700d9d71'
+          cmp "$run/OriginalR2.lean" 'source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy/original/W51OriginalR2.lean'
+          cd formal
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check --strict
+          test "$(jq -er '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+          lake exe cache get > "$run/cache.stdout" 2> "$run/cache.stderr" || { cat "$run/cache.stderr" >&2; exit 1; }
+          lake build FormalConjectures.Other.Rule30 > "$run/canonical.stdout" 2> "$run/canonical.stderr" || { cat "$run/canonical.stdout"; cat "$run/canonical.stderr" >&2; exit 1; }
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$run/packages.tsv"
+          while IFS=$'\t' read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < "$run/packages.tsv"
+      - name: Kernel-check the exact original H1 and H2 residual equivalence
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock.py canonical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-four-canonical-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
+
+  sieve:
+    needs: basis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/future-prefix-extension
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/mixed-ticket
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/translated-obstruction-sieve
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the original Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 600 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-four-base-${{ github.run_id }}-*
+          path: imports/base
+      - name: Rebuild the exact upstream project and compare Hee-San’s canonical original
+        shell: bash
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          run="$GITHUB_WORKSPACE/receipt"
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c7d5d217d848696320e0b95815a2505311b98cee/data/catalog.json' -o "$RUNNER_TEMP/catalog.json"
+          test "$(git hash-object "$RUNNER_TEMP/catalog.json")" = '9c9b1d20803851094031450fef9edfa7c1ff393a'
+          test "$(jq -er '.meta.upstreamCommit' "$RUNNER_TEMP/catalog.json")" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c7d5d217d848696320e0b95815a2505311b98cee/reductions/Rule30.centerColumn_not_eventually_periodic.R2.lean' -o "$run/OriginalR2.lean"
+          test "$(git hash-object "$run/OriginalR2.lean")" = 'effb7a0e1f8ca6adb64d778939d82c34700d9d71'
+          cmp "$run/OriginalR2.lean" 'source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy/original/W51OriginalR2.lean'
+          cd formal
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check --strict
+          test "$(jq -er '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+          lake exe cache get > "$run/cache.stdout" 2> "$run/cache.stderr" || { cat "$run/cache.stderr" >&2; exit 1; }
+          lake build FormalConjectures.Other.Rule30 > "$run/canonical.stdout" 2> "$run/canonical.stderr" || { cat "$run/canonical.stdout"; cat "$run/canonical.stderr" >&2; exit 1; }
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$run/packages.tsv"
+          while IFS=$'\t' read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < "$run/packages.tsv"
+      - name: Independently replay translated physical intervals and seven uniform obstruction statements
+        run: |
+          cd source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/translated-obstruction-sieve
+          node audit.mjs > "$RUNNER_TEMP/w51-interval-audit.json"
+          python3 -I -c 'import json,os; from pathlib import Path; assert json.loads(Path(os.environ["RUNNER_TEMP"],"w51-interval-audit.json").read_text()) == json.loads(Path("physical.json").read_text())'
+      - name: Check the original obstruction bridge and uniform interval theorems
+        run: python3 -I source/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/four-site-drivers/stock.py sieve
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-obstruction-sieve-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error

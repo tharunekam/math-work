@@ -22,7 +22,8 @@ theorem physical_upto_three (p : Nat) (positive : 0<p) (small : p≤3)
     · exact cert0001
     · exact cert0002
     · exact cert0003
-  exact physical_of_band p (deadline p+1) positive ready xs order few w period black X dynamics initial
+  obtain ⟨t,before,hit⟩ := physical_of_band p (deadline p+1) positive ready xs order few w period black X dynamics initial
+  exact ⟨t,by omega,hit⟩
 
 #print axioms cert0001
 #print axioms cert0002

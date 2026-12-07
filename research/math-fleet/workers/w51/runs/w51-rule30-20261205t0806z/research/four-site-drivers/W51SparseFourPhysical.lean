@@ -28,7 +28,8 @@ theorem physical (p : Nat) (xs : List Nat) (order : Ordered 0 xs) (few : xs.leng
     · exact period7
     · exact period8
     · exact period9
-  exact physical_of_band p (deadline p+1) positive done xs order few w period black X physicalRule initial
+  obtain ⟨t,before,hit⟩ := physical_of_band p (deadline p+1) positive done xs order few w period black X physicalRule initial
+  exact ⟨t,by omega,hit⟩
 
 def example : Nat → Nat × List Nat
   | 1 => (1,[1,3,5,7])
