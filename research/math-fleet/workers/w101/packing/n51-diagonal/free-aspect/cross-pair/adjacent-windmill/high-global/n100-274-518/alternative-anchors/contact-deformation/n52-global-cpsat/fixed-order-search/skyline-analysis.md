@@ -22,6 +22,10 @@ The subset-sum check also uses the original boundary margins on each cross-secti
 
 In a horizontal band [b,t), the free runs are constant. Its nearest-edge row has distance min(b,S−t). Every rectangle filling a free run on that row has margin at most this distance and contributes its entire width. Each required horizontal length therefore belongs to a subset sum using those eligible labels. The implementation caches achievable sums by the resulting remaining-label mask.
 
+Each small tile needs enough space in the segment it crosses. For a segment [a,b) and margin m, its interval lies in [a,b) intersected with [m,S−m). A clipped length smaller than k excludes both orientations. A length equal to k allows only the orientation contributing k. The subset calculation therefore restricts the two optional lengths separately for each label.
+
+A full-height column separates the remaining empty cells on its two sides. Each maximal interval of incomplete columns forms a connected component because its top row is empty across that interval. Its area equals the sum of S minus the column heights. Each remaining rectangle belongs entirely to one component, so each component area must be a subset sum of the remaining tile areas. For two components, the complementary subset fills the second area. Three reachable examples were independently rasterized and flood-filled. Their unattainable component areas were checked by enumerating every subset directly.
+
 The largest label has distinct side lengths. A transpose fixes its orientation, and reflections place its center in the lower-left quarter. These square symmetries preserve existence. The controls recover each of the eleven known complete squares with this symmetry reduction enabled and disabled.
 
 Every accepted candidate is replayed cell by cell. The current frontiers are ongoing finite searches. A saved running frontier carries no impossibility conclusion. The twenty-two complete-square controls and three impossible-square controls all passed.
