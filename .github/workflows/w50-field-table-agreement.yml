@@ -4,6 +4,10 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_eleven_residuals.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenCatalogueClosure.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenClassifiedWords.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenThirteenResiduals.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/restore_field_shards.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/root-atlas/**
@@ -257,4 +261,71 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-eleven-root-atlas
+          path: receipt/
+  physical-reduction:
+    needs: atlas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: primary
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a954c7f5a4d63069969dad538a06a4ca7e8e8384
+          path: classification
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prove the conditional eleven-site theorem for arbitrary plane configurations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          receipt="$GITHUB_WORKSPACE/receipt"
+          mkdir "$receipt"
+          git -C evidence rev-parse HEAD > "$receipt/source.txt"
+          git -C formal rev-parse HEAD > "$receipt/formal-project.txt"
+          test "$(git -C primary rev-parse HEAD)" = 6e8fa2541f4853486857130c5bc82f5bd4694909
+          test "$(git -C classification rev-parse HEAD)" = a954c7f5a4d63069969dad538a06a4ca7e8e8384
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/$root"
+          python3 "$packet/checks/verify_eleven_residuals.py" "$packet" "$GITHUB_WORKSPACE/primary/$root" "$GITHUB_WORKSPACE/classification/$root" "$RUNNER_TEMP/w50-complete-eleven" "$receipt" | tee "$receipt/native-build.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-eleven-thirteen-residuals
           path: receipt/
