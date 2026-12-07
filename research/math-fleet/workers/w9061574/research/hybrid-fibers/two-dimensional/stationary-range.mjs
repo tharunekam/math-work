@@ -1,5 +1,6 @@
 /** Bound all stationary horizontal covers for vertical periods in an inclusive range. */
 import assert from "node:assert/strict";
+import {pathToFileURL} from "node:url";
 import {coarseBound,possibleOrders} from "../../common-shear/exclude-stationary.mjs";
 
 // Small-order enumeration is shared with the upstream worker's stationary argument.
@@ -152,6 +153,14 @@ function boundRange(first,last) {
   return {first,last,stages,remaining,fine,worstD,worst:String(maxN/f)+"/"+String(maxD/f)};
 }
 
+export {boundRange};
+export function finalProfile(d) {
+  const N=3n**BigInt(d)-1n;
+  const known=smallOrders(d)[d].concat(largeOrders.filter(([p])=>N%BigInt(p)===0n).map(([p,e])=>({p,e})));
+  return batchProfile(d,known,1_000_000);
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
 const first=Number(process.argv[2]||720), last=Number(process.argv[3]||1679);
 const receipt=boundRange(first,last);
 if (first===720 && last===1679) {
@@ -160,3 +169,4 @@ if (first===720 && last===1679) {
   assert.deepEqual(receipt.fine.map(z=>z[0]),[720,1008,1200,1440]);
 }
 console.log(JSON.stringify(receipt,null,2));
+}
