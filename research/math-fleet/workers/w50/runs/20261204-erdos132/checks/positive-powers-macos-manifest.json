@@ -1,8 +1,8 @@
 {
   "problem": "erdos-132",
   "status": "local structural lemmas, direct kernel check",
-  "target": "The positive Euclidean conjugate, its positive trace and norm, and exclusion of every foreign pure radical on six sites",
-  "exact_commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+  "target": "Erdos132.ForeignRatioClassification.iff_quadratic",
+  "exact_commit": "c31ddbdcbdca55c1e84ec83b92b7b63428fa20f2",
   "lean": "4.33.1",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -264,7 +264,38 @@
       "internal_prerequisites": [
         "PlanarGram"
       ]
+    },
+    {
+      "module": "TotallyPositiveRealization",
+      "checkout": "evidence",
+      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
+      "blob": "2fdad94b3b08a4ab06e65dd5661bf9a194c870f8",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TotallyPositiveRealization.lean",
+      "internal_prerequisites": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "TotallyPositiveSample",
+      "checkout": "evidence",
+      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
+      "blob": "24373b1f132bf20e0d67eaa25e90892899f369f9",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TotallyPositiveSample.lean",
+      "internal_prerequisites": [
+        "TotallyPositiveRealization"
+      ]
+    },
+    {
+      "module": "ForeignRatioClassification",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ForeignRatioClassification.lean",
+      "checkout": "evidence",
+      "commit": "c31ddbdcbdca55c1e84ec83b92b7b63428fa20f2",
+      "blob": "576c608f05a096c43c049c00fa05bae3c84ff848",
+      "internal_prerequisites": [
+        "PositiveForeignPowers",
+        "TotallyPositiveSample"
+      ]
     }
   ],
-  "scope": "All six-site two-scale distance tables up to an embedding of the field of squared lengths fixing its frozen subfield; positive real conjugates and exact real-coordinate reconstruction."
+  "scope": "At each cardinality of at least six, characterize all positive foreign generators of two actual squared-distance classes relative to the given real subfield. The constructive direction includes arbitrarily large configurations with a single foreign unordered edge."
 }
