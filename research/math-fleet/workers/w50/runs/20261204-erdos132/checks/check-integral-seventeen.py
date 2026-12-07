@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 root = Path(os.environ["GITHUB_WORKSPACE"])
 run = root / "research/math-fleet/workers/w50/runs/20261204-erdos132/"
 stage = root / "kernel"
@@ -40,8 +41,8 @@ for source in modules:
     print("+ "+" ".join(command),flush=True)
     proc = subprocess.run(command,env=env,cwd=stage,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     log = proc.stdout.decode("utf-8",errors="replace").replace("\r\n","\n")
+    (results/(name+".log")).write_bytes(proc.stdout)
     print(log,flush=True)
-    (results/(name+".log")).write_text(log,encoding="utf-8")
     ids = re.findall(r"theorem (row[0-9]+_checked) ",source.read_text(encoding="utf-8"))
     audits = {decl.split(".")[-1]:[name.strip() for name in axioms.split(",") if name.strip()]
               for decl,axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)}
