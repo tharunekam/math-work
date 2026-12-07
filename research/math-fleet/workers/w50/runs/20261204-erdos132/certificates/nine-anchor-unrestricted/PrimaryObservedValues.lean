@@ -44,16 +44,16 @@ theorem embedding_of_equalities {m n a b : ℕ} (c : Colouring m a) (d : Colouri
       (label d (v i) (v j)=label d (v k) (v l) ↔ label c i j=label c k l)) :
     Nonempty (Embedding c d) := by
   classical
-  choose first last apart sample using used
-  let f (h : Fin a) := label d (v (first h)) (v (last h))
+  choose anchorLeft anchorRight apart sample using used
+  let f (h : Fin a) := label d (v (anchorLeft h)) (v (anchorRight h))
   have hf : Function.Injective f := by
     intro h e equal
-    have eq := (same (first h) (last h) (first e) (last e) (apart h) (apart e)).mp equal
+    have eq := (same (anchorLeft h) (anchorRight h) (anchorLeft e) (anchorRight e) (apart h) (apart e)).mp equal
     simpa only [sample] using eq
   refine ⟨⟨v,⟨f,hf⟩,?_⟩⟩
   intro i j different
   let h := label c i j
-  exact (same i j (first h) (last h) different (apart h)).mpr (sample h).symm
+  exact (same i j (anchorLeft h) (anchorRight h) different (apart h)).mpr (sample h).symm
 
 end Erdos132.PhysicalPrimaryCatalogue
 #print axioms Erdos132.PhysicalPrimaryCatalogue.parameters
