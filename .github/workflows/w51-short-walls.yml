@@ -1,4 +1,4 @@
-name: W51 Rule 30 alternating wall and short strip classification
+name: W51 alternating clocks, finite comb departure and short strip classification
 'on':
   push:
     branches: [research/math-fleet/w51]
@@ -9,8 +9,8 @@ permissions:
   contents: read
 jobs:
   stock:
-    runs-on: ubuntu-slim
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -45,13 +45,14 @@ jobs:
           mkdir -p receipt
           node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls/audit.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30Ether.lean > receipt/finite.json
           cmp receipt/finite.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls/finite.json
-      - name: Replay the signed sources and original kernel diagnostics
-        run: python3 -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls sponsor receipt
-      - name: Verify the seven immutable original planner proposals
+      - name: Replay the current immutable custody checkpoint with the official planner
         if: always()
         run: |
           mkdir -p tmp
           python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls/planner-replay.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls/planner-inputs.json receipt/planner
+      - name: Replay the signed sources and original kernel diagnostics
+        if: ${{ !cancelled() }}
+        run: python3 -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-short-walls sponsor receipt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

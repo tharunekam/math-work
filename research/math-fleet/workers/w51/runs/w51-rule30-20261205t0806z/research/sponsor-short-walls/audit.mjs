@@ -11,4 +11,78 @@ import { createHash } from 'node:crypto';
 const source=readFileSync(process.argv[2],'utf8');
 if(createHash('sha256').update(source).digest('hex')!=='9413bfbf7b8d53f8320160d28b1c8ec7644a12369bcc224be9405415c27e282d')throw Error('unexpected sponsor ether source');
 const table=JSON.parse(source.split('def etherTable : List (List Bool) :=')[1].split('/--')[0].trim());
-console.log(JSON.stringify(shortAudit(table),null,2));
+function combAudit(table, maximum = 128) {
+  const modes = [0, 1, 2, 3];
+  let fronts = 0, comparisons = 0, transitions = 0;
+  for (let q = 0; q <= maximum; q++) {
+    const N = 7 * (q + 1), origin = N + 2, top = N + 40, size = origin + top + 1;
+    const low = BigInt(origin), all = (1n << BigInt(size)) - 1n;
+    const ether = Array(4).fill(0n);
+    for (let x = -origin; x <= top; x++) {
+      const j = ((x + 2) % 7 + 7) % 7;
+      for (let t = 0; t < 4; t++) {
+        if (table[j][t]) ether[t] |= 1n << BigInt(x + origin);
+      }
+    }
+    for (const mode of modes) {
+      let orbit = 0n;
+      for (let j = 0; j <= q; j++) orbit |= 1n << BigInt(origin - 7 * j);
+      for (let x = 22; x <= top; x++) {
+        const b = mode === 1 || (mode === 2 && (x & 1)) ||
+          (mode === 3 && ((Math.imul(x + 11, 2654435761) >>> ((x + 3*q) % 27)) & 1));
+        if (b) orbit |= 1n << BigInt(x + origin);
+      }
+      for (let t = 0; t <= N; t++) {
+        const edge = -N + t, right = edge + 1;
+        const interval = ((1n << BigInt(-edge)) - 1n) << BigInt(origin + right);
+        const difference = orbit ^ ether[t % 4];
+        if ((difference & interval) !== 0n || (difference >> BigInt(origin + edge) & 1n) === 0n) {
+          throw new Error("Wrong exact comb departure: " + [q, mode, t]);
+        }
+        comparisons += -edge + 1;
+        fronts++;
+        if (t === 7*q + 1 && ((orbit >> (low-6n)) & 1n) === BigInt(t % 2)) {
+          throw new Error("Alternating observation did not depart on time");
+        }
+        if (t < N) {
+          orbit = ((orbit << 1n) ^ (orbit | (orbit >> 1n))) & all;
+          transitions++;
+        }
+      }
+    }
+  }
+  return {western_particles: [0, maximum], right_tails: modes.length,
+    first_discrepancies: fronts, physical_cell_comparisons: comparisons, spacetime_updates: transitions,
+    earliest_omitted_spike: "-7*(q+1)", observed_column: -6, alternating_bits: "7*q+1"};
+}
+
+function singleEasternSeedStrip(table) {
+  const width = 23, mask = (1 << width) - 1;
+  let states = [32];
+  const seen = new Map(), sizes = [];
+  for (let t = 0; t < 120; t++) {
+    const phase = t % 4, wall = phase % 2;
+    for (const state of states) {
+      if (wall === 0 && (state & 1) !== Number(table[4][phase])) {
+        throw new Error("The physical right bit departed at a white wall");
+      }
+    }
+    const key = phase + "/" + states.join(",");
+    if (seen.has(key)) {
+      return {width, initial_mask: 32, entry: seen.get(key), period: t-seen.get(key),
+        largest_reachable_set: Math.max(...sizes), states_per_tick: sizes};
+    }
+    seen.set(key,t);
+    sizes.push(states.length);
+    const next = new Set();
+    for (const state of states) {
+      for (const exterior of [0,1]) {
+        next.add((((state << 1) | wall) ^ (state | (state >> 1) | (exterior << (width-1)))) & mask);
+      }
+    }
+    states = Array.from(next).sort((x,y) => x-y);
+  }
+  throw new Error("No repeated strip state set");
+}
+
+console.log(JSON.stringify({...shortAudit(table),comb:combAudit(table),strip:singleEasternSeedStrip(table)},null,2));

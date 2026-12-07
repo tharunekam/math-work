@@ -69,7 +69,7 @@ def main(manifest, destination):
         legacy_bytes = pinned(legacy, LEGACY, legacy_blob)
         output_bytes = pinned(after, MODERN, expected)
         code = pinned(planner_at, "tools/agent_claims.py", PLANNER)
-        assert {"2315b25db5d1b61a22c0a6f6ed5bb9bcfaed3c44":["889b2f5adff6c973ee729270cf99db2493b4bf2d"],"3443d5ec37378e47ba066b0c611f0555f2ce6eea":["a6ae0d67fbcb75abb0628f060bd9100f952e5d1e"],"b57207e65817f5bca341cd367266fa7ea4a7f572":["96b9c3922db4a36e68b9794bd733e2a1d6bcd9b5"],"40cef235421d22be08d4312a78d480676fbfdc56":["1373174badfc6577d0946cec6f3f30a100b986fd"],"141cbb0c2bca92bb4353e5af93346557f170953e":["d371349f40e06a29c69b8e52ae2940ecea774592"],"b9b40bebc02d9bd71a7325cc8960512ba38c29ce":["0f6d63e554467c9280a80b40ffe6604f0be810ec"],"401f1cc97b3cda131f19ffecf4a8ed9a3a7188e5":["50fba6221ec622f4bd80631d4f96d389c892ca5f"]}[after] == [before]
+        assert {"982cab9274844481ab5257c61dd20cdd086c7874":["01f50a82714404be52aa55d15bf099840e053b28"],"2315b25db5d1b61a22c0a6f6ed5bb9bcfaed3c44":["889b2f5adff6c973ee729270cf99db2493b4bf2d"],"3443d5ec37378e47ba066b0c611f0555f2ce6eea":["a6ae0d67fbcb75abb0628f060bd9100f952e5d1e"],"b57207e65817f5bca341cd367266fa7ea4a7f572":["96b9c3922db4a36e68b9794bd733e2a1d6bcd9b5"],"40cef235421d22be08d4312a78d480676fbfdc56":["1373174badfc6577d0946cec6f3f30a100b986fd"],"141cbb0c2bca92bb4353e5af93346557f170953e":["d371349f40e06a29c69b8e52ae2940ecea774592"],"b9b40bebc02d9bd71a7325cc8960512ba38c29ce":["0f6d63e554467c9280a80b40ffe6604f0be810ec"],"401f1cc97b3cda131f19ffecf4a8ed9a3a7188e5":["50fba6221ec622f4bd80631d4f96d389c892ca5f"]}[after] == [before]
         with TemporaryDirectory() as temp:
             work = Path(temp)
             (work / "planner.py").write_bytes(code)
