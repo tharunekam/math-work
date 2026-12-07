@@ -1,6 +1,6 @@
 # Terminal intervals of small physical counts at the second elliptic price
 
-Put (C(T)=|A\cap[1,T]|) for an infinite set of natural numbers satisfying the original Erdős 41 multiset hypothesis. Let
+Put $C(T)=|A\cap[1,T]|$ for an infinite set of natural numbers satisfying the original Erdős 41 multiset hypothesis. Let
 
     p = 1544247915653983,    q = 1000000000000000,    c = p/q.
 
@@ -8,7 +8,7 @@ For u>0 define E_u={T≥1 : C(T)^3<uT}. One unbounded sequence of integers N sim
 
     [ceil(qN/(pu)),N] ∩ [1,N] ⊆ E_u       for every u>0.
 
-Consequently, for every u>q/p the upper natural density of E_u is at least 1−q/(pu). In particular at least 0.3524355837796266… of the positive integers through arbitrarily large N satisfy C(T)^3<T, in the sense of the upper limit. These consecutive times end at N. For the original real ratio below s>0 the corresponding threshold is u=s³.
+Consequently, for every u>q/p the upper natural density of E_u is at least 1−q/(pu). In particular at least 0.35243558377962655… of the positive integers through arbitrarily large N satisfy C(T)^3<T, in the sense of the upper limit. These consecutive times end at N. For the original real ratio below s>0 the corresponding threshold is u=s³.
 
 ## The common endpoints
 
