@@ -1,0 +1,31 @@
+# Hamming distance from an optimizable large-gap prefix
+
+Fix 0<α<1 and freeze a prefix of one residue per prime p≤u=⌊αx⌋, uniformly over all old phases. The remaining rows u<p≤x can then be set arbitrarily. The distance between two old phases is the number of primes at which their residue classes differ. For fixed η<1/2 there is a constant C=C(α,η) such that, with probability tending to one, every old phase within distance x^η of the frozen one has optimized height at most Cx. Taking any fixed η<β<1/2, the failure probability is bounded by exp(−c x^β/(log x)^2) for sufficiently large x, with C,c depending on α,β and on the fixed margins. The case η≤0 follows immediately from the assertion for a positive exponent.
+
+Because the published FGKMT bound gives Y(x)/x→∞, this applies to every old phase extendable to the true global maximum, and indeed to every phase extendable to any specified H(x) with H(x)/x→∞. In particular for each ε>0 its distance from a uniform old phase exceeds x^(1/2−ε) with probability tending to one. The implied constant and the exceptional threshold depend on ε. No lower bound x^(1/2) with an absolute leading coefficient is asserted.
+
+## Proof
+
+Put v=⌊x^β⌋, H=⌊Cx⌋ and L=log x. Condition first on the random pre-sieve through v. For *every* assignment there, the ordinary lower linear sieve, at level H/L⁴, gives at least c_β H/L survivors in [1,H]. The CRT error at each squarefree denominator is at most 1, independently of the chosen residues. Bounded sieve coefficients cost O(H/L⁴). The sieve parameter tends to 1/β>2 and the dimension-one lower function is strictly positive there. We can choose c_β independently of a fixed C before taking x sufficiently large depending on C. This is precisely the point where the threshold β<1/2 is used.
+
+For each fixed pre-sieve assignment, reveal the independent residues at v<p≤u. The expected remaining count is the pre-sieve count times V(u)/V(v)∼β. Changing a single p-row changes this count by at most ⌈H/p⌉: among the candidates passing every other row, the change is the difference between two residue counts, each between 0 and ⌈H/p⌉. The sum of squared bounds is O(H²/v+x)=O(H²/v), by summing 1/n² and using (a+1)²≤2a²+2. Thus the bounded-differences inequality implies
+
+    P(stock < c'_β H/L) ≤ exp(−c''_β v/L²)
+
+uniformly over the fixed pre-sieve assignment. The conditional middle rows need no independence among their different survivor events.
+
+Now allow m=⌊x^η⌋ arbitrary changes to the original pre-sieve phase. For each baseline this gives at most exp(O(m log x)) possible small-row configurations: pick at most m prime indices and their replacement residues. Conditional on the baseline, union the preceding uniform bound over these choices. Since η<β, this entropy cost is o(v/L²). The resulting event protects every such configuration at once, including a choice made after the middle rows have been observed.
+
+Next change at most m of the middle rows as well, which is a relaxation of the total m-edit budget. At most m⌈H/v⌉ previously surviving sites can then be lost; this is o(H/L). The conclusion still gives a constant times H/L actual survivors in [1,H], all sharing the same old-phase assignment after the edits.
+
+Finally, a fresh prime p∈(u,x] can contain at most A(⌈H/p⌉) such survivors in its chosen row, where A(j)≪j/log(2j) is the maximum size of an admissible subset of j consecutive integers. Each old prime excludes one residue of the consecutive quotient indices; the O(C/α) indices form a globally admissible tuple once x is large. Uniformly in p this bound is O_α(C/log C). There are O(x/L) such primes. Choose C sufficiently large for their total capacity to be strictly below c'_β Cx/(2L). Thus even optimizing all fresh rows cannot complete [1,H]. Integer rounding at H is immaterial.
+
+## A fixed linear target above the typical optimum
+
+More sharply, for fixed α≥e^γ/(2+e^γ) and δ>0, one can choose η=η(α,δ)>0 so that with high probability all modifications of up to x^η old rows still have optimized heights within δx of e^γ(1−α)x. Use H at the two fixed endpoints. Choose β positive and sufficiently small that both ordinary linear-sieve functions at parameter 1/β differ from 1 by at most the prescribed relative error. Then every fixed pre-sieve through x^β has survivor density within that error of V(x^β). Bounded differences and the same union bound preserve both sides to a fixed smaller-than-margin tolerance. The upper endpoint uses the one-per-prime cap, or the double-cap estimate at the endpoint α=e^γ/(2+e^γ); the lower endpoint patches each remaining site individually. For strictly superlinear target lengths the stronger η<1/2 result above does not require both sieve functions to approximate one.
+
+## Numerical check and scope
+
+The accompanying program computes exact distances to the actual maximizing and near-maximizing phases for every full cutoff through 19. It first determines every constrained height by enumerating all starts of the full wheel. It then computes Hamming distance in the product of old residue sets, minimizing one coordinate at a time; fixing all coordinates but p gives exactly the cosets modulo Q/p. A separate direct calculation counts the unequal prime coordinates for each pair of starts at these sizes. At x=19,u=17 two of the 510,510 prefixes attain height 33. Exactly 86,400 prefixes differ from both of these at all seven early primes. These finite data do not estimate the positive constants in the asymptotic argument.
+
+The dimension-one sieve, the Mertens product, and the lower bound for the maximum are classical inputs. For the sieve normalization see the sources of the bounded phase and packed compression notes. Bounded differences is used here only on the one actual survivor count; earlier W388 prefix results used the random-sieve martingale of Banks, Ford and Tao and uniform estimates over many late progressions. [Banks, Ford and Tao](https://doi.org/10.1007/s00222-023-01199-0) · [Ford, Green, Konyagin, Maynard and Tao](https://doi.org/10.1090/jams/876). This is a written deduction about the Hamming geometry of the extremal set. Neither its analytic estimates nor the unknown exact Θ growth of Y have been formalized in Lean.
