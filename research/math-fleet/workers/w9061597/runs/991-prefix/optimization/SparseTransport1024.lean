@@ -1,0 +1,840 @@
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H1_R1_H2_R1_H2_R2_H3_R1
+
+/-! A certified sparse supplier search agrees with the registered evaluator on all inputs. -/
+
+-- Credit: @tharunekam. The reference supplier enumeration is due to @astandrik.
+namespace Prefix991.SupplierRows
+
+noncomputable section
+
+open private FastSharp.K FastSharp.body FastSharp.emitV FastSharp.emitW FastSharp.findEnd FastSharp.jump FastSharp.kOf FastSharp.keepLit FastSharp.leafF FastSharp.lenL FastSharp.maxF FastSharp.memState FastSharp.minF FastSharp.node FastSharp.pmLit FastSharp.run FastSharp.runOf FastSharp.sel FastSharp.sortCands FastSharp.subsets FastSharp.successors TernaryCheck.Cand TernaryCheck.State from OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H1_R1_H2_R1_H2_R2_H3_R1
+
+private abbrev Cand := Nat × List Nat × Nat
+
+private def powers : Nat → Nat → List Nat
+  | 0, _ => []
+  | n+1, w => w :: powers n (2*w)
+
+private def put (D N : Nat) (g : List Nat) (e : Nat) (acc : List Cand) (w : Nat) : List Cand :=
+  if D+1 < w ∧ w ≤ N+1 ∧ FastSharp.keepLit (w-1) = true then (w-1,g,e)::acc else acc
+
+private def direct (D N : Nat) (g : List Nat) (e : Nat) : Nat → Nat → List Cand → List Cand
+  | 0, _, acc => acc
+  | f+1, w, acc =>
+    if N+1 < w then acc else direct D N g e f (2*w) (put D N g e acc w)
+
+private theorem fast_eq_direct (D N : Nat) (g : List Nat) (e : Nat) :
+    ∀ f w acc, FastSharp.emitW D N g e f w acc = direct D N g e f w acc := by
+  intro f
+  induction f with
+  | zero => intro w acc; rfl
+  | succ f ih =>
+    intro w acc
+    change (Bool.rec (motive := fun _ => List Cand)
+      (Bool.rec (motive := fun _ => List Cand)
+        (FastSharp.emitW D N g e f (2*w) (Bool.rec (motive := fun _ => List Cand) acc
+          ((w-1,g,e)::acc) (FastSharp.keepLit (w-1))))
+        (FastSharp.emitW D N g e f (2*w) acc) (Nat.ble w (D+1)))
+      acc (Nat.blt (N+1) w)) = _
+    simp only [ih, direct]
+    by_cases hn : N+1 < w
+    · have h : Nat.blt (N+1) w = true := by simpa using hn
+      simp [h, hn]
+    · have h : Nat.blt (N+1) w = false := by
+        cases hb : Nat.blt (N+1) w with
+        | false => rfl
+        | true => exact False.elim (hn (Nat.blt_eq.mp hb))
+      by_cases hd : w ≤ D+1
+      · have d : Nat.ble w (D+1) = true := by simpa using hd
+        simp [h, hn, d, put, Nat.not_lt.mpr hd]
+      · have d : Nat.ble w (D+1) = false := by
+          cases hb : Nat.ble w (D+1) with
+          | false => rfl
+          | true => exact False.elim (hd (Nat.le_of_ble_eq_true hb))
+        have hp : D+1 < w := by omega
+        cases keep : FastSharp.keepLit (w-1) <;> simp [h, hn, d, put, keep, hp, Nat.le_of_not_gt hn]
+
+private theorem fold_above (D N : Nat) (g : List Nat) (e : Nat) (c w : Nat)
+    (h : N+1 < w) (acc : List Cand) : (powers c w).foldl (put D N g e) acc = acc := by
+  induction c generalizing w acc with
+  | zero => rfl
+  | succ c ih =>
+    simp only [powers, List.foldl_cons]
+    rw [ih (2*w) (by omega)]
+    simp [put, Nat.not_le.mpr h]
+
+private theorem direct_above (D N : Nat) (g : List Nat) (e f w : Nat) (h : N+1 < w)
+    (acc : List Cand) : direct D N g e f w acc = acc := by
+  cases f <;> simp [direct, h]
+
+private theorem direct_eq_fold (D N : Nat) (g : List Nat) (e c : Nat) :
+    ∀ f w acc, N+1 < 2^f*w → N+1 < 2^c*w →
+      direct D N g e f w acc = (powers c w).foldl (put D N g e) acc := by
+  induction c with
+  | zero =>
+    intro f w acc _ hc
+    have h : N+1 < w := by simpa using hc
+    exact direct_above D N g e f w h acc
+  | succ c ih =>
+    intro f w acc hf hc
+    cases f with
+    | zero =>
+      have h : N+1 < w := by simpa using hf
+      exact (fold_above D N g e (c+1) w h acc).symm
+    | succ f =>
+      by_cases h : N+1 < w
+      · rw [direct_above D N g e (f+1) w h acc, fold_above D N g e _ w h acc]
+      · simp only [direct, if_neg h, powers, List.foldl_cons]
+        exact ih f (2*w) _ (by simpa only [Nat.pow_succ, Nat.mul_assoc] using hf)
+          (by simpa only [Nat.pow_succ, Nat.mul_assoc] using hc)
+
+private theorem powers_append (a b w : Nat) :
+    powers (a+b) w = powers a w ++ powers b (2^a*w) := by
+  induction a generalizing w with
+  | zero => simp [powers]
+  | succ a ih =>
+    rw [Nat.succ_add]
+    simp only [powers, List.cons_append]
+    rw [ih]
+    simp only [Nat.pow_succ, Nat.mul_assoc]
+
+private def clippedPut (start D N : Nat) (g : List Nat) (e : Nat)
+    (acc : List Cand) (w : Nat) : List Cand :=
+  if start ≤ w then put D N g e acc w else acc
+
+private theorem fold_before (start D N : Nat) (g : List Nat) (e a w : Nat)
+    (hw : 0 < w) (h : 2^a*w ≤ start) (acc : List Cand) :
+    (powers a w).foldl (clippedPut start D N g e) acc = acc := by
+  induction a generalizing w acc with
+  | zero => rfl
+  | succ a ih =>
+    have hp : 1 ≤ 2^a := Nat.one_le_pow _ _ (by decide)
+    have htwo : 2*w ≤ 2^a*(2*w) := Nat.le_mul_of_pos_left _ hp
+    have hlast : 2^a*(2*w) ≤ start := by simpa only [Nat.pow_succ, Nat.mul_assoc] using h
+    have hnot : ¬ start ≤ w := by omega
+    simp only [powers, List.foldl_cons, clippedPut, if_neg hnot]
+    exact ih (2*w) (by omega) hlast acc
+
+private theorem fold_after (start D N : Nat) (g : List Nat) (e a w : Nat)
+    (h : start ≤ w) (acc : List Cand) :
+    (powers a w).foldl (clippedPut start D N g e) acc =
+      (powers a w).foldl (put D N g e) acc := by
+  induction a generalizing w acc with
+  | zero => rfl
+  | succ a ih =>
+    simp only [powers, List.foldl_cons, clippedPut, if_pos h]
+    exact ih (2*w) (by omega) _
+
+private theorem clip_from_power (D N : Nat) (g : List Nat) (e a c w f : Nat)
+    (hw : 0 < w) (ha : a ≤ c) (hf : N+1 < 2^f*(2^a*w)) (hc : N+1 < 2^c*w)
+    (acc : List Cand) :
+    FastSharp.emitW D N g e f (2^a*w) acc =
+      (powers c w).foldl (clippedPut (2^a*w) D N g e) acc := by
+  have ht : a+(c-a) = c := by omega
+  have htail : N+1 < 2^(c-a)*(2^a*w) := by
+    have eq : 2^(c-a)*(2^a*w) = 2^c*w := by
+      rw [← Nat.mul_assoc, ← Nat.pow_add, Nat.sub_add_cancel ha]
+    simpa only [eq] using hc
+  rw [fast_eq_direct, direct_eq_fold D N g e (c-a) f _ acc hf htail]
+  have hsplit : powers c w = powers a w ++ powers (c-a) (2^a*w) := by rw [← powers_append, ht]
+  rw [hsplit, List.foldl_append, fold_before _ _ _ _ _ _ w hw (Nat.le_refl _) acc]
+  exact (fold_after (2^a*w) D N g e _ _ (Nat.le_refl _) acc).symm
+
+private def supported (w : Nat) : Bool := decide (w ≤ 2^88+1) && FastSharp.keepLit (w-1)
+
+private def listedPut (start D N : Nat) (g : List Nat) (e : Nat)
+    (acc : List Cand) (w : Nat) : List Cand :=
+  if start ≤ w ∧ D+1 < w ∧ w ≤ N+1 then (w-1,g,e)::acc else acc
+
+private theorem sparse_fold (start D N : Nat) (g : List Nat) (e : Nat) (hN : N ≤ 2^88)
+    (ws : List Nat) (acc : List Cand) :
+    (ws.filter supported).foldl (listedPut start D N g e) acc =
+      ws.foldl (clippedPut start D N g e) acc := by
+  rw [List.foldl_filter]
+  apply congrArg (fun f : List Cand → Nat → List Cand => ws.foldl f acc)
+  funext a w
+  by_cases hn : w ≤ N+1
+  · have hb : w ≤ 2^88+1 := by omega
+    by_cases hs : start ≤ w <;> by_cases hd : D+1 < w <;> cases hk : FastSharp.keepLit (w-1) <;>
+      simp [supported, listedPut, clippedPut, put, hs, hd, hn, hb, hk]
+  · by_cases hs : start ≤ w <;> by_cases hd : D+1 < w <;> by_cases hb : w ≤ 2^88+1 <;>
+      cases hk : FastSharp.keepLit (w-1) <;> simp [supported, listedPut, clippedPut, put, hs, hd, hn, hb, hk]
+
+private def answers (m : Nat) : List Nat := (powers 89 (2*m)).filter supported
+
+/-- Fold only the retained increasing supplier shifts, preserving the original prepend order. -/
+private def useAnswers (ws : List Nat) (D N : Nat) (g : List Nat) (e m : Nat)
+    (acc : List Cand) : List Cand :=
+  let base := 2*m
+  let a := Nat.log2 ((D+1)/base)
+  let start := FastSharp.jump D base
+  if 0<m ∧ N ≤ 2^88 ∧ a ≤ 89 ∧ 2^a*base = start then
+    ws.foldl (listedPut start D N g e) acc
+  else FastSharp.emitW D N g e (N+2) start acc
+
+private theorem grow (n : Nat) : n < 2^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.pow_succ]
+    omega
+
+private theorem useAnswers_eq (D N : Nat) (g : List Nat) (e m : Nat) (acc : List Cand)
+    (ws : List Nat) (ok : answers m = ws) :
+    useAnswers ws D N g e m acc = FastSharp.emitW D N g e (N+2) (FastSharp.jump D (2*m)) acc := by
+  dsimp only [useAnswers]
+  split
+  · rename_i h
+    obtain ⟨hm, hN, ha, hbase⟩ := h
+    rw [← ok, answers, sparse_fold _ _ _ _ _ hN, ← hbase]
+    apply Eq.symm
+    apply clip_from_power
+    · omega
+    · exact ha
+    · have hs : 0 < 2^(Nat.log2 ((D+1)/(2*m)))*(2*m) :=
+        Nat.mul_pos (Nat.two_pow_pos _) (by omega)
+      have hb : N+1 < 2^(N+2) := Nat.lt_trans (Nat.lt_succ_self (N+1)) (grow (N+2))
+      exact Nat.lt_of_lt_of_le hb (Nat.le_mul_of_pos_right _ hs)
+    · have hs := Nat.le_mul_of_pos_right (2^89) (show 0 < 2*m by omega)
+      have hh : (2^88+1 : Nat) < 2^89 := by decide
+      omega
+  · rfl
+
+private inductive Rows where
+  | empty
+  | node (key : Nat) (values : List Nat) (left right : Rows)
+
+private def Rows.get (m : Nat) (t : Rows) : Option (List Nat) :=
+  Rows.rec (motive := fun _ => Option (List Nat)) none (fun k v _ _ il ir =>
+    Bool.rec (motive := fun _ => Option (List Nat))
+      (Bool.rec (motive := fun _ => Option (List Nat)) ir (some v) (Nat.beq m k))
+      il (Nat.blt m k)) t
+
+private def Rows.valid : Rows → Bool
+  | .empty => true
+  | .node k v l r => (answers k == v) && l.valid && r.valid
+
+private theorem Rows.get_valid (t : Rows) (m : Nat) (good : t.valid = true)
+    (ws : List Nat) (mem : Rows.get m t = some ws) : answers m = ws := by
+  induction t with
+  | empty =>
+    change none = some ws at mem
+    cases mem
+  | node k v l r il ir =>
+    simp only [Rows.valid, Bool.and_eq_true, beq_iff_eq] at good
+    obtain ⟨⟨hk, hl⟩, hr⟩ := good
+    change (Bool.rec (motive := fun _ => Option (List Nat))
+      (Bool.rec (motive := fun _ => Option (List Nat)) (Rows.get m r) (some v) (Nat.beq m k))
+      (Rows.get m l) (Nat.blt m k)) = some ws at mem
+    cases eb : Nat.blt m k with
+    | true => rw [eb] at mem; exact il hl mem
+    | false =>
+      rw [eb] at mem
+      cases eq : Nat.beq m k with
+      | false => rw [eq] at mem; exact ir hr mem
+      | true =>
+        rw [eq] at mem
+        have e : m = k := Nat.eq_of_beq_eq_true eq
+        exact (congrArg answers e).trans (hk.trans (Option.some.inj mem))
+
+private abbrev Certified := { t : Rows // t.valid = true }
+private abbrev Emitter := Nat → Nat → List Nat → Nat → Nat → List Cand → List Cand
+private abbrev State := Nat × Nat × List Nat × Nat × Nat
+
+private def reference (D N : Nat) (g : List Nat) (e m : Nat) (acc : List Cand) : List Cand :=
+  FastSharp.emitW D N g e (N+2) (FastSharp.jump D (2*m)) acc
+
+private def emitFrom (t : Rows) (D N : Nat) (g : List Nat) (e m : Nat) (acc : List Cand) : List Cand :=
+  match Rows.get m t with
+  | none => reference D N g e m acc
+  | some ws => useAnswers ws D N g e m acc
+
+private theorem emitFrom_eq (t : Certified) : emitFrom t.val = reference := by
+  funext D N g e m acc
+  unfold emitFrom
+  cases h : Rows.get m t.val with
+  | none => rfl
+  | some ws => exact useAnswers_eq D N g e m acc ws (Rows.get_valid _ m t.property _ h)
+
+private def join (key : Nat) (values : List Nat) (good : answers key = values) (l r : Certified) : Certified :=
+  ⟨.node key values l.val r.val, by simp only [Rows.valid, good, beq_self_eq_true, l.property, r.property, Bool.and_self]⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows0 : Certified := ⟨(.node 129 [258,1032,2064,4128,33024,66048,528384,8454144,34628173824,290482175965396992,9295429630892703744,74363437047141629952,609185276290184232566784,1218370552580368465133568] (.node 43 [5504,92341796864,6345679961356085755904] (.node 9 [72,1152,73728,294912,18874368,79164837199872,83010348331692982272] (.node 3 [6,12,24,48,192,384,6144,786432,51539607552,824633720832,26388279066624,108086391056891904,55340232221128654848,226673591177742970257408] (.node 1 [32,128,8192,131072,524288,2147483648,2305843009213693952] .empty .empty) .empty) (.node 23 [368,1472,94208,1618481116086272,108614429106001839915008] .empty .empty)) (.node 73 [9344,149504,38273024,172366376624742050299904,44125792415933964876775424] (.node 69 [138,1104,2208,8832,35328,141312,565248,9043968,36175872,578813952,37044092928,9483287789568,38843546786070528,159103167635744882688,41707940776704706527363072] .empty .empty) (.node 127 [4261412864] .empty .empty))) (.node 991 [7928,2029568,139470850960130048] (.node 381 [762,1524,48768,195072,780288,49938432,799014912,51136954368,214483932253519872,878526186510417395712,230300368636586857781526528] (.node 219 [28032] .empty .empty) (.node 989 [15824,64815104,74726727224929265861525504] .empty .empty)) (.node 1531 [3062,48992,195968,3135488,3210739712,51371835392,55160088236033835008,56483930353698647048192] (.node 1143 [18288,4681728,599261184,2454573809664,321725898380279808,329447319941406523392] .empty .empty) (.node 1679 [26864,429824,1760559104,450703130624,7211250089984,7928853324738134313795584] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows1 : Certified := ⟨(.node 4593 [18372,1175808,75251712,2408054784,308231012352,84725895530547970572288,1355614328488767529156608] (.node 2973 [190272,761088,24939331584,1634424034689024,3509898888392863805079552] (.node 2921 [2991104] (.node 2207 [35312,2259968,37027315712,592437051392,2369748205568,621215273600417792,10422262827693306986627072,166756205243092911786033152] .empty .empty) (.node 2967 [11868,189888,3038208,194445312,1592895995904,203890687475712,835136255900516352,6841436208337029955584,13682872416674059911168] .empty .empty)) (.node 3139 [6278,25112,100448,6428672,102858752,105327362048,1725683499794432,6902733999177728,28273598460631973888] (.node 3061 [6122,26293789786112] .empty .empty) (.node 4127 [264128,4327473152,17725330030592] .empty .empty))) (.node 6143 [24572,1572608,25161728,100646912,1688574982356992,27017199717711872] (.node 5503 [2885156864] (.node 5461 [699008,11184128,183240753152,187638531227648] .empty .empty) (.node 6121 [12242,783488,12535808,3209166848,52578989637632,210315958550528,841263834202112] .empty .empty)) (.node 7927 [16624123904,265985982464,278906517548171264] (.node 6277 [12554,220852303601598464] .empty .empty) (.node 8191 [16382,262112,1048448,1125762467889152,18012199486226432,18887160088469367160832] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows2 : Certified := join 2063 [528128,2112512,2163212288,8860517531648,35442070126592,141768280506368,2322731507816333312,9742242054160078075854848] (by decide +kernel) rows0 rows1
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows3 : Certified := ⟨(.node 12553 [1606784] (.node 9271 [18542,74168,303792128,19909320900608,1274196537638912,1336091908651259789312] (.node 8919 [17838,1141632,2394175832064,19153406656512,1225818026016768,2632424166294647853809664] (.node 8831 [35324,565184,2314993664,9482214047744] .empty .empty) (.node 9183 [587712,2350848,39440684679168,330852443025146118144] .empty .empty)) (.node 9417 [602688,4821504,77144064,2468610048,39497760768,315982086144] (.node 9343 [306151424] .empty .empty) (.node 12241 [24482,97928,391712,1566848,100278272,1604452352,6417809408,1682390229450752] .empty .empty))) (.node 16509 [132072,33810432,8655470592,4431600943104,141811230179328,567244920717312,2268979682869248,37174963124129759232,74349926248259518464,9516790559777218363392] (.node 16381 [33548288,144088799796789248,2305420796748627968,38678542677943829122777088] (.node 15823 [126584,2335062651826449881759744] .empty .empty) (.node 16383 [131064,262128,2097024,16776192,1073676288,8589410304,17591112302592,1125831187365888,72053195991416832,151106504079791792062464,19341632522213349383995392,77366530088853397535981568] .empty .empty)) (.node 18541 [2373248,9492992,151887872,607551488,2430205952,155533180928,2488530894848,9954123579392,2548255636324352,10437655086384545792,668009925528610930688] (.node 18363 [2350464,75214848,9627500544,20190332020850688,82699599957404418048,1354950245702113985298432] .empty .empty) (.node 22793 [364688,5835008,1493762048,420456637672061809983488] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows4 : Certified := ⟨(.node 28031 [1793984,28703744,459259904,30098057068544,7705102609547264,31560100288705593344,33093163720329756246278144] (.node 25111 [50222,205709312] (.node 24571 [786272,206116487168,844253131440128,13832243305515057152,56656868579389674094592] (.node 24481 [12534272,200548352,802193408,3528083919285027602432] .empty .empty) (.node 24573 [196584,1610416128,412266528768,1688643701833728,108073196917358592,55333476821687599104,442667814573500792832,113322960530816202964992,453291842123264811859968] .empty .empty)) (.node 27813 [911376384,15290358451666944,32835794747013360582131712] (.node 26863 [55015424,3780631149689176064] .empty .empty) (.node 28029 [896928,3587712,940497174528,246545691319468032] .empty .empty))) (.node 35327 [141308,2485916625564336128,159098664036117512192,40729257993246083121152] (.node 35311 [70622,282488,1129952] (.node 33023 [2113472,2436667318184442092060672] .empty .empty) (.node 35323 [4521344,1272645197100864241664] .empty .empty)) (.node 36857 [589712,37741568,150966272,9661841408,9893725601792,39574902407168,2532793754058752,2593580804156162048,165989171465994371072] (.node 36723 [146892,37604352,38506856448,646037848109088768,5168302784872710144] .empty .empty) (.node 42613 [340904,87271424,23426744497209344,5997246591285592064] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows5 : Certified := join 23781 [1521984] (by decide +kernel) rows3 rows4
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows6 : Certified := join 8763 [35052,140208,8973312,17946624,143572992,36754685952,9409199603712,616641305228869632,19732521767323828224,631440696554362503168,165528389957546804030472192] (by decide +kernel) rows2 rows5
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows7 : Certified := ⟨(.node 68379 [2188128,8752512,560160768,4481286144,35850289152,143401156608,9177674022912,587371137466368,75183505595695104,9623488716248973312,153975819459983572992,78835619563511589371904,157671239127023178743808,20181918608258966879207424,40363837216517933758414848] (.node 50221 [411410432,6582566912,26962194071552] (.node 48991 [25083392,102741573632,26933087078187008] (.node 48767 [3121088,3272697970688,53619883551752192,219627043027976978432,224898092060648425914368] .empty .empty) (.node 49143 [393144,412241362944,824482725888,3377081245237248,885281585951473139712] .empty .empty)) (.node 65833 [134825984,2157215744,34515451904,2262004655980544,9715236020836167292289024] (.node 55623 [7119744,3732796342272,119449482952704,238898965905408,32064476425373324673024,131336095438329137860706304] .empty .empty) (.node 66047 [4328456192,1108084785152,70917426249728,1189796978355756597248] .empty .empty))) (.node 73443 [4700352,150411264,1323031469731885350912] (.node 70621 [141242,2259872,9039488,36157952,578527232,37025742848,2369647542272,37914360676352,151657442705408,9939022165141618688,2544389674276254384128,166749121693368607318212608] (.node 70403 [4505792,18023168] .empty .empty) (.node 72343 [148158464,2370535424,162901953921431896064] .empty .empty)) (.node 73727 [18874112,1236933804032,1328147558908578234368] (.node 73713 [4717632,9435264,150964224,301928448,2415427584,309174730752,5065518788640768,331973839332361371648] .empty .empty) (.node 74167 [607576064,155539472384,2609519324712402944] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows8 : Certified := ⟨(.node 127839 [65453568,261814272,1179106657819477684518912,2358213315638955369037824] (.node 125603 [2009648,32926072832,2157843109117952] (.node 100447 [51428864] (.node 97927 [50138624,205367803904,841186524790784,3445500005543051264,14112768022704337977344] .empty .empty) (.node 111763 [] .empty .empty)) (.node 126569 [2025104,33975607230464,2334785950665344238485504] (.node 125857 [16496328704,1133619076603937030144] .empty .empty) (.node 126583 [1012664,66365947904,4560633213051515961344] .empty .empty))) (.node 132071 [] (.node 131071 [4194272,67108352,68718952448,1099503239168,4611650834055299072,73786413344884785152] (.node 131063 [134208512,549718065152,9670742474130379853791232] .empty .empty) (.node 131623 [] .empty .empty)) (.node 140783 [563132,144161792,36905418752,2361946800128,158507566585025134592,634030266340100538368] (.node 140207 [560828,35892992,9634951674724352,2466547628729434112] .empty .empty) (.node 141241 [282482,72315392,18957046120448,1213250951708672] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows9 : Certified := join 94207 [] (by decide +kernel) rows7 rows8
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows10 : Certified := ⟨(.node 194437 [99551744] (.node 149503 [1254122061824] (.node 141311 [144702464,37043830784,166830582515198108698148864] (.node 141307 [72349184,18521391104,4741476122624,1213817887391744,83412930074357619526467584] .empty .empty) (.node 146891 [587564,9401024,2406662144,157723010269184,40377090628911104] .empty .empty)) (.node 188393 [790177513472,13900949825113454230372352] (.node 182321 [764709699584] .empty .empty) (.node 190271 [12177344,12768870662144,204301930594304,14039521766595160382111744] .empty .empty))) (.node 213233 [13974437888,223591006208,228957190356992,240079014835773243392,15365056949489487577088,245840911191831801233408] (.node 195967 [28241821061661247668224] (.node 195071 [12484544,818187075584] .empty .empty) (.node 196583 [3145328,805203968,3298115452928,13509080895193088,216145294323089408] .empty .empty)) (.node 217029 [3472464,466066228641792,977411723528591376384] (.node 214889 [3438224,880185344,3780367266898509824,3964002387255371837210624] .empty .empty) (.node 222501 [445002,890004,1780008,7120032,113920512,1822728192,466618417152,119454314790912,238908629581824,122321218345893888,7828557974137208832,32065773462066007375872] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows11 : Certified := ⟨(.node 282621 [565242,2260968,9043872,18087744,2315231232,9260924928,1185398390784,606923976081408] (.node 264149 [1134511316271104] (.node 262127 [1048508,268418048,295128764880936501248,75552963809519744319488] (.node 262111 [524222,549686607872,562879086460928,2360886003859416154112,9670189071808168567242752] .empty .empty) (.node 263203 [2207906791424] .empty .empty)) (.node 282481 [2259848,148101398528,606623328370688] (.node 281543 [1298387916686102072655872] .empty .empty) (.node 282487 [564974] .empty .empty))) (.node 340903 [2727224,698169344,45755226128384,767645311884742098944,50308403159678458196393984] (.node 294911 [20752516714179067904,85002308461277462134784] (.node 293781 [1175124,10584576017028253483008] .empty .empty) (.node 340861 [2726888,43630208,11437397245952,191887684073141829632,49123247122724308385792] .empty .empty)) (.node 364687 [729374] (.node 352213 [45083264,2954576789504,756371658113024] .empty .empty) (.node 376763 [1543221248,6321034231808,404546190835712,26512339162609221632] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows12 : Certified := join 223453 [28601984,29991353974784,122844585880715264] (by decide +kernel) rows10 rows11
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows13 : Certified := join 141289 [282578,1157439488,325790252928793604784128] (by decide +kernel) rows9 rows12
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows14 : Certified := join 47469 [379752,759504,3110928384] (by decide +kernel) rows6 rows13
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows15 : Certified := ⟨(.node 398653 [13063061504,3506588871582285824] (.node 388747 [] (.node 379733 [1518932,1670083395801055232] (.node 379707 [1518828,24884477952,1592606588928,25481705422848,101926821691392,26093266352996352,106878018981873057792,14008715703992065430913024] .empty .empty) (.node 379749 [777725952,1555451904,24887230464,796391374848,13361230116361863168,53444920465447452672,106889840930894905344] .empty .empty)) (.node 393143 [105533520478208,6754145310605312] (.node 391711 [783422,802224128,51342344192,52574560452608,53836349903470592] .empty .empty) (.node 393213 [402650112,103078428672,206156857344,422209243840512,432342265692684288] .empty .empty))) (.node 429823 [3438584] (.node 401749 [803498,12855968,205695488] (.node 401719 [3369863217152,220847355799273472,3705203791273263682813952] .empty .empty) (.node 426443 [447157895168,28618105290752,7682114143579025702912] .empty .empty)) (.node 446833 [14641823744,59972910055424,4121306997343930038616064] (.node 445001 [1780004,28480064] .empty .empty) (.node 448439 [1836806144,29388898304,8272239465670237617127424] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows16 : Certified := ⟨(.node 563063 [2252252,590414348288,9446629572608] (.node 528127 [76111121932937534111744] (.node 524287 [1048574,16777184,281474439839744] (.node 524221 [274842779648,70359751589888] .empty .empty) (.node 526363 [] .empty .empty)) (.node 546963 [2187852,35005632,573532274688,39412837807767177658368] (.node 528383 [33816512,2216198930432,580963252419166208] .empty .empty) (.node 560827 [73508716544] .empty .empty))) (.node 565179 [72342912,144685824,4741065080832,75857041293312,303428165173248,1213712660692992,4971367058198495232,318167491724703694848,5090679867595259117568] (.node 564973 [19412324464984064] (.node 563131 [288323072,4837258456727552,4953352659689013248,19813410638756052992,20288932494086198263808] .empty .empty) (.node 565133 [9042128,37036556288,148146225152,9708911011561472,39767699503355789312] .empty .empty)) (.node 565241 [9260908544,606922902339584] (.node 565183 [72343424,296318664704,1272678974098069520384] .empty .empty) (.node 565247 [2315251712,148176109568,2606741686858025730572288] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows17 : Certified := join 448509 [114818304,229636608,3762366185472] (by decide +kernel) rows15 rows16
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows18 : Certified := ⟨(.node 698881 [1397762,1431308288,375208879849472,24013368310366208] (.node 589711 [1179422,301932032,1296788203054825472,5311644479712565133312] (.node 587563 [] (.node 585213 [37453632,4909122453504,160862124556419072,82361407772886564864,42169040779717921210368,10795274439607787829854208] .empty .empty) (.node 587711 [169396162598498660777984] .empty .empty)) (.node 644663 [10314608,2640539648,168994537472,675978149888,2703912599552,2835257857987837952] (.node 597943 [5259562249978118144] .empty .empty) (.node 644667 [1289334,10314672,41258688,5281112064,10815717507072,22682203601391058944,362915257622256943104,11613288243912222179328] .empty .empty))) (.node 761087 [3044348,48709568,779353088,798057562112,3192230248448,53556736399945760768,877473569176711344422912] (.node 704383 [1442576384,103948583446974040767463424] (.node 699007 [22368224] .empty .empty) (.node 729373 [102650124094190649344,107636456522190054326534144] .empty .empty)) (.node 780161 [3120644,49930304,837691495153664,214449022759337984] (.node 777367 [1554734,398011904] .empty .empty) (.node 780287 [199753472,204547555328,3351307146493952,3431738518009806848] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows19 : Certified := ⟨(.node 847863 [6782904,13565808,108526464,868211712,27782774784,113798245515264,1820771928244224,3728940909044170752,15273741963444923400192] (.node 786431 [] (.node 786271 [1610283008,103058112512,26382876803072] (.node 783487 [6730102083682304,441063970156203474944] .empty .empty) (.node 786333 [100650624,25766559744,3298119647232,864582276803985408,3458329107215941632] .empty .empty)) (.node 797263 [6378104,417995423744,6687926779904,459590828763684320313344,117655252163503186000216064] (.node 797179 [408155648,7352678496967853323845632] .empty .empty) (.node 803497 [] .empty .empty))) (.node 980099 [64231768064] (.node 893593 [32195080814567069057024] (.node 890003 [14240048,56960192,911363072,16417657565833722066894848] .empty .empty) (.node 896927 [3587708,940496125952] .empty .empty)) (.node 1012663 [129620864,36485029675615108726784,149442681551319485344907264] (.node 1006729 [2013458,128861312,515445248,131953983488,2111263735808,33780219772928,135120879091712,2266952174631536033792] .empty .empty) (.node 1022583 [67015999488,2195980271222784,17567842169782272] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows20 : Certified := join 783421 [6267368,410738229248,26287246671872,28225716189393770774528] (by decide +kernel) rows18 rows19
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows21 : Certified := join 578671 [1157342,74069888,1242686510071808,4970746040287232] (by decide +kernel) rows17 rows20
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows22 : Certified := ⟨(.node 1094061 [4376244,140039808,38493849311879626752,2463606355960296112128] (.node 1048573 [2147477504,8796067856384] (.node 1048447 [2096894,8588877824,137422045184] (.node 1040257 [136348565504,2398669331235609629425664] .empty .empty) (.node 1048507 [2097014,536835584,35182056833024,144105704788066304] .empty .empty)) (.node 1056553 [36302884651925504] (.node 1052683 [8421464,9259497590896984064] .empty .empty) (.node 1056639 [16906224,135249792,4327993344,34623946752,69247893504,138495787008,2215932592128,4538229948678144,36305839589425152,580893433430802432,18588589869785677824,148708718958285422592] .empty .empty))) (.node 1157341 [636254943400951808,166790415882899110756352] (.node 1129951 [9039608,2314139648,2369678999552,151659455971328] (.node 1121537 [287113472] .empty .empty) (.node 1130289 [36169248,10180738238441941106688,40722952953767764426752,20850151912329095386497024] .empty .empty)) (.node 1175133 [300834048,1203336192,19253379072,616108130304,9857730084864,315447362715648,20673158362932707328,21677377703570526519164928] (.node 1175123 [4700492,19253215232,5292283504914499371008] .empty .empty) (.node 1179421 [2358842,37741472,633196827901952,162098387942899712,2655819988056468881408,42493119808903502102528] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows23 : Certified := ⟨(.node 1554733 [199005824] (.node 1397761 [2795522,44728352,11450458112,183207329792,3001668891312128,48026702260994048] (.node 1195813 [153064064,10031206498304] (.node 1186561 [9720307712,155524923392,9953595097088,39814380388352,10437100932524146688,41748403730096586752,10944093547422439637516288] .empty .empty) (.node 1205247 [4820988,19283952,308543232,157974134784,22232882954606215956529152] .empty .empty)) (.node 1521983 [6087932,24351728,24936169472,99744677888,408554200629248,107100032369753587712] (.node 1517221 [3034442,194204288,53382468204989775872,218654589767638121971712] .empty .empty) (.node 1554607 [3109214] .empty .empty))) (.node 1572861 [3145722,805304832,3221219328,824632147968,52776457469952,3377693278076928,14167072427011171418112,58028328661037758128586752] (.node 1572607 [12882796544] (.node 1566847 [] .empty .empty) (.node 1572663 [1649056677888,6596226711552,105539627384832] .empty .empty)) (.node 1606783 [205668224] (.node 1579089 [1655794827264,423883475779584,54257084899786752,1736226716793176064,13889813734345408512,7111584631984849158144] .empty .empty) (.node 1663889 [26622224,1744714072064,29271444845257293824] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows24 : Certified := join 1179639 [19791058305024,680015585386458179960832] (by decide +kernel) rows22 rows23
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows25 : Certified := ⟨(.node 2029567 [64946144] (.node 1793983 [14351864] (.node 1787113 [14296904,3660007424] (.node 1736013 [6944052,27776208,111104832,3555354624,113771347968,7281366269952,1908766479470297088,30540263671524753408] .empty .empty) (.node 1793683 [14349464,3673462784,61630478595129344,4039015045210396688384,1033987851573861552226304] .empty .empty)) (.node 2013457 [1030889984,16494239744,290169734237648536469504] (.node 2009647 [64308704] .empty .empty) (.node 2025103 [298852454111211472849731584] .empty .empty))) (.node 2097013 [19341531065120943981461504] (.node 2096643 [8386572,34351398912,137405595648,4502506558193664,604316200545853366075392,9669059208733653857206272] (.node 2080387 [66572384,17042530304,4574819393548058624,18738460235972848123904] .empty .empty) (.node 2096893 [] .empty .empty)) (.node 2097023 [8388092,33552368,8589406208,8795551956992,9444152001387359633408] (.node 2097021 [16776168,1073674752,4397771784192,140728697094144,18445591785523642368,73782367142094569472,37776571976752419569664,19341604852097238819667968] .empty .empty) (.node 2106613 [1158122744362041344,4743670760906921345024] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows26 : Certified := ⟨(.node 2260967 [2315230208,9260920832,606923707645952] (.node 2252321 [] (.node 2113471 [16907768,67631072,1108067483648,4432269934592,1189778401007293693952] (.node 2113149 [4226298,270483072,304536865567306760060928,2436294924538454080487424] .empty .empty) (.node 2188119 [4376238,280079232,1120316928,8962535424,18795799089512448,38493796535321493504] .empty .empty)) (.node 2259871 [74051452928,75828687798272,19412144076357632,310594305221722112,19878035534190215168,5088777096752695083008,81420433548043121328128,5210907747074759765000192] (.node 2259847 [1272180763389291659264,5210852406842538636345344] .empty .empty) (.node 2259967 [] .empty .empty))) (.node 2350463 [37607408,2464639090688,677474834620680840937472] (.node 2350263 [37604208,150416832,661540223188916502528,2709668754181801994354688] (.node 2332101 [2388071424,9781540552704,2504074381492224] .empty .empty) (.node 2350461 [75214752,300859008,4813744128,308079624192,1232318496768,19717095948288,1261894140690432,1323191910468610424832,84684282269991067189248,677474258159928537513984] .empty .empty)) (.node 2359293 [9437172,18874344,301989504,2415916032,38654656512] (.node 2350847 [150454208,2407267328,9629069312,10339134446489305088] .empty .empty) (.node 2373247 [4746494] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows27 : Certified := join 2112511 [16900088,17305690112] (by decide +kernel) rows25 rows26
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows28 : Certified := join 1705841 [27948498944] (by decide +kernel) rows24 rows27
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows29 : Certified := join 1022709 [536194056192,17158209798144,274531356770304] (by decide +kernel) rows21 rows28
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows30 : Certified := join 377571 [48329088,193316352,773265408,12372246528,1583647555584,50676721778688,810827548459008,13284598553952387072,425107153726476386304,850214307452952772608,1741238901663647278301184,13929911213309178226409472] (by decide +kernel) rows14 rows29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows31 : Certified := ⟨(.node 3033451 [1628571604877312] (.node 2894711 [194260766818304] (.node 2727223 [349084544,98258563892449969700864] (.node 2726887 [1396166144] .empty .empty) (.node 2795521 [5591042,89456672,357826688,5725227008,96053370162249728,6147415690383982592,100719258671251170787328,1611508138740018732597248] .empty .empty)) (.node 3014633 [12058532,3086984192] (.node 2991103 [23928824,6125778944,420960323632086646784,1724253485597026905227264] .empty .empty) (.node 3020187 [6040374,48322992,6333791207424,101340659318784,106263383185853251584] .empty .empty))) (.node 3109213 [] (.node 3044347 [97419104,1558705664,1634421350334464] (.node 3037989 [6221801472,99548823552] .empty .empty) (.node 3109087 [] .empty .empty)) (.node 3120517 [6241034,6862089452345360384] (.node 3110749 [6221498,99543968,398175872,1592703488,26721130442129408,27362437572740513792] .empty .empty) (.node 3120643 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows32 : Certified := ⟨(.node 3189181 [408215168,104503083008,438317699072786432,1795349295402133225472] (.node 3145341 [6290682,402603648,824532271104,6596258168832,432292375352573952,6916678005641183232,442667392361035726848,56661426222212573036544,7252662556443209348677632] (.node 3135487 [100335584,7229940779430417608474624] (.node 3121087 [] .empty .empty) (.node 3145327 [1610407424] .empty .empty)) (.node 3145721 [201326144,3377692204335104] (.node 3145719 [6291438,6442432512,25769730048,442720591131634040832] .empty .empty) (.node 3189097 [1632817664] .empty .empty))) (.node 3438583 [483937534921328820224] (.node 3438223 [7041480704,1982000617166933615181824,31712009874670937842909184] (.node 3411601 [] .empty .empty) (.node 3438569 [880273664,15485938067087739060224] .empty .empty)) (.node 3559937 [14239748,56958992,3732864499712,244637007853125632] (.node 3559683 [1866299080704] .empty .empty) (.node 3559991 [3645430784] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows33 : Certified := join 3120771 [24966168,6391339008,25565356032,51130712064,439209472272145317888] (by decide +kernel) rows31 rows32
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows34 : Certified := ⟨(.node 4376233 [] (.node 4193283 [16773132,274810994688,70351614640128,562812917121024,4502503336968192,295076058691547430912,4721216939064758894592,77352418329637009728995328] (.node 3587711 [252462717542391087104] (.node 3587707 [114806624,470247931904] .empty .empty) (.node 4050901 [8101802,2174810914291712] .empty .empty)) (.node 4194271 [33554168,137437872128,38685321856390917382995968] (.node 4193921 [281449274015744] .empty .empty) (.node 4210861 [134747552] .empty .empty))) (.node 4505791 [36046328,144185312,576741248,147645759488,41558586713311917142704128] (.node 4484497 [36736999424,40392758036288214401024] (.node 4376243 [4588823379968,76987681031573209088] .empty .empty) (.node 4486633 [10102999353474085289984,41381885351829853347774464] .empty .empty)) (.node 4663821 [4775752704,9551505408,76412043264,156491864604672] (.node 4521343 [9259710464,155352162551988224] .empty .empty) (.node 4700491 [601662848,9626605568,616102756352] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows35 : Certified := ⟨(.node 6028553 [6950448395362121157705728] (.node 5453473 [11168712704,2998078487631233024] (.node 4746493 [607551104,41750593957259116544,43778670809326935389241344] (.node 4718583 [37748664,75497328,2473896443904,43521246495778318596440064] .empty .empty) (.node 5411851 [173179232,45397896593408,46487446111649792,779929924703508676739072] .empty .empty)) (.node 5636053 [] (.node 5591041 [11450451968,45801807872,2931315703808,187604205043712,192106705964761088] .empty .empty) (.node 5835007 [52557070701808471506944] .empty .empty))) (.node 6087931 [12767316672512] (.node 6065911 [198767771648,795071086592,3256611170680832] (.node 6040371 [773167488,12370679808,405362435948544,13928147243407129750536192] .empty .empty) (.node 6087713 [24935272448,1634158015152128] .empty .empty)) (.node 6221857 [50969452544,815511240704,13048179851264,208770877620224] (.node 6088701 [12177402,779353728,6234829824,49878638592,798058217472,1673649386887839744,13389195095102717952] .empty .empty) (.node 6241033 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows36 : Certified := join 4700541 [37604328,4813353984,9626707968,1232218619904,9857748959232,80754679474028544,330771167125620916224,2646169337004967329792,2709677401093086545707008] (by decide +kernel) rows34 rows35
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows37 : Certified := join 3576343 [1875033718784] (by decide +kernel) rows33 rows36
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows38 : Certified := ⟨(.node 6877111 [55016888,3521080832,3605586771968,923030213623808,61943509073971078234112] (.node 6291437 [402651968,6442431488,1649262460928,442720520762889863168] (.node 6290679 [12581358,3220827648,12883310592,105540080369664,13509130287316992] (.node 6267367 [200555744,231225030130025622765830144] .empty .empty) (.node 6290681 [422160455696384] .empty .empty)) (.node 6428629 [205716128,862835978534912,3451343914139648,14475985584451582164992] (.node 6378067 [] .empty .empty) (.node 6428671 [237176097342156913793564672] .empty .empty))) (.node 8117281 [1063948255232,17850089690850394112] (.node 7840769 [] (.node 7119741 [455663424,58324918272,59724716310528,15289527375495168,244632438007922688,1026062813266382161969152] .empty .empty) (.node 8101801 [] .empty .empty)) (.node 8181669 [65453352,4189014528,67024232448,17570000390848512,70280001563394048,18865644267350394182565888] (.node 8181653 [8579084976128,137265359618048,549061438472192,35139932062220288] .empty .empty) (.node 8387969 [549713936384] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows39 : Certified := ⟨(.node 9043871 [578807744,162919896262347340120064] (.node 8973309 [143572944,588074778624,1204377146621952,4933128792563515392] (.node 8454143 [33816572,8657042432,34628169728,138512678912,37181714125524303872,2436740816930360778555392] (.node 8425093 [67400744,1078411904,70674802540544] .empty .empty) (.node 8751521 [] .empty .empty)) (.node 9039487 [] (.node 9009353 [147609239552,590436958208,2361747832832] .empty .empty) (.node 9039607 [1302744662936823271522304] .empty .empty))) (.node 9240227 [2365498112,155025284268032,650223169906543689728] (.node 9043967 [9261022208,39775787510889709568] (.node 9043899 [289404768,4630476288,37043810304,9483215437824,4971936055465869312] .empty .empty) (.node 9187561 [73500488,78920548050010112,1262728768800161792,5172137037005462700032,20688548148021850800128,5296268325893593804832768] .empty .empty)) (.node 9258913 [1185140864,303396061184,4854336978944,1242710266609664,318133828252073984,5090141252033183744] (.node 9240559 [73924472,1182791552,81280816541201334272] .empty .empty) (.node 9401023 [1203330944,308052721664] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows40 : Certified := join 8388053 [134208848,536835392,549719441408] (by decide +kernel) rows38 rows39
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows41 : Certified := ⟨(.node 11964289 [23928578,1531428992,1568183287808,6423278746861568] (.node 10310593 [5405720182784] (.node 9492991 [311066329088,79632980246528] (.node 9437171 [9663663104,2720079347138025670836224] .empty .empty) (.node 9568183 [84162627721509208064] .empty .empty)) (.node 11184127 [22368254,375277028900864,6004432462413824] (.node 10314669 [330069408,2640555264,21124442112,346102859563008,22150583012032512,22682197004321292288,23784007406003203382181888] .empty .empty) (.node 11270773 [90166184,23082543104] .empty .empty))) (.node 12130831 [1628172575571968] (.node 12058531 [395133943808,25895498141401088,106067960387178856448] (.node 12057083 [48228332,12346452992] .empty .empty) (.node 12058601 [] .empty .empty)) (.node 12152703 [3111091968,13048865485750272,3340509564352069632,213792612118532456448,54730908702344308850688,437847269618754470805504,56044450511200572263104512,224177802044802289052418048] (.node 12136237 [388359584,1667991712368164864] .empty .empty) (.node 12177343 [418410319497396224,1713808668661334933504,112316164909389246202118144] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows42 : Certified := ⟨(.node 12756769 [408216608,6848738207203328,109579811315253248,7353776654700991345590272] (.node 12535807 [6418333184,441064497921784807424,1806600183487630571208704] (.node 12484543 [] (.node 12436729 [407526735872,104326844383232] .empty .empty) (.node 12534271 [102680748032,1642891968512,420580343939072,1722697088774438912] .empty .empty)) (.node 12581357 [13192508997632,226645578788060725772288] (.node 12540421 [100323368,102731128832,410924515328,441226838614602678272,112954070685338285637632] .empty .empty) (.node 12582813 [1610600064,3221200128,3298508931072,1688836572708864,27021385163341824,216171081306734592,432342162613469184,453343615504581063081984,58027982784586376074493952] .empty .empty))) (.node 14240183 [3732978532352,65671252840947375964946432] (.node 13889783 [222236528,56892551168,3817994478946353152] (.node 12855967 [1685057306624] .empty .empty) (.node 14239479 [29862351863808,131336012427980806167724032] .empty .empty)) (.node 14305591 [1831115648,117191401472,468765605888,30000998776832,7864581823353847808,131945788000081349105942528] (.node 14304133 [29294864384,468717830144,119991764516864] .empty .empty) (.node 14349463 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows43 : Certified := join 12177401 [53556775982364360704,56158349932483691889557504] (by decide +kernel) rows41 rows42
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows44 : Certified := join 9437157 [18874314,618473521152,5312647093579608489984] (by decide +kernel) rows40 rows43
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows45 : Certified := join 6241161 [12482322,49929288,3195474432,1636082909184,209418612375552,418837224751104,6701395596017664,214444659072565248,857778636290260992,14053845176979636092928] (by decide +kernel) rows37 rows44
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows46 : Certified := ⟨(.node 16646017 [33292034,8522760704] (.node 16077161 [1028938304,4633926162481630133878784] (.node 15681541 [501809312,2007237248,32115795968,8418963218235392,9039792922136979867435008] (.node 15680593 [125444744,2104613566152704] .empty .empty) (.node 16076041 [2057733248,8230932992,579200418057542527090688,148275307022730886935216128] .empty .empty)) (.node 16233571 [2178833016946688,557781252338352128,36554752153246245060608] (.node 16200809 [] .empty .empty) (.node 16360419 [32720838,2094133632,34310285426688,4391716534616064,8783433069232128,1124279432861712384,2302524278500786962432,147361553824050365595648] .empty .empty))) (.node 16844683 [551966572544,2260855081140224,155364778151883015521828864] (.node 16777183 [] (.node 16773017 [1073473088,4396945768448,70351132295168] .empty .empty) (.node 16843573 [] .empty .empty)) (.node 16907767 [35458157379584] (.node 16900087 [] .empty .empty) (.node 16908159 [2164244352,9295358712392712192,38073789285960549138432,609180628575368786214912] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows47 : Certified := ⟨(.node 18084233 [72336932,18518254592,81444145000081226989568] (.node 17946497 [1148575808,1176141627392] (.node 17937607 [9184054784,146944876544] (.node 17879441 [4686988181504,74991810904064] .empty .empty) (.node 17945989 [143567912,574271648,602167467573248,154154871698751488,616619486795005952,2466477947180023808] .empty .empty)) (.node 18018683 [4612782848,73804525568,1238234467231858688] (.node 17946601 [2466562059819548672,39464992957112778752,2525759549255217840128,161648611152333941768192] .empty .empty) (.node 18020201 [72080804,1153292864,79253682137442811904,324623082034965757558784] .empty .empty))) (.node 18480431 [4844534104064,81277795083248205824] (.node 18087913 [] (.node 18087743 [5091247039673331089408,325839810539093189722112] .empty .empty) (.node 18374131 [146993048,602083524608,2466134116794368,2585929047651771219968,165499459049713358077952] .empty .empty)) (.node 18803723 [300859568,308080197632,1261896489500672,21171109973994506289152] (.node 18802101 [37604202,1203334464,38506702848,308053622784,323017635564355584,42338567528691215106048,2709668321836237766787072] .empty .empty) (.node 18874111 [603971552,41504609016869814272] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows48 : Certified := join 17505001 [560160032,573603872768,150366813622894592,153975617149844062208,615902468599376248832] (by decide +kernel) rows46 rows47
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows49 : Certified := ⟨(.node 22368253 [732962914304,196753234132283162624] (.node 20621113 [] (.node 18986881 [151895048,10438148217349603328] (.node 18874367 [75497468,19327351808] .empty .empty) (.node 19134103 [2449165184] .empty .empty)) (.node 20631333 [330101328,5408380157952,354443602031542272] (.node 20629321 [165034568,2640553088,675981590528,10815705448448] .empty .empty) (.node 22368223 [2863132544,732961931264] .empty .empty))) (.node 23928577 [47857154,196022902784,3288718580954169344] (.node 22544341 [] (.node 22541503 [774520145501487104,12392322328023793664,12994291777429877465022464] .empty .empty) (.node 23925911 [105227269398534815744] .empty .empty)) (.node 24114281 [106055729419831476224] (.node 23928823 [12545594753024] .empty .empty) (.node 24117179 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows50 : Certified := ⟨(.node 24887809 [199102472,815523725312] (.node 24351727 [779255264,219340857286056092893184] (.node 24264547 [] (.node 24260671 [198743416832,203513258835968,13985324656045849416040448] .empty .empty) (.node 24349861 [836654853257166848,53545910608458678272] .empty .empty)) (.node 24882853 [199062824,13045781233664,3339719995817984,218871889645927399424] (.node 24351843 [194814744,25534758125568,418361477129306112] .empty .empty) (.node 24885919 [49771838,12741590528,203865448448,56038107767586173222912] .empty .empty))) (.node 25083391 [802668512,56482775180394226515968] (.node 25072651 [50145302,200581208,52581160189952] (.node 24966041 [428913318422380544,7195971388449057620885504] .empty .empty) (.node 25079311 [205449715712,210380508889088] .empty .empty)) (.node 27290903 [109163612,111783538688,468854143453233152,120026660724027686912] (.node 25161727 [55331222822850658304,885299565165610532864] .empty .empty) (.node 27776739 [888855648,113773522944,14912523199315968,16012199860475843032645632] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows51 : Certified := join 24164417 [6334556930048] (by decide +kernel) rows49 rows50
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows52 : Certified := join 18874343 [316658929369088,21250621025415732396032,21760635930025709973536768] (by decide +kernel) rows48 rows51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows53 : Certified := ⟨(.node 33548287 [4610841456058302464,18886006604014806892544] (.node 32726741 [2094511424,35140070574915584] (.node 28704549 [918545568,940590661632,3762362646528,240791209377792,61642549600714752,15780492697782976512,1009951532658110496768,8079612261264883974144,258547592360476287172608,1034190369441905148690432] (.node 28703743 [58785265664,240784448159744] .empty .empty) (.node 31363039 [1003617248,256926015488,1077625814465380352] .empty .empty)) (.node 33292033 [279273814360064,307064806222246412407537664] (.node 33288097 [] .empty .empty) (.node 33426781 [267414248,17525260156928,70101040627712,71783465602777088,1148535449644433408,1204326707646361405227008,77076909289367129934528512,308307637157468519738114048] .empty .empty))) (.node 33683863 [4311534464,72335544993972224,4740582276724963672064] (.node 33552381 [] (.node 33552341 [2251659489050624,154732861875208002694283264] .empty .empty) (.node 33554167 [1073733344,302229067995854787313664] .empty .empty)) (.node 33689941 [17249249792,18087149349896192,4741437679179187355648] (.node 33687103 [269496824,4311949184,17661743857664,296314891636702183424] .empty .empty) (.node 33809653 [270477224,69242169344] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows54 : Certified := ⟨(.node 36175803 [37044022272,2370817425408,2427717043617792,155373890791538688] (.node 35892867 [71785734,574285872,9188573952,18377147904,36754295808,154158689924677632,616634759698710528,646588409785835090608128,10345414556573361449730048] (.node 33816533 [2216200306688,580963613196419072] (.node 33816511 [1082128352,69256214528,17729590919168,4759250823080321220608] .empty .empty) (.node 33816571 [1189814816832405635072] .empty .empty)) (.node 36157951 [19878043780527423488] (.node 36037481 [40574596500742832390144] .empty .empty) (.node 36171249 [148157435904,1185259487232,606852857462784,2485669304167563264,81450411758962713034752] .empty .empty))) (.node 37602813 [300822504,19714703622144,10838272935352476339535872] (.node 36392493 [9316478208,596254605312] (.node 36175871 [2427721607020544,9943947702356148224,651686556621612530008064,166831758495132807682064384] .empty .empty) (.node 37601303 [9625933568,616059748352,10093522916999168,10335767467007148032] .empty .empty)) (.node 37607407 [308079878144,86716776525604138426302464] (.node 37604207 [2406669248,616107327488] .empty .empty) (.node 37607421 [300859368,19717119541248,78868478164992,20190330410237952,42342191800491341512704] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows55 : Certified := join 33810431 [2163867584,8863201624064] (by decide +kernel) rows53 rows54
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows56 : Certified := ⟨(.node 43622281 [365930215374848,98228644228325533810688] (.node 38567861 [2468343104,2588245338619904,169623246511794028544,43423551107019271307264] (.node 38272951 [1224734432,4898937728,1254128058368,80264195735552,1284227131768832,5136908527075328,328762145732820992,1378928382895754018029568] (.node 38268133 [5385760922467643162624] .empty .empty) (.node 38273023 [20066086682624,321057386921984] .empty .empty)) (.node 43289347 [5674021289984,389915774036624197812224,6238652384585987164995584] (.node 41258359 [21124279808,21631262523392,86525050093568,354406605183254528,5945956166986180799234048] .empty .empty) (.node 43294681 [346357448,1385429792,22166876672,363182107394048,1487593911886020608,380824041442821275648] .empty .empty))) (.node 45075073 [5769609344,96797982199906304] (.node 44728351 [] (.node 43630207 [5718698491904] .empty .empty) (.node 44731051 [5862988316672,1536947209285664768,98364621394282545152] .empty .empty)) (.node 45083263 [] (.node 45083221 [24203869974167552] .empty .empty) (.node 45088639 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows57 : Certified := ⟨(.node 48695561 [797828071424] (.node 48228539 [] (.node 47857153 [27587770421480040289009664] (.node 46680041 [2987522624,195790282686464] .empty .empty) (.node 48228331 [98771621888] .empty .empty)) (.node 48521167 [416793650857508864] (.node 48328097 [193312388,810810922237952,53137304599786422272,54412599910181296406528] .empty .empty) (.node 48550081 [388400648,397722263552] .empty .empty))) (.node 49938051 [3196035264,209455367061504] (.node 49747297 [407529857024,26707876709924864] (.node 48709567 [24939298304,102151365853184] .empty .empty) (.node 49930303 [] .empty .empty)) (.node 50137111 [401096888,102680803328,410723213312,1642892853248,105145142607872,1682322281725952,6729289126903808,441010692220767961088,112898737208516598038528] (.node 49938431 [] .empty .empty) (.node 50138623 [1806434270877358242136064] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows58 : Certified := join 46315249 [] (by decide +kernel) rows56 rows57
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows59 : Certified := join 37618201 [19260518912,315564341854208,21685416448761397759705088] (by decide +kernel) rows55 rows58
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows60 : Certified := join 28598923 [1030384791727980060606464] (by decide +kernel) rows52 rows59
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows61 : Certified := join 14351863 [2019845151839762776064] (by decide +kernel) rows45 rows60
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows62 : Certified := join 2410491 [9641964,308542848,2468342784,19746742272,39493484544,1263791505408,41411920049209344] (by decide +kernel) rows30 rows61
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows63 : Certified := ⟨(.node 51428863 [7237969007590259032064] (.node 51022123 [408176984,104493307904,1838265713043612907864064] (.node 50331549 [100663098,3298528395264,844423269187584,1688846538375168,6917515421184688128] (.node 50317313 [] .empty .empty) (.node 51018313 [408146504,104485505024,6847562057252864] .empty .empty)) (.node 51414529 [411316232,6739005145088,26956020580352,431296329285632,28265436236063178752,463100907291659120672768,118553832266664734892228608] (.node 51027511 [102055022,1712199147978752,112210683361935491072,1838459836201951085723648] .empty .empty) (.node 51419959 [26327019008,1684929216512] .empty .empty))) (.node 56960643 [29863781597184,3822564044439552,3914305581506101248,2052223444716670811111424] (.node 55016887 [] (.node 55015423 [1982139508179441721278464] .empty .empty) (.node 56747791 [29752185847808,1904139894259712,31197428027551121408,2044554643213590292594688] .empty .empty)) (.node 57188503 [7320128384,29983245860864,479731933773824] (.node 56960951 [3645500864] .empty .empty) (.node 57194551 [32197669821402853670912] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows64 : Certified := ⟨(.node 66848101 [534784808,2139139232,8972200237334528,36750132172122226688] (.node 64946143 [2128155213824,571272315261622943744] (.node 64815103 [33981780721664] (.node 57409463 [229637852,14696822528,235149160448,246571766065922048,1009957953806016708608] .empty .empty) (.node 64930057 [129860114,2077761824] .empty .empty)) (.node 66576067 [2130434144] (.node 66572383 [2287409662414290944] .empty .empty) (.node 66584449 [558550841556992] .empty .empty))) (.node 67622101 [135244202,553960251392] (.node 67108351 [536866808,2199006445568,9671332625825550483587072] (.node 67104641 [] .empty .empty) (.node 67374421 [578741869563871232,592631674433404141568] .empty .empty)) (.node 67633023 [270532092,1082128368,69256215552] (.node 67631071 [541048568,2164194272,9077288691826688] .empty .empty) (.node 71778241 [2352029401088,10344334701469109061681152] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows65 : Certified := join 57397783 [459182264] (by decide +kernel) rows63 rows64
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows66 : Certified := ⟨(.node 73924399 [147848798,9462323072,158751438040727552,40640368138426253312,10403934243437120847872] (.node 72351537 [144703074,19421717826895872] (.node 72343423 [41703144046784789740519424] (.node 72315391 [592407683072,9938951658958487552] .empty .empty) (.node 72349183 [2370738028544,606908935307264] .empty .empty)) (.node 73491217 [154122252713984] (.node 72351583 [41707847966523585676181504] .empty .empty) (.node 73499497 [2351983904] .empty .empty))) (.node 75938761 [38880645632,2548081992138752,166991101436805251072,170998887871288577097728] (.node 74069887 [2370236384] (.node 74061961 [2369982752,9479931008,651455898363141029888] .empty .empty) (.node 75214751 [4813744064,5292767571505697521664,84684281144091160346624] .empty .empty)) (.node 76536631 [39186755072,42076457867650531328] (.node 76528513 [612228104,40122981023744] .empty .empty) (.node 76545829 [612366632,2508253724672,40132059594752,41095229025026048] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows67 : Certified := ⟨(.node 93359137 [3284782614100242857984] (.node 90144643 [12686730644507699707904] (.node 89456641 [178913282,11450450048,11725260849152,46901043396608] (.node 87271423 [178731874304] .empty .empty) (.node 89456671 [183207262208] .empty .empty)) (.node 90166399 [3025482303930368,12392375516898787328,12689792529304358223872] (.node 90166183 [721329464] .empty .empty) (.node 92630371 [185260742,2964171872,48564991950848,203696339999409569792] .empty .empty))) (.node 97419103 [12469645184] (.node 96658049 [1546528784,415143159350165504] (.node 96468233 [1580535529472,6322142117888] .empty .empty) (.node 97045657 [] .empty .empty)) (.node 99502849 [3184091168,815127339008,3260509356032,3338761580576768,3500945263114865082368,14003781052459460329472,3584967949429621844344832] (.node 99494467 [] .empty .empty) (.node 99856417 [857760090621476864] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows68 : Certified := join 87271381 [174542762,11170736768,714927153152] (by decide +kernel) rows66 rows67
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows69 : Certified := join 71785607 [1148569712,20205852058485304328192,1293174531743059477004288] (by decide +kernel) rows65 rows68
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows70 : Certified := ⟨(.node 100650623 [1610409968,6441639872,26384956915712,27018195881689088,116042267708776518200066048] (.node 100278271 [51342474752,52574694146048,3364780425347072,14451621885086643689357312] (.node 100266031 [225779029924759300210688] (.node 99876737 [] .empty .empty) (.node 100268101 [12834316928,881967543556146987008] .empty .empty)) (.node 100644861 [6441271104,216133193252732928,442640779781597036544,3626113267970842923368448] (.node 100335583 [205487273984] .empty .empty) (.node 100646911 [12882804608,216137595594211328,3626187127004731799502848] .empty .empty))) (.node 102044119 [204088238,816352952,13061647232] (.node 100663097 [25769752832,412316045312,6917515352465211392,442720982557773529088,116056649251624984009244672] (.node 100662501 [201325002,805300008,3298508832768,26388070662144,211104565297152,216171074864283648] .empty .empty) (.node 102036553 [897523011853456769024,229765891034484932870144] .empty .empty)) (.node 102858751 [822870008,56547196371508133888] (.node 102049621 [] .empty .empty) (.node 113909729 [7465187999744,125245071552313032704,8208061009252386911289344] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows71 : Certified := ⟨(.node 129620863 [67958663020544] (.node 114819069 [940597813248,15049565011968,246572073156083712,493144146312167424] (.node 114806623 [235123963904] (.node 114800311 [229600622,15047106363392,60188425453568,15408236916113408] .empty .empty) (.node 114818853 [918550824,7348406592,15410725581225984,30821451162451968,63122331980701630464] .empty .empty)) (.node 128617429 [4115757728,16858143653888,4419261210004815872,1131330869761232863232] (.node 128608201 [4115462432,263389595648,4418944138339155968] .empty .empty) (.node 128861311 [263907964928,16890109755392,74283488281865420451872768] .empty .empty))) (.node 133152769 [4260888608,272696870912,1116966383255552,4467865533022208] (.node 129852187 [4357116378742784,69713862059884544] (.node 129629219 [530961281024] .empty .empty) (.node 129891361 [1064070029312,17025120468992,17433723360247808] .empty .empty)) (.node 135265917 [2164254672,8657018688,8864787136512,17729574273024,35459148546048,9077542027788288,36310168111153152,9295403036455206912] (.node 133168771 [272729643008,307066279655929299957972992] .empty .empty) (.node 135266003 [8657024192,8864792772608,580963059145637888] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows72 : Certified := join 114367663 [3747599581184,959385492783104] (by decide +kernel) rows70 rows71
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows73 : Certified := ⟨(.node 148158463 [] (.node 146982307 [293964614,19265264943104] (.node 144702463 [4741610307584,75865764921344] (.node 144149441 [41548247601488979090735104] .empty .empty) (.node 144703051 [74087962112,296351848448,5213476852503791028666368] .empty .empty)) (.node 148157473 [1303206914443270160384] (.node 146982361 [293964722,1204079501312,20201101874683707392,323217629994939318272] .empty .empty) (.node 148158391 [303428384768,81450936828541534208,5337968595995297985855488] .empty .empty))) (.node 151895047 [81548032411172864] (.node 151868251 [326134585672859648,83490453932252069888] (.node 150415869 [2406653904,77012924928,20188476192325632,165383996967531577344,21677211250528298905632768] .empty .empty) (.node 151887871 [303775742,79632988110848] .empty .empty)) (.node 153064063 [1224512504,19592200064,313475201024,5015603216384] (.node 153047683 [] .empty .empty) (.node 153073189 [4898342048,1284070977830912,5136283911323648,86172544617601688403968,88240685688424128925663232] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows74 : Certified := ⟨(.node 199728201 [399456402,1636173422592,57567734502334689699692544] (.node 194838429 [99757275648,798058205184,6384465641472] (.node 193315361 [13603359183821764296704] (.node 180353653 [] .empty .empty) (.node 194774317 [6535541575122944,104568665201967104,6853012042676116127744,28069937326801371659239424] .empty .empty)) (.node 199005823 [] (.node 198989569 [25470664832,101882659328] .empty .empty) (.node 199721089 [6391074848,428897772788252672,28108244437450927112192] .empty .empty))) (.node 200548351 [105145093849088,26917144025366528,1764041950846420779008,7225515830666939510816768] (.node 199753471 [1636380434432,104728347803648,428967312603742208,6863477001659875328,439262528106232020992,28112801798798849343488,112451207195195397373952] (.node 199753347 [799013388,26182070697984,14393745585843350160801792] .empty .empty) (.node 200519821 [410664593408,6570633494528,430613036697387008,27559234348632768512,115591806865407815500955648] .empty .empty)) (.node 200669701 [1683339459166208,7229887925185190788333568] (.node 200555743 [1604445944,115612514488552059079491584] .empty .empty) (.node 201325001 [805300004,55339794890378706944,885436718246059311104,226671799870991183642624] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows75 : Certified := join 174542761 [5585368352,1535294362109018636288] (by decide +kernel) rows73 rows74
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows76 : Certified := join 140040123 [35850271488,2294417375232,2405870993651269632] (by decide +kernel) rows72 rows75
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows77 : Certified := join 99864291 [798914328,6391314624,209430597599232,878415593232849174528,7027324745862793396224,1798995134940875109433344] (by decide +kernel) rows69 rows76
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows78 : Certified := ⟨(.node 229636607 [14696742848,58786971392,3762366169088,15410651828584448] (.node 212954999 [3407279984] (.node 204073033 [] (.node 201326143 [6917513600118554624] .empty .empty) (.node 205695487 [] .empty .empty)) (.node 229566853 [120359146225664] (.node 228890551 [457781102] .empty .empty) (.node 229585539 [459171078,7346737248,8271690783120435814858752] .empty .empty))) (.node 259752001 [8511553568768] (.node 229637851 [459275702,8273575521550091857952768] (.node 229637487 [15049522348032,3945141986402500608,1009956348519040155648] .empty .empty) (.node 257755009 [8648822922149888] .empty .empty)) (.node 266305411 [532610822,34905182830592,139620731322368,153514617567532388678893568] (.node 261814143 [268097682432,4289562918912,1098128107241472,1124483181815267328,4497932727261069312,73694129803445359607808,294776519213781438431232] .empty .empty) (.node 269496781 [34495587968,551929407488] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows79 : Certified := ⟨(.node 303775741 [2430205928,38883294848,622132717568,39816493924352,652353436456583168,2672039675726164656128,42752634811618634498048] (.node 289404699 [578809398,1185401647104,4855405146537984,77686482344607744,9943869740109791232,159101915841756659712,162920361821958819545088] (.node 288323561 [] (.node 287144489 [] .empty .empty) (.node 288367627 [2477059054380253184] .empty .empty)) (.node 300859007 [308079623168,19717095882752,315473534124032,21679176189060119162519552,86716704756240476650078208] (.node 300834813 [2406678504,308054848512,10336605466666205184] .empty .empty) (.node 303720121 [] .empty .empty))) (.node 346357321 [692714642,726363948449792,2975186732850348032,3046591214438756384768] (.node 306151423 [10519282795270897664] (.node 303792127 [] .empty .empty) (.node 306181783 [] .empty .empty)) (.node 349084543 [] (.node 349043083 [11437443743744] .empty .empty) (.node 357826687 [46901059518464] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows80 : Certified := join 280077411 [8962477152,2294394150912,36710306414592,2405846641186701312,153974185035948883968,157669565476811657183232] (by decide +kernel) rows78 rows79
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows81 : Certified := ⟨(.node 399506313 [3196050504,6392101008,409094464512,6863466195522158592,3514094692107345199104,112451030147435046371328,1799216482358960741941248] (.node 389674083 [99756565248,438734013748684932513792] (.node 388185601 [776371202,203521052377088] (.node 385875209 [] .empty .empty) (.node 388351657 [12427253024,3181376774144,50902028386304,218622547219239334313984] .empty .empty)) (.node 398133259 [203844228608,208736490094592,875504295349707603968] (.node 398011903 [218809357670876708864] .empty .empty) (.node 398206849 [796413698,13048442028032,53446418546819072,54729132591942729728,14010657943537338810368] .empty .empty))) (.node 402497551 [12879921632,824314984448,864356909132546048,3625375641402274419310592] (.node 401023261 [861190895465136128] (.node 399506567 [409094724608,104728249499648,1757048463157486419968,449804406568316523511808] .empty .empty) (.node 401208331 [12838666592,821674661888,52587178360832,215397082565967872,55141653136887775232,903440844994769309401088] .empty .empty)) (.node 402650111 [412313713664,432342264618942464] (.node 402603647 [1649064538112,105540130439168,422160521756672,110666847815381024768,1770669565046096396288] .empty .empty) (.node 402651967 [206157807104,844422377897984] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows82 : Certified := ⟨(.node 518421121 [1036842242,67950493171712,4669522334713189637292032] (.node 457628683 [] (.node 411410431 [822820862,3291283448,13165133792,883497173189132288,904701105345671462912,3618804421382685851648] (.node 408145993 [3265167944,14023789535427559424,3590090121069455212544,57441441937111283400704,14705009135900488550580224] .empty .empty) (.node 436654321 [894268049408,14308288790528,3662921930375168,3933032474690633892626432,15732129898762535570505728] .empty .empty)) (.node 514464427 [1131319239127234248704] (.node 459275701 [3674205608,14696822432,963170954903552] .empty .empty) (.node 515445247 [4222527463424] .empty .empty))) (.node 532672417 [] (.node 519568417 [278941169881186304] (.node 519503011 [66496385408,17023074664448,272369194631168,1089476778524672] .empty .empty) (.node 532610821 [17043546272,4363147845632,69810365530112] .empty .empty)) (.node 536866807 [70368206127104,302229143994098499190784] (.node 536835349 [18445522138333970432,302211434714463771557888] .empty .empty) (.node 539039701 [17249270432,1103953307648,4630315774081236992] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows83 : Certified := join 408141001 [816282002,52242048128,54779757857865728,56094472046454505472,919051830009110617653248] (by decide +kernel) rows81 rows82
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows84 : Certified := join 382858391 [24502937024,6272751878144,6577457073376722944] (by decide +kernel) rows80 rows83
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows85 : Certified := ⟨(.node 612228103 [82171865002409984] (.node 578813951 [151732604370944] (.node 576641047 [1268047072458853842944] (.node 541060959 [4328487672,8656975344,594902815756133597184] .empty .empty) (.node 578807743 [4855391263391744] .empty .empty)) (.node 607551487 [1336019848858198605824,21376317581731177693184] (.node 607551103 [77766541184,1304706059016863744,85505216283729182326784] .empty .empty) (.node 607576063 [4860608504,81547478763044864,85508729091438531313664] .empty .empty))) (.node 698169343 [] (.node 692591071 [22694824214528] (.node 612366631 [] .empty .empty) (.node 692715937 [] .empty .empty)) (.node 721283713 [92324315264,1477189044224,396529914684473606144] (.node 715778731 [1431557462,1501096797274112,6447161652422652987441152] .empty .empty) (.node 721418869 [369366460928,23639453499392] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows86 : Certified := ⟨(.node 779194561 [1558389122,6233556488,1634089431990272,6853867840954525810688,112293770706198950882312192] (.node 771745841 [3086983364,3236936667889664,868908570488082513526784] (.node 771610601 [202273089388544,51781910883467264] (.node 746778889 [5974231112,1529403164672,97881802539008,1566108840624128,107622180039313695816286208] .empty .empty) (.node 771649537 [101141648113664] .empty .empty)) (.node 776370211 [24843846752,101760396296192,416810583229202432] (.node 773265027 [111439234798586768910188544] .empty .empty) (.node 776435617 [1552871234,101768969191424,27318399651549852729344] .empty .empty))) (.node 795955609 [1709301654861381632] (.node 779353121 [13389184666922123264] (.node 779353087 [1634421885108224,27421049001587857424384] .empty .empty) (.node 779353727 [3192232865792,204302903410688,836824692370178048,224633417888448465116069888] .empty .empty)) (.node 799014911 [818191268864,3351311437266944] (.node 799012499 [] .empty .empty) (.node 802120057 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows87 : Certified := join 741045889 [5928367112,94853873792,1517661980672,1554085868208128,24865373891330048,99461495565320192,6365535716180492288,25462142864721969152,26073234293475296411648,104292937173901185646592] (by decide +kernel) rows85 rows86
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows88 : Certified := ⟨(.node 805300007 [824627207168] (.node 802683397 [6575582388224,1765119456848478470144] (.node 802285591 [410770222592,6572323561472,420628707934208,28905384709378545274585088] (.node 802224127 [] .empty .empty) (.node 802668511 [25685392352] .empty .empty)) (.node 805203967 [105539694362624] (.node 805169153 [3220676612,221323211512513298432,56658742147203404398592] .empty .empty) (.node 805300003 [26388070498304,27669897410829615104] .empty .empty))) (.node 880176001 [1760352002,7560654278038126592,1935527495177760407552,31711682480992426517331968] (.node 805304831 [51539509184,211105829617664] (.node 805300211 [] .empty .empty) (.node 822715009 [28268272460666765312] .empty .empty)) (.node 880279529 [57689999212544] (.node 880185343 [7041482744] .empty .empty) (.node 914931961 [1829863922,29277822752,7495122624512,8047826637947181989888] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows89 : Certified := ⟨(.node 1039010977 [557814770800001024] (.node 1030889983 [35421110102071967744] (.node 915113911 [29283645152,29986452635648,1919132968681472] (.node 915107863 [117133806464,7676481140424704] .empty .empty) (.node 918454269 [29390536608,120383637946368,4136350303625241295847424] .empty .empty)) (.node 1036842241 [] (.node 1030894687 [] .empty .empty) (.node 1038999817 [] .empty .empty))) (.node 1082128351 [34628107232,138512428928] (.node 1073602561 [2147205122,2251507758006272,576385986049605632,9222175776793690112,38680608749308881611522048] (.node 1039135843 [] .empty .empty) (.node 1073733343 [35184094183424] .empty .empty)) (.node 1153188329 [4723459395584] (.node 1153187887 [] .empty .empty) (.node 1175881951 [150512889728] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows90 : Certified := join 915001783 [7320014264,1873923651584,503027549922136162304] (by decide +kernel) rows88 rows89
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows91 : Certified := join 802193407 [] (by decide +kernel) rows87 rows90
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows92 : Certified := join 541048567 [4647571801625329664] (by decide +kernel) rows84 rows91
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows93 : Certified := join 201325053 [805300212,824627417088,1688836950196224,864684518500466688,3458738074001866752,14506998938738325725380608] (by decide +kernel) rows77 rows92
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows94 : Certified := ⟨(.node 1431308287 [12294844566317563904,3147480208977296359424] (.node 1224579073 [9796632584] (.node 1215159241 [622161531392,163095912485224448] (.node 1185140863 [2427168487424] .empty .empty) (.node 1224512503 [] .empty .empty)) (.node 1224734359 [] (.node 1224596353 [] .empty .empty) (.node 1224734431 [] .empty .empty))) (.node 1442829181 [48413313641480192,12393808292218929152] (.node 1442576341 [11540610728,738599086592,2954396346368,812098283972636696379392] (.node 1442396833 [11539174664] .empty .empty) (.node 1442576383 [756325486690304] .empty .empty)) (.node 1493762047 [2987524094] (.node 1493761289 [] .empty .empty) (.node 1531428991 [3062857982,3136366573568,52619499459930226688,3367647965435534508032,862117879151496834056192] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows95 : Certified := ⟨(.node 1558705663 [3509893121533540957159424] (.node 1546522561 [49488721952,3243292881846272,3321131911010582528] (.node 1543221247 [3086442494] (.node 1543204867 [202270948327424,212096461913376948224] .empty .empty) (.node 1543492073 [98783492672] .empty .empty)) (.node 1558453537 [] (.node 1552745377 [49687852064] .empty .empty) (.node 1558705251 [12469642008,3192228354048,6537683669090304,856907273875004325888] .empty .empty))) (.node 1604381431 [205360823168,3445382888227340288,14112288310179185819648] (.node 1592047489 [815128314368,3338765575651328,229438223302929082543505408] (.node 1591852417 [] .empty .empty) (.node 1598017251 [12784138008,204546208128,13090957320192,26181914640384,52363829280768,53620561183506432,230298556676327180045647872] .empty .empty)) (.node 1604445943 [841191754563584,3612891075515452032548864] (.node 1604440111 [3208880222,3445508902567804928,225804871438683663761408] .empty .empty) (.node 1604452351 [210298778550272,3445535187767656448,225806594065541132976128,903226376262164531904512] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows96 : Certified := join 1531442327 [24503077232,6423334677905408] (by decide +kernel) rows94 rows95
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows97 : Certified := ⟨(.node 2077753897 [] (.node 1610600063 [29013991374278789527764992] (.node 1610407423 [206132150144] (.node 1610283007 [] .empty .empty) (.node 1610416127 [6441664508,105540231299072,7082685028777966174208] .empty .empty)) (.node 1645739989 [210654718592,3370475497472,14136798860948799488,56547195443795197952] (.node 1610600421 [206156853888,108085564611231744,13834952270237663232] .empty .empty) (.node 1760352001 [901300224512,15121308547486318592] .empty .empty))) (.node 2147074051 [4294148102,72043850243244032,4721465769541240881152] (.node 2130434143 [285942030327087104] (.node 2078020963 [] .empty .empty) (.node 2130702241 [4468406466117632,4575648221304455168] .empty .empty)) (.node 2147477503 [70368542818304] (.node 2147205121 [274842255488,1152771971562340352] .empty .empty) (.node 2147483647 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows98 : Certified := ⟨(.node 2449008643 [20543773494738944] (.node 2370535423 [4854856546304] (.node 2314760197 [] (.node 2164194271 [4328388542,1218333064054120279703552,77973316099463697901027328] .empty .empty) (.node 2315231231 [9260924924,39775369679291285504] .empty .empty)) (.node 2430205951 [4860411902,1304706885261197312,5218827541044789248,20875310164179156992] (.node 2430205927 [] .empty .empty) (.node 2448903073 [] .empty .empty))) (.node 2863131307 [6296092327791992766464] (.node 2449454191 [4898908382,20065928732672,1284219438891008] (.node 2449024951 [4898049902] .empty .empty) (.node 2792684149 [93706930375098368,5997243544006295552] .empty .empty)) (.node 2884788163 [1512459816402944] (.node 2863132543 [366480965504] .empty .empty) (.node 2885151361 [6195815369752444928,1624195824288384923205632] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows99 : Certified := join 2155960789 [275962980992,1185251978267309637632,4741007913069238550528] (by decide +kernel) rows97 rows98
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows100 : Certified := join 1604842507 [903446014564191577309184] (by decide +kernel) rows96 rows99
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows101 : Certified := ⟨(.node 3195539329 [428898028473024512,1715592113892098048,6862368455568392192,7027065298502033604608,115131437850657318577897472] (.node 3062857981 [] (.node 2987522623 [] (.node 2885659093 [1512916434550784] .empty .empty) (.node 2987524093 [420456637249849344917504,107636899135961432298881024] .empty .empty)) (.node 3086983363 [395133870464,414327893355659264] (.node 3062881733 [3367674079936205815808] .empty .empty) (.node 3117407529 [399028163712,12768901238784,3268838717128704,104602838948118528,1713812913325973962752] .empty .empty))) (.node 3209681953 [25677455624] (.node 3209160727 [] (.node 3208756741 [26286135222272,28901911326180334289027072] .empty .empty) (.node 3209166847 [6418333694,102693339104] .empty .empty)) (.node 3221200029 [51539200464,6597017659392,1688836520804352,1729368597303656448] (.node 3210739711 [25685917688,102743670752,1723752756839186432] .empty .empty) (.node 3221200127 [13194035720192,864684324958502912,56667951920480446840832] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows102 : Certified := ⟨(.node 4261412863 [] (.node 4156522561 [33252180488,139469753629540352,9359656728438329864880128] (.node 4014442891 [32115543128,8827853275394402680832] (.node 3659755873 [] .empty .empty) (.node 4156023049 [8312046098,139452992788103168,571199458460070576128] .empty .empty)) (.node 4260888607 [] (.node 4260632449 [2287409628591423488,9149638514365693952,153505461677432350422597632] .empty .empty) (.node 4261379209 [8522758418,8727304620032,571952635578417152,9151242169254674432,36604968677018697728,2398943227217097374302208] .empty .empty))) (.node 4741068439 [37928547512,155355330609152,159083858543771648,10675937027609209572687872] (.node 4311528961 [35320045248512,141280180994048,2260482895904768,9258937941625929728,592572028264059502592,9481152452224952041472,151698439235599232663552,606793756942396930654208,38834800444313403561869312] (.node 4294434817 [] .empty .empty) (.node 4327729793 [17726381232128] .empty .empty)) (.node 4813744151 [4929274010624,78868384169984] (.node 4813357053 [77013712848,4928877622272,315448167825408,84677472774577924866048] .empty .empty) (.node 4860608503 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows103 : Certified := join 3221219327 [12884877308,206158036928,216172369729814528,3458757915677032448,14167072422613124907008,58028328643023359619104768,232113314572093438476419072] (by decide +kernel) rows101 rows102
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows104 : Certified := ⟨(.node 6210701449 [12719516567552,3256196241293312,3334344951084351488,853592307477593980928,874078522857056236470272] (.node 5726257153 [] (.node 4898413441 [642044846538752,10272717544620032,172347601153079914790912] (.node 4897796803 [39182374424] .empty .empty) (.node 4898909623 [] .empty .empty)) (.node 5770297219 [793063611001751994368] (.node 5769603841 [11816148666368] .empty .empty) (.node 5974231111 [11948462222,47793848888,12829563620245372928] .empty .empty))) (.node 6417542017 [12835084034,3285781512704,3445391635465109504] (.node 6367605121 [203763363872,13040855287808] (.node 6234038537 [99744616592,1595913865472,25534621847552,1673436977401167872] .empty .empty) (.node 6392106723 [409094830272,1715868082989170688,439262229245227696128] .empty .empty)) (.node 6417797167 [] (.node 6417544087 [205361410784,3285782572544] .empty .empty) (.node 6417809407 [55128563030052306944] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows105 : Certified := ⟨(.node 6442432511 [25769730044] (.node 6441383939 [] (.node 6418333693 [821546712704] (.node 6418333183 [] .empty .empty) (.node 6421428901 [12842857802,52604345556992,3366678115647488,13466712462589952,220638616987073773568] .empty .empty)) (.node 6442431487 [12884862974] (.node 6441656321 [] .empty .empty) (.node 6442432509 [3298525444608,1729377308302639104,885441181850951221248,3626767080861496202231808] .empty .empty))) (.node 7347624833 [117561997328,504924933776199385088] (.node 7041482729 [7383529794043904,123875074197110090891264] (.node 6442450941 [206158430112,3298534881792,844424929738752] .empty .empty) (.node 7319502403 [] .empty .empty)) (.node 8311039369 [272336138043392,71391284571246952448,285565138284987809792,292418701603827517227008] (.node 8248160161 [16892232009728,70851156287330189312] .empty .empty) (.node 8312038171 [66496305368,285599456860389244928] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows106 : Certified := join 6418315333 [861451701582823424,231244180336361127588921344] (by decide +kernel) rows104 rows105
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows107 : Certified := join 4860673921 [2488665047552,9954660190208,41752871054430175232,668045936870882803712,42754939959736499437568,171019759838945997750272,684079039355783991001088] (by decide +kernel) rows103 rows106
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows108 : Certified := join 2885156863 [369300078464,25378108150609822613504] (by decide +kernel) rows100 rows107
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows109 : Certified := ⟨(.node 9795640321 [320983542038528,20542946690465792,22057821049755502911684608] (.node 8588877823 [] (.node 8588345347 [] (.node 8522760577 [] .empty .empty) (.node 8588861443 [] .empty .empty)) (.node 9260924927 [148174798832,159101478768704749568] (.node 8655470589 [1107900235392,567244920520704,1189598819559835435008,19033581112957366960128] .empty .empty) (.node 9720307711 [] .empty .empty))) (.node 11856610399 [] (.node 11168707201 [357398630432,5855619160997888,1535015429340630351872] (.node 9796817539 [313498161248,20545415495548928] .empty .empty) (.node 11539202179 [96797843712376832] .empty .empty)) (.node 12347936561 [] (.node 12347805697 [414323606609199104] .empty .empty) (.node 12422979607 [24845959214] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows110 : Certified := ⟨(.node 12882255877 [1688503042310144] (.node 12834300547 [1682217441296384,430647664971874304,115601102322060305968922624] (.node 12784238589 [3272765078784] (.node 12735340417 [109395741188884004864] .empty .empty) (.node 12834039727 [] .empty .empty)) (.node 12835582093 [27564202657279115264] (.node 12835070047 [] .empty .empty) (.node 12838663531 [105174331645952,1682789306335232] .empty .empty))) (.node 16461849601 [32923699202] (.node 13164511189 [27607980969033728] (.node 12882526211 [232070960973800990912282624] .empty .empty) (.node 14084229121 [1890353233252057088,7742886843400425832448,495544757977627253276672] .empty .empty)) (.node 16622070811 [] (.node 16496328703 [138381234928615424,145103241796507846836224] .empty .empty) (.node 16624123903 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows111 : Certified := join 12422984737 [26052887287169024] (by decide +kernel) rows109 rows110
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows112 : Certified := ⟨(.node 24695866889 [111220296918891770301906944] (.node 19591271299 [2507682726272] (.node 17176674313 [35177828993024] (.node 16626188353 [133009506824,2128152109184,139470576627482624,571271481866168827904] .empty .empty) (.node 18962244481 [151697955848,2427167293568] .empty .empty)) (.node 23081073313 [12688954244596911570944,3248372286616809362161664] (.node 19595507713 [] .empty .empty) (.node 23085272701 [] .empty .empty))) (.node 25685867173 [13466791928397824] (.node 25470579361 [854650823169277952,3500649771701362491392] (.node 24843929647 [49687859294,795005748704,3256343546691584,213407730675979649024,223774224601296036454989824] .empty .empty) (.node 25673132791 [205385062328,13144643988992,52578575955968,841257215295488,3365028861181952,220530531446420406272] .empty .empty)) (.node 33246337027 [] (.node 25769730047 [103078920188,27021520453763072,29014136659276868593123328] .empty .empty) (.node 33246352417 [1063883277344,4569343882953777741824] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows113 : Certified := ⟨(.node 46170533749 [103966799293746654847434752] (.node 37928565793 [77677702744064,333623192914164338130944] (.node 34355150881 [72047973380390912] (.node 33252179497 [] .empty .empty) (.node 34355273761 [] .empty .empty)) (.node 39187073953 [313496591624,5015945465984,1284082039291904] (.node 38881230721 [1244199383072] .empty .empty) (.node 39191276911 [5136879047278592] .empty .empty))) (.node 49392123881 [207165582762573824,848550226995502383104] (.node 49391505409 [101153803077632] (.node 49385287747 [25285267326464] .empty .empty) (.node 49391982569 [51791247514271744,13258559363653566464,3394191197095313014784,868912946456400131784704] .empty .empty)) (.node 51539607551 [] (.node 49687375393 [101759744804864,1628155916877824,6668926635531567104,6992876415779148507643904] .empty .empty) (.node 66504375841 [8716861550231552,146244669070329597919232] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows114 : Certified := join 33247986217 [272367503089664] (by decide +kernel) rows112 rows113
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows115 : Certified := join 16624183297 [2178964953104384] (by decide +kernel) rows111 rows114
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows116 : Certified := ⟨(.node 78382479361 [164379973356879872,10520318294840311808] (.node 68718952447 [] (.node 68710170691 [562873718300672] (.node 68706353251 [2360732321923746234368] .empty .empty) (.node 68718821377 [35184036545024] .empty .empty)) (.node 73809959809 [151162797688832,9906605109335293952,39626420437341175808,2596957089781591297753088,41551313436505460764049408] (.node 68991451093 [] .empty .empty) (.node 74087305217 [1185396883472,303461602168832,1242978722483535872,1272810211823140732928] .empty .empty))) (.node 92341796821 [11819749993088,12995952554805551628812288] (.node 92324838049 [738598704392,50756116483705785024512] (.node 78382534039 [10032964356992,43091253795214308933632,2757840242893715771752448,176501775545197809392156672] .empty .empty) (.node 92341532629 [11819716176512] .empty .empty)) (.node 98012495849 [] (.node 92341796863 [] .empty .empty) (.node 98771046529 [809132413165568,212109207316874657792] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows117 : Certified := ⟨(.node 137422045183 [1099376361464] (.node 136364134561 [69818436895232,17873519845179392] (.node 103078297601 [6597011046464,7253490354153885808984064] (.node 102693339103 [210315958482944] .empty .empty) (.node 132992729641 [] .empty .empty)) (.node 137421389857 [274842779714] (.node 137420996737 [] .empty .empty) (.node 137421905953 [1152778499652583424] .empty .empty))) (.node 156764809219 [328759633183244288,22062685511984228002168832] (.node 137437872127 [1125891048464384,77370643712218884812570624] (.node 137437511683 [1099500093464] .empty .empty) (.node 156749220769 [1284089616539648,82181735458537472,1314907767336599552,5259631069346398208,5385862215010711764992] .empty .empty)) (.node 156766306231 [313532612462,86183188272238850736128] (.node 156765857719 [5136903625736192,21545735425039813050368] .empty .empty) (.node 183240753109 [] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows118 : Certified := join 98782916611 [] (by decide +kernel) rows116 rows117
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows119 : Certified := ⟨(.node 272730423169 [9151314438555435008] (.node 265983881809 [2127871054472,8924938075256127488,2339618966799942284214272] (.node 206158430111 [] (.node 191199418369 [382398836738] .empty .empty) (.node 265937271049 [139427719963738112,36550140222174163632128] .empty .empty)) (.node 266017376257 [142816991398942736384] (.node 265985982463 [2127887859704] .empty .empty) (.node 272729642881 [34909394288768,142988879006793728,149934706793427740131328] .empty .empty))) (.node 274842517603 [144096633869041664,9443516997241514491904] (.node 274842181897 [8794949820704,2251507154100224] (.node 274827034723 [] .empty .empty) (.node 274842255427 [140719234778624,2251507756457984,9222175770451902464] .empty .empty)) (.node 303396060193 [38834695704704] (.node 274842779647 [] .empty .empty) (.node 313496582281 [2568164002045952,2629799938095054848,673228784152334041088] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows120 : Certified := ⟨(.node 549684503041 [70359616389248,1152771954921439232,18444351278743027712] (.node 531973857313 [17431719356432384] (.node 412232163493 [14164189284494080999424,58016519309287755773640704] (.node 395129688097 [12644150019104,202306400305664] .empty .empty) (.node 412315549697 [29014127437101100389367808] .empty .empty)) (.node 549650809627 [] (.node 532035005737 [] .empty .empty) (.node 549683986633 [] .empty .empty))) (.node 1580528078881 [3236921505548288,828651905420361728,3314607621681446912,55609888024195918035156992,222439552096783672140627968] (.node 824633720831 [] (.node 549687132289 [1099374264578,4611109875416563712,18444439501666254848,1208774787181199677718528] .empty .empty) (.node 1064075593729 [139470516221247488,36561359004302701494272] .empty .empty)) (.node 2128156294177 [68101001413664,4679865182344586360520704,74877842917513381768331264] (.node 2128150205473 [69735225932939264,285635485421319225344] .empty .empty) (.node 20063939713921 [160511517711368,172347929800412581855232] .empty .empty)))), by decide +kernel⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows121 : Certified := join 369300078463 [12689054075270551568384,3248397843269261201506304] (by decide +kernel) rows119 rows120
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows122 : Certified := join 184648581001 [369297162002,378160293890048,6050564702240768,24783113020378185728,396529808326050971648] (by decide +kernel) rows118 rows121
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows123 : Certified := join 68182084489 [2287811117604405248] (by decide +kernel) rows115 rows122
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows124 : Certified := join 8522758417 [4575621084090466304,299867903366952799698944] (by decide +kernel) rows108 rows123
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows125 : Certified := join 1185110281 [2370220562,9480882248,10180019798096740352,170792391036945401781420032] (by decide +kernel) rows93 rows124
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private def rows126 : Certified := join 50142241 [1643060953088,1682494415962112,6891497127780810752,28227572235390200840192] (by decide +kernel) rows62 rows125
+
+private def emitV (out : Emitter) (D N : Nat) (g : List Nat) (f : Nat) : Nat → Nat → List Cand → List Cand :=
+  Nat.rec (motive := fun _ => Nat → Nat → List Cand → List Cand)
+    (fun _ _ acc => acc)
+    (fun _ ih e m acc =>
+      FastSharp.sel (Nat.blt (Nat.add N 1) (Nat.mul 2 m)) acc
+        (ih (Nat.add e 1) (Nat.mul 3 m) (out D N g e m acc)))
+    f
+
+private def subsets (out : Emitter) (D N b : Nat) (ts : List Nat) : Nat → List Nat → List Cand → List Cand :=
+  List.rec (motive := fun _ => Nat → List Nat → List Cand → List Cand)
+    (fun _ _ acc => acc)
+    (fun t _ ih m g acc =>
+      ih m g
+        (FastSharp.sel (Nat.blt (Nat.add N 1) (Nat.mul 2 (Nat.mul m t))) acc
+          (ih (Nat.mul m t) (t :: g) (emitV out D N (t :: g) b 0 (Nat.mul m t) acc))))
+    ts
+
+private def successors (out : Emitter) (ts : List Nat) (D N b : Nat) : List Cand :=
+  subsets out D N b ts 1 [] (emitV out D N [] b 0 1 [])
+
+private def node (out : Emitter) (k : FastSharp.K) (pm : Nat → Nat) (leaf : Nat → Nat → Nat) (fr : List State)
+    (rec : Nat → Nat → List Nat → Nat → Nat → Nat) (num den : Nat) (tops : List Nat) (H sp : Nat) :
+    Nat :=
+  FastSharp.sel (FastSharp.memState fr (num, den, tops, H, sp)) 1
+    (FastSharp.sel (Nat.ble (Nat.mul k.tnum den) (Nat.mul num k.tden)) 1
+      (FastSharp.sel (Nat.ble (Nat.mul k.lnum den) (Nat.mul num k.lden)) 0
+        ((fun D t => Option.rec (motive := fun _ => Nat) 0
+            (fun E => FastSharp.body k pm leaf rec num den sp tops E
+              (FastSharp.sortCands (successors out tops D (FastSharp.minF (Nat.sub k.B 1) (Nat.mul 8 E))
+                (Nat.sub (Nat.sub k.v 1) sp))))
+            (FastSharp.findEnd k leaf num den t sp 128 (FastSharp.maxF D (Nat.add (Nat.mul 2 t) 1))))
+          (FastSharp.maxF H (Nat.div (Nat.mul num k.tden) (Nat.sub (Nat.mul k.tnum den) (Nat.mul num k.tden))))
+          (FastSharp.lenL tops))))
+
+private def run (out : Emitter) (k : FastSharp.K) (pm : Nat → Nat) (leaf : Nat → Nat → Nat) (fr : List State) (f : Nat) :
+    Nat → Nat → List Nat → Nat → Nat → Nat :=
+  Nat.rec (motive := fun _ => Nat → Nat → List Nat → Nat → Nat → Nat)
+    (fun _ _ _ _ _ => 0) (fun _ ih => node out k pm leaf fr ih) f
+
+private theorem emitV_agrees : emitV reference = FastSharp.emitV := rfl
+
+private theorem subsets_agrees : subsets reference = FastSharp.subsets := by
+  unfold subsets FastSharp.subsets
+  simp only [emitV_agrees]
+
+private theorem successors_agrees : successors reference = FastSharp.successors := by
+  unfold successors FastSharp.successors
+  simp only [emitV_agrees, subsets_agrees]
+
+private theorem node_agrees : node reference = FastSharp.node := by
+  unfold node FastSharp.node
+  simp only [successors_agrees]
+
+private theorem run_agrees : run reference = FastSharp.run := by
+  unfold run FastSharp.run
+  simp only [node_agrees]
+
+def runOf (s v bits : Nat) (tabs : List (List (Nat × Nat) × Nat)) (fr : List State)
+    (num den : Nat) (tops : List Nat) (H sp : Nat) : Nat :=
+  run (emitFrom rows126.val) (FastSharp.kOf s v bits) (FastSharp.pmLit (Nat.pow 2 (Nat.add bits 40)))
+    (FastSharp.leafF tabs) fr 96 num den tops H sp
+
+theorem runOf_eq (s v bits : Nat) (tabs : List (List (Nat × Nat) × Nat)) (fr : List State)
+    (num den : Nat) (tops : List Nat) (H sp : Nat) :
+    runOf s v bits tabs fr num den tops H sp = FastSharp.runOf s v bits tabs fr num den tops H sp := by
+  simp only [runOf, FastSharp.runOf, emitFrom_eq rows126, run_agrees]
+
+end
+end Prefix991.SupplierRows
+
+#print axioms Prefix991.SupplierRows.runOf_eq
