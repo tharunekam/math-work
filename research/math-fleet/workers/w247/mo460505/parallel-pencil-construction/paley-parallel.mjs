@@ -36,6 +36,8 @@ function fromSign(P,X,text){const x=BigInt(text),{B,T}=P,rows=B.flatMap((b,j)=>[
  red(a);let h=n-1;while(h>=0&&!a[h])h--;if(h>=0){if(a[h]===2)for(let i=0;i<=h;i++)a[i]=2*a[i]%3;p[h]=a;}fs.push(b);}
  const basis=p.flatMap((a,i)=>a?[]:[i]),forms=fs.map(red).map(r=>basis.map(i=>r[i]));return {d:basis.length,zero:forms.filter(r=>r.every(x=>!x)).length,forms,basis,p,vars};}
 
+export {problem,biplaneAut,paGroups,equivSigns,fromSign,ternary};
+if(import.meta.url===new URL(process.argv[1],'file:').href){
 const P=problem(),a=paGroups(P),rows=[];
 assert.equal(a.aut.length,660);
 for(const n of [3,4,5,11]){
@@ -49,3 +51,5 @@ assert.deepEqual(rows.map(q=>[q.order,q.palettes,q.signed,q.passing]),[[3,68,576
 const toy=ternary({rows:[[0,1,2],[0,1,2],[0,1,2]],O:[[[],[0,1,2],[0,1,2]],[[],[],[0,1,2]],[[],[],[]]]});
 let good=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(toy.forms.every(f=>(i*f[0]+j*f[1])%3))good++;
 assert.deepEqual([toy.d,toy.zero,good],[2,0,2]);console.log(JSON.stringify({rows,positiveTransversalDesign:{dimension:toy.d,assignments:good}}));
+}
+
