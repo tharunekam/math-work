@@ -226,7 +226,7 @@ function solve(g,v,c,subset=31,explicitEdges=null){
 }
 
 const select=process.argv[2]||'all';
-const pivotFree=select==='unpointed'||select==='unpointed-cores';
+const pivotFree=select==='unpointed'||select==='unpointed-cores'||select==='unpointed-seven'||select==='unpointed-seven-alternatives';
 const receipt=pivotFree
   ? JSON.parse(readFileSync(new URL('./pivot-free-board.json',import.meta.url)))
   : JSON.parse(readFileSync(new URL('./board-replay-cases.json',import.meta.url)));
@@ -246,6 +246,32 @@ if(select==='light-subsets') {
    const r=solve(g,v,c,16,edges);
    if(r.nodes!==proof.nodes||JSON.stringify(r.solution)!==JSON.stringify(proof.witness))
      throw Error('light subset '+proof.bits);
+ }
+} else if(select==='unpointed-seven-alternatives'){
+ const seven=JSON.parse(readFileSync(new URL('./seven-spoke-cores.json',import.meta.url)));
+ const unresolved=receipt.reduced_cases.filter(r=>r[1]!==16).map(r=>r[0]);
+ if(unresolved.join(',')!==seven.extra_light_tests.map(r=>r[0]).join(','))throw Error('omission boundary');
+ for(const [i,impossible] of seven.extra_light_tests){
+  const g=patterns[i];g.proveLightCrossings=true;
+  const v={z:0,radial:new Set(),pool:g.pool},c=candidates(g,v);
+  const at351=c.edgeList.reduce((s,[m],j)=>s|((m===351?1:0)<<j),0),observed=[];
+  for(const [j,[m,l]] of c.edgeList.entries()){
+    if(m!==1401)continue;
+    const r=solve(g,v,c,0,at351|(1<<j));
+    if(!r.solution)observed.push(l);
+  }
+  if(observed.join(',')!==impossible.join(','))throw Error('other 1401 light decisions '+i);
+ }
+} else if(select==='unpointed-seven'){
+ const seven=JSON.parse(readFileSync(new URL('./seven-spoke-cores.json',import.meta.url)));
+ for(const [i,targetNodes,targetTrials] of seven.cases){
+  const g=patterns[i];g.proveLightCrossings=true;
+  const v={z:0,radial:new Set(),pool:g.pool},c=candidates(g,v);
+  const wanted=c.edgeList.reduce((s,[m,l],j)=>s|
+    ((m===351 || (m===1401 && l===1408) ? 1:0)<<j),0);
+  if(pc(wanted)!==7)throw Error('incorrect seven-edge scope');
+  const r=solve(g,v,c,0,wanted);
+  if(r.solution||r.nodes!==targetNodes||r.trials!==targetTrials)throw Error('seven edges '+i);
  }
 } else if(select==='unpointed'||select==='unpointed-cores'){
  const newRows=receipt;
