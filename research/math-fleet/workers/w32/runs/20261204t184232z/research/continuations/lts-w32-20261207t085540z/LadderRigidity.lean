@@ -47,4 +47,11 @@ theorem ladder_trilateration_linear (x y a b c d : ℝ)
     2*(c-a)*x+2*(d-b)*y=c^2+d^2-a^2-b^2 := by
   nlinarith
 
+theorem ladder_scaled_collision_factor (a j k b c : ℝ)
+    (h : (a*j)^2+b^2=(a*k)^2+c^2) :
+    a^2*((j-k)*(j+k))=c^2-b^2 := by
+  calc
+    a^2*((j-k)*(j+k)) = (a*j)^2-(a*k)^2 := by ring
+    _ = c^2-b^2 := by linarith
+
 end Fleet661
