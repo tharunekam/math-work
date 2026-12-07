@@ -1,0 +1,190 @@
+{
+  "base": "796401117ecdb02887565b8f025326dd2c0b6270",
+  "production_at": "2026-12-07T01:19:08.332673+00:00",
+  "verified_at": "2026-12-07T01:51:27.788685+00:00",
+  "rows": {
+    "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H1": {
+      "statement": "\u2200\u1da0 n : \u2115 in atTop, \u2203 h : \u2115, h ^ 8 \u2264 n ^ 5 \u2227\n    (n : \u211d) ^ 9 < (psi (n + h : \u2115) - psi n) ^ 16",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H2": {
+      "statement": "\u2200\u1da0 n : \u2115 in atTop, \u2200 h : \u2115, h ^ 8 \u2264 n ^ 5 \u2192\n    (psi (n + h : \u2115) - theta (n + h : \u2115)) ^ 16 \u2264 (n : \u211d) ^ 9",
+      "observed_provider_solved": false,
+      "canonical_proof": [
+        "100644 blob c9989bea81532c2aed47ab6377e3c1df3bab0600\tErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H2.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H2.R2.H1": {
+      "statement": "\u2200 M : \u2115, 1\u2264M \u2192 \u2203 W : \u2115, 0<W \u2227 \u2203 X : \u2115, \u2200 x\u2265X, \u2200 s : \u2115,\n    (\u2200 p\u2208primesLE x, M*p\u2264x \u2192 p\u2223s) \u2192 \u2203 q\u2208primesLE (W*x), x<q \u2227 (s+q).Coprime (primorial x)",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 75596bfdb025e498bb7407be53b3c9a02012653e\tErdos687.erdos_687.parts.iii.R3.H2.R2.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H2.R2.H2": {
+      "statement": "\u2203 M : \u2115, 1\u2264M \u2227 \u2200 W : \u2115, 0<W \u2192 \u2200 \u03b5 > (0:\u211d), \u2200\u1da0 x : \u2115 in atTop,\n    let L := \u2308(x:\u211d)^(1+\u03b5)\u2309\u208a\n    \u2200 b : \u2115, L^3<b^2 \u2192 2*b+L<primorial x \u2192\n      (\u2200 c : \u2115, c+W*x\u2264L \u2192 \u2203 p\u2208primesLE x, M*p\u2264x \u2227 \u00acp\u2223b+c) \u2192\n      \u2203 m\u2208Icc 1 L, (b+m).Coprime (primorial x)\n\nprivate theorem class_capacity {S : Finset \u2115} {L H M : \u2115}\n    (bounds : \u2200 n\u2208S, L\u2264n \u2227 n\u2264H) (same : \u2200 n\u2208S, \u2200 m\u2208S, n \u2261 m [MOD M]) :\n    S.card \u2264 (H-L)/M+1 := by\n  let f := fun n : \u2115 => (n-L)/M\n  have mp : Set.MapsTo f S (range ((H-L)/M+1)) := by\n    intro n hn\n    apply mem_range.mpr\n    exact Nat.lt_succ_of_le (Nat.div_le_div_right (Nat.sub_le_sub_right (bounds n hn).2 L))\n  have inj : (S : Set \u2115).InjOn f := by\n    intro n hn m hm eql\n    have nL := (bounds n hn).1\n    have mL := (bounds m hm).1\n    have co : n-L \u2261 m-L [MOD M] := Nat.ModEq.add_left_cancel' L\n      (by simpa only [Nat.add_sub_of_le nL,Nat.add_sub_of_le mL,Nat.add_sub_cancel_left,\n        Nat.add_sub_of_le] using same n hn m hm)\n    change (n-L)%M=(m-L)%M at co\n    change (n-L)/M=(m-L)/M at eql\n    have h : n-L=m-L := by rw [\u2190Nat.mod_add_div (n-L) M,co,eql,Nat.mod_add_div]\n    omega\n  simpa only [card_range] using card_le_card_of_injOn f mp inj",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H2.R1.H1": {
+      "statement": "\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 k : \u2115, 0 < k \u2227 \u2200 x B : \u2115,\n    (x : \u211d) ^ (1 + \u03b5) \u2264 (B : \u211d) \u2192 x ^ (k + 1) \u2264 B ^ k",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob e6da6d8ab51ea529870f587b58cef8df6e9c1c1b\tErdos687.erdos_687.parts.iii.R2.H2.R1.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H2.R1.H2": {
+      "statement": "\u2200 k : \u2115, 0 < k \u2192 \u2203 J : \u2115, \u2200 j \u2265 J, \u2200 x : \u2115,\n    x ^ (k + 1) \u2264 (2 ^ (12 * j)) ^ k \u2192 \u2200 a : \u2115 \u2192 \u2115,\n    (\u2200 m \u2208 Finset.Icc 1 (2 ^ (12 * j)), \u2203 p \u2264 x, p.Prime \u2227 m \u2261 a p [MOD p]) \u2192\n    let K : \u2115 := 2 ^ (6 * j)\n    let z : \u2115 := 2 ^ (4 * j)\n    \u2203 b : \u2115, b + K \u2264 2 ^ (12 * j) \u2227\n      ((Finset.Icc 1 K).filter fun m \u21a6\n        \u00ac \u2203 p \u2264 z, p.Prime \u2227 (b + m) \u2261 a p [MOD p]).card \u2264\n      ((Finset.Ioc z (2 * z)).filter Nat.Prime).card",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1.R1.H1": {
+      "statement": "\u2200 J : \u2115, J \u2264 100 \u2192 \u2203 j \u2265 J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1.R1.H2": {
+      "statement": "\u2200 J : \u2115, 100 < J \u2192 \u2203 j \u2265 J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1": {
+      "statement": "\u2200 J : \u2115, \u2203 j \u2265 J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H1.R1.H2": {
+      "statement": "\u2200 {w K : \u2115}, Green46.IsCoveredByResidues w K \u2192 K \u2264 Erdos687.Y w",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 3deaf13b5949e89b4cdea7bf13858f93ee0f19a2\tErdos687.erdos_687.parts.iii.R2.H1.R1.H2.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1": {
+      "statement": "\u2203 C : \u2115, \u2200\u1da0 n : \u2115 in atTop,\n    \u2203 p : \u2115, p.Prime \u2227 n < p \u2227 (p - n) ^ 8 \u2264 C ^ 8 * n ^ 5",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1.R1.H2": {
+      "statement": "\u2200 C : \u2115, \u2200\u1da0 n : \u2115 in atTop, \u2200 d : \u2115, d ^ 8 \u2264 C ^ 8 * n ^ 5 \u2192 d ^ 3 \u2264 n ^ 2",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob c3aaf2a8f867df9722b19a1ff08807edf4282926\tErdos687.erdos_687.parts.iii.R3.H1.R1.H2.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H2.R1.H1": {
+      "statement": "\u2200\u1da0 n : \u2115 in atTop, \u2203 p : \u2115, p.Prime \u2227 n < p \u2227 (p - n) ^ 40 \u2264 n ^ 21",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H2.R1.H2": {
+      "statement": "\u2200 \u03b5 > (0 : \u211d), \u2200\u1da0 x : \u2115 in atTop,\n    let y := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a\n    let P := primorial x\n    \u2200 b : \u2115, y ^ 19 < b ^ 10 \u2192 2 * b + y < P \u2192\n      \u2203 lam : \u2115 \u2192 \u211d, lam 1 = 1 \u2227\n        (\u2200 n \u2208 P.divisors, 1 < n \u2192 \u2211 d \u2208 n.divisors, lam d \u2264 0) \u2227\n        0 < (y : \u211d) * (\u2211 d \u2208 P.divisors, lam d / (d : \u211d)) +\n          \u2211 d \u2208 P.divisors, lam d *\n            ((((Finset.Icc 1 y).filter (fun m => d \u2223 b + m)).card : \u211d) - (y : \u211d) / (d : \u211d))",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1.R2.H1": {
+      "statement": "\u2203 b c : \u211d, \u2200 n : \u2115, 1 \u2264 n \u2192\n  |(fun n : \u2115 => \u2211 k \u2208 Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : \u211d) * ((n : \u211d) - k)) n - (n : \u211d)^2/2 - (fun n : \u2115 => Complex.re (\u2211' z : {s : \u2102 // (fun s : \u2102 => s * (s - 1) * completedRiemannZeta\u2080 s + 1) s = 0},\n  (analyticOrderNatAt (fun s : \u2102 => s * (s - 1) * completedRiemannZeta\u2080 s + 1) (z : \u2102) : \u2102) * ((n : \u2102) *\n    ((1 - 1 / (n : \u2102)) / (2 - (z : \u2102)) -\n     ((n : \u2102) ^ (z : \u2102) / ((z : \u2102) * ((z : \u2102) + 1)) -\n      1 / (z : \u2102) + (n : \u2102) ^ (-1 : \u2102) / (1 + (z : \u2102))))))) n - (b*n + c)| \u2264 2",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 0999bfe7d25365362e7cfb63fa299118b0db46cb\tErdos687.erdos_687.parts.iii.R3.H1.R2.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1.R2.H2": {
+      "statement": "\u2200\u1da0 n : \u2115 in atTop,\n  -((fun n : \u2115 => \u230a(n : \u211d) ^ (33/50 : \u211d)\u230b\u208a / 2) n : \u211d)^2/2 \u2264 (fun (f : \u2115 \u2192 \u211d) (a h : \u2115) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : \u2115 => Complex.re (\u2211' z : {s : \u2102 // (fun s : \u2102 => s * (s - 1) * completedRiemannZeta\u2080 s + 1) s = 0},\n  (analyticOrderNatAt (fun s : \u2102 => s * (s - 1) * completedRiemannZeta\u2080 s + 1) (z : \u2102) : \u2102) * ((n : \u2102) *\n    ((1 - 1 / (n : \u2102)) / (2 - (z : \u2102)) -\n     ((n : \u2102) ^ (z : \u2102) / ((z : \u2102) * ((z : \u2102) + 1)) -\n      1 / (z : \u2102) + (n : \u2102) ^ (-1 : \u2102) / (1 + (z : \u2102))))))) (n+1) ((fun n : \u2115 => \u230a(n : \u211d) ^ (33/50 : \u211d)\u230b\u208a / 2) n)",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 92a86c17aed96224fb1e06ee8097f36e215a07f6\tErdos687.erdos_687.parts.iii.R3.H1.R2.H2.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1.R2.H3": {
+      "statement": "\u2200\u1da0 n : \u2115 in atTop,\n  ((fun n : \u2115 => \u230a(n : \u211d) ^ (33/50 : \u211d)\u230b\u208a / 2) n : \u211d)^2/4 < (fun (f : \u2115 \u2192 \u211d) (a h : \u2115) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : \u2115 => \u2211 k \u2208 Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : \u211d) * ((n : \u211d) - k)) (n+1) ((fun n : \u2115 => \u230a(n : \u211d) ^ (33/50 : \u211d)\u230b\u208a / 2) n) \u2192\n  \u2203 p : \u2115, p.Prime \u2227 n < p \u2227 (p-n)^3 \u2264 n^2",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob ca2ae350e90d1613bc5b7e01b4e290999fb2cc7a\tErdos687.erdos_687.parts.iii.R3.H1.R2.H3.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H1": {
+      "statement": "\u2200\u1da0 n : \u2115 in atTop, \u2203 p : \u2115, p.Prime \u2227 n < p \u2227 (p - n) ^ 3 \u2264 n ^ 2\n\n/-- Core: with `L = \u2308x^(1+\u03b5)\u2309`, every block `[b+1, b+L]` with `L^3 < b^2` lying in the\nfirst half of the period of `primorial x` contains an integer coprime to `primorial x`. -/",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 5d745d837c0d809e1826950a2e82c662915d2936\tErdos687.erdos_687.parts.iii.R3.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R3.H2": {
+      "statement": "\u2200 \u03b5 > (0 : \u211d), \u2200\u1da0 x : \u2115 in atTop,\n    \u2200 b : \u2115, \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a ^ 3 < b ^ 2 \u2192 2 * b + \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a < primorial x \u2192\n      \u2203 m \u2208 Finset.Icc 1 \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a, (b + m).Coprime (primorial x)",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H1": {
+      "statement": "\u2200 J : \u2115, \u2203 j \u2265 J,\n    \u00ac Green46.IsCoveredByResidues (2 * 2 ^ (4 * j)) (2 ^ (6 * j))\n\n/-- A localization principle at geometric lengths H = 2^(12j). Inside a\nlong full cover there is a block of length K = 2^(6j) on which the original\nclasses up to z = 2^(4j) leave at most as many positions as there are\nprimes in (z,2z]. -/",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R2.H2": {
+      "statement": "\u2200 \u03b5 > (0 : \u211d), \u2203 J : \u2115, \u2200 j \u2265 J, \u2200 x : \u2115,\n    (x : \u211d) ^ (1 + \u03b5) \u2264 (2 : \u211d) ^ (12 * j) \u2192 \u2200 a : \u2115 \u2192 \u2115,\n    (\u2200 m \u2208 Finset.Icc 1 (2 ^ (12 * j)), \u2203 p \u2264 x, p.Prime \u2227 m \u2261 a p [MOD p]) \u2192\n    let K : \u2115 := 2 ^ (6 * j)\n    let z : \u2115 := 2 ^ (4 * j)\n    \u2203 b : \u2115, b + K \u2264 2 ^ (12 * j) \u2227\n      ((Finset.Icc 1 K).filter fun m \u21a6\n        \u00ac \u2203 p \u2264 z, p.Prime \u2227 (b + m) \u2261 a p [MOD p]).card \u2264\n      ((Finset.Ioc z (2 * z)).filter Nat.Prime).card\n\n/-- Retain the low-prime classes on a block and assign each remaining\nposition to a different prime in the reserve interval. -/",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1": {
+      "statement": "\u2203 c\u2081 : \u211d, 0 < c\u2081 \u2227 \u2200 \u03b8 : \u211d, 0 < \u03b8 \u2192 \u03b8 < 1 \u2192 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03b5 < 1 \u2192\n    \u2200\u1da0 x : \u2115 in Filter.atTop,\n      let L := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := \u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, p;\n      (\u2203 M\u2080 \u2208 Finset.range Q,\n        \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n            \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : \u211d) * ((M\u2080 + L : \u2115) : \u211d) / (d : \u211d)) *\n                (\u2016\u2211 u \u2208 Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                  (L : \u211d)) < -(\u03b8 * (L : \u211d))) \u2192\n      (Q : \u211d) ^ (c\u2081 * \u03b8 * \u03b5) \u2264\n        (((Finset.range Q).filter fun M =>\n          \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n              \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : \u211d) * ((M + L : \u2115) : \u211d) / (d : \u211d)) *\n                  (\u2016\u2211 u \u2208 Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                    (L : \u211d)) < -((3 * \u03b8 / 4) * (L : \u211d))).card : \u211d)\n\n/-- Two-level CRT sublevel-set density amplification (`Q ^ \u03b7 \u2192 Q / \u221aL`):\nthere exists `\u03b8 \u2208 (0, 1)` such that for every `\u03b5 \u2208 (0, 1)` and `\u03b7 > 0`, eventually in `x`, if at\nleast `Q ^ \u03b7` shifts `M < Q` satisfy `S_min(M) < -(3 * \u03b8 / 4) * L`, then at least `Q / \u221aL` shifts\n`M < Q` satisfy `S_min(M) < -(\u03b8 / 2) * L`. -/",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob ac9ebcf17db30aadce082a4a61081481f68a8a30\tErdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2": {
+      "statement": "\u2203 \u03b8 : \u211d, 0 < \u03b8 \u2227 \u03b8 < 1 \u2227 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03b5 < 1 \u2192 \u2200 \u03b7 : \u211d, 0 < \u03b7 \u2192\n    \u2200\u1da0 x : \u2115 in Filter.atTop,\n      let L := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := \u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, p;\n      (Q : \u211d) ^ \u03b7 \u2264\n        (((Finset.range Q).filter fun M =>\n          \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n              \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : \u211d) * ((M + L : \u2115) : \u211d) / (d : \u211d)) *\n                  (\u2016\u2211 u \u2208 Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                    (L : \u211d)) < -((3 * \u03b8 / 4) * (L : \u211d))).card : \u211d) \u2192\n      (Q : \u211d) / Real.sqrt (L : \u211d) \u2264\n        (((Finset.range Q).filter fun M =>\n          \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n              \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : \u211d) * ((M + L : \u2115) : \u211d) / (d : \u211d)) *\n                  (\u2016\u2211 u \u2208 Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                    (L : \u211d)) < -((\u03b8 / 2) * (L : \u211d))).card : \u211d)\n\n/-- Explicit CRT subcube construction: for any subset `T \u2286 P` of primes, shifting `M\u2080` by multiples\nof `\u220f_{p \u2208 P \\ T} p` modulo `Q = \u220f_{p \u2208 P} p` yields `\u220f_{p \u2208 T} p` distinct residues in `range Q`,\nall congruent to `M\u2080` modulo every prime in `P \\ T`. -/",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H1": {
+      "statement": "\u2203 C : \u211d, 0 < C \u2227 \u2200 x : \u2115, 2 \u2264 x \u2192 \u2200 L : \u2115, 1 \u2264 L \u2192\n    let D := L / (Nat.log 2 L + 1)\n    let Q := \u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, p;\n    (\u2211 M \u2208 Finset.range Q,\n      (\u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n        ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n          \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n            Real.cos (2 * Real.pi * (r : \u211d) * ((M + L : \u2115) : \u211d) / (d : \u211d)) *\n              (\u2016\u2211 u \u2208 Finset.range L,\n                Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                (L : \u211d))) ^ 2) \u2264\n      C * (Q : \u211d) * (L : \u211d) * Real.log (x : \u211d)\n\n/-- CRT bad-set multiplicity (non-isolation of deep minor-arc troughs):\nthere exists `\u03b8 \u2208 (0, 1)` such that for every `\u03b5 \u2208 (0, 1)` and all sufficiently large `x`\n(`L = \u2308x ^ (1 + \u03b5)\u2309\u208a / 2`, `D = L / (Nat.log 2 L + 1)`, `Q = \u220f_{p \u2264 x} p`), if some residue class\n`M\u2080 < Q` drops below `-\u03b8 * L`, then at least `Q / \u221aL` residue classes `M < Q` lie below\n`-(\u03b8 / 2) * L`. -/",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 13ea46bc73b4b8e9aacdf2153b16de41b69ed225\tErdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2": {
+      "statement": "\u2203 \u03b8 : \u211d, 0 < \u03b8 \u2227 \u03b8 < 1 \u2227 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03b5 < 1 \u2192\n    \u2200\u1da0 x : \u2115 in Filter.atTop,\n      let L := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := \u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, p;\n      (\u2203 M\u2080 \u2208 Finset.range Q,\n        \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n            \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : \u211d) * ((M\u2080 + L : \u2115) : \u211d) / (d : \u211d)) *\n                (\u2016\u2211 u \u2208 Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                  (L : \u211d)) < -(\u03b8 * (L : \u211d))) \u2192\n      (Q : \u211d) / Real.sqrt (L : \u211d) \u2264\n        (((Finset.range Q).filter fun M =>\n          \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n              \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : \u211d) * ((M + L : \u2115) : \u211d) / (d : \u211d)) *\n                  (\u2016\u2211 u \u2208 Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                    (L : \u211d)) < -((\u03b8 / 2) * (L : \u211d))).card : \u211d)",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H1": {
+      "statement": "\u2203 c\u2080 : \u211d, 0 < c\u2080 \u2227 \u2200 x : \u2115, 2 \u2264 x \u2192\n    c\u2080 / Real.log (x : \u211d) \u2264\n      \u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : \u211d)\u207b\u00b9)\n\n/-- One-sided Ramanujan\u2013Fej\u00e9r minor-arc lower bound above the major-arc cutoff\n`D = L / (Nat.log 2 L + 1)` (`L = \u2308x ^ (1 + \u03b5)\u2309\u208a / 2`, `Q = \u220f_{p \u2264 x} p`):\nthere exists `\u03b8 < 1` such that for every `\u03b5 \u2208 (0, 1)`, all sufficiently large `x`, and every\nshift `M : \u2115`, the minor-arc Ramanujan\u2013Fej\u00e9r sum over divisors `d \u2223 Q` with `d > D` is at\nleast `-\u03b8 * L`. -/",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 440d9d5db87e1facacd4fbdf536143400e2c929a\tErdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2": {
+      "statement": "\u2203 \u03b8 : \u211d, \u03b8 < 1 \u2227 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03b5 < 1 \u2192\n    \u2200\u1da0 x : \u2115 in Filter.atTop, \u2200 M : \u2115,\n      let L := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := \u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, p;\n      -(\u03b8 * (L : \u211d)) \u2264\n        \u2211 d \u2208 Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : \u211d) / (Nat.totient d : \u211d)) *\n            \u2211 r \u2208 (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : \u211d) * ((M + L : \u2115) : \u211d) / (d : \u211d)) *\n                (\u2016\u2211 u \u2208 Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : \u211d) * (u : \u211d) / (d : \u211d) : \u211d) : \u2102) * Complex.I)\u2016 ^ 2 /\n                  (L : \u211d))",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H1": {
+      "statement": "\u2200 \u03b4 : \u211d, 0 < \u03b4 \u2192 \u2203 s\u2080 : \u2115, 2 \u2264 s\u2080 \u2227 \u2200 s : \u2115, s\u2080 \u2264 s \u2192\n    \u2200\u1da0 z : \u2115 in Filter.atTop, \u2200 y : \u2115, z ^ s \u2264 y \u2192 \u2200 a : \u2115 \u2192 \u2115,\n      (((Finset.Icc 1 y).filter fun m =>\n        \u2200 p \u2264 z, p.Prime \u2192 \u00ac (m \u2261 a p [MOD p])).card : \u211d) \u2264\n      (1 + \u03b4 / (s : \u211d) ^ 3) * (y : \u211d) *\n        (\u220f p \u2208 (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : \u211d)\u207b\u00b9))\n\n/-- Short-interval lower bound for `x`-rough numbers (integers with least prime factor `> x`):\nthere exists `c > 0` such that for every `\u03b5 \u2208 (0, 1)`, all sufficiently large `x`, and every\nshift `M : \u2115`, letting `y = \u2308x ^ (1 + \u03b5)\u2309\u208a`, the interval `[M + 1, M + y]` contains at least\n`c * y / log x` integers not divisible by any prime `p \u2264 x`. -/",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob 2c1ebe41f824b6ecbbe7fdfb9fd3e8479afd4eed\tErdos687.erdos_687.parts.iii.R1.H2.R1.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2": {
+      "statement": "\u2203 c : \u211d, 0 < c \u2227 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03b5 < 1 \u2192\n    \u2200\u1da0 x : \u2115 in Filter.atTop, \u2200 M : \u2115,\n      let y := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a\n      c * (y : \u211d) / Real.log (x : \u211d) \u2264\n      (((Finset.Icc (M + 1) (M + y)).filter fun n =>\n        \u2200 p \u2264 x, p.Prime \u2192 \u00ac (p \u2223 n)).card : \u211d)",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H1": {
+      "statement": "\u2200 \u03b4 : \u211d, 0 < \u03b4 \u2192 \u2200 s\u2080 : \u2115, \u2203 s : \u2115, s\u2080 \u2264 s \u2227 2 \u2264 s \u2227\n    \u2200\u1da0 z : \u2115 in Filter.atTop, \u2200 y : \u2115, z ^ s \u2264 y \u2192 \u2200 a : \u2115 \u2192 \u2115,\n      (1 - \u03b4 / (s : \u211d) ^ 3) * (y : \u211d) *\n        (\u220f p \u2208 (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : \u211d)\u207b\u00b9)) \u2264\n      (((Finset.Icc 1 y).filter fun m =>\n        \u2200 p \u2264 z, p.Prime \u2192 \u00ac (m \u2261 a p [MOD p])).card : \u211d)\n\n/-- Quantitative Buchstab large-prime tail bound:\nthere exist `c > 0` and `s\u2080 \u2265 2` such that for every `s \u2265 s\u2080`, every `\u03b5 > 0`, all sufficiently\nlarge `x`, and every residue assignment `a : \u2115 \u2192 \u2115`, letting `z = \u230ax ^ (1 / s)\u230b\u208a` and\n`y = \u2308x ^ (1 + \u03b5)\u2309\u208a`, the number of integers in `[1, y]` whose least bad prime lies in `(z, x]`\nis at most `y * (\u220f_{p \u2264 z} (1 - 1 / p) - c * \u220f_{p \u2264 x} (1 - 1 / p))`. -/",
+      "observed_provider_solved": true,
+      "canonical_proof": [
+        "100644 blob bd406576d63ef25d6737a62d8ca2d07cd73d24c3\tErdos687.erdos_687.parts.iii.R1.H1.lean"
+      ]
+    },
+    "Erdos687.erdos_687.parts.iii.R1.H2": {
+      "statement": "\u2203 c : \u211d, 0 < c \u2227 \u2203 s\u2080 : \u2115, 2 \u2264 s\u2080 \u2227 \u2200 s : \u2115, s\u2080 \u2264 s \u2192 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192\n    \u2200\u1da0 x : \u2115 in Filter.atTop, \u2200 a : \u2115 \u2192 \u2115,\n      let z := \u230a(x : \u211d) ^ ((1 : \u211d) / (s : \u211d))\u230b\u208a\n      let y := \u2308(x : \u211d) ^ (1 + \u03b5)\u2309\u208a\n      (\u2211 q \u2208 (Finset.Ioc z x).filter Nat.Prime,\n        (((Finset.Icc 1 y).filter fun m =>\n          m \u2261 a q [MOD q] \u2227 \u2200 p < q, p.Prime \u2192 \u00ac (m \u2261 a p [MOD p])).card : \u211d)) \u2264\n      (y : \u211d) *\n        ((\u220f p \u2208 (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : \u211d)\u207b\u00b9)) -\n          c * (\u220f p \u2208 (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : \u211d)\u207b\u00b9)))\n\n/-- Exact shifted-sieve Buchstab identity: partitioning `z`-survivors in `[1, y]` by whether they\nsurvive all primes `\u2264 x` or according to their least bad prime `q \u2208 (z, x]`. -/",
+      "observed_provider_solved": false,
+      "canonical_proof": []
+    }
+  }
+}
