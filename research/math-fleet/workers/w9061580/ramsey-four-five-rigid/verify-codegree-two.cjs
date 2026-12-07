@@ -28,7 +28,7 @@ function framesTwo(P,allB,D,ix,accept,choose=null){
  return stats
 }
 
-function frameSearchTwo(P,cornerIndex=null){
+function frameSearchTwo(P,cornerIndex=null,triangleGate=null){
  const {A,B,rows,cols,ta,tb}=P,knownCols=cols.map(x=>new Set(x)),knownRows=rows.map(x=>new Set(x)),cache=new Map,out={frames:0,coreRejected:0,fullFrames:0,postUnion:0,nodes:0,physicalLeaves:0,solutions:0};
  function pair(x,y,adj,cap,U,tab){const z=x&y;return tab.pop[z]<=cap&&(adj?tab.edges[z]===0:!tab.ind3[U&~(x|y)])}
  let previous=null,previousZ=-1,core=null;
@@ -45,7 +45,7 @@ function frameSearchTwo(P,cornerIndex=null){
   for(const b of wi)cd[b]=[cw[b]];
   for(const b of si){let ys=cd[b].filter(m=>(m>>u&1)&&(m>>z&1)===(xz>>b&1)&&(m>>h&1)===(xh>>b&1));for(const w of wi){const e=B[b]>>w&1,lim=(e?4:6)-count(B[b]&B[w]);ys=ys.filter(m=>pair(m,cw[w],e,lim,1023,ta));if(!ys.length)return}cd[b]=ys}
   let lo=0,hi=0;for(const opt of rd){let min=50,max=0;for(const m of opt){min=Math.min(min,tb.edges[m]);max=Math.max(max,tb.edges[m])}lo+=min;hi+=max}
-  if(90-2*P.t<lo||90-2*P.t>hi)return;out.postUnion++;if(cornerIndex) require('./verify-two-corners.cjs').checkTwoCorners(P,F,rd,cd,out,cornerIndex);else checkRows(P,rd,cd,out)
+  if(90-2*P.t<lo||90-2*P.t>hi)return;out.postUnion++;const tr=triangleGate?triangleGate(P,rd,cd):{rows:rd,cols:cd};if(!tr)return;if(triangleGate)out.triangleFrames=(out.triangleFrames||0)+1;if(cornerIndex) require('./verify-two-corners.cjs').checkTwoCorners(P,F,tr.rows,tr.cols,out,cornerIndex);else checkRows(P,tr.rows,tr.cols,out)
  }}
 }
 

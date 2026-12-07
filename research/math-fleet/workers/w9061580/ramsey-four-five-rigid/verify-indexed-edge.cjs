@@ -21,7 +21,7 @@ function frameIndex(buckets){
  const index=new Map;for(const [k,{wg,words}]of buckets){const root=new Map;for(let word of words){let v=root;for(let j=0;j<5;j++){const b=word%256;word=Math.floor(word/256);if(j===4){v.set(b,1);break}let nx=v.get(b);if(!nx)v.set(b,nx=new Map);v=nx}}index.set(k,{wg,root,size:words.length})}return index
 }
 function fastOne(A,B,D,idx,a,b,range=null,minVariance=null){
- const P=prepare(A[a],B[b],D);P.cornerIndex=D.cornerIndex;P.observeTerminal=D.observeTerminal;const s=optimizedSolver(P),{ta,tb}=P,u=P.A.findIndex(m=>count(m)===1),z=vertices(P.A[u])[0],R=1023^(1<<u|1<<z),ri=vertices(R);
+ const P=prepare(A[a],B[b],D);P.cornerIndex=D.cornerIndex;P.triangleGate=D.triangleGate;const s=optimizedSolver(P),{ta,tb}=P,u=P.A.findIndex(m=>count(m)===1),z=vertices(P.A[u])[0],R=1023^(1<<u|1<<z),ri=vertices(R);
  const stats={rows:0,bucketLeaves:0,eligibleCores:0,eligibleFrames:0};
  for(let S=0;S<8192;S++)if(tb.pop[S]===8&&D.labeled[1].has(tb.enc[S])){
   const n=stats.rows++;if(range&&(n<range[0]||n>=range[1]))continue;const W=8191^S,bucket=idx.get(D.label(P.B,W));if(!bucket)continue;
@@ -40,7 +40,7 @@ function fastOne(A,B,D,idx,a,b,range=null,minVariance=null){
 
 // Compute common forced bits once per recursion node.
 function checkRows(P,rd,cd,out,gate=null){
- const rows=Array(10).fill(0);function visit(open,cols,live){out.nodes++;if(!open){out.physicalLeaves++;if(P.observeTerminal)P.observeTerminal(rows,P.A,P.B);if(physical(rows,P.A,P.B))out.solutions++;return}
+ const rows=Array(10).fill(0);function visit(open,cols,live){out.nodes++;if(!open){out.physicalLeaves++;if(physical(rows,P.A,P.B))out.solutions++;return}
   const ons=Array(10).fill(0),offs=Array(10).fill(0);for(let b=0;b<13;b++){let all=1023,any=0;for(const c of cols[b]){all&=c;any|=c}for(let x=all&open;x;x&=x-1)ons[31-Math.clz32(x&-x)]|=1<<b;for(let x=open&~any;x;x&=x-1)offs[31-Math.clz32(x&-x)]|=1<<b}let best=-1,choices=null;for(let q=open;q;q&=q-1){const i=31-Math.clz32(q&-q),on=ons[i],off=offs[i];
    const opt=rd[i].filter(m=>(m&on)===on&&!(m&off));if(!opt.length)return;if(choices===null||opt.length<choices.length){best=i;choices=opt}}
   for(const m of choices){let next=live;if(gate){const k=gate.I.indexOf(best);if(k>=0){const want=gate.encode(m,gate.J);next=live.filter(p=>((p>>(k*gate.width))&gate.mask)===want);if(!next.length)continue}}const nc=cols.map((ys,j)=>ys.filter(c=>(c>>best&1)===(m>>j&1)));if(nc.some(a=>!a.length))continue;rows[best]=m;visit(open^(1<<best),nc,next)}
@@ -59,7 +59,7 @@ function optimizedSolver(P){
  for(let l=0;l<wi.length;l++)for(let j=0;j<l;j++){const w=wi[l],k=wi[j],e=B[w]>>k&1;if(!allows(cw[w],cw[k],e,(e?4:6)-count(B[w]&B[k]),1023,ta))return null}
  for(const b of si){const arrays=wi.map(w=>bits(b,w,cw[w])),groups=[[],[]];for(let i=0;i<arrays[0].length;i++){let m=arrays[0][i];for(let j=1;j<arrays.length;j++)m&=arrays[j][i];for(;m;m&=m-1){const c=cols[b][32*i+31-Math.clz32(m&-m)];groups[c>>z&1].push(c)}}if(!groups[0].length&&!groups[1].length)return null;cd[b]=groups}return cd}
  function rowLookup(xz,W){if(lookup.has(xz))return lookup.get(xz);const list=[];for(const a of ri){const e=A[a]>>z&1,t=(e?3:5)-count(A[a]&A[z]),groups=new Map;for(const m of rows[a])if(allows(m,xz,e,t,8191,tb)){const w=m&W;let item=groups.get(w);if(!item)groups.set(w,item={ms:[],lo:80,hi:0});item.ms.push(m);item.lo=Math.min(item.lo,tb.edges[m]);item.hi=Math.max(item.hi,tb.edges[m])}list[a]=groups}lookup.set(xz,list);return list}
- return {out,accept:F=>{out.frames++;if(ref!==F.rowW){ref=F.rowW;core=setup(F)}if(!core||!rowSets[z].has(F.xz))return;out.fullFrames++;const cd=core.slice(),rd=Array(10),{S,xz,W,rowW}=F;for(const b of si){cd[b]=cd[b][xz>>b&1];if(!cd[b].length)return}const r=rowLookup(xz,W);let lo=tb.edges[S]+tb.edges[xz],hi=lo;rd[u]=[S];rd[z]=[xz];for(const a of ri){const item=r[a].get(rowW[a]);if(!item)return;rd[a]=item.ms;lo+=item.lo;hi+=item.hi}if(90-2*P.t<lo||90-2*P.t>hi)return;out.postUnion++;if(!P.cornerIndex)checkRows(P,rd,cd,out);else {const o=cornerDomain(P,F,rd,cd,P.cornerIndex);if(o){out.cornerFrames=(out.cornerFrames||0)+1;checkRows(P,o.rows,o.cols,out,o.gate)}}}}
+ return {out,accept:F=>{out.frames++;if(ref!==F.rowW){ref=F.rowW;core=setup(F)}if(!core||!rowSets[z].has(F.xz))return;out.fullFrames++;const cd=core.slice(),rd=Array(10),{S,xz,W,rowW}=F;for(const b of si){cd[b]=cd[b][xz>>b&1];if(!cd[b].length)return}const r=rowLookup(xz,W);let lo=tb.edges[S]+tb.edges[xz],hi=lo;rd[u]=[S];rd[z]=[xz];for(const a of ri){const item=r[a].get(rowW[a]);if(!item)return;rd[a]=item.ms;lo+=item.lo;hi+=item.hi}if(90-2*P.t<lo||90-2*P.t>hi)return;out.postUnion++;const tr=P.triangleGate?P.triangleGate(P,rd,cd):{rows:rd,cols:cd};if(!tr)return;if(P.triangleGate)out.triangleFrames=(out.triangleFrames||0)+1;if(!P.cornerIndex)checkRows(P,tr.rows,tr.cols,out);else {const o=cornerDomain(P,F,tr.rows,tr.cols,P.cornerIndex);if(o){out.cornerFrames=(out.cornerFrames||0)+1;checkRows(P,o.rows,o.cols,out,o.gate)}}}}
 }
 if(require.main===module){
  const [A,B]=inputs(),D=catalogData(A,B),args=process.argv.slice(2).map(Number),a=args.shift()??44;
