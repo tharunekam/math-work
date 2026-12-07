@@ -1,5 +1,5 @@
+import FiniteBlockTranslation
 import Mathlib.SetTheory.Ordinal.Arithmetic
-import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Finset.Preimage
 
 /-! A finite deletion leaves a full order copy of every limit ordinal. -/
@@ -13,15 +13,14 @@ avoids any finite list of forbidden vertices. -/
 theorem avoid_finset_omega_blocks {I : Type} (r : I → I → Prop) (t : Finset (I × ℕ)) :
     ∃ e : Prod.Lex r (fun m n : ℕ => m < n) ↪r Prod.Lex r (fun m n : ℕ => m < n),
       ∀ p, e p ∉ t := by
-  let cut := t.sup Prod.snd + 1
-  let shift : (fun m n : ℕ => m < n) ↪r (fun m n : ℕ => m < n) :=
-    RelEmbedding.ofMonotone (fun n => n + cut) (fun _ _ h => Nat.add_lt_add_right h cut)
-  let e := (RelEmbedding.refl r).prodLexMap shift
-  refine ⟨e, ?_⟩
-  intro p hit
-  have upper : (e p).2 ≤ t.sup Prod.snd := Finset.le_sup hit
-  change p.2 + cut ≤ t.sup Prod.snd at upper
-  exact (Nat.lt_succ_self (t.sup Prod.snd)).not_ge ((Nat.le_add_left cut p.2).trans upper)
+  classical
+  obtain ⟨f, inj, rel, outside⟩ := translate_away_finite_blocks r t.toList
+  let e : Prod.Lex r (fun m n : ℕ => m < n) ↪r Prod.Lex r (fun m n : ℕ => m < n) :=
+    { toEmbedding := ⟨f, fun {_ _} h => inj _ _ h⟩
+      map_rel_iff' := by
+        intro a b
+        simpa only [Prod.lex_def] using rel a b }
+  exact ⟨e, fun p hit => outside p (Finset.mem_toList.mpr hit)⟩
 
 /-- Every limit ordinal contains an order copy of itself outside any given finite subset. -/
 theorem avoid_finset_at_limit (α : Ordinal.{0}) (limit : IsSuccLimit α)
