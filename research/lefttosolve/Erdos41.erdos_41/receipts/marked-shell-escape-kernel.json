@@ -1,0 +1,35 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "base_problem": "Erdos41.erdos_41",
+  "source_prerequisite": "632ea3e330095b03f2a7230257f5ce883853ceb4",
+  "dependencies": {
+    "ListTripleBridge.lean": "8e3830f531f4a084ee20e7807e922dd9777e55b084aaea122dce04c25da6bc65",
+    "FourierBlockPairing.lean": "f0385545100eac7e41a9ef5e72cc4539da74c121c2f87dd5501609b0638d74e9"
+  },
+  "results": [
+    {
+      "source": "ShellMixedPairings.lean",
+      "source_sha256": "14eb0d0d9a86f47ec09b83878a5e27c4b9020bd95f5e6f9bda659fcbb3a825c2",
+      "object_size": 12968,
+      "object_sha256": "efa1b9736eb38f758ece6d459e41e2c961944aea40a8c0463bcd9bb03ddc4748",
+      "command": "env LEAN_PATH=. /workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean -j1 -DElab.async=false -DwarningAsError=true -o ShellMixedPairings.olean ShellMixedPairings.lean",
+      "stdout": "'Erdos41.ShellMixedPairings.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.ShellMixedPairings.three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0
+    },
+    {
+      "source": "BinaryEscapeSeparation.lean",
+      "source_sha256": "8431742e914e6b376f7d3bfed9be7d16e3d64b07f121b1aef3ce737cacb112c6",
+      "object_size": 14616,
+      "object_sha256": "67d5236949a443e76e8629c190504143b0d343e8626fe417644d804a0930874c",
+      "command": "env LEAN_PATH=. /workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean -j1 -DElab.async=false -DwarningAsError=true -o BinaryEscapeSeparation.olean BinaryEscapeSeparation.lean",
+      "stdout": "'Erdos41.BinaryEscapeSeparation.mixed' does not depend on any axioms\n'Erdos41.BinaryEscapeSeparation.separated' does not depend on any axioms\n",
+      "exit_status": 0
+    }
+  ],
+  "native": {
+    "command": "python verify_shell_mixed_pairings.py",
+    "stdout": "{\"clipped_margin_in_r\": \"27/80\", \"information_divisor\": 18432, \"ordered_three_color_splits\": 11964, \"ordered_two_color_splits\": 4020, \"rows\": 362, \"sha256\": \"cfcec411b051336e263a49854c89decef8ee5a1b4ec4442e78d1a0bbbe1a9a0d\"}\n",
+    "exit_status": 0
+  },
+  "coverage": "Kernel claims concern the combinatorial two/three-color pairings and the finite binary separation. The physical and information bounds are paper proofs."
+}
