@@ -48,3 +48,7 @@ For the cumulative count, an odd record is always active, with its tested bit as
 A purely local prohibition on recurrent parallel white rays cannot justify such a lower bound. On an eight-site ring, the west-moving update u'_j=u_(j−2) XOR (u_(j−1) OR u_j) has a five-tick cycle through mask 0x1c with a permanently white residue. Tiling that ring gives protected parallels at arbitrarily large power-of-two separations. This example concerns a spatially periodic orbit with a different initial row. The single-seed origin frequency remains open.
 
 The frequency transfer in PairLags.lean is finite. In a prefix of length N≥4k, if each of the first 2k positive-lag pair counts is at most N/(8k²), the number of marked sites is at most N/k for k>0. The pair counts use the full forward lag at every starting site below N. Determining such counts for the true first-wrap corrections is an outstanding asymptotic problem.
+
+## Paired first-wrap agreements
+
+At half-size separation four, every true pair produces a binary word with black cells separated by two or three ticks. The resulting finite count bounds how often paired agreements can occur in terms of the observed record positions. A two-track reverse recurrence supplies a finite necessary condition for every positive separation. The proofs and their scope are described in [CORRIDOR-RANK.md](CORRIDOR-RANK.md).
