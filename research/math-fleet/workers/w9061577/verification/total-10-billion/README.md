@@ -1,0 +1,1 @@
+Pinned Lean checked TotalLocal, HeightToTotal and GoodReduction. The band executable was built with g++ -std=c++17 -O3 -Wall -Wextra search/band.cpp -lgmpxx -lgmp. Every individual interval, coordinate cap, exit and stdout line is recorded in receipts.jsonl. This finite exclusion does not settle the unrestricted equation.

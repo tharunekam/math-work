@@ -50,7 +50,7 @@ theorem transfer (A a b T B E : ℤ) (hA : 0 < A) (ha : A ≤ a) (hab : a ≤ b)
   have hquad := quadratic A a b T hA.le ha hab hT
   have hco : 0 < 6*A := by omega
   have hmul : 6*A*((T+2*(a+b)-A)^2-(T+A)^2) ≤ 6*A*((B-A)^2-(T+A)^2) := by nlinarith only [hquad, hprod, hcap]
-  have hs := (mul_le_mul_left hco).mp hmul
+  have hs := (mul_le_mul_iff_right₀ hco).mp hmul
   by_contra! hh
   have hp : 0 < (T+2*(a+b)-A) - (B-A) := by omega
   have hq : 0 < (T+2*(a+b)-A) + (B-A) := by omega
