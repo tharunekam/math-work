@@ -1,0 +1,1573 @@
+{
+  "summary": {
+    "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+    "compiler": {
+      "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "platform": {
+      "machine": "x86_64",
+      "system": "Darwin"
+    },
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "canonical_base": "66f99006c5d99dc7256acdd1e0c2bc3f70be3bc6",
+    "mathlib_used": true,
+    "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+    "manifest_sha256": "20a657296e71de01a550214a2f3d0aabdc2f0bc331b59fb42deb92931c8b86ee",
+    "driver_sha256": "4841f6fa2b9b159e478ca7565cf439eeb0afe784e96dee02b688179ebbf9a4db",
+    "passed": false,
+    "expected_modules": 13,
+    "passed_modules": 10,
+    "expected_axiom_reports": 61,
+    "modules": {
+      "W868Draft.OrderedTuples": "FAILED",
+      "W868Draft.ProductPatterns": "BLOCKED",
+      "W868Draft.SequenceCuts": "PASSED",
+      "W868Draft.TokenGraph": "PASSED",
+      "W868Draft.ShadowCounts": "PASSED",
+      "W868Draft.ActualShadowCounts": "PASSED",
+      "W868Draft.GraphShadowCounts": "PASSED",
+      "W868Draft.OreTrianglePacking": "PASSED",
+      "W868Draft.CubeFiniteProjection": "PASSED",
+      "W868Draft.CubeCylinders": "PASSED",
+      "W868Draft.CubeErdosCriterion": "FAILED",
+      "W868Draft.BinaryAgreement": "PASSED",
+      "W868Draft.FiniteChange": "PASSED"
+    }
+  },
+  "records": [
+    {
+      "module": "W868Draft.OrderedTuples",
+      "receipt_sha256": "61c2af93bed8e139d8505357a886d88d8eea8eec42e4e55ff31cab09d2866645",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.OrderedTuples",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/OrderedTuples.lean",
+          "sha256": "9c07b0d54770417b5ea181930f206d51e2b27fbe90e990a0481e0b05f7bbda7f",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/OrderedTuples.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "Erdos595Research.TupleType.insertion",
+          "Erdos595Research.TupleType.avoidingColour",
+          "Erdos595Research.TupleType.countableCover",
+          "Erdos595Research.OpenTuple.countableCover",
+          "Erdos595Research.OpenTuple.coverOfPatternUnion",
+          "Erdos595Research.OpenTuple.nonedgeAtEveryPrefix"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "Erdos595Research.TupleType.insertion": [
+            "propext",
+            "Quot.sound"
+          ],
+          "Erdos595Research.TupleType.avoidingColour": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Erdos595Research.TupleType.countableCover": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Erdos595Research.OpenTuple.countableCover": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Erdos595Research.OpenTuple.coverOfPatternUnion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Erdos595Research.OpenTuple.nonedgeAtEveryPrefix": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": false,
+        "source_identical": true,
+        "status": "FAILED",
+        "failures": [
+          "Compiler emitted output outside the expected axiom reports",
+          "Compiler exited with status 1",
+          "Compiler produced no public module object"
+        ],
+        "exit_code": 1,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/OrderedTuples.olean",
+          "W868Draft/OrderedTuples.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/OrderedTuples.olean",
+          "W868Draft/OrderedTuples.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-OrderedTuples.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:29:58.751549+00:00",
+        "finished_at": "2026-12-07T19:32:46.581691+00:00",
+        "elapsed_seconds": 167.830621,
+        "stdout_sha256": "ec84988fd41bcdf148d8602ea5ef65762bbcec85f4e57f1d2cec7a25862b39b4",
+        "child_user_seconds": 36.805229,
+        "child_system_seconds": 53.59616,
+        "child_peak_rss": 3564883968,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [],
+        "stdout_text": "W868Draft/OrderedTuples.lean:4:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'Erdos595Research.TupleType.insertion' depends on axioms: [propext, Quot.sound]\n'Erdos595Research.TupleType.avoidingColour' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos595Research.TupleType.countableCover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos595Research.OpenTuple.countableCover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos595Research.OpenTuple.coverOfPatternUnion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos595Research.OpenTuple.nonedgeAtEveryPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 833
+      }
+    },
+    {
+      "module": "W868Draft.ProductPatterns",
+      "receipt_sha256": "e4f08e990cb2fe7ec43a8ba26ce8e5cf7ee3a388f3a731a9b7131d04d9c319b8",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.ProductPatterns",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/ProductPatterns.lean",
+          "sha256": "69bd254321a6e6a217466f6f86739345a7e99576204067467240005112de63b9",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/ProductPatterns.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [
+          "W868Draft.OrderedTuples"
+        ],
+        "expected_declarations": [
+          "W868.ProductPatterns.four_of_middle",
+          "W868.ProductPatterns.blocking_coordinate",
+          "W868.ProductPatterns.avoiding",
+          "W868.ProductPatterns.countableCover",
+          "W868.ProductPatterns.ordered_tuple_product"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {},
+        "passed": false,
+        "source_identical": false,
+        "status": "BLOCKED",
+        "failures": [
+          "Dependency did not pass: W868Draft.OrderedTuples"
+        ],
+        "exit_code": null,
+        "command": [],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/ProductPatterns.olean",
+          "W868Draft/ProductPatterns.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": null,
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0"
+      }
+    },
+    {
+      "module": "W868Draft.SequenceCuts",
+      "receipt_sha256": "8dcd315d327633659b77a16c9042ca555232ecabe847068cdfdebad9b62fdcf3",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.SequenceCuts",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/SequenceCuts.lean",
+          "sha256": "ffcfd3ed7c74e86c8c4558abea6501f949299f17f53b324e9f57a2e4dffeac0a",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/SequenceCuts.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "W868.SequenceCuts.point_cut",
+          "W868.SequenceCuts.separated_pattern",
+          "W868.SequenceCuts.countably_many_separated_patterns"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.SequenceCuts.point_cut": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.SequenceCuts.separated_pattern": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.SequenceCuts.countably_many_separated_patterns": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/SequenceCuts.olean",
+          "W868Draft/SequenceCuts.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/SequenceCuts.olean",
+          "W868Draft/SequenceCuts.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-SequenceCuts.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:32:46.655036+00:00",
+        "finished_at": "2026-12-07T19:33:58.752776+00:00",
+        "elapsed_seconds": 72.095207,
+        "stdout_sha256": "dc8f6fcbacb1159bc1438727cd32d30349b9267b096d42ef6d095e9a532310da",
+        "child_user_seconds": 24.340958,
+        "child_system_seconds": 40.070029,
+        "child_peak_rss": 3585851392,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/SequenceCuts.olean",
+            "sha256": "867e1a5c691e8c78345627da3737b3db9b106eae48b9a299b334dbc9a96af047",
+            "bytes": 144440
+          }
+        ],
+        "stdout_text": "'W868.SequenceCuts.point_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.SequenceCuts.separated_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.SequenceCuts.countably_many_separated_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 299
+      }
+    },
+    {
+      "module": "W868Draft.TokenGraph",
+      "receipt_sha256": "cce1d3cc177aca126739cea9ff3f183e1883672fa5b22c2b06e6a702358884c5",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.TokenGraph",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/TokenGraph.lean",
+          "sha256": "56352671cef98e7987a653361a5292d91e30d1f9e130e95f1d0a3b232ee61d6e",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/TokenGraph.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "W868.Token.fork_labels",
+          "W868.Token.fork_edges",
+          "W868.Token.singleton_iff",
+          "W868.Token.triangle_projection",
+          "W868.Token.tetrahedron_projection",
+          "W868.Token.cliqueFree_three",
+          "W868.Token.cliqueFree_four",
+          "W868.Token.cover_iff"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.Token.fork_labels": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.Token.fork_edges": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.Token.singleton_iff": [
+            "propext"
+          ],
+          "W868.Token.triangle_projection": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.Token.tetrahedron_projection": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.Token.cliqueFree_three": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.Token.cliqueFree_four": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.Token.cover_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/TokenGraph.olean",
+          "W868Draft/TokenGraph.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/TokenGraph.olean",
+          "W868Draft/TokenGraph.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-TokenGraph.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:33:58.771271+00:00",
+        "finished_at": "2026-12-07T19:34:55.821138+00:00",
+        "elapsed_seconds": 57.04995,
+        "stdout_sha256": "691a506ecc384ebe7133f02affa971de0db33387dbc561f887955323f623bc9f",
+        "child_user_seconds": 15.024277,
+        "child_system_seconds": 40.786304,
+        "child_peak_rss": 3599699968,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/TokenGraph.olean",
+            "sha256": "85329ef866ef7bd1c79aa2f9b405e4322f2c17e451fe5c391910b973d36541a2",
+            "bytes": 379672
+          }
+        ],
+        "stdout_text": "'W868.Token.fork_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.Token.fork_edges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.Token.singleton_iff' depends on axioms: [propext]\n'W868.Token.triangle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.Token.tetrahedron_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.Token.cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.Token.cliqueFree_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.Token.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 669
+      }
+    },
+    {
+      "module": "W868Draft.ShadowCounts",
+      "receipt_sha256": "80a26b9774dcb566905eeebe71371301598c40c8fd3288bcd77ca80d59815e73",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.ShadowCounts",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/ShadowCounts.lean",
+          "sha256": "97f1036959cc27d6effa196eb04e2560ac2bd910993cea8dbe4f7f6031082ead",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/ShadowCounts.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "W868.NineteenFaces.shadow_edges",
+          "W868.NineteenFaces.seventeen",
+          "W868.NineteenFaces.eighteen",
+          "W868.NineteenFaces.thirty_one"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.NineteenFaces.shadow_edges": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.seventeen": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.eighteen": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.thirty_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/ShadowCounts.olean",
+          "W868Draft/ShadowCounts.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/ShadowCounts.olean",
+          "W868Draft/ShadowCounts.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-ShadowCounts.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:34:55.841738+00:00",
+        "finished_at": "2026-12-07T19:35:03.276710+00:00",
+        "elapsed_seconds": 7.435308,
+        "stdout_sha256": "c243a8c285be28f97753ea4f7e1c421e1a419f0aeee21f293b13e52a7b1fdf12",
+        "child_user_seconds": 1.957655,
+        "child_system_seconds": 4.940829,
+        "child_peak_rss": 453025792,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ShadowCounts.olean",
+            "sha256": "297761d8f2e6256308358856f4ba85efa153d054e81df8744167f37ab565054b",
+            "bytes": 28960
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ShadowCounts.olean.private",
+            "sha256": "e1c3f2f8784d714907e808e4e8df800aa7149d2f515296dda5f127ae679ca55e",
+            "bytes": 325504
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ShadowCounts.olean.server",
+            "sha256": "c02b7db8ba653f4c38c5cd95d7f8aadc762b3bc5f287ae75852669fa7d55ac4f",
+            "bytes": 2840
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ShadowCounts.ir",
+            "sha256": "8ff4f6239ac4034af49267f153295004add4dc4708650337c6f399f4201dec6e",
+            "bytes": 1152
+          }
+        ],
+        "stdout_text": "'W868.NineteenFaces.shadow_edges' depends on axioms: [propext, Quot.sound]\n'W868.NineteenFaces.seventeen' depends on axioms: [propext, Quot.sound]\n'W868.NineteenFaces.eighteen' depends on axioms: [propext, Quot.sound]\n'W868.NineteenFaces.thirty_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 309
+      }
+    },
+    {
+      "module": "W868Draft.ActualShadowCounts",
+      "receipt_sha256": "42d75f875ffac7ee94e556b3f0a92c8ed446d10c68b15231edc17dd7d481ab36",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.ActualShadowCounts",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/ActualShadowCounts.lean",
+          "sha256": "72567f4032ddecaa1e6993a59c193500f32bfff122270f60171fb08111b4eca9",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/ActualShadowCounts.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [
+          "W868Draft.ShadowCounts"
+        ],
+        "expected_declarations": [
+          "W868.NineteenFaces.two_cofaces",
+          "W868.NineteenFaces.actual_shadow_counts",
+          "W868.NineteenFaces.actual_face_bound",
+          "W868.NineteenFaces.actual_thirty_one_profiles"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.NineteenFaces.two_cofaces": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.actual_shadow_counts": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.actual_face_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.actual_thirty_one_profiles": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/ActualShadowCounts.olean",
+          "W868Draft/ActualShadowCounts.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/ActualShadowCounts.olean",
+          "W868Draft/ActualShadowCounts.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-ActualShadowCounts.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:35:03.329361+00:00",
+        "finished_at": "2026-12-07T19:35:15.578558+00:00",
+        "elapsed_seconds": 12.248611,
+        "stdout_sha256": "44f06786fb8e746e13000d91a97d441e5f892e18be817bee2e6ebcfd4b67bd2f",
+        "child_user_seconds": 5.299908,
+        "child_system_seconds": 6.780092,
+        "child_peak_rss": 562704384,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ActualShadowCounts.olean",
+            "sha256": "080a6ee35ef2921d629ca87e7f35b7a0ca44f66c8f1eab20537c6b899f4c2215",
+            "bytes": 50560
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ActualShadowCounts.olean.private",
+            "sha256": "be42d54fbc8a48e6057940421d976be8231ebaeeb8769d5278ebf829a3db99a4",
+            "bytes": 294024
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ActualShadowCounts.olean.server",
+            "sha256": "69cb2b451e7e2f8b49d6cad958ad7b0ba77a2cbf305f1cfd54757bff819286fd",
+            "bytes": 3928
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ActualShadowCounts.ir",
+            "sha256": "f922c658eaa9d612c264bde122743b7ad6200411ba56b5af3201e283e141f059",
+            "bytes": 1976
+          }
+        ],
+        "stdout_text": "'W868.NineteenFaces.two_cofaces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineteenFaces.actual_shadow_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineteenFaces.actual_face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineteenFaces.actual_thirty_one_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 398
+      }
+    },
+    {
+      "module": "W868Draft.GraphShadowCounts",
+      "receipt_sha256": "6992deb3a68b2530845e08761f48bac29dfb26bf9cb60d25ff1bef4b53a66fec",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.GraphShadowCounts",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/GraphShadowCounts.lean",
+          "sha256": "99dca050f06d37122c12694f12497b7703769e327c0f0423deb6b78f275be112",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/GraphShadowCounts.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [
+          "W868Draft.ActualShadowCounts"
+        ],
+        "expected_declarations": [
+          "W868.NineteenFaces.graph_as_shadow",
+          "W868.NineteenFaces.graph_shadow_face_bound",
+          "W868.NineteenFaces.graph_thirty_one_profiles"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.NineteenFaces.graph_as_shadow": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.graph_shadow_face_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.NineteenFaces.graph_thirty_one_profiles": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/GraphShadowCounts.olean",
+          "W868Draft/GraphShadowCounts.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/GraphShadowCounts.olean",
+          "W868Draft/GraphShadowCounts.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-GraphShadowCounts.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:35:15.600082+00:00",
+        "finished_at": "2026-12-07T19:35:24.228786+00:00",
+        "elapsed_seconds": 8.62878,
+        "stdout_sha256": "d40b7f3b78747aec969917d4b9a63773c2fb158edb62bec0b1c969ba34a2acf5",
+        "child_user_seconds": 2.926332,
+        "child_system_seconds": 5.653442,
+        "child_peak_rss": 556232704,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/GraphShadowCounts.olean",
+            "sha256": "fae28f2e7f6d63eef067b894c99b48e21d53db35ab6cad7aff366b9638f4e236",
+            "bytes": 29616
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/GraphShadowCounts.olean.private",
+            "sha256": "e3d93abf9fea33563df09b6ba9d0b298b2bd0a0647e6ddc7e1aed2486a7bd443",
+            "bytes": 90896
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/GraphShadowCounts.olean.server",
+            "sha256": "36abfb466b033909b2eb284cf72900dd8e66a60607a21009dd2f70dfa4713afc",
+            "bytes": 1408
+          },
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/GraphShadowCounts.ir",
+            "sha256": "d50bfab4b985e2a9e28fd00df7cdba6df942f4758b18db99976606826cf437f9",
+            "bytes": 1720
+          }
+        ],
+        "stdout_text": "'W868.NineteenFaces.graph_as_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineteenFaces.graph_shadow_face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineteenFaces.graph_thirty_one_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 306
+      }
+    },
+    {
+      "module": "W868Draft.OreTrianglePacking",
+      "receipt_sha256": "bd2763d380d6b769a3c6029980e3cd1d00297f03b5595d31e5c6dfbeec253ee3",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.OreTrianglePacking",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/OreTrianglePacking.lean",
+          "sha256": "fad00f9d88d6ced9aa1cadb6f8c5f9e40258c102cbf047cf858f744dcc5e1d72",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/OreTrianglePacking.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "W868.OrePacking.card_packing",
+          "W868.OrePacking.bins_glue",
+          "W868.OrePacking.FourOre.bins",
+          "W868.OrePacking.FourOre.vertex_count",
+          "W868.OrePacking.FourOre.actual_packing",
+          "W868.OrePacking.no_nine_at_twenty_two"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.OrePacking.card_packing": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.OrePacking.bins_glue": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.OrePacking.FourOre.bins": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.OrePacking.FourOre.vertex_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.OrePacking.FourOre.actual_packing": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.OrePacking.no_nine_at_twenty_two": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/OreTrianglePacking.olean",
+          "W868Draft/OreTrianglePacking.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/OreTrianglePacking.olean",
+          "W868Draft/OreTrianglePacking.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-OreTrianglePacking.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:35:24.250805+00:00",
+        "finished_at": "2026-12-07T19:36:04.267671+00:00",
+        "elapsed_seconds": 40.016877,
+        "stdout_sha256": "0db397233facce0131b040cca6a59d6bf9847184ad545889f50c451be35843b9",
+        "child_user_seconds": 11.61847,
+        "child_system_seconds": 28.287395,
+        "child_peak_rss": 3608821760,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/OreTrianglePacking.olean",
+            "sha256": "eb0fcba31559ca0c8c8138caf4c752a96d0b5b7d01101d6f74fe571566e27ab4",
+            "bytes": 491016
+          }
+        ],
+        "stdout_text": "'W868.OrePacking.card_packing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.OrePacking.bins_glue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.OrePacking.FourOre.bins' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.OrePacking.FourOre.vertex_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.OrePacking.FourOre.actual_packing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.OrePacking.no_nine_at_twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 564
+      }
+    },
+    {
+      "module": "W868Draft.CubeFiniteProjection",
+      "receipt_sha256": "38c4dde910e46e271e696910b2956cde7a342e65e3692a2fceb0c34f2aa34ef2",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.CubeFiniteProjection",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/CubeFiniteProjection.lean",
+          "sha256": "4dd713f74ab14749d29773729bf97146ba96a4cbe28109d1989532b1bc2b8a08",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/CubeFiniteProjection.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [
+          "W868Draft.TokenGraph"
+        ],
+        "expected_declarations": [
+          "W868.CubeCoding.adj_congr",
+          "W868.CubeCoding.code_injective",
+          "W868.CubeCoding.code_adj_iff",
+          "W868.CubeCoding.project_swap",
+          "W868.CubeCoding.finite_projection",
+          "W868.CubeCoding.cliqueFree_three",
+          "W868.CubeCoding.cliqueFree_four",
+          "W868.CubeCoding.cover_iff"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.CubeCoding.adj_congr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.code_injective": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.code_adj_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.project_swap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.finite_projection": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.cliqueFree_three": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.cliqueFree_four": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.cover_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/CubeFiniteProjection.olean",
+          "W868Draft/CubeFiniteProjection.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/CubeFiniteProjection.olean",
+          "W868Draft/CubeFiniteProjection.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-CubeFiniteProjection.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:36:05.087774+00:00",
+        "finished_at": "2026-12-07T19:36:56.352897+00:00",
+        "elapsed_seconds": 51.265151,
+        "stdout_sha256": "f64a27c361f8d544689073673c95715dc3afbe6a854b745162cbcbc6531d98c1",
+        "child_user_seconds": 10.941378,
+        "child_system_seconds": 40.021662,
+        "child_peak_rss": 3595988992,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/CubeFiniteProjection.olean",
+            "sha256": "b4f0e0646d8872b28f50591e78b72f3cb33868ae8aaafc062299482d19d76c10",
+            "bytes": 336296
+          }
+        ],
+        "stdout_text": "'W868.CubeCoding.adj_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.code_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.project_swap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.cliqueFree_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 728
+      }
+    },
+    {
+      "module": "W868Draft.CubeCylinders",
+      "receipt_sha256": "af7efb3f64141ae7edc78ec762113d535e9b31973c998921fa05c081c4335d0d",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.CubeCylinders",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/CubeCylinders.lean",
+          "sha256": "55889597751773ec3f81ea190aad7b7815b6e0a4e33c97081102a19386cc80f0",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/CubeCylinders.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [
+          "W868Draft.CubeFiniteProjection"
+        ],
+        "expected_declarations": [
+          "W868.CubeCoding.cylinder_separates",
+          "W868.CubeCoding.pixel_card",
+          "W868.CubeCoding.compressed_separates",
+          "W868.CubeCoding.full_cube_representation",
+          "W868.CubeCoding.fixed_cube_witness_iff"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.CubeCoding.cylinder_separates": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.pixel_card": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.compressed_separates": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.full_cube_representation": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.fixed_cube_witness_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/CubeCylinders.olean",
+          "W868Draft/CubeCylinders.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/CubeCylinders.olean",
+          "W868Draft/CubeCylinders.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-CubeCylinders.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:36:56.365665+00:00",
+        "finished_at": "2026-12-07T19:37:47.391495+00:00",
+        "elapsed_seconds": 51.025873,
+        "stdout_sha256": "84b625589d382bfa7ea3c2f302997c0d17b4e71bd58092bf67ceb40cafa757e2",
+        "child_user_seconds": 10.571408,
+        "child_system_seconds": 40.251313,
+        "child_peak_rss": 3583143936,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/CubeCylinders.olean",
+            "sha256": "26a6e025773f679a399780ea5d9dd07a9c0eb0be06215f3d6eb7b2f171488d40",
+            "bytes": 151056
+          }
+        ],
+        "stdout_text": "'W868.CubeCoding.cylinder_separates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.pixel_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.compressed_separates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.full_cube_representation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.fixed_cube_witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 484
+      }
+    },
+    {
+      "module": "W868Draft.CubeErdosCriterion",
+      "receipt_sha256": "e621d2c4df47febafc40c31f1df0892a4e3204e8f54682538e745a27bfc5fd97",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.CubeErdosCriterion",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/CubeErdosCriterion.lean",
+          "sha256": "d5c2c6b2426cd4b80bccfafbc8f11d9d41de4ba1d2f691f49e47cb74272cae60",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/CubeErdosCriterion.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [
+          "W868Draft.CubeCylinders"
+        ],
+        "expected_declarations": [
+          "W868.CubeCoding.natural_palette",
+          "W868.CubeCoding.root_iff_full_cube"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.CubeCoding.natural_palette": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.CubeCoding.root_iff_full_cube": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": false,
+        "source_identical": true,
+        "status": "FAILED",
+        "failures": [
+          "Compiler emitted output outside the expected axiom reports",
+          "Compiler exited with status 1",
+          "Compiler produced no public module object"
+        ],
+        "exit_code": 1,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/CubeErdosCriterion.olean",
+          "W868Draft/CubeErdosCriterion.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/CubeErdosCriterion.olean",
+          "W868Draft/CubeErdosCriterion.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-CubeErdosCriterion.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:37:47.403698+00:00",
+        "finished_at": "2026-12-07T19:38:44.980258+00:00",
+        "elapsed_seconds": 57.576595,
+        "stdout_sha256": "7b50296d3b1d2ef1c9aff08224033a28edc6d15b2cf6b045b710a6572b397041",
+        "child_user_seconds": 10.742563,
+        "child_system_seconds": 46.500947,
+        "child_peak_rss": 3541479424,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [],
+        "stdout_text": "W868Draft/CubeErdosCriterion.lean:4:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'W868.CubeCoding.natural_palette' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CubeCoding.root_iff_full_cube' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 421
+      }
+    },
+    {
+      "module": "W868Draft.BinaryAgreement",
+      "receipt_sha256": "e6cca41c96e4d231f795956bfe01f47bce2ec11027e9cd3f1380f29206d1622a",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.BinaryAgreement",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/BinaryAgreement.lean",
+          "sha256": "776b123ce78917cb9edb7610d6037266f8ba6c495a581789f5582ecbe51cd878",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/BinaryAgreement.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "W868.BinaryAgreement.covers_three",
+          "W868.BinaryAgreement.no_small_triangle"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.BinaryAgreement.covers_three": [],
+          "W868.BinaryAgreement.no_small_triangle": []
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/BinaryAgreement.olean",
+          "W868Draft/BinaryAgreement.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/BinaryAgreement.olean",
+          "W868Draft/BinaryAgreement.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-BinaryAgreement.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:38:44.989926+00:00",
+        "finished_at": "2026-12-07T19:38:50.893726+00:00",
+        "elapsed_seconds": 5.904,
+        "stdout_sha256": "be8abe9931904e76f8e56ff55692b971db6e20809eb5a635ddf9724acde2f29a",
+        "child_user_seconds": 1.25279,
+        "child_system_seconds": 4.506323,
+        "child_peak_rss": 453013504,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/BinaryAgreement.olean",
+            "sha256": "c392eba0e55513ceecb8cc9bacb32216a68393fce454a56460b28d572527e7a6",
+            "bytes": 28296
+          }
+        ],
+        "stdout_text": "'W868.BinaryAgreement.covers_three' does not depend on any axioms\n'W868.BinaryAgreement.no_small_triangle' does not depend on any axioms\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 137
+      }
+    },
+    {
+      "module": "W868Draft.FiniteChange",
+      "receipt_sha256": "ac2ba8900d82a3169ff14988832158b6fda53e519e97c655a833abbe9646964a",
+      "receipt": {
+        "schema_version": 1,
+        "module": "W868Draft.FiniteChange",
+        "source": {
+          "repository_path": "research/math-fleet/workers/w868/experiments/FiniteChange.lean",
+          "sha256": "7dd83c4e2e667ccfce178d635313971cdba9c26efb32e12c06a09ff7502815fc",
+          "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276"
+        },
+        "staged_source": "W868Draft/FiniteChange.lean",
+        "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "dependencies": [],
+        "expected_declarations": [
+          "W868.FiniteChange.near_base",
+          "W868.FiniteChange.base_eq",
+          "W868.FiniteChange.relative_change",
+          "W868.FiniteChange.transition_counts",
+          "W868.FiniteChange.unequal_weights"
+        ],
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": {
+          "W868.FiniteChange.near_base": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.FiniteChange.base_eq": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.FiniteChange.relative_change": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.FiniteChange.transition_counts": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W868.FiniteChange.unequal_weights": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "passed": true,
+        "source_identical": true,
+        "status": "PASSED",
+        "failures": [],
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/FiniteChange.olean",
+          "W868Draft/FiniteChange.lean"
+        ],
+        "planned_command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=8192",
+          "-DmaxHeartbeats=4000000",
+          "-Dexponentiation.threshold=1024",
+          "-o",
+          ".lake/build/lib/lean/W868Draft/FiniteChange.olean",
+          "W868Draft/FiniteChange.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/formal",
+        "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-FiniteChange.stdout",
+        "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+        "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+        "started_at": "2026-12-07T19:38:50.907491+00:00",
+        "finished_at": "2026-12-07T19:39:40.482233+00:00",
+        "elapsed_seconds": 49.575035,
+        "stdout_sha256": "2a902c47afdf73266f12ecb1d49580509afffcc093961d38ca9f6468647f9d6a",
+        "child_user_seconds": 10.252943,
+        "child_system_seconds": 39.192412,
+        "child_peak_rss": 3588624384,
+        "child_peak_rss_unit": "bytes",
+        "resource_usage_scope": "Per-command child usage returned by os.wait4",
+        "compiled_artifacts": [
+          {
+            "path": "/Users/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiniteChange.olean",
+            "sha256": "30e56484b19f11482889d1673c4e3cf325f7500bb4dce8ddac75c71ab1098590",
+            "bytes": 225648
+          }
+        ],
+        "stdout_text": "'W868.FiniteChange.near_base' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.FiniteChange.base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.FiniteChange.relative_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.FiniteChange.transition_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.FiniteChange.unequal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stdout_text_complete": true,
+        "stdout_bytes": 463
+      }
+    }
+  ]
+}

@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-07 18:40 UTC",
+    "updated_at": "2026-12-07 19:47 UTC",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -1300,7 +1300,7 @@
         "run": 47775900383,
         "producers": "both completed successfully",
         "join": 146581516142,
-        "outcome": "QUEUED",
+        "outcome": "FAILED_MISSING_OLEAN_SERVER",
         "observed_at": "2026-12-07 16:21:55 UTC"
       },
       "prior_complete_original": {
@@ -1487,6 +1487,68 @@
       "signed_priority": "unavailable",
       "local_executor": "workspace and lean not present in this session; no duplication of queue agent",
       "production": "not dispatched"
+    },
+    "native_failure_recovery_dec7": {
+      "observed_at": "2026-12-07T19:47:00Z",
+      "root_verified": false,
+      "typed_join": {
+        "run": 47775900383,
+        "job": 146581516142,
+        "status": "FAILED_MISSING_OLEAN_SERVER",
+        "producer_transport_digests_verified_by_consumer": true,
+        "failed_artifact": 16097535066,
+        "failed_artifact_sha256": "f9db0319c9d11bdd6e93d9ec326e26f805e9c0bc15333438a958fb68b2cd87bb",
+        "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/job-146581516142.raw.log",
+        "production": "NOT_DISPATCHED",
+        "repair": "Canary must transfer all compiler companions (.olean.server, .olean.private, .ir where produced), then re-run both producers and typed consumer. Public-only bundles are insufficient."
+      },
+      "canonical_packet": {
+        "run": 47801711677,
+        "job": 146569161304,
+        "status": "PARTIAL_FAILURE_10_OF_13",
+        "summary": {
+          "git_head": "c1594f4d91a10e9d133509e921bb584e9f9a2701",
+          "compiler": {
+            "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+            "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+            "toolchain": "leanprover/lean4:v4.33.1"
+          },
+          "platform": {
+            "machine": "x86_64",
+            "system": "Darwin"
+          },
+          "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "canonical_base": "66f99006c5d99dc7256acdd1e0c2bc3f70be3bc6",
+          "mathlib_used": true,
+          "mathlib_preflight_sha256": "65d1ca80b70a04cd48c7933e056d13a5c0bfca6fa19cf6cbbd883836332efde0",
+          "manifest_sha256": "20a657296e71de01a550214a2f3d0aabdc2f0bc331b59fb42deb92931c8b86ee",
+          "driver_sha256": "4841f6fa2b9b159e478ca7565cf439eeb0afe784e96dee02b688179ebbf9a4db",
+          "passed": false,
+          "expected_modules": 13,
+          "passed_modules": 10,
+          "expected_axiom_reports": 61,
+          "modules": {
+            "W868Draft.OrderedTuples": "FAILED",
+            "W868Draft.ProductPatterns": "BLOCKED",
+            "W868Draft.SequenceCuts": "PASSED",
+            "W868Draft.TokenGraph": "PASSED",
+            "W868Draft.ShadowCounts": "PASSED",
+            "W868Draft.ActualShadowCounts": "PASSED",
+            "W868Draft.GraphShadowCounts": "PASSED",
+            "W868Draft.OreTrianglePacking": "PASSED",
+            "W868Draft.CubeFiniteProjection": "PASSED",
+            "W868Draft.CubeCylinders": "PASSED",
+            "W868Draft.CubeErdosCriterion": "FAILED",
+            "W868Draft.BinaryAgreement": "PASSED",
+            "W868Draft.FiniteChange": "PASSED"
+          }
+        },
+        "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/job-146569161304.raw.log",
+        "receipts": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-47801711677-extracted.json",
+        "artifact": 16097136982,
+        "artifact_sha256": "4492b8747b96a1d69ba304c58d73897715309ca26299fd56f821d7e3bf1904c4",
+        "repair": "Added module docstrings to OrderedTuples, ProductPatterns and CubeErdosCriterion without changing statements or proofs; exact revised manifest and rerun pending."
+      }
     }
   },
   "upstream_submission": null

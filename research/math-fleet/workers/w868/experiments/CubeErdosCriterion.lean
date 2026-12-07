@@ -1,6 +1,8 @@
 import W868Draft.CubeCylinders
 import FormalConjectures.ErdosProblems.«595»
 
+/-! Exact equivalence between the registered existence assertion and full binary cube representations. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 

@@ -1,5 +1,7 @@
 import W868Draft.OrderedTuples
 
+/-! Countable product patterns and the obstruction from a homogeneous four-tuple in every factor. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 

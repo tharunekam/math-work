@@ -1,6 +1,8 @@
 import FormalConjectures.ErdosProblems.«595»
 import Mathlib.Data.Nat.Pairing
 
+/-! Ordered pair patterns of finite tuples and countable triangle-free covers. -/
+
 namespace Erdos595Research.TupleType
 
 open SimpleGraph
