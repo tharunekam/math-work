@@ -129,6 +129,7 @@ def generate(geng, flags):
 def main(geng):
     candidates, input_hash = generate(geng, "-cd3D3")
     passed_square = passed_modular = passed_rational = passed_both = 0
+    survivors = []
     witness_seen = False
     for code in candidates:
         leave = decode_graph6(code)
@@ -141,7 +142,9 @@ def main(geng):
         options = traces(leave)
         passed_modular += int(bad is None)
         passed_rational += int(-4 in options)
-        passed_both += int(bad is None and -4 in options)
+        if bad is None and -4 in options:
+            passed_both += 1
+            survivors.append(code)
         if code == WITNESS:
             assert tau == 160000 and bad == (3, 1, 3)
             assert options == set(range(-8, 9, 2))
@@ -157,7 +160,8 @@ def main(geng):
     counts = [len(candidates), passed_square, passed_modular, passed_rational, passed_both]
     assert counts == [4060, 40, 19, 8, 7]
     print(json.dumps(dict(connected=counts[0], square=counts[1], modular=counts[2],
-                          rational_trace=counts[3], both=counts[4], unique_host=hosts[0],
+                          rational_trace=counts[3], both=counts[4], survivors=survivors,
+                          unique_host=hosts[0],
                           realized_leave_component_sizes=sorted(map(len, components)),
                           cubic_sha256=input_hash, host_sha256=host_hash), indent=2))
 
