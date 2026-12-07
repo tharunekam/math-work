@@ -12,7 +12,10 @@ import sys
 import zlib
 from pathlib import Path
 
-G = runpy.run_path(str(Path(__file__).with_name('verify-first-59.py')))
+here=Path(__file__).resolve().parent
+helper=here/'verify-first-59.py'
+if not helper.exists(): helper=here.parent/'verify-first-59.py'
+G=runpy.run_path(str(helper))
 load, add, axis, canonical, opp = [G[k] for k in ('load','add','axis','canonical','opp')]
 
 
