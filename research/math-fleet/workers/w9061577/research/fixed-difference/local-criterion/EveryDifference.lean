@@ -23,7 +23,7 @@ private theorem small_two (n r : ℤ) (k : ℕ) : hasIndices n r (ZMod (2^(k+1))
       refine ⟨8*q,?_⟩
       subst z
       simp only [indexed,residual,Int.cast_id]
-      dsimp [m]; push_cast
+      dsimp [m]
       linear_combination hq
     refine ⟨(s:ZMod m),((2*u:ℤ):ZMod m),?_⟩
     simpa [indexed,residual] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ m).mpr hh
@@ -33,7 +33,7 @@ private theorem small_two (n r : ℤ) (k : ℕ) : hasIndices n r (ZMod (2^(k+1))
       refine ⟨8*q,?_⟩
       subst z
       simp only [indexed,residual,Int.cast_id]
-      dsimp [m]; push_cast
+      dsimp [m]
       linear_combination hq
     refine ⟨(s:ZMod m),((2*u:ℤ):ZMod m),?_⟩
     simpa [indexed,residual] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ m).mpr hh
@@ -126,7 +126,7 @@ private theorem indexed_eq (n r a c : ℤ) :
 
 /-- Every target is attained modulo every positive modulus by three square-pyramidal summands
 whose first two integer indices have any prescribed difference. -/
-theorem every_difference_modulus (n r : ℤ) (m : ℕ) (hm : 0<m) :
+theorem every_difference_modulus (n r : ℤ) (m : ℕ) (hm : 0 < m) :
     ∃ a c : ℤ, (m:ℤ) ∣ pyr a+pyr (a-r)+pyr c-n := by
   let M:=24*m
   have hM : M≠0 := by dsimp [M]; omega

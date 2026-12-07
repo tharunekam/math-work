@@ -190,7 +190,7 @@ theorem from_tests (n A B u v : ℤ) (ht : ∀ (p:ℕ) [Fact p.Prime],testsAt n 
   exact ⟨k,c,w,by nlinarith only [hw]⟩
 
 /-- Necessity also holds for composite moduli, which permits a pair of finite root tests. -/
-theorem necessary (n A B u v : ℤ) (h : allCongruences n A B u v) (m : ℕ) (hm : 0<m) :
+theorem necessary (n A B u v : ℤ) (h : allCongruences n A B u v) (m : ℕ) (hm : 0 < m) :
     testsAt n A B u v m := by
   obtain ⟨k,c,w,hw⟩:=h m hm
   have hi : (m:ℤ) ∣ indexed n A B u v k c := by
