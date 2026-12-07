@@ -1,0 +1,59 @@
+{
+  "input_commit": "1fa5664e6ff7d84e5ea9a3658bd63fe0a23c4d4a",
+  "catalogue_git_blob": "f54b83f7379a1f501bb10f5e43f3c45d635ddf33",
+  "environment": {
+    "python": "3.12.16",
+    "node": "24.22.3",
+    "platform": "Linux x86_64"
+  },
+  "workdir": "certificates/eleven-core",
+  "replays": [
+    {
+      "command": "python3 verify_saturation_history.py",
+      "script_sha256": "3d21e0098329c9d1061073a125c5756efbaaed0291e223aaa816d5479d7d4f9f",
+      "source": "84dbd87ba5ee2dca414286aaf40ef39072cdbe77",
+      "exit_status": 0,
+      "stdout": "{\"physical_roots\": 165, \"verified_row_steps\": 4596}\n"
+    },
+    {
+      "command": "python3 verify_primitive_projective_relations.py",
+      "script_sha256": "b7af37c5aef79a13539532b37162e0a879f6efefc2e3db8eec21ba8fdb26aab9",
+      "source": "25d3e27cb40c4913458c7bb7e12512dec43a01f6",
+      "exit_status": 0,
+      "stdout": "{\"finite_cores\": 161, \"integer_coordinate_identities\": 656}\n"
+    },
+    {
+      "command": "node extend_finite_spectrum_roots.mjs",
+      "script_sha256": "2cff991c73026f1f5bae50be5ea5ff167aec063c447a97697e368d4a86891497",
+      "source": "dc0b320d9687ec1f6f4bc7bde1b8762c55d0a384",
+      "exit_status": 0,
+      "stdout_matches_archived_json": "finite-field-eleven-completions.json",
+      "stdout_sha256": "01c40017d8a6293e39fe21080546658de0af05f9563d1ca9dee905df03cd6f5c"
+    },
+    {
+      "command": "node check_residual_singletons.mjs",
+      "script_sha256": "7cca87ab6380890a30c44951d382626569e9f4440059ab68cb6516d041601894",
+      "source": "68e831be36650672634f7b1d0d53eb8151fb8d62",
+      "exit_status": 0,
+      "stdout_matches_archived_json": "residual-singleton-link-certificates.json",
+      "stdout_sha256": "043ce3ccfa440fd3e5c15509b5b765230096c231d3a0a022c33b3fcdffd7d5b5"
+    },
+    {
+      "command": "node verify_singleton_replacements.mjs",
+      "script_sha256": "3a7593f0416f3f2a432f6b4615d9f76004030136327bd51c03d053a5c3082ddb",
+      "source": "2f5e22bbed6856ab821cf70acd92b0c67481cc4b",
+      "exit_status": 0,
+      "stdout_matches_archived_json": "residual-singleton-catalogue-witnesses.json",
+      "stdout_sha256": "7b70ce47a7f59398284f574e68e2d7138b06f6e988837100382d68bc0bf6fbe6"
+    },
+    {
+      "command": "node replay_288bit_extensions.mjs",
+      "script_sha256": "5cb9ee19b87a6d2eb6dda5d0b84983316d366bad4027f4b95d0a29c607762ab5",
+      "source": "1fa5664e6ff7d84e5ea9a3658bd63fe0a23c4d4a",
+      "exit_status": 0,
+      "stdout": "{\"fields\":159,\"stars\":967,\"compatible\":32,\"exceptions\":0}\n"
+    }
+  ],
+  "independent_check": "A second coefficient checker used sorted strings of formal variables, expanded the 656 integer identities in a free commutative monoid, and checked their difference was identically zero.",
+  "kernel_scope": "TwoAnchorGram and the 13 residual endpoint budgets have separate Lean receipts. The enumerations and physical-to-table transport have separate proof obligations."
+}
