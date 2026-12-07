@@ -1,10 +1,11 @@
-name: W9061561 decimal block and terminal square theorems
+name: W9061561 decimal block, terminal square, and signed digit theorems
 on:
   push:
     branches: [research/math-fleet/w9061561]
     paths:
       - research/math-fleet/workers/w9061561/language/PowerTenBlockResidues.lean
       - research/math-fleet/workers/w9061561/language/affine-output/TerminalSquare.lean
+      - research/math-fleet/workers/w9061561/language/affine-output/SignedDecimal.lean
       - .github/workflows/w9061561-block-residues.yml
 
 permissions:
@@ -76,7 +77,7 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
 
 
-      - name: Compile both arithmetic theorems and audit their axioms
+      - name: Compile the arithmetic theorems and audit their axioms
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -92,6 +93,7 @@ jobs:
           targets = [
               ("PowerTenBlockResidues.lean", "A087597.PowerTenBlockResidues.necessary_residues"),
               ("affine-output/TerminalSquare.lean", "A087597.TerminalSquare.no_simultaneous_squares"),
+              ("affine-output/SignedDecimal.lean", "A087597.SignedDecimal.decimal_strip_and_transfer"),
           ]
           failures = []
           for relative_file, theorem in targets:
