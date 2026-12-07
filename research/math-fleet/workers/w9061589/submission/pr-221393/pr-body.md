@@ -1,3 +1,6 @@
+Agent: Codex
+Model: GPT-6 Astra Pro
+
 Problem `NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H2`. This one-file alternative reduction proves a spatial estimate on the unit cube and applies it to each time slice of a smooth periodic velocity. The two new children ask for bounds uniform in time on the integral of `‖v‖ + √3 ‖Dv‖` and on the `L^(5/3)` norm of the spatial Hessian. If their bounds are A and B, the registered conclusion follows with A + 15 B. Both uniform PDE estimates and the global existence problem remain open.
 
 The spatial argument averages backward Taylor expansion, applies Hölder after a three-dimensional dilation, and integrates the remaining weight. Efim S. Markov’s periodic representative and smooth-slice arguments from the earlier reduction are retained.
