@@ -1,0 +1,9 @@
+# Whole-stripe density after the deep-cell construction
+
+The 2,225 new phases also restrict the other 24 previously open coarse cells. On each cell, recover the full global cyclic character at each new prime from its certified phase on the deep source. Apply standard baby-step giant-step to the powers of 2, 3, and the required global phase. The verifier checks every resulting discrete logarithm. This yields all 3,656 ordinary prime fibres on the same common multiplier.
+
+A cell is parametrized by two coordinates at every primary prime. Keep the tests that involve one primary prime and the tests involving a pair connected by an edge of the previously fixed tree for that cell. Discarding the other tests enlarges the set permitted by the arithmetic constraints. On the resulting tree, count admissible pairs exactly from the leaves inward. For each parent value, sum the weights of compatible child values. Weights from distinct children multiply because their subtrees have no other shared coordinates. Divide the root sum by the product of the primary plane sizes. The verifier uses integer bitmasks only to accelerate the pair-compatibility sums.
+
+This computation lowers all 24 nonzero cellwise upper bounds. The new raw bounds range from 41.40% to 76.50% of the corresponding older cellwise bounds. Without the independent 84,202-prime pencil phases, the new upper bound on the missed 720-stripe density is approximately `7.303162791836478e-8`. With those phases, the upper bound becomes `5.357247881944508e-11`, giving coverage of at least **99.999999994642752% of the stripe**. The exact fractions are recorded in `deep-19-all-cells-density.json`. The full-plane Erdős 203 target remains open.
+
+Run `python3 stripe_720_all_cells_density.py` from this directory to authenticate the canonical deep proof, reconstruct every character, and independently replay the 24 integer tree computations and the final rational aggregation.
