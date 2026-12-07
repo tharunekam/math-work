@@ -1,0 +1,7 @@
+# Additional independent valuation audit
+
+The capped sum equality is valid because min(e,x+y)=min(e,min(e,x)+min(e,y)) for nonnegative x,y. Testing every a,b in [-3,3]^2 and all powers e=1,...,5 of p=5,13,17,29 includes zero differences (capped valuation e), nonunit pins and genuine higher valuations. The audit independently computes Gaussian valuations by exact divisibility and compares with integer p-adic norm valuations. The finite results are 48020 equality tests, 7300 positive labels, 3092 saturated labels and 1872 labels of valuation at least two at e>1.
+
+For the gcd-rich masks, independently enumerate primes by trial division instead of sieve; reconstruct actual A'_i=N(d_i)conj(w/d_i)x and B'_i=N(d_i)(w/d_i)y without first forming A or B or multiplying by the full w. This reproduces all five actual palette counts and primitive gcds and all 688482 selected prime/pair tests and 3483 block-coverage checks. The two-group cases have every pin injective despite the diameter condition being insufficient; all k>=3 instances have every pin injective by the theorem. The necessary valuation graph is highly structured, but actual K is close to n^2. This does not rule out arbitrary correlated masks or growing overlap of divisor supports.
+
+Two further elementary Lean interfaces are staged in RotationValuations.lean, not compiled. Same-worker independent implementation and ordinary proof review; no human review or official root checker.
