@@ -66,7 +66,7 @@ theorem eval_gram {g : GaugeGroup} (B : Coordinates g) {j k : ℕ}
     rw [PiLp.inner_apply,Complex.ofReal_sum]
     apply Finset.sum_congr rfl
     intro i _
-    simp only [Real.inner_apply,Complex.ofReal_mul,mul_comm]
+    simp only [Real.inner_apply,Complex.ofReal_mul]
   unfold gram
   rw [map_sum,ri]
   apply Finset.sum_congr rfl
