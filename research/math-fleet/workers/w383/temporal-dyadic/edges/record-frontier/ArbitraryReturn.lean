@@ -82,11 +82,11 @@ private theorem completes (R : Nat → Nat → Bool) (rule : Dynamics R) (J : Na
       | succ j =>
         rw [laws.tick,rule.tick,ih (j+2) hj,ih (j+1) (by omega),ih j (by omega)]
 
-/-- Every normalized right-moving Rule 30 row, including an arbitrary infinite
-interior, has this returning spatial prefix at every initial time. -/
-theorem universal_prefix (R : Nat → Nat → Bool) (rule : Dynamics R)
-    (n s j t : Nat) (lo : 1≤s) (hi : s<threshold n) (early : j+n<2*s) :
-    R j (t+2^s)=R j t := by
+/-- Any lower estimate on all defined records transfers to arbitrary infinite
+initial interiors, at every starting time, by finite extension of the tested prefix. -/
+theorem transfer (s j : Nat) (bound : ∀(Y : Nat → Nat → Bool), Dynamics Y →
+    ∀a : Nat → Nat, Records Y a → j<a s)
+    (R : Nat → Nat → Bool) (rule : Dynamics R) (t : Nat) : R j (t+2^s)=R j t := by
   let S (k u : Nat):=R k (t+u)
   have lawS : Dynamics S := by
     constructor
@@ -94,10 +94,20 @@ theorem universal_prefix (R : Nat → Nat → Bool) (rule : Dynamics R)
     · intro u; exact rule.first (t+u)
     · intro k u; exact rule.tick k (t+u)
   obtain ⟨Y,a,lawY,rec,agree⟩:=completes S lawS j
-  have bound:=universal Y lawY a rec n s lo hi
-  have ret:=rec.before s j (by omega)
+  have ret:=rec.before s j (bound Y lawY a rec)
   rw [agree _ _ (Nat.le_refl j),agree _ _ (Nat.le_refl j)] at ret
   simpa [S] using ret
 
+/-- Every normalized right-moving Rule 30 row, including an arbitrary infinite
+interior, has this returning spatial prefix at every initial time. -/
+theorem universal_prefix (R : Nat → Nat → Bool) (rule : Dynamics R)
+    (n s j t : Nat) (lo : 1≤s) (hi : s<threshold n) (early : j+n<2*s) :
+    R j (t+2^s)=R j t := by
+  apply transfer s j _ R rule t
+  intro Y h a rec
+  have estimate:=universal Y h a rec n s lo hi
+  omega
+
 end Rule30ArbitraryReturn
+#print axioms Rule30ArbitraryReturn.transfer
 #print axioms Rule30ArbitraryReturn.universal_prefix

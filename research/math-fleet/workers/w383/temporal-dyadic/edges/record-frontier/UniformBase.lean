@@ -1,6 +1,6 @@
 prelude
 import FiniteReturn64
-import GeneralDynamics
+import ArbitraryReturn
 import FrontierDebt
 
 namespace Rule30UniformBase
@@ -106,8 +106,26 @@ theorem next_range {R a} (rule : Dynamics R) (records : Records R a) (s : Nat)
     s lo hi
   simpa using result
 
+/-- The all-row finite lower estimate yields a uniform prefix return even for
+globally periodic infinite initial rows. -/
+theorem all_through70 {R} (rule : Dynamics R) (s j t : Nat)
+    (lo : 6≤s) (hi : s≤70) (lower : j+1<2*s) : R j (t+2^s)=R j t := by
+  apply Rule30ArbitraryReturn.transfer s j _ R rule t
+  intro Y h a rec
+  have bound:=through70 h rec s lo hi
+  omega
+
+theorem all_next_range {R} (rule : Dynamics R) (s j t : Nat)
+    (lo : 6≤s) (hi : s<71+2^70) (lower : j+2<2*s) : R j (t+2^s)=R j t := by
+  apply Rule30ArbitraryReturn.transfer s j _ R rule t
+  intro Y h a rec
+  have bound:=next_range h rec s lo hi
+  omega
+
 end Rule30UniformBase
 #print axioms Rule30UniformBase.every_prefix
 #print axioms Rule30UniformBase.base
 #print axioms Rule30UniformBase.through70
 #print axioms Rule30UniformBase.next_range
+#print axioms Rule30UniformBase.all_through70
+#print axioms Rule30UniformBase.all_next_range
