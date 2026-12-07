@@ -1,0 +1,3 @@
+# Doubly blocked addable triples at central size 172
+
+Deleting each old edge of all 13,577 ordinary E173 words and choosing its distinguished common vertex covers every doubly blocked addable E172 triple; the other two vertices must be the two outsiders. Their 15-point pair assignments and the two pairs to the distinguished common vertex each have mandatory weight two. All 7046463 physical flags are present before taking true-twin representatives. The entire comparable number of non-root excess units is one. Testing the degree, pair, and ordinary triangle inequalities with all mandatory weights produced zero survivors. Run node verify.cjs.
