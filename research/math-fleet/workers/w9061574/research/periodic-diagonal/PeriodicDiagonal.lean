@@ -26,9 +26,11 @@ private abbrev RowFacts (T shift r : ℕ) (row : ℕ × ℕ) : Prop :=
   2 ^ row.2 ≡ 1 [MOD row.1] ∧ 6 ^ T ≡ 1 [MOD row.1] ∧
   row.1 ∣ 6 ^ r * 2 ^ shift * middleResidue + 1
 
+set_option exponentiation.threshold 50000 in
 set_option maxRecDepth 8192 in
 private theorem lowerFacts : ∀ i : Fin 16, RowFacts 16 1 i.val (lowerRow i.val) := by decide
 
+set_option exponentiation.threshold 50000 in
 set_option maxRecDepth 8192 in
 private theorem middleFacts : ∀ i : Fin 36, RowFacts 36 0 i.val (middleRow i.val) := by decide
 
