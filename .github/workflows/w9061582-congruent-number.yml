@@ -1,0 +1,117 @@
+name: W9061582 congruent-number kernel check
+on:
+  push:
+    branches: [research/math-fleet/w9061582]
+    paths:
+      - .github/workflows/w9061582-congruent-number.yml
+      - research/math-fleet/workers/w9061582/analysis/BasePoint.lean
+      - research/math-fleet/workers/w9061582/proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      TARGET: proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean
+      WORKER: research/math-fleet/workers/w9061582
+      UPSTREAM: eaa7d9e2bb27066f8f2a5a5493a2b67039912812
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061582
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prepare stock checker utilities
+        run: |
+          set -euo pipefail
+          mkdir results
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew install coreutils gnu-tar zstd bash
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix gnu-tar)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          case "$(uname -m)" in
+            arm64)  distribution=lean-4.33.1-darwin_aarch64
+                    digest=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;
+            x86_64) distribution=lean-4.33.1-darwin
+                    digest=93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf ;;
+            *) exit 1 ;;
+          esac
+          tarball="$RUNNER_TEMP/$distribution.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$distribution.tar.zst"
+          echo "$digest  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/$distribution/bin:$PATH"
+          echo "$RUNNER_TEMP/$distribution/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Compile the base-curve existence theorem in isolation
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          src="../evidence/$WORKER/analysis/BasePoint.lean"
+          test "$(head -n 1 "$src")" = 'import OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2'
+          tail -n +2 "$src" > BasePoint.lean
+          echo '#print axioms BSDQuarticInfinite8.infinitePoint_of_quartic' >> BasePoint.lean
+          lake env lean BasePoint.lean 2>&1 | tee ../results/basepoint.stdout
+      - name: Stock upstream verification of the complete one-file proof
+        shell: bash
+        working-directory: checker
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+          OMA_FC: ${{ github.workspace }}/formal
+        run: |
+          set -euo pipefail
+          source="../evidence/$WORKER/$TARGET"
+          if [[ ! -f "$source" ]]; then exit 0; fi
+          mkdir -p proofs
+          test "$(git rev-parse HEAD)" = "$UPSTREAM"
+          test -z "$(git ls-tree HEAD -- "$TARGET")"
+          cp "$source" "$TARGET"
+          git add --sparse "$TARGET"
+          git -c user.name='Math fleet verifier' -c user.email='math-fleet@users.noreply.github.com' commit -m 'Verify the weakBSD congruent-number quartic step'
+          git rev-parse HEAD "HEAD:$TARGET" > ../results/clean-objects.txt
+          git -C ../evidence rev-parse HEAD > ../results/worker-head
+          git diff-tree --no-commit-id --name-status -r HEAD > ../results/clean-diff.tsv
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$TARGET"
+          shasum -a 256 "$TARGET" > ../results/proof.sha256
+          python3 -I tools/proof_checkout.py "$TARGET"
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../results/lint.json
+          printf 'bash tools/check.sh %s ../results/verdict.json\n' "$TARGET" > ../results/command.txt
+          set +e
+          bash tools/check.sh "$TARGET" ../results/verdict.json > ../results/check.stdout 2>&1
+          status=$?
+          set -e
+          echo "$status" > ../results/exit.txt
+          cat ../results/check.stdout
+          cat ../results/verdict.json
+          test "$status" -eq 0
+          jq -e --arg f "$TARGET" '.file == $f and .verdict == "accepted"' ../results/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061582-quartic-receipt-${{ github.sha }}-${{ github.run_attempt }}
+          path: results
+          if-no-files-found: error
