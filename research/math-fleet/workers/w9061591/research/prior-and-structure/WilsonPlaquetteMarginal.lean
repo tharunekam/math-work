@@ -29,7 +29,8 @@ theorem plaquette_translate {g : GaugeGroup} {l : ℕ+} (large : 1 < l.val)
   have h2 : (x+Pi.single i 1,j) ≠ (x,i) := fun e => distinct (congrArg Prod.snd e).symm
   have h3 : (x+Pi.single j 1,i) ≠ (x,i) := fun e => translated (congrArg Prod.fst e)
   have h4 : (x,j) ≠ (x,i) := fun e => distinct (congrArg Prod.snd e).symm
-  simp only [plaquette,translate,if_pos rfl,if_neg h2,if_neg h3,if_neg h4,one_mul,mul_assoc]
+  simp only [plaquette,translate,if_neg h2,if_neg h3,if_neg h4,one_mul,mul_assoc]
+  simp
 
 private theorem averaged_translate {G X : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul₂ G] [MeasurableInv G] [MeasurableSpace X]

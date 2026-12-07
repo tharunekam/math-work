@@ -77,8 +77,14 @@ theorem eventually_flat_plaquette (g : GaugeGroup) (haar : Measure g.image)
   have := WilsonHaar.compact_image g
   by_cases full : O = univ
   · refine ⟨0,fun β _ l x d => ?_⟩
-    simpa only [full,mem_univ,not_true_eq_false,setOf_false,measureReal_empty] using pos
-  have ne : Oᶜ.Nonempty := Set.compl_nonempty_iff.mpr full
+    simpa only [full,mem_univ,not_true_eq_false,Set.ofPred_false,measureReal_empty] using pos
+  have ne : Oᶜ.Nonempty := by
+    by_contra he
+    apply full
+    apply Set.eq_univ_of_forall
+    intro a
+    by_contra ha
+    exact he ⟨a,ha⟩
   obtain ⟨a,ha,minimum⟩ := openO.isClosed_compl.isCompact.exists_isMinOn ne (action_continuous g).continuousOn
   have notone : a ≠ 1 := fun h => ha (h ▸ oneO)
   have minpos : 0 < action a := (WilsonRigidity.positive_action_iff a).mpr notone
