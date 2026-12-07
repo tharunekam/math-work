@@ -33,11 +33,16 @@ base_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cw
 parts = [str((formal / p).resolve()) for p in base_path.split(os.pathsep) if p]
 env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(build), *parts]))
 roots = [
-    "WilsonTraceShortDistance", "WilsonKernelRiesz", "WilsonQuadratureGrid",
+    "WilsonTraceShortDistance", "WilsonTokenCardinality", "WilsonPermutation", "WilsonKernelRiesz", "WilsonQuadratureGrid",
     "WilsonBareTraceMoments", "WilsonQuadratureExact", "WilsonTestQuadrature",
-    "WilsonBareTraceConvergence", "WilsonKernelGaussian", "WilsonSusceptibility"
+    "WilsonBareTraceConvergence", "WilsonKernelGaussian", "WilsonSusceptibility",
+    "WilsonSmoothLimitBound", "WilsonSeparatedKernel"
 ]
 audits = {
+    "WilsonTokenCardinality": ["W9061591.WilsonReconstruction.complex_token_embedding"],
+    "WilsonPermutation": ["W9061591.WilsonPermutation.any_limit_pairing_permute"],
+    "WilsonSmoothLimitBound": ["W9061591.WilsonKernel.smooth_Wilson_limit_bound"],
+    "WilsonSeparatedKernel": ["W9061591.WilsonUV.separated_pair_kernel"],
     "WilsonTraceShortDistance": ["W9061591.WilsonShortDistance.trace_norm_diverges"],
     "WilsonKernelRiesz": ["W9061591.WilsonKernel.riesz_on_test_image"],
     "WilsonQuadratureGrid": ["W9061591.WilsonQuadrature.torus_sum_le"],
