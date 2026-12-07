@@ -1,0 +1,118 @@
+name: W9061567 clean submission recheck
+on:
+  push:
+    branches: [research/math-fleet/w9061567]
+    paths: [.github/workflows/w9061567-clean-check.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      W: research/math-fleet/workers/w9061567
+      ID: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H3
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061567
+      - name: Pin the source and upstream commits
+        id: pin
+        run: |
+          set -euo pipefail
+          mkdir result
+          jq -n --arg id "$ID" '{problem_id:$id, source_commit:"c966d876ba6a6f7fa7f27f9c7b223596cfc5694d", canonical:"2e33ceb807891c1839488d793929c3b7e8d9f5a2", sha256:"7a9c45637131bc742a0e689c02e48b402ef644356270a64e6d8c13882ed2a79f", fork:"tharunekam/open-math-agents"}' >result/request.json
+          test "$(jq -r .problem_id result/request.json)" = "$ID"
+          for k in source_commit canonical; do
+            pin=$(jq -er --arg k "$k" '.[$k] | select(test("^[0-9a-f]{40}$"))' result/request.json)
+            echo "$k=$pin" >> "$GITHUB_OUTPUT"
+          done
+          echo "FILE=proofs/$ID.lean" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pin.outputs.canonical }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Restore canonical reduction ancestry and lint
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$(jq -r .canonical result/request.json)"
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(jq -r .meta.upstreamCommit canonical/data/catalog.json)" = "$FC"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          fork=tharunekam/open-math-agents
+          base=$(jq -r .canonical result/request.json)
+          source=$(jq -r .source_commit result/request.json)
+          GH_TOKEN="${{ github.token }}" gh api "repos/$fork/compare/$base...$source" >result/clean-diff.json
+          jq -e --arg f "$FILE" --arg base "$base" --arg source "$source" \
+            '.base_commit.sha == $base and .ahead_by == 1 and .behind_by == 0 and .total_commits == 1 and .commits[0].sha == $source and (.files|length) == 1 and .files[0].filename == $f and .files[0].status == "added"' result/clean-diff.json
+          blob=$(jq -er '.files[0].sha' result/clean-diff.json)
+          test "$blob" = "0874bb2ebc7f4506711fad1218140bb40dc46aa6"
+          GH_TOKEN="${{ github.token }}" gh api "repos/$fork/git/blobs/$blob" --jq .content | base64 -d >result/submission.lean
+          test "$(git hash-object result/submission.lean)" = "$blob"
+          test "$(jq -er .sha256 result/request.json)" = "$(sha256sum result/submission.lean | cut -d' ' -f1)"
+          test "$(wc -c < result/submission.lean)" = 451114
+          jq --arg file "$FILE" --arg blob "$blob" '. + {path:$file,blob:$blob}' result/request.json >result/candidate.json
+          cd canonical
+          test "$(git rev-parse "HEAD:$(jq -r .prerequisite "../worker/$W/CLAIM.json")")" = "$(jq -r .prerequisite_blob "../worker/$W/CLAIM.json")"
+          python3 -I tools/proof_checkout.py --prerequisites "$FILE" | while read -r p; do
+            if test -n "$(git ls-tree HEAD -- "$p")"; then
+              git restore --ignore-skip-worktree-bits --source=HEAD --worktree -- "$p"
+              git ls-tree HEAD -- "$p"
+            fi
+          done >../result/ancestor-blobs.txt
+          mkdir -p proofs
+          cp ../result/submission.lean "$FILE"
+          sha256sum tools/check.sh tools/lint.py tools/oma_stage.lean data/catalog.json "$FILE" >../result/input-sha256.txt
+          python3 -I tools/lint.py "$FILE" data/catalog.json | tee ../result/lint.json
+      - name: Install the pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          f=lean-4.33.1-linux.tar.zst
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$f" -o "$RUNNER_TEMP/$f"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$f"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee result/lean-version.txt
+          cd formal
+          for n in 1 2 3; do
+            if lake exe cache get >../result/cache.log 2>&1; then break; fi
+            test "$n" -lt 3
+            sleep 5
+          done
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../result/mathlib.txt
+          test "$(cat ../result/mathlib.txt)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile and audit the exact theorem
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          echo "bash tools/check.sh $FILE ../result/verdict.json" | tee ../result/command.txt
+          rc=0
+          bash tools/check.sh "$FILE" ../result/verdict.json >../result/checker.log 2>&1 || rc=$?
+          cat ../result/checker.log
+          echo "$rc" | tee ../result/checker.exit
+          cat ../result/verdict.json
+          test "$rc" = 0
+          jq -e --arg f "$FILE" '.file == $f and .verdict == "accepted"' ../result/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061567-clean-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
