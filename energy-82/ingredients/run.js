@@ -1,1 +1,0 @@
-const a=require('node:assert/strict'),sc=require('./sector/run').original(),s=require('./spec.json');a.deepEqual(sc.ingredients(82,s),require('./parts.json'));console.log('82 physical and signed ingredients');

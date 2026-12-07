@@ -1,3 +1,23 @@
-'use strict';const fs=require('node:fs'),path=require('node:path'),a=require('node:assert/strict'),cp=require('node:child_process'),file=(s)=>JSON.parse(fs.readFileSync(path.join(__dirname,s),'utf8')),check=require('./check'),I=file('index.json');function exec(dir,full=true){const x=cp.spawnSync(process.execPath,['run.js',...(full?['--full-inputs']:[])],{cwd:path.join(__dirname,dir),stdio:'inherit'});if(x.status!==0)throw Error('original input replay '+dir);}
-function verify(){const finite=[];for(const [k,kind]of Object.entries(I.finite)){const L=Number(k),d='energy-'+k;if(L<2||L%2||L>=112)throw Error('case domain');if(kind==='graph'){check.checkedGraph(L,file(d+'/closure.json'),file(d+'/scalar.json'));}else{check.checked(L,file(d+'/result.json'));}finite.push(L);}const q=file('high/high.json');a.equal(q.order,46);a.equal(q.naturalUpper,'1193503045604');a.equal(q.shelves.shelves[0].lo,52);a.equal(q.shelves.shelves.at(-1).cap,126);const open=Array.from({length:55},(_,i)=>2*i+2).filter(x=>!finite.includes(x));return {order:46,finite,capacityFrom:112,open};}
-const options=process.argv.slice(2);if(options.includes('--full')||options.includes('--full-inputs')){for(const k of Object.keys(I.finite))exec('energy-'+k);exec('high');}else if(options[0]==='--shard'){if(options[1]==='high')exec('high');else{if(!Object.hasOwn(I.finite,options[1]))throw Error('shard');exec('energy-'+options[1]);}}const q=verify();a.deepEqual(q,file('coverage.json'));const cnt=file('independent-counts-and-transfer/counts46.json'),c=file('permutation-counts.json');a.equal(cnt.n,46);a.equal(cnt.limit,110);a.equal(cnt.counts.length,111);a.equal(cnt.counts[0],'1');a.ok(cnt.counts.every((v,i)=>!(i%2)||v==='0'));let total=1n;for(let i=1n;i<=45n;i++)total*=i;const open=q.open.reduce((s,e)=>s+BigInt(cnt.counts[e]),0n);a.deepEqual(c,{order:46,identity:'1',total:String(total),strictlyImprovedProvedAtLeast:String(total-1n-open),openPermutationCount:String(open)});if(options.includes('--full')||options.includes('--full-inputs'))exec('independent-counts-and-transfer',false);console.log(JSON.stringify(q));
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const read=k=>fs.readFileSync(path.join(__dirname,k),'utf8');
+function originals(){const t={};for(let i=0;i<6;i++)for(const [k,s] of Object.entries(JSON.parse(read('initial/stock/part-'+i+'.json')))){if(Object.hasOwn(t,k))assert.equal(t[k],s);t[k]=s;}return t;}
+function verifyHigh(x){
+ const unit=1193503045604n;
+ assert.equal(x.order,46);assert.equal(x.naturalUpper,String(unit));
+ assert.ok(x.shelves.shelves.every((r,i,a)=>r.cap>r.lo && (i?r.lo===a[i-1].cap:r.lo===52) && BigInt(Math.round(r.adjustedLower*10000000))*100000n>unit));
+ assert.equal(x.shelves.shelves.at(-1).cap,126);
+ assert.deepEqual(x.capacity.shelves.map(r=>[r.lo,r.cap]).sort((a,b)=>a[0]-b[0]),[[126,140],[140,160],[160,180]]);
+ assert.equal(x.reflection.n,46);assert.equal(x.reflection.finalThreshold,382);
+ assert.ok(112000>=52*46**2&&380000<=180*46**2);
+}
+function run(){
+ const raw=originals(),base=require('./order46').open(raw);
+ const a=cp.spawnSync(process.execPath,['run.js'],{cwd:path.join(__dirname,'initial'),stdio:'inherit'});
+ if(a.status!==0)throw Error('initial natural signature failed');
+ const q=base.prerequisites();
+ assert.deepEqual(q.calibration,JSON.parse(read('calibration.json')));assert.deepEqual(q.geometry,JSON.parse(read('initial/geometry.json')));
+ const h=base.high(q.g,52);verifyHigh(h);assert.deepEqual(h,JSON.parse(read('high.json')));
+ console.log(JSON.stringify({n:46,energyFrom:112,intervalNormalized:['.052','.126'],weightedShelves:h.shelves.shelves.length,capacityShelves:h.capacity.shelves.length,reflectionFrom:382,originalSourceRecalculated:true}));
+}
+module.exports={originals,verifyHigh};if(require.main===module)run();

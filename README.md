@@ -1,3 +1,1 @@
-# Order 46 finite and high-energy comparison
-
-Run `node run.js` to check stored integer receipts and exact variance coverage. Use `node run.js --full-inputs` to regenerate the linked original calculations. Individual shards use `node run.js --shard ENERGY` or `node run.js --shard high`. The exact outstanding even energies are recorded in coverage.json. The identity has energy zero. The unconditional capacity proof starts at energy 112. The separate transposition Gibbs grid and independent permutation transfer are reusable mathematical inputs. A repeated state or an unresolved finite interval is excluded from the proved energy set.
+Order 46, all even energies at least 112. Run node run.js to regenerate the complete original calibrated interval comparison. The lower normalized displacement endpoint is 0.052.
