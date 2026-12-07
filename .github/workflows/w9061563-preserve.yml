@@ -1,0 +1,295 @@
+name: Preserve checked Erdős 13 proof
+on:
+  push:
+    branches: [research/math-fleet/w9061563]
+    paths:
+      - '.github/workflows/w9061563-preserve.yml'
+      - '.github/workflows/preserve-verified.yml'
+      - 'research/math-fleet/workers/w9061563/PRESERVE_REQUEST'
+permissions: {}
+concurrency:
+  group: preserve-erdos13-w9061563
+  cancel-in-progress: false
+
+env:
+  WORKER: research/math-fleet/workers/w9061563
+  BRANCH: research/math-fleet/w9061563
+  TARGET: Erdos13.erdos_13.variants.general.R2.H4.R1.H1
+  SOURCE: 858f151adb35ac7409663133d9415216dd9edd96
+  DIGEST: 686bf044c545b4c559d332542bf38b834c887bcad71a709ec3361a1d0c8a418f
+  FIRST_RUN: '47723185768'
+  FIRST_BASE: a70c833f611dce032da1f20f5d94ffe4f0662726
+  FIRST_FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      artifact: ${{ steps.archive.outputs.artifact-id }}
+      base: ${{ steps.base.outputs.sha }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Validate and recover the accepted receipt from the original run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p packet/first packet/clean
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$FIRST_RUN"
+          deadline=$((SECONDS + 7200))
+          while true; do
+            gh api "$endpoint" > packet/first/run.json
+            jq -e --arg sha "$SOURCE" --arg branch "$BRANCH" --arg repo "$GITHUB_REPOSITORY" '
+            .id == 47723185768 and .workflow_id == 443495254 and
+            .path == ".github/workflows/w9061563-verify.yml" and
+            .event == "push" and .head_sha == $sha and .head_branch == $branch and
+            .repository.full_name == $repo and .head_repository.full_name == $repo
+            ' packet/first/run.json >/dev/null
+            if jq -e '.status == "completed"' packet/first/run.json >/dev/null; then break; fi
+            if (( SECONDS >= deadline )); then
+              echo "Original run still pending. Rerun this job after its conclusion." >&2
+              exit 1
+            fi
+            sleep 45
+          done
+          jq -e '.conclusion == "success"' packet/first/run.json >/dev/null
+          gh api "$endpoint/artifacts?per_page=100&name=erdos13-check-$SOURCE" |
+            jq -e --arg n "erdos13-check-$SOURCE" '
+              [.artifacts[] | select(.name == $n and .expired == false)] |
+              if length == 1 then .[0] else error("original artifact absent or ambiguous") end
+            ' > packet/first/artifact.json
+          jq -e --arg sha "$SOURCE" '(.workflow_run == null) or (.workflow_run.id == 47723185768 and .workflow_run.head_sha == $sha)' packet/first/artifact.json >/dev/null
+          id=$(jq -r .id packet/first/artifact.json)
+          digest=$(jq -er '.digest | select(test("^sha256:[0-9a-f]{64}$"))' packet/first/artifact.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/original.zip"
+          echo "${digest#sha256:}  $RUNNER_TEMP/original.zip" | sha256sum -c -
+          python3 -I - <<'PY'
+          import os, pathlib, zipfile
+          dest = pathlib.Path("packet/first")
+          names = ("command.txt", "checker-head.txt", "formal-head.txt", "lean-version.txt",
+                   "lint.json", "sha256.txt", "stdout.log", "verdict.json")
+          with zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"]) / "original.zip") as archive:
+              for name in names:
+                  if archive.namelist().count(name) != 1:
+                      raise ValueError(f"Missing or ambiguous original receipt file: {name}")
+                  (dest / name).write_bytes(archive.read(name))
+          PY
+          test "$(cat packet/first/checker-head.txt)" = "$FIRST_BASE"
+          test "$(cat packet/first/formal-head.txt)" = "$FIRST_FC"
+          grep -F 'version 4.33.1' packet/first/lean-version.txt
+          grep -Fx "$DIGEST  proofs/$TARGET.lean" packet/first/sha256.txt
+          test -f packet/first/stdout.log
+          jq -e --arg t "$TARGET" '.verdict == "accepted" and .ok == true and .problem == $t and .file == ("proofs/"+$t+".lean") and .theorem == "OMA.solution"' packet/first/verdict.json >/dev/null
+          printf '0\n' > packet/first/exit-status.txt
+          printf '%s\n' 'Exit 0 inferred from successful original verify job, whose unchanged checker step used set -euo pipefail. The original accepted verdict and stdout are preserved verbatim.' > packet/first/exit-status-provenance.txt
+
+      - name: Read exact worker source and prepare a clean submission branch from current main
+        id: base
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 "https://raw.githubusercontent.com/tharunekam/math-work/$SOURCE/$WORKER/lean/$TARGET.lean" -o "packet/$TARGET.lean"
+          echo "$DIGEST  packet/$TARGET.lean" | sha256sum -c -
+          export GIT_TERMINAL_PROMPT=0
+          git clone --depth=1 --branch=main --single-branch --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents.git clean
+          git -C clean sparse-checkout init --no-cone
+          printf '/tools/\n/data/\n/reductions/Erdos13.erdos_13.variants.general.R2.lean\n/reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean\n' |
+            git -C clean sparse-checkout set --no-cone --stdin
+          git -C clean switch -c verified-w9061563 origin/main
+          base=$(git -C clean rev-parse HEAD)
+          printf '%s\n' "$base" > packet/clean/checker-head.txt
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+          git -C clean ls-tree HEAD -- "proofs/$TARGET.lean" > "$RUNNER_TEMP/existing"
+          test ! -s "$RUNNER_TEMP/existing"
+          parent=reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean
+          git -C clean cat-file -e "HEAD:$parent"
+          test -z "$(git -C clean status --porcelain)"
+          mkdir -p clean/proofs clean/statements
+          cp "packet/$TARGET.lean" "clean/proofs/$TARGET.lean"
+          git -C clean add --sparse -- "proofs/$TARGET.lean"
+          test "$(git -C clean diff --cached --name-only)" = "proofs/$TARGET.lean"
+          git -C clean -c user.name='Proof verification' -c user.email='noreply@localhost' commit -qm "Check $TARGET"
+          git -C clean rev-parse HEAD > packet/clean/submission-head.txt
+          test -z "$(git -C clean status --porcelain)"
+          git -C clean diff --quiet "$base" HEAD -- tools/ data/ reductions/ statements/
+          git -C clean fetch -q --depth=1 origin "$FIRST_BASE"
+          for path in tools/check.sh tools/lint.py data/catalog.json; do
+            hash=$(git -C clean show "$FIRST_BASE:$path" | sha256sum | cut -d' ' -f1)
+            printf '%s  %s\n' "$hash" "$path"
+          done > packet/first/verifier-sha256.txt
+          (cd clean && sha256sum "proofs/$TARGET.lean") > packet/clean/sha256.txt
+          (cd clean && sha256sum tools/check.sh tools/lint.py data/catalog.json) > packet/clean/verifier-sha256.txt
+
+      - name: Install the canonical toolchain and hydrate its build cache
+        run: |
+          set -euo pipefail
+          # Reclaim unused SDK space on the disposable hosted runner before installing Lean and Mathlib.
+          sudo rm -rf /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          stage="$RUNNER_TEMP/oma-build"
+          if [[ -d /mnt ]] && (( $(df --output=avail -k /mnt | tail -1) > $(df --output=avail -k "$RUNNER_TEMP" | tail -1) )); then
+            stage="/mnt/oma-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            sudo mkdir -p "$stage"
+            sudo chown "$(id -u):$(id -g)" "$stage"
+          fi
+          mkdir -p "$stage"
+          export ELAN_HOME="$stage/elan" MATHLIB_CACHE_DIR="$stage/ltar"
+          printf 'ELAN_HOME=%s\nOMA_FC=%s\n' "$ELAN_HOME" "$stage/formal" >> "$GITHUB_ENV"
+          df -h "$stage"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          fc=$(jq -er '.meta.upstreamCommit | select(test("^[0-9a-f]{40}$"))' clean/data/catalog.json)
+          git init -q "$stage/formal"
+          ln -s "$stage/formal" formal
+          git -C formal fetch --depth=1 --no-tags https://github.com/google-deepmind/formal-conjectures.git "$fc"
+          git -C formal checkout -q --detach FETCH_HEAD
+          git -C formal rev-parse HEAD > packet/clean/formal-head.txt
+          test "$(cat packet/clean/formal-head.txt)" = "$fc"
+          cp formal/lean-toolchain packet/clean/lean-toolchain.txt
+          (cd formal && elan toolchain install "$(cat lean-toolchain)" && lean --version) | tail -n 1 > packet/clean/lean-version.txt
+          (cd formal && env -i HOME="$HOME" ELAN_HOME="$ELAN_HOME" MATHLIB_CACHE_DIR="$MATHLIB_CACHE_DIR" PATH="$PATH" CI=true lake exe cache get)
+          # Decompressed build artifacts remain in the checkout for the checker.
+          rm -rf "$MATHLIB_CACHE_DIR"
+          df -h "$stage"
+
+      - name: Run the unchanged official lint, checker, statement guard and axiom audit
+        run: |
+          set -euo pipefail
+          result="$PWD/packet/clean"
+          cd clean
+          python3 -I tools/lint.py "proofs/$TARGET.lean" data/catalog.json | tee "$result/lint.json"
+          printf '%s\n' "OMA_CHECK_GIT_SOURCE=1 bash tools/check.sh proofs/$TARGET.lean verdict.json" > "$result/command.txt"
+          set +e
+          env -i HOME="$HOME" ELAN_HOME="$ELAN_HOME" PATH="$PATH" CI=true OMA_FC="$OMA_FC" OMA_CHECK_GIT_SOURCE=1 \
+            bash tools/check.sh "proofs/$TARGET.lean" "$result/verdict.json" 2>&1 | tee "$result/stdout.log"
+          status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${status[0]}" > "$result/exit-status.txt"
+          test "${status[0]}" = 0
+          test "${status[1]}" = 0
+          jq -e --arg t "$TARGET" '.verdict == "accepted" and .ok == true and .problem == $t and .file == ("proofs/"+$t+".lean") and .theorem == "OMA.solution"' "$result/verdict.json" >/dev/null
+          git diff --quiet HEAD -- tools/ data/ reductions/ statements/ "proofs/$TARGET.lean"
+          sha256sum -c "$result/sha256.txt"
+          printf '%s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT" > "$result/run-url.txt"
+
+      - name: Preserve the verified bytes and both unabridged receipts
+        id: archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-w9061563-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet/
+          if-no-files-found: error
+
+  checkpoint:
+    needs: verify
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061563'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Retrieve only the artifact created by the successful verification job
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          path: packet
+          merge-multiple: true
+
+      - name: Commit the packet only to the worker using a fast-forward push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.verify.outputs.base }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat packet/clean/checker-head.txt)" = "$BASE"
+          test "$(cat packet/first/checker-head.txt)" = "$FIRST_BASE"
+          echo "$DIGEST  packet/$TARGET.lean" | sha256sum -c -
+          for run in first clean; do
+            test "$(cat "packet/$run/exit-status.txt")" = 0
+            grep -Fx "$DIGEST  proofs/$TARGET.lean" "packet/$run/sha256.txt"
+            jq -e --arg t "$TARGET" '.verdict == "accepted" and .ok == true and .file == ("proofs/"+$t+".lean") and .theorem == "OMA.solution"' "packet/$run/verdict.json" >/dev/null
+          done
+          # No downloaded file is executed or interpreted as shell input on this runner.
+          git init -q --bare store
+          git --git-dir=store remote add worker https://github.com/tharunekam/math-work.git
+          git --git-dir=store remote add upstream https://github.com/lefttosolve2/open-math-agents.git
+          git --git-dir=store fetch -q --depth=1 --filter=blob:none worker "refs/heads/$BRANCH"
+          parent=$(git --git-dir=store rev-parse FETCH_HEAD)
+          git --git-dir=store show "$parent:$WORKER/lean/$TARGET.lean" | sha256sum | grep -F "$DIGEST "
+          git --git-dir=store fetch -q --depth=1 --filter=blob:none upstream refs/heads/main
+          latest=$(git --git-dir=store rev-parse FETCH_HEAD)
+          git --git-dir=store ls-tree "$latest" -- "proofs/$TARGET.lean" > "$RUNNER_TEMP/published"
+          mkdir -p "$RUNNER_TEMP/meta"
+          meta="$RUNNER_TEMP/meta"
+          git --git-dir=store show "$parent:$WORKER/CLAIM.json" > "$meta/claim-before.json"
+          jq -e --arg t "$TARGET" '.problem == $t' "$meta/claim-before.json" >/dev/null
+          rel="$WORKER/runs/official-$FIRST_RUN/$BASE"
+          # Compare both public filing-order services, including submissions by this GitHub account.
+          for service in pending queue; do
+            args=(--data-urlencode view=earliest --data-urlencode "paths=proofs/$TARGET.lean")
+            if [[ $service == pending ]]; then args+=(--data-urlencode by=tharunekam); fi
+            if ! curl -fsSL --retry 2 --max-time 20 --get "https://lefttosolve.com/api/$service" "${args[@]}" -o "$meta/$service.json"; then
+              printf '{"lookup":"unavailable"}\n' > "$meta/$service.json"
+            fi
+          done
+          state=READY_FOR_PUBLISH
+          if test -s "$RUNNER_TEMP/published"; then
+            state=ALREADY_ON_MAIN
+          elif ! jq -e '(.earliest | type) == "object"' "$meta/pending.json" >/dev/null ||
+               ! jq -e '(.live | type) == "boolean" and (.live == false or (.earliest | type) == "object")' "$meta/queue.json" >/dev/null; then
+            state=VERIFIED_AWAITING_PRIORITY_CHECK
+          elif jq -e '(.earliest | length) > 0' "$meta/pending.json" >/dev/null ||
+               jq -e '.live == true and (.earliest | length) > 0' "$meta/queue.json" >/dev/null; then
+            state=VERIFIED_EARLIER_FILING
+          elif ! jq -e '.status == "IN_PROGRESS" or .status == "READY_FOR_PUBLISH"' "$meta/claim-before.json" >/dev/null; then
+            state=VERIFIED_EXISTING_DISPOSITION
+          fi
+          git --git-dir=store ls-tree "$parent" -- "$rel/PACKET.json" > "$RUNNER_TEMP/previous"
+          if test -s "$RUNNER_TEMP/previous"; then
+            previous=$(git --git-dir=store show "$parent:$rel/PACKET.json" | jq -er .status)
+            if [[ $previous == "$state" ]]; then echo "Packet already saved with status $state."; exit 0; fi
+          fi
+          printf '[batch] Prove the Erdős 13 upper-half estimate (%s)\n' "$TARGET" > "$meta/PR_TITLE.txt"
+          cat > "$meta/PR_BODY.md" <<EOF
+          This submission proves \`$TARGET\`. It bounds the cardinality of the upper half of an admissible set by passing to the cyclic quotient by the stabilizer of its iterated sumset, applying Kneser's theorem, and summing the resulting estimates over successive suffixes.
+
+          The least-element residue argument follows Yi Yu's interval estimates. The Lean development of Kneser's theorem adapts the Apache-2.0 work of Mantas Bakšys and Yaël Dillies, with provenance recorded in the source.
+
+          Target: \`proofs/$TARGET.lean\`
+          Prerequisite: \`reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean\`
+          Source SHA-256: \`$DIGEST\`
+          Unchanged official checker at \`$FIRST_BASE\` and \`$BASE\`: accepted in both runs.
+          Original run: https://github.com/tharunekam/math-work/actions/runs/$FIRST_RUN
+          Clean-branch run: $(cat packet/clean/run-url.txt)
+          EOF
+          jq -n --arg status "$state" --arg src "$SOURCE" --arg digest "$DIGEST" --arg t "$TARGET" --arg base "$BASE" --arg latest "$latest" --arg first "$FIRST_BASE" \
+            '{status:$status,submission_created:false,source_commit:$src,proof_sha256:$digest,path:("proofs/"+$t+".lean"),prerequisite:"reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean",first_checker_base:$first,clean_checker_base:$base,absence_checked_at:$latest}' > "$meta/PACKET.json"
+          if [[ $state == READY_FOR_PUBLISH ]]; then
+            jq --arg rel "$rel" --arg digest "$DIGEST" '.status="READY_FOR_PUBLISH" | .packet=$rel | .proof_sha256=$digest' "$meta/claim-before.json" > "$meta/CLAIM.json"
+          elif jq -e --arg rel "$rel" '.status=="READY_FOR_PUBLISH" and .packet==$rel' "$meta/claim-before.json" >/dev/null; then
+            jq --arg state "$state" '.status=$state' "$meta/claim-before.json" > "$meta/CLAIM.json"
+          fi
+          cd store
+          export GIT_DIR="$PWD" GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          git read-tree "$parent"
+          stage() { git update-index --add --cacheinfo "100644,$(git hash-object -w -- "$1"),$2"; }
+          stage "$GITHUB_WORKSPACE/packet/$TARGET.lean" "$rel/proofs/$TARGET.lean"
+          for f in command.txt checker-head.txt formal-head.txt lean-version.txt lint.json sha256.txt stdout.log verdict.json exit-status.txt; do
+            for r in first clean; do stage "$GITHUB_WORKSPACE/packet/$r/$f" "$rel/$r/$f"; done
+          done
+          for f in artifact.json run.json exit-status-provenance.txt verifier-sha256.txt; do stage "$GITHUB_WORKSPACE/packet/first/$f" "$rel/first/$f"; done
+          for f in submission-head.txt lean-toolchain.txt verifier-sha256.txt run-url.txt; do stage "$GITHUB_WORKSPACE/packet/clean/$f" "$rel/clean/$f"; done
+          for f in PR_TITLE.txt PR_BODY.md PACKET.json pending.json queue.json; do stage "$meta/$f" "$rel/$f"; done
+          if test -f "$meta/CLAIM.json"; then stage "$meta/CLAIM.json" "$WORKER/CLAIM.json"; fi
+          tree=$(git write-tree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "Verify $TARGET on two official bases and preserve publication packet")
+          gh auth setup-git --hostname github.com
+          git push worker "$commit:refs/heads/$BRANCH"
+          test "$(git ls-remote worker "refs/heads/$BRANCH" | cut -f1)" = "$commit"
+
