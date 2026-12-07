@@ -60,7 +60,9 @@ theorem effectiveWeight_abs_le (n : Nat) (w : Nat → Nat → ℝ) (x y : Nat) :
     constructor <;> nlinarith [sq_nonneg (effectiveWeight n w x y - 1/2),sq_nonneg (effectiveWeight n w x y + 1/2)]
   · have bad : ¬(min x y < n ∧ max x y < n) := fun h => bounds
       ⟨Nat.lt_of_le_of_lt (Nat.le_max_left x y) h.2,Nat.lt_of_le_of_lt (Nat.le_max_right x y) h.2⟩
-    have zero : effectiveWeight n w x y = 0 := by simp [effectiveWeight,undirected,inputWeight,bad]
+    have zero : effectiveWeight n w x y = 0 := by
+      change (if min x y < n ∧ max x y < n then w (min x y) (max x y) else 0) = 0
+      exact if_neg bad
     rw [zero,abs_zero]
     exact le_trans zero_le_one (inputMagnitude_one_le n w)
 
