@@ -4,6 +4,12 @@ on:
     branches: [research/math-fleet/w852]
     paths:
       - .github/workflows/w852-windows-ordinal.yml
+      - research/math-fleet/workers/w852/ranked/InitialOrdinalBlock*.lean
+      - research/math-fleet/workers/w852/ranked/FiniteInitial*.lean
+      - research/math-fleet/workers/w852/ranked/FiniteFullIndependentSelection.lean
+concurrency:
+  group: w852-native-windows-ordinal
+  cancel-in-progress: false
 permissions:
   contents: read
 defaults:

@@ -74,7 +74,7 @@ may have different sizes, including singular cardinals of countable cofinality. 
 theorem full_independent_selection_in_finite_family {I V : Type} [Fintype I]
     (G : SimpleGraph V) (nr : ¬ HasRay G) (D : I → Set V)
     (dis : ∀ i j, i ≠ j → Disjoint (D i) (D j)) (inf : ∀ i, ℵ₀ ≤ #(D i)) :
-    ∃ P : Set V, G.IsIndepSet P ∧ ∀ i, #(D i) ≤ #(P ∩ D i) := by
+    ∃ P : Set V, G.IsIndepSet P ∧ ∀ i, #(D i) ≤ #(P ∩ D i : Set V) := by
   classical
   let large (i : I) (S : V → Prop) := (S : Set V) ⊆ D i ∧ #(D i) ≤ #((S : Set V))
   let ps : Finset (I × I) := Finset.univ.filter (fun p => p.1 ≠ p.2)
