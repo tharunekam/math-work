@@ -1,0 +1,43 @@
+# Exact hyperplane gluing obstruction for direction coboundaries
+
+W163, Erdos161.erdos_161.parts.i. Research only; no root proof, no publication intent. Continues majority rigidity and the exact mixed-grid law (c3cdeaf39a90f3743cbb1ef0547621a4bb983070). The new result is an exact obstruction quotient and a recursion on hyperplane splits; it is not a new random-template threshold.
+
+Let A=B union (t+C) with nonempty B,C in a binary hyperplane H, t outside H. All coefficients are F2. P_X is the represented direction-plane set, D_X the plane-to-direction incidence matrix (each column has its three nonzero directions), W_X the tetrahedron row span in plane coordinates. Write K_X=ker D_X, delta_X=dim K_X-dim W_X. Equivalently delta_X measures compatible plane labelings modulo direction coboundaries. Let I=P_B intersect P_C and U=P_B union P_C. On U write W_int=W_B+W_C and D_int=D_U, with coordinates embedded in common ambient spaces. Let S=B+C, n=|S|, and G the graph on S whose edges arise from row or column edges of the product B×C under sum; let E=|E(G)|.
+
+**Theorem.** Restriction of plane labels induces a natural isomorphism
+    compatible(A) / im(D_A^T) ≅ (W_int)^perp / im(D_int^T).
+In particular:
+    rank W_A = rank W_int + E-n+1,
+    rank D_A = rank D_int + n-1,
+    delta_A = |U| - rank W_int - rank D_int.
+The graph G is connected, even with repeated sums.
+
+Proof. Every represented mixed plane contains two external directions t+s,t+s' and one internal direction s+s'. Thus its coordinate is exactly an edge of G. Internal coordinates are U. Restriction of compatible labels to U lands in (W_int)^perp. It is onto by the earlier exact mixed-grid law, whose hypothesis is precisely a genuine common direction template internally compatible on B,C (assign any other internal plane bits arbitrarily). For completeness: choose symmetric zero-diagonal pair primitives alpha on B and beta on C with triangle sums given by the prescribed plane bits. For each s choose a representative (a_s,b_s); set p(a,b)=alpha(a,a_s)+beta(b,b_s). For a+b=c+d, the primitive triangles based at a_s,b_s are translates, so p(a,b)+p(c,d)=alpha(a,c)+beta(b,d). Define tentative mixed bits for a horizontal edge by p(a,b)+p(a',b)+alpha(a,a'), and for a vertical edge using beta. Equal unordered image edges give equal tentative bits: horizontal-horizontal differences reduce to two translated primitive triangles; vertical-vertical likewise; horizontal-vertical differences reduce to a B-triangle and C-triangle with identical direction differences. Degenerate triangles have zero sums. The grid equations then cancel on every row triangle, column triangle and rectangle, exactly the mixed tetrahedron parities. This proves onto.
+
+For the kernel (internal bits zero), pull the mixed edge function e back to horizontal and vertical edges of the product grid. Its row and column triangle sums and rectangle sums vanish, since they are mixed tetrahedron parities; repeated grid positions give automatic identities. With anchor (a0,b0), define p(a,b)=e(a0+b0,a+b0)+e(a+b0,a+b). The rectangle and row triangle equations show every horizontal edge equals p(a,b)+p(a',b); the column triangle gives the analogous vertical equation. If a+b=a'+b', the path through (a',b) projects to the same edge twice; hence p(a,b)=p(a',b'). Therefore p descends to a potential q on S. Conversely every mixed cut q(s)+q(s') with zero internal bits is compatible, because it is the direction coboundary obtained by assigning q(s) to external direction t+s and zero to internal directions. The image graph G is connected (it is a surjective graph image of the connected product grid), so these cuts have dimension n-1, including n=1. Hence the restriction kernel has dimension n-1 and consists entirely of direction coboundaries.
+
+Restriction maps im(D_A^T) onto im(D_int^T), simply by extending any internal direction function arbitrarily to the external directions. Its kernel is exactly the same mixed cut space just identified. Thus the two quotients are isomorphic by the first isomorphism theorem, and the two rank formulas follow using |P_A|=|U|+E. No injectivity, density, common period, or assumption on shared direction multiplicities is needed. QED.
+
+## Exact obstruction as a shared-direction relation defect
+
+Let d_inter=dim(im D_B intersect im D_C), w_inter=dim(W_B intersect W_C); all intersections are in common direction or plane coordinates respectively. Dimension addition in the preceding theorem gives
+    delta_A = delta_B+delta_C - |I| + d_inter + w_inter.
+Because W_B intersect W_C is contained in ker D_I, this yields
+    delta_A <= delta_B+delta_C + d_inter - rank D_I.
+If B and C are individually saturated (delta_B=delta_C=0), then W_B=ker D_B, W_C=ker D_C, so their intersection is exactly ker D_I, and
+    delta_A = dim(im D_B intersect im D_C) - rank D_I.
+This is the dimension of the quotient (im D_B intersect im D_C)/im D_I: a shared direction relation must be generated by common represented planes to avoid a new obstruction. It is NOT enough that both slices are saturated. The upper bound holds for arbitrary slices and becomes an equality if their W intersection exhausts ker D_I.
+
+Write J=((B+B) intersect (C+C)) minus {0}. Each vector in the intersection of the direction incidence images is supported on J and lies in the kernel of the map e_u -> u, since every plane's three directions sum to zero. Consequently
+    d_inter <= |J| - dim span(J).
+In particular, if J is linearly independent, delta_A <= delta_B+delta_C, and in fact equality (the intersection of the direction incidence images is zero, I is empty, and W intersection is zero). The same exact additivity holds for slices whose represented direction incidence images have zero intersection (then I is empty). This provides an elementary recursive obstruction accounting on a binary flag. For example, independently embedded copies of any positive-defect shape, separated by independent coordinates, give exact additive defect; full-fiber inflation alone preserves rather than adds defect.
+
+For any saturated B that represents all internal planes of H, I=P_C and im D_C is contained in im D_B. Thus delta_A=0 regardless of C, even when C is itself not saturated: the internal union has W_B=ker D_H and all coordinates U=P_H. This recovers the strict-majority hyperplane slice theorem from the local majority result, without row clique intersection arguments. In particular a half-density set always has a strict-majority slice: translate a member to zero and average over all nonzero linear functionals; total intersections with their kernels equals (N/2)^2, exceeding (N-1)N/4. Consequently delta_A=0 at half density. Below half density the gluing obstruction is the precise target, rather than just a local 3-space rank defect.
+
+## Explicit witness of new obstruction at a split
+
+Use H=F2^4 encoded by integers, B={9,14,15}, C={0,4,5,9,10,12,14}. Exact audit confirms each slice is saturated and the combined 10-point shape has delta=1. B has its unique plane (1,6,7), which is not represented by C. Nevertheless its incidence vector is the sum of the three represented C-plane vectors (1,4,5), (2,4,6), (2,5,7). Thus the intersection of incidence images has dimension one, while I is empty; the formula proves the defect once C saturation is established by finite exact rank computation. This is an illustration of the shared-relation mechanism, not a claim that the ten-point obstruction itself is new over the earlier dependent-cosets and full-fiber research.
+
+## Verification and limits
+
+The Python audit computes the full independent tetrahedron rows and full incidence matrices, and checks both rank recurrences, the quotient dimension formula, the saturated-slice formula and the common-direction upper bound on 2,534 split shapes (all nonempty splits in H of dimension 1 and 2; seeded samples in dimensions 3,4,5). Of these, 2,531 have two saturated sides, and 20 of those have a nonzero glue defect. Two local runs agree byte-for-byte. The stock Lean helper source contains the grid potential construction and fiber descent, not a formal proof of the full vector-space theorem; pinned hosted verification is requested. No official checker or upstream submission. This result uses the already established exact collision-grid theorem and elementary finite-dimensional linear algebra; external originality unconfirmed. The next step is a sharp upper bound on shared relation spaces for sparse dense-subspace decompositions, or constructing genuinely nonrandom direction labels exploiting many such shared relations. The Ramsey asymptotic root remains open.
