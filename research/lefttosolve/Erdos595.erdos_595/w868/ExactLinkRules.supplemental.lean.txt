@@ -1,0 +1,1047 @@
+import Mathlib
+set_option autoImplicit false
+namespace Erdos595
+open SimpleGraph Set
+def IsCountableUnionOfTriangleFree {V : Type*} (G : SimpleGraph V) : Prop :=
+  ∃ H : ℕ → SimpleGraph V, (∀ i, (H i).CliqueFree 3) ∧ G = ⨆ i, H i
+end Erdos595
+namespace W868.TracePrecolouring
+open SimpleGraph
+variable {V : Type*}
+
+/-- Colours are symmetric on ordered endpoint pairs; values on nonedges are irrelevant. -/
+structure Good (G : SimpleGraph V) (c : V → V → ℕ) : Prop where
+  sym : ∀ x y, c x y = c y x
+  noTri : ∀ x y z n, G.Adj x y → G.Adj x z → G.Adj y z →
+    c x y = n → c x z = n → c y z = n → False
+
+def Covered (G : SimpleGraph V) : Prop := ∃ c, Good G c
+
+private noncomputable def firstLayer (P : ℕ → Prop) : ℕ := by
+  classical
+  exact if h : ∃ n, P n then Nat.find h else 0
+
+private theorem firstLayer_spec {P : ℕ → Prop} (h : ∃ n, P n) :
+    P (firstLayer P) := by
+  classical
+  dsimp only [firstLayer]
+  rw [dite_eq_left h]
+  exact Nat.find_spec h
+
+theorem covered_of_layers (G : SimpleGraph V) (L : ℕ → SimpleGraph V)
+    (safe : ∀ n, (L n).CliqueFree 3)
+    (cover : ∀ x y, G.Adj x y → ∃ n, (L n).Adj x y) : Covered G := by
+  let c x y := firstLayer fun n => (L n).Adj x y
+  refine ⟨c, ⟨?_, ?_⟩⟩
+  · intro x y
+    exact congrArg firstLayer (funext fun n => propext ((L n).adj_comm x y))
+  · intro x y z n xy xz yz ax bx cx
+    have h₁ : (L (c x y)).Adj x y := firstLayer_spec (cover x y xy)
+    have h₂ : (L (c x z)).Adj x z := firstLayer_spec (cover x z xz)
+    have h₃ : (L (c y z)).Adj y z := firstLayer_spec (cover y z yz)
+    rw [ax] at h₁
+    rw [bx] at h₂
+    rw [cx] at h₃
+    classical
+    exact safe n {x,y,z} (is3Clique_triple_iff.mpr ⟨h₁,h₂,h₃⟩)
+
+/-- Finite codegree is only required for distinct centres. -/
+def FiniteCommon (M : SimpleGraph V) : Prop :=
+  ∀ x y : V, x ≠ y → {z : V | M.Adj x z ∧ M.Adj y z}.Finite
+
+def Sides (M : SimpleGraph V) (side : V → Bool) : Prop :=
+  ∀ x y : V, M.Adj x y → side x ≠ side y
+
+/-- All preassigned edge colours are retained as natural numbers. -/
+theorem extend (G M : SimpleGraph V) (side : V → Bool) (bip : Sides M side)
+    (fin : FiniteCommon M) (old : Covered G) (d : V → V → ℕ)
+    (dsym : ∀ x y, d x y = d y x) :
+    ∃ c, Good G c ∧ ∀ x y, M.Adj x y → c x y = d x y := by
+  classical
+  obtain ⟨o, ho⟩ := old
+  have bounded (x y : V) : ∃ t : ℕ, ∀ z, x ≠ y → M.Adj x z → M.Adj y z → d x z ≤ t := by
+    by_cases eq : x = y
+    · exact ⟨0, fun _ ne => (ne eq).elim⟩
+    · obtain ⟨t, ht⟩ := ((fin x y eq).image (d x)).bddAbove
+      exact ⟨t, fun z _ hx hy => ht ⟨z, ⟨hx,hy⟩, rfl⟩⟩
+  choose height hheight using bounded
+  let limit x y := max (height x y) (height y x)
+  let c x y := if side x = side y then Nat.pair (o x y) (limit x y) + 1
+    else if M.Adj x y then d x y else 0
+  have csym (x y : V) : c x y = c y x := by
+    by_cases s : side x = side y
+    · simp only [c, ite_eq_left s, ite_eq_left s.symm, limit, ho.sym x y, max_comm (height x y)]
+    · by_cases e : M.Adj x y
+      · simp only [c, ite_eq_right s, ite_eq_right (Ne.symm s), ite_eq_left e, ite_eq_left e.symm, dsym x y]
+      · have f : ¬ M.Adj y x := fun h => e h.symm
+        simp only [c, ite_eq_right s, ite_eq_right (Ne.symm s), ite_eq_right e, ite_eq_right f]
+  have mark (x y : V) (e : M.Adj x y) : c x y = d x y := by
+    simp only [c, ite_eq_right (bip x y e), ite_eq_left e]
+  have mixed (x y z : V) (n : ℕ) (xy : G.Adj x y)
+      (s : side x = side y) (u : side x ≠ side z)
+      (a : c x y = n) (b : c x z = n) (f : c y z = n) : False := by
+    have v : side y ≠ side z := fun h => u (s.trans h)
+    have pos : 0 < n := by rw [← a]; simp [c,s]
+    have mx : M.Adj x z := by
+      by_contra h
+      have : 0 = n := by simpa only [c, ite_eq_right u, ite_eq_right h] using b
+      omega
+    have my : M.Adj y z := by
+      by_contra h
+      have : 0 = n := by simpa only [c, ite_eq_right v, ite_eq_right h] using f
+      omega
+    have value : d x z = n := (mark x z mx).symm.trans b
+    have small := hheight x y z xy.ne mx my
+    have middle : height x y ≤ limit x y := le_max_left _ _
+    have large := Nat.right_le_pair (o x y) (limit x y)
+    have encoded : Nat.pair (o x y) (limit x y) + 1 = n := by simpa only [c,ite_eq_left s] using a
+    omega
+  refine ⟨c, ⟨csym, ?_⟩, mark⟩
+  intro x y z n xy xz yz a b f
+  by_cases s : side x = side y
+  · by_cases u : side x = side z
+    · have v := s.symm.trans u
+      have dec (p q : V) (same : side p = side q) (val : c p q = n) :
+          o p q = (Nat.unpair n.pred).1 := by
+        rw [← val]
+        simp [c, same]
+      exact ho.noTri x y z _ xy xz yz (dec x y s a) (dec x z u b) (dec y z v f)
+    · exact mixed x y z n xy s u a b f
+  · by_cases u : side x = side z
+    · exact mixed x z y n xz u s b a ((csym z y).trans f)
+    · have v : side y = side z := by
+        cases hx : side x <;> cases hy : side y <;> cases hz : side z <;> simp_all
+      exact mixed y z x n yz v (Ne.symm s) f ((csym y x).trans a) ((csym z x).trans b)
+
+private theorem triangleFree_of_sides (M : SimpleGraph V) (side : V → Bool)
+    (bip : Sides M side) : M.CliqueFree 3 := by
+  classical
+  intro t ht
+  obtain ⟨x,y,z,xy,xz,yz,_⟩ := is3Clique_iff.mp ht
+  have a := bip x y xy
+  have b := bip x z xz
+  have c := bip y z yz
+  cases hx : side x <;> cases hy : side y <;> cases hz : side z <;> simp_all
+
+/-- Universal extension is tested only on K4-free supergraphs on the same vertices. -/
+def Universal (M : SimpleGraph V) : Prop :=
+  ∀ (G : SimpleGraph V), M ≤ G → G.CliqueFree 4 → Covered G →
+    ∀ d : V → V → ℕ, (∀ x y, d x y = d y x) →
+      ∃ c, Good G c ∧ ∀ x y, M.Adj x y → c x y = d x y
+
+theorem universal_iff (M : SimpleGraph V) (side : V → Bool) (bip : Sides M side) :
+    Universal M ↔ FiniteCommon M := by
+  classical
+  refine ⟨?_, fun fin G _ _ covered d dsym => extend G M side bip fin covered d dsym⟩
+  intro extAll a b ne
+  by_contra notFin
+  let S : Set V := {w | M.Adj a w ∧ M.Adj b w}
+  have inf : S.Infinite := notFin
+  let seq : ℕ ↪ S := Set.Infinite.natEmbedding S inf
+  let w (n : ℕ) : V := (seq n).val
+  have inject : Function.Injective w := fun _ _ eq => seq.injective (Subtype.ext eq)
+  have left (n : ℕ) : M.Adj a (w n) := (seq n).property.1
+  have right (n : ℕ) : M.Adj b (w n) := (seq n).property.2
+  let lab (x : V) := if x = a ∨ x = b then 0 else Function.invFun w x
+  have zeros : lab a = 0 ∧ lab b = 0 := by simp [lab]
+  have label (n : ℕ) : lab (w n) = n := by
+    have ha := (left n).ne.symm
+    have hb := (right n).ne.symm
+    have no : ¬ (w n = a ∨ w n = b) := fun q => q.elim ha hb
+    simpa only [lab, ite_eq_right no] using Function.leftInverse_invFun inject n
+  let d (x y : V) := lab x + lab y
+  let G := M ⊔ edge a b
+  have bound : M ≤ G := le_sup_left
+  have free := triangleFree_of_sides M side bip
+  have cov : Covered G := by
+    have b2 : (⊥ : SimpleGraph V).CliqueFree 2 := by simp
+    have e3 : (edge a b).CliqueFree 3 := by simpa using b2.sup_edge a b
+    let L (n : ℕ) := if n = 0 then M else edge a b
+    apply covered_of_layers G L
+    · intro n
+      by_cases h : n = 0
+      · simpa only [L,ite_eq_left h] using free
+      · simpa only [L,ite_eq_right h] using e3
+    · intro x y h
+      rcases h with m | e
+      · exact ⟨0, by simpa only [L,ite_eq_left rfl] using m⟩
+      · exact ⟨1, by simpa [L] using e⟩
+  obtain ⟨c,hc,kept⟩ := extAll G bound (free.sup_edge a b) cov d (fun x y => Nat.add_comm _ _)
+  let n := c a b
+  have ab : G.Adj a b := Or.inr ((edge_adj a b a b).2 ⟨Or.inl ⟨rfl,rfl⟩,ne⟩)
+  apply hc.noTri a b (w n) n ab (bound (left n)) (bound (right n)) rfl
+  · rw [kept a _ (left n)]
+    simp [d, zeros.1, label]
+  · rw [kept b _ (right n)]
+    simp [d, zeros.2, label]
+
+end W868.TracePrecolouring
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 2000000
+
+namespace W868.OnlineHistories
+open SimpleGraph W868.TracePrecolouring
+
+variable {I : Type*} [LinearOrder I]
+
+/-- The graph revealed up to and including the current index, with later vertices isolated. -/
+def initialGraph (G : SimpleGraph I) (i : I) : SimpleGraph I where
+  Adj a b := G.Adj a b ∧ a ≤ i ∧ b ≤ i
+  symm := ⟨fun _ _ h => ⟨h.1.symm,h.2.2,h.2.1⟩⟩
+  loopless := ⟨fun _ h => h.1.ne rfl⟩
+
+theorem prefix_prefix (G : SimpleGraph I) {i j : I} (h : i ≤ j) :
+    initialGraph (initialGraph G j) i = initialGraph G i := by
+  ext a b
+  exact ⟨fun q => ⟨q.1.1,q.2⟩,fun q => ⟨⟨q.1,q.2.1.trans h,q.2.2.trans h⟩,q.2⟩⟩
+
+omit [LinearOrder I] in
+private theorem restrict_free {G H : SimpleGraph I} (sub : H ≤ G) (free : G.CliqueFree 4) :
+    H.CliqueFree 4 := by
+  by_contra no
+  obtain ⟨f⟩ := (SimpleGraph.not_cliqueFree_iff_top_isContained 4).mp no
+  apply (SimpleGraph.not_cliqueFree_iff_top_isContained 4).mpr _ free
+  exact ⟨⟨⟨f,fun e => sub (f.toHom.map_rel e)⟩,f.injective⟩⟩
+
+/-- One possible fully revealed initial graph, including the index just presented. -/
+@[ext] structure Stage (I : Type*) [LinearOrder I] where
+  last : I
+  graph : SimpleGraph I
+  free : graph.CliqueFree 4
+  fixed : initialGraph graph last = graph
+
+def point (G : SimpleGraph I) (h : G.CliqueFree 4) (i : I) : Stage I :=
+  ⟨i, initialGraph G i, restrict_free (fun _ _ e => e.1) h, prefix_prefix G le_rfl⟩
+
+private theorem point_self (u : Stage I) : point u.graph u.free u.last = u :=
+  Stage.ext rfl u.fixed
+
+private theorem point_prefix (G : SimpleGraph I) (h : G.CliqueFree 4) {i j : I}
+    (hij : i ≤ j) : point (point G h j).graph (point G h j).free i = point G h i :=
+  Stage.ext rfl (prefix_prefix G hij)
+
+private def before (u v : Stage I) : Prop :=
+  u.last < v.last ∧ point v.graph v.free u.last = u ∧ v.graph.Adj u.last v.last
+
+/-- Only comparable histories are joined, according to their shared revealed graph. -/
+def host (I : Type*) [LinearOrder I] : SimpleGraph (Stage I) where
+  Adj u v := before u v ∨ before v u
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨fun _ h => h.elim (fun q => q.1.false) (fun q => q.1.false)⟩
+
+private theorem upper_history {u v : Stage I} (e : (host I).Adj u v) (h : u.last ≤ v.last) :
+    point v.graph v.free u.last = u :=
+  (e.resolve_right (fun q => q.1.not_ge h)).2.1
+
+/-- A complete play embeds as an induced subgraph of the single history graph. -/
+theorem point_adj (G : SimpleGraph I) (h : G.CliqueFree 4) (i j : I) :
+    (host I).Adj (point G h i) (point G h j) ↔ G.Adj i j := by
+  constructor
+  · intro q
+    exact q.elim (fun b => b.2.2.1) (fun b => b.2.2.1.symm)
+  · intro e
+    rcases lt_or_gt_of_ne e.ne with l|r
+    · exact Or.inl ⟨l,point_prefix G h l.le,⟨e,l.le,le_rfl⟩⟩
+    · exact Or.inr ⟨r,point_prefix G h r.le,⟨e.symm,r.le,le_rfl⟩⟩
+
+private theorem clique_history {n : ℕ} (f : Fin (n+1) → Stage I)
+    (hf : ∀ i j, i ≠ j → (host I).Adj (f i) (f j)) :
+    ∃ m, ∀ i, point (f m).graph (f m).free (f i).last = f i := by
+  classical
+  obtain ⟨m,_,hm⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin (n+1)))
+    (Stage.last ∘ f) Finset.univ_nonempty
+  refine ⟨m,fun i => ?_⟩
+  by_cases eq : i = m
+  · subst i
+    exact point_self _
+  · exact upper_history (hf i m eq) (hm _ (Finset.mem_univ _))
+
+theorem host_free : (host I).CliqueFree 4 := by
+  by_contra no
+  obtain ⟨f⟩ := (SimpleGraph.not_cliqueFree_iff_top_isContained 4).mp no
+  have edge (i j : Fin 4) (ne : i ≠ j) := f.toHom.map_rel ne
+  obtain ⟨m,hm⟩ := clique_history (n := 3) f edge
+  have adj (i j : Fin 4) (ne : i ≠ j) : (f m).graph.Adj (f i).last (f j).last := by
+    apply (point_adj _ (f m).free _ _).1
+    rw [hm,hm]
+    exact edge i j ne
+  apply (SimpleGraph.not_cliqueFree_iff_top_isContained 4).mpr _ (f m).free
+  exact ⟨⟨⟨fun i => (f i).last,fun ne => adj _ _ ne⟩,
+    fun _ _ eq => not_not.mp (fun ne => (adj _ _ ne).ne eq)⟩⟩
+
+/-- A rule sees only the later endpoint's revealed history and the earlier endpoint index. -/
+def paint (rule : Stage I → I → ℕ) (u v : Stage I) : ℕ :=
+  if u.last < v.last then rule v u.last else if v.last < u.last then rule u v.last else 0
+
+private theorem paint_sym (rule : Stage I → I → ℕ) (u v : Stage I) :
+    paint rule u v = paint rule v u := by
+  rcases lt_trichotomy u.last v.last with h|h|h
+  · simp [paint,h,h.not_gt]
+  · simp [paint,h]
+  · simp [paint,h,h.not_gt]
+
+def Wins (rule : Stage I → I → ℕ) : Prop :=
+  ∀ (G : SimpleGraph I) (h : G.CliqueFree 4),
+    Good G (fun i j => paint rule (point G h i) (point G h j))
+
+/-- Covering one fixed K4-free host is exactly the existence of a uniform online rule. -/
+theorem covered_iff_winning_rule : Covered (host I) ↔ ∃ rule : Stage I → I → ℕ, Wins rule := by
+  constructor
+  · rintro ⟨c,safe⟩
+    let rule (u : Stage I) (i : I) := c (point u.graph u.free i) u
+    refine ⟨rule, fun G h => ⟨fun _ _ => paint_sym _ _ _, ?_⟩⟩
+    have agree (i j : I) (e : G.Adj i j) :
+        paint rule (point G h i) (point G h j) = c (point G h i) (point G h j) := by
+      rcases lt_or_gt_of_ne e.ne with l|r
+      · change (if i < j then _ else if j < i then _ else _) = _
+        rw [ite_eq_left l]
+        exact congrArg (fun u => c u (point G h j)) (point_prefix G h l.le)
+      · change (if i < j then _ else if j < i then _ else _) = _
+        rw [ite_eq_right r.not_gt,ite_eq_left r]
+        exact (congrArg (fun u => c u (point G h i)) (point_prefix G h r.le)).trans (safe.sym _ _)
+    intro i j k a ij ik jk p q r
+    exact safe.noTri _ _ _ a ((point_adj G h _ _).2 ij) ((point_adj G h _ _).2 ik)
+      ((point_adj G h _ _).2 jk) ((agree _ _ ij).symm.trans p)
+      ((agree _ _ ik).symm.trans q) ((agree _ _ jk).symm.trans r)
+  · rintro ⟨rule,win⟩
+    refine ⟨paint rule,paint_sym rule,?_⟩
+    intro u v w k uv uw vw a b c
+    let f : Fin 3 → Stage I := ![u,v,w]
+    have edge (i j : Fin 3) (h : i ≠ j) : (host I).Adj (f i) (f j) := by
+      fin_cases i <;> fin_cases j <;> first
+        | exact (h rfl).elim | exact uv | exact uw | exact vw
+        | exact uv.symm | exact uw.symm | exact vw.symm
+    obtain ⟨m,hm⟩ := clique_history (n := 2) f edge
+    let G := (f m).graph
+    have hu : point G (f m).free u.last = u := hm 0
+    have hv : point G (f m).free v.last = v := hm 1
+    have hw : point G (f m).free w.last = w := hm 2
+    apply (win G (f m).free).noTri u.last v.last w.last k
+    · apply (point_adj G _ _ _).1
+      rwa [hu,hv]
+    · apply (point_adj G _ _ _).1
+      rwa [hu,hw]
+    · apply (point_adj G _ _ _).1
+      rwa [hv,hw]
+    · simpa only [hu,hv] using a
+    · simpa only [hu,hw] using b
+    · simpa only [hv,hw] using c
+
+private theorem covers_iff {V : Type*} (G : SimpleGraph V) :
+    Covered G ↔ Erdos595.IsCountableUnionOfTriangleFree G := by
+  classical
+  constructor
+  · rintro ⟨c,good⟩
+    let L (i : ℕ) : SimpleGraph V := {
+      Adj := fun x y => G.Adj x y ∧ c x y = i
+      symm := ⟨fun x y h => ⟨h.1.symm,(good.sym y x).trans h.2⟩⟩
+      loopless := ⟨fun _ h => h.1.ne rfl⟩ }
+    refine ⟨L,?_,?_⟩
+    · intro i t clique
+      obtain ⟨x,y,z,xy,xz,yz,_⟩ := SimpleGraph.is3Clique_iff.mp clique
+      exact good.noTri x y z i xy.1 xz.1 yz.1 xy.2 xz.2 yz.2
+    · ext x y
+      rw [SimpleGraph.iSup_adj]
+      exact ⟨fun e => ⟨c x y,e,rfl⟩,fun ⟨_,e⟩ => e.1⟩
+  · rintro ⟨L,free,rfl⟩
+    exact covered_of_layers _ L free (fun _ _ e => SimpleGraph.iSup_adj.mp e)
+
+/-- For the exact original assertion, the history graph can be chosen canonically
+once its infinite well-ordered index is specified. A rule depends only on the
+revealed initial graph, even when the index has uncountable cofinality. -/
+theorem original_iff_some_order_has_no_rule.{u} :
+    (∃ (V : Type u) (_ : Infinite V) (G : SimpleGraph V),
+      G.CliqueFree 4 ∧ ¬ Erdos595.IsCountableUnionOfTriangleFree G) ↔
+    ∃ (A : Type u) (_ : Infinite A) (order : LinearOrder A),
+      letI : LinearOrder A := order
+      WellFoundedLT A ∧ ¬ ∃ rule : Stage A → A → ℕ, Wins rule := by
+  constructor
+  · rintro ⟨V,inf,G,free,bad⟩
+    let O := (Cardinal.mk V).ord.ToType
+    obtain ⟨e : V ≃ O⟩ := Cardinal.eq.mp (Cardinal.mk_ord_toType (Cardinal.mk V)).symm
+    let : LinearOrder V := LinearOrder.lift' e e.injective
+    have pull := InvImage.wf e (wellFounded_lt : WellFounded ((· < ·) : O → O → Prop))
+    have wf : WellFoundedLT V := ⟨by solve_by_elim [pull.apply]⟩
+    refine ⟨V,inf,inferInstance,wf,?_⟩
+    rintro ⟨rule,win⟩
+    exact bad ((covers_iff G).1 ⟨_,win G free⟩)
+  · rintro ⟨A,inf,order,_,noRule⟩
+    let : LinearOrder A := order
+    let : Infinite A := inf
+    have botFree : (⊥ : SimpleGraph A).CliqueFree 4 := by simp
+    have infiniteStages : Infinite (Stage A) := Infinite.of_injective
+      (point (⊥ : SimpleGraph A) botFree) (fun _ _ e => congrArg Stage.last e)
+    refine ⟨Stage A,infiniteStages,host A,host_free,?_⟩
+    exact fun h => noRule (covered_iff_winning_rule.1 ((covers_iff _).2 h))
+
+end W868.OnlineHistories
+
+#print axioms W868.OnlineHistories.prefix_prefix
+#print axioms W868.OnlineHistories.point_adj
+#print axioms W868.OnlineHistories.host_free
+#print axioms W868.OnlineHistories.covered_iff_winning_rule
+
+#print axioms W868.OnlineHistories.original_iff_some_order_has_no_rule
+
+set_option autoImplicit false
+set_option warningAsError true
+
+namespace W868.RootedAtlas
+open SimpleGraph
+
+universe u v w
+variable {V : Type u} {I : Type v}
+
+structure Chart (V : Type u) where
+  root : V
+  dom : Set V
+  own : root ∈ dom
+  G : SimpleGraph V
+
+def Agree (p q : Chart V) : Prop :=
+  ∀ ⦃a b : V⦄, a ∈ p.dom → b ∈ p.dom → a ∈ q.dom → b ∈ q.dom →
+    (p.G.Adj a b ↔ q.G.Adj a b)
+
+def Forward [LinearOrder V] (p q : Chart V) : Prop :=
+  p.root < q.root ∧ p.root ∈ q.dom ∧ q.G.Adj p.root q.root
+
+def atlas [LinearOrder V] (c : I → Chart V) : SimpleGraph I where
+  Adj i j := Agree (c i) (c j) ∧ (Forward (c i) (c j) ∨ Forward (c j) (c i))
+  symm := ⟨by
+    rintro i j ⟨agreement, direction⟩
+    refine ⟨?_, direction.symm⟩
+    intro a b aj bj ai bi
+    exact (agreement ai bi aj bj).symm⟩
+  loopless := ⟨by
+    rintro i ⟨_, direction⟩
+    exact direction.elim (fun h => (lt_irrefl _) h.1) (fun h => (lt_irrefl _) h.1)⟩
+
+/-- All edges of a nonempty finite clique in an atlas occur simultaneously
+in the local graph at a vertex of largest root. -/
+theorem clique_in_one_chart [LinearOrder V] (c : I → Chart V)
+    {J : Type w} [Fintype J] [Nonempty J] (f : J → I)
+    (edge : ∀ i j, i ≠ j → (atlas c).Adj (f i) (f j)) :
+    ∃ k : J, ∀ i j : J, i ≠ j → (c (f k)).G.Adj (c (f i)).root (c (f j)).root := by
+  classical
+  obtain ⟨k, _, top⟩ := Finset.univ.exists_max_image (fun i : J => (c (f i)).root)
+    Finset.univ_nonempty
+  have member (i : J) : (c (f i)).root ∈ (c (f k)).dom := by
+    by_cases eq : i = k
+    · subst i
+      exact (c (f k)).own
+    · rcases (edge i k eq).2 with h | h
+      · exact h.2.1
+      · exact ((not_lt_of_ge (top i (Finset.mem_univ _))) h.1).elim
+  have agrees (i : J) : Agree (c (f i)) (c (f k)) := by
+    by_cases eq : i = k
+    · subst i
+      intro a b _ _ _ _
+      exact Iff.rfl
+    · exact (edge i k eq).1
+  refine ⟨k, ?_⟩
+  intro i j neq
+  rcases (edge i j neq).2 with h | h
+  · exact ((agrees j) h.2.1 (c (f j)).own (member i) (member j)).1 h.2.2
+  · exact (((agrees i) h.2.1 (c (f i)).own (member j) (member i)).1 h.2.2).symm
+
+/-- This applies to K4 and, without a different construction, to any
+nonempty forbidden finite clique. -/
+theorem atlas_cliqueFree [LinearOrder V] (c : I → Chart V) (n : ℕ)
+    (free : ∀ i, (c i).G.CliqueFree (n + 1)) : (atlas c).CliqueFree (n + 1) := by
+  by_contra bad
+  obtain ⟨h⟩ := (not_cliqueFree_iff_top_isContained (n + 1)).mp bad
+  let f : Fin (n + 1) → I := h
+  have edge (i j : Fin (n + 1)) (ne : i ≠ j) : (atlas c).Adj (f i) (f j) :=
+    h.toHom.map_rel' ne
+  obtain ⟨k, inside⟩ := clique_in_one_chart c f edge
+  let copy : (completeGraph (Fin (n + 1))).Copy (c (f k)).G := {
+    toHom := ⟨fun i => (c (f i)).root, fun {i j} a => inside i j a⟩
+    injective' := by
+      intro i j eq
+      by_contra ne
+      exact (inside i j ne).ne eq }
+  exact ((not_cliqueFree_iff_top_isContained (n + 1)).mpr ⟨copy⟩) (free (f k))
+
+/-- If each closed earlier neighbourhood has a chart representing the
+induced graph on it, the global graph embeds as an *induced* subgraph. -/
+theorem realize [LinearOrder V] (c : I → Chart V) (G : SimpleGraph V)
+    (selectChart : V → I) (root_eq : ∀ x, (c (selectChart x)).root = x)
+    (past : ∀ {x y}, x < y → G.Adj x y → x ∈ (c (selectChart y)).dom)
+    (faithful : ∀ (z : V) {x y : V}, x ∈ (c (selectChart z)).dom → y ∈ (c (selectChart z)).dom →
+      ((c (selectChart z)).G.Adj x y ↔ G.Adj x y)) :
+    ∃ f : V ↪ I, ∀ x y, (atlas c).Adj (f x) (f y) ↔ G.Adj x y := by
+  have own (x : V) : x ∈ (c (selectChart x)).dom := by
+    simpa only [root_eq] using (c (selectChart x)).own
+  have agree (x y : V) : Agree (c (selectChart x)) (c (selectChart y)) := by
+    intro a b ax bx ay byy
+    exact (faithful x ax bx).trans (faithful y ay byy).symm
+  have dir (x y : V) (lt : x < y) (a : G.Adj x y) : Forward (c (selectChart x)) (c (selectChart y)) := by
+    have m := past lt a
+    simpa only [Forward, root_eq] using
+      (show x < y ∧ x ∈ (c (selectChart y)).dom ∧ (c (selectChart y)).G.Adj x y from
+        ⟨lt, m, (faithful y m (own y)).2 a⟩)
+  have read (x y : V) (d : Forward (c (selectChart x)) (c (selectChart y))) : G.Adj x y := by
+    have h : x < y ∧ x ∈ (c (selectChart y)).dom ∧ (c (selectChart y)).G.Adj x y := by
+      simpa only [Forward, root_eq] using d
+    exact (faithful y h.2.1 (own y)).1 h.2.2
+  refine ⟨⟨selectChart, ?_⟩, ?_⟩
+  · intro x y h
+    exact (root_eq x).symm.trans ((congrArg (fun i => (c i).root) h).trans (root_eq y))
+  · intro x y
+    change (atlas c).Adj (selectChart x) (selectChart y) ↔ G.Adj x y
+    constructor
+    · intro a
+      exact a.2.elim (read x y) (fun d => (read y x d).symm)
+    · intro a
+      refine ⟨agree x y, ?_⟩
+      rcases lt_or_gt_of_ne a.ne with lt | lt
+      · exact Or.inl (dir x y lt a)
+      · exact Or.inr (dir y x lt a.symm)
+
+#print axioms clique_in_one_chart
+#print axioms atlas_cliqueFree
+#print axioms realize
+end W868.RootedAtlas
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 2500000
+
+namespace W868.TwoClosedLinks
+open SimpleGraph W868.RootedAtlas W868.OnlineHistories W868.TracePrecolouring
+
+def Entry (I : Type*) := {p : Chart I // p.G.CliqueFree 4}
+
+variable {I : Type*} [LinearOrder I]
+
+/-- The recorded indices are the root and precisely its adjacent predecessors. -/
+def leftDom (G : SimpleGraph I) (x : I) : Set I :=
+  {a | a = x ∨ a < x ∧ G.Adj a x}
+
+/-- Edges outside the displayed set are erased rather than passed to the rule. -/
+def mask (G : SimpleGraph I) (S : Set I) : SimpleGraph I where
+  Adj a b := a ∈ S ∧ b ∈ S ∧ G.Adj a b
+  symm := ⟨fun _ _ h => ⟨h.2.1,h.1,h.2.2.symm⟩⟩
+  loopless := ⟨fun _ h => h.2.2.ne rfl⟩
+
+def shape (G : SimpleGraph I) (x : I) : Chart I :=
+  ⟨x,leftDom G x,Or.inl rfl,mask G (leftDom G x)⟩
+
+omit [LinearOrder I] in
+private theorem mask_free (G : SimpleGraph I) (free : G.CliqueFree 4) (S : Set I) :
+    (mask G S).CliqueFree 4 := by
+  by_contra bad
+  obtain ⟨f⟩ := (not_cliqueFree_iff_top_isContained 4).mp bad
+  apply (not_cliqueFree_iff_top_isContained 4).mpr _ free
+  exact ⟨⟨⟨f,fun e => (f.toHom.map_rel e).2.2⟩,f.injective⟩⟩
+
+def entry (G : SimpleGraph I) (free : G.CliqueFree 4) (x : I) : Entry I :=
+  ⟨shape G x,mask_free G free (leftDom G x)⟩
+
+def linkHost (I : Type*) [LinearOrder I] : SimpleGraph (Entry I) :=
+  atlas (fun p : Entry I => p.val)
+
+theorem host_free : (linkHost I).CliqueFree 4 :=
+  atlas_cliqueFree (fun p : Entry I => p.val) 3 (fun p => p.property)
+
+theorem entry_adj (G : SimpleGraph I) (free : G.CliqueFree 4) {x y : I}
+    (xy : G.Adj x y) : (linkHost I).Adj (entry G free x) (entry G free y) := by
+  have agr : Agree (shape G x) (shape G y) := by
+    intro a b ax bx ay byy
+    exact ⟨fun e => ⟨ay,byy,e.2.2⟩,fun e => ⟨ax,bx,e.2.2⟩⟩
+  have forward {a b : I} (lt : a < b) (e : G.Adj a b) :
+      Forward (shape G a) (shape G b) :=
+    ⟨lt,Or.inr ⟨lt,e⟩,Or.inr ⟨lt,e⟩,Or.inl rfl,e⟩
+  refine ⟨agr,?_⟩
+  rcases lt_or_gt_of_ne xy.ne with h|h
+  · exact Or.inl (forward h xy)
+  · exact Or.inr (forward h xy.symm)
+
+def WinsLinks (r : Entry I → Entry I → ℕ) : Prop :=
+  ∀ (G : SimpleGraph I) (free : G.CliqueFree 4),
+    Good G (fun x y => r (entry G free x) (entry G free y))
+
+theorem links_of_covered (h : Covered (linkHost I)) :
+    ∃ r : Entry I → Entry I → ℕ, WinsLinks r := by
+  obtain ⟨r,safe⟩ := h
+  refine ⟨r,fun G free => ⟨fun _ _ => safe.sym _ _,?_⟩⟩
+  intro x y z n xy xz yz a b c
+  exact safe.noTri _ _ _ n (entry_adj G free xy) (entry_adj G free xz)
+    (entry_adj G free yz) a b c
+
+private theorem left_le {G : SimpleGraph I} {x a : I} (h : a ∈ leftDom G x) : a ≤ x :=
+  h.elim (fun e => e.le) (fun e => e.1.le)
+
+theorem shape_prefix (G : SimpleGraph I) {x y : I} (h : x ≤ y) :
+    shape (initialGraph G y) x = shape G x := by
+  have doms : leftDom (initialGraph G y) x = leftDom G x := by
+    ext a
+    constructor
+    · rintro (eq|⟨lt,e⟩)
+      · exact Or.inl eq
+      · exact Or.inr ⟨lt,e.1⟩
+    · rintro (eq|⟨lt,e⟩)
+      · exact Or.inl eq
+      · exact Or.inr ⟨lt,e,lt.le.trans h,h⟩
+  have masks : mask (initialGraph G y) (leftDom G x) = mask G (leftDom G x) := by
+    ext a b
+    exact ⟨fun e => ⟨e.1,e.2.1,e.2.2.1⟩, fun e => ⟨e.1,e.2.1,e.2.2,
+      (left_le e.1).trans h,(left_le e.2.1).trans h⟩⟩
+  simp only [shape,doms,masks]
+
+private theorem entry_prefix (G : SimpleGraph I) (free : G.CliqueFree 4)
+    {x y : I} (h : x ≤ y) :
+    entry (point G free y).graph (point G free y).free x = entry G free x :=
+  Subtype.ext (shape_prefix G h)
+
+/-- Evaluation on a prefix uses precisely two masked charts. -/
+def toOnline (r : Entry I → Entry I → ℕ) (v : Stage I) (x : I) : ℕ :=
+  r (entry v.graph v.free x) (entry v.graph v.free v.last)
+
+theorem wins_online {r : Entry I → Entry I → ℕ} (win : WinsLinks r) :
+    Wins (toOnline r) := by
+  intro G free
+  let c (x y : I) := paint (toOnline r) (point G free x) (point G free y)
+  have cyclic (x y : I) : c x y = c y x := by
+    change (if x < y then _ else if y < x then _ else _) = (if y < x then _ else if x < y then _ else _)
+    rcases lt_trichotomy x y with h|h|h
+    · simp [h,h.not_gt]
+    · subst y
+      rfl
+    · simp [h,h.not_gt]
+  have eqc (x y : I) (xy : G.Adj x y) :
+      c x y = r (entry G free x) (entry G free y) := by
+    have ordered (a b : I) (h : a < b) :
+        c a b = r (entry G free a) (entry G free b) := by
+      change (if a < b then _ else _) = _
+      rw [ite_eq_left h]
+      change r (entry (point G free b).graph (point G free b).free a)
+        (entry (point G free b).graph (point G free b).free b) = _
+      rw [entry_prefix G free h.le,entry_prefix G free (le_rfl : b ≤ b)]
+    rcases lt_or_gt_of_ne xy.ne with h|h
+    · exact ordered x y h
+    · exact ((cyclic x y).trans (ordered y x h)).trans ((win G free).sym y x)
+  refine ⟨cyclic,?_⟩
+  intro x y z n xy xz yz a b d
+  exact (win G free).noTri x y z n xy xz yz ((eqc _ _ xy).symm.trans a)
+    ((eqc _ _ xz).symm.trans b) ((eqc _ _ yz).symm.trans d)
+
+/-- The registered existence assertion is equivalent to failure of a rule
+whose only inputs on each edge are the two induced closed backward links. -/
+theorem original_iff_some_order_has_no_link_rule.{u} :
+    (∃ (V : Type u) (_ : Infinite V) (G : SimpleGraph V),
+      G.CliqueFree 4 ∧ ¬ Erdos595.IsCountableUnionOfTriangleFree G) ↔
+    ∃ (A : Type u) (_ : Infinite A) (order : LinearOrder A),
+      letI : LinearOrder A := order
+      WellFoundedLT A ∧ ¬ ∃ r : Entry A → Entry A → ℕ, WinsLinks r := by
+  constructor
+  · intro original
+    obtain ⟨A,inf,order,wf,noRule⟩ := original_iff_some_order_has_no_rule.mp original
+    let : LinearOrder A := order
+    refine ⟨A,inf,order,wf,?_⟩
+    rintro ⟨r,win⟩
+    exact noRule ⟨toOnline r,wins_online win⟩
+  · rintro ⟨A,inf,order,_,noLinks⟩
+    let : LinearOrder A := order
+    let : Infinite A := inf
+    have botFree : (⊥ : SimpleGraph A).CliqueFree 4 := by simp
+    have infEntry : Infinite (Entry A) := Infinite.of_injective
+      (entry (⊥ : SimpleGraph A) botFree)
+      (fun _ _ eq => congrArg (fun p : Entry A => p.val.root) eq)
+    refine ⟨Entry A,infEntry,linkHost A,host_free,?_⟩
+    rintro ⟨L,safe,rflG⟩
+    apply noLinks
+    apply links_of_covered
+    apply covered_of_layers _ L safe
+    intro x y xy
+    rw [rflG] at xy
+    exact iSup_adj.mp xy
+
+end W868.TwoClosedLinks
+
+#print axioms W868.TwoClosedLinks.host_free
+#print axioms W868.TwoClosedLinks.links_of_covered
+#print axioms W868.TwoClosedLinks.shape_prefix
+#print axioms W868.TwoClosedLinks.wins_online
+#print axioms W868.TwoClosedLinks.original_iff_some_order_has_no_link_rule
+
+set_option autoImplicit false
+set_option warningAsError true
+
+namespace W868.ThreeLinkCover
+
+/-- A chart containing three members of a four-clique must include its own root. -/
+def Thin (A : Fin 4 → Prop) : Prop :=
+  ∀ a b c, a ≠ b → a ≠ c → b ≠ c → A a → A b → A c → False
+
+private theorem no_two_thin {A B C : Fin 4 → Prop}
+    (missing : ∃ a, ¬ A a) (hB : Thin B) (hC : Thin C)
+    (cover : ∀ a b, a ≠ b → (A a ∧ A b) ∨ (B a ∧ B b) ∨ (C a ∧ C b)) : False := by
+  obtain ⟨x,hx⟩ := missing
+  let s : Fin 3 ↪ Fin 4 := x.succAboveEmb
+  have h (i : Fin 3) : (B x ∧ B (s i)) ∨ (C x ∧ C (s i)) :=
+    (cover x (s i) (Fin.ne_succAbove x i)).resolve_left (fun z => hx z.1)
+  have atMost (D : Fin 4 → Prop) (thin : Thin D) (i j : Fin 3) (ij : i ≠ j)
+      (a : D x ∧ D (s i)) (b : D x ∧ D (s j)) : False :=
+    thin x (s i) (s j) (Fin.ne_succAbove x i) (Fin.ne_succAbove x j)
+      (fun eq => ij (s.injective eq)) a.1 a.2 b.2
+  rcases h 0 with b0 | c0 <;> rcases h 1 with b1 | c1 <;> rcases h 2 with b2 | c2 <;>
+    first | exact atMost B hB 0 1 (by decide) b0 b1
+          | exact atMost B hB 0 2 (by decide) b0 b2
+          | exact atMost B hB 1 2 (by decide) b1 b2
+          | exact atMost C hC 0 1 (by decide) c0 c1
+          | exact atMost C hC 0 2 (by decide) c0 c2
+          | exact atMost C hC 1 2 (by decide) c1 c2
+
+/-- No four vertices can have all six pairs jointly supported by the three
+charts of an ordered root triangle. An absent root leaves a triangle-free
+open link. The top root occurs only in its own chart. -/
+theorem no_four_pattern (M : Fin 3 → Fin 4 → Prop) (r : Fin 3 → Fin 4 → Prop)
+    (cover : ∀ a b, a ≠ b → ∃ i, M i a ∧ M i b)
+    (missing : ∀ i, ∃ a, ¬ M i a)
+    (link : ∀ i, (∀ a, ¬ r i a) → Thin (M i))
+    (own : ∀ i a, r i a → M i a)
+    (topOnly : ∀ a, r 2 a → ¬ M 0 a ∧ ¬ M 1 a)
+    (past01 : ∀ a, r 0 a → M 1 a)
+    (past02 : ∀ a, r 0 a → M 2 a)
+    (past12 : ∀ a, r 1 a → M 2 a)
+    (diff : ∀ a, r 0 a → ¬ r 1 a) : False := by
+  classical
+  have triple (a b : Fin 4) (ne : a ≠ b) :
+      (M 0 a ∧ M 0 b) ∨ (M 1 a ∧ M 1 b) ∨ (M 2 a ∧ M 2 b) := by
+    obtain ⟨i,hi⟩ := cover a b ne
+    fin_cases i
+    · exact Or.inl hi
+    · exact Or.inr (Or.inl hi)
+    · exact Or.inr (Or.inr hi)
+  have noTop (a : Fin 4) (ar : r 2 a) : False := by
+    obtain ⟨b,hb⟩ := missing 2
+    by_cases eq : a = b
+    · exact hb (eq ▸ (own 2 a ar))
+    rcases triple a b eq with e|e|e
+    · exact (topOnly a ar).1 e.1
+    · exact (topOnly a ar).2 e.1
+    · exact hb e.2
+  have thin2 := link 2 noTop
+  by_cases h0 : ∃ a, r 0 a
+  · by_cases h1 : ∃ b, r 1 b
+    · obtain ⟨a,ha⟩ := h0
+      obtain ⟨b,hb⟩ := h1
+      have ne : a ≠ b := fun e => diff a ha (e.symm ▸ hb)
+      have contained (z : Fin 4) (hz : M 2 z) : M 1 z := by
+        by_cases za : z = a
+        · simpa only [za] using past01 a ha
+        by_cases zb : z = b
+        · simpa only [zb] using own 1 b hb
+        exact (thin2 a b z ne (Ne.symm za) (Ne.symm zb)
+          (past02 a ha) (past12 b hb) hz).elim
+      obtain ⟨x,hx⟩ := missing 0
+      obtain ⟨y,hy⟩ := missing 1
+      by_cases eq : x = y
+      · subst y
+        rcases triple x (x.succAbove 0) (Fin.ne_succAbove x 0) with e|e|e
+        · exact hx e.1
+        · exact hy e.1
+        · exact hy (contained x e.1)
+      · rcases triple x y eq with e|e|e
+        · exact hx e.1
+        · exact hy e.2
+        · exact hy (contained y e.2)
+    · exact no_two_thin (missing 0) (link 1 (fun a h => h1 ⟨a,h⟩)) thin2 triple
+  · apply no_two_thin (missing 1) (link 0 (fun a h => h0 ⟨a,h⟩)) thin2
+    intro a b ne
+    rcases triple a b ne with e|e|e
+    · exact Or.inr (Or.inl e)
+    · exact Or.inl e
+    · exact Or.inr (Or.inr e)
+
+end W868.ThreeLinkCover
+
+#print axioms W868.ThreeLinkCover.no_four_pattern
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 3000000
+
+namespace W868.ExactLinkAtlas
+open SimpleGraph W868.RootedAtlas W868.TwoClosedLinks W868.TracePrecolouring
+
+variable {I : Type*} [LinearOrder I]
+
+abbrev root (p : Entry I) : I := p.val.root
+def Reports (p : Entry I) (G : SimpleGraph I) : Prop := shape G (root p) = p.val
+
+def Together (p q : Entry I) : Prop :=
+  ∃ G : SimpleGraph I, G.CliqueFree 4 ∧ Reports p G ∧ Reports q G ∧ G.Adj (root p) (root q)
+
+private theorem flip {p q : Entry I} (h : Together p q) : Together q p := by
+  obtain ⟨G,f,a,b,e⟩ := h
+  exact ⟨G,f,b,a,e.symm⟩
+
+private theorem different {p q : Entry I} (h : Together p q) : root p ≠ root q := by
+  obtain ⟨_,_,_,_,e⟩ := h
+  exact e.ne
+
+def exactHost (I : Type*) [LinearOrder I] : SimpleGraph (Entry I) where
+  Adj := Together
+  symm := ⟨fun _ _ h => flip h⟩
+  loopless := ⟨fun _ h => different h rfl⟩
+
+private theorem recorded_dom {p : Entry I} {G : SimpleGraph I} (h : Reports p G) :
+    p.val.dom = leftDom G (root p) := (congrArg Chart.dom h).symm
+
+private theorem recorded_table {p : Entry I} {G : SimpleGraph I} (h : Reports p G) :
+    p.val.G = mask G p.val.dom := by
+  rw [recorded_dom h]
+  exact (congrArg Chart.G h).symm
+
+private theorem observed {p : Entry I} {G : SimpleGraph I} (h : Reports p G) {x y : I} :
+    p.val.G.Adj x y ↔ x ∈ p.val.dom ∧ y ∈ p.val.dom ∧ G.Adj x y :=
+  Iff.of_eq (congrArg (fun H : SimpleGraph I => H.Adj x y) (recorded_table h))
+
+private theorem domain_le {p : Entry I} {G : SimpleGraph I} (h : Reports p G) {x : I}
+    (mem : x ∈ p.val.dom) : x ≤ root p := by
+  rw [recorded_dom h] at mem
+  exact mem.elim (fun e => e.le) (fun e => e.1.le)
+
+private theorem sees {p q : Entry I} (h : Together p q) (lt : root p < root q) :
+    root p ∈ q.val.dom ∧ q.val.G.Adj (root p) (root q) := by
+  obtain ⟨G,_,_,b,edge⟩ := h
+  have mem : root p ∈ q.val.dom := by rw [recorded_dom b]; exact Or.inr ⟨lt,edge⟩
+  exact ⟨mem,(observed b).2 ⟨mem,q.val.own,edge⟩⟩
+
+private theorem inside_root {p : Entry I} {G : SimpleGraph I} (h : Reports p G) {x : I}
+    (mem : x ∈ p.val.dom) (ne : root p ≠ x) : p.val.G.Adj (root p) x := by
+  apply (observed h).2
+  refine ⟨p.val.own,mem,?_⟩
+  rw [recorded_dom h] at mem
+  exact (mem.resolve_left (Ne.symm ne)).2.symm
+
+private theorem no_four {V : Type*} {G : SimpleGraph V} (free : G.CliqueFree 4)
+    (f : Fin 4 → V) (e : ∀ i j, i ≠ j → G.Adj (f i) (f j)) : False := by
+  apply (not_cliqueFree_iff_top_isContained 4).mpr _ free
+  exact ⟨⟨⟨f,fun h => e _ _ h⟩,fun _ _ eq => not_not.mp (fun n => (e _ _ n).ne eq)⟩⟩
+
+private theorem no_four_vertices {V : Type*} {G : SimpleGraph V} (free : G.CliqueFree 4)
+    {a b c d : V} (ab : G.Adj a b) (ac : G.Adj a c) (ad : G.Adj a d)
+    (bc : G.Adj b c) (bd : G.Adj b d) (cd : G.Adj c d) : False := by
+  apply no_four free ![a,b,c,d]
+  intro i j ne
+  fin_cases i <;> fin_cases j <;> first
+    | exact (ne rfl).elim | exact ab | exact ac | exact ad | exact bc | exact bd | exact cd
+    | exact ab.symm | exact ac.symm | exact ad.symm | exact bc.symm | exact bd.symm | exact cd.symm
+
+/-- Glue the three actual masked tables, changing no reported domain or edge.
+No data outside those tables enters the constructed play. -/
+theorem merge_ordered (p : Fin 3 → Entry I)
+    (pairs : ∀ i j, i ≠ j → Together (p i) (p j))
+    (o01 : root (p 0) < root (p 1)) (o12 : root (p 1) < root (p 2)) :
+    ∃ U : SimpleGraph I, U.CliqueFree 4 ∧
+      (∀ i, Reports (p i) U) ∧
+      (∀ i j, i ≠ j → U.Adj (root (p i)) (root (p j))) := by
+  classical
+  let U : SimpleGraph I := {
+    Adj := fun x y => ∃ i, (p i).val.G.Adj x y
+    symm := ⟨fun _ _ ⟨i,e⟩ => ⟨i,e.symm⟩⟩
+    loopless := ⟨fun _ ⟨_,e⟩ => e.ne rfl⟩ }
+  have real (i : Fin 3) : ∃ G, Reports (p i) G := by
+    obtain ⟨j,d⟩ := exists_ne i
+    obtain ⟨G,_,h,_,_⟩ := pairs i j (Ne.symm d)
+    exact ⟨G,h⟩
+  have co (i j : Fin 3) : ∃ G, Reports (p i) G ∧ Reports (p j) G := by
+    by_cases eq : i = j
+    · subst j
+      obtain ⟨G,h⟩ := real i
+      exact ⟨G,h,h⟩
+    · obtain ⟨G,_,a,b,_⟩ := pairs i j eq
+      exact ⟨G,a,b⟩
+  have within (i : Fin 3) {x y : I} (a : x ∈ (p i).val.dom) (b : y ∈ (p i).val.dom)
+      (edge : U.Adj x y) : (p i).val.G.Adj x y := by
+    obtain ⟨j,e⟩ := edge
+    obtain ⟨G,hi,hj⟩ := co i j
+    exact (observed hi).2 ⟨a,b,((observed hj).1 e).2.2⟩
+  have sub (i : Fin 3) : mask U (p i).val.dom = (p i).val.G := by
+    ext x y
+    constructor
+    · intro e
+      exact within i e.1 e.2.1 e.2.2
+    · intro e
+      obtain ⟨G,hi⟩ := real i
+      have m := (observed hi).1 e
+      exact ⟨m.1,m.2.1,i,e⟩
+  have dom (i : Fin 3) : leftDom U (root (p i)) = (p i).val.dom := by
+    ext a
+    constructor
+    · rintro (eq | ⟨lt,j,e⟩)
+      · exact eq.symm ▸ (p i).val.own
+      · obtain ⟨G,hi,hj⟩ := co i j
+        rw [recorded_dom hi]
+        exact Or.inr ⟨lt,((observed hj).1 e).2.2⟩
+    · intro m
+      obtain ⟨G,hi⟩ := real i
+      by_cases eq : a = root (p i)
+      · exact Or.inl eq
+      have lt := lt_of_le_of_ne (domain_le hi m) eq
+      exact Or.inr ⟨lt,i,(inside_root hi m (Ne.symm eq)).symm⟩
+  have kept (i : Fin 3) : Reports (p i) U := by
+    obtain ⟨G,hi⟩ := real i
+    change shape U (root (p i)) = (p i).val
+    calc
+      _ = shape G (root (p i)) := by simp only [shape,dom,← recorded_dom hi,sub,← recorded_table hi]
+      _ = _ := hi
+  have re (i j : Fin 3) (neq : i ≠ j) : U.Adj (root (p i)) (root (p j)) := by
+    have h := pairs i j neq
+    rcases lt_or_gt_of_ne (different h) with lt|lt
+    · exact ⟨j,(sees h lt).2⟩
+    · exact ⟨i,(sees (flip h) lt).2.symm⟩
+  refine ⟨U,?_,kept,re⟩
+  by_contra bad
+  obtain ⟨f⟩ := (not_cliqueFree_iff_top_isContained 4).mp bad
+  have e (a b : Fin 4) (ne : a ≠ b) : U.Adj (f a) (f b) := f.toHom.map_rel ne
+  let M (i : Fin 3) (a : Fin 4) := f a ∈ (p i).val.dom
+  let R (i : Fin 3) (a : Fin 4) := root (p i) = f a
+  apply W868.ThreeLinkCover.no_four_pattern M R
+  · intro a b ne
+    obtain ⟨i,edge⟩ := e a b ne
+    obtain ⟨G,hi⟩ := real i
+    have h := (observed hi).1 edge
+    exact ⟨i,h.1,h.2.1⟩
+  · intro i
+    by_contra no
+    have all (a : Fin 4) : M i a := Classical.byContradiction (fun miss => no ⟨a,miss⟩)
+    exact no_four (p i).property f (fun a b ne => within i (all a) (all b) (e a b ne))
+  · intro i none a b c ab ac bc ma mb mc
+    obtain ⟨G,hi⟩ := real i
+    exact no_four_vertices (p i).property (inside_root hi ma (none a))
+      (inside_root hi mb (none b)) (inside_root hi mc (none c))
+      (within i ma mb (e a b ab)) (within i ma mc (e a c ac)) (within i mb mc (e b c bc))
+  · intro i a hit
+    change root (p i) = f a at hit
+    change f a ∈ (p i).val.dom
+    rw [← hit]
+    exact (p i).val.own
+  · intro a hit
+    obtain ⟨G0,h0⟩ := real 0
+    obtain ⟨G1,h1⟩ := real 1
+    refine ⟨fun m => ?_,fun m => ?_⟩
+    · exact (o01.trans o12).not_ge (hit.le.trans (domain_le h0 m))
+    · exact o12.not_ge (hit.le.trans (domain_le h1 m))
+  · intro a hit
+    change root (p 0) = f a at hit
+    change f a ∈ (p 1).val.dom
+    rw [← hit]
+    exact (sees (pairs 0 1 (by decide)) o01).1
+  · intro a hit
+    change root (p 0) = f a at hit
+    change f a ∈ (p 2).val.dom
+    rw [← hit]
+    exact (sees (pairs 0 2 (by decide)) (o01.trans o12)).1
+  · intro a hit
+    change root (p 1) = f a at hit
+    change f a ∈ (p 2).val.dom
+    rw [← hit]
+    exact (sees (pairs 1 2 (by decide)) o12).1
+  · intro a h0 h1
+    exact o01.ne (h0.trans h1.symm)
+
+end W868.ExactLinkAtlas
+
+#print axioms W868.ExactLinkAtlas.merge_ordered
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 2000000
+
+namespace W868.ExactLinkAtlas
+open SimpleGraph W868.TwoClosedLinks W868.TracePrecolouring
+
+variable {I : Type*} [LinearOrder I]
+
+private theorem swap {p q : Entry I} (h : Together p q) : Together q p :=
+  (show (exactHost I).Adj p q from h).symm
+
+private theorem roots_ne {p q : Entry I} (h : Together p q) : root p ≠ root q := by
+  obtain ⟨_,_,_,_,e⟩ := h
+  exact e.ne
+
+private theorem play_eq {p : Entry I} {G : SimpleGraph I} (free : G.CliqueFree 4)
+    (h : Reports p G) : entry G free (root p) = p :=
+  Subtype.ext h
+
+/-- Pairwise joint realizability is a subgraph of the overlap atlas. -/
+theorem exact_free : (exactHost I).CliqueFree 4 := by
+  have sub {p q : Entry I} (h : Together p q) : (linkHost I).Adj p q := by
+    obtain ⟨G,free,hp,hq,e⟩ := h
+    simpa only [play_eq free hp,play_eq free hq] using entry_adj G free e
+  by_contra bad
+  obtain ⟨f⟩ := (not_cliqueFree_iff_top_isContained 4).mp bad
+  apply (not_cliqueFree_iff_top_isContained 4).mpr _ (W868.TwoClosedLinks.host_free (I := I))
+  exact ⟨⟨⟨f,fun e => sub (f.toHom.map_rel e)⟩,f.injective⟩⟩
+
+/-- Within one fixed index order, conflicting root triples in the exact atlas
+are actual plays, and not just formally pairwise-compatible states. -/
+theorem covered_iff_links :
+    Covered (exactHost I) ↔ ∃ r : Entry I → Entry I → ℕ, WinsLinks r := by
+  classical
+  constructor
+  · rintro ⟨r,safe⟩
+    refine ⟨r,fun G free => ⟨fun _ _ => safe.sym _ _,?_⟩⟩
+    have inHost {x y : I} (e : G.Adj x y) :
+        (exactHost I).Adj (entry G free x) (entry G free y) :=
+      ⟨G,free,rfl,rfl,e⟩
+    intro x y z n xy xz yz a b c
+    exact safe.noTri _ _ _ n (inHost xy) (inHost xz) (inHost yz) a b c
+  · rintro ⟨r,win⟩
+    have esym {p q : Entry I} (h : Together p q) : r p q = r q p := by
+      obtain ⟨G,free,hp,hq,_⟩ := h
+      simpa only [play_eq free hp,play_eq free hq] using (win G free).sym (root p) (root q)
+    let paint (p q : Entry I) := if Together p q then r p q else 0
+    have sym (p q : Entry I) : paint p q = paint q p := by
+      by_cases h : Together p q
+      · simp only [paint,ite_eq_left h,ite_eq_left (swap h),esym h]
+      · simp only [paint,ite_eq_right h,ite_eq_right (fun e => h (swap e))]
+    have ban (p q s : Entry I) (pq : Together p q) (ps : Together p s) (qs : Together q s)
+        (u : root p < root q) (v : root q < root s) (n : ℕ)
+        (a : r p q = n) (b : r p s = n) (c : r q s = n) : False := by
+      let t : Fin 3 → Entry I := ![p,q,s]
+      have pair (i j : Fin 3) (ne : i ≠ j) : Together (t i) (t j) := by
+        fin_cases i <;> fin_cases j <;> first
+          | exact (ne rfl).elim | exact pq | exact ps | exact qs
+          | exact swap pq | exact swap ps | exact swap qs
+      obtain ⟨G,free,keep,edge⟩ := merge_ordered t pair u v
+      have ep : entry G free (root p) = p := play_eq free (keep 0)
+      have eq : entry G free (root q) = q := play_eq free (keep 1)
+      have es : entry G free (root s) = s := play_eq free (keep 2)
+      apply (win G free).noTri (root p) (root q) (root s) n
+        (edge 0 1 (by decide)) (edge 0 2 (by decide)) (edge 1 2 (by decide))
+      · simpa only [ep,eq] using a
+      · simpa only [ep,es] using b
+      · simpa only [eq,es] using c
+    refine ⟨paint,sym,?_⟩
+    intro p q s n pq ps qs av bv cv
+    change Together p q at pq
+    change Together p s at ps
+    change Together q s at qs
+    have a : r p q = n := by simpa only [paint,ite_eq_left pq] using av
+    have b : r p s = n := by simpa only [paint,ite_eq_left ps] using bv
+    have c : r q s = n := by simpa only [paint,ite_eq_left qs] using cv
+    have ar := (esym pq).symm.trans a
+    have br := (esym ps).symm.trans b
+    have cr := (esym qs).symm.trans c
+    rcases lt_or_gt_of_ne (roots_ne pq) with u|u
+    · rcases lt_or_gt_of_ne (roots_ne qs) with v|v
+      · exact ban p q s pq ps qs u v n a b c
+      · rcases lt_or_gt_of_ne (roots_ne ps) with w|w
+        · exact ban p s q ps pq (swap qs) w v n b a cr
+        · exact ban s p q (swap ps) (swap qs) pq w u n br cr a
+    · rcases lt_or_gt_of_ne (roots_ne ps) with w|w
+      · exact ban q p s (swap pq) qs ps u w n ar c b
+      · rcases lt_or_gt_of_ne (roots_ne qs) with v|v
+        · exact ban q s p qs (swap pq) (swap ps) v w n c ar br
+        · exact ban s q p (swap qs) (swap ps) (swap pq) v u n cr br ar
+
+end W868.ExactLinkAtlas
+
+#print axioms W868.ExactLinkAtlas.exact_free
+#print axioms W868.ExactLinkAtlas.covered_iff_links
