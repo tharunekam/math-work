@@ -127,7 +127,7 @@ function completeRoots(h,y0) {
     if(modulus!==h||new Set(roots.map(String)).size!==roots.length)throw Error('incomplete roots');
     return roots;
 }
-function certifyInputFactors(pools, splitFactors) {
+function certifyInputFactors(pools, splitFactors, minimumRows=5) {
     const visited=new Map([['2',true]]),used=new Set(),witness=[];
     function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a<0n?-a:a;}
     function pow(a,n,m){let r=1n;for(;n;n>>=1n,a=a*a%m)if(n&1n)r=r*a%m;return r;}
@@ -147,7 +147,7 @@ function certifyInputFactors(pools, splitFactors) {
         visited.set(String(p),true);witness.push([String(p),cert]);
     }
     let heights=0;
-    for(const [,rows] of pools)if(rows.length>=5)for(const [h] of rows){
+    for(const [,rows] of pools)if(rows.length>=minimumRows)for(const [h] of rows){
         const n=BigInt(h),fs=splitFactors(n,1n);
         if(fs.reduce((a,[q,e])=>a*q**BigInt(e),1n)!==n)throw Error('height factorization');
         for(const [p] of fs){used.add(String(p));validate(p);}
@@ -187,8 +187,14 @@ function boundedCoefficientSearch(pools, bound, minimum, getRoots, globalLower=0
         const v=root(q);return v*v===q;
     }
     if(globalLower<0n||bound<=globalLower||bound>BigInt(Number.MAX_SAFE_INTEGER))throw Error('bounded numeric keys');
-    for(const [str,rr] of pools) {
-        const a=BigInt(str),b=a+1n;if(rr.length<minimum)continue;
+    for(const input of pools) {
+        let a,b,rr,str;
+        if(Array.isArray(input)) {
+            [str,rr]=input; a=BigInt(str); b=a+1n;
+        } else {
+            a=BigInt(input.a); b=BigInt(input.b); rr=input.rows; str=input.a+','+input.b;
+        }
+        if(rr.length<minimum)continue;
         const rows=rr.map(([sh,sd])=>{
             const h=BigInt(sh),d=BigInt(sd),prod=(1n+a*h)*(1n+b*h),mul=root(prod/d);
             if(d*mul*mul!==prod)throw Error('kernel factor');
