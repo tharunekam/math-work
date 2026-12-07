@@ -1,0 +1,172 @@
+name: Complete Jacobsthal kernel proof at cutoffs 149 and 150
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-cutoff149-complete.yml']
+permissions:
+  contents: read
+env:
+  FAMILY: research/math-fleet/workers/w843/finite149
+  CHECKER: research/math-fleet/workers/w843/finite-next/check.py
+  INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+jobs:
+  generate:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite149/
+            /research/math-fleet/workers/w843/finite-next/WeightedCover.lean
+            /research/math-fleet/workers/w843/finite-next/Transport.lean
+            /research/math-fleet/workers/w843/finite-next/check.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify every integer leaf and generate the full source closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object "$FAMILY/sealed.json")" = "fbbdf6a1c7dcc4c0e66bbbd382291607125310af"
+          mkdir prepared
+          python3 -I "$FAMILY/kernel/independent.py" prepared/integer-replay.json
+          node "$FAMILY/kernel/export-all.mjs" generated
+          python3 -I "$FAMILY/kernel/distributed.py" plan generated prepared "$CHECKER" 8
+          cp generated/assembly.json prepared/
+          tar -czf prepared/sources.tgz -C generated .
+          (cd prepared && sha256sum sources.tgz > sources.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-source
+          path: prepared/
+          if-no-files-found: error
+          retention-days: 30
+  leaves:
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite149/kernel/distributed.py
+            /research/math-fleet/workers/w843/finite-next/check.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: complete-source
+          path: prepared
+      - name: Verify source archive and native Linux toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd prepared && sha256sum -c sources.sha256)
+          mkdir generated
+          tar -xzf prepared/sources.tgz -C generated
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum -c -
+          tar --zstd -xf "$asset"
+          rm "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile one independent set of weighted obstruction modules
+        run: timeout -k 25 19500 python3 -I "$FAMILY/kernel/distributed.py" shard generated result "$CHECKER" 8 "${{ matrix.index }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: part-${{ matrix.index }}
+          path: |
+            result/kernel.txt
+            result/objects/
+            result/receipts/
+            result/verified.json
+            result/invocation.json
+          if-no-files-found: error
+          retention-days: 30
+  endpoint:
+    needs: [generate, leaves]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite149/kernel/distributed.py
+            /research/math-fleet/workers/w843/finite-next/check.py
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: complete-source
+          path: prepared
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: part-*
+          path: shards
+      - name: Restore and verify the pinned Formal Conjectures environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results generated
+          (cd prepared && sha256sum -c sources.sha256)
+          tar -xzf prepared/sources.tgz -C generated
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  evidence/$INSTALLER" | sha256sum -c -
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum -c -
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
+      - name: Audit all original objects and check the canonical exact endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          root="$PWD"
+          cd formal
+          lake env python3 -I "$root/evidence/$FAMILY/kernel/distributed.py" join "$root/generated" "$root/results" "$root/evidence/$CHECKER" 8 "$root/shards"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-endpoint
+          path: |
+            results/*.txt
+            results/*.tsv
+            results/*.log
+            results/*.json
+            results/receipts/
+            results/objects/Exact149.olean*
+          if-no-files-found: error
+          retention-days: 30

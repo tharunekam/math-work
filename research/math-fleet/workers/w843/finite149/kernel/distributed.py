@@ -1,6 +1,7 @@
 """Replay the finite obstruction in independently checked batches, then join its exact endpoint."""
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -97,6 +98,25 @@ def main():
     plan, modules, audit = inputs(source)
     groups = partition(source, modules, count)
     out.mkdir(parents=True, exist_ok=True)
+    if mode == "plan":
+        if len(groups) != count or any(not batch for batch in groups):
+            raise ValueError("the planned batches are incomplete")
+        allowed = set(BASE)
+        for common in BASE:
+            text = (source/(common+".lean")).read_text()
+            for dependency in re.findall(r"^import (.+?)$", text, re.MULTILINE):
+                if dependency in modules and dependency not in allowed:
+                    raise ValueError("a common import depends on a leaf")
+        for batch in groups:
+            for m in batch:
+                own = re.findall(r"^import (.+?)$", (source/(m+".lean")).read_text(), re.MULTILINE)
+                if any(dep in modules and dep not in allowed for dep in own):
+                    raise ValueError("leaf batch has a cross-batch dependency: "+m)
+        save(out/"partition.json", {"source_manifest":digest(source/"assembly.json"),
+             "modules":len(modules),"exports":plan["exports"],"leaf_shards":groups,
+             "remaining":[m for m in modules if m not in set().union(*map(set,groups),BASE)]})
+        print("W843_COMPLETE_INPUT",len(modules),plan["exports"],[len(group) for group in groups])
+        return
     if mode == "shard":
         index = int(sys.argv[6])
         if index not in range(count):
@@ -135,7 +155,10 @@ def main():
                 if owners[filename] != expected_hash:
                     raise ValueError("different independently compiled shared import "+filename)
             else:
-                shutil.copy2(p, objects/filename)
+                try:
+                    os.link(p, objects/filename)
+                except OSError:
+                    shutil.copy2(p, objects/filename)
                 owners[filename] = expected_hash
         for r in receipt["commands"]:
             m = r["module"]
@@ -156,7 +179,10 @@ def main():
     final = {"canonical_definition":"Erdos687.Y","theorem":"Fleet687.Exact149.exact_on_interval",
              "range":[149,150],"value":431,"kernel":KERNEL,"stage":"complete_native_kernel",
              "source_manifest":digest(source/"assembly.json"),"modules":len(modules),"exports":plan["exports"],
-             "original_shards":count,"join_receipt":summary,"final_command":recorded["Exact149"]}
+             "original_shards":count,"join_receipt":summary,
+             "lower_and_upper_declarations":recorded["Bounds149"],
+             "unconditional_even_obstruction":recorded["Even149"],
+             "final_command":recorded["Exact149"]}
     save(out/"complete.json", final)
     print("W843_FULL_149_KERNEL", json.dumps(final))
 
