@@ -122,6 +122,15 @@ function squareIdentities(A, B) {
   const found = [];
   for (let j = d; j <= 2 * d; j++) {
     const t = Math.floor(j / 2);
+    // Below degree j the candidate is the Taylor square root of B. Its
+    // coefficients above t must vanish. Above deg(B), a genuine leading
+    // square also needs even degree and a zero penultimate coefficient.
+    if (j > d && (j % 2 || !N[t] || (j - 1 > d && N[t - 1] !== 0n))) continue;
+    let tailVanishes = true;
+    for (let k = t + 1; k < j && k <= d; k++) {
+      if (N[k] !== 0n) { tailVanishes = false; break; }
+    }
+    if (!tailVanishes) continue;
     const denominator = t ? powers[2 * t - 1] : 1n;
     const numerators = [r0 * denominator];
     for (let i = 1; i <= t; i++) numerators.push(N[i] * powers[2 * (t - i)]);
