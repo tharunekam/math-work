@@ -1,0 +1,1249 @@
+{
+  "status": "BLOCKED_BEFORE_COMPILATION",
+  "observed_at": "2026-12-07T10:50:41Z",
+  "manifest_commit": "df30743d183837b66b449ac20a7fa10ff8eeee5a",
+  "manifest_blob": "833e1d938bc6d885d3787e551a2642a3b4f50361",
+  "modules": 42,
+  "audit_entries": 272,
+  "registry_blob": "0f7923982255b1ced0134ed8117ba36b74961b2b",
+  "generation": 7,
+  "lease_expires": "2026-12-07T12:05:09Z",
+  "bootstrap": {
+    "blob": "e0d0e136ba4be0df2208f0c756f056b032a4d48d",
+    "sha256": "7ffefe6ff210c0758b7dfe4dcf300e2e6ac445a98eff6ad14b3d192efb990fd3",
+    "source_recovery": "Connector UTF-8 source copied to native executor, git hash-object matched exact blob before executing",
+    "initial_curl_exit": 6,
+    "initial_curl_stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\n",
+    "initial_curl_stderr_sha256": "cc3a9047633ca77b8fb833b23e784e1863be1189b297d055c00d4697bd22efa2",
+    "argv": [
+      "python3",
+      "bootstrap-core.py",
+      "--commit",
+      "df30743d183837b66b449ac20a7fa10ff8eeee5a",
+      "--workdir",
+      "/mnt/data/w67-pinned/official",
+      "--receipt",
+      "/mnt/data/w67-pinned/pinned.json"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "curl: (6) Could not resolve host: github.com\nfatal: unable to access 'https://github.com/tharunekam/math-work.git/': Could not resolve host: github.com\ncurl: (6) Could not resolve host: github.com\ncurl: (6) Could not resolve host: github.com\nTraceback (most recent call last):\n  File \"/mnt/data/w67-pinned/bootstrap-core.py\", line 123, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/mnt/data/w67-pinned/bootstrap-core.py\", line 108, in main\n    lean, directory = tool.result(), staged.result()\n                      ~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/mnt/data/w67-pinned/bootstrap-core.py\", line 40, in compiler\n    download(RELEASE, archive)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/w67-pinned/bootstrap-core.py\", line 28, in download\n    run(\"curl\", \"-fsSL\", \"--retry\", \"2\", \"--max-time\", \"600\", \"-o\", str(tmp), url)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/w67-pinned/bootstrap-core.py\", line 22, in run\n    subprocess.run(list(args), cwd=cwd, check=True)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['curl', '-fsSL', '--retry', '2', '--max-time', '600', '-o', '/mnt/data/w67-pinned/official/lean-4.33.1-linux.tar.zst.download', 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst']' returned non-zero exit status 6.\n",
+    "stderr_sha256": "74fc933833740e856bc35ea3a20ec0e30102d51f9db4310ba86fd19d2bcae316",
+    "checker_receipt_created": false,
+    "proxy_variables_configured": false
+  },
+  "prior_receipt_reconciliation": {
+    "scope": "Read existing native receipt; not a fresh kernel execution. Match both manifests and recorded blobs, compiler identity, dependency closure, exact axiom stdout lines, compile/audit exits and allowed axioms. No OLean cache was recovered.",
+    "old_manifest_commit": "7cece7804499158a64d06e52ba088ad4337e8306",
+    "old_manifest_blob": "2c66f28d2bcddc4e20c7829a2fd7f8abd074e444",
+    "old_receipt_blob": "237b0198b5a375ab691e8a9b159a6a3669b4dc43",
+    "old_receipt_status": "FAILED",
+    "old_compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "verified_modules": [
+      {
+        "name": "WordSampling",
+        "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.WordSampling.total_add",
+            "line": "'FleetHelpers.WordSampling.total_add' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.total_scale",
+            "line": "'FleetHelpers.WordSampling.total_scale' depends on axioms: [propext]",
+            "axioms": [
+              "propext"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "WordCloning",
+        "blob": "962f9bb98d70ab5e556289b7c0aea676b7e519b6",
+        "dependencies": [
+          "WordSampling"
+        ],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.WordSampling.clone_identity",
+            "line": "'FleetHelpers.WordSampling.clone_identity' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.clone_maximal",
+            "line": "'FleetHelpers.WordSampling.clone_maximal' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.clone_addition",
+            "line": "'FleetHelpers.WordSampling.clone_addition' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.thirteen_extension",
+            "line": "'FleetHelpers.WordSampling.thirteen_extension' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.thirteen_replacement",
+            "line": "'FleetHelpers.WordSampling.thirteen_replacement' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.clone_orientation_cut",
+            "line": "'FleetHelpers.WordSampling.clone_orientation_cut' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "HoleSensitiveCloning",
+        "blob": "a6f3749fd27adf928b887c732020f86105d9164b",
+        "dependencies": [
+          "WordCloning"
+        ],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.WordSampling.subscore_linear",
+            "line": "'FleetHelpers.WordSampling.subscore_linear' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.subscore_hole_adjusted",
+            "line": "'FleetHelpers.WordSampling.subscore_hole_adjusted' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.hole_adjusted_upper",
+            "line": "'FleetHelpers.WordSampling.hole_adjusted_upper' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.hole_adjusted_attainment",
+            "line": "'FleetHelpers.WordSampling.hole_adjusted_attainment' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.hole_adjusted_replacement",
+            "line": "'FleetHelpers.WordSampling.hole_adjusted_replacement' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.WordSampling.hole_adjusted_orientation_cut",
+            "line": "'FleetHelpers.WordSampling.hole_adjusted_orientation_cut' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "LexicographicCloning",
+        "blob": "337e577fd944a141aab864da2b9759298bd837ad",
+        "dependencies": [
+          "HoleSensitiveCloning"
+        ],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.LexicographicCloning.bounded_maximum",
+            "line": "'FleetHelpers.LexicographicCloning.bounded_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.LexicographicCloning.pair_clone_difference",
+            "line": "'FleetHelpers.LexicographicCloning.pair_clone_difference' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.LexicographicCloning.arc_difference_bound",
+            "line": "'FleetHelpers.LexicographicCloning.arc_difference_bound' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.LexicographicCloning.maximal_arc_clone",
+            "line": "'FleetHelpers.LexicographicCloning.maximal_arc_clone' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.LexicographicCloning.orientation_cut",
+            "line": "'FleetHelpers.LexicographicCloning.orientation_cut' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "MixedSquareArithmetic",
+        "blob": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.MixedSquareArithmetic.selected_nonnegative",
+            "line": "'FleetHelpers.MixedSquareArithmetic.selected_nonnegative' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MixedSquareArithmetic.three_face_charge",
+            "line": "'FleetHelpers.MixedSquareArithmetic.three_face_charge' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MixedSquareArithmetic.square_charge",
+            "line": "'FleetHelpers.MixedSquareArithmetic.square_charge' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MixedSquareArithmetic.stationary_charge",
+            "line": "'FleetHelpers.MixedSquareArithmetic.stationary_charge' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight",
+            "line": "'FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "IntegerBoxCertificate",
+        "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+        "dependencies": [
+          "WordSampling"
+        ],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.IntegerBoxCertificate.weighted_sum",
+            "line": "'FleetHelpers.IntegerBoxCertificate.weighted_sum' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.IntegerBoxCertificate.excludes",
+            "line": "'FleetHelpers.IntegerBoxCertificate.excludes' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "TwelveRowHistograms",
+        "blob": "4f063360f7183c6a3c9d00a06ae6a5558f85b002",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.TwelveRowHistograms.six_large_rows",
+            "line": "'FleetHelpers.TwelveRowHistograms.six_large_rows' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowHistograms.low_degree_facet",
+            "line": "'FleetHelpers.TwelveRowHistograms.low_degree_facet' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowHistograms.total_arc_bounds",
+            "line": "'FleetHelpers.TwelveRowHistograms.total_arc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowHistograms.few_low_rows",
+            "line": "'FleetHelpers.TwelveRowHistograms.few_low_rows' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowHistograms.low_rows_not_two",
+            "line": "'FleetHelpers.TwelveRowHistograms.low_rows_not_two' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "TwelveRowIndegree",
+        "blob": "104de1a301ec42b3ce3c5b8b302d87e0394ef257",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.minimumIndegree",
+            "line": "'FleetHelpers.TwelveRowIndegree.minimumIndegree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.weightedZeroThree",
+            "line": "'FleetHelpers.TwelveRowIndegree.weightedZeroThree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.weightedOneThree",
+            "line": "'FleetHelpers.TwelveRowIndegree.weightedOneThree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.weightedIsolateThree",
+            "line": "'FleetHelpers.TwelveRowIndegree.weightedIsolateThree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.weightedTwoRow",
+            "line": "'FleetHelpers.TwelveRowIndegree.weightedTwoRow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.fourSupported",
+            "line": "'FleetHelpers.TwelveRowIndegree.fourSupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowIndegree.noFourRowArcBudget",
+            "line": "'FleetHelpers.TwelveRowIndegree.noFourRowArcBudget' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "TwelveRowPrices",
+        "blob": "44ef2713f0b28c9402d72c4fb28356fd1a4de45b",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.TwelveRowPrices.localPrice",
+            "line": "'FleetHelpers.TwelveRowPrices.localPrice' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowPrices.totalPrice",
+            "line": "'FleetHelpers.TwelveRowPrices.totalPrice' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TwelveRowPrices.noHistogramB",
+            "line": "'FleetHelpers.TwelveRowPrices.noHistogramB' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "SixHoleDeletion",
+        "blob": "288d354caed00fc173417b4c9024295e62cb2b5e",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.SixHoleDeletion.orderElevenTilt",
+            "line": "'FleetHelpers.SixHoleDeletion.orderElevenTilt' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.orderTwelveTilt",
+            "line": "'FleetHelpers.SixHoleDeletion.orderTwelveTilt' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.tightPair",
+            "line": "'FleetHelpers.SixHoleDeletion.tightPair' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.tightTriple",
+            "line": "'FleetHelpers.SixHoleDeletion.tightTriple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.tightCounts",
+            "line": "'FleetHelpers.SixHoleDeletion.tightCounts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.atMostOneShared",
+            "line": "'FleetHelpers.SixHoleDeletion.atMostOneShared' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.projectedDegrees",
+            "line": "'FleetHelpers.SixHoleDeletion.projectedDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.projectedPair",
+            "line": "'FleetHelpers.SixHoleDeletion.projectedPair' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.outsiderTen",
+            "line": "'FleetHelpers.SixHoleDeletion.outsiderTen' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SixHoleDeletion.outsiderDegree",
+            "line": "'FleetHelpers.SixHoleDeletion.outsiderDegree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "SignedTenSixtySix",
+        "blob": "d1aaa31ead7269c546ced42fa2e4a3845df0cc62",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.tenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.tenPointScore' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.ninePointRootOfFortySeven",
+            "line": "'FleetHelpers.SignedTenSixtySix.ninePointRootOfFortySeven' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.oneHoleRootAlternative",
+            "line": "'FleetHelpers.SignedTenSixtySix.oneHoleRootAlternative' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.oneHoleTwoLargeRoots",
+            "line": "'FleetHelpers.SignedTenSixtySix.oneHoleTwoLargeRoots' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.elevenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.elevenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.twelvePointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.twelvePointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.thirteenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.thirteenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.fourteenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.fourteenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.fifteenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.fifteenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.sixteenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.sixteenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.seventeenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.seventeenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.eighteenPointScore",
+            "line": "'FleetHelpers.SignedTenSixtySix.eighteenPointScore' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.lowHoleEleven",
+            "line": "'FleetHelpers.SignedTenSixtySix.lowHoleEleven' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.SignedTenSixtySix.lowHoleTwelve",
+            "line": "'FleetHelpers.SignedTenSixtySix.lowHoleTwelve' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "MarkedNinetyFour",
+        "blob": "de3c30cd011d4e12a205feeffe99efb325927d10",
+        "dependencies": [],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.linkIdentity",
+            "line": "'FleetHelpers.MarkedNinetyFour.linkIdentity' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.unmarkedForkDegree",
+            "line": "'FleetHelpers.MarkedNinetyFour.unmarkedForkDegree' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.markedForkDegree",
+            "line": "'FleetHelpers.MarkedNinetyFour.markedForkDegree' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.disjointDegreeRanges",
+            "line": "'FleetHelpers.MarkedNinetyFour.disjointDegreeRanges' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.uniqueMarkedBit",
+            "line": "'FleetHelpers.MarkedNinetyFour.uniqueMarkedBit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.rootOfSixtyFour",
+            "line": "'FleetHelpers.MarkedNinetyFour.rootOfSixtyFour' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.rootOfSixtyFive",
+            "line": "'FleetHelpers.MarkedNinetyFour.rootOfSixtyFive' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.ninePointRoot",
+            "line": "'FleetHelpers.MarkedNinetyFour.ninePointRoot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.MarkedNinetyFour.newForks",
+            "line": "'FleetHelpers.MarkedNinetyFour.newForks' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "TerminalFiveHoleMatrix",
+        "blob": "c472ac81bcca3fe986c9d0d7376dc5395d24fadc",
+        "dependencies": [
+          "IntegerBoxCertificate"
+        ],
+        "compile_exit": 0,
+        "audit_exit": 0,
+        "audit": [
+          {
+            "name": "FleetHelpers.TerminalFiveHoleMatrix.checkedLower",
+            "line": "'FleetHelpers.TerminalFiveHoleMatrix.checkedLower' depends on axioms: [propext]",
+            "axioms": [
+              "propext"
+            ],
+            "ok": true
+          },
+          {
+            "name": "FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment",
+            "line": "'FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment' depends on axioms: [propext, Quot.sound]",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "verified_audit_entries": 76,
+    "pending_modules": [
+      {
+        "name": "TerminalFiveHole7758Rows",
+        "blob": "a01b43ad7180170188f74d2f79b50a3a6af57341",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.rows"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks000",
+        "blob": "0c006f9b446be73a16195ddb0c52edfcd1c72ed7",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block000",
+          "FleetHelpers.TerminalFiveHole7758.block001",
+          "FleetHelpers.TerminalFiveHole7758.block002",
+          "FleetHelpers.TerminalFiveHole7758.block003",
+          "FleetHelpers.TerminalFiveHole7758.block004",
+          "FleetHelpers.TerminalFiveHole7758.block005",
+          "FleetHelpers.TerminalFiveHole7758.block006",
+          "FleetHelpers.TerminalFiveHole7758.block007"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks008",
+        "blob": "b5e6bf5d91b19e1a72c40b45873ce605fa3d129e",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block008",
+          "FleetHelpers.TerminalFiveHole7758.block009",
+          "FleetHelpers.TerminalFiveHole7758.block010",
+          "FleetHelpers.TerminalFiveHole7758.block011",
+          "FleetHelpers.TerminalFiveHole7758.block012",
+          "FleetHelpers.TerminalFiveHole7758.block013",
+          "FleetHelpers.TerminalFiveHole7758.block014",
+          "FleetHelpers.TerminalFiveHole7758.block015"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks016",
+        "blob": "49a3b87abef49c58f421cc4af043bbf4497824f2",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block016",
+          "FleetHelpers.TerminalFiveHole7758.block017",
+          "FleetHelpers.TerminalFiveHole7758.block018",
+          "FleetHelpers.TerminalFiveHole7758.block019",
+          "FleetHelpers.TerminalFiveHole7758.block020",
+          "FleetHelpers.TerminalFiveHole7758.block021",
+          "FleetHelpers.TerminalFiveHole7758.block022",
+          "FleetHelpers.TerminalFiveHole7758.block023"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks024",
+        "blob": "1c30dfdd5cc1690f6e7ce68acb98d1de4f335e3c",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block024",
+          "FleetHelpers.TerminalFiveHole7758.block025",
+          "FleetHelpers.TerminalFiveHole7758.block026",
+          "FleetHelpers.TerminalFiveHole7758.block027",
+          "FleetHelpers.TerminalFiveHole7758.block028",
+          "FleetHelpers.TerminalFiveHole7758.block029",
+          "FleetHelpers.TerminalFiveHole7758.block030",
+          "FleetHelpers.TerminalFiveHole7758.block031"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks032",
+        "blob": "cadf13917231d94a63e3dfc7d6b5864416cd16b6",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block032",
+          "FleetHelpers.TerminalFiveHole7758.block033",
+          "FleetHelpers.TerminalFiveHole7758.block034",
+          "FleetHelpers.TerminalFiveHole7758.block035",
+          "FleetHelpers.TerminalFiveHole7758.block036",
+          "FleetHelpers.TerminalFiveHole7758.block037",
+          "FleetHelpers.TerminalFiveHole7758.block038",
+          "FleetHelpers.TerminalFiveHole7758.block039"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks040",
+        "blob": "f0523efcb1685d22d27ed7afa9a0549a9260a2f9",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block040",
+          "FleetHelpers.TerminalFiveHole7758.block041",
+          "FleetHelpers.TerminalFiveHole7758.block042",
+          "FleetHelpers.TerminalFiveHole7758.block043",
+          "FleetHelpers.TerminalFiveHole7758.block044",
+          "FleetHelpers.TerminalFiveHole7758.block045",
+          "FleetHelpers.TerminalFiveHole7758.block046",
+          "FleetHelpers.TerminalFiveHole7758.block047"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks048",
+        "blob": "c4e45cfc17c5696e144fe5eaab4788fec111bf96",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block048",
+          "FleetHelpers.TerminalFiveHole7758.block049",
+          "FleetHelpers.TerminalFiveHole7758.block050",
+          "FleetHelpers.TerminalFiveHole7758.block051",
+          "FleetHelpers.TerminalFiveHole7758.block052",
+          "FleetHelpers.TerminalFiveHole7758.block053",
+          "FleetHelpers.TerminalFiveHole7758.block054",
+          "FleetHelpers.TerminalFiveHole7758.block055"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks056",
+        "blob": "b2ff23acfbc59e902bcb0de317051c232d62432d",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block056",
+          "FleetHelpers.TerminalFiveHole7758.block057",
+          "FleetHelpers.TerminalFiveHole7758.block058",
+          "FleetHelpers.TerminalFiveHole7758.block059",
+          "FleetHelpers.TerminalFiveHole7758.block060",
+          "FleetHelpers.TerminalFiveHole7758.block061",
+          "FleetHelpers.TerminalFiveHole7758.block062",
+          "FleetHelpers.TerminalFiveHole7758.block063"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks064",
+        "blob": "926f776f765e76dc2f1ab4b6d32910d0ab5bf4bd",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block064",
+          "FleetHelpers.TerminalFiveHole7758.block065",
+          "FleetHelpers.TerminalFiveHole7758.block066",
+          "FleetHelpers.TerminalFiveHole7758.block067",
+          "FleetHelpers.TerminalFiveHole7758.block068",
+          "FleetHelpers.TerminalFiveHole7758.block069",
+          "FleetHelpers.TerminalFiveHole7758.block070",
+          "FleetHelpers.TerminalFiveHole7758.block071"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758Blocks072",
+        "blob": "1fc48e079b44a98a356b7746b75f5552e2fefe54",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.block072",
+          "FleetHelpers.TerminalFiveHole7758.block073",
+          "FleetHelpers.TerminalFiveHole7758.block074"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole7758",
+        "blob": "68cc71daabaa678e92e38f0f5a5b455379a24580",
+        "old_blob": "6633e51274b7183f81c859f0264adbd99747a03c",
+        "old_compile_exit": -9,
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole7758.strictCertificate",
+          "FleetHelpers.TerminalFiveHole7758.impossible"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Rows",
+        "blob": "390da9bce67387d97a510f7cc1f1f274e2df9a38",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.rows"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks000",
+        "blob": "691b6b5780c8d16d2a7cfb9949d50b4d51c006c9",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block000",
+          "FleetHelpers.TerminalFiveHole8952.block001",
+          "FleetHelpers.TerminalFiveHole8952.block002",
+          "FleetHelpers.TerminalFiveHole8952.block003",
+          "FleetHelpers.TerminalFiveHole8952.block004",
+          "FleetHelpers.TerminalFiveHole8952.block005",
+          "FleetHelpers.TerminalFiveHole8952.block006",
+          "FleetHelpers.TerminalFiveHole8952.block007"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks008",
+        "blob": "8ba0a3da09c63ebfb0d4c1e9aae05548347d3c22",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block008",
+          "FleetHelpers.TerminalFiveHole8952.block009",
+          "FleetHelpers.TerminalFiveHole8952.block010",
+          "FleetHelpers.TerminalFiveHole8952.block011",
+          "FleetHelpers.TerminalFiveHole8952.block012",
+          "FleetHelpers.TerminalFiveHole8952.block013",
+          "FleetHelpers.TerminalFiveHole8952.block014",
+          "FleetHelpers.TerminalFiveHole8952.block015"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks016",
+        "blob": "ccf8a26aa0fed9c2deb991bd10bab11a7554d21f",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block016",
+          "FleetHelpers.TerminalFiveHole8952.block017",
+          "FleetHelpers.TerminalFiveHole8952.block018",
+          "FleetHelpers.TerminalFiveHole8952.block019",
+          "FleetHelpers.TerminalFiveHole8952.block020",
+          "FleetHelpers.TerminalFiveHole8952.block021",
+          "FleetHelpers.TerminalFiveHole8952.block022",
+          "FleetHelpers.TerminalFiveHole8952.block023"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks024",
+        "blob": "01edf208a349ea6ca0b76ad00ef5892adb66b358",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block024",
+          "FleetHelpers.TerminalFiveHole8952.block025",
+          "FleetHelpers.TerminalFiveHole8952.block026",
+          "FleetHelpers.TerminalFiveHole8952.block027",
+          "FleetHelpers.TerminalFiveHole8952.block028",
+          "FleetHelpers.TerminalFiveHole8952.block029",
+          "FleetHelpers.TerminalFiveHole8952.block030",
+          "FleetHelpers.TerminalFiveHole8952.block031"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks032",
+        "blob": "489c77bb44f2b6e885179e3f20407d398f612e3b",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block032",
+          "FleetHelpers.TerminalFiveHole8952.block033",
+          "FleetHelpers.TerminalFiveHole8952.block034",
+          "FleetHelpers.TerminalFiveHole8952.block035",
+          "FleetHelpers.TerminalFiveHole8952.block036",
+          "FleetHelpers.TerminalFiveHole8952.block037",
+          "FleetHelpers.TerminalFiveHole8952.block038",
+          "FleetHelpers.TerminalFiveHole8952.block039"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks040",
+        "blob": "8205167b5db9626b5b87da3de89c481e1909bd74",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block040",
+          "FleetHelpers.TerminalFiveHole8952.block041",
+          "FleetHelpers.TerminalFiveHole8952.block042",
+          "FleetHelpers.TerminalFiveHole8952.block043",
+          "FleetHelpers.TerminalFiveHole8952.block044",
+          "FleetHelpers.TerminalFiveHole8952.block045",
+          "FleetHelpers.TerminalFiveHole8952.block046",
+          "FleetHelpers.TerminalFiveHole8952.block047"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks048",
+        "blob": "0fa1165af8b23a786b1c73d98878ec68e3e89fe1",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block048",
+          "FleetHelpers.TerminalFiveHole8952.block049",
+          "FleetHelpers.TerminalFiveHole8952.block050",
+          "FleetHelpers.TerminalFiveHole8952.block051",
+          "FleetHelpers.TerminalFiveHole8952.block052",
+          "FleetHelpers.TerminalFiveHole8952.block053",
+          "FleetHelpers.TerminalFiveHole8952.block054",
+          "FleetHelpers.TerminalFiveHole8952.block055"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks056",
+        "blob": "30e9193691d9cf93ff48d3471e128b4527a3599d",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block056",
+          "FleetHelpers.TerminalFiveHole8952.block057",
+          "FleetHelpers.TerminalFiveHole8952.block058",
+          "FleetHelpers.TerminalFiveHole8952.block059",
+          "FleetHelpers.TerminalFiveHole8952.block060",
+          "FleetHelpers.TerminalFiveHole8952.block061",
+          "FleetHelpers.TerminalFiveHole8952.block062",
+          "FleetHelpers.TerminalFiveHole8952.block063"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks064",
+        "blob": "af471f898dbd17d2927ecdd67d3469eb11b19abe",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block064",
+          "FleetHelpers.TerminalFiveHole8952.block065",
+          "FleetHelpers.TerminalFiveHole8952.block066",
+          "FleetHelpers.TerminalFiveHole8952.block067",
+          "FleetHelpers.TerminalFiveHole8952.block068",
+          "FleetHelpers.TerminalFiveHole8952.block069",
+          "FleetHelpers.TerminalFiveHole8952.block070",
+          "FleetHelpers.TerminalFiveHole8952.block071"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks072",
+        "blob": "78f2bb31b6d4a3018833bbc65c12a61db69ea4c9",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block072",
+          "FleetHelpers.TerminalFiveHole8952.block073",
+          "FleetHelpers.TerminalFiveHole8952.block074",
+          "FleetHelpers.TerminalFiveHole8952.block075",
+          "FleetHelpers.TerminalFiveHole8952.block076",
+          "FleetHelpers.TerminalFiveHole8952.block077",
+          "FleetHelpers.TerminalFiveHole8952.block078",
+          "FleetHelpers.TerminalFiveHole8952.block079"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks080",
+        "blob": "a1f5ae466c45f3f9cdc6f9cd3379a26615520218",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block080",
+          "FleetHelpers.TerminalFiveHole8952.block081",
+          "FleetHelpers.TerminalFiveHole8952.block082",
+          "FleetHelpers.TerminalFiveHole8952.block083",
+          "FleetHelpers.TerminalFiveHole8952.block084",
+          "FleetHelpers.TerminalFiveHole8952.block085",
+          "FleetHelpers.TerminalFiveHole8952.block086",
+          "FleetHelpers.TerminalFiveHole8952.block087"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952Blocks088",
+        "blob": "097b5e988375ebd4c9aacc3042ce9f9aab4cae64",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.block088",
+          "FleetHelpers.TerminalFiveHole8952.block089"
+        ]
+      },
+      {
+        "name": "TerminalFiveHole8952",
+        "blob": "d322fcbe66b4dbde6b57d977c009569b0e053afb",
+        "old_blob": "f0a85166372a173f0e817b9de3d82d590410b548",
+        "required_audits": [
+          "FleetHelpers.TerminalFiveHole8952.strictCertificate",
+          "FleetHelpers.TerminalFiveHole8952.impossible"
+        ]
+      },
+      {
+        "name": "FourHoleDeck",
+        "blob": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
+        "old_blob": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
+        "required_audits": [
+          "FleetHelpers.FourHoleDeck.uncoveredDeletion",
+          "FleetHelpers.FourHoleDeck.equalityForcesTilt",
+          "FleetHelpers.FourHoleDeck.improvedTwelve",
+          "FleetHelpers.FourHoleDeck.equalityTwelve",
+          "FleetHelpers.FourHoleDeck.improvedThirteen",
+          "FleetHelpers.FourHoleDeck.equalityThirteen",
+          "FleetHelpers.FourHoleDeck.sevenHoleImprovement",
+          "FleetHelpers.FourHoleDeck.regularForkDegree",
+          "FleetHelpers.FourHoleDeck.regularPairDeficit",
+          "FleetHelpers.FourHoleDeck.deficitBudget"
+        ]
+      },
+      {
+        "name": "TenHoleDeck",
+        "blob": "35bed39f7b04aad37756de80c715119ac6664158",
+        "required_audits": [
+          "FleetHelpers.TenHoleDeck.slackPatterns",
+          "FleetHelpers.TenHoleDeck.tightFive",
+          "FleetHelpers.TenHoleDeck.separatedProfile",
+          "FleetHelpers.TenHoleDeck.retainedDegree",
+          "FleetHelpers.TenHoleDeck.retainedCeiling",
+          "FleetHelpers.TenHoleDeck.sharedHoleDegree",
+          "FleetHelpers.TenHoleDeck.pairDeletion",
+          "FleetHelpers.TenHoleDeck.twoDoubleParents",
+          "FleetHelpers.TenHoleDeck.mixedParents",
+          "FleetHelpers.TenHoleDeck.sharedHoleTriple"
+        ]
+      },
+      {
+        "name": "OneTypeSix",
+        "blob": "13a200bfc73db5eb9dfd76123ec509b416b5ca69",
+        "required_audits": [
+          "FleetHelpers.OneTypeSix.chosen_is_path",
+          "FleetHelpers.OneTypeSix.covers_every_square",
+          "FleetHelpers.OneTypeSix.weighted_totals",
+          "FleetHelpers.OneTypeSix.two_fails",
+          "FleetHelpers.OneTypeSix.normalized_ratio"
+        ]
+      }
+    ]
+  },
+  "root_status": "OPEN",
+  "next": "Run split replay on network-enabled executor or verified cached official binary. No arithmetic or geometric inference from the bootstrap failure."
+}
