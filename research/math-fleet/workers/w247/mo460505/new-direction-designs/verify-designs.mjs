@@ -26,15 +26,16 @@ function isomorphisms(A,B,ca,cb,all=true){
 
 const inputs=Array.from({length:4},(_,i)=>JSON.parse(fs.readFileSync(new URL('direction-design-'+(i+1)+'.json',import.meta.url))));
 const key=b=>b.slice().sort((a,b)=>a-b).join(',');
+inputs.push(JSON.parse(fs.readFileSync(new URL('klein-four-design.json',import.meta.url))));
 const canonical=new Set(inputs[0].blocks.map(key));
 for(const [j,data] of inputs.entries()){
- const {blocks,generators}=data;assert.equal(blocks.length,143);const pairs=new Set,inventory=new Set(blocks.map(key));
+ const {blocks,generators}=data,expectedGroup=j===4?4:12,expectedQuadrangles=j===4?51460:52032;assert.equal(blocks.length,143);const pairs=new Set,inventory=new Set(blocks.map(key));
  for(const row of blocks){assert.equal(new Set(row).size,6);assert.ok(row.every(p=>Number.isInteger(p)&&p>=0&&p<66));for(let i=0;i<6;i++)for(let k=0;k<i;k++){const tag=key([row[i],row[k]]);assert(!pairs.has(tag));pairs.add(tag);}}
- assert.equal(pairs.size,2145);assert.equal(completeQuadrangles(blocks).total,52032);
+ assert.equal(pairs.size,2145);assert.equal(completeQuadrangles(blocks).total,expectedQuadrangles);
  const id=Array.from({length:66},(_,i)=>i),group=[id],seen=new Set([id.join(',')]);
  for(const g of generators){assert.deepEqual([...g].sort((x,y)=>x-y),id);assert(blocks.every(b=>inventory.has(key(b.map(x=>g[x])))));}
  for(let i=0;i<group.length;i++)for(const g of generators){const q=group[i].map(x=>g[x]),k=q.join(',');if(!seen.has(k)){seen.add(k);group.push(q);}}
- assert.equal(group.length,12);const colors=squareProfile(blocks).colors,full=isomorphisms(blocks,blocks,colors,colors);assert.equal(full.maps.length,12);
- if(j){const h=data.isomorphismToFirst;assert.deepEqual([...h].sort((x,y)=>x-y),id);assert(blocks.every(r=>canonical.has(key(r.map(x=>h[x])))));}
- console.log(JSON.stringify({design:j+1,points:66,blocks:143,pairs:pairs.size,quadrangles:52032,fullAutomorphismGroup:full.maps.length,refinementNodes:full.nodes}));
+ assert.equal(group.length,expectedGroup);const colors=squareProfile(blocks).colors,full=isomorphisms(blocks,blocks,colors,colors);assert.equal(full.maps.length,expectedGroup);
+ if(j>0&&j<4){const h=data.isomorphismToFirst;assert.deepEqual([...h].sort((x,y)=>x-y),id);assert(blocks.every(r=>canonical.has(key(r.map(x=>h[x])))));}
+ console.log(JSON.stringify({design:j+1,points:66,blocks:143,pairs:pairs.size,quadrangles:expectedQuadrangles,fullAutomorphismGroup:full.maps.length,refinementNodes:full.nodes}));
 }
