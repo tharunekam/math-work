@@ -1,0 +1,21 @@
+# Opposite terminal splits are at least 47 right steps apart
+
+For every n≥1341, any two opposite exponent clusters in the last original signed SL₂ sphere have mutual projective right distance at least 47. For example a path of 46 to a modular translation of cyclic exponent 2k does not suffice to make k a possible split exponent. A split needs both a pure shortest signed lift T^k and the opposite signed lift at D∈{k+1,k+2}. This certificate uses those two conditions.
+
+Enumerate all nonintegral projective translations at word length at most 46 by matching the bottom rows of the two radius-23 halves, using the integer primitive-direction and divisor enumeration in principal-and-cusp-through-50.md. A two-split or four-split pair has cyclic exponent 2k or 2k±1 up to central sign. For k in its necessary interval 25≤k≤93n/200 the cyclic absolute value exceeds 46. There are 2,779 candidate (n,k) pairs. The signed group volume eliminates 44, and an explicit shorter word for T^k eliminates 2,682. Each word is multiplied and length-checked by the verifier. The other 53 candidates lie at 38 moduli. The finite calculation below rejects seven by exhibiting a mixed path to the split exponent of cost at most k, and the other 46 by showing D>k+2. At n=1574, k=51, the best nonintegral path has length **exactly** 51, reaching both signs at that length. At this level the radius-27 integral half-ball contains 2,692,532 matrices and the bounded scan tests 666,568 nonintegral pairs.
+
+## Simultaneous marked distances on the translation subgroup
+
+For a fixed level n and cutoff L the verifier computes the least length up through L of a nonintegral-translation word to **every** cyclic translation T^r. Here a nonintegral-translation word means that its integral projective value is not itself a translation. Such a word contains a rotation and therefore can reach both signed lifts at the same length. Conversely an integral pure translation has shortest projective cost equal to its absolute exponent. This separates paths that reach both signs from pure signed lifts.
+
+Traverse the dual trivalent tree of the integral projective hexagons. Orient an S-edge so its endpoint g is the nearer endpoint, at distance t. In its outward face the four other vertices are
+
+    x=gT^ε, y=xS, z=yT^ε, w=zS.
+
+Their two new S-edges have nearer endpoints x at t+1 and w at t+2. The outward orientations there are ε and −ε, respectively. The root edge has two outward faces. These recursions visit every integral projective matrix of radius at most ceil(L/2) once, with exact distance, and count 2F_(ceil(L/2)+4)−6 such matrices. In particular w, though written above by four marked operations from g, has the two-step route through the other endpoint of the parent edge.
+
+For each halfword store its exact primitive bottom row up to sign, its modular projective bottom row with an oriented top row, and its distance. Within the modular bottom-row bucket for A,B, an unequal integral bottom row ensures AB⁻¹ is not an integral pure translation. Its modular exponent, up to sign, is b_A a_B−a_A b_B computed from the commonly oriented top rows. Check every pair whose lengths sum to at most L. Every modular word through the cutoff splits into two such halves. Equal primitive bottom rows give genuine integral translations and cannot shorten the absolute exponent. Thus the table is exact for the specified type of route, including failures to find a route through the cutoff.
+
+If the table contains k at cost ≤k, switching one rotation sign makes both signed lifts available and excludes a terminal split there. If it does not, find a cyclic absolute exponent r>k+2 absent through k+2. Its pure signed length cannot put it in that ball either. Then even the projective diameter exceeds k+2. The ledger records the actual alternative for every candidate and the corresponding path length or missing cyclic exponent. No assumption about the full finite diameter is used.
+
+Run `node verify-opposite-splits-through-46.cjs`. The integral traversal also agrees coordinate-by-coordinate for all positive cyclic exponents at n=1342,1353,1574 through length 50 with the independent matrix BFS and signed primitive-direction comparison. The function cyclicDistances(n,L) returns the complete array of nonintegral-translation distances through the cutoff.
