@@ -1,0 +1,49 @@
+name: W101 original N52 domains 2766 through 2797
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-n52-2766.yml']
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+jobs:
+  native:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/
+            /research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/original-archives/w101-n52-domains-2638-2669-20261207.zip
+            /research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/domains-2734-2765-verified.json
+      - name: Preserve the original W854 receipts if still needed
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py transfer
+      - name: Read current priority for the six original submission paths
+        continue-on-error: true
+        run: python3 research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py priority
+      - name: Compile the original search, replay and independent audit
+        run: |
+          set -eu
+          if ! command -v g++ >/dev/null; then
+            if command -v sudo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y g++; else apt-get update -qq && apt-get install -y g++; fi
+          fi
+          python3 research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/run.py
+      - name: Preserve the original native outputs and validated records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py native
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-n52-2766-2797-${{github.run_id}}
+          path: ${{ runner.temp }}/n52-results/
+          retention-days: 30
+          if-no-files-found: error
