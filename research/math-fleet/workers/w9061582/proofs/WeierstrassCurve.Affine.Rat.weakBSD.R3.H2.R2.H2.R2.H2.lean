@@ -157,7 +157,7 @@ theorem infinitePoint_of_quartic {n : ℕ} (hn : n ≠ 0) {r s w : ℤ} (hs : 0 
 
 end BSDQuarticInfinite8
 
-/-! Coordinate-change group law from the canonical reduction
+/- Coordinate-change group law from the canonical reduction
 WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1 (blob 69da7aac64a2d54bdd52ce7c18a5ce9531b95890).
 That Apache-2.0 reduction adapts PR #143719, commit
 46f352b3075138397c179bcf00fe340d8fe0f565. -/
@@ -398,7 +398,7 @@ end BSDQuarticTransport
 
 theorem OMA.solution : OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2.H2 := by
   rintro n v hn ⟨r, s, w, hs, hr, _, hodd, heq⟩
-  letI : (BSDQuarticInfinite8.curve (n : ℚ)).IsElliptic :=
+  have : (BSDQuarticInfinite8.curve (n : ℚ)).IsElliptic :=
     BSDQuarticInfinite8.elliptic (by exact_mod_cast hn.ne_zero)
   exact BSDQuarticTransport.transportInfinite (W := BSDQuarticInfinite8.curve (n : ℚ)) v
     (BSDQuarticInfinite8.infinitePoint_of_quartic hn.ne_zero hs hr hodd heq)
