@@ -10,4 +10,10 @@ This formalizes a quantitative finite instance of classical induced Ramsey unive
 
 Prömel and Rödl, *Non-Ramsey graphs are c log n-universal*, Journal of Combinatorial Theory, Series A (1999). https://www.sciencedirect.com/science/article/pii/S0097316599929722
 
-The eight Lean modules use only the Lean 4.33.1 standard library. Their original stock Linux compiler logs, source hashes, object hashes and exit-zero receipts accompany the sources. The Windows workflow rebuilds each object from source with warnings treated as errors, audits each named theorem, and archives the results.
+The thirteen Lean modules use only the Lean 4.33.1 standard library. Their original stock Linux compiler logs, source hashes, object hashes and exit-zero receipts accompany the sources. The complete 13-module fresh compiler replay covers 32 named audits and includes the original source bytes and stdout in the receipts directory. The Windows workflow rebuilds each object from source with warnings treated as errors, audits each named theorem, and archives the results.
+
+## Induced neighborhoods
+
+For k ≥ 65,536, choose any graph on five vertices and any graph on 32 vertices. In a host of at least 2^floor((k−2)/2) vertices subject to the same homogeneous-set bound k, both prescribed graphs occur on disjoint vertex sets, and the 32 outside vertices realize all 32 binary adjacency patterns on the *same* five-vertex core. This includes any chosen Paley five-vertex core. Its 12 old outsider profiles form a restricted witness alphabet.
+
+The core size can grow. For b=floor(log₂ k), k ≥ 4,096, set a=b−2floor(log₂(b+1))−6 using natural subtraction. Every prescribed a-vertex core occurs with every one of its 2^a adjacency profiles realized by distinct external vertices. Their internal graph can also be prescribed. A simpler bound a=floor(b/2) holds for k ≥ 2^28. These estimates give explicit finite lower bounds on the neighborhood VC dimension in the Erdős first-moment size range.

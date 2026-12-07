@@ -15,7 +15,7 @@ STAGE = AUDIT / 'sources'
 OBJECTS = AUDIT / 'objects'
 LOGS = AUDIT / 'logs'
 LEAN = os.environ.get('NATIVE_LEAN', 'lean')
-MODULES = ["RamseyUniversalityProduct","RamseyUniversalitySparse","RamseyUniversalityBuckets","RamseyUniversalityGreedy","RamseyUniversalityInduced","RamseyUniversalityPacking","RamseyUniversalityScale","RamseyUniversalityDyadicPacking"]
+MODULES = ["RamseyUniversalityProduct","RamseyUniversalitySparse","RamseyUniversalityBuckets","RamseyUniversalityGreedy","RamseyUniversalityInduced","RamseyUniversalityPacking","RamseyUniversalityScale","RamseyUniversalityDyadicPacking","RamseyUniversalityGrowing","RamseyUniversalityProfiles","RamseyUniversalityShattering","RamseyUniversalityVC","RamseyUniversalityOptimalScale"]
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
