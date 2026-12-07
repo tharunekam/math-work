@@ -14,20 +14,21 @@ theorem edge {n t p newN newT factor : Nat} (w : Window n t) (openNode : n<t)
     (large : 47≤p) (pos : 0<factor) (num : newN*factor=n*(p+1))
     (den : newT*factor=t*p) : Window newN newT := by
   constructor
-  · apply Nat.le_of_mul_le_mul_right (a:=factor)
+  · apply Nat.le_of_mul_le_mul_right (c:=factor)
     · calc
         (15*newT)*factor = 15*(t*p) := by rw [Nat.mul_assoc, den]
         _ ≤ (16*n)*p := by simpa only [Nat.mul_assoc] using Nat.mul_le_mul_right p w.1
         _ ≤ (16*n)*(p+1) := Nat.mul_le_mul_left _ (Nat.le_succ _)
         _ = (16*newN)*factor := by simp only [Nat.mul_assoc, num]
     · exact pos
-  · apply Nat.le_of_mul_le_mul_right (a:=factor)
+  · apply Nat.le_of_mul_le_mul_right (c:=factor)
     · calc
         (32*newN)*factor = (32*n)*(p+1) := by simp only [Nat.mul_assoc, num]
         _ ≤ (32*t)*(p+1) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.le_of_lt openNode))
         _ = t*(32*(p+1)) := by simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
         _ ≤ t*(33*p) := Nat.mul_le_mul_left _ (by omega)
-        _ = (33*newT)*factor := by simp only [Nat.mul_assoc,den,Nat.mul_comm,Nat.mul_left_comm]
+        _ = 33*(t*p) := by simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+        _ = (33*newT)*factor := by simp only [Nat.mul_assoc,den]
     · exact pos
 
 private theorem ordered {a b c d s : Nat} (order : a≤b) (hc : c≤2) (hd : d≤2)
