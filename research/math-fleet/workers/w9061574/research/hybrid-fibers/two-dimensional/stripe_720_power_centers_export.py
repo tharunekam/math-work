@@ -7,11 +7,7 @@ from pathlib import Path
 from stripe_720_cell_assignments import baseline
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output",type=Path)
-    args=parser.parse_args()
-    here=Path(__file__).resolve().parent
+def load_rows(here):
     saved,rows=baseline(here)
     read=saved["read"]
     for filename in (
@@ -33,8 +29,16 @@ def main():
     for row in sorted(rows):
         digest.update((" ".join(map(str,row))+"\n").encode("ascii"))
     assert digest.hexdigest()=="b746c05bbcc18529c4152455d11ce3123bf1bbebaa7a9462a8ccd063c56e21b8"
+    return saved,rows
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output",type=Path)
+    args=parser.parse_args()
+    _,rows=load_rows(Path(__file__).resolve().parent)
     args.output.write_text(json.dumps(rows,separators=(",",":"))+"\n")
-    print("Exported",len(rows),"authenticated rows; SHA256",digest.hexdigest())
+    print("Exported",len(rows),"authenticated ordinary phase rows.")
 
 
 if __name__=="__main__":
