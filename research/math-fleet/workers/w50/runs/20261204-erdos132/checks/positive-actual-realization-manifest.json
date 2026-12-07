@@ -1,0 +1,240 @@
+{
+  "problem": "erdos-132",
+  "status": "local structural lemmas, direct kernel check",
+  "target": "Erdos132.ConjugatePalettePlane.conjugate_realization; Erdos132.QuadraticPaletteFinset.quadratic; Erdos132.SixTerminalBoolean.obstruction_all",
+  "exact_commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    {
+      "module": "SixTerminalColours",
+      "checkout": "sixgraph",
+      "commit": "4443db98f3dab8ca4468b0ef5d58ab97003fc0b4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean",
+      "blob": "77de329baead029ee5e914102709a17ebc39b68d",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "QuadraticPaletteAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteAlgebra.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "5298a2d3d14a6d97968e3cdf8166e858c0732ae9",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "PaletteFiniteCore",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteFiniteCore.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "598bb9023c8afc3cebbfc644df37aa115f9d74fb",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "LineProjectionSquare",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LineProjectionSquare.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "98b730b48a81d9b3b133dde4bd5faa7cfba07934",
+      "internal_prerequisites": [
+        "QuadraticPaletteAlgebra"
+      ]
+    },
+    {
+      "module": "HeronFrameAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameAlgebra.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "e0a22be1f4c5337bbefb0958bb7a8d139b12d1d3",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "SixTerminalBoolean",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SixTerminalBoolean.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "b6d106f515296cb73024370978f7a3f820d89486",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "module": "PlanarGram",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "HeronFrameTransport",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameTransport.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "e9710196722ad0168f47e1b06ee4fd67c00a2420",
+      "internal_prerequisites": [
+        "HeronFrameAlgebra"
+      ]
+    },
+    {
+      "module": "RealHeronChart",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RealHeronChart.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "77c9e39c031c612ec70fc1efb3dd236c70b70968",
+      "internal_prerequisites": [
+        "HeronFrameTransport"
+      ]
+    },
+    {
+      "module": "EuclideanHeronFrame",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EuclideanHeronFrame.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "b9f540d163433f12227a29a7927a52f5ed804077",
+      "internal_prerequisites": [
+        "HeronFrameTransport",
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteField",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteField.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "1a29ab81e3a79f176a41ae0e88d13d167dc53ddb",
+      "internal_prerequisites": [
+        "QuadraticPaletteAlgebra"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteFrames",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteFrames.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "6aa1628687e30dad04c17e72bcb43cbf950864ea",
+      "internal_prerequisites": [
+        "QuadraticPaletteField"
+      ]
+    },
+    {
+      "module": "QuadraticPalettePlane",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPalettePlane.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "ae3da5fe300e0b159f8326f282917d4d12a33810",
+      "internal_prerequisites": [
+        "QuadraticPaletteFrames",
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteSites",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteSites.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "ef2c504069a3444e6323ee52542c593309f11f02",
+      "internal_prerequisites": [
+        "QuadraticPalettePlane"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteGraph",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteGraph.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "ef7de90138f2e4da8370b4b3c4020b5e86134712",
+      "internal_prerequisites": [
+        "SixTerminalColours"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteLines",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteLines.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "7c9b12d1ec049b1fc6f6b18ca8f35f948df26e99",
+      "internal_prerequisites": [
+        "QuadraticPaletteSites"
+      ]
+    },
+    {
+      "module": "SixQuadraticPalette",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixQuadraticPalette.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "942619131b61f0bad307aa1977b605e4bae9e298",
+      "internal_prerequisites": [
+        "QuadraticPaletteSites",
+        "SixTerminalColours"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteConclusion",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteConclusion.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "8957a41a8ece24db62f8e39bc1038a8860bd0ff8",
+      "internal_prerequisites": [
+        "QuadraticPaletteLines",
+        "QuadraticPaletteGraph",
+        "SixQuadraticPalette"
+      ]
+    },
+    {
+      "module": "NonflatPaletteFrame",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/NonflatPaletteFrame.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "8cc1e343eead482c8c2d9db7520195d92c1fbfeb",
+      "internal_prerequisites": [
+        "LineProjectionSquare",
+        "QuadraticPaletteConclusion"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteFinset",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteFinset.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "c6c5c6541489368b214b512be9941e967b46255f",
+      "internal_prerequisites": [
+        "QuadraticPaletteConclusion"
+      ]
+    },
+    {
+      "module": "ConjugatePalettePlane",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ConjugatePalettePlane.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "6dd525af0012a30016b56d42768cb6df76263a7d",
+      "internal_prerequisites": [
+        "NonflatPaletteFrame",
+        "RealHeronChart",
+        "EuclideanHeronFrame"
+      ]
+    },
+    {
+      "module": "QuadraticRealConjugation",
+      "checkout": "evidence",
+      "commit": "9da319f22ce9155e5831ba6f0707011e658c2c8e",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticRealConjugation.lean",
+      "blob": "4e9dbdee06b30023499477abb9b6194ed88139fb",
+      "internal_prerequisites": [
+        "QuadraticPaletteField"
+      ]
+    },
+    {
+      "module": "PhysicalPaletteRealization",
+      "checkout": "evidence",
+      "commit": "be9ae42329decd2ffb565165fcc3c0b30dbe6480",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalPaletteRealization.lean",
+      "blob": "4942022a4262850e4173e55f5158cc8154afb9c3",
+      "internal_prerequisites": [
+        "QuadraticRealConjugation",
+        "ConjugatePalettePlane",
+        "QuadraticPaletteConclusion"
+      ]
+    }
+  ],
+  "scope": "All six-site two-scale distance tables up to an embedding of the field of squared lengths fixing its frozen subfield; positive real conjugates and exact real-coordinate reconstruction."
+}
