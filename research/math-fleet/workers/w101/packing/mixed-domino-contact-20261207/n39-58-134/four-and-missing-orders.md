@@ -1,0 +1,10 @@
+# Two N=39 order neighborhoods
+
+Keep the physically tiled 58-square and consider its 25-label complement for the 134-square. Two reference configurations supply different pairs of relative orders. In either case every label is free to rotate, and every distance compatible with the chosen orders is free. The full problem also allows changing those orders arbitrarily.
+
+* **Full 135-square reference.** Remove any four labels from its two orders. Reinsert them in arbitrary slots in both orders, starting with the largest removed label. Among all 12,650 quartets, 3,960 of the 21-rectangle restrictions fit in side 134. In the following insertion levels 13,472, 14,668 and 36 partial states fit. All 22,500 terminal placements of the last label failed.
+* **Partial 134-square reference.** This is a different coordinate configuration, which already contains every residual oblong except label 21. Keep the relative orders of any 22 of those 24 oblongs. Reinsert the other two and the missing oblong 21 anywhere in both orders. All 276 pairs were examined. The search reached 4,927 feasible 24-oblong states and ruled out all 3,079,375 terminal pairs of insertion positions.
+
+For an ordered pair of slots, agreement between the two orders specifies horizontal precedence and disagreement specifies vertical precedence. Removing a rectangle preserves the remaining precedences. At every stage the checker tests whether any choice of orientations allows a bounding box of side 134 by exact longest-path constraints. A prefix with no such choice cannot be extended. The order used to reinsert distinct labels affects runtime only: deleting the labels in reverse order recovers the unique history of any candidate pair of permutations.
+
+The twelve positive controls rediscover six known 58-squares in each search mode and check every cell of each returned placement. The extra label appended to the 24-tile reference is deleted before the search begins. It carries no fixed coordinates. Run `node check-four-and-missing-orders.mjs` beside the receipt and original reference data.
