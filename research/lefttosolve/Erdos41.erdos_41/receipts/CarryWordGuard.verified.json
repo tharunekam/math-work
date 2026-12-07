@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "8a7fa1a718d73fb0da07a22b10d7afdbf2a84f0754ee5fe7ad661446b569588f",
+  "gitBlob": "6af85527cc729cf6168c5cd2ba45cb069665261a",
+  "oleanSHA256": "fe3986e84a5aa8748e6701b85eef20ee980d03f9e6d8da3fb946fffb8372073e",
+  "objectBytes": 70344,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "CarryWordGuard.olean",
+      "CarryWordGuard.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.79
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "CarryWordGuardAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "Erdos41.CarryWordGuard.guard_column : \u2200 (p : Int),\n  2 \u2264 p \u2192\n    \u2200 (old new : Bool \u00d7 Bool),\n      2 * Erdos41.CarryWordGuard.mismatch new - Erdos41.CarryWordGuard.mismatch old \u2264\n        Erdos41.CarryWordGuard.sign new.snd * (p * Erdos41.CarryWordGuard.delta new - Erdos41.CarryWordGuard.delta old)\nErdos41.CarryWordGuard.bound : \u2200 (p : Int),\n  2 \u2264 p \u2192\n    \u2200 (prev : Bool \u00d7 Bool) (cols : List (Bool \u00d7 Bool)),\n      Erdos41.CarryWordGuard.changes cols - Erdos41.CarryWordGuard.mismatch prev \u2264\n        Erdos41.CarryWordGuard.total p prev cols\nErdos41.CarryWordGuard.exact_of_zero : \u2200 (p : Int),\n  2 \u2264 p \u2192\n    \u2200 (cols : List (Bool \u00d7 Bool)),\n      Erdos41.CarryWordGuard.total p (false, false) cols = 0 \u2192 \u2200 (s : Bool \u00d7 Bool), s \u2208 cols \u2192 s.fst = s.snd\n'Erdos41.CarryWordGuard.guard_column' depends on axioms: [propext, Quot.sound]\n'Erdos41.CarryWordGuard.bound' depends on axioms: [propext, Quot.sound]\n'Erdos41.CarryWordGuard.exact_of_zero' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.18
+  }
+}
