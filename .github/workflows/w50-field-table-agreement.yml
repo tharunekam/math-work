@@ -4,6 +4,12 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/gram-binding/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/physical-cores/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/field-equations/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_gram_binding.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldGram*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldHomogeneous*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/primitive/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_primitive_fields.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPrimitive.lean
@@ -65,6 +71,8 @@ jobs:
           set -euo pipefail
           root=research/math-fleet/workers/w50/runs/20261204-erdos132
           node "$root/certificates/eleven-core/emit_primitive_fields.mjs"
+          node "$root/certificates/eleven-core/emit_gram_binding.mjs"
+          git diff --exit-code -- "$root/certificates/eleven-core/gram-binding" "$root/certificates/eleven-core/physical-cores"
           git diff --exit-code -- "$root/certificates/eleven-core/primitive"
           python3 "$root/certificates/eleven-core/emit_table_links.py"
           python3 "$root/certificates/eleven-core/emit_registered_fields.py"
@@ -76,6 +84,14 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: certificates-base
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
       - name: Verify the 159 assembled providers, including every irreducibility proof
         shell: bash
         env:
@@ -100,6 +116,30 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           pages=(FieldRegisteredPage*.lean FieldPrimitivePage*.lean)
           lake env python3 "../$root/checks/grade-eleven-fields.py" SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldPairIndices FieldRegisteredData FieldReparam FieldReparamData FieldReparamMatch FieldPrimitive "${pages[@]%.lean}"
+      - name: Grade each physical core theorem against the original sparse certificate and canonical chart
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          cert="$root/certificates/eleven-core"
+          git -C certificates-base rev-parse HEAD > receipt/certificates-base.txt
+          cp "certificates-base/$root"/finite/{MixedGram,PatternSoundness,ReflectedSparseCore,ReflectedSparseSoundness,ReflectedGramCore,ReflectedGramSoundness}.lean formal/
+          cp "certificates-base/$root"/certificates/nine-projective/{NineSpectrumCore,SpectrumDimensions,SpectrumGeometry}.lean formal/
+          cp "$root"/finite/{PlanarGram,FieldSpokeRecognition,FieldSpokeReal,FieldSpokeGroups,FieldSpokeFamily,FieldSpokePlane,FieldSpokePlaneRows,FieldReparamReal,FieldReparamRoot,FieldPrimitiveReal,FieldHomogeneous,FieldPrimitivePlane,FieldHomogeneousCore,FieldGramBinding,FieldGramBindingReal,FieldGramPhysical,FieldGramNormalized}.lean formal/
+          for ((i=5*SHARD; i<5*SHARD+5; i++)); do
+            page=$(printf '%02d' "$i")
+            cp "$cert/gram-binding/FieldGramPage$page.lean" "$cert/physical-cores/FieldPhysicalPage$page.lean" formal/
+          done
+          for needed in $(sed -n 's/^import \(SpectrumRoots[[:alnum:]]*\)$/\1/p' formal/FieldGramPage*.lean | sort -u); do
+            cp "$cert/field-equations/$needed.lean" formal/
+          done
+          cd formal
+          roots=(SpectrumRoots*.lean)
+          bindings=(FieldGramPage*.lean)
+          actual=(FieldPhysicalPage*.lean)
+          lake env python3 "../$root/checks/grade-eleven-fields.py" PlanarGram MixedGram PatternSoundness ReflectedSparseCore ReflectedGramCore NineSpectrumCore SpectrumDimensions ReflectedSparseSoundness ReflectedGramSoundness SpectrumGeometry FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily FieldSpokePlane FieldSpokePlaneRows FieldReparamReal FieldReparamRoot FieldPrimitiveReal FieldHomogeneous FieldPrimitivePlane FieldHomogeneousCore FieldGramBinding FieldGramBindingReal FieldGramPhysical FieldGramNormalized "${roots[@]%.lean}" "${bindings[@]%.lean}" "${actual[@]%.lean}"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
