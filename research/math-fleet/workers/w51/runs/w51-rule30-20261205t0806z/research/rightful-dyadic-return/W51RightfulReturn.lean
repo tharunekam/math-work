@@ -2,34 +2,13 @@ module
 
 public import Ruliology.CellularAutomata.Rule30Diagonals
 public import W51ThreeLaneAction
+public import W51NormalizedEdge
 
 @[expose] public section
 namespace W51.RightfulReturn
 
 open Ruliology.CellularAutomata.Rule30Diagonals (xor_accum_periodic)
 open W51.ThreeLane (pair triple triple_update triple_injective period_four)
-
-/-- Rowland's reflected, edge-normalized coordinates. Coordinate zero is the
-first black site. Every interior site of the initial row is arbitrary, including
-an infinite suffix. Time is the first index of this recursive definition. -/
-def evolve (q : Nat → Bool) : Nat → Nat → Bool
-  | 0, 0 => true
-  | 0, j+1 => q j
-  | _+1, 0 => true
-  | t+1, 1 => !(evolve q t 1)
-  | t+1, j+2 => xor (evolve q t (j+2)) (evolve q t (j+1) || evolve q t j)
-
-def R (q : Nat → Bool) (j t : Nat) := evolve q t j
-
-private theorem R_zero (q : Nat → Bool) (t : Nat) : R q 0 t=true := by
-  cases t <;> rfl
-
-private theorem R_step (q : Nat → Bool) (j t : Nat) :
-    R q (j+2) (t+1)=xor (R q (j+2) t) (R q (j+1) t || R q j t) := rfl
-
-private theorem first_period (q : Nat → Bool) (t : Nat) : R q 1 (t+2)=R q 1 t := by
-  change !(!(R q 1 t))=R q 1 t
-  cases R q 1 t <;> rfl
 
 private theorem three (q : Nat → Bool) (j p : Nat) (even : p%2=0)
     (a : ∀ t, R q j (t+p)=R q j t) (b : ∀ t, R q (j+1) (t+p)=R q (j+1) t) (t : Nat) :
@@ -45,17 +24,10 @@ private theorem three (q : Nat → Bool) (j p : Nat) (even : p%2=0)
     rw [triple_update,R_step q j s,R_step q (j+1) s,R_step q (j+2) s]
   exact triple_injective _ _ _ _ _ _ (period_four input state p even clock step t)
 
-private theorem second (q : Nat → Bool) (t : Nat) : R q 2 (t+2)=R q 2 t := by
-  have flip (s : Nat) : R q 2 (s+1) = !(R q 2 s) := by
-    rw [R_step q 0 s,R_zero q,Bool.or_true]
-    cases R q 2 s <;> rfl
-  rw [show t+2=t+1+1 by omega,flip,flip]
-  cases R q 2 t <;> rfl
-
 theorem adjacent (q : Nat → Bool) (k : Nat) : ∀ t,
     R q (3*k+1) (t+2*4^k)=R q (3*k+1) t ∧ R q (3*k+2) (t+2*4^k)=R q (3*k+2) t := by
   induction k with
-  | zero => exact fun t => ⟨first_period q t,second q t⟩
+  | zero => exact fun t => ⟨first_period q t,second_period q t⟩
   | succ k ih =>
     intro t
     have next := three q (3*k+1) (2*4^k) (by omega)

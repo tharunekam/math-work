@@ -1,0 +1,62 @@
+name: W51 quantitative right-edge dyadic return
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51BooleanDegree.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51DyadicBlackRun.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51EdgeDegree.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51NormalizedEdge.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51RightfulSpacetime.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51RightfulRate.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/W51RowlandMinimum.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/manifest.json'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/check.py'
+      - '.github/workflows/w51-dyadic-return-rate.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return
+          persist-credentials: false
+      - name: Restore the exact release from the upstream formal-mathematics toolchain
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe -fsSL --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean archive digest mismatch' }
+          tar.exe -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          if (!(Test-Path (Join-Path $bin 'lean.exe'))) { throw 'Missing exact native compiler' }
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Compile each Boolean degree, period block, physical return, and minimum theorem
+        run: python -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return receipt
+      - name: Independently recompute the time-degree and both finite permutation oracles
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -Path receipt -ItemType Directory -Force | Out-Null
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/degree-audit.mjs > receipt/degree-numeric.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import json; from pathlib import Path; assert json.loads(Path('receipt/degree-numeric.json').read_text(encoding='utf-8-sig')) == json.loads(Path('research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/degree-sample.json').read_text(encoding='utf-8'))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return/census.mjs 30
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-dyadic-return-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
