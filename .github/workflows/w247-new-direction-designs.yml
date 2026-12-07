@@ -1,0 +1,52 @@
+name: W247 two new Steiner direction designs
+on:
+  push:
+    branches: [research/math-fleet/w247]
+    paths:
+      - 'research/math-fleet/workers/w247/mo460505/new-direction-designs/kernel/*.lean'
+      - '.github/workflows/w247-new-direction-designs.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w247/mo460505/new-direction-designs
+      - name: Verify physical tables and pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt/src receipt/objects
+          cp research/math-fleet/workers/w247/mo460505/new-direction-designs/kernel/*.lean receipt/src/
+          node research/math-fleet/workers/w247/mo460505/new-direction-designs/verify-designs.mjs | tee receipt/tables.log
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipt/release.log
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check both full pair-uniqueness theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
+          sha256sum receipt/src/*.lean > receipt/sources.sha256
+          export LEAN_PATH="$PWD/receipt/objects"
+          for mod in DirectionCertificate AlternatingFour KleinFour
+          do
+            lean -j1 -R receipt/src -o "receipt/objects/$mod.olean" "receipt/src/$mod.lean" 2>&1 | tee "receipt/$mod.log"
+            test -s "receipt/objects/$mod.olean"
+            if grep -F sorryAx "receipt/$mod.log"; then exit 1; fi
+          done
+          sha256sum receipt/objects/*.olean > receipt/objects.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w247-new-Steiner-designs-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
