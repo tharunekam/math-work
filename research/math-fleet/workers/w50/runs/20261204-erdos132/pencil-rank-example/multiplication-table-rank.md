@@ -17,3 +17,15 @@ Indeed a positive product (k−i)(k−j) must have two different positive absolu
 For any uniform bound Σ_y(max(0,deg_W(y)−1))≤C(K)|W| on the top K lengths, even when restricted to a palette with just one globally frequent length, this forces C(K_c)≥(c−1)/2. Choosing c maximal with 1+binom(c−1,2)≤K gives C(K) of order at least √K for all large K. This is compatible with the proved conventional O(K²) upper coefficient. No assumption on heights, genericity, or tolerance is needed for the example.
 
 The coordinate lemma UnitLiftObstruction.centre_square and the intersection/diameter facts accompany this argument. They are source candidates until directly accepted. The JSON records an exact integer enumeration of every centre/intersection pair at thirteen sizes up to c=128. It checks the unit multiplicity and the exact multiplication-table rank without computing any square roots.
+
+## The multiplication-table asymptotic
+
+Ford's Corollary 3, on page 373 of *The distribution of integers with a divisor in a given interval*, gives the order of the number of distinct entries in the N×N multiplication table. It is Θ(N²/((log N)^δ(log log N)^(3/2))), where δ=1−(1+log log 2)/log 2. Our product table excludes equal factors, which removes at most N integers, and takes N=c−1. Thus K_c has precisely that order of magnitude.
+
+The family yields, for every sufficiently large K,
+
+    C(K) ≳ √K (log K)^(δ/2) (log log K)^(3/4).
+
+Indeed choose c maximal with K_c≤K. Apply the upper multiplication-table estimate to K<K_(c+1), and use log(c+1)≍log K from the two-sided estimate. Each admissible C(K) must be at least (c−1)/2 by the same example. In particular no O(√K) upper coefficient can hold for a single frequent length. The number-theoretic comparison uses Ford’s published theorem; the realizations and their exact ranks use only the elementary coordinate calculation.
+
+Kevin Ford, Annals of Mathematics 168 (2008), 367–433, Corollary 3. https://annals.math.princeton.edu/2008/168-2/p01
