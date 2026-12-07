@@ -1,9 +1,10 @@
 /** Decide whether 19 free right sites survive all 3-left-1-right obstructions. */
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-function rightAvail(fixed){let bad=0n;for(let d=1n;3n*d<90n;d++)bad|=(fixed<<d)&(fixed<<(2n*d))&(fixed<<(3n*d));return ((1n<<45n)-1n)^((bad>>45n)&((1n<<45n)-1n));}
+import {pathToFileURL} from "node:url";
+export function rightAvail(fixed){let bad=0n;for(let d=1n;3n*d<90n;d++)bad|=(fixed<<d)&(fixed<<(2n*d))&(fixed<<(3n*d));return ((1n<<45n)-1n)^((bad>>45n)&((1n<<45n)-1n));}
 function pop(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return (((x+(x>>>4))&0xf0f0f0f)*0x1010101)>>>24;}
-function scope19(){
+export function scope19(){
  const a=22,b=23,size=45,nearMask=(1<<a)-1;
  const rules=[[],[],[],[]],fat=Array.from({length:24},()=>[]);
  for(let d=1;3*d<size;d++)for(let i=0;i+3*d<size;i++){
@@ -14,22 +15,21 @@ function scope19(){
  for(let w=0;w<(1<<b);w++)if(free(w,b))fat[pop(w)].push(w);
  const boundary=Array.from({length:b+1},()=>[]);
  for(let k=4;k<=14;k++){const f=fat[k];const bans=new Uint32Array(f.length);for(let j=0;j<f.length;j++){const y=f[j];let forbid=0;for(const [x,z] of rules[1])if((y&z)===z)forbid|=x;bans[j]=forbid;}boundary[k]=bans;}
- const cache=new Int8Array(1<<a);const stats={nodes:0,tested:0,success:0,neg:0,concrete:0};
+ const cache=new Int8Array(1<<a),minimal=[];const stats={nodes:0,tested:0,success:0,neg:0,concrete:0};
  function exists(A){
  if(cache[A])return cache[A]===1;
  stats.nodes++;const k=pop(A);
  if(k<5){cache[A]=-1;return false;}
  let choices=A;while(choices){const bit=choices&-choices;choices^=bit;if(exists(A^bit)){cache[A]=1;return true;}}
- if(k>15)throw Error('Observed right footprint exceeds the supported fifteen live sites');
  if(!free(A,a)){cache[A]=-1;return false;}
  let ban=0;const pairs=[];
  for(const [x,y] of rules[3])if((A&x)===x)ban|=y;
  for(const [x,y] of rules[2])if((A&x)===x)pairs.push(y);
  stats.tested++;const tail=fat[19-k],banNear=boundary[19-k];
- for(let j=0;j<tail.length;j++){const B=tail[j];if((B&ban)||(A&banNear[j]))continue;let ok=true;for(const p of pairs)if((p&B)===p){ok=false;break;}if(ok){stats.success++;cache[A]=1;return true;}}
+ for(let j=0;j<tail.length;j++){const B=tail[j];if((B&ban)||(A&banNear[j]))continue;let ok=true;for(const p of pairs)if((p&B)===p){ok=false;break;}if(ok){stats.success++;minimal.push([A,B]);cache[A]=1;return true;}}
  stats.neg++;cache[A]=-1;return false;
  }
- return {exists,stats,levels:fat.map(a=>a.length)};
+ return {exists,stats,minimal,cache,levels:fat.map(a=>a.length)};
 }
 function main() {
  const here=new URL(".",import.meta.url);
@@ -42,4 +42,4 @@ function main() {
                 excluded_physical_words:Object.values(by).reduce((s,[n])=>s+n,0),viable_physical_words:Object.values(by).reduce((s,p)=>s+p[1],0)};
  console.log(JSON.stringify(report,null,2));
 }
-main();
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) main();
