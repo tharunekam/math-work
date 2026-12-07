@@ -50,9 +50,11 @@ theorem ratio_product (D x y z : Z) (hD : 4*D=4)
     (h : x*y*z= -D) : (x*D)*(y*D)*(z*D)= -1 := by
   calc
     (x*D)*(y*D)*(z*D) = (x*y*z)*(D^2*D) := by ring
-    _ = -1 := by rw [h,odd_square D hD,one_mul]; calc
-          -D*D = -(D^2) := by ring
-          _ = -1 := by rw [odd_square D hD]
+    _ = -1 := by
+      rw [h,odd_square D hD,one_mul]
+      calc
+        -D*D = -(D^2) := by ring
+        _ = -1 := by rw [odd_square D hD]
 
 theorem closed_coset_obstruction (H : Set Z) (D x y z : Z)
     (hD : 4*D=4) (h : x*y*z= -D)
