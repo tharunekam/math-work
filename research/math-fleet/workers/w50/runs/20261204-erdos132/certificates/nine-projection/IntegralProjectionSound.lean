@@ -53,12 +53,9 @@ theorem Model.parameters {m : Model} {old : List Poly} {w : List (Nat × Int)}
     exact List.mem_map.mpr ⟨i,List.mem_range.mpr hi,rfl⟩
   cases h : m.parameter with
   | none =>
-    obtain ⟨_,rshape⟩ := Bool.and_eq_true_iff.mp shape
-    simp only [h] at rshape
-    obtain ⟨TC,tail⟩ := Bool.and_eq_true_iff.mp rshape
-    obtain ⟨TT,CC⟩ := Bool.and_eq_true_iff.mp TC
-    have T : m.trace=0 := eq_of_beq TT
-    have C : m.constantTerm=2 := eq_of_beq CC
+    have pl : 0<m.D ∧ m.trace=0 ∧ m.constantTerm=2 ∧ ∀ z∈m.lengths,z.2=0 := by
+      simpa [Model.validShape,h,List.all_eq_true,and_assoc] using shape
+    obtain ⟨_,T,C,tail⟩ := pl
     refine ⟨Real.sqrt 2,?_,?_⟩
     · rw [T,C]
       norm_num
@@ -66,7 +63,7 @@ theorem Model.parameters {m : Model} {old : List Poly} {w : List (Nat × Int)}
       have hi' : m.lengths.getD i default ∈ m.lengths := by
         rw [List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hi]
         exact List.getElem_mem hi
-      have b : (m.lengths.getD i default).2=0 := eq_of_beq (List.all_eq_true.mp tail _ hi')
+      have b : (m.lengths.getD i default).2=0 := tail _ hi'
       have li := line i hi
       simpa only [Model.line,h,eval_num,sub_eq_zero,value,b,Int.cast_zero,zero_mul,add_zero,
         mul_comm (eval X (coord 0))] using li
