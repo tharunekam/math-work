@@ -1,0 +1,41 @@
+name: Independently reconstruct all nine-site five-colour exclusions
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/check_dense_nine.mjs'
+      - '.github/workflows/w50-dense-nine.yml'
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - first: 0
+            last: 28
+          - first: 28
+            last: 55
+          - first: 55
+            last: 82
+          - first: 82
+            last: 107
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/check_dense_nine.mjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - name: Enumerate and test every signed graph in the interval
+        run: node research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/check_dense_nine.mjs research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv interval.json ${{ matrix.first }} ${{ matrix.last }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dense-nine-${{ matrix.first }}-${{ matrix.last }}
+          path: interval.json
+          retention-days: 45
