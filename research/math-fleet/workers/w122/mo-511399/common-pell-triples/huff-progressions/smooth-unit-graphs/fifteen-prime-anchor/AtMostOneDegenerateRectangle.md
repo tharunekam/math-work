@@ -1,0 +1,28 @@
+# A single degenerate smooth rectangle on a marked triple
+
+**Theorem.** Let \(a,b,c\) be any three distinct positive integers and let \(H\) be the set of their positive integral marked inputs. Consider the array with coefficient rows \(A\in\{a,b,c\}\), input columns \(h\in H\), and entry \(1+Ah\). Among all its two-by-two rectangles, **at most one** has four 47-smooth entries and a proper zero subsum in its signed rectangle identity. For six marked inputs this covers all 45 choices of rectangle. The bound is attained. On \((1,2,149)\), the inputs \(1,3\) give the rectangle with entries \(2,3,4,7\) in coefficient-column order; \(3+4=7\). The marked ordinates at those inputs are 30 and 112.
+
+For coefficient rows \(A<B\) and input columns \(h<k\) put \(U=1+Ah,V=1+Bh,P=1+Ak,Q=1+Bk\). The signed identity is \(UQ+P+V-PV-U-Q=0\). A proper zero subsum means one on a nonempty proper subset of the six signed terms. All values of the third coefficient are allowed in the proof, including coefficients below one or both selected rows.
+
+## Individual admissibility for any third coefficient
+
+DegenerateSupportedRectangles.md and its two independent enumerations list exactly 4,516 positive raw rectangles. Their determinant satisfies \((B-A)k-Bh=1\). Let \(d_1=\operatorname{sf}(UV)\) and \(d_2=\operatorname{sf}(PQ)\). If an integer \(m>0\) makes both \(h,k\) marked, then \(1+hm=d_1u^2,\ 1+km=d_2v^2\). The previous theorem lists all such coefficients above \(B\) by integral positive Pell-norm progressions.
+
+For \(D=\operatorname{sf}(hkd_1d_2)>1\), any positive solution at any coefficient \(m\) produces arbitrarily large coefficients in the same progression. Multiply its norm representative by positive powers of the norm-one unit that are the identity modulo the two coordinate divisibilities. These powers preserve both square classes and the recovered coefficient tends to infinity. For the seven \(D=1\) rectangles the verifier factors the difference of squares with norm \((k-h)^2\), now testing every positive integer coefficient including \(m\le B\). They give zero. Consequently the 1,435 individually admissible rectangles from the preceding theorem are exhaustive also for the present arbitrary row order.
+
+## Two rectangles with the same coefficient rows
+
+The admissible rectangles occupy 1,198 distinct coefficient pairs. Grouping by this exact pair produces 683 unordered pairs of distinct rectangles. Their combined set has three input columns if the rectangles share a column, and four otherwise. There are 35 three-column cases and 648 four-column cases. For each union impose \(1+xm=d_x v_x^2\) for every column \(x\), where \(d_x=\operatorname{sf}((1+Ax)(1+Bx))\).
+
+* In 497 systems a given small modulus rules out every residue for \(m\). The verifier constructs the full square residue sets and checks their intersection directly.
+* The other 186 systems close by the single-orbit generalized Pell solver. The verifier recomputes the square classes \(s_x=\operatorname{sf}(x d_x)\). In each system the recorded first three are distinct. Their three pairwise products give the three distinct quadratic fields for the original Matveev bound. Every further column is included in the modular filters and the final exact integer square checks. The original firstSieve routine is called with its general bound and the balanced norm representatives. In these runs it processes 940 representatives and performs 7,730,781 modular tests, with maximum terminal stage 311.
+
+Across all 186 positive-coefficient computations there are 173 solution occurrences. Every one is the duplicate coefficient \(m=B\). Their values and multiplicities are \(4\) (91), \(9\) (56), \(16\) (11), \(25\) (6), \(49\) (4), \(64\) (2), \(81\) (2) and \(121\) (1). No triple of distinct coefficients appears. The receipt contains the actual coefficients, terminal moduli, exponent bounds and final indices for each surviving system. The three-field height argument is in projective-grids/SingleOrbitExponentBound.md and the balanced representative enumeration is in projective-grids/balanced-pell-orbits.mjs. The fourth column can only restrict the integral solutions to the first three equations.
+
+## Two different choices of coefficient rows
+
+View each coefficient pair carrying a raw rectangle as an edge between its two coefficient values. Two different pairs from a single triple must share a coefficient. Thus every possible triple is the union of two incident edges. First use the individually admissible edges; this generates 8,402 distinct triples. For each of the three possible row pairs and every corresponding rectangle, substitute the remaining coefficient into both marked products and test their exact square roots. The 25,094 rectangle evaluations give zero triples with two successful row pairs.
+
+An independent larger test dispenses with the Pell admissibility selection at this step and starts from every one of the 4,516 raw rectangles. It generates 44,660 candidate triples and makes 171,162 rectangle evaluations. The result is again zero. Together with the same-pair determination this proves the theorem for arbitrary input and coefficient heights.
+
+Run `node verify-joint-degenerate-rectangles.mjs` in this directory. The driver regenerates the groups and graph from the earlier two rectangle tables, replays all local and Pell certificates, and checks both endpoint enumerations. The root arrays on the previous page give the positive example. This theorem allows nondegenerate smooth rectangles and rectangles with larger prime factors; it determines the stated degenerate sector.
