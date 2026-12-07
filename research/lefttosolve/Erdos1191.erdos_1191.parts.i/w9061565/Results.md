@@ -80,3 +80,9 @@ For every fixed integer cap coefficient D and initial length m, `RankPrefixStabi
 ## Simultaneous minimality of every finite prefix
 
 If an infinite capped Sidon ruler exists at a fixed coefficient, a single infinite ruler minimizes all its prefixes in lexicographic order. For every prefix length there is a horizon beyond which each finite capped Sidon ruler that agrees up to an index has an equal or larger value at that index, regardless of its later coordinates. Thus cofinally many finite improvements of a bounded prefix for every infinite candidate would rule out that coefficient. Proving the existence of such improvements for every coefficient remains open. Both declarations in [RankLexObstruction.lean](RankLexObstruction.lean) were checked in Lean 4.36.0 with only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Exact repair costs for the 149/128 ruler
+
+For each of the 290 missing naturals below 298, the complete [repair profile](finite/h11-exact-repairs.csv) gives the minimum number of old marks to delete before insertion. The unique minimum is 50 at 202. The unique maximum is 88 at 185. Protecting every old mark below the inserted mark makes 53 of the 290 insertions impossible and increases the minimum in 12 other cases. The [matching algorithm](finite/h11-exact-repairs.py) and the [independent hitting-set checker](finite/h11-repair-profile-check.py) agree in every case. These are properties of the specific 2,049-mark ruler.
+
+The [hosted verification](https://github.com/tharunekam/math-work/actions/runs/47729321354) checks 70 named declarations, using independent kernel processes for the large finite arithmetic tables. The four pinned runs are recorded in the [diagnostics index](verification/diagnostics.json). Their results are pending.
