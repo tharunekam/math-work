@@ -69,7 +69,7 @@ theorem unit_interval_factor {value cap : ℝ} (h0 : 0 ≤ value) (h1 : value �
     refine ⟨value/cap, div_nonneg h0 hp.le, ?_, ?_⟩
     · apply (div_le_iff₀ hp).2
       simpa using h1
-    · field_simp [h] <;> ring
+    · field_simp [h]
 
 theorem scalar_gap (A k y s : ℝ) (hA0 : 1 ≤ A) (hA1 : A ≤ 2)
     (hk0 : 1/3 ≤ k) (hk1 : k ≤ 2/3) (hy0 : 0 ≤ y) (hy1 : y ≤ 4/3-2*k)
@@ -94,7 +94,8 @@ theorem exclude_endpoint (A k y s : ℝ) (hA0 : 1 ≤ A) (hA1 : A ≤ 2)
   have hp : 0 < A := by linarith
   have hid : 18*A^2*((1+k+(1-2*k-y+s)/A)^2-(1+k-1/3-3*y/2-k^2/2+3*s)) =
       18*(A*(1+k)+1-2*k-y+s)^2 + A^2*(-12-18*k+27*y+9*k^2-54*s) := by
-    field_simp [hp.ne'] <;> ring
+    field_simp [hp.ne']
+    ring
   by_contra! h
   have hnon : 0 ≤ 18*A^2 := by positivity
   have hb := mul_nonpos_of_nonneg_of_nonpos hnon (sub_nonpos.mpr h)

@@ -11,7 +11,7 @@ theorem combine_resource (J W a z D C : ℝ)
   nlinarith only [h₁,h₂]
 
 theorem resource_young (J W C b : ℝ) (hW : 0 ≤ W) (hC : 0 ≤ C)
-    (hb : 0 < b) (hj : J^2 ≤ C*W) :
+    (_hb : 0 < b) (hj : J^2 ≤ C*W) :
     b*(6*J-b*W) ≤ 9*C := by
   by_cases hc : C = 0
   · rw [hc,zero_mul] at hj
@@ -71,6 +71,7 @@ theorem mass_two_scalar_contradiction (Z D T : ℝ)
   have ht : T/Z ≤ 1 := by apply (div_le_iff₀ hZ0).2; simpa using hT1
   have h := normalized_contradiction Z (D/Z) (T/Z) hZ0 hZ1
     (div_nonneg hD0 hZ0.le) hd (div_nonneg hT0 hZ0.le) ht
-  convert h using 1 <;> field_simp [hZ0.ne'] <;> ring
+  convert h using 1 <;> field_simp [hZ0.ne']
+  ring
 
 end FleetHelpers.TwoPartMass

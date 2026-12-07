@@ -29,7 +29,6 @@ theorem weight_marginals {ι : Type*} [Fintype ι] (p r m incoming : ι → ℝ)
   refine Finset.sum_congr rfl ?_
   intro i _
   have hi := congrArg (fun t : ℝ => p i * r i * t) (h i)
-  dsimp only at hi
   nlinarith only [hi]
 
 theorem residual_marginal_identity {ι κ : Type*} [Fintype ι] [Fintype κ]
