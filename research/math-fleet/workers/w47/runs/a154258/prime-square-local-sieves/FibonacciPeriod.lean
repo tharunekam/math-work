@@ -4,6 +4,8 @@ public import PrefixFibonacci
 import Init.ByCases
 import Init.RCases
 @[expose] public section
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
 namespace SunA154258.PrimeSquareSieve.FibonacciPeriod
 open SunA154258.HardRectangle SunA154258.QuartetCore SunA154258.ConsecutiveShifts.PrefixFibonacci
 
@@ -29,13 +31,13 @@ theorem additive_return {M L : Nat}
   have e := (state_repeats M L left right s).1
   have q := Nat.mod_add_div (fastFib (s+L)) M
   have p := Nat.mod_add_div (fastFib s) M
-  have qt := Nat.div_le_div_right (k:=M) (fib_mono s (s+L) (by omega))
+  have qt : fastFib s/M≤fastFib (s+L)/M := Nat.div_le_div_right (fib_mono s (s+L) (by omega))
   have mt := Nat.mul_le_mul_left M qt
   refine ⟨fastFib (s+L)/M-fastFib s/M,?_⟩
   rw [Nat.mul_sub_left_distrib]
   omega
 
--- This checks the complete state return using fast doubling and kernel normalization.
+-- Check the complete Fibonacci-pair return at index 5040 by kernel normalization.
 theorem nineteen_left : fastFib 5040 % 9699690=fastFib 0 % 9699690 := by decide +kernel
 theorem nineteen_right : fastFib 5041 % 9699690=fastFib 1 % 9699690 := by decide +kernel
 theorem nineteen_period (s : Nat) : ∃ u,fastFib (s+5040)=fastFib s+9699690*u :=
