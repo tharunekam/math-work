@@ -79,9 +79,8 @@ theorem fixed_reflection {l h : ℕ} [NeZero l] (positive : 0 < h) (even : l=2*h
   · have nz : v.val ≠ 0 := fun he => zero ((ZMod.val_eq_zero v).mp he)
     have mid : v.val = h := by
       by_contra ne
-      simp [siteSide,nz,ne,timeSide] at fixed
-      split at fixed <;> contradiction
-    apply ZMod.val_injective
+      by_cases lt : v.val < h <;> simp [siteSide,nz,ne,timeSide,lt] at fixed
+    apply ZMod.val_injective l
     rw [ZMod.neg_val,if_neg zero,mid,even]
     omega
 

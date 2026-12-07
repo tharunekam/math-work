@@ -9,14 +9,14 @@ open scoped BigOperators Matrix
 abbrev Entry (g : GaugeGroup) := Fin (g.n+1) × Fin (g.n+1) × Bool
 
 noncomputable def entry (g : GaugeGroup) (e : Entry g) (a : g.image) : ℝ :=
-  if e.2.2 then (a.val.val e.1 e.2.1).im else (a.val.val e.1 e.2.1).re
+  if e.2.2 then (a.val.val e.1 e.2.1).re else (a.val.val e.1 e.2.1).im
 
 theorem trace_gram (g : GaugeGroup) (a b : g.image) :
     (a*b⁻¹).val.val.trace.re = gram (entry g) a b := by
   classical
   change (a.val.val * b.val.valᴴ).trace.re = _
   simp [Matrix.trace,Matrix.mul_apply,Matrix.conjTranspose_apply,Complex.mul_re,
-    gram,entry,Fintype.sum_prod_type,Finset.sum_add_distrib]
+    gram,entry,Fintype.sum_prod_type,Fintype.sum_bool,Complex.re_sum,Finset.sum_add_distrib]
 
 theorem weight_positive (g : GaugeGroup) (β : ℝ) (hβ : 0 ≤ β) :
     Positive (fun a b : g.image => Real.exp (-β * action (a*b⁻¹))) := by
