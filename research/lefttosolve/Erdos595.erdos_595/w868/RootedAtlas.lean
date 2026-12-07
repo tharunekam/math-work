@@ -65,20 +65,19 @@ theorem clique_in_one_chart [LinearOrder V] (c : I → Chart V)
 nonempty forbidden finite clique. -/
 theorem atlas_cliqueFree [LinearOrder V] (c : I → Chart V) (n : ℕ)
     (free : ∀ i, (c i).G.CliqueFree (n + 1)) : (atlas c).CliqueFree (n + 1) := by
-  apply cliqueFree_iff.mpr
-  refine ⟨fun h => ?_⟩
+  by_contra bad
+  obtain ⟨h⟩ := (not_cliqueFree_iff_top_isContained (n + 1)).mp bad
   let f : Fin (n + 1) → I := h
   have edge (i j : Fin (n + 1)) (ne : i ≠ j) : (atlas c).Adj (f i) (f j) :=
     h.toHom.map_rel' ne
   obtain ⟨k, inside⟩ := clique_in_one_chart c f edge
   let copy : (completeGraph (Fin (n + 1))).Copy (c (f k)).G := {
-    toFun := fun i => (c (f i)).root
-    map_rel' := fun {i j} a => inside i j a
+    toHom := ⟨fun i => (c (f i)).root, fun {i j} a => inside i j a⟩
     injective' := by
       intro i j eq
       by_contra ne
       exact (inside i j ne).ne eq }
-  exact (cliqueFree_iff.mp (free (f k))).false copy
+  exact ((not_cliqueFree_iff_top_isContained (n + 1)).mpr ⟨copy⟩) (free (f k))
 
 /-- If each closed earlier neighbourhood has a chart representing the
 induced graph on it, the global graph embeds as an *induced* subgraph. -/
