@@ -1,0 +1,3 @@
+# Independent native balanced-slots replay: S=2817–2944
+
+Bounded support replay of the existing W842 far-range construction, using unchanged original source at 9774c87a05b1dda36b491f89a84f861afc1aa2d3. Both exact integer coefficient recurrences agree for all 128 cases, and original tail assertions pass. Node v22.16.0, elapsed 25.27125420899999 seconds, exit 0, empty stderr. Reproduce with `node replay.mjs`. See receipt.json for exact hashes. This is computational support, not Lean acceptance or new mathematical coverage. All original mathematical and construction attribution remains with the original authors (including Stacey–Weidl, Ranđelović, @ordinarybob, @Air-crypto and @i-qedaudit for their respective prior contributions).
