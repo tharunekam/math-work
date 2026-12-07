@@ -217,4 +217,34 @@ theorem exists_ordered_cut_of_pair_unique (F : Finset Ranks) {m h : ℕ}
     _ ≤ m ^ 3 * (captured G u).card := hscore
     _ ≤ m ^ 3 * (captured F u).card := Nat.mul_le_mul_left _ (Finset.card_le_card hcap)
 
+/-- Optimizing the minimum admissible gap gives a scale-free estimate for all nonempty
+pair-unique families. Here m is the greatest allowed zero-based point rank, so there are
+exactly m possible cuts, between m+1 ranks. -/
+theorem exists_ordered_cut_density (F : Finset Ranks) {m : ℕ}
+    (hF : F.Nonempty) (hmpos : 0 < m) (hm : ∀ q ∈ F, q.fourth ≤ m)
+    (huniq : pairUnique F) :
+    ∃ u ∈ cutCube m, (u.1 < u.2.1 ∧ u.2.1 < u.2.2) ∧
+      27 * F.card ^ 4 ≤ 256 * m ^ 6 * (captured F u).card := by
+  let h := 3 * F.card / (4 * m)
+  have hpos : 0 < F.card := Finset.card_pos.mpr hF
+  have hlower : 4 * m * h ≤ 3 * F.card := Nat.mul_div_le _ _
+  have hl : 4 * (m * h) ≤ 3 * F.card := by
+    simpa only [Nat.mul_assoc] using hlower
+  have hupper : 3 * F.card < (h + 1) * (4 * m) :=
+    (Nat.div_lt_iff_lt_mul (by omega : 0 < 4 * m)).mp (Nat.lt_succ_self h)
+  have hmany : m * h < F.card := by omega
+  have hremaining : F.card ≤ 4 * (F.card - m * h) := by omega
+  have hgap : 3 * F.card ≤ (4 * m) * (h + 1) := by
+    rw [Nat.mul_comm (4 * m) (h + 1)]
+    exact hupper.le
+  obtain ⟨u, hu, huord, hscore⟩ := exists_ordered_cut_of_pair_unique F hmpos hm huniq hmany
+  refine ⟨u, hu, huord, ?_⟩
+  calc
+    27 * F.card ^ 4 = F.card * (3 * F.card) ^ 3 := by ring
+    _ ≤ (4 * (F.card - m * h)) * ((4 * m) * (h + 1)) ^ 3 :=
+      Nat.mul_le_mul hremaining (Nat.pow_le_pow_left hgap 3)
+    _ = (256 * m ^ 3) * ((F.card - m * h) * (h + 1) ^ 3) := by ring
+    _ ≤ (256 * m ^ 3) * (m ^ 3 * (captured F u).card) := Nat.mul_le_mul_left _ hscore
+    _ = 256 * m ^ 6 * (captured F u).card := by ring
+
 end FourPointLines.StripCuts
