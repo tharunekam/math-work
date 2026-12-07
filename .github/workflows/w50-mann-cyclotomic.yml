@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/Mann*.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThirtyStar*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrime*.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/CyclotomicIntegralTransfer.lean'
       - '.github/workflows/w50-mann-cyclotomic.yml'
   workflow_dispatch:
@@ -59,9 +60,9 @@ jobs:
           set -euo pipefail
           lean --version | tee version.txt
           export LEAN_PATH="$PWD:$LEAN_PATH"
-          sha256sum Mann*.lean ThirtyStar*.lean CyclotomicIntegralTransfer.lean | tee source-sha256.txt
+          sha256sum Mann*.lean ThirtyStar*.lean CyclotomicIntegralTransfer.lean ThreePrime*.lean | tee source-sha256.txt
           : > kernel.log
-          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal; do
+          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact; do
             lean -j1 -o "$M.olean" "$M.lean" > "$M.log" 2>&1 || { cat "$M.log" | tee -a kernel.log; exit 1; }
             cat "$M.log" | tee -a kernel.log
           done
@@ -72,14 +73,18 @@ jobs:
           grep -F 'Erdos132.ThreeFibers.matches_of_rational_relation' kernel.log
           grep -F 'Erdos132.SectorStar.mirror_or_thirtieth' kernel.log
           grep -F 'Erdos132.StarEight.classified' kernel.log
+          grep -F 'Erdos132.ThreePrimeBalance.from_integral_units' kernel.log
           if grep -E 'sorryAx|warning:|error:' kernel.log; then exit 1; fi
-          sha256sum Mann*.olean ThirtyStar*.olean CyclotomicIntegralTransfer.olean > object-sha256.txt
+          sha256sum Mann*.olean ThirtyStar*.olean CyclotomicIntegralTransfer.olean ThreePrime*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: mann-cyclotomic-kernel
           path: |
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/Mann*
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrime*.lean
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThirtyStar*.lean
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/CyclotomicIntegralTransfer.lean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/kernel.log
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/*-sha256.txt
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/version.txt
