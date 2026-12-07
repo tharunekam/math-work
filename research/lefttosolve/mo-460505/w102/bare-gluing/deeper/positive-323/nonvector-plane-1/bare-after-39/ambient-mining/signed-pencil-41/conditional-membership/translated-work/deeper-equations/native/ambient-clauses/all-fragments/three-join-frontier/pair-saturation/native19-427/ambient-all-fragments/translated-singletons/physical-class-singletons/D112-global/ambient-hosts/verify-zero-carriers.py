@@ -60,7 +60,11 @@ def quotient_reps(Q):
 
 def reject(h):
     d,s=divmod(h,N)
-    assert s and s!=d and s!=negative[d]
+    if s==0:
+        assert d in H and H[d]==1 and sum(v==0 for v in H.values())==4
+        assert allowed(d,0)
+        return [0,0,0]
+    assert s!=d and s!=negative[d]
     small=[add(x,y) for y in [0,s,negative[s]] for x in [0,d,negative[d]]]
     assert len(set(small))==9
     Q=tuple(sorted(small))
@@ -97,6 +101,7 @@ totals=[sum(r[i] for r in rows) for i in [1,2,3]]
 print(json.dumps(dict(input_sha256=rejected['input_signed_sha256'],projection_sha256=rejected['bitmask_sha256'],
                       condition='D112=1637',new_signed_families=len(rows),ambient_line_quotients=len(qcache),
                       local_partitions_per_prescribed_long_triple=len(choices),
-                      all_candidate_planes=len(rows)*121,terminal_counts=totals,
+                      new_short_directions=[r[0]//N for r in rows if r[0]%N==0],
+                      all_candidate_planes=sum(totals),terminal_counts=totals,
                       legend=['canonical signed family','forbidden intersection','no available four shorts','no pair of available remaining long orbits'],
                       independently_checked=rows),separators=(',',':')))
