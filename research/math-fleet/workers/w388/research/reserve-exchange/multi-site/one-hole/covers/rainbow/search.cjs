@@ -250,7 +250,8 @@ function improve(graph, initial, seed) {
 function roundStep(v, iteration) {
   const primes = primeList(v.last_prime);
   const seed = (0x402e23 + iteration*6321 + v.last_prime) | 0;
-  const d2 = [.92,.80,.97,.72,.85,.99][iteration%6], d3=[.045,.09,.12,.02,.065,.03][iteration%6];
+  const d2 = iteration < 95 ? [.92,.80,.97,.72,.85,.99][iteration%6] : 1;
+  const d3 = iteration < 95 ? [.045,.09,.12,.02,.065,.03][iteration%6] : [.88,1,.95,1,.82,1][iteration%6];
   const phase = freeRows(v, primes, seed, [d2,d3]);
   const graph = pairGraph(phase, primes, v.gap);
   const first = initialMatching(graph, seed ^ 2479991);
