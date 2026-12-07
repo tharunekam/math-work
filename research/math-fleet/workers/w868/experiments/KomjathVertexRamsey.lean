@@ -45,7 +45,16 @@ private theorem historyPaint_row {X : Type u} [LinearOrder X] {K : Type v} {t : 
   next h => exact congrArg paint (row_history_injective h.choose_spec)
   next h => exact (h ⟨r, rfl⟩).elim
 
-private abbrev Event (n t : ℕ) := Σ _ : Fin n, Fin (t+1)
+private structure Event (n t : ℕ) where
+  row : Fin n
+  col : Fin (t+1)
+  deriving Fintype
+
+private def eventEquiv (n t : ℕ) : (Σ _ : Fin n, Fin (t+1)) ≃ Event n t where
+  toFun p := ⟨p.1,p.2⟩
+  invFun p := ⟨p.row,p.col⟩
+  left_inv := by rintro ⟨i,j⟩; rfl
+  right_inv := by rintro ⟨i,j⟩; rfl
 
 private def slot {n t : ℕ} (B : ℕ) (p : Event n t) : ℕ := (canonicalRow B t p.1).val p.2
 
@@ -89,7 +98,7 @@ theorem vertex_ramsey_at {X : Type u} [LinearOrder X] [Nonempty X] [NoMaxOrder X
   classical
   let D := Event n t
   let _ : LinearOrder D := LinearOrder.lift' (slot B) (slot_injective B n t)
-  have wf : WellFounded ((· < ·) : D → D → Prop) := InvImage.wf (slot B) Nat.lt_wfRel.wf
+  have wf : WellFounded ((· < ·) : D → D → Prop) := wellFounded_lt
   have boundD (i : D) (g : ∀ j : D, j < i → X) : ∃ b, ∀ j h, g j h ≤ b := by
     let points := fun j : {j : D // j < i} => g j.val j.property
     obtain ⟨b, hb⟩ := (Set.finite_range points).bddAbove
@@ -98,12 +107,12 @@ theorem vertex_ramsey_at {X : Type u} [LinearOrder X] [Nonempty X] [NoMaxOrder X
   obtain ⟨k, layout⟩ := homogeneous_layout.{u,v,0,0} bounded (historyPaint paint defaultColour) (t+1)
   have inRow (i : Fin n) : StrictMono (fun j : Fin (t+1) => (⟨i,j⟩ : D)) :=
     (canonicalRow B t i).property
-  obtain ⟨f, mono, monoColour⟩ := layout (Fin n) D wf boundD (Equiv.refl D) inRow
+  obtain ⟨f, mono, monoColour⟩ := layout (Fin n) D wf boundD (eventEquiv n t) inRow
   let rows (i : Fin n) : FiniteRow t X := ⟨fun j => f ⟨i,j⟩, mono.comp (inRow i)⟩
   have inj : Function.Injective rows := by
     intro i j eq
     have z := congrArg (fun r : FiniteRow t X => r.val 0) eq
-    exact congrArg Sigma.fst (mono.injective z)
+    exact congrArg Event.row (mono.injective z)
   have compare (i j : Fin n) (a b : ℕ) : entry (rows i) a < entry (rows j) b ↔
       entry (canonicalRow B t i) a < entry (canonicalRow B t j) b := by
     let atIndex (l : ℕ) : Fin (t+1) := ⟨min l t, Nat.lt_succ_of_le (Nat.min_le_right l t)⟩
