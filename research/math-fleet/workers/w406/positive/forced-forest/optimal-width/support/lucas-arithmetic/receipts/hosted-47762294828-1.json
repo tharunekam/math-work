@@ -1,0 +1,805 @@
+{
+  "observed_utc": "2026-12-07T09:54:31.342920+00:00",
+  "source_commit": "094f105b5195081994a5ae4171d8655d03085101",
+  "driver_commit": "b65c3cefb07d1cdf1550c16ab3c00dee9c7d576a",
+  "workflow_commit": "b65c3cefb07d1cdf1550c16ab3c00dee9c7d576a",
+  "run_id": 47762294828,
+  "attempt": 1,
+  "manifest_sha256": "82db78f566518d5a81a20b63a3237964d75819dc5eb1e867eacbff13f1ddddee",
+  "plan": {
+    "source_commit": "094f105b5195081994a5ae4171d8655d03085101",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checked_entries": 1046,
+    "targets": 395,
+    "modules": [
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Core",
+        "path": "MathFleet/W406/LucasArithmetic/Core.lean",
+        "sha256": "c8ee6d16a0fd0f4b7233de6a2c323c2b1f1cf6d3ca237f0b082d499e2f6c0376",
+        "bytes": 898,
+        "imports": [],
+        "theorem": null
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.PrimalityAPI",
+        "path": "MathFleet/W406/LucasArithmetic/PrimalityAPI.lean",
+        "sha256": "6f583a69b9cfb9329b772eb0c4952aa3098e540c5d08540dfadb6da22f062b2e",
+        "bytes": 3198,
+        "imports": [
+          "Mathlib.NumberTheory.LucasPrimality",
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.PrimeCertificates.certify_of_checks",
+        "wall_limit_seconds": 1800,
+        "memory_limit_mib": 1024
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch000",
+        "path": "MathFleet/W406/LucasArithmetic/Batch000.lean",
+        "sha256": "dc055bc0ed68a92731385ac37f35b2bb644d356923297815caf2f5fa37fdd958",
+        "bytes": 672,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good0"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.TransportPilot",
+        "path": "MathFleet/W406/LucasArithmetic/TransportPilot.lean",
+        "sha256": "620b8c54b4af392d8f411734af3844e44a533ab7654b1d622fecffcbac849139",
+        "bytes": 7002,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Batch000",
+          "MathFleet.W406.LucasArithmetic.PrimalityAPI"
+        ],
+        "theorem": "MathFleet.W406.PrimeTransportPilot.checked_prime"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch001",
+        "path": "MathFleet/W406/LucasArithmetic/Batch001.lean",
+        "sha256": "1c0b0e3a06a1a4a5996b9013ace66288e0d953c371e7aa84c2797f93d2fe79d7",
+        "bytes": 721,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good1"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch002",
+        "path": "MathFleet/W406/LucasArithmetic/Batch002.lean",
+        "sha256": "6bc614ee1d454f557e5b1806370dbe0fda806144c3ddb3cacb0834736295db7f",
+        "bytes": 729,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good2"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch003",
+        "path": "MathFleet/W406/LucasArithmetic/Batch003.lean",
+        "sha256": "b1d756df8395a2da6fe3d43e54c2397c1d393919b07806cb708658993beefa81",
+        "bytes": 747,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good3"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch004",
+        "path": "MathFleet/W406/LucasArithmetic/Batch004.lean",
+        "sha256": "853d6fb81e544b6e6bc98b0b8f37a92b98e64c199ad640158f95cb1b2c310478",
+        "bytes": 748,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good4"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch005",
+        "path": "MathFleet/W406/LucasArithmetic/Batch005.lean",
+        "sha256": "cb1004ed272eb84b882bde07d6091e410d13d6623d46cbce250d0cce99872f66",
+        "bytes": 748,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good5"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch006",
+        "path": "MathFleet/W406/LucasArithmetic/Batch006.lean",
+        "sha256": "b2f255de7378966fa17dac1beba772e688643495e83780670547d1c109b54291",
+        "bytes": 755,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good6"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch007",
+        "path": "MathFleet/W406/LucasArithmetic/Batch007.lean",
+        "sha256": "c2e764a14ad59b558e50e00cdaa28c021c6f0e30f4c03ee123a6e20ea4519c2e",
+        "bytes": 763,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good7"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch008",
+        "path": "MathFleet/W406/LucasArithmetic/Batch008.lean",
+        "sha256": "87ec822ada0357c1abf4a7b468dca0833cbe0d06c6cd6339b4289e72fc6685f6",
+        "bytes": 761,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good8"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch009",
+        "path": "MathFleet/W406/LucasArithmetic/Batch009.lean",
+        "sha256": "03863c6fd350cf964cabb6289d162125ca1cd501a9795c539e42f860935fe70d",
+        "bytes": 781,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good9"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch010",
+        "path": "MathFleet/W406/LucasArithmetic/Batch010.lean",
+        "sha256": "b4af082eeac9be3ad73678c11f57d026d23ed121ddef2ad37ccf70d253e573ac",
+        "bytes": 789,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good10"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch011",
+        "path": "MathFleet/W406/LucasArithmetic/Batch011.lean",
+        "sha256": "9376a8902b654bfe005202b2c2e825e5150686b1117a1a50bee7e49a227a876a",
+        "bytes": 767,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good11"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch012",
+        "path": "MathFleet/W406/LucasArithmetic/Batch012.lean",
+        "sha256": "1965c681663f81c91e96675d4d906342da9ff60ddc999d183780810a93de2098",
+        "bytes": 788,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good12"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch013",
+        "path": "MathFleet/W406/LucasArithmetic/Batch013.lean",
+        "sha256": "4d9b6580482d6489c7bf6dc90031648c7e02a02032181e455c62342fbeb6df6f",
+        "bytes": 790,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good13"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch014",
+        "path": "MathFleet/W406/LucasArithmetic/Batch014.lean",
+        "sha256": "f9f8229e6ef3ba6afef1cb65d11f57608ac2dc358f458eb7177eb19c99e6058e",
+        "bytes": 791,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good14"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch015",
+        "path": "MathFleet/W406/LucasArithmetic/Batch015.lean",
+        "sha256": "d9fe9b87209a8080e0a8c7bb997f58bc8dac2e8aa6dba5332e624f0ba57e9423",
+        "bytes": 796,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good15"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch016",
+        "path": "MathFleet/W406/LucasArithmetic/Batch016.lean",
+        "sha256": "1af2dd3a972a2f9dff3fe70dbe310bf513a92c68c17569eb08f05190f018cb23",
+        "bytes": 794,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good16"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch017",
+        "path": "MathFleet/W406/LucasArithmetic/Batch017.lean",
+        "sha256": "5e69e6d47847730aacabcee153e5896164a6ff10c1793d08d897c282c99cd59f",
+        "bytes": 803,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good17"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch018",
+        "path": "MathFleet/W406/LucasArithmetic/Batch018.lean",
+        "sha256": "26f258fa226195d716d33ead50f4e032c32b3ef44e060c5d8dbbaef811370bec",
+        "bytes": 815,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good18"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch019",
+        "path": "MathFleet/W406/LucasArithmetic/Batch019.lean",
+        "sha256": "7b9af309dae4a7b0c5239fd085b454875512c41a41e4faaff81cf6e6363ea2c5",
+        "bytes": 802,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good19"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch020",
+        "path": "MathFleet/W406/LucasArithmetic/Batch020.lean",
+        "sha256": "1e8ebd9c4ed735ea345bae8b2de12675fed1afe8b0dab71165c4c65571b1d3c2",
+        "bytes": 847,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good20"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch021",
+        "path": "MathFleet/W406/LucasArithmetic/Batch021.lean",
+        "sha256": "c101ca5ea08624f59e28da08596a79cd479b6c3b7dabeeb4f5a9630232049e9b",
+        "bytes": 822,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good21"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch022",
+        "path": "MathFleet/W406/LucasArithmetic/Batch022.lean",
+        "sha256": "2683b57eb0d098995e72ab1d678417c76e27833072a8aaade48f3f05876fd1d0",
+        "bytes": 825,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good22"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch023",
+        "path": "MathFleet/W406/LucasArithmetic/Batch023.lean",
+        "sha256": "63a000762de33af21be38b9b022bd56ea3b0caa1a9b3484b672467b5032d9535",
+        "bytes": 820,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good23"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch024",
+        "path": "MathFleet/W406/LucasArithmetic/Batch024.lean",
+        "sha256": "e3c854251a2c521fc21e402cb43797929cf4c805b3d5875816aa9d2a0b8186f5",
+        "bytes": 840,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good24"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch025",
+        "path": "MathFleet/W406/LucasArithmetic/Batch025.lean",
+        "sha256": "629b2442360c3916ed237745723967738755eb7af9e82e636a0b221dcc9ef95e",
+        "bytes": 841,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good25"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch026",
+        "path": "MathFleet/W406/LucasArithmetic/Batch026.lean",
+        "sha256": "f6f8c0a84e775b9cd61931b55de580f2a636af2efaac639ce07e575803a346be",
+        "bytes": 837,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good26"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch027",
+        "path": "MathFleet/W406/LucasArithmetic/Batch027.lean",
+        "sha256": "f7720da5efb7d666ceaa174a120a653897f59048c1db89c78ef5e73b73f5acef",
+        "bytes": 834,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good27"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch028",
+        "path": "MathFleet/W406/LucasArithmetic/Batch028.lean",
+        "sha256": "bd8b9f7259627ead9487f420a3c667e0cdbfea0208db6a97dd795104ad782d29",
+        "bytes": 831,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good28"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch029",
+        "path": "MathFleet/W406/LucasArithmetic/Batch029.lean",
+        "sha256": "6fdf381c71789e92cea77f34aaf29294d5c034973b88c942ea55273a661df6d1",
+        "bytes": 855,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good29"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch030",
+        "path": "MathFleet/W406/LucasArithmetic/Batch030.lean",
+        "sha256": "566b07b4dae3b5a9861aa032e3874b3f2eee7f877cbaa186b4355d38651ddb37",
+        "bytes": 872,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good30"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch031",
+        "path": "MathFleet/W406/LucasArithmetic/Batch031.lean",
+        "sha256": "56043137896e84751e084f20abacfe437e66ec1b47bf29fd46eea4818c42308a",
+        "bytes": 854,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good31"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch032",
+        "path": "MathFleet/W406/LucasArithmetic/Batch032.lean",
+        "sha256": "26935aca40c49e3d1c80e8bf2d71019cfae619761adc181c91ef16777e2036b3",
+        "bytes": 891,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good32"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch033",
+        "path": "MathFleet/W406/LucasArithmetic/Batch033.lean",
+        "sha256": "5b506f5b085fa2832e9f12cd90bdad579ad2ad20f00b46182f81f707110bc3e9",
+        "bytes": 871,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good33"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch034",
+        "path": "MathFleet/W406/LucasArithmetic/Batch034.lean",
+        "sha256": "7ee50fe79f91f9b83c7cd0ae1c7d3efde189927ad24aa21b4b58f96f2d7c488a",
+        "bytes": 879,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good34"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch035",
+        "path": "MathFleet/W406/LucasArithmetic/Batch035.lean",
+        "sha256": "480e76ab89185f9e56fb7adcf756071cb156171a7623d66406d156400438ea01",
+        "bytes": 885,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good35"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch036",
+        "path": "MathFleet/W406/LucasArithmetic/Batch036.lean",
+        "sha256": "68183f40054a07e257e2ae5c4d150e49e3cc7f85607c7a9892c0fa0d8668402a",
+        "bytes": 915,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good36"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch037",
+        "path": "MathFleet/W406/LucasArithmetic/Batch037.lean",
+        "sha256": "35cabdb99742175995fb7833c400780dde221e3bedcafaa113efb26136a6a914",
+        "bytes": 934,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good37"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch038",
+        "path": "MathFleet/W406/LucasArithmetic/Batch038.lean",
+        "sha256": "bacbe326492ab5425935ee37b936c15c6418d747d18d53f1df61b9cd5e3c2b70",
+        "bytes": 917,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good38"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch039",
+        "path": "MathFleet/W406/LucasArithmetic/Batch039.lean",
+        "sha256": "8cb0c220f1a9ce6e51a541d8a0528a09f5f0a73ebde7265e2ff1c94e300de6c5",
+        "bytes": 916,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good39"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch040",
+        "path": "MathFleet/W406/LucasArithmetic/Batch040.lean",
+        "sha256": "f14fc81d42e334298d7ea0ff0753e034ac7d0de9baa3d521b3bfd3d51373a2c3",
+        "bytes": 895,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good40"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch041",
+        "path": "MathFleet/W406/LucasArithmetic/Batch041.lean",
+        "sha256": "dfc83621e0d938c14ba3c526ff85efb225bc0371b4bea8188bbf547954b961aa",
+        "bytes": 949,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good41"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch042",
+        "path": "MathFleet/W406/LucasArithmetic/Batch042.lean",
+        "sha256": "f43f06b0f039de6bcbe8513c675812deb76a85d63e11a06f375627021d3f297b",
+        "bytes": 924,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good42"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch043",
+        "path": "MathFleet/W406/LucasArithmetic/Batch043.lean",
+        "sha256": "56019d74a1e8ec3b94a3f120b50119294b68d91771dde26bdc4cbe306ebc0ff1",
+        "bytes": 926,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good43"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch044",
+        "path": "MathFleet/W406/LucasArithmetic/Batch044.lean",
+        "sha256": "28d78a33b598b49ee44f040b7f9a989ee47417f1b92881b48a9b74cc370657ac",
+        "bytes": 933,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good44"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch045",
+        "path": "MathFleet/W406/LucasArithmetic/Batch045.lean",
+        "sha256": "029690e8c5d4fe7751ba658d01fdc6cfa84001b7e8db9a0f19276d56ccf40df4",
+        "bytes": 941,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good45"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch046",
+        "path": "MathFleet/W406/LucasArithmetic/Batch046.lean",
+        "sha256": "8e8cdc55e8bb1cfb024e0a1e841e44be0aac00fea496f553471326bf213d2e95",
+        "bytes": 946,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good46"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch047",
+        "path": "MathFleet/W406/LucasArithmetic/Batch047.lean",
+        "sha256": "6cb59447861e36978346fc475eec2ca4f8caad406ff4931fc03c8089cb04b719",
+        "bytes": 948,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good47"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch048",
+        "path": "MathFleet/W406/LucasArithmetic/Batch048.lean",
+        "sha256": "47bb2dd349e93476a5d876128368cdc1bcbeea3f0b81cc4d61a84a3daf493e09",
+        "bytes": 958,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good48"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch049",
+        "path": "MathFleet/W406/LucasArithmetic/Batch049.lean",
+        "sha256": "b1a578328b56abb77b8a3e2d73e54f53bbf4dc57ff3dcb25d10e1c6dff474f79",
+        "bytes": 966,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good49"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch050",
+        "path": "MathFleet/W406/LucasArithmetic/Batch050.lean",
+        "sha256": "4f1d51948a0e3a6ad386792cf7f29ce410ebcc1445393ba7c8c133e4ffd541fc",
+        "bytes": 976,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good50"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch051",
+        "path": "MathFleet/W406/LucasArithmetic/Batch051.lean",
+        "sha256": "d640101dcbd4831db2ea7ee2395fce95fce1a79440210c6f581a6c932571553c",
+        "bytes": 955,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good51"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch052",
+        "path": "MathFleet/W406/LucasArithmetic/Batch052.lean",
+        "sha256": "566f0c0673ca2ffb728d339788faf0a3e569713e6e74e90c151d244f71b021fc",
+        "bytes": 953,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good52"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch053",
+        "path": "MathFleet/W406/LucasArithmetic/Batch053.lean",
+        "sha256": "ba5a14d779a3d111dfe6def713215c1b21fcfcc99dfea3651d6b1a0d3f949974",
+        "bytes": 980,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good53"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch054",
+        "path": "MathFleet/W406/LucasArithmetic/Batch054.lean",
+        "sha256": "845f28474fc8f8bb36efcf36c966e941953d07ce0908fbcca7ae1cbad4f890db",
+        "bytes": 1008,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good54"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch055",
+        "path": "MathFleet/W406/LucasArithmetic/Batch055.lean",
+        "sha256": "cb5d6c593b2fa1048d9a339e30afc64efba5167d28264765a14458e402c13ea9",
+        "bytes": 1007,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good55"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch056",
+        "path": "MathFleet/W406/LucasArithmetic/Batch056.lean",
+        "sha256": "c4c0e29419e155a28d0b9ffb8838ba604954613be4cb3b2ec11c3c55dd8932d9",
+        "bytes": 1026,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good56"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch057",
+        "path": "MathFleet/W406/LucasArithmetic/Batch057.lean",
+        "sha256": "f7e3be039029efc4cd1b0dcf8493e41b47891f8945772a017047e2bdb18c1431",
+        "bytes": 1019,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good57"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch058",
+        "path": "MathFleet/W406/LucasArithmetic/Batch058.lean",
+        "sha256": "c8bf469770c2904f5889cf241f4623551aed688090326dbb904f3e6da529af39",
+        "bytes": 1000,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good58"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch059",
+        "path": "MathFleet/W406/LucasArithmetic/Batch059.lean",
+        "sha256": "0f583a5f51efe1e55c69db623160604711e1747b18414fef79817e155a67fac7",
+        "bytes": 1033,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good59"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch060",
+        "path": "MathFleet/W406/LucasArithmetic/Batch060.lean",
+        "sha256": "fb79069f58301b1901de8e6979c7618a1026d56883fdef6dfc6d1edfe3feb510",
+        "bytes": 1035,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good60"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch061",
+        "path": "MathFleet/W406/LucasArithmetic/Batch061.lean",
+        "sha256": "9d81e6eeae9071f72dd05215bba9df00759ccc688c56c8c88687d55272f6a305",
+        "bytes": 1052,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good61"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch062",
+        "path": "MathFleet/W406/LucasArithmetic/Batch062.lean",
+        "sha256": "4d9beae3f839ddb60f1ec573d717b2b5252d619d01ab13b826eab30aa88a65d9",
+        "bytes": 1059,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good62"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch063",
+        "path": "MathFleet/W406/LucasArithmetic/Batch063.lean",
+        "sha256": "03e8a37d31992d7a085e8701c372cffa8c2097f9f5051779cb36cf27c1b30186",
+        "bytes": 1062,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good63"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch064",
+        "path": "MathFleet/W406/LucasArithmetic/Batch064.lean",
+        "sha256": "7435c1c21c173830dc0cf9a236eb2caaa75209a3ce5ab9bfc106cd6878e88230",
+        "bytes": 1087,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good64"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Batch065",
+        "path": "MathFleet/W406/LucasArithmetic/Batch065.lean",
+        "sha256": "be6ff80a1cf885f53e2d472403e90d74de6b555d3fba8b7be958d52a6f38720e",
+        "bytes": 586,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Core"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.good65"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.All",
+        "path": "MathFleet/W406/LucasArithmetic/All.lean",
+        "sha256": "cf236d3b91c850d1907c254526f9c4e980e32726f705c6c6b890e1eed431ef68",
+        "bytes": 6649,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.Batch000",
+          "MathFleet.W406.LucasArithmetic.Batch001",
+          "MathFleet.W406.LucasArithmetic.Batch002",
+          "MathFleet.W406.LucasArithmetic.Batch003",
+          "MathFleet.W406.LucasArithmetic.Batch004",
+          "MathFleet.W406.LucasArithmetic.Batch005",
+          "MathFleet.W406.LucasArithmetic.Batch006",
+          "MathFleet.W406.LucasArithmetic.Batch007",
+          "MathFleet.W406.LucasArithmetic.Batch008",
+          "MathFleet.W406.LucasArithmetic.Batch009",
+          "MathFleet.W406.LucasArithmetic.Batch010",
+          "MathFleet.W406.LucasArithmetic.Batch011",
+          "MathFleet.W406.LucasArithmetic.Batch012",
+          "MathFleet.W406.LucasArithmetic.Batch013",
+          "MathFleet.W406.LucasArithmetic.Batch014",
+          "MathFleet.W406.LucasArithmetic.Batch015",
+          "MathFleet.W406.LucasArithmetic.Batch016",
+          "MathFleet.W406.LucasArithmetic.Batch017",
+          "MathFleet.W406.LucasArithmetic.Batch018",
+          "MathFleet.W406.LucasArithmetic.Batch019",
+          "MathFleet.W406.LucasArithmetic.Batch020",
+          "MathFleet.W406.LucasArithmetic.Batch021",
+          "MathFleet.W406.LucasArithmetic.Batch022",
+          "MathFleet.W406.LucasArithmetic.Batch023",
+          "MathFleet.W406.LucasArithmetic.Batch024",
+          "MathFleet.W406.LucasArithmetic.Batch025",
+          "MathFleet.W406.LucasArithmetic.Batch026",
+          "MathFleet.W406.LucasArithmetic.Batch027",
+          "MathFleet.W406.LucasArithmetic.Batch028",
+          "MathFleet.W406.LucasArithmetic.Batch029",
+          "MathFleet.W406.LucasArithmetic.Batch030",
+          "MathFleet.W406.LucasArithmetic.Batch031",
+          "MathFleet.W406.LucasArithmetic.Batch032",
+          "MathFleet.W406.LucasArithmetic.Batch033",
+          "MathFleet.W406.LucasArithmetic.Batch034",
+          "MathFleet.W406.LucasArithmetic.Batch035",
+          "MathFleet.W406.LucasArithmetic.Batch036",
+          "MathFleet.W406.LucasArithmetic.Batch037",
+          "MathFleet.W406.LucasArithmetic.Batch038",
+          "MathFleet.W406.LucasArithmetic.Batch039",
+          "MathFleet.W406.LucasArithmetic.Batch040",
+          "MathFleet.W406.LucasArithmetic.Batch041",
+          "MathFleet.W406.LucasArithmetic.Batch042",
+          "MathFleet.W406.LucasArithmetic.Batch043",
+          "MathFleet.W406.LucasArithmetic.Batch044",
+          "MathFleet.W406.LucasArithmetic.Batch045",
+          "MathFleet.W406.LucasArithmetic.Batch046",
+          "MathFleet.W406.LucasArithmetic.Batch047",
+          "MathFleet.W406.LucasArithmetic.Batch048",
+          "MathFleet.W406.LucasArithmetic.Batch049",
+          "MathFleet.W406.LucasArithmetic.Batch050",
+          "MathFleet.W406.LucasArithmetic.Batch051",
+          "MathFleet.W406.LucasArithmetic.Batch052",
+          "MathFleet.W406.LucasArithmetic.Batch053",
+          "MathFleet.W406.LucasArithmetic.Batch054",
+          "MathFleet.W406.LucasArithmetic.Batch055",
+          "MathFleet.W406.LucasArithmetic.Batch056",
+          "MathFleet.W406.LucasArithmetic.Batch057",
+          "MathFleet.W406.LucasArithmetic.Batch058",
+          "MathFleet.W406.LucasArithmetic.Batch059",
+          "MathFleet.W406.LucasArithmetic.Batch060",
+          "MathFleet.W406.LucasArithmetic.Batch061",
+          "MathFleet.W406.LucasArithmetic.Batch062",
+          "MathFleet.W406.LucasArithmetic.Batch063",
+          "MathFleet.W406.LucasArithmetic.Batch064",
+          "MathFleet.W406.LucasArithmetic.Batch065"
+        ],
+        "theorem": "MathFleet.W406.LucasScalars.all_correct"
+      },
+      {
+        "module": "MathFleet.W406.LucasArithmetic.Primality",
+        "path": "MathFleet/W406/LucasArithmetic/Primality.lean",
+        "sha256": "9545896f0f02f800f00096045b10d5350d2d723c33084555a12597dc8a2f0dd0",
+        "bytes": 478476,
+        "imports": [
+          "MathFleet.W406.LucasArithmetic.All",
+          "MathFleet.W406.LucasArithmetic.PrimalityAPI"
+        ],
+        "theorem": "MathFleet.W406.RetainedPrimeCertificates.prime_of_mem"
+      }
+    ]
+  },
+  "accepted_module_count": 1,
+  "complete": false,
+  "rss_measurement": "The original driver reports zero when /proc is unavailable on Windows.",
+  "files": {
+    "Core.json": "{\n  \"observed_utc\": \"2026-12-07T09:54:22.397687+00:00\",\n  \"module\": \"MathFleet.W406.LucasArithmetic.Core\",\n  \"source_sha256\": \"c8ee6d16a0fd0f4b7233de6a2c323c2b1f1cf6d3ca237f0b082d499e2f6c0376\",\n  \"compiler_sha256\": \"af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d\",\n  \"lean_version\": \"Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n  \"dependency_objects\": {},\n  \"command\": [\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\lean-native\\\\lean-4.33.1-windows\\\\bin\\\\lean.exe\",\n    \"-j\",\n    \"1\",\n    \"-M\",\n    \"512\",\n    \"--root=D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\",\n    \"-DwarningAsError=true\",\n    \"-o\",\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\\\\MathFleet\\\\W406\\\\LucasArithmetic\\\\Core.olean\",\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\\\\MathFleet\\\\W406\\\\LucasArithmetic\\\\Core.lean\"\n  ],\n  \"environment\": {\n    \"LEAN_PATH\": \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\Cli\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\batteries\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\Qq\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\aesop\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\proofwidgets\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\importGraph\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\LeanSearchClient\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\plausible\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\mathlib\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean;d:\\\\a\\\\math-work\\\\math-work\\\\lean-native\\\\lean-4.33.1-windows\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\lean-native\\\\lean-4.33.1-windows\\\\lib\\\\lean\"\n  },\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\",\n  \"memory_limit_mib\": 512,\n  \"wall_limit_seconds\": 900,\n  \"wall_seconds\": 1.281000000000006,\n  \"observed_peak_rss_kib\": 0,\n  \"exit\": 0,\n  \"timed_out\": false,\n  \"stdout\": \"\",\n  \"axioms\": null,\n  \"accepted\": true,\n  \"output_sha256\": \"8e9130489b49e41980cabbf1740db3b010262832f6ab90c9d046dc2494542620\"\n}\n",
+    "Core.log": "",
+    "PrimalityAPI.json": "{\n  \"observed_utc\": \"2026-12-07T09:54:30.425135+00:00\",\n  \"module\": \"MathFleet.W406.LucasArithmetic.PrimalityAPI\",\n  \"source_sha256\": \"6f583a69b9cfb9329b772eb0c4952aa3098e540c5d08540dfadb6da22f062b2e\",\n  \"compiler_sha256\": \"af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d\",\n  \"lean_version\": \"Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n  \"dependency_objects\": {\n    \"Mathlib.NumberTheory.LucasPrimality\": \"b7304a0268cfc8a35d735d4c2b073c2708288b6f8fc110a9f9d411332bbbfbb8\",\n    \"MathFleet.W406.LucasArithmetic.Core\": \"8e9130489b49e41980cabbf1740db3b010262832f6ab90c9d046dc2494542620\"\n  },\n  \"command\": [\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\lean-native\\\\lean-4.33.1-windows\\\\bin\\\\lean.exe\",\n    \"-j\",\n    \"1\",\n    \"-M\",\n    \"1024\",\n    \"--root=D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\",\n    \"-DwarningAsError=true\",\n    \"-o\",\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\\\\MathFleet\\\\W406\\\\LucasArithmetic\\\\PrimalityAPI.olean\",\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\\\\MathFleet\\\\W406\\\\LucasArithmetic\\\\PrimalityAPI.lean\"\n  ],\n  \"environment\": {\n    \"LEAN_PATH\": \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\Cli\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\batteries\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\Qq\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\aesop\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\proofwidgets\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\importGraph\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\LeanSearchClient\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\plausible\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\packages\\\\mathlib\\\\.lake\\\\build\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean;d:\\\\a\\\\math-work\\\\math-work\\\\lean-native\\\\lean-4.33.1-windows\\\\lib\\\\lean;D:\\\\a\\\\math-work\\\\math-work\\\\lean-native\\\\lean-4.33.1-windows\\\\lib\\\\lean\"\n  },\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\",\n  \"memory_limit_mib\": 1024,\n  \"wall_limit_seconds\": 1800,\n  \"wall_seconds\": 8.0,\n  \"observed_peak_rss_kib\": 0,\n  \"exit\": 1,\n  \"timed_out\": false,\n  \"stdout\": \"D:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\\\\MathFleet\\\\W406\\\\LucasArithmetic\\\\PrimalityAPI.lean:67:9: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\\nD:\\\\a\\\\math-work\\\\math-work\\\\lucas-native\\\\MathFleet\\\\W406\\\\LucasArithmetic\\\\PrimalityAPI.lean:67:42: error: Tactic `rcases` failed: `x\\u271d : ?m.3` is not an inductive datatype\\n'MathFleet.W406.PrimeCertificates.certify_of_checks' depends on axioms: [propext, sorryAx]\\n\",\n  \"axioms\": [\n    \"propext\",\n    \"sorryAx\"\n  ],\n  \"accepted\": false,\n  \"output_sha256\": null\n}\n",
+    "PrimalityAPI.log": "D:\\a\\math-work\\math-work\\lucas-native\\MathFleet\\W406\\LucasArithmetic\\PrimalityAPI.lean:67:9: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nD:\\a\\math-work\\math-work\\lucas-native\\MathFleet\\W406\\LucasArithmetic\\PrimalityAPI.lean:67:42: error: Tactic `rcases` failed: `x\u271d : ?m.3` is not an inductive datatype\n'MathFleet.W406.PrimeCertificates.certify_of_checks' depends on axioms: [propext, sorryAx]\n"
+  }
+}
