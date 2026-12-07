@@ -62,7 +62,7 @@ jobs:
           export LEAN_PATH="$PWD:$LEAN_PATH"
           sha256sum Mann*.lean ThirtyStar*.lean CyclotomicIntegralTransfer.lean ThreePrime*.lean | tee source-sha256.txt
           : > kernel.log
-          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact; do
+          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact ThreePrimeRawArm ThreePrimeMirror ThreePrimeUniversalArms ThreePrimeIntegralArms; do
             lean -j1 -o "$M.olean" "$M.lean" > "$M.log" 2>&1 || { cat "$M.log" | tee -a kernel.log; exit 1; }
             cat "$M.log" | tee -a kernel.log
           done
@@ -74,6 +74,7 @@ jobs:
           grep -F 'Erdos132.SectorStar.mirror_or_thirtieth' kernel.log
           grep -F 'Erdos132.StarEight.classified' kernel.log
           grep -F 'Erdos132.ThreePrimeBalance.from_integral_units' kernel.log
+          grep -F 'Erdos132.ThreePrimeBalance.no_three_integral_continuations' kernel.log
           if grep -E 'sorryAx|warning:|error:' kernel.log; then exit 1; fi
           sha256sum Mann*.olean ThirtyStar*.olean CyclotomicIntegralTransfer.olean ThreePrime*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
