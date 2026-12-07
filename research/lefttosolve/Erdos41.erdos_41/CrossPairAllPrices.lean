@@ -37,9 +37,9 @@ theorem cofinal {P : Nat → Prop} (B : Unique P) (f : Nat → Nat)
   have gain : p*(s+1)^3<w*s := calc
     p*(s+1)^3 = (p*(s+1)^2)*(s+1) := by
       simp only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul]
-      ac_rfl
+      simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
     _ ≤ (p*(s+1)^2)*(2*s) := Nat.mul_le_mul_left _ (by omega)
-    _ = (2*p*(s+1)^2)*s := by ac_rfl
+    _ = (2*p*(s+1)^2)*s := by simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
     _ < w*s := Nat.mul_lt_mul_of_pos_right large pos
   exact ⟨s,late,by omega⟩
 
