@@ -1,0 +1,17 @@
+import WilsonPlaquetteObservable
+import WilsonHolonomy
+import WilsonFiniteMoments
+import WilsonPlaquetteFluctuation
+#print axioms W9061591.WilsonConstruction.plaquette_from_corners
+#print axioms W9061591.WilsonConstruction.plaquetteTrace_identity
+#print axioms W9061591.WilsonConstruction.nontrivial_image_of_simple
+#print axioms W9061591.WilsonConstruction.plaquette_singleLink
+#print axioms W9061591.WilsonConstruction.plaquette_surjective
+#print axioms W9061591.WilsonConstruction.actual_holonomy_nonconstant
+#print axioms W9061591.WilsonFinite.prior_ac_law
+#print axioms W9061591.WilsonFinite.law_ac_prior
+#print axioms W9061591.WilsonFinite.law_open_positive
+#print axioms W9061591.WilsonFinite.law_has_full_support
+#print axioms W9061591.WilsonFinite.integrable_moment
+#print axioms W9061591.WilsonFinite.squared_fluctuation_pos
+#print axioms W9061591.WilsonFinite.plaquette_fluctuation_pos

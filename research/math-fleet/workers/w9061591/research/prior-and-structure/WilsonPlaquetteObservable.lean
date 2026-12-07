@@ -53,7 +53,8 @@ theorem plaquette_from_corners {g : GaugeGroup} {l : ℕ+} (x : Site l) (i j : A
     rw [reduce_add,reduce_single,reduce_single]
     ac_rfl
   have hij : x + Pi.single i 1 + Pi.single j 1 ∈ sites := by
-    simpa only [cross] using mem (Pi.single i 1 + Pi.single j 1) (by simp [corners])
+    rw [← cross]
+    exact mem (Pi.single i 1 + Pi.single j 1) (by simp [corners])
   have hji : x + Pi.single j 1 + Pi.single i 1 ∈ sites := by
     rwa [add_right_comm x]
   have h1 := agree (x,i) hx hi
@@ -73,7 +74,9 @@ noncomputable def plaquetteTrace (g : GaugeGroup) (i j : Axis) : LocalObservable
     rw [WilsonGauge.plaquette_transform,WilsonGauge.trace_conjugate]
   localSupport := by
     refine ⟨corners i j, ?_⟩
-    intro N p x U V same
+    intro N p x
+    dsimp only
+    intro U V same
     rw [plaquette_from_corners x i j U V same]
 
 theorem plaquetteTrace_identity (g : GaugeGroup) (i j : Axis) (N p : ℕ)
