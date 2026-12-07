@@ -81,6 +81,28 @@ theorem vanishing_fibers {K I : Type*} [Field K] [CharZero K] [Fintype I]
       have a2 := ih (s \ q) rlt ((Finset.card_le_card rsub).trans len) zr
       rw [← Finset.sum_sdiff sub, a1, a2, zero_add]
 
+/-- Actual row sums agree separately on each powered tag, for possibly
+different row sizes. The minus sign is a rational coefficient in the relation. -/
+theorem row_sums {K I J : Type*} [Field K] [CharZero K] [Fintype I] [Fintype J]
+    {n : ℕ} (hn : 0<n) {z : K} (hz : IsPrimitiveRoot z n)
+    (L : I → K) (R : J → K) (lr : ∀ i,L i^n=1) (rr : ∀ j,R j^n=1)
+    (h : (∑ i,L i)=∑ j,R j) (t : ℕ) (count : Fintype.card I+Fintype.card J≤t) (v : K) :
+    (∑ i,if L i^primeProduct t=v then L i else 0) =
+      ∑ j,if R j^primeProduct t=v then R j else 0 := by
+  let x : I ⊕ J → K := Sum.elim L R
+  let a : I ⊕ J → ℚ := Sum.elim (fun _ => 1) (fun _ => -1)
+  have roots (i) : x i ^ n = 1 := by cases i with
+    | inl k => exact lr k
+    | inr k => exact rr k
+  have eq : (∑ i, (a i : K) * x i) = 0 := by simp [a,x,Fintype.sum_sum_type,h]
+  have fiber := vanishing_fibers hn hz x roots a t v univ (by simpa using count) eq
+  have neg (j : J) : (if R j ^ primeProduct t = v then -R j else 0) =
+      -(if R j ^ primeProduct t = v then R j else 0) := by split <;> simp_all
+  simp only [a,x,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,
+    Rat.cast_one,Rat.cast_neg,neg_one_mul,one_mul,neg,Finset.sum_neg_distrib] at fiber
+  exact sub_eq_zero.mp (by simpa [sub_eq_add_neg] using fiber)
+
 end Erdos132.Mann
 
 #print axioms Erdos132.Mann.vanishing_fibers
+#print axioms Erdos132.Mann.row_sums

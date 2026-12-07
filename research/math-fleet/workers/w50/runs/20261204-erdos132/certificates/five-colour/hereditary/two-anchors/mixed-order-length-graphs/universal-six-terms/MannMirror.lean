@@ -15,21 +15,8 @@ private theorem rows {K : Type*} [Field K] [CharZero K]
     (total : (∑ i, L i) = ∑ j, R j) (v : K) :
     (∑ i, if L i ^ 210 = v then L i else 0) =
     ∑ j, if R j ^ 210 = v then R j else 0 := by
-  let x : Fin 4 ⊕ Fin 4 → K := Sum.elim L R
-  let a : Fin 4 ⊕ Fin 4 → ℚ := Sum.elim (fun _ => 1) (fun _ => -1)
-  have roots (i) : x i ^ n = 1 := by cases i with
-    | inl k => exact lr k
-    | inr k => exact rr k
-  have eq : (∑ i, (a i : K) * x i) = 0 := by
-    simp [a,x,Fintype.sum_sum_type,total]
-  have v8 := Mann.vanishing_fibers hn hz x roots a 8 v univ
-    (by simp) eq
-  have p8 : Mann.primeProduct 8 = 210 := by decide
-  have neg (j : Fin 4) : (if R j ^ 210 = v then -R j else 0) =
-      -(if R j ^ 210 = v then R j else 0) := by split <;> simp_all
-  simp only [a,x,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,
-    Rat.cast_one,Rat.cast_neg,neg_one_mul,one_mul,p8,neg,Finset.sum_neg_distrib] at v8
-  exact sub_eq_zero.mp (by simpa [sub_eq_add_neg] using v8)
+  have eq : Mann.primeProduct 8=210 := by decide
+  simpa only [eq] using Mann.row_sums hn hz L R lr rr total 8 (by simp) v
 
 /-- If the first seven powers are different, the two nonzero four-term rows
 must have reversed pairing at the first two entries. -/
