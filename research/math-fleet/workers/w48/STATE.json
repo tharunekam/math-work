@@ -184,7 +184,13 @@
       "checker": "research/lefttosolve/Erdos41.erdos_41/fixed_prefix_frontier.py",
       "receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/fixed-prefix-frontier.txt",
       "commit": "852396e05fe0f45a93b2d9a1e50edafceddbd88c",
-      "result": "Above the unique depth-14 optimizer, cost 1 allows three 18-point rows and no 19-point row. The optimal 19-point cost for that prefix is 5090/4913 by exhaustive integer search and witness validation. The bitset soundness lemma is kernel checked and the composed formal bound is in progress."
+      "result": "Above the unique depth-14 optimizer, cost 1 allows three 18-point rows and no 19-point row. The optimal 19-point cost for that prefix is 5090/4913 by exhaustive integer search and witness validation. The bitset soundness lemma is kernel checked and the composed formal bound is in progress.",
+      "kernel_replay": {
+        "source": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+        "run": 47783125945,
+        "job": 146506665253,
+        "scope": "Fixed depth-fourteen minimizer only. Hosted dependency closure requested; no completed verdict at checkpoint."
+      }
     },
     "collision_distance_kernel": {
       "commit": "0c6c25f912fd6345a20dd24f570188122f394759",
@@ -430,7 +436,23 @@
       "coefficient_one_horizon": "2^88",
       "rounded_receipt": "1a040d40b32b8cc00605a5e3182681b6faa8b031",
       "consecutive_blocks_receipt": "053138650e6a57c181443239ac4d5897d39747cd",
-      "statement": "In every increasing B3 sequence a prefix of length N ≥ 2252937086318400 contains floor(N/2048)+1 consecutive one-based ranks j with a(j)>j^3. The exact upstream Boolean adapter is tracked separately; all natural D are still required."
+      "statement": "In every increasing B3 sequence a prefix of length N ≥ 2252937086318400 contains floor(N/2048)+1 consecutive one-based ranks j with a(j)>j^3. The exact upstream Boolean adapter is tracked separately; all natural D are still required.",
+      "native_rank75000": {
+        "commit": "6ff722470f6cd2fe62e4538fe5a7f026165aa498",
+        "certificate": "TaperedUnitHorizon.md",
+        "statement": "A 75,000-site ordinary B3 row cannot meet all one-based unit cubic deadlines. Exact integer comparison has 482 ppm margin. The full Lean reduction for these parameters is pending."
+      },
+      "native_moving_windows": {
+        "commit": "6f6efaff6fd15ca3f3abab49416130cf730a9470",
+        "certificate": "ClampedCubicWindows.md",
+        "test": "verify_clamped_cubic_windows.js",
+        "independent_replay": 47783125945,
+        "statement": "For m>=16384, every [m,126m] has floor(m/301)+1 consecutive unit-cubic violations and [m,111m] has floor(m/3001)+1. For m>=65536 the first window has floor(m/151)+1. Exact native arithmetic and a proof for all integer dilations; full integration pending."
+      },
+      "original_signature_replays": [
+        47777507579,
+        47783163582
+      ]
     }
   }
 }
