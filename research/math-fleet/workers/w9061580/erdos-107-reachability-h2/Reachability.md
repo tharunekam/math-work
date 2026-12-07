@@ -1,6 +1,6 @@
 # The remaining reachability step for Erdős 107
 
-Under the hypotheses of the hosted H2 statement, a terminal pair of a negative five-chain reaches a terminal pair of a positive four-chain. Here the labels are 0 through 14, and reachability uses exactly the three edge families in H2. The proof below reduces a hypothetical failure to a sixteen-label sign table and discharges that finite obstruction. [Exact hosted statement](https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2)
+Under the hypotheses of the hosted H2 statement, a terminal pair of a negative five-chain reaches a terminal pair of a positive four-chain. Here the labels are 0 through 14, and reachability uses exactly the three edge families in H2. The proof below reduces a hypothetical failure to a sixteen-label sign table and discharges that finite obstruction. [Exact hosted statement](https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2)
 
 ## Extending a hypothetical counterexample
 
@@ -19,3 +19,11 @@ Partition by the fourteen signs O(i,i+1,i+2). Three consecutive positives give a
 A deterministic conflict-driven search produces a refutation in every case. A separate implementation verifies each new clause by adding its negation as assumptions and using only Boolean unit propagation. It accepts a case only after verifying an empty clause. The 990 cases required 118,405 conflicts in total, and the hardest required 2,619. The per-case receipt records the mask, conflicts, decisions, number of literal occurrences in the refutation and checker propagation count. Traces are regenerated one case at a time.
 
 Run `node verify.mjs` for all cases, or `node verify.mjs START END` for the half-open range of zero-based case indices. This package is a reproducible mathematical certificate for the stated H2 implication. Formal site acceptance is tracked separately.
+
+## Unrestricted resolution proof
+
+The archive in `global-resolution/` proves an empty clause from the original 26,849 clauses alone. For each case we restored literals removed during restriction, replayed every resolution against the original clauses, and kept the resulting globally valid clause. Some cases were already covered by an earlier clause. In total, 919 case conclusions and a final unconditioned proof suffice. The independent checker reconstructs every clause with two integer bit masks. It checks each parent reference, requires exactly one opposite literal per binary resolution, validates each weakening, and compares each packet's last clause with its advertised result. It checks that the final result is empty and that the complete archive agrees with the manifest.
+
+Run `node global-resolution/replay.mjs`. The complete replay comprised 105,818 rows, 4,262,938 binary resolutions, 28,742 added weakening literals, and 9,006,632 proof bytes across 30 parts. The SHA-256 of the concatenated binary is `744cbdf1d49749c7c495bf31b264a9515e02dbf82b7a363276dfd015f6a165db`. A fifteen-label model, independently checked directly against the chain definitions, is included in `check-sharp-15.mjs`.
+
+The semantic Lean source and closed-form atom numbering in `lean/` are formalization work in progress. The numerical and mathematical receipts above do not record a Lean checker or site decision.
