@@ -32,7 +32,7 @@ private theorem lift_good (p : ℕ) [Fact p.Prime] (c b : ℤ) (z r : ZMod p)
     apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp
     push_cast [derivative]
     rw [hA,hX]
-    simp [hs]
+    simp [← sub_eq_add_neg, hs]
   obtain ⟨d,hd⟩ := hd
   obtain ⟨e,he⟩ := hx
   obtain ⟨w,_,v,_,hv⟩ := lift_cubic 1 0 (-1) (p:ℤ) (c-b*R^2) X A d e hd he k
