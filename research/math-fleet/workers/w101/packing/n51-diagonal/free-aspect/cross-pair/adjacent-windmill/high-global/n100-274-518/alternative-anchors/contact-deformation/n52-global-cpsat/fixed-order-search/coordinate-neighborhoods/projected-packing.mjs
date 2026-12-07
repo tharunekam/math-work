@@ -3,7 +3,11 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
   const range=(a,b)=>{a=Math.max(0,a);b=Math.min(side-1,b);return b<a?0n:((1n<<BigInt(b-a+1))-1n)<<BigInt(a)};
   const size=(i,r,axis)=>labels[i]+(axis===0?r:1-r);
   const n=labels.length, top=1n<<BigInt(side), limit=(top<<1n)-1n;
-  const crosses=Array.from({length:side+1},(_,len)=>Array.from({length:side},(_,pos)=>range(pos-len+1,pos)));
+  const crosses = [];
+  for (const length of new Set(labels.flatMap(k => [k, k + 1]))) {
+    crosses[length] = Array.from({length:side}, (_,pos) => range(pos - length + 1,pos));
+  }
+  const tileBits = labels.map((_,i) => 1n << BigInt(i));
   const domains=[0,1].map(axis=>labels.map((k,i)=>[0,1].map(r=>range(hints[i][axis+1]-radius,
     Math.min(hints[i][axis+1]+radius,side-size(i,r,axis))))));
   if (options.initialDomains) {
@@ -64,13 +68,13 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
       incoming[p+span].push([p,i,r]);
     }
   }
-  const reachable=new Uint8Array(side+1),avoidable=new Uint32Array(side+1);
+  const reachable=new Uint8Array(side+1),avoidable=Array(side+1).fill(0n);
   reachable[0]=1;
-  avoidable[0]=n===32?0xffffffff:(2**n-1)>>>0;
+  avoidable[0]=(1n << BigInt(n)) - 1n;
   for (let end=1;end<=side;end++) {
     for (const [start,i] of incoming[end]) if (reachable[start]) {
       reachable[end]=1;
-      avoidable[end]|=avoidable[start]&~(1<<i);
+      avoidable[end]|=avoidable[start]&~tileBits[i];
     }
   }
   if (!reachable[side]) return {feasible:false};
@@ -91,10 +95,10 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
     const transverse=1-axis;
     const canCover=labels.map((_,i)=>[0,1].map(r=>
       Boolean(domains[axis][i][r]&crosses[size(i,r,axis)][line]) && Boolean(domains[transverse][i][r])));
-    let firstMask=0,secondMask=0;
+    let firstMask=0n,secondMask=0n;
     for(let i=0;i<n;i++) {
-      if(canCover[i][0])firstMask|=1<<i;
-      if(canCover[i][1])secondMask|=1<<i;
+      if(canCover[i][0])firstMask|=tileBits[i];
+      if(canCover[i][1])secondMask|=tileBits[i];
     }
     const key=String(firstMask)+"/"+String(secondMask);
     const cache=pathCaches[axis];
@@ -105,7 +109,7 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
   let changed=false;
   for (let i=0;i<n;i++) for(let r=0;r<2;r++) {
     const mask=crosses[size(i,r,axis)][line];
-    const required=(avoidable&(1<<i))===0;
+    const required=(avoidable&tileBits[i])===0n;
     if (required && update(axis,i,r,mask,["mandatoryPathTile",line])) changed=true;
     if (!supports[i][r] && update(axis,i,r,~mask,["noPathEdge",line])) changed=true;
     if (domains[axis][i][r] && !(domains[axis][i][r]&~mask)) {
@@ -196,3 +200,4 @@ function signedCoordinateEdge(axis, cut, attainable) {
   }
   return{status:failure?"excluded":"open",failure,stats,events,domains:domains.map(g=>g.map(p=>p.map(b=>b.toString(16))))};
 }
+
