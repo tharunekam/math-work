@@ -1,0 +1,61 @@
+name: Replay the independent bounded graph intervals in the Lean kernel
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-independent-blocks.yml'
+      - 'research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate/ground/**'
+permissions:
+  contents: read
+jobs:
+  ground:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate/ground/
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate/candidate.lean
+            /research/math-fleet/workers/w402/protected/replay-heartbeat.py
+            /research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1535.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: planner
+          ref: 000734439b2a6131441da40828ee8bf615fa6ec0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+      - name: Compare the latest protected checkpoint using the original planner
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I worker/research/math-fleet/workers/w402/protected/replay-heartbeat.py worker/research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1535.json planner/tools/agent_claims.py result/heartbeat
+      - name: Capture the signed W141 and W402 public responses
+        continue-on-error: true
+        run: python3 -I worker/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate/ground/publications.py result/publication
+      - name: Verify and install the pinned stock compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          curl -fsSL --retry 2 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o lean.tar.zst
+          printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' lean.tar.zst | sha256sum --check
+          test "$(wc -c < lean.tar.zst)" -eq 570405234
+          tar --zstd --exclude='*.a' --exclude='*.ilean' --exclude='*/src/*' -xf lean.tar.zst
+          "$PWD/lean-4.33.1-linux/bin/lean" --version | tee result/lean-version.txt
+          echo "W402_LEAN=$PWD/lean-4.33.1-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Check both calibrations and every original interval independently
+        run: python3 -I worker/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate/ground/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-independent-blocks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
