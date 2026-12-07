@@ -9,15 +9,15 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T02:43:54.241977+00:00",
+  "updated_at": "2026-12-07 06:00:06 UTC",
   "scope": "Full Sun conjecture for the least discriminating modulus of twice an integer power at triangular exponents, in the registered statement. Seek a genuine counterexample or a full affirmative proof.",
   "statement": {
     "path": "statements/oeis-a392775.lean",
     "blob": "77e7938596768aaeee6097867e572fadfe822d9c",
     "base": "f30b72dbd83af17534d56b3c95361a1e9fbe3f60"
   },
-  "cash_prize_elsewhere": "The existing cash-prize target Erd\u0151s 50 remains owned by W28.",
-  "next_action": "Formalize the triangular collisions and analyze the remaining all-base prime-distribution conditions.",
+  "cash_prize_elsewhere": "The existing cash-prize target Erdős 50 remains owned by W28.",
+  "next_action": "Use the verified discriminator and triangular lemmas in the all-base argument, collect the remaining queued auxiliary checks, and continue the infinite prime and limit questions.",
   "operations_claim_commit": "abdc25656949624cde01f66bc015d4000c06ab02",
   "generation": 1,
   "rechecked": {
@@ -29,8 +29,8 @@
     "proof": "research/safe-and-fermat-prime-equivalence.md",
     "verifier": "arithmetic/verify-safe-prime-equivalence.js",
     "replay": "arithmetic/safe-prime-equivalence-replay.json",
-    "equivalence": "a(n)/n\u21924 iff the Fermat primes are finite and the safe primes are infinite with successive ratios tending to 1.",
-    "unconditional_rule": "For n\u22651024 and B(n)<5n\u221210, a(n) is exactly the first eligible safe or Fermat prime B(n).",
+    "equivalence": "a(n)/n→4 iff the Fermat primes are finite and the safe primes are infinite with successive ratios tending to 1.",
+    "unconditional_rule": "For n≥1024 and B(n)<5n−10, a(n) is exactly the first eligible safe or Fermat prime B(n).",
     "original_root_verdict": null
   },
   "small_signed_bases": {
@@ -46,7 +46,7 @@
     "rootLeanVerdict": null,
     "proof": "research/signed-safe-prime-cover.md",
     "certificate": "arithmetic/safe-cover/signed-safe-cover.json",
-    "scope": "Every admissible signed c throughout |c| \u2264 n \u2264 last; base three also at n=2."
+    "scope": "Every admissible signed c throughout |c| ≤ n ≤ last; base three also at n=2."
   },
   "lean_triangular": {
     "request": "lean/request.json",
@@ -58,14 +58,23 @@
     "goal_sha256": "87168e3122267f91deab09952757e8c124c79efcee405c21abd632e5ade3ed81",
     "declaration": "MathFleet.W865.prime_avoids_triangle_difference",
     "universe_count": 0,
-    "status": "submitted_for_auxiliary_kernel_check",
-    "root_verdict": null
+    "status": "standalone_lemma_checked",
+    "root_verdict": null,
+    "run": 47714810230,
+    "receipt": "lean/receipts/47714810230/receipt.json",
+    "source_commit": "f2783166a24ead81bb663c60d54b2cb52edf5d00",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "original_root_verdict": null
   },
   "all_base_limits": {
     "paper": "research/all-signed-base-limit-equivalence.md",
     "finite_parameter_checks": 382200,
     "quantifiers": "Every fixed signed admissible c",
-    "remaining": "Finiteness of Fermat primes, relative safe-prime gaps, and finitely many nonresidue primes of the form 3\u00b72^a+1 for each c.",
+    "remaining": "Finiteness of Fermat primes, relative safe-prime gaps, and finitely many nonresidue primes of the form 3·2^a+1 for each c.",
     "root_verdict": null
   },
   "lean_safe_discriminator": {
@@ -77,8 +86,17 @@
     "goal_sha256": "9c0e35a073802d85acfc7646a82b4fd66a74fe359300f3ea925a33cb5d87581c",
     "declaration": "MathFleet.W865.safe_prime_bounds_leastModulus",
     "universe_count": 0,
-    "status": "submitted_for_auxiliary_kernel_check",
-    "root_verdict": null
+    "status": "standalone_lemma_checked",
+    "root_verdict": null,
+    "run": 47714801343,
+    "receipt": "lean/receipts/47714801343/receipt.json",
+    "source_commit": "b1dbf434b37aa7ff1fbf0937397d2937237f3ef6",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "original_root_verdict": null
   },
   "proth_exponent_lifting": {
     "proof": "research/proth-exponent-lifting/README.md",
@@ -142,8 +160,16 @@
       "declaration": "MathFleet.W865.dyadic_order_bounds_leastModulus",
       "universe_count": 0
     },
-    "status": "submitted_for_auxiliary_kernel_check",
-    "original_root_verdict": null
+    "status": "standalone_lemma_checked",
+    "original_root_verdict": null,
+    "run": 47714750443,
+    "receipt": "lean/receipts/47714750443/receipt.json",
+    "source_commit": "3ae2f7d50c133492c84d0e797ddc0b7ca5760d47",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   "auxiliary_checker_repair": {
     "cause": "The old checkout pin had 39 hexadecimal digits and the adapter used a statement object for another target.",
