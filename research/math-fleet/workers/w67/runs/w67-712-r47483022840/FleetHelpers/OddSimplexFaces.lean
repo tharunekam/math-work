@@ -20,26 +20,29 @@ theorem erase_edges (F : Finset (Finset V)) (r : ℕ) (Q : Finset V) (i : V) :
   · rintro ⟨⟨⟨sub, card⟩, mem⟩, away⟩
     exact ⟨⟨fun j hj => mem_erase.mpr ⟨fun e => away (e ▸ hj), sub hj⟩, card⟩, mem⟩
 
-theorem degree_sum (F : Finset (Finset V)) (r : ℕ) (Q : Finset V) (card : Q.card=r+2) :
-    ∑ i ∈ Q, (edgesOn F r (Q.erase i)).card = 2*(edgesOn F r Q).card := by
+theorem erase_sum (F : Finset (Finset V)) (r : ℕ) (Q : Finset V) :
+    ∑ i ∈ Q, (edgesOn F r (Q.erase i)).card = (Q.card-r)*(edgesOn F r Q).card := by
   classical
   let K := edgesOn F r Q
-  have two (e) (he : e ∈ K) : (Q.filter (fun i => i ∉ e)).card = 2 := by
+  have outside (e) (he : e ∈ K) : (Q.filter (fun i => i ∉ e)).card = Q.card-r := by
     obtain ⟨sub, size⟩ := mem_powersetCard.mp (mem_filter.mp he).1
     have eq : Q.filter (fun i => i ∉ e) = Q \ e := by ext i; simp
-    rw [eq, card_sdiff_of_subset sub, card, size]
-    omega
+    rw [eq, card_sdiff_of_subset sub, size]
   calc
     _ = ∑ i ∈ Q, ∑ e ∈ K, if i ∉ e then 1 else 0 := by
       apply sum_congr rfl
       intro i _
       rw [erase_edges, ← card_filter]
     _ = ∑ e ∈ K, ∑ i ∈ Q, if i ∉ e then 1 else 0 := sum_comm
-    _ = ∑ _e ∈ K, 2 := by
+    _ = ∑ _e ∈ K, (Q.card-r) := by
       apply sum_congr rfl
       intro e he
-      rw [← card_filter, two e he]
+      rw [← card_filter, outside e he]
     _ = _ := by simp [K, Nat.mul_comm]
+
+theorem degree_sum (F : Finset (Finset V)) (r : ℕ) (Q : Finset V) (card : Q.card=r+2) :
+    ∑ i ∈ Q, (edgesOn F r (Q.erase i)).card = 2*(edgesOn F r Q).card := by
+  simpa only [card,show r+2-r=2 by omega] using erase_sum F r Q
 
 theorem degree_cap (F : Finset (Finset V)) (r : ℕ) (P : Finset V) (card : P.card=r+1)
     (safe : ¬F.ContainsCompleteHypergraph r (r+1)) : (edgesOn F r P).card ≤ r := by
