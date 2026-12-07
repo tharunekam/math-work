@@ -7,3 +7,4 @@ import CanonicalEHM
 #print axioms OMA.Erdos601EHM.hasPathOrIndep_of_orderIso
 #print axioms OMA.Erdos601EHM.attach_countable_limit
 #print axioms OMA.Erdos601EHM.hasPathOrIndep_of_countable_limit
+#print axioms OMA.Erdos601EHM.erdos_hajnal_milner_1970_proof

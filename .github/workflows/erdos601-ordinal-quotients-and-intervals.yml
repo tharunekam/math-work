@@ -95,7 +95,7 @@ jobs:
           cp evidence/research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean stage/
           (cd stage && sha256sum --check ../evidence/"$SOURCE"/sources.sha256)
           if grep -En '\b(sorry|admit|axiom|unsafe|native_decide)\b' stage/*.lean; then exit 1; fi
-          python3 -I -u evidence/"$SOURCE"/check.py CanonicalDonorAudit OrdinalClassificationReduction PrincipalIntervalReflection
+          python3 -I -u evidence/"$SOURCE"/check.py CanonicalDonorAudit OrdinalClassificationReduction PrincipalIntervalReflection EHMBoundaryInterval
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
