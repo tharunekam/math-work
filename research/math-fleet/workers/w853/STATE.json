@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T14:52:12Z",
+  "updated_at": "2026-12-07T15:32:54Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -500,6 +500,13 @@
       },
       "original_root_verdict": null,
       "run": 47786026778
+    },
+    "weighted_inversion_energy": {
+      "source": "WeightedInversionEnergy.lean",
+      "run": 47854923985,
+      "head": "26a3fbcfeb6c8cf979a0879f44e90ef29a7558e7",
+      "status": "native auxiliary check queued",
+      "official_root_verdict": null
     }
   },
   "outer_five": {
@@ -2887,7 +2894,7 @@
     "scope": "The worker handling the existing W853 claim is developing the order-31 exact cofactor comparison. Order 29 and order 49 are assigned to separate workers.",
     "code": "research/math-fleet/workers/w853/arithmetic/column-block-capacity/shared-first-minors/all-first-minors.js",
     "original_root_verdict": null,
-    "normal_outer_coverage": "Every first distance 8 through 30, plus second distances 13 through 30 whenever the first distance is at most 7. The two newly completed first-distance sectors use 22 ordinary inner-prefix archives and the prior outer cover.",
+    "normal_outer_coverage": "Every first distance from 3 through 30, and second distances 13 through 30 when the first is 1 or 2. The order-31 (3,1) terminal replay includes two exact two-ended permanents.",
     "low_energy": {
       "largest": 174,
       "assignments": "185103813434992717",
@@ -2913,7 +2920,17 @@
       "lowEnergyStrict": "723722048637066",
       "lowEnergyAudit": "9074a292811678817115a17dc726702221d41a44"
     },
-    "swap_reference_search_run": "https://github.com/tharunekam/math-work/actions/runs/47823894192"
+    "swap_reference_search_run": "https://github.com/tharunekam/math-work/actions/runs/47823894192",
+    "latestUnion": {
+      "directory": "arithmetic/column-block-capacity/shared-first-minors/order31-through-first-three",
+      "transfer": "1aa96dc489a8bb9cfa766e6f09ae49c258e4444e",
+      "wholeSecondPrefixes": 848,
+      "totalSecondPrefixes": 870,
+      "strictWholeCylinders": "258545316230733353705275392000000",
+      "strictLow": "72387271469196687",
+      "openLowInThatUnion": "112716541965796030",
+      "originalRootChecked": false
+    }
   },
   "order29_checkpoint": {
     "path": "arithmetic/column-block-capacity/order29/complete-replay",
@@ -3083,15 +3100,27 @@
     "additionalLowFirstSectors": "In rows 1 through 6, 102 two-distance sectors close by energy and seven more by exact integer duals.",
     "additionalReceipt": "21ffd633202c4a4c628379410b2fb006d816b3fb",
     "currentFrontier": {
-      "directory": "arithmetic/column-block-capacity/order32/heavy-sector-reconciliation",
-      "tree": "46515f7dc287c7ed8c5be315ec4be422cf92d52c",
-      "unresolvedGenuinelyLow": "859103609770629841",
-      "strictGenuinelyLow": "165645060372378000",
-      "strictAll": "8222838654177921958621953109370158",
+      "directory": "arithmetic/column-block-capacity/order32/three-heavy-prefixes",
+      "tree": "dc4ee83e4867df399452178aec60be14c6132d20",
+      "fullyClosedTwoDistancePrefixes": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "strictGenuinelyLow": "252271450836847375",
+      "unresolvedGenuinelyLow": "772477219306160466",
+      "strictAll": "8222838654177922045248343573839533",
       "identity": 1,
-      "highestOpenFirst": 5,
-      "originalRootChecked": false,
-      "independentLowHistogram": "6d2b9cc54a88620ac98d1a876be45fe7615ef353"
+      "originalRootChecked": false
     },
     "firstDistanceCovered": [
       6,
@@ -3100,7 +3129,17 @@
     "certificate": "arithmetic/column-block-capacity/order32/full-and-inner-frontier/true-low-energy-cold-receipt.json",
     "comparisonScope": "partial",
     "proofOfFirstSix": "arithmetic/column-block-capacity/order32/heavy-inner/first-six-one-stock.json",
-    "unresolvedBelowReflectionCapUpperBound": "859103609770629841",
+    "unresolvedBelowReflectionCapUpperBound": "772477219306160466",
     "unresolvedBelowReflectionCapAtPreviousReceipt": "944888395225668650"
+  },
+  "order48": {
+    "directory": "research-notes/asymptotic/order48-high-and-reflection",
+    "tree": "5abba4a82095466b9d6251d71afc28aa8f4114b8",
+    "naturalUpperTrillionths": "1193386972819",
+    "spectralRootsChecked": 48,
+    "strictAllEvenEnergiesAtLeast": 118,
+    "firstShelfLowerTenMillionths": 11944698,
+    "scope": "Partial order 48; the lower positive even energies have a separate ongoing comparison.",
+    "originalRootChecked": false
   }
 }

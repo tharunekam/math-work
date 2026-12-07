@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {lowCounter}=require("./low-counter"),{countEnergies}=require("./energy-histogram");
+const prefixes=[[6,1],[3,1],[1,3]],exact=["11300525195497316","70409978209853342","90700672514157526"];
+const c=lowCounter(32,184);for(let i=0;i<3;i++)assert.equal(String(c.prefix(prefixes[i])),exact[i]);
+const h=countEnergies(32,184,prefixes);assert.equal(h.counts.length,93);let cumulative=0n;for(let i=0;i<93;i++){cumulative+=BigInt(h.counts[i]);assert.equal(cumulative,prefixes.reduce((v,p)=>v+c.prefix(p,2*i),0n));}assert.equal(h.total,"172411175919508184");
+const strict=79860274917339191n+BigInt(h.total),open=1024748670143007842n-1n-strict;
+let f=1n;for(let i=2;i<=31;i++)f*=BigInt(i);
+assert.deepEqual([String(strict),String(open),String(f-1n-open)],["252271450836847375","772477219306160466","8222838654177922045248343573839533"]);
+console.log(JSON.stringify({n:32,cap:184,prefixes,byPrefix:exact,histogram:h.counts,newStrict:h.total,strict:String(strict),identity:"1",open:String(open),allStrict:String(f-open-1n)}));
