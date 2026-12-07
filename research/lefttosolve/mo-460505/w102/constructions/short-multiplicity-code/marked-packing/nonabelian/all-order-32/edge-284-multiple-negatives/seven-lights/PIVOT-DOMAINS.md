@@ -1,0 +1,11 @@
+# Weight-twelve pivots for the six-maximum endpoint
+
+For every [complete maximum-pair board](SIGNED-SIX-MAXIMUM.md), let K be the currently fixed positive support (24–28 points). All fifteen maximum-pair hosts are complete. Their nine nonshort points are ordinary and owned by nonpivot hosts. Since each maximum is adjacent to every other positive mark, both nonshort points of every secant from a maximum to another point of K are likewise owned by nonpivot hosts. Call the union O.
+
+For a prospective pivot z, every remaining short lies in a host through z and its secant to z is entirely contained in that host. No ordinary point in O can lie on such a secant. Hence z must lie outside K, O, every secant of K, and every line joining a point of K to a member of O. The test on all 1,093 projective rays for each of 5,792 board orbits leaves 1,825 pairs (board,z), from only layouts 4 and 5. The unique orbit of layout 7 is eliminated.
+
+A pivot-host projects from z onto a projective line with four axes in PG(5,3). None may have an O-point on its fibre. Three axes must admit physical representatives which, together with z, form a quadrangle (a four-point cap in a plane); no new representative can lie on a secant of the known short set K union {z}. If the projected line contains a member of K its representative is forced. Two known shorts already joined in a nonpivot plane cannot belong to the same pivot-host. No known maximum can share a pivot-host with any other positive mark.
+
+Enumerating every projected line meeting these conditions produces between 130 and 629 individual possibilities for each pair. There must be at least 37 lines, their union must contain at least 148 different axes, and every point of K must have an incident line. Exactly 1,736 pairs pass these necessary tests. The next frontier applies compatible single-maximum stars jointly on the missing weight-three rays.
+
+To reproduce after `replay-signed.py`, regenerate `complete-double-cores.tsv` and `board-orbits.json` from the full board archive or the earlier source, then run `python replay-pivots.py`. The full labelled board table, orbit list, pivot domains and results are serialized losslessly in `physical-frontier.xz.b64`, with lengths and digests next to it.
