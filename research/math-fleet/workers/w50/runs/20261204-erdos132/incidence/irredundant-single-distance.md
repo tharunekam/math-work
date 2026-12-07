@@ -26,6 +26,8 @@ Use two isolated vertices as the origin and the point (1,0) in an orthogonal coo
 
 All marked products have one common value ρ. Indeed u=βᵢβⱼ and v=βₖβₗ on two marked pairs satisfy u²,v²∈F and u−v=(cᵢⱼ−cₖₗ)/(2s)∈F. If u−v≠0 then u+v=(u²−v²)/(u−v)∈F and u∈F, a contradiction. This proves u=v, and ρ∉F.
 
+A direct way to see that only two nonzero heights occur is to fix a marked product uv. If w≠0 had both uw and vw in F, then uv=(uw)(vw)/w² would belong to F. Thus at least one product equals ρ=uv, forcing w=v or w=u.
+
 On the nonzero heights use the equivalence relation βᵢ/βⱼ∈F. Since βⱼ²∈F×, this is equivalent to βᵢβⱼ∈F. Distinct classes are joined by all possible marked edges, and every such product is ρ. There cannot be three classes: fixing a site in one class forces the heights in the other two classes to be equal. The existence of d forces exactly two classes of nonzero heights. Holding one site fixed in either class shows that every site of the opposite class has exactly the same height. The classes lie on two horizontal lines.
 
 If two distinct sites in one class have abscissas a,b, every site in the opposite class is equidistant from them and hence has abscissa (a+b)/2. It also has the common height of its class, so it is the only site in that class. The other class has at most two sites because a circle centred at the singleton meets its horizontal line in at most two points. Thus at most two unordered pairs realize d. The same last conclusion holds whenever two isolated vertices are already available, at any cardinality.
