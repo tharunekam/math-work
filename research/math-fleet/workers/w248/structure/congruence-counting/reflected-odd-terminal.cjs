@@ -34,6 +34,7 @@ function centered(K,cap,opts,even){
        if(!root&&k<=8)saved.push(row);yield row;}}
    if(!root&&k<=8)cache.set(key,saved);
  }
+ function emitShape(size,A){const row={size,A:A.map(i=>matrix[i])};if(opts.onShape)opts.onShape(row);else shapes.push(row);}
  const rows={},shapes=[],stats={maxTrace:0,maxEntry:0,gcdChecks:0,withBoth:0};
  function possible(v,N,Nset,H){if(Nset.has(v))return true;if(heights[v]+H<1025)return false;
    for(let y of N)for(let sign of [-1,1]){stats.gcdChecks++;let c=0;for(let j=0;j<4;j++){c=gcd(c,matrix[v][j]-sign*matrix[y][j]);if(c&&c<1025)break;}
@@ -60,7 +61,7 @@ function centered(K,cap,opts,even){
    const row=rows[size]??=(new Array(5).fill(0));row[0]++;
    const A2=new Set(A.flatMap(nearAt));
    if(!A.every(x=>boundaryAt(x).some(v=>!A2.has(v))))return;row[1]++;cnt.exposed++;
-   if(opts.shapes){shapes.push({size,A:A.map(i=>matrix[i])});return;}
+   if(opts.shapes){emitShape(size,A);return;}
    if(size>=2*K)return;
    const [u,t,b]=screen(A,N,2*K-1-size);row[2]+=u;row[3]+=t;row[4]+=b;
  }
@@ -101,7 +102,7 @@ function centered(K,cap,opts,even){
      const row=rows[size]??=(new Array(5).fill(0));row[0]++;
      const A2=new Set(A.flatMap(nearAt));
      if(!A.every(x=>boundaryAt(x).some(v=>!A2.has(v))))continue;row[1]++;
-     if(opts.shapes){shapes.push({size,A:A.map(i=>matrix[i])});continue;}
+     if(opts.shapes){emitShape(size,A);continue;}
      if(size>=2*K)continue;
      const [u,t,b]=screen(A,N,2*K-1-size);row[2]+=u;row[3]+=t;row[4]+=b;
    }
