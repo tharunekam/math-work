@@ -36,7 +36,7 @@ private theorem zero_minor (j : ℕ) :
   change Fin.cons (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ i, Pi.single a (1 : ℝ) i) (Pi.single a (1 : ℝ)) b.succ -
       Fin.cons (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ i, (0 : Param j) i) (0 : Param j) b.succ = _
   rw [Fin.cons_succ, Fin.cons_succ]
-  change (Pi.single a (1 : ℝ)) b - 0 = _
+  change Pi.single (M := fun _ : Fin j => ℝ) a 1 b - 0 = _
   rw [sub_zero]
   exact Matrix.one_eq_pi_single.symm
 
@@ -46,7 +46,7 @@ private theorem succ_minor {j : ℕ} (i : Fin (j+1)) :
   change i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 (Pi.single a (1 : ℝ)) (i.succAbove b) -
     i.insertNth (α := fun _ : Fin (j+1) => ℝ) 0 (0 : Param j) (i.succAbove b) = _
   rw [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_succAbove]
-  change (Pi.single a (1 : ℝ)) b - 0 = _
+  change Pi.single (M := fun _ : Fin j => ℝ) a 1 b - 0 = _
   rw [sub_zero]
   exact Matrix.one_eq_pi_single.symm
 

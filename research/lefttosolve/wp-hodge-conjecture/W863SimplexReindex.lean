@@ -36,8 +36,8 @@ noncomputable def act {n : ℕ} (c : ℝ) (σ : Equiv.Perm (Fin (n+1))) (u : Par
 
 theorem lift_act {n : ℕ} (c : ℝ) (σ : Equiv.Perm (Fin (n+1))) (u : Param n) :
     lift c (act c σ u) = fun i => lift c u (σ.symm i) := by
-  apply lift_tail
-  exact (Equiv.sum_comp σ.symm (lift c u)).trans (sum_lift c u)
+  exact lift_tail c (fun i : Fin (n+1) => lift c u (σ.symm i))
+    ((Equiv.sum_comp σ.symm (lift c u)).trans (sum_lift c u))
 
 theorem act_one {n : ℕ} (c : ℝ) (u : Param n) : act c 1 u = u := by
   funext i
@@ -121,7 +121,8 @@ theorem domain_iff {n : ℕ} (u : Param n) :
 theorem preimage_domain {n : ℕ} (σ : Equiv.Perm (Fin (n+1))) :
     act 1 σ ⁻¹' OMA.S_wp_hodge_conjecture.stdSimplex n = OMA.S_wp_hodge_conjecture.stdSimplex n := by
   ext u
-  change act 1 σ u ∈ _ ↔ u ∈ _
+  change act 1 σ u ∈ OMA.S_wp_hodge_conjecture.stdSimplex n ↔
+    u ∈ OMA.S_wp_hodge_conjecture.stdSimplex n
   rw [domain_iff, domain_iff, lift_act]
   constructor
   · intro h i

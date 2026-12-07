@@ -26,7 +26,7 @@ theorem fiber_FTC {n : ℕ} (i : Fin (n + 1)) (f : Param (n + 1) → ℂ)
     (hf : ContDiff ℝ 1 f) (u : Param n) (hu : u ∈ Δᵃ n) :
     (∫ t in Icc 0 (height u), partialDerivative f i (i.insertNth t u)) =
       f (i.insertNth (height u) u) - f (i.insertNth 0 u) := by
-  have hc : Continuous (fun t : ℝ => i.insertNth t u) :=
+  have hc : Continuous (fun t : ℝ => i.insertNth (α := fun _ => ℝ) t u) :=
     continuous_iff_continuousAt.mpr fun t => (hasDerivAt_insertNth i u t).continuousAt
   have hd := (continuous_coordinate_derivative i f hf).comp hc
   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (height_nonneg hu)]
