@@ -111,7 +111,9 @@ for (const [key, entry] of Object.entries(entries)) {
   checkPiece(data);
   certs[key] = data;
 }
-const result = renderPhase(witness.primes, JSON.parse(read("plan-eleven.json")), certs, [0,0,0,0]);
+const phase = process.argv[3] ? process.argv[3].split(",").map(Number) : [0,0,0,0];
+if (phase.length !== 4 || phase[0] !== 0 || phase.some((value,i) => !Number.isInteger(value) || value < 0 || value >= witness.primes[i])) throw new Error("invalid normalized phase");
+const result = renderPhase(witness.primes, JSON.parse(read("plan-eleven.json")), certs, phase);
 mkdirSync(path,{recursive:true});
 const imported = {
   WeightedCover: ["leafOK_of_bucketOK", "blockedFromPrimes_of_leaf", "blockedFromPrimes_of_all_residues"],
