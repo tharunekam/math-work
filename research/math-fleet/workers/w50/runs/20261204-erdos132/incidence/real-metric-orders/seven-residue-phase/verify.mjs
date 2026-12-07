@@ -36,8 +36,9 @@ for(const r of subs){const w=catalogue(r.n).find(([id])=>id===r.idx)[1];
   assert([2,0].includes(r.idx));const D=Array.from({length:r.n},()=>Array(r.n));let a=0;for(let i=0;i<r.n;i++)for(let j=i+1;j<r.n;j++)D[i][j]=D[j][i]=+w[a++];
   assert(D[0].slice(1).every(x=>x===0));const v=new Set([1]);for(let t=0;t<r.n;t++)for(let i=1;i<r.n;i++)for(const j of v)if(D[i][j]===0)v.add(i);assert.equal(v.size,r.n-1);checked.push([r.k,r.n,r.idx,"hexagon"]);continue;}
  assert((r.k===3&&r.idx===741)||(r.k===4&&[6,77,157,189].includes(r.idx)));
- const input=read("rational-palette-inputs.json")[r.n+"/"+r.idx];const numbers=input.map(s=>{const [a,b]=s.split("/").map(Number);return a/(b||1)});
- const normal=numbers.map(x=>x/Math.min(...numbers)).sort((a,b)=>a-b);
+ const input=read("rational-palette-inputs.json")[r.n+"/"+r.idx];const numbers=input.map(s=>{const [a,b="1"]=s.split("/");return [BigInt(a),BigInt(b)]});
+ const minimum=numbers.reduce((x,y)=>x[0]*y[1]<=y[0]*x[1]?x:y);
+ const normal=numbers.map(([a,b])=>{const u=a*minimum[1],v=b*minimum[0];assert.equal(u%v,0n);return Number(u/v)}).sort((a,b)=>a-b);
  assert.deepEqual(normal,r.k===3?[1,3,4,7]:[1,3,4,7,9]);checked.push([r.k,r.n,r.idx,"rational"]);
 }
 function gram(r,a,b,c){const d=2*r,x=d-a,y=d-b,z=d-c;return d**3+2*x*y*z-d*(x*x+y*y+z*z);}
