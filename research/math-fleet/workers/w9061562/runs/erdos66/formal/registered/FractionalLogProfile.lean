@@ -63,7 +63,8 @@ theorem logarithmicProfile_increment (n : ℕ) :
   | succ n =>
     simp only [increment, logarithmicProfile, Nat.cast_succ]
     rw [← sub_div, ← Real.log_div (by positivity) (by positivity)]
-    congr 3 <;> ring
+    congr 3
+    ring
 
 theorem logarithmicProfile_square_root :
     ∃! w : ℕ → ℝ, Antitone w ∧ (∀ n, 0 ≤ w n ∧ w n ≤ 1) ∧
