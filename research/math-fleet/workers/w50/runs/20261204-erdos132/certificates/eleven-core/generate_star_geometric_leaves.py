@@ -95,7 +95,7 @@ theorem circle (r : Rule) (v p q : Nat) (vi : Function.Injective (site 5 v))
         def choose(lo,hi,level):
             pad='  '*level
             if hi-lo==1:
-                return f'{pad}have eq : i = {lo} := by omega\n{pad}exact eq ▸ row{lo}\n'
+                return f'{pad}have eq : i = {lo} := by omega\n{pad}simpa only [eq] using row{lo}\n'
             mid=(lo+hi)//2
             return f'{pad}by_cases h{mid} : i < {mid}\n{pad}·\n'+choose(lo,mid,level+1)+f'{pad}·\n'+choose(mid,hi,level+1)
         parts.append(f'theorem page{page} (i : Nat) (lo : {start} ≤ i) (hi : i < {stop}) : closedAt i := by\n'+choose(start,stop,1))
