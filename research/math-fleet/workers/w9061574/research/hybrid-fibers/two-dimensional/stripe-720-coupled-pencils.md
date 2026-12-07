@@ -38,3 +38,23 @@ node stripe_720_coupled_pencils.mjs --roots /tmp/w74-7735.json
 ```
 
 The Lean companion proves the relative-loss inequalities and weighted-threshold inequality over rationals. The large finite enumerations, integer rounding, and the resulting full-plane rational bound are executable certificates.
+
+## Counting the actual field-point weights
+
+The same two multipliers admit stronger full-plane lower bounds of **20538637107115/22728966930432 = 90.36326714706796%** and **1540782707624929/1704672519782400 = 90.38584770649136%**, respectively. No extra primes or phases are needed for this improvement.
+
+For an ordinary coordinate of prime order $r$, let $A$ be the set of field points on an exact old line and $B$ the union of $A$ and all old prime-square projections. At the point $z$, write $b(z)$ for the dyadic upper bound on additional survival, after the 38,825 new prescriptions. The weighted field contribution is at most
+\[
+\frac{r\sum_z b(z) - r\sum_{z\in A} b(z) -
+       \sum_{z\in B\setminus A}b(z)}{r^3}.
+\]
+Points in $A$ have no survivors. A point in $B\setminus A$ loses at least one of the $r$ equally weighted lifts. The previous rearrangement bound applies to these same quantities after discarding the point labels. The weighted replay retains the actual labels and absolute positions.
+
+To evaluate a union of lines, the verifier precomputes every used directional line sum on each of the 3,600 low tiles. At a point on $d$ selected lines, it subtracts $(d-1)b(z)$ from the sum of the individual lines. Distinct lines of equal slope are disjoint. Across the other pairs, the intersection count at a shared point is $d(d-1)/2$, which recovers $d$. The local-to-absolute coordinate map $z=(k+Tu,\ell+Tv)\bmod r$ supplies the weight at each intersection. Both field totals are stored as exact integers in units of $2^{-20}$, and every later rational upper bound is rounded upward.
+
+```sh
+node stripe_720_coupled_pencils.mjs --weighted
+node stripe_720_coupled_pencils.mjs --weighted --powers
+```
+
+These commands also rebuild all 19,696 raw per-point weights in the 16 independent test slices and compare their directional sums. `Stripe720WeightedLines.lean` states the weighted pointwise survivor budget and its finite summation over the whole field.

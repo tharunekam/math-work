@@ -50,8 +50,9 @@ function chooseSplitPhases(raw,ordinary,D){
  return rows.sort((a,b)=>a[1]-b[1]);
 }
 
-function primaryQuantiles(r,rows,D){
- const n=r*r,slots=D*D,table=new Float64Array(slots*n),groups=new Map(),Q=2**32,C=2**20;
+// Accumulate low-character mass before the field-coordinate rounding.
+function primaryMassTable(r,rows,D){
+ const n=r*r,slots=D*D,table=new Float64Array(slots*n),groups=new Map(),Q=2**32;
  function canon(h,a,b,c){let best=Infinity,trip=null;for(let i=1;i<=h;i++)if(gcd(i,h)===1){const x=i*a%h,y=i*b%h,z=i*c%h,key=(x*h+y)*h+z;if(key<best){best=key;trip=[h,x,y,z];}}return trip;}
  for(const [q,p,d,h,prime,A,B,c]of rows)if(prime===r){
    const low=canon(h,A%h,B%h,c%h),key=low.join('/');if(!groups.has(key))groups.set(key,[low,new Float64Array(n)]);
@@ -62,6 +63,11 @@ function primaryQuantiles(r,rows,D){
    const nz=[];for(let k=0;k<n;k++)if(a[k])nz.push([k,a[k]]);
    linePairs(D,...low,(x,y,i)=>{const base=i*n;for(const [j,w]of nz)table[base+j]+=w;});
  }
+ return table;
+}
+
+function primaryQuantiles(r,D,table){
+ const n=r*r,slots=D*D,Q=2**32,C=2**20;
  const pref=new Uint32Array(slots*(n+1)),cache=new Map(),W=BigInt(Q),N=2n*W**2n,scaled=BigInt(C)*N;
  for(let t=0;t<slots;t++){
    const values=table.subarray(t*n,(t+1)*n);values.sort();let sum=0;
@@ -72,6 +78,44 @@ function primaryQuantiles(r,rows,D){
    }
  }
  return {prefix:pref,scale:C,D};
+}
+
+// Keep the absolute field position of each dyadic attenuation weight.
+// A line sum is computed once per 60-by-60 tile and reused in every lift.
+function primaryWeights(r,D,directions,table){
+ const n=r*r,slots=D*D,Q=2**32,C=2**20;
+ const weights=new Uint32Array(slots*n), totals=new Uint32Array(slots),cache=new Map(),W=BigInt(Q),N=2n*W**2n,scaled=BigInt(C)*N;
+ for(let t=0;t<slots;t++){
+   const values=table.subarray(t*n,(t+1)*n);let sum=0;
+   for(let k=0;k<n;k++){
+     const w=values[k];let z=cache.get(w);
+     if(z===undefined){const a=BigInt(w),den=N+2n*W*a+a*a;z=Number((scaled+den-1n)/den);cache.set(w,z);}
+     sum+=z;weights[t*n+k]=z;
+   }
+   if(sum>4294967295)throw Error("field total overflow");
+   totals[t]=sum;
+ }
+ const lines=new Map();
+ for(const dir of directions){
+   const line=new Uint32Array(slots*r);lines.set(dir,line);
+   for(let t=0;t<slots;t++)for(let u=0;u<r;u++)for(let v=0;v<r;v++){
+     const phase=dir<0?u:(dir*u+v)%r;
+     line[t*r+phase]+=weights[t*n+u*r+v];
+   }
+ }
+ return {weights,totals,lines,scale:C,D};
+}
+// Only directions occurring in an ordinary line or a prime-square projection
+// can enter the weighted union at this prime coordinate.
+function usedDirections(ordinary,T,r){
+ const used=new Set();
+ for(const [,n,a,b]of ordinary){
+  const g=gcd(n,T),N=n/g;
+  if(N!==r && N!==r*r)continue;
+  const A=a*(T/g)%r,B=b*(T/g)%r;
+  used.add(B?A*inverse(B,r)%r:-1);
+ }
+ return used;
 }
 function attenuate(old,M,q,i,T,Q){
  const dense=Q.D,coarse=(Math.floor(i/T)%dense)*dense+(i%T)%dense,n=q*q,S=Q.scale;
@@ -113,8 +157,16 @@ function slicedOrdinary(T,live,ordinary,quants) {
       if(seen[z])return;
       seen[z]=1;phases.push(z);ds.push(Math.floor(z/q)-1);fs.push(z%q);
     }
-    function countPoints() {
-      let hits=ds.length*q;
+    // Distinct selected lines contribute their full measure. At an intersection
+    // visited by d lines, pair[k] = d*(d-1)/2 and d-1 copies are subtracted.
+    function countPoints(i) {
+      const K=Math.floor(i/T),L=i%T,tile=quant?.weights?(K%quant.D)*quant.D+L%quant.D:0;
+      let hits=0;
+      for(let j=0;j<ds.length;j++){
+        if(!quant?.weights){hits+=q;continue;}
+        const d=ds[j],phase=(d<0?K+T*fs[j]:d*K+L+T*fs[j])%q;
+        hits+=quant.lines.get(d)[tile*q+phase];
+      }
       for(let a=0;a<ds.length;a++)for(let b=0;b<a;b++) {
         if(ds[a]===ds[b])continue;
         let x,y;
@@ -126,7 +178,10 @@ function slicedOrdinary(T,live,ordinary,quants) {
       }
       for(const k of touched) {
         const n=(1+Math.sqrt(1+8*pair[k]))/2;
-        assert(Number.isInteger(n));hits-=n-1;pair[k]=0;
+        assert(Number.isInteger(n));
+        const u=Math.floor(k/q),v=k%q;
+        const w=quant?.weights?quant.weights[tile*q*q+((K+T*u)%q)*q+(L+T*v)%q]:1;
+        hits-=(n-1)*w;pair[k]=0;
       }
       touched.length=0;return hits;
     }
@@ -134,20 +189,25 @@ function slicedOrdinary(T,live,ordinary,quants) {
       if(!live[i] || (!hd[i] && !quant))continue;
       for(let j=hd[i];j;j=nx[j]){const v=codes[j];if(v>=lim)lifted.push(v-lim);else old.push(v);}
       for(const z of old)add(z);
-      const x=countPoints();
+      const x=countPoints(i);
       for(const z of lifted)add(z);
-      const y=lifted.length?countPoints():x;
-      assert(x<=y && y<=q*q);
-      const available=q**3-x*q-(y-x);
-      live[i]=quant?attenuate(live[i],available,q,i,T,quant):ceilProduct(live[i],available,q**3,q**3);
+      const y=lifted.length?countPoints(i):x;
+      const tile=quant?.weights?(Math.floor(i/T)%quant.D)*quant.D+(i%T)%quant.D:0;
+      const total=quant?.weights?quant.totals[tile]:q*q;
+      assert(x<=y && y<=total);
+      const available=total*q-x*q-(y-x);
+      if(quant?.weights){
+        const up=Math.floor((available+q**3-1)/q**3);
+        live[i]=ceilProduct(live[i],up,quant.scale);
+      }else if(quant)live[i]=attenuate(live[i],available,q,i,T,quant);
+      else live[i]=ceilProduct(live[i],available,q**3);
       for(const z of phases)seen[z]=0;
       phases.length=ds.length=fs.length=old.length=lifted.length=0;
     }
   }
   return [count,liftCount];
 }
-
-function auditOneQuantile(r,x,y,split,prefix,D) {
+function auditOneQuantile(r,x,y,split,quant,D) {
   const Q=2n**32n,S=2n**20n,top=2n*Q*Q,den=[];
   const weights=Array.from({length:r*r},()=>0n);
   for(const [q,p,d,h,j,a,b,c] of split) {
@@ -159,6 +219,19 @@ function auditOneQuantile(r,x,y,split,prefix,D) {
     const bottom=top+2n*Q*w+w*w;
     den.push(Number((S*top+bottom-1n)/bottom));
   }
+  if(quant.weights){
+    for(let k=0;k<den.length;k++)assert.equal(quant.weights[(x*D+y)*r*r+k],den[k]);
+    for(const [dir,lines] of quant.lines){
+      const expected=new Uint32Array(r);
+      for(let i=0;i<r;i++)for(let j=0;j<r;j++){
+        const phase=dir<0?i:(dir*i+j)%r;
+        expected[phase]+=den[i*r+j];
+      }
+      for(let c=0;c<r;c++)assert.equal(lines[(x*D+y)*r+c],expected[c]);
+    }
+    return;
+  }
+  const prefix=quant.prefix;
   den.sort((a,b)=>b-a);
   const start=(x*D+y)*(r*r+1);
   let sum=0;
@@ -214,15 +287,16 @@ if(args[0]==="--roots"){
   assert.equal(rosterDigest(root.records),packet.roots.records_sha256);
   console.log("Verified",orig.length,"ordinary primes,",all.length,"exterior primes, and",root.records.length,"centered roots.");
 } else {
-  const grids=args.includes("--powers"),arg=args.find(a=>a!=="--powers"),T=arg===undefined?2520:Number(arg);
-  const saved=packet.covered.find(a=>a.T===T && a.grids===grids);
+  const grids=args.includes("--powers"),weighted=args.includes("--weighted"),arg=args.find(a=>!a.startsWith("--")),T=arg===undefined?2520:Number(arg);
+  const saved=(weighted?packet.weighted:packet.covered).find(a=>a.T===T && a.grids===grids);
   assert(saved);
   const quants=new Map();
   for(const r of pts){
-    const quant=primaryQuantiles(r,split,D);
+    const table=primaryMassTable(r,split,D);
+    const quant=weighted?primaryWeights(r,D,usedDirections(ordinary,T,r),table):primaryQuantiles(r,D,table);
     for(const [j,x,y,n] of packet.raw_quantile_checks)if(j===r){
       assert.equal(n,r*r);
-      auditOneQuantile(r,x,y,split,quant.prefix,D);
+      auditOneQuantile(r,x,y,split,quant,D);
     }
     quants.set(r,quant);
   }
