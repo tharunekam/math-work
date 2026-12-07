@@ -1,7 +1,6 @@
 import {taggedBall} from "./borel-chart-kernel.mjs";
 function neighboringPowerCollision(stride,R,taggedBall){
  const n=2*stride,mask=n-1,low=stride-1,mod=(x,m)=>x&m;
- const num=[1,4];for(let r=2;r<=R;r++)num.push(r===2?10:num[r-1]+num[r-2]+2);
  let sz=0;taggedBall(R,()=>sz++);const labels=new Float64Array(sz);let count=0;
  function label(a,b,c,d){a&=mask;b&=mask;c&=mask;d&=mask;
   const base=(((a&low)*stride+(b&low))*stride+(c&low))*stride+(d&low);
