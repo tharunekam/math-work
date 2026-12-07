@@ -128,7 +128,7 @@ def repRow : Nat → Nat → Nat
 
 def original (r : Witness) (i : Nat) : Nat := ((r.2.2/16^i)%16)%13
 
-def verified (r : Witness) : Bool := both (decide (r.2.1 < 4)) (every 8 (fun i =>
+noncomputable def verified (r : Witness) : Bool := both (decide (r.2.1 < 4)) (every 8 (fun i =>
   both (bit r.1 (original r i)) (every 8 (fun j =>
     either (no (bit (repRow r.2.1 i) j)) (edge (original r i) (original r j))))))
 
