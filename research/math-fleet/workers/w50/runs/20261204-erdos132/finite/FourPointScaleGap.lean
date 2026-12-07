@@ -2,7 +2,8 @@ import FourPointSeparated
 import Mathlib.Data.Finset.Max
 
 namespace Erdos132.FourPointScaleGap
-open Finset Erdos132.FourPointSeparated Erdos132.PlanarGram (Plane)
+open Finset Erdos132.FourPointSeparated
+open Erdos132.PlanarGram (Plane)
 open scoped Classical
 
 private theorem strict_minor {s a b c : ℝ} (ps : 0<s) (sa : s≤a) (sb : s≤b) (sc : s≤c)

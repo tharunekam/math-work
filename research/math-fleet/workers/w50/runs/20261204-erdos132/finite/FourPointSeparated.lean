@@ -6,7 +6,8 @@ import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.Linarith
 
 namespace Erdos132.FourPointSeparated
-open Finset Erdos132.PlanarGram (Plane)
+open Finset
+open Erdos132.PlanarGram (Plane)
 open scoped Classical
 
 noncomputable def lengths (A : Finset Plane) : Finset ℝ :=
