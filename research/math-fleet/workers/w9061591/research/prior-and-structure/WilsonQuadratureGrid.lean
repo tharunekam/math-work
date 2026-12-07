@@ -22,7 +22,7 @@ def flat {g : GaugeGroup} (C : WilsonFamily g) (N p : ℕ) {n : ℕ}
     (x : Fin n → Site (C.period p*C.denominator N)) (ij : Flat n) : ℝ :=
   C.mesh N * ((x ij.1 ij.2).valMinAbs : ℝ)
 
-private theorem flat_injective {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ) :
+theorem flat_injective {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ) :
     Function.Injective (@flat g C N p n) := by
   have hd : C.mesh N ≠ 0 := by unfold WilsonFamily.mesh; positivity
   intro x y e
@@ -69,7 +69,7 @@ theorem box_frontier (p : ℕ+) (n : ℕ) : volume (frontier (ballBox p n)) = 0 
 def scaledGrid (ι : Type*) [Fintype ι] (d : ℕ) : Set (ι → ℝ) :=
   (d : ℝ)⁻¹ • (Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι)) : Set (ι → ℝ))
 
-private theorem flat_mem {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ)
+theorem flat_mem {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ)
     (x : Fin n → Site (C.period p*C.denominator N)) :
     flat C N p x ∈ ballBox (C.period p) n ∩ scaledGrid (Flat n) (C.denominator N).val := by
   constructor
@@ -80,7 +80,7 @@ private theorem flat_mem {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ)
     change ((x ij.1 ij.2).valMinAbs : ℝ) = _ * (((C.denominator N).val : ℝ)⁻¹ * _)
     rw [← mul_assoc,mul_inv_cancel₀ (by exact_mod_cast (C.denominator N).ne_zero),one_mul]
 
-private theorem grid_finite {ι : Type*} [Fintype ι] {s : Set (ι → ℝ)} (hs : Bornology.IsBounded s)
+theorem grid_finite {ι : Type*} [Fintype ι] {s : Set (ι → ℝ)} (hs : Bornology.IsBounded s)
     (d : ℕ) [NeZero d] : (s ∩ scaledGrid ι d).Finite := by
   unfold scaledGrid
   rw [← Submodule.coe_pointwise_smul,ZSpan.smul _ (inv_ne_zero (NeZero.ne _))]
