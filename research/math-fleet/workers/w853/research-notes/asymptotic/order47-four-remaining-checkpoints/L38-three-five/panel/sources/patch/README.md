@@ -1,1 +1,0 @@
-The new input is a true lower bound on tr(B²), valid wherever the matched physical moment table is active. The positive-power-sum recurrence can take its maximum with the existing lower bounds, storing the same strengthened first support for the subtraction in the joint affine lower estimator. There is no change to its coefficient, slack direction, or higher traces.

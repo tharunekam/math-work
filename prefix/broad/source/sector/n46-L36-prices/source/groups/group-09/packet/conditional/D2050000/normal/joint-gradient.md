@@ -1,0 +1,1 @@
+For negative t the bound on the signed objective from a certified upper on objective+tG uses t times an upper on G. Such a ray is ignored outside a branch with an explicit finite raw-gradient upper. Nonnegative slopes still use the certified lower. Every reported total is the minimum over an exhaustive gradient partition or the stronger unconditional total.

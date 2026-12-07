@@ -1,9 +1,1 @@
-# Math Work
-
-Lean proofs, mathematical research notes, and reproducible verification.
-
-- [Research](research/) contains proof development and supporting arguments.
-- [Verification](verification/) contains checker results and proof archives.
-- [Publication records](verification/oma-publication/) track submissions and upstream acceptance.
-
-See the [repository rules](AGENTS.md) and [contribution workflow](ORCHESTRATION.md) to get started.
+For first label 5 and true variance in [.460000,.462500], the exact energy graph prices all 930 applicable global signed-moment objectives. Adding integer Lagrange multipliers on the variance interval gave 584 strict improvements. The resulting original outward normalized permanent lower bound 1.1936429 exceeds 1.193503045604. The existing unconditioned 23 reflected row moments remain in force. Every physical estimate here assumes both the declared prefix and the signed variance interval. This is one closed quarter-cell in the six-prefix order-46 energy-36 ledger.
