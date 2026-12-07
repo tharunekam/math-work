@@ -5,8 +5,8 @@ import Init.Data.AC
 
 namespace Erdos77Level
 
-/-- The three-step entropy margin is exactly 128/125. -/
 set_option exponentiation.threshold 1024 in
+/-- The three-step entropy margin is exactly 128/125. -/
 private theorem blocks (n : Nat) :
     2*(300+n+1)*125^(300+n) ≤ 128^(300+n) := by
   induction n with
