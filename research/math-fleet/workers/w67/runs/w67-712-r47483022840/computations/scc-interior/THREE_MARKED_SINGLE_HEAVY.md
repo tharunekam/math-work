@@ -1,0 +1,7 @@
+# A three-mark side has at most one atom greater than 3/5
+
+The structural argument in TWO_HEAVY_THREE_MARKED.md needs only x,y>3/5. It forces both B vertices to be marked, forces A to have exactly the four marked signatures 2,5,3,7 and optionally the unmarked signature 4, and fixes x as the required middle (ordering x<=y). The derivative bound on U_y is uniform over this broader range: r_i<=1-x-c<=1+y-8x/3<y-3/5, while the paid marginal implies p_j<=3r_i/4 for a positive payer owner. Hence r_y^2<=2p_j(1-y)<=(3/2)(y-3/5)(1-y)<=3/50 and U_y>3/4. When the payer owner has zero mass we instead impose U_x=1.
+
+This replay drops x+y>=8/5 and y>=49/55 everywhere. Both variables start only at 3/5; all other constraints follow from the preceding paragraph and the cited structural derivation. All four cases close on both integer grids. For a three-mark side, every ordered pair of distinct atom masses therefore has smaller mass <=3/5.
+
+Run `node verify_three_marked_single_heavy.mjs` beside its JSON receipt. The two files share the exact interval and cover implementation pinned at Git blob 4d1757bfaed83fe6cb4a3e1bfac8ebd83a6b0ee2. The independent runs use 245, 79,889, 1 and 2,019 primary nodes, and 189, 53,369, 1 and 1,791 catalogue nodes. Their intersection of outgoing-mass cases contains every hypothetical counterexample. This verifies the stated finite stationary reduction; the general limiting inequality is still open.

@@ -1,0 +1,11 @@
+# The double-four-row case at E404/A100/H27
+
+Use G=2E−H. At H27 the seventeen-point value is 781 and the outgoing row deviation from five is four. The 908 packet reduces this level to two histograms. This proof removes the histogram with two four-rows, thirteen six-rows and two seven-rows.
+
+Write X,Y for the two four-row destination sets. As shown in the preceding packet 31b949c150b0833214813f69d6c83fcd36b753c9, their intersection T has size three. For a point of T the sixteen-deletion G value is 644, and for every other point it is 643. If i∈T and j∈(X∪Y)−{i}, their joint deletion has G=524. This follows from the fifteen-point caps 523 at minimum row three and 524 at minimum row two. The exact sums 14·781=17·643+3 and 13·644=16·523+4 force equality in the indicated deletions.
+
+Each full vertex has at least three blank neighbours. Otherwise a row of size d has at least 14−d incoming neighbours. The fork contribution from them is the sum of their row sizes minus one each. For d=4,6,7 the respective minimum incident fork counts including one's own forks are 54,51,52. These use the smallest possible other row sizes. They force p+h≤66,69,68 respectively, contradicting p≥70. Thus deleting any three vertices removes at least 9−3=6 of the 36 blank pairs.
+
+Every resulting fourteen-point graph therefore has at most 30 blank pairs and satisfies G≤420. At E≤217 one uses F14≤203. At E218 one uses H≥18 under the 30-blank condition (6d58c295531b5a5bbdacd83be1ab723b939a19b1). At E219 and E220 use the unrestricted H≥21 and 24, respectively (7e5f94f82aabc5958b6b6122a17d54a49605101c).
+
+For a triple U, let g(U)=2 for an ordinary triple, 0 for a fork and −1 for a hole. Inclusion-exclusion expresses the G value after deleting U as G(V) minus the three single-deletion scores plus the three double-deletion scores minus g(U). On T this equals 781−3·644+3·524−g(T)=421−g(T), so T is ordinary. For i,j∈T and either private destination l∈(X∪Y)−T, the expression is 781−644−644−643+3·524−g(ijl)=422−g(ijl), forcing ijl ordinary as well. All four triples on T∪{l} are ordinary, a tetrahedron. The only H27 histogram still possible has one row of size three, fifteen of size six and one of size seven.

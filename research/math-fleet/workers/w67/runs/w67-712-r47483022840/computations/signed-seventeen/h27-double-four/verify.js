@@ -1,0 +1,2 @@
+'use strict';const D=[4,4,...Array(13).fill(6),7,7],C=x=>x*(x-1)/2,out=[];for(const d of [4,6,7]){const o=D.slice();o.splice(o.indexOf(d),1);o.sort((a,b)=>a-b);const f=C(d)+o.slice(0,14-d).reduce((a,b)=>a+b-1,0);if(120-f>=70)throw Error('degree');out.push([d,f,120-f]);}
+const signs=[-1,0,2];const a=signs.filter(g=>781-3*644+3*524-g<=420),b=signs.filter(g=>781-2*644-643+3*524-g<=420);if(a+''!=='2'||b+''!=='2')throw Error('sign');console.log(JSON.stringify({minimumIncidentForks:out,common:a,private:b},null,2));
