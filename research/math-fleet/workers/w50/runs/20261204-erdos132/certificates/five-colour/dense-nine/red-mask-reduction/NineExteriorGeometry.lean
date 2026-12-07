@@ -9,7 +9,7 @@ open Erdos132.FiveColourRejection Erdos132.RedMask
 private theorem comm {m k : Nat} (d : Colouring m k) (i j : Fin m) :
     label d i j=label d j i := by simp only [label,min_comm i j,max_comm i j]
 
-private def append {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v i≠x) :
+def append {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v i≠x) :
     Fin (m+1) ↪ Fin n where
   toFun := Fin.lastCases x v
   inj' := by
@@ -26,12 +26,12 @@ private def append {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v
       simp only [Fin.lastCases_castSucc] at eq
       exact congrArg Fin.castSucc (v.injective eq)
 
-private theorem append_old {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v i≠x) (i : Fin m) :
+theorem append_old {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v i≠x) (i : Fin m) :
     append v x fresh i.castSucc=v i := by
   change Fin.lastCases x v i.castSucc=_
   exact Fin.lastCases_castSucc i
 
-private theorem append_last {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v i≠x) :
+theorem append_last {m n : Nat} (v : Fin m ↪ Fin n) (x : Fin n) (fresh : ∀i,v i≠x) :
     append v x fresh (Fin.last m)=x := by
   change Fin.lastCases x v (Fin.last m)=_
   exact Fin.lastCases_last
@@ -62,7 +62,7 @@ private def from_upper {m n : Nat} (c : Colouring m 5) (d : Colouring n 5)
     · simpa only [label,min_eq_right h.le,max_eq_left h.le] using
         (comm d (v i) (v j)).trans (upper j i h)
 
-private def appendRow {m n : Nat} {c : Colouring m 5} {d : Colouring n 5} (next : Colouring (m+1) 5)
+def appendRow {m n : Nat} {c : Colouring m 5} {d : Colouring n 5} (next : Colouring (m+1) 5)
     (e : Embedding c d) (x : Fin n) (fresh : ∀i,e.site i≠x) (row : Fin m→Fin 5)
     (original : ∀i j,i<j → next i.castSucc j.castSucc=c i j)
     (last : ∀i,next i.castSucc (Fin.last m)=row i)
