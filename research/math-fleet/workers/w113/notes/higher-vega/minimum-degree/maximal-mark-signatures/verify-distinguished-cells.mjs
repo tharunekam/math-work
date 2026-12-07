@@ -13,6 +13,14 @@ for(let m=1;m<65536;m++){let nb=0;for(const j of physical)if(m>>j&1)nb|=A[j];if(
 const rot=physical.map(j=>j===10?10:j<5?(j+1)%5:j<10?5+(j-4)%5:11+(j-10)%5);
 ck(physical.every(i=>physical.every(j=>(A[i]>>j&1)===(A[rot[i]]>>rot[j]&1))),'wrong pentagon rotation');
 function det(M){if(M.length===1)return M[0][0];return M[0].reduce((s,x,j)=>s+(j%2?-1n:1n)*x*det(M.slice(1).map(r=>r.filter((_,k)=>k!==j))),0n);}
+function copositive(Q){
+ // A negative minimum in the probability simplex has Q_I x = -1 after scaling.
+ for(let m=1;m<2**Q.length;m++){
+  const I=Q.map((_,k)=>k).filter(k=>m>>k&1),T=I.map(i=>I.map(j=>Q[i][j])),d=det(T);
+  if(d!==0n && I.every((_,j)=>det(T.map(row=>row.map((v,k)=>k===j?-1n:v)))*d>0n))return false;
+ }
+ return true;
+}
 function extremes(R){
  const V=new Set();
  for(let a=0;a<R.length;a++)for(let b=0;b<a;b++)for(let c=0;c<b;c++)for(let d=0;d<c;d++){
@@ -43,12 +51,22 @@ for(const data of read('distinguished-cells.json')){
   for(const c of t.children)pull(incident[c.row],c.cell,prefix.concat(t.pull));
  }
  pull(P.map((_,i)=>i),data.tree,[]);
- const stats={vertices:P.length,rootSimplexes:roots.length,proved:0,leaves:0,bisections:0,terms:0,polarizations:0,psdLeaves:0,maxDepth:0,open:[]};
+ const stats={vertices:P.length,rootSimplexes:roots.length,proved:0,leaves:0,bisections:0,terms:0,polarizations:0,psdLeaves:0,copositiveLeaves:0,pentagonCoreLeaves:0,maxDepth:0,open:[]};
 function visit(V,t,depth){stats.maxDepth=Math.max(stats.maxDepth,depth);if(t.split){const [i,j]=t.split;ck(t.split.length===2&&[i,j].every(x=>Number.isInteger(x)&&x>=0&&x<V.length)&&i!==j,'bad bisection');
- const a=V[i],b=V[j],S=sum(a),T=sum(b),v=a.map((x,k)=>x*T+b[k]*S),d=v.reduce(g,0n),m=v.map(x=>x/d),L=V.slice(),R=V.slice();L[i]=m;R[j]=m;stats.bisections++;visit(L,t.left,depth+1);visit(R,t.right,depth+1);return;}
+ const [p,q]=t.ratio||[1,2];ck(Number.isSafeInteger(p)&&Number.isSafeInteger(q)&&0<p&&p<q,'interior cut ratio');
+ const a=V[i],b=V[j],S=sum(a),T=sum(b),v=a.map((x,k)=>BigInt(q-p)*x*T+BigInt(p)*b[k]*S),d=v.reduce(g,0n),m=v.map(x=>x/d),L=V.slice(),R=V.slice();L[i]=m;R[j]=m;stats.bisections++;visit(L,t.left,depth+1);visit(R,t.right,depth+1);return;}
+ if(t.pentagonCore){
+  const G=t.pentagonCore;ck(G.length===5&&G.every(m=>Number.isInteger(m)&&m>0&&m<65536),'five nonempty classes');
+  for(const [i,m] of G.entries())for(const [j,h] of G.entries()){
+   ck(i===j||!(m&h),'overlapping pentagon classes');
+   for(const k of physical)if(m>>k&1)ck((A[k]&h)===((i-j+5)%5===1||(j-i+5)%5===1?h:0),'incorrect pentagon join');
+  }
+  for(const v of V)for(const m of G)ck(115n*sum(v.map((w,k)=>w*BigInt(m>>k&1)))>=19n*sum(v),'insufficient class capacity');
+  stats.leaves++;stats.pentagonCoreLeaves++;return;
+ }
  const S=V.map(sum),Q=V.map(()=>V.map(()=>0n));ck(t.terms?.length,'missing portfolio');for(const [w,...codes] of t.terms){ck((/^[1-9][0-9]*$/).test(String(w))&&codes.length===V.length,'bad policy');const Y=codes.map((z,i)=>{ck(Number.isSafeInteger(z)&&z>=0,'invalid selector');const h=Math.floor(z/17),k=z%17;ck(h<65536&&!(h>>k&1),'bad occupancy code');const y=V[i].map((x,j)=>2n*x*BigInt(h>>j&1));if(k<16)y[k]=S[i]-sum(y);ck(y.every((x,j)=>x>=0n&&x<=2n*V[i][j])&&sum(y)===S[i],'false physical half');return y;});
  const D=Y.map(y=>A.map(m=>sum(y.map((v,k)=>v*BigInt(m>>k&1)))));for(let i=0;i<V.length;i++)for(let j=0;j<V.length;j++)Q[i][j]+=BigInt(w)*(4n*S[i]*S[j]-25n*sum(Y[i].map((x,k)=>x*D[j][k])));}
- ck(Q.every((r,i)=>r.every((x,j)=>x===Q[j][i])),'asymmetric cost');if(t.psd){ck(negativePartPSD(Q),'negative PSD minorant');stats.psdLeaves++;}else ck(Q.every(r=>r.every(x=>x>=0n)),'negative polarized bound');
+ ck(Q.every((r,i)=>r.every((x,j)=>x===Q[j][i])),'asymmetric cost');if(t.copositive){ck(copositive(Q),'negative quadratic value on the simplex');stats.copositiveLeaves++;}else if(t.psd){ck(negativePartPSD(Q),'negative PSD minorant');stats.psdLeaves++;}else ck(Q.every(r=>r.every(x=>x>=0n)),'negative polarized bound');
  stats.terms+=t.terms.length;stats.leaves++;stats.polarizations+=V.length*(V.length+1)/2;}
 
  ck(data.cells.length===roots.length,'wrong number of original simplexes');
