@@ -85,7 +85,8 @@ private theorem offset_room {B M d a b : ℕ} (base : 4 ≤ B) (cap : weight B a
   have hp : 0 < B^b := pow_pos (by omega) _
   have hb : B ≤ weight B b := by
     rw [weight, pow_succ]
-    simpa only [one_mul] using Nat.mul_le_mul_right B hp
+    have one : 1 ≤ B^b := by omega
+    simpa only [one_mul] using Nat.mul_le_mul_right B one
   unfold gap at eq
   omega
 

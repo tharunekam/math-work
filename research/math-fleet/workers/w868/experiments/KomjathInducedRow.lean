@@ -75,7 +75,9 @@ theorem canonical_induced {B t n M : ℕ} (base : 4 ≤ B) (G : SimpleGraph (Fin
       obtain ⟨e, a, b, edge, eq, actual⟩ :=
         forward_of_adj joined (ordered lt)
       have same : e = d := unique_offset (mono_entry (canonicalRow B t i)) actual rel
-      have role : gap B j.val i.val = gap B a.val b.val := value.symm.trans (by simpa only [same] using eq)
+      have signed : (e : ℤ) = gap B a.val b.val := eq
+      rw [same] at signed
+      have role : gap B j.val i.val = gap B a.val b.val := value.symm.trans signed
       obtain ⟨ja, ib⟩ := gap_injective_pair base (fun h => edge.ne (Fin.ext h)) role
       have hj : j = a := Fin.ext ja
       have hi : i = b := Fin.ext ib

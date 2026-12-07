@@ -166,7 +166,9 @@ theorem probe_four_colourable (I : Type*) : (probe I).Colorable 4 := by
 private theorem wheel_obstruction :
     ∀ c a b d e f : Fin 3,
       c ≠ a → c ≠ b → c ≠ d → c ≠ e → c ≠ f →
-      a ≠ b → b ≠ d → d ≠ e → e ≠ f → f ≠ a → False := by decide
+      a ≠ b → b ≠ d → d ≠ e → e ≠ f → f ≠ a → False := by
+  intro c a b d e f ca cb cd ce cf ab bd de ef fa
+  omega
 
 /-- Three distinct indices already give a five-cycle below the common cone. -/
 theorem probe_not_three_colourable (i j k : I) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
