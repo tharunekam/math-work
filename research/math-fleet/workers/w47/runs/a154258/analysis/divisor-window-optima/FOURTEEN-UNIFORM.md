@@ -1,0 +1,7 @@
+# Uniform avoidance of fourteen divisors
+
+For every integer $n\ge142153$ and any fourteen integers greater than one, an eligible shift $h=F_s+F_t^2\le142150$ gives an odd residual $n-h\ge3$ which avoids all fourteen divisors. The even-input half has the sharper previously checked starting point 1072 and shift bound 142131.
+
+For odd inputs the first 131 distinct eligible even shifts end at 142150. Exhaustive search visits 993676 nonterminal states and finds no choice of up to fourteen compatible prime classes covering that prefix. A second calculation over 134 shifts gives the same negative decision in 985081 states. A prime dividing two residuals divides the difference of their shifts, so every multi-point class appears explicitly. A class hitting a single remaining point can always be replaced by a fresh prime. The search takes at most one residue per prime and fills any remaining singleton slots with distinct primes. This proves that the entire finite prefix cannot be covered.
+
+The lower cover through the first 127 shifts and the 131-point upper calculation leave four possible values for the sharp odd shift bound: 142132, 142134, 142142, and 142150. The attached JavaScript independently checks congruence covers with arrays of 32-bit words. For the known twelve-divisor odd-input bound of 28826 it reproduced the original count of 24230 states. These are integer-search certificates; the Lean packing classification is archived separately.
