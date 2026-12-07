@@ -55,7 +55,8 @@ theorem normalize {a b : Plane} (different : a≠b) :
   have nz : r≠0 := dist_ne_zero.mpr different
   have norm : x^2+y^2=r^2 := by
     have h := sqDist_coords a b
-    dsimp only [x,y,r,sqDist] at *
+    change (b 0-a 0)^2+(b 1-a 1)^2=dist a b^2
+    change dist a b^2=(a 0-b 0)^2+(a 1-b 1)^2 at h
     linear_combination -h
   have unit : (x/r)^2+(y/r)^2=1 := by
     field_simp [nz]
@@ -107,7 +108,7 @@ theorem quarter (A : Finset Plane) (f : Plane→Plane) (M : Finset ℝ) {a b : P
     exact ⟨p,hp,e⟩
   have cast_mem {p : Plane} (hp : p∈A) : F p∈T := Finset.mem_map.mpr ⟨p,hp,rfl⟩
   have result := ReflectionAnchoredRare.quarter T g M (F a) (F b) h
-    (by simpa [T] using hn) (by rw [fa]; rfl) (by rw [fb]; rfl)
+    (by simpa [T] using hn) (by rw [fa] <;> rfl) (by rw [fb] <;> rfl)
     (by rw [fa,fb]; change (0:ℝ)≠dist a b; exact (dist_ne_zero.mpr ab).symm)
     (by intro x hx; obtain ⟨p,hp,rfl⟩ := lift x hx
         calc
