@@ -1,0 +1,52 @@
+To https://github.com/tharunekam/math-work.git
+   25dc0c0..512a633  512a633ebb06b4acce897a06c9b89d460ca13fe3 -> research/math-fleet/w9061590
+PUSHED 512a633ebb06b4acce897a06c9b89d460ca13fe3 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/proof-plan.md', 'research/math-fleet/workers/w9061590/runs/erdos138/research/Modulated.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/Spectrum.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/verification/prior-art.json']
+
+Spectrum 1 Spectrum.lean:41:2: error: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+  Finset.sum ?m.80 ?m.77 = Finset.sum ?m.80 ?m.78
+with the goal
+  (∑ i ∈ S, ZMod.stdAddChar (a * ξ) * (starRingEnd ℂ) (ZMod.stdAddChar (i * ξ))) * ZMod.stdAddChar ((x - c) * ξ) =
+    ∑ b ∈ S, ZMod.stdAddChar (ξ * (a - b + (x - c)))
+
+Note: The full type of `sum_congr rfl` is
+  (∀ x ∈ ?m.80, ?m.77 x = ?m.78 x) → Finset.sum ?m.80 ?m.77 = Finset.sum ?m.80 ?m.78
+
+P : ℕ
+inst✝ : NeZero P
+S : Finset (ZMod P)
+c x ξ a : ZMod P
+ha : a ∈ S
+⊢ (∑ i ∈ S, ZMod.stdAddChar (a * ξ) * (starRingEnd ℂ) (ZMod.stdAddChar (i * ξ))) * ZMod.stdAddChar ((x - c) * ξ) =
+    ∑ b ∈ S, ZMod.stdAddChar (ξ * (a - b + (x - c)))
+Spectrum.lean:62:2: error: unsolved goals
+case pos
+P : ℕ
+inst✝ : NeZero P
+S : Finset (ZMod P)
+c x a : ZMod P
+x✝¹ : a ∈ S
+b : ZMod P
+x✝ : b ∈ S
+h : x = c + b - a
+hz : a - b + (x - c) = 0
+⊢ ¬a - b + (c + b - a - c) = 0 → 0 = ↑P
+Spectrum.lean:63:13: error: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Spectrum.lean:70:0: error: automatically included section variable(s) unused in theorem `OMA.E138Counting.difference_at_center`:
+  [NeZero P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+Modulated 0 
+To https://github.com/tharunekam/math-work.git
+   0d77b79..850d8a4  850d8a428c7a6079d0a584f902015c3190154868 -> research/math-fleet/w9061590
+PUSHED 850d8a428c7a6079d0a584f902015c3190154868 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/Modulated-f57222655bd4.json']
+
+850d8a428c7a6079d0a584f902015c3190154868
