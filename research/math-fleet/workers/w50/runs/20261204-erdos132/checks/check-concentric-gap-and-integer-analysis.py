@@ -13,7 +13,7 @@ workspace = Path(os.environ["GITHUB_WORKSPACE"])
 run = Path("research/math-fleet/workers/w50/runs/20261204-erdos132/")
 stage = Path.cwd()
 task = sys.argv[1]
-groups = {"analysis": [("evidence", "", ["ChordSpectrum"]), ("evidence", "finite", ["ConcentricSpectrumGaps", "ConsecutiveGridPacking", "IntegerHittingCore", "IntegerHittingDescent", "IntegerHittingSoundness"])]}
+groups = {"analysis": [("evidence", "", ["ChordSpectrum"]), ("evidence", "finite", ["ConcentricSpectrumGaps", "ConsecutiveGridPacking", "AngularSumsets", "PrincipalGapMultiplicity", "OrderedAngleRanks", "OrderedAnglePacking", "ConcentricSpectrumOverlap", "RadiusPairOverlap", "AngularDifferenceBudget", "IntegerHittingCore", "IntegerHittingDescent", "IntegerHittingSoundness"])]}
 sources = {}
 for checkout, folder, names in groups[task]:
     for name in names:
@@ -46,7 +46,7 @@ def visit(name):
             if required in sources:
                 visit(required)
         ordered.append(name)
-for name in ['ConcentricSpectrumGaps','ConsecutiveGridPacking','IntegerHittingDescent','IntegerHittingSoundness']:
+for name in ['ConcentricSpectrumGaps','ConsecutiveGridPacking','AngularSumsets','PrincipalGapMultiplicity','OrderedAngleRanks','OrderedAnglePacking','ConcentricSpectrumOverlap','RadiusPairOverlap','AngularDifferenceBudget','IntegerHittingDescent','IntegerHittingSoundness']:
     visit(name)
 env = os.environ.copy()
 env["LEAN_PATH"] = str(stage) + os.pathsep + env.get("LEAN_PATH", "")
