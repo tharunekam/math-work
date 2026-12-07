@@ -67,9 +67,11 @@ bool witness(const std::vector<Word>& original,Word undecided,Word selected,unsi
     return witness(original,undecided^bit,selected|bit,upper,found) || witness(original,undecided^bit,selected,upper,found);
 }
 int main(int argc,char** argv){
-    if(argc!=2)throw std::runtime_error("supply the 20-bit capacity table");
+    if(argc!=2 && argc!=3)throw std::runtime_error("supply the 20-bit capacity table");
     std::ifstream bin(argv[1],std::ios::binary);
     if(!bin.read(reinterpret_cast<char*>(ranks.data()),ranks.size())||bin.peek()!=std::char_traits<char>::eof())throw std::runtime_error("rank table size");
+    bool maximum = argc == 3;
+    if(maximum && std::string(argv[2])!="--maximum") throw std::runtime_error("unrecognized mode");
     std::ios::sync_with_stdio(false);
     const auto allRows=progression_rows();
     Word fixed;unsigned upper;
@@ -81,7 +83,12 @@ int main(int argc,char** argv){
             rows.push_back(r.right);
         }
         Word found=0;
-        if(!witness(rows,all,0,upper,found))throw std::runtime_error("no witness");
+        if(maximum){
+            while(!witness(rows,all,0,upper,found)){
+                if(!upper)throw std::runtime_error("empty set must be free");
+                --upper;
+            }
+        }else if(!witness(rows,all,0,upper,found))throw std::runtime_error("no witness");
         std::cout<<fixed<<" "<<upper<<" "<<found<<"\n";
     }
     if(!std::cin.eof()) throw std::runtime_error("malformed input");
