@@ -1,6 +1,7 @@
 """Checkpoint completed kernel modules while retaining explicit pending module lists."""
 from datetime import datetime, timezone
 from pathlib import Path
+import argparse
 import gzip
 import hashlib
 import io
@@ -13,11 +14,20 @@ from package_closed_profile import checked_module
 
 D = Path(__file__).resolve().parent
 OUT = D.parent / "balanced-repaired"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("plans", nargs="+")
+parser.add_argument("--state", required=True, type=Path)
+parser.add_argument("--stem", required=True)
+args = parser.parse_args()
+assert re.fullmatch(r"[a-zA-Z0-9_-]+", args.stem), args.stem
+state = json.loads(args.state.read_bytes())
+path = OUT / (args.stem + ".tar.gz")
+assert not path.exists(), "Choose a fresh checkpoint name to preserve the sealed archive"
 BINARY_SHA = hashlib.sha256((D / "runtime/bin/lean").read_bytes()).hexdigest()
 members = {}
 checked = {}
 plans = {}
-for filename in ["P80FastW.json", "P82SparseW.json"]:
+for filename in args.plans:
     data = (D / filename).read_bytes()
     plan = json.loads(data)
     accepted = []
@@ -54,7 +64,8 @@ while pending:
             pending.append(dependency)
 record = {
     "checked_at": datetime.now(timezone.utc).isoformat(),
-    "scope": "Completed individual numerical modules in profiles12 and13. Each explicit pending list remains unproved by this partial archive.",
+    "scope": "Completed individual numerical modules in the listed plans. Each explicit pending list remains unproved by this partial archive.",
+    "prior_state_sha256": hashlib.sha256(args.state.read_bytes()).hexdigest(),
     "plans": plans,
     "checked_import_closure_modules": len(checked),
     "external_original_runtime_modules": sorted(external),
@@ -75,24 +86,20 @@ with tarfile.open(fileobj=buffer, mode="w", format=tarfile.USTAR_FORMAT) as arch
         entry.mode = 0o644
         entry.mtime = 0
         archive.addfile(entry, io.BytesIO(data))
-path = OUT / "profile12-13-progress-0328.tar.gz"
 path.write_bytes(gzip.compress(buffer.getvalue(), compresslevel=9, mtime=0))
 with tarfile.open(path) as archive:
     for name, data in members.items():
         assert archive.extractfile(name).read() == data, name
 record["archive"] = path.name
 record["archive_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
-(OUT / "profile12-13-progress-0328.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-state = json.loads((OUT / "STATE-profile14.json").read_bytes())
+(OUT / (args.stem + ".json")).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
 state["updated_at"] = record["checked_at"]
-state["native_kernel"]["profile12_13_progress"] = {
+state["native_kernel"]["active_profile_progress"] = {
     "archive": "native-kernel/window-profiles/" + path.name,
     "archive_sha256": record["archive_sha256"],
     "scope": record["scope"],
     "accepted_counts": {name: len(plan["accepted"]) for name, plan in plans.items()},
     "total_counts": {name: plan["total"] for name, plan in plans.items()},
 }
-state["latest_live_guard"] = "publication/green-live-0310.json"
-state["latest_fork_guard"] = "publication/green-fork-current.json"
-(OUT / "STATE-profile-progress.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
-print(json.dumps({"counts": state["native_kernel"]["profile12_13_progress"], "bytes": path.stat().st_size}))
+(OUT / ("STATE-" + args.stem + ".json")).write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+print(json.dumps({"counts": state["native_kernel"]["active_profile_progress"], "bytes": path.stat().st_size}))
