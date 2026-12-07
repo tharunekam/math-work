@@ -525,7 +525,7 @@ theorem classify_five {n : ℕ} {S : Finset ℕ}
     (hfloor : ∀ q ∈ S, 128 ≤ q) (h3 : 3 ∣ n) (h5 : 5 ∣ n)
     (marked : ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S)
     (ha : padicValNat 2 n % 512 = 256) (h13 : 13 ∣ padicValNat 2 n) :
-    (S.card = 5 ∧ (∃ u : ℕ, u.Prime ∧ u % 3 = 2 ∧ u % 39936 = 13313 ∧ u ∣ ((2 ^ 3328 + 1) / ((2 ^ 256 + 1) * 13313 * 39937) : ℕ) ∧ S = insert u ({93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} : Finset ℕ))) ∨ 6 ≤ S.card := by
+    (S.card = 5 ∧ (∃ u : ℕ, u.Prime ∧ u % 39936 = 13313 ∧ u ∣ ((2 ^ 3328 + 1) / ((2 ^ 256 + 1) * 13313 * 39937) : ℕ) ∧ S = {u, 93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897})) ∨ 6 ≤ S.card := by
   classical
   have force := E1052FiveRank.F8Support.forced_f8_support hn hS hfloor h3 h5 ha
     prime_93461639715357977769163558199606896584051237541638188580280321 prime_6813678835133 prime_6858383112618019943789085627966716441736433191317
@@ -560,7 +560,7 @@ theorem classify_five {n : ℕ} {S : Finset ℕ}
     have fixedCard : ({93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} : Finset ℕ).card = 4 := by decide +kernel
     have supportCard : (insert u ({93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} : Finset ℕ)).card = 5 := by rw [Finset.card_insert_of_notMem outsideFour, fixedCard]
     have supportSub : insert u ({93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S := Finset.insert_subset hum (Finset.insert_subset hP marked)
-    have eqS : S = insert u ({93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} : Finset ℕ) := (Finset.eq_of_subset_of_card_le supportSub (by omega)).symm
+    have eqS : S = {u, 93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} := (Finset.eq_of_subset_of_card_le supportSub (by omega)).symm
     have noNamed (z : ℕ) (hz : z ∈ ({13313, 39937, 1238926361552897} : Finset ℕ)) : ¬u ∣ z := by
       intro h
       have e := (Nat.prime_dvd_prime_iff_eq hu (allprime z (marked hz)).1).mp h
@@ -580,7 +580,7 @@ theorem classify_five {n : ℕ} {S : Finset ℕ}
     have residual := (hu.dvd_mul.mp hproduct).resolve_left hAB
     have mod512 := E1052FiveRank.F8Support.large_seed_residue hu hu2 ha hdu
     have progression := residual_progression hu hu2 h3u mod512 hd residual
-    exact Or.inl ⟨size, u, hu, h3u, progression, residual, eqS⟩
+    exact Or.inl ⟨size, u, hu, progression, residual, eqS⟩
 
 end E1052FiveRank
 
@@ -589,35 +589,35 @@ namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R
 /-- The repeated support has exactly five classified members. -/
 def H1 : Prop :=
   ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →
-    ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →
-    (∀ z ∈ S, 5815 ≤ z ∧ S.card + 3 ≤ z) →
-    ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →
-    3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →
-    (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →
-      ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →
-      (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧
-      ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →
-    (∀ q : ℕ, q.Prime → q ∣ n → q < 2223 → q ∈ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
-    (∀ U : Finset ℕ, U ⊆ n.primeFactors →
-      (∀ q ∈ U, q ∉ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
-      (∀ q ∈ U, n.factorization q = 1) →
-      4194304 * ∏ q ∈ U, (1 + q) < 4196191 * ∏ q ∈ U, q) →
-    5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →
-    4 ≤ S.card → S.card ≤ 16 →
-    ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S →
-    (∃ r ∈ S, r ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) ∧
-      r % 3 = 2 ∧ Even (n.factorization r) ∧ r ∣ 2 ^ padicValNat 2 n + 1) →
-    13313 ∣ 2 ^ padicValNat 2 n + 1 →
-    padicValNat 2 n % 512 = 256 → 13 ∣ padicValNat 2 n →
-    (n.factorization 1238926361552897 % 16 = 8 ∨ 64 ∣ n.factorization 1238926361552897) →
-    n.factorization 13313 % 128 = 64 →
-    n.factorization 39937 % 128 = 64 →
-    ∀ p q r s : ℕ, [p,q,r,s].Nodup →
-    p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →
-    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
-    (∀ x ∈ [p,q,r,s], n.factorization x = 1 ∧ x+1 ∣ 2*n) →
-    S.card = 5 → (∃ u : ℕ, u.Prime ∧ u % 3 = 2 ∧ u % 39936 = 13313 ∧ u ∣ ((2 ^ 3328 + 1) / ((2 ^ 256 + 1) * 13313 * 39937) : ℕ) ∧ S = insert u ({93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897} : Finset ℕ)) →
-    padicValNat 2 n ≤ A
+  ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →
+  (∀ z ∈ S, 5815 ≤ z ∧ S.card + 3 ≤ z) →
+  ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →
+  3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →
+  (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →
+    ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →
+    (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧
+    ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →
+  (∀ q : ℕ, q.Prime → q ∣ n → q < 2223 → q ∈ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
+  (∀ U : Finset ℕ, U ⊆ n.primeFactors →
+    (∀ q ∈ U, q ∉ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
+    (∀ q ∈ U, n.factorization q = 1) →
+    4194304 * ∏ q ∈ U, (1 + q) < 4196191 * ∏ q ∈ U, q) →
+  5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →
+  4 ≤ S.card → S.card ≤ 16 →
+  ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S →
+  (∃ r ∈ S, r ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) ∧
+    r % 3 = 2 ∧ Even (n.factorization r) ∧ r ∣ 2 ^ padicValNat 2 n + 1) →
+  13313 ∣ 2 ^ padicValNat 2 n + 1 →
+  padicValNat 2 n % 512 = 256 → 13 ∣ padicValNat 2 n →
+  (n.factorization 1238926361552897 % 16 = 8 ∨ 64 ∣ n.factorization 1238926361552897) →
+  n.factorization 13313 % 128 = 64 →
+  n.factorization 39937 % 128 = 64 →
+  ∀ p q r s : ℕ, [p,q,r,s].Nodup →
+  p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →
+  (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
+  (∀ x ∈ [p,q,r,s], n.factorization x = 1 ∧ x+1 ∣ 2*n) →
+  S.card = 5 → (∃ u : ℕ, u.Prime ∧ u % 39936 = 13313 ∧ u ∣ (2^3328+1)/((2^256+1)*13313*39937) ∧ S = {u, 93461639715357977769163558199606896584051237541638188580280321, 13313, 39937, 1238926361552897}) →
+  padicValNat 2 n ≤ A
 
 /-- At least six odd primes repeat. -/
 def H2 : Prop :=
