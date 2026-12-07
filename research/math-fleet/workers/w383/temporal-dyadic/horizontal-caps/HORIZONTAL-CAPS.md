@@ -60,3 +60,13 @@ $$
              +\sum_{h\ge1}\Pr[\operatorname{Cap}(h)].
 $$
 This separates finite horizontal word statistics from escape to the spatial vacuum in any subsequential time-stationary limit. Neither term is determined analytically for the singleton trajectory. Stephen Wolfram's [NKS note on Rule 30](https://www.wolframscience.com/nks/notes-2-1--rule-30/) reports numerical white-block frequencies and the corresponding white triangles.
+
+## Prior work
+
+The four possible predecessors of a white interval and the decomposition of the finite-seed triangle into disjoint white triangles were already derived in **lhallee/rule30-open**. That work charges triangular areas to earlier black runs and gives the conditional global black population bound $2N^2/(M_N+3)$ in terms of the longest horizontal black run. The sponsor kit also formalizes the one-step white-versus-black inverse, existence of a solid ancestor for a centered singleton gap, and quantitative rewind estimates. The fixed-column height $K$, the unique source formula with its two fringe sites, the nearest-black coboundary, and the raw Cesàro equivalence above use those facts. We credit the white-triangle mechanism to the existing sources. The independent direct implementation and finite replay are included for the registered setting.
+
+* [Black density from row runs, frozen source](https://github.com/lhallee/rule30-open/blob/a3b4a64f8423bbc8380149a021f39e528b4ea189/negative-results/structure/black-density-from-row-runs.md)
+* [Rule30VacuumGapAncestry.lean, frozen sponsor source](https://github.com/WolframInstitute/Rule30PrizeKit/blob/46066f978db53af2857705061b9e08fad91203bb/lean/Ruliology/CellularAutomata/Rule30VacuumGapAncestry.lean)
+* [Rule30CheckerboardDensity.lean, frozen sponsor source](https://github.com/WolframInstitute/Rule30PrizeKit/blob/46066f978db53af2857705061b9e08fad91203bb/lean/Ruliology/CellularAutomata/Rule30CheckerboardDensity.lean)
+
+The last source already proves that zero upper density of the observed black bits along growing intervals is equivalent to negligible exceptional dates outside a two-sided vacuum-or-checkerboard window. It includes a quantitative bound on these exceptions. We do not present that endpoint classification as a new result.

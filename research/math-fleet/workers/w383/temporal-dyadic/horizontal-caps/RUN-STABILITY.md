@@ -16,3 +16,5 @@ $$
    = 2(5W_\triangle(N)-2N^2)+6N+3D(N).
 $$
 The term $D(N)$ can be large, so the periodic estimate cannot simply be copied to an arbitrary finite cutoff. The program checks the one-step identities on all 32,768 black-ended binary rows of lengths one through sixteen. The period result and the finite boundary identity have independent mathematical review at the indicated scope; this supplemental arithmetic has no Lean receipt.
+
+The earlier [row-run argument](https://github.com/lhallee/rule30-open/blob/a3b4a64f8423bbc8380149a021f39e528b4ea189/negative-results/structure/black-density-from-row-runs.md) supplies the black-run origins and unique disjoint white triangles. The present formula keeps their exact areas and a quadratic excess term on each run. The [2/5 theorem](https://github.com/lhallee/rule30-open/blob/a3b4a64f8423bbc8380149a021f39e528b4ea189/Rule30Open/Foundations/RowWhiteDensity.md) and the [sponsor's sharp stationary bulk bound](https://github.com/WolframInstitute/Rule30PrizeKit/blob/46066f978db53af2857705061b9e08fad91203bb/lean/Ruliology/CellularAutomata/Rule30BulkStationaryDensity.lean) predate this check.
