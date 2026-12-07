@@ -1,0 +1,19 @@
+# Independent sets in links of dense tetrahedron-free triple systems
+
+Every vertex link in a tetrahedron-free 172-edge triple system on thirteen vertices has independence number at most six. Every vertex link in a tetrahedron-free 218-edge triple system on fourteen vertices has independence number at most seven. Both conclusions allow every ordinary triple system of the indicated size.
+
+Write c for the marked vertex and O for a set independent in its link. Each deletion of a member of O reduces the size of this specified independent set by one. All deletions outside the set and centre preserve it. On n vertices, the sum of the edge counts over the n one-vertex deletions equals (n−3)E.
+
+* At order eleven all 767,921 labelled E100 extensions from the complete 72,660 order-ten parents have largest link independence at most five. All E101 types also have at most five, and the forty E102 types have at most four. The order-ten E73 layer is regenerated from the complete 9-point E52–54 prerequisites. At orders eleven and twelve, the supplied higher ordinary types are the previously reproduced small unconditional rosters.
+* At order twelve an E133 graph cannot have an independent seven-set. Every noncentral deletion would have at most 99 edges, giving a deletion total at most 11·99+102=1191, below 9·133=1197. For an independent six-set, deletion of any of the five vertices outside the set and centre leaves at most 99 edges. If every deletion had at most 100, the total would be at most 5·99+7·100=1195. Consequently there is a deletion to E101 or E102, either at the centre or inside O. An inside deletion cannot leave 102. Regenerating all marked lifts from all E101 and E102 representatives gives 1,861 labelled E133 parents in exactly 320 isomorphism classes. E134–136 graphs have link independence at most five.
+* At order thirteen suppose E172 has an independent seven-set. All five deletions outside the set and centre have at most 132 edges. Deletions inside O have at most 133. If any inside deletion attains 133 it appears among the 320 marked twelve-point parents. Otherwise all twelve noncentral deletions have at most 132, and their total with the central deletion is at most 12·132+136=1720=10·172. Equality forces the centre deletion to attain 136 and all other deletions to have 132. There are four ordinary E136 parents. Across all 3,488 possible flags on the resulting 324 ordinary parents, the whole-row link search and the independent pair-by-pair search both return zero labelings of a 172-edge child.
+* At order fourteen, an independent eight-set at E218 would leave an independent seven-set after every noncentral deletion. All 13,715 ordinary E173 and E174 types at order thirteen have link independence at most six. The E172 result therefore bounds each noncentral deletion by 171. The resulting total is at most 13·171+174=2397, below 11·218=2398.
+
+Both extension routines enforce the exact remaining number of edges, the indicated degree lower bounds from single deletions and the absence of an ordinary tetrahedron. The whole-row solver additionally uses the unconditional ordinary bound after two deletions. The second solver branches on individual pair choices and verifies the absence of an ordinary triangle entirely inside the new link. The numbers of nodes differ between solvers and can also depend on the representative chosen for an isomorphism class.
+
+Supply the three small prerequisite archives zip10.json.gz, zip11.json.gz and zip12.json.gz, together with the unconditioned ordinary13.txt or its gzip twin. The sources and the separate reproduction of the small archives are recorded by the fleet's order-five-to-twelve ordinary census.
+
+```sh
+python verify.py /path/to/small_archives /path/to/ordinary13.txt.gz > replay.json
+cmp replay.json receipt.json
+```
