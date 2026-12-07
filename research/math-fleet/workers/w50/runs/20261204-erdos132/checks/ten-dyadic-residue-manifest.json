@@ -1,0 +1,50 @@
+{
+  "problem": "erdos-132",
+  "status": "local structural lemmas, direct kernel check",
+  "target": "TenDyadicResidueMinus and TenDyadicResiduePlus, 68 exact residue-geometry shards",
+  "exact_commit": "b0e2e87563320d0c00ef79beea12c624e815e7c6",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    {
+      "module": "DyadicResidueTables",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DyadicResidueTables.lean",
+      "checkout": "evidence",
+      "commit": "b0e2e87563320d0c00ef79beea12c624e815e7c6",
+      "blob": "873a2bb8c738ab875f09628e17ab0414e02b03f9",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "DyadicResidueSearch",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DyadicResidueSearch.lean",
+      "checkout": "evidence",
+      "commit": "b0e2e87563320d0c00ef79beea12c624e815e7c6",
+      "blob": "ac21977e12ac0687f3940bd47a466aef6c41cdcf",
+      "internal_prerequisites": [
+        "DyadicResidueTables"
+      ]
+    },
+    {
+      "module": "TenDyadicResidueMinus",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenDyadicResidueMinus.lean",
+      "checkout": "evidence",
+      "commit": "b0e2e87563320d0c00ef79beea12c624e815e7c6",
+      "blob": "27a3737753257b99c9d778745e077df9e81fb07f",
+      "internal_prerequisites": [
+        "DyadicResidueSearch"
+      ]
+    },
+    {
+      "module": "TenDyadicResiduePlus",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenDyadicResiduePlus.lean",
+      "checkout": "evidence",
+      "commit": "b0e2e87563320d0c00ef79beea12c624e815e7c6",
+      "blob": "38cf1d68713c885fec8e5edd8e7e3ebb12b6ae3e",
+      "internal_prerequisites": [
+        "DyadicResidueSearch"
+      ]
+    }
+  ],
+  "scope": "The numerical F3 reduction step with an independent exhaustive Python replay."
+}
