@@ -9,7 +9,7 @@ namespace Erdos41.OriginalDenseWindowMultiplicity
 /-- A genuinely B₃ set can have only this many disjoint dense windows of
 the same width, independently of their positions and the size of the parent. -/
 theorem blocks (A : Set Nat) (B : NtupleCondition A 3)
-    (C : Finset Nat) (q : Nat → Finset Nat) (l : Nat → Nat) (h m : Nat)
+    {ι : Type*} (C : Finset ι) (q : ι → Finset Nat) (l : ι → Nat) (h m : Nat)
     (sites : ∀ i∈C,∀ x∈q i,x∈A ∧ l i≤x ∧ x≤l i+h)
     (separate : ∀ i∈C,∀ j∈C,∀ x∈q i,x∈q j → i=j)
     (rich : ∀ i∈C,m≤(q i).card) :

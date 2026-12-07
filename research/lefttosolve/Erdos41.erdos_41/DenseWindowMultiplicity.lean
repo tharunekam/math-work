@@ -12,18 +12,18 @@ open scoped BigOperators
 strictly increasing pair on a different positive native gap. One further
 short anchor block bounds the total gap budget. All block positions are free. -/
 theorem sum (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
-    (C : Finset Nat) (q : Nat → Finset Nat) (l : Nat → Nat) (h : Nat)
+    {ι : Type*} (C : Finset ι) (q : ι → Finset Nat) (l : ι → Nat) (h : Nat)
     (sites : ∀ i∈C,∀ x∈q i,x∈A ∧ l i≤x ∧ x≤l i+h)
     (separate : ∀ i∈C,∀ j∈C,∀ x∈q i,x∈q j → i=j)
     (T : Finset Nat) (L k : Nat)
     (anchors : ∀ x∈T,x∈A ∧ L≤x ∧ x≤L+k) :
     (T.card-1)*(∑ i ∈ C,(q i).card.choose 2)≤2*(k+h+1) := by
   classical
-  let pairs (i : Nat) := ((q i) ×ˢ (q i)).filter (fun p => p.1<p.2)
+  let pairs (i : ι) := ((q i) ×ˢ (q i)).filter (fun p => p.1<p.2)
   let D := C.sigma pairs
-  let gap (p : (i : Nat) × (Nat × Nat)) := p.2.2-p.2.1
+  let gap (p : (i : ι) × (Nat × Nat)) := p.2.2-p.2.1
   let G := D.image gap
-  have read {i a b : Nat} (mem : Sigma.mk i (a,b)∈D) :
+  have read {i : ι} {a b : Nat} (mem : Sigma.mk i (a,b)∈D) :
       i∈C ∧ a∈q i ∧ b∈q i ∧ a<b := by
     obtain ⟨hi,hp⟩ := Finset.mem_sigma.mp mem
     obtain ⟨hab,lt⟩ := Finset.mem_filter.mp hp
@@ -70,7 +70,7 @@ theorem sum (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
 /-- m sites per diameter-h block imply the uniform bound needed for the
 single-scale packing number in the dense-centre radius game. -/
 theorem blocks (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
-    (C : Finset Nat) (q : Nat → Finset Nat) (l : Nat → Nat) (h m : Nat)
+    {ι : Type*} (C : Finset ι) (q : ι → Finset Nat) (l : ι → Nat) (h m : Nat)
     (sites : ∀ i∈C,∀ x∈q i,x∈A ∧ l i≤x ∧ x≤l i+h)
     (separate : ∀ i∈C,∀ j∈C,∀ x∈q i,x∈q j → i=j)
     (rich : ∀ i∈C,m≤(q i).card) :
