@@ -49,9 +49,9 @@ theorem choose_odd_square (m : ℕ) (hm : 1024 ≤ m) :
     have := Nat.lt_fib_greatestFib_add_one y
     change y < Nat.fib (k + 1) at this
     rwa [he] at this
-  have h2 := fib_double (t + 1)
-  have h3 := fib_double (t + 2)
-  have mono := Nat.fib_le_fib_succ (n := t + 2)
+  have h2 : Nat.fib (t+3) ≤ 2 * Nat.fib (t+2) := fib_double (t+1)
+  have h3 : Nat.fib (t+4) ≤ 2 * Nat.fib (t+3) := fib_double (t+2)
+  have mono : Nat.fib (t+2) ≤ Nat.fib (t+3) := Nat.fib_le_fib_succ (n := t+2)
   have cop := Nat.fib_coprime_fib_succ (t + 2)
   change Nat.Coprime (Nat.fib (t + 2)) (Nat.fib (t + 3)) at cop
   have someOdd : Nat.fib (t + 2) % 2 = 1 ∨ Nat.fib (t + 3) % 2 = 1 := by
