@@ -1,0 +1,15 @@
+# The three maximal quadratic-palette configurations of size at least four
+
+For actual squared distances, put a=(2−√3)/2 and b=(2+√3)/2. In the Euclidean plane every set of at least four sites using only a,1/2,1,b,3 is congruent to a subset of one of three configurations.
+
+1. Let v₁,v₂,v₃ be the vertices of a centered equilateral triangle with |vᵢ|²=(2−√3)/6. Take its nine sites vᵢ, (1+√3)vᵢ and −(2+√3)vᵢ. Its unordered pair counts in ascending palette order are (6,18,6,6,0).
+2. In the complex plane take the six sites ±√3/2, ±1/2 and ±i/2. The counts are (2,4,6,2,1).
+3. Take a centered equilateral triangle of side √3 and its center. The counts are (0,0,3,0,3).
+
+Noncollinear sets are examined in a frame given by any three noncollinear sites. The three squared anchor distances come from the allowed palette. After adjoining zero, each site has one of 216 ordered distance profiles to the anchors. The two-dimensional Gram numerator and determinant in the accompanying proof test the norm and every pair. For strictly positive determinant the profile reconstructs a unique real point: use the inverse positive definite Gram matrix to solve the two dot products; the quadratic norm condition supplies its required radial distance. The collinear frames use two distinct sites and the one-coordinate norm condition. Therefore complete candidate cliques in the positive frames correspond to actual sets.
+
+The independent replay enumerates maximal cliques in these frames. Two finite Euclidean sets are congruent exactly when their complete distance-coloured graphs are isomorphic. Canonicalization groups vertices by their incident colour counts and tries all permutations within each group. Seventeen different rooted-frame maximal models survive this comparison. Testing all their subsets removes two extendible models, leaving the three displayed models and twelve isolated maximal three-site types. All 114 unordered colour-multiplicity vectors for sizes zero through nine are recorded, including the configurations with neither extreme distance. There are no sets of size ten in this palette. This is an exact finite calculation with integer coefficient pairs; it uses no outside classification of five-distance sets.
+
+In the nine-site model the graph of either extreme consists of one triangle with one pendant edge at each of its vertices and three isolates. In the six-site model it is a matching of size two. Both extreme graphs are empty on the four-site model. In particular, deleting isolates, each such graph always embeds in a triangle with one pendant edge at every vertex. This implies a six-pair cap and the hereditary rarity bound. Its independent direct local proof only needs the three-neighbour Gram determinant and the two oriented nine-element equilateral pools.
+
+`maximal-models.mjs` writes the exact maximal fingerprints and verifies all three given coordinate models by comparing their full squared matrices. `frequency-profiles.mjs` records the exact 114 numerical profiles.
