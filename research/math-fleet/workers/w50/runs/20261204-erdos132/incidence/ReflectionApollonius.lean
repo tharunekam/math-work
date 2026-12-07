@@ -60,7 +60,7 @@ private theorem on_two {U V C U' V' C' : ℝ} (different : U≠U' ∨ V≠V')
     dsimp only [line]
     linear_combination dx-cx
   by_cases same : V=V'
-  · have un : U-U'≠0 := sub_ne_zero.mpr (different.resolve_right (not_ne_iff.mpr same))
+  · have un : U-U'≠0 := sub_ne_zero.mpr (different.resolve_right (fun ne => ne same))
     have cv (x : ℝ × ℝ) (cx : circle U V C x) : circle V U C x.swap := by
       dsimp only [circle,Prod.swap] at *
       linarith only [cx]

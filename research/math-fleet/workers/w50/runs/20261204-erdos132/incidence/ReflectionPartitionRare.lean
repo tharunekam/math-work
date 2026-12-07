@@ -90,7 +90,7 @@ private theorem singleton {A B Q : Finset Plane} {M : Finset ℝ} {k : ℝ} {c :
     have delta := ReflectionStarRare.difference c z
     have scale := s.scaled c hc z zq
     change sqDist (ReflectionStarRare.flip c) z=(k+1)*sqDist c z
-    linear_combination delta+scale
+    linear_combination delta-scale
 
 private theorem two_rows {A B P Q : Finset Plane} {M : Finset ℝ} {k : ℝ}
     (s : Cut A B P Q M k) (many : 1<P.card) (k0 : k≠0) (km : k+2≠0) : Q.card≤2 := by
