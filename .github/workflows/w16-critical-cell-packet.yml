@@ -1,0 +1,26 @@
+name: Verify W16 critical cell research packet
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/**'
+      - '.github/workflows/w16-critical-cell-packet.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Hash-match all Lean inputs and native kernel receipts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: published-first-moment
+          persist-credentials: false
+      - name: Verify all 35 inputs, logs, and 108 axiom audits
+        run: python research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/verify_packet.py --published published-first-moment
