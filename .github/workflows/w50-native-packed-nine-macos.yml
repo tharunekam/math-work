@@ -1,0 +1,65 @@
+name: Grade signed packing, cap-13 histogram and nine-site pure reductions on native macOS
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/packed-checker/PackedDigits.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/packed-checker/PackedIndices.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/packed-checker/FiveColourTenHistogram.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/packed-checker/grade_macos.py'
+      - '.github/workflows/w50-native-packed-nine-macos.yml'
+permissions:
+  contents: read
+jobs:
+  pure:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7fb57127f8d8272c8e34444f7f7203bdb42b4fc3
+          path: original
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+      - name: Install authenticated original native Lean release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          gh api repos/leanprover/lean4/releases/tags/v4.33.1 > "$RUNNER_TEMP/lean-release.json"
+          python3 - "$RUNNER_TEMP/lean-release.json" >"$RUNNER_TEMP/asset.tsv" <<'PY'
+          import json,platform,sys
+          d=json.load(open(sys.argv[1]))
+          assert d["tag_name"]=="v4.33.1"
+          name="lean-4.33.1-darwin"+("_aarch64" if platform.machine()=="arm64" else "")+".tar.zst"
+          asset=next(a for a in d["assets"] if a["name"]==name)
+          h=asset["digest"]
+          assert h.startswith("sha256:") and len(h)==71
+          print(asset["browser_download_url"],h[7:],name,sep="\t")
+          PY
+          IFS=$'\t' read -r url expected name <"$RUNNER_TEMP/asset.tsv"
+          curl --fail --retry 3 --location --silent --show-error "$url" -o "$RUNNER_TEMP/$name"
+          printf '%s  %s\n' "$expected" "$RUNNER_TEMP/$name" | shasum -a 256 -c
+          cp "$RUNNER_TEMP/asset.tsv" receipts/official-asset.tsv
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dc "$RUNNER_TEMP/$name" | tar -xf - -C "$RUNNER_TEMP"
+          native="$RUNNER_TEMP/${name%.tar.zst}/bin"
+          echo "$native" >> "$GITHUB_PATH"
+          "$native/lean" --version | tee receipts/version.txt
+      - name: Check finite proofs with the stock kernel
+        run: python3 "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/packed-checker/grade_macos.py" evidence original receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: macos-nine-and-packed-kernels
+          path: receipts
+          retention-days: 45
+          if-no-files-found: error
