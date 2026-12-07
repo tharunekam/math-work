@@ -1,0 +1,76 @@
+name: Verify prime-square gaps and the complete first Fibonacci shell
+on:
+  push:
+    branches: [verification/w47-square-shell-and-dirichlet-20261207]
+    paths: ['.github/workflows/w47-square-shell-and-dirichlet.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7df3dc4de586f5df8bddc7fbdb02a6e5f807a4f8
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/consecutive-shifts/prefix-maximum/seven-primes/PrattCore.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/kernel/SquareCertificate.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/FiniteSunUpper.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/PrimeSquareGap.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/PrimeSquareResidue.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/PrimeSquareIndexEscape.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/PrimeSquareDirichlet.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/check-shell.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/pilot-menu-native.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/menus/sun-square-pilot.tar.gz
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the toolchain and cache pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = 7df3dc4de586f5df8bddc7fbdb02a6e5f807a4f8
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          cd formal
+          good=0
+          for attempt in 1 2 3; do
+            if lake exe cache get Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.Data.Nat.Fib.Basic Mathlib.NumberTheory.LucasPrimality Mathlib.Tactic > ../results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lean --version | tee ../results/version.txt
+          git -C ../evidence rev-parse HEAD | tee ../results/evidence-commit.txt
+      - name: Compile every source and audit the terminal theorems
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates"
+          lake env python3 "$packet/check-shell.py" "$packet" "$PWD" "$GITHUB_WORKSPACE/results" | tee ../results/checker.log
+      - name: Archive the exact compiler output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-shell-and-gap
+          path: |
+            results/*.txt
+            results/*.json
+            results/*.log
