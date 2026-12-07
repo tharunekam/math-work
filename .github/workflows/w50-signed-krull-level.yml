@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Quadratic*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/signed-native-check.py'
       - '.github/workflows/w50-signed-krull-level.yml'
   workflow_dispatch:
 permissions:
@@ -57,34 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH="$PWD:$LEAN_PATH"
-          lean --version | tee version.txt
-          git rev-parse HEAD > source-commit.txt
-          sha256sum SignedValuationLevel.lean SignedKrullLevel.lean SignedColorCapacity.lean SignedValuationDomination.lean SignedActualGrades.lean SignedEquilateral.lean SignedTripleCapacity.lean SignedParentCounts.lean SignedBankLabels.lean SignedRichParent.lean QuadraticSignDenominator.lean QuadraticSignMap.lean QuadraticSignRational.lean QuadraticSignPhysical.lean QuadraticSignMetric.lean QuadraticSignSimilarity.lean QuadraticInertiaSign.lean QuadraticRamifiedPrime.lean QuadraticRamifiedPhysical.lean > source-sha256.txt
-          for name in SignedValuationLevel SignedKrullLevel SignedColorCapacity SignedValuationDomination SignedActualGrades SignedEquilateral SignedTripleCapacity SignedParentCounts SignedBankLabels SignedRichParent QuadraticSignDenominator QuadraticSignMap QuadraticSignRational QuadraticSignPhysical QuadraticSignMetric QuadraticSignSimilarity QuadraticInertiaSign QuadraticRamifiedPrime QuadraticRamifiedPhysical; do
-            lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; exit 1; }
-            cat "$name.log"
-            if grep -E 'sorryAx|warning:|error:' "$name.log"; then exit 1; fi
-          done
-          grep -F 'Erdos132.SignedKrullLevel.deepest_color' SignedKrullLevel.log
-          grep -F 'Erdos132.SignedValuationLevel.subparent_digits' SignedValuationLevel.log
-          grep -F 'Erdos132.SignedColorCapacity.abundant_colors_lt' SignedColorCapacity.log
-          grep -F 'Erdos132.SignedValuationDomination.from_specialization' SignedValuationDomination.log
-          grep -F 'Erdos132.SignedActualGrades.second_children_diameter' SignedActualGrades.log
-          grep -F 'Erdos132.SignedEquilateral.valuation_three' SignedEquilateral.log
-          grep -F 'Erdos132.SignedTripleCapacity.triple_monochrome' SignedTripleCapacity.log
-          grep -F 'Erdos132.SignedParentCounts.third_surplus' SignedParentCounts.log
-          grep -F 'Erdos132.SignedBankLabels.physical_locality' SignedBankLabels.log
-          grep -F 'Erdos132.SignedRichParent.physical' SignedRichParent.log
-          grep -F 'Erdos132.QuadraticSignDenominator.gaussian' QuadraticSignDenominator.log
-          grep -F 'Erdos132.QuadraticSignMap.signed' QuadraticSignMap.log
-          grep -F 'Erdos132.QuadraticSignRational.chart_signs' QuadraticSignRational.log
-          grep -F 'Erdos132.QuadraticSignPhysical.from_sites' QuadraticSignPhysical.log
-          grep -F 'Erdos132.QuadraticSignMetric.normalized_signed' QuadraticSignMetric.log
-          grep -F 'Erdos132.QuadraticSignSimilarity.signed' QuadraticSignSimilarity.log
-          grep -F 'Erdos132.QuadraticInertiaSign.signed' QuadraticInertiaSign.log
-          grep -F 'Erdos132.QuadraticRamifiedPrime.signed' QuadraticRamifiedPrime.log
-          grep -F 'Erdos132.QuadraticRamifiedPhysical.signed' QuadraticRamifiedPhysical.log
-          sha256sum Signed*.olean Quadratic*.olean > object-sha256.txt
+          python3 signed-native-check.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -94,7 +68,5 @@ jobs:
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.lean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.olean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.log
-            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/*-sha256.txt
-            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/source-commit.txt
-            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/version.txt
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/signed-native-receipt.json
           retention-days: 90
