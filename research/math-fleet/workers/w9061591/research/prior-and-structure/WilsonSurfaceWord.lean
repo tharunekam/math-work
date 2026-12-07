@@ -51,8 +51,8 @@ theorem mean_surface_action {g : GaugeGroup} (haar : Measure g.image) [IsProbabi
     ((action_continuous g).comp (ca i)).integrable_of_hasCompactSupport isClosed_closure.isCompact
   have hil (i : Fin m) : Continuous (fun U => oriented (reverse i) (path i U) (a i U)) := by
     by_cases h : reverse i = true
-    · simpa only [oriented,if_pos h] using ((continuous_path i).mul (ca i).inv).mul (continuous_path i).inv
-    · simpa only [oriented,if_neg h] using ((continuous_path i).mul (ca i)).mul (continuous_path i).inv
+    · simpa only [oriented,if_pos h, Pi.mul_def, Pi.inv_def] using ((continuous_path i).mul (ca i).inv).mul (continuous_path i).inv
+    · simpa only [oriented,if_neg h, Pi.mul_def, Pi.inv_def] using ((continuous_path i).mul (ca i)).mul (continuous_path i).inv
   have hc : Continuous (surfaceWord x d reverse path) :=
     word_continuous m _ hil
   have it : Integrable (fun U => action (surfaceWord x d reverse path U)) μ :=
