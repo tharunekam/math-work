@@ -1,0 +1,5 @@
+# An exact observable of a single finite ring
+
+The first-wrap test has a completely cyclic implementation. For each i<n, the whole backward light cone of the deciding site (i,n−1−i) lies in [1−n,n−1], where the lifted cyclic row and the true singleton agree initially. Its value is therefore the state at site −1−i modulo n in the same circumference-n singleton ring used to form R(n). Set H(n) to the number of black bits on that finite moving column for times 0,…,n−1. Then C(n)=R(n) precisely when H(n)=0; otherwise C(n)=1−R(n). This identity holds without any estimate on the frequency of exceptions. The bounded rare-phase screens bound the correction to the uncorrected ring diagonal.
+
+For a Cesàro average of bits, the exact correction to the complement of the ring diagonal is the average of (2R(n)−1) times the indicator of H(n)=0. Thus any asymptotic cancellation proof for those two finite-ring statistics can be substituted into the actual frequency problem. No cancellation estimate for the uncorrected ring diagonal is presently known here.
