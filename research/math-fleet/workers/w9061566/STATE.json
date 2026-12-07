@@ -9,7 +9,7 @@
   "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean": "4.33.1",
   "verified_source_commit": "d86e684b034b04fad547022a3b249363dbf8c778",
-  "proof_scope": "Twenty original worker Lean modules passed native Lean 4.33.1. For every fixed radix and possibly length-dependent nondeterministic digit programs, a hypothetical capped asymptotic basis needs exponential width at every sufficiently large input length. For every fixed maximum width the actual ordered count is arbitrarily high after every cutoff.",
+  "proof_scope": "Twenty original digit/representation modules and seven further arithmetic, certificate and energy modules passed the pinned native Lean kernel. The unrestricted conjecture remains open. The finite H4 branch has a full integer-certificate argument and is under canonical Lean verification.",
   "native_receipt": "research/math-fleet/workers/w9061566/verification/program-receipt.json",
   "mathematical_results": [
     "The representation profile of any capped basis has residual Abel variance at least its Abel mean after conditioning on n modulo any q=o(T).",
@@ -29,7 +29,7 @@
   ],
   "unrestricted_research_commit": "5161e00d931bfe9a7a1e5b41f60bdae1521d8357",
   "verification": {
-    "module_count": 20,
+    "module_count": 27,
     "first_twelve": "research/math-fleet/workers/w9061566/verification/program-receipt.json",
     "six_more": "research/math-fleet/workers/w9061566/verification/growth-receipt.json",
     "last_two": [
@@ -83,7 +83,26 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "additional_receipts": [
+      "research/math-fleet/workers/w9061566/verification/density-arithmetic-and-cap-six.json",
+      "research/math-fleet/workers/w9061566/verification/representation-tail.json",
+      "research/math-fleet/workers/w9061566/verification/two-radius-algebra.json",
+      "research/math-fleet/workers/w9061566/verification/two-radius-certificate.json",
+      "research/math-fleet/workers/w9061566/verification/finite-energy-loss.json",
+      "research/math-fleet/workers/w9061566/verification/two-vector-energy.json"
+    ],
+    "additional_source_commit": "e01a60ac53a8899e4fd2405ff335c1184590e0ea"
   },
-  "exponential_width_formula": "Let s=floor(log2 M). If n/(s+2)≥s and b^n≥2N0, then b^(n/(s+2))≤2^(s+1)M W^(2(s+1)), with integer division in the exponent."
+  "exponential_width_formula": "Let s=floor(log2 M). If n/(s+2)≥s and b^n≥2N0, then b^(n/(s+2))≤2^(s+1)M W^(2(s+1)), with integer division in the exponent.",
+  "research_dec07": {
+    "missing_density_exclusive_bound": "7/32 + 10^-7 suffices, with equality allowed, for at least six ordered representations infinitely often.",
+    "weighted_ordinary_tail": "For every asymptotic basis, the liminf of the ordinary mean of (R-2)(R-4)1_{R>=6} is at least 9/40.",
+    "spectral": "Positive absolutely continuous coordinate spectral mass under every stationary Abel limit of every bounded cofinite basis; all length-L windows have variance at least L times the mean.",
+    "finite_child": "Erdos28.erdos_28.R1.H1.R3.H1.R1.H4",
+    "finite_worker": "w9061583",
+    "finite_mathematical_certificate": "5b540cd28dcaad1af410022864acec6e5566e3b9",
+    "finite_official_status": "Canonical kernel receipt pending. No upstream PR submitted.",
+    "related_prior_work": "Earlier W69 finite Sidon/context-free result: c0c6e0f471f8de89c52a4fb94a78946dd64ed619. Earlier Borwein–Choi–Chu computation supplies the stronger covered-prefix size limit 41."
+  }
 }
