@@ -1,0 +1,84 @@
+CubicPhaseEstimate 1 CubicPhaseEstimate.lean:42:45: error: Application type mismatch: The argument
+  i
+has type
+  Matroid ?m.39
+but is expected to have type
+  ι
+in the application
+  b i
+CubicPhaseEstimate.lean:42:51: error: Application type mismatch: The argument
+  i
+has type
+  Matroid ?m.39
+but is expected to have type
+  ι
+in the application
+  r i
+CubicPhaseEstimate.lean:42:55: error: Application type mismatch: The argument
+  i'
+has type
+  Matroid ?m.42
+but is expected to have type
+  ι
+in the application
+  b i'
+CubicPhaseEstimate.lean:42:62: error: Application type mismatch: The argument
+  i'
+has type
+  Matroid ?m.42
+but is expected to have type
+  ι
+in the application
+  r i'
+CubicPhaseEstimate.lean:42:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matroid ?m.39) ℕ ?m.45
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CubicPhaseEstimate.lean:50:31: error: Application type mismatch: The argument
+  i
+has type
+  ι
+of sort `Type u_1` but is expected to have type
+  Matroid (?m.75 f N b r m bound cover)
+of sort `Type u_3` in the application
+  unique i
+CubicPhaseEstimate.lean:69:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CubicPhaseEstimate.lean:81:16: error: Function expected at
+  sum_partition ?m.365
+but this term has type
+  ∑ x ∈ ?m.359, ?m.361 x = ∑ xbar ∈ image (Quotient.mk ?m.365) ?m.359, ∑ y ∈ ?m.359 with ⟦y⟧ = xbar, ?m.361 y
+
+Note: Expected a function because this term is being applied to the argument
+  N
+CubicPhaseEstimate.lean:81:30: error: Application type mismatch: The argument
+  fun x => 1
+has type
+  ?m.362 → ℝ
+but is expected to have type
+  Setoid ?m.357
+in the application
+  @sum_partition ?m.357 ?m.358 ?m.359 ?m.360 ?m.361 fun x => 1
+CubicPhaseEstimate.lean:82:63: error: Application type mismatch: The argument
+  f
+has type
+  ℕ → ℝ
+but is expected to have type
+  Setoid ?m.386
+in the application
+  @sum_partition ?m.386 ?m.387 ?m.388 ?m.389 ?m.390 f
+CubicPhaseEstimate.lean:84:18: error: Application type mismatch: The argument
+  fun j => ↑(f j) * z j
+has type
+  ℕ → ℂ
+but is expected to have type
+  Setoid ?m.411
+in the application
+  @sum_partition ?m.411 ?m.412 ?m.413 ?m.414 ?m.415 fun j => ↑(f j) * z j
+

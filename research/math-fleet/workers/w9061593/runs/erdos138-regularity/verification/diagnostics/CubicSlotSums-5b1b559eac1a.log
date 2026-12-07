@@ -1,0 +1,183 @@
+CubicSlotSums 1 CubicSlotSums.lean:10:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Int.instConditionallyCompleteLinearOrder', which is 'noncomputable'
+CubicSlotSums.lean:38:4: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+CubicSlotSums.lean:68:4: error: aesop: failed to prove the goal after exhaustive search.
+CubicSlotSums.lean:64:67: error: unsolved goals
+case mp.left
+V : Type u_1
+inst : AddCommMonoid V
+f : ℕ → V
+a c p t d M : ℤ
+L r W : ℕ
+hp : 0 < p
+hM : M < p
+hr : 0 < r
+hW : 0 < W
+eqn : ↑r * c = t * p + d
+short : |d| * (↑W + 1) ≤ p
+C : Finset SlotLabel := ⋯
+F : SlotLabel → Finset ℕ := ⋯
+J : Finset ℕ := ⋯
+original : (_ : SlotLabel) × ℕ → ℕ := ⋯
+encoded : (_ : SlotLabel) × ℕ → (ℕ × ℕ × ℕ) × ℤ := ⋯
+decode : (ℕ × ℕ × ℕ) × ℤ → (_ : SlotLabel) × ℕ := ⋯
+ok : ℕ → (ℕ × ℕ × ℕ) × ℤ → Prop := ⋯
+u b v : ℕ
+n : ℤ
+right : ∀ (a a_1 b : ℕ) (b_1 : ℤ), slotCoords (a, a_1, b_1) b = (a, a_1, b)
+right_2 :
+  u ∈
+    {u ∈ range W |
+      gridPosition r W (b, v, u) < L ∧
+        1 ≤ liftedValue a c p d r W (b, v, u) n ∧ liftedValue a c p d r W (b, v, u) n ≤ M}
+left : b ≤ (L - 1) / (r * W)
+left_1 : v < r
+left_2 : -1 ≤ n
+right_3 : n ≤ 1
+⊢ gridPosition r W (b, v, u) < L
+
+case mp.right.left
+V : Type u_1
+inst : AddCommMonoid V
+f : ℕ → V
+a c p t d M : ℤ
+L r W : ℕ
+hp : 0 < p
+hM : M < p
+hr : 0 < r
+hW : 0 < W
+eqn : ↑r * c = t * p + d
+short : |d| * (↑W + 1) ≤ p
+C : Finset SlotLabel := ⋯
+F : SlotLabel → Finset ℕ := ⋯
+J : Finset ℕ := ⋯
+original : (_ : SlotLabel) × ℕ → ℕ := ⋯
+encoded : (_ : SlotLabel) × ℕ → (ℕ × ℕ × ℕ) × ℤ := ⋯
+decode : (ℕ × ℕ × ℕ) × ℤ → (_ : SlotLabel) × ℕ := ⋯
+ok : ℕ → (ℕ × ℕ × ℕ) × ℤ → Prop := ⋯
+u b v : ℕ
+n : ℤ
+right : ∀ (a a_1 b : ℕ) (b_1 : ℤ), slotCoords (a, a_1, b_1) b = (a, a_1, b)
+right_2 :
+  u ∈
+    {u ∈ range W |
+      gridPosition r W (b, v, u) < L ∧
+        1 ≤ liftedValue a c p d r W (b, v, u) n ∧ liftedValue a c p d r W (b, v, u) n ≤ M}
+left : b ≤ (L - 1) / (r * W)
+left_1 : v < r
+left_2 : -1 ≤ n
+right_3 : n ≤ 1
+⊢ u < W
+
+case mp.right.right.left
+V : Type u_1
+inst : AddCommMonoid V
+f : ℕ → V
+a c p t d M : ℤ
+L r W : ℕ
+hp : 0 < p
+hM : M < p
+hr : 0 < r
+hW : 0 < W
+eqn : ↑r * c = t * p + d
+short : |d| * (↑W + 1) ≤ p
+C : Finset SlotLabel := ⋯
+F : SlotLabel → Finset ℕ := ⋯
+J : Finset ℕ := ⋯
+original : (_ : SlotLabel) × ℕ → ℕ := ⋯
+encoded : (_ : SlotLabel) × ℕ → (ℕ × ℕ × ℕ) × ℤ := ⋯
+decode : (ℕ × ℕ × ℕ) × ℤ → (_ : SlotLabel) × ℕ := ⋯
+ok : ℕ → (ℕ × ℕ × ℕ) × ℤ → Prop := ⋯
+u b v : ℕ
+n : ℤ
+right : ∀ (a a_1 b : ℕ) (b_1 : ℤ), slotCoords (a, a_1, b_1) b = (a, a_1, b)
+right_2 :
+  u ∈
+    {u ∈ range W |
+      gridPosition r W (b, v, u) < L ∧
+        1 ≤ liftedValue a c p d r W (b, v, u) n ∧ liftedValue a c p d r W (b, v, u) n ≤ M}
+left : b ≤ (L - 1) / (r * W)
+left_1 : v < r
+left_2 : -1 ≤ n
+right_3 : n ≤ 1
+⊢ 1 ≤ liftedValue a c p d r W (b, v, u) n
+
+case mp.right.right.right
+V : Type u_1
+inst : AddCommMonoid V
+f : ℕ → V
+a c p t d M : ℤ
+L r W : ℕ
+hp : 0 < p
+hM : M < p
+hr : 0 < r
+hW : 0 < W
+eqn : ↑r * c = t * p + d
+short : |d| * (↑W + 1) ≤ p
+C : Finset SlotLabel := ⋯
+F : SlotLabel → Finset ℕ := ⋯
+J : Finset ℕ := ⋯
+original : (_ : SlotLabel) × ℕ → ℕ := ⋯
+encoded : (_ : SlotLabel) × ℕ → (ℕ × ℕ × ℕ) × ℤ := ⋯
+decode : (ℕ × ℕ × ℕ) × ℤ → (_ : SlotLabel) × ℕ := ⋯
+ok : ℕ → (ℕ × ℕ × ℕ) × ℤ → Prop := ⋯
+u b v : ℕ
+n : ℤ
+right : ∀ (a a_1 b : ℕ) (b_1 : ℤ), slotCoords (a, a_1, b_1) b = (a, a_1, b)
+right_2 :
+  u ∈
+    {u ∈ range W |
+      gridPosition r W (b, v, u) < L ∧
+        1 ≤ liftedValue a c p d r W (b, v, u) n ∧ liftedValue a c p d r W (b, v, u) n ≤ M}
+left : b ≤ (L - 1) / (r * W)
+left_1 : v < r
+left_2 : -1 ≤ n
+right_3 : n ≤ 1
+⊢ liftedValue a c p d r W (b, v, u) n ≤ M
+
+case mpr
+V : Type u_1
+inst : AddCommMonoid V
+f : ℕ → V
+a c p t d M : ℤ
+L r W : ℕ
+hp : 0 < p
+hM : M < p
+hr : 0 < r
+hW : 0 < W
+eqn : ↑r * c = t * p + d
+short : |d| * (↑W + 1) ≤ p
+C : Finset SlotLabel := labels L r W
+F : SlotLabel → Finset ℕ := slotPositions a c p d M L r W
+J : Finset ℕ := {j ∈ range L | 1 ≤ (a + ↑j * c) % p ∧ (a + ↑j * c) % p ≤ M}
+original : (_ : SlotLabel) × ℕ → ℕ := fun s => gridPosition r W (slotCoords s.fst s.snd)
+encoded : (_ : SlotLabel) × ℕ → (ℕ × ℕ × ℕ) × ℤ := fun s => (slotCoords s.fst s.snd, s.fst.2.2)
+decode : (ℕ × ℕ × ℕ) × ℤ → (_ : SlotLabel) × ℕ := fun z => ⟨(z.1.1, z.1.2.1, z.2), z.1.2.2⟩
+ok : ℕ → (ℕ × ℕ × ℕ) × ℤ → Prop :=
+  fun j z =>
+    (gridRange L r W z.1 ∧ j = gridPosition r W z.1) ∧
+      -1 ≤ z.2 ∧ z.2 ≤ 1 ∧ 1 ≤ liftedValue a c p d r W z.1 z.2 ∧ liftedValue a c p d r W z.1 z.2 ≤ M
+u b v : ℕ
+n : ℤ
+right : ∀ (a a_1 b : ℕ) (b_1 : ℤ), slotCoords (a, a_1, b_1) b = (a, a_1, b)
+left_2 : -1 ≤ n
+left_1 : b ≤ (L - 1) / (r * W)
+left_3 : n ≤ 1
+left_4 : v < r
+right_3 : u < W
+left_5 : 1 ≤ liftedValue a c p d r W (b, v, u) n
+right_1 : liftedValue a c p d r W (b, v, u) n ≤ M
+left : gridPosition r W (b, v, u) < L
+⊢ u ∈
+    {u ∈ range W |
+      gridPosition r W (b, v, u) < L ∧
+        1 ≤ liftedValue a c p d r W (b, v, u) n ∧ liftedValue a c p d r W (b, v, u) n ≤ M}
+CubicSlotSums.lean:67:6: error: This simp argument is unused:
+  mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C, F, labels, slotPositions, Finset.mem_sigma, mem_product, mem_range, mem_Icc, original, encoded,
+    slotCoords, gridRange, ok]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+

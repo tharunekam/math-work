@@ -1,0 +1,37 @@
+CubicScale 1 CubicScale.lean:14:9: error(lean.unknownIdentifier): Unknown identifier `one_div_le_one`
+CubicScale.lean:20:77: error: unsolved goals
+case this
+k : ℕ
+hk : 4 ≤ k
+M p : ℝ
+hM : 1 ≤ M
+hp : M ≤ p
+reserve : (stepGain k)⁻¹ ≤ stepGain k * M ^ stepGain k
+B : ℝ := 2 ^ 280
+θ : ℝ := stepGain k
+θpos : 0 < θ
+θsmall : θ ≤ 1
+pay : 64 * θ ≤ 1 / Real.exp B
+prod : 64 * θ * Real.exp B ≤ 1
+inv : 64 * Real.exp B ≤ 1 / θ
+⊢ ?m.191
+
+k : ℕ
+hk : 4 ≤ k
+M p : ℝ
+hM : 1 ≤ M
+hp : M ≤ p
+reserve : (stepGain k)⁻¹ ≤ stepGain k * M ^ stepGain k
+B : ℝ := 2 ^ 280
+θ : ℝ := stepGain k
+θpos : 0 < θ
+θsmall : θ ≤ 1
+pay : 64 * θ ≤ 1 / Real.exp B
+prod : 64 * θ * Real.exp B ≤ 1
+inv : 64 * Real.exp B ≤ 1 / θ
+this : ?m.191
+⊢ inverseCost ≤ Real.log p ∧ 64 * Real.exp (2 ^ 280) ≤ M ^ stepGain k
+CubicScale.lean:31:13: error: unexpected token ':'; expected 'lemma'
+CubicScale.lean:34:19: error: unexpected token '⟩'; expected 'lemma'
+CubicScale.lean:37:21: error: unexpected token '_'; expected 'lemma'
+
