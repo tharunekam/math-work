@@ -15,7 +15,7 @@ HERE=Path(__file__).resolve().parent
 GEOMETRY=HERE.parent
 RUN=GEOMETRY.parent
 MEM=RUN.parent
-BASE=MEM.parents[3]
+BASE=next(parent for parent in MEM.parents if parent.name=="positive-323")
 BANK=BASE/"template-bank/joint-independent/global-cap/unique-native-gluing/forest-native"
 REPO=Path.cwd().resolve()
 WORKER="research/math-fleet/w102"
