@@ -78,7 +78,9 @@ theorem exclude_five_physical (A sites : Finset Plane) (m : Model) (q : Root)
     have nn := nonneg k (by omega)
     have sq : (R k)^2=(R 4)^2 := by
       rw [radius k (by omega)] at val
-      exact (div_left_inj' sp.ne').mp val
+      change (R k)^2/s=(R 4)^2/s at val
+      field_simp [sp.ne'] at val
+      exact val
     nlinarith
   have allowed (u : Plane) (hu : u∈A) (v : Plane) (hv : v∈A) (ne : u≠v) :
       length s u v∈old ∨ length s u v=D := by
@@ -100,8 +102,8 @@ theorem exclude_five_physical (A sites : Finset Plane) (m : Model) (q : Root)
     rcases lt_or_eq_of_le hk with small|rfl
     · rw [lookup_snoc old D 0 (by omega),radius k small]
       field_simp [sp.ne']
-    · rw [←len,lookup_last]
-      rw [len]
+    · have endVal : (old++[D]).getD 4 0=D := by simpa only [len] using lookup_last old D 0
+      rw [endVal]
       dsimp [D]
       field_simp [sp.ne']
   have diameter (p : Plane) (hp : p∈sites) (v : Plane) (hv : v∈sites) : sqDist p v≤s*D := by
