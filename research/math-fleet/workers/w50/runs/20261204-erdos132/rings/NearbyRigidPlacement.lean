@@ -39,10 +39,14 @@ theorem phase_close {s : ℝ} (positive : 0 ≤ s) : ‖phase s-1‖ ≤ 2*s := 
   have frac : phase s-1=(numerator s-conj (numerator s))/conj (numerator s) := by
     rw [sub_div,div_self (denominator_ne s)] <;> rfl
   have difference : numerator s-conj (numerator s)=((2*s:ℝ):ℂ)*Complex.I := by
-    ext <;> simp [numerator,Complex.mul_re,Complex.mul_im] <;> ring
+    apply Complex.ext <;> simp [numerator,Complex.mul_re,Complex.mul_im] <;> ring
   rw [frac,norm_div,difference,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs,
     abs_of_nonneg (by positivity : 0≤2*s)]
-  exact div_le_self (by positivity) (show 1≤‖conj (numerator s)‖ from Complex.re_le_norm _)
+  have denBound : 1≤‖conj (numerator s)‖ := by
+    calc
+      1 = (conj (numerator s)).re := by simp [numerator]
+      _ ≤ ‖conj (numerator s)‖ := Complex.re_le_norm _
+  exact div_le_self (by positivity) denBound
 
 theorem nearby_orientation (E : Finset ℂ) {δ : ℝ} (positive : 0<δ) :
     ∃ u : ℂ, ‖u‖=1 ∧ ‖u-1‖<δ ∧ u∉E := by
