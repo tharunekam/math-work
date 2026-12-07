@@ -1,0 +1,51 @@
+name: Rebuild the W402 ranked finite graph certificates
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - 'research/math-fleet/workers/w402/ranked-advice/**'
+      - '.github/workflows/w402-ranked-advice.yml'
+permissions:
+  contents: read
+jobs:
+  ranked-advice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w402/ranked-advice
+          persist-credentials: false
+      - name: Run the independent twin-exchange proof with the exact stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          tar --use-compress-program=unzstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          mkdir -p advice-replay
+          leanbin="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$leanbin" --version | tee advice-replay/version.txt
+          grep -q '4.33.1' advice-replay/version.txt
+          grep -q '819816b2' advice-replay/version.txt
+          "$leanbin" -j1 -DwarningAsError=true research/math-fleet/workers/w402/ranked-advice/TwinExchange.lean 2>&1 | tee advice-replay/TwinExchange.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          reports = Path("advice-replay/TwinExchange.txt").read_text()
+          names = ["transpose_edges", "Placement.exchange", "Placement.exchange_representative"]
+          for name in names:
+              assert "'W402.RankedAdvice." + name + "'" in reports, name
+          assert "sorryAx" not in reports and "native_decide" not in reports
+          PY
+      - name: Regenerate and independently check every branch in both formats
+        if: always() && !cancelled()
+        run: python3 research/math-fleet/workers/w402/ranked-advice/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-ranked-advice-${{ github.sha }}
+          path: |
+            advice-replay/*.raw
+            advice-replay/*.bin
+            advice-replay/*.json
+            advice-replay/*.txt
+          if-no-files-found: error
