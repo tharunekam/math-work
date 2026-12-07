@@ -33,7 +33,12 @@ const spread12=Array.from({length:4096},(_,x)=>{let y=0;for(let i=0;i<12;i++)if(
 function spread(x){return spread12[x&4095]+2**24*spread12[x>>>12];}
 function prepareMode(even,odd,required){
   const parities=[halfRows(23,even),halfRows(22,odd)];
-  if(required){parities[0]=parities[0].filter(w=>(w&3)===3);parities[1]=parities[1].filter(w=>(w&1)!==0);}
+  if(required===true){parities[0]=parities[0].filter(w=>(w&3)===3);parities[1]=parities[1].filter(w=>(w&1)!==0);}
+  else if(typeof required==='number'){
+    const evenBits=(required&1)|((required>>>1)&2)|((required>>>2)&4),oddBits=((required>>>1)&1)|((required>>>2)&2);
+    parities[0]=parities[0].filter(w=>(w&7)===evenBits);
+    parities[1]=parities[1].filter(w=>(w&3)===oddBits);
+  }
   const f=Number(parities[0].length>parities[1].length);
   const fixed=parities[f],other=parities[1-f];
   const planes=columns(other,22+f),guards=new Map();

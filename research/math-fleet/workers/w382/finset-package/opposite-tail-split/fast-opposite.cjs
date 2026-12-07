@@ -31,7 +31,7 @@ function prepareFast(ctx){
   return ctx.compiled={singles:compile(ctx.singles,false),core:compile(primary,true),secondary:ctx.rules.filter(r=>r[4]>=2)};
 }
 function speedWord(word,goal,ctx,stats,inspect,onLive){
-  const low=word%(1<<22),high=Math.floor(word/(1<<22)),cap=ctx.capacity;
+  const low=word%(1<<22),high=Math.floor(word/(1<<22)),cap=ctx.capacity,farCap=ctx.farCapacity||cap;
   const prune=ctx.pruneForWord?.(word,goal,cap);
   if(prune===false){stats.words++;stats.nearNodes++;return;}
   const initialFar=ctx.baseFar ? ctx.baseFar(word) : ctx.full;
@@ -43,7 +43,7 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
     let bits=single.a[a*z+i]&single.b[b*z+i]&single.c[c*z+i];
     for(;bits;bits&=bits-1)available&=~single.rows[32*i+31-Math.clz32(bits&-bits)][2];
   }
-  if(cap[available]+cap[initialFar]<goal || (prune&&prune(0,available,initialFar,0))){stats.words++;stats.nearNodes++;return;}
+  if(cap[available]+farCap[initialFar]<goal || (prune&&prune(0,available,initialFar,0))){stats.words++;stats.nearNodes++;return;}
   const bad=new Array(22),locks=new Array(22),adj=new Int32Array(22);
   const baseFar=initialFar,rows=compiled.core,k=rows.stride;
   const n=available&2047,m=available>>>11;
@@ -72,10 +72,10 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
     for(const list of secondary)for(const [e,t] of list)if((near&e)===e&&(far&t)===t)edges.push(t);
     function verify(mask,depth){
       stats.proofNodes++;stats.maxDepth=Math.max(stats.maxDepth,depth);
-      if(cap[mask]<need)return true;
+      if(farCap[mask]<need)return true;
       let selected=0,least=Infinity;
       for(const edge of edges)if((mask&edge)===edge){
-        let cost=0;for(let v=edge;v;v&=v-1){const ceiling=cap[mask^(v&-v)];cost+=1+(ceiling>=need?100+1000*(ceiling-need):0);}
+        let cost=0;for(let v=edge;v;v&=v-1){const ceiling=farCap[mask^(v&-v)];cost+=1+(ceiling>=need?100+1000*(ceiling-need):0);}
         if(cost<least){least=cost;selected=edge;}
       }
       if(!selected)return false;
@@ -92,7 +92,7 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
     stats.nearNodes++;
     if(used>goal)return;
     if(prune&&prune(near,future,far,used))return;
-    if(used+cap[future]+cap[far]<goal)return;
+    if(used+cap[future]+farCap[far]<goal)return;
     if(!future){finish(near,far,goal-used);return;}
     const bit=future&-future,i=31-Math.clz32(bit),remaining=future^bit;
     descend(near,remaining,far,used);
