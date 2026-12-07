@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {inflateSync} from 'node:zlib';
-import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import {readFileSync,writeFileSync,renameSync,existsSync,mkdirSync} from 'node:fs';
 const git=(rev,file)=>execFileSync('git',['show',rev+':'+file],{maxBuffer:32<<20,encoding:'utf8'});
 const signedRoot=git('4a5076c8f8844a632429203f7260bfa6b6323d2b',"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-860821/native-1426/project-native1426.mjs");
 assert.equal(createHash('sha256').update(signedRoot).digest('hex'),'76b659bc97d8fabdff8dc0b2bf8b0a06813f718bf3b05ff834b12f0be4867b7c');
@@ -66,7 +66,7 @@ const G=fieldTables(),signed=[...L.R],rhs=readMask('a522992e54b880cbaffc7fbf10cd
 const left=readMask('c06dc6798726dafb256945c918bc6e63c6bb36ef',"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-860821/native-1426/qualified-scalar/donor1426-102-planes.json");
 const joint=readMask('cddf6547ddeacfdb77cf538fa31f3abf4903cee3',"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-860821/native-1426/qualified-scalar/d57-102-planes.json");
 const omitted=new Set([33,578,2,46,373,87,1,20,100,361,250,1851,77,362,2077,2126,56,182,389,406,510,1421,1558,2296,3205,3,4,9,12,19,28,34,44,54,59,65,99,104,105,107,267,338,633,657,1435,1673,1683,1811,2044,2866,3327,5,6,7,8,10,11,13,14,15,16,17,18,21,22,23,24,25,26,27,29,30,31,32,35,36,37,38,39,40,41,42,43,45,47,48,49,50,51,52,53,55,57,58,60,61,62,63,64,66,67,68]);
-const [first,last,target]=process.argv.slice(2),lo=Number(first),hi=Number(last);
+function calculate(lo,hi,target){
 if(!Number.isInteger(lo)||!Number.isInteger(hi)||lo<0||lo>=hi||hi>3481||!target)throw Error('usage: node screen-remaining-planes.mjs first-mark exclusive-last output');
 const scans=[],options=new Map;for(let m=lo;m<hi;m++){
  if(omitted.has(m))continue;
@@ -79,3 +79,20 @@ const packet={scope:'Under native 7#1426, one further signed family whose other 
 packet.replay=verifySingles(packet,marks,signed);
 writeFileSync(target+'.tmp',JSON.stringify(packet)+'\n');renameSync(target+'.tmp',target);
 console.log(JSON.stringify({interval:packet.interval,marks:scans.length,trials:scans.reduce((s,r)=>s+r[2],0),...packet.replay}));
+}
+const [mode,arg,dest]=process.argv.slice(2);
+if(mode==='--all'){
+ if(!arg||dest)throw Error('usage: node screen-remaining-planes.mjs --all output-directory');
+ mkdirSync(arg,{recursive:true});
+ for(let lo=0;lo<3481;lo+=160){
+   const hi=Math.min(3481,lo+160),target=arg+'/'+String(lo).padStart(4,'0')+'-'+String(hi).padStart(4,'0')+'.json';
+   if(existsSync(target)){
+     const prev=JSON.parse(readFileSync(target,'utf8'));
+     assert.equal(prev.baseline,'cddf6547ddeacfdb77cf538fa31f3abf4903cee3');assert.deepEqual(prev.interval,[lo,hi]);
+     assert.deepEqual(prev.scans.map(r=>r[0]),Array.from({length:hi-lo},(_,i)=>lo+i).filter(m=>!omitted.has(m)));
+     assert.deepEqual(verifySingles(prev,marks,signed),prev.replay);
+     continue;
+   }
+   calculate(lo,hi,target);
+ }
+}else calculate(Number(mode),Number(arg),dest);
