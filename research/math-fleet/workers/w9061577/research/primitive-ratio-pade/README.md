@@ -6,7 +6,7 @@ The following lower bounds hold for **every** odd coprime $v\ge u$, with no uppe
 
 | Fixed $u$ | Lower bound for $B$ | Finite computation used all $v<V$ | Degree needed for every $v\ge V$ |
 |---:|---:|---:|---:|
-| 1 | $B>10^{150}$ | 156,574 | 9 |
+| 1 | $B>10^{200}$ | 1,980,986 | 10 |
 | 3 | $B>10^{50}$ | 293,653 | 3 |
 | 5 | $B>10^{15}$ | 71,783 | 1 |
 | 7 | $B>10^{15}$ | 131,537 | 1 |
@@ -15,7 +15,7 @@ The following lower bounds hold for **every** odd coprime $v\ge u$, with no uppe
 | 13 | $B>10^{15}$ | 400,838 | 1 |
 | 15 | $B>10^{15}$ | 416,304 | 1 |
 
-In particular, if one like-signed magnitude divides the other, its primitive coefficient is $u=1$. The smaller magnitude must then be greater than $10^{150}$. The calculation uses the earlier verified $|T|>20$ billion total bound and all 513 signed pair-sum exclusions through magnitude 256. It does not settle the unbounded three-coordinate existential statement. [Upstream prerequisites, signed pair sums and original total](https://github.com/tharunekam/math-work/tree/450f60d86f96756e1dfcfb0ddd4d88e0936d8723/research/math-fleet/workers/w9061577).
+In particular, if one like-signed magnitude divides the other, its primitive coefficient is $u=1$. The smaller magnitude must then be greater than $10^{200}$. The calculation uses the earlier verified $|T|>20$ billion total bound and all 513 signed pair-sum exclusions through magnitude 256. It does not settle the unbounded three-coordinate existential statement. [Upstream prerequisites, signed pair sums and original total](https://github.com/tharunekam/math-work/tree/450f60d86f96756e1dfcfb0ddd4d88e0936d8723/research/math-fleet/workers/w9061577).
 
 ## The reduced fraction is a lower convergent
 
