@@ -1,0 +1,9 @@
+# The four-mark middle sector on 96 sites
+
+Every four-term-progressions-free 43-point candidate on the sites 0 through 95 with exactly four of sites 45 through 50 present is excluded. The five-mark sector was excluded in MiddleFive96.md. The remaining middle populations are zero through three.
+
+The width-90 and width-93 catalogues and the width-94 and width-95 bounds are precisely those used by the preceding five-mark result. In particular the width-90 bound of 39 in the boundary pattern test is conditional on first eliminating every placement of a 40-point width-90 catalogue member extended by three additional points. The separate exact insertion check in centre96.cjs carries out that elimination. Width 93 is treated in the same way by eliminating one-point extensions of each population-42 member.
+
+For a four-mark middle, orient each full board so the left 45 sites have at least as many marks as the right 45 sites. The left count is in 20 through 24. Test all twelve middle masks 23, 27, 29, 39, 43, 45, 46, 51, 53, 54, 57 and 58. Each is taken in its physical order after orientation. For each mask, the ten possible right endpoint patterns and the five possible left counts give fifty cases. Reversal changes the physical middle pattern and the procedure includes every reversed pattern as well.
+
+All 600 cases completed. The literal search checked 6,383,097 eligible left boards and reached 10,192,031 near-search nodes. The 777 far residuals were excluded by the remaining arithmetic-progression clauses and capacities. The geometric fallback recorded zero candidates. Each row in MiddleFourFive96.json is reproduced by running the corresponding middle mask with centre96.cjs. Fausto A. C. Cariboni's published n ≤ 142 enumeration retains numerical priority (OEIS A003003). This is an independent certificate for the stated sector.
