@@ -1,0 +1,44 @@
+name: W388 cyclic four-site counterexample
+on:
+  push:
+    branches: [verification/w388-cyclic-four-cover-20261207]
+    paths:
+      - .github/workflows/w388-cyclic-four-cover.yml
+      - research/math-fleet/workers/w388/research/reserve-exchange/four-sites/cyclic/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay all prime residues
+        run: python3 -I research/math-fleet/workers/w388/research/reserve-exchange/four-sites/cyclic/verify.py
+      - name: Install pinned ARM release and kernel-check the six declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail -sSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  lean.tar.zst' | sha256sum -c -
+          tar --use-compress-program=unzstd -xf lean.tar.zst
+          mkdir -p results
+          cp "$GITHUB_WORKSPACE/research/math-fleet/workers/w388/research/reserve-exchange/four-sites/cyclic/CyclicFourCover.lean" .
+          lean="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean"
+          "$lean" --version | tee results/version.txt
+          "$lean" -j1 -DwarningAsError=true -DElab.async=false -o results/CyclicFourCover.olean CyclicFourCover.lean 2>&1 | tee results/lean.log
+          test -s results/CyclicFourCover.olean
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("results/lean.log").read_text()
+          names=("fixed_survivors","four_anchors","original_cover","cyclic_options","eight_uncoverable","donor_cannot_be_freed")
+          assert all("W388CyclicFour."+name in p for name in names)
+          assert "sorryAx" not in p and "Lean.ofReduceBool" not in p
+          PY
+          sha256sum CyclicFourCover.lean results/CyclicFourCover.olean results/lean.log > results/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w388-cyclic-four-check
+          path: ${{ runner.temp }}/results
