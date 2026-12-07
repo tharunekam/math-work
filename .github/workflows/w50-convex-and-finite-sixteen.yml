@@ -1,0 +1,130 @@
+name: W50 convex provider and finite lattice certificates
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-convex-and-finite-sixteen.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/near-convex/**'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/finite-sixteen-catalogue/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      ROOT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+      UPSTREAM: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/near-convex
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/finite-sixteen-catalogue
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - name: Check both committed arithmetic receipts and verify the published source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p grade/receipts
+          packet="$GITHUB_WORKSPACE/evidence/$ROOT"
+          (cd "$packet/near-convex" && sha256sum -c SHA256SUMS && node audit_counts.mjs > "$GITHUB_WORKSPACE/grade/receipts/near.json" && cmp finite-counts.json "$GITHUB_WORKSPACE/grade/receipts/near.json")
+          (cd "$packet/finite-sixteen-catalogue" && sha256sum -c SHA256SUMS && node check.mjs > "$GITHUB_WORKSPACE/grade/receipts/sixteen.json" && cmp counts.json "$GITHUB_WORKSPACE/grade/receipts/sixteen.json")
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/uwe-schwarz/open-math-agents/7c4301714202b2599f152c6be982a301a6b3efed/proofs/erdos-132.R1.H1.R1.H3.lean -o grade/published.lean
+          python3 "$packet/near-convex/prepare_provider.py" grade/published.lean grade/ConvexRigidityPublished.lean | tee grade/receipts/provider-sha256.txt
+          cp "$packet/near-convex/NearConvexCounts.lean" "$packet/finite-sixteen-catalogue/"*.lean grade/
+          echo "$GITHUB_SHA" > grade/receipts/source-commit.txt
+      - name: Install and verify the exact stock toolchain and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(git rev-parse HEAD)" = "$UPSTREAM"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          lake env lean --version | tee "$GITHUB_WORKSPACE/grade/receipts/lean-version.txt"
+          rg -q '819816b2e0a3' "$GITHUB_WORKSPACE/grade/receipts/lean-version.txt"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))' >> "$GITHUB_ENV"
+      - name: Stock kernel count and obstruction modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd grade
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          for m in NearConvexCounts AmitWeiCounts OddPolygonExtension; do
+            echo "lean -o $m.olean $m.lean" | tee "receipts/$m.log"
+            sha256sum "$m.lean" | tee -a "receipts/$m.log"
+            set +e
+            lean -o "$m.olean" "$m.lean" 2>&1 | tee -a "receipts/$m.log"
+            status=${PIPESTATUS[0]}
+            set -e
+            echo "exit=$status" | tee -a "receipts/$m.log"
+            test "$status" = 0
+          done
+      - name: Stock kernel for the independent convex classifications
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd grade
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          cat > ProviderAudit.lean <<'LEAN'
+          import ConvexRigidityPublished
+          #print axioms E51.R_odd_regular
+          #print axioms E133.rEven
+          LEAN
+          for m in ConvexRigidityPublished ProviderAudit; do
+            echo "lean -o $m.olean $m.lean" | tee "receipts/$m.log"
+            sha256sum "$m.lean" | tee -a "receipts/$m.log"
+            set +e
+            lean -o "$m.olean" "$m.lean" 2>&1 | tee -a "receipts/$m.log"
+            status=${PIPESTATUS[0]}
+            set -e
+            echo "exit=$status" | tee -a "receipts/$m.log"
+            test "$status" = 0
+          done
+      - name: Validate actual axiom outputs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          expected = {'NearConvexCounts': 6, 'AmitWeiCounts': 2, 'OddPolygonExtension': 1, 'ProviderAudit': 2}
+          for module, count in expected.items():
+              s = (Path('grade/receipts') / (module + '.log')).read_text()
+              matches = re.findall(r"depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms", s)
+              if len(matches) != count:
+                  raise SystemExit(f'{module}: expected {count} printed axioms, got {len(matches)}')
+              for line in matches:
+                  used = {v.strip() for v in line.split(',') if v.strip()}
+                  if used - allowed:
+                      raise SystemExit(f'{module}: unapproved {used - allowed}')
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-convex-lattice-stock-${{ github.run_attempt }}
+          path: |
+            grade/receipts/
+            grade/*.olean*
+            grade/*Counts.lean
+            grade/OddPolygonExtension.lean
+            grade/ConvexRigidityPublished.lean
+            grade/ProviderAudit.lean
+          retention-days: 30
