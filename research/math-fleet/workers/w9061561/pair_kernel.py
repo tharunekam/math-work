@@ -43,11 +43,14 @@ def membership_source(rows):
         "W9061561.RegisteredDifferenceSuffix.registered_suffix",
         "W9061561.RegisteredDifferenceSuffix.arbitrary_legal_word_then_one",
         "W9061561.PrefixInterval.interval_in_class",
+        "W9061561.SimultaneousSuffix.target_ending_one",
+        "W9061561.SimultaneousSuffix.simultaneous",
+        "W9061561.CommonCenterFive.joint",
         "W9061561.SuffixCounts.transitions_match_the_digit_rule",
         "W9061561.SuffixCounts.scalar_recurrence",
         "W9061561.SuffixCounts.strict_growth_certificate",
     ])
-    lines = ["import TriangularPairs", "import SuffixTriangleLift", "import DifferenceSuffix", "import RegisteredDifferenceSuffix", "import PrefixInterval", "import SuffixCounts", "", "namespace " + NAMESPACE,
+    lines = ["import TriangularPairs", "import SuffixTriangleLift", "import DifferenceSuffix", "import RegisteredDifferenceSuffix", "import PrefixInterval", "import SimultaneousSuffix", "import CommonCenterFive", "import SuffixCounts", "", "namespace " + NAMESPACE,
              "open OMA.S_oeis_a087597", "set_option maxRecDepth 16384",
              "set_option maxHeartbeats 8000000", ""]
     indices = set()
@@ -86,8 +89,9 @@ def main():
     source.parent.mkdir(exist_ok=True)
     source.write_bytes(canonical_definitions(args.statement))
     for module in ("TriangularPairs", "SuffixTriangleLift", "DifferenceSuffix",
-                   "RegisteredDifferenceSuffix", "PrefixInterval"):
+                   "RegisteredDifferenceSuffix", "PrefixInterval", "SimultaneousSuffix"):
         shutil.copyfile(HERE / (module + ".lean"), formal / (module + ".lean"))
+    shutil.copyfile(HERE / "valuation/CommonCenterFive.lean", formal / "CommonCenterFive.lean")
     shutil.copyfile(HERE / "language/SuffixCounts.lean", formal / "SuffixCounts.lean")
     rows = [CONTROL]
     if args.census:
@@ -108,7 +112,8 @@ def main():
 
     save()
     for module in ["OMAStatements/S_oeis_a087597", "TriangularPairs", "SuffixTriangleLift", "DifferenceSuffix",
-                   "RegisteredDifferenceSuffix", "PrefixInterval", "SuffixCounts", "TriangleMembership"]:
+                   "RegisteredDifferenceSuffix", "PrefixInterval", "SimultaneousSuffix",
+                   "CommonCenterFive", "SuffixCounts", "TriangleMembership"]:
         src = formal / (module + ".lean")
         assert not re.search(r"\b(?:sorry|admit|axiom|unsafe|native_decide)\b", src.read_text())
         target = Path(".lake/build/lib/lean") / (module + ".olean")

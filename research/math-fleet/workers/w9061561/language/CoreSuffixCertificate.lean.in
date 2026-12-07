@@ -1,52 +1,23 @@
+def all : Nat → (Nat → Bool) → Bool
+  | 0, _ => true
+  | n+1, f => all n f && f n
 
-private def next (s d : Nat) : Nat := (edges[s]!)[d]!
-private def sample (k s : Nat) : Int := (table[k]!)[s]!
-private def all (n : Nat) (f : Nat → Bool) : Bool := (List.range n).all f
-private def total (n : Nat) (f : Nat → Int) : Int :=
-  (List.range n).foldl (fun acc i => acc + f i) 0
-private def step (f : Nat → Int) (s : Nat) : Int := total 10 (fun d => f (next s d))
+def total : Nat → (Nat → Int) → Int
+  | 0, _ => 0
+  | n+1, f => total n f + f n
 
-private def digitMask (s d : Nat) : Nat :=
-  (List.range 5).foldl (fun mask j =>
-    if (List.range 10).any (fun i =>
+def any : Nat → (Nat → Bool) → Bool
+  | 0, _ => false
+  | n+1, f => any n f || f n
+
+def totalNat : Nat → (Nat → Nat) → Nat
+  | 0, _ => 0
+  | n+1, f => totalNat n f + f n
+
+def step (f : Nat → Int) (s : Nat) : Int := total 10 (fun d => f (next s d))
+
+def digitMask (s d : Nat) : Nat :=
+  totalNat 5 (fun j =>
+    if any 10 (fun i =>
       ((s / 2 ^ min i (9-i)) % 2 == 1) && (max i j - min i j == d))
-    then mask + 2 ^ j else mask) 0
-
-theorem transition_certified :
-    all 32 (fun s => all 10 (fun d => next s d == digitMask s d)) = true := by
-  decide +kernel
-
-theorem base_certified :
-    all 32 (fun s => sample 0 s == (if s == 0 || s == 4 then 0 else 1)) = true := by
-  decide +kernel
-
-def verifiedLayer (k : Nat) : Bool :=
-  all 32 (fun s => sample (k+1) s == step (sample k) s)
-
-theorem sample_layers_certified : all 28 verifiedLayer = true := by
-  decide +kernel
-
-theorem recurrence_residual_certified :
-    all 32 (fun s => total 29 (fun i => coeff[i]! * sample i s) == defect[s]!) = true := by
-  decide +kernel
-
-theorem stationary_residual_certified :
-    all 32 (fun s => step (fun i => defect[i]!) s == defect[s]!) = true ∧ defect[31]! = 0 := by
-  decide +kernel
-
-theorem positive_growth_certified :
-    all 31 (fun i =>
-      let s := i+1
-      let x := perron[s]!
-      let y := step (fun j => perron[j]!) s
-      decide (0 < x ∧ @lo@*x < @scale@*y ∧ @scale@*y < @hi@*x)) = true := by
-  decide +kernel
-
-#print axioms transition_certified
-#print axioms base_certified
-#print axioms sample_layers_certified
-#print axioms recurrence_residual_certified
-#print axioms stationary_residual_certified
-#print axioms positive_growth_certified
-
-end W9061561.CoreSuffixCertificate
+    then 2 ^ j else 0)
