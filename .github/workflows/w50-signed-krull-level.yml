@@ -6,6 +6,7 @@ on:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Quadratic*.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/signed-native-check.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/signed-external-geometry.json'
       - '.github/workflows/w50-signed-krull-level.yml'
   workflow_dispatch:
 permissions:
@@ -40,6 +41,24 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: statements/erdos-132.lean
+      - name: Read the immutable geometric palette proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 5c730018f0a09e710eb945c681d34c8f9d8a4868
+          path: quadratic
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadLocalCharge.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadLocal.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadCharge.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadAnchors.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadOrientation.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadRelations.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadMetric.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/QuadProfile.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
       - name: Read the required formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

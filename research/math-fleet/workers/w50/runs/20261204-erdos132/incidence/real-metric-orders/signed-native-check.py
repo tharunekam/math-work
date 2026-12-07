@@ -27,10 +27,25 @@ def command(*args):
 
 def main():
     os.chdir(ROOT)
-    names = {path.stem for path in MODULES}
+    manifest = json.loads((ROOT / "signed-external-geometry.json").read_text(encoding="utf-8"))
+    checkout = Path(os.environ.get("GITHUB_WORKSPACE", ROOT)) / "quadratic"
+    if command("git", "-C", str(checkout), "rev-parse", "HEAD") != manifest["commit"]:
+        raise RuntimeError("external geometry checkout differs from its pinned source")
+    external = {}
+    for name, info in manifest["modules"].items():
+        src = checkout / info["path"]
+        if command("git", "hash-object", str(src)) != info["blob"]:
+            raise RuntimeError(f"unexpected external geometry bytes for {name}")
+        dest = ROOT / f"{name}.lean"
+        shutil.copyfile(src, dest)
+        if sha(src) != sha(dest):
+            raise RuntimeError(f"external geometry copy failed for {name}")
+        external[name] = dest
+    modules = [*MODULES, *external.values()]
+    names = {path.stem for path in modules}
     env = os.environ.copy()
     env["LEAN_PATH"] = str(ROOT) + os.pathsep + env.get("LEAN_PATH", "")
-    sources = {path.stem: path.read_text(encoding="utf-8") for path in MODULES}
+    sources = {path.stem: path.read_text(encoding="utf-8") for path in modules}
     imports = {name: sorted(names.intersection(IMPORT.findall(src))) for name, src in sources.items()}
     todo = set(names)
     records = {}
@@ -88,10 +103,12 @@ def main():
             audits = {decl: sorted({x.strip() for x in values.split(",") if x.strip()})
                       for decl, values in AXIOMS.findall(log)}
             unexpected = sorted({a for values in audits.values() for a in values} - ALLOWED_AXIOMS)
-            missing = sorted(set(expected) - set(audits))
+            missing = sorted(x for x in expected if x not in audits and
+                             not (name in external and sum(a.endswith("." + x) for a in audits) == 1))
+            prerequisite_only = name in external and not expected and name in {"QuadProfile", "QuadRelations"}
             accepted = (p.returncode == 0 and not FORBIDDEN.search(log) and not missing
-                        and not unexpected and bool(expected) and obj.is_file())
-            record.update(command=args, exit=p.returncode, log_sha256=sha(logpath), audits=audits,
+                        and not unexpected and (bool(expected) or prerequisite_only) and obj.is_file())
+            record.update(external_source=manifest["modules"].get(name), command=args, exit=p.returncode, log_sha256=sha(logpath), audits=audits,
                           missing_audits=missing, unapproved_axioms=unexpected,
                           status="accepted" if accepted else "failed")
             if accepted:

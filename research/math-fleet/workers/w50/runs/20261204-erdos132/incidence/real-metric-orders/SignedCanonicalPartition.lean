@@ -49,6 +49,26 @@ theorem two_of_local {G : Type*} [LinearOrderedCommGroupWithZero G]
   exact distinct (card_le_one.mp (by omega : (rareDistances A).card≤1) rarePlane diam)
 
 
+/-- A bound on one observed bank label, in the upstream physical convention,
+makes a second rare distance as soon as its value differs from the diameter. -/
+theorem two_of_selected_bound {G : Type*} [LinearOrderedCommGroupWithZero G]
+    (v : Valuation ℂ G) (A : Finset Plane) {e : ℂ} (ne : e≠0) (δ : Residue v)
+    (D r : ℝ) (diam : D∈rareDistances A) (distinct : r≠D)
+    (seen : r∈SignedBankLabels.labels v (sites A) dist ne δ)
+    (bound : pairMultiplicity A r≤A.card) : 2≤(rareDistances A).card := by
+  classical
+  obtain ⟨⟨x,y⟩,edge,eq⟩ := mem_image.mp seen
+  obtain ⟨⟨mx,my,xy⟩,_⟩ := (SignedTripleCapacity.mem_edges _ _ _ _ _ _).mp edge
+  have real : r∈observed (sites A) dist := eq ▸ observed_pair (sites A) dist mx my xy
+  have small : pairCount (sites A) dist r≤(sites A).card := by
+    rw [SignedCanonical.counts]
+    simpa only [sites,card_map] using bound
+  have hr : r∈rareDistances A := by
+    rw [←SignedCanonical.rarities A]
+    exact mem_filter.mpr ⟨real,small⟩
+  by_contra! few
+  exact distinct (card_le_one.mp (by omega : (rareDistances A).card≤1) hr diam)
+
 /-- The deepest actual grade itself supplies a rare physical label with
 the precise upstream distance and population convention. -/
 theorem deepest {G : Type*} [LinearOrderedCommGroupWithZero G] (v : Valuation ℂ G)
@@ -123,3 +143,4 @@ end Erdos132.SignedCanonicalPartition
 #print axioms Erdos132.SignedCanonicalPartition.two_of_local
 #print axioms Erdos132.SignedCanonicalPartition.deepest_equals_diameter
 #print axioms Erdos132.SignedCanonicalPartition.within_palette
+#print axioms Erdos132.SignedCanonicalPartition.two_of_selected_bound
