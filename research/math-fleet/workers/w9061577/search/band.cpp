@@ -2,6 +2,7 @@
 // Build: g++ -O3 -std=c++17 band.cpp -lgmpxx -lgmp -o band
 // Run:   ./band n lowJ highJ lowZ highZ [segmentSize]
 //        ./band --height n minHeight maxHeight [lowJ highJ [segmentSize]]
+//        ./band --total n minAbsTotal maxAbsTotal excludedHeight [lowJ highJ [segmentSize]]
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -134,6 +135,7 @@ struct Counts{u64 j=0,withRoots=0,oddZ=0,exact=0,square=0,witnesses=0;};
 struct Search{
     const u64 n,N,lowZ,highZ;
     const bool heightMode;
+    const u64 excludedHeight;
     Counts counts;
     i64 positiveEnd=0,negativeStart=0;
     std::unordered_map<u64,Roots> cache;
@@ -143,7 +145,8 @@ struct Search{
     std::array<std::vector<unsigned char>,16> squareMask;
     static constexpr std::size_t wheelPrimes=6;
     std::array<std::array<std::vector<u64>,wheelPrimes>,4> wheel;
-    Search(u64 n_,u64 jHi,u64 zLo,u64 zHi,bool height):n(n_),N(24*n),lowZ(zLo),highZ(zHi),heightMode(height){
+    Search(u64 n_,u64 jHi,u64 zLo,u64 zHi,bool height,u64 excluded=0):
+        n(n_),N(24*n),lowZ(zLo),highZ(zHi),heightMode(height),excludedHeight(excluded){
         auto cubic=[](i64 x){return static_cast<i128>(x)*x*x-x;};
         while(cubic(positiveEnd+1)<=N)positiveEnd++;
         negativeStart=cubic(positiveEnd)==N?(N?positiveEnd:-1):positiveEnd+1;
@@ -244,7 +247,16 @@ struct Search{
             bool wheelBound=false;
             std::array<std::pair<i64,i64>,2> windows{};
             unsigned nWindows=0;
-            if(heightMode){
+            if(excludedHeight){
+                // X=|total|+2s and X^3-X=2s(s^2-1)-sign*N+6s*(maxHeight-s)^2.
+                const i128 a=s,rmin=static_cast<i128>(excludedHeight)+1-a;
+                const i128 first=2*a*(a*a-1)-sign*static_cast<i128>(N)+6*a*rmin*rmin;
+                const u64 xLo=std::max(lowZ+2*s,first<=0?u64(1):floorCubic(first-1)+1);
+                const u64 xHi=highZ+2*s;
+                if(xLo>xHi)continue;
+                const i64 l=static_cast<i64>(xLo),h=static_cast<i64>(xHi);
+                windows[nWindows++]=sign>0?std::make_pair(-h,-l):std::make_pair(l,h);
+            }else if(heightMode){
                 // r=(Z+Y)/2=Z-s for Z>=Y>=X>0 absolute odd coordinates.
                 const u64 rlo=lowZ>s?lowZ-s:0,rhi=highZ-s;
                 const i128 S=s,constant=2*S*(S*S-1)-sign*static_cast<i128>(N);
@@ -283,7 +295,10 @@ struct Search{
                         counts.square++;
                         const u128 r=isqrt(q);if(r*r!=static_cast<u128>(q))return;
                         const i128 R=r;
-                        if(heightMode){
+                        if(excludedHeight){
+                            const i128 X=Z<0?-Z:Z,total=2*J+Z,absTotal=total<0?-total:total;
+                            if(R<static_cast<i128>(s)+X||R+s<=excludedHeight||absTotal<lowZ||absTotal>highZ)return;
+                        }else if(heightMode){
                             const i128 X=Z<0?-Z:Z,maxHeight=R+s;
                             if(R<static_cast<i128>(s)+X||maxHeight<lowZ||maxHeight>highZ)return;
                         }
@@ -367,12 +382,32 @@ struct Search{
 };
 int main(int argc,char**argv){
     const bool height=argc>1&&std::string(argv[1])=="--height";
-    if((height&&argc!=5&&argc!=7&&argc!=8)||(!height&&argc!=6&&argc!=7)){
+    const bool total=argc>1&&std::string(argv[1])=="--total";
+    if((height&&argc!=5&&argc!=7&&argc!=8)||(total&&argc!=6&&argc!=8&&argc!=9)||
+       (!height&&!total&&argc!=6&&argc!=7)){
         std::cerr<<"band n jLo jHi zLo zHi [segmentSize]\n"
-          <<"band --height n minHeight maxHeight [jLo jHi [segmentSize]]\n";return 2;
+          <<"band --height n minHeight maxHeight [jLo jHi [segmentSize]]\n"
+          <<"band --total n minAbsTotal maxAbsTotal excludedHeight [jLo jHi [segmentSize]]\n";return 2;
     }
-    u64 n,jLo,jHi,zLo,zHi,chunk=65536;
-    if(height){
+    u64 n,jLo,jHi,zLo,zHi,chunk=65536,excluded=0;
+    if(total){
+        n=std::stoull(argv[2]);zLo=std::stoull(argv[3]);zHi=std::stoull(argv[4]);excluded=std::stoull(argv[5]);
+        if(n>100000000||zLo<2||zLo>zHi||zHi>1000000000000ULL||excluded>1000000000000ULL)return 2;
+        const i128 L=zLo,B=zHi,H=excluded,N=24*static_cast<i128>(n);
+        if(L*L*L-9*L<=9*N||2*H<=3*B){
+            std::cerr<<"total window must satisfy L^3-9L>9N and 2*excludedHeight>3B\n";return 2;
+        }
+        // 4C >= a*(H_actual+T)*(H_actual-T-2a), with a<=T/4.
+        const i128 bound=(B*B*B+N)/(3*H*(2*H-3*B));
+        const u64 cap=static_cast<u64>(std::min<i128>(B/4,bound));
+        if(!cap&&argc==6){
+            std::cout<<"total "<<n<<" 1 0 "<<zLo<<" "<<zHi<<" excludedHeight="<<excluded
+                <<" unsignedJ=0 withRoots=0 oddZ=0 exact=0 squares=0 witnesses=0\n";return 0;
+        }
+        jLo=argc>=8?std::stoull(argv[6]):1;jHi=argc>=8?std::stoull(argv[7]):cap;
+        if(!jLo||jHi<jLo||jHi>cap)return 2;
+        if(argc==9)chunk=std::stoull(argv[8]);
+    }else if(height){
         n=std::stoull(argv[2]);zLo=std::stoull(argv[3]);zHi=std::stoull(argv[4]);
         if(n>100000000||zLo<2||zLo>zHi||zHi>1000000000000ULL)return 2;
         const i128 A=zLo,N=24*static_cast<i128>(n);
@@ -393,10 +428,12 @@ int main(int argc,char**argv){
         zLo=std::stoull(argv[4]);zHi=std::stoull(argv[5]);if(argc==7)chunk=std::stoull(argv[6]);
     }
     if(n>100000000||!jLo||jHi<jLo||jHi>1000000000000ULL||zLo>zHi||zHi>1000000000000ULL||chunk<1||chunk>1000000)return 2;
-    Search search(n,jHi,zLo,zHi,height);
+    Search search(n,jHi,zLo,zHi,height,excluded);
     for(u64 lo=jLo;lo<=jHi;lo+=chunk)search.segment(lo,std::min(jHi,lo+chunk-1));
     const Counts c=search.counts;
-    std::cout<<(height?"height ":"range ")<<n<<" "<<jLo<<" "<<jHi<<" "<<zLo<<" "<<zHi<<" unsignedJ="<<c.j
+    std::cout<<(total?"total ":height?"height ":"range ")<<n<<" "<<jLo<<" "<<jHi<<" "<<zLo<<" "<<zHi;
+    if(total)std::cout<<" excludedHeight="<<excluded;
+    std::cout<<" unsignedJ="<<c.j
       <<" withRoots="<<c.withRoots<<" oddZ="<<c.oddZ<<" exact="<<c.exact<<" squares="<<c.square
       <<" witnesses="<<c.witnesses<<"\n";
     return 0;
