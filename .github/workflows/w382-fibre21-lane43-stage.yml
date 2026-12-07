@@ -1,0 +1,94 @@
+name: Check one independent portion of the first interrupted population-21 lane
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: string
+      shard:
+        required: false
+        type: number
+        default: 0
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the native compiler archive and pinned source heads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Download the exact original compiled classifier and its source archive
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl.exe --fail --location --retry 3 -H "Authorization: Bearer $env:GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16016791668/zip --output original-base.zip
+          if ($LASTEXITCODE -ne 0) { throw 'original base download failed' }
+          if ((Get-FileHash original-base.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '3cebfd2e8454d2654fad02a8bb0d9a406061bbbea63857550ce8eae67d6d87cb') { throw 'original archive mismatch' }
+      - name: Independently recount the physical search forest
+        run: node current/research/math-fleet/workers/w382/census/fibre21-lane43/replay.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.stage == 'join'
+        with:
+          pattern: 'fibre43-ground-*'
+          path: parts
+          merge-multiple: true
+      - name: Compile a bounded group of independent leaves or combine their verified objects
+        shell: pwsh
+        env:
+          STAGE: ${{ inputs.stage }}
+          SHARD: ${{ inputs.shard }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/fibre21-lane43/recover.py "$env:STAGE" build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" original-base.zip output --shard "$env:SHARD" --parts parts
+          if ($LASTEXITCODE -ne 0) { throw 'kernel did not accept the complete range' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ inputs.stage == 'ground' && format('fibre43-ground-{0}', inputs.shard) || 'fibre43-assembled' }}
+          path: output/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
