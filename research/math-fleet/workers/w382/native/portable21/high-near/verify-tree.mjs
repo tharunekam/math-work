@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {highTree} from './high-tree.mjs';
+import {encodeHigh,verifyHigh} from './high-codec.mjs';
+const read=n=>readFileSync(new URL(n,import.meta.url),'utf8');
+const chosen=JSON.parse(read('chosen.json')), proof=highTree(chosen);
+const bytes=Buffer.from(read('high.b64'),'base64');
+assert.deepEqual(Buffer.from(encodeHigh(proof.tree)),bytes);
+const receipt=verifyHigh(bytes,proof.edges);
+assert.deepEqual(receipt,JSON.parse(read('tree-receipt.json')).verified);
+console.log(JSON.stringify(receipt));
