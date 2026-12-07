@@ -1,16 +1,16 @@
 {
   "status": "EXACT_INTERFACE_REVIEW_KERNEL_PENDING",
   "source": {
-    "bytes": 1598,
-    "git_blob": "5b4848502343c620332267fe9c1491e7f112bff7",
-    "sha256": "7a2a5b646a15659e7233806d084fcd6a286468d1f601a461a4be1a1107a05127"
+    "bytes": 1606,
+    "git_blob": "18045460acb851c83b9be905d3306066c9389375",
+    "sha256": "0537a065ec01df8df23e0b3bdca1e46290c5c1fc110710f201dfadeaf20818c2"
   },
   "canonical_source_head": "9757426f",
   "dependencies": [
     {
       "path": "research/math-fleet/workers/w382/lean/CatalogueCNF.lean",
       "git_blob": "72e226598e82597b08fe76a9034a5aca5be84cc2",
-      "read": "Exact exported declarations supplied by parent from its stored source during shared quota backoff."
+      "read": "Independently fetched the complete immutable source 72e22659 after quota reset. Its local open Std.Sat does not persist into a new module, so the standalone helper opens it explicitly."
     },
     {
       "path": "research/math-fleet/workers/w382/census/CappedSearch.lean",
@@ -27,5 +27,18 @@
   "argument": "bound_sound bounds the middle interval. count_append expresses the end-prefix count as the start-prefix count plus that interval. Omega proves the natural-subtraction lower bound when the end-prefix threshold holds. Otherwise the first literal satisfies the row. normalize_sound transports the satisfied row to every emitted normalized clause.",
   "boundary_cases": "Includes start=0, length=0, k=0 and k no greater than the capacity. The bound function also handles interval lengths beyond the known capacity list by returning length.",
   "publication_scope": "Research helper for the owned W382 wrapper. No standalone upstream submission.",
-  "compiler_status": "No Lean invocation has checked this exact helper yet. Root will integrate and run the actual pinned kernel."
+  "compiler_status": "No Lean invocation has checked this exact helper yet. Root will integrate and run the actual pinned kernel.",
+  "previous_source_blob": "5b4848502343c620332267fe9c1491e7f112bff7",
+  "wrapper": {
+    "commit": "6cc0aeb97aa677c0ef1fe5efaf2b095140cd83a0",
+    "source_blob": "6df86d675f5b0e0ad82c3207818d783ec33369d4",
+    "base_module_blob": "0396eaa9cf85f165b124b6d4516569d42ece0565",
+    "status": "STATIC_INTERFACE_REVIEW_KERNEL_PENDING",
+    "observations": [
+      "The right and left offsets are defined by OpposedCNF.offset; free_translate restricts the exact width window.",
+      "The none and some normalization branches agree with OpposedCNF's existing proof. The embedded row's evaluation is definitionally the shifted half selection.",
+      "The permutation theorem is applied in its reverse direction after decode_eval. The final contradiction applies UNSAT to the same physical valuation.",
+      "The obligations for the externally generated CNF still include proving every physical row's origin and a genuine UNSAT certificate."
+    ]
+  }
 }
