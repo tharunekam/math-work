@@ -1,0 +1,36 @@
+name: W248 mixed terminal spheres through 66
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-mixed-terminal-66.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/compact-terminal-profile.cjs'
+      - '.github/workflows/w248-mixed-terminal-66.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/structure/congruence-counting
+            research/math-fleet/workers/w248/enumeration
+      - name: Check both orientations, exposed embeddings and long double-cusp distances
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/structure/congruence-counting
+          mkdir -p receipt
+          node "$src/verify-mixed-terminal-66.cjs" > receipt/mixed-census.json
+          python3 -c 'import json,sys; a=json.load(open("receipt/mixed-census.json")); b=json.load(open(sys.argv[1])); assert all(a[k]==v for k,v in b.items())' "$src/mixed-terminal-66-census.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-mixed-terminal-66-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
