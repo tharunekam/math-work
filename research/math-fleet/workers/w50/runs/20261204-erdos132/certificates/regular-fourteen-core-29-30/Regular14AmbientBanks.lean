@@ -48,8 +48,10 @@ theorem intersection (K : Subfield F) [Algebra ℚ K] (σ : K≃ₐ[ℚ]K) (U V 
   let S := P.image point
   have inj : Function.Injective point := by
     intro x y e
-    apply sub_left_inj.mp
-    exact (div_left_inj' bn).mp e
+    have same := congrArg (fun z : F => z*b) e
+    change ((x-a)/b)*b=((y-a)/b)*b at same
+    rw [div_mul_cancel₀ _ bn,div_mul_cancel₀ _ bn] at same
+    linear_combination same
   have size : S.card=P.card := Finset.card_image_of_injective _ inj
   change P.card≤3
   rw [←size]
@@ -59,13 +61,13 @@ theorem intersection (K : Subfield F) [Algebra ℚ K] (σ : K≃ₐ[ℚ]K) (U V 
   obtain ⟨lu,lv⟩ := Finset.mem_inter.mp ht
   obtain ⟨h,hh,he⟩ := Finset.mem_image.mp lu
   obtain ⟨k,hk,ke⟩ := Finset.mem_image.mp lv
-  have value : point t=h := by dsimp [point];rw [←he];field_simp [bn];ring
+  have value : point t=h := by dsimp [point];rw [←he];field_simp [bn] <;> ring
   rw [value]
   have image : b/d*h+(a-c)/d=k := by
     have eq : a+b*h=c+d*k := he.trans ke.symm
     field_simp [dn]
     linear_combination eq
-  exact ⟨u h hh,image ▸ v k hk⟩
+  exact ⟨u h hh,image.symm ▸ v k hk⟩
 
 theorem physical28 {ζ : ℂ} (root : IsPrimitiveRoot ζ 28) (U V : Finset ℂ)
     (u : ∀x∈U,∃s : ℂ,s^28=1 ∧ x=s+s⁻¹) (v : ∀x∈V,∃s : ℂ,s^28=1 ∧ x=s+s⁻¹)
