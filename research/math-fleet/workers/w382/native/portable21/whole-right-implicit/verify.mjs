@@ -29,19 +29,25 @@ export function decoded(bytes) {
 }
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-const [wordsPath,searchPath]=process.argv.slice(2);
-if(!wordsPath||!searchPath)throw Error('usage: node verify.mjs PATH/words.b64 PATH/incremental.mjs [--compare-every-inclusion]');
-const [source,armored]=await Promise.all([readFile(searchPath),readFile(wordsPath,'utf8')]);
-if(digest(source)!=='ff143038fa615e08ad5927d98759cdc78c7b1298136773aa13e3fc7bac34c98a')throw Error('incremental source mismatch');
-const data=Buffer.from(armored.trim(),'base64');
-if(digest(data)!=='68740a7ef29147f93a467caa613a878ec74b00d7d058a89bc7b97f03b303a481')throw Error('physical words mismatch');
-const words=decoded(data);
-if(words.length!==33840)throw Error('wrong number of physical roots');
-const {incremental}=await import(pathToFileURL(resolve(searchPath)));
-const cap=cap23(),compare=process.argv.includes('--compare-every-inclusion');
-for(const cuts of compare?[3]:[3,2,1]){
-  const result=incremental(words,12,certificateFree(cap,cuts));
-  if(result.fails||2*result.leaves-result.nodes!==words.length)throw Error('incomplete physical search');
-  if(compare&&result.compared!==result.nearBranches+result.farBranches)throw Error('unverified inclusion');
-  console.log(JSON.stringify({cuts,...result}));
+export async function loadIncremental(searchPath) {
+  const source=await readFile(searchPath);
+  if(digest(source)!=='ff143038fa615e08ad5927d98759cdc78c7b1298136773aa13e3fc7bac34c98a')throw Error('incremental source mismatch');
+  return (await import(pathToFileURL(resolve(searchPath)))).incremental;
+}
+if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
+  const [wordsPath,searchPath]=process.argv.slice(2);
+  if(!wordsPath||!searchPath)throw Error('usage: node verify.mjs PATH/words.b64 PATH/incremental.mjs [--compare-every-inclusion]');
+  const armored=await readFile(wordsPath,'utf8');
+  const data=Buffer.from(armored.trim(),'base64');
+  if(digest(data)!=='68740a7ef29147f93a467caa613a878ec74b00d7d058a89bc7b97f03b303a481')throw Error('physical words mismatch');
+  const words=decoded(data);
+  if(words.length!==33840)throw Error('wrong number of physical roots');
+  const incremental=await loadIncremental(searchPath);
+  const cap=cap23(),compare=process.argv.includes('--compare-every-inclusion');
+  for(const cuts of compare?[3]:[3,2,1]){
+    const result=incremental(words,12,certificateFree(cap,cuts));
+    if(result.fails||2*result.leaves-result.nodes!==words.length)throw Error('incomplete physical search');
+    if(compare&&result.compared!==result.nearBranches+result.farBranches)throw Error('unverified inclusion');
+    console.log(JSON.stringify({cuts,...result}));
+  }
 }
