@@ -167,3 +167,7 @@ When the prescribed rows have the order type of an initial ordinal, the same cri
 ## Graphs with a finite vertex cover
 
 On any well-ordered set, every graph with a finite vertex cover has an independent subset of the original order type exactly when the order type is zero, one, or a limit ordinal. This covers arbitrary cardinalities. For a fixed finite cover, its complement is independent. Adding every edge incident with the cover yields a rayless graph in which the order type of that complement is the largest independent order type whenever the complement is nonempty. Finite deletion preserves limit order types, and the star at the last point witnesses failure at every successor above one. See `FiniteCoverOrderCopies.lean` and `FiniteCoverOrdinalClassification.lean`.
+
+## Packing fixed finite patterns
+
+In a rayless graph, a family of labelled vertex patterns of fixed finite positive size avoids every finite set exactly when it contains countably many vertex-disjoint copies with no edges between different copies. In particular, a rayless graph with no finite vertex cover contains an induced infinite matching. If a rayless graph on a limit ordinal has no independent subset of the full order type, every full suborder contains such an induced matching. The assertion includes the nonedges between all distinct matching edges in the original graph. See `FinitePatternPacking.lean` and `InducedMatchingObstructions.lean`.
