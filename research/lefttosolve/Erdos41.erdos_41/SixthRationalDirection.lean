@@ -40,13 +40,13 @@ private theorem monomial_le (m n i j : Nat) (h : m≤n) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h i)
 
 theorem loss_bound (m n : Nat) (mn : m≤n) : lost m n≤601106416*n^13 := by
-  have b7 := monomial_le m n 7 6 mn
-  have b8 := monomial_le m n 8 5 mn
-  have b9 := monomial_le m n 9 4 mn
-  have b10 := monomial_le m n 10 3 mn
-  have b11 := monomial_le m n 11 2 mn
-  have b12 := monomial_le m n 12 1 mn
-  have b13 := monomial_le m n 13 0 mn
+  have b7 : m^7*n^6≤n^13 := monomial_le m n 7 6 mn
+  have b8 : m^8*n^5≤n^13 := monomial_le m n 8 5 mn
+  have b9 : m^9*n^4≤n^13 := monomial_le m n 9 4 mn
+  have b10 : m^10*n^3≤n^13 := monomial_le m n 10 3 mn
+  have b11 : m^11*n^2≤n^13 := monomial_le m n 11 2 mn
+  have b12 : m^12*n^1≤n^13 := monomial_le m n 12 1 mn
+  have b13 : m^13*n^0≤n^13 := monomial_le m n 13 0 mn
   unfold lost
   omega
 
