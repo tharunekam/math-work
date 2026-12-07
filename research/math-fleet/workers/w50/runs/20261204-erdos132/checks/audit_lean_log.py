@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 
 source = Path(sys.argv[1])
-output = Path(sys.argv[2]).read_text()
+output = Path(sys.argv[2]).read_text(encoding="utf-8")
 forbidden = re.compile(r"\b(?:sorry|admit|sorryAx|native_decide|axiom)\b")
-if forbidden.search(source.read_text()):
+if forbidden.search(source.read_text(encoding="utf-8")):
     sys.exit(f"{source}: forbidden proof command in research source")
 if "declaration uses `sorry`" in output or "sorryAx" in output:
     sys.exit(f"{source}: proof hole reported by Lean")
