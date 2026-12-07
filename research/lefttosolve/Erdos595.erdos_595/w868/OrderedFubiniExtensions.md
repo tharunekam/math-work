@@ -1,0 +1,43 @@
+# Ordered Fubini extensions: finite-age preservation and a countable-palette obstruction
+
+Written supporting research, 2026-12-07. This does not solve Erdős 595. It studies a candidate construction distinct from the rectangle-closure relation in cube-representation/NonedgeThreshold.md. In that relation every pair of large sets merely contains an edge; here the iterated ultrafilter quantifier is essential.
+
+## 1. Construction and exact finite induced age
+
+Let G be a simple graph on X. Let P be any family of proper ultrafilters on X, with a fixed well-order <. For U in P put
+    T(U) = {x in X : N_G(x) belongs to U}.
+For distinct U<W put an undirected edge between U and W exactly when T(W) belongs to U. Call this graph F. If P includes all principal ultrafilters, their induced graph is exactly G, regardless of the order.
+
+Every finite induced subgraph of F embeds as an induced subgraph of G. More generally, if every filter in P is kappa-complete (closed under intersections of fewer than kappa sets), the same holds for every induced subgraph on fewer than kappa vertices. Here kappa is any infinite cardinal and the assertion for finite subgraphs holds for arbitrary ultrafilters.
+
+Proof. Enumerate the selected ultrafilters U_i in their inherited well-order, i<delta, with |delta|<kappa (or delta finite). For each i<j, choose a set B_ij in U_i whose complement belongs to U_j, using distinctness and the ultrafilter decision law. At slot i intersect all the B_ij for j>i and all X\B_ji for j<i; call the result D_i. It belongs to U_i and the D_i are pairwise disjoint. Let R_ij be adjacency in G if U_i,U_j are adjacent in F, and nonadjacency in G otherwise. For each i<j the set C_ij={x:{y:R_ij(x,y)} belongs to U_j} belongs to U_i: this is the definition of F for an edge, and the complement identity for a nonedge.
+
+Choose x_i by recursion in D_i, in every C_ij for j>i, and in every {y:R_ji(x_j,y)} for j<i. All the sets are in U_i, the last ones by the earlier choices. There are finitely many, or fewer than kappa. Thus their intersection is nonempty. The chosen x_i are distinct and realize every pair requirement. This proves the assertion, with no model-theoretic compactness assumption. In particular F is K_r-free whenever G is, and countably complete ultrafilters preserve every countable induced obstruction as well.
+
+The same recursion, without needing to realize nonedges, works for finitely many arbitrary labelled binary relation requirements on ordered pairs: if each requested relation R_ij belongs to the Fubini product U_i tensor U_j, they can be realized simultaneously on distinct points. This is stronger than pairwise rectangle consistency.
+
+## 2. Preservation of every sufficiently small clique-free cover palette
+
+Suppose G is covered by (G_c : c in C), each G_c a spanning K_r-free subgraph, for a fixed finite r>=3. If C is finite, use all ultrafilters; if |C|<kappa, assume all the ultrafilters are kappa-complete. For U<W adjacent in F, the ordered adjacency set of G belongs to U tensor W. This iterated ultrafilter is itself kappa-complete when both factors are: the row-membership sets for fewer than kappa many members have intersection in U, and on each such row the intersection belongs to W. For finite C ordinary finite intersection closure suffices. Therefore some adjacency set of G_c belongs to U tensor W; otherwise all of their complements would belong to the product, contradicting the cover. Assign the edge to one such c. A monochromatic r-clique in F, ordered increasingly, would lift by the finite simultaneous-requirements argument to a clique of G_c. Thus F has the same C-indexed K_r-free cover. The reverse holds by restriction whenever P includes all principal ultrafilters. This includes the empty palette (an edgeless graph extends to an edgeless graph).
+
+Consequently adjoining arbitrary countably complete ultrafilters to a K4-free graph cannot convert countable triangle-coverability into its failure. Any positive witness by this construction from an already coverable base must use countably incomplete ultrafilters.
+
+## 3. A general bound by neighbourhood traces; countable bases are impossible
+
+Assume G has no countably infinite clique. For every proper ultrafilter U, T(U) does not belong to U. Otherwise recursively choose x_n in T(U) intersected with N_G(x_i) for every i<n. Every one of these finitely many sets belongs to U, so the choice is possible. Irreflexivity ensures distinctness and the sequence is a countable clique.
+
+For any ordered edge U<W of F, T(W) belongs to U whereas X\T(U) belongs to U. Hence T(W)\T(U) is nonempty. In particular U -> T(U) is a proper vertex colouring by subsets of X. More precisely, for every x in X the edges for which exactly one endpoint trace contains x form a bipartite subgraph, and these subgraphs cover F. Any set S of coordinates meeting T(W)\T(U) for every ordered edge suffices. If |X|<=aleph_0 this already gives a countable bipartite cover, independent of the cardinality of P, the order, and the completeness of its filters. Alternatively any family of at most continuum many distinct traces gives a countable bipartite cover by encoding its proper vertex colours as binary sequences.
+
+Thus taking arbitrarily many ultrafilters over a countable K4-free base, including a countable universal Henson graph or the disjoint union of finite Folkman witnesses, cannot solve the prize root. The conclusion is stronger than countable triangle-coverability.
+
+## 4. Localizing the possible source of a counterexample
+
+Suppose G is countably triangle-coverable and K4-free. Let P_0 consist of the countably complete filters in P. The induced graph on P_0 is countably triangle-coverable by section 2. Suppose the rest of P can be covered by at most continuum many buckets, with each bucket assigned a countable subset S of X belonging to every filter in that bucket. Choose one bucket for each filter, making the buckets disjoint. Restrict each U to S; this is a proper ultrafilter on S, and distinct U concentrated on S remain distinct. Within this bucket the ordered Fubini adjacency is exactly that of G[S] with the same order: T(W) intersect S is the trace computed inside S, and membership of a subset in U is determined by its intersection with S. Section 3 gives a countable bipartite cover within each bucket. Take the union of the nth layers across all buckets; since there are no between-bucket edges in those layers, each union is bipartite. Encode bucket indices in binary sequences and use countably many additional cuts to cover all between-bucket edges. Finally cover the edges between P_0 and its complement by one bipartite layer. The combined countable family covers F.
+
+In particular, when |X|<=continuum, the induced extension on all countably supported ultrafilters together with all countably complete ultrafilters is countably triangle-coverable: there are at most continuum countable subsets of X (with the finite-base case immediate). If a countably coverable K4-free base of this cardinality does acquire a witness in its full extension, its induced subgraph on countably incomplete, uncountably supported ultrafilters must itself be noncoverable. Indeed the complement has just been covered and all cross edges form a bipartite layer. This identifies the remaining potentially productive part of the construction, rather than making a global negative assertion.
+
+## 5. Remaining question
+
+An actual candidate now is a base of uncountable size carrying a countable triangle-free cover and an ordered family of countably incomplete ultrafilters with no countable support. The finite induced age of the ordered extension automatically retains K4-freeness. To obtain the root one still must prove that some such extension defeats every countable edge palette. Neither finite age nor local high chromaticity suffices. In particular this note provides no unconditional root witness and has not been compiled in Lean. Do not file it as an upstream solution.
+
+For comparison, the ordinary rectangle-based ultrafilter extension is defined in Hirsch and Hodkinson, Cylindric Algebras, Definition 1.7.5 (https://discovery.ucl.ac.uk/id/eprint/141288/1/hirsch-hodkinson.pdf); it can have loops even when the base is triangle-free. The Fubini product convention is as in Benhamou and Dobrinen, Cofinal Types of Ultrafilters over Measurable Cardinals, Definition 2.3 (https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/cofinal-types-of-ultrafilters-over-measurable-cardinals/4CFAFD218A857CD3E2B3D151FA63FF6B). The results above concern the explicitly ordered graph, not that ordinary extension.
