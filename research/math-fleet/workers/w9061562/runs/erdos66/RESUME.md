@@ -2,6 +2,12 @@
 
 The registered problem asks whether one set A of nonnegative integers has ordered counts r_A(n)∼c log n at every sufficiently large integer, for some c>0. The research below supplies partial results. The upstream path is proofs/Erdos66.erdos_66.lean. A full root proof and official checker receipt are still outstanding.
 
+## December 7 results
+
+For each c>0, one independent set satisfies a mean-square logarithmic asymptotic on all long arithmetic progressions, uniformly in both their starting point and common difference, even when both vary with length. [The progression proof](progression-window-energy.md) builds on [the every-interval local energy estimate](local-window-energy.md). [Its prefix energy](random-prefix-energy.md) has asymptotic normalized constant exactly two. [Its pointwise cluster set](random-excursion-spectrum.md) includes values on both sides of c. [The edit bound](random-edit-resistance.md) shows that producing any pointwise witness would require changing a positive proportion of its summands. Erdős's 1956 paper already records that a random witness almost surely fails to converge pointwise.
+
+The [strict mean-square obstruction](strict-square-root-obstruction.md) is unconditional for all sets and constants c>0. It excludes the precise square-root band in the old finite search, even with different prefixes at different horizons. [The finite bound](explicit-band-cutoff.md) proves failure by every integer horizon H≥exp(10^40). The feasible prefix through 9,864 remains certified. [The nearby-oscillation consequence](nearby-oscillations.md) describes many disjoint pairs of close target sums on any hypothetical pointwise root.
+
 ## Ordinary-integer constructions
 
 For every c>0 the following results use different infinite subsets of the nonnegative integers. The remaining error in each construction occurs at explicitly identified integers.
@@ -20,7 +26,7 @@ For every F(m)→∞ with F(m)≤m, each sufficiently large cyclic group admits 
 
 ## Remaining mathematical step
 
-The most direct unresolved issue is compatibility between adjacent scales. Freezing a finite prefix preserves old counts. The mixed pairs between the prefix and the new elements contribute at leading order on the next doubling interval. Both the modular theorem and the separated windows permit independent choices at later scales. Neither provides uniform control of that mixed term. The existing registered R1 reduction by @Iraeeee already uses compactness for finite rounding. A standalone fixed-band equivalence appears in formal/core/OrderedCompactness.lean. It suffices to establish finite feasibility at all horizons with the same sublogarithmic band. dyadic-search.md and finite-row-cuts.md give explicit obstructions to extending finite prefixes that pass their initial tests.
+The most direct unresolved issue is compatibility between adjacent scales. Freezing a finite prefix preserves old counts. The mixed pairs between the prefix and the new elements contribute at leading order on the next doubling interval. Both the modular theorem and the separated windows permit independent choices at later scales. Neither provides uniform control of that mixed term. The existing registered R1 reduction by @Iraeeee already uses compactness for finite rounding. A standalone fixed-band equivalence appears in formal/core/OrderedCompactness.lean. A finite-feasibility proof must use a wider band than the archived coefficient-one square-root band. The mean-square obstruction excludes that archived band at all sufficiently large horizons. dyadic-search.md and finite-row-cuts.md also give explicit small obstructions for individual prefixes.
 
 ## Reproduction
 
