@@ -1,0 +1,21 @@
+function rrefPolar(n,sign){
+ const size=3**n,POW=Array.from({length:n},(_,i)=>3**i),digits=Array.from({length:size},(_,x)=>POW.map(p=>(x/p|0)%3)),ng=digits.map(v=>v.reduce((k,x,i)=>k+(3-x)%3*POW[i],0)),q=digits.map(v=>v.reduce((k,x,i)=>k+x*x*(i===n-1?sign:1),0)%3),repr=x=>Math.min(x,ng[x]),orth=(a,b)=>digits[a].reduce((k,x,i)=>k+x*digits[b][i]*(i===n-1?sign:1),0)%3===0;
+ const U=[[],[],[],[]];for(let k=1;k<=Math.min(n,3);k++){const rows=Array(k).fill(0),piv=[];
+ function choose(j,low){if(j<k){for(let p=low;p<=n-(k-j);p++){piv.push(p);choose(j+1,p+1);piv.pop();}return;}
+ let gener=Array.from({length:k},(_,r)=>{let A=[POW[piv[r]]];for(let c=piv[r]+1;c<n;c++)if(!piv.includes(c))A=A.flatMap(t=>[t,t+POW[c],t+2*POW[c]]);return A.filter(t=>!q[t]);});
+ function visit(r){if(r===k){U[k].push(rows.slice());return;}for(let v of gener[r]){let ok=true;for(let s=0;s<r;s++)if(!orth(v,rows[s])){ok=false;break;}if(ok){rows[r]=v;visit(r+1);}}}visit(0);}
+ choose(0,0);}
+ function points(basis){let k=basis.length,out=[];for(let x=1;x<3**k;x++){let co=Array.from({length:k},(_,i)=>(x/3**i|0)%3);if(co.find(t=>t)!==1)continue;
+ let pp=0;for(let j=0;j<n;j++){let v=0;for(let i=0;i<k;i++)v+=co[i]*digits[basis[i]][j];pp+=(v%3)*POW[j];}out.push(repr(pp));}return out;}
+ const hit=new Map(U[1].map(b=>[repr(b[0]),[0,0]])),lineByPair=new Map,through=[];
+ U[2].forEach((basis,i)=>{const A=points(basis);for(let a of A){hit.get(a)[0]++;for(let b of A)if(a<b)lineByPair.set(a*size+b,i);}through[i]=0;});
+ for(let basis of U[3]){let A=points(basis),edges=new Set;for(let a of A){hit.get(a)[1]++;for(let b of A)if(a<b){let l=lineByPair.get(a*size+b);if(l===undefined)throw Error('missing isotropic line');edges.add(l);}}if(edges.size!==13)throw Error('local projective plane');for(let k of edges)through[k]++;}
+ function count(T){let freq={};for(let x of T)freq[x]=1+(freq[x]||0);return freq;}
+ return {rank:n,last_coefficient:sign,projective_singular_points:U[1].length,singular_lines:U[2].length,singular_planes:U[3].length,lines_per_point:count([...hit.values()].map(x=>x[0])),planes_per_line:count(through),planes_per_point:count([...hit.values()].map(x=>x[1]))};
+}
+const inputs=[{"rank":1,"last_coefficient":1,"projective_singular_points":0,"singular_lines":0,"singular_planes":0,"lines_per_point":{},"planes_per_line":{},"planes_per_point":{}},{"rank":2,"last_coefficient":1,"projective_singular_points":0,"singular_lines":0,"singular_planes":0,"lines_per_point":{},"planes_per_line":{},"planes_per_point":{}},{"rank":2,"last_coefficient":2,"projective_singular_points":2,"singular_lines":0,"singular_planes":0,"lines_per_point":{"0":2},"planes_per_line":{},"planes_per_point":{"0":2}},{"rank":3,"last_coefficient":1,"projective_singular_points":4,"singular_lines":0,"singular_planes":0,"lines_per_point":{"0":4},"planes_per_line":{},"planes_per_point":{"0":4}},{"rank":4,"last_coefficient":1,"projective_singular_points":16,"singular_lines":8,"singular_planes":0,"lines_per_point":{"2":16},"planes_per_line":{"0":8},"planes_per_point":{"0":16}},{"rank":4,"last_coefficient":2,"projective_singular_points":10,"singular_lines":0,"singular_planes":0,"lines_per_point":{"0":10},"planes_per_line":{},"planes_per_point":{"0":10}},{"rank":5,"last_coefficient":1,"projective_singular_points":40,"singular_lines":40,"singular_planes":0,"lines_per_point":{"4":40},"planes_per_line":{"0":40},"planes_per_point":{"0":40}},{"rank":6,"last_coefficient":1,"projective_singular_points":112,"singular_lines":280,"singular_planes":0,"lines_per_point":{"10":112},"planes_per_line":{"0":280},"planes_per_point":{"0":112}},{"rank":6,"last_coefficient":2,"projective_singular_points":130,"singular_lines":520,"singular_planes":80,"lines_per_point":{"16":130},"planes_per_line":{"2":520},"planes_per_point":{"8":130}},{"rank":7,"last_coefficient":1,"projective_singular_points":364,"singular_lines":3640,"singular_planes":1120,"lines_per_point":{"40":364},"planes_per_line":{"4":3640},"planes_per_point":{"40":364}}];
+for(const expected of inputs) {
+ const actual=rrefPolar(expected.rank,expected.last_coefficient);
+ if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('RREF incidence discrepancy');
+}
+console.log('All ten ternary diagonal representatives match in every singular point, line and plane degree statistic.');
