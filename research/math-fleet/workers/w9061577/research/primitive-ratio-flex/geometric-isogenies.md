@@ -1,0 +1,13 @@
+# Geometrically nonisogenous Jacobians of fifteen Hasse-failing cubics
+
+The rank-zero census at worker receipt `e6ca682f7e5ea3fd6b6f7def33793cc5e993ffd0` identified 15 primitive ratios that pass every affine integral local condition, whose Jacobians have rational torsion of order prime to 3, and whose plane cubics have no rational flex. The local classification shows these genus-one curves are everywhere locally soluble. The rank and flex argument shows each has no rational point; its class has exact order three in its Jacobian's Tate–Shafarevich group. This note proves that all 15 Jacobians are pairwise nonisogenous even over the algebraic closure.
+
+For the displayed long Weierstrass model $c_4=144AB$ and
+$$j=\frac{-110592\,A B^3}{(4A-4B^3-27AN^2)^2-432AB^3N^2}.$$
+The program reduces each rational fraction and forms the product of the 15 denominators. For every denominator $d_i$, repeated gcd removal produces $r_i>1$ with $r_i\mid d_i$ and $\gcd(r_i,\prod_{j\ne i}d_j)=1$. Thus some prime makes the corresponding $j$-invariant nonintegral and all 14 others integral. No primality or factorization claims about the $r_i$ are needed.
+
+A geometric isogeny factors into prime-degree cyclic isogenies over the algebraic closure. At each such step the two $j$-invariants satisfy the classical modular polynomial $\Phi_\ell(X,Y)$, integral and monic in both variables. A root of a monic polynomial over a valuation ring is integral over that ring. Applying the relation along the chain, $p$-integrality of $j$ is invariant under isogeny. The private primes therefore rule out every one of the 105 possible geometric isogenies. [Sutherland, classical modular polynomials](https://math.mit.edu/~drew/ClassicalModPolys.html).
+
+There is also a family-wide distinction at the level of isomorphism. For $t=u/v$ set $\tau=(1+t)^2/(1-t+t^2)$. On $0<t\le1$ it increases strictly, as the difference numerator for two inputs $s,t$ is $3(t-s)(1-st)$. Writing $D(\tau)=16\tau^2-(32+216N^2)\tau+(4-27N^2)^2$, we have $j=-110592\tau/D(\tau)$. Its difference numerator reduces to $(\tau-\sigma)((4-27N^2)^2-16\tau\sigma)$. The last factor is positive for $1\le\sigma,\tau\le4$ and $N=24n\ne0$, and the preceding local note shows $D>0$. Thus distinct primitive slopes have distinct $j$-invariants for every fixed nonzero target. The stronger pairwise nonisogeny uses the 15 computed denominator supports.
+
+Run `node verify-distinct.mjs` to reproduce `distinct.json`. All local, rank and original witness scopes are separate: these are fifteen explicit obstructions in different elliptic-curve isogeny classes on a rational surface whose full odd integral equation remains unresolved.
