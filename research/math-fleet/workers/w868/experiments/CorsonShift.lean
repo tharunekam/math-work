@@ -60,14 +60,8 @@ private def rule (s : V → ℕ → Γ) (bit : V → Γ → ℕ → Bool) (tag :
 private def layer (G : SimpleGraph V) (s : V → ℕ → Γ) (bit : V → Γ → ℕ → Bool)
     (tag : Tag) : SimpleGraph V where
   Adj x y := G.Adj x y ∧ (rule s bit tag x y ∨ rule s bit tag y x)
-  symm := by
-    first
-    | exact ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
-    | rintro x y ⟨h, r⟩; exact ⟨h.symm, r.symm⟩
-  loopless := by
-    first
-    | exact ⟨fun _ h => (G.ne_of_adj h.1) rfl⟩
-    | intro x hx; exact (G.ne_of_adj hx.1) rfl
+  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
+  loopless := ⟨fun _ h => (G.ne_of_adj h.1) rfl⟩
 
 private theorem flip {x y : Pair Γ} (edge : Shift x y) : Shift y x :=
   edge.elim Or.inr Or.inl
@@ -109,7 +103,7 @@ theorem countable_shift_cover (G : SimpleGraph V) (s : V → ℕ → Γ)
   classical
   let decode : ℕ → Tag := fun n => (Encodable.decode n).getD default
   have surj : Function.Surjective decode := fun t =>
-    ⟨Encodable.encode t, by simp [decode]⟩
+    ⟨Encodable.encode t, by change (Encodable.decode (Encodable.encode t)).getD default = t; rw [Encodable.encodek]; rfl⟩
   refine ⟨fun n => layer G s bit (decode n), ?_, fun n => classified G s inj bit (decode n)⟩
   apply le_antisymm
   · intro x y edge
