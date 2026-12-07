@@ -1,0 +1,55 @@
+name: W51 Rule30 western population at every periodic phase
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/**'
+      - '.github/workflows/w51-forced-population-window.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+      - name: Install the exact stock compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'"  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude='*.a' --exclude='*.bc' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*'
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Retrieve the signed original R2 dependency archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p donors
+          gh api repos/tharunekam/math-work/actions/artifacts/16013549469/zip > donors/sparse.zip
+          gh api repos/tharunekam/math-work/actions/artifacts/16012592155/zip > donors/word.zip
+      - name: Compare all ring phases and the sharp sparse prefix
+        run: |
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/audit.mjs > "$RUNNER_TEMP/finite.json"
+          cmp "$RUNNER_TEMP/finite.json" research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/finite.json
+      - name: Replay both kernel modules and audit the five physical declarations
+        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/replay.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window . donors result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-physical-population-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: error
