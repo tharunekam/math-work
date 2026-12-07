@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 const read=name=>fs.readFileSync(fileURLToPath(new URL(name,import.meta.url)),'utf8');
 const rows=read('../models.tsv').trim().split(/\r?\n/).map(line=>line.split(/\s+/));
 const cases=JSON.parse(read('exact-projective-fields.json')).filter(r=>r.k===4&&r.fields).flatMap(r=>r.fields.map((f,index)=>({id:r.id,index,...f})));
@@ -54,5 +54,8 @@ const groups=[];for(const row of scan.accepted){let s=row.word.indexOf('4');if(s
 let attempts=0,compatible=0,bad=0,allrare={};
 for(const {D,pts} of groups){const label=r=>{let i=pal.findIndex(x=>eq(mul(x,r[1]),r[0]));return i>=0?i:fractionEq(r,D)?4:-1;};const edges=pts.map(x=>pts.map(y=>{let den=mul(x.den,y.den),du=sub(mul(x.U,y.den),mul(y.U,x.den)),dv=sub(mul(x.V,y.den),mul(y.V,x.den));return label([add(sub(mul(C,sq(du)),mul(T,mul(du,dv))),mul(A,sq(dv))),mul(G,sq(den))]);}));for(const choice of cuts(list(pts.length),11-n)){attempts++;const ls=cuts(choice,2).map(([i,j])=>edges[i][j]);if(ls.includes(-1))continue;compatible++;let all=w+choice.map(i=>pts[i].word).join('')+ls.join('');if(all.length!==55)throw Error("wrong edge count");let h=list(5).map(c=>[...all].filter(v=>+v===c).length);let rare=h.filter(v=>v>0&&v<=11).length;allrare[rare]=(allrare[rare]||0)+1;if(h.slice(0,4).every(v=>v>=12)&&h[4]>=2&&h[4]<=7)bad++;}}
 return {id:scan.id,rootsites:n,maxLine,exceptionalLines:partial,candidates:scan.accepted.length,attempts,compatible,rareSpectrum:allrare,markedCounterexamples:bad};});}
-const scans=rationalExtensions(rows,cases);
-console.log(JSON.stringify(assemble(scans),null,2));
+export {rationalExtensions,assemble};
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  const scans=rationalExtensions(rows,cases);
+  console.log(JSON.stringify(assemble(scans),null,2));
+}
