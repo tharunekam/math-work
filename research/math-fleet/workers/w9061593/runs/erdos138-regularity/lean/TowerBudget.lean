@@ -112,10 +112,9 @@ theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
   exact Nat.pow_le_pow_right (by omega) (by omega)
 
 /-- Losing the factor θ in θ·N^θ costs at most one extra binary level. -/
-theorem stage_step {k i M L : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
-    (hM : lengthAt (stageLevel k i) ≤ M)
-    (hL : stepGain k * (M : ℝ) ^ stepGain k ≤ (L : ℝ)) :
-    lengthAt (stageLevel k (i+1)) ≤ L := by
+theorem stage_rpow_floor {k i M : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
+    (hM : lengthAt (stageLevel k i) ≤ M) :
+    (lengthAt (stageLevel k (i+1)) : ℝ) ≤ stepGain k * (M : ℝ) ^ stepGain k := by
   let u := stageLevel k (i+1)
   let E := lossExponent k
   let θ := stepGain k
@@ -142,14 +141,28 @@ theorem stage_step {k i M L : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
     apply pow_le_pow_right₀ (by norm_num)
     rw [pow_succ]
     omega
-  have hreal : (2 : ℝ) ^ (2 ^ u : ℕ) ≤ L := calc
+  have hreal : (2 : ℝ) ^ (2 ^ u : ℕ) ≤ θ * (M:ℝ)^θ := calc
     _ ≤ θ * (2 : ℝ) ^ (2 ^ (u+1) : ℕ) := hstretch
     _ ≤ θ * (M:ℝ)^θ := by
       rw [← hpow]
       exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity) ha hθ) hθ
-    _ ≤ _ := hL
-  change 2 ^ (2^u) ≤ L
-  exact_mod_cast hreal
+  simpa only [lengthAt, Nat.cast_pow, Nat.cast_ofNat] using hreal
+
+theorem stage_step {k i M L : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
+    (hM : lengthAt (stageLevel k i) ≤ M)
+    (hL : stepGain k * (M : ℝ) ^ stepGain k ≤ (L : ℝ)) :
+    lengthAt (stageLevel k (i+1)) ≤ L := by
+  exact_mod_cast (stage_rpow_floor hk hi hM).trans hL
+
+/-- The scheduled length remains large enough to pay for an endpoint deletion. -/
+theorem stage_reciprocal_reserve {k i M : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
+    (hM : lengthAt (stageLevel k i) ≤ M) :
+    (stepGain k)⁻¹ ≤ stepGain k * (M:ℝ) ^ stepGain k := by
+  refine le_trans ?_ (stage_rpow_floor hk hi hM)
+  unfold stepGain lengthAt
+  rw [inv_inv, Nat.cast_pow, Nat.cast_ofNat]
+  apply pow_le_pow_right₀ (by norm_num)
+  exact (stageLevel_reserve hk hi).trans (le_of_lt Nat.lt_two_pow_self)
 
 /-- A complete explicit schedule for the numerical part of density iteration. -/
 theorem tower_schedule {k : ℕ} (hk : 3 ≤ k) :
@@ -171,7 +184,7 @@ noncomputable def chapmanGain (k d : ℕ) : ℝ :=
   (1/4) * (intervalTolerance k / (8*((d+2:ℕ):ℝ))) ^ (2^(d+1+2^(d+10)) : ℕ)
 
 private theorem gain_exp_bound {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
-    2 + (16+5*k)*2^(d+1+2^(d+10)) ≤ lossExponent k := by
+    4 + (16+5*k)*2^(d+1+2^(d+10)) ≤ lossExponent k := by
   let b := 2^(k+7)
   have hka : k+1 ≤ 2^k := Nat.lt_two_pow_self
   have hb : b = 128 * 2^k := by dsimp [b]; rw [pow_add]; ring
@@ -182,21 +195,21 @@ private theorem gain_exp_bound {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
     simpa only [b, Nat.mul_comm] using h
   have hsmall : 16+5*k ≤ 2^(k+3) := by rw [pow_add]; omega
   let e := (k+3)+(d+1+2^(d+10))
-  have hge : 2 ≤ 2^e := by
-    have he : 1 ≤ e := by dsimp [e]; omega
-    have hh : 2^1 ≤ 2^e := Nat.pow_le_pow_right (by omega) he
+  have hge : 4 ≤ 2^e := by
+    have he : 2 ≤ e := by dsimp [e]; omega
+    have hh : 2^2 ≤ 2^e := Nat.pow_le_pow_right (by omega) he
     simpa using hh
   have he : e+1 ≤ 3*b := by dsimp [e]; omega
   calc
-    _ ≤ 2 + 2^(k+3) * 2^(d+1+2^(d+10)) := Nat.add_le_add_left (Nat.mul_le_mul_right _ hsmall) _
-    _ = 2 + 2^e := by rw [← pow_add]
+    _ ≤ 4 + 2^(k+3) * 2^(d+1+2^(d+10)) := Nat.add_le_add_left (Nat.mul_le_mul_right _ hsmall) _
+    _ = 4 + 2^e := by rw [← pow_add]
     _ ≤ 2^(e+1) := by rw [pow_succ]; omega
     _ ≤ _ := Nat.pow_le_pow_right (by omega) he
 
 /-- The explicit positive increment in the published inverse lemma dominates
 the fixed dyadic gain used throughout the schedule. -/
-theorem stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
-    stepGain k ≤ chapmanGain k d := by
+theorem four_stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
+    4 * stepGain k ≤ chapmanGain k d := by
   let q : ℕ := 2^(d+1+2^(d+10))
   let t : ℕ := 16+5*k
   have hn : k+1 ≤ 2^k := Nat.lt_two_pow_self
@@ -213,17 +226,27 @@ theorem stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
     unfold intervalTolerance
     rw [div_div]
     exact (one_div_le_one_div_of_le (by positivity) hden')
-  have hp : (2:ℝ)^(2+t*q) ≤ (2:ℝ)^lossExponent k :=
+  have hp : (2:ℝ)^(4+t*q) ≤ (2:ℝ)^lossExponent k :=
     pow_le_pow_right₀ (by norm_num) (gain_exp_bound hk hd)
   calc
-    stepGain k ≤ 1/(2:ℝ)^(2+t*q) := by
-      change 1/(2:ℝ)^lossExponent k ≤ _
-      exact one_div_le_one_div_of_le (by positivity) hp
+    4 * stepGain k ≤ 4 * (1/(2:ℝ)^(4+t*q)) := by
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      simpa only [stepGain, one_div] using one_div_le_one_div_of_le (by positivity) hp
+    _ = 1/(2:ℝ)^(2+t*q) := by
+      rw [show 4+t*q = 2+(2+t*q) by omega, pow_add]
+      have hn : (2:ℝ)^(2+t*q) ≠ 0 := by positivity
+      field_simp
+      <;> ring
     _ = (1/4) * (1/(2:ℝ)^t)^q := by
       rw [pow_add, pow_mul]
       simp only [one_div, inv_pow, mul_inv_rev]
       ring
     _ ≤ chapmanGain k d := by
       exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hfac q) (by norm_num)
+
+theorem stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
+    stepGain k ≤ chapmanGain k d := by
+  have hpos : 0 < stepGain k := by unfold stepGain; positivity
+  linarith [four_stepGain_le_chapmanGain hk hd]
 
 end OMA.E138Regularity
