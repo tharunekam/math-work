@@ -1,4 +1,4 @@
-name: Verify the complete A247824 five-endpoint theorem and native input archive
+name: Verify the five endpoint counts and all 82 residual A247824 ranks
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -48,6 +48,10 @@ jobs:
             /reductions/OeisA247824.conjecture_2.R2.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H2.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H2.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H3.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -81,6 +85,10 @@ jobs:
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H3.R1.lean
+      - name: Validate the prepared graph scripts
+        shell: bash
+        run: |
+          python -m py_compile work/research/math-fleet/workers/w844/publication/all-five/prepare_join.py work/research/math-fleet/workers/w844/publication/all-five/join_verified_graphs.py work/research/math-fleet/workers/w844/publication/all-82/check_inputs.py work/research/math-fleet/workers/w844/publication/all-82/join.py
       - name: Set up the native result directory
         shell: bash
         run: mkdir -p results
@@ -124,7 +132,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Authenticate both native artifacts and rebuild their eight shared reduction modules
+      - name: Authenticate the original endpoint and outer artifacts and build their shared reductions
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -132,6 +140,9 @@ jobs:
       - name: Recheck both final five-rank conclusions under the original kernel
         shell: bash
         run: python -X utf8 work/research/math-fleet/workers/w844/publication/all-five/join_verified_graphs.py formal public-fork first-four fifth results/all-five
+      - name: Check all 82 residual ranks in the same prepared kernel session
+        shell: bash
+        run: python -X utf8 work/research/math-fleet/workers/w844/publication/all-82/join.py results outer
       - name: Retain the exact kernel receipt and all theorem objects for the 82-rank consequence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -139,6 +150,7 @@ jobs:
           name: w844-five-ranks-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             results/all-five/
+            results/outer-82/
             results/lean-version.txt
             results/mathlib.sha
             results/staged.json

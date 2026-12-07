@@ -5,6 +5,7 @@ import os
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
+import sys
 import zipfile
 
 import check_inputs as checker
@@ -15,7 +16,9 @@ output = checker.OUT
 receipt = checker.RESULTS
 receipt.mkdir(exist_ok=True, parents=True)
 repo = "repos/tharunekam/math-work"
-pins = json.loads((here / "native-inputs.json").read_bytes())
+prepared = len(sys.argv) == 3
+if len(sys.argv) not in (1, 3):
+    raise ValueError("Pass both prepared artifact directories, or use native-inputs.json")
 
 
 def api(path):
@@ -75,8 +78,33 @@ def registered_source(path, blob):
     return sha256(data).hexdigest()
 
 
-five = recover("five", "w844-all-five-join.yml", "w844-five-ranks")
-outer = recover("outer", "w844-outer-82-inputs.yml", "w844-outer-82-inputs")
+if prepared:
+    five, outer = [Path(value).resolve() for value in sys.argv[1:]]
+    manifest = json.loads((here.parent / "all-five/native-inputs.json").read_bytes())
+    staged = json.loads((root / "results/staged.json").read_bytes())
+    if staged["exit"] != 0 or staged["artifacts"] != manifest["artifacts"]:
+        raise ValueError("Prepared artifacts do not match the authenticated stage")
+    outer_inputs = [entry for entry in staged["artifacts"] if entry["directory"] == "outer"]
+    if len(outer_inputs) != 1:
+        raise ValueError("Expected the original outer-input artifact")
+    pins = {
+        "five": {"run_id": int(os.environ["GITHUB_RUN_ID"]),
+                 "commit": os.environ["GITHUB_SHA"],
+                 "source_blob": manifest["final_source_blob"],
+                 "compiled_in_current_job": True},
+        "outer": outer_inputs[0],
+        "original_artifacts": staged["artifacts"],
+    }
+    for directory in (five, outer):
+        version = locate(directory, "lean-version.txt").read_text(encoding="utf-8-sig")
+        if "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in version:
+            raise ValueError("Prepared compiler mismatch")
+        if locate(directory, "mathlib.sha").read_text().strip() != checker.SPEC["mathlib"]:
+            raise ValueError("Prepared Mathlib mismatch")
+else:
+    pins = json.loads((here / "native-inputs.json").read_bytes())
+    five = recover("five", "w844-all-five-join.yml", "w844-five-ranks")
+    outer = recover("outer", "w844-outer-82-inputs.yml", "w844-outer-82-inputs")
 whole = json.loads(locate(five, "all-five/whole-kernel.json").read_bytes())
 inv_file = locate(five, "all-five/object-sha256.json")
 inventory = json.loads(inv_file.read_bytes())
@@ -90,9 +118,10 @@ leaf_names = [row["module"] for row in checker.SPEC["leaves"]] + ["W844ResidualI
 lib = checker.FORMAL / "OMAReductions"
 lib.mkdir(exist_ok=True)
 config = checker.FORMAL / "lakefile.toml"
-with config.open("a", encoding="utf-8") as stream:
-    stream.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n'
-                 'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+if 'name = "OMAReductions"' not in config.read_text(encoding="utf-8"):
+    with config.open("a", encoding="utf-8") as stream:
+        stream.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n'
+                     'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
 parents = []
 for row in checker.SPEC["reductions"]:
     name = "R_" + Path(row["path"]).stem.replace(".", "_")
@@ -151,3 +180,14 @@ else:
 checker.compile_module("W844AllResidualRanks", (here/"AllResidualRanks.lean").read_bytes(),
                        ["W844AllResidualRanks.registered",
                         "W844AllResidualRanks.conjecture_of_rank_and_trajectories"])
+
+if prepared:
+    archive = inv_file.parent / "objects"
+    for name in [*leaf_names, "W844AllResidualRanks"]:
+        original = output / (name + ".olean")
+        target = archive / (name + ".olean")
+        shutil.copy2(original, target)
+        inventory[name + ".olean"] = digest(target)
+    inv_file.write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
+    (receipt / "complete-object-sha256.json").write_text(
+        json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
