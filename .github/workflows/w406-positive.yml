@@ -772,6 +772,21 @@ jobs:
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: "6G"
     steps: &w406_bounded_steps
+      - name: Retire the obsolete successor decision only if it is still unallocated
+        if: env.MODE == 'tail103-divisors'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47725527837"
+          state=$(gh api "$old" --jq '[.head_branch,.head_sha,.status] | join("/")')
+          if [[ "$state" == "research/math-fleet/w406/419cb30e252b6f8842a8cdb73b14897863c0c577/queued" ]]; then
+            gh api "$old/jobs?per_page=100" > old-finite103-jobs.json
+            if jq -e 'any(.jobs[]; .id == 146322815752 and .status == "queued") and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' old-finite103-jobs.json >/dev/null; then
+              gh api --method POST "$old/cancel" --silent
+            fi
+          fi
       - name: Retire the exact queued version superseded by the closed-default repair
         if: env.MODE == 'ranked-cuts' || env.MODE == 'outer61-deferred'
         env:
@@ -1161,15 +1176,15 @@ jobs:
   bounded_tail103:
     permissions:
       contents: write
-    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[tail103]') || contains(github.event.head_commit.message, '[tail103-split]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[tail103]') || contains(github.event.head_commit.message, '[tail103-split]') || contains(github.event.head_commit.message, '[tail103-divisors]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
-      group: math-fleet-w406-bounded-tail103
+      group: ${{ contains(github.event.head_commit.message, '[tail103-divisors]') && 'math-fleet-w406-certified-factor-leaf' || 'math-fleet-w406-bounded-tail103' }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      MODE: ${{ contains(github.event.head_commit.message, '[tail103-split]') && 'tail103-split' || 'tail103' }}
-      BASE: def3976f019e278b2142b7f9f83e6916f1589aff
+      MODE: ${{ contains(github.event.head_commit.message, '[tail103-divisors]') && 'tail103-divisors' || contains(github.event.head_commit.message, '[tail103-split]') && 'tail103-split' || 'tail103' }}
+      BASE: 03e1ac32688237d899309f257a855bd895f6f1cc
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean
