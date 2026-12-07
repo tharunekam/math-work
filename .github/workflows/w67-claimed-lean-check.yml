@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 150
     defaults:
       run:
@@ -68,9 +68,9 @@ jobs:
           elan_installer="$RUNNER_TEMP/w67-elan"
           mkdir -p "$elan_installer"
           curl --fail --show-error --silent --location --retry 3 --max-time 180 \
-            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-aarch64-unknown-linux-gnu.tar.gz \
             -o "$elan_installer/elan.tar.gz"
-          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$elan_installer/elan.tar.gz" | sha256sum -c -
+          printf '%s  %s\n' bcbd317af7c5b6a14c55cbaa601045f4bd2513ec36ae38cc0764bd894e270695 "$elan_installer/elan.tar.gz" | sha256sum -c -
           tar -xzf "$elan_installer/elan.tar.gz" -C "$elan_installer"
           export ELAN_HOME="$RUNNER_TEMP/w67-elan-home"
           "$elan_installer/elan-init" -y --no-modify-path --default-toolchain none
@@ -100,3 +100,4 @@ jobs:
           name: w67-claimed-lean-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
+

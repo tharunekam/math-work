@@ -1,0 +1,372 @@
+{
+  "mode": "helpers",
+  "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
+  "source_dir": "runs/w67-712-r47483022840",
+  "imports": [
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+  ],
+  "expected_environment": {
+    "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "archive_oleans": true,
+  "purpose": "Verify the square-component real extension, the positive-denominator sampling theorem, the boundary-loss estimate, and the scaled stationary-point arithmetic against the pinned Lean and Mathlib revisions.",
+  "helpers": [
+    {
+      "module": "FleetHelpers.SquarePolar",
+      "git_blob": "95f559c0a947df97aa55edec4cf174cc62833241",
+      "exports": [
+        "FleetHelpers.SquarePolar.certified"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareCell",
+      "git_blob": "3e393d6d310bba13fd8da1392081d3d5667437be",
+      "exports": [
+        "FleetHelpers.SquarePolar.unscale"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareClip",
+      "git_blob": "08ab8a16fb379939c167f55240e0c0c56d232f3f",
+      "exports": [
+        "FleetHelpers.SquarePolar.rectangle_of_cube"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareCoverage",
+      "git_blob": "995f2b643b72aaa21f1841467d7ae389fa5ca683",
+      "exports": [
+        "FleetHelpers.SquarePolar.cover"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart00",
+      "git_blob": "b76a03eb9db57aff78515d5389b5163937201d92",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell00"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart01",
+      "git_blob": "c073ec37ec7110eeff998baaeb1875d574f7627d",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell01"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart02",
+      "git_blob": "0ea0ebb55d092e4a78a03a1baefd8f8809d1dbbf",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell02"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart03",
+      "git_blob": "f6cb5281b7684ab0e09691df2b9ebfaf36f83d78",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell03"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart04",
+      "git_blob": "05cbee110cea68a833490dd4b10825f09b21327b",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell04"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart05",
+      "git_blob": "0dd06d4b1ba18c3448755eef28c512ea1cf444a0",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell05"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart06",
+      "git_blob": "dbfa141d1a37d98c532cb5dcc24960c3211f5d59",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell06"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart07",
+      "git_blob": "0560b3068cb24f915235183d133ca59a3a27eb0a",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell07"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart08",
+      "git_blob": "412633ef9f529ec581e879bd36d6e8aeb67a2891",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell08"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart09",
+      "git_blob": "60917d5a602130547a834e569156f376650fc4d9",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell09"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart10",
+      "git_blob": "fcc604ecb8be928372d393a4488022a9f3cf3d15",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell10"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart11",
+      "git_blob": "79f25e2c83643769c2f5fd64f58b502b3bc0a12e",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell11"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart12",
+      "git_blob": "99a5a8b1791f49d010c4fadb8cf982ad665bc2e9",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell12"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart13",
+      "git_blob": "f540f44baa022f2534bdaf50c63352c33b32af0a",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell13"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart14",
+      "git_blob": "522904a870379d6ca13898df820ab5780703d979",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell14"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart15",
+      "git_blob": "28a4c172b8e0ff86bffdf8a8aa9168c4b5ad54b8",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell15"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart16",
+      "git_blob": "51dbc30c20f9fa2d5f6b79ebcd585d57ec7bbece",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell16"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart17",
+      "git_blob": "bf8787485f6eb6118ece28613cdc908bcb9b3fd9",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell17"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart18",
+      "git_blob": "523821293d1779d9ea5ac96588e982ad054a7655",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell18"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart19",
+      "git_blob": "1c4f4bc218aa2786a7f6ec9587c709d4826c68a8",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell19"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart20",
+      "git_blob": "c97334903eb8262141cbcbec1910311db0e26748",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell20"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart21",
+      "git_blob": "2d24134effa64892c03d1566e2eefcfd9f77aeed",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell21"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart22",
+      "git_blob": "5a187f69c33871b59b8647092955b80a5382b7bf",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell22"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart23",
+      "git_blob": "80429bda2bceaa72fccfa8f8823e778de5df9b8f",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell23"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart24",
+      "git_blob": "7468267b7c9a56fabd616825785c6f9e071c5332",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell24"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart25",
+      "git_blob": "6721067bbb78a643b9c1d527c93cc3179208e614",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell25"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart26",
+      "git_blob": "72114227203fb96efb9bd39f8d5acb26eb5c0879",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell26"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart27",
+      "git_blob": "608d68a61b6ba8d316a9afbec23f316464a67d5a",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell27"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart28",
+      "git_blob": "d10a3c04b21201d6fe1f42fc5c56963bec87c0d7",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell28"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart29",
+      "git_blob": "b743e20bad0356b43d802fca98720739efca1bb4",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell29"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart30",
+      "git_blob": "16026f69e4ddec64afc4b6adad36746ae7cd90eb",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell30"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart31",
+      "git_blob": "4b1d0eaa3a04ef222ed412f82e99a77a50d59bb3",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell31"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart32",
+      "git_blob": "69373d1051f5de2ef75566a66ceb5724a452f555",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell32"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart33",
+      "git_blob": "3c26e9d279b35c50ba2358972b840b97b9c45c4e",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell33"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart34",
+      "git_blob": "6cdf0c853ca7fa4b4fc3d129f8cf967311970d48",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell34"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareChart35",
+      "git_blob": "79f04b049e400ce5767ebc3ade8ec05211bbd988",
+      "exports": [
+        "FleetHelpers.SquarePolar.cell35"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareBlockBound",
+      "git_blob": "b8753ad2602f9c8c3179784b64c5091d4e60a977",
+      "exports": [
+        "FleetHelpers.SquarePolar.bounded"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareRectangle",
+      "git_blob": "f8be5f7c416419b328b5c5f443af127595c731d0",
+      "exports": [
+        "FleetHelpers.SquarePolar.rectangle"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SquareRectangleReal",
+      "git_blob": "34ed5051bca92305b8efe254c209a86f44e38cbf",
+      "exports": [
+        "FleetHelpers.SquareRectangleReal.integral",
+        "FleetHelpers.SquareRectangleReal.nonnegative"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WordSampling",
+      "git_blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+      "exports": [
+        "FleetHelpers.WordSampling.marginal",
+        "FleetHelpers.WordSampling.transfer"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WordBinomial",
+      "git_blob": "86e8bf3d96d944f0b33e2c9521a86ce4a0ea2ccd",
+      "exports": [
+        "FleetHelpers.WordSampling.ways_closed",
+        "FleetHelpers.WordSampling.transfer_closed"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WordCoefficient",
+      "git_blob": "78b71e67a40f98ab795f424e57d318a4b8232d29",
+      "exports": [
+        "FleetHelpers.WordSampling.binom_three",
+        "FleetHelpers.WordSampling.coefficient4096",
+        "FleetHelpers.WordSampling.signed4096"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WordDensity",
+      "git_blob": "4f1949e4de2e297c50d0268c2f25e8d7cfef0b12",
+      "exports": [
+        "FleetHelpers.WordSampling.normalized",
+        "FleetHelpers.WordSampling.density4096"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BoundaryLoss",
+      "git_blob": "851a3ac63f8e4dfc83ba6998da1bde5123e77494",
+      "exports": [
+        "FleetHelpers.SquarePolar.boundary_loss",
+        "FleetHelpers.SquarePolar.weighted_boundary_loss"
+      ]
+    },
+    {
+      "module": "FleetHelpers.InteriorArithmetic",
+      "git_blob": "30f8a41d7e7f93e126375617050b38213b58ae0d",
+      "exports": [
+        "FleetHelpers.InteriorArithmetic.first_moment_bound",
+        "FleetHelpers.InteriorArithmetic.product_gap",
+        "FleetHelpers.InteriorArithmetic.part_masses",
+        "FleetHelpers.InteriorArithmetic.total_mass_square"
+      ]
+    }
+  ],
+  "runner": "ubuntu-24.04-arm"
+}
