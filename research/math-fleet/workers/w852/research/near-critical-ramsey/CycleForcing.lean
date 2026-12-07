@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 namespace CycleForcing
 
 open Finset
+open scoped BigOperators
 
 variable {ι F : Type*} [LinearOrder ι] [Field F]
 
@@ -74,8 +75,46 @@ theorem seed_restriction_injective (M : Matrix ι ι F) (seed : ι → Prop)
   funext j
   exact sub_eq_zero.mp (kernel_zero M seed cert _ rows seeds j)
 
+/-- The number of seeds bounds nullity over an arbitrary field, hence supplies
+a numerical lower bound on matrix rank. -/
+theorem rank_add_seeds (M : Matrix ι ι F) (seed : ι → Prop) [DecidablePred seed]
+    (cert : OrderedPivots M seed) :
+    Fintype.card ι ≤ M.rank + Fintype.card {i : ι // seed i} := by
+  classical
+  let restrict : LinearMap.ker M.mulVecLin →ₗ[F] ({i : ι // seed i} → F) :=
+    { toFun := fun v k => v.val k.val
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have rows (v : LinearMap.ker M.mulVecLin) (i : ι) :
+      ∑ k, M i k * v.val k = 0 := by
+    have h : M.mulVecLin v.val = 0 := v.property
+    exact congrFun h i
+  have inj : Function.Injective restrict := by
+    intro v w h
+    apply Subtype.ext
+    let v' : {v : ι → F // ∀ i, ∑ k, M i k * v k = 0} := ⟨v.val, rows v⟩
+    let w' : {v : ι → F // ∀ i, ∑ k, M i k * v k = 0} := ⟨w.val, rows w⟩
+    have eq : v' = w' := seed_restriction_injective M seed cert
+      (show (fun k : {i : ι // seed i} => v'.val k.val) =
+        (fun k : {i : ι // seed i} => w'.val k.val) from h)
+    exact congrArg Subtype.val eq
+  have bound : Module.finrank F (LinearMap.ker M.mulVecLin) ≤
+      Fintype.card {i : ι // seed i} := by
+    calc
+      _ = Module.finrank F (LinearMap.range restrict) :=
+        (LinearMap.finrank_range_of_inj inj).symm
+      _ ≤ Module.finrank F ({i : ι // seed i} → F) := Submodule.finrank_le _
+      _ = _ := Module.finrank_pi F
+  have equality := LinearMap.finrank_range_add_finrank_ker M.mulVecLin
+  rw [Module.finrank_pi] at equality
+  change Fintype.card ι ≤
+    Module.finrank F (LinearMap.range M.mulVecLin) + Fintype.card {i : ι // seed i}
+  rw [← equality]
+  exact Nat.add_le_add_left bound _
+
 end CycleForcing
 
 #print axioms CycleForcing.add_error
 #print axioms CycleForcing.kernel_zero
 #print axioms CycleForcing.seed_restriction_injective
+#print axioms CycleForcing.rank_add_seeds
