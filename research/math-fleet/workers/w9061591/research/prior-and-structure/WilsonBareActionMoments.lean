@@ -46,7 +46,7 @@ theorem finite_bare_action_bound {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : 
   have hf : Integrable (f 0) μ := cf.integrable_of_hasCompactSupport isClosed_closure.isCompact
   have bound (U : Configuration g l) :
       ‖∏ i, (f i U : ℂ)‖ ≤ (2:ℝ)^n * f 0 U := by
-    rw [Finset.norm_prod,Fin.prod_univ_succ,mul_comm]
+    rw [norm_prod,Fin.prod_univ_succ,mul_comm]
     have rest : (∏ i : Fin n, ‖(f i.succ U : ℂ)‖) ≤ ∏ _i : Fin n, (2:ℝ) := by
       apply Finset.prod_le_prod
       · intro i _
