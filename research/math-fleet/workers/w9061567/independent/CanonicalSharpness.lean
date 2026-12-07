@@ -18,7 +18,7 @@ theorem restrict_packet {g : SharpSpanCertificates.Coloring} (h : SharpSpanCerti
 
 theorem restrict_pins {g : SharpSpanCertificates.Coloring} (h : pins g = true) :
     H3Reflection.Pins (restrict g) := by
-  simpa [pins, H3Reflection.Pins, restrict] using h
+  simpa [pins, H3Reflection.Pins, restrict, and_assoc] using h
 
 /-- Follow the sorted finite set from its least element to its greatest element. -/
 theorem sorted_path {g : SharpSpanCertificates.Coloring} {s : Bool}
@@ -86,7 +86,7 @@ theorem false_five_finset {g : SharpSpanCertificates.Coloring} (q : List Nat)
     obtain ⟨ab,bc,cd,de,e16⟩ := ord
     have col : g a b c=false ∧ g a b d=false ∧ g a b e=false ∧ g a c d=false ∧
         g a c e=false ∧ g a d e=false ∧ g b c d=false ∧ g b c e=false ∧
-        g b d e=false ∧ g c d e=false := by simpa using pair.2
+        g b d e=false ∧ g c d e=false := by simpa [and_assoc] using pair.2
     obtain ⟨c0,c1,c2,c3,c4,c5,c6,c7,c8,c9⟩ := col
     let A : Point := ⟨a,by omega⟩
     let B : Point := ⟨b,by omega⟩
@@ -97,6 +97,21 @@ theorem false_five_finset {g : SharpSpanCertificates.Coloring} (q : List Nat)
     have bc' : B < C := bc
     have cd' : C < D := cd
     have de' : D < E := de
+    have noAA : ¬ A < A := lt_irrefl _
+    have noBA : ¬ B < A := not_lt_of_ge ab'.le
+    have noBB : ¬ B < B := lt_irrefl _
+    have noCA : ¬ C < A := not_lt_of_ge (ab'.trans bc').le
+    have noCB : ¬ C < B := not_lt_of_ge bc'.le
+    have noCC : ¬ C < C := lt_irrefl _
+    have noDA : ¬ D < A := not_lt_of_ge ((ab'.trans bc').trans cd').le
+    have noDB : ¬ D < B := not_lt_of_ge (bc'.trans cd').le
+    have noDC : ¬ D < C := not_lt_of_ge cd'.le
+    have noDD : ¬ D < D := lt_irrefl _
+    have noEA : ¬ E < A := not_lt_of_ge (((ab'.trans bc').trans cd').trans de').le
+    have noEB : ¬ E < B := not_lt_of_ge ((bc'.trans cd').trans de').le
+    have noEC : ¬ E < C := not_lt_of_ge (cd'.trans de').le
+    have noED : ¬ E < D := not_lt_of_ge de'.le
+    have noEE : ¬ E < E := lt_irrefl _
     refine ⟨{A,B,C,D,E}, ?_, ?_⟩
     · simp [Finset.card_insert_of_notMem, ab'.ne, (ab'.trans bc').ne,
         ((ab'.trans bc').trans cd').ne, (((ab'.trans bc').trans cd').trans de').ne,
@@ -105,7 +120,7 @@ theorem false_five_finset {g : SharpSpanCertificates.Coloring} (q : List Nat)
     · intro x hx y hy z hz xy yz
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
       rcases hx with rfl|rfl|rfl|rfl|rfl <;> rcases hy with rfl|rfl|rfl|rfl|rfl <;>
-        rcases hz with rfl|rfl|rfl|rfl|rfl <;> first | assumption | omega
+        rcases hz with rfl|rfl|rfl|rfl|rfl <;> first | assumption | contradiction
   | [] | [_] | [_,_] | [_,_,_] | [_,_,_,_] | _::_::_::_::_::_::_ =>
     simp [falseFive] at ok
 
