@@ -1,0 +1,178 @@
+{
+  "run": 47884951229,
+  "job": 146859417041,
+  "source": "fa879b67215376d7a6f1110bb1519a97c8cd5dde",
+  "status": "failed",
+  "errors": {
+    "TraceDoubling": {
+      "source": {
+        "name": "TraceDoubling",
+        "checkout": "provider",
+        "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceDoubling.lean",
+        "sha256": "34500f45a19304ae3916d72606d58869ad2d14ae64eaf23225108fdd1c5fa8f0",
+        "imports": [
+          "Mathlib"
+        ],
+        "audit": [
+          "affine_identity",
+          "at_most_two",
+          "equation_nonzero",
+          "equation_root",
+          "at_most_four",
+          "sharp_pair"
+        ],
+        "stage": "shared"
+      },
+      "diagnostics": [
+        "TraceDoubling.lean:64:2: error: Type mismatch: After simplification, term\n  cubic\n has type\n  ((C b ^ 2 - C (σ b)) * X ^ 4).coeff 3 + (C 2 * C a * C b * X ^ 3).coeff 3 +\n        ((C a ^ 2 + C 2 * C b * C c - C 2 - C (σ a)) * X ^ 2).coeff 3 +\n      (C c ^ 2).coeff 3 =\n    0\nbut is expected to have type\n  a = 0 ∨ b = 0"
+      ]
+    },
+    "CyclotomicPowerWitness": {
+      "source": {
+        "name": "CyclotomicPowerWitness",
+        "repository": "tharunekam/math-work",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cyclotomic-power-witness/CyclotomicPowerWitness.lean",
+        "commit": "ab3bdffc6b1d69a462304c460a899d9c01259425",
+        "sha256": "333522a792af77f83c23aec06f41d2281700f99b36e46a37b31a6071f2cf8eac",
+        "stage": "shared",
+        "imports": [
+          "Mathlib.NumberTheory.Cyclotomic.Gal",
+          "Mathlib.RingTheory.RootsOfUnity.Complex",
+          "Mathlib.RingTheory.Polynomial.Cyclotomic.Roots",
+          "Mathlib.Data.Nat.Prime.Basic",
+          "Mathlib.Tactic"
+        ],
+        "audit": [
+          "power_automorphism",
+          "physical_power",
+          "physical_double",
+          "embed_generator",
+          "root_lift",
+          "trace_doubling"
+        ]
+      },
+      "diagnostics": [
+        "CyclotomicPowerWitness.lean:27:7: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instField', which is 'noncomputable'",
+        "CyclotomicPowerWitness.lean:57:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "CyclotomicPowerWitness.lean:58:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "CyclotomicPowerWitness.lean:62:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "CyclotomicPowerWitness.lean:63:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "CyclotomicPowerWitness.lean:64:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "CyclotomicPowerWitness.lean:72:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      ]
+    },
+    "TraceQuartic": {
+      "source": {
+        "name": "TraceQuartic",
+        "repository": "tharunekam/math-work",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/TraceQuartic.lean",
+        "commit": "ee4fef329c1ee4bd6fa7e34fa45e1eef0002b77a",
+        "sha256": "b6a4c629a21f381f63868700199fbf9957ef26f1a1cc2089ee4c743b9761919d",
+        "stage": "shared",
+        "imports": [
+          "TraceGalois",
+          "Mathlib"
+        ],
+        "audit": [
+          "three_coefficients",
+          "quartic_sites",
+          "quartic_sites_general"
+        ]
+      },
+      "diagnostics": [
+        "TraceQuartic.lean:45:34: error: unsolved goals\nm : ℕ\ninst✝² : NeZero m\nK : Type u_1\ninst✝¹ : Field K\ninst✝ : NumberField K\nσ : Gal(K/ℚ)\naction : ∀ (x : K), x ^ m = 1 → σ x = x ^ 2\nc u v : K\nessential : c * u ≠ 0 ∨ c = 0 ∧ u * v ≠ 1\nS : Finset K\nhits : ∀ x ∈ S, x ^ m = 1 ∧ ∃ y, y ^ m = 1 ∧ tr y = c + u * x + v / x\nP : K[X] :=\n  (monomial 4) (u ^ 2 - σ u) + (monomial 3) (2 * c * u) + (monomial 2) (c ^ 2 + 2 * u * v - 2 - σ c) +\n      (monomial 1) (2 * c * v) +\n    (monomial 0) (v ^ 2 - σ v)\n⊢ (C v ^ 2).coeff 3 = 0",
+        "TraceQuartic.lean:53:49: error: unsolved goals\nm : ℕ\ninst✝² : NeZero m\nK : Type u_1\ninst✝¹ : Field K\ninst✝ : NumberField K\nσ : Gal(K/ℚ)\naction : ∀ (x : K), x ^ m = 1 → σ x = x ^ 2\nc u v : K\nS : Finset K\nhits : ∀ x ∈ S, x ^ m = 1 ∧ ∃ y, y ^ m = 1 ∧ tr y = c + u * x + v / x\nP : K[X] :=\n  (monomial 4) (u ^ 2 - σ u) + (monomial 3) (2 * c * u) + (monomial 2) (c ^ 2 + 2 * u * v - 2 - σ c) +\n      (monomial 1) (2 * c * v) +\n    (monomial 0) (v ^ 2 - σ v)\ncubic : P.coeff 3 = 2 * c * u\nzero : P = 0\nzc : c = 0\nsecond : u * v ≠ 1\n⊢ (C v ^ 2).coeff 2 = 0",
+        "TraceQuartic.lean:57:33: error: unsolved goals\nm : ℕ\ninst✝² : NeZero m\nK : Type u_1\ninst✝¹ : Field K\ninst✝ : NumberField K\nσ : Gal(K/ℚ)\naction : ∀ (x : K), x ^ m = 1 → σ x = x ^ 2\nc u v : K\nessential : c * u ≠ 0 ∨ c = 0 ∧ u * v ≠ 1\nS : Finset K\nhits : ∀ x ∈ S, x ^ m = 1 ∧ ∃ y, y ^ m = 1 ∧ tr y = c + u * x + v / x\nP : K[X] :=\n  (monomial 4) (u ^ 2 - σ u) + (monomial 3) (2 * c * u) + (monomial 2) (c ^ 2 + 2 * u * v - 2 - σ c) +\n      (monomial 1) (2 * c * v) +\n    (monomial 0) (v ^ 2 - σ v)\ncubic : P.coeff 3 = 2 * c * u\nnonzero : P ≠ 0\nd : ℕ\nhd : 4 < d\nh₀ : d ≠ 0\nh₁ : d ≠ 1\nh₂ : d ≠ 2\nh₃ : d ≠ 3\nh₄ : d ≠ 4\n⊢ (C v ^ 2).coeff d - (C (σ v)).coeff d = 0"
+      ]
+    },
+    "DiamondPhysical": {
+      "source": {
+        "name": "DiamondPhysical",
+        "repository": "tharunekam/math-work",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
+        "commit": "cda73ed523f51b741107d8bd3926d7bfbabdcd1a",
+        "sha256": "5805798459d44e12a179ede53a4b27b17564aaaba67f9a4bd6a9ff454f16f18b",
+        "stage": "shared",
+        "imports": [
+          "Mathlib"
+        ],
+        "audit": [
+          "square",
+          "equality_iff",
+          "ordered_bound",
+          "old_trace",
+          "shifted"
+        ]
+      },
+      "diagnostics": [
+        "DiamondPhysical.lean:40:27: error: Function expected at\n  dist_nonneg\nbut this term has type\n  0 ≤ dist ?m.183 ?m.184\n\nNote: Expected a function because this term is being applied to the argument\n  p",
+        "DiamondPhysical.lean:45:38: error: unexpected token ')'; expected term"
+      ]
+    },
+    "TorsionEnergy": {
+      "source": {
+        "name": "TorsionEnergy",
+        "commit": "ee4eab3028e497b68f1bcab1a945b3947add0a9e",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-torsion-density/TorsionEnergy.lean",
+        "stage": "shared",
+        "sha256": "164b8c88220efa392b39665aaf6ceef1ed75938f30b49fe819d601d8c4493099",
+        "imports": [
+          "Mathlib"
+        ],
+        "audit": [
+          "expand",
+          "representatives"
+        ]
+      },
+      "diagnostics": [
+        "TorsionEnergy.lean:10:56: error: unsolved goals\nι : Type u_1\nα : Type u_2\nG : Finset ι\nT : Finset α\nw : ι → α → ℕ\ni : ι\na✝ : i ∈ G\n⊢ ∑ y ∈ G, ∑ x ∈ T, w y x * w i x = ∑ k ∈ G, ∑ t ∈ T, w i t * w k t",
+        "TorsionEnergy.lean:39:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e - f ≤ 0\n  d ≥ 0\n  2*d - e ≥ 0\n  2*d - f + g ≤ -1\n  c ≥ 0\n  c + e - f ≥ 0\n  b ≥ 0\n  a ≥ 1\nwhere\n a := ↑G.card\n b := ↑G.card * ↑j\n c := ↑↑(G.card - 1) * ↑C\n d := ↑j\n e := ↑(∑ t ∈ T, w i t * w i t)\n f := ↑(∑ x ∈ G, ∑ t ∈ T, w i t * w x t)\n g := ↑(G.card - 1) * ↑C"
+      ]
+    },
+    "TorsionDensityBudget": {
+      "source": {
+        "name": "TorsionDensityBudget",
+        "commit": "ee4eab3028e497b68f1bcab1a945b3947add0a9e",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-torsion-density/TorsionDensityBudget.lean",
+        "stage": "shared",
+        "sha256": "70024ceb6d5b5cf9af37bf46506020071f05e38144ade92fada6603e16ac7ff5",
+        "imports": [
+          "Mathlib"
+        ],
+        "audit": [
+          "bank_count",
+          "restrict_classes",
+          "tested_threshold",
+          "half_survival"
+        ]
+      },
+      "diagnostics": [
+        "TorsionDensityBudget.lean:17:6: error: `simp` made no progress"
+      ]
+    },
+    "MarkedCoreTransfer": {
+      "source": {
+        "name": "MarkedCoreTransfer",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/marked-core-transfer/MarkedCoreTransfer.lean",
+        "commit": "c2d8528d012cccaf2693519ff582e3f66b2857af",
+        "sha256": "a400af8a058cae5c5a6751adcb911e16903904faf1b941c5d5dcf2db1e6ed312",
+        "imports": [
+          "SaturatedEven"
+        ],
+        "audit": [
+          "erase_singleton",
+          "protected_deletion",
+          "interval"
+        ],
+        "stage": "shared"
+      },
+      "diagnostics": [
+        "MarkedCoreTransfer.lean:73:65: error: unexpected token ')'; expected term",
+        "MarkedCoreTransfer.lean:125:28: error(lean.unknownIdentifier): Unknown identifier `protected_deletion`",
+        "MarkedCoreTransfer.lean:125:9: error: Tactic `rcases` failed: `x✝ : ?m.173` is not an inductive datatype",
+        "MarkedCoreTransfer.lean:131:14: error(lean.unknownIdentifier): Unknown constant `protected_deletion`"
+      ]
+    }
+  }
+}
