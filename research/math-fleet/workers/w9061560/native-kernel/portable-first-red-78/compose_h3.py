@@ -134,9 +134,34 @@ def main():
         need(len(isolated) == 511868 and sha(isolated) ==
              "ac143c2935556c73c383cb6c992d2657c0c0146fe5ba3a8f9ba130223289a2bb",
              "Only the 54 module namespace references may change")
-        checked_write(work / "GreenTerminalIsolated.lean", isolated)
+        # Compile the concrete proof namespaces independently. Every declaration
+        # still comes from the original source, with only its module prefix changed.
+        profiles = (12, 13, 14)
+        prefix = b"OMT.W315FirstRed.Window.Fast.HuffmanProfile"
+        start, end = {}, {}
+        for profile in profiles:
+            name = prefix + str(profile).encode("ascii")
+            opening, closing = b"namespace " + name + b"\n", b"end " + name + b"\n"
+            need(isolated.count(opening) == 1 and isolated.count(closing) == 1,
+                 "A concrete profile namespace moved")
+            start[profile] = isolated.index(opening)
+            end[profile] = isolated.index(closing, start[profile]) + len(closing)
+        checked_write(work / "GreenTerminalBasis.lean", isolated[:start[12]])
+        for left, right in zip(profiles, profiles[1:]):
+            need(not isolated[end[left]:start[right]].strip(), "Unbound declaration between profiles")
+        pieces = {}
+        for profile in profiles:
+            body = isolated[start[profile]:end[profile]]
+            unit = (b"prelude\nimport GreenTerminalBasis\nset_option exponentiation.threshold 1024\n\n"
+                    + body + b"\n#print axioms " + prefix + str(profile).encode("ascii") + b".closed\n")
+            checked_write(work / f"GreenTerminalP{profile}.lean", unit)
+            pieces[str(profile)] = {"concrete_bytes": len(body), "source_sha256": sha(unit)}
+        imports = b"prelude\n" + b"".join(
+            f"import GreenTerminalP{profile}\n".encode("ascii") for profile in profiles) + b"set_option exponentiation.threshold 1024\n\n"
+        checked_write(work / "GreenTerminalIsolated.lean", imports + isolated[end[14]:])
         sources["12,13,14"] = {"original_sha256": sha(original), "isolated_sha256": sha(isolated),
-                               "source_bytes": len(original), "independently_replayed_windows": 277614}
+                               "source_bytes": len(original), "independently_replayed_windows": 277614,
+                               "independent_compilation_units": pieces}
         root, theorem = "H3TerminalJoin", "OMA.GreenP110Replay.H3_from_terminal_profiles"
         join_sha = "392c24346e73e5f960f89d5e3be6a52558a4b7962cf8ada564902bdcc6c8329d"
     else:
