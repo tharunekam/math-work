@@ -124,3 +124,49 @@ theorem hit_second_moment {ι : Type*} (I : Finset ι) (q a : ι → ℕ) (L : �
 #print axioms pair_count_on_period
 #print axioms hit_second_moment
 end Erdos25PairPeriod
+
+namespace Erdos25PairPeriod
+open Finset
+
+/-- Weighted CRT form of the second moment, for arbitrary real coefficients.
+The integer period is never constructed, enumerated or assumed squarefree. -/
+theorem weighted_hit_second_moment {ι : Type*} (I : Finset ι) (q a : ι → ℕ)
+    (w : ι → ℝ) (L : ℕ) (pos : ∀ i ∈ I, q i ≠ 0) (period : ∀ i ∈ I, q i ∣ L) :
+    (∑ x ∈ range L, (∑ i ∈ I, if x ≡ a i [MOD q i] then w i else 0)^2) =
+      ∑ i ∈ I, ∑ j ∈ I, (w i*w j) *
+        (if a i ≡ a j [MOD (q i).gcd (q j)] then ((L/(q i).lcm (q j) : ℕ):ℝ) else 0) := by
+  classical
+  let term := fun x i => if x ≡ a i [MOD q i] then w i else 0
+  let joint := fun x i j => if x ≡ a i [MOD q i] ∧ x ≡ a j [MOD q j] then (1:ℝ) else 0
+  have count (i j : ι) (hi : i ∈ I) (hj : j ∈ I) :
+      (∑ x ∈ range L, joint x i j) =
+        if a i ≡ a j [MOD (q i).gcd (q j)] then ((L/(q i).lcm (q j) : ℕ):ℝ) else 0 := by
+    dsimp only [joint]
+    exact_mod_cast (pair_count_on_period (a i) (a j) (pos i hi) (pos j hj) (period i hi) (period j hj))
+  change (∑ x ∈ range L, (∑ i ∈ I, term x i)^2) = _
+  calc
+    _ = ∑ x ∈ range L, ∑ i ∈ I, ∑ j ∈ I, (w i*w j)*joint x i j := by
+      apply sum_congr rfl
+      intro x _
+      rw [pow_two, sum_mul]
+      apply sum_congr rfl
+      intro i _
+      rw [mul_sum]
+      apply sum_congr rfl
+      intro j _
+      by_cases hi : x ≡ a i [MOD q i] <;> by_cases hj : x ≡ a j [MOD q j] <;>
+        simp [term, joint, hi, hj]
+    _ = ∑ i ∈ I, ∑ j ∈ I, ∑ x ∈ range L, (w i*w j)*joint x i j := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro i _
+      rw [sum_comm]
+    _ = _ := by
+      apply sum_congr rfl
+      intro i hi
+      apply sum_congr rfl
+      intro j hj
+      rw [← mul_sum, count i j hi hj]
+
+#print axioms weighted_hit_second_moment
+end Erdos25PairPeriod
