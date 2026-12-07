@@ -1,3 +1,8 @@
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {maskCapacities, checkMaskCapacities} from '../../../census/catalogue_search.mjs';
+
 /** Direct four-point incidence replay, independent of the original shift-based obstruction masks. */
 export function replayLeaves(cuts, cap, rows, onlyGroup) {
   const board = (1n<<90n)-1n;
@@ -60,4 +65,16 @@ export function replayLeaves(cuts, cap, rows, onlyGroup) {
     nodes+=actual;prefixes++;
   }
   return {prefixes,leaves,nodes,max_leaf:maxLeaf,progressions:edges.length};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const read = name => JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
+  const expected = read('incidence-replay.json');
+  const cuts = [], rows = [];
+  for(let i=0;i<8;i++){cuts.push(...read('cuts-'+i+'.json').trees);rows.push(...read('prefix-'+i+'.json').rows);}
+  const cap = maskCapacities(20);
+  checkMaskCapacities(20,cap);
+  const groups = Array.from({length:8},(_,i)=>replayLeaves(cuts,cap,rows,i));
+  assert.deepEqual(groups,expected.groups);
+  console.log(JSON.stringify(groups));
 }
