@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {decodePopulation} from '../cores/decode.mjs';
+import {crossingMask,cutoffScores} from './cutoff.mjs';
+const read=n=>readFileSync(new URL(n,import.meta.url));
+const dir='../../../census/population21/',m=JSON.parse(read(dir+'manifest.json')),r=JSON.parse(read('result.json'));
+const chunks=m.chunks.map(c=>{const b=read(dir+c.name);assert.equal(createHash('sha256').update(b).digest('hex'),c.sha256);return b;});
+const {low,high}=decodePopulation(m,chunks);
+const counts=new Uint32Array(2**22);for(let i=0;i<low.length;i++)counts[crossingMask(low[i],high[i])]++;
+const caps=JSON.parse(read('../../../checker/forward-capacities-45.json')).capacities;
+const v=cutoffScores(counts,caps,19);
+for(const k of Object.keys(v))assert.deepEqual(v[k],r[k]);
+assert.equal(counts.reduce((n,x)=>n+Number(x>0),0),r.types);
+console.log(JSON.stringify({input:m.masks,distinct_forced_masks:r.types,certified_right_at_most_19:v.total,eligible_forced_masks:v.eligible_masks}));
