@@ -1,25 +1,31 @@
-import ExceptionalSignatureData
+import ExceptionalScoreScreen
 namespace Erdos132.FieldTables.Exceptional.Signature.Data
 open Erdos132.FieldTables.Exceptional.Signature
 set_option maxRecDepth 500000
 set_option maxHeartbeats 0
 
-theorem checked_5373_0 : within scores6 word5373 (0 : Fin 6) (accepted5373 0) 0 1024=true := by decide +kernel
+theorem checked_5373_0 : within scores6 word5373 (0 : Fin 6) (accepted5373 0) 0 1024=true :=
+  from_screen heads6 scores6 cover6 word5373 (0 : Fin 6) (accepted5373 0) 0 1024 (by decide +kernel)
 #print axioms checked_5373_0
 
-theorem checked_5373_1 : within scores6 word5373 (1 : Fin 6) (accepted5373 1) 0 1024=true := by decide +kernel
+theorem checked_5373_1 : within scores6 word5373 (1 : Fin 6) (accepted5373 1) 0 1024=true :=
+  from_screen heads6 scores6 cover6 word5373 (1 : Fin 6) (accepted5373 1) 0 1024 (by decide +kernel)
 #print axioms checked_5373_1
 
-theorem checked_5373_2 : within scores6 word5373 (2 : Fin 6) (accepted5373 2) 0 1024=true := by decide +kernel
+theorem checked_5373_2 : within scores6 word5373 (2 : Fin 6) (accepted5373 2) 0 1024=true :=
+  from_screen heads6 scores6 cover6 word5373 (2 : Fin 6) (accepted5373 2) 0 1024 (by decide +kernel)
 #print axioms checked_5373_2
 
-theorem checked_5373_3 : within scores6 word5373 (3 : Fin 6) (accepted5373 3) 0 1024=true := by decide +kernel
+theorem checked_5373_3 : within scores6 word5373 (3 : Fin 6) (accepted5373 3) 0 1024=true :=
+  from_screen heads6 scores6 cover6 word5373 (3 : Fin 6) (accepted5373 3) 0 1024 (by decide +kernel)
 #print axioms checked_5373_3
 
-theorem checked_5373_4 : within scores6 word5373 (4 : Fin 6) (accepted5373 4) 0 1024=true := by decide +kernel
+theorem checked_5373_4 : within scores6 word5373 (4 : Fin 6) (accepted5373 4) 0 1024=true :=
+  from_screen heads6 scores6 cover6 word5373 (4 : Fin 6) (accepted5373 4) 0 1024 (by decide +kernel)
 #print axioms checked_5373_4
 
-theorem checked_5373_5 : within scores6 word5373 (5 : Fin 6) (accepted5373 5) 0 1024=true := by decide +kernel
+theorem checked_5373_5 : within scores6 word5373 (5 : Fin 6) (accepted5373 5) 0 1024=true :=
+  from_screen heads6 scores6 cover6 word5373 (5 : Fin 6) (accepted5373 5) 0 1024 (by decide +kernel)
 #print axioms checked_5373_5
 
 theorem recognize_5373 (m : Fin 6) (code : Nat) (bounded : code<1024)
