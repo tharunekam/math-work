@@ -159,3 +159,7 @@ For arbitrary row types, including empty rows, `FullRowProfileClassification.lea
 | Uncountable λ | λ rows have finite width, or some infinite μ with μ⁺ < λ bounds the widths of λ rows. |
 
 The uncountable proof also covers singular λ of countable cofinality. It first treats finite rows, then discards fewer than λ exceptional indices and transfers the infinite-width criterion through the inclusion of the remaining rows.
+
+The criterion also applies inside any prescribed subset J of an ambient row family. Restrict sizes to the rows of J and use its cardinality in the table. An independent set of exactly that cardinality can then be chosen entirely inside J in every ambient rayless graph. Conversely, adjoining isolated vertices outside J embeds every counterexample on J into the ambient graph. The equivalence and the single predicate `fullRowCriterion` are in `PrescribedRowProfiles.lean`.
+
+When the prescribed rows have the order type of an initial ordinal, the same criterion preserves their exact order type. After choosing these rows, one may take any independent subset within each row. Their union is independent in the original graph. This choice includes arbitrary single points in the selected inhabited rows. See `OrderedIndependentRowSections.lean`.
