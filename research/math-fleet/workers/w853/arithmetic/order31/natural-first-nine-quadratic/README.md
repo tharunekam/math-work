@@ -1,0 +1,1 @@
+Run node run.js for the complete 21! partition and the positive quadratic prices for all 94,469 exceptional nonidentity words. Passing --full-inputs independently regenerates each of the 21 marked double-minor lag rows. The explicit linear survivors are also archived in tree 3e935887cbac218c2cdb2784de81e8da6ab6245f; the normal entry recomputes them directly.
