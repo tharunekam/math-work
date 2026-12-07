@@ -14,6 +14,24 @@ for(const d of [0,1]){const A=w.reduce((s,x,j)=>s+(I[d]>>j&1?x:0),0),R=W-2*A,cap
 for(let s=0;s<256;s++)if(!(s&~live)){let z=cap.map((x,i)=>s>>i&1?x:0),rem=R-z.reduce((a,b)=>a+b,0);if(rem<0)continue;if(rem===0){data(z,d);continue;}for(let j=0;j<8;j++)if(!(s>>j&1)&&rem<=cap[j]){let v=z.slice();v[j]=rem;data(v,d);}}}
 for(const cfg of opts){let best=null,score=Infinity;for(const e of all)if(e.d===cfg.side){let m=0;for(let i=0;i<8;i++)if(cfg.mask>>i&1)m+=e.z[i];let v=cfg.den*e.cost-cfg.n*W*m;if(v<score){score=v;best=e;}}slots.push(best);}return {W,w,slots,ext};}
 
+const retainedTables = new WeakMap();
+function physicalTable(w, graph, orders, options) {
+  let out=retainedTables.get(w);
+  if(out)return out;
+  const data=rayChoices(w,graph,orders,options);
+  const bytes=new Uint16Array(16*data.slots.length);
+  for(const [k,slot] of data.slots.entries()){
+    const exterior=slot.d ? 38144 : 27136;
+    for(let j=0;j<16;j++){
+      const v=j<8?slot.z[j]:(exterior>>j&1?2*w[j]:0);
+      if(!Number.isSafeInteger(v)||v<0||v>=65536)throw Error('selector representation');
+      bytes[16*k+j]=v;
+    }
+  }
+  out={W:data.W,bytes};
+  retainedTables.set(w,out);
+  return out;
+}
 function verifyPhysicalCell(vertices, ids, controls, graph, orders, options) {
   const tables = controls.length;
   const dim = 16 * tables;
@@ -24,12 +42,13 @@ function verifyPhysicalCell(vertices, ids, controls, graph, orders, options) {
   const total = controls.reduce((s, entry) => s + entry[1], 0);
   if (!controls.every(([k,t]) => Number.isSafeInteger(k) && k >= 0 && Number.isSafeInteger(t) && t > 0)) throw Error('invalid assignment weights');
   for (let i = 0; i < count; i++) {
-    const w = vertices[ids[i]], data = rayChoices(w, graph, orders, options);
+    const w = vertices[ids[i]], data = physicalTable(w, graph, orders, options);
     mass[i] = data.W;
     if (total * data.W * data.W * 100 >= Number.MAX_SAFE_INTEGER) throw Error('integer bound');
     for (let h = 0; h < tables; h++) {
-      const [key, multiplicity] = controls[h], slot = data.slots[key], exterior = slot.d ? 38144 : 27136;
-      const z = w.map((x,j) => j < 8 ? slot.z[j] : exterior >> j & 1 ? 2*x : 0);
+      const [key, multiplicity] = controls[h];
+      if(16*(key+1)>data.bytes.length)throw Error('unknown assignment');
+      const z=data.bytes.subarray(16*key,16*(key+1));
       if (z.some((v,j) => v < 0 || v > 2*w[j]) || z.reduce((a,b) => a+b,0) !== mass[i]) throw Error('physical half');
       const base = i * dim + h * 16;
       for (let j = 0; j < 16; j++) {
@@ -65,4 +84,7 @@ function run(data, input) {
   return {region:296, dimension:15, checked_cells:result.length, polarized_checks:result.reduce((s,c)=>s+c.polarized_checks,0), cells:result};
 }
 
-console.log(JSON.stringify(run(read('pole-296-pyramid-certificates.json'),read('pole-physical-skeleton-input.json').find(v=>v.u===0)),null,2));
+export {adaptiveCatalog,physicalTable};
+if(path.resolve(process.argv[1]??'')===fileURLToPath(import.meta.url)){
+  console.log(JSON.stringify(run(read('pole-296-pyramid-certificates.json'),read('pole-physical-skeleton-input.json').find(v=>v.u===0)),null,2));
+}
