@@ -73,7 +73,10 @@ theorem block_sound (known : List ℕ) (prime : known.Forall Nat.Prime) (lo : �
     (checked : blockCheck known lo rows = true) :
     ∀ m : ℕ, lo ≤ m → m < lo + rows.length → m.Prime → Represented m := by
   induction rows generalizing lo with
-  | nil => simp
+  | nil =>
+    intro m low high _
+    simp only [List.length_nil, Nat.add_zero] at high
+    omega
   | cons r rs ih =>
     obtain ⟨head, tail⟩ := Bool.and_eq_true_iff.mp checked
     intro m low high hm
