@@ -1,0 +1,1 @@
+Write q for the sixteen-point family remaining after removing the pair. Fourteen common-neighbour deletions have ≤402 triples, two outsiders give ≤399 each, and q≤335. Thus 14E≤14·402+2·399+335−14=6747 and E≤481. The marked 480-edge witness is checked by passing this file to the order-seventeen verify-witness.cjs script.
