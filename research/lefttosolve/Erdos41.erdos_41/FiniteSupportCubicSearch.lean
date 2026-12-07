@@ -27,8 +27,8 @@ theorem visible {P : Nat → Prop} (uniq : PrefixTransplant.B3 P) (row pool : Li
     (FrontierInsertionIff.three_excludes uniq row inside x fresh e) known
   apply List.mem_filter.mpr
   refine ⟨h,?_⟩
-  change !((FrontierBitset.blocked row).testBit x ||
-    (FrontierExactBitset.twiceMask row).testBit (2*x) || (FrontierBitset.old3 row).testBit (3*x))=true
+  change (!((FrontierBitset.blocked row).testBit x ||
+    (FrontierExactBitset.twiceMask row).testBit (2*x) || (FrontierBitset.old3 row).testBit (3*x)))=true
   cases a : (FrontierBitset.blocked row).testBit x <;>
     cases b : (FrontierExactBitset.twiceMask row).testBit (2*x) <;>
     cases c : (FrontierBitset.old3 row).testBit (3*x) <;> simp_all
@@ -59,7 +59,7 @@ theorem complete {P : Nat → Prop} (uniq : PrefixTransplant.B3 P) (ys row pool 
     have old' : ∀y∈x::row,P y := by
       intro y hy
       rcases List.mem_cons.mp hy with rfl|h
-      · exact points x List.mem_cons_self
+      · exact points _ List.mem_cons_self
       · exact old y h
     have free' : ∀y∈xs,y∉x::row := by
       intro y hy conflict
