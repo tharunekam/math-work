@@ -57,6 +57,8 @@ def main():
     parser.add_argument("--stock-path", type=Path, action="append", default=[],
                         help="Additional path to stock modules from the same pinned release")
     parser.add_argument("--memory-mb", type=int, help="Optional per-process Lean memory bound")
+    parser.add_argument("--inline-audit", action="store_true",
+                        help="Append #print commands to a temporary byte-identical source copy")
     args = parser.parse_args()
     binary = shutil.which(args.lean)
     if not binary:
@@ -98,11 +100,24 @@ def main():
             flags = [binary, "-j1", "-DwarningAsError=true"]
             if args.memory_mb:
                 flags += ["-M", str(args.memory_mb)]
-            compilation = check(flags + ["-o", f"{name}.olean", f"{name}.lean"], build, env)
             expected = entry["audited_declarations"]
-            driver = f"prelude\nimport {name}\n" + "".join(f"#print axioms {n}\n" for n in expected)
-            (build / "WorkerAxiomAudit.lean").write_text(driver)
-            audit = check(flags + ["WorkerAxiomAudit.lean"], build, env)
+            prints = "".join(f"#print axioms {n}\n" for n in expected)
+            if args.inline_audit:
+                existing = set(re.findall(
+                    r"(?m)^\s*#print\s+axioms\s+([\w.]+)", sources[name].decode()
+                ))
+                missing = [n for n in expected if n not in existing and n.rsplit(".", 1)[-1] not in existing]
+                driver = "".join(f"#print axioms {n}\n" for n in missing)
+                if driver:
+                    (build / f"{name}.lean").write_bytes(sources[name] + b"\n" + driver.encode())
+            else:
+                driver = f"prelude\nimport {name}\n" + prints
+            compilation = check(flags + ["-o", f"{name}.olean", f"{name}.lean"], build, env)
+            if args.inline_audit:
+                audit = compilation
+            else:
+                (build / "WorkerAxiomAudit.lean").write_text(driver)
+                audit = check(flags + ["WorkerAxiomAudit.lean"], build, env)
             found = {}
             for decl, axioms in AXIOM_LINE.findall(audit["stdout"]):
                 used = {a.strip() for a in axioms.split(",") if a.strip()}
@@ -115,7 +130,10 @@ def main():
             result["modules"].append({"source": entry["source"], "git_blob": git_blob(sources[name]),
                                       "sha256": digest(sources[name]), "compile": compilation,
                                       "object_sha256": digest((build / f"{name}.olean").read_bytes()),
-                                      "audit_driver": driver, "audit": audit, "axioms": found})
+                                      "checked_input_sha256": digest((build / f"{name}.lean").read_bytes()),
+                                      "audit_driver": driver, "inline_audit": args.inline_audit,
+                                      "audit": audit if not args.inline_audit else {"see": "compile"},
+                                      "axioms": found})
         if len(accepted) != index["verified_declaration_audits"]:
             raise ValueError("Final declaration count differs from the index")
     result.update(finish_utc=datetime.now(timezone.utc).isoformat(), exit_code=0,
