@@ -61,9 +61,10 @@ private theorem split (x : Orbit) (a : Nat) (z : Int) (n m : Nat) :
   induction m with
   | zero => simp [flips]
   | succ m ih =>
-    change flips x a z (n+m) + _=flips x a z n+(flips x (a+n) z m + _)
-    rw [ih]
-    simp only [Nat.add_assoc]
+    change flips x a z (n+m) + bit (x (a+(n+m)) z ^^ x (a+(n+m)+1) z) =
+      flips x a z n+(flips x (a+n) z m + bit (x ((a+n)+m) z ^^ x ((a+n)+m+1) z))
+    rw [ih,←Nat.add_assoc a n m]
+    exact Nat.add_assoc _ _ _
 
 private theorem whole_period (z : Int) (m : Nat) : flips wave 0 z (10*m)=m*flips wave 0 z 10 := by
   have shift (k t : Nat) : wave (10*k+t) z=wave t z := by
