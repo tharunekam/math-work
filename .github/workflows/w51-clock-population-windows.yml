@@ -1,0 +1,81 @@
+name: W51 native checker for Rule 30 lock gates and exact western spatial cycles
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-clock-population/candidate/**
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-clock-population/check.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-clock-population/stage_native.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-clock-population/check_pure_lock_cycles.mjs
+      - .github/workflows/w51-clock-population-windows.yml
+permissions:
+  contents: read
+concurrency:
+  group: w51-clock-population-native-windows
+  cancel-in-progress: false
+jobs:
+  stock:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Preserve exact UTF-8 source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: WolframInstitute/Rule30PrizeKit
+          ref: 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+          path: sponsor
+          persist-credentials: false
+          sparse-checkout: lean
+      - name: Install the digest-verified native Lean 4.35.0 release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'lean-4.35.0-windows.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-windows.zip -o $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+          if ($digest -ne '5fc033e93e1a7bc59c5ebf311103d2c9cd18d4b3eddda4ffa3414e8adb0ef79e') { throw 'archive digest' }
+          7z x -y $zip "-o$env:RUNNER_TEMP" | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.35.0-windows/bin'
+          $version = & (Join-Path $bin 'lean.exe') --version
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc') { throw 'compiler version' }
+          New-Item -ItemType Directory -Force cone-receipt | Out-Null
+          $digest | Set-Content -Encoding utf8NoBOM cone-receipt/release.txt
+          $version | Set-Content -Encoding utf8NoBOM cone-receipt/version.txt
+          $bin >> $env:GITHUB_PATH
+      - name: Stage the exact import closure and replay both independent cycle checks
+        run: python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-clock-population/stage_native.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z sponsor cone-receipt
+      - name: Build the pinned sponsor dependencies
+        shell: pwsh
+        run: |
+          Push-Location sponsor/lean
+          lake.exe build +Ruliology.CellularAutomata.Rule30PeriodTwoExclusions +Ruliology.CellularAutomata.Rule30EtherFamilies 2>&1 | Tee-Object -FilePath ../../cone-receipt/sponsor-build.log
+          $status = $LASTEXITCODE
+          Pop-Location
+          exit $status
+      - name: Check each Lean module and every public axiom report
+        shell: pwsh
+        run: |
+          $dir = (Resolve-Path cone-receipt).Path
+          $source = (Resolve-Path research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-clock-population/check.py).Path
+          $env:LEAN_PATH = $dir + [IO.Path]::PathSeparator + (Resolve-Path sponsor/lean/.lake/build/lib/lean).Path
+          Push-Location $dir
+          python -I $source
+          $status = $LASTEXITCODE
+          Pop-Location
+          exit $status
+      - name: Archive native source, original output and axiom checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-clock-population-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: cone-receipt/
+          retention-days: 30
+          if-no-files-found: error
