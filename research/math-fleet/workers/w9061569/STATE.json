@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 15,
   "previous_checkpoint": "14c7a76faa50853f6b7f218d11295f8e2e7b4ba3",
-  "coordination": "G15 was released at 24279a9606145f50d54b9301b2dc1077a90495c3. The authorized continuation acquired G16 at 4a94d9d272e98e3c5787a7d3623bc0f1f450ea6f.",
+  "coordination": "G15 was released at 24279a9606145f50d54b9301b2dc1077a90495c3. The authorized continuation acquired G16 at 4a94d9d272e98e3c5787a7d3623bc0f1f450ea6f. The worker checkpoints from this session are complete. The next scheduled research run is the designated successor to this exact G16 label if still live, otherwise it must obtain a fresh generation.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -49,7 +49,11 @@
       "proof": "bcc535d8b7995ad77751291809ea53fd7258f1a9",
       "audit": "ce0291d729e53eaf62682429fdbf1a8827750a57",
       "scope": "Independent bound on two-degree parity exceptions. The odd original neighborhood matching in paired_leave_bound.py excludes c≤(t+1)(q−t) outright in the stated range; investigate profiles above that threshold."
-    }
+    },
+    "private_pairs_lean": "6ebe5b6af7b6d5e3f21ecbc2b617fefa0b7a50ce",
+    "zero_leave_vertices": "fa322bf5ca5e5d0841f0b458ea85a2664e91ed42",
+    "signed_weight_separation": "e79e02919260f0f8c76b410525009015da1bf16f",
+    "private_pair_classification": "1acea82951a4d0b3ae5d83377bac275c2ba37466"
   },
   "results": [
     "An infinite family of prescribed quartic leaves has rational square roots with the necessary row sum and zero trace, but an odd finite-field eigenspace excludes an adjacency square root.",
@@ -58,7 +62,10 @@
     "For p≥2 private pairs of common odd degree D>3 the adjacency characteristic polynomial contains (x²−D)^p(x²−D+2)^(p−1). All these multiplicities are sharp in the archived 22-vertex example.",
     "At arbitrary degree profiles in the fixed-offset Ramsey range, many mutually private pairs force the mean degree surplus close to a discrete value. Away from this value the number of such pairs is O(d), with explicit finite inequalities in paired_leave_mean.py.",
     "At N=d²+(2c+1)d+O(1), a positive fraction of odd-degree vertices with exactly one leave neighbor must share O_c(d) such neighbors. If that fraction tends to one then c is integral and the number of neighbors is asymptotic to d. This includes graphs with zero reciprocal pairs.",
-    "At every fixed c>0 there are connected prescribed leaves on the true Ramsey scale whose real Gram matrix is positive semidefinite and which violate W103's rounded integer cut bound. At an unbounded sequence of fixed offsets a deterministic construction even gives a rectangular zero-one Gram matrix. Neither excludes every leave at a single such order."
+    "At every fixed c>0 there are connected prescribed leaves on the true Ramsey scale whose real Gram matrix is positive semidefinite and which violate W103's rounded integer cut bound. At an unbounded sequence of fixed offsets a deterministic construction even gives a rectangular zero-one Gram matrix. Neither excludes every leave at a single such order.",
+    "A 12-vertex positive-definite candidate Gram matrix passes all 4,096 rounded indicator-cut tests but violates the integer squared-norm condition for a signed vector supported on six vertices. Repeated blocks retain the separation at every multiple of 12.",
+    "At projective order N=D(D−1)+1 and original degrees D−1 or D, the limiting isolate fraction in the leave is at most 1/2 and this is attained by odd-order polarity graphs. One vertex below that order, an even maximum D≥4 forces at least D+2 vertices of degree D−1.",
+    "All endpoint-degree and order triples for an isolated two-vertex component of the leave are classified. For odd positive degrees a,b, precisely a+b≤N≤ab+1 are attained. For even positive degrees, both must equal D≥4 and precisely 2D+2≤N≤D²+2 are attained. Degree 0 occurs only at (0,0,2). The constructions impose no positive minimum degree on the remaining vertices."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -76,12 +83,19 @@
         "PairMoments": 146319074924
       },
       "status": "queued"
+    },
+    "private_pairs": {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47727504056",
+      "source": "d935ac0c7afb9c08273e0db0d4f576a9c0b269b1",
+      "declarations": 4,
+      "status": "queued",
+      "observed_utc": "2026-12-07T01:14:00Z"
     }
   },
   "next_action": [
-    "Read the most recent state and the two actual check runs. Preserve the compiler exit, source hash and printed axiom list on success. Repair the actual error on a failure.",
-    "The remaining Ramsey step must exclude every C4-free witness of the required minimum degree for infinitely many orders at each c. A graph with no mutual private pairs passes the pair bound. Regular witnesses and other irregular degree profiles are still available.",
-    "For a new regular result, attack the four-block cell-count or symmetry cases surviving all W103 integer cuts, using actual host incidence. The rectangular Gram constructions explicitly separate candidates from hosts. For irregular graphs, study leave-degree zero or at least two, or bound the number of low-degree leave vertices by a new counting argument. The entire odd degree-one class is already addressed in odd_leaf_hubs.py."
+    "Read the four existing kernel jobs across the three 552 workflows. Verify each source blob, command, stdout, axioms and status. Repair actual failures. All ten declarations were awaiting pinned verification at handoff.",
+    "Seek a necessary obstruction on all regular hosts which pass the signed integer tests, or bound irregular graphs with few isolated or private leave vertices at N=d²+(2c+1)d+O(1). The published even and odd pair constructions allow low-degree other vertices; they cannot serve as minimum-degree Ramsey witnesses without a new argument. Preserve W103's prior perfect-matching and rounded-cut results.",
+    "The canonical target is still the unweakened arbitrary-c infinitude statement. Use the existing signed publisher paths for W103 and the two 1052 cases; update credit only after the actual canonical landing."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -97,9 +111,18 @@
       "proof": "regular/rectangular_gram/DETERMINISTIC.md",
       "command": "From regular/rectangular_gram/: python verify_rectangular_gram.py | cmp - verified.json",
       "receipt_sha256": "e179717de81ac9863fe550e44ef893d540b8a40a591cec9b26977ce89e4ccd9a"
+    },
+    "private_pair_order": {
+      "source_sha256": "94e0076f76a457e24086b092cce520559fbcbee4e3c3ba0271655386528d3c04",
+      "receipt_sha256": "501bf5b0c727ed55d725dc35cd1008e684efcfcb0cd1f0f4ccb98e73ace8837d",
+      "command": "python private_pair_quotients.py /path/to/geng | cmp - private_pair_census.json",
+      "connected_c4_free_orders_2_to_10": 4405,
+      "even_construction_instances": 285,
+      "odd_construction_instances": 425
     }
   },
   "successor": "The existing scheduled worker may resume this exact run label and branch after the current session hands off. Read the live lease first. If generation 16 expires or is released, obtain a fresh generation through the stock planner; respect intervening owners.",
   "generation": 16,
-  "current_scope": "Regular weighted integer-cut tests, isolated leave vertices, and mutual leave pairs with even or differing original degrees."
+  "current_scope": "Regular weighted integer-cut tests, isolated leave vertices, and mutual leave pairs with even or differing original degrees.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47727504056"
 }
