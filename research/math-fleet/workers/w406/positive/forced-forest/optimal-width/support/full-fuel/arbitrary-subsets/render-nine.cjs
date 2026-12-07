@@ -2,6 +2,7 @@
 function renderSharp(input) {
   const ls = [
     "import MathFleet.W406.RegisteredCutoff",
+    "import MathFleet.W406.TerminalPersistence",
     "import MathFleet.W406.LucasArithmetic.PrimalityAPI", "",
     "/-! Nine distinct nonterminal arithmetic histories for the registered finite-43 state.",
     "Each uses all 46 edges and reaches prime 4115825761. Their finite optimality is",
@@ -19,8 +20,7 @@ function renderSharp(input) {
       "  certify_of_checks "+n+" "+witness+" ["+factors.join(",")+"] "+all+" (by decide +kernel)");
   }
   ls.push("", "private def s0 := start", "private def w0 : List Nat := []",
-    "private theorem r0 : Run s0 w0 := .root",
-    "private theorem nt0 : NonterminalPrefixes s0 w0 := .root (by decide +kernel)", "");
+    "private theorem r0 : Run s0 w0 := .root", "");
   for (const [i,r] of input.rows.entries()) {
     if (r.parent === null) continue;
     const h = r.parent, U = r.ordinary.length ? "{"+r.ordinary.join(",")+"}" : "∅";
@@ -28,9 +28,7 @@ function renderSharp(input) {
       "private def w"+i+" := "+r.prime+" :: w"+h,
       "private theorem r"+i+" : Run s"+i+" w"+i+" :=",
       "  Run.step (k := "+r.k+") (j := "+r.j+") (U := "+U+") r"+h+" p"+r.prime+" (by decide +kernel)",
-      "    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)",
-      "private theorem nt"+i+" : NonterminalPrefixes s"+i+" w"+i+" :=",
-      "  NonterminalPrefixes.step (k := "+r.k+") (j := "+r.j+") (U := "+U+") nt"+h+" r"+i+" (by decide +kernel)", "");
+      "    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)", "");
   }
   ls.push("def words : List (List Nat) := ["+input.ends.map(n=>"w"+n).join(",")+"]", "",
     "def FullHistory (ps : List Nat) : Prop :=",
@@ -42,7 +40,8 @@ function renderSharp(input) {
     "  simp only [words, List.mem_cons, List.not_mem_nil, or_false] at member",
     "  rcases member with "+input.ends.map(()=>"rfl").join(" | "));
   for (const n of input.ends) {
-    ls.push("  · exact ⟨s"+n+", r"+n+", nt"+n+", rfl, rfl, rfl, rfl, by decide +kernel⟩");
+    ls.push("  · have strict : s"+n+".scale < twiceK s"+n+".threes s"+n+".support := by decide +kernel",
+      "    exact ⟨s"+n+", r"+n+", nonterminal_of_endpoint r"+n+" strict, rfl, rfl, rfl, rfl, strict⟩");
   }
   ls.push("",
     "theorem registered_cuts",
