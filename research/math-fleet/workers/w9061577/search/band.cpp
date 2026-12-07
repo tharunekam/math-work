@@ -1,6 +1,7 @@
 // Exact discriminant search in a disjoint rectangle of |a+b+1| and |2c+1|.
 // Build: g++ -O3 -std=c++17 band.cpp -lgmpxx -lgmp -o band
 // Run:   ./band n lowJ highJ lowZ highZ [segmentSize]
+//        ./band --height n minHeight maxHeight [lowJ highJ [segmentSize]]
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -93,6 +94,15 @@ static Roots primeRoots(u64 p,u64 target){
     for(const auto z:result)if(modulo(static_cast<i128>(z)*z*z-z-target,p))throw std::runtime_error("prime root mismatch");
     return result;
 }
+static i128 oddCubic(i128 x){return x*x*x-x;}
+// Floating point suggests a start only; both final neighboring inequalities are exact.
+static u64 floorCubic(i128 t){
+    if(t<0)return 0;
+    u64 x=std::max<u64>(1,static_cast<u64>(std::cbrt(static_cast<double>(t))));
+    while(oddCubic(x)>t)--x;
+    while(oddCubic(x+1)<=t)++x;
+    return x;
+}
 static u128 isqrt(u128 x){
     if(x<2)return x;
     const u64 h=static_cast<u64>(x>>64),l=static_cast<u64>(x);
@@ -104,13 +114,14 @@ struct Factor{u64 p,pk;};
 struct Counts{u64 j=0,withRoots=0,oddZ=0,exact=0,square=0,witnesses=0;};
 struct Search{
     const u64 n,N,lowZ,highZ;
+    const bool heightMode;
     Counts counts;
     i64 positiveEnd=0,negativeStart=0;
     std::unordered_map<u64,Roots> cache;
     std::vector<u64> primes;
     static constexpr std::array<u64,16> sieveP{5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61};
     std::array<std::vector<unsigned char>,16> squareMask;
-    Search(u64 n_,u64 jHi,u64 zLo,u64 zHi):n(n_),N(24*n),lowZ(zLo),highZ(zHi){
+    Search(u64 n_,u64 jHi,u64 zLo,u64 zHi,bool height):n(n_),N(24*n),lowZ(zLo),highZ(zHi),heightMode(height){
         auto cubic=[](i64 x){return static_cast<i128>(x)*x*x-x;};
         while(cubic(positiveEnd+1)<=N)positiveEnd++;
         negativeStart=cubic(positiveEnd)==N?(N?positiveEnd:-1):positiveEnd+1;
@@ -154,12 +165,32 @@ struct Search{
             const i64 j=sign*static_cast<i64>(s);
             std::array<const unsigned char*,16> masks{};
             for(std::size_t i=0;i<sieveP.size();i++)masks[i]=squareMask[i].data()+modulo(j,sieveP[i])*sieveP[i];
-            for(int zsign:{-1,1}){
-                // z=0 is even and never enters an odd progression.
-                i64 lo=zsign>0?static_cast<i64>(lowZ):-static_cast<i64>(highZ);
-                i64 hi=zsign>0?static_cast<i64>(highZ):-static_cast<i64>(lowZ);
-                if(sign>0)hi=std::min(hi,positiveEnd);else lo=std::max(lo,negativeStart);
-                if(lo>hi)continue;
+            std::array<std::pair<i64,i64>,2> windows{};
+            unsigned nWindows=0;
+            if(heightMode){
+                // r=(Z+Y)/2=Z-s for Z>=Y>=X>0 absolute odd coordinates.
+                const u64 rlo=lowZ>s?lowZ-s:0,rhi=highZ-s;
+                const i128 S=s,constant=2*S*(S*S-1)-sign*static_cast<i128>(N);
+                const i128 fLo=constant+6*S*rlo*rlo,fHi=constant+6*S*rhi*rhi;
+                if(fHi<0)continue;
+                u64 xLo=fLo<=0?1:floorCubic(fLo-1)+1;
+                const u64 xHi=std::min(floorCubic(fHi),highZ-2*s);
+                // X<=r-s and t=X/s<=7.69 imply
+                // t^3-6(t+1)^2-2 <= -1/4 (check its two endpoints and derivative).
+                if(S*S*S>4*static_cast<i128>(N)+8*S)xLo=std::max(xLo,769*s/100+1);
+                if(xLo>xHi)continue;
+                const i64 l=static_cast<i64>(xLo),h=static_cast<i64>(xHi);
+                windows[nWindows++]=sign>0?std::make_pair(-h,-l):std::make_pair(l,h);
+            }else{
+                for(int zsign:{-1,1}){
+                    i64 lo=zsign>0?static_cast<i64>(lowZ):-static_cast<i64>(highZ);
+                    i64 hi=zsign>0?static_cast<i64>(highZ):-static_cast<i64>(lowZ);
+                    if(sign>0)hi=std::min(hi,positiveEnd);else lo=std::max(lo,negativeStart);
+                    if(lo<=hi)windows[nWindows++]={lo,hi};
+                }
+            }
+            for(unsigned w=0;w<nWindows;w++){
+                const auto [lo,hi]=windows[w];
                 for(u64 zroot:roots){
                     if(!(s&1)&&!(zroot&1))continue;
                     const i64 step=static_cast<i64>((s&1)?2*s:s);
@@ -182,6 +213,10 @@ struct Search{
                         counts.square++;
                         const u128 r=isqrt(q);if(r*r!=static_cast<u128>(q))continue;
                         const i128 R=r;
+                        if(heightMode){
+                            const i128 X=Z<0?-Z:Z,maxHeight=R+s;
+                            if(R<static_cast<i128>(s)+X||maxHeight<lowZ||maxHeight>highZ)continue;
+                        }
                         const i64 a=static_cast<i64>((J+R-1)/2),b=static_cast<i64>((J-R-1)/2),c=(z-1)/2;
                         auto P=[](i64 v){mpz_class x(std::to_string(v));return mpz_class(x*(x+1)*(2*x+1)/6);};
                         if(P(a)+P(b)+P(c)!=mpz_class(std::to_string(n)))throw std::runtime_error("incorrect recovered triple");
@@ -211,8 +246,11 @@ struct Search{
             if(remaining[i]>1){const u64 p=remaining[i];if(base(p).empty())continue;factors[i].push_back({p,p});}
             Roots all{0};u64 d=1;
             for(Factor f:factors[i]){
-                auto roots=lift(f);Roots next;
+                Roots lifted;
+                const Roots& roots=f.pk==f.p?base(f.p):(lifted=lift(f));
+                Roots next;
                 if(roots.empty()){all.clear();break;}
+                if(d==1){all=roots;d=f.pk;continue;}
                 const u64 inv=inverse(d%f.pk,f.pk);
                 for(u64 a:all)for(u64 b:roots){
                     const u64 k=mulmod(modulo(static_cast<i128>(b)-a,f.pk),inv,f.pk);
@@ -227,14 +265,37 @@ struct Search{
     }
 };
 int main(int argc,char**argv){
-    if(argc!=6&&argc!=7){std::cerr<<"band n jLo jHi zLo zHi [segmentSize]\n";return 2;}
-    const u64 n=std::stoull(argv[1]),jLo=std::stoull(argv[2]),jHi=std::stoull(argv[3]),
-        zLo=std::stoull(argv[4]),zHi=std::stoull(argv[5]),chunk=argc==7?std::stoull(argv[6]):65536;
+    const bool height=argc>1&&std::string(argv[1])=="--height";
+    if((height&&argc!=5&&argc!=7&&argc!=8)||(!height&&argc!=6&&argc!=7)){
+        std::cerr<<"band n jLo jHi zLo zHi [segmentSize]\n"
+          <<"band --height n minHeight maxHeight [jLo jHi [segmentSize]]\n";return 2;
+    }
+    u64 n,jLo,jHi,zLo,zHi,chunk=65536;
+    if(height){
+        n=std::stoull(argv[2]);zLo=std::stoull(argv[3]);zHi=std::stoull(argv[4]);
+        if(n>100000000||zLo<2||zLo>zHi||zHi>1000000000000ULL)return 2;
+        const i128 A=zLo,N=24*static_cast<i128>(n);
+        if(A*A*A<=1000000*N||6*(A-1)*(A-1)<=N){
+            std::cerr<<"lower height is too small for the certified sign/height bounds\n";return 2;
+        }
+        const u64 q=floorCubic(N);
+        if((q%2)&&oddCubic(q)==N){
+            std::cerr<<"cancellation family exists at odd coordinate "<<q<<"; use raw ranges for nonzero j\n";return 2;
+        }
+        const u64 jCap=2063*zHi/20000;
+        jLo=argc>=7?std::stoull(argv[5]):1;
+        jHi=argc>=7?std::stoull(argv[6]):jCap;
+        if(!jLo||jHi<jLo||jHi>jCap)return 2;
+        if(argc==8)chunk=std::stoull(argv[7]);
+    }else{
+        n=std::stoull(argv[1]);jLo=std::stoull(argv[2]);jHi=std::stoull(argv[3]);
+        zLo=std::stoull(argv[4]);zHi=std::stoull(argv[5]);if(argc==7)chunk=std::stoull(argv[6]);
+    }
     if(n>100000000||!jLo||jHi<jLo||jHi>1000000000000ULL||zLo>zHi||zHi>1000000000000ULL||chunk<1||chunk>1000000)return 2;
-    Search search(n,jHi,zLo,zHi);
+    Search search(n,jHi,zLo,zHi,height);
     for(u64 lo=jLo;lo<=jHi;lo+=chunk)search.segment(lo,std::min(jHi,lo+chunk-1));
     const Counts c=search.counts;
-    std::cout<<"range "<<n<<" "<<jLo<<" "<<jHi<<" "<<zLo<<" "<<zHi<<" unsignedJ="<<c.j
+    std::cout<<(height?"height ":"range ")<<n<<" "<<jLo<<" "<<jHi<<" "<<zLo<<" "<<zHi<<" unsignedJ="<<c.j
       <<" withRoots="<<c.withRoots<<" oddZ="<<c.oddZ<<" exact="<<c.exact<<" squares="<<c.square
       <<" witnesses="<<c.witnesses<<"\n";
 }
