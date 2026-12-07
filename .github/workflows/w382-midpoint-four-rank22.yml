@@ -1,0 +1,67 @@
+name: Prove the four-site 22-point half capacity and classify its attaining boards
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/math-fleet/w382']
+    paths:
+      - 'research/math-fleet/workers/w382/census/midpoint-four/kernel/**'
+      - 'research/math-fleet/workers/w382/census/midpoint-four/four-site-ceiling/**'
+      - 'research/math-fleet/workers/w382/census/midpoint-four/fronts/**'
+      - '.github/workflows/w382-midpoint-four-rank22.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [ceiling, classification, fronts]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/midpoint-four
+            research/math-fleet/workers/w382/census/sparse-midpoint
+            research/math-fleet/workers/w382/census/midpoint-three/lean
+            research/math-fleet/workers/w382/census/midpoint-four-five
+      - name: Replay the serialized physical choices against every listed board
+        if: matrix.task == 'classification'
+        run: node research/math-fleet/workers/w382/census/midpoint-four/kernel/replay.mjs
+      - name: Verify the native Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/$release" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release"
+          cd "$RUNNER_TEMP"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $release" | sha256sum --check
+          tar --zstd -xf "$release"
+          rm "$release"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the sharp standalone capacity against the original rank-19 catalogue
+        if: matrix.task == 'ceiling'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w382/census/midpoint-four/four-site-ceiling/check.py
+      - name: Check every finite catalogue and the four attaining boards
+        if: matrix.task == 'classification'
+        run: python3 research/math-fleet/workers/w382/census/midpoint-four/kernel/check.py
+      - name: Check reachability for all 477 four-site patterns
+        if: matrix.task == 'fronts'
+        run: |
+          node research/math-fleet/workers/w382/census/midpoint-four/fronts/replay.mjs
+          python3 research/math-fleet/workers/w382/census/midpoint-four/fronts/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: four-site-rank22-${{ matrix.task }}-${{ github.sha }}
+          path: |
+            research/math-fleet/workers/w382/census/midpoint-four/four-site-ceiling/receipt/
+            research/math-fleet/workers/w382/census/midpoint-four/kernel/receipt/
+            research/math-fleet/workers/w382/census/midpoint-four/fronts/receipt/
+            ${{ runner.temp }}/right-rank22-catalogue/*.olean
+          if-no-files-found: warn
