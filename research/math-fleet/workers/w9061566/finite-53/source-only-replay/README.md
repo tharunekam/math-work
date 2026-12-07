@@ -1,0 +1,1 @@
+Fresh extraction from size53-verified-finite-cap52.zip, SHA256 e2912ef19dbf0faddb0f9ca37ec19cbe39e6face909c37e222f10c9a37b654c6. No certificate project oleans were present initially. All 68 sources, including the three staged registered reductions, produced new kernel-checked object files. The raw trace ends with the cap7_card_le_52 axiom audit.
