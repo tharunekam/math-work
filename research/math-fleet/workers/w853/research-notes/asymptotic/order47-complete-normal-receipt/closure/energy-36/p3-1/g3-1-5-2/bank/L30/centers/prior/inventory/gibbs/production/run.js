@@ -1,1 +1,0 @@
-'use strict';const fs=require('node:fs'),assert=require('node:assert/strict'),h=require('./high/run');const stored=require('./inputs.json'),base=require('./high/order47').open(h.originals());assert.deepEqual(base.inputs(),stored);console.log(JSON.stringify({order:47,inputs:'identical'}));

@@ -1,1 +1,0 @@
-The finite Euler moment calculation is separated at its original boundaries: prepare genuine assignment prices, construct the identical conditional model, then evaluate one existing variance interval or a subset of its original price grid. Every result uses the same exact upper natural constant. This source enables small separately replayable receipts.

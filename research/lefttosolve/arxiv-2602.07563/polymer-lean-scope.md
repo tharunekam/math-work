@@ -1,5 +1,0 @@
-# The complex deletion recurrence in Lean
-
-[Run 47286313680](https://github.com/tharunekam/math-work/actions/runs/47286313680) succeeded on commit [d0316f0](https://github.com/tharunekam/math-work/commit/d0316f02fa2b261598908eb90864040a486bbcc1). The pinned Lean 4.33.1 compiler and axiom checker accepted the four modules and 15 named declarations in [the raw receipt](polymer-lean-receipt.json), SHA-256 `663478b37aa1334d96d7a31b3530200c539db8f07c1e87d4c24d2571f452855b`.
-
-The two new declarations in [PolymerDeletion.lean](lean/PolymerDeletion.lean) are `WastlundPolymers.prefixControl` and `WastlundPolymers.partitionNonzero`. They prove all finite deletion-ratio bounds and terminal nonvanishing given a complex triangular sum recurrence, initial value 1, and weighted absolute coefficient sums less than 1/2. This is the final inductive argument of [the linear-aspect saturated theorem](saturated-polymers.md). Realization of the coefficients by connected edge words, their positive majorant, and the registered integral-to-recurrence identity have yet to be integrated in Lean. The existing 13 checked declarations retain [their earlier scope](combined-lean-scope.md).
