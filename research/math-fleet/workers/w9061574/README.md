@@ -4,6 +4,8 @@
 
 ## Kernel-checked constructions
 
+* One seventh-power construction covers every pair with −3≤k−ℓ≤4 and all seventh-grid pairs, together with any specified finite list of positive coefficients. The new period has 17,907,120 positions and 242 modular rows. See [JointBand.lean](research/joint-band/JointBand.lean) and the [axiom audit](verification/pinned-joint-band/stdout.txt).
+
 * The same seventh-power multiplier protects every pair with |k−ℓ|≤3, the entire seventh-power grid, and every pair caught by its fixed ordinary divisors. The multiplier can also accommodate an arbitrary finite list of positive coefficients. The proof quantifies over the finite list before choosing the multiplier. See [SymmetricBand.lean](research/symmetric-band/SymmetricBand.lean) and its [checker output](verification/pinned-symmetric/axioms.txt). The new negative-three diagonal uses 307 rows and a full period of 3,603,600.
 * A separate construction protects −2≤k−ℓ≤4, with the analogous seventh-power grid and finite-list property. See [SixthCover.lean](research/sixth-cover/SixthCover.lean) and its [verification](verification/pinned-sixth/).
 * [WholeCover.lean](research/hybrid-search/WholeCover.lean) checks that a complete finite table of possibly oblique modular divisors and admissible algebraic factors would imply precisely the canonical upstream target. The [axiom audit](verification/target-bridge/stdout.txt) identifies only the standard kernel axioms. Providing one complete table remains an open obligation.
