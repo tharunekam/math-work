@@ -1,0 +1,13 @@
+# Coalescing the last separated pair
+
+Consider an integral tiling of any collection of even-sided squares by the first $2m$ oblongs. Suppose that for every $j$ except possibly one, the pieces numbered $2j-1$ and $2j$ share their entire side of length $2j$. Their union is an even-by-even rectangle. The remaining pair can always be joined by rearranging tiles inside its square.
+
+Write $2k-1$ and $2k$ for the exceptional labels. In every horizontal unit row of every square, the widths of the rectangles intersecting the row sum to the even side length. The number of these widths that are odd is therefore even. The same statement holds for vertical columns and odd heights. Each exceptional member has exactly one odd dimension. The two must lie in the same square and have their odd dimensions along the same axis. Otherwise a row or column through one would have an odd number of odd contributions. Transpose the square if necessary so both exceptional members have odd width.
+
+The same row argument shows that every row intersecting either exceptional member intersects both. Their vertical spans therefore coincide. Order the two left to right, and call their common vertical band $I$. All complete paired rectangles have even width and height. On each row in $I$, their left coordinates are even before the first exceptional member, odd between the two exceptional members, and even again after the second. Outside $I$ all left coordinates are even.
+
+Consequently each complete paired rectangle between the exceptional members is wholly inside $I$. Its fixed odd left coordinate prevents it from meeting any row outside $I$. The two exceptional members bound it horizontally. These paired rectangles exactly fill the intervening rectangular block. Slide the right exceptional member left across this block so it adjoins the left member. Translate the block right by the width of that member. Their union occupies exactly the same outer rectangle, and all other pieces retain their placement.
+
+The earlier complete paired-prefix classification excludes every $1\le m\le34$ when all pairs are joined. The argument above extends those exclusions to tilings with **at most one separated pair**, for every even prefix through 68 and any number of squares. An unrestricted solution in this range would need at least two separated pairs. The restricted fully paired $m=24$ search in this directory independently replays one of the earlier classifications.
+
+The coordinate implementation checks both the old and new boards cell by cell. Eight fixtures separate two previously joined oblongs on complete squares of side 68 or 96, using both orientations and both choices of a moving end. Each fixture rejoins the pair and preserves all labels and all covered cells.
