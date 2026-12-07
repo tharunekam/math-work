@@ -14,7 +14,7 @@ theorem at_finite_initial_presentation {X : Type} {r : X → X → Prop} [IsWell
     (model : FiniteInitialPresentation X r) :
     Erdos601.HasPathOrIndepSetOfType (Ordinal.type r) := by
   classical
-  letI : Fintype model.Idx := model.finite
+  let : Fintype model.Idx := model.finite
   have inf (i : model.Idx) : ℵ₀ ≤ #(range (model.put i)) :=
     (model.infinite i).trans_eq (model.block_cardinality i).symm
   apply ordinal_of_full_copy r _ rfl

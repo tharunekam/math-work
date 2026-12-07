@@ -72,8 +72,8 @@ theorem rayless_rectangle_at_two_countable_sides {X Y : Type} (G : SimpleGraph (
     ∃ A : Set X, ∃ B : Set Y, #X ≤ #A ∧ #Y ≤ #B ∧
       ∀ x ∈ A, ∀ y ∈ B, ¬ G.Adj (Sum.inl x) (Sum.inr y) := by
   classical
-  letI : Infinite X := Cardinal.aleph0_le_mk_iff.mp hx.ge
-  letI : Infinite Y := Cardinal.aleph0_le_mk_iff.mp hy.ge
+  let : Infinite X := Cardinal.aleph0_le_mk_iff.mp hx.ge
+  let : Infinite Y := Cardinal.aleph0_le_mk_iff.mp hy.ge
   let left := Infinite.natEmbedding X
   let right := Infinite.natEmbedding Y
   let bucket (n : ℕ) : Set X := {left n}

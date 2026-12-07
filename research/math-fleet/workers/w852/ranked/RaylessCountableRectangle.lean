@@ -27,7 +27,7 @@ theorem rayless_rectangle_with_countable_side {X : Type} (G : SimpleGraph (X ⊕
   let bad : Set X := Sum.inl ⁻¹' deleted
   have few : #bad ≤ ℵ₀ := Cardinal.le_aleph0_iff_set_countable.mpr (count.preimage Sum.inl_injective)
   let good := badᶜ
-  letI : Infinite X := Cardinal.aleph0_le_mk_iff.mp large.le
+  let : Infinite X := Cardinal.aleph0_le_mk_iff.mp large.le
   have full : #good = #X := Cardinal.mk_compl_of_infinite bad (few.trans_lt large)
   let insertVertex : good ⊕ ℕ → X ⊕ ℕ := Sum.map Subtype.val id
   have inj : Function.Injective insertVertex := Sum.map_injective.mpr ⟨Subtype.val_injective, Function.injective_id⟩
