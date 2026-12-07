@@ -1,11 +1,10 @@
-function prefilter() {
-  const primes=[];for(let n=2;n<300;n++)if(!primes.some(p=>p*p<=n&&n%p===0))primes.push(n);
+function prefilter({maxPrime,maxRank,single}) {
+  const primes=[];for(let n=2;n<=maxPrime;n++)if(!primes.some(p=>p*p<=n&&n%p===0))primes.push(n);
   const D=n=>10**String(n).length,rows=[];
-  for(let r=5;r<=30;r++) for(const q of primes) {
-    if(q>272)continue;
+  for(let r=5;r<=maxRank;r++) for(const q of primes) {
     const available=primes.filter(p=>p<q);
     if(available.length<r-1)continue;
-    for(let b=r;b<=8*r-1;b++) {
+    for(let b=single?r-1:r;b<=(single?r-1:8*r-1);b++) {
       const allow=available.filter(p=>(p!==2||b%2===0)&&(p!==5||b%5===0));
       for(const p of allow){
         if(b%2===0&&p!==2)break;
@@ -23,9 +22,9 @@ function prefilter() {
   }
   return rows;
 }
-export function testSpan(rows) {
+export function testSpan(rows,maxPrime=272) {
   const D=n=>10n**BigInt(String(n).length),primes=[];
-  for(let n=2;n<=272;n++)if(!primes.some(p=>p*p<=n&&n%p===0))primes.push(n);
+  for(let n=2;n<=maxPrime;n++)if(!primes.some(p=>p*p<=n&&n%p===0))primes.push(n);
   const out={feasible_starts:rows.length,first_powers:0,nodes:0,complete_codes:0,fixed:[],by_arity:{}};
   for(const row of rows){
     const {p,q,r,b}=row, slack=BigInt(Math.floor(row.slack)+1);
@@ -72,15 +71,15 @@ export function testSpan(rows) {
   return out;
 }
 
-export function reverseSpan() {
-  const primes=[];for(let n=2;n<273;n++){let ok=true;
+export function reverseSpan({maxPrime,maxRank,single}) {
+  const primes=[];for(let n=2;n<=maxPrime;n++){let ok=true;
     for(let j=2;j*j<=n;j++)if(n%j===0){ok=false;break;}if(ok)primes.push(n);}
   const D=n=>10n**BigInt(String(n).length);
   const result={outer_cases:0,backward_nodes:0,fully_compared:0,fixed:[]};
-  for(let r=5;r<=30;r++)for(const q of primes){
+  for(let r=5;r<=maxRank;r++)for(const q of primes){
     const earlier=primes.filter(x=>x<q);
     if(earlier.length+1<r)continue;
-    for(let b=r;b<8*r;b++){
+    for(let b=single?r-1:r;b<=(single?r-1:8*r-1);b++){
       const odd=b%2===1,need5=b%5===0,allowed=earlier.filter(x=>(x!==2||!odd)&&(x!==5||need5));
       if(allowed.length<r-1)continue;
       const pow=BigInt(q)**BigInt(b),w=D(q)*D(b),tail=BigInt(String(q)+b);
@@ -127,8 +126,14 @@ export function reverseSpan() {
   return result;
 }
 
-const rows=prefilter(), front=testSpan(rows), back=reverseSpan();
-if(127n**30n<341n*100n**30n||273n**4n<55n*100n**4n)throw Error("bad infinite-cutoff margin");
-if(front.feasible_starts!==323||front.complete_codes!==52893||front.fixed.length||
-   back.backward_nodes!==84294||back.fully_compared!==54205||back.fixed.length)throw Error("replay mismatch");
-console.log(JSON.stringify({front,back},null,2));
+const single=process.argv.includes("--gap-two");
+const scope=single ? {maxPrime:1640,maxRank:39,single:true} : {maxPrime:272,maxRank:30,single:false};
+const rows=prefilter(scope),front=testSpan(rows,scope.maxPrime),back=reverseSpan(scope);
+if(127n**30n<341n*100n**30n || 273n**4n<55n*100n**4n ||
+    173n**38n<429n*100n**39n || 1641n**3n<44n*100n**4n)
+  throw Error("invalid inductive boundary");
+const reference=single?[1876,20176149,28320832,20766001]:[323,52893,84294,54205];
+if(front.feasible_starts!==reference[0]||front.complete_codes!==reference[1]||front.fixed.length||
+   back.backward_nodes!==reference[2]||back.fully_compared!==reference[3]||back.fixed.length)
+  throw Error("search replay differs from archived counts");
+console.log(JSON.stringify({scope,front,back},null,2));

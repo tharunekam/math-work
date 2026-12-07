@@ -21,3 +21,11 @@ A weighted version controls excess multiplicity above any real Y>2. Since a≤2^
     Σ_{p≥Y} (a_p−1) < log(11·100^(r−1)) / log(Y/2).
 
 There are at most Y distinct primes smaller than Y. Setting Y=r/(log r)^2 consequently gives limsup k·log(r)/r ≤ log(100) along any sequence of fixed points with r→∞. In particular the fraction of distinct primes occurring to exponent one tends to one. This conclusion permits the sequence to have bounded or unbounded excess multiplicity at its small primes.
+
+## The neighboring exponent
+
+If a fixed point has at least three distinct prime divisors, the stronger bound b≤r−2 holds. The terminal exponent is already one at arities three and four. For r≥5 the previous theorem excludes b≥r, so only b=r−1 remains. The gain inequality would require q^(r−2)<11(r−1)100^(r−1). At r=40 the fortieth prime is 173, and 173^38≥11·39·100^39. As r increases the inequality in the opposite direction propagates because 173(r−1)≥100r. For r≥5 and q≥1641 the same argument starts at 1641^3≥44·100^4. Thus 5≤r≤39 and q≤1640 cover all exceptions.
+
+The forward enumeration over this extra diagonal gives 1,876 feasible starts, 32,997,920 internal visits and 20,176,149 complete integer comparisons with zero equalities. The independent backward traversal gives 465 possible outer cases, 28,320,832 nodes and 20,766,001 fully tested decimal codes. It again returns zero fixed points. An arity-three result is available in canonical R2.H2. Its reuse here does not establish any new proof submission for that step.
+
+Run `node terminal_span.mjs --gap-two` to replay this diagonal. The default invocation retains the original rank bound.
