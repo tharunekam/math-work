@@ -1,0 +1,64 @@
+To https://github.com/tharunekam/math-work.git
+   73b35f6..4842a8c  4842a8ce4c16696428e81c22e0dc967392692eba -> research/math-fleet/w9061590
+PUSHED 4842a8ce4c16696428e81c22e0dc967392692eba research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/research/CountFromCorrelations.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/RectangleSpectrum.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/TelescopeEstimate.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/UniformCounting.lean']
+
+TelescopeEstimate 0 
+To https://github.com/tharunekam/math-work.git
+   4842a8c..53e6bea  53e6beabdd1fdc43d7cb856d0054f9358ac1e9d7 -> research/math-fleet/w9061590
+PUSHED 53e6beabdd1fdc43d7cb856d0054f9358ac1e9d7 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/TelescopeEstimate-7223bfba9694.json']
+
+53e6beabdd1fdc43d7cb856d0054f9358ac1e9d7
+RectangleSpectrum 0 'Erdos138Rectangle.rectangle_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos138Rectangle.rectangleCoefficient_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+To https://github.com/tharunekam/math-work.git
+   53e6bea..09145ea  09145ea3100b8e6c8debd6896b497f48136c46e3 -> research/math-fleet/w9061590
+PUSHED 09145ea3100b8e6c8debd6896b497f48136c46e3 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/RectangleSpectrum-84f394632a22.json']
+
+09145ea3100b8e6c8debd6896b497f48136c46e3
+CountFromCorrelations 1 CountFromCorrelations.lean:36:6: error: Type mismatch: After simplification, term
+  term
+ has type
+  @LE.le ℝ Real.instLE
+    |L fun a =>
+        u (a.1 + ↑↑i * a.2) *
+          ∏ x ∈ (univ.erase i).erase m,
+            if x < i then if x < m then 1 - δ - u (a.1 + ↑↑x * a.2) else if x = m then 1 else -(δ + u (a.1 + ↑↑x * a.2))
+            else if x < m then 1 - δ - 0 else if x = m then 1 else -(δ + 0)|
+    C
+but is expected to have type
+  @LE.le ℝ Real.instLE |L (oddCorrelation δ (fun a j => u (a.1 + ↑↑j * a.2)) m i)| C
+CountFromCorrelations.lean:45:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 5
+where
+ a := ↑k
+CountFromCorrelations.lean:49:8: error: Expected type must not contain free variables
+  max 2 (if Odd (2 * t + 1) then 2 * t + 1 - 2 else 2 * t + 1 - 1) = 2 * t + 1 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+
+RectangleModes 0 'Erdos138Rectangle.weightedMean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+To https://github.com/tharunekam/math-work.git
+   09145ea..4dcffd9  4dcffd9c2a43e091b1f061ce8605877d3c37d161 -> research/math-fleet/w9061590
+PUSHED 4dcffd9c2a43e091b1f061ce8605877d3c37d161 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/RectangleModes-0719a4a65467.json']
+
+4dcffd9c2a43e091b1f061ce8605877d3c37d161
+UniformCounting 1 UniformCounting.lean:1:0: error: unknown module prefix 'CountFromCorrelations'
+
+No directory 'CountFromCorrelations' or file 'CountFromCorrelations.olean' in the search path entries:
+/tmp/oma-w9061582.GZQa9Lf9/e138-stock
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/Cli/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/batteries/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/Qq/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/aesop/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/proofwidgets/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/importGraph/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/plausible/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/mathlib/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal-clean-bsd/.lake/build/lib/lean
+/home/codespace/.cache/w9061567-verification/tmp.KvSoyB7QAy/lean-4.33.1-linux/lib/lean
+/home/codespace/.cache/w9061567-verification/tmp.KvSoyB7QAy/lean-4.33.1-linux/lib/lean
+
