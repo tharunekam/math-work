@@ -57,7 +57,10 @@ theorem rectangle_of_finite_left_cross_neighbors {X : Type}
     (fun x => code (neighbors x)) _ finite
   intro x z eq y
   have equal : neighbors x = neighbors z := inj eq
-  exact (mem x y).symm.trans ((congrArg (fun t : Finset ℕ => y ∈ t) equal).to_iff.trans (mem z y))
+  calc
+    G.Adj (Sum.inl x) (Sum.inr y) ↔ y ∈ neighbors x := (mem x y).symm
+    _ ↔ y ∈ neighbors z := by rw [equal]
+    _ ↔ G.Adj (Sum.inl z) (Sum.inr y) := mem z y
 
 end OrdinalRay
 
