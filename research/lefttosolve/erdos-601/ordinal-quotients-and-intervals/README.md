@@ -143,3 +143,7 @@ For an arbitrary family of row types, every rayless graph contains an infinite s
 - Some infinite cardinal μ occurs as the size of more than μ⁺ rows.
 
 When the three conditions fail, one rayless graph makes every nonempty row cross every other nonempty row. Its independent families contain at most one nonempty row. For any prescribed family of more than μ⁺ rows of size at most μ, the positive theorem produces a subfamily of the full prescribed cardinality. See `InfiniteIndependentRowProfiles.lean`.
+
+## Full cardinality for nonuniform infinite widths
+
+For arbitrary infinite row types, every rayless graph has a full-cardinality independent family of whole rows precisely when there is at most one index or some infinite μ satisfies μ⁺ < #I and #I rows have width at most μ. The index cardinal may be singular. A rayless graph constructed from ordinal ranks bounds the widths in any independent family with two distinct rows. At a successor cardinal, a second witness makes rows of at least predecessor width form a clique. Together the two witnesses give necessity. Hajnal’s free-set theorem gives sufficiency. See `InfiniteWidthFullFamilies.lean`.
