@@ -1,0 +1,35 @@
+# Exactly which rational scales can nearly preserve a B₃ gap spectrum?
+
+Fix finitely many positive rational numbers q_i>1. For an infinite ordinary B₃ row A⊂ℕ let P(R)=|A∩[0,R]|, D its full positive gap spectrum and
+
+    M_i(R)=|{d∈D∩[1,R] : d/q_i∉D}|.
+
+There is one infinite A with M_i(R)=o(P(R)²) for every i if and only if the multiplicative group Γ=⟨q_i⟩⊂ℚ_{>0}, viewed as a set under ordinary addition, is B₃. When this holds and Γ has rank d, one can realize all these scales with P(R) comparable above and below to (log R)^d at every large R. For d≥2 this construction satisfies M_i=O(P^(2−1/d)) at every scale, matching the exponent of the independent-direction lower bound. The construction needs no effective solution of an S-unit equation and no bound on gaps between smooth numbers.
+
+For finite rows with unbounded physical diameter, the corresponding necessary and sufficient condition allows one sign ε_i∈{1,−1} for each generator: a sequence of arbitrarily large finite B₃ sets can have o(n²) missed internal gap labels at all q_i if and only if some group ⟨ε_i q_i⟩⊂ℚ^* is B₃ under addition. The sign distinction comes from finite reflected templates. These are unrestricted realization statements, consistent with the finite cubic-span obstruction.
+
+## Infinite necessity
+
+By *IndependentGapDilations.md*, each small error produces a rational affine contraction on a density-one subset of A, and the contractions have one common fixed point c. Every prescribed finite set of words in these contractions is simultaneously realized on 1−o(1) of each long prefix. Multiply any finite collection of elements of Γ by a common group factor to put all of them in the semigroup of contractions. At any good input other than c, the corresponding centred orbit piece embeds in A. Thus every three-term sum equality in Γ is diagonal.
+
+## Infinite sufficiency with whole-spectrum control
+
+Choose a group basis b_j=s_j/r_j>1 by inverting basis elements when necessary. The infinite multiplicative group Γ is also sum-free if it is B₃: a putative x+y=z in Γ would give x+y+uz=z+ux+uy for every u∈Γ, a nontrivial equal triple for u sufficiently large. Thus finite subsets have no unequal-cardinality additive comparison of up to two terms on each side, as well as usual B₂ and B₃. All elements are positive.
+
+Begin with the site 1. At stage k put L=2^k and append a full lattice box, with physical sites
+
+    T ∏_(j=1)^d r_j^(L−e_j)s_j^e_j,       0≤e_j≤L.
+
+Here T is an integer satisfying 10(1+R_prev)<T≤20(1+R_prev), where R_prev is the preceding maximum. The sites are distinct by multiplicative independence and, up to a common rational factor, are a finite subset of Γ. The growing union remains B₃. In an equal triple comparison with old sites, the difference of the two old partial sums has magnitude ≤3R_prev<T, so the new partial sums, both divisible by T, balance separately. A nontrivial unequal-cardinality new comparison must use three slots on one side because the box is positive and sum-free. That side then has no old terms; any old terms on the opposite side would have strictly positive sum. Hence the new and old term counts agree and the two B₃ conditions recover the ordinary multisets. Every new gap, including gaps among the new sites themselves, exceeds R_prev: this follows from divisibility by T inside the box and from the lower bound T for new sites.
+
+At R_prev≤R≤R_k no gap of size ≤R can first appear after the k-th box. There are O_d(L^d) sites through that box, and at least a constant multiple of L^d through the preceding one. Furthermore log R_k is comparable to L: the new maximum is T∏s_j^L and the previous logarithmic scales form a geometric sum. This gives the stated all-scale growth.
+
+For a fixed q_i its exponent vector in this basis is fixed. The sites in a box lacking their q_i-predecessor in that same box lie on coordinate boundary strips of bounded width. Through stage k their number is O((1+L)^(d−1)) for d≥2 and O(k) for d=1, including all previous boxes and the seed. A missing positive gap must touch one of these sites, because two sites possessing their predecessors realize a q_i-divided gap in A. The whole set of possible endpoints through stage k has size O(P(R)). This gives M_i=O(P(R)^(2−1/d)) for d≥2 and M_i=O(P(R)log log(3+P(R))) for d=1. In either case the error is subquadratic at every cutoff, including those far below the newest sites.
+
+## Finite necessity and sufficiency
+
+Suppose a sequence of n-site finite integer B₃ rows has o(n²) missed internal labels for each q_i. The finite majority estimate provides an affine map with slope ε_i/q_i matching all but o(n) sites to sites of the same row. Pass to a subsequence on which all ε_i are fixed. The inverse also fails at only o(n) sites. Any fixed finite set of forward and inverse words therefore succeeds on n−o(n) sites, by injectivity at each step. The two orders of every pair of affine maps must coincide: their slopes agree and any nonzero discrepancy of intercepts would realize one nonzero gap of the row on more than one pair. All nonidentity maps thus share a fixed point (depending on the row). A nontrivial additive three-sum equality in their slope group would already use finitely many words. Choosing a common good site different from the fixed point yields a nontrivial triple equality in the row, a contradiction. This proves necessity.
+
+Conversely suppose the signed group is B₃. It cannot contain −1 since it is infinite and pairs g,−g would repeatedly have sum zero. Being a finitely generated torsion-free multiplicative subgroup of ℚ^*, it has a group basis. Exponent boxes of side L in that basis have a vanishing fraction of sites on the boundary for any prescribed generator or inverse. Clear their denominators and translate each whole finite box into the positive integers. The resulting sites are B₃, and for each generator the transformed predecessors exist, with the appropriate sign and one common translation, outside a boundary of o(n) sites. Every gap whose ends avoid this boundary has its divided positive gap in the row; reflection simply reverses their order. Thus the simultaneous finite errors are o(n²).
+
+There is a quantitative obstruction whenever no signed group works. Select one nontrivial equality for each of the finitely many sign choices, with words in the generators and inverses realizing its six entries. Let K be the larger of 4 and the maximum sum of these six word lengths over the sign choices. Set v=1/K. On arbitrary large finite rows the lower limit of the largest missing fraction m_i/n² is at least v(1−v). Indeed were a subsequence bounded strictly below this value, the finite majority argument would place all but strictly fewer than (v−η)n sites, for some η>0, in each selected partial affine map. Their two orders commute because the four relevant steps succeed on more than one site. The chosen six-word equality then succeeds off the common fixed point because at most K(v−η)n sites can fail. This contradiction supplies a finite rational obstruction certificate once the words are given.
