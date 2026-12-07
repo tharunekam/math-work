@@ -1,0 +1,32 @@
+# Reduced products of the five-coordinate graphs
+
+For a linearly ordered basis J let X(J) be the graph on the direct sum of copies of F₃ indexed by J. Two vectors are adjacent when the nonzero coefficients of their difference, read in increasing order, are (++−++) or its negative. Write Xₙ=X({0,…,n−1}). Every finite edge palette fails on some Xₙ. An odd-support colouring gives a countable triangle-free edge cover of X(J) for any J. The graph has no K₄. The direct finite-palette proof and the arbitrary-basis upper bound are recorded in [FiveWordFiniteRamsey.md](FiveWordFiniteRamsey.md) and [OddSupportCover.lean](OddSupportCover.lean).
+
+**Dichotomy.** Let D be any proper filter on a set I, let nᵢ be any natural numbers, and let G be the reduced product of the Xₙᵢ by D. A set is D-positive if it meets every member of D.
+
+1. If some dimension fibre is D-positive, let m be the least such dimension. G contains an induced copy of Xₘ and admits a graph homomorphism onto Xₘ that restricts to the identity on that copy. In particular its least triangle-avoiding edge-palette size equals that of Xₘ.
+2. If every dimension fibre fails to be D-positive, G has a countable triangle-free edge cover and no finite triangle-free edge cover. It contains each Xₙ as an induced subgraph.
+
+Both cases allow uncountably many factors and a filter with no countable transversal.
+
+## The bounded-support subgroup in an ultraproduct
+
+Extend D to an ultrafilter U. The natural map from D-equivalence classes to U-equivalence classes preserves adjacency. Indeed the set of adjacent coordinates belongs to D and hence to U. Images of adjacent vertices remain distinct by looplessness. Thus a triangle-avoiding edge colouring of the ultraproduct pulls back to G.
+
+For the following argument allow arbitrary linearly ordered bases Jᵢ. If their nonempty factors do not form a member of U, the ultraproduct graph has no edges. Otherwise restrict to that U-large set and form the linearly ordered ultraproduct J=∏ᵁJᵢ. Let A=∏ᵁ F₃⁽ᴶⁱ⁾ be the ultraproduct additive group. For each j=[(jᵢ)] in J, put eⱼ=[(eⱼᵢ)] in A. This definition respects U-equality. For any finite list of pairwise distinct j's there is one U-large set on which their representatives are pairwise distinct. A linear combination of their unit vectors with nonzero F₃ coefficients therefore stays nonzero on that set. This defines an injective linear map Φ:F₃⁽ᴶ⁾→A.
+
+Its image is exactly the subgroup B consisting of classes with uniformly bounded support size on some U-large set. One inclusion follows because a sum of k unit vectors has support size at most k. Conversely suppose a representative has support size at most k on a U-large set. U chooses one exact size r≤k among finitely many possibilities. On this set enumerate the r coordinates increasingly. U also chooses the ordered string of their coefficients, since F₃ is finite and r is fixed. Each of the r coordinate selections defines an element of J after extension by arbitrary indices off the chosen U-large set. Φ carries the resulting r-term sum to the original class. The same argument shows that the finite coefficient word is preserved in its given order. The case r=0 supplies the zero vector.
+
+Every product edge has difference in B, with the five prescribed coefficients up to sign. Conversely a vector in Φ(F₃⁽ᴶ⁾) with this signed word has a representative with exactly that same signed word on a U-large set. Thus every additive coset of B induces a copy of X(J), by translation and Φ, and there are no edges between different cosets. Choose one representative per coset. Applying the odd-support countable cover on each coset with the same palette gives the promised countable colouring of G. In particular a large index set, a uniform ultrafilter, or the absence of a countable transversal cannot by itself upgrade these finite Ramsey witnesses to an Erdős 595 witness.
+
+## The finite dimension fibres
+
+Write Fₘ={i:nᵢ=m}. If m is the least D-positive fibre, D contains the complement of each Fⱼ with j<m. Their finite intersection E={i:nᵢ≥m} belongs to D. For x∈Xₘ define a tuple σ(x) by zero-padding x in the first m coordinates of the nᵢ-dimensional factor at every i∈E, and setting σ(x)ᵢ=0 off E. For distinct x,y the two tuples differ at every i∈E. If x,y are adjacent their padded vectors are adjacent at every i∈E. If x,y are nonadjacent their padded vectors are nonadjacent at every i∈E, so no D-large set of indices has adjacent coordinate pairs. Passing to D-classes therefore gives an induced embedding σ̄:Xₘ→G.
+
+Since Fₘ is D-positive, D together with Fₘ has the finite intersection property. Choose an ultrafilter U extending this family. For a product representative v, define ρ([v]ᴰ) as the unique w∈Xₘ for which {i∈Fₘ:vᵢ=w}∈U. Finiteness of Xₘ and Fₘ∈U prove existence and uniqueness. D-equivalent representatives give identical values on a U-large set and hence the same w. For a G-edge [v]ᴰ[w]ᴰ, intersect its D-large adjacency set, Fₘ, and the two U-large sets selecting the projected vertices. This intersection is nonempty, so the projected vertices are adjacent in Xₘ. Finally, Fₘ⊆E and σ(x)ᵢ=x on all of Fₘ. Thus ρ(σ̄(x))=x for every x∈Xₘ. This is the claimed graph retraction, including dimensions with empty edge set. It places no condition on other components of G.
+
+If every dimension fibre fails to be D-positive, for each n the complement of their finite union below n belongs to D. The same zero-extension construction therefore embeds Xₙ for every n. Given a finite palette, choose n for which Xₙ forces a monochromatic triangle. Restricting any colouring of G to that Xₙ excludes this palette. The preceding countable upper bound gives case 2.
+
+## Uniform odd support beyond the single word
+
+The upper bound also holds for factor Cayley graphs on F₃⁽ᴶⁱ⁾ in which every generator has odd support at most a fixed k, allowing arbitrary generator sets that depend on the indices themselves. U selects an odd integer r≤k for the support size of each product edge; that edge lies within a B-coset and pulls back to an odd-support difference. The countable cover follows from the same general odd-support theorem. The argument extends to any fixed finite abelian coefficient group. The upper bound uses no order-invariance of the connection sets and makes no Ramsey assertion for arbitrary such factors. For factor families lacking any uniform bound, an edge can represent unbounded support sizes modulo U, and the bounded-support identification does not account for such edges.
