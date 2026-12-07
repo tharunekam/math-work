@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Real.Basic
+import Mathlib.Order.Monotone.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 noncomputable section
 
@@ -192,3 +199,5 @@ theorem exists_fractional_square_root (g : ℕ → ℝ) (hg : g 0 = 1)
       linarith [hc n, hd']
 
 end Erdos66FractionalRoot
+
+#print axioms Erdos66FractionalRoot.exists_fractional_square_root
