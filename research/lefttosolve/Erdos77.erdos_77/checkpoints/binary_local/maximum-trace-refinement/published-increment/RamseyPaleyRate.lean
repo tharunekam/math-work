@@ -65,14 +65,15 @@ theorem rational_rate (s n : Nat) (W : Nat → Nat → Nat)
       (5*9929^2+2*149^2*9929:Int)^s := by
     rw [tensor_dot, ← prod_constant]
     exact prod_congr (fun _ _ => (sum_dot _ _).trans Erdos77PaleyHandle.finite_gram_certificate.1)
-  have pos : 0 < (9929:Int)^s := Int.pow_pos (by decide) s
+  have pos : 0 < (9929:Int)^s := Int.pow_pos (by decide : 0 < (9929:Int))
   have raw := orthogonal_handle_count (cube s) n (fun a => tensor s (v a)) (tensor s h)
     ((9929:Int)^s) ((9929*149:Int)^s) ((5*9929^2+2*149^2*9929:Int)^s) pos orth projection norm
   have hnorm : (5*9929^2+2*149^2*9929:Int) = 9929*94047 := by decide
   have hnum : (22201:Int) = 149*149 := by decide
   rw [hnorm, Int.mul_pow, Int.mul_pow] at raw
   rw [hnum,Int.mul_pow]
-  by_contra bad
+  apply Decidable.byContradiction
+  intro bad
   have hlt : (94047:Int)^s < (n:Int)*(149^s*149^s) := by omega
   have hh := Int.mul_lt_mul_of_pos_left hlt (Int.mul_pos pos pos)
   simp only [Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at raw hh

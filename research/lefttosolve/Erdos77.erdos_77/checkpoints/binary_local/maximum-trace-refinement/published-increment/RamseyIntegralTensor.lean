@@ -1,4 +1,5 @@
 prelude
+import Init.Data.Int.Pow
 import RamseyIntegralOrthogonality
 
 namespace Erdos77IntegralTensor
@@ -61,7 +62,7 @@ theorem prod_congr {s : Nat} {f g : Nat → Int} (h : ∀ j, j<s → f j=g j) :
 
 theorem prod_constant (s : Nat) (c : Int) : prod s (fun _ => c)=c^s := by
   induction s with
-  | zero => rfl
+  | zero => exact (Int.pow_zero c).symm
   | succ s ih => rw [prod,ih,Int.pow_succ,Int.mul_comm]
 
 theorem prod_zero_of_at (s j : Nat) (hj : j<s) (f : Nat → Int) (hz : f j=0) :

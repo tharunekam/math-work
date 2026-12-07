@@ -1,4 +1,5 @@
 prelude
+import Init.Data.AC
 import RamseyTripleEnergy
 
 namespace Erdos77IntegralPacking
@@ -56,17 +57,23 @@ theorem orthogonal_handle_count {ι} (q : QuadSum ι) (n : Nat) (a : Nat → ι 
   have nonneg := q.sq r
   have expand (x : ι) : r x*r x =
       D*(D*(h x*h x)) + ((-D)*(M*(h x*s x)) + ((-D)*(M*(h x*s x)) + M*(M*(s x*s x)))) := by
-    simp only [r, Int.sub_eq_add_neg, Int.mul_add, Int.add_mul, Int.mul_neg, Int.neg_mul,
-      Int.neg_neg, Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    simp only [r, Int.sub_eq_add_neg, Int.mul_add, Int.mul_neg,
+      Int.neg_neg, Int.mul_left_comm, Int.mul_comm]
     omega
   rw [show (fun x => r x*r x) = _ from funext expand] at nonneg
   simp only [q.add,q.scale] at nonneg
   change 0 ≤ D*(D*dot q h h) + ((-D)*(M*dot q h s) + ((-D)*(M*dot q h s) + M*(M*dot q s s))) at nonneg
   rw [norm,hs,hn] at nonneg
-  by_contra bad
+  apply Decidable.byContradiction
+  intro bad
   have less : D*H < (n:Int)*(M*M) := by omega
   have mult := Int.mul_lt_mul_of_pos_left less hD
-  simp only [Int.neg_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at mult nonneg
+  have e1 : (-D)*(M*((n:Int)*M)) = -(D*((n:Int)*(M*M))) := by
+    rw [Int.neg_mul]
+    congr 1
+    ac_rfl
+  have e2 : M*(M*((n:Int)*D)) = D*((n:Int)*(M*M)) := by ac_rfl
+  rw [e1,e2] at nonneg
   omega
 
 end Erdos77IntegralPacking

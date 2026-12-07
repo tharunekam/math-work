@@ -14,13 +14,81 @@ def inRow (p : Fin 10) (x : Fin 5) : Bool :=
 def rectangle (p q : Fin 10) (z x : Fin 5) : Bool :=
   inRow p x && inRow q (2*x+z)
 
+private def uniqueAt (p : Fin 10) : Prop := ∀ (q : Fin 10) (z x y : Fin 5),
+  rectangle p q z x = true → rectangle p q z y = true → x=y
+
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
-theorem one_per_checksum : ∀ (p q : Fin 10) (z x y : Fin 5),
-    rectangle p q z x = true → rectangle p q z y = true → x=y := by
-  unfold rectangle inRow
+private theorem uniqueAt0 : uniqueAt 0 := by
+  unfold uniqueAt rectangle inRow
   rw [exact_actual_rows]
   decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt1 : uniqueAt 1 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt2 : uniqueAt 2 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt3 : uniqueAt 3 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt4 : uniqueAt 4 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt5 : uniqueAt 5 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt6 : uniqueAt 6 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt7 : uniqueAt 7 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt8 : uniqueAt 8 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem uniqueAt9 : uniqueAt 9 := by
+  unfold uniqueAt rectangle inRow
+  rw [exact_actual_rows]
+  decide +kernel
+
+theorem one_per_checksum (p : Fin 10) : uniqueAt p :=
+  Fin.cases uniqueAt0 (Fin.cases uniqueAt1 (Fin.cases uniqueAt2 (Fin.cases uniqueAt3 (Fin.cases uniqueAt4 (Fin.cases uniqueAt5 (Fin.cases uniqueAt6 (Fin.cases uniqueAt7 (Fin.cases uniqueAt8 (Fin.cases uniqueAt9 (fun i => Fin.elim0 i)))))))))) p
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
