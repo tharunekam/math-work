@@ -1,0 +1,119 @@
+{
+  "canonical_commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+  "fleet_commit": "8ca6993a9a006f69b544e6b4b966c69638c7241c",
+  "evidence_commit": "c8a90cb48f9525fed832f53f9d834c98d1003ddb",
+  "targets": [
+    "Erdos132.CircleDifferences.place_distance",
+    "Erdos132.CircleDifferences.place_surjective_on_circle",
+    "Erdos132.CircleDifferences.realize_subset",
+    "Erdos132.CircleDifferences.canonical_multiplicity_le_row",
+    "Erdos132.CircleDifferences.contained_in_regular_polygon"
+  ],
+  "modules": [
+    {
+      "name": "IncidenceBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "imports": []
+    },
+    {
+      "name": "CircleIncidence",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "imports": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "checkout": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "SeparatedCircles",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "TwoRingGeometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "name": "RegularRingCoordinates",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCoordinates.lean",
+      "blob": "e51c78246ae0b9c6fe0185a493f44c4302fa469f",
+      "imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "name": "CircleDifferenceRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-effective/CircleDifferenceRows.lean",
+      "blob": "eb37380d4ecf32c41e1a90cb7bc3c7982ee2c77e",
+      "imports": []
+    },
+    {
+      "name": "CircleRegularHost",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-host/CircleRegularHost.lean",
+      "blob": "781c1bfd4ebed961715c6ac885108062ed83aed3",
+      "imports": [
+        "CircleDifferenceRows"
+      ]
+    },
+    {
+      "name": "CirclePhysicalChords",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-host/CirclePhysicalChords.lean",
+      "blob": "ab0155a058997b5950f2621d0b790149202b637d",
+      "imports": [
+        "CircleDifferenceRows"
+      ]
+    },
+    {
+      "name": "CirclePlaneMultiplicity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-plane/CirclePlaneMultiplicity.lean",
+      "blob": "05222d187a22f228fa1f5ffdbfba3297578c1365",
+      "imports": [
+        "CirclePhysicalChords",
+        "RegularRingCoordinates"
+      ]
+    },
+    {
+      "name": "CirclePlaneHost",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-plane/CirclePlaneHost.lean",
+      "blob": "6d8bfdc2de42977231a1ce343757e7d465b61f25",
+      "imports": [
+        "CircleRegularHost",
+        "CirclePlaneMultiplicity"
+      ]
+    }
+  ]
+}
