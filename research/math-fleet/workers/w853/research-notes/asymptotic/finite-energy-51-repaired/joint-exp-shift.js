@@ -1,0 +1,3 @@
+"use strict";
+function adapt(sources){const out={...sources},key='medium-primitive-54.js',marker='const endpoint=max(independent,down(add(normalized,mul(floor,residual))));';if(out[key].split(marker).length!==2)throw Error('joint expression');out[key]=out[key].replace(marker,`const x0=mul(low,sub(gain,q(1,256))),ex0=explow(x0,6),br=add(normalized,mul(floor,sub(residual,x0)));const endpoint=max(independent,down(add(normalized,mul(floor,residual))),le(0,br)?down(mul(ex0,br)):q(0));`);return out;}
+module.exports={adapt};

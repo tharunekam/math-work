@@ -1,0 +1,2 @@
+"use strict";
+function adapt(sources){const out={...sources},o="mul(q(1,4),dumb(a,b,v),invN)",f="mul(dumb(a,b,v),invN)";let count=0;for(const k of Object.keys(out)){if(!out[k].includes("function dumb(a,b,v)"))continue;if(out[k].split(o).length!==2)throw Error("dumbbell source "+k);out[k]=out[k].replace(o,f);count++;}if(!count)throw Error("no connected dumbbell");return out;}module.exports={adapt};
