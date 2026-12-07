@@ -8,16 +8,8 @@ open scoped Topology
 
 theorem timePair_separated {r : ℝ} (positive : 0 < r) :
     Hierarchy.timePair r ∈ WilsonFamily.separated 2 := by
-  have leftTime : time ((Hierarchy.timePair r) 0) = -(r/2) := by
-    first
-    | rfl
-    | simp only [time,Hierarchy.timePair,WithLp.ofLp_toLp,Fin.snoc_last]
-      exact Fin.append_left (fun _ : Fin 1 => -(r/2)) (fun _ : Fin 1 => r/2) (0 : Fin 1)
-  have rightTime : time ((Hierarchy.timePair r) 1) = r/2 := by
-    first
-    | rfl
-    | simp only [time,Hierarchy.timePair,WithLp.ofLp_toLp,Fin.snoc_last]
-      exact Fin.append_right (fun _ : Fin 1 => -(r/2)) (fun _ : Fin 1 => r/2) (0 : Fin 1)
+  have leftTime : time ((Hierarchy.timePair r) 0) = -(r/2) := rfl
+  have rightTime : time ((Hierarchy.timePair r) 1) = r/2 := rfl
   have ne : (Hierarchy.timePair r) 0 ≠ (Hierarchy.timePair r) 1 := by
     intro eq
     have e := congrArg time eq
