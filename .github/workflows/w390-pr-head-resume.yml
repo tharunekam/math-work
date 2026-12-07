@@ -49,8 +49,8 @@ jobs:
       - name: Download the exact partial archive and authenticate its cursor
         env:
           GH_TOKEN: ${{ github.token }}
-          JOURNAL_ID: ${{ inputs.journal_id }}
-          JOURNAL_SHA256: ${{ inputs.journal_sha256 }}
+          JOURNAL_ID: ${{ github.event_name == 'push' && '16017777825' || inputs.journal_id }}
+          JOURNAL_SHA256: ${{ github.event_name == 'push' && 'e2d7db9c245e25842fe4e9c4c997d3da00e570ecd25f3aca4950f44b64108b11' || inputs.journal_sha256 }}
         run: |
           set -euo pipefail
           mkdir -p native

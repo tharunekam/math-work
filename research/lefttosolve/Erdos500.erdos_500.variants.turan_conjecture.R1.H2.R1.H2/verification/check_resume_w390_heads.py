@@ -1,5 +1,8 @@
 """Deterministic regressions for the immutable-version census continuation."""
 import argparse
+import io
+import os
+from unittest.mock import patch
 from copy import deepcopy
 import importlib.util
 from pathlib import Path
@@ -97,6 +100,45 @@ def run(c):
     bad_page=Fake([page([node(1,state="MERGED")])])
     rejects(lambda:c.scan_page(c.first_state(seed),seed,bad_page,cache,later))
     ok("state mismatch cannot enter a fresh roster")
+    # The live job returned HTTP 200 with this execution error and no GraphQL data.
+    shared = c.load_shared(Path(c.__file__).with_name("pr_head_paths.py"))
+    message = ("Something went wrong while executing your query on 2026-12-07T00:29:46Z. "
+               "Please include `D80A:2AA887:244D8A0:2762E3D:6B15FDF1` when reporting this issue.")
+    temporary = {"errors": [{"message": message}]}
+    denied = {"message": "Resource not accessible by integration", "type": "FORBIDDEN"}
+    positive = {"path": c.PATH, "oid": k}
+    valid = {"data": {"repository": {"h0": {"oid": h, "candidate": None},
+                                      "h1": {"oid": j, "candidate": positive}},
+                      "rateLimit": {"remaining": 300}}}
+    def check_responses(payloads, delays, expected=None, error_text=None):
+        remote = c.Remote(shared, 3)
+        responses = [io.BytesIO(json.dumps(p).encode()) for p in payloads]
+        with patch.dict(os.environ, {"GH_TOKEN": "synthetic"}), \
+             patch.object(c, "urlopen", side_effect=responses) as fetch, \
+             patch.object(remote, "wait") as wait:
+            if error_text is None:
+                assert remote.lookup([h, j]) == expected
+            else:
+                try:
+                    remote.lookup([h, j])
+                except RuntimeError as exc:
+                    assert error_text in str(exc)
+                else:
+                    raise AssertionError("unverified GraphQL response was accepted")
+            assert len(fetch.call_args_list) == len(payloads)
+            bodies = [call.args[0].data for call in fetch.call_args_list]
+            assert all(body == bodies[0] for body in bodies)
+            assert json.loads(bodies[0])["variables"] == {"path": c.PATH, "h0": h, "h1": j}
+            assert [call.args[0] for call in wait.call_args_list] == [0] + delays
+    check_responses([temporary, dict(temporary, data=None), valid], [1, 2],
+                    expected={h: None, j: k})
+    ok("replays exact immutable lookup after server error and validates both outcomes")
+    check_responses([temporary] * 5, [1, 2, 4, 8], error_text=message)
+    ok("persistent no-data execution error preserves its diagnostic after the retry limit")
+    check_responses([{"errors": temporary["errors"] + [denied]}], [], error_text="no data")
+    ok("mixed authorization and server errors do not trigger the execution retry")
+    check_responses([dict(valid, errors=temporary["errors"])], [], error_text="file query")
+    ok("partial data with an unidentified error stays rejected")
     return tested
 
 if __name__=="__main__":

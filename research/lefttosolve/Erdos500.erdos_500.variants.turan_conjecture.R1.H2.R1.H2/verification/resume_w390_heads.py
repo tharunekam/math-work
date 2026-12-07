@@ -136,6 +136,19 @@ def first_state(seed):
     return {"stage":"open_suffix","cursor":seed["last_complete_page"]["next"]["endCursor"],
             "page":0,"since":seed["controls"]["started_utc"],"update_floor":None}
 
+def transient_execution_error(payload):
+    """GitHub can report an execution failure with HTTP 200 and no data."""
+    if not isinstance(payload, dict) or payload.get("data") is not None:
+        return False
+    errors = payload.get("errors")
+    return isinstance(errors, list) and bool(errors) and all(
+        isinstance(error, dict)
+        and error.get("type") in (None, "INTERNAL")
+        and isinstance(error.get("message"), str)
+        and error["message"].startswith("Something went wrong while executing your query on ")
+        for error in errors
+    )
+
 class OutOfTime(Exception):
     pass
 
@@ -169,6 +182,9 @@ class Remote:
             except (TimeoutError, URLError):
                 if i==4:
                     raise
+                self.wait(2**i)
+                continue
+            if i < 4 and transient_execution_error(payload):
                 self.wait(2**i)
                 continue
             data=self.s.response_data(payload,doc,args)

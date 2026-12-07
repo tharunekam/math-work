@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/agent/.codex/skills/remote-skills/.tmp-w863-kernel-cache.k3dQHEbs/w390-single-resume-47699664824/check_resume_w390_heads.py", line 151, in <module>
+    print(json.dumps({"status":"passed","cases":run(m)}))
+                                                ^^^^^^
+  File "/home/agent/.codex/skills/remote-skills/.tmp-w863-kernel-cache.k3dQHEbs/w390-single-resume-47699664824/check_resume_w390_heads.py", line 133, in run
+    check_responses([temporary, dict(temporary, data=None), valid], [1, 2],
+  File "/home/agent/.codex/skills/remote-skills/.tmp-w863-kernel-cache.k3dQHEbs/w390-single-resume-47699664824/check_resume_w390_heads.py", line 120, in check_responses
+    assert remote.lookup([h, j]) == expected
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.codex/skills/remote-skills/.tmp-w863-kernel-cache.k3dQHEbs/w390-single-resume-47699664824/resume_w390_heads.py", line 189, in lookup
+    data=self.get(self.s.batch_query(len(heads)),args)["repository"]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.codex/skills/remote-skills/.tmp-w863-kernel-cache.k3dQHEbs/w390-single-resume-47699664824/resume_w390_heads.py", line 174, in get
+    data=self.s.response_data(payload,doc,args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.codex/skills/remote-skills/.tmp-w863-kernel-cache.k3dQHEbs/w390-single-resume-47699664824/pr_head_paths.py", line 70, in response_data
+    raise RuntimeError("GraphQL returned no data: " + json.dumps(reported_errors(payload))[:2400])
+RuntimeError: GraphQL returned no data: [{"message": "Something went wrong while executing your query on 2026-12-07T00:29:46Z. Please include `D80A:2AA887:244D8A0:2762E3D:6B15FDF1` when reporting this issue."}]
