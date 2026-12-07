@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w9061562]
     paths:
       - 'research/math-fleet/workers/w9061562/runs/erdos66/formal/core/*.lean'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/formal/registered/*.lean'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*.py'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*.js'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*-replay.json'
@@ -21,7 +22,7 @@ jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -90,15 +91,39 @@ jobs:
                   raise SystemExit(f"{script} disagrees with {expected}")
               print(f"{script} reproduced {expected}")
           PY
-      - name: Check the antidiagonal count against pinned Mathlib
+      - name: Check the ordered antidiagonal and optional bridges in the registered project
         shell: bash
         run: |
           set -euo pipefail
-          mathlib_dir="$RUNNER_TEMP/erdos66-mathlib"
-          pin=0df444a360eaa60ab8c11dca51a86af692955474
-          git init "$mathlib_dir"
-          git -C "$mathlib_dir" fetch --depth=1 https://github.com/leanprover-community/mathlib4.git "$pin"
-          git -C "$mathlib_dir" checkout --detach FETCH_HEAD
-          cd "$mathlib_dir"
-          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Finset/NatAntidiagonal.lean Mathlib/Data/Finset/Prod.lean
-          lake env lean -j1 -DwarningAsError=true "$GITHUB_WORKSPACE/research/math-fleet/workers/w9061562/runs/erdos66/formal/core/PairCount.lean"
+          project_dir="$RUNNER_TEMP/erdos66-formal"
+          source_dir="$GITHUB_WORKSPACE/research/math-fleet/workers/w9061562/runs/erdos66/formal"
+          formal_pin=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git init "$project_dir"
+          git -C "$project_dir" fetch --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$formal_pin"
+          git -C "$project_dir" checkout --detach FETCH_HEAD
+          cd "$project_dir"
+          test "$(git rev-parse HEAD)" = "$formal_pin"
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          packages = json.loads(Path("lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "0df444a360eaa60ab8c11dca51a86af692955474"
+          PY
+          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.NatAntidiagonal Mathlib.Data.Finset.Prod Mathlib.RingTheory.PowerSeries.Basic
+          lake build FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
+          cp "$source_dir/core/PairCount.lean" "$source_dir/registered/"*.lean .
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH=".:${LEAN_PATH:-}"
+            compile() {
+              sha256sum "$1.lean"
+              lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1.olean" "$1.lean" && test -s "$1.olean"
+            }
+            compile PairCount
+            failed=0
+            for name in RegisteredPairCount SmallSumset; do
+              if ! compile "$name"; then failed=1; fi
+            done
+            exit "$failed"
+          '
