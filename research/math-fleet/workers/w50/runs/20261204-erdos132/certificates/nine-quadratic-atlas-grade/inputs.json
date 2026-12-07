@@ -1,0 +1,514 @@
+[
+  {
+    "name": "OMAStatements.S_erdos_132",
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "fd56bd4e7fe6894aac9b412cd5ccce3ece352e42",
+    "path": "statements/erdos-132.lean",
+    "original_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+    "sha256": "5e1d418f1ae8bb7d965320dbabcf386d72b0a67a93e68ead22095fcb5109dc70",
+    "stage": "prerequisite",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": []
+  },
+  {
+    "name": "CollinearRare",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+    "imports": [
+      "OMAStatements.S_erdos_132"
+    ],
+    "audit": [
+      "line_coordinate",
+      "ordered_edges_le_twice_pred",
+      "multiplicity_le_pred",
+      "rare_eq_realized",
+      "pred_card_le_rare"
+    ],
+    "sha256": "94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971",
+    "stage": "new"
+  },
+  {
+    "name": "FrequencyBudget",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+    "imports": [
+      "CollinearRare"
+    ],
+    "audit": [
+      "frequent_budget",
+      "distinct_lt_rare_add_half"
+    ],
+    "sha256": "18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b",
+    "stage": "new"
+  },
+  {
+    "name": "OddRareMass",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OddRareMass.lean",
+    "imports": [
+      "FrequencyBudget"
+    ],
+    "audit": [
+      "weighted_rare_budget",
+      "odd_rare_mass",
+      "odd_sparse_distance"
+    ],
+    "sha256": "b6c0de2e9732c3957bb99886859371b15deb8aa1d97244272c1b26d8abc3c9f9",
+    "stage": "new"
+  },
+  {
+    "name": "QuadraticObserverGeometry",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "descriptor",
+      "change_linear_parameter"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/QuadraticObserverGeometry.lean",
+    "sha256": "f5711cf9463be62b7796a697a89be26e6b4243ea3fded8cb7540c35682cff69b",
+    "stage": "new"
+  },
+  {
+    "name": "QuadraticObserverFibre",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "unique_lift",
+      "common_root_lift",
+      "separate_by_palette"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/QuadraticObserverFibre.lean",
+    "sha256": "07db7954ba1d617c84c43b8b751be0f6f8700b0363f2da2fc01467a0d72883ef",
+    "stage": "new"
+  },
+  {
+    "name": "HighWidthTwentyOne",
+    "imports": [
+      "OddRareMass"
+    ],
+    "audit": [
+      "eleven_labels_many_rare"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/HighWidthTwentyOne.lean",
+    "sha256": "14e928532bd3ea15d8efcb587a2d2068f306665091f7dbe4bb5e3a82de269fcf",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPageCore",
+    "imports": [
+      "Init.Data.List.Lemmas",
+      "Init.Data.Array.Lemmas"
+    ],
+    "audit": [
+      "checked_sublist",
+      "local_bound"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ResidualPageCore.lean",
+    "sha256": "35de3dd35a8f57090a43ec8474378895bc03f528ee2115558af5a53ccf7f2223",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPageBindings",
+    "imports": [
+      "ResidualPageCore"
+    ],
+    "audit": [
+      "forward"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ResidualPageBindings.lean",
+    "sha256": "60b0845fe1694281852d8742bd7b97d5c6fec23773dd7a8a1727ed8cd3074e43",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas004b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas004b0.lean",
+    "sha256": "3d1cffce859a92844eae2af2f91f79901633ef8e914e49fb27bae6427b15e9e1",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas008b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas008b0.lean",
+    "sha256": "4ea4b950e5789f557a1d23c2bd4dc55fe8f1fc68b976cd844f1e8c2fdd57dbf1",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas014b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas014b0.lean",
+    "sha256": "f0674374864f948a6451c3543da48f02168e6c151839a0177884b1966ecaae31",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas019b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas019b0.lean",
+    "sha256": "067b2a0dbf722607aa2126daf61c76180e9d67c3dcb4bf23f895ba7613aab456",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas020b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas020b0.lean",
+    "sha256": "92733a43295de21eebf05d38108a04039545dbfc18c708595b7ad4b3d62dfcae",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas020b1",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas020b1.lean",
+    "sha256": "97a5dc1026a17c48d401f0dae48be517fa04ec6e53578e2953c75990da3696ff",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas025b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas025b0.lean",
+    "sha256": "8dca6cec47318c52c7c3690cbc82267b3b8246e04eb27d2ab420e726609e8034",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas037b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32",
+      "checked40"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas037b0.lean",
+    "sha256": "83ca5e5db6e85c1bf1ad6c4630c276013fbdcb373a6389c9abc42fb72ea7086c",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas060b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas060b0.lean",
+    "sha256": "14ca746f1746583c7bd129eed1f7473847546923fa29e056763c0d53462f899c",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas062b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas062b0.lean",
+    "sha256": "3846e5e0beeaaedb94f6e0a9b300411221cd66cb3de43f05b48cc7e062227b3f",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas063b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32",
+      "checked40",
+      "checked48",
+      "checked56",
+      "checked64",
+      "checked72",
+      "checked80",
+      "checked88",
+      "checked96",
+      "checked104",
+      "checked112",
+      "checked120",
+      "checked128",
+      "checked136",
+      "checked144",
+      "checked152",
+      "checked160",
+      "checked168",
+      "checked176",
+      "checked184",
+      "checked192",
+      "checked200",
+      "checked208",
+      "checked216",
+      "checked224",
+      "checked232",
+      "checked240",
+      "checked248",
+      "checked256",
+      "checked264",
+      "checked272",
+      "checked280",
+      "checked288"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas063b0.lean",
+    "sha256": "65e6af9f01734e7ef849c6e5940e9c131aa19f01bff1c5cae2101f15508d55e1",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas066b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas066b0.lean",
+    "sha256": "6a1c12100fb316286dbab4f1a7202b80f3af36ebed50e76bfdc4eb86e8933ee1",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas068b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32",
+      "checked40"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas068b0.lean",
+    "sha256": "b84ef924a6105b4edd434a68480586167fafc3090695ac1ac956874e2b9c4809",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas076b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas076b0.lean",
+    "sha256": "9cf5d5fab8c7f4984b9e69ad1635982c803bf41acff40fcbef8474312cdab578",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas095b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas095b0.lean",
+    "sha256": "4e1691029ccc9320825b63d6f592a5f037634291bb1ce326d6c4684a643ee5fe",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas123b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas123b0.lean",
+    "sha256": "80577c4acfe355ff61f7f392d705c0b6d13e6cedd8dd4ed8dee3f3e59ca08483",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas139b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32",
+      "checked40"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas139b0.lean",
+    "sha256": "fa803847d5b6f6a68214b52a35e9da10a91aed4d89c2dec7f67698b044aea268",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas153b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas153b0.lean",
+    "sha256": "c3489bb9ae7ff781db5e6de707760c2763c62a5d0c3212d4b9611731e4dad33d",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas174b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32",
+      "checked40"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas174b0.lean",
+    "sha256": "3a96410be31ce23cfd6d45d3da27645d541a0c35255c431c6c55b48e7c3902f9",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas219b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas219b0.lean",
+    "sha256": "e047dd257a4821ee4b1f032154770d145e0f6d7d5f79de0bc713638e86d53f08",
+    "stage": "new"
+  },
+  {
+    "name": "NineAtlas226b0",
+    "imports": [
+      "ResidualPageBindings"
+    ],
+    "audit": [
+      "shape",
+      "checked0",
+      "checked8",
+      "checked16",
+      "checked24",
+      "checked32",
+      "checked40"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/nine-labels/kernel/NineAtlas226b0.lean",
+    "sha256": "32805555fa8c23072f1cc151b62e95d8e2952dbb1e56162d9e082be8dedc7394",
+    "stage": "new"
+  }
+]
