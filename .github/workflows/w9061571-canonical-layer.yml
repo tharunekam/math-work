@@ -57,8 +57,8 @@ jobs:
               assert re.fullmatch(r"[0-9a-f]{40}", m[key]), key
           assert re.fullmatch(r"[0-9a-f]{64}", m["source_sha256"])
           assert m["path"] == "proofs/" + os.environ["TARGET"] + ".lean"
-          assert m["source_blob"] == "87a7bebf7bcd30ddc8b2aa95197aa499ca725b41"
-          assert m["source_sha256"] == "580682fcd6a1581bc946ceb39f00b1f92adb3ba56a09af0965909db36e5cdb4d"
+          assert m["source_blob"] == "7b91ea1b335f2a0e240b52ec0f293d5683792061"
+          assert m["source_sha256"] == "0d3106bd1b1df1e2a722ce10830ecc6ec8f7f7dda457ea6ec2568e2e40286e00"
           assert m["parent_blob"] == os.environ["PARENT_BLOB"]
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               for key in ("base", "head"):

@@ -38,15 +38,15 @@ def main():
     assert platform.system() == "Darwin"
     assert platform.machine() == "x86_64"
     checker = canonical / "tools/check.sh"
-    original_checker = "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e"
+    original_checker = "811104a5e4640936c6756b6af84cebb84c13f9bc"
     assert git(canonical, "hash-object", str(checker)) == original_checker
     assert git(formal, "rev-parse", "HEAD") == os.environ["FORMAL"]
     mathlib = formal / ".lake/packages/mathlib"
     assert git(mathlib, "rev-parse", "HEAD") == os.environ["MATHLIB"]
     source = canonical / os.environ["ITEM"]
-    assert git(canonical, "hash-object", str(source)) == "87a7bebf7bcd30ddc8b2aa95197aa499ca725b41"
+    assert git(canonical, "hash-object", str(source)) == "7b91ea1b335f2a0e240b52ec0f293d5683792061"
     assert hashlib.sha256(source.read_bytes()).hexdigest() == (
-        "580682fcd6a1581bc946ceb39f00b1f92adb3ba56a09af0965909db36e5cdb4d"
+        "0d3106bd1b1df1e2a722ce10830ecc6ec8f7f7dda457ea6ec2568e2e40286e00"
     )
 
     environment = os.environ.copy()
@@ -121,7 +121,7 @@ def main():
     }
     write_json(result / "execution.json", execution)
     assert execution["checker_worktree_blob_after"] == original_checker
-    assert execution["source_worktree_blob_after"] == "87a7bebf7bcd30ddc8b2aa95197aa499ca725b41"
+    assert execution["source_worktree_blob_after"] == "7b91ea1b335f2a0e240b52ec0f293d5683792061"
     assert execution["formal_commit_after"] == os.environ["FORMAL"]
     assert execution["mathlib_commit_after"] == os.environ["MATHLIB"]
     print(json.dumps(execution))
