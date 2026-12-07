@@ -765,7 +765,7 @@ open FourTermInterval FourTermInterval.Capped FourTermInterval.Extrema
 open Erdos142Interval90.RankedTails Erdos142Interval90.TwoBlockCensus
 open Erdos142Interval90.PhysicalDecision Erdos142Interval90.TruthColumns
 
-abbrev caps : List Nat := [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,17,17,18,18,18,19,20,20,20,21,21,21,22,22,22,23,23]
+abbrev caps : List Nat := [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14]
 
 def upper (n board : Nat) : Nat := min (bound caps n) (count board.testBit 0 n)
 
