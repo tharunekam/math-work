@@ -1,7 +1,7 @@
 {
   "formal_status": "RESEARCH_KERNEL_PENDING",
   "target": "Fleet687.Rosser.ChargedBand.model_bounds",
-  "statement": "For any finite ordered family of prime bands with given mass and first-cut rank, the positive backward recurrence bounds the actual normalized Rosser boundary.",
+  "statement": "For every valid ordered family of the 509 charged bands at level 1229, the ordinary integer root identity (30358820,25214538) at precision 2^25 bounds the lower and upper normalized Rosser boundary errors by those numerators over 33554432.",
   "numerical_reproduction": "node replay-model.mjs",
   "canonical": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -1141,6 +1141,49 @@
       "expected_reports": 2,
       "sha256": "03b05a46edd305e0a655e621de8e6fb04e6709ec753833c92aa10021d835659a",
       "git_blob": "7e2352963d1e0b591fec94ae94b6e62813e3c0ad"
+    },
+    "HornerLink": {
+      "source": "research/rosser-band-model/HornerLink.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.factorial_as_horner",
+        "Fleet687.Rosser.HornerBound.full_integer_update",
+        "Fleet687.Rosser.HornerBound.integerTail_as_fold",
+        "Fleet687.Rosser.HornerBound.original_cell"
+      ],
+      "expected_reports": 4,
+      "sha256": "c49fe38e060355dc0db03b92e7b59c2fbbf37a22515076bb59c1c2ed1900a9ae",
+      "git_blob": "0cc27f165892980af90545694a761f99bd0f197f"
+    },
+    "HornerGate": {
+      "source": "research/rosser-band-model/HornerGate.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.original_first_rank",
+        "Fleet687.Rosser.HornerBound.opposite_gate",
+        "Fleet687.Rosser.HornerBound.after_bit",
+        "Fleet687.Rosser.HornerBound.rank_at_capped_cost"
+      ],
+      "expected_reports": 4,
+      "sha256": "881dd340e79cd681c844f7a9019a068916c001d418de6bbf9b4e86956639416a",
+      "git_blob": "31ea853c237d8bcfd87e5753724b4df57f2dc765"
+    },
+    "HornerTable": {
+      "source": "research/rosser-band-model/HornerTable.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.table_step",
+        "Fleet687.Rosser.HornerBound.table_chain"
+      ],
+      "expected_reports": 2,
+      "sha256": "68e7a6c8d6f06d4f42fd287d956ce9fafbe00b498e9e73e7d99fa96e975f34a7",
+      "git_blob": "dfca8a4c58549475107a9c6f0ca82977e1a31754"
+    },
+    "HornerEnvelope": {
+      "source": "research/rosser-band-model/HornerEnvelope.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.two_numerical_bounds"
+      ],
+      "expected_reports": 1,
+      "sha256": "8c10169ca3abe9123a3fb4ab1075185ba0e09dfa6ca09a19e73033a6a73a235c",
+      "git_blob": "48d7413019a3a6c8ef793f791005e976bda7c47d"
     }
   },
   "secondary_target": "Fleet687.Rosser.Horner.small_original_models",
@@ -1167,9 +1210,13 @@
     "BandRecurrence",
     "ChargedBandModel",
     "HornerCertificate",
-    "HornerBound"
+    "HornerBound",
+    "HornerLink",
+    "HornerGate",
+    "HornerTable",
+    "HornerEnvelope"
   ],
-  "expected_new_axiom_reports": 32,
+  "expected_new_axiom_reports": 43,
   "scientific_invariants": {
     "floor": "2^-96",
     "frontiers": [
@@ -1179,16 +1226,19 @@
     "proposed_global_exponent": "5/2",
     "global_kernel_acceptance": false
   },
-  "target_module": "ChargedBandModel",
+  "target_module": "HornerEnvelope",
   "secondary_module": "HornerCertificate",
   "roots": [
     "ExplicitWindow",
     "ChargedBandModel",
     "HornerCertificate",
-    "HornerBound"
+    "HornerBound",
+    "HornerEnvelope"
   ],
   "prior_fractional_source": "18d9d5045c586eb805fcbed11baa3a1a1dc3013b",
   "prior_fractional_run": 47836989988,
   "original_forward_wave": 47856887518,
-  "original_forward_integer_wave": 47857374371
+  "original_forward_integer_wave": 47857374371,
+  "original_band_model_wave": 47867352036,
+  "original_ground_horner_wave": 47870651368
 }
