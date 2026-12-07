@@ -19,7 +19,7 @@ jobs:
       - name: Read exact polynomial and subfield sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: f010d5518aecd5cc3b89cb2eaf7917772c900c87
+          ref: f0620a10d93226f0b30f6131773b509faf2b5c89
           path: evidence
           sparse-checkout: |
             research/math-fleet/workers/w50
@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           base="../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
           cp "$base/finite/PinnedGramCramer.lean" .
-          test "$(git hash-object PinnedGramCramer.lean)" = "6acd327bc8fd468a48240da92acd13601eb19472"
+          test "$(git hash-object PinnedGramCramer.lean)" = "cdf9419145cf283d05578ffd9c3b9dcd58e4f17c"
           sha256sum PinnedGramCramer.lean
           echo '+ lean -j1 -o PinnedGramCramer.olean PinnedGramCramer.lean'
           lean -j1 -o PinnedGramCramer.olean PinnedGramCramer.lean | tee pinned-cramer.log
