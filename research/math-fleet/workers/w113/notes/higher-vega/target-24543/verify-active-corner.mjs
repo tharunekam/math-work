@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {physicalAdj,verifySeedForest} from '../capacity-price-cones/generate-price-forest.mjs';
+import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
+import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs';
+import {originalPullChart} from './original-pull-chart.mjs';
+
+const raw=readFileSync(process.argv[2]);
+const blob=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
+assert.equal(blob,'0f108e0bbfa2239d325205013d581add6ff0a8dc');
+const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url)));
+const root=JSON.parse(raw),seed=read('price-forest.json'),example=read('active-box-102-8-6-input.json');
+const packet=read('active-box-102-8-6-proof.json'),expected=read('active-box-102-8-6-receipt.json');
+const A=physicalAdj(),P=weightPoly(A,24543);verifySeedForest(seed,A);
+assert.equal(root.index,packet.index);assert.deepEqual(example.path,packet.path);
+const {node,vertices,rootVertices,neighborMasks}=originalPullChart(seed,P,A,root,packet.path);
+assert.deepEqual(vertices,example.vertices);assert.deepEqual(neighborMasks,example.neighborMasks);
+assert.equal(node.pending,true);
+assert.equal(node.n,packet.tree.n);
+delete node.pending;Object.assign(node,packet.tree);
+const checked=verifyHardPricePacket({mask:24543,allowPending:true,cores:[root]},P,seed,A,{[seed.orbits[root.index]]:rootVertices});
+assert.deepEqual(checked,expected.containing_root);
+console.log(JSON.stringify({source_root_blob:blob,node:process.version,receipt:checked}));

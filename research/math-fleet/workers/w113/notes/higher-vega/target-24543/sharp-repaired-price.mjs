@@ -35,7 +35,7 @@ function rationalGreedyPortfolio(V,S,pol,y,raw) {
  return null;
 }
 
-export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null,onDual=null}={}) {
+export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null,onDual=null,activeColumnOracle=null,weightedSharpPolicies=null}={}) {
  const V=poly.vertices,N=V.length,n=poly.sites.length,idx=poly.sites.map((_,i)=>i),B=blocks(poly,adj),S=V.map(v=>v.reduce((s,x)=>s+x)),table=new Map();
  function mass(m){if(!table.has(m))table.set(m,Int32Array.from(V,v=>v.reduce((s,x,j)=>s+x*(m>>j&1),0)));return table.get(m);}
  const pol=[],signatures=new Set();
@@ -63,7 +63,12 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedP
  const y=z.x.map((t,i)=>[cols[i],t/z.val]).filter(t=>t[1]>1e-9);
  if(1/z.val>1+1e-8){const ranking=pol.map((_,k)=>[k,rows.reduce((s,r,j)=>s+z.dual[j]*price(r)[k]/z.val,0)]).sort((a,b)=>a[1]-b[1]);
  const choices=ranking.filter(([k,c])=>!colSet.has(k)&&c<1/z.val-1e-8).slice(0,7);if(!choices.length){
-   if(onDual)onDual(rows.flatMap((row,j)=>z.dual[j]>1e-8?[{i:Math.floor(row/N),j:row%N,weight:z.dual[j]/z.val}]:[]));
+   const dual=rows.flatMap((row,j)=>z.dual[j]>1e-8?[{i:Math.floor(row/N),j:row%N,weight:z.dual[j]/z.val}]:[]);
+   if(onDual)onDual(dual);
+   if(activeColumnOracle){
+    const newPolicies=activeColumnOracle({V,S,nb:B.nb,pol,ranking,dual,dualValue:1/z.val,sharpPolicies,weightedSharpPolicies});
+    if(newPolicies.length){for(const q of newPolicies){ac(pol.length);pol.push(q);}cache.clear();continue;}
+   }
    return {top:ranking.slice(0,32).map(t=>pol[t[0]])};
  }for(const [k] of choices)ac(k);continue;}
  const bad=[];function test(i,j){let u=0;for(const [k,w] of y)u+=w*raw(i,j,k);const v=25*u/(4*S[i]*S[j]);if(v>1+1e-8&&(bad.length<7||v>bad.at(-1)[0])){bad.push([v,i,j]);bad.sort((a,b)=>b[0]-a[0]);if(bad.length>7)bad.pop();}}
@@ -77,14 +82,16 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedP
  const coded=y.map(([k,w])=>[V.map((v,i)=>{let mask=0,partial=n;for(let j=0;j<n;j++){const d=pol[k].Y[i*n+j];if(d&&d===2*v[j])mask|=1<<j;else if(d)partial=j;}return 13*mask+partial;}),w]);const rec=rationalPhysical(poly,adj,coded);if(rec.terms)return {proof:rec};return {top:y.map(x=>pol[x[0]])};
  }return {top:[]};}
  let res=tryMaster();if(res.proof||!extended)return res.proof||null;
- if(!seedPolicies)for(const t of res.top||[])for(let s=1;s<=9;s++)insert(t.I,t.J,s);
+ if(!seedPolicies)for(const t of res.top||[])if(!t.physical)for(let s=1;s<=9;s++)insert(t.I,t.J,s);
  if(!seedPolicies)for(const I of B.max)for(const J of B.inds)if(!(I&J)&&idx.every(k=>(I>>k&1)||(J>>k&1)||(J&B.nb[k]))){for(const s of [0,1,4,6,7,8,9])insert(I,J,s);}
  if(!seedPolicies)res=tryMaster();
- if(res.proof || !sharpPolicies)return res.proof||null;
+ if(res.proof || (!sharpPolicies&&!weightedSharpPolicies))return res.proof||null;
  const tight=[];
  for(let i=0;i<N;i++){
+   const fixed=weightedSharpPolicies?.[V[i].join(',')];
+   if(fixed){tight.push([i,fixed,1]);continue;}
    const mask=V[i].reduce((m,x,k)=>m|((x>0)<<k),0);
-   const menu=sharpPolicies[mask];
+   const menu=sharpPolicies?.[mask];
    if(!menu)continue;
    const positive=V[i].filter(x=>x>0);
    if(positive.length===5&&positive.every(x=>x===positive[0]))tight.push([i,menu,positive[0]]);

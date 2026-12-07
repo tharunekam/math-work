@@ -9,6 +9,7 @@ import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs
 import {rootSharpPolicies} from './sharp-price-menu.mjs';
 import {quickPriceCone} from './sharp-repaired-price.mjs';
 import {priceByEdgeSubdivision} from './price-edge-subdivision.mjs';
+import {makeCornerOracle} from './active-corner-price.mjs';
 
 const [sourceFile,dest,depthText='1',chunkText='4']=process.argv.slice(2);
 const depth=Number(depthText),chunk=Number(chunkText);
@@ -27,6 +28,8 @@ const {sharpPolicies}=rootSharpPolicies(A,P,tree.I,tree.U);
 const bankFile=process.env.W113_PRICE_BANK;
 const seedLimit=Number(process.env.W113_PRICE_BANK_LIMIT||400);
 const edgeDepth=Number(process.env.W113_PRICE_EDGE_DEPTH||0);
+const physicalRounds=Number(process.env.W113_PRICE_CORNER_ROUNDS||0);
+assert.ok(Number.isSafeInteger(physicalRounds)&&physicalRounds>=0);
 assert.ok(Number.isSafeInteger(seedLimit)&&seedLimit>=0&&Number.isSafeInteger(edgeDepth)&&edgeDepth>=0);
 let seedPolicies=null;
 if(bankFile){
@@ -80,7 +83,8 @@ for(let at=0;at<queue.length;at++){
  if(idx.length>maxCorners)continue;
  const chart={sites:P.sites,vertices:idx.map(k=>V[k])};
  const pricing={extended:true,sharpPolicies,seedPolicies};
- const result=edgeDepth?priceByEdgeSubdivision(A,chart,{...pricing,maxDepth:edgeDepth}):quickPriceCone(A,chart,pricing);
+ let result=edgeDepth?priceByEdgeSubdivision(A,chart,{...pricing,maxDepth:edgeDepth}):quickPriceCone(A,chart,pricing);
+ if(!result&&physicalRounds)result=quickPriceCone(A,chart,{...pricing,activeColumnOracle:makeCornerOracle({rounds:physicalRounds,starts:4,sweeps:5})});
  if(result){
    if(parent===holder){delete tree.pending;delete tree.n;Object.assign(tree,result);}else parent[key]=result;
    dirty++;if(dirty>=chunk){save();dirty=0;}continue;
