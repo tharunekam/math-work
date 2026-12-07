@@ -1,0 +1,100 @@
+name: W47 sharp fourteen-divisor bounds and least prime factors
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-fourteen-least-factors.yml
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/LeastFactorsMathlib.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/CoreBoundedSelectedFactors.lean
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify each declaration with the pinned Lean kernel
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get Mathlib.Data.Nat.Prime.Defs
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export CATALOG="$GITHUB_WORKSPACE/source/research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals"
+          git -C "$GITHUB_WORKSPACE/source" rev-parse HEAD
+          mkdir -p "$RUNNER_TEMP/kernel"
+          lake env bash -eu -o pipefail <<'LEAN_CHECK'
+          cd "$RUNNER_TEMP/kernel"
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          lean_binary=$(elan which lean)
+          for unit in CoreResidueCover CoreResidualArithmetic CoreCandidateCatalog CoreDirectCoprimeRows CorePigeon CoreSmallObstruction CoreDivisorAvoidance CoreBoundedSelectedFactors CoreLeastDivisors CoreSmallTrial CoreRough53 LeastAt1070 FourteenSharpLower LeastFactorsMathlib; do
+            cp "$CATALOG/$unit.lean" .
+            python3 "$CATALOG/verify-one-pinned.py" "$PWD" "$unit" "$lean_binary"
+          done
+          python3 "$CATALOG/generate-least-factor-witnesses.py" "$PWD"
+          python3 "$CATALOG/build-least-witnesses.py" "$PWD" "$CATALOG/verify-one-pinned.py" "$lean_binary"
+          cp "$CATALOG/LeastPeriodicLower.lean" .
+          python3 "$CATALOG/verify-one-pinned.py" "$PWD" LeastPeriodicLower "$lean_binary"
+          LEAN_CHECK
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fourteen-factor-lean-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/kernel/*.receipt.json
+            ${{ runner.temp }}/kernel/*.failure.json
+  integer-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/analysis/divisor-window-optima
+          persist-credentials: false
+      - name: Independently replay both forbidden prefixes, both permitted predecessors, and the finite cutoffs
+        working-directory: research/math-fleet/workers/w47/runs/a154258/analysis/divisor-window-optima
+        run: |
+          set -euo pipefail
+          for parity_count in '0 124' '0 125' '1 127' '1 128'; do
+            read -r parity count <<< "$parity_count"
+            node verify-prime-cover.mjs 14 "$parity" "$count" | tee "$RUNNER_TEMP/prefix-$parity-$count.json"
+          done
+          python3 verify-least-factor-crt.py
+          python3 verify-fixed-prime-cover.py > "$RUNNER_TEMP/fixed-prime-prefixes.json"
+          node verify-finite-window.mjs 14 0 142131 > "$RUNNER_TEMP/finite-even.json"
+          node verify-finite-window.mjs 14 1 142132 > "$RUNNER_TEMP/finite-odd.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          tmp = Path(os.environ['RUNNER_TEMP'])
+          result = json.loads(Path('fourteen-sharp.json').read_text())
+          for parity, counts in ((0, (124, 125)), (1, (127, 128))):
+              for index, count in enumerate(counts):
+                  data = json.loads((tmp / f'prefix-{parity}-{count}.json').read_text())
+                  assert data['covered'] == (index == 0)
+          assert json.loads((tmp / 'finite-even.json').read_text()) == result['evenFinite']
+          assert json.loads((tmp / 'finite-odd.json').read_text()) == result['sharpOdd']['finite']
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fourteen-factor-arithmetic-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/prefix-*.json
+            ${{ runner.temp }}/finite-*.json
+            ${{ runner.temp }}/fixed-prime-prefixes.json
