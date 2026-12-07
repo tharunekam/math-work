@@ -75,9 +75,7 @@ theorem exists_anticomplete_pentagon_remainder {V : Type*} (G : SimpleGraph V)
       refine lt_of_le_of_ne (Finset.filter_subset _ S) ?_
       intro same
       apply omitted
-      change f 0 ∈ S.filter (outsidePentagon G f)
-      rw [same]
-      exact located 0
+      exact same.symm ▸ located 0
     obtain ⟨P,R,pairwise,contained,remainder,free⟩ :=
       exists_anticomplete_pentagon_remainder G U
     refine ⟨f :: P, R, List.pairwise_cons.mpr ⟨?_, pairwise⟩, ?_, ?_, free⟩
@@ -127,7 +125,9 @@ theorem uncovered_iff_leaf {k : ℕ} (P : List (Copy (cycleGraph 5) (graph k)))
       obtain ⟨f, hf, i, j, hij⟩ := covers x.1.1
       obtain ⟨b, image⟩ := five_cycle_core f
       have hblock : (f i).1.1 = x.1.1 :=
-        congrArg (fun y : Vertex k => y.1.1) hij
+        calc
+          (f i).1.1 = (markedPentagon x.1.1 j).1.1 := congrArg (fun y : Vertex k => y.1.1) hij
+          _ = x.1.1 := rfl
       have hb : (f i).1.1 = b := ((image (f i)).1 ⟨i, rfl⟩).1
       obtain ⟨l, hl⟩ := (image x).2 ⟨hblock.symm.trans hb, tag⟩
       exact (avoid f hf l hl).elim
