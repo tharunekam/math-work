@@ -54,13 +54,16 @@ theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
   have place0 : C.place N p 0 = 0 := by
     apply PiLp.ext
     intro a
-    simp [WilsonFamily.place,ZMod.valMinAbs_zero]
+    let n := (C.period p * C.denominator N).val
+    change C.mesh N * (((0 : ZMod n).valMinAbs : ℤ) : ℝ) = 0
+    rw [ZMod.valMinAbs_zero n,Int.cast_zero,mul_zero]
   let points := fun x : Fin 1 → A => WithLp.toLp 2 fun i : Fin 1 => C.place N p (x i)
   have pts0 : points o = (0 : Points 1) := PiLp.ext (fun _ => place0)
   let sample := fun x : Fin 1 → A => t (points x) * (if x 0 = 0 then B else 0)
   have atOrigin : sample o = B := by
     change t (points o) * (if o 0 = 0 then B else 0) = B
-    rw [pts0,ht,if_pos rfl,one_mul]
+    rw [pts0,ht]
+    simp [o]
   have vanish (y : Fin 1 → A) (h : y ≠ o) : sample y = 0 := by
     have ny : y 0 ≠ 0 := by
       intro he
@@ -81,7 +84,9 @@ theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
     exact congrArg (fun a : ℂ => t (points x) * a) (hm x)
   change C.smear N p v t = (N : ℂ)
   rw [value,total]
-  have nz : z ≠ 0 := by exact_mod_cast (scale N).property.ne'
+  have nz : z ≠ 0 := by
+    change ((scale N).val : ℂ) ≠ 0
+    exact Nat.cast_ne_zero.mpr (scale N).property.ne'
   have hmesh : (C.mesh N : ℂ) = z⁻¹ := by simp [WilsonFamily.mesh,C,family,z]
   rw [hmesh]
   change (z⁻¹)^4 * ((N : ℂ)*z^4) = N
