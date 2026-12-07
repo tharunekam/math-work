@@ -1,0 +1,44 @@
+{
+  "status": "SUPPLEMENTAL_CHECK_PASSED",
+  "recorded_at_utc": "2026-12-07 05:01:42 UTC",
+  "checker": "Lean Web, Latest Release, Lean 4.37.0-rc2 with mathlib",
+  "checker_url": "https://live.lean-lang.org/",
+  "entrypoint": "EndpointQuotientExplicitImportsReplay.lean",
+  "source_sha256": "2f4633299e121bfa3f1cfadf8d94a4770b59d4c7d72913cbbab31894711f5b26",
+  "input_sha256": "3d3fa3d5e6e5b131a6b85095463022f6420b94e3ead2b697668c9f4c63c8b402",
+  "options": {
+    "autoImplicit": false,
+    "warningAsError": true
+  },
+  "axioms": {
+    "Erdos595Research.EndpointQuotient.finiteRealizabilityIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos595Research.EndpointQuotient.vertexBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W868.four_colours_fold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "observed_errors": 0,
+  "observed_warnings": 0,
+  "baseline_commit": "7e012e6693c2d47ad6fc2d42b95cc320de070c11",
+  "baseline_sha256": "6f4a328c932f8d4859abea5c5843c4bec2aeba19c87c9c903f2df1239a72c5b0",
+  "changes": "Replaced the unused R2 import with five explicit existing dependencies. All text following the import header is byte-identical to the published combined EndpointAndFold module.",
+  "rejected_draft_imports": [
+    "Init.ByContradiction",
+    "Mathlib.Data.Matrix.Notation"
+  ],
+  "candidate_archive_sha256": "4481bfffc296ef8da1d3e499d4c2666bd5d5e98283cf9e6747f622af9ea80fc1",
+  "independently_reproduced_modules": 25,
+  "pinned_lean_4_33_1_verified": false,
+  "full_twenty_nine_theorem_verified": false,
+  "observed_diagnostics": "- iframe:\n  - generic \"mathlib-release.lean:213:0   \":\n    - text: mathlib-release.lean:213:0\n    - generic \"Updating ...\": \n    - generic \"Pin state to top\": \n  - generic: \n  - text:  No info found.\n  - generic \"All Messages (  3)  \":\n    - text: All Messages (\n    - generic: \n    - text: 3)\n    - generic \"Sort by message location\": \n  - generic \"mathlib-release.lean:212:0 \":\n    - text: mathlib-release.lean:212:0\n  - text: \"'W868.four_colours_fold' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:164:0 \":\n    - text: mathlib-release.lean:164:0\n  - text: \"'Erdos595Research.EndpointQuotient.vertexBound' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:163:0 \":\n    - text: mathlib-release.lean:163:0\n  - text: \"'Erdos595Research.EndpointQuotient.finiteRealizabilityIff' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - button \"Restart File\":\n    - generic: Restart File\n- alert\n- alert"
+}

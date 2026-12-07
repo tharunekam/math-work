@@ -1,0 +1,42 @@
+{
+  "status": "SUPPLEMENTAL_CHECK_PASSED",
+  "recorded_at_utc": "2026-12-07 05:01:42 UTC",
+  "checker": "Lean Web, Latest Release, Lean 4.37.0-rc2 with mathlib",
+  "checker_url": "https://live.lean-lang.org/",
+  "entrypoint": "NineMaskWordsReplay.lean",
+  "source_sha256": "1e4e7e178cb68353c50e8b1286ea6585cfa14be9f81c495e9b3ba7e9f7c451c5",
+  "input_sha256": "7917ad98f91f9f07e3ab936fabbdaba37da96e66b02116c9a387bbd9437da99e",
+  "options": {
+    "autoImplicit": false,
+    "warningAsError": true,
+    "maxRecDepth": 8192,
+    "maxHeartbeats": 4000000
+  },
+  "axioms": {
+    "W868.NineMasks.Words.coordinate_bit": [
+      "propext",
+      "Classical.choice"
+    ],
+    "W868.NineMasks.Words.fastCost_eq": [
+      "propext",
+      "Classical.choice"
+    ],
+    "W868.NineMasks.Words.blockWord_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W868.NineMasks.Words.legalWord_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "observed_errors": 0,
+  "observed_warnings": 0,
+  "scope": "Semantics of 512-bit mask tables for exact finite certificate evaluation.",
+  "pinned_lean_4_33_1_verified": false,
+  "numeric_corpus_verified": false,
+  "observed_diagnostics": "- navigation:\n  - combobox:\n    - text: mathlib-release\n    - option \"Latest Mathlib with Lean v4.37.0-rc2\"\n    - option \"Latest Release (v4.37.0-rc2 with mathlib, cslib)\" [selected]\n    - option \"Stable Release (v4.36.0 with mathlib, cslib)\"\n    - option \"Nightly Testing (2026-12-05 without mathlib)\"\n    - option \"Lean v4.28.1 with mathlib\"\n    - option \"Lean v4.36.0 with Verso\"\n  - button \"Examples\":\n    - text: Examples\n  - button \"Load\":\n    - text: Load\n  - button \"Can I Trust This Proof?\":\n    - text: Can I Trust This Proof?\n  - button:\n- code:\n  - generic: \"763\"\n  - generic: \"764\"\n  - generic: \"765\"\n  - generic: \"766\"\n  - generic: \"767\"\n  - generic: \"768\"\n  - generic: \"769\"\n  - generic: \"770\"\n  - generic: \"771\"\n  - generic: \"772\"\n  - generic: \"773\"\n  - generic: \"774\"\n  - generic: \"775\"\n  - generic: \"776\"\n  - generic: \"777\"\n  - generic: \"778\"\n  - generic: \"779\"\n  - generic: \"780\"\n  - generic: \"781\"\n  - generic: \"782\"\n  - generic: \"783\"\n  - generic: \"784\"\n  - generic: \"785\"\n  - generic: \"786\"\n  - generic: \"787\"\n  - generic: \"788\"\n  - generic: \"789\"\n  - generic: \"790\"\n  - generic: \"791\"\n  - generic: \"792\"\n  - generic: \"793\"\n  - generic: \"794\"\n  - generic: \"795\"\n  - generic: \"796\"\n  - generic: \"797\"\n  - generic: \"798\"\n  - generic: \"799\"\n  - generic: \"800\"\n  - generic: \"801\"\n  - generic: \"802\"\n  - generic: \"803\"\n  - generic: \"804\"\n  - generic: \"805\"\n  - generic: \"806\"\n  - generic: \"807\"\n  - generic: \"808\"\n  - generic: ((s.val.testBit t.1.val && s.val.testBit t.2.1.val) && s.val.testBit t.2.2.val) := by\n  - generic: simp only [triangleWord,Nat.testBit_and,coordinate_bit]\n  - generic: \"private theorem mask_power (s : Mask) (v : Vertex) (yes : s.val.testBit v.val = true) :\"\n  - generic: s.val &&& 2^v.val = 2^v.val := by\n  - generic: apply Nat.eq_of_testBit_eq\n  - generic: intro i\n  - generic: \"by_cases equal : v.val = i\"\n  - generic: · rw [← equal]\n  - generic: simp only [Nat.testBit_and,Nat.testBit_two_pow,decide_true,yes,Bool.and_self]\n  - generic: · simp only [Nat.testBit_and,Nat.testBit_two_pow,equal,decide_false,Bool.and_false]\n  - generic: \"private theorem triangle_inside (t : Triple) (s : Mask)\"\n  - generic: \"(hit : (triangleWord t).testBit s.val = true) : s.val &&& triMask t = triMask t := by\"\n  - generic: rw [triangleWord_bit] at hit\n  - generic: obtain ⟨ab,c⟩ := Bool.and_eq_true_iff.mp hit\n  - generic: obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp ab\n  - generic: unfold triMask\n  - generic: rw [Nat.and_or_distrib_left,Nat.and_or_distrib_left,\n  - generic: mask_power s t.1 a,mask_power s t.2.1 b,mask_power s t.2.2 c]\n  - generic: \"def legalWord (triangles : List Triple) : Nat :=\"\n  - generic: (2^512-1) ^^^ unionWords (triangles.map triangleWord)\n  - generic: \"theorem legalWord_true {triangles : List Triple} (s : Mask)\"\n  - generic: \"(legal : fastLegal triangles s = true) : (legalWord triangles).testBit s.val = true := by\"\n  - generic: \"have absent : triangles.any (fun t => (triangleWord t).testBit s.val) = false := by\"\n  - generic: apply List.any_eq_false.mpr\n  - generic: intro t inside hit\n  - generic: have noTriangle := List.all_eq_true.mp legal t inside\n  - generic: \"have different : s.val &&& triMask t ≠ triMask t := of_decide_eq_true noTriangle\"\n  - generic: exact different (triangle_inside t s hit)\n  - generic: unfold legalWord\n  - generic: rw [Nat.testBit_xor,Nat.testBit_two_pow_sub_one,unionWords_bit,List.any_map]\n  - generic: change (decide (s.val < 512) ^^ triangles.any (fun t => (triangleWord t).testBit s.val)) = true\n  - generic: rw [show decide (s.val < 512) = true from decide_eq_true s.isLt,absent]\n  - generic: rfl\n  - generic: end W868.NineMasks.Words\n  - generic: \"#print axioms W868.NineMasks.Words.coordinate_bit\"\n  - generic: \"#print axioms W868.NineMasks.Words.fastCost_eq\"\n  - generic: \"#print axioms W868.NineMasks.Words.blockWord_bit\"\n  - generic: \"#print axioms W868.NineMasks.Words.legalWord_true\"\n  - textbox \"Editor content;Press Alt+F1 for Accessibility Options.\" [active]\n- iframe:\n  - generic \"mathlib-release.lean:808:0   \":\n    - text: mathlib-release.lean:808:0\n    - generic \"Updating ...\": \n    - generic \"Pin state to top\": \n    - generic \"Pause state\": \n  - generic: \n  - text:  No info found.\n  - generic \"All Messages (  4)  \":\n    - text: All Messages (\n    - generic: \n    - text: 4)\n    - generic \"Sort by message location\": \n    - generic \"Pause 'All Messages'\": \n  - generic \"mathlib-release.lean:806:0 \":\n    - text: mathlib-release.lean:806:0\n    - generic \"Go to source location of message\": \n  - text: \"'W868.NineMasks.Words.legalWord_true' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:805:0 \":\n    - text: mathlib-release.lean:805:0\n    - generic \"Go to source location of message\": \n  - text: \"'W868.NineMasks.Words.blockWord_bit' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:804:0 \":\n    - text: mathlib-release.lean:804:0\n    - generic \"Go to source location of message\": \n  - text: \"'W868.NineMasks.Words.fastCost_eq' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \"]\"\n  - generic \"mathlib-release.lean:803:0 \":\n    - text: mathlib-release.lean:803:0\n    - generic \"Go to source location of message\": \n  - text: \"'W868.NineMasks.Words.coordinate_bit' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \"]\"\n  - button \"Restart File\":\n    - generic: Restart File\n- alert\n- alert",
+  "source_correspondence": "The namespace body matches the tested replay after moving its two option declarations to the global header."
+}

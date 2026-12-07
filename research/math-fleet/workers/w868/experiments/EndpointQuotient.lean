@@ -1,4 +1,8 @@
-import OMAReductions.R_Erdos595_erdos_595_R2
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.ByContra
 
 namespace Erdos595Research.EndpointQuotient
 
