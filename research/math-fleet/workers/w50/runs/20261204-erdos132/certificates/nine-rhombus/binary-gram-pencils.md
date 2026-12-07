@@ -1,0 +1,7 @@
+# Univariate recovery of 130 sparse nine-site spectra
+
+The nine-site rhombus equations leave exactly two projective coordinate parameters before scaling for these 130 public L9 words. Normalize the first nonzero squared distance to 1 and write the second free squared distance as t. Cramer's rule gives each squared distance as Lᵢ(t)/D, where the common positive denominator D is the constant L₀.
+
+For each record, form the doubled Gram matrix for vertices 1…8 about site zero. Its (i,j)-entry, multiplied by D, is L₀ᵢ+L₀ⱼ−Lᵢⱼ, with zero diagonal distances. Every three-by-three mixed minor vanishes in the Euclidean plane. The listed one or two minors yield the indicated nonzero polynomial gcd in t. Take its square-free part and remove the listed factors that would force a squared distance to vanish or two different labels to coincide. The remaining primitive polynomial is linear in all 89 rational-spectrum cases and quadratic in all 41 quadratic-spectrum cases. Its degree and the coordinate formulas are obtained by exact integer polynomial arithmetic. The public number-field solutions specify the degree target used as an early stopping condition. All deductions from the explicitly listed minors hold directly over the reals independently of the prior solutions.
+
+Coefficient arrays are in increasing order of powers. The indicated L9 indices are zero-based. Each ordered integer pair [i,j] in the collision list removes Lᵢ−Lⱼ. The value j=−1 denotes Lᵢ. This is a computational algebra certificate; the per-pattern Lean replay is separate.
