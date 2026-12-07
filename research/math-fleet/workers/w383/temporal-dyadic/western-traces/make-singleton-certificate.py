@@ -19,13 +19,16 @@ targets = [
     ("six_five_pair_example", 30198, "pairs", -6, 12, 5),
 ]
 row, prior_age, prior_module = 1, 0, "SingletonSegment"
-for index in range(0, len(ages), group_size):
-    module = f"PackedRowBlock{index // group_size:02}"
+early = [age for age in ages if age <= 666]
+late = [age for age in ages if age > 666]
+groups = [early] + [late[i : i + group_size] for i in range(0, len(late), group_size)]
+for index, group in enumerate(groups):
+    module = f"PackedRowBlock{index:02}"
     lines = [f"import {prior_module}", "", "namespace Rule30VerifiedRow",
              "open Rule30Packed (packed)", "open Rule30SingletonSegment (advance packed_add)", ""]
     if index == 0:
         lines += ["def row0 : Nat := 1", "theorem at0 : packed 0=row0 := rfl", ""]
-    for age in ages[index : index + group_size]:
+    for age in group:
         count = age - prior_age
         for _ in range(count):
             row = (row << 2) ^ ((row << 1) | row)
@@ -57,3 +60,12 @@ for name, age, kind, site, duration, value in targets:
     ]
 lines += ["end Rule30SingletonWitness", *[f"#print axioms Rule30SingletonWitness.{t[0]}" for t in targets], ""]
 (out / "SingletonWitness.lean").write_text("\n".join(lines))
+
+early_lines = lines.copy()
+early_lines[0] = "import PackedRowBlock00"
+start = early_lines.index("theorem six_flip_endpoint :") - 2
+stop = early_lines.index("end Rule30SingletonWitness")
+del early_lines[start:stop]
+early_lines = [s.replace("Rule30SingletonWitness", "Rule30SingletonWitnessEarly")
+               for s in early_lines if not s.startswith("#print axioms Rule30SingletonWitness.six")]
+(out / "SingletonWitnessEarly.lean").write_text("\n".join(early_lines))
