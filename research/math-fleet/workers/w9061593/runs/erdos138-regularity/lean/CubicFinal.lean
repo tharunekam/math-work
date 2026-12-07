@@ -39,7 +39,7 @@ theorem cubic_step {k P M : ℕ} (hk : k=4 ∨ k=5) (χ : ℕ → Fin 2)
   have hk4 : 4 ≤ k := by omega
   have hθ : 0 < θ := by dsimp [θ,stepGain]; positivity
   have hη : 0 < η := Real.exp_pos _
-  have hη1 : η ≤ 1 := Real.exp_le_one_iff.mpr (by positivity)
+  have hη1 : η ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (pow_nonneg (by norm_num) 280))
   have pay : 64*θ ≤ η := gain_pays_cubic_bias hk4
   have half : θ ≤ 1/2 := by linarith
   have M1 : (1:ℝ) ≤ M := by exact_mod_cast hM
@@ -70,7 +70,8 @@ theorem cubic_step {k P M : ℕ} (hk : k=4 ∨ k=5) (χ : ℕ → Fin 2)
   let F (a : ZMod (P+1)) := balanced χ M a.val
   let Z (a : ZMod (P+1)) := ∑ j ∈ range L, (F (a+j • q):ℂ)*localPhase (A a) (B a) j
   apply contradiction_of_rows F L (fun j => j • q) Z hη Lpos (balanced_cyclic_zero hM (by omega) χ)
-  · simpa only [ZMod.card] using corr
+  · simpa only [ZMod.card, Z, F, η, localPhase, CubicFreezing.phase,
+      OMA.AP4Counting.quadraticPhase] using corr
   · intro a
     have row := cyclic_row_bound χ hθ half (Real.rpow_nonneg (by positivity : (0:ℝ) ≤ M) θ) res none hd
       (by exact_mod_cast (Nat.succ_pos P)) (by exact_mod_cast (show M < P+1 by omega)) (A a) (B a)
