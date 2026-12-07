@@ -9,18 +9,15 @@ open Erdos77PaleyBase
 
 /-- The fixed integral right inverse survives reduction into any field. -/
 theorem cast_right_inverse (K : Type) [Field K] :
-    (fun i j => (entry i j : K) : Matrix (Fin 8) (Fin 8) K) *
-      (fun i j => (inverse i j : K) : Matrix (Fin 8) (Fin 8) K) = 1 := by
+    Matrix.of (fun (i j : Fin 8) => (entry i j : K)) *
+      Matrix.of (fun (i j : Fin 8) => (inverse i j : K)) = 1 := by
   ext i j
   rw [Matrix.mul_apply, Matrix.one_apply]
   have integral : (∑ h : Fin 8, entry i h * inverse h j) = if i=j then (1:Int) else 0 := by
     rw [Fin.sum_univ_def]
     exact integer_inverse i j
-  calc
-    _ = ((∑ h : Fin 8, entry i h * inverse h j : Int) : K) := by
-      simp only [Int.cast_sum,Int.cast_mul]
-    _ = ((if i=j then (1:Int) else 0) : K) := congrArg (fun z : Int => (z : K)) integral
-    _ = _ := by by_cases eq : i=j <;> simp [eq]
+  have cast := congrArg (fun z : Int => (z : K)) integral
+  by_cases same : i=j <;> simpa [Matrix.of_apply,same] using cast
 
 /-- Even the entire omitted row/column and all diagonal entries may vary.
 The integral 8-by-8 off-diagonal minor remains, over every field. -/
@@ -39,10 +36,8 @@ theorem rank_after_puncture {K : Type} [Field K] (removed : Fin 17)
     have aj := addresses removed j j
     change M (row removed i) (col removed j) = (entry i j : K)
     rw [agrees _ _ ai.1 aj.2.1 ai.2.2.1]
-    calc
-      _ = ((if red (row removed i).val (col removed j).val then (1:Int) else 0) : K) := by
-        cases red (row removed i).val (col removed j).val <;> simp
-      _ = _ := congrArg (fun z : Int => (z : K)) (translated removed i j)
+    have cast := congrArg (fun z : Int => (z : K)) (translated removed i j)
+    cases e : red (row removed i).val (col removed j).val <;> simpa [e] using cast
   exact full.trans (project ▸ M.rank_submatrix_le (row removed) (col removed))
 
 def bitEntry (v w : Fin 17) : Nat := if red v.val w.val then 1 else 0
@@ -65,7 +60,7 @@ theorem binary_rank_exact : binaryAdj.rank=8 := by
   apply Nat.le_antisymm
   · rw [← factor]
     exact (Matrix.rank_mul_le_left F B).trans F.rank_le_width
-  · apply rank_after_puncture 0
+  · refine rank_after_puncture (K:=ZMod 2) (0:Fin 17) binaryAdj ?_
     intro x y _ _ _
     change ((if red x.val y.val then 1 else 0 : Nat) : ZMod 2) = _
     cases red x.val y.val <;> simp
