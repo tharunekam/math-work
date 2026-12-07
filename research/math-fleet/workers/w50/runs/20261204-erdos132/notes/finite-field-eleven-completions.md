@@ -1,0 +1,11 @@
+# Exact eleven-point extension over 152 four-distance roots
+
+All 159 possible irreducible number fields across 152 finite-spectrum root tables were scanned by the three-spoke planar Gram formulas. Exact rational arithmetic was used for the projective field extraction. All operations on candidate distances and their pairwise comparisons use arbitrary-size integer polynomial arithmetic modulo a monic irreducible polynomial. The test allows the marked fifth distance to be anywhere in the length ordering. A maximal root requires every outside site to be incident to that fifth colour.
+
+Across the field cases, 234 selections of enough points shared their proposed fifth distance. After also checking every outside pair, there were 32 consistent labelled selections: six have exactly two rare lengths and 26 have three. These are selections relative to a specified ordered root, not 32 similarity classes. All have 55 pair incidences. A table failing the physical classification could only reduce these counts.
+
+The only incidence pattern omitted by the three-anchor calculation is the collinear-old-anchor arrangement at 5434. The 16-pair endpoint calculation in notes/rational-roots-eleven-completions.md excludes it because the outside point would already belong to the root. Consequently all 152 finite-spectrum, four-colour roots are excluded for a hypothetical eleven-point set with at most one rare distance.
+
+The 13 residual roots are the nine three-colour cores and the four six-site cores whose homogeneous Gram dimensions through degree three are 3,5,7. No unresolved core has eight or nine sites. In a counterexample remaining after the 152 exclusions, every six-site diameter-free subtable with four short colours must be one of 5401, 5428, 5450 and 5469. Indeed enlarge it to a maximal diameter-free set; a seven-site residual has only three colours, while the six-site residual is the given subtable. All diameter-free seven-site subtables have at most three colours, and no diameter-free eight-site subset exists. These local restrictions further reduce the remaining incidence proof.
+
+All 165 cases had already passed the independent finite incidence search. This report is an exact mathematical and machine-arithmetic reduction; a single unconditional eleven-site Lean theorem still requires geometric transport and kernel verification.
