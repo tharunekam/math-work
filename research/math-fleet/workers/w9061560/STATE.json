@@ -1086,7 +1086,62 @@
         "H3": 500034,
         "H4": 508681
       },
-      "status": "STRUCTURAL_REPLAY_COMPLETE_AWAITING_STOCK_LINT_AND_KERNEL"
+      "status": "STRUCTURAL_REPLAY_COMPLETE_AWAITING_STOCK_LINT_AND_KERNEL",
+      "actual_profile12_probes_run": 47764363786,
+      "actual_profile12_probes_status": "KERNEL_ACCEPTED",
+      "scope": "All three original packets of the first-red-80 seed passed. Other packet seeds remain unverified by this hosted run."
+    },
+    "portable_original_packets": {
+      "status": "KERNEL_ACCEPTED",
+      "run": 47764363786,
+      "job": 146445980433,
+      "source_commit": "a2a307b5ad1b3f997626a6767b79663186772939",
+      "artifact": 16037617658,
+      "artifact_sha256": "sha256:4bce3ee524a6abcdccc8b465dbd6145587d660d48915904f063414ef06602113",
+      "modules": [
+        "FullChecker",
+        "PacketTerminalCap1FirstSplit",
+        "OpaquePacket80_0",
+        "OpaquePacket80_1",
+        "OpaquePacket80_2"
+      ],
+      "receipt": "native-kernel/portable-opaque/first-run-receipt.json"
+    },
+    "original_forest_replay": {
+      "status": "COMPLETE_ORDINARY",
+      "roles": 4,
+      "first_red_profiles": 15,
+      "original_packets": 1110,
+      "original_leaves": 632231,
+      "open": 0,
+      "receipt": "native-kernel/original-terminals/forest-replay.json"
+    },
+    "profile11_public_replay": {
+      "status": "STAGED_FOR_PINNED_KERNEL",
+      "first_red": 78,
+      "trace_nodes": 208474,
+      "regenerated_modules": 437,
+      "existing_source_guard": "f990e97a5bbc8e4719d5a6f603b53352d42f3cb878cddb44643e2db6d9ce29d1",
+      "workflow": ".github/workflows/w9061560-h3-geometric.yml"
+    },
+    "remaining_H3_geometric_checks": {
+      "workflow": ".github/workflows/w9061560-h3-geometric.yml",
+      "selected_profiles": [
+        11,
+        6,
+        9,
+        4
+      ],
+      "first_red_sites": [
+        78,
+        68,
+        74,
+        64
+      ],
+      "target": "OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H1_R1_H2_R1_H4_R1.H3",
+      "scope": "The remaining four exact H3 fixed-color cases are staged for pinned Lean verification with independent original geometric traces. Previously completed H3 profiles are 12, 13 and 14.",
+      "join_source": "native-kernel/portable-first-red-78/H3GeometricJoin.lean",
+      "new_geometric_trace_nodes": 4369386
     }
   },
   "native_worker_commit": "839ab80fa58bf954b13c9eda7d78c9d27fee305a",
@@ -1322,7 +1377,7 @@
     "problem": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4"
   },
   "timestamp": "2026-12-06T22:59:59Z",
-  "updated_at": "2026-12-07 06:14:12 UTC",
+  "updated_at": "2026-12-07 07:10:24 UTC",
   "upstream": {
     "canonical": "eb5087d11701505e9f505648947bec3ac412dfe2",
     "hypothesis": "H4",
@@ -1334,5 +1389,15 @@
   },
   "worker": "w9061560",
   "worker_base": "6b376fcff5cfd9d87c552b553dfc367e25d5bf65",
-  "worker_branch": "research/math-fleet/w9061560"
+  "worker_branch": "research/math-fleet/w9061560",
+  "parent_macos_checks": {
+    "source_commit": "d964ee19f39cf4f0da8e3fe67bdb394bf3b96400",
+    "current_run": 47772349878,
+    "current_status": "QUEUED_AT_DISPATCH",
+    "predecessor_run": 47767488494,
+    "original_worker_job": 146455926138,
+    "predecessor_result": "Stock lint and pinned Mathlib provisioning passed. The Python driver could not resolve elan before invoking the kernel. Repaired with absolute executable paths and a persistent installer PATH.",
+    "unmodified_checker_git": "6098833f653126b3398d5827a352e3c171291b22",
+    "resource_context": "Native macOS 15 Intel; actual runtime records elapsed time and maximum RSS without an imposed 6GiB limit."
+  }
 }

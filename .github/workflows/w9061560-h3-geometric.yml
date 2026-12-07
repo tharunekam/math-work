@@ -1,0 +1,73 @@
+name: W9061560 complete four remaining Green H3 geometric proofs
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78/manifest.json'
+      - 'research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78/cases.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: H3 geometric profile ${{ matrix.profile }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [11, 6, 9, 4]
+    runs-on: macos-15-intel
+    timeout-minutes: 350
+    steps:
+      - name: Read exact worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78/
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/profiles11-13-progress-0503.tar.gz
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/first-red80-kernel.tar.gz
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/all-positive-window-witnesses.tar.gz
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/FirstRed78Seed.lean
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/render_windows.py
+            /research/math-fleet/workers/w9061560/partition/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H3.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the original pinned Lean installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          path = pathlib.Path(sys.argv[1])
+          if hashlib.sha256(path.read_bytes()).hexdigest() != "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53":
+              raise SystemExit("Pinned elan installer hash mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate and check the complete selected Green H3 profile
+        shell: bash
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 evidence/research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78/check.py green-geometric receipts "$PROFILE"
+      - name: Preserve original full diagnostics and per-module hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-H3-geometric-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 30
