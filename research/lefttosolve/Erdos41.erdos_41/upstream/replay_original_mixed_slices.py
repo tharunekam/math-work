@@ -5,6 +5,13 @@ import sys
 import replay_modern_endpoints
 
 ROOTS = {
+    "OriginalDenseCentreGame.lean": ["round"],
+    "OriginalDenseWindowMultiplicity.lean": ["blocks"],
+    "OriginalSchurCellPacking.lean": ["budget"],
+    "OriginalSchurScaleBudget.lean": ["multiscale","actual"],
+    "OriginalSchurOccupancyLayers.lean": ["all_levels"],
+    "UpperHalfSchurExtremal.lean": ["size","target","attains"],
+    "SchurReflectionDefect.lean": ["identity"],
     "OriginalCnfDigitLimit.lean": ["finite","eventually_below","tendsto","zero"],
     "CnfPolynomialDecay.lean": ["eventually_below","zero"],
     "SidonMatchingBudget.lean": ["third"],
