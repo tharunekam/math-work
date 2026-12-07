@@ -51,14 +51,14 @@ theorem bipartite_area_budget {V : Type*} [Fintype V] (G : SimpleGraph V)
       apply sum_congr rfl
       intro v _
       rw [← sum_filter,slice]
-      simp [card,nsmul_eq_mul]
+      simp [card]
     _ = ∑ j∈range A, ∑ v, if j∈slots v then b v else 0 := sum_comm
     _ ≤ ∑ _j∈range A, B := by
       apply sum_le_sum
       intro j _
       rw [← sum_filter]
       exact indep _ (slot_clique j)
-    _ = A*B := by simp [nsmul_eq_mul]
+    _ = A*B := by simp
 
 /-- Every red/blue colouring on four named points has a bipartite colour.
 The six arguments correspond to pairs 01,02,03,12,13,23. This finite
@@ -67,8 +67,71 @@ theorem four_point_bipartition (u v w x y z : Bool) :
     ∃ c p q r s : Bool,
       (u=c → p≠q) ∧ (v=c → p≠r) ∧ (w=c → p≠s) ∧
       (x=c → q≠r) ∧ (y=c → q≠s) ∧ (z=c → r≠s) := by
-  revert u v w x y z
-  decide +kernel
+  cases u <;> cases v <;> cases w <;> cases x <;> cases y <;> cases z
+  · exact ⟨true, false, false, false, false, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, true, false, by decide +kernel⟩
+  · exact ⟨true, false, false, true, false, by decide +kernel⟩
+  · exact ⟨true, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, true, true, true, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, true, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, true, false, by decide +kernel⟩
+  · exact ⟨true, false, false, true, false, by decide +kernel⟩
+  · exact ⟨true, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, true, false, by decide +kernel⟩
+  · exact ⟨true, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨true, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨false, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, true, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨false, false, true, false, false, by decide +kernel⟩
+  · exact ⟨true, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨true, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨true, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨true, false, true, false, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨true, false, true, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, true, true, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, false, by decide +kernel⟩
+  · exact ⟨true, false, true, true, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, true, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨true, false, true, true, true, by decide +kernel⟩
+  · exact ⟨false, false, false, true, true, by decide +kernel⟩
+  · exact ⟨false, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, false, true, false, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, true, by decide +kernel⟩
+  · exact ⟨false, false, false, false, false, by decide +kernel⟩
 
 /-- Expose the four-point truth table on the actual adjacency predicate. -/
 theorem four_point_graph (G : SimpleGraph (Fin 4)) :
@@ -81,6 +144,10 @@ theorem four_point_graph (G : SimpleGraph (Fin 4)) :
   let side : Fin 4 → Bool := ![p,q,r,s]
   have sep (i j : Fin 4) : i≠j → decide (G.Adj i j)=c → side i≠side j := by
     fin_cases i <;> fin_cases j <;> simp_all [side,G.adj_comm,ne_comm]
+    all_goals
+      intro hedge
+      apply h01
+      simpa only [show G.Adj (1 : Fin 4) 0 = G.Adj 0 1 from propext (G.adj_comm 1 0)] using hedge
   cases hc : c with
   | false =>
     right
