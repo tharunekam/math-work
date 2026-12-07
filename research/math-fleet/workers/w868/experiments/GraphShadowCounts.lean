@@ -23,6 +23,7 @@ theorem graph_as_shadow (G : SimpleGraph L) [DecidableRel G.Adj]
   let K := G.edgeFinset.image (fun e => e.toFinset)
   have inj : Function.Injective (fun e : Sym2 L => e.toFinset) := by
     intro a b eq
+    change a.toFinset = b.toFinset at eq
     apply Sym2.ext
     intro x
     calc
