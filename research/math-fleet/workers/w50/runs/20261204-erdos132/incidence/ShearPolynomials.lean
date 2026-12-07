@@ -13,12 +13,17 @@ noncomputable def shear (t : ℝ) (x : Plane) : Plane := !₂[x 0+t*x 1,x 1]
 
 theorem injective (t : ℝ) : Function.Injective (shear t) := by
   intro x y equal
-  have a : x 0+t*x 1=y 0+t*y 1 := congrArg (fun p : Plane => p 0) equal
-  have b : x 1=y 1 := congrArg (fun p : Plane => p 1) equal
+  have a := congrArg (fun p : Plane => p 0) equal
+  have b := congrArg (fun p : Plane => p 1) equal
+  change x 0+t*x 1 = y 0+t*y 1 at a
+  change x 1 = y 1 at b
+  rw [b] at a
   ext i
   fin_cases i
-  · exact add_right_cancel (by simpa only [b] using a)
-  · exact b
+  · change x 0 = y 0
+    exact add_right_cancel a
+  · change x 1 = y 1
+    exact b
 
 theorem subtract (t : ℝ) (a b : Plane) : shear t a-shear t b=shear t (a-b) := by
   ext i
@@ -39,7 +44,8 @@ noncomputable def law (v : Plane) : ℝ[X] :=
 
 theorem eval_law (v : Plane) (t : ℝ) :
     (law v).eval t = (v 0+t*v 1)^2+(v 1)^2 := by
-  simp [law] <;> ring
+  simp [law]
+  ring
 
 theorem measured (t : ℝ) (a b : Plane) :
     (dist (shear t a) (shear t b))^2=(law (a-b)).eval t := by
@@ -55,12 +61,16 @@ private theorem coordinates {u v : Plane} (a : u 0=v 0) (b : u 1=v 1) : u=v := b
   · exact b
 
 theorem law_identifies {u v : Plane} (equal : law u=law v) : u=v ∨ u= -v := by
-  have x := congrArg (fun p : ℝ[X] => p.coeff 0) equal
-  have m := congrArg (fun p : ℝ[X] => p.coeff 1) equal
-  have y := congrArg (fun p : ℝ[X] => p.coeff 2) equal
-  norm_num [law,coeff_add,coeff_monomial] at x m y
-  have xSq : (u 0)^2=(v 0)^2 := by linarith only [x,y]
-  have cross : u 0*u 1=v 0*v 1 := by linarith only [m]
+  have sample (t : ℝ) :
+      (u 0+t*u 1)^2+(u 1)^2=(v 0+t*v 1)^2+(v 1)^2 :=
+    (eval_law u t).symm.trans
+      ((congrArg (fun p : ℝ[X] => p.eval t) equal).trans (eval_law v t))
+  have atZero := sample 0
+  have atOne := sample 1
+  have atNeg := sample (-1)
+  have y : (u 1)^2=(v 1)^2 := by nlinarith only [atZero,atOne,atNeg]
+  have xSq : (u 0)^2=(v 0)^2 := by nlinarith only [atZero,y]
+  have cross : u 0*u 1=v 0*v 1 := by nlinarith only [atOne,atNeg]
   by_cases zero : v 1=0
   · have uzero : u 1=0 := by rw [zero] at y; nlinarith only [y]
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp xSq with same | opposite

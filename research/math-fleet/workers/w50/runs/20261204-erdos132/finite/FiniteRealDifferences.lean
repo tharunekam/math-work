@@ -40,10 +40,11 @@ theorem model (S : Finset ℝ) :
   have lift (q : ℚ) (hq : q ∈ Q) : ∃ z : ℤ, (z : ℝ)=(T : ℝ)*(q : ℝ) := by
     obtain ⟨m,hm⟩ := (dvd_prod_of_mem Rat.den hq : q.den ∣ T)
     refine ⟨q.num*(m : ℤ),?_⟩
+    change T=q.den*m at hm
     rw [Rat.cast_def,hm]
     push_cast
     have nz : (q.den : ℝ)≠0 := Nat.cast_ne_zero.mpr q.den_ne_zero
-    field_simp [nz]
+    field_simp [nz] <;> ring
   let label (x : ℝ) : ℤ := if h : x ∈ S then
     (lift (f x) (mem_image_of_mem (fun w => f w) h)).choose else 0
   have spec (x : ℝ) (hx : x ∈ S) : (label x : ℝ)=(T : ℝ)*(f x : ℝ) := by

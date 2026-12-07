@@ -36,11 +36,13 @@ theorem ordered_gap {α : Type*} (A : Finset α) (f : α → ℚ)
           rintro rfl
           exact (not_lt_of_ge (hmax b hb)) h
         have member : (a,true) ∈ T := mem_product.mpr ⟨mem_erase.mpr ⟨hm',ha⟩,mem_univ _⟩
+        change code (a,b) ∈ T
         simpa only [code,if_pos h] using member
       · have hm' : b ≠ m := by
           rintro rfl
           exact h (lt_of_le_of_ne (hmax a ha) hne)
         have member : (b,false) ∈ T := mem_product.mpr ⟨mem_erase.mpr ⟨hm',hb⟩,mem_univ _⟩
+        change code (a,b) ∈ T
         simpa only [code,if_neg h] using member
     · rintro ⟨a,b⟩ hab ⟨u,v⟩ huv he
       obtain ⟨ha, hb, hne, hd⟩ := data hab
