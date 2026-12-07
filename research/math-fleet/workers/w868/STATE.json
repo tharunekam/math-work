@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-07 04:08:35 UTC",
+    "updated_at": "2026-12-07 04:35:02 UTC",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -47,11 +47,12 @@
       "url": "https://github.com/tharunekam/math-work/actions/workflows/w868-erdos595.yml",
       "native_replay": "All 23 modules of the sharp seven-vertex-cover theorem passed Lean 4.33.1. The finite tetrahedron and coordinate-core components of the five-coordinate graph also passed. Full graph, ultrafilter and product replay continues in the exact pinned toolchain.",
       "latest_main_replay": {
-        "status": "MODULE_REPLAY_IN_PROGRESS",
-        "previous_monolithic_exit": -9,
-        "previous_monolithic_elapsed_seconds": 727.57,
-        "previous_monolithic_peak_rss_kb": 800872,
-        "proof_verified": false
+        "status": "SMALL_MODULE_REPLAY_IN_PROGRESS",
+        "linked_attempt_exit": -9,
+        "linked_attempt_elapsed_seconds": 508.41,
+        "linked_attempt_peak_rss_kb": 311192,
+        "proof_verified": false,
+        "resource_diagnosis": "The whole linked replay was externally killed during cold imports. The runner is inspecting actual limits and splitting remaining original proof sections."
       }
     },
     "research_frontier": "Determine whether a K4-free graph can require uncountably many triangle-free graphs to cover its edges. The finite-colour theorem and finite test classification do not answer this.",
@@ -257,11 +258,18 @@
       "numerical_lean_pilot": {
         "mask": 8421893796,
         "input_sha256": "134d25949d939aa6889592389a8439f66af6f7c192b8d1d52fa71ac1ad4e15dd",
-        "compiler": "Lean 4.37.0-rc2",
+        "compiler": "Lean 4.33.1",
         "verified": true,
         "theorem": "W868.NineMasks.Pilot.checked",
         "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/nine-mask-pilot-browser.json",
-        "full_catalogue_kernel_verified": false
+        "full_catalogue_kernel_verified": false,
+        "native_source_sha256": "63d7a9d41d1f150ea66738d013065f3f76b5d45ee1891796b2d049c4e1330d7a",
+        "native_source_commit": "4e8eef582a4f3316de574592bc6322a53f10d949",
+        "native_receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/native-NineMaskPilot-verification.json",
+        "exit_status": 0,
+        "elapsed_seconds": 137.41,
+        "peak_rss_kb": 419836,
+        "user_cpu_seconds": 6.497704
       },
       "abstract_positive_rules_native": {
         "commit": "24859a96c077e42d9e4e25ba9b58285c6f09321a",
@@ -298,6 +306,19 @@
         "passed": true,
         "theorem": "W868.NineMasks.positive_nine_of_catalogue",
         "remaining_hypotheses": "The complete coverage table and all numerical representative certificates still require kernel replay."
+      },
+      "catalogue_batch_zero": {
+        "compiler": "Lean 4.37.0-rc2",
+        "passed": true,
+        "parent_indices": [
+          0,
+          16
+        ],
+        "transitions": 4096,
+        "axiom_audits": 18,
+        "archive_sha256": "742bb0dfff9f889c69b5fd1c39736308bf2f4090fbad2e710c6efc9564ad73d8",
+        "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/catalogue-batch0-receipt.json",
+        "pinned_4_33_1_verified": false
       }
     },
     "local_home_conflicts": {
@@ -366,9 +387,11 @@
     "vertex_local_forcing_descent": {
       "path": "research/lefttosolve/Erdos595.erdos_595/w868/VertexLocalForcingDescent.md",
       "status": "WRITTEN_SUPPORTING_THEOREM_NOT_LEAN_CHECKED",
-      "result": "Countable edge-detecting vertex lifts preserve countable coverability. Four-way pairwise-compatible forcing plus vertex-local countable decisions permits ground K4-free Ramsey witness extraction, including arbitrary Cohen products with positive finite decisions on two countable vertex supports. Sh289 forcing fails four-way compatibility.",
+      "result": "Countable edge-detecting vertex lifts preserve countable coverability. Four-way pairwise-compatible forcing with countable vertex-local decisions yields a ground witness. For arbitrary Cohen products, full edge Boolean values supported on the union of two countable vertex supports already supply the finite decisions.",
       "root_verified": false,
-      "base_commit": "24859a96c077e42d9e4e25ba9b58285c6f09321a"
+      "base_commit": "24859a96c077e42d9e4e25ba9b58285c6f09321a",
+      "audit": "The extra finite-positive-decision assumption in the first Cohen paragraph was removed after a coordinate-algebra proof and independent review. The inverse Boolean value is now explicit. This remains a written conditional theorem.",
+      "correction_commit": "68e61e718f23f05fc0639ed992d46d8d98526ea6"
     }
   },
   "upstream_submission": null
