@@ -1,5 +1,6 @@
 import BlockSeventh
 import BlockOrders
+import BlockWindow
 
 /-! Repeated truncation orders retain a sixteenth of the full sieve density. -/
 
