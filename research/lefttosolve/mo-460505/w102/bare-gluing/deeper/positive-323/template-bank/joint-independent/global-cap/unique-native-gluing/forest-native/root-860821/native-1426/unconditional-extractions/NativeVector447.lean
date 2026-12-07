@@ -17,7 +17,7 @@ instance (d t p : Nat) : Decidable (Arms d t p) := by unfold Arms; infer_instanc
 
 /-- A native vector plane has three disjoint signed long orbits.
 A long orbit through d has the three projective arms d,d+t,d-t.
-The three arms lie on one projective line.
+The first-coordinate proof below uses only the explicit three arms.
 All direction coordinates below use their canonical projective lifts. -/
 structure LocalHosts (D : Nat → Nat) where
   Host : Type
@@ -30,10 +30,41 @@ structure LocalHosts (D : Nat → Nat) where
   hole : ∀ d t, D d = t → t ≠ 0 → D (rep t) ≠ 0
   block : ∀ h a b, member h a → member h b → D a ≠ 0 → D b ≠ 0 →
     tag h a = tag h b → Arms a (D a) b
-  line : ∀ h a b c, member h a → member h b → member h c →
-    D a ≠ 0 → D b ≠ 0 → D c ≠ 0 → a ≠ b → b ≠ c → c ≠ a →
-    tag h a = tag h b → tag h a = tag h c →
-    c = rep (plus a b) ∨ c = rep (minus a b)
+
+private theorem head_mod (n s a b : Nat) :
+    digits (n+1) s a b % 3 = (a % 3 + s*(b%3)) % 3 := by
+  change ((a%3+s*(b%3))%3 + 3*digits n s (a/3) (b/3))%3 = _
+  rw [Nat.add_mod]
+  simp
+
+private theorem invert_two :
+    ∀ b : Fin 3, (2*b.val)%3 = 0 ↔ b.val = 0 := by decide
+
+/-- Canonicalization by either ternary sign preserves the zero set of
+the first coordinate. -/
+theorem first_digit_zero (x : Nat) : rep x %3 = 0 ↔ x %3 = 0 := by
+  unfold rep
+  by_cases h : x ≤ minus 0 x
+  · rw [Nat.min_eq_left h]
+  · rw [Nat.min_eq_right (Nat.le_of_lt (Nat.lt_of_not_ge h))]
+    change digits (6+1) 2 0 x %3 = 0 ↔ x %3 = 0
+    rw [head_mod]
+    simpa using (invert_two ⟨x%3, Nat.mod_lt _ (by decide)⟩)
+
+/-- Each other arm of a long family on a direction with first coordinate
+zero has first coordinate zero exactly when the signed total does. -/
+theorem other_arm_first_digit (a t x : Nat) (ha : a%3 = 0)
+    (different : x ≠ a) (arm : Arms a t x) : x%3 = 0 ↔ t%3 = 0 := by
+  rcases arm with h | h | h
+  · exact False.elim (different h)
+  · rw [h,first_digit_zero]
+    change digits (6+1) 1 a t %3 = 0 ↔ t%3 = 0
+    rw [head_mod,ha]
+    simp
+  · rw [h,first_digit_zero]
+    change digits (6+1) 2 a t %3 = 0 ↔ t%3 = 0
+    rw [head_mod,ha]
+    simpa using (invert_two ⟨t%3, Nat.mod_lt _ (by decide)⟩)
 
 theorem remaining_color :
     ∀ a b x y : Fin 3, a ≠ b → a ≠ x → b ≠ x → a ≠ y → b ≠ y → x = y := by
@@ -84,14 +115,18 @@ theorem signed447_ne_1469 (D : Nat → Nat) (G : LocalHosts D)
     · exact apart 447 765 1469 h447 h765 n447 n765 proposed (by decide)
     · exact apart 47 x 765 h47 hx n47 nx native47 out1
     · exact apart 447 x 1469 h447 hx n447 nx proposed out2
-  have col := G.line H 765 1212 467 h765 h1212 h467 n765 nonshort1212 n467
-    (by decide) (by decide) (by decide)
+  have arm1212 := G.block H 765 1212 h765 h1212 n765 nonshort1212
     (firstTag 1212 h1212 nonshort1212 (by decide) (by decide))
+  have arm467 := G.block H 765 467 h765 h467 n765 n467
     (firstTag 467 h467 n467 (by decide) (by decide))
-  exact (by decide : ¬ (467 = rep (plus 765 1212) ∨ 467 = rep (minus 765 1212))) col
+  have zeroTotal := (other_arm_first_digit 765 (D 765) 1212 (by decide) (by decide) arm1212).mp (by decide)
+  have zero467 := (other_arm_first_digit 765 (D 765) 467 (by decide) (by decide) arm467).mpr zeroTotal
+  exact (by decide : ¬ (467 % 3 = 0)) zero467
 
 end NativeVector447
 
+#print axioms NativeVector447.first_digit_zero
+#print axioms NativeVector447.other_arm_first_digit
 #print axioms NativeVector447.remaining_color
 #print axioms NativeVector447.direction_geometry
 #print axioms NativeVector447.signed447_ne_1469
