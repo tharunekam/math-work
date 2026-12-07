@@ -18,6 +18,16 @@ For each possible division of the required outer population, the join places bot
 
 Across the nine centres the join covered 53,887,922,211 candidate pairs, visited 769,256 trie nodes and applied 1,202,843 clause groups. Only centre 97 and outer populations 20 and 20 returned a board. This unscreened fibre contains 9,642,914,796 balanced pairs and 17,083,039,682 pairs across all splits. Optional prefiltering of a half against the other prescribed wing only rejects a literal progression already present.
 
+## Twelve marks determine the reflection pair
+
+Removing site 50 leaves the reflection-invariant set
+`0, 1, 2, 4, 5, 45, 51, 91, 92, 94, 95, 96`.
+Exactly two free 43-point boards contain it. Their masks are `146767558337685062349257554103` and `146767289754265717648067508407`, which are reflections about site 48.
+
+The central mask now contains 65. The physical four-term progressions on the fixed wings and seven central sites leave 20 centre masks. Reflection partitions them into twelve orbits. The preceding thirteen-mark calculation enumerated nine literal centres. They and their reflections cover every orbit except those represented by 65, 69, 73, and 77. Running the same complete parity enumeration and cross-progression join on these four gives zero boards across respectively 55,977,628,182, 34,264,476,788, 16,072,808,763, and 8,222,535,305 candidate pairs. The independent large-half check covers every possible outer population above 24 for all 20 centres.
+
+The two masks agree on 32 occupied sites and on 43 empty sites. Among single additional required sites, precisely 21, 25, 36, 41, 44, 50, 54, 69, 70, 72, 78 select the first orientation, and their reflected positions select the second. Thus any one of these eleven sites may replace site 50 in the thirteen-mark certificate.
+
 ## Window consequences for every board of size 43
 
 An independent search places each of the 3,453 complete 90-site 40-point masks within the 97-site interval and adds three outside marks. All 966,840 tests failed the direct physical progression check. The same test found no completion in 1,470 cases from the 14 complete 91-site 41-point masks or 280 cases from the 14 complete 93-site 42-point masks. Consequently every 43-point board has at most 39 on each 90-site window, 40 on each 91-site window, and 41 on each 93-site window.

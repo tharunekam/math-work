@@ -102,8 +102,12 @@ function main(){
  const boundary=boundary97();
  const reps=new Set(boundary.rows.map(([a,b])=>Math.min(128*a+b,128*reversal(b,7)+reversal(a,7))));
  assert.deepEqual([boundary.original,boundary.rows.length,reps.size,boundary.rows.filter(([a,b])=>a===reversal(b,7)).length],[1476,500,260,20]);
- const marks=55n|(118n<<90n);const centres=Array.from({length:128},(_,i)=>i).filter(i=>(i&97)===97&&free(marks|(BigInt(i)<<45n)));
- assert.deepEqual(centres,receipt.centres.map(r=>r.centre).sort((a,b)=>a-b));
+ const marks=55n|(118n<<90n);
+ const all=Array.from({length:128},(_,i)=>i).filter(i=>(i&65)===65&&free(marks|(BigInt(i)<<45n)));
+ const centres=receipt.centres.map(r=>r.centre);
+ const covered=new Set(centres.flatMap(i=>[i,reversal(i,7)]));
+ assert.deepEqual([...covered].sort((a,b)=>a-b),all);
+ assert.deepEqual(all,receipt.reflectionClass.centres);
  const selected=process.argv.length>2?process.argv.slice(2).map(Number):centres;
  for(const c of selected){assert.ok(centres.includes(c));const row=verifyCentre(c);assert.deepEqual(row,receipt.centres.find(r=>r.centre===c));
   for(const side of new Set([c,reversal(c,7)])){
@@ -111,6 +115,22 @@ function main(){
   }
   for(const w of row.boards){assert.equal(pop(BigInt(w)),43);assert.equal(free(BigInt(w)),true);}
   console.log(JSON.stringify([c,row.rows.reduce((s,k)=>s+k.pairs,0),row.boards]));
+ }
+ function reverseBoard(word){
+   let z=0n;
+   for(let i=0;i<97;i++) if(word&(1n<<BigInt(i))) z|=1n<<BigInt(96-i);
+   return z;
+ }
+ const accepted=new Set();
+ for(const r of receipt.centres) for(const board of r.boards){
+   accepted.add(board); accepted.add(String(reverseBoard(BigInt(board))));
+ }
+ assert.deepEqual([...accepted].sort(),[...receipt.reflectionClass.masks].sort());
+ for(const board of accepted){
+   const w=BigInt(board);
+   assert.equal(pop(w),43);
+   assert.equal(free(w),true);
+   for(const i of receipt.reflectionClass.mandatory) assert.ok(w&(1n<<BigInt(i)));
  }
 }
 main();
