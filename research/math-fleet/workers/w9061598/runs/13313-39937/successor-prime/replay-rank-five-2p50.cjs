@@ -56,4 +56,5 @@ for(const [length,key] of [[14,"fourteen"],[15,"fifteen"]]){
   assert.ok(result.added.every(p=>covered.has(p)));
   assert.deepEqual(plain({stats:result.stats,boundary:result.survivors,additions:result.added,smallestGap:result.smallestGap}),receipt[key]);
 }
-console.log("All 169 initial states and both rank-five continuations reproduced.");
+if (require.main === module) console.log("All 169 initial states and both rank-five continuations reproduced.");
+module.exports = { extended, seed };
