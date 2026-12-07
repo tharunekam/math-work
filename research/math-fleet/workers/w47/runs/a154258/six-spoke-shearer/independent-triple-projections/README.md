@@ -1,0 +1,3 @@
+# Additional exact three-coordinate projections
+
+For the support {7,13,17} and prime 185641 the Fibonacci period is exactly 9282. The grouped exact counter checks all six base phases; for each free-coordinate subset it fixes the complementary squared-index digits and counts actual residues F_s+F_t² of each ordinary base phase. The 6×7 maxima are in the JSON. For example, with all three coordinates free and squared phase 1 the two side maxima are 31 and 36 and the combined maximum is 58, out of 4786418 ordered positions. These are independent local incidence data. Their effect on any of the 13 remaining six-coordinate configurations needs the full matching-polynomial evaluation.
