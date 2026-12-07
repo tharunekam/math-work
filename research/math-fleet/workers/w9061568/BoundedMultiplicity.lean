@@ -27,18 +27,29 @@ theorem defect_controls_sides
     sides + residual ≤ 72*x := by omega
 
 /-- q counts n(n-1), rich counts every line with at least four points,
-and capSq is the square of a bound for line multiplicity. -/
-theorem rich_line_coefficient {capSq q rich x faces : Nat}
+and cells is the number of squares in the forbidden patch. -/
+theorem rich_line_coefficient {cells q rich x faces : Nat}
     (pairs : q = 14*rich + 2*x + 6)
     (euler : 4*rich ≤ faces)
-    (cover : faces ≤ 72*(capSq*x)) :
-    (126*capSq+1)*rich + 54*capSq ≤ (9*capSq)*q := by
+    (cover : faces ≤ 72*(cells*x)) :
+    (126*cells+1)*rich + 54*cells ≤ (9*cells)*q := by
   have h := Nat.le_trans euler cover
   rw [pairs]
   simp only [Nat.add_mul, Nat.mul_add, Nat.mul_assoc, Nat.one_mul]
-  rw [Nat.mul_left_comm capSq 14 rich, Nat.mul_left_comm capSq 2 x, Nat.mul_comm capSq 6]
+  rw [Nat.mul_left_comm cells 14 rich, Nat.mul_left_comm cells 2 x, Nat.mul_comm cells 6]
   omega
 
+/-- Four columns of squares suffice for every overlapping five-row window. -/
+theorem rectangle_coefficient {m q rich x faces : Nat}
+    (pairs : q = 14*rich + 2*x + 6)
+    (euler : 4*rich ≤ faces)
+    (cover : faces ≤ 72*((4*m)*x)) :
+    (504*m+1)*rich + 216*m ≤ (36*m)*q := by
+  have h := rich_line_coefficient pairs euler cover
+  simp only [← Nat.mul_assoc] at h
+  exact h
+
+#print axioms rectangle_coefficient
 #print axioms cover_by_exposed_sides
 #print axioms defect_controls_sides
 #print axioms rich_line_coefficient
