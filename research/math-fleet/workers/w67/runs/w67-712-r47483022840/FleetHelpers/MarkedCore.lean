@@ -44,10 +44,10 @@ theorem choicesComplete (p : Nat → Bool) (xs : List Nat) :
   | cons x xs ih =>
     cases h : p x with
     | false =>
-      simp only [pickMask, pickCount, h, Bool.false_eq_true, if_false, Nat.zero_add, coverChoices]
+      simp only [pickMask, pickCount, h, Bool.false_eq_true, ite_false, Nat.zero_add, coverChoices]
       exact List.mem_append.mpr (Or.inl ih)
     | true =>
-      simp only [pickMask, pickCount, h, if_true, Nat.one_add, coverChoices]
+      simp only [pickMask, pickCount, h, ite_true, Nat.one_add, coverChoices]
       apply List.mem_append.mpr
       exact Or.inr (List.mem_map.mpr ⟨_, ih, rfl⟩)
 

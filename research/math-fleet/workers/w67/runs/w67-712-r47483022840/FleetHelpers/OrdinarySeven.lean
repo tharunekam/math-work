@@ -358,7 +358,7 @@ theorem noSmallCover (w : Nat → Int) (mass : total w ≤ 11)
     (covers : ∀ j, j < 35 → 1 ≤ triple w j) : False := by
   have mono (i : Nat) : w i ≤ pad w i := by
     by_cases q : i = 0
-    · subst i; simp only [pad, if_true]; omega
+    · subst i; simp [pad]; omega
     · simp [pad, q]
   apply elevenCannotCover (pad w)
   · simp [pad, total]
