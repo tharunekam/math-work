@@ -44,8 +44,8 @@ theorem trace_variance_energy {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Mea
       rw [← variance_sub_const cf.aestronglyMeasurable D]
       exact variance_le_expectation_sq (cf.aestronglyMeasurable.sub aestronglyMeasurable_const)
     _ ≤ ∫ U, (2*D^2)*w U ∂μ := integral_mono
-      ((cf.sub continuous_const).pow 2).integrable_of_hasCompactSupport isClosed_closure.isCompact
-      (continuous_const.mul cw).integrable_of_hasCompactSupport isClosed_closure.isCompact sq
+      (((cf.sub continuous_const).pow 2).integrable_of_hasCompactSupport isClosed_closure.isCompact)
+      ((continuous_const.mul cw).integrable_of_hasCompactSupport isClosed_closure.isCompact) sq
     _ = (2*D^2)*(∫ U, w U ∂μ) := integral_const_mul _ _
     _ ≤ (2*D^2)*(6*averageAction l β haar) :=
       mul_le_mul_of_nonneg_left (plaquette_action_bound β haar x d) (by positivity)
