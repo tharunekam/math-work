@@ -171,8 +171,8 @@ theorem dictionary_iff_complete {I : Type u} [LinearOrder I]
         exact ordered j i lt
     obtain ⟨o,leaf,spokes,leaves⟩ := complete_star s each pair room
     let f (x : I) : V := if h : m < x then leaf ⟨x,h⟩ else o
-    have fm : f m = o := dif_neg (lt_irrefl m)
-    have fx (x : I) (h : m < x) : f x = leaf ⟨x,h⟩ := dif_pos h
+    have fm : f m = o := dite_eq_right (lt_irrefl m)
+    have fx (x : I) (h : m < x) : f x = leaf ⟨x,h⟩ := dite_eq_left h
     have all (x y : I) (ne : x ≠ y) : K.Adj (f x) (f y) := by
       by_cases hx : m < x
       · by_cases hy : m < y
