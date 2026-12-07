@@ -29,7 +29,10 @@ private theorem row_full {v : Nat → Nat} {u n m : Nat}
 private theorem row_widen (v : Nat → Nat) (u n : Nat) {l m : Nat}
     (h : l ≤ m) : row v u n l ≤ row v u n m := by
   induction m with
-  | zero => have : l = 0 := by omega; subst l; exact Nat.le_refl _
+  | zero =>
+    have he : l = 0 := by omega
+    subst l
+    exact Nat.le_refl _
   | succ m ih =>
     by_cases hl : l ≤ m
     · have := ih hl
@@ -42,7 +45,10 @@ private theorem row_widen (v : Nat → Nat) (u n : Nat) {l m : Nat}
 private theorem row_trim {v : Nat → Nat} {u n l m : Nat} (hl : l ≤ m)
     (h : ∀ j, l ≤ j → n < v j) : row v u n m = row v u n l := by
   induction m with
-  | zero => have : l = 0 := by omega; subst l; rfl
+  | zero =>
+    have he : l = 0 := by omega
+    subst l
+    rfl
   | succ m ih =>
     by_cases he : l ≤ m
     · have hm := h m he
