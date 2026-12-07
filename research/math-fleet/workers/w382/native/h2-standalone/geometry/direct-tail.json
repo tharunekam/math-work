@@ -1,0 +1,73 @@
+{
+  "method": "For each original left word, exhaust all physically admissible near selections. Width-23 unmasked capacity handles <=4 near points. At a larger near size, intersect all single-far physical progressions and use disjoint stock width-at-most-20 capacities. Branch only by omitting a point of a forbidden far progression. The search never queries any masked table wider than twenty.",
+  "inputs": [
+    "../../../census/population22.u64le"
+  ],
+  "left_sha256": "cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb7717f230101f0",
+  "run": "node direct-tail.mjs",
+  "kernel_status": "Native finite replay. Standalone Lean kernel coverage pending.",
+  "result": {
+    "physical_lefts": 265779,
+    "physical_near_pairs": 10235608,
+    "rules_in_far": 513,
+    "conditional_on_right_bdd": false,
+    "uncovered": 0,
+    "survivors": [],
+    "by_near_size": {
+      "5": {
+        "pairs": 6697205,
+        "tiled": 6689146,
+        "exceptions": 8059,
+        "tree_nodes": 30271,
+        "max_nodes": 25,
+        "far_leaves": 19195,
+        "max_depth": 6
+      },
+      "6": {
+        "pairs": 2802131,
+        "tiled": 2797196,
+        "exceptions": 4935,
+        "tree_nodes": 19395,
+        "max_nodes": 23,
+        "far_leaves": 12174,
+        "max_depth": 6
+      },
+      "7": {
+        "pairs": 659195,
+        "tiled": 658327,
+        "exceptions": 868,
+        "tree_nodes": 3418,
+        "max_nodes": 19,
+        "far_leaves": 2144,
+        "max_depth": 5
+      },
+      "8": {
+        "pairs": 74138,
+        "tiled": 74105,
+        "exceptions": 33,
+        "tree_nodes": 117,
+        "max_nodes": 9,
+        "far_leaves": 75,
+        "max_depth": 3
+      },
+      "9": {
+        "pairs": 2916,
+        "tiled": 2916,
+        "exceptions": 0,
+        "tree_nodes": 0,
+        "max_nodes": 0,
+        "far_leaves": 0,
+        "max_depth": 0
+      },
+      "10": {
+        "pairs": 23,
+        "tiled": 23,
+        "exceptions": 0,
+        "tree_nodes": 0,
+        "max_nodes": 0,
+        "far_leaves": 0,
+        "max_depth": 0
+      }
+    }
+  }
+}
