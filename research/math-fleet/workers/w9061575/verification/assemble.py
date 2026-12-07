@@ -18,9 +18,61 @@ the canonical statement. Legendre's recurrence handles the larger ranks.
 """
 
 
-def assemble(worker: Path) -> str:
+OPTION = re.compile(r"^set_option\s+(\S+)\s+(\S+)\s*(in)?\s*$")
+SCOPABLE = {"maxHeartbeats", "maxRecDepth", "synthInstance.maxHeartbeats", "synthInstance.maxSize"}
+DECL = re.compile(r"^(?:@\[[^\]]+\]\s*)*(?:(?:private|protected|noncomputable|local)\s+)*(?:theorem|lemma|def|abbrev|instance|structure|inductive|class|example)\b")
+
+
+def scope_options(lines: list[str]) -> list[str]:
+    """Translate command-wide settings into the declaration-local form accepted by OMA."""
+    out: list[str] = []
+    active: dict[str, str] = {}
+    scopes: list[dict[str, str]] = []
+    for line in lines:
+        setting = OPTION.fullmatch(line)
+        if setting:
+            key, value, scoped = setting.groups()
+            if key not in SCOPABLE or not value.isdecimal():
+                raise ValueError(f"option outside the canonical verifier policy: {line}")
+            if not scoped:
+                active[key] = value
+                continue
+        if re.match(r"^(?:namespace|(?:noncomputable\s+)?section)(?:\s|$)", line):
+            scopes.append(active.copy())
+        if re.match(r"^end(?:\s|$)", line) and scopes:
+            active = scopes.pop()
+        if active and DECL.match(line):
+            pos = len(out)
+            local: set[str] = set()
+            while pos:
+                previous = out[pos - 1].strip()
+                scoped = OPTION.fullmatch(previous)
+                if not previous or previous.startswith("@["):
+                    pos -= 1
+                elif scoped and scoped.group(3):
+                    local.add(scoped.group(1))
+                    pos -= 1
+                elif previous.endswith("-/"):
+                    first = pos - 1
+                    while first and not out[first].lstrip().startswith("/-"):
+                        first -= 1
+                    if not out[first].lstrip().startswith("/-"):
+                        break
+                    pos = first
+                else:
+                    break
+            settings = [f"set_option {k} {v} in" for k, v in active.items() if k not in local]
+            # Put settings immediately before any documentation / already-local settings.
+            while pos < len(out) and not out[pos].strip():
+                pos += 1
+            out[pos:pos] = settings
+        out.append(line)
+    return out
+
+
+def assemble(worker: Path, entry: str = "Solution") -> str:
     modules: dict[str, Path] = {}
-    for directory in (worker, worker / "legendre", worker / "prime-prefix"):
+    for directory in (worker, worker / "legendre", worker / "byte-sieve"):
         for path in directory.glob("*.lean"):
             if path.stem in modules:
                 raise ValueError(f"duplicate module {path.stem}: {path}, {modules[path.stem]}")
@@ -57,9 +109,9 @@ def assemble(worker: Path) -> str:
                 raise ValueError(f"unresolved import {dependency} in {name}")
         visiting.remove(name)
         seen.add(name)
-        bodies.append("\n".join(body).strip())
+        bodies.append(f"section From{name}\n" + "\n".join(scope_options(body)).strip() + f"\nend From{name}")
 
-    visit("Solution")
+    visit(entry)
     if not canonical_seen:
         raise ValueError("missing canonical reduction import")
     result = HEADER + "\n" + "\n\n".join(bodies) + "\n"
@@ -75,8 +127,9 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--worker", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--entry", default="Solution", help="proof module containing the exact registered solution")
     args = parser.parse_args()
-    source = assemble(args.worker).encode("utf-8")
+    source = assemble(args.worker, args.entry).encode("utf-8")
     args.destination.parent.mkdir(parents=True, exist_ok=True)
     args.destination.write_bytes(source)
     print(f"{sha256(source).hexdigest()}  {args.destination} ({len(source)} bytes)")
