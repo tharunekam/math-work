@@ -84,7 +84,7 @@ function endCap(tail){
   }
   return cap;
 }
-function context96(centre,tail,capacity){
+function context96(centre,tail,capacity,knownFarCapacity){
   const rules=[],singles=[],blocks=[],reject=[];
   for(let d=1;3*d<96;d++)for(let a=0;a+3*d<96;a++){
     let l=0,h=0,n=0,f=0,absent=false,right=false;
@@ -109,7 +109,7 @@ function context96(centre,tail,capacity){
     for(const [a,b,f] of blocks)if((l&a)===a&&(h&b)===b)far&=~f;
     return far;
   }
-  return {rules,singles,baseFar,capacity,farCapacity:endCap(tail),full:full17};
+  return {rules,singles,baseFar,capacity,farCapacity:knownFarCapacity||endCap(tail),full:full17};
 }
 function runMiddle(centre, optionalTails){
   const patterns=boundaryPatterns(),tails=optionalTails||[...new Set(patterns.map(k=>k[1]))];
@@ -215,7 +215,7 @@ function insertions(words,width,extra){
   }
   return count;
 }
-module.exports={runMiddle,boundaryPatterns,cross96,halves51,insertions};
+module.exports={runMiddle,boundaryPatterns,cross96,halves51,insertions,context96,endCap};
 if(require.main===module){
   const arg=process.argv[2];
   if(arg==='join')console.log(JSON.stringify(cross96(59,19,19)));
