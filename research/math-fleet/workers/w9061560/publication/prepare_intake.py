@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from verify_receipt import MAC_BASE, MAC_FORK, MAC_ROLES, MAC_RUN, MAC_TARGET, MAC_WORKER
+from verify_receipt import MAC_BASE, MAC_FORK, MAC_ROLES, MAC_RUN, MAC_TARGET, MAC_WORKER, mac_execution
 
 NAMESPACE = "research/math-fleet/workers/w9061560"
 ARCHIVE = "verification/oma-publication"
@@ -74,7 +74,7 @@ def paths_for_phase(repo, rev, binding, phase):
     return [(p, reduction, blobs[reduction]) for p in leaves if p not in blobs]
 
 
-def jobs_for_release(linux_jobs, binding, phase, macos_parent):
+def jobs_for_release(linux_jobs, binding, phase, macos_parent, accepted):
     if not macos_parent:
         return linux_jobs
     require(phase == "reduction", "Only the new reduction has native macOS roles")
@@ -82,12 +82,14 @@ def jobs_for_release(linux_jobs, binding, phase, macos_parent):
             and MAC_TARGET in binding["files"], "Wrong macOS source family")
     jobs = {}
     for phase_name, custody in [("initial", "worker"), ("fork", "clean-fork")]:
-        source_worker, source_manifest, job = MAC_ROLES[custody]
+        source_worker, source_manifest, _ = MAC_ROLES[custody]
+        record = read(accepted / phase_name / "reduction" / "replay-receipt.json")
+        job, run, workflow, _ = mac_execution(custody, record["job"])
         jobs[phase_name] = {
-            "run": MAC_RUN, "jobs": {"reduction": job}, "commit": MAC_WORKER,
+            "run": run, "jobs": {"reduction": job}, "commit": workflow,
             "source_commit": source_worker, "custody": custody,
             "manifest_blob": source_manifest,
-            "receipt_directory": f"{MAC_RUN}/{custody}/reduction",
+            "receipt_directory": f"{run}/{custody}/reduction",
         }
     return jobs
 
@@ -136,7 +138,7 @@ def main():
     here = Path(__file__).resolve().parent
     worker = here.parent
     binding = read(worker / "partition/verification.json")
-    jobs = jobs_for_release(read(here / "hosted-jobs.json"), binding, args.phase, args.macos_parent)
+    jobs = jobs_for_release(read(here / "hosted-jobs.json"), binding, args.phase, args.macos_parent, args.accepted)
     require(binding["head"], "missing exact clean fork")
     upstream = main_head(args.upstream_repo)
     selected = paths_for_phase(args.upstream_repo, upstream, binding, args.phase)

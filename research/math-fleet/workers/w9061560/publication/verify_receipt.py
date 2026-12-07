@@ -59,7 +59,22 @@ MAC_ROLES = {
 }
 
 
-def audit_parent_platform(data, file, worker, base, fork, git_blob, platform_role):
+MAC_EXECUTIONS = {
+    146471506737: ("clean-fork", MAC_RUN, MAC_WORKER, 1),
+    146471507180: ("worker", MAC_RUN, MAC_WORKER, 1),
+    146566021865: ("worker", MAC_RUN, MAC_WORKER, 2),
+    146568855440: ("worker", 47801620736, "ef7339dbebdf8060c7fe0c06126a9083fc27113f", 1),
+}
+
+def mac_execution(custody, job=None):
+    if job is None:
+        job = MAC_ROLES[custody][2]
+    require(job in MAC_EXECUTIONS and MAC_EXECUTIONS[job][0] == custody, "Unbound stock job")
+    _, run, workflow, attempt = MAC_EXECUTIONS[job]
+    return job, run, workflow, attempt
+
+
+def audit_parent_platform(data, file, worker, base, fork, git_blob, platform_role, job_id=None):
     if platform_role is None:
         require(data["command.txt"].decode().split() ==
                 ["bash", "/repo/tools/check.sh", file, "/out/verdict.json"],
@@ -67,8 +82,9 @@ def audit_parent_platform(data, file, worker, base, fork, git_blob, platform_rol
         return {}
 
     require(platform_role in MAC_ROLES, "unknown macOS parent custody")
-    source_worker, source_manifest, job = MAC_ROLES[platform_role]
-    require(file == MAC_TARGET and worker == MAC_WORKER and base == MAC_BASE
+    source_worker, source_manifest, _ = MAC_ROLES[platform_role]
+    job, run, workflow, attempt = mac_execution(platform_role, job_id)
+    require(file == MAC_TARGET and worker == workflow and base == MAC_BASE
             and git_blob == MAC_SOURCE, "unexpected native parent input")
     require(fork == (MAC_FORK if platform_role == "clean-fork" else None),
             "unexpected native parent fork")
@@ -104,12 +120,12 @@ def audit_parent_platform(data, file, worker, base, fork, git_blob, platform_rol
             "native recorded resources")
     return {"execution_platform": "macos-15-intel", "platform_role": platform_role,
             "source_worker_commit": source_worker, "source_manifest_blob": source_manifest,
-            "workflow_run": MAC_RUN, "job": job,
+            "workflow_run": run, "workflow_attempt": attempt, "job": job,
             "enforced_memory_limit_bytes": None,
             "observed_rusage_children_maxrss_bytes": execution["rusage_children_maxrss_raw"],
             "command": expected}
 
-def verify(raw, expected_digest, source, file, worker, base, fork, platform_role=None):
+def verify(raw, expected_digest, source, file, worker, base, fork, platform_role=None, job_id=None):
     require(sha256(raw) == expected_digest, "GitHub artifact digest mismatch")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         names = archive.namelist()
@@ -127,7 +143,7 @@ def verify(raw, expected_digest, source, file, worker, base, fork, platform_role
     git_blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
     digest = sha256(source)
     require(data["lint.exit"].strip() == b"0" and data["checker.exit"].strip() == b"0", "checker exit")
-    platform = audit_parent_platform(data, file, worker, base, fork, git_blob, platform_role)
+    platform = audit_parent_platform(data, file, worker, base, fork, git_blob, platform_role, job_id)
     version = data["lean-version.txt"].decode().strip()
     require("version 4.33.1," in version and "commit " + LEAN in version, "Lean version mismatch")
     pieces = Path(file).stem.split(".")
@@ -172,9 +188,10 @@ def main():
     parser.add_argument("--base", required=True)
     parser.add_argument("--fork")
     parser.add_argument("--macos-parent-role", choices=sorted(MAC_ROLES))
+    parser.add_argument("--macos-parent-job", type=int)
     args = parser.parse_args()
     result = verify(args.archive.read_bytes(), args.digest, args.source.read_bytes(), args.file,
-                    args.worker, args.base, args.fork, args.macos_parent_role)
+                    args.worker, args.base, args.fork, args.macos_parent_role, args.macos_parent_job)
     print(json.dumps(result, indent=2))
 
 
