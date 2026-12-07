@@ -360,9 +360,9 @@ theorem rotate_saturated (u v : List Bool) (K : Nat) :
   exact ⟨fun ⟨m,h⟩ => ⟨m+1,rotate_one_more u v K m h⟩,
     fun ⟨m,h⟩ => ⟨m+1,rotate_one_more v u K m h⟩⟩
 
-/-- Rotating after four black cells can require the one additional warmup. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
+/-- Rotating after four black cells can require the one additional warmup. -/
 theorem extra_round_needed :
     stripCert [true,true,true,true,true,true,true,false] 5 1=true ∧
     stripCert [true,true,true,false,true,true,true,true] 5 1=false ∧
