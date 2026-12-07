@@ -1,0 +1,63 @@
+name: W117 original signed children for the five red sites
+on:
+  push:
+    branches: ['research/math-fleet/w117-chunks']
+    paths: ['.github/workflows/w117-five-without199-original.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b473ece72ca19bbfad5bc1114a7ee0e6b85a7d27
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/resume.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/audit.cpp
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/hosted-six.py
+      - name: Search the listed original AP cases and recheck their signed transcripts
+        run: python3 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/original_search.py' "$PWD/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/" "$PWD/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/cover.json" "$RUNNER_TEMP/source/checked" "${{ matrix.lane }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-fivereds199-${{ matrix.lane }}
+          path: ${{ runner.temp }}/source/checked
+          if-no-files-found: error
+  preserved:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        pick: [219, 229]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source-tools
+          ref: fd51cffdc0af63db40b35613e6de72578f2d3191
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/whole-prefixes/remaining-ten/three-tail/independent-original-source.cjs
+      - name: Reassemble the two prior partials and compare both whole-source digests
+        run: node 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/recover-signed.cjs' 'source-tools/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/whole-prefixes/remaining-ten/three-tail/independent-original-source.cjs' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/cover.json' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without199/native' '${{ matrix.pick }}' "$RUNNER_TEMP/checked"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-fivereds199-recovered-${{ matrix.pick }}
+          path: ${{ runner.temp }}/checked
+          if-no-files-found: error
