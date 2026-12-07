@@ -31,7 +31,9 @@ def grid : RationalCubicShell.Grid where
   norm := RoundedUnitGrid.norm_eq
   lower := Int.le_of_eq RoundedUnitGrid.signal_eq.symm
 
-theorem separates : grid.Separates 101 100 := by decide +kernel
+theorem separates : grid.Separates 101 100 := by
+  unfold RationalCubicShell.Grid.Separates
+  decide +kernel
 
 theorem endpoints : grid.K grid.J=2^69 ∧ grid.K 0=2^88 := RoundedUnitGrid.endpoints
 
