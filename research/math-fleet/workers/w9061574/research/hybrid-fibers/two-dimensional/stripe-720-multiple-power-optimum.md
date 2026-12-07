@@ -1,0 +1,9 @@
+# Constant divisors and 667 simultaneous odd powers
+
+Let E equal three times the product of all primes from 7 through 5000. Let y = 138999520067064043273 + 443855288470887568110 j for any nonnegative integer j, and set m=y^E. The named proper-divisor and odd-power certificates cover **78.000437984063078% of all exponent pairs on the 720 stripe** (l=720t), in periodic natural density. The JSON records the exact fraction. E is a 2,133-digit positive integer. The proof never needs to expand m.
+
+Eight stationary divisors protect the same optimal fraction of complete horizontal columns as in `stripe-720-cubic-optimum.md`. The five small phases stay fixed. The phases for 1181, 176401 and 298801 are adjusted to s = 157, 219 and 3707 respectively in the band k=3s+1. The shifts preserve the optimal count and enable the desired E-th root modulo each prime. The individual modular exponentiations, representative, and root residues are all replayed by the checker.
+
+Every q dividing E supplies the algebraic factor Y+1 when q divides k and 720t, since then the target has the form Y^q+1 with odd q and Y>1. For q≥7 in the construction this is equivalent to q dividing both k and t. Only 7,59,83 also divide the joint horizontal stationary period. Inclusion–exclusion over these three coordinates gives a residual fraction of 38067024/167864263. Every remaining new q is independent of those coordinates and the stationary tests by CRT, so the residual fraction is multiplied by 1−1/q². The resulting lower bound exceeds the 76.8630198993% ceiling for the cubic grid with arbitrary stationary prime divisors. These additional gains count exponent pairs, not guaranteed complete columns. The general moving-prime construction remains stronger on the full 720 stripe.
+
+Run `python stripe_720_multiple_power_optimum.py` to validate all phase, order, degree, intersection, and properness inputs and the exact density.
