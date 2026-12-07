@@ -1,0 +1,7 @@
+# A smaller code for physical masked time words
+
+Write 2 for a black center, 1 for a white center with a black eastern neighbor, and 0 for two white sites. Two consecutive observations cannot read 10. An eastern site that is black next to a white center remains black on the next tick. The triple 121 is also impossible. After its first symbol the eastern neighbor remains black, and the black center in the middle then makes the eastern neighbor white on the last tick. These statements are independent of any periodicity assumption.
+
+For words avoiding 10 and 121 keep three states, according as the current suffix is 1, is 12, or is neither. The numbers of legal continuations obey (a,b,c) ↦ (2a+b,b+c,2a), starting at (1,1,1). At length n, a bounds the number of physical masked words and hence, by the cyclic reconstruction, the number of whole-line configurations returning between T and T+p when n=T+p. The integer potential 122a+80b+32c grows by a factor at most 101/40 at each step. In particular the direct injection uses at most (234/122)(101/40)^n codes. This upper bound allows nonphysical words, beginning at length five.
+
+The physical count at lengths 1 through 11 is 3, 8, 20, 50, 124, 302, 729, 1,741, 4,119, 9,654 and 22,461. Exhausting all 5,592,404 input cones, and independently scanning all 265,719 ternary words, reproduced the two restrictions and the continuation counts. W51SponsorPhysicalWords contains the universal Lean argument and is pending its recorded stock check.
