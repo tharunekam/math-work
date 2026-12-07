@@ -1,0 +1,51 @@
+name: Check the original radius-four graph rules and 64 concrete resolution inferences
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-ball-rule-slice.yml'
+      - 'research/math-fleet/workers/w402/local-balls/sat/stage_slice.py'
+      - 'research/math-fleet/workers/w402/local-balls/sat/BallRows.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/local-balls
+      - name: Retire the exact queued revisions already present in the full matrix
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w402/local-balls/sat/retire_duplicates.py
+      - name: Verify the pinned x86_64 Linux Lean release
+        run: |
+          set -eu
+          test "$(uname -m)" = x86_64
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get -qq update && apt-get -qq install -y zstd; else sudo apt-get -qq update && sudo apt-get -qq install -y zstd; fi
+          fi
+          archive="$RUNNER_TEMP/ball-lean.tar.zst"
+          curl --fail --location --retry 2 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst" -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the finite graph interface and two nontrivial inference bands
+        run: |
+          set -eu
+          python3 research/math-fleet/workers/w402/local-balls/sat/stage_slice.py stage
+          python3 stage/local-balls/verify_modules.py "$(command -v lean)" graph-receipts
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-ball-rules-${{ github.sha }}
+          path: graph-receipts/
+          if-no-files-found: warn
