@@ -1,0 +1,39 @@
+name: Verify the two complete exteriors forced by nine positive sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-nine-positive-sites.yml'
+      - 'research/math-fleet/workers/w382/wide/width84/positive-53-59/NineExteriorSites.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/positive-53-59/check-nine.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/wide/width84/positive-53-59
+            research/math-fleet/workers/w382/census/sparse-midpoint
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Compile the endpoint classification and audit its four theorems
+        run: python -X utf8 -I current/research/math-fleet/workers/w382/wide/width84/positive-53-59/check-nine.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nine-site-exterior-${{ github.run_id }}
+          path: w843-windows-results
+          if-no-files-found: warn
+          retention-days: 30
