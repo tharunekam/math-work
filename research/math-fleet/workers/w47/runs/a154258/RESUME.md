@@ -564,3 +564,8 @@ Four complete Lucas quotient factorizations, with independent elliptic/Pocklingt
 ## 7 December — targeted triple-quotient cutoff refinement
 
 48 new strict rank reductions by one on three-spoke supports. All 48 exact prior quotients checked by independent Lucas recurrence and pinned SHA; two screens give 3,152,798 sieved and 9,956,019 unsieved candidates, no divisor hits. Distinct-prime product bound improves all 48. Exact raw blob `10ece9f3b67bf012824d2d3cd23757e34880ab64` and reproducible screen source in `six-spoke-shearer/phase-triple-24-25`. Live concurrent uniform 23/24 already closed; these new caps are independent and are inputs to the 24/25 frontier, not a claim of an additional uniform theorem. Root OPEN.
+
+
+## 7 December — exact distinct triple cap and cutoff replay
+
+See [receipt](six-spoke-shearer/distinct-triple-24-25/receipt.json). 16 strict screened cap improvements and 1 additional cap improvement from filtering a composite already represented by its factors. Direct and segmented integer screens agree; no next-level incidence theorem claimed. Uniform 23/24 inherited; root OPEN.

@@ -1,0 +1,9 @@
+# Exact distinct-prime triple caps, 7 December 2026
+
+Baseline: d8a6db5fa5fd6416015bc4a83138849827f4e52d. Uniform conditional six-component exclusions 23/24 are inherited. The following work supplies inputs to the next 24/25 census, not a new uniform or pointwise theorem.
+
+For each triple S and phase m use the split Lucas quotient Q_m. A permitted distinct prime divisor has p = 2m prod(S) j + 1 and p mod 5 in {1,4}, under the earlier split-period hypotheses. The predecessor cutoffs are pinned by the two Git blobs in receipt.json. Consolidate repeated rows by the greatest complete tail. There are 112 distinct triple/phase rows. Filter composite candidate values by trial division and count actual prime divisors only. In particular 4452122599 = 38039 * 117041, 17645628551 = 108461 * 162691, 55413727279 = 214891 * 257869, each product of already listed primes. These must not be counted as additional distinct primes.
+
+Let C be the complete verified prime list below the cutoff T. Divide Q by the full exact powers of each p in C, leaving R. If there are k further distinct permitted prime divisors, then T^k <= R. Hence the cap is |C| + floor(log_T R), evaluated by exact integer division, never floating point. In the next interval, both direct exhaustive congruence screening and segmented sieving through primes <=997 gave the same certified prime hit list. Recompute valuations and the bound at the new cutoff. The two independent Lucas evaluations (recurrence and fast doubling) agree exactly. Strict cap improvements: 16 screened rows, plus 1 from duplicate composite candidates before extending cutoffs. Direct checks 6464887; sieved 2152162; all congruent indices 16162220.
+
+This does not establish the next uniform 24/25 theorem, a Lean verdict or the original A154258. No new upstream submission.
