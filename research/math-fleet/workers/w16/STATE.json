@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-07T20:52:45Z",
+  "updated_at": "2026-12-07T21:30:00Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -5278,8 +5278,8 @@
     "saturated_characteristics": {
       "source_commit": "6304dddb7d70fdb60bd9b95eb3b4caa1359c1bf0",
       "pr": 498,
-      "head": "19322f510e1b6ed40dd767dd3003b5c7d049c23b",
-      "workflow": 47916078419,
+      "head": "2143f2658d672380171a2a6ad8d97d60e9d2d779",
+      "workflow": 47917666243,
       "integer_evidence": {
         "even_indices": 256,
         "finite_hamming_checks": 1500,
@@ -5290,21 +5290,26 @@
       },
       "scope": "At every fixed odd characteristic p, critical arbitrary-diagonal fitting rank is Omega_p(k log k) by the published approximate-duality theorem and twelve cograph joins. Along with the elementary uniform large-prime bound and Godsil–Royle binary cutoff, all fields have fitting rank >=k-1 for all sufficiently large k. Analytic conclusions are paper proofs. Pinned native gate is pending.",
       "actual_critical_trace_source": "8ae99d53585ba612dc6474db134ffa08e81fcb3a",
-      "named_audits_requested": 20,
-      "fixed_odd_source": "0f48bf164fe00c8f40b0c256b40e458ed6187495"
+      "named_audits_requested": 25,
+      "fixed_odd_source": "0f48bf164fe00c8f40b0c256b40e458ed6187495",
+      "source_modules": 7,
+      "verification_status": "QUEUED",
+      "whole_graph_cograph_source": "f2d02a1d5e103e797a86052aedf9e126db1b98bf",
+      "binary_alternative": "A linear characteristic-two fit forces an exponential induced graph hereditarily balanced on all disjoint large pairs. Paper proof."
     },
     "near_critical_application": {
       "pr": 494,
       "comment": 7495225610,
-      "consequence": "Error-graph minimum vertex cover at least R(k-r-1,k-r)-1 for rank r, giving half that many vertex-disjoint errors."
+      "consequence": "Error-graph minimum vertex cover at least R(k-r-1,k-r)-1 for rank r, giving half that many vertex-disjoint errors.",
+      "exterior_pivot": "For disjoint cut-rank b the residual graph after removing 2b pivot vertices has a genuine rank-b fit; R(k-b-1,k-b) <= 2b+1 at critical order with positive arguments."
     },
     "isotropic_rank_growth": {
       "paper": "78b027d58abc95d4ae1a9e5248e2869b5999c547",
       "lean_source": "b1646b43a98fb9bee40354b534387e676a8f6e84",
       "pr": 501,
-      "head": "2437d55e86a996dedd7e226b0dbc05aabbb1f79d",
-      "workflow": 47916239954,
-      "compiler": "Lean 4.33.1 pending, six named declarations including constant-pattern Gram rank bound.",
+      "head": "c965978ad6870cc3cf9a2b74a9391fe4014e019c",
+      "workflow": 47923534859,
+      "compiler": "Lean 4.33.1, five modules and 17 requested named audits, native run queued.",
       "tested": {
         "fields": [
           2,
@@ -5318,7 +5323,60 @@
         "dimension_cases": 44919
       },
       "statement": "For any coefficient fields, log_2 N <= r/2+o(k) for k-avoiders with fitting rank r=O(k). Any infinite sequence of critical fits with rank <= k+o(k) forces the actual diagonal Ramsey roots along that subsequence to converge to sqrt(2). Paper proof. Full limit not settled.",
-      "constant_pattern_source": "6206842fe2e7de0e01ccd80f0551ca4f136284ac"
+      "constant_pattern_source": "6206842fe2e7de0e01ccd80f0551ca4f136284ac",
+      "matrix_gram_source": "329bb2c9d31c500cbdc222716fd886d1509b2eb7",
+      "pointwise_source": "9e83c9aa2a9ae477b3f7baaadd3e640f1f783c26",
+      "proof_checkpoint": "14ea8bc62e6d7ba7e65adb5d4fdce7f535ecef6f",
+      "finite_certificate": {
+        "graphCells": 109824,
+        "arbitraryDiagonals": 4024,
+        "dimensions": 44919,
+        "dyadicIntervals": 4073,
+        "constantGuards": 8,
+        "binaryMatrices": 66551,
+        "nonsingularMatrices": 23140,
+        "modularRankTests": 185120
+      },
+      "source_modules": [
+        {
+          "name": "RamseyIsotropicRank",
+          "sha256": "2eb43036bb3c15639205e83d7bca5db0f61ab1b8553bbe277bc8c91dc0a0dbf9",
+          "pinned": true,
+          "audits": 6,
+          "placeholders": 0
+        },
+        {
+          "name": "RamseyMatrixGram",
+          "sha256": "e16c2f02c1b548412c3c6f22ee38ddc426c345ea979aba716780ee9ec9fefc32",
+          "pinned": true,
+          "audits": 2,
+          "placeholders": 0
+        },
+        {
+          "name": "RamseyBinaryProbes",
+          "sha256": "be01375e5e7a268ecd1261e4b3e172ede164941d95615966a809b11c5f3778c2",
+          "pinned": true,
+          "audits": 4,
+          "placeholders": 0
+        },
+        {
+          "name": "RamseyDeterminantValuation",
+          "sha256": "3f49aa38eb7022600e067b3b28ae892d48d67e333ae75c23fde265ba2a84316b",
+          "pinned": true,
+          "audits": 4,
+          "placeholders": 0
+        },
+        {
+          "name": "RamseyOffDiagonalPivot",
+          "sha256": "4625bbe0aec199a10d9a0fb8868913874ba364fdd2b058a23b5c024353d25523",
+          "pinned": true,
+          "audits": 1,
+          "placeholders": 0
+        }
+      ],
+      "pointwise": "At critical order r >= 2 log2(R(k,k)-1) - 10k/log2(k) for every k >= 2^24. Uniform over all choices of field and fit. Paper proof.",
+      "characteristics": "For each fixed exponential-order k-avoider the product of primes allowing a rank-u fit is at most (sqrt(e)/2+o(1))*sqrt(u ln u) for u=O(k) tending to infinity. In any dyadic interval x/log(k) -> infinity, almost all characteristics require quadratic rank. The determinant divisibility statement for a finite set of primes is staged in Lean; the common real cut and asymptotics are paper proofs.",
+      "existential_barrier": "The Nguyen-Wood surjectivity theorem and the Erdos first moment give first-moment-scale vertex-maximal avoiders with fitting rank >=floor((N-1)/2) over EVERY field simultaneously, where N is the initial odd order. Maximum-order criticality remains unproved."
     }
   }
 }
