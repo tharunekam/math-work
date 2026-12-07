@@ -1,0 +1,58 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -9,6 +9,7 @@
+ #include <sstream>
+ #include <string>
+ #include <vector>
++#include <unordered_set>
+ 
+ using Mask = std::uint64_t;
+ constexpr int maxSide = 176;
+@@ -256,7 +257,8 @@
+   std::uint64_t nodes = 0, budget;
+   int first;
+   std::uint64_t fitChecks=0, fitCuts=0, lineChecks=0, lineCuts=0, sizeCuts=0, cornerCuts=0;
+-  bool found = false, stopped = false;
++  bool found = false, stopped = false, harvest = false;
++  std::unordered_set<Mask> harvested;
+ 
+   Search(std::vector<int> sides, std::uint64_t limit, int fixed)
+       : budget(limit), first(fixed) {
+@@ -298,6 +300,19 @@
+     if (found || stopped) return;
+     if (!resuming && nodes >= budget) { next=path; stopped=true; return; }
+     ++nodes;
++    if (harvest && std::all_of(boards[0].height.begin(),boards[0].height.begin()+126,
++                              [](int level){return level==126;})) {
++      const Mask used=((Mask{1}<<51)-1)^left;
++      if (harvested.insert(used).second) {
++        std::cout<<"square "<<std::hex<<used<<std::dec;
++        for(const auto& p:placed) {
++          if(p.board!=0) {std::cerr<<"unexpected occupied second board\\n";std::exit(3);}
++          std::cout<<" "<<p.k<<","<<p.x<<","<<p.y<<","<<p.width<<","<<p.height;
++        }
++        std::cout<<"\n";
++      }
++      return;
++    }
+     if (!left) {
+       for (const auto &b:boards)
+         for(int x=0;x<b.side;++x) if(b.height[x]!=b.side) return;
+@@ -364,7 +379,8 @@
+   if(argc<4) { std::cerr<<"usage: skyline fixture|n51 first-corner budget [resume]\n";return 2; }
+   const bool fixture=std::string(argv[1])=="fixture";
+   const bool complement=std::string(argv[1])=="complement176";
+-  if(!fixture && !complement && std::string(argv[1])!="n51") return 2;
++  const bool harvest=std::string(argv[1])=="harvest126";
++  if(!fixture && !complement && !harvest && std::string(argv[1])!="n51") return 2;
+   const int first=std::stoi(argv[2]);
+   Search s(fixture?std::vector<int>{16}:complement?std::vector<int>{176}:std::vector<int>{126,176},std::stoull(argv[3]),first);
+   Mask mask=fixture?0:complement?Mask{0x37a7cfcfc1404}:(Mask{1}<<51)-1;
+@@ -379,6 +395,7 @@
+     if (s.restart.size()<s.fixedPrefix.size() ||
+         !std::equal(s.fixedPrefix.begin(),s.fixedPrefix.end(),s.restart.begin())) return 2;
+   }
++  s.harvest=harvest;
+   s.dfs(mask,!s.restart.empty());
+   std::cout<<"nodes="<<s.nodes<<"\nstatus="<<(s.found?"witness":s.stopped?"partial":"exhausted")<<"\n";
+   std::cout<<"fit_checks="<<s.fitChecks<<"\nfit_cuts="<<s.fitCuts<<"\n";

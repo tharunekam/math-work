@@ -1,0 +1,38 @@
+{
+  "requestedAt": "2026-12-05T23:09:24Z",
+  "reason": "Observed ubuntu-26.04 starts while both predecessor jobs remained queued.",
+  "predecessors": [
+    {
+      "id": 47572371762,
+      "head": "e3e858778f929d331f2d917cc9ad20d8ddda1f04",
+      "observedStatus": "queued",
+      "observedRunner": "ubuntu-24.04",
+      "replacementRunner": "ubuntu-26.04",
+      "workflow": ".github/workflows/w101-n48-sixteen-module-lean.yml",
+      "source": "6a1cdbe85ddd92147c13ee3b51ed46fb3bcda295"
+    },
+    {
+      "id": 47560911015,
+      "head": "5a641ed8c9b7a835f86a115905a770a7916041e5",
+      "observedStatus": "queued",
+      "observedRunner": "ubuntu-24.04",
+      "replacementRunner": "ubuntu-26.04",
+      "workflow": ".github/workflows/w101-resume-joined-prefix.yml",
+      "source": "5ba50c00f39d59e5dbb01038559dff8757c4c929"
+    }
+  ],
+  "guard": "Replacement checks the exact predecessor head. It cancels only an observed queued predecessor. An already running predecessor or completed success causes replacement steps to skip.",
+  "migrationCommit": "00a79f779237dc22ad4f032d062aa4a88b72120f",
+  "replacementRuns": [
+    {
+      "id": 47580867706,
+      "path": ".github/workflows/w101-n48-sixteen-module-lean.yml",
+      "status": "queued"
+    },
+    {
+      "id": 47580867711,
+      "path": ".github/workflows/w101-resume-joined-prefix.yml",
+      "status": "queued"
+    }
+  ]
+}

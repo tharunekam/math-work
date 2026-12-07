@@ -1,0 +1,230 @@
+{
+  "problem": "mo-314229",
+  "full_problem": "open",
+  "prior_one_board_commit": "747fe78b1b411546902d1e4ab75cbf901eea65b2",
+  "geometry_source_commit": "66af9ffd1e9f5242bfdf0d6925d6e8a020d9ab5d",
+  "atlas_sha256": "1206e2bdc379a55cac9dd161f5d3d41b45e2d67ce53869c643c8047a508149c2",
+  "rules_sha256": "6bc6cf6c7de1b1f7ffacf4056889158a4842073e563c291e3ab150516375fb0a",
+  "template_pairs": 10930261,
+  "cases": [
+    {
+      "N": 52,
+      "sides": [
+        222,
+        18
+      ],
+      "templates": [
+        126,
+        1
+      ],
+      "pairs": 126,
+      "final_inventory_counts": [
+        0,
+        1
+      ],
+      "first_unique": 0,
+      "mask_tests": 95054
+    },
+    {
+      "N": 48,
+      "sides": [
+        196,
+        28
+      ],
+      "templates": [
+        838,
+        7
+      ],
+      "pairs": 5866,
+      "final_inventory_counts": [
+        0,
+        7
+      ],
+      "first_unique": 0,
+      "mask_tests": 388001
+    },
+    {
+      "N": 50,
+      "sides": [
+        206,
+        42
+      ],
+      "templates": [
+        483,
+        46
+      ],
+      "pairs": 22218,
+      "final_inventory_counts": [
+        0,
+        50
+      ],
+      "first_unique": 0,
+      "mask_tests": 371503
+    },
+    {
+      "N": 50,
+      "sides": [
+        190,
+        90
+      ],
+      "templates": [
+        896,
+        975
+      ],
+      "pairs": 873600,
+      "final_inventory_counts": [
+        0,
+        994
+      ],
+      "first_unique": 0,
+      "mask_tests": 770836
+    },
+    {
+      "N": 51,
+      "sides": [
+        194,
+        96
+      ],
+      "templates": [
+        853,
+        1348
+      ],
+      "pairs": 1149844,
+      "final_inventory_counts": [
+        0,
+        987
+      ],
+      "first_unique": 0,
+      "mask_tests": 884007
+    },
+    {
+      "N": 50,
+      "sides": [
+        186,
+        98
+      ],
+      "templates": [
+        800,
+        1679
+      ],
+      "pairs": 1343200,
+      "final_inventory_counts": [
+        0,
+        1033
+      ],
+      "first_unique": 0,
+      "mask_tests": 821515
+    },
+    {
+      "N": 52,
+      "sides": [
+        198,
+        102
+      ],
+      "templates": [
+        713,
+        1824
+      ],
+      "pairs": 1300512,
+      "final_inventory_counts": [
+        0,
+        1050
+      ],
+      "first_unique": 0,
+      "mask_tests": 1055355
+    },
+    {
+      "N": 51,
+      "sides": [
+        184,
+        114
+      ],
+      "templates": [
+        574,
+        3142
+      ],
+      "pairs": 1803508,
+      "final_inventory_counts": [
+        0,
+        1328
+      ],
+      "first_unique": 0,
+      "mask_tests": 1123647
+    },
+    {
+      "N": 50,
+      "sides": [
+        174,
+        118
+      ],
+      "templates": [
+        422,
+        3825
+      ],
+      "pairs": 1614150,
+      "final_inventory_counts": [
+        0,
+        1527
+      ],
+      "first_unique": 0,
+      "mask_tests": 1187145
+    },
+    {
+      "N": 51,
+      "sides": [
+        176,
+        126
+      ],
+      "templates": [
+        495,
+        5511
+      ],
+      "pairs": 2727945,
+      "final_inventory_counts": [
+        0,
+        1750
+      ],
+      "first_unique": 0,
+      "mask_tests": 1711499
+    },
+    {
+      "N": 50,
+      "sides": [
+        162,
+        134
+      ],
+      "templates": [
+        14,
+        6378
+      ],
+      "pairs": 89292,
+      "final_inventory_counts": [
+        0,
+        922
+      ],
+      "first_unique": 0,
+      "mask_tests": 1656853
+    }
+  ],
+  "scope": "First templates are the 16,134 newly realized inventories at contact orders 9\u201316. Second templates may use any of 1,012,645 inventories, with initial labels through 115 on either board. For 20 \u2264 N \u2264 100 use arbitrary nested substitutions from 5314 strict oblong rules and require disjoint terminal inventories covering precisely 1,...,N. Only the 11 populated arithmetic groups shown occur.",
+  "algorithm": "Enumerate realized masks for each parent in order of short side, join its disjoint child masks, enumerate the disjoint parent-mask joins for each board, then test whether one mask is the prefix complement of the other. No cutoff or omitted branch.",
+  "control": "45\u00d746 oblong recursively refines via 4\u00d75 to leaves 10c83c7; collision with an additional 1\u00d72 tile rejected.",
+  "compile": "g++ -std=c++20 -O2 join.cpp -o join",
+  "command": "./join rules.in both.in",
+  "witnesses": 0,
+  "sha256": {
+    "w101-pattern/refined-physical-pairs/join.cpp": "1d1c56768374c8c33111c5c50630a93dc90671392478aebc6a1c28c6bd0b1370",
+    "w101-pattern/refined-physical-pairs/search.cpp": "e1ccb5b228e959f39ac874b848c0a97bae063fbd0000f6ac6b1a6e4c53ac20c6",
+    "w101-pattern/refined-physical-pairs/both.cpp": "7c539d5b9a748bb23c07957ae0dc32a6daf22ac8496fe283f821b96c8f788c44",
+    "w101-pattern/refined-physical-pairs/prepare.py": "9cb710bf106f7f350abc45294d71094cd1f04656b05f084d5313643809582c87",
+    "w101-pattern/refined-physical-pairs/rules.in": "6bc6cf6c7de1b1f7ffacf4056889158a4842073e563c291e3ab150516375fb0a",
+    "w101-pattern/refined-physical-pairs/both-100.json": "05633f1ae4268a03d4b299e1a4822eb479e94e3d0b950bda27d311c296535454",
+    "w101-pattern/refined-physical-pairs/both.in": "f82e64ea8ddeef5ce40ddd7007bbfedb295a1e8dd7781be0f0f42d901a326462",
+    "w101-pattern/refined-physical-pairs/join.log": "b9ef7edf6921a6216d1ed0de4a519bedee8ca46a6a09d6adc082f8c707c537a8",
+    "w101-pattern/refined-physical-pairs/closure-52.log": "551cd4672f88ccaaf4f18549f8c9d88a6dc485fbf17dac966c3139e9242c11c9",
+    "w101-pattern/refined-physical-pairs/inspect-closure.cpp": "b3bd94885220738a8017e87821734a5395f2f75d0b30700bb249e95d17f158d1",
+    "w101-pattern/refined-physical-pairs/seal_join.py": "4f8bb0930e028e92cb981cd28043a8d9942c97a0a57da845f75967fac133645d",
+    "w101-pattern/physical_pair_domains.py": "9d9805ad4c1ab27ca0d814ee042c2378812c5fbfd867c9e5c6473433e522960a",
+    "w101-pattern/load_corpus.py": "c5c41e9ae79659d17896e8e41a7857100d2a75f44634972fe2b7b83670405004"
+  }
+}

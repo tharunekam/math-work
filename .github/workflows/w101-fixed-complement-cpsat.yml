@@ -1,0 +1,77 @@
+name: W101 fixed complementary squares CP-SAT
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-fixed-complement-cpsat.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f0c3a77177873b91b0cc55fe8adcb8cd7cf06c55
+          persist-credentials: false
+          path: source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-cpsat/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/fixed-region-complete.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/fixed_complements_cpsat.py
+      - name: Install the existing W101 version of OR-Tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/w101-venv"
+          "$RUNNER_TEMP/w101-venv/bin/pip" install --disable-pip-version-check --only-binary=:all: ortools==9.14.6206
+      - name: Check fixtures and search two exact complementary inventories
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          p="source/research/math-fleet/workers/w101/packing/n51-diagonal"
+          "$RUNNER_TEMP/w101-venv/bin/python" "$p/fixed_complements_cpsat.py" \
+            --shard "$SHARD" --seconds 360 --output "$RUNNER_TEMP/cp-result.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-fixed-complement-${{ matrix.shard }}-${{ github.sha }}
+          path: ${{ runner.temp }}/cp-result.json
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          path: records
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal-results/
+      - name: Retain the exact solver result on the worker branch
+        working-directory: records
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="research/math-fleet/workers/w101/packing/n51-diagonal-results/$GITHUB_RUN_ID/cp-shard-$SHARD.json"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            if git cat-file -e "HEAD:$target" 2>/dev/null; then
+              git show "HEAD:$target" | cmp - "$RUNNER_TEMP/cp-result.json"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/cp-result.json" "$target"
+            git add --sparse -- "$target"
+            git commit -m "mo-314229.R1.H2: archive bounded CP-SAT results for fixed complements, shard $SHARD"
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1

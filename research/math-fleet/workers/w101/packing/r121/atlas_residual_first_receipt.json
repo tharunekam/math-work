@@ -1,0 +1,170 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "source_commit": "8dac8663281513a3dff191a51329aedc3d7c5d7e",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47492423236",
+  "method": "All disjoint square-anchor sets through five anchors in each indicated range. Join one exact-area square with at most 24 remaining labels, excluding the thirteen earlier reservations. Sources are the four pinned order-16 networks, earlier base squares, and up to one ordinary oblong substitution. Each individual-oblong search has 600000 nodes.",
+  "shards": [
+    {
+      "range": [
+        39,
+        44
+      ],
+      "anchors": 1692,
+      "unique_residuals": 26,
+      "nodes": 11323834,
+      "outcomes": {
+        "EXHAUSTED": 8,
+        "UNKNOWN": 18
+      },
+      "exhausted": [
+        {
+          "n": 39,
+          "side": 98,
+          "mask": "236778297376",
+          "nodes": 23410
+        },
+        {
+          "n": 39,
+          "side": 98,
+          "mask": "372069767184",
+          "nodes": 22081
+        },
+        {
+          "n": 39,
+          "side": 96,
+          "mask": "381453287460",
+          "nodes": 26361
+        },
+        {
+          "n": 42,
+          "side": 108,
+          "mask": "1226805347328",
+          "nodes": 5619
+        },
+        {
+          "n": 42,
+          "side": 108,
+          "mask": "1294186841088",
+          "nodes": 6348
+        },
+        {
+          "n": 42,
+          "side": 102,
+          "mask": "1518560980992",
+          "nodes": 11378
+        },
+        {
+          "n": 39,
+          "side": 98,
+          "mask": "389236556812",
+          "nodes": 93863
+        },
+        {
+          "n": 44,
+          "side": 122,
+          "mask": "12857020895264",
+          "nodes": 334774
+        }
+      ],
+      "inventory_sha256": "f323856ff094ac57eb265adce9ce37ce78665a214e9109f917b8c385bd350868",
+      "geometry_sha256": "7c208cd96f550ded9ca52adfc5f9ced23f58a5768b40f575a5341273baef9493"
+    },
+    {
+      "range": [
+        46,
+        52
+      ],
+      "anchors": 3595,
+      "unique_residuals": 87,
+      "nodes": 51683409,
+      "outcomes": {
+        "EXHAUSTED": 2,
+        "UNKNOWN": 85
+      },
+      "exhausted": [
+        {
+          "n": 46,
+          "side": 100,
+          "mask": "11089609171240",
+          "nodes": 171092
+        },
+        {
+          "n": 46,
+          "side": 140,
+          "mask": "68799355095040",
+          "nodes": 512317
+        }
+      ],
+      "inventory_sha256": "8007ae1bd66b936498753dd3e9791d6d686791b0da789b09dcc1ac3346d18cf4",
+      "geometry_sha256": "e5c26a2136f82a59e852660ee7431961cfa0cf72be9c6fe1b7ea58a794f4f431"
+    },
+    {
+      "range": [
+        54,
+        58
+      ],
+      "anchors": 5988,
+      "unique_residuals": 45,
+      "nodes": 27000000,
+      "outcomes": {
+        "UNKNOWN": 45
+      },
+      "exhausted": [],
+      "inventory_sha256": "ea474efcd088e516accfda8bcd72390fb7b493bfafd83c936199dda9cec8b60d",
+      "geometry_sha256": "17bbff6e8c7a674bb1f5d3e04362a2f0b3d66e09e3d83ff6324369a8d392bb6f"
+    },
+    {
+      "range": [
+        59,
+        64
+      ],
+      "anchors": 9238,
+      "unique_residuals": 7,
+      "nodes": 4200000,
+      "outcomes": {
+        "UNKNOWN": 7
+      },
+      "exhausted": [],
+      "inventory_sha256": "fd9fe2830de95ad9cbf6cb628b4585b35819b4225723db7769be5d265fe87781",
+      "geometry_sha256": "59f57c6c9d03b66314eca3e32564465e8253b5776d737fad2090435ea132a573"
+    }
+  ],
+  "total": {
+    "inventories": 165,
+    "exhausted": 10,
+    "capped": 155,
+    "nodes": 94207243,
+    "coordinates": 0
+  },
+  "fused_pair_replay": {
+    "solver_commit": "c362dc0a797251e4f51272eb177da2556a62e47d",
+    "generator_commit": "5c9ded592117819fe688c9c6a17f9fef6c6758ef",
+    "method": "Among the 155 unclosed fixed inventories, try the first five maximal matchings of eligible adjacent labels, sorted by increasing macro-tile count then signed inventory. Each negative entry -k represents the original R_(k-1),R_k glued into a k by 2k rectangle. Each pattern used 120000 nodes.",
+    "patterns": 721,
+    "exhausted": 175,
+    "capped": 546,
+    "nodes": 75764585,
+    "coordinates": 0
+  },
+  "frontier_validation": {
+    "exact_min_corner_capacity": "The coverable-area formula matched literal union of all feasible k-by-k placements on all floors of sides 2 through 4 and 350 seeded each at sides 5–9: 2448 floors, 14960 capacities.",
+    "ordinary_geometry": {
+      "sample": "First 50 seeded random masks among the 935 source squares of side <=78 and at most 16 pieces, seed 314229. Coordinate, bounds, labels, area, separation independently checked.",
+      "witnesses": 49,
+      "capped": 1,
+      "exhausted": 0,
+      "nodes": 1964789
+    },
+    "fused_geometry": {
+      "sample": "First 50 seeded random masks among the 230 eligible side <=100 geometries displaying at least one adjacent R_(k-1),R_k pair glued into a k-by-2k rectangle. Compatible displayed pairs were greedily forced and all expanded placements checked.",
+      "witnesses": 50,
+      "capped": 0,
+      "exhausted": 0,
+      "nodes": 827067
+    },
+    "strip_pruning": {
+      "solver_commit": "29576393c7663b28d5422a89b0b3eeb4d47edb6a",
+      "description": "On the same fifty ordinary positive instances the additional exact signed strip partition produced 49 witnesses and one cap with 1860627 nodes. Savings were small on the 19-label negative: 1656571 nodes versus 1658173."
+    }
+  }
+}

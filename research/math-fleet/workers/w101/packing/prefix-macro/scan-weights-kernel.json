@@ -1,0 +1,28 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "declaration": "OblongPacking.oblong_scan_weight_bound",
+  "role": "Count actual horizontal and vertical scan weights in oblong tilings. When every legal single scan has nonpositive weight, the weighted sum of all repeated projections is nonpositive, independently of the orientation. An exact finite knapsack and a strictly positive total can reject a proposed tile inventory.",
+  "source": "6e1b0c1047412f20dc82e49012f6c18a8a7d9861",
+  "path": "research/math-fleet/workers/w101/packing/prefix-macro/ScanWeights.lean",
+  "git_blob": "7d816ad2529e8c07f2b70973c2c824eb3c40e078",
+  "sha256": "e10064c2492628bcb08bfb3b5aef8b048d365e10228b8ddf36596df96620f2b1",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compile": {
+    "command": "lean -j1 -o ScanWeights.olean ScanWeights.lean",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "axiom_check": {
+    "file": "import ScanWeights\n#print axioms OblongPacking.oblong_scan_weight_bound\n",
+    "command": "lean -j1 ScanAxioms.lean",
+    "exit_status": 0,
+    "stdout": "'OblongPacking.oblong_scan_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "remaining_root_goals": 1
+}

@@ -1,0 +1,88 @@
+{
+  "original_source": "6782b645c3b29f966f44540a5d531e7c510864f1:research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp",
+  "extender": "6782b645c3b29f966f44540a5d531e7c510864f1:research/math-fleet/workers/w101/packing/n82-residual/extend_event_width.py",
+  "build": [
+    "python3 extend_event_width.py axis_sweep.cpp axis512.cpp",
+    "g++ -std=c++20 -O3 axis512.cpp -o n74exact"
+  ],
+  "sha256": {
+    "axis_sweep_cpp": "68006e85c819d1c290ea6fbfd38aaa8553ee9221029752fe79b979acd90434ba",
+    "axis512_cpp": "33b0ede53423fc3bb3971c6218170bc48d96a357ea01b629e89e6659afbb2afd",
+    "n74exact": "361583b63ac2bd65c50d64e8062df5858525bc00120c5bff3fc1e79f39b0b155",
+    "jsonl": "ed7ae6969764b5f3f44153f06ffca4cec1caac6822792d719e8cb38369df1844"
+  },
+  "residual": {
+    "side": 330,
+    "mask": "3fffbfc57d002090891",
+    "labels": [
+      1,
+      5,
+      8,
+      12,
+      17,
+      20,
+      26,
+      37,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      47,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ]
+  },
+  "passes": [
+    {
+      "command": [
+        "./n74exact",
+        "--legacy-stream",
+        "0",
+        "1",
+        "0"
+      ],
+      "stdin": "330 38 65000000 1 2 5 6 8 9 12 13 17 18 20 21 26 27 37 38 39 40 40 41 41 42 42 43 43 44 45 46 47 48 51 52 52 53 53 54 54 55 55 56 56 57 57 58 58 59 60 61 61 62 62 63 63 64 64 65 65 66 66 67 67 68 68 69 69 70 70 71 71 72 72 73 73 74 74 75\n",
+      "stdout": "partial 65000001 0 0 first_rows 59163957/59163958 available 65155556 skipped 0 cut_rejections 59163957 dead_hits 0\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "command": [
+        "./n74exact",
+        "--legacy-stream",
+        "0",
+        "1",
+        "59163957"
+      ],
+      "stdin": "330 38 125000000 1 2 5 6 8 9 12 13 17 18 20 21 26 27 37 38 39 40 40 41 41 42 42 43 43 44 45 46 47 48 51 52 52 53 53 54 54 55 55 56 56 57 57 58 58 59 60 61 61 62 62 63 63 64 64 65 65 66 66 67 67 68 68 69 69 70 70 71 71 72 72 73 73 74 74 75\n",
+      "stdout": "partial 125000001 0 0 first_rows 5462687/5462688 available 65155556 skipped 59163957 cut_rejections 104538461 dead_hits 485359\n",
+      "stderr": "",
+      "code": 0
+    }
+  ],
+  "contiguous_excluded_rows": 64626644,
+  "unresolved_row_count_at_end": 528912
+}

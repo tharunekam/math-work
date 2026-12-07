@@ -1,0 +1,124 @@
+{
+  "repository": "tharunekam/math-work",
+  "files": [
+    {
+      "name": "dense_right_physical_segment.md",
+      "bytes": 10857,
+      "sha": "72e93e119b04a48fb9f80ac3c6245a483807bf32"
+    },
+    {
+      "name": "dense_right_outer_cert.cpp",
+      "bytes": 14719,
+      "sha": "5a600af7b77f8df7e34cd513bf17487593a37b1c"
+    },
+    {
+      "name": "dense_right_cover.py",
+      "bytes": 1591,
+      "sha": "49997a3bd4d8bf42ac1bb0426782aedbc62449dd"
+    },
+    {
+      "name": "dense_right_cover.log",
+      "bytes": 35979,
+      "sha": "d4132e5f605776edcf39ddb8749e7bfc4164bc07"
+    },
+    {
+      "name": "dense_right_cover.out",
+      "bytes": 42,
+      "sha": "89fa6d82be41b9e7084dc232a02c53a7a2d23e76"
+    },
+    {
+      "name": "dense_right_tail_complementary_gauge.md",
+      "bytes": 4060,
+      "sha": "1a91791e59bead7945952e627d1bc6b21cf14a66"
+    },
+    {
+      "name": "dense_right_pressure_continuation.md",
+      "bytes": 7636,
+      "sha": "3db2c836a48551d53c1cd6ad406750ccdf3f3e7b"
+    },
+    {
+      "name": "dense_right_pressure_cert.cpp",
+      "bytes": 9092,
+      "sha": "d7f32d61e49a263922d03c2a9156aa63cf8b3f64"
+    },
+    {
+      "name": "dense_right_pressure_arc.log",
+      "bytes": 147,
+      "sha": "5d93bda0067d349aa720a3065fddc194a6c4784f"
+    },
+    {
+      "name": "dense_right_pressure_rectangle.log",
+      "bytes": 189,
+      "sha": "4eb28d2534f9d7099b47b35a59b987d45a62534c"
+    },
+    {
+      "name": "dense_right_physical_patch.md",
+      "bytes": 3575,
+      "sha": "ffe847420b0260450a49dc378fff2f444ccc48d2"
+    },
+    {
+      "name": "dense_right_outer_point.cpp",
+      "bytes": 2869,
+      "sha": "4b072d7e44efd939c2cfbefe762c8874bcc97269"
+    },
+    {
+      "name": "dense_right_outer_point.log",
+      "bytes": 91,
+      "sha": "bfff9203560de456645356a093b40612696dd9b9"
+    },
+    {
+      "name": "dense_right_tail_point.cpp",
+      "bytes": 3569,
+      "sha": "cc418f8f2ce8d008136bfca0715e2f704cb942c2"
+    },
+    {
+      "name": "dense_right_tail_two_bin.hpp",
+      "bytes": 4784,
+      "sha": "bdf0f2c62cbfb308753fd8309406543fe1b2bcda"
+    },
+    {
+      "name": "dense_right_tail_block_bound.md",
+      "bytes": 8573,
+      "sha": "b883bf2d7d8743c484b3a9c3f0191376eeca5765"
+    },
+    {
+      "name": "dense_right_tail_patch_signed.log",
+      "bytes": 3166,
+      "sha": "0c2da7bf2ad4974550386e179ffd3f6cfe58dbf8"
+    }
+  ],
+  "compiler": "g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math",
+  "checks": [
+    {
+      "command": "python dense_right_cover.py",
+      "build": "dense_right_outer_cert.cpp -> dense_right_outer_cert",
+      "exit_code": 0,
+      "stdout": "dense_right_cover.out",
+      "complete_case_log": "dense_right_cover.log"
+    },
+    {
+      "command": "./dense_right_pressure_cert rect 256 32 20",
+      "build": "dense_right_pressure_cert.cpp -> dense_right_pressure_cert",
+      "exit_code": 0,
+      "stdout": "dense_right_pressure_rectangle.log"
+    },
+    {
+      "command": "./dense_right_pressure_cert 2048 2048 1088",
+      "build": "dense_right_pressure_cert.cpp -> dense_right_pressure_cert",
+      "exit_code": 0,
+      "stdout": "dense_right_pressure_arc.log"
+    },
+    {
+      "command": "./dense_right_outer_point 4096 1 1.7320508075688772 .000125 512",
+      "build": "dense_right_outer_point.cpp -> dense_right_outer_point",
+      "exit_code": 0,
+      "stdout": "dense_right_outer_point.log"
+    },
+    {
+      "command": "./dense_right_tail_point_final 4096 1 1.7320508075688772 .000125 1.3984375 1.65625 99",
+      "build": "dense_right_tail_point.cpp -> dense_right_tail_point_final",
+      "exit_code": 0,
+      "stdout": "dense_right_tail_patch_signed.log"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "base_commit": "11d05b8c7337e60e56504abecbd3c007f1759811",
+  "status": "SOURCE_REVIEWED_NOT_COMPILED",
+  "owner_branch_modified": false,
+  "workflow_launched": false,
+  "original_theorem_statements_preserved": true,
+  "source_prefix": "verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v2/derived/",
+  "patches": [
+    {
+      "module": "CounterCap3SavedReview",
+      "old_sha256": "1caedadf39395af24377071291dfdbf7016d2a86fb950d9bd7d5267e1cbf04eb",
+      "old": "    savedCounterClauses.toArray = ((formula orderedPrimitives).relabel varCode).clauses := by\n  decide +kernel",
+      "new": "    savedCounterClauses.toArray = ((formula orderedPrimitives).relabel varCode).clauses := by\n  have rows : savedCounterClauses =\n      (orderedPrimitives.map Primitive.clause).map (CNF.Clause.relabel varCode) := by\n    rfl\n  exact (congrArg (fun xs : List (CNF.Clause ℕ) => xs.toArray) rows).trans\n    (List.map_toArray (l := orderedPrimitives.map Primitive.clause)\n      (f := CNF.Clause.relabel varCode)).symm",
+      "result": {
+        "bytes": 77486,
+        "sha256": "b7625c8f7f6ec24d070981bccac30e5f85f1c6afc97f13bcffc0a7a639504b8c",
+        "git_blob": "55b741a09b3584d6ee8d98a54f1115a3df43b7ff"
+      }
+    },
+    {
+      "module": "CornerIncidenceReview",
+      "old_sha256": "25a482e01c73c70966baedd1e988bf6ee7cd4c0cb22cee4df1cd1e3fc0d6682d",
+      "old": "  rcases t with ⟨i,j,a,b⟩\n  simp only [catalog,List.mem_filter,slots,List.mem_product,List.mem_finRange,\n    true_and,decide_eq_true_eq]\n  exact selected_iff ⟨i,j,a,b⟩",
+      "new": "  have listed : t ∈ slots := by\n    rcases t with ⟨i,j,a,b⟩\n    change (i,(j,(a,b))) ∈ (List.finRange 33) ×ˢ\n      ((List.finRange 33) ×ˢ ((List.finRange 2) ×ˢ (List.finRange 2)))\n    exact List.mem_product.mpr ⟨List.mem_finRange i, List.mem_product.mpr\n      ⟨List.mem_finRange j, List.mem_product.mpr ⟨List.mem_finRange a,List.mem_finRange b⟩⟩⟩\n  simpa only [catalog,List.mem_filter,listed,true_and,decide_eq_true_eq]\n    using selected_iff t",
+      "result": {
+        "bytes": 11159,
+        "sha256": "d6ab5067826081e455cb01207cb793874aeba48f3a6895903a837c0fb947bee9",
+        "git_blob": "0970af70055b28a0fa3d6999ef1b9c72422f9eac"
+      }
+    },
+    {
+      "module": "CornerSlotDecodeReview",
+      "old_sha256": "b177f89a339a2dd3084c77840eb377b1f3b04946f62af9b23c4fddadd68d1228",
+      "old": "  rcases t with ⟨r,c,a,b⟩\n  simp only [admissible] at h\n  simp only [rank]\n  split_ifs <;> simp only [decode] <;> split_ifs <;>\n    simp only [Prod.mk.injEq] <;> omega",
+      "new": "  have checked : ∀ (r c : Fin 17) (a b : Fin 2),\n      (r.val + 2*a.val < 17 ∨ c.val + 2*b.val < 17) →\n      decode (rank (r.val,c.val,a.val,b.val)) = (r.val,c.val,a.val,b.val) := by\n    decide +kernel\n  rcases t with ⟨r,c,a,b⟩\n  change r < 17 ∧ c < 17 ∧ a ≤ 1 ∧ b ≤ 1 ∧\n    (r + 2*a < 17 ∨ c + 2*b < 17) at h\n  rcases h with ⟨hr,hc,ha,hb,meeting⟩\n  exact checked ⟨r,hr⟩ ⟨c,hc⟩ ⟨a,by omega⟩ ⟨b,by omega⟩ meeting",
+      "result": {
+        "bytes": 2643,
+        "sha256": "04715475aa922dbc045b6e7db67b72429c56e544d72408c95174408c535b0683",
+        "git_blob": "6b38cff0ea2c97276cfbd184f8f99c786d4f8322"
+      }
+    },
+    {
+      "module": "CornerSavedBlockerReview",
+      "old_sha256": "417580c290f674b7cd4f0397559a80575ca7d7d44a3be8511629e62d1e0cc20c",
+      "old": "/-- This checks every saved row against its original catalog-pattern label. -/\ntheorem saved_rows_match : ∀ i : Fin 662,\n    (savedRows[i.val]!).toFinset = literalSet (savedKinds[i.val]!) := by\n  decide +kernel\n",
+      "new": "private def rawGrid : List Cell :=\n  (List.range 17).flatMap fun r => (List.range 17).map fun c => (r,c)\n\nprivate def doublePoints (i : Fin 4) : List Cell :=\n  (#[\n    [(0,3),(3,2)], [(2,3),(3,0)], [(0,0),(0,2)], [(0,0),(2,0)]\n  ] : Array (List Cell))[i.val]!\n\nprivate def canonicalBlocker : BlockerKind → CNF.Clause ℕ\n  | .triple i =>\n    let t := row i\n    [(holeCode (decode t.2.1), false), (holeCode (decode t.2.2.1), false),\n      (holeCode (decode t.2.2.2), false)]\n  | .double i =>\n    let d := doublePoints i\n    (d.map fun p => (holeCode p, false)) ++\n      ((rawGrid.filter fun p => decide (p ∉ d)).map fun p => (holeCode p, true))\n\nprivate theorem rawGrid_mem (p : Cell) : p ∈ rawGrid ↔ p ∈ region := by\n  rcases p with ⟨r,c⟩\n  have grid : (r,c) ∈ rawGrid ↔ r < 17 ∧ c < 17 := by\n    constructor\n    · intro h\n      obtain ⟨u, hu, hh⟩ := List.mem_flatMap.mp h\n      obtain ⟨v, hv, e⟩ := List.mem_map.mp hh\n      change (u,v) = (r,c) at e\n      obtain ⟨rfl,rfl⟩ := Prod.mk.inj e\n      exact ⟨List.mem_range.mp hu, List.mem_range.mp hv⟩\n    · rintro ⟨hr,hc⟩\n      exact List.mem_flatMap.mpr ⟨r, List.mem_range.mpr hr,\n        List.mem_map.mpr ⟨c, List.mem_range.mpr hc, rfl⟩⟩\n  rw [grid]\n  change (r < 17 ∧ c < 17) ↔\n    (r,c) ∈ (board 35).filter (fun p => p.1 < 17 ∧ p.2 < 17)\n  constructor\n  · rintro ⟨hr,hc⟩\n    exact Finset.mem_filter.mpr ⟨mem_board.mpr\n      ⟨show r < 35 by omega, show c < 35 by omega⟩, hr, hc⟩\n  · exact fun h => (Finset.mem_filter.mp h).2\n\nprivate theorem doublePoints_spec : ∀ i : Fin 4,\n    (doublePoints i).toFinset = doublePattern i := by decide +kernel\n\nprivate theorem canonicalBlocker_spec (kind : BlockerKind) :\n    (canonicalBlocker kind).toFinset = literalSet kind := by\n  cases kind with\n  | triple i =>\n    ext lit\n    simp [canonicalBlocker, literalSet, pattern, Finset.image_insert, Finset.image_singleton, eq_comm]\n  | double i =>\n    have hd (p : Cell) : p ∈ doublePoints i ↔ p ∈ doublePattern i := by\n      rw [← doublePoints_spec i, List.mem_toFinset]\n    ext lit\n    simp only [canonicalBlocker, literalSet, List.mem_toFinset, List.mem_append,\n      List.mem_map, List.mem_filter, decide_eq_true_eq, Finset.mem_union,\n      Finset.mem_image, Finset.mem_sdiff, rawGrid_mem, hd]\n\n/-- This checks every saved row against its original catalog-pattern label. -/\ntheorem saved_rows_match : ∀ i : Fin 662,\n    (savedRows[i.val]!).toFinset = literalSet (savedKinds[i.val]!) := by\n  have checked : ∀ i : Fin 662,\n      savedRows[i.val]! = canonicalBlocker (savedKinds[i.val]!) := by\n    decide +kernel\n  intro i\n  rw [checked i]\n  exact canonicalBlocker_spec _\n",
+      "result": {
+        "bytes": 65145,
+        "sha256": "285a9176d28e33eff2bff1eb1af9e778160eaa420049aaf25c1df8b2d3d31ad0",
+        "git_blob": "b5448779f7018af3aa5291e536046679d009e426"
+      }
+    }
+  ],
+  "note": "Each exact old text must occur exactly once. These fixes have not compiled. Rebind request and driver hashes, use the existing owner's coordinated runner, and require every original requested declaration before reporting acceptance."
+}

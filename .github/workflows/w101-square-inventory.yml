@@ -1,0 +1,92 @@
+name: W101 square-inventory joins
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-square-inventory.yml'
+      - 'research/math-fleet/workers/w101/packing/r121/square_inventory.py'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  LANE: research/math-fleet/workers/w101/packing/r121
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {order: 0, index: 0, count: 1}
+          - {order: 21, index: 0, count: 1}
+          - {order: 22, index: 0, count: 1}
+          - {order: 23, index: 0, count: 1}
+          - {order: 24, index: 0, count: 1}
+          - {order: 25, index: 0, count: 2}
+          - {order: 25, index: 1, count: 2}
+          - {order: 26, index: 0, count: 4}
+          - {order: 26, index: 1, count: 4}
+          - {order: 26, index: 2, count: 4}
+          - {order: 26, index: 3, count: 4}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/packing/r121
+      - name: Enumerate independently verifiable square placements
+        env:
+          ORDER: ${{ matrix.order }}
+          NPARTS: ${{ matrix.count }}
+          IPART: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          mkdir squares
+          python -m venv "$RUNNER_TEMP/atlas"
+          source "$RUNNER_TEMP/atlas/bin/activate"
+          python -m pip install numpy==2.2.6 scipy==1.15.3 sympy==1.13.3
+          python -u "$LANE/square_inventory.py" --order "$ORDER" --shard "$IPART" --shards "$NPARTS" --cap 96 --out "squares/square-$ORDER-$IPART.jsonl.gz" | tee "squares/square-$ORDER-$IPART.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-square-${{ matrix.order }}-${{ matrix.index }}-${{ github.sha }}
+          path: squares/
+          retention-days: 30
+  cover:
+    needs: enumerate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 39, last: 52, budget: 160000}
+          - {first: 53, last: 64, budget: 130000}
+          - {first: 65, last: 80, budget: 35000}
+          - {first: 81, last: 96, budget: 12000}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/packing/r121
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w101-square-*-${{ github.sha }}
+          path: catalogue
+          merge-multiple: true
+      - name: Close complete prefixes or search square-area complements
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(find catalogue -name 'square-*.jsonl.gz' | wc -l)" -eq 11
+          python -m venv "$RUNNER_TEMP/atlas"
+          source "$RUNNER_TEMP/atlas/bin/activate"
+          python -m pip install numpy==2.2.6 scipy==1.15.3 sympy==1.13.3
+          g++ -std=c++17 -O3 "$LANE/pack.cpp" -o "$RUNNER_TEMP/packer"
+          python -u "$LANE/square_inventory_join.py" --src catalogue --pack "$RUNNER_TEMP/packer" --from-n ${{ matrix.first }} --to-n ${{ matrix.last }} --nodes ${{ matrix.budget }} --geometry-cases 80 --geometry-nodes 1000000 | tee results/cover.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-square-cover-${{ matrix.first }}-${{ matrix.last }}-${{ github.sha }}
+          path: results/
+          retention-days: 30

@@ -1,0 +1,48 @@
+name: W101 N100 exact side-518 complementary packing
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-n100-exact-518.yml']
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4d82ff4bbf4c592706e44f74ec7abcb0b921bf4a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-cpsat/search.py
+            /research/math-fleet/workers/w101/packing/n51-cpsat/validate.py
+            /research/math-fleet/workers/w101/packing/n48-28-196/search_partial.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/exact-first-square-274.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/cp-seed.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/search_518.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Search radius-12, radius-36 and unrestricted geometry
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 4d82ff4bbf4c592706e44f74ec7abcb0b921bf4a
+          mkdir results
+          d=research/math-fleet/workers/w101/packing
+          h=research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518
+          export PYTHONPATH="$PWD/$d/n51-cpsat:$PWD/$d/n48-28-196"
+          sha256sum "$h/search_518.py" "$h/cp-seed.json" "$h/exact-first-square-274.json" "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/n48-28-196/search_partial.py" | tee results/input.sha256
+          git rev-parse HEAD > results/source.sha
+          python -m pip install --disable-pip-version-check --only-binary=:all: ortools==9.15.6755
+          python -m pip freeze > results/python-packages.txt
+          python -m py_compile "$h/search_518.py"
+          python "$h/search_518.py" --seconds 300 --output results/placements.json | tee results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-n100-side518-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

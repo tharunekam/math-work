@@ -1,0 +1,48 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "scope": "Prefix N=39. Specific previously unresolved pair of coordinate-known anchors (40,0x228d90) and (62,0x20a053042). This receipt settles every placement of the single 126-square complement for this pair, under arbitrary integer coordinates and orientations. Different anchor pairs and more boards are separate.",
+  "prior": "../r121/atlas_residual_n39_40_62_126.json",
+  "priorOrdinaryStates": 45000000,
+  "generator": "36f388c83a4043a67e5162221466b678f3af087e",
+  "command": "node fixed_oblong_event_box.mjs 126 7df5d8422d 50000000",
+  "exhaustion": {
+    "width": 126,
+    "height": 126,
+    "mask": "7df5d8422d",
+    "status": "excluded",
+    "visits": 5273783,
+    "roots": 231130,
+    "pruned": 4462544,
+    "maxTilesInSomeSchedule": 20,
+    "complete": 0,
+    "geoNodes": 0,
+    "solution": null
+  },
+  "positiveControls": [
+    {
+      "side": 16,
+      "mask": "17e",
+      "visits": 16,
+      "status": "witness"
+    },
+    {
+      "side": 18,
+      "mask": "1fd",
+      "visits": 26,
+      "status": "witness"
+    },
+    {
+      "side": 58,
+      "mask": "45026420",
+      "visits": 5,
+      "status": "witness"
+    },
+    {
+      "side": 62,
+      "mask": "20a053042",
+      "visits": 17,
+      "status": "witness"
+    }
+  ],
+  "rationale": "Fix the orientation of the largest tile using a diagonal reflection of the square. At each horizontal boundary where some tile ends, use previously unused tiles starting there to exactly replace the freed width. Verify total widths when their start and end events coincide; the subset sum at each successive cut is a necessary condition for every actual tiling. Every actual tiling induces one of these single-axis schedules. Recover x coordinates whenever a schedule finishes. The exhaustive computation had zero complete schedules."
+}

@@ -1,0 +1,218 @@
+#include <array>
+#include <algorithm>
+#include <cassert>
+#include <cfenv>
+#include <cmath>
+#include <complex>
+#include <cstdlib>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <vector>
+namespace physical {
+#define main physical_rect_program
+#include "dense_right_outer_cert.cpp"
+#include "dense_right_arc_ad.hpp"
+#include "dense_right_mass_conditioner.hpp"
+#undef main
+}
+namespace bins {
+#include "dense_right_tail_point.cpp"
+#include "dense_right_arc_projection.hpp"
+#include "dense_right_fast_tail.hpp"
+}
+namespace shoot {
+#define main shooting_program
+#include "dense_right_pole_pressure_shoot.cpp"
+#undef main
+}
+using physical::D;
+using physical::Z;
+using physical::Profile;
+using physical::up;
+using physical::down;
+using physical::ball;
+using physical::safe;
+using physical::loghi;
+using physical::dr;
+D convert(bins::D d){return D(d.z,d.r);}
+bins::D convert(D d){return bins::D(d.z,d.r);}
+bins::TailProfile from_certified(bins::D v, const bins::Verified& cert){
+ using namespace bins;
+ auto q=cert.trial;
+ for(int i=0;i<N;++i)q.wt[i]=cert.inner[i];
+ auto c=enclose(v,q,1.); bins::D T,AB,f0; vector<bins::D>beta(N);
+ for(int i=0;i<N;++i){
+  bins::D x=1.-xx[i],y=x+wx[i]*bins::D(q.q[i],q.wt[i]);
+  bins::D E=xx[i]*c.d[i];beta[i]=.5/(c.Y[i]*E);
+  T=T+bins::dr*beta[i];f0=f0+dx/c.Y[i];AB=AB+bins::dr*(1.-2.*x)*(1.-2.*y)*beta[i];
+ }
+ bins::D e0=1.-v*f0;
+ if(e0.rl()<=0 && bins::up(e0.z.imag()+e0.r)>=0)throw std::runtime_error("saddle cut");
+ return {v,T,bins::down(-T.ru()-bins::loghi(e0.ub())-.5*AB.ru()),beta};
+}
+
+struct Grouped {
+ bins::D v,T;
+ double hstar;
+ std::vector<bins::D> beta,mean;
+};
+Grouped group(const bins::TailProfile& raw,int groups){
+ int stride=raw.beta.size()/groups;
+ Grouped c{raw.v,raw.T,raw.hstar,{},{}};
+ for(int i=0;i<groups;++i){
+  bins::D total;for(int k=0;k<stride;++k)total=total+raw.beta[i*stride+k];
+  bins::D mean=total/double(stride);
+  double radius=0.;
+  for(int k=0;k<stride;++k){auto b=raw.beta[i*stride+k];radius=std::max(radius,up((bins::D(mean.z)-bins::D(b.z)).ub()+b.r));}
+  c.mean.push_back(mean);c.beta.push_back(bins::safe(mean.z,radius));
+ }
+ return c;
+}
+double fast_margin(const Grouped& g,bins::D z,int count,int depth){
+ int saveN=bins::N;double saveD=bins::dr;
+ bins::N=g.beta.size();bins::dr=1./bins::N;
+ double out=-1.e10;
+ try{
+  bins::FastBin<Grouped> f(g,z,count);
+  if(count==1)out=down(g.hstar-f.rate(1.,1.));
+  else if(f.cover(0.,1.,depth,.00003))out=f.gap;
+ }catch(const std::runtime_error&){out=-1.e10;}
+ bins::N=saveN;bins::dr=saveD;return out;
+}
+struct Result{double G,B,rate,R;int signed1,signed2;};
+double simple(const Profile& p, D z){
+ // From the ordered integrating factor estimate log B ≤ log(s q (1+s q/2))−sγ on a real scalar interval.
+ double gam=down(std::min(p.T.rl(),((2.-p.v)*p.T).rl()));
+ double time=up(z.ru()*p.T.ub());
+ return up(physical::loghi(up(time*(1.+.5*time)))-down(z.rl()*gam));
+}
+Result check_arc(bins::D v,int div,bool debug,bool allow2){
+ int nodes=physical::N;
+ shoot::D vv(v.z,v.r);shoot::Mesh mesh;auto local=shoot::standalone(nodes,vv,mesh);
+ shoot::Envelope env;shoot::verify(mesh,vv,local.inner,false,&env);
+ // Chosen patch centre is the exact rational arc image of a dyadic t. The enclosing predecessor
+ // depends only on that t and the published anchored pressure chain.
+ std::vector<bins::D> beta;for(auto d:env.beta)beta.emplace_back(d.z,d.r);
+ auto sT=env.T, e0=env.e0;if(e0.rl()<=0&&e0.z.imag()+e0.r>=0)throw std::runtime_error("saddle cut");
+ bins::TailProfile raw{v,bins::D(sT.z,sT.r),bins::down(-sT.ru()-bins::loghi(e0.ub())-.5*env.AB.ru()),beta};
+ std::vector<D> dlf;D sum=0.;for(int i=0;i<nodes;++i){
+   D X=1.-.5*ball(i*dr,(i+1)*dr),E(env.E[i].z,env.E[i].r),Y(env.Y[i].z,env.Y[i].r),ev=convert(v);
+   D y=Y-.5,integrand=y/(X*X),gg=y/X-sum-.5*ball(0.,dr)*integrand;
+   sum=sum+.5*dr*integrand;
+   D gp=(1.-ev*gg/Y)/E;
+   dlf.push_back(-.5*(X*gp/Y+(-1.+ev/Y)/E));
+ }
+ Profile p;p.v=convert(v);p.T=convert(raw.T);p.hstar=raw.hstar;
+ for(auto b:raw.beta)p.beta.push_back(convert(b));
+ double gamma=down(std::min(p.T.rl(),((2.-p.v)*p.T).rl())),len=0.,nre=0.,minRe=100;
+ for(auto b:p.beta){len=up(len+dr*b.ub());nre=up(nre+dr*std::max(0.,-b.rl()));minRe=std::min(minRe,b.rl());}
+ double left=.375,low=1.,high=2.,sm=1./16,lg=16.;
+ double small=up(loghi(up(sm*len*(1.+sm*len)))+sm*len*up(p.v.ub()+1.)+sm*nre/8.);
+ double B=down(p.hstar-std::max(small,simple(p,D(lg))));
+ if(down(lg*gamma)<=2||B<=1.e-5)throw std::runtime_error("extremes");
+ auto lowGroup=group(raw,256),mid=group(raw,1024);
+ auto makeC=[&](const Grouped& g){
+  Profile cp=p;cp.beta.clear();std::vector<D> cd;int N=g.beta.size(),stride=nodes/N;
+  for(int i=0;i<N;++i){cp.beta.push_back(convert(g.beta[i]));D b=dlf[i*stride];for(int l=1;l<stride;++l)b=physical::hull(b,dlf[i*stride+l]);cd.push_back(b);}
+  return std::make_pair(cp,cd);}; auto g2=group(raw,2048);auto cL=makeC(lowGroup),cM=makeC(mid),c2=makeC(g2); double G=100.,R=1.; int signed1=0,signed2=0;
+ for(int side=0;side<2;++side){
+  int n=side?int((high-1)*div):int((1-left)*div);double intM=0.,VM=0.;
+  for(int j=0;j<n;++j){
+   double l=side?1.+double(j)/div:1.-double(j+1)/div,t=l+1./div;
+   auto a=physical::centralAD(p,ball(down(l),up(t)));VM=j?std::max(VM,a.V):a.V;
+   double m=up((intM+a.M)/(j+1));if(j)m=std::max(m,up(intM/j));intM=up(intM+a.M);
+   double den=down(4.*down(1.-a.C)),a0=.5;
+   if(side)a0=down((t-1.-loghi(t))/up((t-1.)*(t-1.)));
+   double g=den>0?down(down(a0-up(.5*VM))-up(up(m*m)/den)):-1.;
+   if(g<.002)break;
+   G=std::min(G,g);if(side)R=t;else low=l;
+  }
+ }
+ if(debug)std::cout<<"central R "<<R<<" G "<<G<<" hstar "<<p.hstar<<" minRe "<<minRe<<"\n"<<std::flush;
+ if(R<=1||low>=1)throw std::runtime_error("no upper Gaussian");
+ for(auto limits:{std::pair<double,double>{sm,low},{R,lg}}){
+  for(double lo=limits.first;lo<limits.second;){
+   double hi=std::min(limits.second,lo+(lo<2?1.:lo/2)/div);
+   D z=ball(down(lo),up(hi));double margin=down(p.hstar-simple(p,z));
+   if(margin<1.e-5){
+    D a=physical::realpart((p.v-1.)*p.T);
+    if(a.rl()>.15){
+     D I=(physical::xexp(a*z)-1.)/a,K=(I-z)/a;
+     double q=p.T.ub();auto gain=physical::xexp(-z*physical::realpart(p.T))*q*(I+q*K);
+     margin=std::max(margin,down(p.hstar-physical::loghi(gain.ub())));
+    }
+   }
+   if(margin<1.e-5 && minRe>0)margin=std::max(margin,down(p.hstar-physical::pairupper(p,z)));
+   if(margin<1.e-5 && (bins::D(.75)-v).lb()>.03){
+     double a=fast_margin(lowGroup,convert(z),1,0);if(a<1.e-5)a=std::max(a,fast_margin(mid,convert(z),1,0));margin=std::max(margin,a);++signed1;
+   }
+   if(margin<1.e-5 && allow2 && lo<2.5){
+    for(auto* c:{&cL,&cM,&c2}){int n=c->first.beta.size();
+     physical::MassConditioner cond(c->first,c->second,z,3*n/8);
+     int n0=bins::N;double h0=bins::dr;bins::N=lowGroup.beta.size();bins::dr=1./bins::N;
+     bins::FastBin<Grouped> fast(lowGroup,convert(z),2);
+     auto coverMass=[&](auto&& self,double a,double b,int depth)->bool{
+      try{if(a!=0||b!=1){if(down(p.hstar-fast.rate(a,b))>2.e-5)return true;}}
+      catch(const std::runtime_error&){}
+      try{if(down(p.hstar-cond.rate(a,b))>2.e-5)return true;}catch(const std::runtime_error&){}
+      if(!depth)return false;double m=.5*(a+b);return self(self,a,m,depth-1)&&self(self,m,b,depth-1);
+     };
+     bool ok=coverMass(coverMass,0.,1.,n>1000?13:8);bins::N=n0;bins::dr=h0;
+     if(ok){margin=2.e-5;break;}
+    }
+   }
+   if(margin<1.e-5 && allow2){
+    double two=fast_margin(lowGroup,convert(z),2,8);
+    if(two<1.e-5)two=std::max(two,fast_margin(mid,convert(z),2,11));
+    if(two<1.e-5){double old=bins::right_two_bin_margin(raw,convert(z),12,2.e-5);if(old>0)two=std::max(two,down(old+2.e-5));}
+    ++signed2;margin=std::max(margin,two);
+   }
+   if(margin<1.e-5){if(debug)std::cout<<"failed tail "<<lo<<" "<<margin<<"\n";throw std::runtime_error("finite tail");}
+   B=std::min(B,margin);lo=hi;
+  }
+ }
+ return {down(G-1.e-5),down(B-1.e-5),gamma,R,signed1,signed2};
+}
+bins::D spectral(int sy,int d,int j){
+ assert(d>=0&&d<24&&j>=0&&j<(1<<d));double w=std::ldexp(1.,-d),t=(j+.5)*w;
+ if(sy==1){return bins::safe(Z(1.6,1.2*(1.-t)),up(.6*w));}
+ throw std::runtime_error("segment");
+}
+int link(){
+ int sy,d,j,n;
+ shoot::Mesh oldm;auto oldV=shoot::param(1023.5/2048.,2./2048);auto prev=shoot::standalone(1024,oldV,oldm);
+ double slack=1.;bool seen=false;
+ while(std::cin>>sy>>d>>j>>n){
+  auto pt=spectral(sy,d,j);double w=std::ldexp(1.,-d);shoot::D v(pt.z,pt.r);
+  auto seam=shoot::safe(Z(1.6,1.2*(1.-j*w)),0.);
+  shoot::Mesh cm;auto cur=shoot::standalone(n,v,cm);
+  double m=std::max(shoot::link(prev,oldV,cur,v,seam),shoot::link(cur,v,prev,oldV,seam));
+  if(m<=0)throw std::runtime_error("interval identity "+std::to_string(d)+" "+std::to_string(j));
+  slack=std::min(slack,m);prev=cur;oldV=v;seen=true;
+ }
+ if(!seen)throw std::runtime_error("empty");
+ auto cprev=prev;cprev.f0=std::conj(prev.f0);cprev.sens0=std::conj(prev.sens0);
+ shoot::D cv(std::conj(oldV.z),oldV.r);auto seam=shoot::safe(Z(1.6,0),0.);
+ double last=shoot::link(prev,oldV,cprev,cv,seam);slack=std::min(slack,last);
+ if(slack<=0||!std::isfinite(slack)||std::fetestexcept(FE_INVALID|FE_DIVBYZERO|FE_OVERFLOW))return 3;
+ std::cout<<std::setprecision(12)<<"fine shooting seam "<<slack<<" real seam "<<last<<"\n";return 0;
+}
+int main(int argc,char**argv){
+ if(std::fegetround()!=FE_TONEAREST)return 3;std::feclearexcept(FE_ALL_EXCEPT);
+ try{
+ if(argc==2&&std::string(argv[1])=="link")return link();
+ if(argc!=7&&argc!=8)return 3;
+ bool box=argc==8&&std::string(argv[1])=="box";
+ int n=std::atoi(argv[box?5:1]),div=std::atoi(argv[box?6:5]);
+ if(n<1024||(n&(n-1))||div<16||(div&(div-1)))return 3;
+ physical::N=n;physical::dr=1./n;physical::dx=.5/n;bins::grid(n);bins::dr=1./n;
+ bins::D v=box?spectral(std::atoi(argv[2]),std::atoi(argv[3]),std::atoi(argv[4])):
+  bins::safe(Z(std::atof(argv[2]),std::atof(argv[3])),std::atof(argv[4]));
+ auto c=check_arc(v,div,!box,std::atoi(argv[box?7:6]));
+ if(!std::isfinite(c.G+c.B+c.rate)||std::fetestexcept(FE_INVALID|FE_OVERFLOW|FE_DIVBYZERO))return 3;
+ if(c.G<=0||c.B<=0||c.rate<=0)return 2;
+ std::cout<<std::setprecision(12)<<"PASS "<<c.G<<" "<<c.B<<" "<<c.rate<<" R "<<c.R<<" projected "<<c.signed1<<" two "<<c.signed2<<"\n";return 0;
+ }catch(const std::exception&e){std::cout<<e.what()<<"\n";return 2;}
+}

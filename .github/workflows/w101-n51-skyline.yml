@@ -1,0 +1,47 @@
+name: W101 exact N51 oblong skyline
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - 'research/math-fleet/workers/w101/packing/n51-skyline/**'
+      - '.github/workflows/w101-n51-skyline.yml'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-skyline/
+      - name: Compile, verify the published fixture, then search distinct first corners
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd 'research/math-fleet/workers/w101/packing/n51-skyline'
+          mkdir -p results
+          g++ --version | head -1 > results/compiler.txt
+          g++ -std=c++20 -O3 -Wall -Wextra -pedantic skyline.cpp -o "$RUNNER_TEMP/skyline"
+          sha256sum skyline.cpp audit.py > results/input.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/revision.txt
+          "$RUNNER_TEMP/skyline" fixture 0 2000000 > results/fixture.txt
+          python3 audit.py fixture results/fixture.txt
+          for ((k=SHARD+1; k<=51; k+=4)); do
+            "$RUNNER_TEMP/skyline" n51 "$k" 1000000 > "results/corner-$k.txt"
+            python3 audit.py n51 "results/corner-$k.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          path: research/math-fleet/workers/w101/packing/n51-skyline/results/
+          name: w101-skyline-n51-shard-${{ matrix.shard }}-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 30

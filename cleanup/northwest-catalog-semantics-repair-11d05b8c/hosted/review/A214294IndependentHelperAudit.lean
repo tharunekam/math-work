@@ -1,0 +1,434 @@
+import CatalogRupCore
+import CatalogRup35Review
+import CounterCap3Review
+import CounterCap3SavedReview
+import CornerSlotDecodeReview
+import CornerFiniteBlockerReview
+import Geometry35
+import Sinz35
+import Encoding35
+import Component35Review
+import Projection35Review
+import RegionEncoding35Review
+import ConcreteCatalog35Review
+import PhysicalSymmetry35Review
+import PatternCatalogIndex35Review
+import PatternRepresentatives35Review
+import PatternBounds35Review
+import CornerBlockerReview
+import CornerSavedBlockerReview
+import CornerIncidenceReview
+import CornerBlockerNumericReview
+
+#check Packing35.CatalogRupCore.bit_inj
+#print axioms Packing35.CatalogRupCore.bit_inj
+#check Packing35.CatalogRupCore.denied_mark
+#print axioms Packing35.CatalogRupCore.denied_mark
+#check Packing35.CatalogRupCore.denied_start
+#print axioms Packing35.CatalogRupCore.denied_start
+#check Packing35.CatalogRupCore.go_sound
+#print axioms Packing35.CatalogRupCore.go_sound
+#check Packing35.CatalogRupCore.validStep_sound
+#print axioms Packing35.CatalogRupCore.validStep_sound
+#check Packing35.CatalogRupCore.scan_at
+#print axioms Packing35.CatalogRupCore.scan_at
+#check Packing35.CatalogRupCore.scan_append
+#print axioms Packing35.CatalogRupCore.scan_append
+#check Packing35.CatalogRupCore.impossible
+#print axioms Packing35.CatalogRupCore.impossible
+#check Packing35.CatalogRupReview.step_sound
+#print axioms Packing35.CatalogRupReview.step_sound
+#check Packing35.CatalogRupReview.impossible
+#print axioms Packing35.CatalogRupReview.impossible
+#check Packing35.CornerCounterReview.varCode_inj
+#print axioms Packing35.CornerCounterReview.varCode_inj
+#check Packing35.CornerCounterReview.varCode_bounds
+#print axioms Packing35.CornerCounterReview.varCode_bounds
+#check Packing35.CornerCounterReview.hole_value
+#print axioms Packing35.CornerCounterReview.hole_value
+#check Packing35.CornerCounterReview.prefix_overflow
+#print axioms Packing35.CornerCounterReview.prefix_overflow
+#check Packing35.CornerCounterReview.Primitive.physical
+#print axioms Packing35.CornerCounterReview.Primitive.physical
+#check Packing35.CornerCounterReview.formula_physical
+#print axioms Packing35.CornerCounterReview.formula_physical
+#check Packing35.CornerCounterReview.ordered_length
+#print axioms Packing35.CornerCounterReview.ordered_length
+#check Packing35.CornerCounterReview.ordered_formula_physical
+#print axioms Packing35.CornerCounterReview.ordered_formula_physical
+#check Packing35.CornerCounterReview.hole_assignment_extends
+#print axioms Packing35.CornerCounterReview.hole_assignment_extends
+#check Packing35.CornerCounterReview.extend_outside
+#print axioms Packing35.CornerCounterReview.extend_outside
+#check Packing35.CornerCounterReview.extend_code
+#print axioms Packing35.CornerCounterReview.extend_code
+#check Packing35.CornerCounterReview.dimacs_formula_extends
+#print axioms Packing35.CornerCounterReview.dimacs_formula_extends
+#check Packing35.CornerCounterReview.dimacs_hole_assignment_extends
+#print axioms Packing35.CornerCounterReview.dimacs_hole_assignment_extends
+#check Packing35.CornerCounterReview.saved_counter_length
+#print axioms Packing35.CornerCounterReview.saved_counter_length
+#check Packing35.CornerCounterReview.saved_counter_clauses
+#print axioms Packing35.CornerCounterReview.saved_counter_clauses
+#check Packing35.CornerCounterReview.saved_counter_formula
+#print axioms Packing35.CornerCounterReview.saved_counter_formula
+#check Packing35.CornerCounterReview.saved_counter_physical
+#print axioms Packing35.CornerCounterReview.saved_counter_physical
+#check Packing35.CornerCounterReview.saved_counter_extends
+#print axioms Packing35.CornerCounterReview.saved_counter_extends
+#check Packing35.CornerSlotDecodeReview.rank_lt
+#print axioms Packing35.CornerSlotDecodeReview.rank_lt
+#check Packing35.CornerSlotDecodeReview.decode_rank
+#print axioms Packing35.CornerSlotDecodeReview.decode_rank
+#check Packing35.CornerSlotDecodeReview.decode_admissible
+#print axioms Packing35.CornerSlotDecodeReview.decode_admissible
+#check Packing35.CornerSlotDecodeReview.rank_decode
+#print axioms Packing35.CornerSlotDecodeReview.rank_decode
+#check Packing35.CornerSlotDecodeReview.rank_injective
+#print axioms Packing35.CornerSlotDecodeReview.rank_injective
+#check Packing35.CornerSlotDecodeReview.decode_injective
+#print axioms Packing35.CornerSlotDecodeReview.decode_injective
+#check Packing35.CornerBlockerReview.negativeClause_eval
+#print axioms Packing35.CornerBlockerReview.negativeClause_eval
+#check Packing35.CornerBlockerReview.missing_equal_size
+#print axioms Packing35.CornerBlockerReview.missing_equal_size
+#check Packing35.CornerBlockerReview.exactClause_eval
+#print axioms Packing35.CornerBlockerReview.exactClause_eval
+#check Packing35.CornerBlockerReview.exactClause_three_vs_two
+#print axioms Packing35.CornerBlockerReview.exactClause_three_vs_two
+#check Packing35.mem_board
+#print axioms Packing35.mem_board
+#check Packing35.mem_shape
+#print axioms Packing35.mem_shape
+#check Packing35.vCells_card
+#print axioms Packing35.vCells_card
+#check Packing35.covered_subset
+#print axioms Packing35.covered_subset
+#check Packing35.cover_card
+#print axioms Packing35.cover_card
+#check Packing35.area
+#print axioms Packing35.area
+#check Packing35.packing_subset
+#print axioms Packing35.packing_subset
+#check Packing35.exact_fifteen_subpacking
+#print axioms Packing35.exact_fifteen_subpacking
+#check Packing35.anchor_orient_injective
+#print axioms Packing35.anchor_orient_injective
+#check Packing35.slot_inj
+#print axioms Packing35.slot_inj
+#check Packing35.slot_legal
+#print axioms Packing35.slot_legal
+#check Packing35.shape_representable
+#print axioms Packing35.shape_representable
+#check Packing35.select_compatible
+#print axioms Packing35.select_compatible
+#check Packing35.projection_covers
+#print axioms Packing35.projection_covers
+#check Packing35.projection_holes
+#print axioms Packing35.projection_holes
+#check Packing35.upper_of_finite_bound
+#print axioms Packing35.upper_of_finite_bound
+#check Packing35.disproof_of_finite_bound
+#print axioms Packing35.disproof_of_finite_bound
+#check Packing35.disproof_of_exact_hole_refutation
+#print axioms Packing35.disproof_of_exact_hole_refutation
+#check Packing35.code_point
+#print axioms Packing35.code_point
+#check Packing35.point_inside
+#print axioms Packing35.point_inside
+#check Packing35.pointCode_inj
+#print axioms Packing35.pointCode_inj
+#check Packing35.encodedHoles_card
+#print axioms Packing35.encodedHoles_card
+#check Packing35.mem_encodedHoles
+#print axioms Packing35.mem_encodedHoles
+#check Packing35.prefix_succ
+#print axioms Packing35.prefix_succ
+#check Packing35.prefix_le_total
+#print axioms Packing35.prefix_le_total
+#check Packing35.prefix_mono_succ
+#print axioms Packing35.prefix_mono_succ
+#check Packing35.counter_seed
+#print axioms Packing35.counter_seed
+#check Packing35.counter_carry
+#print axioms Packing35.counter_carry
+#check Packing35.counter_step
+#print axioms Packing35.counter_step
+#check Packing35.counter_overflow
+#print axioms Packing35.counter_overflow
+#check Packing35.slotCode_lt
+#print axioms Packing35.slotCode_lt
+#check Packing35.slotCode_inj
+#print axioms Packing35.slotCode_inj
+#check Packing35.varCode_inj
+#print axioms Packing35.varCode_inj
+#check Packing35.slotsAt_iff
+#print axioms Packing35.slotsAt_iff
+#check Packing35.Primitive.physical
+#print axioms Packing35.Primitive.physical
+#check Packing35.formula_physical
+#print axioms Packing35.formula_physical
+#check Packing35.disproof_of_unsat
+#print axioms Packing35.disproof_of_unsat
+#check Packing35.ComponentReview.uncovered_of_closed_small
+#print axioms Packing35.ComponentReview.uncovered_of_closed_small
+#check Packing35.ComponentReview.subset_holes_of_closed_small
+#print axioms Packing35.ComponentReview.subset_holes_of_closed_small
+#check Packing35.ComponentReview.impossible_of_catalog_separator
+#print axioms Packing35.ComponentReview.impossible_of_catalog_separator
+#check Packing35.ProjectionReview.project_subset
+#print axioms Packing35.ProjectionReview.project_subset
+#check Packing35.ProjectionReview.project_isPacking
+#print axioms Packing35.ProjectionReview.project_isPacking
+#check Packing35.ProjectionReview.project_covers
+#print axioms Packing35.ProjectionReview.project_covers
+#check Packing35.ProjectionReview.regionHoles_eq
+#print axioms Packing35.ProjectionReview.regionHoles_eq
+#check Packing35.ProjectionReview.packing_tile_size
+#print axioms Packing35.ProjectionReview.packing_tile_size
+#check Packing35.ProjectionReview.region_covered_or_hole
+#print axioms Packing35.ProjectionReview.region_covered_or_hole
+#check Packing35.ProjectionReview.region_hole_or_unique_tile
+#print axioms Packing35.ProjectionReview.region_hole_or_unique_tile
+#check Packing35.ProjectionReview.impossible_of_physical_catalog_separator
+#print axioms Packing35.ProjectionReview.impossible_of_physical_catalog_separator
+#check Packing35.RegionEncodingReview.project_tile_representable
+#print axioms Packing35.RegionEncodingReview.project_tile_representable
+#check Packing35.RegionEncodingReview.hole_value_iff
+#print axioms Packing35.RegionEncodingReview.hole_value_iff
+#check Packing35.RegionEncodingReview.Primitive.physical
+#print axioms Packing35.RegionEncodingReview.Primitive.physical
+#check Packing35.RegionEncodingReview.formula_physical
+#print axioms Packing35.RegionEncodingReview.formula_physical
+#check Packing35.RegionEncodingReview.physical_not_unsat_relabel
+#print axioms Packing35.RegionEncodingReview.physical_not_unsat_relabel
+#check Packing35.ConcreteCatalogReview.mem_allSlots
+#print axioms Packing35.ConcreteCatalogReview.mem_allSlots
+#check Packing35.ConcreteCatalogReview.quadrant_inside
+#print axioms Packing35.ConcreteCatalogReview.quadrant_inside
+#check Packing35.ConcreteCatalogReview.slot_inside
+#print axioms Packing35.ConcreteCatalogReview.slot_inside
+#check Packing35.ConcreteCatalogReview.no_cross_spans
+#print axioms Packing35.ConcreteCatalogReview.no_cross_spans
+#check Packing35.ConcreteCatalogReview.quadrant_meeting_split
+#print axioms Packing35.ConcreteCatalogReview.quadrant_meeting_split
+#check Packing35.ConcreteCatalogReview.quadrant_catalog_complete
+#print axioms Packing35.ConcreteCatalogReview.quadrant_catalog_complete
+#check Packing35.ConcreteCatalogReview.quadrant_catalog_injective
+#print axioms Packing35.ConcreteCatalogReview.quadrant_catalog_injective
+#check Packing35.ConcreteCatalogReview.quadrant_formula_physical
+#print axioms Packing35.ConcreteCatalogReview.quadrant_formula_physical
+#check Packing35.ConcreteCatalogReview.internalCode_injective
+#print axioms Packing35.ConcreteCatalogReview.internalCode_injective
+#check Packing35.ConcreteCatalogReview.holeCode_injective
+#print axioms Packing35.ConcreteCatalogReview.holeCode_injective
+#check Packing35.ConcreteCatalogReview.internalCode_ne_holeCode
+#print axioms Packing35.ConcreteCatalogReview.internalCode_ne_holeCode
+#check Packing35.PhysicalSymmetryReview.transposeCell_involutive
+#print axioms Packing35.PhysicalSymmetryReview.transposeCell_involutive
+#check Packing35.PhysicalSymmetryReview.flipRow_involutive
+#print axioms Packing35.PhysicalSymmetryReview.flipRow_involutive
+#check Packing35.PhysicalSymmetryReview.flipRow_inside
+#print axioms Packing35.PhysicalSymmetryReview.flipRow_inside
+#check Packing35.PhysicalSymmetryReview.reflectCell_involutive
+#print axioms Packing35.PhysicalSymmetryReview.reflectCell_involutive
+#check Packing35.PhysicalSymmetryReview.cell_injective
+#print axioms Packing35.PhysicalSymmetryReview.cell_injective
+#check Packing35.PhysicalSymmetryReview.mem_mapTile_iff
+#print axioms Packing35.PhysicalSymmetryReview.mem_mapTile_iff
+#check Packing35.PhysicalSymmetryReview.mapTile_twice
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_twice
+#check Packing35.PhysicalSymmetryReview.mapTile_injective
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_injective
+#check Packing35.PhysicalSymmetryReview.mapTile_card
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_card
+#check Packing35.PhysicalSymmetryReview.mapFamily_card
+#print axioms Packing35.PhysicalSymmetryReview.mapFamily_card
+#check Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff
+#check Packing35.PhysicalSymmetryReview.transpose_mem_board
+#print axioms Packing35.PhysicalSymmetryReview.transpose_mem_board
+#check Packing35.PhysicalSymmetryReview.reflect_mem_board
+#print axioms Packing35.PhysicalSymmetryReview.reflect_mem_board
+#check Packing35.PhysicalSymmetryReview.reflectCell_on_board
+#print axioms Packing35.PhysicalSymmetryReview.reflectCell_on_board
+#check Packing35.PhysicalSymmetryReview.rotate90_cell_on_board
+#print axioms Packing35.PhysicalSymmetryReview.rotate90_cell_on_board
+#check Packing35.PhysicalSymmetryReview.transpose_shape
+#print axioms Packing35.PhysicalSymmetryReview.transpose_shape
+#check Packing35.PhysicalSymmetryReview.reflect_shape
+#print axioms Packing35.PhysicalSymmetryReview.reflect_shape
+#check Packing35.PhysicalSymmetryReview.transpose_legal
+#print axioms Packing35.PhysicalSymmetryReview.transpose_legal
+#check Packing35.PhysicalSymmetryReview.reflect_legal
+#print axioms Packing35.PhysicalSymmetryReview.reflect_legal
+#check Packing35.PhysicalSymmetryReview.mapFamily_isPacking
+#print axioms Packing35.PhysicalSymmetryReview.mapFamily_isPacking
+#check Packing35.PhysicalSymmetryReview.transpose_isPacking
+#print axioms Packing35.PhysicalSymmetryReview.transpose_isPacking
+#check Packing35.PhysicalSymmetryReview.reflect_isPacking
+#print axioms Packing35.PhysicalSymmetryReview.reflect_isPacking
+#check Packing35.PhysicalSymmetryReview.covered_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.covered_mapFamily
+#check Packing35.PhysicalSymmetryReview.holes_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.holes_mapFamily
+#check Packing35.PhysicalSymmetryReview.holes_card_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.holes_card_mapFamily
+#check Packing35.PhysicalSymmetryReview.mapTile_inter
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_inter
+#check Packing35.PhysicalSymmetryReview.transpose_preserves
+#print axioms Packing35.PhysicalSymmetryReview.transpose_preserves
+#check Packing35.PhysicalSymmetryReview.reflect_preserves
+#print axioms Packing35.PhysicalSymmetryReview.reflect_preserves
+#check Packing35.PhysicalSymmetryReview.rotate90_preserves
+#print axioms Packing35.PhysicalSymmetryReview.rotate90_preserves
+#check Packing35.PhysicalSymmetryReview.transpose_corner
+#print axioms Packing35.PhysicalSymmetryReview.transpose_corner
+#check Packing35.PhysicalSymmetryReview.reflect_corner
+#print axioms Packing35.PhysicalSymmetryReview.reflect_corner
+#check Packing35.PhysicalSymmetryReview.regionBudget_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.regionBudget_mapFamily
+#check Packing35.PhysicalSymmetryReview.transpose_cornerBudget
+#print axioms Packing35.PhysicalSymmetryReview.transpose_cornerBudget
+#check Packing35.PhysicalSymmetryReview.reflect_cornerBudget
+#print axioms Packing35.PhysicalSymmetryReview.reflect_cornerBudget
+#check Packing35.PhysicalSymmetryReview.transpose_budgets
+#print axioms Packing35.PhysicalSymmetryReview.transpose_budgets
+#check Packing35.PhysicalSymmetryReview.reflect_budgets
+#print axioms Packing35.PhysicalSymmetryReview.reflect_budgets
+#check Packing35.PhysicalSymmetryReview.rotate90_budgets
+#print axioms Packing35.PhysicalSymmetryReview.rotate90_budgets
+#check Packing35.PatternNormalizationReview.catalogRows_size
+#print axioms Packing35.PatternNormalizationReview.catalogRows_size
+#check Packing35.PatternNormalizationReview.transposeRows_size
+#print axioms Packing35.PatternNormalizationReview.transposeRows_size
+#check Packing35.PatternNormalizationReview.catalogIndex_bounded
+#print axioms Packing35.PatternNormalizationReview.catalogIndex_bounded
+#check Packing35.PatternNormalizationReview.transposeRows_parity
+#print axioms Packing35.PatternNormalizationReview.transposeRows_parity
+#check Packing35.PatternNormalizationReview.transposeRaw_parity
+#print axioms Packing35.PatternNormalizationReview.transposeRaw_parity
+#check Packing35.PatternNormalizationReview.transposeRaw_bounded
+#print axioms Packing35.PatternNormalizationReview.transposeRaw_bounded
+#check Packing35.PatternNormalizationReview.transposeIndex_involutive
+#print axioms Packing35.PatternNormalizationReview.transposeIndex_involutive
+#check Packing35.PatternNormalizationReview.transposeIndex_no_fixed
+#print axioms Packing35.PatternNormalizationReview.transposeIndex_no_fixed
+#check Packing35.PatternNormalizationReview.representatives_card
+#print axioms Packing35.PatternNormalizationReview.representatives_card
+#check Packing35.PatternNormalizationReview.representatives_lower
+#print axioms Packing35.PatternNormalizationReview.representatives_lower
+#check Packing35.PatternNormalizationReview.normalizeIndex_mem
+#print axioms Packing35.PatternNormalizationReview.normalizeIndex_mem
+#check Packing35.PatternNormalizationReview.pattern_card
+#print axioms Packing35.PatternNormalizationReview.pattern_card
+#check Packing35.PatternNormalizationReview.pattern_bounds
+#print axioms Packing35.PatternNormalizationReview.pattern_bounds
+#check Packing35.PatternNormalizationReview.pattern_inside
+#print axioms Packing35.PatternNormalizationReview.pattern_inside
+#check Packing35.CornerBlockerReview.nw_inside
+#print axioms Packing35.CornerBlockerReview.nw_inside
+#check Packing35.CornerBlockerReview.twoHole_card
+#print axioms Packing35.CornerBlockerReview.twoHole_card
+#check Packing35.CornerBlockerReview.tripleBlockers_physical
+#print axioms Packing35.CornerBlockerReview.tripleBlockers_physical
+#check Packing35.CornerBlockerReview.doubleBlockers_physical
+#print axioms Packing35.CornerBlockerReview.doubleBlockers_physical
+#check Packing35.CornerBlockerReview.c3333_nw_card
+#print axioms Packing35.CornerBlockerReview.c3333_nw_card
+#check Packing35.CornerSavedBlockerReview.doublePattern_card
+#print axioms Packing35.CornerSavedBlockerReview.doublePattern_card
+#check Packing35.CornerSavedBlockerReview.row_physical
+#print axioms Packing35.CornerSavedBlockerReview.row_physical
+#check Packing35.CornerSavedBlockerReview.savedRows_size
+#print axioms Packing35.CornerSavedBlockerReview.savedRows_size
+#check Packing35.CornerSavedBlockerReview.savedKinds_size
+#print axioms Packing35.CornerSavedBlockerReview.savedKinds_size
+#check Packing35.CornerSavedBlockerReview.saved_rows_match
+#print axioms Packing35.CornerSavedBlockerReview.saved_rows_match
+#check Packing35.CornerSavedBlockerReview.saved_blockers_physical
+#print axioms Packing35.CornerSavedBlockerReview.saved_blockers_physical
+#check Packing35.CornerIncidenceReview.point_mem
+#print axioms Packing35.CornerIncidenceReview.point_mem
+#check Packing35.CornerIncidenceReview.nw_inside
+#print axioms Packing35.CornerIncidenceReview.nw_inside
+#check Packing35.CornerIncidenceReview.selected_iff
+#print axioms Packing35.CornerIncidenceReview.selected_iff
+#check Packing35.CornerIncidenceReview.slots_nodup
+#print axioms Packing35.CornerIncidenceReview.slots_nodup
+#check Packing35.CornerIncidenceReview.catalog_nodup
+#print axioms Packing35.CornerIncidenceReview.catalog_nodup
+#check Packing35.CornerIncidenceReview.mem_catalog
+#print axioms Packing35.CornerIncidenceReview.mem_catalog
+#check Packing35.CornerIncidenceReview.catalog_length
+#print axioms Packing35.CornerIncidenceReview.catalog_length
+#check Packing35.CornerIncidenceReview.shapeAt_injective
+#print axioms Packing35.CornerIncidenceReview.shapeAt_injective
+#check Packing35.CornerIncidenceReview.catalog_complete
+#print axioms Packing35.CornerIncidenceReview.catalog_complete
+#check Packing35.CornerIncidenceReview.tileCode_injective
+#print axioms Packing35.CornerIncidenceReview.tileCode_injective
+#check Packing35.CornerIncidenceReview.holeCode_injective
+#print axioms Packing35.CornerIncidenceReview.holeCode_injective
+#check Packing35.CornerIncidenceReview.tileCode_ne_holeCode
+#print axioms Packing35.CornerIncidenceReview.tileCode_ne_holeCode
+#check Packing35.CornerIncidenceReview.physical_tile
+#print axioms Packing35.CornerIncidenceReview.physical_tile
+#check Packing35.CornerIncidenceReview.physical_hole
+#print axioms Packing35.CornerIncidenceReview.physical_hole
+#check Packing35.CornerIncidenceReview.physical_hole_nw
+#print axioms Packing35.CornerIncidenceReview.physical_hole_nw
+#check Packing35.CornerIncidenceReview.Primitive.physical
+#print axioms Packing35.CornerIncidenceReview.Primitive.physical
+#check Packing35.CornerIncidenceReview.tileCode_lt
+#print axioms Packing35.CornerIncidenceReview.tileCode_lt
+#check Packing35.CornerIncidenceReview.holeCode_lt
+#print axioms Packing35.CornerIncidenceReview.holeCode_lt
+#check Packing35.CornerIncidenceReview.Primitive.ids_bounded
+#print axioms Packing35.CornerIncidenceReview.Primitive.ids_bounded
+#check Packing35.CornerIncidenceReview.Primitive.physical_extension
+#print axioms Packing35.CornerIncidenceReview.Primitive.physical_extension
+#check Packing35.CornerIncidenceReview.formula_physical
+#print axioms Packing35.CornerIncidenceReview.formula_physical
+#check Packing35.CornerBlockerNumericReview.region_bounds
+#print axioms Packing35.CornerBlockerNumericReview.region_bounds
+#check Packing35.CornerBlockerNumericReview.nw_region
+#print axioms Packing35.CornerBlockerNumericReview.nw_region
+#check Packing35.CornerBlockerNumericReview.rank_lt
+#print axioms Packing35.CornerBlockerNumericReview.rank_lt
+#check Packing35.CornerBlockerNumericReview.rank_inj
+#print axioms Packing35.CornerBlockerNumericReview.rank_inj
+#check Packing35.CornerBlockerNumericReview.rank_point
+#print axioms Packing35.CornerBlockerNumericReview.rank_point
+#check Packing35.CornerBlockerNumericReview.point_rank
+#print axioms Packing35.CornerBlockerNumericReview.point_rank
+#check Packing35.CornerBlockerNumericReview.encoded_card
+#print axioms Packing35.CornerBlockerNumericReview.encoded_card
+#check Packing35.CornerBlockerNumericReview.mem_encoded
+#print axioms Packing35.CornerBlockerNumericReview.mem_encoded
+#check Packing35.CornerBlockerNumericReview.physical_holes
+#print axioms Packing35.CornerBlockerNumericReview.physical_holes
+#check Packing35.CornerBlockerNumericReview.physical_on_region
+#print axioms Packing35.CornerBlockerNumericReview.physical_on_region
+#check Packing35.CornerBlockerNumericReview.extended_outside
+#print axioms Packing35.CornerBlockerNumericReview.extended_outside
+#check Packing35.CornerBlockerNumericReview.extended_on_region
+#print axioms Packing35.CornerBlockerNumericReview.extended_on_region
+#check Packing35.CornerBlockerNumericReview.clause_transport
+#print axioms Packing35.CornerBlockerNumericReview.clause_transport
+#check Packing35.CornerBlockerNumericReview.negative_inside
+#print axioms Packing35.CornerBlockerNumericReview.negative_inside
+#check Packing35.CornerBlockerNumericReview.exact_inside
+#print axioms Packing35.CornerBlockerNumericReview.exact_inside
+#check Packing35.CornerBlockerNumericReview.two_patterns_inside
+#print axioms Packing35.CornerBlockerNumericReview.two_patterns_inside
+#check Packing35.CornerBlockerNumericReview.counter_extended
+#print axioms Packing35.CornerBlockerNumericReview.counter_extended
+#check Packing35.CornerBlockerNumericReview.incidence_extended
+#print axioms Packing35.CornerBlockerNumericReview.incidence_extended
+#check Packing35.CornerBlockerNumericReview.triple_extended
+#print axioms Packing35.CornerBlockerNumericReview.triple_extended
+#check Packing35.CornerBlockerNumericReview.double_extended
+#print axioms Packing35.CornerBlockerNumericReview.double_extended
+#check Packing35.CornerBlockerNumericReview.physical_missing_model
+#print axioms Packing35.CornerBlockerNumericReview.physical_missing_model

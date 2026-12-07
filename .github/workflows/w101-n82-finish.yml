@@ -1,0 +1,70 @@
+name: Finish the remaining two N82 boundary ranges
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: [.github/workflows/w101-n82-finish.yml]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  finish:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    steps:
+      - name: Move the existing queued replay to this runner
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=47562563587
+          record=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")
+          if ! jq -e '.head_branch=="research/math-fleet/w101" and .path==".github/workflows/w101-n82-finish.yml" and .head_sha=="57be7dc2d2718ca33a9094c69a51f9cfd77295b9"' <<< "$record" >/dev/null; then
+            exit 1
+          fi
+          ready=false
+          if test "$(jq -r .status <<< "$record")" = queued; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$run/cancel"
+            for n in $(seq 1 30); do
+              record=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")
+              if test "$(jq -r .status <<< "$record")" = completed; then break; fi
+              sleep 2
+            done
+          fi
+          if jq -e '.status=="completed" and (.conclusion=="cancelled" or .conclusion=="failure" or .conclusion=="timed_out")' <<< "$record" >/dev/null; then
+            ready=true
+          fi
+          echo "compute=$ready" >> "$GITHUB_OUTPUT"
+      - if: steps.predecessor.outputs.compute == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 23bae7b91994d2d4753c2f1dffa8e2799afe7136
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w101/packing/n82-residual
+            research/math-fleet/workers/w101/packing/n51-diagonal
+      - if: steps.predecessor.outputs.compute == 'true'
+        name: Rebuild the exact solver and resume both saved offsets
+        run: |
+          set -euo pipefail
+          p=research/math-fleet/workers/w101/packing
+          dir="$p/n82-residual"
+          mkdir output
+          git rev-parse HEAD > output/source.commit
+          test "$(git hash-object "$p/n51-diagonal/axis_sweep.cpp")" = 62d3ba05a891c1049fb2b4358fa0e2bcaf6e5098
+          test "$(git hash-object "$dir/search-receipts/shard-000.json")" = 684b25c7667a27580dc9f6a8a42095b59771d35f
+          test "$(git hash-object "$dir/search-receipts/shard-001.json")" = dd6b73f64fcb67cc60513eebde1ed39a6ef15341
+          cp "$dir"/search-receipts/shard-00[01].json output/
+          python3 "$dir/extend_event_width.py" "$p/n51-diagonal/axis_sweep.cpp" axis362.cpp
+          sha256sum axis362.cpp "$dir/search.py" > output/solver.sha256
+          g++ -std=c++20 -O3 -DNDEBUG axis362.cpp -o axis362
+          printf '%s\n' '5 5 1000000 1 1 2 3 2 3 2 3 2 3' | ./axis362 --legacy-stream | tee output/pinwheel
+          grep -q '^witness ' output/pinwheel
+          python3 "$dir/search.py" ./axis362 "$dir/inventory.json" output --workers 2 --shards 16 --start-shard 0 --end-shard 2 --budget 12000000
+          cat output/summary.json
+          jq -e '.status=="witness" or (.status=="range_excluded" and .rows_exhausted==6863350)' output/summary.json
+      - if: always() && steps.predecessor.outputs.compute == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: n82-last-7625-rows
+          path: output/

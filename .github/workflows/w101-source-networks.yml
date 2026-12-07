@@ -1,0 +1,72 @@
+name: W101 verified source networks
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-source-networks.yml'
+      - 'research/math-fleet/workers/w101/packing/r121/complete_networks.py'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  LANE: research/math-fleet/workers/w101/packing/r121
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/packing/r121
+      - name: Enumerate and check the source subrange
+        env:
+          SHARD: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          python -m venv "$RUNNER_TEMP/atlas-env"
+          source "$RUNNER_TEMP/atlas-env/bin/activate"
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'sympy==1.13.3'
+          python -u "$LANE/complete_networks.py" --index "$SHARD" --count 4 --cap 150 --dest "results/net$SHARD.jsonl.gz" | tee "results/net$SHARD.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-source-${{ matrix.index }}-${{ github.sha }}
+          path: results/
+          retention-days: 30
+  combine:
+    needs: enumerate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/packing/r121
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w101-source-*-${{ github.sha }}
+          path: catalogue
+          merge-multiple: true
+      - name: Exact prefix cover search
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(find catalogue -name 'net*.jsonl.gz' | wc -l)" -eq 4
+          python -m venv "$RUNNER_TEMP/atlas-env"
+          source "$RUNNER_TEMP/atlas-env/bin/activate"
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'sympy==1.13.3'
+          g++ -std=c++17 -O3 "$LANE/pack.cpp" -o "$RUNNER_TEMP/w101-pack"
+          python -u "$LANE/complete_networks.py" --src catalogue --solver "$RUNNER_TEMP/w101-pack" --cap 150 --nodes 300000 | tee results/cover.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-source-cover-${{ github.sha }}
+          path: results/
+          retention-days: 30

@@ -1,0 +1,47 @@
+name: W101 physical constructions and exact prefix covers
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-resume-geometric-portfolio.yml']
+permissions:
+  contents: write
+jobs:
+  continue:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 220
+    env:
+      D: research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e127b9e828ffd54f2088ec9a3a83c1f036e3a2d7
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/
+            /research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+      - name: Bind immutable search source and recover all floorplan assignments
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e127b9e828ffd54f2088ec9a3a83c1f036e3a2d7
+          mkdir -p output/slots output/order25 output/tails output/prefixes
+          python3 "$D/siss/checkpoint_geometry.py" slots output/slots node "$D/siss/continue_geometric_search.mjs" slots output/slots
+      - name: Restore the remaining published squared-square dissections
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-all-errors https://www.squaring.net/sq/ss/siss/o25/o25siss.bkp -o o25siss.bkp
+          sha256sum o25siss.bkp
+          python3 -c 'from pathlib import Path; data=Path("o25siss.bkp").read_text().splitlines(); assert len(data)==11158 and all(r.startswith("25 ") for r in data)'
+          cp "$D"/siss25/through52-coordinates-*.json output/order25/
+          python3 "$D/siss/checkpoint_geometry.py" order25 output/order25 node "$D/siss25/scan_catalogue.mjs" o25siss.bkp 5320 11157 output/order25
+      - name: Reconstruct small unknown-square continuations
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 "$D/siss/checkpoint_geometry.py" tails output/tails node --max-old-space-size=5500 "$D/siss/continue_geometric_search.mjs" tails output/tails
+      - name: Search all remaining raw geometric prefix anchors
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 "$D/siss/checkpoint_geometry.py" prefixes output/prefixes node --max-old-space-size=5500 "$D/siss/continue_geometric_search.mjs" prefixes output/prefixes

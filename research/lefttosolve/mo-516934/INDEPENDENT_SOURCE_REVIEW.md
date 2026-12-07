@@ -1,0 +1,21 @@
+# Independent source review of MathOverflow 516934
+
+The question asks whether a function on the positive integers can prescribe the covariances of every pair indexed by comparable integers. The only assumptions on the general function are real values and \(c(1)=1\). The author also asks for a criterion for extension to the positive rationals and for the answer in a particular Möbius family. The public Stack Exchange API returned zero answers and one comment, which asks for a definition of a random field. [Original question](https://mathoverflow.net/questions/516934) · [Question record](https://api.stackexchange.com/2.3/questions/516934?site=mathoverflow&filter=withbody) · [Comment record](https://api.stackexchange.com/2.3/questions/516934/comments?site=mathoverflow&filter=withbody)
+
+## Negative answer for chains
+
+The proposed function may take both signs and may vanish at individual primes. Its support away from one consists of sixty-four distinct products of primes. Each product contains one prime from each of two disjoint lists, which gives uniqueness by factorization. Choosing all sixteen primes between 1000 and 1100 puts every product in \([10^6,2\cdot10^6)\).
+
+On a strictly increasing divisibility chain, the ratios to two successive larger indices grow by a factor of at least two. At most one upper off-diagonal entry per row can lie in the support band. The same argument gives at most one lower entry. With unit diagonal and off-diagonal magnitudes at most one half, diagonal dominance gives nonnegative quadratic forms. Repeated indices, which the original question allows, contribute equal rows and columns. Grouping the coefficients at each distinct index gives the same quadratic form on the shorter chain.
+
+Set \(L=\prod_i p_i\). Every left index \(L/p_i\) divides every right index \(Lq_j\), with quotient \(p_iq_j\). This fixes all cross covariances at \(H_{ij}/2\). Every index has variance one by the ratio-one condition. For the eight coefficient vectors given by the rows of \([2I,-H]\), the sum of the quadratic forms has contributions \(32\) from the left diagonal block, \(64\) from the right diagonal block, and \(-128\) from the two cross blocks together. The right off-diagonal coefficients vanish because \(H^\top H=8I\). The negative total rules out every symmetric positive semidefinite completion, even with unrestricted values on incomparable pairs.
+
+## The Möbius family
+
+The source specifies \(0<a<1\) and \(c(k)=\mu(k)a^{\omega(k)}\). In particular \(c(p^2)=0\). On the \(N\) points \(1,p,\dots,p^{N-1}\), the all-ones quadratic form equals \(N-2a(N-1)\). For \(a>1/2\), every integer \(N>2a/(2a-1)\) gives a negative value.
+
+For \(0<a\leq 1/2\), the nonnegative circle density \(1-2a\cos\theta\) against normalized Haar measure has Fourier coefficients \(1\) at zero, \(-a\) at both \(1\) and \(-1\), and zero elsewhere. Independent copies over the primes realize the desired Fourier coefficients for every positive rational. This also covers the semidefinite endpoint \(a=1/2\).
+
+## General extension criterion
+
+For real data, assign the prescribed moments on both positive-cone frequencies and their inverses by \(c(n^{-1})=c(n)\). On the compact product of prime circles, test every real trigonometric polynomial with frequencies in that union which is pointwise nonnegative. The prescribed moment functional must be nonnegative on every such polynomial. This condition uses only known coefficients and is necessary and sufficient. Indeed, the order-unit bound gives the functional norm one, a norm-preserving real Hahn–Banach extension to all continuous functions is positive since it takes the value one on the constant one, and Riesz representation gives the desired probability measure. Inversion symmetrization produces real covariances. Bakonyi and Timotin, Theorem 2.1 and its proof, give the relevant invariant-mean passage from a global covariance completion to a translation-invariant kernel on an amenable group. A completion initially indexed by positive integers extends to a completion indexed by positive rationals by clearing common denominators in each finite set and applying compactness. [Bakonyi and Timotin](https://arxiv.org/abs/0808.1273)

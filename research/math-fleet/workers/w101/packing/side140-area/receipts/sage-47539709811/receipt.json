@@ -1,0 +1,113 @@
+{
+  "problem": "mo-314229",
+  "computation": "Complete integral-point enumeration for the fixed side-140 area equation",
+  "sage_version": "10.7",
+  "container_image": "sagemath/sagemath@sha256:c7f2f4c4c5360900d22b90f33500d8ccd96edb3a1127dcd56b4f107c14315691",
+  "workflow_commit": "60834deb61bc964edb6006a84d3f7dc0c85ca138",
+  "source_commit": "cba3eed62d1149f0d30cc43314815a5c173e2273",
+  "script": "research/math-fleet/workers/w101/packing/side140-area/integral_points.py",
+  "script_sha256": "449f1d7f99273f780866953b7226c06319cb20f63505383d15b28ebb18ca5658",
+  "workflow": ".github/workflows/w101-side140-integral-points.yml",
+  "run_id": 47539709811,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47539709811",
+  "job_id": 145734981532,
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47539709811/job/145734981532",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "enumeration_exit_status": 0,
+  "command": "docker run --rm --network none -e PYTHONUNBUFFERED=1 --mount type=bind,src=\"$PWD/research/math-fleet/workers/w101/packing/side140-area/integral_points.py\",dst=/tmp/side140.py,readonly \"$IMAGE\" sage -python /tmp/side140.py",
+  "sage_calls": [
+    "proof.all(True)",
+    "basis = curve.gens(proof=True)",
+    "assert curve.gens_certain()",
+    "curve.integral_points(mw_base=basis, both_signs=True, verbose=True)"
+  ],
+  "curve": "Y^2 = X^3 - 9X - 1587600",
+  "discriminant": "-1088844664273344",
+  "rank": 3,
+  "torsion_order": 1,
+  "mordell_weil_basis": [
+    [
+      "147",
+      "1260"
+    ],
+    [
+      "625/4",
+      "11935/8"
+    ],
+    [
+      "1875",
+      "81180"
+    ]
+  ],
+  "integer_points": [
+    [
+      147,
+      -1260
+    ],
+    [
+      147,
+      1260
+    ],
+    [
+      1875,
+      -81180
+    ],
+    [
+      1875,
+      81180
+    ],
+    [
+      88203,
+      -26195400
+    ],
+    [
+      88203,
+      26195400
+    ]
+  ],
+  "substitution": "X = 3(N+1), Y = 9s",
+  "area_equation": "N(N+1)(N+2) = 3(s^2+19600)",
+  "area_compatible_pairs_N_s": [
+    [
+      48,
+      140
+    ],
+    [
+      624,
+      9020
+    ],
+    [
+      29400,
+      2910600
+    ]
+  ],
+  "scope": "SageMath enumerated every integral point using the certified full Mordell–Weil basis. The three positive pairs exhaust the arithmetic area equation without a bound on N. Each geometric tiling still requires its own certificate.",
+  "kernel_scope": {
+    "theorem": "W101Side140Sieve.bounded_29400_iff",
+    "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "closed_interval_N": [
+      48,
+      29400
+    ],
+    "source_commit": "42457ec6711068c6ef939accd37b2f37e5813137",
+    "receipt_git_blob": "e58663f170bfd973278b5cdec39e6b178de42798",
+    "receipt": "../sieve-29400.json",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "scope": "Lean kernel verification covers the finite interval 48 ≤ N ≤ 29400. The unbounded conclusion in this receipt comes from SageMath."
+  },
+  "archive": {
+    "artifact_id": 15943944185,
+    "sha256": "8a560b0f29e07129c0532eace6557910aa96702441ffa51a52c0389a5dac9e7b",
+    "bytes": 1139,
+    "contents": {
+      "integral-points.log": "36bbfaf20a39ddd1bdd7d4de1f5ab4844ee1dfe877da86a84c957d4e6b04fe6b",
+      "script-sha256": "bbbb24d88710909c9eb3711ee9def9d162f489220f7e41e46fa68944d1cf259b",
+      "source-commit": "1adfcd49319d9cab550382ef3085168469f358b665e094daae36c29ecdf2ec68"
+    },
+    "job_log_utf8_sha256": "363324dbce725b99e752fb9d8f4dc5b05f9880dd41b9739bffaee48efef7178b"
+  }
+}

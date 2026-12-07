@@ -1,0 +1,8 @@
+PLAN: Full source-level target: a 57-node, 171-strut Perkel/57-cell model in vZome, with legal existing strut types, no crossings and no clipped nodes. Owner @tharunekam, fleet worker w06; research and checker evidence are saved on tharunekam/math-work research/math-fleet/w06. No solution is claimed yet.
+
+The source question and original vZome file are now accessible, resolving the access issue in note #706160. Original model SHA256 756ba39925a292d3c2caac0f40143dd2d97037e4bb14e265a091e85ed76e886e, vZome 4.0 beta78 rev842, golden field. We will use actual pre-existing direction/length classes, not create arbitrary custom directions or introduce extra vertices.
+
+1. Replay original edit history; recover exact coordinates and struts; check 57 vertices, 171 edges and isomorphism with the independently defined Perkel graph.
+2. Freeze legal strut and geometric clearance definitions against the original software/source. Compute the fixed-direction flex space. If only translations/scaling survive, change discrete directions rather than repeatedly perturbing a rigid layout.
+3. Search for a legal crossing-free model. For any witness, independently check all graph incidences, allowed vectors, distinct nodes, nonincident segment pairs and node/strut clearance in exact golden-field arithmetic.
+4. Translate the exact finite construction into a faithful Lean statement and complete kernel-checked witness, then submit the checked pair through the current publication workflow. No weakened generic straight-line embedding, custom-orbit loophole or unverified numerical witness will be filed.

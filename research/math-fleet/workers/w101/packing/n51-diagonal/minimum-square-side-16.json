@@ -1,0 +1,13 @@
+{
+ "problem": "mo-314229.R1.H2",
+ "scope": "Every integer-sided square tiled exactly by distinct k×(k+1) oblongs has side at least 16. At side 16 precisely one label inventory works. Consequently the (14,216) area split cannot realize N=51.",
+ "reason": "Every tile has even area, so a square has positive even side. A tile inside an s-square has label k≤s−1. For each even s up to 16, enumerate all subsets of labels 1 through s−1 with total area s² and search all placements, first by a skyline recursion, then by four-direction corners. Both searches exhaust every case; the independently recovered side-16 positive fixture uses 2,3,4,5,6,7,9.",
+ "output_fields": [
+  "side",
+  "square_area_subsets",
+  "search_nodes",
+  "tileset_witnesses"
+ ],
+ "skyline": "side 2 0 0 0\nside 4 0 0 0\nside 6 1 3 0\nside 8 3 10 0\nside 10 4 17 0\nside 12 4 10 0\nside 14 15 104 0\npositive 16 17e 9,0,0,10,9 6,10,0,6,7 5,10,7,6,5 7,0,9,8,7 2,8,9,2,3 4,8,12,5,4 3,13,12,3,4\nside 16 24 172 1\n",
+ "four_corner": "side 2 0 0 0\nside 4 0 0 0\nside 6 1 2 0\nside 8 3 10 0\nside 10 4 21 0\nside 12 4 12 0\nside 14 15 161 0\npositive 16 17e\nside 16 24 421 1\n"
+}

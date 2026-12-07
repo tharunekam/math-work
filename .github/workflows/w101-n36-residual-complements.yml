@@ -1,0 +1,89 @@
+name: W101 complete the N36 residual two-board checks
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-n36-residual-complements.yml']
+permissions:
+  contents: read
+jobs:
+  complements:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 96e7f49ecc246fd0943e83f41f4cca2922de40dd
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal/
+      - name: Verify each complement of a certified smallest board
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir "$out"
+          cd research/math-fleet/workers/w101/packing/n51-diagonal
+          test "$(git rev-parse HEAD)" = 96e7f49ecc246fd0943e83f41f4cca2922de40dd
+          sha256sum axis_sweep.cpp boundary_line_filter.cpp partition_two_by_scans.cpp N36-three-board-smallest-anchors.json > "$out/SHA256SUMS"
+          sed -i -e 's/legacy_stream?23:16/23/g' -e 's/legacy_stream?512:65536/512/g' axis_sweep.cpp
+          g++ -std=c++20 -O3 partition_two_by_scans.cpp -o "$RUNNER_TEMP/partition"
+          python3 - <<'PY'
+          import json,os,time,subprocess
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          out=Path(os.environ["GITHUB_WORKSPACE"])/"results"
+          records=json.loads(Path("N36-three-board-smallest-anchors.json").read_text())["remaining"]
+          exe=str(Path(os.environ["RUNNER_TEMP"])/"partition")
+          def check(record):
+              h,a,b,s,m=record
+              request=f"{h} {a} {b} 3000000\n"
+              t=time.monotonic()
+              p=subprocess.run([exe],input=request,text=True,capture_output=True,check=True)
+              return [record,round(time.monotonic()-t,3),p.stdout,p.stderr]
+          with (out/"results.jsonl").open("w") as stream, ThreadPoolExecutor(max_workers=3) as pool:
+              for res in pool.map(check,records):
+                  stream.write(json.dumps(res)+"\n")
+                  stream.flush()
+          assert len((out/"results.jsonl").read_text().splitlines())==len(records)==221
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-n36-complements
+          path: results/
+          retention-days: 30
+  archive:
+    needs: complements
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal-results/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w101-n36-complements
+          path: ${{ runner.temp }}/n36-records
+      - name: Preserve full geometrical checker outputs
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="research/math-fleet/workers/w101/packing/n51-diagonal-results/$GITHUB_RUN_ID/N36-complements.jsonl"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            if git cat-file -e "HEAD:$target" 2>/dev/null; then
+              git show "HEAD:$target" | cmp - "$RUNNER_TEMP/n36-records/results.jsonl"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/n36-records/results.jsonl" "$target"
+            git add --sparse -- "$target"
+            git commit -m 'mo-314229.R1.H2 archive all 221 exact N36 complementary searches'
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1

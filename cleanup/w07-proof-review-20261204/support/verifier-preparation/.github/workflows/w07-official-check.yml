@@ -1,0 +1,80 @@
+name: w07 official Lean check
+on:
+  push:
+    branches: [research/math-fleet/w07]
+    paths: [research/math-fleet/workers/w07/verifier/request.json]
+permissions:
+  contents: read
+concurrency:
+  group: math-work-w07-official-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - name: Read the request at the event commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w07/verifier
+      - name: Read the frozen official checker and statements
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9992fa76063be6acf2ee77cab39b362f7ec1d787
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            statements
+            reductions
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify source, run lint, and bind a clean candidate
+        run: python3 -I evidence/research/math-fleet/workers/w07/verifier/check.py prepare
+      - name: Prepare the compiler and Mathlib on the disposable runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          # These preinstalled SDKs are unrelated to Lean and occupy the runner's cache space.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap
+          fi
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --show-error --silent --location --retry 2 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          lean --version | tee results/compiler.txt
+          grep -F 'version 4.33.1,' results/compiler.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/compiler.txt
+          (cd formal && lake exe cache get) >results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the unmodified official checker offline
+        run: python3 -I evidence/research/math-fleet/workers/w07/verifier/check.py check
+      - name: Report the outcome
+        if: always()
+        env:
+          PRIOR_STATUS: ${{ job.status }}
+        run: python3 -I evidence/research/math-fleet/workers/w07/verifier/check.py report
+      - name: Preserve the official result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w07-official-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error

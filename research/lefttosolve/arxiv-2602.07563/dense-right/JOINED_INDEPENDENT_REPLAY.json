@@ -1,0 +1,41 @@
+{
+  "worker": "w24",
+  "scope": "Independent C++ replay of the asymptotic physical boundary and detached 3–4–5 disks; research checker",
+  "source_commit": "0ad84fa76f9460512ec9a61e891167cc3f08fd32",
+  "input_manifest": "49fc9f4d011cdcb9f6f38404a38ed62481d21135",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    [
+      "g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math dense_right_extended_rect.cpp -o dense_right_extended_rect",
+      0
+    ],
+    [
+      "python dense_right_extended_rect_cover.py",
+      0
+    ],
+    [
+      "g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math dense_right_ad_point.cpp -o dense_right_ad_point",
+      0
+    ],
+    [
+      "python -c 'for s in (2,1):\n for i in range(2048): print(s,11,i)' | ./dense_right_ad_point link",
+      0
+    ],
+    [
+      "./dense_right_ad_point 8192 1.6 1.2 .000125 512 1",
+      0
+    ]
+  ],
+  "compiler_diagnostics": "Both compiles warned that the renamed, unused physical::physical_rect_program can reach its end without returning. Neither executed driver calls that entry point.",
+  "inputs_verified_by_git_sha1": 13,
+  "accepted_cells": 384,
+  "raw_replay_sha256": "4c1200fbb77febeb4f52cf76d70b0890ca7689ee39af6dd5fa98b43f23d3157d",
+  "stdout": "Covered 384 cells. pressure overlap 0.0281634898891\n",
+  "raw_cell_output_multiset_identical": true,
+  "patch_link_and_scalar_stdout_identical": true,
+  "patch_stdout_blobs": [
+    "a29be3c8bb82d0296efb28e608d0d4eb9e74bb16",
+    "dbb73801096ea3237d770817e42d134117a98d92"
+  ],
+  "official_checked": false
+}

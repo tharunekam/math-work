@@ -1,0 +1,150 @@
+name: Check the MO 314229 two-square reduction and seven certified tilings
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: [.github/workflows/w101-seven-canonical.yml]
+permissions:
+  contents: read
+env:
+  UPSTREAM_BASE: 3f0feb4485c53c87a1efa01b2f39b57bd358a0db
+  EVIDENCE: 643546a8f14ed99381c367a22130832ddcdab72c
+  PACKET: research/math-fleet/workers/w101/submission
+  REDUCTION: reductions/mo-314229.R2.lean
+  FIRST: proofs/mo-314229.R2.H1.lean
+jobs:
+  lint:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EVIDENCE }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/submission
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-314229.lean
+      - name: Test the unchanged upstream linter and compare the seven inventories
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$UPSTREAM_BASE"
+          test "$(git hash-object statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
+          mkdir -p proofs reductions
+          for file in "$REDUCTION" "$FIRST"; do
+            ! git cat-file -e "HEAD:$file" 2>/dev/null
+            cp "../work/$PACKET/$file" "$file"
+            sha256sum "$file"
+            python3 -I tools/lint.py "$file" data/catalog.json
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          r = Path("reductions/mo-314229.R2.lean").read_text()
+          p = Path("proofs/mo-314229.R2.H1.lean").read_text()
+          masks = re.findall(r"def labels : Finset ℕ := (\{[0-9, ]+\})", p)
+          assert len(set(masks)) == 7
+          for mask in masks:
+              assert r.count(mask) == 2
+              indices = [int(k) for k in re.findall(r"[0-9]+", mask)]
+              assert len(indices) == len(set(indices))
+              assert sum(k*(k+1) for k in indices) == 140**2
+              assert min(indices) >= 1 and max(indices) <= 48
+          print("Seven distinct inventories agree in both files; each has area 19600.")
+          PY
+  kernel:
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EVIDENCE }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/submission
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-314229.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Assemble the exact two-file submission on the canonical parent
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          mkdir -p ../results reductions proofs
+          test "$(git rev-parse HEAD)" = "$UPSTREAM_BASE"
+          test "$(git hash-object statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
+          for file in "$REDUCTION" "$FIRST"; do
+            ! git cat-file -e "HEAD:$file" 2>/dev/null
+            cp "../work/$PACKET/$file" "$file"
+            git add --sparse -- "$file"
+          done
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_AUTHOR_DATE="$(git -C ../work show -s --format=%cI "$EVIDENCE")"
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          git commit -m 'MO 314229: reduce to a complementary square and certify seven first squares'
+          git diff --check HEAD^ HEAD
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$REDUCTION" "$FIRST" | sort)"
+          {
+            git log -1 --format='Clean submission %H%nUpstream parent %P'
+            echo "Worker source $EVIDENCE"
+            sha256sum "$REDUCTION" "$FIRST"
+          } | tee ../results/receipt.txt
+      - name: Restore the exact Lean and Mathlib versions
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee -a ../results/receipt.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check both registered signatures in prerequisite order
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          for file in "$REDUCTION" "$FIRST"; do
+            name="$(basename "$file" .lean)"
+            echo "OMA_FC=$OMA_FC bash tools/check.sh $file ../results/$name.json" | tee -a ../results/receipt.txt
+            code=0
+            bash tools/check.sh "$file" "../results/$name.json" > "../results/$name.stdout" 2> "../results/$name.stderr" || code=$?
+            cat "../results/$name.stdout" "../results/$name.stderr" "../results/$name.json"
+            echo "$name exit $code" | tee -a ../results/receipt.txt
+            test "$code" = 0
+            jq -e '.ok == true and .verdict == "accepted"' "../results/$name.json" >/dev/null
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mo314229-seven-official
+          path: results/
+          retention-days: 30

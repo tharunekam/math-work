@@ -1,0 +1,56 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "N": 51,
+  "anchor": "0x485820327feff",
+  "anchor_source": "0b97cdbeee3e7148cee1de23b258e24b1401a371",
+  "residual_side": 176,
+  "residual_labels": [
+    9,
+    20,
+    21,
+    23,
+    24,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    44,
+    45,
+    46,
+    47,
+    49,
+    50
+  ],
+  "conclusion": "This particular 126-square inventory cannot occur in a complete tiling of the first 51 oblongs, regardless of the number of remaining squares.",
+  "fewer_boards_receipt": "b35908ce1f637f446cebc6e3705db85d7a93fd01",
+  "necessary_projection": "Sweep a horizontal line upward. Every change of the active label set occurs at a tile endpoint. When tiles expire at a common height, the new tiles starting at that height have total width equal to the released width. This holds even if the new tiles are allowed to ignore horizontal contiguity. Every full tiling induces one of the schedules tested.",
+  "native": {
+    "source": "22c85f29e73fe19ada8fdeb5c1404afb59dd5a2a",
+    "compile": "g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -pipe axis_sweep.cpp -o axis_sweep",
+    "command": "./axis_sweep --rotate",
+    "input": "176 24 100000000 9 10 20 21 21 22 23 24 24 25 27 28 28 29 29 30 30 31 31 32 32 33 33 34 35 36 36 37 37 38 38 39 39 40 42 43 44 45 45 46 46 47 47 48 49 50 50 51",
+    "stdout": "excluded 1101301 0 0 first_rows 95320/95320 available 95320\n",
+    "symmetry": "By transposing a square tiling, its largest tile may be taken to have the smaller horizontal side."
+  },
+  "independent": {
+    "source": "a7a8cfa3faedc7baa2653c96e582de712a0a797d",
+    "command": "python3 check_projection.py fifth-126-witness.json",
+    "scope": "Both orientations for every tile, an explicit multiset of active end coordinates and widths, and no future-placement bound.",
+    "result": {
+      "found": false,
+      "visited": 1463134,
+      "initial": 100158
+    }
+  },
+  "positive_control": "Both implementations found a complete projection of the 16-square on labels 2,3,4,5,6,7,9. The native solver also returned a full tiling that independently covered all 256 cells exactly once.",
+  "integral_scan_schedules": "1946186b24215d09c91641f5463a2f75211d040a"
+}

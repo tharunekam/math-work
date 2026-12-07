@@ -1,0 +1,112 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -1,6 +1,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <bit>
++#include <bitset>
+ #include <cstdint>
+ #include <cstdlib>
+ #include <iostream>
+@@ -103,13 +104,83 @@
+   return true;
+ }
+ 
++// For every remaining row interval and every column, the intersecting
++// tile widths/heights must add exactly to the length of that interval.
++struct LineInventory {
++  Mask left, shortSums;
++  std::array<std::bitset<maxSide+1>,52> sums{};
++  int built=0;
++  LineInventory(Mask remaining, Mask shortWidths) : left(remaining),shortSums(shortWidths) {
++    sums[0].set(0);
++  }
++  bool possible(int length,int shortLimit,int longLimit) {
++    if (length<64 && !(shortSums & (Mask{1}<<length))) return false;
++    const int a=std::min(shortLimit,51), b=std::min(longLimit,51);
++    const int common=std::min(a,b);
++    while (built<common) {
++      const int k=++built;
++      const auto& before=sums[k-1];
++      sums[k]=before;
++      if (left & (Mask{1}<<(k-1))) sums[k] |= (before<<k)|(before<<(k+1));
++    }
++    if (sums[common][length]) return true;
++    // In any bounding box, the two orientation limits differ by at most one.
++    // Taking their respective maxima over boxes preserves that inequality.
++    if (a==b || !(left & (Mask{1}<<common))) return false;
++    const int width=common+(a>b ? 1:2);
++    return length>=width && sums[common][length-width];
++  }
++};
++
++static bool all_lines_possible(const std::vector<Board>& boards,Mask left,Mask shortWidths) {
++  LineInventory inventory(left,shortWidths);
++  for (const auto& board:boards) {
++    const int side=board.side;
++    std::array<int,maxSide> starts{}, heights{}, vshort{}, vlong{};
++    struct Closed {int left,shortLimit,longLimit;};
++    std::array<Closed,maxSide> closed{};
++    int stackSize=0, closedSize=0;
++    for (int x=0;x<=side;++x) {
++      const int height=x<side ? side-board.height[x] : 0;
++      int start=x;
++      while (stackSize && heights[stackSize-1]>height) {
++        --stackSize;
++        start=starts[stackSize];
++        const int h=heights[stackSize], width=x-start;
++        const int ownShort=std::min(width,h-1), ownLong=std::min(width-1,h);
++        int shortLimit=ownShort, longLimit=ownLong;
++        while (closedSize && closed[closedSize-1].left>=start) {
++          const auto c=closed[--closedSize];
++          shortLimit=std::max(shortLimit,c.shortLimit);
++          longLimit=std::max(longLimit,c.longLimit);
++        }
++        closed[closedSize++]={start,shortLimit,longLimit};
++        if (!inventory.possible(width,shortLimit,longLimit)) return false;
++        for (int col=start;col<x;++col) {
++          vshort[col]=std::max(vshort[col],ownLong);
++          vlong[col]=std::max(vlong[col],ownShort);
++        }
++      }
++      if (height && (!stackSize || heights[stackSize-1]<height)) {
++        starts[stackSize]=start;
++        heights[stackSize++]=height;
++      }
++    }
++    for (int x=0;x<side;++x) {
++      const int height=side-board.height[x];
++      if (height && !inventory.possible(height,vshort[x],vlong[x])) return false;
++    }
++  }
++  return true;
++}
++
+ struct Search {
+   std::vector<Board> boards;
+   std::vector<Placement> placed;
+   std::vector<int> path, restart, next;
+   std::uint64_t nodes = 0, budget;
+   int first;
+-  std::uint64_t fitChecks=0, fitCuts=0;
++  std::uint64_t fitChecks=0, fitCuts=0, lineChecks=0, lineCuts=0;
+   bool found = false, stopped = false;
+ 
+   Search(std::vector<int> sides, std::uint64_t limit, int fixed)
+@@ -160,6 +231,8 @@
+     const auto sums=shortSums(left);
+     Gap gap;
+     if(!chooseGap(sums,gap) || gap.board<0) return;
++    ++lineChecks;
++    if (!all_lines_possible(boards,left,sums)) { ++lineCuts; return; }
+     if (boards.size() == 1 || placed.size() >= 7) {
+       ++fitChecks;
+       if (!fit_area_possible(boards,left)) { ++fitCuts; return; }
+@@ -221,6 +294,7 @@
+   s.dfs(mask,!s.restart.empty());
+   std::cout<<"nodes="<<s.nodes<<"\nstatus="<<(s.found?"witness":s.stopped?"partial":"exhausted")<<"\n";
+   std::cout<<"fit_checks="<<s.fitChecks<<"\nfit_cuts="<<s.fitCuts<<"\n";
++  std::cout<<"line_checks="<<s.lineChecks<<"\nline_cuts="<<s.lineCuts<<"\n";
+   if(s.stopped) {
+     std::cout<<"resume=";
+     for(std::size_t j=0;j<s.next.size();++j) std::cout<<(j?",":"")<<s.next[j];

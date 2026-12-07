@@ -1,0 +1,48 @@
+name: Search the remaining N=82 oblong boundary ranges
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: [.github/workflows/w101-n82-complement-search.yml]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 220
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {start: 2, stop: 9}
+          - {start: 9, stop: 16}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 23bae7b91994d2d4753c2f1dffa8e2799afe7136
+          sparse-checkout: |
+            research/math-fleet/workers/w101/packing/n82-residual
+            research/math-fleet/workers/w101/packing/n51-diagonal
+          persist-credentials: false
+      - name: Build the rectangle event search and verify a known pinwheel
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w101/packing
+          mkdir output
+          git rev-parse HEAD > output/source.commit
+          test "$(git hash-object "$worker/n51-diagonal/axis_sweep.cpp")" = 62d3ba05a891c1049fb2b4358fa0e2bcaf6e5098
+          python3 "$worker/n82-residual/extend_event_width.py" "$worker/n51-diagonal/axis_sweep.cpp" axis362.cpp
+          sha256sum axis362.cpp "$worker/n82-residual/search.py" | tee output/solver.sha256
+          g++ -std=c++20 -O3 -DNDEBUG axis362.cpp -o axis362
+          printf '%s\n' '5 5 1000000 1 1 2 3 2 3 2 3 2 3' | ./axis362 --legacy-stream | tee output/pinwheel
+          grep -q '^witness ' output/pinwheel
+      - name: Test the assigned first-row ranks and check every cell of a witness
+        run: |
+          set -euo pipefail
+          dir=research/math-fleet/workers/w101/packing/n82-residual
+          python3 "$dir/search.py" ./axis362 "$dir/inventory.json" output --workers 3 --shards 16 --start-shard ${{ matrix.start }} --end-shard ${{ matrix.stop }} --budget 12000000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: n82-first-rows-${{ matrix.start }}-to-${{ matrix.stop }}
+          path: output/
+          if-no-files-found: error

@@ -1,0 +1,23 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -380,10 +380,18 @@
+   const bool fixture=std::string(argv[1])=="fixture";
+   const bool complement=std::string(argv[1])=="complement176";
+   const bool harvest=std::string(argv[1])=="harvest126";
+-  if(!fixture && !complement && !harvest && std::string(argv[1])!="n51") return 2;
++  const std::string mode=argv[1];
++  const bool generic=mode.starts_with("mask176-");
++  if(!fixture && !complement && !harvest && !generic && std::string(argv[1])!="n51") return 2;
+   const int first=std::stoi(argv[2]);
+-  Search s(fixture?std::vector<int>{16}:complement?std::vector<int>{176}:std::vector<int>{126,176},std::stoull(argv[3]),first);
++  Search s(fixture?std::vector<int>{16}:(complement||generic)?std::vector<int>{176}:std::vector<int>{126,176},std::stoull(argv[3]),first);
+   Mask mask=fixture?0:complement?Mask{0x37a7cfcfc1404}:(Mask{1}<<51)-1;
++  if (generic) {
++    mask=std::stoull(mode.substr(8),nullptr,16);
++    int area=0;
++    for(Mask v=mask;v;v&=v-1) { int k=std::countr_zero(v)+1; area+=k*(k+1); }
++    if ((mask>>51) || area!=176*176) return 2;
++  }
+   if(fixture) for(int k:{2,3,4,5,6,7,9}) mask|=Mask{1}<<(k-1);
+   if(argc>=5 && argv[4][0]) {
+     std::istringstream in(argv[4]);std::string token;

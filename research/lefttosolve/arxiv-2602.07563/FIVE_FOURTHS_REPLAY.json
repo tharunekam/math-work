@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "problem": "arxiv-2602.07563",
+  "scope": "Local exact inequalities used in the independently reviewed five-fourths full-disk sufficient dimension theorem; not a proof of the unrestricted conjecture.",
+  "recorded_at": "2026-12-04T19:35:00Z",
+  "source_base_commit": "2471aefdb14e6999e5e463a0f80a35cb4bb53049",
+  "files": [
+    {
+      "path": "FIVE_FOURTHS_FULL_DISK.md",
+      "git_blob": "e2f10d55271169358b1cef7d58ccd80f21e9ee6e",
+      "sha256": "b6e9d58d1294b6179020b1540906ecc01282d804a95b8262237322986870c1f8",
+      "bytes": 6205
+    },
+    {
+      "path": "check_five_fourths_kernel.mjs",
+      "git_blob": "2cd13f593145431fedfca66a7c00f9662825e423",
+      "sha256": "cc361312df39ee9e219f5d7f718d88cf85d993f11ef110853b668bc842bd4757",
+      "bytes": 4344
+    }
+  ],
+  "execution": {
+    "runtime": "Node.js v24.22.3",
+    "command": "node check_five_fourths_kernel.mjs",
+    "working_directory": "directory containing the pinned checker source",
+    "exit_status": 0,
+    "stdout": "{\n  \"pivots\": 3534,\n  \"terminalMultipliers\": 510,\n  \"decayRegimes\": {\n    \"gaussian\": 2913,\n    \"power\": 621\n  }\n}\n"
+  },
+  "verification": {
+    "exact_arithmetic": "BigInt Gaussian rationals; all sampled inequalities compare squared moduli exactly.",
+    "analytic_review": "FIVE_FOURTHS_REVIEW.md",
+    "lean_checked": false,
+    "official_checked": false,
+    "unrestricted_problem_solved": false
+  }
+}

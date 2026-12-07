@@ -1,0 +1,35 @@
+name: Reconcile filing priority for 72 checked Lean files with canonical parents
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - research/math-fleet/workers/w101/publication/read_eligible_priority.py
+      - .github/workflows/w101-eligible-publication-priority.yml
+permissions:
+  contents: read
+jobs:
+  public-priority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/publication/read_eligible_priority.py
+            /research/math-fleet/workers/w101/publication/intake-canonical-99fadacd.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publisher
+          ref: 73b259fce6fdb460f7a14c09f964243ba7883d13
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/oma_publish.py
+      - name: Read the official signed and GitHub priority records
+        run: python3 -I work/research/math-fleet/workers/w101/publication/read_eligible_priority.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eligible-path-priority-${{ github.run_id }}
+          path: priority.json

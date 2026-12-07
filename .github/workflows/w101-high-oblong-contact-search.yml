@@ -1,0 +1,60 @@
+name: W101 direct square search for high-minimum oblongs
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-high-oblong-contact-search.yml']
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5a392bf4cc4b3bc6a59a868d76e9461938f8d9c1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal/
+      - name: Validate positive fixtures and the independently exhausted smaller sides
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w101/packing/n51-diagonal
+          g++ -std=c++20 -O3 high_oblong_contact_search.cpp -o "$RUNNER_TEMP/contacts"
+          mkdir "$GITHUB_WORKSPACE/contacts-results"
+          "$RUNNER_TEMP/contacts" 1 15 16 16 10000000 | tee "$GITHUB_WORKSPACE/contacts-results/positive16.txt"
+          "$RUNNER_TEMP/contacts" 6 31 58 58 100000000 | tee "$GITHUB_WORKSPACE/contacts-results/positive58.txt"
+          "$RUNNER_TEMP/contacts" 35 120 36 178 5000000 > "$GITHUB_WORKSPACE/contacts-results/replay.txt"
+          python - "$GITHUB_WORKSPACE/contacts-results" <<'PY'
+          from pathlib import Path
+          import sys
+          dest=Path(sys.argv[1])
+          for s in (16,58):
+              words=dest.joinpath(f'positive{s}.txt').read_text().split()
+              assert words[:2]==[str(s),'witness']
+              cells=set();labels=set()
+              for word in words[3:]:
+                  k,x,y,w,h=map(int,word.split(','))
+                  assert k not in labels and sorted((w,h))==[k,k+1]
+                  labels.add(k)
+                  assert 0<=x and 0<=y and x+w<=s and y+h<=s
+                  for i in range(x,x+w):
+                      for j in range(y,y+h):
+                          assert (i,j) not in cells
+                          cells.add((i,j))
+              assert len(cells)==s*s
+          lines=dest.joinpath('replay.txt').read_text().splitlines()
+          assert len(lines)==72
+          assert all(row.split()[1]=='excluded' for row in lines)
+          print('Verified both coordinate fixtures and all 72 previous exclusions.')
+          PY
+      - name: Search new square sides and retain every bounded result
+        run: |
+          set -euo pipefail
+          export DEST="$GITHUB_WORKSPACE/contacts-results"
+          seq 180 2 250 | xargs -P 3 -I{} sh -c '"$RUNNER_TEMP/contacts" 35 120 "$1" "$1" 30000000 | tee "$DEST/side-$1.txt"' _ {}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W101-high-oblong-contact-search
+          path: contacts-results/

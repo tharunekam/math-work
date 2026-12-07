@@ -1,0 +1,1388 @@
+﻿2026-12-06T02:58:40.9087305Z Current runner version: '2.338.2'
+2026-12-06T02:58:40.9112576Z ##[group]Runner Image Provisioner
+2026-12-06T02:58:40.9113543Z Hosted Compute Agent
+2026-12-06T02:58:40.9114173Z Version: 20261111.635
+2026-12-06T02:58:40.9114842Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:58:40.9115986Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:58:40.9116680Z Worker ID: {ad4b05b2-e392-42ec-8ef3-4c42867ad337}
+2026-12-06T02:58:40.9117459Z Region: westus2
+2026-12-06T02:58:40.9118044Z Cloud: Azure
+2026-12-06T02:58:40.9118694Z ##[endgroup]
+2026-12-06T02:58:40.9120555Z ##[group]Operating System
+2026-12-06T02:58:40.9121195Z Ubuntu
+2026-12-06T02:58:40.9121787Z 26.04.1
+2026-12-06T02:58:40.9122337Z LTS
+2026-12-06T02:58:40.9122832Z ##[endgroup]
+2026-12-06T02:58:40.9123439Z ##[group]Runner Image
+2026-12-06T02:58:40.9124034Z Image: ubuntu-26.04
+2026-12-06T02:58:40.9124628Z Version: 20261129.15.1
+2026-12-06T02:58:40.9126244Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T02:58:40.9128501Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T02:58:40.9129491Z ##[endgroup]
+2026-12-06T02:58:40.9130645Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:58:40.9132865Z Contents: read
+2026-12-06T02:58:40.9133551Z Metadata: read
+2026-12-06T02:58:40.9134120Z ##[endgroup]
+2026-12-06T02:58:40.9136643Z Secret source: Actions
+2026-12-06T02:58:40.9137797Z Cache mode: write
+2026-12-06T02:58:40.9138490Z Prepare workflow directory
+2026-12-06T02:58:40.9493087Z Prepare all required actions
+2026-12-06T02:58:40.9564317Z Getting action download info
+2026-12-06T02:58:41.2977772Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:58:41.4048447Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T02:58:41.4670152Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:58:41.6786719Z Complete job name: coordinates
+2026-12-06T02:58:41.7788003Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:58:41.7789446Z with:
+2026-12-06T02:58:41.7789978Z   ref: 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+2026-12-06T02:58:41.7790611Z   persist-credentials: false
+2026-12-06T02:58:41.7791156Z   sparse-checkout-cone-mode: false
+2026-12-06T02:58:41.7793376Z   sparse-checkout: /research/math-fleet/workers/w101/packing/n51-cpsat/search.py
+/research/math-fleet/workers/w101/packing/n51-cpsat/validate.py
+/research/math-fleet/workers/w101/packing/paired-complements/search_cpsat.py
+/research/math-fleet/workers/w101/packing/paired-complements/cases.json
+
+2026-12-06T02:58:41.7795557Z   repository: tharunekam/math-work
+2026-12-06T02:58:41.7799521Z   token: ***
+2026-12-06T02:58:41.7799972Z   ssh-strict: true
+2026-12-06T02:58:41.7800447Z   ssh-user: git
+2026-12-06T02:58:41.7800882Z   clean: true
+2026-12-06T02:58:41.7801304Z   fetch-depth: 1
+2026-12-06T02:58:41.7801757Z   fetch-tags: false
+2026-12-06T02:58:41.7802247Z   show-progress: true
+2026-12-06T02:58:41.7802708Z   lfs: false
+2026-12-06T02:58:41.7803132Z   submodules: false
+2026-12-06T02:58:41.7803591Z   set-safe-directory: true
+2026-12-06T02:58:41.7804111Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:58:41.7804976Z ##[endgroup]
+2026-12-06T02:58:42.1684854Z Syncing repository: tharunekam/math-work
+2026-12-06T02:58:42.1687240Z ##[group]Getting Git version info
+2026-12-06T02:58:42.1688067Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T02:58:42.1689081Z [command]/usr/bin/git version
+2026-12-06T02:58:42.1710997Z git version 2.56.1
+2026-12-06T02:58:42.1732769Z ##[endgroup]
+2026-12-06T02:58:42.1746618Z Temporarily overriding HOME='/home/runner/work/_temp/c5634c0a-4490-43d9-8541-fcc6be747d95' before making global git config changes
+2026-12-06T02:58:42.1749173Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:58:42.1751602Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T02:58:42.1817032Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T02:58:42.1820570Z ##[group]Initializing the repository
+2026-12-06T02:58:42.1824801Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T02:58:42.1941967Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:58:42.1943234Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:58:42.1944568Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:58:42.1946293Z hint: call:
+2026-12-06T02:58:42.1947022Z hint:
+2026-12-06T02:58:42.1947910Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:58:42.1948628Z hint:
+2026-12-06T02:58:42.1949260Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:58:42.1950300Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:58:42.1951120Z hint:
+2026-12-06T02:58:42.1951572Z hint: 	git branch -m <name>
+2026-12-06T02:58:42.1952086Z hint:
+2026-12-06T02:58:42.1953129Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:58:42.1954864Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T02:58:42.1963378Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:58:42.2047927Z ##[endgroup]
+2026-12-06T02:58:42.2049183Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:58:42.2050762Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:58:42.2081873Z ##[endgroup]
+2026-12-06T02:58:42.2082622Z ##[group]Setting up auth
+2026-12-06T02:58:42.2089842Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:58:42.2122014Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:58:42.2559131Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:58:42.2593556Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:58:42.2860006Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:58:42.2894159Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:58:42.3173585Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:58:42.3214008Z ##[endgroup]
+2026-12-06T02:58:42.3215769Z ##[group]Fetching the repository
+2026-12-06T02:58:42.3227534Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+2026-12-06T02:58:42.6460647Z From https://github.com/tharunekam/math-work
+2026-12-06T02:58:42.6462681Z  * branch            6341b21fd12edcf4f2bf206804d4a2c51f40f854 -> FETCH_HEAD
+2026-12-06T02:58:42.6466676Z ##[endgroup]
+2026-12-06T02:58:42.6468224Z ##[group]Determining the checkout info
+2026-12-06T02:58:42.6469860Z ##[endgroup]
+2026-12-06T02:58:42.6471187Z ##[group]Setting up sparse checkout
+2026-12-06T02:58:42.6484021Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T02:58:42.6514109Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T02:58:42.6539597Z .git/info/sparse-checkout
+2026-12-06T02:58:42.6548706Z ##[endgroup]
+2026-12-06T02:58:42.6549509Z ##[group]Checking out the ref
+2026-12-06T02:58:42.6555136Z [command]/usr/bin/git checkout --progress --force 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+2026-12-06T02:58:42.8507431Z Note: switching to '6341b21fd12edcf4f2bf206804d4a2c51f40f854'.
+2026-12-06T02:58:42.8508981Z 
+2026-12-06T02:58:42.8510037Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:58:42.8512379Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:58:42.8514541Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:58:42.8515623Z 
+2026-12-06T02:58:42.8516216Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:58:42.8517713Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:58:42.8518584Z 
+2026-12-06T02:58:42.8518946Z   git switch -c <new-branch-name>
+2026-12-06T02:58:42.8519563Z 
+2026-12-06T02:58:42.8519937Z Or undo this operation with:
+2026-12-06T02:58:42.8520978Z 
+2026-12-06T02:58:42.8521953Z   git switch -
+2026-12-06T02:58:42.8522706Z 
+2026-12-06T02:58:42.8523521Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:58:42.8524603Z 
+2026-12-06T02:58:42.8526324Z HEAD is now at 6341b21 mo-314229: extend exact CP-SAT to paired domino complements; checks pending, 0 sorry
+2026-12-06T02:58:42.8530151Z ##[endgroup]
+2026-12-06T02:58:42.8572506Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:58:42.8598384Z 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+2026-12-06T02:58:42.8608343Z ##[group]Removing auth
+2026-12-06T02:58:42.8611539Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:58:42.8643395Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:58:42.8933924Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:58:42.8958039Z http.https://github.com/.extraheader
+2026-12-06T02:58:42.8967955Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:58:42.9002260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:58:42.9285910Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:58:42.9320238Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:58:42.9601477Z ##[endgroup]
+2026-12-06T02:58:43.0082044Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-06T02:58:43.0083864Z with:
+2026-12-06T02:58:43.0084772Z   python-version: 3.12
+2026-12-06T02:58:43.0085972Z   check-latest: false
+2026-12-06T02:58:43.0097266Z   token: ***
+2026-12-06T02:58:43.0098238Z   update-environment: true
+2026-12-06T02:58:43.0099379Z   allow-prereleases: false
+2026-12-06T02:58:43.0100471Z   freethreaded: false
+2026-12-06T02:58:43.0101464Z ##[endgroup]
+2026-12-06T02:58:43.1560977Z ##[group]Installed versions
+2026-12-06T02:58:43.1684420Z (node:2949) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:58:43.1688859Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:58:43.1691833Z Successfully set up CPython (3.12.16)
+2026-12-06T02:58:43.1695492Z ##[endgroup]
+2026-12-06T02:58:43.1891924Z ##[group]Run set -euo pipefail
+2026-12-06T02:58:43.1893332Z [36;1mset -euo pipefail[0m
+2026-12-06T02:58:43.1894443Z [36;1mmkdir results[0m
+2026-12-06T02:58:43.1896166Z [36;1mtest "$(git rev-parse HEAD)" = 6341b21fd12edcf4f2bf206804d4a2c51f40f854[0m
+2026-12-06T02:58:43.1898103Z [36;1mgit rev-parse HEAD | tee results/source.sha[0m
+2026-12-06T02:58:43.1899772Z [36;1mpython --version | tee results/python-version.txt[0m
+2026-12-06T02:58:43.1901637Z [36;1md=research/math-fleet/workers/w101/packing[0m
+2026-12-06T02:58:43.1904857Z [36;1msha256sum "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/paired-complements/cases.json" "$d/paired-complements/search_cpsat.py" | tee results/input.sha256[0m
+2026-12-06T02:58:43.1909247Z [36;1mpython -m py_compile "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/paired-complements/search_cpsat.py"[0m
+2026-12-06T02:58:43.1912414Z [36;1mpython -m pip install --disable-pip-version-check --only-binary=:all: ortools==9.15.6755[0m
+2026-12-06T02:58:43.1914739Z [36;1mpython -m pip freeze > results/python-packages.txt[0m
+2026-12-06T02:58:43.1918629Z [36;1mprintf '%s\n' 'python research/math-fleet/workers/w101/packing/paired-complements/search_cpsat.py --seconds 240 --seed 314229 --output results/three-complements.json' | tee results/command.txt[0m
+2026-12-06T02:58:43.1923566Z [36;1mpython "$d/paired-complements/search_cpsat.py" --seconds 240 --seed 314229 --output results/three-complements.json | tee results/stdout[0m
+2026-12-06T02:58:43.1975244Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:58:43.1976558Z env:
+2026-12-06T02:58:43.1977729Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:58:43.1979613Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T02:58:43.1981514Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:58:43.1983191Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:58:43.1984917Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:58:43.1986743Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T02:58:43.1988197Z ##[endgroup]
+2026-12-06T02:58:43.2170459Z 6341b21fd12edcf4f2bf206804d4a2c51f40f854
+2026-12-06T02:58:43.2318043Z Python 3.12.16
+2026-12-06T02:58:43.2355232Z 9d2588d135034410c54ae9f2ded847525184719c7aca5c9d9e2a08fa5488d2a7  research/math-fleet/workers/w101/packing/n51-cpsat/search.py
+2026-12-06T02:58:43.2361416Z b1113ed7bad522e1d65835c34984b5306a047d4d786cff20a1bdb70d874306a7  research/math-fleet/workers/w101/packing/n51-cpsat/validate.py
+2026-12-06T02:58:43.2366196Z 2706c6355161a0701b9d025fdcaff5d6e1675f183b879a3669d037525dc82d8f  research/math-fleet/workers/w101/packing/paired-complements/cases.json
+2026-12-06T02:58:43.2370839Z 5539bc9671d541e614d47a57ce5ed3770fe4b8b460f812610c4c322ec60be712  research/math-fleet/workers/w101/packing/paired-complements/search_cpsat.py
+2026-12-06T02:58:44.0580802Z Collecting ortools==9.15.6755
+2026-12-06T02:58:44.0976959Z   Downloading ortools-9.15.6755-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+2026-12-06T02:58:44.1221477Z Collecting absl-py>=2.0.0 (from ortools==9.15.6755)
+2026-12-06T02:58:44.1310593Z   Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+2026-12-06T02:58:44.3574570Z Collecting numpy>=2.0.2 (from ortools==9.15.6755)
+2026-12-06T02:58:44.3667188Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-06T02:58:44.4844308Z Collecting pandas>=2.0.0 (from ortools==9.15.6755)
+2026-12-06T02:58:44.4915867Z   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-06T02:58:44.6409798Z Collecting protobuf<6.34,>=6.33.1 (from ortools==9.15.6755)
+2026-12-06T02:58:44.6484022Z   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+2026-12-06T02:58:44.6667588Z Collecting typing-extensions>=4.12 (from ortools==9.15.6755)
+2026-12-06T02:58:44.6758082Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-06T02:58:44.6913783Z Collecting immutabledict>=3.0.0 (from ortools==9.15.6755)
+2026-12-06T02:58:44.6978931Z   Downloading immutabledict-4.3.1-py3-none-any.whl.metadata (3.5 kB)
+2026-12-06T02:58:44.7147384Z Collecting python-dateutil>=2.9.0 (from pandas>=2.0.0->ortools==9.15.6755)
+2026-12-06T02:58:44.7216376Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-06T02:58:44.7405503Z Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.0.0->ortools==9.15.6755)
+2026-12-06T02:58:44.7471450Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-06T02:58:44.7731074Z Downloading ortools-9.15.6755-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (29.8 MB)
+2026-12-06T02:58:45.4318195Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.8/29.8 MB 46.1 MB/s  0:00:00
+2026-12-06T02:58:45.4394184Z Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+2026-12-06T02:58:45.4499577Z Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+2026-12-06T02:58:45.4595108Z Downloading immutabledict-4.3.1-py3-none-any.whl (5.0 kB)
+2026-12-06T02:58:45.4689242Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-06T02:58:45.5388556Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 231.6 MB/s  0:00:00
+2026-12-06T02:58:45.5479520Z Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+2026-12-06T02:58:45.6121433Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 197.9 MB/s  0:00:00
+2026-12-06T02:58:45.6196138Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-06T02:58:45.6298498Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-06T02:58:45.6430371Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-06T02:58:45.8260344Z Installing collected packages: tzdata, typing-extensions, protobuf, numpy, immutabledict, absl-py, python-dateutil, pandas, ortools
+2026-12-06T02:58:54.0515138Z 
+2026-12-06T02:58:54.0531422Z Successfully installed absl-py-2.5.1 immutabledict-4.3.1 numpy-2.5.5 ortools-9.15.6755 pandas-3.1.2 protobuf-6.33.6 python-dateutil-4.0.0 typing-extensions-4.16.0 tzdata-2026.6
+2026-12-06T02:58:54.3456095Z python research/math-fleet/workers/w101/packing/paired-complements/search_cpsat.py --seconds 240 --seed 314229 --output results/three-complements.json
+2026-12-06T02:58:54.7636473Z Fixture 16x16 verified and rediscovered; single- and two-board negatives reproduced.
+2026-12-06T02:58:54.8896136Z Fixture 16x16 verified and rediscovered; single- and two-board negatives reproduced.
+2026-12-06T02:58:54.9766592Z 
+2026-12-06T02:58:54.9767241Z Starting CP-SAT solver v9.15.6755
+2026-12-06T02:58:54.9768951Z Parameters: random_seed: 314229 max_time_in_seconds: 240 log_search_progress: true num_search_workers: 4 use_timetabling_in_no_overlap_2d: true use_energetic_reasoning_in_no_overlap_2d: true
+2026-12-06T02:58:54.9770179Z 
+2026-12-06T02:58:54.9776546Z Initial satisfaction model '': (model_fingerprint: 0xfe135b39a63d33a8)
+2026-12-06T02:58:54.9777063Z #Variables: 884 (799 primary variables)
+2026-12-06T02:58:54.9777509Z   - 808 Booleans in [0,1]
+2026-12-06T02:58:54.9777905Z   - 2 in [0,204]
+2026-12-06T02:58:54.9778225Z   - 2 in [0,205]
+2026-12-06T02:58:54.9778590Z   - 2 in [0,206]
+2026-12-06T02:58:54.9778926Z   - 2 in [0,207]
+2026-12-06T02:58:54.9779261Z   - 2 in [0,209]
+2026-12-06T02:58:54.9779606Z   - 2 in [0,210]
+2026-12-06T02:58:54.9779938Z   - 2 in [0,211]
+2026-12-06T02:58:54.9780259Z   - 2 in [0,212]
+2026-12-06T02:58:54.9780577Z   - 2 in [0,213]
+2026-12-06T02:58:54.9780892Z   - 2 in [0,214]
+2026-12-06T02:58:54.9781234Z   - 2 in [0,215]
+2026-12-06T02:58:54.9781555Z   - 2 in [0,216]
+2026-12-06T02:58:54.9781869Z   - 2 in [0,217]
+2026-12-06T02:58:54.9782184Z   - 2 in [0,219]
+2026-12-06T02:58:54.9782497Z   - 2 in [0,221]
+2026-12-06T02:58:54.9782811Z   - 2 in [0,222]
+2026-12-06T02:58:54.9783123Z   - 2 in [0,223]
+2026-12-06T02:58:54.9783436Z   - 2 in [0,224]
+2026-12-06T02:58:54.9784055Z   - 2 in [0,225]
+2026-12-06T02:58:54.9784288Z   - 2 in [0,227]
+2026-12-06T02:58:54.9784491Z   - 2 in [0,229]
+2026-12-06T02:58:54.9784690Z   - 2 in [0,230]
+2026-12-06T02:58:54.9784895Z   - 2 in [0,231]
+2026-12-06T02:58:54.9785102Z   - 2 in [0,233]
+2026-12-06T02:58:54.9785650Z   - 2 in [0,234]
+2026-12-06T02:58:54.9785877Z   - 2 in [0,235]
+2026-12-06T02:58:54.9786083Z   - 2 in [0,237]
+2026-12-06T02:58:54.9786284Z   - 2 in [0,239]
+2026-12-06T02:58:54.9786669Z   - 2 in [0,240]
+2026-12-06T02:58:54.9786870Z   - 2 in [0,241]
+2026-12-06T02:58:54.9787072Z   - 2 in [0,242]
+2026-12-06T02:58:54.9787310Z   - 2 in [0,243]
+2026-12-06T02:58:54.9787516Z   - 2 in [0,244]
+2026-12-06T02:58:54.9787722Z   - 2 in [0,245]
+2026-12-06T02:58:54.9787932Z   - 2 in [0,247]
+2026-12-06T02:58:54.9788135Z   - 2 in [0,249]
+2026-12-06T02:58:54.9788338Z   - 2 in [0,250]
+2026-12-06T02:58:54.9788541Z   - 2 in [0,251]
+2026-12-06T02:58:54.9788811Z #kBoolAnd: 1'008 (#enforced: 1'008) (#literals: 2'016)
+2026-12-06T02:58:54.9789176Z #kBoolOr: 352 (#literals: 1'056)
+2026-12-06T02:58:54.9789492Z #kCumulative: 2 (#intervals: 152, #optional: 152)
+2026-12-06T02:58:54.9789818Z #kExactlyOne: 42 (#literals: 380)
+2026-12-06T02:58:54.9790056Z #kIntMod: 76
+2026-12-06T02:58:54.9790254Z #kInterval: 152 (#enforced: 152)
+2026-12-06T02:58:54.9790510Z #kLinear1: 798 (#enforced: 760 #multi: 304)
+2026-12-06T02:58:54.9790788Z #kLinearN: 10 (#terms: 932)
+2026-12-06T02:58:54.9791051Z #kNoOverlap2D: 1 (#rectangles: 76, #optional: 76)
+2026-12-06T02:58:54.9791264Z 
+2026-12-06T02:58:54.9791361Z Starting presolve at 0.00s
+2026-12-06T02:58:54.9845798Z   2.97e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:54.9856030Z   6.25e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=3 #num_dual_strengthening=1 
+2026-12-06T02:58:54.9856992Z   1.89e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=4 
+2026-12-06T02:58:54.9857713Z   6.72e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T02:58:54.9859073Z   2.12e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T02:58:54.9867193Z [SAT presolve] num removable Booleans: 0 / 732
+2026-12-06T02:58:54.9867758Z [SAT presolve] num trivial clauses: 0
+2026-12-06T02:58:54.9868623Z [SAT presolve] [0s] clauses:1'284 literals:2'882 vars:704 one_side_vars:0 simple_definition:438 singleton_clauses:0
+2026-12-06T02:58:54.9869960Z [SAT presolve] [0.000104267s] clauses:1'284 literals:2'882 vars:704 one_side_vars:0 simple_definition:438 singleton_clauses:0
+2026-12-06T02:58:54.9871379Z [SAT presolve] [0.000167195s] clauses:1'284 literals:2'882 vars:704 one_side_vars:0 simple_definition:438 singleton_clauses:0
+2026-12-06T02:58:55.0236313Z   2.05e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T02:58:55.0237835Z   3.60e-02s  6.25e-03d  [Probe] #probed=2'137 #fixed_bools=7 #new_binary_clauses=4'450 
+2026-12-06T02:58:55.0242680Z   8.11e-04s  1.11e-03d  [MaxClique] Merged 970 constraints with 1'940 literals into 597 constraints with 1'567 literals
+2026-12-06T02:58:55.0273009Z   2.88e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.0282021Z   3.70e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+2026-12-06T02:58:55.0285519Z   3.51e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] #num_changes=3 
+2026-12-06T02:58:55.0286992Z   1.73e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T02:58:55.0289077Z   1.51e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T02:58:55.0296298Z   4.48e-05s  2.18e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T02:58:55.0297055Z   2.08e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T02:58:55.0297729Z   3.04e-04s  1.52e-05d  [ProcessSetPPC] #relevant_constraints=903 #num_inclusions=201 
+2026-12-06T02:58:55.0298811Z   2.16e-04s  1.36e-05d  [TransformClausesToExactlyOne] #num_amos=590 #num_clauses=307 #num_checked=307 
+2026-12-06T02:58:55.0299754Z   2.61e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T02:58:55.0300194Z   2.60e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+2026-12-06T02:58:55.0304370Z   5.16e-04s  8.85e-04d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T02:58:55.0306339Z   1.53e-04s  3.45e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T02:58:55.0306819Z   3.56e-05s  1.64e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T02:58:55.0308485Z   1.44e-04s  4.60e-06d  [MergeClauses] 
+2026-12-06T02:58:55.0337526Z   2.98e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.0347402Z   3.72e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.0373782Z   2.86e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.0383726Z   3.62e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.0386194Z   7.26e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T02:58:55.0386809Z   2.69e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T02:58:55.0391980Z [SAT presolve] num removable Booleans: 0 / 725
+2026-12-06T02:58:55.0392531Z [SAT presolve] num trivial clauses: 0
+2026-12-06T02:58:55.0393403Z [SAT presolve] [0s] clauses:525 literals:1'357 vars:696 one_side_vars:421 simple_definition:251 singleton_clauses:0
+2026-12-06T02:58:55.0394754Z [SAT presolve] [4.8381e-05s] clauses:525 literals:1'357 vars:696 one_side_vars:421 simple_definition:251 singleton_clauses:0
+2026-12-06T02:58:55.0396334Z [SAT presolve] [0.00010098s] clauses:525 literals:1'357 vars:696 one_side_vars:421 simple_definition:251 singleton_clauses:0
+2026-12-06T02:58:55.0759398Z   2.66e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T02:58:55.0760513Z   3.63e-02s  6.06e-03d  [Probe] #probed=2'130 #new_binary_clauses=4'241 
+2026-12-06T02:58:55.0767359Z   8.58e-04s  1.12e-03d  [MaxClique] Merged 590 constraints with 1'553 literals into 583 constraints with 1'541 literals
+2026-12-06T02:58:55.0798731Z   3.09e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.0808431Z   3.78e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.0811130Z   3.06e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+2026-12-06T02:58:55.0813306Z   2.02e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T02:58:55.0816166Z   2.42e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T02:58:55.0817501Z   6.54e-05s  2.17e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T02:58:55.0818420Z   2.37e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T02:58:55.0821108Z   4.22e-04s  1.44e-05d  [ProcessSetPPC] #relevant_constraints=903 #num_inclusions=198 
+2026-12-06T02:58:55.0824791Z   3.40e-04s  1.36e-05d  [TransformClausesToExactlyOne] #num_amos=583 #num_clauses=307 #num_checked=307 
+2026-12-06T02:58:55.0827968Z   3.36e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T02:58:55.0828954Z   3.05e-05s  4.80e-07d  [FindAlmostIdenticalLinearConstraints] #num_tested_pairs=2 
+2026-12-06T02:58:55.0836792Z   6.90e-04s  8.58e-04d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T02:58:55.0846553Z   1.61e-04s  3.45e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T02:58:55.0847334Z   3.85e-05s  1.64e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T02:58:55.0848000Z   8.94e-05s  4.61e-06d  [MergeClauses] 
+2026-12-06T02:58:55.0868766Z   3.17e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.0878329Z   3.75e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.0904363Z   2.90e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.0913522Z   3.51e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.0914218Z   1.02e-04s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T02:58:55.0916720Z   2.08e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T02:58:55.0921320Z [SAT presolve] num removable Booleans: 0 / 725
+2026-12-06T02:58:55.0922129Z [SAT presolve] num trivial clauses: 0
+2026-12-06T02:58:55.0922818Z [SAT presolve] [0s] clauses:519 literals:1'345 vars:690 one_side_vars:415 simple_definition:251 singleton_clauses:0
+2026-12-06T02:58:55.0923627Z [SAT presolve] [3.9023e-05s] clauses:519 literals:1'345 vars:690 one_side_vars:415 simple_definition:251 singleton_clauses:0
+2026-12-06T02:58:55.0926418Z [SAT presolve] [9.6071e-05s] clauses:519 literals:1'345 vars:690 one_side_vars:415 simple_definition:251 singleton_clauses:0
+2026-12-06T02:58:55.1283506Z   2.56e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T02:58:55.1284493Z   3.58e-02s  6.06e-03d  [Probe] #probed=2'130 #new_binary_clauses=4'241 
+2026-12-06T02:58:55.1289132Z   6.94e-04s  1.12e-03d  [MaxClique] 
+2026-12-06T02:58:55.1319554Z   3.02e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.1329260Z   3.72e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.1332105Z   3.12e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+2026-12-06T02:58:55.1334160Z   2.02e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T02:58:55.1336913Z   2.21e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T02:58:55.1346307Z   5.19e-05s  2.17e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T02:58:55.1346798Z   2.64e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T02:58:55.1347283Z   2.79e-04s  1.44e-05d  [ProcessSetPPC] #relevant_constraints=903 #num_inclusions=198 
+2026-12-06T02:58:55.1347940Z   2.12e-04s  1.36e-05d  [TransformClausesToExactlyOne] #num_amos=583 #num_clauses=307 #num_checked=307 
+2026-12-06T02:58:55.1348889Z   2.06e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T02:58:55.1349513Z   2.14e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+2026-12-06T02:58:55.1352269Z   5.78e-04s  8.48e-04d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T02:58:55.1353011Z   1.15e-04s  3.45e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T02:58:55.1353470Z   4.27e-05s  1.64e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T02:58:55.1354773Z   1.24e-04s  4.61e-06d  [MergeClauses] 
+2026-12-06T02:58:55.1399083Z   4.45e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T02:58:55.1400367Z   3.94e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T02:58:55.1401455Z   3.10e-05s  0.00e+00d  [MergeNoOverlap] 
+2026-12-06T02:58:55.1408350Z   1.22e-03s  0.00e+00d  [MergeNoOverlap2D] 
+2026-12-06T02:58:55.1411765Z 
+2026-12-06T02:58:55.1412275Z Presolve summary:
+2026-12-06T02:58:55.1412683Z   - 38 affine relations were detected.
+2026-12-06T02:58:55.1413376Z   - rule 'TODO dual: only one blocking constraint?' was applied 504 times.
+2026-12-06T02:58:55.1414108Z   - rule 'affine: new relation' was applied 38 times.
+2026-12-06T02:58:55.1414746Z   - rule 'at_most_one: removed literals' was applied 14 times.
+2026-12-06T02:58:55.1415565Z   - rule 'at_most_one: size one' was applied 14 times.
+2026-12-06T02:58:55.1416225Z   - rule 'at_most_one: transformed into max clique' was applied 2 times.
+2026-12-06T02:58:55.1416877Z   - rule 'bool_or: implications' was applied 45 times.
+2026-12-06T02:58:55.1417455Z   - rule 'deductions: 418 stored' was applied 1 time.
+2026-12-06T02:58:55.1418082Z   - rule 'enforcement: false literal' was applied 76 times.
+2026-12-06T02:58:55.1418737Z   - rule 'exactly_one: removed literals' was applied 4 times.
+2026-12-06T02:58:55.1419356Z   - rule 'exactly_one: size two' was applied 38 times.
+2026-12-06T02:58:55.1420046Z   - rule 'linear + amo: extracted enforcement literal' was applied 6 times.
+2026-12-06T02:58:55.1420741Z   - rule 'linear1: x in domain' was applied 38 times.
+2026-12-06T02:58:55.1421304Z   - rule 'linear: always true' was applied 76 times.
+2026-12-06T02:58:55.1421874Z   - rule 'linear: divide by GCD' was applied 2 times.
+2026-12-06T02:58:55.1422422Z   - rule 'linear: empty' was applied 1 time.
+2026-12-06T02:58:55.1423259Z   - rule 'linear: fixed or dup variables' was applied 4 times.
+2026-12-06T02:58:55.1424031Z   - rule 'linear: remapped using affine relations' was applied 2 times.
+2026-12-06T02:58:55.1424819Z   - rule 'presolve: 45 unused variables removed.' was applied 1 time.
+2026-12-06T02:58:55.1425675Z   - rule 'presolve: iteration' was applied 3 times.
+2026-12-06T02:58:55.1426361Z   - rule 'setppc: exactly_one included in linear' was applied 3 times.
+2026-12-06T02:58:55.1427367Z   - rule 'setppc: reduced linear coefficients' was applied 3 times.
+2026-12-06T02:58:55.1428178Z   - rule 'variables: detect half reified value encoding' was applied 307 times.
+2026-12-06T02:58:55.1428753Z 
+2026-12-06T02:58:55.1429109Z Presolved satisfaction model '': (model_fingerprint: 0xd496b00dd87771d2)
+2026-12-06T02:58:55.1429819Z #Variables: 801 (792 primary variables)
+2026-12-06T02:58:55.1430290Z   - 725 Booleans in [0,1]
+2026-12-06T02:58:55.1430669Z   - 2 in [0,204]
+2026-12-06T02:58:55.1430993Z   - 2 in [0,205]
+2026-12-06T02:58:55.1431321Z   - 2 in [0,206]
+2026-12-06T02:58:55.1431635Z   - 2 in [0,207]
+2026-12-06T02:58:55.1431947Z   - 2 in [0,209]
+2026-12-06T02:58:55.1432259Z   - 2 in [0,210]
+2026-12-06T02:58:55.1432566Z   - 2 in [0,211]
+2026-12-06T02:58:55.1432879Z   - 2 in [0,212]
+2026-12-06T02:58:55.1433200Z   - 2 in [0,213]
+2026-12-06T02:58:55.1433515Z   - 2 in [0,214]
+2026-12-06T02:58:55.1433830Z   - 2 in [0,215]
+2026-12-06T02:58:55.1434137Z   - 2 in [0,216]
+2026-12-06T02:58:55.1434453Z   - 2 in [0,217]
+2026-12-06T02:58:55.1434759Z   - 2 in [0,219]
+2026-12-06T02:58:55.1435065Z   - 2 in [0,221]
+2026-12-06T02:58:55.1435734Z   - 2 in [0,222]
+2026-12-06T02:58:55.1436051Z   - 2 in [0,223]
+2026-12-06T02:58:55.1436361Z   - 2 in [0,224]
+2026-12-06T02:58:55.1436670Z   - 2 in [0,225]
+2026-12-06T02:58:55.1436977Z   - 2 in [0,227]
+2026-12-06T02:58:55.1437292Z   - 2 in [0,229]
+2026-12-06T02:58:55.1437605Z   - 2 in [0,230]
+2026-12-06T02:58:55.1437910Z   - 2 in [0,231]
+2026-12-06T02:58:55.1438210Z   - 2 in [0,233]
+2026-12-06T02:58:55.1438551Z   - 2 in [0,234]
+2026-12-06T02:58:55.1438869Z   - 2 in [0,235]
+2026-12-06T02:58:55.1439181Z   - 2 in [0,237]
+2026-12-06T02:58:55.1439500Z   - 2 in [0,239]
+2026-12-06T02:58:55.1439811Z   - 2 in [0,240]
+2026-12-06T02:58:55.1440125Z   - 2 in [0,241]
+2026-12-06T02:58:55.1440437Z   - 2 in [0,242]
+2026-12-06T02:58:55.1440739Z   - 2 in [0,243]
+2026-12-06T02:58:55.1441074Z   - 2 in [0,244]
+2026-12-06T02:58:55.1441384Z   - 2 in [0,245]
+2026-12-06T02:58:55.1441682Z   - 2 in [0,247]
+2026-12-06T02:58:55.1441999Z   - 2 in [0,249]
+2026-12-06T02:58:55.1442295Z   - 2 in [0,250]
+2026-12-06T02:58:55.1442632Z   - 2 in [0,251]
+2026-12-06T02:58:55.1443009Z #kAtMostOne: 371 (#literals: 1'117)
+2026-12-06T02:58:55.1443465Z #kBoolAnd: 188 (#enforced: 188) (#literals: 400)
+2026-12-06T02:58:55.1443774Z #kBoolOr: 307 (#literals: 921)
+2026-12-06T02:58:55.1444055Z #kCumulative: 2 (#intervals: 152, #optional: 152)
+2026-12-06T02:58:55.1444598Z #kExactlyOne: 4 (#literals: 259)
+2026-12-06T02:58:55.1445037Z #kIntMod: 76
+2026-12-06T02:58:55.1445591Z #kInterval: 152 (#enforced: 152)
+2026-12-06T02:58:55.1446037Z #kLinear1: 684 (#enforced: 684 #multi: 304)
+2026-12-06T02:58:55.1446574Z #kLinearN: 9 (#enforced: 3 #multi: 3) (#terms: 721)
+2026-12-06T02:58:55.1447152Z #kNoOverlap2D: 1 (#rectangles: 76, #optional: 76)
+2026-12-06T02:58:55.1447525Z 
+2026-12-06T02:58:55.1447664Z Preloading model.
+2026-12-06T02:58:55.1448074Z #Model   0.17s var:801/801 constraints:1794/1794
+2026-12-06T02:58:55.1448428Z 
+2026-12-06T02:58:55.1448621Z Starting search at 0.17s with 4 workers.
+2026-12-06T02:58:55.1449176Z 3 full problem subsolvers: [default_lp, fixed, no_lp]
+2026-12-06T02:58:55.1449740Z 1 first solution subsolver: [fj]
+2026-12-06T02:58:55.1450268Z 2 interleaved subsolvers: [feasibility_pump, rins/rens]
+2026-12-06T02:58:55.1451002Z 2 helper subsolvers: [neighborhood_helper, synchronization_agent]
+2026-12-06T02:58:55.1451489Z 
+2026-12-06T02:58:55.6976643Z #Model   0.72s var:800/801 constraints:1794/1794
+2026-12-06T03:00:16.3146296Z #Model  81.34s var:799/801 constraints:1794/1794
+2026-12-06T03:02:54.9895593Z 
+2026-12-06T03:02:54.9896392Z Task timing                   n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+2026-12-06T03:02:54.9897519Z         'default_lp':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  7.44ms,    2.29m]    1.14m    1.14m    2.29m
+2026-12-06T03:02:54.9898603Z   'feasibility_pump':       820 [536.80us, 283.26ms] 102.16ms  39.34ms    1.40m       819 [ 25.33us,   2.40ms]   2.10ms 782.22us    1.72s
+2026-12-06T03:02:54.9900162Z              'fixed':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  7.50ms,    1.26m]   37.72s   37.71s    1.26m
+2026-12-06T03:02:54.9901276Z                 'fj':       838 [ 20.95ms, 250.91ms]  85.06ms  56.09ms    1.19m       838 [100.03ms, 111.47ms] 101.00ms   1.96ms    1.41m
+2026-12-06T03:02:54.9902363Z              'no_lp':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  7.39ms,   47.93s]   23.97s   23.96s   47.94s
+2026-12-06T03:02:54.9903390Z          'rins/rens':        80 [964.66ms,    1.17s]    1.06s  30.96ms    1.41m        80 [ 89.76ms, 100.01ms]  99.88ms   1.14ms    7.99s
+2026-12-06T03:02:54.9903780Z 
+2026-12-06T03:02:54.9904112Z Search stats     Bools  Conflicts   Branches  Restarts  BacktrackToRoot  Backtrack   BoolPropag  IntegerPropag
+2026-12-06T03:02:54.9904744Z   'default_lp':  2'285    229'353  1'635'561       505          205'989  1'134'675   38'326'977     25'852'475
+2026-12-06T03:02:54.9905478Z        'fixed':  3'379    906'931  1'024'683         0            3'152    910'303  242'606'340     34'358'649
+2026-12-06T03:02:54.9906000Z        'no_lp':  3'525    744'341  1'995'683     1'022           78'291  1'194'582   99'690'277     33'443'397
+2026-12-06T03:02:54.9906294Z 
+2026-12-06T03:02:54.9906563Z SAT formula      Fixed  Equiv  Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+2026-12-06T03:02:54.9907097Z   'default_lp':      2     76  2'285    2'207         12'530               634            16'854
+2026-12-06T03:02:54.9907530Z        'fixed':      0     76  3'379    3'303         20'238             1'332            16'123
+2026-12-06T03:02:54.9907935Z        'no_lp':      2     76  3'525    3'447         15'014               657            11'687
+2026-12-06T03:02:54.9908190Z 
+2026-12-06T03:02:54.9908536Z SAT stats        ClassicMinim  LitRemoved  LitRemovedBinary  LitLearned  LitForgotten  Subsumed
+2026-12-06T03:02:54.9909337Z   'default_lp':       194'266   1'898'043         2'147'898  13'396'550     9'639'784    36'448
+2026-12-06T03:02:54.9909788Z        'fixed':       893'807  30'661'042         7'336'847  63'289'290    60'041'999    30'766
+2026-12-06T03:02:54.9910210Z        'no_lp':       620'551   7'870'337         9'652'233  44'693'162    35'195'108   133'348
+2026-12-06T03:02:54.9910470Z 
+2026-12-06T03:02:54.9910736Z Vivification     Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+2026-12-06T03:02:54.9911314Z   'default_lp':  203'914    498'601        0        79         811          56'132         19
+2026-12-06T03:02:54.9911753Z        'fixed':    1'097      2'411        0         9          60             300          0
+2026-12-06T03:02:54.9912159Z        'no_lp':   73'693    188'296        0        57         479          16'930          0
+2026-12-06T03:02:54.9912413Z 
+2026-12-06T03:02:54.9912969Z Clause deletion    at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten   promoted  conflicts
+2026-12-06T03:02:54.9913939Z     'default_lp':        2            76          1        35'486        994              9        962          79            1          0        0           0    174'873    518'648    229'353
+2026-12-06T03:02:54.9914640Z          'fixed':        0            76          0        26'072      1'243            658      4'694           9            0          0        0           0    857'339  2'054'130    906'931
+2026-12-06T03:02:54.9915762Z          'no_lp':        2            76          2       128'279      6'246            962      5'069          57            0          0        0           0    591'938  1'779'049    744'341
+2026-12-06T03:02:54.9916207Z 
+2026-12-06T03:02:54.9916420Z Lp stats         Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+2026-12-06T03:02:54.9916859Z   'default_lp':          1     385'132     30'288  195'456        0    5'145
+2026-12-06T03:02:54.9917343Z        'fixed':          1     105'015          0  213'690        0        0
+2026-12-06T03:02:54.9917572Z 
+2026-12-06T03:02:54.9917710Z Lp dimension      Final dimension of first component
+2026-12-06T03:02:54.9918051Z   'default_lp':  136 rows, 641 columns, 2797 entries
+2026-12-06T03:02:54.9918359Z        'fixed':    40 rows, 649 columns, 749 entries
+2026-12-06T03:02:54.9918553Z 
+2026-12-06T03:02:54.9918739Z Lp debug         CutPropag  CutEqPropag  Adjust  Overflow  Bad  BadScaling
+2026-12-06T03:02:54.9919161Z   'default_lp':          0           60   4'502         0  603           0
+2026-12-06T03:02:54.9919514Z        'fixed':          0            0       0         0    0           0
+2026-12-06T03:02:54.9919739Z 
+2026-12-06T03:02:54.9920004Z Lp pool          Constraints  Updates  Simplif  Merged  Shortened  Split  Strengthened      Cuts/Call
+2026-12-06T03:02:54.9920552Z   'default_lp':        9'665      177        0       0          0      0         6'411  30'288/44'078
+2026-12-06T03:02:54.9921013Z        'fixed':          381        0        0       0          0      0             0            0/0
+2026-12-06T03:02:54.9921278Z 
+2026-12-06T03:02:54.9921380Z Lp Cut           default_lp
+2026-12-06T03:02:54.9921617Z          CG_FF:       4'298
+2026-12-06T03:02:54.9921830Z           CG_K:       2'905
+2026-12-06T03:02:54.9922038Z          CG_KL:         540
+2026-12-06T03:02:54.9922247Z           CG_R:       4'766
+2026-12-06T03:02:54.9922459Z       MIR_1_FF:       5'899
+2026-12-06T03:02:54.9922671Z        MIR_1_K:       3'244
+2026-12-06T03:02:54.9922884Z       MIR_1_KL:       1'552
+2026-12-06T03:02:54.9923090Z        MIR_1_R:       5'671
+2026-12-06T03:02:54.9923294Z       MIR_2_FF:         311
+2026-12-06T03:02:54.9923498Z        MIR_2_K:         206
+2026-12-06T03:02:54.9923708Z       MIR_2_KL:          25
+2026-12-06T03:02:54.9923913Z        MIR_2_R:         283
+2026-12-06T03:02:54.9924126Z       MIR_3_FF:          70
+2026-12-06T03:02:54.9924333Z        MIR_3_K:          47
+2026-12-06T03:02:54.9924553Z       MIR_3_KL:           8
+2026-12-06T03:02:54.9924758Z        MIR_3_R:          93
+2026-12-06T03:02:54.9924962Z       MIR_4_FF:          13
+2026-12-06T03:02:54.9925168Z        MIR_4_K:           6
+2026-12-06T03:02:54.9925789Z       MIR_4_KL:           3
+2026-12-06T03:02:54.9926021Z        MIR_4_R:          21
+2026-12-06T03:02:54.9926242Z        MIR_5_R:           4
+2026-12-06T03:02:54.9926458Z   ZERO_HALF_FF:         113
+2026-12-06T03:02:54.9926668Z    ZERO_HALF_K:          60
+2026-12-06T03:02:54.9926880Z   ZERO_HALF_KL:           8
+2026-12-06T03:02:54.9927102Z    ZERO_HALF_R:         142
+2026-12-06T03:02:54.9927238Z 
+2026-12-06T03:02:54.9927384Z LNS stats       Improv/Calls  Closed  Difficulty  TimeLimit
+2026-12-06T03:02:54.9927747Z   'rins/rens':         80/80      0%    4.34e-07       0.10
+2026-12-06T03:02:54.9927959Z 
+2026-12-06T03:02:54.9928332Z LS stats                                    Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+2026-12-06T03:02:54.9929051Z                              'fj_restart':       38                 17   327'343         0              0          0         69'798      5'028'143
+2026-12-06T03:02:54.9929651Z                     'fj_restart_compound':       34                 16         0     6'627          5'830        350              0        388'499
+2026-12-06T03:02:54.9930258Z                 'fj_restart_compound_obj':       24                 17         0     6'269          6'072         17              0        275'524
+2026-12-06T03:02:54.9931018Z             'fj_restart_compound_perturb':      107                 22         0    11'717          8'477      1'507              0      1'206'033
+2026-12-06T03:02:54.9931669Z         'fj_restart_compound_perturb_obj':       23                 13         0     5'139          4'847        119              0        260'897
+2026-12-06T03:02:54.9932283Z                        'fj_restart_decay':       67                 18   758'003         0              0          0        116'143      5'750'867
+2026-12-06T03:02:54.9933002Z               'fj_restart_decay_compound':       56                 12         0     6'278          4'811        659              1        636'815
+2026-12-06T03:02:54.9933620Z           'fj_restart_decay_compound_obj':       43                 21         0     8'358          7'725        207              0        488'860
+2026-12-06T03:02:54.9934258Z       'fj_restart_decay_compound_perturb':       59                 19         0     9'503          7'407        951              0        669'221
+2026-12-06T03:02:54.9934915Z   'fj_restart_decay_compound_perturb_obj':       42                 15         0     6'756          5'841        402              0        472'450
+2026-12-06T03:02:54.9935750Z                    'fj_restart_decay_obj':       66                 19   599'469         0              0          0         59'774      8'197'222
+2026-12-06T03:02:54.9936353Z                'fj_restart_decay_perturb':       28                 15   245'262         0              0          0         29'071      3'530'811
+2026-12-06T03:02:54.9936998Z            'fj_restart_decay_perturb_obj':      105                 17   986'636         0              0          0        118'328     12'088'663
+2026-12-06T03:02:54.9937603Z                          'fj_restart_obj':       40                 14   354'776         0              0          0         79'586      5'421'033
+2026-12-06T03:02:54.9938182Z                      'fj_restart_perturb':       52                 16   491'914         0              0          0        151'028      6'110'580
+2026-12-06T03:02:54.9938775Z                  'fj_restart_perturb_obj':       54                 16   512'084         0              0          0        134'619      5'111'570
+2026-12-06T03:02:54.9939124Z 
+2026-12-06T03:02:54.9939252Z Solution repositories     Added  Queried  Synchro
+2026-12-06T03:02:54.9939576Z     'alternative_path':       0        0        0
+2026-12-06T03:02:54.9939866Z       'best_solutions':       0        0        0
+2026-12-06T03:02:54.9940153Z    'fj solution hints':     259        0      259
+2026-12-06T03:02:54.9940426Z         'lp solutions':       0        0        0
+2026-12-06T03:02:54.9940692Z                 'pump':  15'015       80
+2026-12-06T03:02:54.9940867Z 
+2026-12-06T03:02:54.9940964Z Improving bounds shared    Num  Sym
+2026-12-06T03:02:54.9941216Z             'default_lp':    2    0
+2026-12-06T03:02:54.9941375Z 
+2026-12-06T03:02:54.9941543Z Clauses shared    #Exported  #Imported  #BinaryRead  #BinaryTotal
+2026-12-06T03:02:54.9941932Z    'default_lp':         26          6           12            12
+2026-12-06T03:02:54.9942266Z         'fixed':          0          0            0            12
+2026-12-06T03:02:54.9942573Z         'no_lp':         15         20           12            12
+2026-12-06T03:02:54.9942769Z 
+2026-12-06T03:02:54.9942852Z LRAT_status: NA
+2026-12-06T03:02:54.9943062Z CpSolverResponse summary:
+2026-12-06T03:02:54.9943284Z status: UNKNOWN
+2026-12-06T03:02:54.9943466Z objective: NA
+2026-12-06T03:02:54.9943652Z best_bound: NA
+2026-12-06T03:02:54.9943833Z integers: 779
+2026-12-06T03:02:54.9944012Z booleans: 3525
+2026-12-06T03:02:54.9944196Z conflicts: 744341
+2026-12-06T03:02:54.9944395Z branches: 1995683
+2026-12-06T03:02:54.9944594Z propagations: 99690277
+2026-12-06T03:02:54.9944824Z integer_propagations: 33443397
+2026-12-06T03:02:54.9945057Z restarts: 1022
+2026-12-06T03:02:54.9945247Z lp_iterations: 0
+2026-12-06T03:02:54.9945737Z walltime: 240.013
+2026-12-06T03:02:54.9945933Z usertime: 240.013
+2026-12-06T03:02:54.9946136Z deterministic_time: 354.965
+2026-12-06T03:02:54.9946505Z gap_integral: 0
+2026-12-06T03:02:54.9946635Z 
+2026-12-06T03:02:54.9946815Z {"case": "m48-first112-a", "status": "UNKNOWN", "cells_verified": null}
+2026-12-06T03:02:55.0048417Z 
+2026-12-06T03:02:55.0048754Z Starting CP-SAT solver v9.15.6755
+2026-12-06T03:02:55.0050432Z Parameters: random_seed: 314230 max_time_in_seconds: 240 log_search_progress: true num_search_workers: 4 use_timetabling_in_no_overlap_2d: true use_energetic_reasoning_in_no_overlap_2d: true
+2026-12-06T03:02:55.0052144Z 
+2026-12-06T03:02:55.0058672Z Initial satisfaction model '': (model_fingerprint: 0x7e1e8123c8429eb7)
+2026-12-06T03:02:55.0077743Z #Variables: 884 (799 primary variables)
+2026-12-06T03:02:55.0078267Z   - 808 Booleans in [0,1]
+2026-12-06T03:02:55.0078637Z   - 2 in [0,204]
+2026-12-06T03:02:55.0078953Z   - 2 in [0,205]
+2026-12-06T03:02:55.0079272Z   - 2 in [0,206]
+2026-12-06T03:02:55.0079572Z   - 2 in [0,207]
+2026-12-06T03:02:55.0079870Z   - 2 in [0,208]
+2026-12-06T03:02:55.0080179Z   - 2 in [0,209]
+2026-12-06T03:02:55.0080392Z   - 2 in [0,210]
+2026-12-06T03:02:55.0080592Z   - 2 in [0,211]
+2026-12-06T03:02:55.0080780Z   - 2 in [0,213]
+2026-12-06T03:02:55.0080963Z   - 2 in [0,214]
+2026-12-06T03:02:55.0081195Z   - 2 in [0,215]
+2026-12-06T03:02:55.0081386Z   - 2 in [0,217]
+2026-12-06T03:02:55.0081790Z   - 2 in [0,218]
+2026-12-06T03:02:55.0082073Z   - 2 in [0,219]
+2026-12-06T03:02:55.0082261Z   - 2 in [0,221]
+2026-12-06T03:02:55.0082446Z   - 2 in [0,223]
+2026-12-06T03:02:55.0082634Z   - 2 in [0,224]
+2026-12-06T03:02:55.0082814Z   - 2 in [0,225]
+2026-12-06T03:02:55.0082997Z   - 2 in [0,226]
+2026-12-06T03:02:55.0083191Z   - 2 in [0,227]
+2026-12-06T03:02:55.0083375Z   - 2 in [0,229]
+2026-12-06T03:02:55.0083556Z   - 2 in [0,231]
+2026-12-06T03:02:55.0083737Z   - 2 in [0,232]
+2026-12-06T03:02:55.0083919Z   - 2 in [0,233]
+2026-12-06T03:02:55.0084101Z   - 2 in [0,234]
+2026-12-06T03:02:55.0084286Z   - 2 in [0,235]
+2026-12-06T03:02:55.0084466Z   - 2 in [0,236]
+2026-12-06T03:02:55.0084648Z   - 2 in [0,237]
+2026-12-06T03:02:55.0084834Z   - 2 in [0,239]
+2026-12-06T03:02:55.0085022Z   - 2 in [0,241]
+2026-12-06T03:02:55.0085208Z   - 2 in [0,242]
+2026-12-06T03:02:55.0085647Z   - 2 in [0,243]
+2026-12-06T03:02:55.0085835Z   - 2 in [0,244]
+2026-12-06T03:02:55.0086016Z   - 2 in [0,245]
+2026-12-06T03:02:55.0086200Z   - 2 in [0,247]
+2026-12-06T03:02:55.0086403Z   - 2 in [0,249]
+2026-12-06T03:02:55.0086588Z   - 2 in [0,250]
+2026-12-06T03:02:55.0086790Z   - 2 in [0,251]
+2026-12-06T03:02:55.0087060Z #kBoolAnd: 1'008 (#enforced: 1'008) (#literals: 2'016)
+2026-12-06T03:02:55.0087416Z #kBoolOr: 352 (#literals: 1'056)
+2026-12-06T03:02:55.0087710Z #kCumulative: 2 (#intervals: 152, #optional: 152)
+2026-12-06T03:02:55.0088027Z #kExactlyOne: 42 (#literals: 380)
+2026-12-06T03:02:55.0088280Z #kIntMod: 76
+2026-12-06T03:02:55.0088482Z #kInterval: 152 (#enforced: 152)
+2026-12-06T03:02:55.0088739Z #kLinear1: 798 (#enforced: 760 #multi: 304)
+2026-12-06T03:02:55.0089022Z #kLinearN: 10 (#terms: 932)
+2026-12-06T03:02:55.0089295Z #kNoOverlap2D: 1 (#rectangles: 76, #optional: 76)
+2026-12-06T03:02:55.0089513Z 
+2026-12-06T03:02:55.0089613Z Starting presolve at 0.00s
+2026-12-06T03:02:55.0117897Z   3.11e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.0127312Z   5.76e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=3 #num_dual_strengthening=1 
+2026-12-06T03:02:55.0128053Z   2.42e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=4 
+2026-12-06T03:02:55.0128571Z   4.46e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T03:02:55.0130369Z   1.88e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:02:55.0137467Z [SAT presolve] num removable Booleans: 0 / 732
+2026-12-06T03:02:55.0137985Z [SAT presolve] num trivial clauses: 0
+2026-12-06T03:02:55.0138673Z [SAT presolve] [0s] clauses:1'284 literals:2'882 vars:704 one_side_vars:0 simple_definition:438 singleton_clauses:0
+2026-12-06T03:02:55.0139424Z [SAT presolve] [8.5931e-05s] clauses:1'284 literals:2'882 vars:704 one_side_vars:0 simple_definition:438 singleton_clauses:0
+2026-12-06T03:02:55.0140401Z [SAT presolve] [0.000146955s] clauses:1'284 literals:2'882 vars:704 one_side_vars:0 simple_definition:438 singleton_clauses:0
+2026-12-06T03:02:55.0529857Z   2.23e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T03:02:55.0531035Z   3.86e-02s  6.25e-03d  [Probe] #probed=2'137 #fixed_bools=7 #new_binary_clauses=4'450 
+2026-12-06T03:02:55.0536299Z   7.38e-04s  1.11e-03d  [MaxClique] Merged 970 constraints with 1'940 literals into 597 constraints with 1'567 literals
+2026-12-06T03:02:55.0566829Z   3.02e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.0576057Z   3.70e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+2026-12-06T03:02:55.0579391Z   3.64e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] #num_changes=3 
+2026-12-06T03:02:55.0580722Z   1.54e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:02:55.0582955Z   1.50e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T03:02:55.0586525Z   4.70e-05s  2.18e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T03:02:55.0587101Z   2.41e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T03:02:55.0587634Z   3.51e-04s  1.52e-05d  [ProcessSetPPC] #relevant_constraints=903 #num_inclusions=201 
+2026-12-06T03:02:55.0590107Z   2.59e-04s  1.38e-05d  [TransformClausesToExactlyOne] #num_amos=590 #num_clauses=307 #num_checked=307 
+2026-12-06T03:02:55.0592201Z   2.37e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T03:02:55.0592907Z   3.10e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+2026-12-06T03:02:55.0598724Z   5.31e-04s  8.76e-04d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T03:02:55.0599833Z   1.28e-04s  3.45e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T03:02:55.0606194Z   3.54e-05s  1.64e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T03:02:55.0606583Z   1.00e-04s  4.60e-06d  [MergeClauses] 
+2026-12-06T03:02:55.0630060Z   2.88e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.0640264Z   3.73e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.0666459Z   3.10e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.0675479Z   3.51e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.0676178Z   6.75e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T03:02:55.0678130Z   1.81e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:02:55.0682805Z [SAT presolve] num removable Booleans: 0 / 725
+2026-12-06T03:02:55.0683368Z [SAT presolve] num trivial clauses: 0
+2026-12-06T03:02:55.0684270Z [SAT presolve] [0s] clauses:525 literals:1'357 vars:696 one_side_vars:421 simple_definition:251 singleton_clauses:0
+2026-12-06T03:02:55.0685210Z [SAT presolve] [5.904e-05s] clauses:525 literals:1'357 vars:696 one_side_vars:421 simple_definition:251 singleton_clauses:0
+2026-12-06T03:02:55.0686403Z [SAT presolve] [0.000110467s] clauses:525 literals:1'357 vars:696 one_side_vars:421 simple_definition:251 singleton_clauses:0
+2026-12-06T03:02:55.1048648Z   2.42e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T03:02:55.1049480Z   3.62e-02s  6.06e-03d  [Probe] #probed=2'130 #new_binary_clauses=4'241 
+2026-12-06T03:02:55.1054509Z   6.83e-04s  1.12e-03d  [MaxClique] Merged 590 constraints with 1'553 literals into 583 constraints with 1'541 literals
+2026-12-06T03:02:55.1085109Z   2.99e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.1094559Z   3.70e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.1097580Z   3.14e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+2026-12-06T03:02:55.1099600Z   1.96e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:02:55.1102190Z   2.00e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T03:02:55.1103258Z   4.73e-05s  2.17e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T03:02:55.1103778Z   2.32e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T03:02:55.1106174Z   2.93e-04s  1.44e-05d  [ProcessSetPPC] #relevant_constraints=903 #num_inclusions=198 
+2026-12-06T03:02:55.1109246Z   2.96e-04s  1.38e-05d  [TransformClausesToExactlyOne] #num_amos=583 #num_clauses=307 #num_checked=307 
+2026-12-06T03:02:55.1112213Z   3.10e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T03:02:55.1136346Z   3.14e-05s  2.40e-07d  [FindAlmostIdenticalLinearConstraints] #num_tested_pairs=1 
+2026-12-06T03:02:55.1136923Z   5.62e-04s  8.57e-04d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T03:02:55.1137359Z   1.06e-04s  3.45e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T03:02:55.1137812Z   2.54e-05s  1.64e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T03:02:55.1138220Z   8.33e-05s  4.61e-06d  [MergeClauses] 
+2026-12-06T03:02:55.1149919Z   2.96e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.1159690Z   3.70e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.1185776Z   2.92e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.1195087Z   3.52e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.1196071Z   7.97e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T03:02:55.1198020Z   2.09e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:02:55.1202811Z [SAT presolve] num removable Booleans: 0 / 725
+2026-12-06T03:02:55.1203345Z [SAT presolve] num trivial clauses: 0
+2026-12-06T03:02:55.1204205Z [SAT presolve] [0s] clauses:519 literals:1'345 vars:690 one_side_vars:415 simple_definition:251 singleton_clauses:0
+2026-12-06T03:02:55.1205132Z [SAT presolve] [5.891e-05s] clauses:519 literals:1'345 vars:690 one_side_vars:415 simple_definition:251 singleton_clauses:0
+2026-12-06T03:02:55.1206267Z [SAT presolve] [0.000115896s] clauses:519 literals:1'345 vars:690 one_side_vars:415 simple_definition:251 singleton_clauses:0
+2026-12-06T03:02:55.1564408Z   2.34e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T03:02:55.1565633Z   3.58e-02s  6.06e-03d  [Probe] #probed=2'130 #new_binary_clauses=4'241 
+2026-12-06T03:02:55.1570179Z   6.87e-04s  1.12e-03d  [MaxClique] 
+2026-12-06T03:02:55.1601043Z   3.10e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.1610595Z   3.74e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.1613489Z   3.11e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+2026-12-06T03:02:55.1615600Z   1.87e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:02:55.1618306Z   2.15e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=154 
+2026-12-06T03:02:55.1619194Z   6.12e-05s  2.17e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T03:02:55.1619702Z   3.13e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T03:02:55.1622249Z   3.01e-04s  1.44e-05d  [ProcessSetPPC] #relevant_constraints=903 #num_inclusions=198 
+2026-12-06T03:02:55.1625067Z   2.71e-04s  1.38e-05d  [TransformClausesToExactlyOne] #num_amos=583 #num_clauses=307 #num_checked=307 
+2026-12-06T03:02:55.1628093Z   2.81e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T03:02:55.1628943Z   3.13e-05s  2.40e-07d  [FindAlmostIdenticalLinearConstraints] #num_tested_pairs=1 
+2026-12-06T03:02:55.1634854Z   5.53e-04s  8.49e-04d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T03:02:55.1636473Z   1.71e-04s  3.45e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T03:02:55.1637232Z   4.07e-05s  1.64e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T03:02:55.1638681Z   1.36e-04s  4.61e-06d  [MergeClauses] 
+2026-12-06T03:02:55.1666890Z   3.20e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:02:55.1677325Z   3.65e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:02:55.1678413Z   2.04e-05s  0.00e+00d  [MergeNoOverlap] 
+2026-12-06T03:02:55.1684930Z   7.87e-04s  0.00e+00d  [MergeNoOverlap2D] 
+2026-12-06T03:02:55.1688146Z 
+2026-12-06T03:02:55.1688362Z Presolve summary:
+2026-12-06T03:02:55.1688760Z   - 38 affine relations were detected.
+2026-12-06T03:02:55.1689418Z   - rule 'TODO dual: only one blocking constraint?' was applied 504 times.
+2026-12-06T03:02:55.1690133Z   - rule 'affine: new relation' was applied 38 times.
+2026-12-06T03:02:55.1691095Z   - rule 'at_most_one: removed literals' was applied 14 times.
+2026-12-06T03:02:55.1691728Z   - rule 'at_most_one: size one' was applied 14 times.
+2026-12-06T03:02:55.1692395Z   - rule 'at_most_one: transformed into max clique' was applied 2 times.
+2026-12-06T03:02:55.1693042Z   - rule 'bool_or: implications' was applied 45 times.
+2026-12-06T03:02:55.1693628Z   - rule 'deductions: 418 stored' was applied 1 time.
+2026-12-06T03:02:55.1694233Z   - rule 'enforcement: false literal' was applied 76 times.
+2026-12-06T03:02:55.1694923Z   - rule 'exactly_one: removed literals' was applied 4 times.
+2026-12-06T03:02:55.1695722Z   - rule 'exactly_one: size two' was applied 38 times.
+2026-12-06T03:02:55.1696429Z   - rule 'linear + amo: extracted enforcement literal' was applied 6 times.
+2026-12-06T03:02:55.1697131Z   - rule 'linear1: x in domain' was applied 38 times.
+2026-12-06T03:02:55.1697695Z   - rule 'linear: always true' was applied 76 times.
+2026-12-06T03:02:55.1698254Z   - rule 'linear: divide by GCD' was applied 2 times.
+2026-12-06T03:02:55.1698811Z   - rule 'linear: empty' was applied 1 time.
+2026-12-06T03:02:55.1699419Z   - rule 'linear: fixed or dup variables' was applied 4 times.
+2026-12-06T03:02:55.1700172Z   - rule 'linear: remapped using affine relations' was applied 2 times.
+2026-12-06T03:02:55.1700973Z   - rule 'presolve: 45 unused variables removed.' was applied 1 time.
+2026-12-06T03:02:55.1701665Z   - rule 'presolve: iteration' was applied 3 times.
+2026-12-06T03:02:55.1702342Z   - rule 'setppc: exactly_one included in linear' was applied 3 times.
+2026-12-06T03:02:55.1703114Z   - rule 'setppc: reduced linear coefficients' was applied 3 times.
+2026-12-06T03:02:55.1703930Z   - rule 'variables: detect half reified value encoding' was applied 307 times.
+2026-12-06T03:02:55.1704492Z 
+2026-12-06T03:02:55.1704836Z Presolved satisfaction model '': (model_fingerprint: 0x524654c85963b7a1)
+2026-12-06T03:02:55.1705717Z #Variables: 801 (792 primary variables)
+2026-12-06T03:02:55.1706199Z   - 725 Booleans in [0,1]
+2026-12-06T03:02:55.1706659Z   - 2 in [0,204]
+2026-12-06T03:02:55.1706995Z   - 2 in [0,205]
+2026-12-06T03:02:55.1707320Z   - 2 in [0,206]
+2026-12-06T03:02:55.1707635Z   - 2 in [0,207]
+2026-12-06T03:02:55.1707953Z   - 2 in [0,208]
+2026-12-06T03:02:55.1708280Z   - 2 in [0,209]
+2026-12-06T03:02:55.1708600Z   - 2 in [0,210]
+2026-12-06T03:02:55.1708919Z   - 2 in [0,211]
+2026-12-06T03:02:55.1709231Z   - 2 in [0,213]
+2026-12-06T03:02:55.1709546Z   - 2 in [0,214]
+2026-12-06T03:02:55.1709867Z   - 2 in [0,215]
+2026-12-06T03:02:55.1710182Z   - 2 in [0,217]
+2026-12-06T03:02:55.1710515Z   - 2 in [0,218]
+2026-12-06T03:02:55.1710820Z   - 2 in [0,219]
+2026-12-06T03:02:55.1711126Z   - 2 in [0,221]
+2026-12-06T03:02:55.1711436Z   - 2 in [0,223]
+2026-12-06T03:02:55.1711744Z   - 2 in [0,224]
+2026-12-06T03:02:55.1712055Z   - 2 in [0,225]
+2026-12-06T03:02:55.1712367Z   - 2 in [0,226]
+2026-12-06T03:02:55.1712675Z   - 2 in [0,227]
+2026-12-06T03:02:55.1712992Z   - 2 in [0,229]
+2026-12-06T03:02:55.1713312Z   - 2 in [0,231]
+2026-12-06T03:02:55.1713629Z   - 2 in [0,232]
+2026-12-06T03:02:55.1713944Z   - 2 in [0,233]
+2026-12-06T03:02:55.1714265Z   - 2 in [0,234]
+2026-12-06T03:02:55.1714569Z   - 2 in [0,235]
+2026-12-06T03:02:55.1714899Z   - 2 in [0,236]
+2026-12-06T03:02:55.1715228Z   - 2 in [0,237]
+2026-12-06T03:02:55.1715712Z   - 2 in [0,239]
+2026-12-06T03:02:55.1716027Z   - 2 in [0,241]
+2026-12-06T03:02:55.1716343Z   - 2 in [0,242]
+2026-12-06T03:02:55.1716652Z   - 2 in [0,243]
+2026-12-06T03:02:55.1716967Z   - 2 in [0,244]
+2026-12-06T03:02:55.1717276Z   - 2 in [0,245]
+2026-12-06T03:02:55.1717840Z   - 2 in [0,247]
+2026-12-06T03:02:55.1718176Z   - 2 in [0,249]
+2026-12-06T03:02:55.1718502Z   - 2 in [0,250]
+2026-12-06T03:02:55.1718840Z   - 2 in [0,251]
+2026-12-06T03:02:55.1719122Z #kAtMostOne: 371 (#literals: 1'117)
+2026-12-06T03:02:55.1719406Z #kBoolAnd: 188 (#enforced: 188) (#literals: 400)
+2026-12-06T03:02:55.1719697Z #kBoolOr: 307 (#literals: 921)
+2026-12-06T03:02:55.1720051Z #kCumulative: 2 (#intervals: 152, #optional: 152)
+2026-12-06T03:02:55.1720871Z #kExactlyOne: 4 (#literals: 259)
+2026-12-06T03:02:55.1721294Z #kIntMod: 76
+2026-12-06T03:02:55.1721627Z #kInterval: 152 (#enforced: 152)
+2026-12-06T03:02:55.1722059Z #kLinear1: 684 (#enforced: 684 #multi: 304)
+2026-12-06T03:02:55.1722586Z #kLinearN: 9 (#enforced: 3 #multi: 3) (#terms: 721)
+2026-12-06T03:02:55.1723184Z #kNoOverlap2D: 1 (#rectangles: 76, #optional: 76)
+2026-12-06T03:02:55.1723565Z 
+2026-12-06T03:02:55.1723710Z Preloading model.
+2026-12-06T03:02:55.1724122Z #Model   0.17s var:801/801 constraints:1794/1794
+2026-12-06T03:02:55.1724463Z 
+2026-12-06T03:02:55.1724651Z Starting search at 0.17s with 4 workers.
+2026-12-06T03:02:55.1725195Z 3 full problem subsolvers: [default_lp, fixed, no_lp]
+2026-12-06T03:02:55.1746108Z 1 first solution subsolver: [fj]
+2026-12-06T03:02:55.1746671Z 2 interleaved subsolvers: [feasibility_pump, rins/rens]
+2026-12-06T03:02:55.1747396Z 2 helper subsolvers: [neighborhood_helper, synchronization_agent]
+2026-12-06T03:02:55.1747889Z 
+2026-12-06T03:02:59.4826583Z #Model   4.48s var:800/801 constraints:1794/1794
+2026-12-06T03:03:06.0836261Z #Model  11.08s var:799/801 constraints:1794/1794
+2026-12-06T03:06:55.0831487Z 
+2026-12-06T03:06:55.0832448Z Task timing                   n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+2026-12-06T03:06:55.0833602Z         'default_lp':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  7.44ms,    2.40m]    1.20m    1.20m    2.40m
+2026-12-06T03:06:55.0834351Z   'feasibility_pump':       887 [ 24.52us, 325.92ms]  98.69ms  62.32ms    1.46m       756 [ 28.81us,   2.95ms]   2.49ms   1.06ms    1.88s
+2026-12-06T03:06:55.0835049Z              'fixed':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  7.50ms,    1.52m]   45.67s   45.66s    1.52m
+2026-12-06T03:06:55.0836012Z                 'fj':       884 [ 20.92ms, 208.35ms]  71.82ms  55.56ms    1.06m       884 [ 88.22ms, 112.10ms] 101.16ms   2.06ms    1.49m
+2026-12-06T03:06:55.0837106Z              'no_lp':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  7.39ms,   48.44s]   24.22s   24.22s   48.45s
+2026-12-06T03:06:55.0838208Z          'rins/rens':        78 [  3.72ms,    1.52s]    1.14s 138.34ms    1.48m        77 [100.00ms, 100.02ms] 100.00ms   2.64us    7.70s
+2026-12-06T03:06:55.0838863Z 
+2026-12-06T03:06:55.0839426Z Search stats     Bools  Conflicts   Branches  Restarts  BacktrackToRoot  Backtrack   BoolPropag  IntegerPropag
+2026-12-06T03:06:55.0840538Z   'default_lp':  2'145    197'031  1'783'986       343          232'825  1'214'385   39'065'425     27'083'734
+2026-12-06T03:06:55.0841426Z        'fixed':  3'323    892'361  1'068'596         0            3'150    896'383  281'032'239     29'973'450
+2026-12-06T03:06:55.0842159Z        'no_lp':  2'807    695'488  1'539'043       551           64'733  1'008'156   69'815'757     28'257'162
+2026-12-06T03:06:55.0842458Z 
+2026-12-06T03:06:55.0842720Z SAT formula      Fixed  Equiv  Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+2026-12-06T03:06:55.0843269Z   'default_lp':      2     76  2'145    2'067         12'254               564            13'506
+2026-12-06T03:06:55.0843701Z        'fixed':      0     76  3'323    3'247         20'014               787            11'514
+2026-12-06T03:06:55.0844128Z        'no_lp':      2     76  2'807    2'729         13'578               596            12'299
+2026-12-06T03:06:55.0844381Z 
+2026-12-06T03:06:55.0844678Z SAT stats        ClassicMinim  LitRemoved  LitRemovedBinary  LitLearned  LitForgotten  Subsumed
+2026-12-06T03:06:55.0845864Z   'default_lp':       148'864   2'636'792         2'232'700  10'724'611     7'483'835    38'809
+2026-12-06T03:06:55.0846475Z        'fixed':       888'489  49'411'556        13'143'072  64'146'396    60'201'070    47'107
+2026-12-06T03:06:55.0846929Z        'no_lp':       596'375   8'305'638        10'900'570  45'588'655    36'926'726   105'149
+2026-12-06T03:06:55.0847200Z 
+2026-12-06T03:06:55.0847536Z Vivification     Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+2026-12-06T03:06:55.0848744Z   'default_lp':  226'427    572'376        0        59         737          57'686          1
+2026-12-06T03:06:55.0849200Z        'fixed':    1'097      2'412        0         9          56             302          0
+2026-12-06T03:06:55.0849632Z        'no_lp':   60'877    144'063        0        48         388          14'891          0
+2026-12-06T03:06:55.0849896Z 
+2026-12-06T03:06:55.0850459Z Clause deletion    at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten   promoted  conflicts
+2026-12-06T03:06:55.0851423Z     'default_lp':        2            76          2        37'537      1'305            360      1'272          59            0          1        0           0    142'969    456'305    197'031
+2026-12-06T03:06:55.0852137Z          'fixed':        0            76          0        41'018        531            787      6'089           9            0          0        0           0    832'165  2'240'798    892'361
+2026-12-06T03:06:55.0852834Z          'no_lp':        0            76          1       101'604      5'797            211      3'545          48            2          3        0           0    571'942  1'640'492    695'488
+2026-12-06T03:06:55.0853224Z 
+2026-12-06T03:06:55.0853425Z Lp stats         Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+2026-12-06T03:06:55.0853859Z   'default_lp':          1     329'434     20'802  173'865        0    1'472
+2026-12-06T03:06:55.0854229Z        'fixed':          1      40'230          0   83'327        0        0
+2026-12-06T03:06:55.0854458Z 
+2026-12-06T03:06:55.0854590Z Lp dimension      Final dimension of first component
+2026-12-06T03:06:55.0854924Z   'default_lp':  102 rows, 641 columns, 2291 entries
+2026-12-06T03:06:55.0855225Z        'fixed':    46 rows, 649 columns, 767 entries
+2026-12-06T03:06:55.0855773Z 
+2026-12-06T03:06:55.0855964Z Lp debug         CutPropag  CutEqPropag  Adjust  Overflow  Bad  BadScaling
+2026-12-06T03:06:55.0856385Z   'default_lp':          0           18     994         0  412           0
+2026-12-06T03:06:55.0856733Z        'fixed':          0            0       0         0    0           0
+2026-12-06T03:06:55.0856952Z 
+2026-12-06T03:06:55.0857213Z Lp pool          Constraints  Updates  Simplif  Merged  Shortened  Split  Strengthened      Cuts/Call
+2026-12-06T03:06:55.0857759Z   'default_lp':       10'179      107        0       0          0      0         3'357  20'802/30'310
+2026-12-06T03:06:55.0858205Z        'fixed':          381        0        0       0          0      0             0            0/0
+2026-12-06T03:06:55.0858463Z 
+2026-12-06T03:06:55.0858559Z Lp Cut           default_lp
+2026-12-06T03:06:55.0858788Z          CG_FF:       2'988
+2026-12-06T03:06:55.0859004Z           CG_K:       2'069
+2026-12-06T03:06:55.0859213Z          CG_KL:         396
+2026-12-06T03:06:55.0859420Z           CG_R:       3'322
+2026-12-06T03:06:55.0859628Z       MIR_1_FF:       4'008
+2026-12-06T03:06:55.0859838Z        MIR_1_K:       2'143
+2026-12-06T03:06:55.0860046Z       MIR_1_KL:       1'065
+2026-12-06T03:06:55.0860260Z        MIR_1_R:       3'848
+2026-12-06T03:06:55.0860466Z       MIR_2_FF:         209
+2026-12-06T03:06:55.0860669Z        MIR_2_K:         143
+2026-12-06T03:06:55.0860881Z       MIR_2_KL:          17
+2026-12-06T03:06:55.0861091Z        MIR_2_R:         184
+2026-12-06T03:06:55.0861302Z       MIR_3_FF:          46
+2026-12-06T03:06:55.0861508Z        MIR_3_K:          34
+2026-12-06T03:06:55.0861867Z       MIR_3_KL:           5
+2026-12-06T03:06:55.0862083Z        MIR_3_R:          65
+2026-12-06T03:06:55.0862294Z       MIR_4_FF:           5
+2026-12-06T03:06:55.0862507Z        MIR_4_K:           2
+2026-12-06T03:06:55.0862723Z        MIR_4_R:          15
+2026-12-06T03:06:55.0862931Z       MIR_5_FF:           2
+2026-12-06T03:06:55.0863145Z        MIR_5_K:           2
+2026-12-06T03:06:55.0863356Z       MIR_5_KL:           1
+2026-12-06T03:06:55.0863676Z        MIR_5_R:           3
+2026-12-06T03:06:55.0863886Z       MIR_6_FF:           1
+2026-12-06T03:06:55.0864093Z        MIR_6_R:           3
+2026-12-06T03:06:55.0864305Z   ZERO_HALF_FF:          79
+2026-12-06T03:06:55.0864520Z    ZERO_HALF_K:          39
+2026-12-06T03:06:55.0864731Z   ZERO_HALF_KL:           7
+2026-12-06T03:06:55.0864942Z    ZERO_HALF_R:         101
+2026-12-06T03:06:55.0865085Z 
+2026-12-06T03:06:55.0865226Z LNS stats       Improv/Calls  Closed  Difficulty  TimeLimit
+2026-12-06T03:06:55.0865789Z   'rins/rens':         77/77      0%    5.96e-07       0.10
+2026-12-06T03:06:55.0866000Z 
+2026-12-06T03:06:55.0868225Z LS stats                                    Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+2026-12-06T03:06:55.0869423Z                              'fj_restart':       36                 15   343'632         0              0          0         68'859      4'717'924
+2026-12-06T03:06:55.0870410Z                     'fj_restart_compound':      109                 18         0    11'363          7'413      1'905              1      1'225'956
+2026-12-06T03:06:55.0871404Z                 'fj_restart_compound_obj':       43                 17         0     7'227          6'252        431              0        491'567
+2026-12-06T03:06:55.0872061Z             'fj_restart_compound_perturb':       53                 14         0     7'305          5'483        799              0        599'654
+2026-12-06T03:06:55.0872727Z         'fj_restart_compound_perturb_obj':       60                 23         0    10'077          8'472        691              0        677'664
+2026-12-06T03:06:55.0873359Z                        'fj_restart_decay':       29                 12   290'706         0              0          0         30'575      3'195'420
+2026-12-06T03:06:55.0873961Z               'fj_restart_decay_compound':       80                 25         0    12'109          9'630      1'129              0        905'638
+2026-12-06T03:06:55.0874598Z           'fj_restart_decay_compound_obj':       65                 27         0    11'655         10'193        606              0        741'061
+2026-12-06T03:06:55.0875244Z       'fj_restart_decay_compound_perturb':       36                 15         0     6'705          5'818        336              0        408'969
+2026-12-06T03:06:55.0876313Z   'fj_restart_decay_compound_perturb_obj':       67                 19         0     9'008          7'326        752              0        750'812
+2026-12-06T03:06:55.0876957Z                    'fj_restart_decay_obj':       45                 10   404'108         0              0          0         47'826      5'491'348
+2026-12-06T03:06:55.0877558Z                'fj_restart_decay_perturb':       44                 20   435'687         0              0          0         48'698      4'765'073
+2026-12-06T03:06:55.0878170Z            'fj_restart_decay_perturb_obj':       72                 19   675'302         0              0          0         73'949      8'115'404
+2026-12-06T03:06:55.0878773Z                          'fj_restart_obj':       21                 12   184'930         0              0          0         37'313      2'840'266
+2026-12-06T03:06:55.0879345Z                      'fj_restart_perturb':       68                 13   691'439         0              0          0        185'106      8'326'784
+2026-12-06T03:06:55.0879934Z                  'fj_restart_perturb_obj':       56                 19   518'193         0              0          0        107'173      6'373'992
+2026-12-06T03:06:55.0880286Z 
+2026-12-06T03:06:55.0880671Z Solution repositories     Added  Queried  Synchro
+2026-12-06T03:06:55.0881017Z     'alternative_path':       0        0        0
+2026-12-06T03:06:55.0881308Z       'best_solutions':       0        0        0
+2026-12-06T03:06:55.0881601Z    'fj solution hints':     270        0      270
+2026-12-06T03:06:55.0881895Z         'lp solutions':       0        0        0
+2026-12-06T03:06:55.0882168Z                 'pump':  13'507       78
+2026-12-06T03:06:55.0882447Z 
+2026-12-06T03:06:55.0882552Z Improving bounds shared    Num  Sym
+2026-12-06T03:06:55.0882809Z             'default_lp':    1    0
+2026-12-06T03:06:55.0883047Z                  'no_lp':    1    0
+2026-12-06T03:06:55.0883202Z 
+2026-12-06T03:06:55.0883380Z Clauses shared    #Exported  #Imported  #BinaryRead  #BinaryTotal
+2026-12-06T03:06:55.0883771Z    'default_lp':         35         10           12            12
+2026-12-06T03:06:55.0884101Z         'fixed':          0          0            0            12
+2026-12-06T03:06:55.0884422Z         'no_lp':         19         25           12            12
+2026-12-06T03:06:55.0884620Z 
+2026-12-06T03:06:55.0884707Z LRAT_status: NA
+2026-12-06T03:06:55.0884916Z CpSolverResponse summary:
+2026-12-06T03:06:55.0885143Z status: UNKNOWN
+2026-12-06T03:06:55.0885568Z objective: NA
+2026-12-06T03:06:55.0885773Z best_bound: NA
+2026-12-06T03:06:55.0885963Z integers: 779
+2026-12-06T03:06:55.0886147Z booleans: 2807
+2026-12-06T03:06:55.0886335Z conflicts: 695488
+2026-12-06T03:06:55.0886531Z branches: 1539043
+2026-12-06T03:06:55.0886731Z propagations: 69815757
+2026-12-06T03:06:55.0886964Z integer_propagations: 28257162
+2026-12-06T03:06:55.0887198Z restarts: 551
+2026-12-06T03:06:55.0887383Z lp_iterations: 0
+2026-12-06T03:06:55.0887573Z walltime: 240.078
+2026-12-06T03:06:55.0887762Z usertime: 240.078
+2026-12-06T03:06:55.0887969Z deterministic_time: 382.927
+2026-12-06T03:06:55.0888197Z gap_integral: 0
+2026-12-06T03:06:55.0888316Z 
+2026-12-06T03:06:55.0888502Z {"case": "m48-first112-b", "status": "UNKNOWN", "cells_verified": null}
+2026-12-06T03:06:55.1006977Z 
+2026-12-06T03:06:55.1007266Z Starting CP-SAT solver v9.15.6755
+2026-12-06T03:06:55.1008267Z Parameters: random_seed: 314231 max_time_in_seconds: 240 log_search_progress: true num_search_workers: 4 use_timetabling_in_no_overlap_2d: true use_energetic_reasoning_in_no_overlap_2d: true
+2026-12-06T03:06:55.1010405Z 
+2026-12-06T03:06:55.1017976Z Initial satisfaction model '': (model_fingerprint: 0x8c8ccae46bccd0c2)
+2026-12-06T03:06:55.1018526Z #Variables: 1'034 (935 primary variables)
+2026-12-06T03:06:55.1018804Z   - 944 Booleans in [0,1]
+2026-12-06T03:06:55.1019028Z   - 2 in [0,314]
+2026-12-06T03:06:55.1019222Z   - 2 in [0,315]
+2026-12-06T03:06:55.1019405Z   - 2 in [0,316]
+2026-12-06T03:06:55.1019585Z   - 2 in [0,317]
+2026-12-06T03:06:55.1019772Z   - 2 in [0,318]
+2026-12-06T03:06:55.1019948Z   - 2 in [0,319]
+2026-12-06T03:06:55.1020127Z   - 2 in [0,320]
+2026-12-06T03:06:55.1020306Z   - 2 in [0,321]
+2026-12-06T03:06:55.1020489Z   - 2 in [0,322]
+2026-12-06T03:06:55.1020675Z   - 2 in [0,323]
+2026-12-06T03:06:55.1020858Z   - 2 in [0,324]
+2026-12-06T03:06:55.1021058Z   - 2 in [0,325]
+2026-12-06T03:06:55.1021241Z   - 2 in [0,326]
+2026-12-06T03:06:55.1021440Z   - 2 in [0,327]
+2026-12-06T03:06:55.1021628Z   - 2 in [0,328]
+2026-12-06T03:06:55.1021806Z   - 2 in [0,329]
+2026-12-06T03:06:55.1021983Z   - 2 in [0,330]
+2026-12-06T03:06:55.1022161Z   - 2 in [0,331]
+2026-12-06T03:06:55.1022337Z   - 2 in [0,332]
+2026-12-06T03:06:55.1022523Z   - 2 in [0,333]
+2026-12-06T03:06:55.1022700Z   - 2 in [0,334]
+2026-12-06T03:06:55.1022881Z   - 2 in [0,335]
+2026-12-06T03:06:55.1023059Z   - 2 in [0,336]
+2026-12-06T03:06:55.1023234Z   - 2 in [0,337]
+2026-12-06T03:06:55.1023409Z   - 2 in [0,338]
+2026-12-06T03:06:55.1023597Z   - 2 in [0,339]
+2026-12-06T03:06:55.1023784Z   - 2 in [0,340]
+2026-12-06T03:06:55.1023964Z   - 2 in [0,341]
+2026-12-06T03:06:55.1024138Z   - 2 in [0,343]
+2026-12-06T03:06:55.1024313Z   - 2 in [0,344]
+2026-12-06T03:06:55.1024490Z   - 2 in [0,345]
+2026-12-06T03:06:55.1024668Z   - 2 in [0,346]
+2026-12-06T03:06:55.1025015Z   - 2 in [0,347]
+2026-12-06T03:06:55.1025199Z   - 2 in [0,348]
+2026-12-06T03:06:55.1025646Z   - 2 in [0,349]
+2026-12-06T03:06:55.1025839Z   - 2 in [0,352]
+2026-12-06T03:06:55.1026025Z   - 2 in [0,354]
+2026-12-06T03:06:55.1026205Z   - 2 in [0,356]
+2026-12-06T03:06:55.1026393Z   - 2 in [0,359]
+2026-12-06T03:06:55.1026569Z   - 2 in [0,360]
+2026-12-06T03:06:55.1026753Z   - 2 in [0,361]
+2026-12-06T03:06:55.1026934Z   - 2 in [0,362]
+2026-12-06T03:06:55.1027251Z   - 2 in [0,364]
+2026-12-06T03:06:55.1027430Z   - 2 in [0,371]
+2026-12-06T03:06:55.1027606Z   - 2 in [0,373]
+2026-12-06T03:06:55.1027846Z #kBoolAnd: 1'168 (#enforced: 1'168) (#literals: 2'336)
+2026-12-06T03:06:55.1028160Z #kBoolOr: 404 (#literals: 1'212)
+2026-12-06T03:06:55.1028441Z #kCumulative: 2 (#intervals: 180, #optional: 180)
+2026-12-06T03:06:55.1028746Z #kExactlyOne: 49 (#literals: 450)
+2026-12-06T03:06:55.1028989Z #kIntMod: 90
+2026-12-06T03:06:55.1029187Z #kInterval: 180 (#enforced: 180)
+2026-12-06T03:06:55.1029446Z #kLinear1: 945 (#enforced: 900 #multi: 360)
+2026-12-06T03:06:55.1029722Z #kLinearN: 10 (#terms: 1'078)
+2026-12-06T03:06:55.1029993Z #kNoOverlap2D: 1 (#rectangles: 90, #optional: 90)
+2026-12-06T03:06:55.1030207Z 
+2026-12-06T03:06:55.1030300Z Starting presolve at 0.00s
+2026-12-06T03:06:55.1087557Z   3.54e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.1098123Z   6.47e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=3 #num_dual_strengthening=1 
+2026-12-06T03:06:55.1099046Z   2.92e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=4 
+2026-12-06T03:06:55.1099483Z   5.85e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T03:06:55.1101854Z   2.49e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:06:55.1111250Z [SAT presolve] num removable Booleans: 0 / 854
+2026-12-06T03:06:55.1111817Z [SAT presolve] num trivial clauses: 0
+2026-12-06T03:06:55.1112675Z [SAT presolve] [0s] clauses:1'482 literals:3'323 vars:808 one_side_vars:0 simple_definition:493 singleton_clauses:0
+2026-12-06T03:06:55.1114032Z [SAT presolve] [0.000115826s] clauses:1'482 literals:3'323 vars:808 one_side_vars:0 simple_definition:493 singleton_clauses:0
+2026-12-06T03:06:55.1115585Z [SAT presolve] [0.00018766s] clauses:1'482 literals:3'323 vars:808 one_side_vars:0 simple_definition:493 singleton_clauses:0
+2026-12-06T03:06:55.1589056Z   2.35e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=182 
+2026-12-06T03:06:55.1590276Z   4.70e-02s  7.97e-03d  [Probe] #probed=2'507 #fixed_bools=7 #new_binary_clauses=6'184 
+2026-12-06T03:06:55.1598316Z   9.62e-04s  1.43e-03d  [MaxClique] Merged 1'123 constraints with 2'246 literals into 680 constraints with 1'803 literals
+2026-12-06T03:06:55.1633038Z   3.34e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.1644086Z   4.25e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+2026-12-06T03:06:55.1648547Z   4.78e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] #num_changes=3 
+2026-12-06T03:06:55.1650818Z   2.30e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:06:55.1653915Z   2.50e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=182 
+2026-12-06T03:06:55.1655204Z   4.55e-05s  2.51e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T03:06:55.1656319Z   2.14e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T03:06:55.1660393Z   5.05e-04s  1.70e-05d  [ProcessSetPPC] #relevant_constraints=1'031 #num_inclusions=205 
+2026-12-06T03:06:55.1663942Z   3.46e-04s  1.53e-05d  [TransformClausesToExactlyOne] #num_amos=673 #num_clauses=352 #num_checked=352 
+2026-12-06T03:06:55.1667322Z   3.53e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T03:06:55.1668018Z   2.19e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+2026-12-06T03:06:55.1675433Z   6.62e-04s  1.17e-03d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T03:06:55.1677377Z   2.02e-04s  4.67e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T03:06:55.1678437Z   4.37e-05s  1.95e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T03:06:55.1679623Z   1.48e-04s  5.28e-06d  [MergeClauses] 
+2026-12-06T03:06:55.1711123Z   3.31e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.1721981Z   4.05e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.1752101Z   3.32e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.1763096Z   4.09e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.1764211Z   8.06e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T03:06:55.1766048Z   2.38e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:06:55.1773237Z [SAT presolve] num removable Booleans: 0 / 847
+2026-12-06T03:06:55.1774262Z [SAT presolve] num trivial clauses: 0
+2026-12-06T03:06:55.1775666Z [SAT presolve] [0s] clauses:583 literals:1'518 vars:800 one_side_vars:507 simple_definition:271 singleton_clauses:0
+2026-12-06T03:06:55.1777070Z [SAT presolve] [9.5057e-05s] clauses:583 literals:1'518 vars:800 one_side_vars:507 simple_definition:271 singleton_clauses:0
+2026-12-06T03:06:55.1778467Z [SAT presolve] [0.000156652s] clauses:583 literals:1'518 vars:800 one_side_vars:507 simple_definition:271 singleton_clauses:0
+2026-12-06T03:06:55.2251846Z   2.53e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=182 
+2026-12-06T03:06:55.2252963Z   4.73e-02s  7.76e-03d  [Probe] #probed=2'500 #new_binary_clauses=5'933 
+2026-12-06T03:06:55.2260592Z   9.45e-04s  1.44e-03d  [MaxClique] Merged 673 constraints with 1'789 literals into 666 constraints with 1'777 literals
+2026-12-06T03:06:55.2295575Z   3.42e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.2306191Z   4.21e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.2309574Z   3.82e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+2026-12-06T03:06:55.2312067Z   2.43e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:06:55.2315033Z   2.42e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=182 
+2026-12-06T03:06:55.2316426Z   5.03e-05s  2.50e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T03:06:55.2317230Z   2.67e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T03:06:55.2320545Z   4.75e-04s  1.60e-05d  [ProcessSetPPC] #relevant_constraints=1'031 #num_inclusions=202 
+2026-12-06T03:06:55.2324041Z   3.35e-04s  1.53e-05d  [TransformClausesToExactlyOne] #num_amos=666 #num_clauses=352 #num_checked=352 
+2026-12-06T03:06:55.2327670Z   3.54e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T03:06:55.2328471Z   2.80e-05s  4.40e-07d  [FindAlmostIdenticalLinearConstraints] #num_tested_pairs=2 
+2026-12-06T03:06:55.2336119Z   6.95e-04s  1.20e-03d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T03:06:55.2338160Z   2.10e-04s  4.67e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T03:06:55.2339265Z   4.66e-05s  1.95e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T03:06:55.2340582Z   1.59e-04s  5.28e-06d  [MergeClauses] 
+2026-12-06T03:06:55.2372689Z   3.41e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.2383632Z   4.11e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.2414190Z   3.42e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.2424830Z   4.11e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.2426027Z   8.49e-05s  0.00e+00d  [DetectDuplicateColumns] 
+2026-12-06T03:06:55.2428260Z   2.84e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:06:55.2433978Z [SAT presolve] num removable Booleans: 0 / 847
+2026-12-06T03:06:55.2434530Z [SAT presolve] num trivial clauses: 0
+2026-12-06T03:06:55.2435572Z [SAT presolve] [0s] clauses:577 literals:1'506 vars:794 one_side_vars:501 simple_definition:271 singleton_clauses:0
+2026-12-06T03:06:55.2437207Z [SAT presolve] [5.8629e-05s] clauses:577 literals:1'506 vars:794 one_side_vars:501 simple_definition:271 singleton_clauses:0
+2026-12-06T03:06:55.2438627Z [SAT presolve] [0.000123711s] clauses:577 literals:1'506 vars:794 one_side_vars:501 simple_definition:271 singleton_clauses:0
+2026-12-06T03:06:55.2947656Z   2.74e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=182 
+2026-12-06T03:06:55.2948793Z   5.08e-02s  7.76e-03d  [Probe] #probed=2'500 #new_binary_clauses=5'933 
+2026-12-06T03:06:55.2955233Z   9.11e-04s  1.44e-03d  [MaxClique] 
+2026-12-06T03:06:55.3004488Z   5.84e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.3019502Z   6.05e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.3023975Z   4.69e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+2026-12-06T03:06:55.3028590Z   2.74e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+2026-12-06T03:06:55.3029812Z   2.85e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=182 
+2026-12-06T03:06:55.3031113Z   6.27e-05s  2.50e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=9 
+2026-12-06T03:06:55.3036916Z   3.44e-05s  0.00e+00d  [DetectDifferentVariables] 
+2026-12-06T03:06:55.3037788Z   4.82e-04s  1.60e-05d  [ProcessSetPPC] #relevant_constraints=1'031 #num_inclusions=202 
+2026-12-06T03:06:55.3040053Z   4.02e-04s  1.53e-05d  [TransformClausesToExactlyOne] #num_amos=666 #num_clauses=352 #num_checked=352 
+2026-12-06T03:06:55.3043618Z   3.65e-04s  0.00e+00d  [DetectEncodedComplexDomains] 
+2026-12-06T03:06:55.3044330Z   5.31e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+2026-12-06T03:06:55.3055498Z   9.94e-04s  1.18e-03d  [FindBigAtMostOneAndLinearOverlap] 
+2026-12-06T03:06:55.3057854Z   2.08e-04s  4.67e-04d  [FindBigVerticalLinearOverlap] 
+2026-12-06T03:06:55.3066530Z   5.03e-05s  1.95e-05d  [FindBigHorizontalLinearOverlap] #linears=9 
+2026-12-06T03:06:55.3067206Z   1.72e-04s  5.28e-06d  [MergeClauses] 
+2026-12-06T03:06:55.3093294Z   3.52e-04s  0.00e+00d  [DetectDominanceRelations] 
+2026-12-06T03:06:55.3104294Z   4.24e-03s  5.60e-07d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+2026-12-06T03:06:55.3104755Z   3.23e-05s  0.00e+00d  [MergeNoOverlap] 
+2026-12-06T03:06:55.3113346Z   8.86e-04s  0.00e+00d  [MergeNoOverlap2D] 
+2026-12-06T03:06:55.3116926Z 
+2026-12-06T03:06:55.3117093Z Presolve summary:
+2026-12-06T03:06:55.3117388Z   - 45 affine relations were detected.
+2026-12-06T03:06:55.3117803Z   - rule 'TODO dual: only one blocking constraint?' was applied 828 times.
+2026-12-06T03:06:55.3118269Z   - rule 'affine: new relation' was applied 45 times.
+2026-12-06T03:06:55.3118659Z   - rule 'at_most_one: removed literals' was applied 14 times.
+2026-12-06T03:06:55.3119046Z   - rule 'at_most_one: size one' was applied 14 times.
+2026-12-06T03:06:55.3119490Z   - rule 'at_most_one: transformed into max clique' was applied 2 times.
+2026-12-06T03:06:55.3119929Z   - rule 'bool_or: implications' was applied 52 times.
+2026-12-06T03:06:55.3120287Z   - rule 'deductions: 495 stored' was applied 1 time.
+2026-12-06T03:06:55.3120664Z   - rule 'enforcement: false literal' was applied 90 times.
+2026-12-06T03:06:55.3121063Z   - rule 'exactly_one: removed literals' was applied 4 times.
+2026-12-06T03:06:55.3121452Z   - rule 'exactly_one: size two' was applied 45 times.
+2026-12-06T03:06:55.3121875Z   - rule 'linear + amo: extracted enforcement literal' was applied 6 times.
+2026-12-06T03:06:55.3122496Z   - rule 'linear1: x in domain' was applied 45 times.
+2026-12-06T03:06:55.3122855Z   - rule 'linear: always true' was applied 90 times.
+2026-12-06T03:06:55.3123201Z   - rule 'linear: divide by GCD' was applied 2 times.
+2026-12-06T03:06:55.3123534Z   - rule 'linear: empty' was applied 1 time.
+2026-12-06T03:06:55.3123899Z   - rule 'linear: fixed or dup variables' was applied 4 times.
+2026-12-06T03:06:55.3124341Z   - rule 'linear: remapped using affine relations' was applied 2 times.
+2026-12-06T03:06:55.3124813Z   - rule 'presolve: 52 unused variables removed.' was applied 1 time.
+2026-12-06T03:06:55.3125680Z   - rule 'presolve: iteration' was applied 3 times.
+2026-12-06T03:06:55.3126144Z   - rule 'setppc: exactly_one included in linear' was applied 3 times.
+2026-12-06T03:06:55.3126610Z   - rule 'setppc: reduced linear coefficients' was applied 3 times.
+2026-12-06T03:06:55.3127105Z   - rule 'variables: detect half reified value encoding' was applied 363 times.
+2026-12-06T03:06:55.3127589Z 
+2026-12-06T03:06:55.3127877Z Presolved satisfaction model '': (model_fingerprint: 0xbe2f638103479b02)
+2026-12-06T03:06:55.3128458Z #Variables: 937 (928 primary variables)
+2026-12-06T03:06:55.3128745Z   - 847 Booleans in [0,1]
+2026-12-06T03:06:55.3128974Z   - 2 in [0,314]
+2026-12-06T03:06:55.3129170Z   - 2 in [0,315]
+2026-12-06T03:06:55.3129349Z   - 2 in [0,316]
+2026-12-06T03:06:55.3129697Z   - 2 in [0,317]
+2026-12-06T03:06:55.3129884Z   - 2 in [0,318]
+2026-12-06T03:06:55.3130063Z   - 2 in [0,319]
+2026-12-06T03:06:55.3130247Z   - 2 in [0,320]
+2026-12-06T03:06:55.3130421Z   - 2 in [0,321]
+2026-12-06T03:06:55.3130595Z   - 2 in [0,322]
+2026-12-06T03:06:55.3130776Z   - 2 in [0,323]
+2026-12-06T03:06:55.3130954Z   - 2 in [0,324]
+2026-12-06T03:06:55.3131132Z   - 2 in [0,325]
+2026-12-06T03:06:55.3131320Z   - 2 in [0,326]
+2026-12-06T03:06:55.3131497Z   - 2 in [0,327]
+2026-12-06T03:06:55.3131674Z   - 2 in [0,328]
+2026-12-06T03:06:55.3131849Z   - 2 in [0,329]
+2026-12-06T03:06:55.3132023Z   - 2 in [0,330]
+2026-12-06T03:06:55.3132199Z   - 2 in [0,331]
+2026-12-06T03:06:55.3132375Z   - 2 in [0,332]
+2026-12-06T03:06:55.3132553Z   - 2 in [0,333]
+2026-12-06T03:06:55.3132727Z   - 2 in [0,334]
+2026-12-06T03:06:55.3132899Z   - 2 in [0,335]
+2026-12-06T03:06:55.3133074Z   - 2 in [0,336]
+2026-12-06T03:06:55.3133257Z   - 2 in [0,337]
+2026-12-06T03:06:55.3133444Z   - 2 in [0,338]
+2026-12-06T03:06:55.3133621Z   - 2 in [0,339]
+2026-12-06T03:06:55.3133796Z   - 2 in [0,340]
+2026-12-06T03:06:55.3133972Z   - 2 in [0,341]
+2026-12-06T03:06:55.3134146Z   - 2 in [0,343]
+2026-12-06T03:06:55.3134321Z   - 2 in [0,344]
+2026-12-06T03:06:55.3134501Z   - 2 in [0,345]
+2026-12-06T03:06:55.3134678Z   - 2 in [0,346]
+2026-12-06T03:06:55.3134854Z   - 2 in [0,347]
+2026-12-06T03:06:55.3135028Z   - 2 in [0,348]
+2026-12-06T03:06:55.3135204Z   - 2 in [0,349]
+2026-12-06T03:06:55.3135729Z   - 2 in [0,352]
+2026-12-06T03:06:55.3135998Z   - 2 in [0,354]
+2026-12-06T03:06:55.3136178Z   - 2 in [0,356]
+2026-12-06T03:06:55.3136356Z   - 2 in [0,359]
+2026-12-06T03:06:55.3136532Z   - 2 in [0,360]
+2026-12-06T03:06:55.3136709Z   - 2 in [0,361]
+2026-12-06T03:06:55.3136892Z   - 2 in [0,362]
+2026-12-06T03:06:55.3137068Z   - 2 in [0,364]
+2026-12-06T03:06:55.3137244Z   - 2 in [0,371]
+2026-12-06T03:06:55.3137420Z   - 2 in [0,373]
+2026-12-06T03:06:55.3137628Z #kAtMostOne: 441 (#literals: 1'327)
+2026-12-06T03:06:55.3138348Z #kBoolAnd: 203 (#enforced: 203) (#literals: 428)
+2026-12-06T03:06:55.3138832Z #kBoolOr: 352 (#literals: 1'056)
+2026-12-06T03:06:55.3139206Z #kCumulative: 2 (#intervals: 180, #optional: 180)
+2026-12-06T03:06:55.3139668Z #kExactlyOne: 4 (#literals: 308)
+2026-12-06T03:06:55.3139990Z #kIntMod: 90
+2026-12-06T03:06:55.3140480Z #kInterval: 180 (#enforced: 180)
+2026-12-06T03:06:55.3141125Z #kLinear1: 810 (#enforced: 810 #multi: 360)
+2026-12-06T03:06:55.3212164Z #kLinearN: 9 (#enforced: 3 #multi: 3) (#terms: 832)
+2026-12-06T03:06:55.3212914Z #kNoOverlap2D: 1 (#rectangles: 90, #optional: 90)
+2026-12-06T03:06:55.3213302Z 
+2026-12-06T03:06:55.3213448Z Preloading model.
+2026-12-06T03:06:55.3213882Z #Model   0.21s var:937/937 constraints:2092/2092
+2026-12-06T03:06:55.3214280Z 
+2026-12-06T03:06:55.3214452Z Starting search at 0.21s with 4 workers.
+2026-12-06T03:06:55.3215006Z 3 full problem subsolvers: [default_lp, fixed, no_lp]
+2026-12-06T03:06:55.3215760Z 1 first solution subsolver: [fj]
+2026-12-06T03:06:55.3216298Z 2 interleaved subsolvers: [feasibility_pump, rins/rens]
+2026-12-06T03:06:55.3217020Z 2 helper subsolvers: [neighborhood_helper, synchronization_agent]
+2026-12-06T03:06:55.3217501Z 
+2026-12-06T03:06:56.8816186Z #Model   1.78s var:936/937 constraints:2092/2092
+2026-12-06T03:06:58.9086879Z #Model   3.80s var:935/937 constraints:2092/2092
+2026-12-06T03:10:55.1179863Z 
+2026-12-06T03:10:55.1180791Z Task timing                   n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+2026-12-06T03:10:55.1181869Z         'default_lp':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  9.50ms,    2.42m]    1.21m    1.21m    2.42m
+2026-12-06T03:10:55.1183043Z   'feasibility_pump':       883 [ 27.83us, 342.88ms]  99.79ms  84.74ms    1.47m       696 [ 30.29us,   3.51ms]   2.59ms   1.53ms    1.80s
+2026-12-06T03:10:55.1184313Z              'fixed':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  9.63ms,    1.09m]   32.67s   32.66s    1.09m
+2026-12-06T03:10:55.1184945Z                 'fj':       883 [ 21.49ms, 190.24ms]  71.69ms  56.14ms    1.06m       883 [100.03ms, 119.04ms] 101.41ms   2.71ms    1.49m
+2026-12-06T03:10:55.1186008Z              'no_lp':         1 [   4.00m,    4.00m]    4.00m   0.00ns    4.00m         2 [  9.42ms,   38.96s]   19.48s   19.48s   38.97s
+2026-12-06T03:10:55.1186677Z          'rins/rens':        89 [ 16.18ms,    1.35s] 991.91ms 123.19ms    1.47m        88 [100.00ms, 100.01ms] 100.01ms   1.01us    8.80s
+2026-12-06T03:10:55.1187067Z 
+2026-12-06T03:10:55.1187394Z Search stats     Bools  Conflicts   Branches  Restarts  BacktrackToRoot  Backtrack   BoolPropag  IntegerPropag
+2026-12-06T03:10:55.1188032Z   'default_lp':  3'870    187'890  1'334'535       302          131'243    866'817   37'152'744     19'863'478
+2026-12-06T03:10:55.1188554Z        'fixed':  6'821    856'208  1'176'799         0            3'687    861'845  156'108'535     22'564'141
+2026-12-06T03:10:55.1189083Z        'no_lp':  4'980    510'402  1'238'765       457           44'985    788'075   76'076'487     21'506'906
+2026-12-06T03:10:55.1189381Z 
+2026-12-06T03:10:55.1189641Z SAT formula      Fixed  Equiv  Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+2026-12-06T03:10:55.1190177Z   'default_lp':      2     90  3'870    3'778         18'976               692            13'944
+2026-12-06T03:10:55.1190614Z        'fixed':      0     90  6'821    6'731         37'090             1'413            15'667
+2026-12-06T03:10:55.1191035Z        'no_lp':      2     90  4'980    4'888         21'258               688            10'020
+2026-12-06T03:10:55.1191287Z 
+2026-12-06T03:10:55.1191550Z SAT stats        ClassicMinim  LitRemoved  LitRemovedBinary  LitLearned  LitForgotten  Subsumed
+2026-12-06T03:10:55.1192101Z   'default_lp':       167'003   2'508'486         2'503'981  15'293'296    10'514'846    37'856
+2026-12-06T03:10:55.1192559Z        'fixed':       846'483  35'793'495        12'451'262  75'285'104    73'664'538     5'976
+2026-12-06T03:10:55.1192989Z        'no_lp':       483'279   8'425'361         6'323'204  42'378'112    33'829'049    89'804
+2026-12-06T03:10:55.1193253Z 
+2026-12-06T03:10:55.1193505Z Vivification     Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+2026-12-06T03:10:55.1194043Z   'default_lp':  125'869    400'145        0        43         703          35'070          6
+2026-12-06T03:10:55.1194480Z        'fixed':    1'275      2'806        0        11          70             368          0
+2026-12-06T03:10:55.1194891Z        'no_lp':   40'605     93'479        0        40         357          10'015          0
+2026-12-06T03:10:55.1195142Z 
+2026-12-06T03:10:55.1196054Z Clause deletion    at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten   promoted  conflicts
+2026-12-06T03:10:55.1197039Z     'default_lp':        1            90          0        37'454        538             10        402          43            4          0        0           0    135'426    446'276    187'890
+2026-12-06T03:10:55.1197748Z          'fixed':        0            90          0         4'543        253             43      1'433          11            0          0        0           0    833'471  1'268'856    856'208
+2026-12-06T03:10:55.1198623Z          'no_lp':        0            90          2        87'852        941             77      1'952          40            0          0        0           0    409'479  1'207'255    510'402
+2026-12-06T03:10:55.1199036Z 
+2026-12-06T03:10:55.1199240Z Lp stats         Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+2026-12-06T03:10:55.1199671Z   'default_lp':          1     318'915     17'950  164'572        0       61
+2026-12-06T03:10:55.1200165Z        'fixed':          1      43'710          0  108'514        0        0
+2026-12-06T03:10:55.1200396Z 
+2026-12-06T03:10:55.1200528Z Lp dimension     Final dimension of first component
+2026-12-06T03:10:55.1200858Z   'default_lp':   56 rows, 749 columns, 605 entries
+2026-12-06T03:10:55.1201165Z        'fixed':   73 rows, 757 columns, 947 entries
+2026-12-06T03:10:55.1201351Z 
+2026-12-06T03:10:55.1201544Z Lp debug         CutPropag  CutEqPropag  Adjust  Overflow  Bad  BadScaling
+2026-12-06T03:10:55.1201964Z   'default_lp':          0           49      54         0  257           0
+2026-12-06T03:10:55.1202323Z        'fixed':          0            0       0         0    0           0
+2026-12-06T03:10:55.1202549Z 
+2026-12-06T03:10:55.1202816Z Lp pool          Constraints  Updates  Simplif  Merged  Shortened  Split  Strengthened      Cuts/Call
+2026-12-06T03:10:55.1203353Z   'default_lp':       10'397       73        0       0          0      0         3'135  17'950/25'372
+2026-12-06T03:10:55.1203795Z        'fixed':          451        0        0       0          0      0             0            0/0
+2026-12-06T03:10:55.1204059Z 
+2026-12-06T03:10:55.1204160Z Lp Cut           default_lp
+2026-12-06T03:10:55.1204537Z          CG_FF:       2'511
+2026-12-06T03:10:55.1204893Z           CG_K:       1'744
+2026-12-06T03:10:55.1205410Z          CG_KL:         441
+2026-12-06T03:10:55.1205778Z           CG_R:       2'779
+2026-12-06T03:10:55.1206106Z       MIR_1_FF:       3'485
+2026-12-06T03:10:55.1206322Z        MIR_1_K:       1'760
+2026-12-06T03:10:55.1206539Z       MIR_1_KL:       1'218
+2026-12-06T03:10:55.1206751Z        MIR_1_R:       3'305
+2026-12-06T03:10:55.1206962Z       MIR_2_FF:         175
+2026-12-06T03:10:55.1207180Z        MIR_2_K:         126
+2026-12-06T03:10:55.1207390Z       MIR_2_KL:          19
+2026-12-06T03:10:55.1207598Z        MIR_2_R:         145
+2026-12-06T03:10:55.1207806Z       MIR_3_FF:          27
+2026-12-06T03:10:55.1208016Z        MIR_3_K:          25
+2026-12-06T03:10:55.1208235Z       MIR_3_KL:           1
+2026-12-06T03:10:55.1208452Z        MIR_3_R:          47
+2026-12-06T03:10:55.1208688Z       MIR_4_FF:           6
+2026-12-06T03:10:55.1208902Z        MIR_4_K:           6
+2026-12-06T03:10:55.1209117Z       MIR_4_KL:           2
+2026-12-06T03:10:55.1209332Z        MIR_4_R:          14
+2026-12-06T03:10:55.1209556Z        MIR_5_R:           1
+2026-12-06T03:10:55.1209770Z   ZERO_HALF_FF:          39
+2026-12-06T03:10:55.1209990Z    ZERO_HALF_K:          20
+2026-12-06T03:10:55.1210206Z   ZERO_HALF_KL:           5
+2026-12-06T03:10:55.1210424Z    ZERO_HALF_R:          49
+2026-12-06T03:10:55.1210564Z 
+2026-12-06T03:10:55.1210702Z LNS stats       Improv/Calls  Closed  Difficulty  TimeLimit
+2026-12-06T03:10:55.1211052Z   'rins/rens':         88/88      0%    1.91e-07       0.10
+2026-12-06T03:10:55.1211261Z 
+2026-12-06T03:10:55.1211634Z LS stats                                    Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+2026-12-06T03:10:55.1212350Z                              'fj_restart':       70                 19   594'813         0              0          0        128'123      7'733'891
+2026-12-06T03:10:55.1212936Z                     'fj_restart_compound':       53                 20         0     8'212          7'669        214              0        511'610
+2026-12-06T03:10:55.1213535Z                 'fj_restart_compound_obj':       25                 13         0     5'364          5'294          0              0        243'642
+2026-12-06T03:10:55.1214292Z             'fj_restart_compound_perturb':       39                 17         0     6'927          6'368        155              0        377'490
+2026-12-06T03:10:55.1214933Z         'fj_restart_compound_perturb_obj':       56                 17         0     8'226          7'334        351              0        540'465
+2026-12-06T03:10:55.1215853Z                        'fj_restart_decay':       26                 11   205'493         0              0          0         23'048      2'653'709
+2026-12-06T03:10:55.1216612Z               'fj_restart_decay_compound':       62                 18         0     8'377          7'633        297              0        603'637
+2026-12-06T03:10:55.1217262Z           'fj_restart_decay_compound_obj':      130                 20         0    11'986          8'283      1'736              1      1'266'546
+2026-12-06T03:10:55.1217910Z       'fj_restart_decay_compound_perturb':       32                 15         0     5'588          5'425         34              0        310'339
+2026-12-06T03:10:55.1218579Z   'fj_restart_decay_compound_perturb_obj':      126                 22         0    11'716          8'659      1'406              0      1'217'680
+2026-12-06T03:10:55.1219227Z                    'fj_restart_decay_obj':       11                  8    96'548         0              0          0         10'655      1'029'584
+2026-12-06T03:10:55.1219832Z                'fj_restart_decay_perturb':       64                 23   496'047         0              0          0         53'608      6'715'294
+2026-12-06T03:10:55.1220454Z            'fj_restart_decay_perturb_obj':       41                 18   326'183         0              0          0         34'898      4'364'530
+2026-12-06T03:10:55.1221046Z                          'fj_restart_obj':       27                 18   226'309         0              0          0         43'025      2'807'155
+2026-12-06T03:10:55.1221626Z                      'fj_restart_perturb':       89                 18   715'213         0              0          0        135'770      9'821'124
+2026-12-06T03:10:55.1222241Z                  'fj_restart_perturb_obj':       32                 21   258'563         0              0          0         41'901      3'806'719
+2026-12-06T03:10:55.1222588Z 
+2026-12-06T03:10:55.1222720Z Solution repositories     Added  Queried  Synchro
+2026-12-06T03:10:55.1223037Z     'alternative_path':       0        0        0
+2026-12-06T03:10:55.1223322Z       'best_solutions':       0        0        0
+2026-12-06T03:10:55.1223608Z    'fj solution hints':     270        0      270
+2026-12-06T03:10:55.1223885Z         'lp solutions':       0        0        0
+2026-12-06T03:10:55.1224150Z                 'pump':  10'896       89
+2026-12-06T03:10:55.1224327Z 
+2026-12-06T03:10:55.1224423Z Improving bounds shared    Num  Sym
+2026-12-06T03:10:55.1224682Z             'default_lp':    2    0
+2026-12-06T03:10:55.1224836Z 
+2026-12-06T03:10:55.1225005Z Clauses shared    #Exported  #Imported  #BinaryRead  #BinaryTotal
+2026-12-06T03:10:55.1225701Z    'default_lp':         36          0            9             9
+2026-12-06T03:10:55.1226042Z         'fixed':          0          0            0             9
+2026-12-06T03:10:55.1226351Z         'no_lp':          1         25            9             9
+2026-12-06T03:10:55.1226555Z 
+2026-12-06T03:10:55.1226635Z LRAT_status: NA
+2026-12-06T03:10:55.1226873Z CpSolverResponse summary:
+2026-12-06T03:10:55.1227094Z status: UNKNOWN
+2026-12-06T03:10:55.1227282Z objective: NA
+2026-12-06T03:10:55.1227482Z best_bound: NA
+2026-12-06T03:10:55.1227665Z integers: 906
+2026-12-06T03:10:55.1227844Z booleans: 4980
+2026-12-06T03:10:55.1228035Z conflicts: 510402
+2026-12-06T03:10:55.1228227Z branches: 1238765
+2026-12-06T03:10:55.1228426Z propagations: 76076487
+2026-12-06T03:10:55.1228658Z integer_propagations: 21506906
+2026-12-06T03:10:55.1228892Z restarts: 457
+2026-12-06T03:10:55.1229086Z lp_iterations: 0
+2026-12-06T03:10:55.1229283Z walltime: 240.017
+2026-12-06T03:10:55.1229475Z usertime: 240.017
+2026-12-06T03:10:55.1229839Z deterministic_time: 349.577
+2026-12-06T03:10:55.1230078Z gap_integral: 0
+2026-12-06T03:10:55.1230189Z 
+2026-12-06T03:10:55.1230379Z {"case": "m60-first88", "status": "UNKNOWN", "cells_verified": null}
+2026-12-06T03:10:55.1968834Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T03:10:55.1969266Z with:
+2026-12-06T03:10:55.1969636Z   name: w101-paired-complements-6882e96596729b5f05ca8020c5eeaa7dd062e801
+2026-12-06T03:10:55.1970254Z   path: results/
+2026-12-06T03:10:55.1970470Z   if-no-files-found: error
+2026-12-06T03:10:55.1970698Z   retention-days: 30
+2026-12-06T03:10:55.1970909Z   compression-level: 6
+2026-12-06T03:10:55.1971120Z   overwrite: false
+2026-12-06T03:10:55.1971328Z   include-hidden-files: false
+2026-12-06T03:10:55.1971556Z env:
+2026-12-06T03:10:55.1971807Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T03:10:55.1972230Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T03:10:55.1972645Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T03:10:55.1973023Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T03:10:55.1973450Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T03:10:55.1973843Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T03:10:55.1974164Z ##[endgroup]
+2026-12-06T03:10:55.3755009Z (node:3275) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:10:55.3756154Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:10:55.3852133Z With the provided path, there will be 7 files uploaded
+2026-12-06T03:10:55.3852650Z Artifact name is valid!
+2026-12-06T03:10:55.3852891Z Root directory input is valid!
+2026-12-06T03:10:55.7710651Z Beginning upload of artifact content to blob storage
+2026-12-06T03:10:55.8154155Z (node:3275) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:10:56.1699212Z Uploaded bytes 13256
+2026-12-06T03:10:56.2493232Z Finished uploading artifact content to blob storage!
+2026-12-06T03:10:56.2494395Z SHA256 digest of uploaded artifact zip is eb4c7f2d1c315280903df5855b544b41ec346ad21d95b00ae5ecf898d0bbda4f
+2026-12-06T03:10:56.2496144Z Finalizing artifact upload
+2026-12-06T03:10:56.6200902Z Artifact w101-paired-complements-6882e96596729b5f05ca8020c5eeaa7dd062e801.zip successfully finalized. Artifact ID 15967456909
+2026-12-06T03:10:56.6202140Z Artifact w101-paired-complements-6882e96596729b5f05ca8020c5eeaa7dd062e801 has been successfully uploaded! Final size is 13256 bytes. Artifact ID is 15967456909
+2026-12-06T03:10:56.6208084Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47591541904/artifacts/15967456909
+2026-12-06T03:10:56.6426799Z Post job cleanup.
+2026-12-06T03:10:56.7697760Z (node:3287) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:10:56.7699145Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:10:56.7853160Z Post job cleanup.
+2026-12-06T03:10:56.8790578Z [command]/usr/bin/git version
+2026-12-06T03:10:56.8836721Z git version 2.56.1
+2026-12-06T03:10:56.8881311Z Temporarily overriding HOME='/home/runner/work/_temp/000d5eb2-3afb-4e3b-882a-bbf64149f99c' before making global git config changes
+2026-12-06T03:10:56.8883048Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:10:56.8886757Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T03:10:56.8929657Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:10:56.8968914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:10:56.9309530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:10:56.9349539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:10:56.9650319Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:10:56.9683792Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:10:57.0108175Z Cleaning up orphan processes
+2026-12-06T03:10:57.0506530Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

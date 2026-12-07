@@ -1,0 +1,137 @@
+name: A353709 greedy priority lemma check
+on:
+  push:
+    branches: [research/lefttosolve/a353709-c9e7-20261204]
+    paths:
+      - research/lefttosolve/oeis-a353709/GreedyPriority.lean
+      - .github/workflows/a353709-greedy-priority-check.yml
+      - research/lefttosolve/oeis-a353709/checker/research-run.sh
+      - research/lefttosolve/oeis-a353709/checker/research-receipt.py
+      - research/lefttosolve/oeis-a353709/checker/make-audit.py
+      - research/lefttosolve/oeis-a353709/checker/manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: a353709-c9e7-greedy-priority
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CHECK: research/lefttosolve/oeis-a353709/checker
+      RESEARCH: research/lefttosolve/oeis-a353709
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+    steps:
+      - name: Check out the exact request and archived installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a353709/checker/
+            /research/lefttosolve/oeis-a353709/
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - name: Check out the pinned official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a863f1f4d19cd28d108a7c9d19934c556da2caff
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            statements
+            reductions
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the pinned canonical statement
+        run: |
+          set -euo pipefail
+          test "$(git -C checker rev-parse HEAD)" = a863f1f4d19cd28d108a7c9d19934c556da2caff
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          mkdir -p results formal/OMAStatements
+          printf '%s  %s\n' 19e0fff5e5c7f237ad21f59192426bed6086309b1e37b2a6d7e1ad586ea2e877 checker/statements/oeis-a353709.lean | sha256sum --check
+          cp checker/statements/oeis-a353709.lean formal/OMAStatements/S_oeis_a353709.lean
+          printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> formal/lakefile.toml
+          sha256sum "evidence/$RESEARCH/GreedyPriority.lean" > results/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          cp checker/statements/oeis-a353709.lean results/pinned-statement.lean
+          cp "evidence/$RESEARCH/GreedyPriority.lean" results/GreedyPriority.lean
+          cp "evidence/$CHECK/manifest.json" results/manifest.json
+          sha256sum "evidence/$CHECK/research-run.sh" "evidence/$CHECK/research-receipt.py" "evidence/$CHECK/make-audit.py" "evidence/$CHECK/manifest.json" > results/checker-inputs.sha256
+      - name: Restore the previously verified pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan --version > results/elan-version.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          test -s results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          cp formal/lake-manifest.json results/
+      - name: Build the canonical dependency before staging the research source
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          (cd formal && lake build OMAStatements.S_oeis_a353709) > results/statement-build.log 2>&1
+          test -s formal/.lake/build/lib/lean/OMAStatements/S_oeis_a353709.olean
+          sha256sum formal/.lake/build/lib/lean/OMAStatements/S_oeis_a353709.olean > results/statement-olean.sha256
+      - name: Compile and audit research lemmas offline
+        run: |
+          set -euo pipefail
+          cp "evidence/$RESEARCH/GreedyPriority.lean" formal/GreedyPriority.lean
+          python3 -I "evidence/$CHECK/make-audit.py" "evidence/$RESEARCH/GreedyPriority.lean" "evidence/$CHECK/manifest.json" formal/GreedyPriorityAudit.lean
+          cp formal/GreedyPriorityAudit.lean results/GreedyPriorityAudit.lean
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/a353709-priority-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,work,out} "$RUNNER_TEMP/a353709-priority-out"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - a353709-priority-rootfs:local > /dev/null
+          checker_rc=0
+          timeout -k 20 3300 docker run --rm --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/formal/.git:$PWD/formal/.git:ro" \
+            -v "$PWD/formal/.lake/packages:$PWD/formal/.lake/packages:ro" \
+            -v "$PWD/formal/.lake/build:$PWD/formal/.lake/build:ro" \
+            -v "$PWD/formal/OMAStatements:$PWD/formal/OMAStatements:ro" \
+            -v "$PWD/formal/GreedyPriority.lean:$PWD/formal/GreedyPriority.lean:ro" \
+            -v "$PWD/formal/GreedyPriorityAudit.lean:$PWD/formal/GreedyPriorityAudit.lean:ro" \
+            -v "$RUNNER_TEMP/a353709-priority-out:/out:rw" \
+            -e LANG=C.UTF-8 \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e EVIDENCE_COMMIT="$GITHUB_SHA" \
+            -w "$PWD/formal" a353709-priority-rootfs:local bash \
+            "/evidence/$CHECK/research-run.sh" > results/compile-console.log 2>&1 || checker_rc=$?
+          printf '%s\n' "$checker_rc" > results/research.exit
+          cp -a "$RUNNER_TEMP/a353709-priority-out/." results/
+          python3 -I "evidence/$CHECK/research-receipt.py" results
+          test "$checker_rc" = 0
+          jq -e '.kind == "research_lemma_compile" and .success == true and .compiler_rc == 0 and .kernel_compile_success == true and .axioms_allowed == true and .full_root_accepted == false and .official_tools_check_sh_run == false' results/research-receipt.json
+      - name: Preserve checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a353709-priority-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

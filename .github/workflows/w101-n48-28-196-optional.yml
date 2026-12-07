@@ -1,0 +1,105 @@
+name: W101 complete the seven seeded 28/196 oblong packings
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-n48-28-196-optional.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  coordinates:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        case: [0, 1, 2, 3, 4, 5, 6]
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      CASE_INDEX: ${{ matrix.case }}
+    steps:
+      - name: Preserve running cases and retire superseded queued matrices
+        id: ownership
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          python - <<'PY'
+          import json, os, urllib.request
+          case = int(os.environ["CASE_INDEX"])
+          repo = "https://api.github.com/repos/tharunekam/math-work/actions/runs/"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          def call(path, method="GET"):
+              req = urllib.request.Request(repo + path, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.loads(response.read() or b"{}")
+          proceed = True
+          prior = (("47596277395", "ef90415ce7a4de30f6242e7de49bf55cd3d73aed"),
+                   ("47591049903", "63d0ad062843c0d3565b999e2fc71af2dd155622"),
+                   ("47599309420", "0c70329741b0f54b673bc23c53cbea1069024e47"))
+          for run_id, head in prior:
+              run = call(run_id)
+              assert run["head_sha"] == head and run["head_branch"] == "research/math-fleet/w101"
+              if run_id == prior[0][0]:
+                  jobs = call(run_id + "/jobs?per_page=100")["jobs"]
+                  own = [j for j in jobs if j["name"] == f"coordinates ({case})"]
+                  assert len(own) == 1, [j["name"] for j in jobs]
+                  if own[0]["status"] == "in_progress" or own[0]["conclusion"] == "success":
+                      proceed = False
+              if case == 0 and run["status"] == "queued":
+                  call(run_id + "/cancel", method="POST")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("proceed=" + str(proceed).lower(), file=output)
+          PY
+      - if: steps.ownership.outputs.proceed == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 203cc9706a56795fff28f0b19eb4861b5492e6bd
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-cpsat/search.py
+            /research/math-fleet/workers/w101/packing/n51-cpsat/validate.py
+            /research/math-fleet/workers/w101/packing/n48-28-196/cases.json
+            /research/math-fleet/workers/w101/packing/n48-28-196/search_partial.py
+            /research/math-fleet/workers/w101/packing/n48-28-196/ejection-1500.json
+            /research/math-fleet/workers/w101/packing/n48-28-196/floorplan/*-288000.json
+      - if: steps.ownership.outputs.proceed == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate controls, optimize placements, and seek exact completion
+        if: steps.ownership.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git rev-parse HEAD)" = 203cc9706a56795fff28f0b19eb4861b5492e6bd
+          git rev-parse HEAD | tee results/source.sha
+          python --version | tee results/python-version.txt
+          d=research/math-fleet/workers/w101/packing
+          sha256sum "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/n48-28-196/cases.json" "$d/n48-28-196/search_partial.py" "$d/n48-28-196/ejection-1500.json" | tee results/input.sha256
+          python -m py_compile "$d/n51-cpsat/search.py" "$d/n51-cpsat/validate.py" "$d/n48-28-196/search_partial.py"
+          mkdir ortools-wheel
+          python -m pip download --disable-pip-version-check --only-binary=:all: --no-deps --dest ortools-wheel ortools==9.15.6755
+          wheel=ortools-wheel/ortools-9.15.6755-cp312-cp312-win_amd64.whl
+          test -f "$wheel"
+          printf '%s  %s\n' 487796301fd9dad55f9cf21f9313c834697f74306d1a59f002e152862f8eb1b5 "$wheel" | sha256sum --check
+          python -m pip install --disable-pip-version-check --only-binary=:all: "$wheel"
+          python -m pip freeze > results/python-packages.txt
+          printf 'python %s/n48-28-196/search_partial.py --case %s --seconds 240 --repair-seconds 180 --seed 314229 --output results/placements.json\n' "$d" "$CASE_INDEX" | tee results/command.txt
+          python "$d/n48-28-196/search_partial.py" --case "$CASE_INDEX" --seconds 240 --repair-seconds 180 --seed 314229 --output results/placements.json | tee results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.ownership.outputs.proceed == 'true'
+        with:
+          name: w101-n48-partial-${{ matrix.case }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,129 @@
+name: W101 registered area and two integral side pairs
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-side140-area.yml'
+      - 'research/math-fleet/workers/w101/packing/side140-area/Area.lean'
+concurrency:
+  group: w101-side140-area
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/side140-area/Area.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 3f0feb4485c53c87a1efa01b2f39b57bd358a0db
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-314229.lean
+      - name: Compile official Tiles and the area obstruction
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          mkdir results
+          sha256sum work/research/math-fleet/workers/w101/packing/side140-area/Area.lean upstream/statements/mo-314229.lean | tee results/inputs.sha256
+          git -C work rev-parse HEAD | tee results/work.sha
+          git -C upstream rev-parse HEAD | tee results/upstream.sha
+          git -C formal rev-parse HEAD | tee results/formal.sha
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101-side140-area"
+          mkdir -p "$mods/OMAStatements"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/work/research/math-fleet/workers/w101/packing/side140-area/Area.lean" "$mods/Area.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          lean -j1 --root="$mods" -o "$mods/OMAStatements/S_mo_314229.olean" "$mods/OMAStatements/S_mo_314229.lean" > "$top/results/official.log"
+          printf 'lean -j1 --root=%s %s/Area.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          rc=0
+          lean -j1 --root="$mods" "$mods/Area.lean" > ../results/stdout 2>&1 || rc=$?
+          cat ../results/stdout
+          echo "$rc" | tee ../results/exit
+          test "$rc" = 0
+          ! grep -Eq 'warning:|sorryAx' ../results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-side140-area-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: kernel
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/side140-area/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w101-side140-area-${{ github.sha }}
+          path: ${{ runner.temp }}/proof-check
+      - name: Preserve the kernel transcript
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"proof-check"
+          read=lambda s:(root/s).read_text()
+          assert read("exit").strip()=="0"
+          log=read("stdout")
+          for t in ["area_of_cover","complement_area","elliptic_iff","bounded_iff"]:
+              assert "W101Side140Area."+t in log
+          assert "sorryAx" not in log and "warning:" not in log
+          receipt=dict(run_id=os.environ["GITHUB_RUN_ID"],source_commit=read("work.sha").strip(),upstream=read("upstream.sha").strip(),formal=read("formal.sha").strip(),
+                       mathlib="0df444a360eaa60ab8c11dca51a86af692955474",lean=read("lean-version.txt").strip(),input_hashes=read("inputs.sha256"),command=read("command.txt").strip(),stdout=log,exit_code=0)
+          (root/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="research/math-fleet/workers/w101/packing/side140-area/receipts/$GITHUB_RUN_ID.json"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            if git cat-file -e "HEAD:$target" 2>/dev/null; then
+              git show "HEAD:$target" | cmp - "$RUNNER_TEMP/proof-check/receipt.json"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/proof-check/receipt.json" "$target"
+            git add --sparse -- "$target"
+            git commit -m 'mo-314229: archive kernel-checked seven-complement area and bounded side obstruction'
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1

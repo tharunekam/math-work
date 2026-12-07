@@ -1,0 +1,34 @@
+{
+  "worker": "research/math-fleet/w101",
+  "target": "mo-314229.R1.H2",
+  "instance": {
+    "oblongs": "k by k+1, 1 <= k <= 51",
+    "squares": [
+      126,
+      176
+    ]
+  },
+  "source": {
+    "commit": "f58cf3389268872c0188023a774b17bcb975d038",
+    "path": "research/math-fleet/workers/w101/packing/n51-cpsat/check_boundary.cpp",
+    "sha256": "dc4b363bcd12d5abe5705dfc0d7dfd97dacc6c7272a6d4445549cf2ab474df6c"
+  },
+  "compiler": "g++ 14.2.0",
+  "reproduce": [
+    "g++ -O3 -std=c++17 -Wall -Wextra -Werror check_boundary.cpp -o check_boundary",
+    "./check_boundary",
+    "g++ -O2 -std=c++17 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=undefined check_boundary.cpp -o check_boundary_checked",
+    "./check_boundary_checked"
+  ],
+  "normal": {
+    "exit": 0,
+    "elapsed_seconds": 4.725
+  },
+  "ubsan": {
+    "exit": 0,
+    "elapsed_seconds": 10.74
+  },
+  "stdout": "pieces=9 area_subsets=4106\nboundary=8 perimeter=19612 nonoverlap=2610 completions=0\npieces=10 area_subsets=85212\nboundary=8 perimeter=640610 nonoverlap=131698 completions=0\nboundary=9 perimeter=6800908 nonoverlap=888489 completions=0\n",
+  "claim": "The 126-square cannot be tiled by a subset of at most 10 distinct labels from 1 through 51. Larger subsets and the existence of a full two-board packing remain undecided.",
+  "other_checks": "The independent Python nine-piece checker matched all counts for 9 pieces. Earlier Python ten-piece runs stopped on an executor restart before completion. A sample of 66 ten-piece subsets agreed between two Python versions on all 132 topology cases."
+}

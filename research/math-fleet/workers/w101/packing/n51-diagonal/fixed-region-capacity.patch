@@ -1,0 +1,118 @@
+--- a/research/math-fleet/workers/w101/packing/n51-diagonal/fixed_126_region.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-diagonal/fixed_126_region.cpp
+@@ -1,6 +1,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <bit>
++#include <bitset>
+ #include <cstdint>
+ #include <iostream>
+ #include <vector>
+@@ -62,13 +63,106 @@
+     return level<height;
+   }
+ 
++  bool capacity(Mask labels) const {
++    const int maximum=static_cast<int>(std::bit_width(labels));
++    std::array<Mask,33> widths{};
++    widths[0]=1;
++    for(int k=1;k<=maximum;++k) {
++      widths[k]=widths[k-1];
++      if (labels & (Mask{1}<<(k-1))) widths[k] |= (widths[k-1]<<k)|(widths[k-1]<<(k+1));
++    }
++    auto canSpan=[&](int length,int a,int b) {
++      a=std::min(a,maximum);b=std::min(b,maximum);
++      const int common=std::min(a,b);
++      if ((widths[common]>>length)&1) return true;
++      const int extra=common+(a>b?1:2);
++      return a!=b && (labels & (Mask{1}<<common)) && length>=extra &&
++             ((widths[common]>>(length-extra))&1);
++    };
++    struct Box {int left,right,depth,next;};
++    struct Closed {int left,a,b;};
++    std::array<Box,width> boxes;
++    std::array<Closed,width> closed;
++    std::array<int,width> starts{},depths{},vshort{},vlong{},covered{};
++    std::array<int,33> heads{},cells{};
++    heads.fill(-1);
++    int opened=0,closedCount=0,nboxes=0;
++    for (int x=0;x<=width;++x) {
++      const int depth=(x==width)?0:height-floor[x];
++      int left=x;
++      while(opened && depths[opened-1]>depth) {
++        --opened;
++        left=starts[opened];
++        const int w=x-left,h=depths[opened],aa=std::min(w,h-1),bb=std::min(w-1,h);
++        const int cap=std::min(maximum,std::max(aa,bb));
++        boxes[nboxes]={left,x,h,heads[cap]};
++        heads[cap]=nboxes++;
++        int a=aa,b=bb;
++        while(closedCount && closed[closedCount-1].left>=left) {
++          const auto c=closed[--closedCount];a=std::max(a,c.a);b=std::max(b,c.b);
++        }
++        closed[closedCount++]={left,a,b};
++        if(!canSpan(w,a,b)) return false;
++        for(int i=left;i<x;++i) {
++          vshort[i]=std::max(vshort[i],bb);
++          vlong[i]=std::max(vlong[i],aa);
++        }
++      }
++      if(depth && (!opened || depths[opened-1]<depth)) {
++        starts[opened]=left;depths[opened++]=depth;
++      }
++    }
++    for(int x=0;x<width;++x) if (!canSpan(height-floor[x],vshort[x],vlong[x])) return false;
++    for(int k=maximum;k>=0;--k) {
++      for(int i=heads[k];i>=0;i=boxes[i].next) {
++        const auto b=boxes[i];
++        for(int x=b.left;x<b.right;++x) if(covered[x]<b.depth) {
++          cells[k]+=b.depth-covered[x];covered[x]=b.depth;
++        }
++      }
++    }
++    int available=0,demand=0;
++    for(int k=0;k<=maximum;++k) {
++      demand+=cells[k];
++      if(k && (labels & (Mask{1}<<(k-1)))) available+=k*(k+1);
++      if(demand>available)return false;
++    }
++    std::array<int,width> areas{},limits{};
++    int regions=0;
++    for(int x=0;x<width;) {
++      if(floor[x]==height) {++x;continue;}
++      int area=0,limit=0;
++      while(x<width && floor[x]<height) {
++        area+=height-floor[x];
++        limit=std::max(limit,std::max(vshort[x],vlong[x]));
++        ++x;
++      }
++      areas[regions]=area;limits[regions++]=limit;
++    }
++    for(int i=0;i<regions && regions>1;++i) {
++      int other=0;
++      for(int j=0;j<regions;++j)if(j!=i)other=std::max(other,limits[j]);
++      int needed=areas[i],total=0;
++      std::bitset<974> sums;
++      sums.set(0);
++      for(Mask v=labels;v;v&=v-1) {
++        int k=std::countr_zero(v)+1,area=k*(k+1);
++        if(k>other) {needed-=area;continue;}
++        if(k<=limits[i]) {sums|=sums<<(area/2);total+=area;}
++      }
++      if(needed<0 || needed>total || needed%2 || !sums[needed/2]) return false;
++      if(regions==2)break;
++    }
++    return true;
++  }
++
+   bool dfs(Mask labels) {
+     if (nodes>=budget) {partial=true;return false;}
+     ++nodes;
+     if (!labels) return std::all_of(floor.begin(),floor.end(),[](int y){return y==height;});
+     const Mask sums=spans(labels);
+     int x=0,y=0,span=0;
+-    if (!gap(sums,x,y,span)) return false;
++    if (!gap(sums,x,y,span) || !capacity(labels)) return false;
+     for (Mask rest=labels;rest;rest&=rest-1) {
+       const int k=std::countr_zero(rest)+1;
+       const Mask next=labels & ~(Mask{1}<<(k-1));

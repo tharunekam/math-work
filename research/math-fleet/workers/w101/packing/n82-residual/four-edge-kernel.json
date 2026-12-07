@@ -1,0 +1,21 @@
+{
+  "source_commit": "220586d6039d0b69e229eff8deb392aa020c3cb6",
+  "source_sha256": "cc70a4325087f267e012b477c9612383e91b05185cc56ba50934d4bd614663b2",
+  "lean": "4.33.1",
+  "commands": [
+    "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true -o SmallestInterior.olean SmallestInterior.lean",
+    "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true SmallestAxioms.lean"
+  ],
+  "axiom_input": "import SmallestInterior\n#print axioms OblongGeometry.smallest_interior\n",
+  "exit_status": [
+    0,
+    0
+  ],
+  "warnings": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorem": "OblongGeometry.smallest_interior"
+}

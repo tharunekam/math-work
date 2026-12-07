@@ -1,0 +1,35 @@
+{
+  "kind": "independent_root_audit_of_three_checked_auxiliary_Lean_modules",
+  "verdict": "PASS",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47285514436",
+  "commit": "cdd37049f62d230dd9749050f64939f8478e751a",
+  "attempt": 1,
+  "job": 144881137531,
+  "source_files": [
+    {
+      "path": "lean/SquareQueue.lean",
+      "sha256": "b8c46c7e864ad3c368b4eec9950c13984acc51cb8c10f5c7810dc9463b70fd42",
+      "review": "Prior root audit, unchanged."
+    },
+    {
+      "path": "lean/SquareCap.lean",
+      "sha256": "4f3b40231f801e8001f97098dceb33c9225b3cc0ceba348250e0fc223687842c",
+      "blob": "96dc1a9cc49900859481180b4f38cef375bff831",
+      "review": "The coefficient lower bound and injection upper bound use the actual square coefficients. The cap maps into norm(w)>=3k(k-1), and the finite triangular nonvanishing lemma applies at K=k-1. The recurrence remains an explicit hypothesis."
+    },
+    {
+      "path": "lean/SaturatedColumns.lean",
+      "sha256": "08f6fe3deb42aef96e764eec25788049ebbb48f59f21d78cb54bc7e6cb0fec91",
+      "blob": "b381307a3435397790ff4c6d9c6f69c71018dcf4",
+      "review": "Every column embedding Fin k into Fin k is a permutation. Every matching therefore receives the same sum of offsets. Finiteness and an explicit embedding establish a nonempty bounded matching-cost range before moving the infimum through addition. Final theorem uses exactly the registered sInf-of-embeddings body with n=k."
+    }
+  ],
+  "named_declarations": 13,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "receipt_sha256": "9423da91798def92347de194c2083e47bf64301968d98c4fb1452fdb3798db6e",
+  "limitations": "No probability law independence, no complex integral substitution, no ghost-recurrence identification, and no proof of the full OMA theorem is supplied by these modules. No official_checked status."
+}

@@ -1,0 +1,58 @@
+name: A382837 positive density proposal format and catalogue check
+on:
+  push:
+    branches: [review/a382837-density-proposal-c9e7-20261204]
+    paths:
+      - cleanup/issue84-divisor-density-proof-review/density/publication-check/**
+      - .github/workflows/a382837-density-proposal-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PACKET: cleanup/issue84-divisor-density-proof-review/density/publication-check
+    steps:
+      - name: Read the exact research request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/issue84-divisor-density-proof-review/density/publication-check/
+      - name: Read the pinned upstream validator and its catalogue inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bfea716eb2a6808ab6c3382a016dde96352682da
+          path: canonical
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/proposal_check.py
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /content/proposals/*.json
+      - name: Run the unmodified upstream checker on the disclosed proposal
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "evidence/$PACKET/run.py" canonical results "$GITHUB_SHA"
+      - name: Preserve the input inventory and exact validator output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a382837-density-proposal-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,141 @@
+name: W101 four further exact Lean 126-squares
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-n51-more126-lean.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0950bb78dd3a52509ec7c07081dba115bbe43f79
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/Patch.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/MoreSquares126.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 193282ebe7db6f39bf727a0acbce9d290ef4e390
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+            /proofs/mo-314229.R1.H1.lean
+      - name: Verify the new 126-square and corner-patch geometry
+        run: |
+          set -euo pipefail
+          src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
+          top="$PWD"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = 0950bb78dd3a52509ec7c07081dba115bbe43f79
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/Patch.lean" "$src/../n51-diagonal/MoreSquares126.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 193282ebe7db6f39bf727a0acbce9d290ef4e390
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements" "$mods/OMAReductions" "$mods/OMARegistered"
+          cp "$top/upstream/proofs/mo-314229.R1.H1.lean" "$mods/OMARegistered/PriorH1.lean"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/upstream/reductions/mo-314229.R1.lean" "$mods/OMAReductions/R_mo_314229_R1.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
+            lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
+          done
+          { printf '%s\n' 'import OMARegistered.PriorH1'; cat "$src/Bridge.lean" "$src/../n51-diagonal/Patch.lean" "$src/../n51-diagonal/MoreSquares126.lean"; } > "$mods/VerifyPositive.lean"
+          cp "$mods/VerifyPositive.lean" ../results/input.lean
+          printf 'lean --root=%s %s/VerifyPositive.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          rc=0
+          lean --root="$mods" "$mods/VerifyPositive.lean" > ../results/stdout 2>&1 || rc=$?
+          cat ../results/stdout
+          echo "$rc" | tee ../results/exit
+          test "$rc" = 0
+          ! grep -Eq 'warning:|sorryAx' ../results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-more126-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: kernel
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal-results/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w101-more126-${{ github.sha }}
+          path: ${{ runner.temp }}/proof-check
+      - name: Preserve the exact source, command, exit, and axiom receipt
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"proof-check"
+          read=lambda s:(root/s).read_text()
+          assert read("exit").strip()=="0"
+          names=["W101MoreSquares.Inventory48583030db0bf.tiles","W101MoreSquares.Inventory485830315a87f.tiles","W101MoreSquares.Inventory4858303152edf.tiles","W101MoreSquares.Inventory485820327feff.tiles"]
+          log=read("stdout")
+          assert all(name in log for name in names),log
+          assert "sorryAx" not in log and "warning:" not in log and "error:" not in log
+          obj=dict(run_id=os.environ["GITHUB_RUN_ID"],workflow_commit=os.environ["GITHUB_SHA"],source=read("work.sha").strip(),
+                   upstream="193282ebe7db6f39bf727a0acbce9d290ef4e390",formal="9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                   mathlib="0df444a360eaa60ab8c11dca51a86af692955474",lean=read("lean-version.txt").strip(),
+                   input_hashes=read("source.sha256"),command=read("command.txt").strip(),stdout=log,exit_code=0,
+                   scope="Exact registered Tiles predicate for four additional distinct 126-square inventories.")
+          (root/"receipt.json").write_text(json.dumps(obj,indent=2)+"\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="research/math-fleet/workers/w101/packing/n51-diagonal-results/$GITHUB_RUN_ID/more126-lean.json"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            if git cat-file -e "HEAD:$target" 2>/dev/null; then
+              git show "HEAD:$target" | cmp - "$RUNNER_TEMP/proof-check/receipt.json"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/proof-check/receipt.json" "$target"
+            git add --sparse -- "$target"
+            git commit -m 'mo-314229.R1.H2: archive four further exact Lean 126-square geometry proofs; H2 open'
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1

@@ -1,0 +1,61 @@
+{
+  "problem": "mo-314229.R2.H2",
+  "first_inventory": "fa8017e10c3c",
+  "first_lean_proof_physical_path": "proofs/mo-314229.R2.H1.lean",
+  "first_lean_proof_receipt": 44531,
+  "prefix": 48,
+  "residual_side": 140,
+  "residual_mask": "57fe81ef3c3",
+  "residual_labels": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    28,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    43
+  ],
+  "conclusion": "A single 140-square for this fixed complement would solve the filed R2.H2 with N=48.",
+  "initial_all_oriented_rows": 5859693,
+  "boundary_obstruction": {
+    "small_labels": [
+      1,
+      2
+    ],
+    "sum_max_dimensions": 5,
+    "next_large_minimum_dimension": 7,
+    "argument": "Suppose a small tile meets the bottom edge. Until height 7, every bottom-edge large tile spans that full height. Any large tile starting later below height 7 must fit horizontally inside the columns initially occupied by small boundary tiles, whose total width is at most 5. This is impossible. In any column of a small bottom-edge tile, the first seven cells vertically must therefore all be covered by the two small tiles, whose combined maximum heights total only 5. Reflection or transposition gives the same obstruction at every edge."
+  },
+  "first": {
+    "stdin": "140 3 300 7 27 1 2 7 8 9 10 13 14 15 16 18 19 20 21 28 30 31 32 33 34 35 36 37 38 39 41 43",
+    "stdout": "roots 769507 kept 199733 bounded 1152 work 8535283",
+    "sha256": "f8bc70265dc9f6064295f49e91d12d91f7531e1881a93bc3b461254d1169fd23"
+  },
+  "second": {
+    "stdin": "140 40 500 7 27 1 2 7 8 9 10 13 14 15 16 18 19 20 21 28 30 31 32 33 34 35 36 37 38 39 41 43",
+    "command": "./overlap-catalogue r2h2-7-deep.bin r2h2-7-first.bin 0 7 r2h2-7-first.bin",
+    "stdout": "skipped 0 catalogue_rejections 4092 roots 199733 kept 29251 bounded 29251 work 27989863",
+    "sha256": "049bdc185fce9e235d2c8622bc613aa7751150bb43ac7e3372b1f4475b12a8aa"
+  },
+  "scope": "29,251 horizontal oriented boundary rows survive the second screen by hitting their 500-event work limit; every remaining completion must use one of these at both the top and bottom. No completed projection found, and the mathematical obligation remains open."
+}

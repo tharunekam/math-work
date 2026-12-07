@@ -1,0 +1,934 @@
+{
+  "target": "MO314229; every inventory is a single square, full prefix remains under search",
+  "input": {
+    "signed_spsr_pinned": "fc7bae74da9de4817c3288b487b54befeb879bd4",
+    "raw_dictionary": "976f31ee6a9c688275bea92f84522e4123b44026",
+    "geometric_rules": "a6cd1c8e8ae53a45bd115a61fdc138aef7cca7dd",
+    "raw_low": 123488,
+    "globally_viable_above_52": 331393
+  },
+  "output": {
+    "new_from_low": 218025,
+    "new_from_high": 49057,
+    "distinct_rectangles": 390570,
+    "squares_first_pass": 8047,
+    "components_first_pass": 10354,
+    "prefix_cases": 29172,
+    "compatible_families": 36137,
+    "new_one_square_tails": 1263
+  },
+  "encoded_boards": "[mask,side,lowerHeight,lowerLeftWidth,upperLeftWidth,L0,L1,U0,U1]; -1 is absent. Components entries are [short,long,mask,original,replacements]. Original = [original mask,source code,...]; 0 is SPSR9–13 index/choice/Gray/scale, 1 is archived physical file/row, 2 is a singleton, 3 is an adjacent pair, 4 is SPSR14 index/choice/Gray/scale. Each admissible replacement preserves dimensions and area; orientation is determined by the indicated box.",
+  "low_range_coverage": [
+    {
+      "start": 0,
+      "visited": 50769,
+      "new_rows": 38735,
+      "shapes": 1669,
+      "low": 50769
+    },
+    {
+      "start": 12000,
+      "visited": 85698,
+      "new_rows": 73210,
+      "shapes": 2024,
+      "low": 85698
+    },
+    {
+      "start": 24000,
+      "visited": 37989,
+      "new_rows": 25956,
+      "shapes": 1823,
+      "low": 37989
+    },
+    {
+      "start": 36000,
+      "visited": 21690,
+      "new_rows": 9687,
+      "shapes": 1321,
+      "low": 21690
+    },
+    {
+      "start": 48000,
+      "visited": 23857,
+      "new_rows": 11854,
+      "shapes": 2017,
+      "low": 23857
+    },
+    {
+      "start": 60000,
+      "visited": 23634,
+      "new_rows": 10932,
+      "shapes": 2050,
+      "low": 23634
+    },
+    {
+      "start": 72000,
+      "visited": 29317,
+      "new_rows": 17312,
+      "shapes": 2082,
+      "low": 29317
+    },
+    {
+      "start": 84000,
+      "visited": 18689,
+      "new_rows": 6676,
+      "shapes": 1298,
+      "low": 18689
+    },
+    {
+      "start": 96000,
+      "visited": 29619,
+      "new_rows": 17613,
+      "shapes": 2049,
+      "low": 29619
+    },
+    {
+      "start": 108000,
+      "visited": 16797,
+      "new_rows": 4792,
+      "shapes": 1504,
+      "low": 16797
+    },
+    {
+      "start": 120000,
+      "visited": 4747,
+      "new_rows": 1258,
+      "shapes": 905,
+      "low": 4747
+    }
+  ],
+  "high_range_coverage": [
+    {
+      "start": 0,
+      "end": 24,
+      "physical_high": 10911,
+      "visited": 179958,
+      "low": 5204,
+      "new_rows": 5197,
+      "shapes": 1634
+    },
+    {
+      "start": 24,
+      "end": 48,
+      "physical_high": 15686,
+      "visited": 139501,
+      "low": 4858,
+      "new_rows": 4843,
+      "shapes": 1522
+    },
+    {
+      "start": 48,
+      "end": 72,
+      "physical_high": 6901,
+      "visited": 46611,
+      "low": 783,
+      "new_rows": 783,
+      "shapes": 1347
+    },
+    {
+      "start": 72,
+      "end": 96,
+      "physical_high": 7073,
+      "visited": 61354,
+      "low": 2679,
+      "new_rows": 2679,
+      "shapes": 1072
+    },
+    {
+      "start": 96,
+      "end": 120,
+      "physical_high": 15699,
+      "visited": 82153,
+      "low": 2375,
+      "new_rows": 2374,
+      "shapes": 1699
+    },
+    {
+      "start": 120,
+      "end": 144,
+      "physical_high": 15377,
+      "visited": 82967,
+      "low": 1135,
+      "new_rows": 1135,
+      "shapes": 1274
+    },
+    {
+      "start": 144,
+      "end": 168,
+      "physical_high": 10174,
+      "visited": 52120,
+      "low": 2199,
+      "new_rows": 2199,
+      "shapes": 1443
+    },
+    {
+      "start": 168,
+      "end": 192,
+      "physical_high": 8323,
+      "visited": 35320,
+      "low": 306,
+      "new_rows": 306,
+      "shapes": 1504
+    },
+    {
+      "start": 192,
+      "end": 216,
+      "physical_high": 4649,
+      "visited": 24577,
+      "low": 606,
+      "new_rows": 606,
+      "shapes": 1061
+    },
+    {
+      "start": 216,
+      "end": 240,
+      "physical_high": 4450,
+      "visited": 22727,
+      "low": 808,
+      "new_rows": 808,
+      "shapes": 1017
+    },
+    {
+      "start": 240,
+      "end": 264,
+      "physical_high": 4594,
+      "visited": 28343,
+      "low": 932,
+      "new_rows": 932,
+      "shapes": 1156
+    },
+    {
+      "start": 264,
+      "end": 288,
+      "physical_high": 6393,
+      "visited": 45749,
+      "low": 1847,
+      "new_rows": 1842,
+      "shapes": 1260
+    },
+    {
+      "start": 288,
+      "end": 312,
+      "physical_high": 4260,
+      "visited": 28715,
+      "low": 1646,
+      "new_rows": 1645,
+      "shapes": 843
+    },
+    {
+      "start": 312,
+      "end": 336,
+      "physical_high": 7154,
+      "visited": 29935,
+      "low": 819,
+      "new_rows": 818,
+      "shapes": 1175
+    },
+    {
+      "start": 336,
+      "end": 360,
+      "physical_high": 5006,
+      "visited": 19535,
+      "low": 1208,
+      "new_rows": 1208,
+      "shapes": 1084
+    },
+    {
+      "start": 360,
+      "end": 384,
+      "physical_high": 6011,
+      "visited": 23942,
+      "low": 1490,
+      "new_rows": 1487,
+      "shapes": 829
+    },
+    {
+      "start": 384,
+      "end": 408,
+      "physical_high": 4683,
+      "visited": 19614,
+      "low": 920,
+      "new_rows": 920,
+      "shapes": 1033
+    },
+    {
+      "start": 408,
+      "end": 432,
+      "physical_high": 4140,
+      "visited": 23440,
+      "low": 1192,
+      "new_rows": 1191,
+      "shapes": 788
+    },
+    {
+      "start": 432,
+      "end": 456,
+      "physical_high": 2552,
+      "visited": 10516,
+      "low": 490,
+      "new_rows": 490,
+      "shapes": 595
+    },
+    {
+      "start": 456,
+      "end": 480,
+      "physical_high": 5287,
+      "visited": 20654,
+      "low": 539,
+      "new_rows": 539,
+      "shapes": 979
+    },
+    {
+      "start": 480,
+      "end": 504,
+      "physical_high": 24715,
+      "visited": 92701,
+      "low": 2004,
+      "new_rows": 2004,
+      "shapes": 1564
+    },
+    {
+      "start": 504,
+      "end": 528,
+      "physical_high": 13251,
+      "visited": 45838,
+      "low": 1429,
+      "new_rows": 1429,
+      "shapes": 1307
+    },
+    {
+      "start": 528,
+      "end": 552,
+      "physical_high": 6042,
+      "visited": 22301,
+      "low": 583,
+      "new_rows": 583,
+      "shapes": 1059
+    },
+    {
+      "start": 552,
+      "end": 576,
+      "physical_high": 12201,
+      "visited": 36587,
+      "low": 548,
+      "new_rows": 548,
+      "shapes": 1131
+    },
+    {
+      "start": 576,
+      "end": 600,
+      "physical_high": 9715,
+      "visited": 37334,
+      "low": 648,
+      "new_rows": 647,
+      "shapes": 873
+    },
+    {
+      "start": 600,
+      "end": 624,
+      "physical_high": 8021,
+      "visited": 27075,
+      "low": 451,
+      "new_rows": 451,
+      "shapes": 1168
+    },
+    {
+      "start": 624,
+      "end": 648,
+      "physical_high": 11449,
+      "visited": 39400,
+      "low": 463,
+      "new_rows": 462,
+      "shapes": 1453
+    },
+    {
+      "start": 648,
+      "end": 672,
+      "physical_high": 8877,
+      "visited": 42167,
+      "low": 2450,
+      "new_rows": 2450,
+      "shapes": 1441
+    },
+    {
+      "start": 672,
+      "end": 696,
+      "physical_high": 4974,
+      "visited": 20037,
+      "low": 1665,
+      "new_rows": 1665,
+      "shapes": 789
+    },
+    {
+      "start": 696,
+      "end": 720,
+      "physical_high": 6865,
+      "visited": 25537,
+      "low": 884,
+      "new_rows": 882,
+      "shapes": 1271
+    },
+    {
+      "start": 720,
+      "end": 744,
+      "physical_high": 7643,
+      "visited": 25369,
+      "low": 379,
+      "new_rows": 379,
+      "shapes": 1033
+    },
+    {
+      "start": 744,
+      "end": 768,
+      "physical_high": 10520,
+      "visited": 29536,
+      "low": 494,
+      "new_rows": 489,
+      "shapes": 1364
+    },
+    {
+      "start": 768,
+      "end": 792,
+      "physical_high": 5075,
+      "visited": 13155,
+      "low": 190,
+      "new_rows": 190,
+      "shapes": 778
+    },
+    {
+      "start": 792,
+      "end": 816,
+      "physical_high": 7744,
+      "visited": 29204,
+      "low": 205,
+      "new_rows": 205,
+      "shapes": 1216
+    },
+    {
+      "start": 816,
+      "end": 840,
+      "physical_high": 5833,
+      "visited": 16219,
+      "low": 201,
+      "new_rows": 201,
+      "shapes": 952
+    },
+    {
+      "start": 840,
+      "end": 864,
+      "physical_high": 2014,
+      "visited": 5360,
+      "low": 83,
+      "new_rows": 83,
+      "shapes": 641
+    },
+    {
+      "start": 864,
+      "end": 888,
+      "physical_high": 5063,
+      "visited": 25170,
+      "low": 755,
+      "new_rows": 755,
+      "shapes": 1176
+    },
+    {
+      "start": 888,
+      "end": 912,
+      "physical_high": 5676,
+      "visited": 17501,
+      "low": 593,
+      "new_rows": 593,
+      "shapes": 1197
+    },
+    {
+      "start": 912,
+      "end": 936,
+      "physical_high": 3767,
+      "visited": 15575,
+      "low": 500,
+      "new_rows": 500,
+      "shapes": 961
+    },
+    {
+      "start": 936,
+      "end": 960,
+      "physical_high": 4131,
+      "visited": 18943,
+      "low": 1164,
+      "new_rows": 1164,
+      "shapes": 921
+    },
+    {
+      "start": 960,
+      "end": 984,
+      "physical_high": 5375,
+      "visited": 18221,
+      "low": 108,
+      "new_rows": 108,
+      "shapes": 1111
+    },
+    {
+      "start": 984,
+      "end": 1008,
+      "physical_high": 4222,
+      "visited": 13177,
+      "low": 63,
+      "new_rows": 63,
+      "shapes": 936
+    },
+    {
+      "start": 1008,
+      "end": 1032,
+      "physical_high": 3776,
+      "visited": 21641,
+      "low": 731,
+      "new_rows": 731,
+      "shapes": 885
+    },
+    {
+      "start": 1032,
+      "end": 1054,
+      "physical_high": 5121,
+      "visited": 16876,
+      "low": 475,
+      "new_rows": 473,
+      "shapes": 1080
+    }
+  ],
+  "bands": [
+    {
+      "side": 8,
+      "shapes": 6,
+      "pairTrials": 29,
+      "pairs": 17,
+      "bandTrials": 34,
+      "valid": 0,
+      "new": 0
+    },
+    {
+      "side": 18,
+      "shapes": 5,
+      "pairTrials": 32,
+      "pairs": 21,
+      "bandTrials": 68,
+      "valid": 0,
+      "new": 0
+    },
+    {
+      "side": 28,
+      "shapes": 6,
+      "pairTrials": 68,
+      "pairs": 36,
+      "bandTrials": 158,
+      "valid": 0,
+      "new": 0
+    },
+    {
+      "side": 38,
+      "shapes": 25,
+      "pairTrials": 929,
+      "pairs": 225,
+      "bandTrials": 944,
+      "valid": 0,
+      "new": 0
+    },
+    {
+      "side": 48,
+      "shapes": 36,
+      "pairTrials": 7251,
+      "pairs": 741,
+      "bandTrials": 6323,
+      "valid": 4,
+      "new": 0
+    },
+    {
+      "side": 58,
+      "shapes": 56,
+      "pairTrials": 38684,
+      "pairs": 1875,
+      "bandTrials": 25651,
+      "valid": 17,
+      "new": 6
+    },
+    {
+      "side": 68,
+      "shapes": 75,
+      "pairTrials": 164510,
+      "pairs": 4465,
+      "bandTrials": 123921,
+      "valid": 101,
+      "new": 18
+    },
+    {
+      "side": 78,
+      "shapes": 92,
+      "pairTrials": 487412,
+      "pairs": 9340,
+      "bandTrials": 460186,
+      "valid": 369,
+      "new": 105
+    },
+    {
+      "side": 88,
+      "shapes": 105,
+      "pairTrials": 1153080,
+      "pairs": 15618,
+      "bandTrials": 709798,
+      "valid": 958,
+      "new": 233
+    },
+    {
+      "side": 98,
+      "shapes": 118,
+      "pairTrials": 2700129,
+      "pairs": 27650,
+      "bandTrials": 1273387,
+      "valid": 1589,
+      "new": 420
+    },
+    {
+      "side": 108,
+      "shapes": 130,
+      "pairTrials": 6298875,
+      "pairs": 47603,
+      "bandTrials": 2666441,
+      "valid": 1278,
+      "new": 595
+    },
+    {
+      "side": 118,
+      "shapes": 144,
+      "pairTrials": 13960623,
+      "pairs": 82948,
+      "bandTrials": 7555098,
+      "valid": 2038,
+      "new": 917
+    },
+    {
+      "side": 128,
+      "shapes": 162,
+      "pairTrials": 29648001,
+      "pairs": 136526,
+      "bandTrials": 22891788,
+      "valid": 2950,
+      "new": 1249
+    },
+    {
+      "side": 138,
+      "shapes": 170,
+      "pairTrials": 55518914,
+      "pairs": 196956,
+      "bandTrials": 67072730,
+      "valid": 1807,
+      "new": 901
+    },
+    {
+      "side": 148,
+      "shapes": 188,
+      "pairTrials": 98777604,
+      "pairs": 282791,
+      "bandTrials": 170598392,
+      "valid": 1095,
+      "new": 733
+    },
+    {
+      "side": 158,
+      "shapes": 204,
+      "pairTrials": 148544009,
+      "pairs": 377406,
+      "bandTrials": 344263665,
+      "valid": 1723,
+      "new": 1274
+    },
+    {
+      "side": 168,
+      "shapes": 219,
+      "pairTrials": 196044136,
+      "pairs": 410981,
+      "bandTrials": 419264811,
+      "valid": 1648,
+      "new": 1199
+    },
+    {
+      "side": 178,
+      "shapes": 219,
+      "pairTrials": 200661325,
+      "pairs": 375509,
+      "bandTrials": 242674407,
+      "valid": 466,
+      "new": 382
+    },
+    {
+      "side": 188,
+      "shapes": 219,
+      "pairTrials": 180698999,
+      "pairs": 330906,
+      "bandTrials": 48322739,
+      "valid": 19,
+      "new": 15
+    },
+    {
+      "side": 198,
+      "shapes": 155,
+      "pairTrials": 176334284,
+      "pairs": 324553,
+      "bandTrials": 5816517,
+      "valid": 0,
+      "new": 0
+    },
+    {
+      "side": 208,
+      "shapes": 75,
+      "pairTrials": 179428898,
+      "pairs": 295964,
+      "bandTrials": 1431106,
+      "valid": 0,
+      "new": 0
+    },
+    {
+      "side": 218,
+      "shapes": 31,
+      "pairTrials": 100903532,
+      "pairs": 143100,
+      "bandTrials": 214210,
+      "valid": 0,
+      "new": 0
+    }
+  ],
+  "prefix": [
+    {
+      "start": 0,
+      "anchors": 320,
+      "cases": 2838,
+      "families": 3513,
+      "nodes": 2839,
+      "probes": 2,
+      "tails": 81
+    },
+    {
+      "start": 320,
+      "anchors": 320,
+      "cases": 1580,
+      "families": 2122,
+      "nodes": 1585,
+      "probes": 13,
+      "tails": 202
+    },
+    {
+      "start": 640,
+      "anchors": 320,
+      "cases": 2273,
+      "families": 3936,
+      "nodes": 2283,
+      "probes": 32,
+      "tails": 3
+    },
+    {
+      "start": 960,
+      "anchors": 320,
+      "cases": 1879,
+      "families": 2030,
+      "nodes": 1879,
+      "probes": 0,
+      "tails": 97
+    },
+    {
+      "start": 1280,
+      "anchors": 320,
+      "cases": 1696,
+      "families": 1970,
+      "nodes": 1696,
+      "probes": 0,
+      "tails": 120
+    },
+    {
+      "start": 1600,
+      "anchors": 320,
+      "cases": 1325,
+      "families": 2371,
+      "nodes": 1340,
+      "probes": 44,
+      "tails": 13
+    },
+    {
+      "start": 1920,
+      "anchors": 320,
+      "cases": 1341,
+      "families": 1871,
+      "nodes": 1341,
+      "probes": 0,
+      "tails": 120
+    },
+    {
+      "start": 2240,
+      "anchors": 320,
+      "cases": 1116,
+      "families": 1390,
+      "nodes": 1116,
+      "probes": 0,
+      "tails": 40
+    },
+    {
+      "start": 2560,
+      "anchors": 320,
+      "cases": 528,
+      "families": 1404,
+      "nodes": 543,
+      "probes": 197,
+      "tails": 43
+    },
+    {
+      "start": 2880,
+      "anchors": 320,
+      "cases": 917,
+      "families": 1048,
+      "nodes": 917,
+      "probes": 0,
+      "tails": 45
+    },
+    {
+      "start": 3200,
+      "anchors": 320,
+      "cases": 877,
+      "families": 1045,
+      "nodes": 877,
+      "probes": 0,
+      "tails": 65
+    },
+    {
+      "start": 3520,
+      "anchors": 320,
+      "cases": 804,
+      "families": 1150,
+      "nodes": 804,
+      "probes": 0,
+      "tails": 4
+    },
+    {
+      "start": 3840,
+      "anchors": 320,
+      "cases": 940,
+      "families": 1024,
+      "nodes": 940,
+      "probes": 0,
+      "tails": 32
+    },
+    {
+      "start": 4160,
+      "anchors": 320,
+      "cases": 1123,
+      "families": 1154,
+      "nodes": 1123,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 4480,
+      "anchors": 320,
+      "cases": 1265,
+      "families": 1266,
+      "nodes": 1265,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 4800,
+      "anchors": 320,
+      "cases": 1174,
+      "families": 1184,
+      "nodes": 1174,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 5120,
+      "anchors": 320,
+      "cases": 1075,
+      "families": 1113,
+      "nodes": 1075,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 5440,
+      "anchors": 320,
+      "cases": 1085,
+      "families": 1091,
+      "nodes": 1085,
+      "probes": 0,
+      "tails": 105
+    },
+    {
+      "start": 5760,
+      "anchors": 320,
+      "cases": 857,
+      "families": 872,
+      "nodes": 857,
+      "probes": 0,
+      "tails": 51
+    },
+    {
+      "start": 6080,
+      "anchors": 320,
+      "cases": 918,
+      "families": 949,
+      "nodes": 918,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 6400,
+      "anchors": 320,
+      "cases": 798,
+      "families": 805,
+      "nodes": 798,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 6720,
+      "anchors": 320,
+      "cases": 786,
+      "families": 795,
+      "nodes": 786,
+      "probes": 0,
+      "tails": 0
+    },
+    {
+      "start": 7040,
+      "anchors": 320,
+      "cases": 728,
+      "families": 736,
+      "nodes": 728,
+      "probes": 0,
+      "tails": 43
+    },
+    {
+      "start": 7360,
+      "anchors": 320,
+      "cases": 661,
+      "families": 691,
+      "nodes": 662,
+      "probes": 2,
+      "tails": 175
+    },
+    {
+      "start": 7680,
+      "anchors": 320,
+      "cases": 532,
+      "families": 551,
+      "nodes": 532,
+      "probes": 0,
+      "tails": 26
+    },
+    {
+      "start": 8000,
+      "anchors": 47,
+      "cases": 56,
+      "families": 56,
+      "nodes": 56,
+      "probes": 0,
+      "tails": 2
+    }
+  ]
+}

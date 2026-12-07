@@ -1,0 +1,126 @@
+name: W101 N55 anchors, N98 scale-49 square and its arithmetic obstruction
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-network-squares-lean.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  kernel:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: Retire the superseded seventeen-declaration run only while queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/47627397647"
+          state=$(gh api "$endpoint" --jq .status)
+          if [[ "$state" == queued ]]; then
+            gh api --method POST "$endpoint/cancel" || gh api "$endpoint" --jq .status
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7dc2f6253a6d6fc467f662d0f5c3786e471d6448
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean
+            /research/math-fleet/workers/w101/packing/n98-residual/Scale49Residual.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 8828456d7b93b32ab7a277bc46a7f58009acc619
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+            /proofs/mo-314229.R1.H1.lean
+      - name: Check seventeen positive squares against the registered tiling predicate
+        run: |
+          set -euo pipefail
+          src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
+          top="$PWD"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = 7dc2f6253a6d6fc467f662d0f5c3786e471d6448
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          sha256sum "$top/work/research/math-fleet/workers/w101/packing/n98-residual/Scale49Residual.lean" | tee -a results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 8828456d7b93b32ab7a277bc46a7f58009acc619
+          test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements" "$mods/OMAReductions" "$mods/OMARegistered"
+          cp "$top/upstream/proofs/mo-314229.R1.H1.lean" "$mods/OMARegistered/PriorH1.lean"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/upstream/reductions/mo-314229.R1.lean" "$mods/OMAReductions/R_mo_314229_R1.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
+            lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
+          done
+          { printf '%s\n' 'import OMARegistered.PriorH1'; cat "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean"; } > "$mods/VerifyPositive.lean"
+          cp "$mods/VerifyPositive.lean" ../results/input.lean
+          printf 'lean --root=%s %s/VerifyPositive.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          rc=0
+          lean --root="$mods" "$mods/VerifyPositive.lean" > ../results/stdout 2>&1 || rc=$?
+          cat ../results/stdout
+          echo "$rc" | tee ../results/exit
+          test "$rc" = 0
+          cp "$top/work/research/math-fleet/workers/w101/packing/n98-residual/Scale49Residual.lean" "$mods/Scale49Residual.lean"
+          cp "$mods/Scale49Residual.lean" ../results/Scale49Residual.lean
+          printf 'lean --root=%s %s/Scale49Residual.lean\n' "$mods" "$mods" | tee -a ../results/command.txt
+          rc=0
+          lean --root="$mods" "$mods/Scale49Residual.lean" > ../results/arithmetic.stdout 2>&1 || rc=$?
+          cat ../results/arithmetic.stdout
+          echo "$rc" | tee ../results/arithmetic.exit
+          test "$rc" = 0
+          python3 - <<'PY'
+          from pathlib import Path
+          names = ["W101N55Anchors.I40001c000d1060.tiles","W101N55Anchors.I3c33021100c911.tiles","W101N55Anchors.I3c4b021100c90b.tiles","W101N55Anchors.I59c88083041215.tiles","W101N55Anchors.I20003010c04c40.tiles","W101N55Anchors.I20003020a04c20.tiles","W101N55Anchors.I59d08043041113.tiles","W101N55Anchors.I5a91880442304e.tiles","W101N55Anchors.I71618209009902.tiles","W101N55Anchors.I8006010a12420.tiles","W101N55Anchors.I71918209009901.tiles","W101N55Anchors.I7ae00102848523.tiles","W101N55Anchors.I101858d4.tiles","W101N55Anchors.I7ae001030444a3.tiles","W101N55Anchors.I4509910.tiles","W101N55Anchors.I8189958.tiles","W101Scale49Square.tiles"]
+          expected = {f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names}
+          output = Path("../results/stdout").read_text().splitlines()
+          assert len(output) == len(expected) == 17 and set(output) == expected, output
+          import re
+          arithmetic = Path("../results/arithmetic.stdout").read_text().splitlines()
+          names = {"W101.Scale49Residual.no_two_squares", "W101.Scale49Residual.complement_needs_three"}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = set()
+          for line in arithmetic:
+              row = re.fullmatch(r"\x27([^\x27]+)\x27 depends on axioms: \[([^\]]*)\]", line)
+              assert row and row[1] in names and set(row[2].split(", ")) <= allowed, line
+              found.add(row[1])
+          assert len(arithmetic) == len(found) == 2, arithmetic
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-n55-n98-squares-and-arithmetic-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

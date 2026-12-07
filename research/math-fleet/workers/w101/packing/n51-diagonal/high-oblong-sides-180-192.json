@@ -1,0 +1,49 @@
+{
+  "question": "Integer square tiled by any subset of distinct k by k+1 tiles with 35 <= k <= 120, either orientation.",
+  "source": "57a6845260beb12713d78dc701adb3f775f93ff7",
+  "previous": {
+    "through": 178,
+    "receipt": "ebc371aa729ef9657de093bc02c2ee498e013192"
+  },
+  "replay": "node high_oblong_valley_search.mjs SIDE 35 120 4000000",
+  "rows": [
+    {
+      "side": 180,
+      "status": "excluded",
+      "visits": 485287
+    },
+    {
+      "side": 182,
+      "status": "excluded",
+      "visits": 473006
+    },
+    {
+      "side": 184,
+      "status": "excluded",
+      "visits": 585486
+    },
+    {
+      "side": 186,
+      "status": "excluded",
+      "visits": 688248
+    },
+    {
+      "side": 188,
+      "status": "excluded",
+      "visits": 893802
+    },
+    {
+      "side": 190,
+      "status": "excluded",
+      "visits": 1292460
+    },
+    {
+      "side": 192,
+      "status": "excluded",
+      "visits": 1270479
+    }
+  ],
+  "totalVisits": 5688768,
+  "conclusion": "No side below 194 can occur. Odd square sides have odd area while every oblong has even area. The previous receipt covers all lesser even sides. No claim about greater even sides or other label ranges.",
+  "method": "A tile at the leftmost lowest cell of any locally lowest flat skyline must start at that cell. Search the valley with fewest geometrically legal tiles. Slits strictly between 0 and 35 cannot subsequently be filled. Widths below 70 at distinct such valleys each require their entire width be the width of one distinct tile. For top gaps below 70, every column with the same top deficit needs a tile of the full gap height. The number of required distinct such tiles is bounded below by the total span that width <=h+1 can cover, treating disjoint row intervals separately. Independently require a cardinally sufficient distinct-label matching in both axes, allowing extra combinations outside the geometry. The final area bitset is only a necessary test. All search budgets strictly exceed the actual visit counts."
+}

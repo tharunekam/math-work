@@ -1,0 +1,62 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -278,6 +278,7 @@
+   }
+   bool chooseGap(std::uint64_t sums, Gap &best) const {
+     for (std::size_t id=0; id<boards.size(); ++id) {
++      if (harvest && id!=0) continue;
+       const auto &b = boards[id];
+       const int level = *std::min_element(b.height.begin(), b.height.begin()+b.side);
+       if (level == b.side) continue;
+@@ -300,11 +301,11 @@
+     if (found || stopped) return;
+     if (!resuming && nodes >= budget) { next=path; stopped=true; return; }
+     ++nodes;
+-    if (harvest && std::all_of(boards[0].height.begin(),boards[0].height.begin()+126,
+-                              [](int level){return level==126;})) {
++    if (harvest && std::all_of(boards[0].height.begin(),boards[0].height.begin()+boards[0].side,
++                              [&](int level){return level==boards[0].side;})) {
+       const Mask used=((Mask{1}<<51)-1)^left;
+       if (harvested.insert(used).second) {
+-        std::cout<<"square "<<std::hex<<used<<std::dec;
++        std::cout<<(boards[0].side==176?"square176 ":"square ")<<std::hex<<used<<std::dec;
+         for(const auto& p:placed) {
+           if(p.board!=0) {std::cerr<<"unexpected occupied second board\\n";std::exit(3);}
+           std::cout<<" "<<p.k<<","<<p.x<<","<<p.y<<","<<p.width<<","<<p.height;
+@@ -379,12 +380,13 @@
+   if(argc<4) { std::cerr<<"usage: skyline fixture|n51 first-corner budget [resume]\n";return 2; }
+   const bool fixture=std::string(argv[1])=="fixture";
+   const bool complement=std::string(argv[1])=="complement176";
+-  const bool harvest=std::string(argv[1])=="harvest126";
++  const bool paired176=std::string(argv[1])=="harvest176";
++  const bool harvest=std::string(argv[1])=="harvest126" || paired176;
+   const std::string mode=argv[1];
+   const bool generic=mode.starts_with("mask176-");
+   if(!fixture && !complement && !harvest && !generic && std::string(argv[1])!="n51") return 2;
+   const int first=std::stoi(argv[2]);
+-  Search s(fixture?std::vector<int>{16}:(complement||generic)?std::vector<int>{176}:std::vector<int>{126,176},std::stoull(argv[3]),first);
++  Search s(fixture?std::vector<int>{16}:(complement||generic)?std::vector<int>{176}:paired176?std::vector<int>{176,126}:std::vector<int>{126,176},std::stoull(argv[3]),first);
+   Mask mask=fixture?0:complement?Mask{0x37a7cfcfc1404}:(Mask{1}<<51)-1;
+   if (generic) {
+     mask=std::stoull(mode.substr(8),nullptr,16);
+@@ -402,6 +404,20 @@
+     while(std::getline(in,token,',')) s.fixedPrefix.push_back(std::stoi(token));
+     if (s.restart.size()<s.fixedPrefix.size() ||
+         !std::equal(s.fixedPrefix.begin(),s.fixedPrefix.end(),s.restart.begin())) return 2;
++  }
++  if (paired176) {
++    const int n=first,m=88-n;
++    if(n<45 || n>51) return 2;
++    int x=0;
++    for(const Move t:std::array<Move,4>{{{n,n+1,n,0},{n-1,n-1,n,0},
++                                         {m-1,m-1,m,0},{m,m+1,m,0}}}) {
++      std::fill_n(s.boards[0].height.begin()+x,t.width,t.height);
++      s.placed.push_back({0,t.k,x,0,t.width,t.height});
++      mask &= ~(Mask{1}<<(t.k-1));
++      x+=t.width;
++    }
++    if(x!=176)return 2;
++    s.boards[0].firstCorner=n;
+   }
+   s.harvest=harvest;
+   s.dfs(mask,!s.restart.empty());

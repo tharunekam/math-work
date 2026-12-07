@@ -1,0 +1,96 @@
+{
+  "kind": "independent_hosted_artifact_review",
+  "target": "oeis-a353709",
+  "verdict": "verified_supporting_lemmas",
+  "workflow_run_id": 47260331682,
+  "job_id": 144797911513,
+  "artifact_id": 15805514353,
+  "evidence_commit": "ded12808a3e348a70f9dd7802f84a9f966a7c4a2",
+  "archive": {
+    "bytes": 17017,
+    "sha256": "f1e79df5f1513202c6aaca1249dbc71f5e6591ced56f62eba5a296a60c2026fc",
+    "member_count": 20,
+    "all_crcs_valid": true,
+    "unique_names": true,
+    "member_sizes_and_sha256_match_manifest": true,
+    "extracted_files_byte_identical": true
+  },
+  "source": {
+    "bytes": 12107,
+    "sha256": "de3ff5486e081fd162d0f17846f185ea27bc818d71d34ff3bc02959b6ca94cb4",
+    "matches_manifest_and_frozen_source": true
+  },
+  "audit": {
+    "bytes": 12354,
+    "sha256": "441bb3a5985dd562c4a5518ff3c14eebcff02ecd8f553d10f4c123016a724daa",
+    "matches_original_plus_four_expected_commands": true
+  },
+  "environment": {
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "canonical_statement_sha256": "19e0fff5e5c7f237ad21f59192426bed6086309b1e37b2a6d7e1ad586ea2e877",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "manifest_package_pins_matched": 9
+  },
+  "compiler_rc": 0,
+  "research_runner_rc": 0,
+  "stderr_bytes": 0,
+  "real_lean_diagnostics": {
+    "information": 4,
+    "warning": 3,
+    "error": 0,
+    "warnings": [
+      {
+        "line": 254,
+        "kind": "linter.unusedSimpArgs"
+      },
+      {
+        "line": 298,
+        "kind": "linter.unreachableTactic"
+      },
+      {
+        "line": 298,
+        "kind": "linter.unusedTactic"
+      }
+    ]
+  },
+  "declarations": [
+    {
+      "name": "OMA.A353709PrefixCover.lag_three_missing_bit",
+      "type": "OMA.A353709PrefixCover.lag_three_missing_bit (t j : ℕ) (h0 : (OMA.S_oeis_a353709.a t).testBit j = false)\n  (h1 : (OMA.S_oeis_a353709.a (t + 1)).testBit j = false) (h2 : (OMA.S_oeis_a353709.a (t + 2)).testBit j = false) :\n  OMA.S_oeis_a353709.a (t + 3) ≤ OMA.S_oeis_a353709.a t ||| 2 ^ j",
+      "type_report_line": 307,
+      "axiom_report_line": 308,
+      "transitive_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "OMA.A353709PrefixCover.fresh_power_predecessor_partition",
+      "type": "OMA.A353709PrefixCover.fresh_power_predecessor_partition (t k : ℕ) (h0 : OMA.S_oeis_a353709.a t < 2 ^ k)\n  (h1 : OMA.S_oeis_a353709.a (t + 1) < 2 ^ k) (h2 : OMA.S_oeis_a353709.a (t + 2) < 2 ^ k)\n  (h3 : 2 ^ k ≤ OMA.S_oeis_a353709.a (t + 3)) :\n  OMA.S_oeis_a353709.a t ||| OMA.S_oeis_a353709.a (t + 1) ||| OMA.S_oeis_a353709.a (t + 2) = 2 ^ k - 1",
+      "type_report_line": 309,
+      "axiom_report_line": 310,
+      "transitive_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "checker_input_sha256": {
+    "research-run.sh": "e5e93b310b8def5bd17d128932433822ffc21bd39a18b79039cbad8693211c5a",
+    "research-receipt.py": "6d68de926c931c3c1a12f2cb657b38535ba8c2bfdab66c28803a05a77971133b",
+    "make-audit.py": "c3e7e8feef0d854681f5bb24ed18640d40c7fcad908373468ab3cd4aa93fedad",
+    "manifest.json": "1c4b491cda5ab4034a04a030b71197c8d9c9422d1ceaffa673dc91c236c2694a"
+  },
+  "receipt_replay": {
+    "fresh_temp_copy": true,
+    "generated_receipt_rc": 0,
+    "byte_identical_to_hosted_receipt": true,
+    "sha256": "8b0e46bf32a6595263a410b375e030fd6e505069f71bddc37b4b437e30ec4b71"
+  },
+  "full_root_accepted": false,
+  "official_tools_check_sh_run": false,
+  "lean_rerun_during_review": false,
+  "scope": "Lean checked two conditional theorems about the canonical sequence. The separately built registered statement retains its original sorry in main : Function.Bijective a. Both audited theorems have transitive axiom sets excluding sorryAx. Surjectivity and the full permutation conjecture remain open in this evidence."
+}

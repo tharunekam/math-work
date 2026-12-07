@@ -1,0 +1,15 @@
+# Label assignments on fixed separation graphs
+
+The twelve 198-square inventories and their coordinate hints are the original inputs frozen in commit aced1bd83663290fd1db98a4747826aecf112f8a. The models select one separating direction for every unordered pair of slots. Each resulting axis graph is acyclic. Labels can move among slots, and every oblong can rotate independently. These models describe a restricted family of physical packings.
+
+For an assignment of labels and orientations, put each slot at the two longest predecessor-path distances. This gives the minimum possible bounding dimensions for the selected graph. When both dimensions are at most 198, the reconstruction is checked cell by cell against the original inventory. Its exact area is 198².
+
+Write rᵢ for the horizontal rotation bit. A maximal horizontal path with base sum K requires Σrᵢ≤198−K. A vertical path requires Σ(1−rᵢ)≤198−K. All maximal paths whose maximum possible dimension exceeds 198 are enumerated. The orientation solver propagates forced bits and branches on the remaining unsatisfied inequalities. This decides the orientation question for a given label assignment. A longest path using just the short sides can already exclude an assignment.
+
+Any nonnegative integer weights on these paths yield a necessary inequality for every assignment of labels to the slots. Let hᵢ and vᵢ be the horizontal and vertical weights of paths using slot i. The combined lower bound is Σ(hᵢ+vᵢ)kᵢ+Σ min(hᵢ,vᵢ). It cannot exceed 198 times the sum of the path weights. The extractor traces unit-propagation conflicts to weighted paths. The independent BigInt verifier reconstructs every coefficient, checks every graph edge, and verifies the exact integer violation against its recorded example. These weighted inequalities guide a separate permutation search.
+
+The finite-radius search permits every one-use label assignment with |kᵢ−aᵢ|≤r, where aᵢ is the hint's label at slot i. At each partial assignment, every unused slot is given its smallest remaining compatible label for a lower bound. A failed path or verified weighted inequality prunes the prefix. All surviving complete labelings receive the exact orientation decision. A status of exhausted applies to the recorded graph and radius. Partial searches preserve their actual budgets and visits.
+
+All three graph constructions reconstruct each of the 22 known 102-square controls. Eleven deliberately interchanged assignments recover the physical square through a single transposition. Another 240 small graph/side controls compare the orientation decision with independent enumeration of the rotation bits. The banded permutation counter and minimum-cost dynamic programs agree with 80 explicit small permutation controls. The 198-square search has yet to produce a complete witness.
+
+Run `node verify.mjs` from this directory to rebuild the path certificates and finite-radius exclusions. The pure functions were executed in V8. The native file-reading wrapper awaits the executor reconnection.

@@ -1,0 +1,11 @@
+# Finite cubic construction with unrestricted terminal index
+
+Fix only the leading coefficient \(s_2>0\) of the output index \(S=s_0+s_1X+s_2X^2\), with the convention \(s_0\ge0\). In the genuine cubic plateau case the input centered numerator is \(R=r_0+r_1X+r_3X^3\), \(r_0>0\). The [inverse construction](inverse-output-construction.md) shows that \(s_1>0\), that each nonconstant \(r_i\) is even, and that the high digit group \(B_4=5s_2^2\) determines finitely many triples of the heading coefficient, input leading digit and signed value \(E_4\). Since \(r_1r_3=-4E_4\), all \(r_1,r_3\) are thereby determined, including both permitted signs. Integrality of \(E_2=-r_1^2/8\) and \(E_3=-r_0r_3/4\) forces both to be divisible by four.
+
+For each of the ten starting digits at group 2, decode \(E_2\) exactly, obtaining \(B_2\) and the digit entering group 3. If \(B_2/5\) is integral, set \(W=B_2/5-s_2\). The required coefficient equation is
+\[
+ s_1^2+2s_0s_2=W.
+\]
+Thus every possible positive \(s_1\) belongs to a square-root residue class modulo \(2s_2\) and satisfies \(s_1^2\le W\). Testing the finite range and these residue classes gives all possible terminal indices \(s_0\), without an upper bound on \(s_0\) as input to the construction. At \(B_3=10s_1s_2\), every signed path connecting the two previously fixed seam digits gives a candidate \(r_0=-4E_3/r_3\). Keep positive odd integers, check each possible units digit against \(E_0=(9-8a_0-r_0^2)/8\) and \(B_0=5s_0(s_0+1)\), then check \(E_1=-r_0r_1/4\) and \(B_1=5(2s_0+1)s_1\), including their common seam. These equations exhaust the cubic square identity.
+
+For \(1\le s_2\le600\), the search covered every \(s_0\ge2001\), with all other coefficients unrestricted. It tested 3,739,928 square-congruence solutions, the largest terminal index being 429,757,677. Of these, 84,940 passed the unsigned middle digit tests and none passed the complete equations. The [separate all-shift calculation](primitive-cubic-construction.md) covers \(s_0\le2000\). Together these results exclude this cubic shape at the specified leading coefficients with arbitrary terminal value. [Exact program](cubic_leading_only.py) · [Receipt](cubic-leading-only.json)

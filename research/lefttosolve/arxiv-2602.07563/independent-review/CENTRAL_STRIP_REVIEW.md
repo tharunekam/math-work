@@ -1,0 +1,11 @@
+# Independent check of the dimension-uniform complex strip
+
+I reviewed the central strip argument at source SHA-256 `b1b5c44684af43e7b2a94edbf506c94522fac2b41f91161c0a340b52854cd5d1` against the stated quantitative cumulant and variance bounds, and found no gap. This is a mathematical review, not a Lean verdict.
+
+Let \(L=\log k\) and let \(p\) be the largest even integer at most \(L/(1000\log L)\). Since \(20p\log(1000(p+1))/L\to 1/50<1/32\), the stated normalized cumulant bounds hold throughout \(3\le j\le p\): the exponent is at most \(1-15j/32\le-j/10\) for every such \(j\). The moment-cumulant formula identifies every Taylor coefficient through degree \(p\), even though no bound on higher cumulants is needed.
+
+On the circle \(|t|=\sqrt p\) the higher cumulant polynomial is \(o(1)\) uniformly by summing \((k^{-1/10}\sqrt p)^j/j!\). Hence \(|e^{K(t)}|\le e^{p/2+1}\). Evenness of \(p\) permits a Cauchy estimate of the positive absolute \(p\)-th moment. On the imaginary segment \(|y|\le\sqrt p/10\), the integral remainder of \(e^{iyU}\) is bounded by \(|yU|^p/p!\), and the entire comparison function has Cauchy remainder bounded by \(e^{p/2+1}10^{-p}/(1-1/10)\). Their sum is negligible compared to \(e^{-p/200-1}\), the lower bound for the Gaussian comparison.
+
+The uniform exponential comparison in the real direction correctly centers **after** applying the Gamma domination, rather than claiming stochastic domination of the centered variable. Condition on a finite queue path and pad its at most \(2k\) independent holding times with extra unit-mean exponentials; their scales are at most one. Thus \(Y\preceq\Gamma(2k,1)\) and \(EY\le2k\). For \(x\ge0\), bounding \((1-2x)^{-2k}\) gives \(Ee^{2xW}\le e^{5k|x|}\) for all sufficiently small \(x\); for \(x<0\), \(Y\ge0\) directly yields \(Ee^{2xW}\le e^{4k|x|}\).
+
+On \(|W|\le k^{3/4}\) the tilt error is \(k^{-1/4+o(1)}\). The high even moment bounds the complementary probability by \(\exp[-(1/4-o(1))pL]\). Cauchy–Schwarz then costs at most \(e^{pL/40}\), leaving exponent \(-(1/8-1/40-o(1))pL\). Both terms are \(o(e^{-p/200})\) since \(p=o(L)\). The frequency and real tilt therefore stay in the zero-free region simultaneously, uniformly over all viable board dimensions. The bounds cover the displayed rectangle only; they do not establish zero-freeness throughout the original unit disk.

@@ -1,0 +1,53 @@
+name: W101 coordinates for the signed 48-piece complement
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-signed-h2-boundary-search.yml'
+permissions:
+  contents: read
+jobs:
+  coordinates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c08e1c3ea32f451a2691b7b6d6a92dea8fc79bf1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/signed_boundary_cpsat.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/signed-h2-boundary-candidate-tables.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/N48-55-positive-catalogue.json
+      - name: Check one real board and search the 140-square complement
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/solver"
+          export PATH="$RUNNER_TEMP/solver/bin:$PATH"
+          python -m pip install --disable-pip-version-check --only-binary=:all: ortools==9.15.6755
+          cd research/math-fleet/workers/w101/packing/n51-diagonal
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          out="$GITHUB_WORKSPACE/results"
+          git rev-parse HEAD | tee "$out/source.sha"
+          sha256sum signed_boundary_cpsat.py signed-h2-boundary-candidate-tables.json | tee "$out/input.sha256"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          boards=json.loads(Path("N48-55-positive-catalogue.json").read_text())
+          key="fa8017e10c3c"
+          Path("control.json").write_text(json.dumps([{"side":140,"tiles":boards["geometry"][key]}]))
+          PY
+          python signed_boundary_cpsat.py signed-h2-boundary-candidate-tables.json --control control.json --seconds 45 --workers 1 | tee "$out/control.json"
+          for seed in 44531 44533; do
+            python signed_boundary_cpsat.py signed-h2-boundary-candidate-tables.json --seconds 480 --workers 3 --seed "$seed" | tee "$out/h2-$seed.json"
+            if python -c 'import json,sys; exit(0 if json.load(open(sys.argv[1]))["status"] in ("OPTIMAL","FEASIBLE","INFEASIBLE") else 1)' "$out/h2-$seed.json"; then
+              break
+            fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-signed-h2-coordinate-search
+          path: results
+          retention-days: 28
