@@ -211,7 +211,26 @@ function shrinkRows(rows,n,j,extra,auto,local=false) {
         console.error('Class '+id+': factor unavailable or timed out; using explicit prime hints');
       }
     }
-    const {f,matrix,scale}=shrinkCover(f0,[...primes].sort(sortInts));
+    let {f,matrix,scale}=shrinkCover(f0,[...primes].sort(sortInts));
+    // A further p-dilation with square division at least p^4 forces p^4 to divide I.
+    // Here I=3 w^2. Its fourth-power prime divisors may survive with B already 1.
+    const [c0,c1,c2,c3,c4]=f;
+    const I=12n*c4*c0-3n*c3*c1+c2*c2, w=integerSqrt(I/3n);
+    if (I!==3n*w*w) throw Error('unexpected quartic invariant');
+    if (auto && w>1n) {
+      let additional=[];
+      try {
+        const got=execFileSync('factor',[String(w)],{encoding:'utf8',timeout:15000});
+        additional=[...new Set(got.trim().split(':')[1].trim().split(/\s+/))]
+          .filter(x=>x && valuation(I,BigInt(x))>=4).map(BigInt).sort(sortInts);
+      } catch (error) {
+        console.error('Class '+id+': invariant factorization timed out; keeping verified initial model');
+      }
+      if (additional.length) {
+        const step=shrinkCover(f,additional), [h,k,l,o]=step.matrix, [u,v,x,y]=matrix;
+        f=step.f; matrix=[u*h+v*l,u*k+v*o,x*h+y*l,x*k+y*o]; scale*=step.scale;
+      }
+    }
     const cov=verifyCovariants(n,j,f.slice().reverse().map(String));
     const g=cov.G.slice().reverse().map(BigInt), b=BigInt(cov.B);
     checkTransport(f0,g0,b0,f,g,b,matrix,scale);
