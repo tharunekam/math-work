@@ -12,7 +12,7 @@ The third condition is Bourgain's *mild arithmetic Kakeya conjecture*, equation 
 
     g(n) ≪ h(n)^2 log(n) / n.
 
-This estimate transfers near-linear growth. Substituting the current n^{4/3}-scale upper bound for h(n) does not improve the published all-integer upper bound. The prime number theorem is used only to estimate the weight of a dyadic interval of primes. The finite statements keep this weight explicit.
+This estimate transfers near-linear growth. Substituting the current n^{4/3}-scale upper bound for h(n) does not improve the published all-integer upper bound. The prime number theorem supplies the displayed sharp dyadic asymptotic. Elementary Chebyshev bounds suffice for the order-of-magnitude transfer, as shown below. The finite statements keep the prime weight explicit.
 
 ## Weighted finite converse
 
@@ -35,17 +35,51 @@ The following argument proves 2 ⇒ 1 quantitatively, without invoking the mild 
 
 A prime r∈(n/2,n] occurs in λD with probability |D|/(q−1), because the directions D give distinct nonzero residues modulo q. When it occurs, there is a unique preimage d. Conditional on λ, the representative u_r∈[0,q−1] of λx_d+s is uniform; retain r if u_r<r. Because r<q, its conditional retention probability is r/q. The expected number retained is |D|S_n/[q(q−1)].
 
-Use CRT to align the retained primes just as in the weighted converse. Every hit in the H slots has a relative position y=u_r+jr for some j<k. Therefore its residue modulo q belongs to λA+s. Each residue modulo q occurs at most ceil(H/q) times among the H slots. Prime matching supplies different slots for the retained primes, so their number is at most ceil(H/q)|A|. Taking expectations gives
+Use CRT to align the retained primes just as in the weighted converse. Every hit in the H slots has a relative position y=u_r+jr for some j<k. Therefore its residue modulo q belongs to λA+s. Prime matching supplies distinct slots for the retained primes. For fixed λ,s, their number is bounded by the actual slot capacity
 
-    |D| S_n ≤ q(q−1) ceil(H/q) |A|.
+    C(λ,s) = #{0≤y<H : y modulo q belongs to λA+s}.
+
+For fixed λ and each slot y, precisely |A| shifts s satisfy the membership condition. Summing first over y gives ∑_s C(λ,s)=H|A|. Taking expectations in the pointwise matching estimate proves the exact finite inequality
+
+    |D| S_n ≤ (q−1) H |A|.
 
 Hence the integer
-    b = ceil( q(q−1)ceil(H/q) / S_n )
+
+    b = ceil((q−1)H / S_n)
+
 is a valid expansion constant simultaneously for all D and A. The disjoint Hall blocks of length kn from ArithmeticKakeya.md now give
 
     g(n) ≤ kn b.
 
-Bertrand's postulate gives q<2n and the same postulate gives H≫n through a prime in (n/2,n]. Consequently k≪H/n, ceil(H/q)≪H/n and b≪(H/n)log n, proving the claimed prime-to-all estimate.
+Bertrand's postulate gives q<2n and H≫n through a prime in (n/2,n]. Consequently k≪H/n and b≪(H/n)log n, proving the claimed prime-to-all estimate.
+
+More generally take a fixed θ between 0 and 1, restrict to primes θn<p≤n, set k=ceil(H/(θn)), and write S(θ)=∑_{θn<p≤n}p. The same proof gives g(n)≤nk ceil((q−1)H/S(θ)). By the prime number theorem, one may choose q=(1+o(1))n and S(θ)∼(1−θ²)n²/(2log n).
+
+Here H/n→∞ already follows from the weighted finite converse and Green–Ruzsa, Theorem 1.7 (published numbering). Otherwise H≤Cn on a subsequence, so for fixed sufficiently large k≥2C the weighted converse would give K_k(n)≫_C n/log n there, whereas Theorem 1.7 gives K_k(n)≤n^{1−ε_k} eventually for some ε_k>0. Thus both integer roundings cost a factor 1+o(1). Minimizing 2/[θ(1−θ²)] at θ=1/√3 yields the explicit asymptotic transfer
+
+    g(n) ≤ (3√3+o(1)) h(n)² log n / n.
+
+This constant optimizes the displayed single-band argument with a fixed cutoff θ.
+
+## Deterministic alignment from slightly longer progressions
+
+Let P be any nonempty subset of the primes ≤n and let r₀=min P. With n<q<2n prime, set
+
+    k = ceil((H+q)/r₀),    b = ceil((q−1)H/(q |P|)).
+
+Every set A⊂F_q carrying k-term progressions in each direction in D⊆[1,n] satisfies |D|≤b|A|. In particular g(n)≤nkb.
+
+Indeed, fix λ≠0 and s. For each r∈P∩λD, the transformed progression starts at a representative 0≤a<q. Let t₀=ceil((q−a)/r) and u=a+t₀r−q. Then 0≤u<r. Use CRT to choose z so that z+u is divisible by r simultaneously for these primes. A hit at slot y<H then has y=u+jr for some j≥0 and
+
+    (t₀+j)r=q−a+y<q+H≤kr.
+
+Thus t₀+j<k, so every such slot y reduces into λA+s. Matching bounds the cardinality of P∩λD by the slot capacity C(λ,s) for every λ and s. The mean over s equals H|A|/q, while the mean of |P∩λD| over λ equals |P||D|/(q−1). This proves q|P||D|≤(q−1)H|A| and the displayed finite estimate.
+
+For P consisting of the primes θn<p≤n, PNT gives |P|∼(1−θ)n/log n, and one can take q∼n. As H/n→∞, the additive q in the progression length and the ceiling on b cost a factor 1+o(1). The estimate is g(n)≤(1/[θ(1−θ)]+o(1))H²log n/n, hence
+
+    g(n) ≤ (4+o(1)) h(n)² log n / n
+
+at θ=1/2. The earlier weighted estimate uses shorter progressions at finite n. The deterministic estimate has the stronger displayed asymptotic coefficient.
 
 ## Sources and scope
 
@@ -56,3 +90,7 @@ Green–Ruzsa, Proposition 4.1, already connects arbitrary prime multiple unions
 - Chen and Korsky, *Improved Bounds for Distinct Multiples in Intervals*, especially Appendix A. https://arxiv.org/html/2607.26450v2
 - The Erdős 711 discussion and its 2025 geometric heuristic. https://www.erdosproblems.com/forum/thread/711
 - The corresponding prime matching function appears in Erdős 860. https://www.erdosproblems.com/860
+
+## Elementary prime density estimate
+
+The order estimate also follows from elementary two-sided Chebyshev bounds. Fix a,A>0 with a x/log x≤π(x)≤A x/log x for large x. Choose c>0 such that 2Ac<a/2. For large n, π(cn)≤2Ac n/log n, so [cn,n] contains at least (a/2)n/log n primes, each at least cn. Their total weight is at least (ac/2)n²/log n. Use k=ceil(H/(cn)) in the same affine argument to obtain g(n)≪H² log n/n. The sharper dyadic asymptotic with coefficient 3/8 uses the prime number theorem.
