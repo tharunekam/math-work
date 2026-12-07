@@ -4,6 +4,8 @@ Let $A$ be an $n$-point one-separated planar set of diameter $D\ge160$ with $n\g
 
 Every diameter minimizer of cardinality $n\ge2$ satisfies the stated population inequality. For each $R<D/2$, every translate of the unit triangular lattice has fewer than $n$ sites in a closed radius-$R$ disk. Otherwise $n$ such sites, rescaled by the reciprocal of their minimum separation if needed, would improve the minimum diameter. Averaging over a lattice fundamental cell gives $2\pi R^2/\sqrt3\le n-1$. Let $R\uparrow D/2$. For these minimizers $D\to\infty$ with $n$, since disjoint open radius-$1/2$ disks around their sites lie in a disk of radius $D+1/2$. The tolerance therefore vanishes with cardinality. All counts below concern finite sets, and $D\ge160$ and the stated population bound guarantee $n\ge3$.
 
+For canonical optimizers it suffices that $n\ge23801$. Indeed the pinned finite density upper bound is $n\le [\pi/(2\sqrt3)](D+2)^2$. The elementary rational inequalities $\pi<3.1416$ and $\sqrt3>1.73205$ give $162^2\pi/(2\sqrt3)<23801$, hence $D\ge160$ at every stated cardinality.
+
 ## Disk intersections and the edge count
 
 Take $r=1/\sqrt3$. Let $L(s)$ denote the overlap area of two disks of radius $r$ with center separation $s$. For $0\le s\le2r$,
@@ -53,6 +55,20 @@ If $E_\delta\le2n$, (1) would imply $D\Delta(\delta)\le2+2/(\sqrt3 D)$. Thus $E_
 $$
  \limsup D\,a(A)\le2\sqrt3 .
 $$
+The same argument gives a positive density of disjoint triangles for every $C>2\sqrt3$. If $t_C(A)$ is the maximum number of vertex-disjoint triangles with all sides at most $1+C/D$, the deletion bound and (1) give
+$$
+ \liminf \frac{t_C(A)}n\ge \frac{1-2\sqrt3/C}{9}.
+$$
+If instead $\delta\to0$ with $D\delta\to\infty$, the same calculation gives $\liminf t/n\ge1/9$ for the corresponding short-edge graph. These statements follow from $\Delta(\delta)/\delta\to1/\sqrt3$ by continuity of the integrand.
+
 This bound permits $a(A)>0$ at every cardinality. The positive result for the original problem would require $a(A)=0$ eventually for every optimizer.
 
-Mingyu Jeong's December 2026 preprint on Erdős 103 studies the same diameter minimizers. Its Theorem 8 counts sites with six near neighbors using fixed radial tolerances $1/10$ and $1/7$. The calculation above uses a global count of disk intersections to obtain vertex-disjoint triangles at tolerance proportional to $1/D$. No historical priority is asserted. [Jeong, Theorem 8](https://hexagonmath.org/pdf/2612.00324v1#page=21)
+Mingyu Jeong's December 2026 preprint on Erdős 103 studies the same diameter minimizers. Its Theorem 8 counts sites with six near neighbors using fixed radial tolerances $1/10$ and $1/7$. The calculation above uses a global count of disk intersections to obtain vertex-disjoint triangles at tolerance proportional to $1/D$. Its Theorem 9 gives at least $3n-1425D$ edges of length at most $1.1$ in every such optimizer. [Jeong, Theorems 8–9](https://hexagonmath.org/pdf/2612.00324v1#page=22)
+
+## Limitation of the coarse population comparison
+
+Jeong's Theorem 1, equation (8), gives a one-separated set in a disk of diameter $T=2R$ with at least $\kappa T^2+(73/10000)T$ sites for $R\ge200000$, where $\kappa=\pi/(2\sqrt3)$. Taking this published construction as input, the inverse-diameter order is sharp for the class specified just by one-separation and $n\ge\kappa D^2$, even when the minimum separation is required to equal one. [Jeong, Theorem 1, equation (8)](https://hexagonmath.org/pdf/2612.00324v1#page=11)
+
+Dilate all its sites by $1+1/(300T)$. The new diameter is at most $T+1/300$, and the count is still at least $\kappa(T+1/300)^2$, since $2\kappa/300<73/10000$. Let $p,q$ attain the new minimum distance $m\ge1+1/(300T)$. Move only $p$ along $[p,q]$ by $m-1$ toward $q$. Its new distance to $q$ is one, and its distance to any other retained site is at least $m-(m-1)=1$. Convexity of the original hull keeps the diameter from increasing. Each triple contains two unmoved sites and therefore has a side of length at least $m$.
+
+For the resulting diameter $D$, the disjoint open radius-$1/2$ disks centered at the sites have union of diameter at most $D+1$. The isodiametric inequality gives $n\le(D+1)^2$, and $n\ge\kappa T^2$ then gives $D\ge\sqrt\kappa T-1\ge3T/4$ for large $T$. Thus $D\to\infty$, $n\ge\kappa D^2$, the minimum distance equals one, and $D a(A)\ge1/400$. These sets need not attain the global minimum diameter at their cardinalities. An eventual exact triangle theorem would therefore require information about the optimizers beyond this coarse population bound.
