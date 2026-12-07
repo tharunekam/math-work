@@ -23,7 +23,66 @@ def data : System := ⟨5,22737135905615809098996298515844248478792,[0x3213210,0
     ⟨[(4,-24),(10,4),(14,5),(121,1)],12,[(0,0)],[(13,[(1,5)]),(14,[(1,-5)]),(15,[(1,-3)]),(16,[(1,3)]),(17,[(1,-9)]),(18,[(1,15)]),(19,[(1,-11)]),(20,[(1,7)]),(21,[(1,-4)]),(25,[(1,1)]),(26,[(1,5)]),(27,[(1,10)]),(28,[(1,-7)]),(29,[(1,1)]),(30,[(1,8)]),(31,[(1,4)]),(32,[(1,8)]),(33,[(1,4)]),(34,[(1,-4)]),(35,[(1,-12)]),(12,[(4,96)]),(12,[(6,32)]),(12,[(10,-16)]),(12,[(14,-20)]),(12,[(25,-4)])]⟩
   ]⟩
 
-theorem checked : data.checkedAt 10=true := by decide +kernel
+private theorem minor0 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x3213210 = [(18,6),(27,-2)] := by decide +kernel
+
+private theorem minor1 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x4213210 = [(18,2),(30,2),(42,2),(45,-1),(63,-1),(66,-4),(99,1)] := by decide +kernel
+
+private theorem minor2 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5213210 = [(18,2),(30,2),(42,-4),(45,-1),(63,1),(66,2),(99,-1)] := by decide +kernel
+
+private theorem minor3 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6213210 = [(18,2),(30,-4),(42,2),(45,1),(63,-1),(66,2),(99,-1)] := by decide +kernel
+
+private theorem minor4 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5413210 = [(42,-4),(66,4),(70,-4),(98,2),(105,2),(110,4),(165,-2),(242,-2)] := by decide +kernel
+
+private theorem minor5 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6413210 = [(30,-2),(42,-2),(50,-2),(66,4),(70,2),(75,1),(98,-2),(110,2),(147,1),(154,2),(165,-1),(231,-1),(242,-2)] := by decide +kernel
+
+private theorem minor6 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7413210 = [(30,-2),(50,-2),(66,2),(70,4),(75,1),(105,-1),(154,-4),(231,1),(242,2),(363,-1)] := by decide +kernel
+
+private theorem minor7 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8413210 = [(30,2),(42,-4),(50,2),(66,2),(70,-2),(75,-1),(98,2),(105,1),(110,-2),(154,-2),(231,1),(242,2),(363,-1)] := by decide +kernel
+
+private theorem minor8 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8613210 = [(30,4),(42,-2),(50,-2),(66,-2),(70,2),(98,-2),(105,-1),(110,2),(147,1),(154,2),(165,-1),(242,-2),(363,1)] := by decide +kernel
+
+private theorem minor9 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6543210 = [(105,2),(147,-2),(165,-2),(175,-1),(231,2),(275,1),(343,1),(385,-1),(605,1),(847,-1)] := by decide +kernel
+
+private theorem minor10 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7543210 = [(105,2),(165,-2),(175,-1),(231,-2),(245,-1),(275,1),(363,2),(385,1),(539,1),(1331,-1)] := by decide +kernel
+
+private theorem minor11 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8643210 = [(75,2),(105,-2),(125,-1),(147,2),(165,-2),(231,-2),(343,-1),(363,2),(385,3),(1331,-1)] := by decide +kernel
+
+private theorem minor12 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x4214210 = [(18,-2),(30,4),(42,4),(50,-2),(70,4),(98,-2),(105,-2)] := by decide +kernel
+
+private theorem minor13 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5214210 = [(18,-2),(30,4),(42,2),(50,-2),(66,-2),(70,2),(99,1),(105,-1),(110,2),(154,-2),(165,-1)] := by decide +kernel
+
+private theorem minor14 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6214210 = [(18,-6),(27,1),(30,2),(42,4),(66,2),(70,-2),(98,2),(110,2),(147,-1),(154,-2),(165,-1)] := by decide +kernel
+
+private theorem minor15 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7214210 = [(18,-2),(30,-2),(42,4),(45,1),(66,2),(70,2),(98,-2),(105,-1),(110,-2),(154,2),(231,-1)] := by decide +kernel
+
+private theorem minor16 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x9214210 = [(18,-2),(30,4),(50,2),(63,1),(70,-4),(75,-1),(98,2),(147,-1)] := by decide +kernel
+
+private theorem minor17 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5414210 = [(66,-2),(70,-4),(110,2),(154,2),(165,1),(175,1),(275,-1)] := by decide +kernel
+
+private theorem minor18 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6414210 = [(18,-2),(30,-4),(42,4),(45,1),(50,2),(70,-4),(98,-2),(110,4),(245,1),(275,-1)] := by decide +kernel
+
+private theorem minor19 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7414210 = [(30,-4),(66,2),(70,4),(75,1),(110,-2),(154,-2),(175,-1),(385,1)] := by decide +kernel
+
+private theorem minor20 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8414210 = [(18,-2),(30,-4),(42,2),(45,1),(50,6),(66,2),(70,-2),(110,-2),(125,-1),(154,-2),(385,1)] := by decide +kernel
+
+private theorem minor21 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x9414210 = [(30,-2),(50,6),(70,-6),(105,1),(125,-1),(245,1)] := by decide +kernel
+
+private theorem minor22 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6514210 = [(18,-2),(30,-4),(42,2),(45,1),(50,2),(66,4),(70,-2),(110,2),(231,-1),(242,-2),(275,-1),(385,1)] := by decide +kernel
+
+private theorem minor23 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7514210 = [(30,-4),(66,4),(70,4),(75,1),(110,-2),(154,-2),(175,-1),(363,-1),(605,1)] := by decide +kernel
+
+private theorem minor24 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6424210 = [(27,-1),(45,1),(63,1),(105,-2),(147,1),(165,1),(245,1),(275,-1),(343,-1),(385,1)] := by decide +kernel
+
+private theorem minor25 : Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5415410 = [(110,8),(242,-2),(275,-2)] := by decide +kernel
+
+private theorem bank : data.codes.map (Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 data.palette data.word)) = [[(18,6),(27,-2)],[(18,2),(30,2),(42,2),(45,-1),(63,-1),(66,-4),(99,1)],[(18,2),(30,2),(42,-4),(45,-1),(63,1),(66,2),(99,-1)],[(18,2),(30,-4),(42,2),(45,1),(63,-1),(66,2),(99,-1)],[(42,-4),(66,4),(70,-4),(98,2),(105,2),(110,4),(165,-2),(242,-2)],[(30,-2),(42,-2),(50,-2),(66,4),(70,2),(75,1),(98,-2),(110,2),(147,1),(154,2),(165,-1),(231,-1),(242,-2)],[(30,-2),(50,-2),(66,2),(70,4),(75,1),(105,-1),(154,-4),(231,1),(242,2),(363,-1)],[(30,2),(42,-4),(50,2),(66,2),(70,-2),(75,-1),(98,2),(105,1),(110,-2),(154,-2),(231,1),(242,2),(363,-1)],[(30,4),(42,-2),(50,-2),(66,-2),(70,2),(98,-2),(105,-1),(110,2),(147,1),(154,2),(165,-1),(242,-2),(363,1)],[(105,2),(147,-2),(165,-2),(175,-1),(231,2),(275,1),(343,1),(385,-1),(605,1),(847,-1)],[(105,2),(165,-2),(175,-1),(231,-2),(245,-1),(275,1),(363,2),(385,1),(539,1),(1331,-1)],[(75,2),(105,-2),(125,-1),(147,2),(165,-2),(231,-2),(343,-1),(363,2),(385,3),(1331,-1)],[(18,-2),(30,4),(42,4),(50,-2),(70,4),(98,-2),(105,-2)],[(18,-2),(30,4),(42,2),(50,-2),(66,-2),(70,2),(99,1),(105,-1),(110,2),(154,-2),(165,-1)],[(18,-6),(27,1),(30,2),(42,4),(66,2),(70,-2),(98,2),(110,2),(147,-1),(154,-2),(165,-1)],[(18,-2),(30,-2),(42,4),(45,1),(66,2),(70,2),(98,-2),(105,-1),(110,-2),(154,2),(231,-1)],[(18,-2),(30,4),(50,2),(63,1),(70,-4),(75,-1),(98,2),(147,-1)],[(66,-2),(70,-4),(110,2),(154,2),(165,1),(175,1),(275,-1)],[(18,-2),(30,-4),(42,4),(45,1),(50,2),(70,-4),(98,-2),(110,4),(245,1),(275,-1)],[(30,-4),(66,2),(70,4),(75,1),(110,-2),(154,-2),(175,-1),(385,1)],[(18,-2),(30,-4),(42,2),(45,1),(50,6),(66,2),(70,-2),(110,-2),(125,-1),(154,-2),(385,1)],[(30,-2),(50,6),(70,-6),(105,1),(125,-1),(245,1)],[(18,-2),(30,-4),(42,2),(45,1),(50,2),(66,4),(70,-2),(110,2),(231,-1),(242,-2),(275,-1),(385,1)],[(30,-4),(66,4),(70,4),(75,1),(110,-2),(154,-2),(175,-1),(363,-1),(605,1)],[(27,-1),(45,1),(63,1),(105,-2),(147,1),(165,1),(245,1),(275,-1),(343,-1),(385,1)],[(110,8),(242,-2),(275,-2)]] := by
+  change [Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x3213210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x4213210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5213210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6213210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5413210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6413210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7413210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8413210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8613210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6543210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7543210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8643210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x4214210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5214210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6214210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7214210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x9214210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5414210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6414210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7414210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x8414210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x9414210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6514210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x7514210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x6424210,Erdos132.ReflectedPattern.minor (Erdos132.ReflectedPattern.table 10 5 22737135905615809098996298515844248478792) 0x5415410] = _
+  simp only [minor0,minor1,minor2,minor3,minor4,minor5,minor6,minor7,minor8,minor9,minor10,minor11,minor12,minor13,minor14,minor15,minor16,minor17,minor18,minor19,minor20,minor21,minor22,minor23,minor24,minor25]
+
+theorem checked : data.checkedAt 10=true := by
+  unfold System.checkedAt System.checkedFrom
+  rw [bank]
+  decide +kernel
 
 end Erdos132.TenGramRow062
 
