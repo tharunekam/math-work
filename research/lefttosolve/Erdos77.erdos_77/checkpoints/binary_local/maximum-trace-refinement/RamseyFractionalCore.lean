@@ -96,6 +96,39 @@ theorem scalar_model (a b X Y : Nat) (good : a≤b) (step : Y≤4*X) :
     _ = (4*a*(b-a))*X := by ac_rfl
     _ ≤ _ := Nat.mul_le_mul_right X (floor_four a b good)
 
+/-- Equality is arithmetically feasible at every rational degree ceiling
+at least two. This supplies integer counts without asserting graph realization. -/
+theorem saturating_counts (a p : Nat) (large : 2*a≤p) :
+    let D := a*(p-a)
+    let r := p*(p-a)
+    let b := a*p
+    let n := p*p
+    r+b=n ∧ a*r=p*D ∧ a*b≤p*D ∧ r*b=n*D ∧ a*(p-a)*n=p*p*D := by
+  dsimp only
+  have enough : a≤p-a := by omega
+  refine ⟨?_,by ac_rfl,?_,by ac_rfl,by ac_rfl⟩
+  · rw [Nat.mul_comm a p,←Nat.mul_add,show p-a+a=p by omega]
+  · calc
+      _ = (a*p)*a := by ac_rfl
+      _ ≤ (a*p)*(p-a) := Nat.mul_le_mul_left _ enough
+      _ = _ := by ac_rfl
+
+/-- At or above half-width, the weighted-moment projection allows all
+4^k low-trace vertices, for every permitted integer tilt. -/
+theorem half_width (k t h : Nat) (positive : 0<h) (half : k≤2*t) :
+    4^k*h^(2*(k-t))≤(h+1)^(2*k) := by
+  have floor := floor_four 1 (h+1) (by omega)
+  have amgm : 4*h≤(h+1)*(h+1) := by
+    simpa only [Nat.mul_one,Nat.add_sub_cancel] using floor
+  have pow := Nat.pow_le_pow_left amgm k
+  have aa : ((h+1)*(h+1))^k=(h+1)^(2*k) := by rw [Nat.pow_mul,Nat.pow_succ,Nat.pow_one]
+  rw [Nat.mul_pow 4 h k,aa] at pow
+  exact Nat.le_trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right positive (by omega))) pow
+
+theorem scalar_trace_counterexample (k t h D : Nat) (positive : 0<h) (half : k≤2*t)
+    (under : D<4^k) : ∃ L, L*h^(2*(k-t))≤(h+1)^(2*k) ∧ D<L :=
+  ⟨4^k,half_width k t h positive half,under⟩
+
 end Erdos77Fractional
 
 #print axioms Erdos77Fractional.floor_four
@@ -103,3 +136,7 @@ end Erdos77Fractional
 #print axioms Erdos77Fractional.rectangle_ratio
 #print axioms Erdos77Fractional.critical_fraction
 #print axioms Erdos77Fractional.rational_degree
+
+#print axioms Erdos77Fractional.saturating_counts
+#print axioms Erdos77Fractional.half_width
+#print axioms Erdos77Fractional.scalar_trace_counterexample

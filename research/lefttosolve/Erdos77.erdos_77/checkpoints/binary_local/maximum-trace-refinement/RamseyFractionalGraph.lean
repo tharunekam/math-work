@@ -76,8 +76,21 @@ theorem successor_from_weighted_trace (k a b t h : ℕ) (hk : 2≤k) (ab : a≤b
   simpa only [SimpleGraph.card_neighborFinset_eq_degree] using
     rational_degree_of_charge H k a b t h pos cap charge x red blue
 
+/-- The actual diagonal Ramsey order is too small to exclude the scalar
+counterexample. Half-width concentration needs more than this moment. -/
+theorem canonical_half_width_obstruction (k t h : ℕ) (positive : 0<h) (half : k≤2*t) :
+    ∃ L, L*h^(2*(k-t))≤(h+1)^(2*k) ∧ diagonalRamsey k-1<L := by
+  have cap := Erdos77Bounds.classicalRamsey_le_pow k k
+  change diagonalRamsey k≤2^(k+k) at cap
+  have binary : 2^(k+k)=4^k := by rw [show k+k=2*k by omega,Nat.pow_mul]
+  rw [binary] at cap
+  have pos : 0<4^k := Nat.pow_pos (by decide)
+  exact scalar_trace_counterexample k t h _ positive half (by omega)
+
 end Erdos77Fractional
 
 #print axioms Erdos77Fractional.rational_degree_of_charge
 #print axioms Erdos77Fractional.successor_from_fractional_degree
 #print axioms Erdos77Fractional.successor_from_weighted_trace
+
+#print axioms Erdos77Fractional.canonical_half_width_obstruction
