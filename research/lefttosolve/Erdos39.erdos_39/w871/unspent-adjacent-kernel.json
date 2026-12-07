@@ -1,0 +1,44 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T01:35:33.613117+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": ".:.."
+  },
+  "files": {
+    "UnspentAdjacentGaps.lean": "aa44b0406918a9d68f2b9a777e4e119c4a6dd1dea92367c99a9aa19795da5f8d",
+    "UnspentAdjacentGapsAudit.lean": "3f6096b9f0f02522d957a39b75e34d7e40a9104af5c04d4acd908b67d15c5729"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "UnspentAdjacentGaps.olean",
+        "UnspentAdjacentGaps.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "803551128d36e092edfc94c09d79913211d034f28e4b59d8845abaa0cedd6098"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "UnspentAdjacentGapsAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.UnspentAdjacentGaps.mem_missing' depends on axioms: [propext, Quot.sound]\n'Erdos39.UnspentAdjacentGaps.small_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.UnspentAdjacentGaps.extension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.UnspentAdjacentGaps.all_in_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

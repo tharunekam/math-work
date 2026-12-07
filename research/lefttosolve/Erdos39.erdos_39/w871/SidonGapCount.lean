@@ -7,7 +7,7 @@ import Init.Data.List.Pairwise
 namespace Erdos39.SidonGapCount
 open PeakExtension
 
-private def gap (x y : Nat) := if x<y then y-x else x-y
+def gap (x y : Nat) := if x<y then y-x else x-y
 
 private theorem same_pair {A : Nat → Prop} (hr : Ruler A) {x y a b : Nat}
     (hx : A x) (hy : A y) (ha : A a) (hb : A b) (_hne : x≠y) (hne' : a≠b)
@@ -20,11 +20,11 @@ private theorem same_pair {A : Nat → Prop} (hr : Ruler A) {x y a b : Nat}
   · obtain ⟨h₁,h₂⟩ := hr hy hx hb ha (by omega) (by omega) he
     exact Or.inl ⟨h₂,h₁⟩
 
-private def gaps : List Nat → List Nat
+def gaps : List Nat → List Nat
   | [] => []
   | x::xs => xs.map (gap x) ++ gaps xs
 
-private theorem member {xs : List Nat} (nd : xs.Nodup) {g : Nat} (hg : g∈gaps xs) :
+theorem member {xs : List Nat} (nd : xs.Nodup) {g : Nat} (hg : g∈gaps xs) :
     ∃ x∈xs, ∃ y∈xs, x≠y ∧ g=gap x y := by
   induction xs with
   | nil => simp [gaps] at hg
@@ -36,7 +36,7 @@ private theorem member {xs : List Nat} (nd : xs.Nodup) {g : Nat} (hg : g∈gaps 
     · obtain ⟨a,ha,b,hb,ne,e⟩ := ih nd h
       exact ⟨a,List.mem_cons_of_mem _ ha,b,List.mem_cons_of_mem _ hb,ne,e⟩
 
-private theorem distinct {A : Nat → Prop} (hr : Ruler A) (xs : List Nat)
+theorem distinct {A : Nat → Prop} (hr : Ruler A) (xs : List Nat)
     (nd : xs.Nodup) (inside : ∀ a∈xs, A a) : (gaps xs).Nodup := by
   induction xs with
   | nil => exact List.nodup_nil
