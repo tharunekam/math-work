@@ -61,7 +61,7 @@ theorem terminal_budget {a : ℕ} {T : Finset ℕ} (odd : Odd a)
   have pos := Nat.Prime.factorization_pos_of_dvd Nat.prime_three (Nat.succ_ne_zero _) dv
   have h := balance_valuation (Nat.succ_ne_zero _) Nat.prime_three (by decide : 3 ≠ 2)
     (fun p hp => (hT p hp).1) bal
-  simp only [if_pos rfl, if_neg hne, Nat.add_zero] at h
+  simp [hne] at h
   have count := supplier_count Nat.prime_three T
   omega
 
