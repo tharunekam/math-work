@@ -122,8 +122,9 @@ theorem registered_frequency_sections {k n M P : ℕ} (hn : order k=n+3)
   let f (x : ZMod (P+1)) := balanced χ M x.val
   have hs : n+3 ≤ k := by
     rw [← hn]
-    unfold order
-    split_ifs <;> omega
+    have atLeastThree : 3 ≤ order k := by omega
+    unfold order at atLeastThree ⊢
+    split_ifs at atLeastThree ⊢ <;> omega
   have delta := derivative_delta_bounds k
   apply simultaneous_frequency_sections (n:=n) f (fun x => balanced_one_bound χ M x.val) delta.1
     (delta.2.trans (by norm_num))
