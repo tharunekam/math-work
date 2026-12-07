@@ -2,7 +2,8 @@ import Init.Grind
 
 namespace Erdos132.PinnedGramCramer
 open Lean.Grind
-variable {R : Type} [CommRing R]
+universe uR
+variable {R : Type uR} [CommRing R]
 
 def det3 (a b c d e f g h i : R) : R :=
   a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
@@ -40,7 +41,7 @@ theorem cramer (a b c d e f g h i p q r k : R)
   refine ⟨left.trans ?_,middle.trans ?_,right.trans ?_⟩ <;> unfold det3 <;> grind
 
 /-- For three vectors of the same Gram energy, every coefficient divided by
-that energy is fixed by the six coordinates alone over a pencil of forms. -/
+that energy is fixed by the six local coordinates alone. -/
 theorem pinned (x y u v w z p q r k : R)
     (one : p*x^2+q*(x*y)+r*y^2=k) (two : p*u^2+q*(u*v)+r*v^2=k)
     (three : p*w^2+q*(w*z)+r*z^2=k) :
