@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {deepStrictEqual} from 'node:assert';
+import {runTower} from './chart.mjs';
+import {cyclotomic} from '../../../certificates/rotation-divisibility/integral-diameter/triangle-census/cyclotomic.mjs';
+const get=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
+const model=get('./cutoffs.json').models.find(x=>x.m===180);
+const phase=get('./phases-180-270.json').find(x=>x.m===180);
+const actual=runTower(model,phase,cyclotomic,()=>{});
+deepStrictEqual(actual,get('./chart-180.json'));
+console.log(JSON.stringify(actual.summary));
