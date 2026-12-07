@@ -1,5 +1,5 @@
 import CofinalOrdinalSum
-import SmallNaturalStrata
+import NatLexCofinalSum
 import InitialOrdinal
 
 /-! Ray partition at a countable ordinal sum with cofinal block cardinalities. -/
@@ -30,7 +30,18 @@ theorem at_well_order_with_small_natural_strata {X : Type u} (r : X → X → Pr
   rw [type_eq_initial_of_natural_strata r κ inf size layer ordered rows]
   exact at_initial_ordinal κ inf
 
+/-- The ray partition relation for the concrete countable lexicographic sum of
+arbitrary well-orders with cardinalities cofinal below κ. -/
+theorem at_nat_lex_sum_of_cofinal_cardinals {X : ℕ → Type u} (r : ∀ n, X n → X n → Prop)
+    [∀ n, IsWellOrder (X n) (r n)] (κ : Cardinal.{u}) (inf : ℵ₀ ≤ κ)
+    (below : ∀ n, #(X n) < κ) (cofinal : ∀ c < κ, ∃ n, c < #(X n)) :
+    Erdos601.HasPathOrIndepSetOfType
+      (@Ordinal.type (Σ n, X n) (Sigma.Lex (· < ·) r) (nat_sigma_lex_well_order r)) := by
+  rw [nat_lex_sum_type_of_cofinal_cardinals r κ inf below cofinal]
+  exact at_initial_ordinal κ inf
+
 end OrdinalRay
 
 #print axioms OrdinalRay.at_countable_sum_of_cofinal_cardinals
 #print axioms OrdinalRay.at_well_order_with_small_natural_strata
+#print axioms OrdinalRay.at_nat_lex_sum_of_cofinal_cardinals
