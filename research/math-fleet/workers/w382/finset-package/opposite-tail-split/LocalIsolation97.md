@@ -1,0 +1,11 @@
+# Seven-replacement isolation of a 43-point extremizer on 97 sites
+
+Index sites by 0 through 96, bit 0 at the left end. Let S have binary mask 146767558337685062349257554103. The complete width-96 certificate and the endpoint deletion bound establish that 43 is maximal on 97 sites. This local certificate identifies an extra property of this particular witness. Every other free 43-point board replaces at least eight members of S. Reflection gives a different free board at distance 11 replacements. Thus the least positive replacement distance from S is between 8 and 11.
+
+For a deletion set of size k, a hole outside S can be added only if every physical progression containing that hole and three original members loses at least one of its three original members. The program maintains this condition by counting unhit triples as it traverses all k-element deletion sets. If fewer than k holes survive this condition, no completion exists. Otherwise it adds k surviving holes in increasing order, rejecting each partial board that contains a four-term progression. Each full board occurs once at its unique deletion and addition sets. For steps one through seven, the numbers of deletion sets passing the first filter were 0, 2, 10, 51, 512, 4766, and 41844. Every completion search returned zero.
+
+An independent search through k=5 fixes the added holes first. A progression can become contained only if all its outside sites are among these holes. The set of its still occupied original sites is then a deletion constraint. Branch on an element of the first unhit constraint and check whether at most k deletions hit every constraint. Additional deletions preserve freeness. All fixed hole sets failed. Both traversals use physical integer coordinates for the original progression lists. The deletion-first completion check uses bit intersections for all positive steps d with 3d < 97.
+
+Run `node verify-local97.cjs` beside `local97.json` to check the full certificate. The table of extremal numerical values through 142 is due to Fausto A. C. Cariboni, as credited in OEIS A003003. The companion `Width96.md` describes the independent capacity certificate and the witness. This computation concerns the replacement neighborhoods of the displayed witness and its reflection.
+
+[OEIS A003003](https://oeis.org/A003003)
