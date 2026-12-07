@@ -2,7 +2,7 @@
 "use strict";
 // Replay the emitted candidate's literal gcd products, checking it against each original decision before consumption.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const [repo,output]=process.argv.slice(2);
+const [repo,output,weightedOutput]=process.argv.slice(2);
 if(!repo||!output)throw Error("Usage: node verify_parent.cjs <math-work repository> <receipt.json>");
 const inputs=new Map();for(const f of require("./verification-inputs.json")){const b=fs.readFileSync(path.join(repo,f.path));if(crypto.createHash("sha256").update(b).digest("hex")!==f.sha256)throw Error("input "+f.path);inputs.set(f.key,b.toString("utf8"));}
 const load=k=>{if(!inputs.has(k))throw Error("missing "+k);return inputs.get(k);};
@@ -21,9 +21,9 @@ function compareWhole(load, limit, checkpoint, clocks = Date.now) {
  const orig=load("cloud-profile-verify_847.cjs");
  const base=mod("./base",orig.replace("memo.set(q,val);return val;","if(memo.size>=65536)memo.clear(); memo.set(q,val);return val;")).arithmetic(file);
  const list=(s,name)=>s.split("private def "+name+" : Array ℕ := #[")[1].split("]")[0].split(",").map(v=>v.trim()).filter(Boolean).map(BigInt);
- const candidate=load("whole-divisor-parent"),local=list(candidate,"w47FactorBins");
+ const candidate=load("whole-divisor-shared-first"),local=list(candidate,"w47FactorBins");
  const definition=candidate.slice(candidate.indexOf("private def parentRetained"),candidate.indexOf("private def isComp (q"));
- const global=BigInt(definition.match(/let h := Nat.gcd q (0x[\da-f]+)/)[1]);
+ const global=BigInt(definition.match(/let g := Nat.gcd q (0x[\da-f]+)/)[1]);
  const covers=Array.from(definition.matchAll(/hasProper q \(Nat.gcd q (0x[\da-f]+)\)/g),m=>BigInt(m[1]));
  const excludes=new Set(Array.from(definition.split("private def w47Residual")[0].matchAll(/Nat.beq q (\d+)/g),m=>BigInt(m[1])));
  if(local.length!==251||covers.length!==3||excludes.size!==4)throw Error("candidate classifier structure differs");
@@ -60,8 +60,8 @@ function compareWhole(load, limit, checkpoint, clocks = Date.now) {
    if(!row){const old=base.comp(q),good=n=>1n<n&&n<q;let phase="small",next=q>13n&&[3n,5n,7n,11n,13n].some(p=>q%p===0n);
      if(!next&&excludes.has(q))phase="prior_retained";
      else if(!next){
-       phase="local_gcd";const g1=gcd(q,local[Number(q%251n)]);next=good(g1);
-       if(!next){phase="shared_gcd";const g2=gcd(q,global);next=good(g2);
+       phase="shared_gcd";const g1=gcd(q,global);next=good(g1);
+       if(!next){phase="local_gcd";const g2=gcd(q,local[Number(q%251n)]);next=good(g2);
          if(!next&&(g1===q||g2===q)){let i=0;for(const d of covers){i++;if(good(gcd(q,d))){phase="separating_gcd_"+i;next=true;break;}}}
          if(!next)phase="retained";
        }
@@ -69,6 +69,7 @@ function compareWhole(load, limit, checkpoint, clocks = Date.now) {
      row=[old,next,phase,predecessorMetrics(q,old)];if(seen.size>=65536)seen.clear();seen.set(q,row);
    }
    if(row[0]!==row[1])throw Error("candidate classification differs at "+q);
+   if(checkpoint.frequency&&row[2]!=="small"){const key=String(q),counts=checkpoint.frequency;counts[key]=counts[key]===undefined?2+Number(row[1]):counts[key]+2;}
    counter[row[2]]=(counter[row[2]]||0)+1;for(const key of row[3])counter[key]=(counter[key]||0)+1;return row[1];
  }
  const ar=mod("./probe",orig.replace("return {price, successor, metrics, parseList, comp};","return {price,successor,metrics,parseList,comp:probe};").replace("  function comp(q) {","  function originalComp(q) {").replace("  const min=","  const comp=probe;\n  const min="),{probe}).arithmetic(file);
@@ -172,6 +173,23 @@ if(checkpoint.outer) {
  return checkpoint;
 }
 const s={position:null,stack:[[{level:45,b:47,c:1,D:"268435456",X:[13,19,31,43,47]},null,["13","19","31","43","47"]]],missing:[],extra:[],counters:{nodes:0,priced:0,positive:0,terminal:0,edges:0,calls:0,congruences:0,price_inequalities:0,subsets_visited:0}};
+if(weightedOutput)s.frequency=Object.create(null);
 while(!s.finished)compareWhole(load,24000,s);
-const outer=compareWhole(load,0,{outer:true,counters:{calls:0},missing:[],extra:[]});
+const child={outer:true,counters:{calls:0},missing:[],extra:[]};if(weightedOutput)child.frequency=Object.create(null);
+const outer=compareWhole(load,0,child);
 fs.writeFileSync(output,JSON.stringify({mixed:s.counters,original_end:s.position,outer:outer.summary,outer_classifications:outer.counters},null,2)+"\n");
+
+if(weightedOutput){
+  const counts=new Map(Object.entries(s.frequency));
+  for(const [key,value] of Object.entries(outer.frequency)){
+    const previous=counts.get(key);
+    if(previous!==undefined&&(previous%2)!==(value%2))throw Error("Boolean changed between subtrees");
+    counts.set(key,previous===undefined?value:previous+value-value%2);
+  }
+  if(counts.size!==62951)throw Error("incomplete weighted query set");
+  const bytes=[];const put=n=>{while(n>=128n){bytes.push(128+Number(n%128n));n/=128n;}bytes.push(Number(n));};
+  let prev=0n;for(const [q,n] of [...counts].sort((a,b)=>BigInt(a[0])<BigInt(b[0])?-1:1)){put(BigInt(q)-prev);put(BigInt(n));prev=BigInt(q);}
+  const data=Buffer.from(bytes).toString("base64");
+  if(crypto.createHash("sha256").update(data).digest("hex")!=="54ebafd8587ca97116a4f2de14472278d67b2bdcc6302f164024e36138c70a25")throw Error("weighted query reconstruction differs");
+  fs.writeFileSync(weightedOutput,data+"\n");
+}

@@ -57,8 +57,8 @@ function renderParent(input, plan, guards, fallback) {
  "private def hasProper (q g : ℕ) : Bool := and (Nat.blt 1 g) (Nat.blt g q)\n\n"+
  "private def parentRetained (q : ℕ) : Bool := "+excluded+"\n\n"+
  "private def w47Residual (q : ℕ) : Bool :=\n"+
- "  let g := Nat.gcd q ((w47FactorBins[q % 251]?).getD 1)\n"+
- "  let h := Nat.gcd q "+bits(prim*BigInt(plan.pool))+"\n"+
+ "  let g := Nat.gcd q "+bits(prim*BigInt(plan.pool))+"\n"+
+ "  let h := Nat.gcd q ((w47FactorBins[q % 251]?).getD 1)\n"+
  "  and (not (parentRetained q))\n"+
  "    (or (hasProper q g) (or (hasProper q h)\n"+
  "      (and (or (Nat.beq g q) (Nat.beq h q))\n"+
@@ -89,5 +89,5 @@ function renderParent(input, plan, guards, fallback) {
 }
 const fallback=covers(selected,prims,settings.missing,settings.local);
 const result=renderParent(source,{bins:bins.map(String),pool:String(pool)},settings.preserve,fallback);
-if(Buffer.byteLength(result)!==514137||hash(result)!=="5c55aa7111beeee4d373fa7f4f028ce8a5fec8648e2cd868a410353dbaa355dc")throw Error("target reconstruction differs");
+if(Buffer.byteLength(result)!==514137||hash(result)!=="3e1d2fbcdb2e4716396be2d477fe6c396968b6696b91e56c5b6e49a76a9d16b0")throw Error("target reconstruction differs");
 fs.writeFileSync(output,result);
