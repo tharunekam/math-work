@@ -1,4 +1,5 @@
 prelude
+import Init.Data.Nat.Lemmas
 import EasternPulseMachine
 
 namespace Rule30PulseReset
