@@ -14,8 +14,8 @@ theorem frobenius_right_invariant {g : GaugeGroup} (a : g.image)
   have hu : A*Aᴴ = 1 := a.val.property.2
   have ht : ((X*A)*(X*A)ᴴ).trace = (X*Xᴴ).trace := by
     rw [Matrix.conjTranspose_mul,mul_assoc X A (Aᴴ*Xᴴ),← mul_assoc A Aᴴ Xᴴ,hu,one_mul]
-  have h := Matrix.frobenius_norm_sq_eq_trace (X*A)
-  rw [ht,← Matrix.frobenius_norm_sq_eq_trace X] at h
+  have h := WilsonGeometry.frobenius_norm_sq_eq_trace (X*A)
+  rw [ht,← WilsonGeometry.frobenius_norm_sq_eq_trace X] at h
   have hh : ‖X*A‖^2 = ‖X‖^2 := by exact_mod_cast h
   change ‖X*A‖ = ‖X‖
   nlinarith [norm_nonneg (X*A),norm_nonneg X]
