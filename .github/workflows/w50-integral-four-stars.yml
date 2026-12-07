@@ -1,0 +1,61 @@
+name: Stock kernel for terminal four-star obstructions on the 470 integral models
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-integral-four-stars.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-integral-four-stars.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-charts/IntegralAnchorTerminal.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-integral-four-stars
+  cancel-in-progress: true
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: windows-2022
+    timeout-minutes: 300
+    steps:
+      - name: Preserve exact source hashes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-charts
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Independently replay all integral charts in exact arithmetic
+        if: matrix.shard == 0
+        shell: pwsh
+        run: node "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-charts/verify_integral_charts.mjs"
+      - name: Check the assigned independent projective pages
+        shell: pwsh
+        run: python "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-integral-four-stars.py" ${{ matrix.shard }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: four-stars-terminal-shard-${{ matrix.shard }}
+          path: results/
