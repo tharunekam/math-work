@@ -1,0 +1,123 @@
+{
+  "base_commit": "813e4fb0485ad662510d9199c3f99669a542e0d9",
+  "scope": "Recovery of exact checked pilot and reproducible bounded word certificates. Full 14664-core replay, catalogue coverage, the unconditional 29-edge lower theorem, and original Erdos595 remain incomplete.",
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineMaskWordPilot.lean",
+      "sha256": "e3dbfbf892f09e1aed166eeba4e28c5f6dfecdb5815fcac7dc1388afc2232a8f",
+      "status": "SUPPLEMENTAL_STRICT_PASS_NATIVE_PENDING"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_positive_words.py",
+      "sha256": "d62131cef9dfad75d5ddec5840b635338df2553746611c22a13f1bd9ae01405c",
+      "status": "GENERATOR_BOUND_TO_FROZEN_INPUT"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_mask_words_tables.py",
+      "sha256": "d24c6f7ffd27de044478d8465d89a74cb329af165eadf472d95bd06671c53dda",
+      "status": "TABLE_REGENERATION_MATCHED"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineWordSecondPilot.lean",
+      "sha256": "2d257aa907e4ee2155acf584d51a113270e16c21c6a19360d481f5068dd34adb",
+      "status": "PREPARED_UNVERIFIED"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineWordBatch64to66.lean",
+      "sha256": "e81dc56398e27008e2f7643cf8a256a227dc7a600a73892ab267a83e58ccc265",
+      "status": "PREPARED_UNVERIFIED"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_positive_lean.py",
+      "sha256": "86ace79d43e4906c6e5aeb3b2e7546c788a07758c9902e70e090ff51f0314140",
+      "readback_verified_at_base": true
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineMaskWords.lean",
+      "sha256": "1e4e7e178cb68353c50e8b1286ea6585cfa14be9f81c495e9b3ba7e9f7c451c5",
+      "readback_verified_at_base": true
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineMaskWordLeaves.lean",
+      "sha256": "bdee2df19a9452aebc83f74a0c176a8daa58004738e2938450f85a12e7712aad",
+      "readback_verified_at_base": true
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineWordHeavyPilot.lean",
+      "sha256": "e974bb35c70ec0a88807cf1dd744da534df711c9728264c0974148fd8693bf6e",
+      "supplemental_strict_pass": true
+    }
+  ],
+  "frozen_inputs": {
+    "certificate_sha256": "8cfeeee9ece3ead3c4d57131fb30313cbef23c13c1f624de5ca9f1b7dc589abf",
+    "sorted_core_table_sha256": "a094c28ddb94931121ca6c6d98e81a22c6e84c12eb29817b1b447dbdc4cba3a9",
+    "selected_indices": {
+      "64": 8421893636,
+      "65": 8421893792,
+      "66": 8421893796
+    }
+  },
+  "supplemental": {
+    "compiler": "Lean4.37.0-rc2 mathlib-release",
+    "strict_options": {
+      "autoImplicit": false,
+      "warningAsError": true,
+      "maxRecDepth": 8192,
+      "maxHeartbeats": 4000000,
+      "exponentiation.threshold": 1024
+    },
+    "word_pilot_combined_input_sha256": "a85a9b0e32bf6f7ad203925e725731300d9a4c08638152fa90001f8f6373371b",
+    "word_heavy_combined_input_sha256": "dbb72676109044c852dd6ac50ac906b860263005c17f4697f8cd8d5944ccede1",
+    "reports_each": 8,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "receipt_paths": [
+      "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/word-pilot-receipt.json",
+      "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/word-heavy-pilot-receipt.json"
+    ]
+  },
+  "native": {
+    "compiler_required": "Lean4.33.1",
+    "status": "PENDING",
+    "reason": "Native environment offline. No new exact-toolchain pass is claimed by this checkpoint.",
+    "ordered_modules": [
+      "W868Draft.NineMaskWords",
+      "W868Draft.NineMaskWordLeaves",
+      "W868Draft.NineMaskWordPilot",
+      "W868Draft.NineWordHeavyPilot",
+      "W868Draft.NineWordBatch64to66"
+    ]
+  },
+  "recovery": {
+    "method": "Exact source strings recovered from authoring context and independently SHA256-checked against pre-offline disk fingerprints. The bounded C/W renderer reproduced the complete Heavy source byte-for-byte before producing the second core.",
+    "original_helper_checked": true,
+    "new_generator_is_separate": true,
+    "second_and_batch_verified": false,
+    "zero_explicit_sorry_or_admit_in_added_lean": true
+  },
+  "generation": {
+    "one_core_command": "python nine_positive_words.py <frozen-certificate.jsonl.gz> 8421893636 NineWordHeavyPilot.lean --namespace W868.NineMasks.WordHeavyPilot",
+    "second_core_planned_command": "python nine_positive_words.py <frozen-certificate.jsonl.gz> 8421893792 NineWordSecondPilot.lean --namespace W868.NineMasks.WordSecondPilot",
+    "tables_command": "python nine_mask_words_tables.py NineMaskWords.lean",
+    "batch_assembly": "Strip module/prelude/public-import/expose/option header lines from Heavy and Second; trim outer whitespace, append one newline; prepend the common public WordLeaves header with strict resource options, with one blank line between cleaned sources."
+  },
+  "format_audit": {
+    "records": 14664,
+    "constructors": {
+      "C": 14763,
+      "W": 34075,
+      "P": 106
+    },
+    "weighted_palette_size_min": 2,
+    "weighted_palette_size_max": 39,
+    "weight_min": 1,
+    "weight_max": 125,
+    "maximum_pivot_depth": 1,
+    "note": "Pre-offline complete format check; not a substitute for kernel verification."
+  }
+}

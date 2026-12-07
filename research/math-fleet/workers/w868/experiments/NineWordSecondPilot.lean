@@ -1,0 +1,91 @@
+module
+prelude
+public import W868Draft.NineMaskWordLeaves
+
+@[expose] public section
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+set_option exponentiation.threshold 1024
+namespace W868.NineMasks.WordSecondPilot
+open W868.NineMasks W868.NineMasks.Words W868.CoverSearch W868.PositiveCover
+private def triangles : List Triple := [(0,5,6),(0,5,7),(1,4,6),(1,4,8),(2,3,7),(2,3,8),(3,4,5),(3,4,8),(3,5,7),(4,5,6)]
+private theorem triangles_valid : ∀ t ∈ triangles, Triangle 8421893792 t := by
+  intro t ht
+  simp only [triangles,List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+private theorem gate_code : legalWord triangles = 265351059092498511495422022349020149115986916966819231635073053976445407161425470775868687750068884924704126251881438484355172548162166882863939583 := by decide
+private theorem proper237120 : Proper 8421893792 237120 := by decide
+private theorem blocker237120 : blockWord 237120 = 13355228291001645738396407824779280374752551806709541175592864431404160784062672828606457943760275389878367537321368751137218404727798342524133325655769088 := by decide
+private theorem proper259220 : Proper 8421893792 259220 := by decide
+private theorem blocker259220 : blockWord 259220 = 13355569541786171071456889923994743641360963356133885792255034049072124167112112660596278670335421483923607177427933258407911348913215844867413656029102080 := by decide
+private theorem proper259600 : Proper 8421893792 259600 := by decide
+private theorem blocker259600 : blockWord 259600 = 13404125368446023245608479833026129598421911598786601208168381352584031300047122604270550254648270175788073836409763902578638147596106480426785078010445824 := by decide
+private theorem proper259620 : Proper 8421893792 259620 := by decide
+private theorem blocker259620 : blockWord 259620 = 13390405757630012235473861574981122420548128991474490748243418024486158794637367253782073476919394443571682340863793639592013528681917450921000659142574080 := by decide
+private theorem proper260164 : Proper 8421893792 260164 := by decide
+private theorem blocker260164 : blockWord 260164 = 13397369826723864925924009703819597174103167117567663041644394155367930334114301025360246182630903833180368524852534324442734412124970145488371427424862208 := by decide
+
+private theorem node1 : Task 8421893792 triangles [] 7 0 := by
+  apply zero_count 237120
+  refine ⟨proper237120,?_⟩
+  intro s hs
+  exact False.elim (List.not_mem_nil hs)
+
+private def node2Entries : List WordLeaves.Entry := [(237120,1,13355228291001645738396407824779280374752551806709541175592864431404160784062672828606457943760275389878367537321368751137218404727798342524133325655769088),(259600,1,13404125368446023245608479833026129598421911598786601208168381352584031300047122604270550254648270175788073836409763902578638147596106480426785078010445824),(260164,1,13397369826723864925924009703819597174103167117567663041644394155367930334114301025360246182630903833180368524852534324442734412124970145488371427424862208),(259220,1,13355569541786171071456889923994743641360963356133885792255034049072124167112112660596278670335421483923607177427933258407911348913215844867413656029102080),(259620,1,13390405757630012235473861574981122420548128991474490748243418024486158794637367253782073476919394443571682340863793639592013528681917450921000659142574080)]
+
+private theorem node2 : Task 8421893792 triangles [] 7 1 := by
+  refine WordLeaves.weighted node2Entries 265351059092498511495422022349020149115986916966819231635073053976445407161425470775868687750068884924704126251881438484355172548162166882863939583 ?_ ?_ gate_code 0 2 (by decide) ?_ (by decide)
+  ·
+    intro p hp
+    simp only [node2Entries,List.mem_cons,List.not_mem_nil,or_false] at hp
+    rcases hp with rfl | rfl | rfl | rfl | rfl
+    ·
+      exact blocker237120
+    ·
+      exact blocker259600
+    ·
+      exact blocker260164
+    ·
+      exact blocker259220
+    ·
+      exact blocker259620
+  ·
+    intro p hp
+    simp only [node2Entries,List.mem_cons,List.not_mem_nil,or_false] at hp
+    rcases hp with rfl | rfl | rfl | rfl | rfl
+    ·
+      refine ⟨proper237120,?_⟩
+      intro s hs
+      exact False.elim (List.not_mem_nil hs)
+    ·
+      refine ⟨proper259600,?_⟩
+      intro s hs
+      exact False.elim (List.not_mem_nil hs)
+    ·
+      refine ⟨proper260164,?_⟩
+      intro s hs
+      exact False.elim (List.not_mem_nil hs)
+    ·
+      refine ⟨proper259220,?_⟩
+      intro s hs
+      exact False.elim (List.not_mem_nil hs)
+    ·
+      refine ⟨proper259620,?_⟩
+      intro s hs
+      exact False.elim (List.not_mem_nil hs)
+  · decide
+
+theorem checked : Result 8421893792 (28-edgeCount 8421893792) := by
+  have count : edgeCount 8421893792 = 21 := by decide
+  rw [count]
+  apply finish triangles triangles_valid
+  intro m hm
+  match m with
+  | 0 => exact node1
+  | 1 => exact node2
+  | k+2 => omega
+
+end W868.NineMasks.WordSecondPilot
+
+#print axioms W868.NineMasks.WordSecondPilot.checked
