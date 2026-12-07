@@ -8,7 +8,7 @@ open scoped BigOperators
 
 namespace Prefix991
 
-open private SharpCheck.Kset SharpCheck.tops SharpCheck.Inv SharpCheck.cfgOf SharpCheck.CutOK SharpCheck.run SharpCheck.tablesOf
+open private SharpCheck.Inv SharpCheck.cfgOf SharpCheck.CutOK SharpCheck.run SharpCheck.tablesOf
   BalanceProfile.sharpCfg FastSharp.runOf from OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H1_R1_H2_R1_H2_R2_H3_R1
 
 private abbrev State := ℕ × ℕ × List ℕ × ℕ × ℕ
@@ -48,13 +48,9 @@ private theorem close (h : Covers root) : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1
   intro p prime high residue far T allowed balance fixed
   have inv : SharpCheck.Inv T 10221234129378088058880 6386313003147854759455
       [1531,991,127,73,43,23] 1531 4 := by
-    unfold SharpCheck.Inv SharpCheck.Kset
+    unfold SharpCheck.Inv
     rw [fixed]
-    refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, ?_, by decide +kernel⟩
-    have ht : ([1531,991,127,73,43,23] : List ℕ).toFinset =
-        SharpCheck.tops ({5,11,19,23,31,37,43,73,127,383,991,1531} : Finset ℕ) := by decide +kernel
-    intro t
-    simpa only [List.mem_toFinset] using Finset.ext_iff.mp ht t
+    exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   exact h p prime high residue far T allowed balance inv
 
 
