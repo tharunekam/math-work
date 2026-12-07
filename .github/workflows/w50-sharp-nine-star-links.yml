@@ -1,0 +1,92 @@
+name: Check every bridge from viable Euclidean spokes to the 1601 obstruction witnesses
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/NineStarLink.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/emit_star_links.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/grade_star_links.py'
+      - '.github/workflows/w50-sharp-nine-star-links.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-sharp-nine-star-links
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    timeout-minutes: 240
+    steps:
+      - name: Preserve source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: pinned
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRows.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRooted.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ReducedExcluded.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation/AmalgamationBatch.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/FiveColourRejection.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/NineStarLink.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/emit_rejections.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/emit_star_links.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/grade_star_links.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/data.json
+      - name: Install exact stock Windows Lean
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'spec-4.33.1.zip'
+          curl.exe -fsSL --retry 4 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual=(Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'stock SHA256 mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native=Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native/lean.exe" --version
+      - name: Check all tables of surviving and rejected extensions and their edge coordinates
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $pinned=Join-Path $env:GITHUB_WORKSPACE 'pinned/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/'
+          $src=Join-Path $env:GITHUB_WORKSPACE 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/'
+          $atlas=Join-Path $env:GITHUB_WORKSPACE 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation/'
+          $grade=Join-Path $env:GITHUB_WORKSPACE 'grade'
+          python "$src/emit_star_links.py" "$pinned/models.tsv" $grade
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($name in @('CoverageCore','CoverageRows','CoverageRooted','CoverageCatalogue','ReducedExcluded')) {
+            Copy-Item "$pinned/$name.lean" $grade
+          }
+          Copy-Item "$atlas/AmalgamationBatch.lean" $grade
+          Copy-Item "$src/FiveColourRejection.lean","$src/NineStarLink.lean" $grade
+          python -u "$src/grade_star_links.py" $grade ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sharp-nine-star-links-${{ matrix.shard }}
+          path: |
+            grade/*.lean
+            grade/*.log
+            grade/*.olean*
+            grade/linked-kernel.json
+          retention-days: 45
