@@ -66,7 +66,7 @@ theorem Placement.canonical_children_cover {V : Type u} {edge : V → V → Prop
   let classes := selectedClasses groups selected
   have shape := selected_classes_shape groups selected partition
   have labels : classes.map Prod.fst = groups := by
-    simp only [classes,selectedClasses,List.map_map,Function.comp_def,List.map_id_fun]
+    simp only [classes,selectedClasses,List.map_map,Function.comp_def,List.map_id']
   have sizes : ∀ pair ∈ classes, pair.2.length ≤ pair.1.length := by
     intro pair member
     exact (shape.1 pair member).2.1.length_le_of_subset (shape.1 pair member).2.2

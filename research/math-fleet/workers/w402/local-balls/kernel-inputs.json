@@ -130,7 +130,7 @@
   },
   "TwinPrefix": {
     "path": "unseeded-pair/TwinPrefix.lean",
-    "sha256": "b897158d719b20350bc55d517db7c804e607a653657b65de59ab7c251b69363a",
+    "sha256": "5a8d88735701e2645c7264c2f3554d3333728911d8fd4af6293b159179bcbc0b",
     "exports": [
       "W402.RankedAdvice.Shuffles.widen",
       "W402.RankedAdvice.Shuffles.fixed",
@@ -160,6 +160,189 @@
     ],
     "imports": [
       "RankedRuntime"
+    ]
+  },
+  "NeighborBundles": {
+    "path": "physical-replay/NeighborBundles.lean",
+    "sha256": "9d79266b0fffe915cf2ab3012975d73bd2843b804e0beb2757d9020f82139695",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.Choice.mem",
+      "W402.GrowthProgram.NeighborBundles.covers",
+      "W402.GrowthProgram.NeighborBundles.place_named"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "PlacedBundle": {
+    "path": "physical-replay/PlacedBundle.lean",
+    "sha256": "89e5758ed1faa8f2601cdb6078d322aadedfdd9a7cfff6614e4da68ac0159d41",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.addNamed_size",
+      "W402.GrowthProgram.NeighborBundles.place_fresh_list",
+      "W402.GrowthProgram.NeighborBundles.place_bundle"
+    ],
+    "imports": [
+      "NeighborBundles"
+    ]
+  },
+  "MarkedClasses": {
+    "path": "unseeded-pair/MarkedClasses.lean",
+    "sha256": "a14b2592da4d82581f32e0d70a9fb484e0bed977e46f31d741230f63870fb153",
+    "exports": [
+      "W402.RankedAdvice.Shuffles.bounded",
+      "W402.GrowthProgram.Placement.prefix_with_image",
+      "W402.GrowthProgram.Placement.realize_classes"
+    ],
+    "imports": [
+      "MarkedPrefix"
+    ]
+  },
+  "CanonicalBundle": {
+    "path": "unseeded-pair/CanonicalBundle.lean",
+    "sha256": "567f2fba27694cae0eb139e0a9946413f7ff0ab00ca22d46b2ffb6bd93a9c3a4",
+    "exports": [
+      "W402.GrowthProgram.prefix_choice",
+      "W402.GrowthProgram.selected_mem",
+      "W402.GrowthProgram.Placement.canonical_bundle"
+    ],
+    "imports": [
+      "MarkedClasses",
+      "PlacedBundle"
+    ]
+  },
+  "SelectedChildren": {
+    "path": "unseeded-pair/SelectedChildren.lean",
+    "sha256": "4eab06cc7f97c7aa758fe641b514aedd94c103cb4c5f2f15ccf406232079f692",
+    "exports": [
+      "W402.GrowthProgram.selected_count",
+      "W402.GrowthProgram.selected_classes_shape",
+      "W402.GrowthProgram.Placement.canonical_children_cover"
+    ],
+    "imports": [
+      "CanonicalBundle"
+    ]
+  },
+  "RowClasses": {
+    "path": "unseeded-pair/RowClasses.lean",
+    "sha256": "a4c10587952cc33e0f5a6805a983f4db5777cb57d3dd12c6aaecc4379e64829f",
+    "exports": [
+      "W402.RowClasses.cluster_perm",
+      "W402.RowClasses.cluster_keys",
+      "W402.RowClasses.rowKey_bit",
+      "W402.RowClasses.groups_nodup",
+      "W402.RowClasses.groups_rows"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ]
+  },
+  "EndpointMasks": {
+    "path": "physical-replay/EndpointMasks.lean",
+    "sha256": "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34",
+    "exports": [
+      "W402.EndpointMasks.member_unionMasks",
+      "W402.EndpointMasks.endpoints_iff"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "EndpointCycles": {
+    "path": "physical-replay/EndpointCycles.lean",
+    "sha256": "71019c5af849f0f485d29b15b188917eeb2d334ed1c2918152f0bd49924f6add",
+    "exports": [
+      "W402.EndpointMasks.contains_cycle_of_hit",
+      "W402.EndpointMasks.forbiddenEndpoints_sound"
+    ],
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "Mathlib.Combinatorics.SimpleGraph.Copy",
+      "Mathlib.Data.List.Chain",
+      "Mathlib.Data.List.Nodup",
+      "EndpointMasks"
+    ]
+  },
+  "EndpointCapacity": {
+    "path": "physical-replay/EndpointCapacity.lean",
+    "sha256": "87a7ee01bf947b1b3757e5fcf72c0720e809257c9f69d30b41be5eba72ec9c0b",
+    "exports": [
+      "W402.EndpointCapacity.flagCount_eq_card",
+      "W402.EndpointCapacity.degree_le_flags",
+      "W402.EndpointCapacity.forced_of_erased_flags",
+      "W402.EndpointCapacity.fresh_of_flags",
+      "W402.EndpointCapacity.missing_named_of_flags",
+      "W402.EndpointCapacity.missing_named_or_fresh",
+      "W402.EndpointCapacity.flags_le_degree",
+      "W402.EndpointCapacity.saturated_flags_cover"
+    ],
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic.ByContra"
+    ]
+  },
+  "EndpointRows": {
+    "path": "physical-replay/EndpointRows.lean",
+    "sha256": "0c90ca6fd9cd5e2a61214fe7da86bac8c40390df19371f1a26c12593401a3abb",
+    "exports": [
+      "W402.EndpointCapacity.allowedAt_of_open",
+      "W402.EndpointCapacity.all_neighbors_allowed",
+      "W402.EndpointCapacity.endpoint_degree_bound"
+    ],
+    "imports": [
+      "EndpointCycles",
+      "EndpointCapacity"
+    ]
+  },
+  "EndpointSaturation": {
+    "path": "physical-replay/EndpointSaturation.lean",
+    "sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
+    "exports": [
+      "W402.EndpointCapacity.visibleDegree_le",
+      "W402.EndpointCapacity.saturatedAt_sound",
+      "W402.EndpointCapacity.permitted_sound"
+    ],
+    "imports": [
+      "EndpointRows"
+    ]
+  },
+  "EndpointInstantiation": {
+    "path": "physical-replay/EndpointInstantiation.lean",
+    "sha256": "965e5e15f4100076f676d9ec504ba409f93d817e096a0d4e216c87855a2ebafd",
+    "exports": [
+      "W402.GrowthProgram.world_rules_for",
+      "W402.GrowthProgram.world_rules",
+      "W402.GrowthProgram.checked_board_impossible"
+    ],
+    "imports": [
+      "EndpointPlacement",
+      "EndpointSaturation"
+    ]
+  },
+  "QuotaBundle": {
+    "path": "uniform-minimal/QuotaBundle.lean",
+    "sha256": "4013c6455185878918e09dccc71e40070a44d6b07643bf88acfab8c434bd31d9",
+    "exports": [
+      "W402.QuotaBundle.choose"
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Card"
+    ]
+  },
+  "PhysicalBundle": {
+    "path": "unseeded-pair/PhysicalBundle.lean",
+    "sha256": "5244b0160f9c73ad51d647abc628cedcc06af6771d68247df9ae8959f71f8351",
+    "exports": [
+      "W402.GrowthProgram.count_named_flags",
+      "W402.GrowthProgram.Placement.choose_neighbors",
+      "W402.GrowthProgram.Placement.batch_children_cover"
+    ],
+    "imports": [
+      "EndpointInstantiation",
+      "QuotaBundle",
+      "SelectedChildren"
     ]
   }
 }

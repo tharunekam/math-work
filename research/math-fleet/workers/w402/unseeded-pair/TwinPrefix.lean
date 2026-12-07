@@ -60,7 +60,7 @@ theorem prefix_covers (group targets : List Nat) (distinct : group.Nodup)
         · subst u
           have xy : x ≠ y := uy
           have yTail := (List.mem_cons.mp yIn).resolve_left (Ne.symm xy)
-          simpa only [swap, transpose, if_pos rfl] using yTail
+          simpa [swap, transpose] using yTail
         · have tail := (List.mem_cons.mp (subset u (List.mem_cons_of_mem y hu))).resolve_left ux
           rw [show swap u = u from transpose_fixed ux uy]
           exact tail
@@ -72,7 +72,7 @@ theorem prefix_covers (group targets : List Nat) (distinct : group.Nodup)
       have first : swap (prior x) = y := by rw [onX]; simp [swap, transpose]
       have rest : (xs.take ys.length).map (fun i => swap (prior i)) = ys := by
         have double : (ys.map swap).map swap = ys := by
-          simp only [List.map_map, Function.comp_def, swap, transpose_twice, List.map_id_fun]
+          simp only [List.map_map, Function.comp_def, swap, transpose_twice, List.map_id']
         change (xs.take ys.length).map (swap ∘ prior) = ys
         rw [← List.map_map]
         have same : (xs.take ys.length).map prior = ys.map swap := by

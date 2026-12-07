@@ -22,6 +22,7 @@ jobs:
             research/math-fleet/workers/w402/unseeded-pair
             research/math-fleet/workers/w402/ranked-advice
             research/math-fleet/workers/w402/physical-replay
+            research/math-fleet/workers/w402/uniform-minimal
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: leanprover-community/mathlib4
@@ -37,7 +38,7 @@ jobs:
           tar --use-compress-program=unzstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check the thirteen exact pinned modules and their axiom audits
+      - name: Check exact neighbor-batch coverage and the original graph modules
         working-directory: mathlib
         run: |
           set -euo pipefail
