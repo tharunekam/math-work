@@ -1,0 +1,13 @@
+# An upper bound on the number of section patterns
+
+In each of the six 25-oblong inventories complementary to a 58-square anchor, a physical 134-square tiling requires 9–17 distinct horizontal patterns and 9–17 distinct vertical patterns. One of these counts is at most 13. For a search that aims to realize the square, an ordered one-axis schedule exceeding 17 positive-duration patterns can therefore be discarded. Unrestricted one-axis existence remains a separate question.
+
+Let u and v be the numbers of open horizontal and vertical coordinate slabs in a tiling, with all internal boundary coordinates included. Adjacent horizontal slabs have different label sets. Every change introduces a previously unseen tile because a positive-width part of the intervening interface is the bottom edge of an entering tile, whose vertical support is an interval. The first slab likewise has a first tile. Choosing one entering tile per slab gives a triangular minor with diagonal 1, proving that the dimension of the horizontal incidence row space is u over any field. The patterns never recur after a change. The same facts hold vertically. The previous exact section enumeration gives u,v ≥ 9 for all six inventories.
+
+There is an exact formula for any rectangular dissection into n rectangles. Write X for the number of interior four-way crosses and G for the number of maximal internal segments in excess of the number of distinct axis-tagged coordinates they occupy. A maximal segment extends straight through any crossing and ends at the outer boundary or at a T junction. Let B be the number of boundary junctions other than the four corners and T the number of interior T junctions. Counting tile corners gives 4n = 4 + 2B + 2T + 4X. Counting endpoints of all maximal internal segments gives 2s = B + T. Consequently s = n − 1 − X. The total number of axis-tagged internal coordinates is s − G, also equal to u + v − 2. Thus
+
+    u + v = n + 1 − X − G.
+
+For n=25 the lower bounds on u,v imply X+G ≤ 8. With one axis known to have u slabs the other axis has at most 26−u. This identity uses completeness and positive rectangle dimensions.
+
+Run `node slab-geometry.mjs` to independently check the identity and entering-label condition on all six physical 58-square donors and on every rectangular dissection of the integer cell boards of side 1, 2, 3 and 4. The side-4 census contains 70,878 dissections, including 32,727 with both a four-way cross and disjoint segments sharing an internal coordinate. The enumerator fills the first uncovered cell with every allowable rectangular tile anchored there. Every tiling has exactly one such bottom-left tile at each step. The six complement squares remain open.
