@@ -1,0 +1,733 @@
+{
+  "source_repository": "dwijm12/erdos-132",
+  "source_commit": "83ad87b6d1ca47cb606b9518ca75f7042833d17f",
+  "project": "part-2/lean",
+  "author": "Dwij Mehta",
+  "license": "Apache-2.0",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "registry": {
+    "entry": "PALOMAR-2026-12-06-000034",
+    "version": 1,
+    "metadata": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-06-000034-v1.json",
+    "id_from_secondary_index": "https://aixiv.online/abs/2612.02370",
+    "public_registry_verifier_repository": "PalomarRegistry/PalomarSubmission",
+    "run": 47615813496,
+    "job": 145975592466,
+    "request": "01ax7osnr3sg",
+    "mode": "full",
+    "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "comparator_step": 17,
+    "verification_gate_step": 27,
+    "both_steps": "success",
+    "artifact": 15973990113,
+    "archive_sha256": "de8833b823a084915ded0d5653fdc9dba3373b8c94419b6fb507a50c8dd57f76",
+    "archive_bytes": 9514
+  },
+  "author_preflight": {
+    "run": 47613969140,
+    "job": 145969787982,
+    "artifact": 15972329319,
+    "archive_sha256": "b4fd2fcc86aac4c6208feb1d3818d8cd23767d35aae135905df9004633c77a0a",
+    "pipeline_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "status": "success"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "endpoints": [
+    "Erdos132.erdos_132.parts.ii",
+    "Erdos132.rare_distances_unbounded",
+    "Erdos132.two_rare_distances_eventually"
+  ],
+  "proof_deps": 56,
+  "inspected_lean_files": 58,
+  "inspected_lean_bytes": 555928,
+  "flagged_after_stripping_comments_strings": [
+    [
+      "part-2/lean/Challenge.lean",
+      [
+        "sorry"
+      ]
+    ]
+  ],
+  "assertion": "No placeholder or flagged declaration in transitive Solution sources. Public independent registry full verification gate passed. No independent W50 compilation claimed here.",
+  "files": [
+    {
+      "path": "part-2/lean/Challenge.lean",
+      "blob": "c5297fef5c061673ce1be2904add5276c1241f79",
+      "bytes": 4081,
+      "terms": [
+        "sorry"
+      ],
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.Lattice.Nat",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances.lean",
+      "blob": "b381c7d42a9e38235362b7cb354863b4f9005215",
+      "bytes": 116,
+      "terms": [],
+      "imports": [
+        "RareDistances.Main",
+        "RareDistances.Unordered",
+        "RareDistances.Erdos132"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Anchors.lean",
+      "blob": "8d3db37c31f406d78c98f7c12143a3d062130b8b",
+      "bytes": 965,
+      "terms": [],
+      "imports": [
+        "RareDistances.AnchorsAux6"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/AnchorsAux1.lean",
+      "blob": "1ca82fff058152d7ffbd7148b6c55049ddc0d5dd",
+      "bytes": 12709,
+      "terms": [],
+      "imports": [
+        "RareDistances.Circle",
+        "RareDistances.Chains",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/AnchorsAux2.lean",
+      "blob": "6e83718113576c3ad69735343291adac7ef185a5",
+      "bytes": 6975,
+      "terms": [],
+      "imports": [
+        "RareDistances.AnchorsAux1",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/AnchorsAux3.lean",
+      "blob": "1b586355666aa7686658cf986103a2f40cbdb0b7",
+      "bytes": 9124,
+      "terms": [],
+      "imports": [
+        "RareDistances.AnchorsAux2"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/AnchorsAux4.lean",
+      "blob": "bd049c3fdbd5e5895d80633740297b04450f2e72",
+      "bytes": 13961,
+      "terms": [],
+      "imports": [
+        "RareDistances.AnchorsAux3",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/AnchorsAux5.lean",
+      "blob": "592a966965f9719753646043ff0f58f714ad2c0f",
+      "bytes": 9336,
+      "terms": [],
+      "imports": [
+        "RareDistances.AnchorsAux4"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/AnchorsAux6.lean",
+      "blob": "da75a91b455862550512bfdcc1e6d359c3ece32c",
+      "bytes": 10488,
+      "terms": [],
+      "imports": [
+        "RareDistances.RichRotations",
+        "RareDistances.AnchorsAux5"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/ChainBasics.lean",
+      "blob": "05d635209b216a962f9ba575d84010204b9261b0",
+      "bytes": 2304,
+      "terms": [],
+      "imports": [
+        "RareDistances.Layers"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/ChainCover.lean",
+      "blob": "59769f3de2e86079fef1d0a81c2b97680bf4556c",
+      "bytes": 18638,
+      "terms": [],
+      "imports": [
+        "RareDistances.Layers",
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Data.Finset.Sort"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/ChainSelect.lean",
+      "blob": "ee6d14b5e9db3555f0f83dbfa6c91aecfa2dd677",
+      "bytes": 5212,
+      "terms": [],
+      "imports": [
+        "RareDistances.ChainBasics",
+        "RareDistances.ChainCover"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Chains.lean",
+      "blob": "94465cc7c9eda36075818fe4666e0cdc933d5659",
+      "bytes": 1477,
+      "terms": [],
+      "imports": [
+        "RareDistances.ChainSelect"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Circle.lean",
+      "blob": "067886a89fde30b135438ed95532260cf45516a1",
+      "bytes": 599,
+      "terms": [],
+      "imports": [
+        "RareDistances.CircleAuxMain"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/CircleAuxAngle.lean",
+      "blob": "9bdd5d8f0210d669e28f18b7f84539a4cbb0113c",
+      "bytes": 11784,
+      "terms": [],
+      "imports": [
+        "RareDistances.Counting",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/CircleAuxCommon.lean",
+      "blob": "861962f0ffa9b535eb0aedb42ae79b0876c03648",
+      "bytes": 16718,
+      "terms": [],
+      "imports": [
+        "RareDistances.ENRElem",
+        "RareDistances.CircleAuxConvex",
+        "RareDistances.CircleAuxAngle",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/CircleAuxConvex.lean",
+      "blob": "d4091fdb337d140fdb3750b158cb4478a72b0d44",
+      "bytes": 19191,
+      "terms": [],
+      "imports": [
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Inverse",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/CircleAuxMain.lean",
+      "blob": "c8304013d19898e3daadf21de57a8503c85cb519",
+      "bytes": 21614,
+      "terms": [],
+      "imports": [
+        "RareDistances.CircleAuxCommon"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Classes.lean",
+      "blob": "92b9fd74d6f921076a2f62bc8dc8162e558a4f41",
+      "bytes": 1647,
+      "terms": [],
+      "imports": [
+        "RareDistances.K35Classes"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Core.lean",
+      "blob": "10f07f9b37c48a5480581e371f26802487bf4bfe",
+      "bytes": 8149,
+      "terms": [],
+      "imports": [
+        "RareDistances.Counting"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/CoreDegree.lean",
+      "blob": "ff5485810154d5e0d9b010d95431224136a4b24f",
+      "bytes": 10315,
+      "terms": [],
+      "imports": [
+        "RareDistances.Core",
+        "RareDistances.Plane"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Counting.lean",
+      "blob": "bbab3ede73c0e5ff2b7615e65301ffd29cb873d9",
+      "bytes": 14737,
+      "terms": [],
+      "imports": [
+        "RareDistances.Defs",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Topology.MetricSpace.Isometry",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Deep.lean",
+      "blob": "c91d03b9724f69cbd976e40f0cf5bd575d170caa",
+      "bytes": 745,
+      "terms": [],
+      "imports": [
+        "RareDistances.DeepAuxMain"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/DeepAuxComb.lean",
+      "blob": "3f7b5b70b783c055a45f8bc3fa2c5edb788acd0c",
+      "bytes": 7279,
+      "terms": [],
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/DeepAuxGeom.lean",
+      "blob": "aa2f35cdc0b6a05b915fb276c56559e4790ef90b",
+      "bytes": 13538,
+      "terms": [],
+      "imports": [
+        "RareDistances.Layers",
+        "RareDistances.DeepAuxComb",
+        "Mathlib.Analysis.Convex.Caratheodory",
+        "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/DeepAuxMain.lean",
+      "blob": "afe245bc733923c0d25f8ac9e5d79d3d014bec99",
+      "bytes": 18779,
+      "terms": [],
+      "imports": [
+        "RareDistances.Classes",
+        "RareDistances.Anchors",
+        "RareDistances.Chains",
+        "RareDistances.Separation",
+        "RareDistances.DeepAuxComb",
+        "RareDistances.DeepAuxGeom",
+        "RareDistances.DeepAuxSep"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/DeepAuxSep.lean",
+      "blob": "3763918915ca25d790db317707e6ff719a2bb4b5",
+      "bytes": 5588,
+      "terms": [],
+      "imports": [
+        "RareDistances.Chains",
+        "RareDistances.Separation",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Algebra.Order.Floor.Semiring"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Defs.lean",
+      "blob": "9ecf8b3306b48abd224a98f5ba2d0d178def22c0",
+      "bytes": 2881,
+      "terms": [],
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Prod"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/ENRElem.lean",
+      "blob": "b564f040be67f28526d54bf290dab5597b7ec331",
+      "bytes": 12940,
+      "terms": [],
+      "imports": [
+        "RareDistances.ENRElemComb",
+        "Mathlib.Analysis.Convex.Slope",
+        "Mathlib.Analysis.Convex.Function",
+        "Mathlib.Analysis.Convex.Strict",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/ENRElemComb.lean",
+      "blob": "d5e382397e17f8d6f83a88d231833d7aca56c053",
+      "bytes": 15561,
+      "terms": [],
+      "imports": [
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Erdos132.lean",
+      "blob": "474611a6ea299a43de3c6a6fb20983d1274e9be1",
+      "bytes": 4257,
+      "terms": [],
+      "imports": [
+        "RareDistances.Main",
+        "RareDistances.Unordered",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.Lattice.Nat",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Data.Fintype.EquivFin"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxArcs.lean",
+      "blob": "f334d101cd8a826264e5284ad3f8b4280d305d0c",
+      "bytes": 12721,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxBasic",
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Data.Int.Interval"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxBad.lean",
+      "blob": "fddb7c5dab230ae7f17ba691ca5e41e9bd9de958",
+      "bytes": 7591,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxPoly"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxBasic.lean",
+      "blob": "051fbac4f359296f1a3477d51b999132e38a8f80",
+      "bytes": 9714,
+      "terms": [],
+      "imports": [
+        "RareDistances.Classes",
+        "RareDistances.Anchors",
+        "RareDistances.Circle",
+        "RareDistances.Chains",
+        "RareDistances.FewAuxKST"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxKST.lean",
+      "blob": "9bd1f7b978eecce925f83db2786d94c868430bed",
+      "bytes": 12651,
+      "terms": [],
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.BigOperators.Field"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxMain.lean",
+      "blob": "3475fe3eaf44b5b6c46686ba2b0ae5698f82a40c",
+      "bytes": 21093,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxPair",
+        "RareDistances.FewAuxArcs"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxPair.lean",
+      "blob": "9856a6415f27e7bc131e91b8e8fa83a4be3120d6",
+      "bytes": 16320,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxBad"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxPoly.lean",
+      "blob": "f0b1f319d596960ad354cac64688e3583698253c",
+      "bytes": 8711,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxStep1",
+        "RareDistances.MoricAux"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewAuxStep1.lean",
+      "blob": "f6bff79ebe3acc97ea077cb9cfed21e94a09c964",
+      "bytes": 13608,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxBasic"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/FewLayers.lean",
+      "blob": "95da8fb690ae81fb7dc2bc7c630d8eedc0aa250f",
+      "bytes": 884,
+      "terms": [],
+      "imports": [
+        "RareDistances.FewAuxMain"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/K35Classes.lean",
+      "blob": "4fc89c6b2bb8255bd372b0ff9b7b53b65e4de5d9",
+      "bytes": 4833,
+      "terms": [],
+      "imports": [
+        "RareDistances.K35ClassesAux",
+        "Mathlib.Analysis.Complex.Basic"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/K35ClassesAux.lean",
+      "blob": "fe72760861a9d3eea0f77a5b70bbe7ccb40e739e",
+      "bytes": 16224,
+      "terms": [],
+      "imports": [
+        "RareDistances.K35Gram",
+        "RareDistances.Plane",
+        "RareDistances.Counting",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/K35Gram.lean",
+      "blob": "514a32030ad992a8979ab9065f3c3526c983af06",
+      "bytes": 15526,
+      "terms": [],
+      "imports": [
+        "RareDistances.K35GramPoly",
+        "RareDistances.K35GramConic",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/K35GramConic.lean",
+      "blob": "46104a048f1e91dfb00ec63361d2c6457decdf7f",
+      "bytes": 16902,
+      "terms": [],
+      "imports": [
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/K35GramPoly.lean",
+      "blob": "ae8d18c3d6869cb92ea5a51fb95cd266aeda27a8",
+      "bytes": 2016,
+      "terms": [],
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.ComputeDegree",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Layers.lean",
+      "blob": "1dd261be0529df124737c15e24d6357da046c4fc",
+      "bytes": 7300,
+      "terms": [],
+      "imports": [
+        "RareDistances.CoreDegree",
+        "Mathlib.Analysis.Convex.Jensen"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Main.lean",
+      "blob": "ccd3a12fbc862975b3708da3c499e86e4d250d9f",
+      "bytes": 15870,
+      "terms": [],
+      "imports": [
+        "RareDistances.Surplus",
+        "RareDistances.Deep",
+        "RareDistances.FewLayers",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Algebra.Order.Floor.Semiring"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/MoricAux.lean",
+      "blob": "b562b3a51ef67b386b8152e8a863cb8d48efb62c",
+      "bytes": 14627,
+      "terms": [],
+      "imports": [
+        "RareDistances.Plane",
+        "RareDistances.Counting"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Plane.lean",
+      "blob": "b54e7a973009c61f44d256d88d1c83a2271358b5",
+      "bytes": 3560,
+      "terms": [],
+      "imports": [
+        "RareDistances.Defs",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.Convex.Combination",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/RichRot.lean",
+      "blob": "d4560d4bd2367ce13c891690141a9af9459bf7a8",
+      "bytes": 11069,
+      "terms": [],
+      "imports": [
+        "RareDistances.RichRotGeom"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/RichRotCount.lean",
+      "blob": "b8dd52571f4325c8148a72c03f13eaa520e41145",
+      "bytes": 10837,
+      "terms": [],
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Push"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/RichRotGeom.lean",
+      "blob": "964d6ad193a831aeb281115d6b6e184c5430be65",
+      "bytes": 10519,
+      "terms": [],
+      "imports": [
+        "RareDistances.Plane",
+        "RareDistances.RichRotCount",
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/RichRotations.lean",
+      "blob": "83bf329db9487671ea74677722617116753abae2",
+      "bytes": 2038,
+      "terms": [],
+      "imports": [
+        "RareDistances.RichRot"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Separation.lean",
+      "blob": "eacf5fa800ef704b0ba58f94117ef73998b1914e",
+      "bytes": 14862,
+      "terms": [],
+      "imports": [
+        "RareDistances.Plane",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Analysis.Complex.Trigonometric"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Surplus.lean",
+      "blob": "109aef25b1b6b38196d392895174896393bbe1f7",
+      "bytes": 2479,
+      "terms": [],
+      "imports": [
+        "RareDistances.SurplusAux"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/SurplusAux.lean",
+      "blob": "de39ebeeacc1520b5e5e7c5259dba71c2a7301fc",
+      "bytes": 15867,
+      "terms": [],
+      "imports": [
+        "RareDistances.Anchors",
+        "RareDistances.ChainSelect"
+      ]
+    },
+    {
+      "path": "part-2/lean/RareDistances/Unordered.lean",
+      "blob": "c0385e32cef64859dc27758dbcaf3fc57cf3aee1",
+      "bytes": 3815,
+      "terms": [],
+      "imports": [
+        "RareDistances.Counting",
+        "Mathlib.Data.Sym.Sym2"
+      ]
+    },
+    {
+      "path": "part-2/lean/Solution.lean",
+      "blob": "2487dae7c926482e92a1fac9e06e56f442916ec8",
+      "bytes": 2583,
+      "terms": [],
+      "imports": [
+        "RareDistances.Erdos132"
+      ]
+    }
+  ]
+}
