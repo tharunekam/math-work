@@ -52,4 +52,15 @@ theorem encoded_is_sidon {J : Nat} {A : Nat → Prop} (hJ : 0 < J)
     · exact Or.inr ⟨rfl,rfl⟩
     · exact Or.inl ⟨rfl,rfl⟩
 
+/-- Encoding preserves the number of distinct chosen marks. -/
+theorem encode_injective {J a b : Nat} (hJ : 0 < J) (ha : 0 < a) (hb : 0 < b)
+    (hA : a.log2 ≤ J) (hB : b.log2 ≤ J)
+    (he : BoundedDyadicCodec.encode J a = BoundedDyadicCodec.encode J b) : a=b := by
+  obtain ⟨hs,_⟩ := BoundedDyadicCodec.decode hJ ha ha hb hb hA hA hB hB
+    (show BoundedDyadicCodec.encode J a + BoundedDyadicCodec.encode J a =
+      BoundedDyadicCodec.encode J b + BoundedDyadicCodec.encode J b by rw [he])
+  omega
+
+theorem scale123 : BoundedDyadicCodec.base 123=491 ∧ BoundedDyadicCodec.shift 123=123 := by decide
+
 end Erdos39.BoundedSidonAssembly
