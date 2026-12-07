@@ -1,0 +1,96 @@
+{
+  "time_utc": "2026-12-07T15:03:21.080334+00:00",
+  "immutable_base": "https://raw.githubusercontent.com/tharunekam/math-work/7151d099fd59c76962a49b4c327096f110836b2a/research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/edge-286-local/",
+  "source_and_output_sha256": {
+    "petersen-layer.py": "aab7a472a0780d6b3c973c7aea9f91eab3c897595d5abb071f9b4f43f4c0df25",
+    "build-edge286-inputs.py": "d61f8672ee667c226df3c06ca22268394784749ae40d0e70d7b9b23f4e2b595f",
+    "independent-286.cpp": "1459330c7f131bf66ac274173816c83a4029a014de47b36f66a12899fb765e95",
+    "quotient-286.cpp": "f1473d27cf91b980181b50ce10071e6775c2dd0df1bf83ca71bbc2eef01db935",
+    "check-four-286.py": "a5859806a29b18731d876a6282da6424d6c6920240171afea5c76f86e9881813",
+    "petersen-light-matchings.json": "9c939e9244322aebcb83a6115587ff071d707c36b201e5935420792b69cf8494",
+    "native-286-templates.txt": "6b6a3a20cec79fd52258fbc3c3bb64e2f43e168b49df78bf0cb9fad8e965d82f",
+    "unlabeled-286-blocks.txt": "b90e6f789bc1aebc3a99e30cdec0b37527ec843704472c04ae5ff357190f780d",
+    "second-286.log": "80f328eb47271932ec615114db4550f57585d8bb2623030872b611693cbede04",
+    "all-quotient-286.log": "f9f330a31dbf495a0607f2aab2a5709ac430e3e89a295a6441621fac5cf2a741",
+    "four-rank6-pivot-286.json": "2b3040703551beaf10def7bb3d2f28d45f70de17b2189fb297ac7c934e653fb0"
+  },
+  "operations": [
+    {
+      "argv": [
+        "python",
+        "petersen-layer.py"
+      ],
+      "exit": 0,
+      "stdout": "number 215 orbits 4\nCounter({((('C', 9), ('P', 1)), False): 1, ((('P', 10),), False): 1, ((('C', 8), ('P', 2)), False): 1, ((('C', 5), ('P', 5)), True): 1})\n[{'orbit_size': 20, 'indices': (0, 1, 3, 4, 6, 7, 9, 11, 13), 'shape': [('C', 9), ('P', 1)], 'common_medium': False, 'single_max_outside_light_counts': (1, 1, 1, 3, 3)}, {'orbit_size': 120, 'indices': (0, 1, 3, 4, 6, 7, 10, 11, 12), 'shape': [('P', 10)], 'common_medium': False, 'single_max_outside_light_counts': (1, 1, 2, 2, 3)}, {'orbit_size': 15, 'indices': (0, 1, 3, 4, 7, 8, 10, 11, 12), 'shape': [('C', 8), ('P', 2)], 'common_medium': False, 'single_max_outside_light_counts': (1, 2, 2, 2, 2)}, {'orbit_size': 60, 'indices': (0, 1, 3, 5, 7, 8, 9, 10, 12), 'shape': [('C', 5), ('P', 5)], 'common_medium': True, 'single_max_outside_light_counts': (1, 2, 2, 2, 2)}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "build-edge286-inputs.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-O3",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "independent-286.cpp",
+        "-o",
+        "i"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-O3",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "quotient-286.cpp",
+        "-o",
+        "q"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./i",
+        "unlabeled-286-blocks.txt"
+      ],
+      "exit": 0,
+      "stdout": "orbit 0 same 0 words 32768 terminalStages 32694 74 0 0 dimensions 0 0 0 0 0 0 0 0 rankSixDirect 0 rankSixImages 0 signedTensorRanks 0 0 0 0 0 0 0 0\norbit 1 same 0 words 32768 terminalStages 30482 2278 8 0 dimensions 0 0 0 0 0 0 0 0 rankSixDirect 0 rankSixImages 0 signedTensorRanks 0 0 0 0 0 0 0 0\norbit 2 same 0 words 32768 terminalStages 32607 161 0 0 dimensions 0 0 0 0 0 0 0 0 rankSixDirect 0 rankSixImages 0 signedTensorRanks 0 0 0 0 0 0 0 0\norbit 3 same 0 words 32768 terminalStages 32130 430 96 112 dimensions 0 0 0 0 0 0 0 112 rankSixDirect 0 rankSixImages 0 signedTensorRanks 0 0 0 0 0 0 0 0\norbit 3 same 1 words 65536 terminalStages 65472 48 0 16 dimensions 0 0 0 0 0 0 0 16 rankSixDirect 0 rankSixImages 2 signedTensorRanks 0 0 0 0 0 0 2 0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./q",
+        "native-286-templates.txt"
+      ],
+      "exit": 0,
+      "stdout": "0 0 counts 65536 148 0 0 rank 0 0 0 0 0 0 0 0 quotients 0 totals 0\n1 0 counts 32768 2286 8 0 rank 0 0 0 0 0 0 0 0 quotients 0 totals 0\n2 0 counts 65536 322 0 0 rank 0 0 0 0 0 0 0 0 quotients 0 totals 0\npositive 1 3 9 27 81 243 247 729 739 374 346 844 762 847 458 279\n3 0 counts 65536 1276 416 224 rank 0 0 0 0 0 0 0 224 quotients 0 totals 0\npositive 1 3 9 27 81 243 247 729 739 363 337 844 762 847 279\nquotient 1109 1107 3 9 27 81 243 1353 729 1422 363 1443 1221 759 1233 279\nquotient 1158 1 1152 9 27 81 243 1396 729 739 1242 1216 1442 1359 928 279\nquotient 1308 1 1305 9 27 81 243 1064 729 749 1026 974 1099 1179 884 279\nquotient 1405 1404 3 9 27 81 243 1167 729 1116 363 1104 975 789 981 279\n3 1 counts 131072 128 32 32 rank 0 0 0 0 0 0 0 32 quotients 2 totals 4\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "check-four-286.py"
+      ],
+      "exit": 0,
+      "stdout": "[([239, 189, 1], 0), ([239, 189, 1], 0), ([239, 189, 1], 0), ([239, 189, 1], 0)]\n",
+      "stderr": ""
+    }
+  ]
+}
