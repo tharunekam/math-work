@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {deepStrictEqual,ok} from 'node:assert';
@@ -9,7 +10,7 @@ import {clipPoly} from './replay-positive-cones.mjs';
 
 const read=name=>fs.readFileSync(new URL(name,import.meta.url));
 const sha=data=>createHash('sha256').update(data).digest('hex');
-const p=JSON.parse(process.argv[2]==='-' ? fs.readFileSync(0,'utf8') : read(process.argv[2] || 'thick-core-price-face.json'));
+export function verifyThickPriceFace(p){
 deepStrictEqual([p.mask,p.owner,p.thick_floor,p.thick_source_commit],[22526,668,[19,115],'ab193554dc168e53c14ac59281f02310ee8cff73']);
 const parent=p.parent, packed=Buffer.from(read(parent.file).toString().trim(),'base64');
 deepStrictEqual(sha(packed),parent.compressed_sha256);
@@ -80,12 +81,60 @@ function check(tree,vertices,rows){
   ok(50n*a<=b,'original half energy exceeds target');
   if(a*best[1]>b*best[0])best=[a,b];
  }
- allRegions.push({type:'physical',strict:50n*best[0]<best[1],rows});
+ const tightSelf=vertices.filter((v,i)=>50n*Q[i][i]===8n*total*BigInt(masses[i])**2n);
+ const selfOnThreshold=tightSelf.every(v=>5*v.reduce((z,a,j)=>z+a*((668>>j)&1),0)===2*sum(v));
+ allRegions.push({type:'physical',strict:50n*best[0]<best[1],classified:selfOnThreshold,rows,tightSelf});
  const g=gcd(...best);stats.portfolios.push({ray_count:n,terms:tree.terms.length,max_unordered:best.map(z=>String(z/g)).join('/')});
  stats.polarizations+=n*(n+1)/2;
 }
 check(p.tree,W,H);
 const value=(v,group)=>115*v.reduce((z,x,j)=>z+x*((group>>j)&1),0)-19*sum(v);
+const faceRays=(vertices,rows,cut)=>{
+ const signed=vertices.map(v=>dot(v,cut));
+ if(Math.min(...signed)>=0)return vertices;
+ if(Math.max(...signed)<0)return [];
+ const result=clipPoly({sites,vertices},rows,[cut],25000);
+ ok(result.vertices?.length);return result.vertices.sort(lt);
+};
+const groupCut=group=>sites.map((_,j)=>115*((group>>j)&1)-19);
+const verifiedPatches=[];
+for(const patch of (p.exposed_face_patches||[])){
+ const match=allRegions.filter(r=>r.type==='thick' && JSON.stringify(r.classes)===JSON.stringify(patch.classes));
+ deepStrictEqual(match.length,1);
+ const r=match[0],g=groupCut(patch.group);
+ ok(r.classes.includes(patch.group));
+ let vertices=r.vertices.filter(v=>dot(v,g)===0).sort(lt),rows=r.rows.concat([g.map(x=>-x)]);
+ for(const cut of patch.cuts){
+  ok(cut.length===12 && cut.every(Number.isSafeInteger));
+  vertices=faceRays(vertices,rows,cut);rows=rows.concat([cut]);
+ }
+ deepStrictEqual(sha(Buffer.from(JSON.stringify(vertices))),patch.generator_sha256);
+ check(patch.proof,vertices,rows);
+ ok(allRegions[allRegions.length-1].classified);
+ verifiedPatches.push({group:patch.group,rays:vertices.length,generator_sha256:patch.generator_sha256,possible_equality_generators:allRegions.at(-1).tightSelf});
+}
+if(verifiedPatches.length)stats.exposed_face_patches=verifiedPatches;
+function coveredByStrictLeaves(vertices,rows,candidates){
+ const pending=[];
+ for(const candidate of candidates){
+  const crossing=[];
+  let possible=true;
+  for(const row of candidate){
+   const vals=vertices.map(v=>dot(v,row)),lo=Math.min(...vals),hi=Math.max(...vals);
+   if(hi<0){possible=false;break;}
+   if(lo<0)crossing.push([row,hi]);
+  }
+  if(!possible)continue;
+  if(!crossing.length)return true;
+  pending.push(crossing);
+ }
+ for(const candidate of pending)for(const [cut,hi] of candidate){
+  if(hi<=0)continue;
+  const opposite=cut.map(x=>-x);
+  return [cut,opposite].every(s=>coveredByStrictLeaves(faceRays(vertices,rows,s),rows.concat([s]),candidates));
+ }
+ return false;
+}
 const boundaries=[];
 for(const region of allRegions.filter(x=>x.type==='thick')){
  for(const group of region.classes){
@@ -94,11 +143,23 @@ for(const region of allRegions.filter(x=>x.type==='thick')){
   const numeric = allRegions.findIndex(x=>x.strict && F.every(v=>x.rows.every(row=>dot(row,v)>=0)));
   const atThreshold = F.every(v=>5*v.reduce((s,x,j)=>s+x*((668>>j)&1),0)===2*sum(v));
   const stronger=allRegions.findIndex(x=>x.type==='thick' && F.every(v=>x.classes.every(g=>value(v,g)>0)));
-  boundaries.push({group,rays:F.length,numeric,atThreshold,stronger});
+  const report={group,rays:F.length,numeric,atThreshold,stronger};
+  if(p.exposed_face_patches && numeric<0 && !atThreshold && stronger<0){
+   const g=groupCut(group);
+   report.numericUnion=coveredByStrictLeaves(F,region.rows.concat([g.map(x=>-x)]),
+    allRegions.filter(r=>r.classified).map(r=>r.rows.slice(H.length)));
+  }
+  boundaries.push(report);
  }
 }
 stats.thick_endpoint_faces=boundaries;
-stats.equality_classification=stats.portfolios.every(k=>{
+stats.equality_classification=(p.exposed_face_patches ? allRegions.filter(r=>r.type==='physical').every(r=>r.classified) : stats.portfolios.every(k=>{
  const [a,b]=k.max_unordered.split('/').map(BigInt);return 50n*a<b;
-}) && boundaries.every(r=>r.numeric>=0 || r.atThreshold || r.stronger>=0);
-console.log(JSON.stringify(stats,null,2));
+})) && boundaries.every(r=>r.numeric>=0 || r.atThreshold || r.stronger>=0 || r.numericUnion===true);
+return stats;
+}
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+ const p=JSON.parse(process.argv[2]==='-' ? fs.readFileSync(0,'utf8') : read(process.argv[2] || 'thick-core-price-face.json'));
+ console.log(JSON.stringify(verifyThickPriceFace(p),null,2));
+}
+
