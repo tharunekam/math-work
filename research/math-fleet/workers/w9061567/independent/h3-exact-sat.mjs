@@ -360,6 +360,18 @@ if (!Number.isSafeInteger(passes) || passes < 0) throw Error('invalid pass count
 const raw = useW93 ? buildCanonical() : makeFormula();
 const n = useW93 ? raw.n : raw.variableCount, C = useW93 ? raw.C : raw.clauses;
 const excluded = new Set(spanMode ? raw.ends.filter(([,a,b])=>b-a<5||b-a>12).map(r=>r[0]) : []);
+const pinArg = process.argv.indexOf('--pin-indices');
+if (pinArg >= 0) {
+  if (!useW93) throw Error('--pin-indices requires --w93');
+  const digits = process.argv[pinArg+1];
+  if (digits === undefined || !/^(?:[0-7](?:,[0-7])*)?$/.test(digits)) {
+    throw Error('--pin-indices expects distinct comma-separated indices from 0 to 7');
+  }
+  const chosen = digits === '' ? [] : digits.split(',').map(Number);
+  const selected = new Set(chosen);
+  if (selected.size !== chosen.length) throw Error('duplicate pin index');
+  for (let i=0; i<8; i++) if (!selected.has(i)) excluded.add(C.length-8+i);
+}
 if (process.argv.includes('--dimacs')) {
   process.stdout.write('p cnf '+n+' '+C.length+'\n');
   for (let i=0; i<C.length; i++) process.stdout.write((excluded.has(i)?[1,-1]:C[i]).join(' ')+' 0\n');

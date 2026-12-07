@@ -46,3 +46,7 @@ The finite obstruction is checked independently in JavaScript. Compilation of a 
 ## Canonical geometry certificate embedded in Target.lean
 
 The same module implements the W93 canonical clause order. Run `node h3-exact-sat.mjs --w93 --passes 21 --lrat > h3-w93.lrat` and `node h3-exact-sat.mjs --w93 --dimacs > h3-w93.cnf`. The 673,872-byte LRAT stream has SHA-256 `89838b10cd05729541e25bb1a9dfad50e302f7da21939c9117aa780b595dbe4d`. The positive-hint proof retains 3,539 geometric source clauses and 2,641 learned rows. The trace contains 79,886 hint references. The compiled-source packet uses kernel reductions to certify each of the retained rows.
+
+## Reproducing tests of which fixed signs are needed
+
+The W93 mode accepts `--pin-indices` followed by a comma-separated subset of the indices 0 through 7, in the statement order. For example, `node h3-exact-sat.mjs --w93 --pin-indices 0,1 --lrat` uses only the two positive central orientations. Its paired `--dimacs` output replaces omitted unit rows with tautologies so all LRAT references retain their original canonical offsets. An empty quoted argument selects zero pins. The original eight-sign command and the direct all-triples proof keep their original byte streams.
