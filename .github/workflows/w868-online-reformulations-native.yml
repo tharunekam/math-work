@@ -1,0 +1,111 @@
+name: W868 exact original graph reformulations and prescribed history
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-online-reformulations-native.yml
+      - research/lefttosolve/Erdos595.erdos_595/w868/native/online-reformulations/manifest.json
+  workflow_dispatch:
+concurrency:
+  group: w868-canonical-online-reformulations
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    steps:
+      - name: Check out this immutable verification packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/online-reformulations/
+      - name: Check out exact theorem sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job/evidence
+          ref: 7a201f2493d6bc15d7b9dadaaf1d17912e04aa6b
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/TracePrecolouring.lean
+            /research/math-fleet/workers/w868/experiments/OnlineHistories.lean
+            /research/lefttosolve/Erdos595.erdos_595/w868/RootedAtlas.lean
+            /research/math-fleet/workers/w868/experiments/TwoClosedLinks.lean
+            /research/math-fleet/workers/w868/experiments/ThreeLinkCover.lean
+            /research/math-fleet/workers/w868/experiments/ExactLinkAtlas.lean
+            /research/math-fleet/workers/w868/experiments/ExactLinkRules.lean
+            /research/math-fleet/workers/w868/experiments/TriangleSplitting.lean
+            /research/math-fleet/workers/w868/experiments/RegressiveKernels.lean
+            /research/math-fleet/workers/w868/experiments/HistoryEdgeLists.lean
+            /research/math-fleet/workers/w868/experiments/FixedBadRim.lean
+            /research/math-fleet/workers/w868/experiments/HistoryListHost.lean
+            /research/math-fleet/workers/w868/experiments/UnconditionalHistory.lean
+            /research/math-fleet/workers/w868/experiments/HorizonDeterminacy.lean
+            /research/math-fleet/workers/w868/experiments/RowSensitivity.lean
+            /research/math-fleet/workers/w868/experiments/CompletePalette.lean
+            /research/math-fleet/workers/w868/experiments/CountablePairPartition.lean
+            /research/math-fleet/workers/w868/experiments/SensitivityClique.lean
+            /research/math-fleet/workers/w868/ci/canonical_modules.py
+            /research/math-fleet/workers/w868/ci/hosted_modules.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out the accepted upstream mathematics
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f3d9fe87a52ced8cdea062c2e1f9ffda7214fc4b
+          path: job/canonical
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+      - name: Check out the original formal conjecture and its Lake lock
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: job/formal
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the verified elan bootstrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=job/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PY'
+          import hashlib, pathlib, sys
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          PY
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact original 595 reformulations and prescribed-history extensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u control/research/lefttosolve/Erdos595.erdos_595/w868/native/online-reformulations/replay.py "$PWD/job" --fetch-mathlib-cache
+      - name: Preserve exact reproducible proofs, checker logs and object digests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-online-reformulations-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            job/receipts/
+            job/formal/W868Draft/
+            job/formal/.lake/build/lib/lean/W868Draft/
+            control/research/lefttosolve/Erdos595.erdos_595/w868/native/online-reformulations/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
