@@ -78,3 +78,5 @@ Overcounting children with \(dp>X\) in these upper bounds is harmless.
 Taking \(\limsup_{X\to\infty}\), the relative mass outside the fixed old head is at most \(\mu(\{S_{J,\infty}>h\}\setminus U_J)+h\). First let \(J\to\infty\), then let \(h\downarrow0\). The good subfamily is internally approximable in upper natural density. Combining the two subfamilies preserves this property by the union bound. Each finite delayed family has its full periodic natural density, so the asserted equality with Haar and the existence of the survivor density follow.
 
 The predictable-probability construction is shared with [the companion logarithmic proof](LargestPrime.md). The parent-dependent prime thresholds, the count-error estimates, and the moving cutoff for moduli with \(p\le d\) give the natural-density strengthening.
+
+The prior [prime filtration note, equations (1)–(2)](https://erdosproblems.ai/wiki/research/erdos_25/prime_filtration) gives the prime-coordinate conditional hit probabilities and a survivor entropy bound. The ownership convention, stopped cofactor sum and transfer to activated integer counts here use that same conditional-probability viewpoint.
