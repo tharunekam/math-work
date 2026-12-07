@@ -1,11 +1,6 @@
 from pathlib import Path
 import datetime as dt,json,urllib.request,urllib.parse,hashlib,concurrent.futures
 here=Path(__file__).resolve().parent
-prior=json.loads((here/'physical-and-signed-385.json').read_text())
-group=list(prior['physical'])
-extra=json.loads((here/'../official-five-2219.json').read_text())['targets'][:2]
-head='reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean'
-paths=list(dict.fromkeys(group+[head]+extra))
 now=lambda:dt.datetime.now(dt.timezone.utc).isoformat()
 def obtain(row):
  name,opts=row
@@ -24,8 +19,14 @@ def obtain(row):
    attempts.append({'start':start,'end':now(),'url':url,'error':str(e)})
  return key,{'attempts':attempts}
 if __name__=='__main__':
+ import argparse
+ parser=argparse.ArgumentParser(description='Read the official signed queue and two ordinary exclusion views for this exact W844/W854 publication packet.')
+ parser.add_argument('--input',type=Path,default=here/'20261207-0147-official-signed-status.json',help='Prior receipt containing the exact paths.')
+ parser.add_argument('--output',type=Path,default=Path('w844-current-official-status.json'))
+ args=parser.parse_args()
+ paths=json.loads(args.input.read_text())['paths']
  requests=[('queue',{}),('pending',{'by':'tharunekam'}),('pending',{'by':'julianibarz'})]
- dest=here/'live-matching-signed-0147.json'
+ dest=args.output
  report={'start':now(),'paths':paths,'views':{}}
  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
   for f in concurrent.futures.as_completed([pool.submit(obtain,r) for r in requests]):
