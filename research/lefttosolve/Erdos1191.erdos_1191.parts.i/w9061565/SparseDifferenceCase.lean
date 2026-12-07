@@ -46,4 +46,31 @@ theorem liminf_zero_of_sparse_differences (A : Set ℕ) (hinf : A.Infinite) (sid
   exact CappedSidonDifferences.sparse_differences_exclude_cap D a
     (fun N => hRange.symm ▸ sparse (1536*(D+1)) N) hi
 
+/-- The same registered conclusion, stated directly with the lower asymptotic
+density of the positive difference set. -/
+theorem liminf_zero_of_zero_lower_difference_density (A : Set ℕ) (hinf : A.Infinite)
+    (sid : IsSidon A)
+    (hzero : liminf (fun W : ℕ ↦ ENNReal.ofReal ((diffCard A W : ℝ) / W)) atTop = 0) :
+    liminf (fun x : ℕ ↦ ENNReal.ofReal
+      ((A ∩ Icc 1 x).ncard / (x:ℝ)^(1/2:ℝ) * Real.log x^(1/2:ℝ))) atTop = 0 := by
+  apply liminf_zero_of_sparse_differences A hinf sid
+  intro C N
+  let e : ℝ := 1 / ((C:ℝ)+1)
+  have he : 0 < e := by dsimp [e]; positivity
+  have hf : ∃ᶠ W : ℕ in atTop, ENNReal.ofReal ((diffCard A W:ℝ)/W) < ENNReal.ofReal e := by
+    apply Filter.frequently_lt_of_liminf_lt (by isBoundedDefault)
+    rw [hzero]
+    exact ENNReal.ofReal_pos.mpr he
+  obtain ⟨W,hw,hs⟩ := Filter.frequently_atTop.mp hf (max 1 N)
+  have hW : (0:ℝ) < W := by exact_mod_cast (show 0 < W from (Nat.le_max_left 1 N).trans hw)
+  have hr : ((diffCard A W:ℝ)/W) < e := by
+    by_contra! hn
+    exact (not_lt_of_ge (ENNReal.ofReal_le_ofReal hn)) hs
+  have hc : 0 < (C:ℝ)+1 := by positivity
+  have hm := (div_lt_div_iff₀ hW hc).mp hr
+  have hfin : C * diffCard A W < W := by
+    exact_mod_cast (show (C:ℝ)*(diffCard A W:ℝ)<W by
+      nlinarith [Nat.cast_nonneg (α := ℝ) (diffCard A W)])
+  exact ⟨W,(Nat.le_max_right 1 N).trans hw,hfin⟩
+
 end SparseDifferenceCase

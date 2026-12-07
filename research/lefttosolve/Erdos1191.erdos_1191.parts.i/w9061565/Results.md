@@ -104,3 +104,11 @@ More explicitly, if an infinite increasing Sidon ruler obeys the rank cap with i
 A [separate paper argument](localized-difference-density.md) shows that a hypothetical counterexample must have positive lower densities of differences with their representing pairs in every interior polynomial band of exponents between one and two. The [finite quadratic and logarithmic estimates](DifferenceDensityProfile.lean) were also checked in Lean. The earlier W69 paper estimate gives a stronger unrestricted density constant. No proof of the unrestricted conjecture follows from these estimates.
 
 For one-mark insertions, the [exact matching formula](finite/SidonRepairMatching.lean) and [equivalence between covering collisions and an actual Sidon repair](finite/SidonRepairEquivalence.lean) were checked in Lean 4.36.0 with the same axiom policy.
+
+The [direct lower-density corollary](SparseDifferenceCase.lean) also states the hypothesis as `liminf (ENNReal.ofReal (D(W)/W)) = 0`. The terminal theorem and its actual infinitely many widths were checked without additional assumptions on how quickly the sparse widths occur. The earlier registered sparse-difference child already has an [upstream proof](https://github.com/lefttosolve2/open-math-agents/blob/b7e603a0006e5e09eeffd79b77255eb1c09f421c/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R1.H1.lean). Its eventual upper-density hypothesis differs from the lower-density hypothesis here.
+
+## Finite changes to perfect difference sets
+
+If an infinite Sidon set S represents every positive difference, any Sidon set T containing all but finitely many elements of S is a subset of S. In particular no deletion of finitely many old elements permits adding a missing mark. The [rigidity theorem](finite/SidonPerfectDifferenceRigidity.lean), the [general finite-repair criterion](finite/SidonFiniteRepairCriterion.lean), and a [double-counting bound on the number of hard insertions](finite/SidonRepairDensity.lean) all passed the compatibility audit. The [density deduction](finite/RepairDensity.md) is a paper argument.
+
+[Verification record and source hashes](verification/difference-density-web.json)
