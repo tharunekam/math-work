@@ -56,3 +56,20 @@ X'=2bXY,\qquad Y'=bY^2+aX^2,\qquad e'=b e^2.
 It satisfies $aX'^2+e'=bY'^2$. If $k e\le bY^2$, then $(2k-1)e\le bY^2+aX^2=Y'$ and so $(2k-1)^2 e'\le bY'^2$. These two integral identities suffice to certify all finite refinement steps.
 
 Combining the uniform cell estimate with this rational signal and $1+t^6=(1+t^2)(1-t^2+t^4)$ recovers the finite rank-grid bound with $E$ replacing the ideal signal radius. All the other ingredients remain the finite integer packing, minimal-shift, and endpoint ledger in *ParameterizedPairGrid.lean* and *FiniteEllipticCubicPrice.md*. Increasing the radius and the refinement order makes the relative radial loss tend to zero. Four rational steps already put the squared radial loss below $2.3\cdot10^{-12}$, before the two floor losses.
+
+## Explicit geometric parameters for any relative precision
+
+Let $p\ge3$, set $A=D=2^{2p+10}$, $J=A^2$, $h=k=p$, $M=pA$, and use retained signal $E=D-3$. Choose a refinement order $j$ with $2^j\ge2p+10$. The denominator recurrence gives $k_j\ge2^{2^j}\ge A$, so $k_j E^2\le(k_j-1)(D-2)^2$. Put $\delta=1/A$, let $I=\int_0^1(1-t^2+t^4)^{-1/2}\,dt$, and let $C_*=4I^2/3$.
+
+In the finite geometric price formula the endpoint lower estimate replaces $I$ by $I-\tau$ with $\tau=(7/3)4^{-p}$. Indeed $t^2-t^4\le1/4$ and $c_i\le1$, hence the integral tail beyond $h$ is at most $4^{-p}/3$. The physical tail beyond $M$ costs at most $2\cdot4^{-p}$. Since $1\le I\le2$, one gets
+\[
+2\Theta-1\ge \delta^{-1} I(1-\tau-3\delta).
+\]
+Here $\Theta$ uses the truncated endpoint with the physical tail removed. The elementary bounds $4\delta(1-3\delta)\le1-r^4\le4\delta$, $1-r^{12}\le12\delta$, $r^{12}\ge1-12\delta$, and $J-M-A=J(1-(p+1)\delta)$ now give
+\[
+\frac{\text{finite price}}{C_*}\ \ge\
+\frac{(1-3\delta)^4(1-6\delta)(1-12\delta)
+(1-(p+1)\delta)^2(1-\tau-3\delta)^2}
+{(1+\delta/2)(1+\delta/6)}.
+\]
+The factor $1-6\delta$ covers $(E/D)^2$. Applying $(1-x)^n\ge1-nx$ and $1/(1+x)\ge1-x$ bounds the total relative loss by $(2p+39)\delta+2\tau$. For $p\ge3$ it is below $2^{-p}$, since $(2p+39)/1024+14/3<2^p$. Thus these explicit parameters give a finite geometric comparison strictly greater than $(1-2^{-p})C_*$. The numerical parameters have bit lengths $O(p)$, and the formulas use $p+1$ moment coefficients and $O(\log p)$ rational direction updates. The physical grid itself has exponentially many ranks and offsets.
