@@ -1,0 +1,7 @@
+# Degree split for the bounded two-defect graph
+
+After passing to the edge-minimal graph, the marks have degree two and the other vertices have degree at least three. If the maximum degree is three, the degree sum is exactly three times the order minus two. It follows that the order is even and at most twenty. If a vertex has degree at least four, it cannot be a mark or neighbor of a mark. Four of its neighbors lie outside the marks and have degree exactly three by independence of high-degree vertices.
+
+The subcubic search starts with two nonadjacent marks. Every pivot fills its entire missing degree. Equal adjacency rows are interchangeable. The independent reader checks paths of lengths 3, 7, and 15 before adding an old edge, and checks the guards for successive old neighbors. Its 74,874 states close in a maximum of 18 visits along a branch. The compact representation has 16,270 states and 1,405 checked positive subgraph embeddings. The formal filter removes children exceeding order twenty or maximum degree three after the ordinary original decoder has run. An independent replay checked that filtering early and filtering after each ordinary expansion yield the same 16,270 states and final cursor.
+
+Run `node verify.mjs` to check both physical encodings. The Lean bridge is in `DegreeStar.lean`; `SubcubicGround.lean` binds the 42 KB finite certificate to the conditional graph theorem. This is an alternative research proof pending its pinned Lean check. The registered 69,806-state root proof remains in the original canonical checker.
