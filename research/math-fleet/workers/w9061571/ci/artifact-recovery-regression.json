@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "purpose": "Regression of hosted-log transport and the portable ZIP reader on a genuine previously accepted canonical checker artifact.",
+  "actual_run": 47707551720,
+  "actual_job": 146265470391,
+  "actual_artifact": 16019384863,
+  "zip_git": "229bdaa019a0845bb93dd5fcccdacfc5b7a68199",
+  "zip_size": 5239,
+  "zip_sha256": "e725e1a98a52e7ef228c4bf42c95f2fda139ebb22c1eed49b030b35da597d9ca",
+  "decoder_git": "ba3123155ef38c3a85eb151de1bb2bc04b5093ca",
+  "member_count": 13,
+  "sha256_members_verified": 12,
+  "accepted_target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1.H4",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "all_members": {
+    "SHA256SUMS": {
+      "size": 970,
+      "sha256": "b1b1cf31c03f88285183731a72956c1309e2512ef170313493aeec0f0a40979e"
+    },
+    "cache.log": {
+      "size": 7467,
+      "sha256": "3b7680bedfb26686a5d9063eb95ab4b16d7ea718ac52274b19b03a4409ebc053"
+    },
+    "checker.exit": {
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "checker.stderr": {
+      "size": 96,
+      "sha256": "053a2ca1a74129734d94ac153734a7ab8b8d203586bcf697db0c15416a6a0248"
+    },
+    "checker.stdout": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "command.txt": {
+      "size": 118,
+      "sha256": "282a18bdb9af4ed2c3fa17a4a84b12900657f00cebd025e8d8c8631f619960f4"
+    },
+    "fork-check.json": {
+      "size": 734,
+      "sha256": "e4fc9eb4540e0932ff5f3d153fc8193fe11306d559c00d96b742f4483f04c48a"
+    },
+    "input.json": {
+      "size": 456,
+      "sha256": "3cf0d774200d0323f0a7d2259e0d077255d939c94765dfd31961595a27ff7ac0"
+    },
+    "lean-version.txt": {
+      "size": 106,
+      "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    "lint.exit": {
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "lint.json": {
+      "size": 606,
+      "sha256": "914c3f813d42e92c17a12b46192b9a97a26296d64cd6947cac2a53f22f47c8ab"
+    },
+    "lint.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verdict.json": {
+      "size": 839,
+      "sha256": "81277c83fdc1c12f2bc893b19db56224da6ff9a89cede667dc53e0ce096869bc"
+    }
+  },
+  "negative_cases": [
+    [
+      "truncation",
+      "Error: Unsupported ZIP end record"
+    ],
+    [
+      "payload mutation",
+      "Error: Oversubscribed Huffman code"
+    ],
+    [
+      "central method corruption",
+      "Error: Unsupported ZIP member encoding"
+    ],
+    [
+      "missing-part",
+      "Error: Incomplete original ZIP transcript"
+    ],
+    [
+      "duplicate-part",
+      "Error: Incomplete original ZIP transcript"
+    ],
+    [
+      "wrong-api-id",
+      "Error: Unexpected recovered artifact_id"
+    ]
+  ],
+  "chunk_test": {
+    "real_zip_unchanged": true,
+    "reconstructed_bytes": 5239,
+    "sha256": "e725e1a98a52e7ef228c4bf42c95f2fda139ebb22c1eed49b030b35da597d9ca",
+    "actual_original_checked_git": "229bdaa019a0845bb93dd5fcccdacfc5b7a68199",
+    "historical_replay_receipt_git": "26ee69220baf81a7205cb79ed7ad49ab34a127b9",
+    "receipt_test_adaptation": "Online W870 replay receipt predates explicit run/job fields. The transport regression supplied those two actual recorded IDs when exercising the new A262 transcript format.",
+    "new_negative_cases": [
+      [
+        "missing-part",
+        "Error: Incomplete original ZIP transcript"
+      ],
+      [
+        "duplicate-part",
+        "Error: Incomplete original ZIP transcript"
+      ],
+      [
+        "wrong-api-id",
+        "Error: Unexpected recovered artifact_id"
+      ]
+    ]
+  },
+  "executed": "The portable parser, digest replay and transcript reconstruction ran in the JavaScript environment. The regression supplied the original verified W870 ZIP bytes and historical recorded run/job IDs. No W9061571 kernel result is claimed by this regression."
+}
