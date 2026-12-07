@@ -47,14 +47,15 @@ function search(rows,objective){
   }
   throw Error('too many separating constraints');
 }
-function optimize(data,table,od,os,refined=null){
+function optimize(data,table,od,os,refined=null,origin=false){
   const q=5577889756n,Q=10n**10n,scale=10n**32n;
+  const edgeOrigin=origin?0:15,pairOrigin=origin?0:20;
   const rows=data.rows.map(([e,s,p0,p1])=>{
     const k=[e,s].join(','),key=[e,s,p0,p1].join(',');
     const v=(refined?.get(key))??table.get(k)??U;if((s||e>=16)&&!table.has(k))throw Error('previous prices incomplete');
-    return {a:[s,e-15,-1,od*(p0-20),os*(9*p0-2*p1)],b:U-v,profile:[e,s,p0,p1]};
+    return {a:[s,e-edgeOrigin,-1,od*(p0-pairOrigin),os*(9*p0-2*p1)],b:U-v,profile:[e,s,p0,p1]};
   });
-  const at=(p,t)=>[21n*p**5n,(35n*p-15n*t)*t**4n,-(t**5n),BigInt(od)*(70n*p*p-20n*t*t)*t**3n,0n];
+  const at=(p,t)=>[21n*p**5n,(35n*p-BigInt(edgeOrigin)*t)*t**4n,-(t**5n),BigInt(od)*(70n*p*p-BigInt(pairOrigin)*t*t)*t**3n,0n];
   const w=at(q,Q),v=search(rows,w.map(a=>Number(a)/Number(Q**5n))),{x,den,A}=v;
   const [dual,duald]=solve(A.map((r,i)=>r.map((_,j)=>A[j][i])),w);
   if(dual.some(a=>a<0n))throw Error('invalid dual');
@@ -62,7 +63,7 @@ function optimize(data,table,od,os,refined=null){
   if(D*den+35n*x[1]<=140n*x[3])throw Error('monotonicity requires another argument');
   let lo=0n,hi=scale;while(hi-lo>1n){const mid=(lo+hi)/2n;if(residual(mid)>=0n)hi=mid;else lo=mid}
   if(!(residual(lo)<0n&&residual(hi)>0n))throw Error('root bracket');
-  return {disjoint_sign:od,stationarity_sign:os,numerators:x.map(String),denominator:String(den),lower:String(lo),upper:String(hi),scale:String(scale),constraint_count:rows.length,rounds:v.rounds,active:v.active.map(r=>({...r,b:String(r.b)})),dual:dual.map(String),dual_denominator:String(duald),objective:[String(q),String(Q)]};
+  return {edge_origin:edgeOrigin,pair_origin:pairOrigin,disjoint_sign:od,stationarity_sign:os,numerators:x.map(String),denominator:String(den),lower:String(lo),upper:String(hi),scale:String(scale),constraint_count:rows.length,rounds:v.rounds,active:v.active.map(r=>({...r,b:String(r.b)})),dual:dual.map(String),dual_denominator:String(duald),objective:[String(q),String(Q)]};
 }
 module.exports={coarse,optimize,search};
 if(require.main===module){
