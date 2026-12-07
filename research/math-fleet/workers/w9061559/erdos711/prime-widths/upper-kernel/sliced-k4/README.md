@@ -1,0 +1,5 @@
+# Nine accepted layers of the four-prime Hall check
+
+The pinned Lean 4.33.1 kernel accepted the nine transition lemmas `PrimeWidth.NumericReplay4.ok0` through `ok8`. Each printed only `propext`. The receipt includes the exact sources' hashes, commands, output, elapsed times, and exit codes for the transitions, eleven frontier-data modules and their base. The remaining transitions are needed to establish the complete four-row cardinality case. A bounded attempt on the next transition ended with signal 9 after 129.245 seconds without a Lean diagnostic.
+
+These are the exact checked source files. For a fresh replay, compile `HallReflection.lean` and `HallDag.lean` from the prime-widths directory, then `FastTree.lean` from the sibling balanced directory, making their .olean files visible in LEAN_PATH. Compile NarrowGeom.lean, L4Base.lean, L4Data0 through L4Data10, then L4Step0 through L4Step8. Use the underlying Lean binary and flags in current-lean-slices.json or the matching pinned release. A separate [graph proof](../graph/FourToSix.md) handles the four-, five- and six-row inequalities mathematically.
