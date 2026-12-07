@@ -13,8 +13,8 @@ def idx (v : Nat) := List.range (8-v)
 def lbl (v j : Nat) := trace (2*j+v)
 def coeff (j : Nat) := if j=7 then econst 0 else esub (embed (old j)) (econst 1)
 def expr (q d : Elem) (v : Nat) : List Form :=
-  (List.range 7).map (fun k => (embed (old k),econst 0)) ++
-  [(econst 1,econst 0),(d,q)] ++ (idx v).map (fun j => (eadd (econst 1) d,esub q (lbl v j)))
+  ((List.range 7).map (fun k => (embed (old k),econst 0)) ++
+  [(econst 1,econst 0),(d,q)]) ++ (idx v).map (fun j => (eadd (econst 1) d,esub q (lbl v j)))
 
 def sec (q d : Elem) (i : Nat) : Form :=
   (emul (embed (old i)) d,emul (embed (old i)) q)
