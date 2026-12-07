@@ -1,0 +1,83 @@
+name: W9061567 clean H3 in Ubuntu on Windows
+on:
+  push:
+    branches: [research/math-fleet/w9061567]
+    paths:
+      - .github/workflows/w9061567-clean-wsl.yml
+      - research/math-fleet/workers/w9061567/verification/wsl-clean.sh
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 125
+    steps:
+      - name: Check for an already accepted clean replay
+        id: prior
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $run = Invoke-RestMethod -Headers $headers -Uri 'https://api.github.com/repos/tharunekam/math-work/actions/runs/47722992957'
+          $doCheck = $run.conclusion -ne 'success'
+          "verify=$($doCheck.ToString().ToLowerInvariant())" | Add-Content $env:GITHUB_OUTPUT
+          if (-not $doCheck) { Write-Host "The recorded clean check already succeeded: $($run.html_url)" }
+      - if: steps.prior.outputs.verify == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061567
+          persist-credentials: false
+      - name: Fetch the exact clean proof and record the Windows volume capacity
+        if: steps.prior.outputs.verify == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $folder = New-Item -ItemType Directory -Path 'verification-result' -Force
+          $manifest = 'research/math-fleet/workers/w9061567/publication/clean-candidate.json'
+          $request = Get-Content -Raw $manifest | ConvertFrom-Json
+          Copy-Item $manifest "$folder/candidate.json"
+          $base = '2e33ceb807891c1839488d793929c3b7e8d9f5a2'
+          $source = 'c966d876ba6a6f7fa7f27f9c7b223596cfc5694d'
+          $blob = '0874bb2ebc7f4506711fad1218140bb40dc46aa6'
+          if ($request.base_commit -ne $base -or $request.submission_tree_commit -ne $source -or $request.proof_blob -ne $blob) { throw 'Candidate pins differ from the clean request' }
+          $repo = 'https://api.github.com/repos/tharunekam/open-math-agents'
+          $diff = Invoke-RestMethod -Headers $headers -Uri "$repo/compare/$base...$source"
+          $diff | ConvertTo-Json -Depth 30 | Set-Content "$folder/clean-diff.json" -Encoding utf8NoBOM
+          if ($diff.files.Count -ne 1 -or $diff.files[0].sha -ne $blob) { throw 'Clean file comparison failed' }
+          $object = Invoke-RestMethod -Headers $headers -Uri "$repo/git/blobs/$blob"
+          [IO.File]::WriteAllBytes((Join-Path $folder.FullName 'submission.lean'),[Convert]::FromBase64String($object.content))
+          $digest = (Get-FileHash "$folder/submission.lean" -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne $request.proof_sha256) { throw 'Proof digest mismatch' }
+          Get-Volume | Where-Object DriveLetter | Format-Table DriveLetter,FileSystem,SizeRemaining,Size | Out-String | Tee-Object -FilePath "$folder/host-volumes.txt"
+          @('[wsl2]','memory=11GB','processors=4','swap=2GB') | Set-Content (Join-Path $env:USERPROFILE '.wslconfig') -Encoding ascii
+      - name: Prepare Ubuntu 24.04 with WSL2
+        if: steps.prior.outputs.verify == 'true'
+        uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4
+        with:
+          distribution: Ubuntu-24.04
+          wsl-version: '2'
+          wsl-shell-user: root
+          use-cache: 'false'
+          additional-packages: ca-certificates curl git jq python3 coreutils zstd xz-utils unzip build-essential libgmp10
+      - name: Compile the clean one-file proof with the original Linux checker
+        if: steps.prior.outputs.verify == 'true'
+        shell: wsl-bash {0}
+        run: |
+          set -euo pipefail
+          driver=$(mktemp)
+          tr -d '\r' < research/math-fleet/workers/w9061567/verification/wsl-clean.sh > "$driver"
+          bash -n "$driver"
+          bash "$driver" "$PWD"
+      - if: always() && steps.prior.outputs.verify == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061567-wsl-clean-${{ github.sha }}
+          path: verification-result/
+          retention-days: 90
+          if-no-files-found: error
