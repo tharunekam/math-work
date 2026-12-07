@@ -29,15 +29,6 @@ theorem product_base_exact :
       if common (tag16 x) (tag9 y) (tag5 z) = 0 then 0 else 1) = 320976 := by
   exact (sum_three (fun a b c => if common a b c = 0 then 0 else 1)).trans compressed_exact
 
-def compressedLift : ℕ :=
-  ∑ a : Fin 28, weights16 a *
-    (∑ b : Fin 23, weights9 b *
-      (∑ c : Fin 9, weights5 c * (if common a b c = 0 then 33 else 253)))
-
-set_option maxRecDepth 32768 in
-set_option maxHeartbeats 0 in
-theorem compressed_lift_exact : compressedLift = 87721920 := by decide
-
 theorem product_lift_exact :
     (∑ x : Point 16, ∑ y : Point 9, ∑ z : Point 5,
       if common (tag16 x) (tag9 y) (tag5 z) = 0 then 33 else 253) = 87721920 := by

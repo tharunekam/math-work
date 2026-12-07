@@ -93,6 +93,15 @@ def compressedCount : ℕ :=
 
 theorem compressed_exact : compressedCount = 320976 := by decide
 
+def compressedLift : ℕ :=
+  ∑ a : Fin 28, weights16 a *
+    (∑ b : Fin 23, weights9 b *
+      (∑ c : Fin 9, weights5 c * (if common a b c = 0 then 33 else 253)))
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+theorem compressed_lift_exact : compressedLift = 87721920 := by decide
+
 theorem rows_valid : ∀ i : Fin 13, (selected i).Valid fourthModulus fourthResidue := by decide
 
 theorem periods_split : ∀ i : Fin 13,
