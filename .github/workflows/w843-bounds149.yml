@@ -1,0 +1,94 @@
+name: Verify cutoff 149 second phase, all residue alignments and canonical endpoint
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-bounds149.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    env:
+      SOURCES: research/math-fleet/workers/w843/finite-next
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite-next/
+            /research/math-fleet/workers/w843/finite149/
+            /research/math-fleet/workers/w843/finite139/plan-seven.mjs
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib environment
+        id: setup
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C evidence rev-parse HEAD | tee results/evidence-commit.txt
+          test "$(cat results/evidence-commit.txt)" = "$GITHUB_SHA"
+          git -C formal rev-parse HEAD | tee results/formal-commit.txt
+          test "$(cat results/formal-commit.txt)" = "$FC"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | shasum -a 256 --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | shasum -a 256 --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
+
+      - name: Regenerate both finite certificates, compile and verify the exact endpoint
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$SOURCES"
+          finite="$src/../finite149"
+          results="$PWD/results"
+          generated="$results/sources"
+          test "$(git hash-object "$src/check.py")" = 9ff4ccb1d7adefbf26d46928973dde8ca140b359
+          node "$finite/replay.mjs"
+          node "$finite/kernel/export-upper.mjs" "$generated"
+          cp "$finite/kernel/upper-contract.json" "$results/input.json"
+          cd formal
+          lake env python3 -I "$src/check.py" "$generated" "$RUNNER_TEMP/objects" "$results" "$generated/declarations.json"
+          python3 - "$results" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          read = lambda name: json.loads((root / name).read_bytes())
+          model, commands, success = map(read, ("input.json", "commands.json", "success.json"))
+          assert success == {"modules": len(model["modules"]), "exit": 0, "theorems": model["exports"]}
+          assert [r["module"] for r in commands] == list(model["modules"])
+          for r in commands:
+              s = model["modules"][r["module"]]
+              assert r["source_sha256"] == s["sha256"] and r["exit"] == 0 and set(r["axioms"]) == set(s["exports"])
+              assert len(r["olean_sha256"]) == 64
+          print(json.dumps({"phase": model["phase_theorem"], "alignment": model["seven_coverage"], "endpoint": model["canonical_endpoint"], **success}))
+          PY
+      - name: Archive original source, strict logs and complete command receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cutoff149-bounds-and-second-phase-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
