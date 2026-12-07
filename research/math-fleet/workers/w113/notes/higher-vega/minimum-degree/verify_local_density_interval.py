@@ -2,7 +2,7 @@ from fractions import Fraction as F
 from itertools import combinations, product
 import json
 
-c = F(1, 50_000_000)
+c = F(1, 800_000)
 r = 8*c
 q0 = F(1, 2)
 upper_margin = c*(1-11*r) - F(3, 25)*r - r*r/2

@@ -2,7 +2,7 @@
 
 Let \(G\) be a finite graph that admits a homomorphism to some cyclic graph on \(6k\) sites with differences \(\pm k,\ldots,\pm(2k-1)\). Give its vertices positive probability weights and suppose every weighted degree is at least \(1/3\). Let \(\beta\) be the least unordered edge mass of a physical half, allowing a fraction of each vertex. If
 \[
-          \beta(G)\ge 1/50-\varepsilon,\qquad 0\le\varepsilon\le 1/50000000 ,
+          \beta(G)\ge 1/50-\varepsilon,\qquad 0\le\varepsilon\le 1/800000 ,
 \]
 then **\(G\) has a homomorphism to the five-cycle. In every cyclic representation of \(G\), every column omits at least one of its six sites.** For ordinary finite graphs, the same conclusion follows from the corresponding lower bound on every \(\lfloor n/2\rfloor\)-vertex set. At equality these are exactly the balanced complete five-cycle blow-ups with even part sizes. Each of those blow-ups admits a cyclic representation, by splitting the five-cycle's angular order into partial columns (an explicit representation is given below).
 
@@ -31,9 +31,9 @@ If \(P\) is the total weight of all full columns, their rows of degree exactly \
 In each full column delete the edges between the cheapest adjacent pair of its six sites. Their mass is \(\min(xy,xz,yz)/4\le p^2/36\) by the geometric mean bound on the three products. The remaining directed cycle edges form a path, so the topological ordering of partial columns produces a word of singleton phases. Its forward-successor graph maps into an Andrásfai graph by the [explicit angular embedding](Mixed-support-circular-windows.md). Apply the same deletions to \(G\). Their total unordered mass \(\xi\) satisfies
 \[
        \xi\le\sum_r p_r^2/36\le P^2/36\le2025\varepsilon^2,\qquad
-       \varepsilon+\xi < 1/25000000 .
+       \varepsilon+\xi < 1/600000 .
 \]
-The [edit-recognition theorem](../Andrasfai-edit-robustness.md), applied to the original graph at minimum degree \(1/3\), now recovers a five-cycle map on all its physical vertices.
+The [improved edit-recognition theorem](../Improved-Andrasfai-recognition.md), applied to the original graph at minimum degree \(1/3\), now recovers a five-cycle map on all its physical vertices.
 
 To exclude a full column even in a representation of a possibly incomplete \(G\), take six physical representatives, one from each of its six sites. All their host edges are present by tightness. Each outside vertex in phase \(O_i\) sees both sites of the opposite pair of phase \(i\). Its class has total mass \(1/3-(p-m_i)/2>1/12\), where \(m_i\) is the phase mass. Thus each of the three opposite pairs has a physical common neighbour. Under any map of the six-cycle into the five-cycle, consecutive steps lift to signs \(\pm1\). Six steps summing to zero modulo five have exactly three of each sign. If opposite vertices have a common neighbour, the three-step sum between them cannot be \(\pm1\), since adjacent vertices in the five-cycle have no common neighbour. The first three steps must therefore have the same sign, and the remaining three have the opposite sign. At most one of the three opposite pairs can satisfy this condition. This contradicts the actual common neighbours.
 
