@@ -1,0 +1,40 @@
+# Excluding nonpivot weight-square sum 286
+
+Fix a weight-twelve short in the full regular ternary ambient model. The sum of squares of the remaining short weights is **at most 284**. The [unrestricted chart obstruction](UNRESTRICTED-EQUALITY-EXCLUSION.md) gave at most 286. The result below eliminates its only remaining endpoint. All conclusions refer to the regular projective model of MO-460505.
+
+## The signed covariance identity
+
+Every projective hyperplane H of PG(6,3) has 364 points. Each point has selected-plane degree 1+3w, with weight zero on ordinary points. If H contains p of the 109 selected planes, the incidence sum is both 364+3W(H) and 4·109+9p. Consequently W(H)=24+3p. The weight on the entire projective space is 108. Let u be an arbitrary coordinate representative of a short. For any linear functional f, the scalar f(u)² equals one off its kernel and zero on its kernel, so the weighted sum of f(u)² is zero in F₃. Polarization in odd characteristic gives
+
+    Σ w(u) u uᵀ = 0 over F₃.
+
+The matrix is independent of representative signs. In the unique surviving endpoint histogram there are nine weight-one marks, two weight-two marks, 21 weight-three marks, and five weight-four marks. The weight-twelve pivot also vanishes modulo three. If C is the sum of the outer products of the five maxima and nine weight-one marks, and a,b are the weight-two marks, **C=aaᵀ+bbᵀ, so rank(C)≤2**. The [packing-class replay](check-weight-286-class-cuts.py) and its [exact rational multipliers](weight-286-class-duals.json) exclude the other four histograms at 286. Weights sum to 96 off the pivot, so their square sum is even.
+
+## Ten two-maximum planes
+
+At a maximum, its twelve nonpivot hosts each supply three distinct other positive marks. Those 36 mates exhaust the whole 37-point positive support. Hence every maximum pairs exactly once with every other mark. Each of the nine weight-one points belongs to three host planes that cover the five maxima. Relative to assigning one maximum to each of its three host slots, it must receive two extra maximum incidences. The nine points therefore require at least 18 units. Counting by the ten pairs of maxima bounds supply by 20, with equality in this bound if every maximum pair has a different host. A host with k maxima contributes at most (4−k)(k−1) such units. At k=3 the resulting loss against 2·binomial(k,2) is four; at k=4 the loss is twelve. Hence all ten maximum pairs have separate hosts, each containing two maxima. Each weight-one mark lies in two such hosts, indexed by disjoint pairs of maxima, and a third host with one maximum.
+
+The ten maximum-pair hosts are vertices of the Petersen graph on two-subsets of a five-set, with disjoint pairs adjacent. Each weight-one mark picks an edge and no two marks pick the same edge, since two planes cannot share two marks. The nine distinct edges have maximum degree two. Up to permutation of the five maxima there are four orbits among the 215 labelled selections: a 9-cycle with an isolated vertex, a path on 10 vertices, an 8-cycle with a path on two vertices, and a 5-cycle with a path on five vertices. Only in the last case may both unused nonmaximum slots be filled by the same point. These four orbits give five local templates.
+
+## Testing ternary realizations
+
+In a ternary plane, every three of the four shorts of a host quadrangle are independent. They satisfy one dependency with all four coefficients nonzero, so after choosing representatives each coefficient is a sign. The universal realization of a signed system of ten quadrangle equations is the vector space on its labelled marks modulo those equations. Every realization is a linear image of the universal one. A valid projective realization must preserve distinct cap points, must keep the nonshort points of different hosts disjoint, and must leave each as-yet-uncovered line through a maximum available for its unique future host. These necessary conditions can be checked on the universal realizations and on successive one-dimensional quotients. A quotient giving a valid target must preserve these conditions at every intermediate stage, since a quadrangle host remains three-dimensional in that target and all local cap points remain distinct.
+
+Two independent implementations carry out these finite checks. The first propagates signed quadrangle equations along paths and resolves the relations on cycles. The second enumerates 196,608 sign assignments modulo row and column signs using a spanning tree of the incidence graph and computes the quotient by row reduction. The only surviving universal configurations have rank seven and the 5-cycle/path-of-five shape. The first parameterization counts 224 configurations with distinct spare points and 32 with a shared spare, while the second counts 112 and 16, respectively. The second gauge removes a remaining duplicate sign choice. [Two independent local incidence enumerations](../../edge-286-local/)
+
+In the first parameterization, exact F₃ row reduction gives covariance rank 5 for 70 universal configurations, rank 6 for 46, and rank 7 for 140. None satisfies the required rank bound 2. Across every one-dimensional quotient of these 256 vector spaces, just four retain valid local incidence, all with the shared spare. Each has rank-six covariance. The following independent integer principal-minor certificates all have determinant 1 modulo three.
+
+| Quotient kernel label | Six coordinate indices (zero based) |
+|---:|---|
+| 1109 | 1,2,3,4,5,6 |
+| 1158 | 0,2,3,4,5,6 |
+| 1308 | 0,2,3,4,5,6 |
+| 1405 | 1,2,3,4,5,6 |
+
+If a further one-dimensional quotient is represented by a surjection P, the covariance becomes PCPᵀ and its rank drops by at most two. Thus every rank-five realization descended from one of these four would still have covariance rank at least four. Lower vector rank cannot support the fourteen required distinct cap points: in PG(3,3), the thirteen planes through one cap point contain at most three further cap points each, whereas each other point belongs to four such planes. Hence every cap there has size at most ten. The bound of four on a cap in PG(2,3) follows directly by considering the four lines through one of its points: a hypothetical five-set would meet every line in zero or two points, impossible upon counting incidences through a point outside the five-set.
+
+These steps exclude every realization at 286. The [covariance checker](check-weight-286-covariance.py) recomputes the Gram matrices from the original ternary labels and verifies each claimed rank by a second integer determinant calculation. The [receipt](weight-286-covariance.json) records both input hashes and the four six-dimensional configurations. The independent incidence-graph gauge finds two rank-six images, with the same rank obstruction, and direct testing of all 364 kernel lines of each first-gauge image also yields zero valid rank-five configurations.
+
+## Why the rank restriction is already visible geometrically
+
+Quotient by the span of the five maxima. At a maximum-pair host, the projections of its two other points agree up to sign. Thus within a connected Petersen component every light lies on one common projected direction, or every light vanishes. A component with nine light edges contributes zero covariance in characteristic three. For the other two shapes the light counts are 8 and 1, or 5 and 4. If their two directions are independent, their covariance in that two-dimensional quotient has determinant of square class 2. The equality to aaᵀ+bbᵀ would instead give square determinant since a rank-two sum of two outer products is BBᵀ for an invertible two-by-two matrix B. This forces the lights to span at most one direction modulo the maxima. The projected a,b span at most one as well: their sum of squares has rank equal to the dimension they span when they are independent, and cannot vanish on a nonzero proportional pair because −1 is nonsquare in F₃. In particular all sixteen nonzero-weight-modulo-three marks together have vector rank at most six. The explicit rank-seven matrix checks above establish that portion independently.
