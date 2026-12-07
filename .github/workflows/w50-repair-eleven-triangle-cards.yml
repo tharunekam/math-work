@@ -1,0 +1,85 @@
+name: Verify corrected eleven-site triangle card transport against the original full release
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTriangleCards.lean'
+      - '.github/workflows/w50-repair-eleven-triangle-cards.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    steps:
+      - name: Read the authenticated four-colour geometry release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 49e5427ef89d1e1ab1b46f0c145aa206147ad578
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the branch containing the complete local certificate sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 8041d9becc30cd83680712c9e9356cae4d8aad74
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTriangleCards.lean
+      - name: Load the pinned Mathlib project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the exact imported Mathlib objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=pinned/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Restore thirteen immutable providers and check the corrected public declarations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/pinned/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          corrected="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTriangleCards.lean"
+          echo "6952391909ffe4763e0c4d095d11f63aeabecf1a3f14b28cc49e5a186dae726b  $corrected" | sha256sum -c
+          cp "$corrected" "$packet/certificates/integration/ElevenTriangleCards.lean"
+          mkdir -p "$GITHUB_WORKSPACE/receipt"
+          lean --version | tee "$GITHUB_WORKSPACE/receipt/compiler.txt"
+          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --target ElevenTriangleCards | tee "$GITHUB_WORKSPACE/receipt/assembly.log"
+          for decl in model_light model_shape physical_card three_regular; do
+            grep -F "Erdos132.ElevenTriangleCards.$decl'" "$GITHUB_WORKSPACE/receipt/assembly.log"
+          done
+          cp "$corrected" "$GITHUB_WORKSPACE/receipt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: checked-eleven-triangle-card-transport
+          path: receipt
+          if-no-files-found: error
+          retention-days: 45
