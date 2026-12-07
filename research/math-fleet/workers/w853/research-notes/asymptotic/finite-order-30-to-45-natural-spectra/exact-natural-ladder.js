@@ -1,0 +1,4 @@
+'use strict';
+function threshold(n,scaleMillionths,naturalUpper){const U=1000000n,d=256n*U*BigInt(n)**2n,rate=256n*BigInt(scaleMillionths)-U;if(rate<=0n||naturalUpper<=1000000000000n)throw Error('threshold range');for(let L=2n;;L+=2n){const x=L*rate;let p=1n,q=1n;for(let k=8n;k>=1n;k--){p=p*x+k*d*q;q*=k*d;}if(1000000000000n*p>naturalUpper*q)return Number(L);}}
+function panel(n,estimate,naturalUpper,previousCutoff){if(!Number.isSafeInteger(n)||n<21||!Number.isSafeInteger(previousCutoff)||previousCutoff<2||previousCutoff%2)throw Error('input');let current=previousCutoff;const steps=[];for(;;){const q=estimate(n,current-2),sufficientEnergy=threshold(n,q.squaredScaleMillionths,naturalUpper);steps.push({...q,sufficientEnergy});if(sufficientEnergy>=current)break;current=sufficientEnergy;}return {n,startingEven:previousCutoff,naturalUpper:String(naturalUpper),evenFrom:current,steps};}
+module.exports={threshold,panel};
