@@ -36,10 +36,14 @@ theorem independent_columns_below_cofinality (μ κ : Cardinal.{0}) (infinite : 
   exact free_set_of_bounded_map μ κ infinite (by simp) cof (projectedNeighbors F)
     (mk_projectedNeighbors_le μ infinite width F)
 
-/-- The multiplier may be any ordinal of cardinality at most μ, with no
-countability assumption, when the cofinality of κ is above the successor of μ. -/
-theorem at_initial_times_below_cofinality (μ κ : Cardinal.{0}) (infinite : ℵ₀ ≤ μ)
-    (cof : Order.succ μ < κ.ord.cof) (β : Ordinal.{0}) (width : β.card ≤ μ) :
+/-- A simultaneous independent selection after every finite orientation gives the
+registered ordinal partition property at the corresponding product. -/
+theorem at_initial_times_of_columns (κ : Cardinal.{0}) (β : Ordinal.{0})
+    (select : ∀ (G : SimpleGraph (β.ToType × κ.ord.ToType))
+      (F : β.ToType × κ.ord.ToType → Finset (β.ToType × κ.ord.ToType)),
+      (∀ x y, G.Adj x y → y ∈ F x ∨ x ∈ F y) →
+      ∃ f : β.ToType → κ.ord.ToType → κ.ord.ToType, (∀ i, Function.Injective (f i)) ∧
+        ∀ x y : β.ToType × κ.ord.ToType, x ≠ y → ¬ G.Adj (x.1, f x.1 x.2) (y.1, f y.1 y.2)) :
     Erdos601.HasPathOrIndepSetOfType.{0} (κ.ord * β) := by
   let L := Prod.Lex (fun i j : β.ToType => i < j) (fun x y : κ.ord.ToType => x < y)
   have value : Ordinal.type L = κ.ord * β := by
@@ -51,9 +55,16 @@ theorem at_initial_times_below_cofinality (μ κ : Cardinal.{0}) (infinite : ℵ
   classical
   obtain ⟨F, _, cover⟩ :=
     OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation _ G noRay
-  obtain ⟨pick, inj, apart⟩ := independent_columns_below_cofinality μ κ infinite cof
-    β.ToType (by simpa using width) G F cover
+  obtain ⟨pick, inj, apart⟩ := select G F cover
   exact column_copy_of_independent_levels κ β G pick inj apart
+
+/-- The multiplier may be any ordinal of cardinality at most μ, with no
+countability assumption, when the cofinality of κ is above the successor of μ. -/
+theorem at_initial_times_below_cofinality (μ κ : Cardinal.{0}) (infinite : ℵ₀ ≤ μ)
+    (cof : Order.succ μ < κ.ord.cof) (β : Ordinal.{0}) (width : β.card ≤ μ) :
+    Erdos601.HasPathOrIndepSetOfType.{0} (κ.ord * β) :=
+  at_initial_times_of_columns κ β
+    (independent_columns_below_cofinality μ κ infinite cof β.ToType (by simpa using width))
 
 /-- Two successor steps always give the required room, including for an
 uncountable multiplier of any prescribed infinite cardinality μ. -/
@@ -68,6 +79,7 @@ end OrdinalRay
 
 #print axioms OrdinalRay.mk_projectedNeighbors_le
 #print axioms OrdinalRay.independent_columns_below_cofinality
+#print axioms OrdinalRay.at_initial_times_of_columns
 #print axioms OrdinalRay.at_initial_times_below_cofinality
 
 #print axioms OrdinalRay.at_second_successor_times
