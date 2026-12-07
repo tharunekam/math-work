@@ -1,0 +1,74 @@
+name: Prove the sharp right-half completion and its eighteen-point extension
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-sharp-fibres.yml'
+      - 'research/math-fleet/workers/w382/census/sharp-fibres/*.lean'
+      - 'research/math-fleet/workers/w382/census/sharp-fibres/prove.py'
+      - 'research/math-fleet/workers/w382/census/sharp-fibres/data/**'
+      - 'research/math-fleet/workers/w382/boundary/check_positive_fibre_resolution.py'
+concurrency:
+  group: w382-sharp-fibres
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [32588899680539, 23779921756443]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/segments
+            research/math-fleet/workers/w382/search
+            research/math-fleet/workers/w382/pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          python3 -m py_compile current/research/math-fleet/workers/w382/boundary/check_positive_fibre_resolution.py current/research/math-fleet/workers/w382/census/sharp-fibres/prove.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Recheck the original geometry and the packed binary-resolution parents
+        run: node current/research/math-fleet/workers/w382/census/sharp-fibres/replay.mjs
+      - name: Kernel-check the upper bound, maximizers and their attainment
+        run: python3 current/research/math-fleet/workers/w382/census/sharp-fibres/prove.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" ${{ matrix.core }}
+      - name: Keep each generated proof and complete compiler outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sharp-fibre-${{ matrix.core }}-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.command
+            build/*.log
+            build/*.jsonl
+            build/*.receipt.json
+            build/*Physical.olean
+            build/SharpFibre*.olean
+          retention-days: 30

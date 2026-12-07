@@ -36,7 +36,7 @@ def prepare(build, prior, executable, module="CentralFibre"):
 def check_case(build, stock, identifier, data=DATA):
     record = json.loads((data / (identifier+".json")).read_bytes())
     core, demand, candidates = record["core"], record["demand"], record["completions"]
-    assert 0 <= core < 2**45 and demand in (20, 21, 22)
+    assert 0 <= core < 2**45 and demand in (19, 20, 21, 22)
     tags, rows = formula(45, demand, [])
     edges = {}
     for edge in record["edges"]:
