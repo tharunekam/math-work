@@ -53,6 +53,19 @@ The allowable $v$ form one residue class modulo $uP$, so the available $L$ have 
 
 For a pair $S=\{a,b\}$, the allowed classes have the alternative description $m\equiv a+(b-a)e\bmod Q_N$ with $e^2\equiv e\bmod Q_N$. Choose $e=0$ or $1$ separately on each maximal prime-power component. Either choice is valid on a component where the labels coincide.
 
+## A uniform bound when the labels vary with the cutoff
+
+Fix $\eta\in(0,1)$ and an integer $r\ge2$. At every sufficiently large $N$, take any $r$ distinct integer labels $S_N$ with $|s|\le N^{1-\eta}$. The two-sided bounds above hold uniformly over $S_N$, with the same leading constants. For every fixed $0<t<\min(\eta,1/3)$ and $n=\lfloor t\log N\rfloor$ one has
+\[
+ \frac{W_{S_N}(N)}N \ge (1-o(1))\,\frac{F(n)}n.
+\]
+
+The upper estimate remains uniform because every nonzero product at a position $y\le NB$ has absolute value at most $(NB+N^{1-\eta})^r$. For the lower estimate choose two distinct labels $a,b\in S_N$. Put $\Delta=b-a$ and $P=\operatorname{lcm}(1,\ldots,n)=N^{t+o(1)}$. Choose a prime $P<u\le2P$ with $u\nmid\Delta$. This is possible uniformly: the nonzero integer $\Delta$ has at most $\log(2N)/\log P=O_t(1)$ distinct prime factors larger than $P$, whereas the number of primes in $(P,2P]$ tends to infinity. The proof of the embedding uses only $u\nmid\Delta$ and $u>P$.
+
+For the unrestricted bad shift $z$, use the same congruences for $j,v$ as in the embedding. The possible $L=uv$ have spacing $u^2P=N^{3t+o(1)}=o(N/n)$. Choose the largest feasible $L\le N/n$ in that progression before imposing the lower bound on $v$. Then $Ln/N\to1$ uniformly and $v=L/u=N^{1-t+o(1)}>|b|+1$, since $t<\eta$. Thus $A=b+vj$ lies strictly between 0 and $L$ as required. The original row neighborhoods are reproduced exactly, even for primes dividing the changing difference $\Delta$. Taking $n$ proportional to $\log N$ preserves the lower-bound coefficient $\tfrac12\log2$.
+
+This uniform result concerns at least two distinct labels. The singleton bound allows its additive constant to depend on the fixed label.
+
 ## Sources and scope
 
 The unrestricted lower bound is from Kaizhe Chen and Samuel Korsky, *Improved Bounds for Distinct Multiples in Intervals*, Theorem 1.3, [arXiv:2607.26450](https://arxiv.org/abs/2607.26450). For the divisor estimate see Wigert's maximal-order theorem for the divisor function. The proof above extends the worker's [idempotent case](IdempotentMatching.md). These are written proofs. The unrestricted exponent-one question remains open.
