@@ -1,0 +1,46 @@
+name: W102 rank-seven six-pair census
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive/six-full/requests/labelled-v1.json']
+permissions:
+  contents: read
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 20f8e67c26323d58a751e5ed3660998057143b43
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive
+      - name: Rebuild and normalize all admissible six-pair images
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 20f8e67c26323d58a751e5ed3660998057143b43
+          if ! /usr/bin/python3 -c 'import numpy'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y python3-numpy
+          fi
+          mkdir -p output
+          echo "source=$(git rev-parse HEAD) trigger=$GITHUB_SHA" > output/source.txt
+          /usr/bin/python3 "research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive/six-full/run-labelled-census.py" output
+          xz -T2 -3 output/classes.tsv
+          ls -l output/classes.tsv.xz
+          cat output/journals.json >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-six-pair-labelled-census
+          path: |
+            output/source.txt
+            output/classes.tsv.xz
+            output/classes.log
+            output/census.tsv
+            output/journals.json
+          retention-days: 90
