@@ -1,0 +1,49 @@
+name: W48 exact elliptic coefficient algebra
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-elliptic-algebra.yml
+      - research/lefttosolve/Erdos41.erdos_41/GeometricRadialCoefficients.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeneralRadialCharge.lean
+      - research/lefttosolve/Erdos41.erdos_41/RationalNormRefinement.lean
+      - research/lefttosolve/Erdos41.erdos_41/RefinedEllipticScalar.lean
+      - research/lefttosolve/Erdos41.erdos_41/RmsEllipticScalar.lean
+      - research/lefttosolve/Erdos41.erdos_41/MinimalGeometricShift.lean
+      - research/lefttosolve/Erdos41.erdos_41/SquaredSignalLedger.lean
+permissions:
+  contents: write
+concurrency:
+  group: w48-elliptic-coefficient-algebra
+  cancel-in-progress: false
+env:
+  GIT_AUTHOR_NAME: math-fleet w48
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: math-fleet w48
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install upstream Lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check radial coefficients, offsets and squared signals
+        env:
+          PYTHONPATH: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          python - <<'PY'
+          from check_quartic_closure import main
+          main(('GeometricRadialCoefficients', 'MinimalGeometricShift', 'SquaredSignalLedger'),
+               receipt_prefix='elliptic-coefficient-algebra', title='elliptic coefficient algebra')
+          PY
