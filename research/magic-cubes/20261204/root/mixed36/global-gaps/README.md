@@ -1,0 +1,12 @@
+# A necessary gap bound for every nine-cube square
+
+In any solution, sort the rows and columns of the equivalent additive grid. Every positive horizontal or vertical cube-value difference between two columns or two rows must exceed 10,000,000,000,000. This applies at every height, with no restrictions on the sizes of the nine roots. The equivalence uses the kernel-checked permutation in CubeGridReduction.lean in the parent root directory. A difference between two arbitrary original semi-magic cells need not be an axis gap after this permutation.
+
+Fix one such axis difference G. The six entries on those two parallel lines give three positive pair representations G=(x+h)³−x³. A complete grid has all six roots distinct. If all six are at most 100,000, atlas100000/search.cjs has already excluded every integral third column, whatever its size. To handle everything else, enumerate all G through 10¹³ with at least one upper root above 100,000. For each band (L,U] use that h(3x(x+h)+h²) is strictly increasing for x≥0. The quadratic inverse supplies trial endpoints, which are corrected by direct exact integer comparisons. The algorithm collects the gaps with a high pair, then lists every positive pair for each of them. All gap arithmetic in the scan lies below 2⁵³; perpendicular cube differences, the discriminant, and candidate third roots are computed as arbitrary-precision integers. Each retained representation independently passes a BigInt cubing check.
+
+The 200 disjoint bands contain 407,323,533 positive pairs, 30,744,814 with upper root above 100,000. There are 2,497 six-distinct-root strips requiring the unbounded-coordinate check. Both the first/second and the first/third perpendicular root-pair equations recover all 4,994 old columns. Each yields zero new positive integer completions. Therefore no G in the range can occur in a complete grid. Two independent oracle cases, the gaps 71,043,164,647 and 81,843,882,211, were each recovered with their correct three pairs. A separate all-pairs atlas through height 410 also recovers exactly the seven high-pair strips for the test cutoff H=30, G≤500,000.
+
+It follows immediately that the second-smallest positive cube root in any solution is at least 21,545. The first and second smallest roots in a sorted additive grid are adjacent on an axis, and 21,544³−1 < 10¹³. A solution would still be possible above this necessary bound.
+
+    node search.cjs > replay.json
+    cmp through-1e13.json replay.json
