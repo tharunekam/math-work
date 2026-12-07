@@ -88,7 +88,7 @@ theorem singleton_budget {A B : Finset Plane} {D : ℝ} (sub : B⊆A)
     intro e he
     obtain ⟨hp,hb,dd⟩ := information he
     obtain ⟨ha,no⟩ := mem_sdiff.mp hp
-    exact ⟨ha,sub hb,fun eq => no (eq ▸ hb),dd⟩) (by
+    exact ⟨ha,sub hb,fun eq => no (eq.symm ▸ hb),dd⟩) (by
     intro e he back
     exact (mem_sdiff.mp (information back).1).2 (information he).2.1)
   have positive (p : Plane) (hp : p∈O) : 0<(H p).card := by
