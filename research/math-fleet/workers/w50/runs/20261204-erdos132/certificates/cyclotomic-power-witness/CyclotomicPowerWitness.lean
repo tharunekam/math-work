@@ -39,7 +39,7 @@ theorem physical_power {n e : ℕ} [NeZero n] {z : ℂ}
     (hz : IsPrimitiveRoot z n) (cop : e.Coprime n) :
     ∃ σ : circleField z ≃ₐ[ℚ] circleField z,
       ∀ x : circleField z, x^n=1 → σ x=x^e := by
-  letI : IsCyclotomicExtension {n} ℚ (circleField z) :=
+  haveI : IsCyclotomicExtension {n} ℚ (circleField z) :=
     (IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin
       (n:=n) (K:=ℚ) (L:=ℂ) (F:=circleField z) (hζ:=hz)).mpr rfl
   exact power_automorphism _ cop
@@ -50,11 +50,11 @@ theorem physical_double {n : ℕ} [NeZero n] {z : ℂ}
       ∀ x : circleField z, x^n=1 → σ x=x^2 :=
   physical_power hz (Nat.coprime_two_left.mpr odd)
 
-/-- Use the algebra structure from the splitting-field realization. -/
 set_option backward.isDefEq.respectTransparency false in
+/-- Use the algebra structure from the splitting-field realization. -/
 local instance rationalCyclotomicInstance (n : ℕ) [NeZero n] :
     IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ) := by
-  letI : NeZero (n : ℚ) := ⟨Nat.cast_ne_zero.mpr (NeZero.ne n)⟩
+  haveI : NeZero (n : ℚ) := ⟨Nat.cast_ne_zero.mpr (NeZero.ne n)⟩
   exact CyclotomicField.isCyclotomicExtension n ℚ
 
 /-- The same construction with an arbitrary choice of the physical generator:
@@ -89,7 +89,7 @@ theorem trace_doubling {F : Type*} [Field F] [Algebra ℚ F] {n : ℕ} [NeZero n
     exact zero_ne_one hx
   rw [map_add,map_inv₀,action x hx]
   field_simp [xn]
-  <;> ring
+  ring
 
 #print axioms power_automorphism
 #print axioms physical_power
