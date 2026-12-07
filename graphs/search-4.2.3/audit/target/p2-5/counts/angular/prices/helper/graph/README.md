@@ -1,0 +1,9 @@
+# Using the row-scaling equation in a global moment upper bound
+
+The path matrix at its true natural scaling has entries x_ij/n after the bands have been relabelled but before the new row scaling is imposed. The final doubly stochastic entries are x_ij(1+y_i)(1+y_j)/n. For a moment φ choose any real row dual h_i and set g_ij(t)=φ(t)+(h_i+h_j)(t−1). The average of the dual part at the final entries is zero by the row and column sums. Let b_ij=x_ij g'_ij(x_ij). Put D≥∑y_i² and η≥max |y_i|. If H_ij is an upper bound on the absolute second derivative over the segment between the raw and final arguments, Taylor's formula bounds the final moment by
+
+[∑g_ij(x_ij) + 2√D ‖B1‖₂ + D max_i∑_j|b_ij| + 2(1+η/2)²D max_i∑_j H_ij x_ij²]/n².
+
+Indeed the linear derivative part is exactly 2⟨B1,y⟩+yᵀBy, using symmetry. For the Taylor remainder use (y_i+y_j+y_i y_j)² ≤2(1+η/2)²(y_i²+y_j²), followed by symmetry. Each raw value can be bounded at the outward interval for the natural scale. For the row-gradient term one separately maximizes both signs of each row sum over the exact energy graph, preserving cancellation of positive and negative entries of that row before maximization. The row absolute derivative and second-derivative sums are additive over band assignments as well. All comparison prices in the code are directed integers or outward integer square roots. Floating-point linear algebra selects the proposed dual within integer millionths; any dual is mathematically valid.
+
+For the absolute powers from two through eight the derivatives used at zero are continuous, including the second derivative for power two. The signed cubic is the polynomial (1−x)³. The elementary cross-check uses 216 direct small-order comparisons through n=6. The final use at special order 47 additionally requires the actual natural scaling and each cell's D, coordinate range and fixed-energy domain.

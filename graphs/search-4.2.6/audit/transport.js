@@ -1,0 +1,7 @@
+module.exports=function gitkit(){const repo='tharunekam/math-work',c=new Map(),z=new Map();function good(r){if(!r.structuredContent?.content)throw Error(JSON.stringify(r.structuredContent||r.content).slice(0,500));return r.structuredContent.content;}
+async function tr(h){if(!c.has(h))c.set(h,tools.mcp__codex_apps__github_fetch({url:'https://api.github.com/repos/'+repo+'/git/trees/'+h}).then(good).then(JSON.parse).then(v=>Object.fromEntries(v.tree.map(q=>[q.path,q]))));return c.get(h);}
+async function blob(h){if(!z.has(h))z.set(h,tools.mcp__codex_apps__github_fetch_blob({repository_full_name:repo,blob_sha:h}).then(good));return z.get(h);}
+async function read(h,p){const a=p.split('/');for(const v of a){const t=await tr(h);if(!t[v])throw Error(p);h=t[v].sha;}return blob(h);}
+async function write(o){const x=await tools.mcp__codex_apps__github_create_tree({repository_full_name:repo,tree_elements:Object.entries(o).map(([path,v])=>typeof v==='string'?{path,mode:'100644',type:'blob',content:v}:{path,...v})});if(!x.structuredContent?.sha)throw Error(JSON.stringify(x.structuredContent||x.content).slice(0,500));return x.structuredContent.sha;}
+return {tr,blob,read,write,json:(h,p)=>read(h,p).then(JSON.parse),T:sha=>({sha,type:'tree',mode:'040000'}),mod(s){const m={exports:{}};Function('module','require',s)(m,{main:null});return m.exports;}};
+};

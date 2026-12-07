@@ -1,9 +1,1 @@
-# Math Work
-
-Lean proofs, mathematical research notes, and reproducible verification.
-
-- [Research](research/) contains proof development and supporting arguments.
-- [Verification](verification/) contains checker results and proof archives.
-- [Publication records](verification/oma-publication/) track submissions and upstream acceptance.
-
-See the [repository rules](AGENTS.md) and [contribution workflow](ORCHESTRATION.md) to get started.
+This independent cold replay verifies the additional last three original order-47 prefix packages at energy 36. Exact scalar prices, graph statistics, survivor order, original Gibbs matrices and all signed angular endpoints reproduce their earlier receipts. A signed angular failure records the need for a graph path covered by the original joined proof. The complete original energy-36 proof is independently archived at a05136dd82c854f47ca41ad5345bfed7d24d27fc.

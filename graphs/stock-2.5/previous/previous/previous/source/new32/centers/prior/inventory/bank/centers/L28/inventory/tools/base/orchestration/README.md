@@ -1,0 +1,1 @@
+Resumable hosted JavaScript orchestration for order-47 original proof ledgers. Each calculation seals its own source dependencies, complete raw outputs and Node normal command after a verified numerical result. Pass a read/write Git Data adapter and an output callback in an environment authorized for detached objects. No reference mutation is used.

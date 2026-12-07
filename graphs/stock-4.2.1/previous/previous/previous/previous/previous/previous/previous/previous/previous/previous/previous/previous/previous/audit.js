@@ -1,0 +1,11 @@
+'use strict';
+module.exports=(function audit47(){
+ const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';function mask(a){let t='';for(let i=0;i<a.length;i+=6){let b=0;for(let j=0;j<6&&i+j<a.length;j++)if(a[i+j])b|=1<<j;t+=abc[b];}return t;}
+ function bits(s,n){if(typeof s!=='string'||s.length!==Math.ceil(n/6))throw Error('mask width');return Array.from({length:n},(_,i)=>{const b=abc.indexOf(s[Math.floor(i/6)]);if(b<0)throw Error('mask alphabet');return Boolean(b&(1<<(i%6)));});}
+ function moduleOf(s){const m={exports:{}};Function('module','require',s)(m,{main:null});return m.exports;}
+ function engine(z){const raw={...z.raw},n='return {scalar,standard,seeds,seedList,search,close};';if(raw['graph49.js'].split(n).length!==2)throw Error('stock graph source');raw['graph49.js']=raw['graph49.js'].replace(n,`return {scalar,standard,seeds,seedList,search,close,at(f,j){const c=g.t.plane(f,part[j]);if(c.lower(f)*256n*47n**2n<=36n*c.scale)throw Error("stock lower at center");return trimmed(c);}};`);return moduleOf(z.graph).instantiate(moduleOf(z.main).open(raw),raw,z.p,36);}
+ function run(G,C,words,start,stop,input){if(!C.covered||C.leaves!==words.length||start<0||stop<start||stop>C.planes.length)throw Error('closure scope');const alive=start===0?words.map(()=>true):bits(input,words.length);if(start===0&&input!==null)throw Error('initial mask');const initial=alive.filter(Boolean).length,moves=words.map(f=>f.flatMap((v,i)=>i===v?[]:[[i,v]])),seen=[];
+ for(let k=start;k<stop;k++){const [idx,part,expected,lo]=C.planes[k];if(alive.indexOf(true)!==idx)throw Error('stock survivor order');const P=G.at(words[idx],part);let count=0,low=Infinity;for(let j=0;j<words.length;j++)if(alive[j]){let v=P.base;for(const [a,b]of moves[j]){v+=P.cost[a][b];if(!Number.isSafeInteger(v))throw Error('exact cost');}if(BigInt(v)*256n*47n**2n>36000000000n){alive[j]=false;count++;low=Math.min(low,v);}}if(count!==expected||String(low)!==lo)throw Error('stock closure comparison '+k);seen.push([idx,part,count,String(low)]);}
+ const remaining=alive.filter(Boolean).length;if(stop===C.planes.length&&remaining!==0)throw Error('unenclosed terminal');return {start,stop,input,output:mask(alive),initial,remaining,checked:seen};}
+ return {engine,run};
+})();

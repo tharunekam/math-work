@@ -1,0 +1,1 @@
+A rigorous Gibbs supporting plane for the order-47 log permanent. At the reference profile b, the band slopes are the exact expected occupation numbers w_d/P. Weighted AM–GM gives log(P_f/P_0) ≥ log(P_b/P_0)+Σ (w_d/P_b)log(f(d)/b_d). All logarithms and graph costs round down. The transfer and mass identity are recomputed by node run.js.

@@ -1,0 +1,1 @@
+Partition the exact terminal permutation list into disjoint consecutive shards. Each shard is closed by the same genuine finite KL-tangent inequalities, and exact offsets and positive minimums are enforced at reunion. This utility alone asserts no energy case.

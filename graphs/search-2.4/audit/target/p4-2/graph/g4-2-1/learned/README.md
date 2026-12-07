@@ -1,0 +1,1 @@
+The stopping search proposes 43 exact order-47 supporting planes; it carries no coverage assertion. Every reference and every one of its 47 by 47 integer prices is reproducible. `node run.js --full-inputs` compares both implementations with the stored matrix.
