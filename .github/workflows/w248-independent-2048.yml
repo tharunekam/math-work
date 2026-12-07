@@ -1,0 +1,73 @@
+name: W248 exact complete original spectrum at modulus 2048
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-independent-2048.yml'
+      - 'research/math-fleet/workers/w248/geometry/borel-chart-shard.cpp'
+      - 'research/math-fleet/workers/w248/geometry/merge-borel-tail-shards.mjs'
+permissions:
+  contents: read
+jobs:
+  charts:
+    strategy:
+      fail-fast: false
+      matrix:
+        bucket: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248
+      - name: Compile and crosscheck a fully independent small signed reconstruction
+        run: |
+          cd research/math-fleet/workers/w248/geometry
+          g++ -std=c++17 -O3 borel-chart-shard.cpp -o shard
+          node verify-borel-tail-shards.mjs
+      - name: Enumerate every chart in the assigned projective-line orbit shard
+        env:
+          BUCKET: ${{ matrix.bucket }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/receipt"
+          cd research/math-fleet/workers/w248/geometry
+          /usr/bin/time -v ./shard 2048 47 "$BUCKET" 16 "$GITHUB_WORKSPACE/receipt/shard-$BUCKET.bin" > "$GITHUB_WORKSPACE/receipt/shard-$BUCKET.json" 2> "$GITHUB_WORKSPACE/receipt/time-$BUCKET.txt"
+          cd "$GITHUB_WORKSPACE/receipt"
+          sha256sum "shard-$BUCKET.bin" "shard-$BUCKET.json" > "manifest-$BUCKET.sha256"
+          cat "manifest-$BUCKET.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w248-2048-chart-${{ matrix.bucket }}-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
+  complete:
+    needs: charts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w248-2048-chart-*-${{ github.sha }}
+          path: chunks
+          merge-multiple: true
+      - name: Check all 16 authenticated binary sets and recover upper distances only inside their union
+        run: |
+          mkdir -p receipt
+          cd chunks
+          for i in $(seq 0 15); do sha256sum -c "manifest-$i.sha256"; done
+          cd ..
+          /usr/bin/time -v node research/math-fleet/workers/w248/geometry/merge-borel-tail-shards.mjs chunks receipt/independent-spectrum-2048.json > receipt/signed-result.json 2> receipt/merge-time.txt
+          git rev-parse HEAD > receipt/head.txt
+          cat receipt/signed-result.json
+          cd receipt
+          sha256sum *.json > digest.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w248-complete-signed-2048-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
