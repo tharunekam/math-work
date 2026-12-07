@@ -225,20 +225,20 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-07T02:28:30.000Z",
+  "expires_at": "2026-12-07T03:22:52.210Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-07T01:01:20.000Z",
+  "updated_at": "2026-12-07T01:53:29.006Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
   "checkpoint": {
-    "commit": "8dc2870fa2e136d53fc20825f13cdf8d8116c880",
-    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/eighteen/ordinary-485-486/GEOMETRY.md"
+    "commit": "14bc0d7c810fd1643311b87fb2f00ecb1546e7f9",
+    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/eighteen/484-residual/EXTENDED.md"
   },
   "native_research": {
     "sparse_root_tree": "5e0ca4be66b85554dbfe25bff2945425ac2dfc0a",
@@ -248,13 +248,13 @@
     "final_ordinary_220_tree": "cd2e3863dbaaadd968f67032225cb932be7b015f",
     "ordinary_275_tree": "25e7cd4913893b3858d072c2c0aebe2640206d1c"
   },
-  "registry_commit": "17502afc7c7be406c8a7b8cce45df2c2104bd869",
+  "registry_commit": "657073b252e86cc541c8692f2c2394eed12c7e35",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
     "k": 5,
     "ordinary_lower": 294,
-    "scope": "Conditional native exclusion at total <=69 retaining at least 41 of 52 PG triples. Twelve-defect case has e<=17 and a conservative eight-defect hereditary screen; complete twelve-defect exclusion, geometric kernel registration, unrestricted bound, exact density and root remain unresolved.",
+    "scope": "Conditional native exclusion at total <=69 retaining at least 41 of 52 PG triples. Twelve-defect case e<=17; conservative nine-defect hereditary screen leaves 44,359 classes. Full exclusion and root unresolved.",
     "one_defect": {
       "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-one.md",
       "commit": "60aad716646744393caa8e37784524cee455ca2a",
@@ -949,7 +949,7 @@
       }
     },
     "budget17_hereditary": {
-      "scope": "Native twelve-defect necessary-condition budget e<=17 and complete conservative hereditary screening through eight defects, with all accepted integer dual certificates checked; no complete twelve-defect exclusion, geometric kernel registration, unrestricted bound, limiting density or root.",
+      "scope": "Native conditional budget e<=17 and conservative hereditary classification through nine defects. Exact integer certificates exclude 55,300 retained nine-defect classes; no complete twelve-defect exclusion, geometric kernel registration, unrestricted bound, exact density or root.",
       "twelve_joint_budget": {
         "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-twelve-joint-budget17.md",
         "commit": "4a9be30acd26f2053f17f0aaea194984cc971421",
@@ -1002,7 +1002,7 @@
         "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/nine-budget17.cpp",
         "source_blob": "31198c257d5d2634ee435707f3ad67776056ff88",
         "source_commit": "efce4146b4db2eb8caa2a718b02b4e148edb6aa5",
-        "status": "native conservative screen completed; integer-dual pass next; not kernel-verified",
+        "status": "native dual screen conservative complete roster; ten-defect extension next",
         "receipt_commit": "a5019ee9d09eba1fb498362e007177a9448736a2",
         "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-nine-budget17.md",
         "compile_exit": 0,
@@ -1018,7 +1018,31 @@
         "nodes": 10065062,
         "stdout_sha256": "b03d3698029e74d38b99d7037ec5ab063a5552749126b73e3549ff36243a38be",
         "archive": "w67-budget17-nine-native-receipts.tar.gz",
-        "archive_sha256": "d708e43cae1da534b959da121111c40224b903acaffaf183b0de83e7e5f3f340"
+        "archive_sha256": "d708e43cae1da534b959da121111c40224b903acaffaf183b0de83e7e5f3f340",
+        "dual": {
+          "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-nine-dual17-screen.md",
+          "commit": "bf5d227540d7fb902581e97dd8180d655519fa56",
+          "source_blob": "8356f9859c5332e4a0512bf8180e3702b492a400",
+          "verifier_blob": "ee827051dad5edb9c9e085d0d8bdb43769a3f5f6",
+          "stdout_blob": "cb1549cf797fae9ba229162e26306e270b2ee1eb",
+          "certificates": 55300,
+          "excluded_labelled": 304363332,
+          "remaining_classes": 44359,
+          "remaining_labelled": 240360640,
+          "independent_verifier_exit": 0,
+          "completed_chunks": 12,
+          "completed_chunk_exits": 0,
+          "timed_out_slice": [
+            16000,
+            36000
+          ],
+          "timed_out_verified_certificates": 8378,
+          "timed_out_child_exit": null,
+          "filtered_stdout_sha256": "1c76efde766cca212d562a736e54f3a963effba67c3440ef168305146f823259",
+          "archive": "w67-budget17-nine-dual-receipts.tar.gz",
+          "archive_sha256": "0d202fcfc42dfd5aa8d204e1814ed3233092cca7cbb05a6250e132aa983c40d6",
+          "scope": "Native conservative exclusion only; unknown and unrecorded cases retained."
+        }
       },
       "hereditary_lean": {
         "module": "FleetHelpers.FiveCoverPGHereditary",
