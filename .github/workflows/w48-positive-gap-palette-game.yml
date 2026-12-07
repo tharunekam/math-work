@@ -1,0 +1,100 @@
+name: W48 positive gap palette game audit
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-positive-gap-palette-game.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w48-positive-gap-palette-game
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7337b76f3cc8724f0afc17fca8e281625ea7d3c7
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/lefttosolve/Erdos41.erdos_41
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee "$RUNNER_TEMP/w48-palette-game-version"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$RUNNER_TEMP/w48-palette-game-version"
+      - name: Verify immutable source, compile and audit every listed declaration
+        shell: python
+        run: |
+          import hashlib, json, os, re, shutil, subprocess, time
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          folder = root / "research/lefttosolve/Erdos41.erdos_41"
+          fixed = "7337b76f3cc8724f0afc17fca8e281625ea7d3c7"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == fixed
+          temp = Path(os.environ["RUNNER_TEMP"])
+          stage = temp / "w48-palette-game-stage"
+          stage.mkdir()
+          compiler = str(Path.home() / ".elan/bin/lean")
+          env = dict(os.environ, LEAN_PATH=str(stage))
+          files = [
+              ("MixedShellCharge.lean", "f09f1ba07c446d10b167a0f97ccc09a337c0709c"),
+              ("ListTripleBridge.lean", "67203b0cac0d25040b8fadd6714bfbd9127b6810"),
+              ("ProperPairShadow.lean", "de30bc92fef8e93ed376783186db15a9e3d5ece4"),
+              ("MixedShellB3.lean", "509940629259c5a2f97fbeb4340e7ce00c06cfb3"),
+              ("ForwardGapIncidences.lean", "86c522d7dab35ad17feb51bf9318f892db9895f7"),
+              ("SignedForwardGapFibres.lean", "ef3d3a05c372a080c895e4458f6fab73e9a787d9"),
+              ("SignedFullGapSlices.lean", "5972bf83dcc867bcb24b631ee81b81589dbf111a"),
+              ("PositiveGapPaletteGame.lean", "43d7465ea22cbbefac678b509a6c3bbd22252a40"),
+          ]
+          receipt = {"sourceCommit":fixed,"workflowCommit":os.environ["GITHUB_SHA"],
+                     "lean":(temp/"w48-palette-game-version").read_text().strip(),"modules":[]}
+          dest = temp / "w48-exact-palette-game-kernel.json"
+          allow = {"propext", "Classical.choice", "Quot.sound"}
+          required = {"MixedShellCharge.lean":["Erdos41.MixedShellCharge.two","Erdos41.MixedShellCharge.ordered","Erdos41.MixedShellCharge.separated"],"ListTripleBridge.lean":["Erdos41.ListTripleBridge.rectangle","Erdos41.ListTripleBridge.quotient_iff","Erdos41.ListTripleBridge.permutation_quotient_iff","Erdos41.ListTripleBridge.list_iff_multiset_quotient"],"ProperPairShadow.lean":["Erdos41.ProperPairShadow.palette_bound"],"MixedShellB3.lean":["Erdos41.MixedShellCharge.marked","Erdos41.MixedShellCharge.b3_recover","Erdos41.MixedShellCharge.avoids","Erdos41.MixedShellCharge.b3_two","Erdos41.MixedShellCharge.b3_ordered","Erdos41.MixedShellCharge.b3_separated"],"ForwardGapIncidences.lean":["Erdos41.ForwardGapIncidences.ledger","Erdos41.ForwardGapIncidences.translated"],"SignedForwardGapFibres.lean":["Erdos41.SignedForwardGapFibres.native","Erdos41.SignedForwardGapFibres.proper","Erdos41.SignedForwardGapFibres.corrected"],"SignedFullGapSlices.lean":["Erdos41.SignedFullGapSlices.native_iff","Erdos41.SignedFullGapSlices.native_slice","Erdos41.SignedFullGapSlices.nonnative"],"PositiveGapPaletteGame.lean":["Erdos41.PositiveGapPaletteGame.pair_iff","Erdos41.PositiveGapPaletteGame.double_iff","Erdos41.PositiveGapPaletteGame.cofinal_pair","Erdos41.PositiveGapPaletteGame.cofinal_empty"]}
+          for rel, blob in files:
+              original = folder / rel
+              assert subprocess.check_output(["git","hash-object",str(original)], cwd=root, text=True).strip() == blob
+              inp = stage / original.name
+              shutil.copy2(original, inp)
+              obj = inp.with_suffix(".olean")
+              cmd = [compiler,"-j1","-DwarningAsError=true","-o",obj.name,inp.name]
+              start = time.monotonic()
+              proc = subprocess.run(cmd,cwd=stage,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(proc.stdout,flush=True)
+              row = {"source":rel,"gitBlob":blob,"sourceSHA256":hashlib.sha256(inp.read_bytes()).hexdigest(),
+                     "command":cmd,"exit":proc.returncode,"seconds":round(time.monotonic()-start,3),"stdout":proc.stdout}
+              good = proc.returncode == 0 and obj.is_file() and obj.stat().st_size > 0
+              if obj.is_file():
+                  row["objectBytes"] = obj.stat().st_size
+                  row["objectSHA256"] = hashlib.sha256(obj.read_bytes()).hexdigest()
+              if required[rel]:
+                  audits = {}
+                  for full in required[rel]:
+                      match = re.search(re.escape("'"+full+"'")+r"\s+depends on axioms:\s*\[([^\]]*)\]",proc.stdout)
+                      empty = "'"+full+"' does not depend on any axioms" in proc.stdout
+                      actual = sorted(t.strip() for t in match[1].split(",") if t.strip()) if match else []
+                      audits[full] = {"printed":bool(match or empty),"axioms":actual}
+                      good = good and bool(match or empty) and set(actual) <= allow
+                  row["audits"] = audits
+              row["passed"] = good
+              receipt["modules"].append(row)
+              dest.write_text(json.dumps(receipt,indent=2)+"\n")
+              if not good:
+                  raise SystemExit(1)
+      - name: Preserve exact source checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-exact-palette-game-7337b76f
+          path: ${{ runner.temp }}/w48-exact-palette-game-kernel.json
+          if-no-files-found: error
+          retention-days: 7
