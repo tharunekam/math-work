@@ -28,7 +28,7 @@ def main():
     generate(out)
     base = root / "hard-rectangle-proth"
     for src in [base/"lean/RectangleArithmetic.lean", base/"height-quartets/QuartetCore.lean",
-                *(root/"consecutive-shifts"/(m+".lean") for m in ("ShiftCarry","ShiftDigits","ShiftMachine"))]:
+                *(root/"consecutive-shifts"/(m+".lean") for m in ("ShiftCarry","ShiftDigits","ShiftMachine","ShiftMarkers","ExplicitWindows"))]:
         shutil.copyfile(src, out / src.name)
     cmd = [args.lean, "-j1", "--root=.", "-DautoImplicit=false"]
     env = {**os.environ, "LEAN_PATH":str(out), "MALLOC_ARENA_MAX":"1"}
@@ -50,7 +50,7 @@ def main():
         return {"module":module,"source_sha256":digest(src),"olean_sha256":digest(obj),
                 "command":command,"exit":status.returncode,"stdout":output}
 
-    records = [check(m) for m in ("RectangleArithmetic","QuartetCore","ShiftCarry","ShiftDigits","ShiftMachine")]
+    records = [check(m) for m in ("RectangleArithmetic","QuartetCore","ShiftCarry","ShiftDigits","ShiftMachine","ShiftMarkers","ExplicitWindows")]
     order = (out/"order.txt").read_text().splitlines()
     with ThreadPoolExecutor(max_workers=max(1,args.jobs)) as pool:
         records.extend(pool.map(check,[m for m in order if m.startswith("ShiftData")]))

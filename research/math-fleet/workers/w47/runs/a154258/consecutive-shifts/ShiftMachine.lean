@@ -80,8 +80,13 @@ def validSet (l : List Carry) : Bool :=
 
 def successors (i d : Nat) (s : List Carry) : List Carry := s.foldr (fun c rest => move i d c ++ rest) []
 
+/-- Sorted insertion with duplicate suppression. Structural recursion computes in the kernel. -/
+def insertKey (a : Nat) : List Nat → List Nat
+  | [] => [a]
+  | b :: bs => if a < b then a :: b :: bs else if a = b then b :: bs else b :: insertKey a bs
+
 def normalized (s : List Carry) : Nat :=
-  encode (((s.map pack).mergeSort (· ≤ ·)).eraseDups)
+  encode (s.foldr (fun c ks => insertKey (pack c) ks) [])
 
 def nodeKey (phase tag set : Nat) := phase + 12*(tag + 9*set)
 
