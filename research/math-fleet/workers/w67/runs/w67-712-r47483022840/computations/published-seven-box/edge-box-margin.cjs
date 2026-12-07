@@ -1,6 +1,6 @@
 'use strict';
 const {optimize}=require('./joint-margin.cjs');
-function combined(boxes,slices,anchor){
+function combined(boxes,slices,anchor,freeIntercept=false){
   const lookup={};
   function add(k,r,labelled){
     const a=lookup[k];
@@ -24,7 +24,7 @@ function combined(boxes,slices,anchor){
     for(const k of Object.keys(lookup))if(Number(k.split(',')[0])===s.E&&!(k in s.profiles))
       throw Error('marked class missing from dense enumeration '+k);
   }
-  return optimize(lookup,[0,1,2,3,4],anchor);
+  return optimize(lookup,freeIntercept?[0,1,2,3,4,5]:[0,1,2,3,4],anchor);
 }
 module.exports={combined};
 if(require.main===module){
@@ -32,5 +32,5 @@ if(require.main===module){
   const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n)));
   const boxes=[0,1,2,3].map(j=>read('envelope-'+j+'.json'));
   const slices=Array.from({length:23-anchor},(_,i)=>read('dense-'+(i+anchor+1)+'.json'));
-  console.log(JSON.stringify(combined(boxes,slices,anchor),null,2));
+  console.log(JSON.stringify(combined(boxes,slices,anchor,process.argv[3]==='free'),null,2));
 }

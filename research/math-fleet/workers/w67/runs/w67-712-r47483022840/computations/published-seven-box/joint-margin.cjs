@@ -20,8 +20,8 @@ function merge(inputs){
 }
 function optimize(profiles,keep,anchor=null){
   const affine=anchor!==null;
-  const coord=(k,j)=>{const v=k.split(',').map(Number);return j===4?v[0]-anchor:v[j+Number(affine)]};
-  const objectiveAt=(p,j)=>j===4?35*p-anchor:sizes[j]*p**powers[j];
+  const coord=(k,j)=>{const v=k.split(',').map(Number);return j===5?-1:j===4?v[0]-anchor:v[j+Number(affine)]};
+  const objectiveAt=(p,j)=>j===5?-1:j===4?35*p-anchor:sizes[j]*p**powers[j];
   const rows=Object.entries(profiles).map(([k,r])=>({a:keep.map(j=>coord(k,j)),b:N-BigInt(r.maximum),mask:r.witness}));
   const d=keep.length,m=rows.length,n=m+d;
   const T=rows.map((r,i)=>[...r.a,...Array.from({length:m},(_,j)=>+(j===i)),Number(r.b)/1e9]);
@@ -43,15 +43,15 @@ function optimize(profiles,keep,anchor=null){
   const A=active.map(r=>r.a),[x,den]=solve(A,active.map(r=>r.b));
   if(x.some(a=>a<0n)||rows.some(r=>r.a.reduce((p,a,i)=>p+BigInt(a)*x[i],0n)>r.b*den))throw Error('infeasible exact point');
   const q=5577889756n,S=10n**10n;
-  const w=keep.map(j=>j===4?(35n*q-BigInt(anchor)*S)*S**11n:BigInt(sizes[j])*q**BigInt(powers[j])*S**BigInt(12-powers[j]));
+  const w=keep.map(j=>j===5?-(S**12n):j===4?(35n*q-BigInt(anchor)*S)*S**11n:BigInt(sizes[j])*q**BigInt(powers[j])*S**BigInt(12-powers[j]));
   const [dual,dualDen]=solve(A.map((r,i)=>r.map((_,j)=>A[j][i])),w);
   if(dual.some(t=>t<0n))throw Error('invalid dual');
   function residual(v){
-    return (D*v-N*scale)*den*scale**11n+keep.reduce((z,j,i)=>z+(j===4?x[i]*(35n*v-BigInt(anchor)*scale)*scale**11n:x[i]*BigInt(sizes[j])*v**BigInt(powers[j])*scale**BigInt(12-powers[j])),0n);
+    return (D*v-N*scale)*den*scale**11n+keep.reduce((z,j,i)=>z+(j===5?-x[i]*scale**12n:j===4?x[i]*(35n*v-BigInt(anchor)*scale)*scale**11n:x[i]*BigInt(sizes[j])*v**BigInt(powers[j])*scale**BigInt(12-powers[j])),0n);
   }
   let lo=0n,hi=scale;while(hi-lo>1n){const mid=(lo+hi)/2n;if(residual(mid)>=0n)hi=mid;else lo=mid}
   if(!(residual(lo)<0n&&residual(hi)>0n))throw Error('root not strictly bracketed');
-  return {indices:keep,...(affine?{edge_anchor:anchor}:{}),powers:keep.map(j=>j===4?1:powers[j]),partitions:keep.map(j=>j===4?35:sizes[j]),numerators:x.map(String),denominator:String(den),
+  return {indices:keep,...(affine?{edge_anchor:anchor}:{}),powers:keep.map(j=>j===5?0:j===4?1:powers[j]),partitions:keep.map(j=>j===5?-1:j===4?35:sizes[j]),numerators:x.map(String),denominator:String(den),
     active:active.map(r=>({a:r.a,b:String(r.b),mask:r.mask})),objective_rational:[String(q),String(S)],
     dual_numerators:dual.map(String),dual_denominator:String(dualDen),pivots,constraints:rows.length,lower:String(lo),upper:String(hi),scale:String(scale)};
 }
