@@ -18,6 +18,15 @@ levels=json.loads(read(src/"amalgamation.json","5352ed624e19b9ece00300c092919dd3
 terms=json.loads(read(src/"physical-terminals.json","95f77f1bc3099ebca6f42f05b544c52317407ecae69fc15330f4a2e511e854bc"))
 hashes={"3":"734965ba5d5a1a85a5ad32f9b9164721d014cfaa7f408fdf0088d2f8dc5d5e94","4":"8dfb3cf78a09bf37f149e1dbf7501a37ca29924c2bf96a90b2b74bf801d51922","5":"f70652e87397a88640942c3e4119de98de6327add3f04ae2de95465d10adcba9","6":"bbadab2d7da3583e6665616dbda7f4d2a50b702d5a62c2453cf1c8f6c8974110","7":"91a5428303395a36e0e37ccd483136063a332c13ff0391dfd274325973936449","8":"a0bb963f90449885e87355c2d0782669d0f34f9e600b7f2bba0371b9e5b00eb8"}
 anchors={m:json.loads(read(src/"anchors"/("level"+m+".json"),h)) for m,h in hashes.items()}
+supplement=len(sys.argv)>3
+if supplement:
+    extra=Path(sys.argv[3])
+    manifest=json.loads(read(extra/"supplement-manifest.json","a0ce6e20292cfeede454918d117355e728567f9e0a0fd988dac990db30591679"))
+    for page in manifest["pages"]:
+        level=str(page["order"])
+        block=json.loads(read(extra/page["name"],page["sha256"]))
+        assert set(block).isdisjoint(anchors[level])
+        anchors[level].update(block)
 def pack(w):
     return sum(int(c)*4**j for j,c in enumerate(w))
 def certificate(i,sites,colours):
@@ -125,6 +134,6 @@ for order,a in levels.items():
                 records.append(1+certificate(i,p,h))
         output("TerminalAtlas"+str(rid),m+1,packed_parent,False,list(map(pack,ys)),
                list(range(m+1)),list(range(4)),[],records,proofs)
-assert sum(b["inputs"] for b in blocks)==23712
-assert len(blocks)==237
+assert sum(b["inputs"] for b in blocks)==(51380 if supplement else 23712)
+assert len(blocks)==(380 if supplement else 237)
 (out/"blocks.json").write_text(json.dumps(blocks,indent=2)+"\n")

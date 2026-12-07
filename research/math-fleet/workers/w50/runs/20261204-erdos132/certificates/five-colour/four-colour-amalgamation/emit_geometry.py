@@ -18,6 +18,15 @@ models.update({6000:("K",3,"000"),6001:("K",3,"001"),6002:("K",3,"012")})
 levels=json.loads(pinned(src/"amalgamation.json","5352ed624e19b9ece00300c092919dd3892dd72d671326090cb87659763522ad"))
 hashes={"3":"734965ba5d5a1a85a5ad32f9b9164721d014cfaa7f408fdf0088d2f8dc5d5e94","4":"8dfb3cf78a09bf37f149e1dbf7501a37ca29924c2bf96a90b2b74bf801d51922","5":"f70652e87397a88640942c3e4119de98de6327add3f04ae2de95465d10adcba9","6":"bbadab2d7da3583e6665616dbda7f4d2a50b702d5a62c2453cf1c8f6c8974110","7":"91a5428303395a36e0e37ccd483136063a332c13ff0391dfd274325973936449","8":"a0bb963f90449885e87355c2d0782669d0f34f9e600b7f2bba0371b9e5b00eb8"}
 anchors={int(m):json.loads(pinned(src/"anchors"/("level"+m+".json"),h)) for m,h in hashes.items()}
+supplement=len(sys.argv)>3
+if supplement:
+    extra=Path(sys.argv[3])
+    manifest=json.loads(pinned(extra/"supplement-manifest.json","a0ce6e20292cfeede454918d117355e728567f9e0a0fd988dac990db30591679"))
+    for page in manifest["pages"]:
+        level=page["order"]
+        block=json.loads(pinned(extra/page["name"],page["sha256"]))
+        assert set(block).isdisjoint(anchors[level])
+        anchors[level].update(block)
 def pack(w):
     return sum(int(c)*4**j for j,c in enumerate(w))
 def cert(s,h):
