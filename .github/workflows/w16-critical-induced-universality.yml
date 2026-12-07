@@ -1,0 +1,85 @@
+name: Verify universality in actual maximum-order Ramsey graphs
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/**'
+      - 'research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/lean/ErdosCellFirstMoment.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/lean/Support.lean'
+      - '.github/workflows/w16-critical-induced-universality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: windows-2025
+    timeout-minutes: 95
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/
+            research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/lean/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: prob
+          persist-credentials: false
+      - name: Prepare hash-pinned published first-moment dependency
+        run: |
+          set -euo pipefail
+          mkdir -p audit
+          for module in ErdosCellFirstMoment Support; do
+            cp work/research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/lean/"$module".lean work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/"$module".lean
+          done
+          test "$(git -C work rev-parse HEAD:research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/lean/ErdosCellFirstMoment.lean)" = 7ad24eb7b2f198deb353f50a93d5928623fc52b8
+          test "$(git -C work rev-parse HEAD:research/lefttosolve/Erdos77.erdos_77/critical-cell-labels/lean/Support.lean)" = 10a78b356b751e3ea398f287eb83b948cfc42569
+          cp prob/ProbMethodCombinatorics/Ramsey.lean work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/ErdosFirstMomentExternal.lean
+          python -I work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/port_first_moment.py work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/ErdosFirstMomentExternal.lean audit/donor-port.json
+      - name: Install hash-pinned stock Lean
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Compile and audit the finite combinatorics
+        run: python -I work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/verify_critical.py core
+      - name: Restore the exact upstream Ramsey-number interface
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
+      - name: Compile the registered Ramsey number specialization and audit its axioms
+        run: python -I work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-universality/verify_critical.py math
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: critical-induced-universality-${{ env.SOURCE_SHA }}
+          path: |
+            audit/*.json
+            audit/logs/
+            audit/sources/
