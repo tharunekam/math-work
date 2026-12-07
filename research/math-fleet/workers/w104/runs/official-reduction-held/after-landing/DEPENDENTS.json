@@ -1,5 +1,5 @@
 {
-  "state": "WAITING_FOR_CANONICAL_PARENT",
+  "state": "HOLD_CANONICAL_PARENT_MISMATCH",
   "root_proved": false,
   "prerequisite": {
     "path": "reductions/oeis-a401119.R1.lean",
@@ -239,5 +239,61 @@
       "Quot.sound"
     ],
     "publication": "HOLD. All three exact canonical reduction blobs must land, then check every filing route and ownership; rerun official checker against actual upstream. No submission or credit claimed."
+  },
+  "alternate_parent_observation": {
+    "observed_at_utc": "2026-12-07",
+    "path": "reductions/oeis-a401119.R1.lean",
+    "canonical_blob": "24a1973c80bfc3b5abe949d11951e4748d931007",
+    "merge_commit": "b6768b6b46e92dd75ddbc24e2d35ada73039273b",
+    "merge_time_utc": "2026-12-07T02:06:54Z",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/213503",
+    "pr_author": "thread3d",
+    "signed_expected_blob": "fca9c3e9901d6656f5808efe1e2b0d30591d28d9",
+    "signed_receipt": "https://lefttosolve.com/r/36649",
+    "receipt_status": "PUBLIC_RECEIPT_INACCESSIBLE_NO_CREDIT_OR_QUEUE_STATUS_CONFIRMED",
+    "different_hypotheses": true,
+    "new_slots": {
+      "H1": "n % 4 = 2: exact totient count",
+      "H2": "n % 8 = 4: exact count 3",
+      "H3": "n % 8 = 0: exact count 1"
+    },
+    "old_packet": "HOLD_CANONICAL_PARENT_MISMATCH; do not run or file H1/H2/H3/H4.R1 or deeper descendants from old manifest against this parent",
+    "priority_search": "GitHub A401119 PR search returned closed PRs only; live signed desk unavailable; no permission inferred for new slots",
+    "canonical_child_paths_H1_H2_H3": "HTTP 404 at observation",
+    "retarget_candidate": {
+      "path": "research/math-fleet/workers/w104/runs/canonical-residue-retarget/ResidueLowerBounds.lean",
+      "commit": "d91c2d1a9ea0e8c8acc91d3b02659d1b72d86dad",
+      "blob": "0a1ac55e15ce5952c52eed433616007fd56c920e",
+      "source_old_h3_blob": "927f006b9cb7a41d8b759ef5f28b0bd242042579",
+      "theorems": [
+        "lower1",
+        "lower2",
+        "lower3",
+        "h1_of_upper",
+        "h2_of_upper",
+        "h3_of_upper"
+      ],
+      "scope": "Research-only lower bounds and conditional bridges; no upper bound, no official submission, no kernel result yet"
+    },
+    "w95": {
+      "state": "SUBMITTED",
+      "expected_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+      "canonical_path": "proofs/Erdos1052.erdos_1052.R49.H2.R1.H3.lean",
+      "canonical_http_status": 404,
+      "receipt": "https://lefttosolve.com/r/36280",
+      "decision": "Preserve W95 ownership; no write to W95."
+    },
+    "degree26_final_join": {
+      "run": 47723229645,
+      "status": "queued"
+    },
+    "cubic_norm_three_workflow": {
+      "run": 47730742692,
+      "status": "both shards queued"
+    },
+    "root_proved": false,
+    "attribution": "Credit thread3d for the landed reduction, max-otc for statement, W23/W104 for original helper work. No tharunekam landing claimed.",
+    "record_commit": "133eabf191d188e043ae239789896b3ae3e73a77",
+    "record_path": "research/math-fleet/workers/w104/runs/canonical-residue-retarget/CANONICAL-PARENT-DECISION.json"
   }
 }
