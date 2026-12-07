@@ -1,0 +1,8 @@
+module
+prelude
+public import ExactNativeGapConvolution
+#print axioms Erdos41.ExactNativeGapConvolution.path_cases
+#print axioms Erdos41.ExactNativeGapConvolution.mem_enumerate
+#print axioms Erdos41.ExactNativeGapConvolution.enumerate_length
+#print axioms Erdos41.ExactNativeGapConvolution.enumerate_nodup
+#print axioms Erdos41.ExactNativeGapConvolution.exact_length
