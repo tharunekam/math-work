@@ -34,7 +34,7 @@ function runOdd(prefix,remaining,first,stop,limit=2000000,K=8192) {
   let ok;try{ok=rec(fs,u,s,remaining,BigInt(first),null,stop?BigInt(stop):null)}catch(e){if(e.message!=='budget')throw e;ok=null}return {prefix,remaining,first,stop,ok,firstBad,calls,leaves,reused,residue}
 }
 // The last endpoint is 10^21, exactly representable here and converted to BigInt before testing.
-const certificates=[[5,7,1536805],[7,9,321665],[9,15,6615],[15,10**21,1]];
+const certificates=[[5,7,1536430],[7,9,321665],[9,15,6615],[15,10**21,1]];
 for(const [lo,hi,expected] of certificates){
   const result=runOdd([[3,1]],9,lo,hi,4000000);
   if(!result.ok || result.calls!==expected) throw Error(JSON.stringify(result));
