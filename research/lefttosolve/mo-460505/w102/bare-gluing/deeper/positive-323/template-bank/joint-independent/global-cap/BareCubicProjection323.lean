@@ -32,16 +32,16 @@ theorem no_nonzero_cubic_signed_component (L : Point → T) (lin : Additive L)
     simp only [witness1, vectorSum, lin.plusEq, lin.zeroEq, zero9, zero15, zero33, zero45, zero81, zero99] <;> rfl
   have at2 : L (axis .c 1)=0 := by
     rw [← spans2]
-    simp only [witness2, vectorSum, lin.plusEq, lin.zeroEq, zero9, zero15, zero33, zero45, zero81, zero99] <;> rfl
+    simp only [witness2, vectorSum, lin.plusEq, lin.zeroEq, zero15, zero33, zero45, zero81, zero99] <;> rfl
   have at3 : L (axis .d 1)=0 := by
     rw [← spans3]
     simp only [witness3, vectorSum, lin.plusEq, lin.zeroEq, zero9, zero15, zero33, zero45] <;> rfl
   have at4 : L (axis .e 1)=0 := by
     rw [← spans4]
-    simp only [witness4, vectorSum, lin.plusEq, lin.zeroEq, zero9, zero15, zero45, zero99] <;> rfl
+    simp only [witness4, vectorSum, lin.plusEq, lin.zeroEq, zero15, zero45, zero99] <;> rfl
   have at5 : L (axis .f 1)=0 := by
     rw [← spans5]
-    simp only [witness5, vectorSum, lin.plusEq, lin.zeroEq, zero9, zero27, zero33, zero45, zero81, zero99] <;> rfl
+    simp only [witness5, vectorSum, lin.plusEq, lin.zeroEq, zero27, zero33, zero45, zero81, zero99] <;> rfl
   have at6 : L (axis .g 1)=0 := by
     rw [← spans6]
     simp only [witness6, vectorSum, lin.plusEq, lin.zeroEq, zero15, zero27, zero81] <;> rfl
