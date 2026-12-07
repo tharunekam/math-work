@@ -52,3 +52,9 @@ The frequency transfer in PairLags.lean is finite. In a prefix of length N≥4k,
 ## Paired first-wrap agreements
 
 At half-size separation four, every true pair produces a binary word with black cells separated by two or three ticks. The resulting finite count bounds how often paired agreements can occur in terms of the observed record positions. A two-track reverse recurrence supplies a finite necessary condition for every positive separation. The proofs and their scope are described in [CORRIDOR-RANK.md](CORRIDOR-RANK.md).
+
+## A 2,097,152-step certificate and recurring disagreement intervals
+
+The kernel follows 54 right-front columns for 512 blocks of 4,096 ticks. Each next block state and both candidate offsets are checked. Only half-sizes 0 or 4 modulo 2,097,152 can agree, so positive circumferences that agree have upper density at most 1/2,097,152. Across b complete circumference periods of length 4,194,304, the signed line sum plus the signed ring sum has absolute value at most 4b.
+
+The predecessor of a singleton prefix is black throughout the prefix. This supplies periodic intervals of disagreements of every finite length. Independently, a single forbidden lag at a finer width halves the previous admissible phase density when that lag is divisible by the coarse period. The required unbounded family of such lags is open.
