@@ -7,7 +7,7 @@ export const skylineFactory = () => {
       throw Error("Invalid square inventory");
     }
     return { side, labels: ordered, hints, symmetry, nodes: 0,
-      metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, emptyChoices: 0 },
+      metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, domain: 0, emptyChoices: 0 },
       frames: [{ skyline: Array(side).fill(0),
         remaining: ordered.length === 32 ? 0xffffffff : 2 ** ordered.length - 1,
         entered: false, placed: null }],
@@ -17,6 +17,7 @@ export const skylineFactory = () => {
   function resume(state, budget) {
     if (state.status !== "running") return state;
     state.metrics.jointCapacity ??= 0;
+    state.metrics.domain ??= 0;
     const side = state.side;
     const allLabels = state.labels;
     const hints = new Map(state.hints.map(tile => [tile[0], tile]));
@@ -32,7 +33,32 @@ export const skylineFactory = () => {
       return result;
     }
 
+    function hasLargestPlacement(skyline, indices) {
+      const index = indices[indices.length - 1];
+      const label = allLabels[index];
+      const constrained = state.symmetry && index === allLabels.length - 1;
+      for (const rotated of constrained ? [0] : [0, 1]) {
+        const width = label + rotated;
+        const height = label + 1 - rotated;
+        const maximumStart = constrained ? Math.floor((side - width) / 2) : side - width;
+        const maximumBottom = constrained ? Math.floor((side - height) / 2) : side - height;
+        if (maximumStart < 0 || maximumBottom < 0) continue;
+        const deque = [];
+        let front = 0;
+        for (let column = 0; column < maximumStart + width; column++) {
+          while (deque.length > front && skyline[deque[deque.length - 1]] <= skyline[column]) {
+            deque.pop();
+          }
+          deque.push(column);
+          if (deque[front] <= column - width) front++;
+          if (column + 1 >= width && skyline[deque[front]] <= maximumBottom) return true;
+        }
+      }
+      return false;
+    }
+
     function admissible(skyline, mask, indices) {
+      if (!hasLargestPlacement(skyline, indices)) return "domain";
       let reachable = reachableCache.get(mask);
       if (reachable === undefined) {
         reachable = 1n;

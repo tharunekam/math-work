@@ -10,6 +10,8 @@ For a threshold b, every remaining rectangle with label at least b has both dime
 
 The strengthened capacity counts the intersection of the two admissible cell regions. For a horizontal free run of width r and a column whose remaining height is h, its cells contribute to the histogram bucket min(r, h). Its suffix sum at b contains every cell of every remaining rectangle whose label is at least b. The same area inequality therefore also holds for that intersection.
 
+A sliding-window maximum also checks that the largest remaining rectangle has some placement above the current skyline. If the globally largest label is still pending, this check includes its canonical orientation and center bounds. Every completion supplies such a placement. A failed placement domain therefore excludes the state.
+
 The largest label has distinct side lengths. A transpose fixes its orientation, and reflections place its center in the lower-left quarter. These square symmetries preserve existence. The controls recover each of the eleven known complete squares with this symmetry reduction enabled and disabled.
 
 Every accepted candidate is replayed cell by cell. The current frontiers are ongoing finite searches. A saved running frontier carries no impossibility conclusion. The twenty-two complete-square controls and three impossible-square controls all passed.
