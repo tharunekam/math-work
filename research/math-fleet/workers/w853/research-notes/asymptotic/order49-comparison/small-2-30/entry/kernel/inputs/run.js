@@ -1,0 +1,1 @@
+const fs=require('node:fs'),path=require('node:path');console.log(JSON.stringify(require('./verify-inputs').verify(k=>fs.readFileSync(path.join(__dirname,k),'utf8'))));

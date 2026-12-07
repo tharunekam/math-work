@@ -1,0 +1,3 @@
+# Order 49 progress
+
+Every positive even L≤34 and every even L≥114 has a complete comparison in this checkpoint. The middle interval 36…112 is outside this status, with some additional work under way there. The two graph files run as `node 32/run.js` and `node 34/run.js`; their exact rooted graphs visit respectively 59 and 2,046 states. For an individual upper comparison run `node per-shell/run.js 114 direct` and compare its whole JSON value with direct-114/result.json. Direct-122-138/run.js and small-2-30/run.js check their whole ranges. The higher continuum comparison has a separate CLI in calibrated-high.

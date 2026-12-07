@@ -1,0 +1,4 @@
+"use strict";
+function moduleOf(s){const m={exports:{}};new Function('module','require',s)(m,()=>{throw Error('unexpected dependency in standalone verifier')});return m.exports;}
+function verify(read){const O=moduleOf(read('order49.js')).open(read),r=O.inputs(),p=O.prerequisites();const named={geometry49:p.geometry,calibration49:p.calibration,'generated/derived49':r.derived,'generated/prices49':r.p,'generated/low-variance49':r.lowGrid};const rr=moduleOf(read('reflection-scale.js').replace('if(require.main===module)','if(false)')).panel(49);named.reflection49=rr;for(const [k,v] of Object.entries(named))if(JSON.stringify(v)!==JSON.stringify(JSON.parse(read(k+'.json'))))throw Error('normal order49 input replay: '+k);return {n:49,powerInput:p.calibration.normalized[0],generatedSourceCount:Object.keys(r.derived.sources).length,kernelDataCount:Object.keys(r.derived.data).length,physical:p.geometry.rows[0],reflectionLadder:rr};}
+module.exports={verify};

@@ -1,0 +1,1 @@
+"use strict";const fs=require('node:fs'),path=require('node:path'),read=k=>fs.readFileSync(path.join(__dirname,k),'utf8');let [l,m]=process.argv.slice(2);if(!l||!m)throw Error('run node run.js <positive even energy> <coarse|priced|direct>');console.log(JSON.stringify(require('./individual').evaluate(read,Number(l),m)));

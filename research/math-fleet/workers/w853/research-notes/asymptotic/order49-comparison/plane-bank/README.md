@@ -1,0 +1,1 @@
+Correct the previous order by deleting 49 from each seed permutation cycle. Any new reference permutation is admissible for its genuine six-block variational support. All 113 distinct projected references and their 11 natural/initial comparators are bound to n=49 and rechecked by run.js.
