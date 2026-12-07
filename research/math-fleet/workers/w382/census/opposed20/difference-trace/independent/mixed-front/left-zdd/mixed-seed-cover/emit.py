@@ -145,12 +145,12 @@ def module(out, name, imports, lines):
     return name
 
 
-def emit(forest, out, start, block, page, numeric, rows=False):
+def emit(forest, out, start, block, page, numeric, rows=False, fast=False, wrap=True):
     capmod = "Numeric23Results" if numeric else "ExactWidth23"
     cap = "FourTermInterval.MaskCapacity.Width23." + ("numeric_upper" if numeric else "upper")
     emitted = []
-    sound = "row_plan_sound" if rows else "plan_sound"
-    core = "MixedRowPlan" if rows else "MixedPlan"
+    sound = "fast_plan_sound" if fast else ("row_plan_sound" if rows else "plan_sound")
+    core = "MixedFastPlan" if fast else ("MixedRowPlan" if rows else "MixedPlan")
     def name(node):
         f, i, b, _ = node
         return f"physical_{f}_{i}_{b}"
@@ -194,6 +194,8 @@ def emit(forest, out, start, block, page, numeric, rows=False):
         return module_name, name(node)
 
     last, theorem = visit(start)
+    if not wrap:
+        return emitted
     final = "MixedRouteComplete" if start == (45, forest.root, 0, 0) else "MixedPilot" + name(start)[8:]
     exported = "all_physical_routed" if final == "MixedRouteComplete" else "pilot_" + name(start)
     emitted.append(module(out, final, [last], [f"theorem {exported} : {part(start)} := {theorem}",
@@ -201,14 +203,91 @@ def emit(forest, out, start, block, page, numeric, rows=False):
     return emitted
 
 
+def partition(forest):
+    groups = [[] for _ in range((forest.count[-1] + 65535)//65536)]
+
+    def split(node):
+        _, i, _, a = node
+        if not i:
+            return
+        b = a + forest.count[i]
+        if a//65536 == (b-1)//65536:
+            groups[a//65536].append(node)
+        else:
+            for child in forest.children(node):
+                split(child)
+
+    split((45, forest.root, 0, 0))
+    for j, group in enumerate(groups):
+        cursor = j*65536
+        for node in group:
+            assert node[3] == cursor
+            cursor += forest.count[node[1]]
+        assert cursor == min((j+1)*65536,forest.count[-1])
+    return groups
+
+
+def physical_name(node):
+    return f"physical_{node[0]}_{node[1]}_{node[2]}"
+
+
+def physical_type(node):
+    return f"PhysicalClaim {node[0]} {node[1]} {node[2]}"
+
+
+def range_modules(fr, out, bank, roots, block, page, numeric, rows, fast):
+    generated, modules, types, names = [], [], [], []
+    for node in roots:
+        batch = emit(fr,out,node,block,page,numeric,rows,fast,wrap=False)
+        generated.extend(batch)
+        modules.append(batch[-1])
+        types.append(physical_type(node))
+        names.append(physical_name(node))
+    name = f"MixedChunk{bank:03}"
+    theorem = f"chunk{bank:03}"
+    statement = " ∧ ".join([*types, "True"])
+    proof = "⟨"+", ".join([*names,"True.intro"])+"⟩"
+    generated.append(module(out,name,modules,[f"theorem {theorem} : {statement} := {proof}"]))
+    ledger = {"chunk":bank, "lo":65536*bank,"hi":min(65536*(bank+1),fr.count[-1]),
+              "root_module":name,"theorem":theorem,"modules":generated,
+              "subtrees":[{"fuel":f,"id":i,"base":b,"lo":a,"hi":a+fr.count[i],
+                           "theorem":physical_name((f,i,b,a))} for f,i,b,a in roots]}
+    (out/(name+".json")).write_text(json.dumps(ledger,separators=(",",":"))+"\n",encoding="utf8")
+    return generated
+
+
+def joined_module(fr,out,groups):
+    lines = []
+    def glue(node):
+        f,i,b,a = node
+        if not i:
+            return f"(claim_empty {f} {b})"
+        if a//65536 == (a+fr.count[i]-1)//65536:
+            return physical_name(node)
+        no, yes = fr.children(node)
+        x, y = glue(no), glue(yes)
+        joined = f"global_{f}_{i}_{b}"
+        lines.append(f"private theorem {joined} : {physical_type(node)} := claim_join (by decide) {x} {y}")
+        return joined
+
+    theorem = glue((45,fr.root,0,0))
+    lines.extend([f"theorem all_physical_routed : PhysicalClaim 45 {fr.root} 0 := {theorem}",
+                  "#print axioms all_physical_routed"])
+    return module(out,"MixedRouteComplete",[f"MixedChunk{j:03}" for j in range(len(groups))],lines)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("--ordinal", type=int, default=9)
     p.add_argument("--size", type=int, default=8)
-    p.add_argument("--full", action="store_true")
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--full", action="store_true")
+    scope.add_argument("--range", dest="range_index", type=int, choices=range(127), metavar="0..126")
+    scope.add_argument("--join", action="store_true")
     p.add_argument("--numeric", action="store_true")
     p.add_argument("--rows", action="store_true")
+    p.add_argument("--fast", action="store_true", help="Use the independently certified unary footprint shortcut before the row guard.")
     p.add_argument("--block", type=int, default=8)
     p.add_argument("--page", type=int, default=4096)
     args = p.parse_args()
@@ -216,9 +295,15 @@ def main():
     fr = Forest(zdd())
     total = fr.count[-1]
     assert 1 <= args.block <= args.page and 0 <= args.ordinal < total and args.size > 0
+    groups = partition(fr)
+    if args.join:
+        print(joined_module(fr,args.out,groups))
+        return
     start = (45, fr.root, 0, 0) if args.full else fr.select(args.ordinal, args.size)
     a, b = start[3], start[3] + fr.count[start[1]]
-    fr.target = (a, b)
+    if args.range_index is not None:
+        a, b = args.range_index*65536, min(total,(args.range_index+1)*65536)
+    fr.target = (a, b) if args.range_index is None else None
     for x in range((a//65536)*65536, b, 65536):
         fr.decode(HERE / "output" / f"{x:07}.json")
     if fr.target_cut is not None:
@@ -235,7 +320,11 @@ def main():
         if source.resolve() != (args.out / filename).resolve():
             shutil.copyfile(source, args.out / filename)
     prerequisites = ["MixedZddRoute", "MixedPlan"] + (["MixedRowPlan"] if args.rows else [])
-    for m in [*prerequisites, *emit(fr, args.out, start, args.block, args.page, args.numeric, args.rows)]:
+    if args.range_index is None:
+        work = emit(fr,args.out,start,args.block,args.page,args.numeric,args.rows,args.fast)
+    else:
+        work = range_modules(fr,args.out,args.range_index,groups[args.range_index],args.block,args.page,args.numeric,args.rows,args.fast)
+    for m in [*prerequisites, *work]:
         print(m)
 
 
