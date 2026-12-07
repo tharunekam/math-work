@@ -1,0 +1,89 @@
+name: Check 27,668 supplemental Euclidean anchor branches
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/grade_supplement.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/supplement-manifest.json'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/supplement/*'
+      - '.github/workflows/w50-reduced-sharp-nine-anchors.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-sharp-nine-supplemental-anchors
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        selection: [0,1,2,3,4,5,6,7]
+    steps:
+      - name: Preserve source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: pinned
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRows.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRooted.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ReducedExcluded.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation/*
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/supplement-manifest.json
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/supplement/*
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/grade_supplement.py
+      - name: Install exact stock Windows Lean
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'spec-4.33.1.zip'
+          curl.exe -fsSL --retry 4 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual=(Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'stock SHA256 mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native=Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native/lean.exe" --version
+      - name: Generate all finite proof sources and verify the assigned kernel shard
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $pinned=Join-Path $env:GITHUB_WORKSPACE 'pinned/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/'
+          $src=Join-Path $env:GITHUB_WORKSPACE 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation/'
+          $extra=Join-Path $env:GITHUB_WORKSPACE 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/'
+          $grade=Join-Path $env:GITHUB_WORKSPACE 'grade'
+          python "$src/emit_lean.py" "$pinned/models.tsv" $grade $extra
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($name in @('CoverageCore','CoverageRows','CoverageRooted','CoverageCatalogue','ReducedExcluded')) {
+            Copy-Item "$pinned/$name.lean" $grade
+          }
+          Copy-Item "$src/AmalgamationBatch.lean" $grade
+          python -u "$extra/grade_supplement.py" $grade ${{ matrix.selection }} "$extra/supplement-manifest.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sharp-nine-supplemental-anchors-${{ matrix.selection }}
+          path: |
+            grade/*.lean
+            grade/*.log
+            grade/*.olean*
+            grade/blocks.json
+            grade/kernel-receipt.json
+          retention-days: 45
