@@ -1,0 +1,57 @@
+# Outside-anchor Q=428 section: affine difference budget and exact extension-domain filter
+
+## Scope
+
+Use [Q428-SIGNED-SUPPORT-RANK.md](Q428-SIGNED-SUPPORT-RANK.md), [Q428-RANK6-STAR-CENSUS.md](Q428-RANK6-STAR-CENSUS.md), and [Q428-ANCHOR-INSIDE-EXCLUDED.md](Q428-ANCHOR-INSIDE-EXCLUDED.md). This is the conditional 2187-point ternary translation model, with weight-12 anchor p and histogram (h1,h2,h3,h4)=(9,1,23,4). Write U=span(A,L,y), a six-dimensional vector hyperplane avoiding p, where A,L,y are the four weight-four, nine weight-one, and one weight-two points. Exactly five of the 23 weight-three points lie in U, three on mixed pair hosts and two extra. There are 19 positive marks in U, and 18 outside it. All six U-contained hosts are the A-pair hosts, in the previously established star roster. This note is not an exclusion of this histogram or the unrestricted problem.
+
+## 1. Exact outside residual host roster
+
+Delete the 37 anchor hosts. Each residual host has four positive nonanchor shorts. The 19 positive U marks have total residual degree 4*12+9*3+6+5*9=126. The six contained hosts consume 24 incidences, leaving 102.
+
+There are exactly 48 forced U pairs in outside residual hosts: 36 A-positive pairs not on the six contained hosts, all ten pairs of the five U weight-three marks, and the two extra-weight-three to y pairs. These are distinct; each pair occurs in a distinct outside host since an outside host meets U in a projective line containing at most two shorts. The 48 hosts contribute 96 inside incidences. The previous roster proof establishes that only the three mixed-host weight-three marks can have additional outside hosts with a single U short, two each. Thus the 66 outside residual hosts comprise exactly 48 with two U shorts, six with one, and twelve with none. Alternatively the six remaining inside incidences and the 48 forced pairs suffice: any extra two-U host would need an extra inside pair, which the prior exhausted neighbor rosters exclude.
+
+In particular the 18 outside marks have total degree 162 = 48*2+6*3+12*4. Their used pair graph has exactly 48+6*3+12*6=138 edges; 15 of the 153 pairs are unused. Each outside mark has 27 distinct residual neighbors in total. The number of its unused outside neighbors is its number of used inside neighbors minus ten. If its outside-host counts by numbers of inside shorts are h2,h1,h0, then this degree is 2*h2+h1-10, with h2+h1+h0=9. The 48 two-inside hosts are exact labelled edges of the U-pair graph, each to be assigned one outside pair; the chosen edges incident with a fixed outside mark must be a matching on the 19 U marks covering all four A and both extra weight-three marks. These six vertices each use all 18 outside marks in their nine crossing hosts.
+
+## 2. Affine difference and midpoint budget
+
+Fix a complement p to U and normalize each of the 18 outside marks uniquely to a vector (u,1) in U+F3*p. Denote their affine coordinates by Z. They are an affine cap (a collinear triple in the affine chart would be a projective collinear triple of shorts).
+
+Each used outside pair has a nonshort projective difference point in U and a nonshort affine midpoint outside U, both on its secant. Distinct residual hosts cannot share these physical nonshort points.
+
+A two-inside host gives exactly one outside-pair difference direction in U; it is one of the two nonshort endpoints of its U-pair secant. A one-inside host has three affine noncollinear shorts: their three difference directions are distinct and fill all three nonshort positions on its intersection line with U.
+
+A zero-inside host gives an affine four-cap in AG(2,3). Its unique projective dependency has four nonzero coefficients; the affine height equation forces two +1 and two -1. Thus it is a parallelogram. In an affine coordinate frame its points can be written 0,a,b,a+b with independent a,b. Its six pairs have four projective difference directions a,b,a+b,a-b, the first two repeated, and five distinct affine midpoints, one repeated. All four difference directions are nonshort. The explicit formula also checks that all the distinct difference and midpoint points occur on the given host.
+
+By unique nonshort coverage the 138 used pairs therefore give exactly 48+18+48=114 distinct projective difference directions in U, of which exactly 24 have multiplicity two and 90 have multiplicity one, and exactly 48+18+60=126 distinct affine midpoints, of which exactly twelve have multiplicity two and 114 have multiplicity one. The unused pairs are not counted in those identities. In all there can be at most 129 difference directions among the 153 pairs.
+
+The 66 crossing hosts consume exactly 48*2+6*3+12*4=162 nonshorts in U. The six contained hosts consume another 54. Under projection along p these 216 physical nonshorts are exactly the exterior set of the anchor-line partition: every other point of U lies in one anchor host, and any nonshort of U in a residual host is outside the anchor-line union. This also verifies the 216 exterior points independently in this section.
+
+For any parallelogram in Z not equal to a zero-inside host, neither pair of opposite sides may both be used: their direction in U would be a common nonshort, forcing the same host to contain all four marks. Similarly both diagonals cannot be used because their common affine midpoint is a nonshort. Thus the unused-edge graph must meet each of the three complementary pairings on this four-set. In particular every additional parallelogram requires at least three unused edges, which include a triangle or a three-edge star (select one edge from each complementary pairing). This gives an exact extra-parallelogram constraint for a future affine roster solver.
+
+## 3. Full affine span and dependence among the twelve quadrangles
+
+The 18 outside marks span V. Otherwise a hyperplane containing all of them contains the twelve zero-inside hosts and the six one-inside hosts (three independent shorts determine each host), hence at least 18 hosts. This contradicts the hyperplane bound at a weight-12 anchor: a hyperplane avoiding p contains at most ten hosts, and one containing p at most fifteen, as proved in Q428-SIGNED-SUPPORT-RANK.md section 1. Equivalently Z affinely spans the six-dimensional U.
+
+The 7-by-18 matrix with columns (u,1) consequently has rank seven. The twelve zero-inside hosts give twelve nonzero dependency vectors, each of weight four with two plus and two minus signs, in its eleven-dimensional kernel. Some nonempty linear combination of them vanishes. The support of any such combination contains at least five host rows: each of the four coordinates of one participating row must occur in another participating row, and two host rows meet in at most one coordinate. At support size five, every pair of participating host rows meets in a distinct coordinate and every occurring coordinate has degree two. This is a rank constraint on the outside host roster, independent of a particular Bose embedding.
+
+## 4. Exact quotient domain filter
+
+The previous signed-support verifier at 1a5d47ad06591e0ea7e2efec0a49e147a641e7e6 (blob 1306f6a65b0308e3b97495dbaf74f8d0f96032f7) stopped at the first 19-mark extension of each code. The new replay enumerates all such extensions, with no early exit, for star orientation 111. Every other star is obtained by relabelling A and L.
+
+For each extension the six U hosts and 48 forced outside U pairs prescribe 54+96=150 distinct nonshort projective positions in U. They are exterior points of the anchor quotient, so cannot be projections of any mark. The 19 known positive marks are distinct; hence 364-150-19=195 possible projections for any of the 18 outside marks before propagation.
+
+For a forced U pair a,b, a candidate crossing host has quotient plane R=span(a,b,q) for an outside projection q not on the line ab. Its intersection with the 19 known projected marks is exactly a,b: a residual plane contains no other projected mark, by the unique physical-fibre argument in WEIGHT12-QUOTIENT-TANGENTS.md. Within this plane, a second outside projection r must give a quadrangle a,b,q,r. The grid implementation partitions the nine off-line points by q+i*a+j*b, with i,j in F3. A pair of off-line points is compatible precisely when both grid coordinates differ. It is equivalent to the independent physical predicate that neither a nor b belongs to the secant of q,r. These are necessary conditions on the projected host (the actual lift imposes additional constraints).
+
+Build the 48 domains of unordered outside-projection pairs. For each surviving projection q, record the forced U pairs whose domain includes q. A necessary condition is a matching among these edges covering the six distinguished U vertices identified in section 1. Reject q if no such matching exists, remove all domain edges using rejected q, and iterate until fixed point. Every actual geometry is preserved by induction: its fixed 18 exterior positive projections and their actual crossing pairs are in every round. Reject a section if any domain empties or fewer than 18 candidates remain. No claim is made that the matching filter is sufficient.
+
+Both exact replays returned the same counts:
+- normalized support codes 91840; caps 10368; compatible host spans 2560; A-secant compatible 1792; mixed compatible 1792; 19-mark compatible codes 768;
+- precisely 1536 complete 19-mark extensions, counted as labelled support code and unordered extra pair (all mixed completions included);
+- 768 extensions have fixed-point outside-projection pool 174, and 768 have pool 176, from 195 in each case; fixed point reached on round two.
+- no extension is rejected by this particular filter. This is a strict domain reduction and a complete census of the fixed sections, not a positive construction.
+
+Primary replay: [verify-q428-outside-matching.js](verify-q428-outside-matching.js), commit bb3f8eb163d2e38bb98e4b53419367303a8745f0, blob db8b58bbceba7d6209ca4c4b96e4e69b5ed41706. Independent off-line physical span and fixed-center matching recursion: [verify-q428-outside-matching-independent.js](verify-q428-outside-matching-independent.js), commit 81102d2c6f0353252c3a93e278e820aea66fef1e, blob cc3ec89e425bb2e1e7952365942eb427e4135f8d. Both executed without exceptions and their published sources were read back byte-for-byte. They share the previously independently checked signed-code generator; the new plane and matching filters use distinct predicates and recursion order. Both produce the exact row {"pattern":"111","all":91840,"cap":10368,"host":2560,"secant":1792,"mixed":1792,"full19":768,"extensions":1536,"hist":{"195,174,1,2":768,"195,176,1,2":768}}.
+
+## Scope and continuation
+
+The remaining outside-anchor case is not settled. Next exact target: enforce the 48 pair choices jointly, using all 18 selected projections, the six matching covers, the unique physical fibre coverage, and the 12 affine quadrangle rank constraint. The independent live native-search and hosted intervals are untouched. Registry revision 4090 showed the matching generation 16, expiring at 2026-12-07T09:29:00.032291Z. Existing guarded renewal 47776755017 remains queued; constructive successor 47651743814 has two completed waves and its third queued. No competing request or lease write was made. Official board status could not be retrieved. No new Lean-kernel acceptance, root proof, or upstream submission is claimed.
