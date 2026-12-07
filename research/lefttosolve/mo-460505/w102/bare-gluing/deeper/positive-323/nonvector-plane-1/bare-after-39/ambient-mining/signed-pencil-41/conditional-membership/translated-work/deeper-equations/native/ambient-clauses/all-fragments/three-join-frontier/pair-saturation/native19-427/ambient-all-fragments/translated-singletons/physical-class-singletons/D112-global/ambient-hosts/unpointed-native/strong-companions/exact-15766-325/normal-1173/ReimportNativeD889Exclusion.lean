@@ -1,0 +1,8 @@
+import NativeD889Exclusion
+#print axioms NativeD889Exclusion.native_partition
+#print axioms NativeD889Exclusion.cardinalities
+#print axioms NativeD889Exclusion.no_native_witness
+#print axioms NativeD889Exclusion.ruled_out_signed_pair
+#print axioms NativeD889Exclusion.both_255_lifts
+#print axioms NativeD889Exclusion.reciprocal
+#print axioms NativeD889Exclusion.physical_arms
