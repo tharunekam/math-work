@@ -51,6 +51,22 @@ theorem mixed_block_total (D : ℕ) (cap : ∀ u v,mixedCount G u v≤D) (S : Fi
       exact off_diagonal_row D S u hu
     _ = _ := by simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Nat.mul_assoc]
 
+/-- The row deficit plus the blue degrees of all red neighbors exhaust
+the off-diagonal mixed cap. -/
+theorem row_incidence_balance (D : ℕ) (cap : ∀ u v,mixedCount G u v≤D) (u : V) :
+    rowShortfall G D u+(∑ x∈G.neighborFinset u,Gᶜ.degree x)=(Fintype.card V-1)*D := by
+  classical
+  have swap (v : V) : mixedCount G u v=internalDegree Gᶜ (G.neighborFinset u) v := by
+    rw [mixedCount,internalDegree,Finset.inter_comm]
+  have count : (∑ v,mixedCount G u v)=∑ x∈G.neighborFinset u,Gᶜ.degree x := by
+    simp_rw [swap]
+    exact internal_first_moment Gᶜ _
+  rw [←count,Nat.add_comm]
+  change (∑ v,mixedCount G u v)+(∑ v,pairShortfall G D u v)=_
+  rw [←Finset.sum_add_distrib]
+  simp_rw [pair_total G D cap]
+  simpa only [Finset.card_univ] using off_diagonal_row D Finset.univ u (Finset.mem_univ u)
+
 theorem block_le_rows_on (D K : ℕ) (S : Finset V) (rows : ∀ u∈S,rowShortfall G D u≤K) :
     blockShortfall G D S≤S.card*K := by
   classical
@@ -84,6 +100,7 @@ theorem block_moment_identity (D : ℕ) (cap : ∀ u v,mixedCount G u v≤D) (S 
 end Erdos77Overlap
 
 #print axioms Erdos77Overlap.mixed_block_total
+#print axioms Erdos77Overlap.row_incidence_balance
 #print axioms Erdos77Overlap.block_le_rows_on
 #print axioms Erdos77Overlap.block_le_rows
 #print axioms Erdos77Overlap.block_moment_identity
