@@ -50,7 +50,7 @@ theorem pairs {P : Nat → Prop} (forw : Forward P) {a b c d : Nat}
   · have high := equal_highs forw hb hd hc ha (by omega) (by omega)
     exact Or.inr ⟨by omega,high⟩
   · exact Or.inl ⟨same,by omega⟩
-  · have high := equal_highs forw ha hc hd hb gt eq
+  · have high := equal_highs forw ha hc hd hb gt (by omega)
     exact Or.inr ⟨high,by omega⟩
 
 theorem sorted {P : Nat → Prop} (forw : Forward P) (back : Backward P)
