@@ -87,21 +87,37 @@ def verify(p,packet):
     n=len(p['sites'])
     adj=np.array([[bits(m,j) for j in range(n)] for m in nb],dtype=np.int64)
     lottery=packet['lottery']
-    total=sum(w for w,order in lottery)
+    total=sum(item[0] for item in lottery)
     mx=max(map(int,S))
     # Checked with arbitrary-precision Python integers before using fixed-width arithmetic.
     assert 4*n*n*mx**2*total < (1<<63)
     assert 8*mx**2*total < (1<<63)
     cost=np.zeros((len(V),len(V)),dtype=np.int64)
-    for weight,order in lottery:
-        assert type(weight) is int and weight>0 and sorted(order)==list(range(n))
+    def fill(order):
+        assert sorted(order)==list(range(n))
         Y=np.zeros_like(V)
         remainder=S.copy()
         for j in order:
             Y[:,j]=np.minimum(remainder,2*V[:,j])
-            remainder -= Y[:,j]
+            remainder-=Y[:,j]
         assert not np.any(remainder) and np.all(Y>=0) and np.all(Y<=2*V)
-        cost += weight*(Y @ adj @ Y.T)
+        return Y
+    for record in lottery:
+        assert len(record) in (2,4)
+        weight,order=record[:2]
+        assert type(weight) is int and weight>0
+        Y=fill(order)
+        if len(record)==4:
+            alternate,tolerance=record[2:]
+            assert type(tolerance) is int and 0<=tolerance<=100
+            Z=fill(alternate)
+            # 50 times the unordered self energy equals 25 yᵀAdj y/(4 S²).
+            # Switch when the alternate improves its value by more than tolerance/100.
+            assert 2500*n*n*4*mx**2 < 1<<63
+            diff=(Y@adj*Y).sum(axis=1)-(Z@adj*Z).sum(axis=1)
+            choose=2500*diff>4*tolerance*S*S
+            Y=np.where(choose[:,None],Z,Y)
+        cost+=weight*(Y @ adj @ Y.T)
     den = 8*total*S[:,None]*S[None,:]
     bound=Fraction(packet['upper'])
     assert 0<=bound<Fraction(1,50)
