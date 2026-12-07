@@ -7,10 +7,11 @@ const {crossTranslations}=require('./reflected-cross-translations.cjs');
 const {nearScreen}=require('./coherent-reflected-placements.cjs');
 const shapesCache=new Map();function shapes(k,n){const key=[k,n].join();if(!shapesCache.has(key)){const z=(k%2?reflected:evenReflected)(k,n,{shapes:true}).shapes.filter(x=>x.size===n);shapesCache.set(key,[...new Map(z.map(x=>[chartKey(x.A),x.A])).values()]);}return shapesCache.get(key);}
 function allShapes(k,n){return enumerateCandidates(k,false,{closedMin:n,closedMax:n,slack:n-2*k+1,shapesOnly:true}).owned;}
-function pairCase(opt,exchange,shapes,allShapes){
+function pairCase(opt,exchange,shapes,allShapes,coherentExchange=false){
  const [q,h]=opt.parts,[n,m]=opt.sizes,b=opt.budget,hi=4+2*b;
  const A=exchange?allShapes(q,n):shapes(q,n),B=exchange?[]:shapes(h,m);
  let near={arrangements:0,disjoint:0,reflectionFixed:0,withRot:0,withBoth:0,compatible:0,maxTrace:0,gcd:0},far={shapePairs:0,largeLocalCannot:0,translationCannot:0,smLocalCannot:0,bothCrossCannot:0,unresolved:0},holes=[];
+ if(coherentExchange&&exchange)near.exchangeEligible=0;
  function add(r){for(const k in near)if(k==='maxTrace')near[k]=Math.max(near[k],r[k]||0);else near[k]+=(r[k]||0);}
  
  function cannotT(a,v,t){if(selfMarks(a,t).trans)return false;return crossTranslations(a,v,t).twos===0;}
@@ -25,18 +26,18 @@ function pairCase(opt,exchange,shapes,allShapes){
    }
    far.unresolved++;if(holes.length<10)holes.push([A.indexOf(a),partners.indexOf(v)]);
   }
-  if(exchange)add(nearScreen([a],partners,q,h,n,m,3,hi,[1]));
+  if(exchange)add(nearScreen([a],partners,q,h,n,m,3,hi,[1],false,coherentExchange));
  }
  if(!exchange)add(nearScreen(A,B,q,h,n,m,3,hi,[1],true));
  return {q,h,n,m,b,exchange,large:A.length,small:B.length,far,near,holes};
 }
 
-function pairShard(inventory,start,end,requireExclusion=true){
+function pairShard(inventory,start,end,requireExclusion=true,coherentExchange=false){
  const opts=inventory.spec.combos.filter(z=>z.parts.length===2);
  if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>opts.length)throw Error('invalid interval');
  const rows=[];
  for(let i=start;i<end;i++){const z=opts[i],equal=z.parts[0]===z.parts[1]&&z.sizes[0]===z.sizes[1];
-   for(const swapped of equal?[false,true]:[false]){const r=pairCase(z,swapped,shapes,allShapes);
+   for(const swapped of equal?[false,true]:[false]){const r=pairCase(z,swapped,shapes,allShapes,coherentExchange);
      if(requireExclusion&&(r.far.unresolved||r.near.withBoth))throw Error('surviving pair '+JSON.stringify(r));
      rows.push({index:i,...r});}}
  return {K:inventory.spec.K,start,end,rows};

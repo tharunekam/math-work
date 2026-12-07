@@ -1,5 +1,5 @@
 'use strict';
-function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1],respectReflection=false){
+function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1],respectReflection=false,exchangeReflection=false){
  const budget=2*(q+r)-1-na-nb;
  if(budget<0||budget>6)throw Error('unsupported deficit');
  const stats={arrangements:0,disjoint:0,withRot:0,withBoth:0,compatible:0,maxTrace:0,maxProductTrace:0,gcd:0,examples:[]};
@@ -32,6 +32,12 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1],respe
      const B=B0.map(([a,b,c,d])=>put(a,delta*b,delta*c,d)),NB=N(B),rel=new Set();
      const inverses=B.map(inv),overlaps=new Set();for(const x of nearA)for(const v of inverses)rel.add(mul(x,v));
      for(const x of NA)for(const y of NB)overlaps.add(mul(x,inv(y)));
+     let leftFix=[],rightFix=[];
+     if(exchangeReflection){
+       if(respectReflection||A.length!==B.length||!A.every(x=>B.includes(reflect(x))))throw Error('an exchanged member must be the reflected chart');
+       function stabilizer(X){const a0=inv(X[0]);return X.map(y=>mul(y,a0)).filter(h=>X.every(x=>X.some(y=>canEqual(mul(h,x),y))));}
+       leftFix=stabilizer(A);rightFix=stabilizer(B);
+     }
      const bs=new Set(B),rb=B.map(reflect),local=respectReflection?B.map(x=>mul(x,inv(rb[0]))).filter(h=>rb.every(y=>bs.has(mul(h,y)))):[];
      if(respectReflection&&!local.length)throw Error('missing smaller reflection');
      if(NA.length!==na||NB.length!==nb)throw Error('shape size');
@@ -39,6 +45,11 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1],respe
      for(const g of rel){
        if(overlaps.has(g))continue;stats.disjoint++;
        if(respectReflection){const mirror=reflect(g);if(!sym.some(h=>local.some(k=>canEqual(mul(h,mirror),mul(g,k)))))continue;}
+       if(exchangeReflection){
+         const inverseMirror=inv(reflect(g));
+         if(!rightFix.some(j=>leftFix.some(k=>canEqual(mul(g,j),mul(k,inverseMirror)))))continue;
+         stats.exchangeEligible=(stats.exchangeEligible||0)+1;
+       }
        const Bplaced=B.map(x=>mul(g,x));
        if(respectReflection){if(!sym.some(h=>Bplaced.every(x=>{const y=mul(h,reflect(x));return Bplaced.some(v=>canEqual(y,v));})))continue;
          stats.reflectionFixed=(stats.reflectionFixed||0)+1;}
