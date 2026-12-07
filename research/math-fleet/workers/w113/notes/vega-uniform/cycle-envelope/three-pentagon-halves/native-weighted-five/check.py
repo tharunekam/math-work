@@ -22,7 +22,7 @@ OUT = ROOT/'weighted-five-verdict'
 INPUT = OUT/'inputs'
 OBJECTS = INPUT/'verified-modules'
 FORMAL = ROOT/'formal'
-EXPECTED_REGISTRY = '109fa0d6a4fc393696bc4a5cea62ef87f5adaa7ef0e5ce86c34043a830842dee'
+EXPECTED_REGISTRY = '6c3d43043d4970359408e776ef68c6507503052be6714e6deccb401a45f1a5c0'
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -53,7 +53,7 @@ def git_head(path):
 def config():
     marker=meta(ROOT/'trigger'/WORKER/FOLDER/'native-weighted-five-request.json')
     plan=json.loads(pinned_file(RECIPE/'plan.json',marker['plan_sha256']))
-    assert plan['proof_commit']=='e48b606a74285dbd2ebb79d6ad60dba8eb74d342'
+    assert plan['proof_commit']=='645e086a0ab36133edfde5448dceabcd2b46d147'
     assert git_head(ROOT/'recipe')==marker['recipe_commit']
     assert git_head(ROOT/'proof')==plan['proof_commit']
     assert git_head(ROOT/'producer-source')==plan['producer']['recipe_commit']
@@ -148,6 +148,48 @@ def keep_object(reuse,z,row,entry,archive_id):
         (OBJECTS/(n+ext)).write_bytes(z.read(n+ext))
     return dict(good,archive=archive_id)
 
+def restore_weighted_predecessor(plan,it):
+    origin=plan['repair_origin']
+    expected={'path':'.github/workflows/w113-original-arbitrary-weighted-c5.yml',
+              'name':'W113 check the exact arbitrary weighted five-cycle minima on the original graph'}
+    assert origin['artifact']==16026840967 and origin['run']==47710488940
+    dst=authenticated_archive(it,origin,expected,'w113-original-arbitrary-weighted-c5-',
+                              plan['allowed_branch'],'weighted-first-native')
+    shutil.copyfile(dst,INPUT/'16026840967-original.zip')
+    positive={'GeneralFibreLift','CyclicFibreGeneral','WeightedFiveDefs'}
+    with zipfile.ZipFile(dst) as z:
+        status=json.loads(z.read('module-status.json'))
+        assert set(status['accepted'])==positive
+        all_names={row['name'] for row in plan['compile']}
+        assert set(status['failed'])==all_names-positive
+        for row in plan['compile']:
+            n=row['name']
+            if n not in positive:
+                if n.startswith('WeightedFivePivot'):
+                    old=z.read(n+'.log')
+                    assert b'error:' in old and n+'.lean' in old.decode()
+                    (INPUT/(n+'-original.log')).write_bytes(old)
+                continue
+            m=status['accepted'][n]
+            source=z.read(n+'.lean')
+            obj=z.read(n+'.olean')
+            log=z.read(n+'.log')
+            assert m==json.loads(z.read(n+'.json')) and m['exit']==0
+            assert source==(OUT/(n+'.lean')).read_bytes()
+            assert sha(source)==row['sha256']==m['source_sha256']
+            assert m['command']==['lean','-j1','-DautoImplicit=false','-o',n+'.olean',n+'.lean']
+            assert sha(obj)==m['olean_sha256'] and sha(log)==m['stdout_sha256']
+            assert set(m['axioms'])==set(row['theorems']) and b'sorryAx' not in log
+            for decl,axes in m['axioms'].items():
+                assert decl.encode() in log and set(axes)<={'Classical.choice','propext','Quot.sound'}
+            for suffix,raw in (('.olean',obj),('.log',log),('.json',z.read(n+'.json'))):
+                (OUT/(n+suffix)).write_bytes(raw)
+            for ext in ('.olean.private','.olean.server','.ir'):
+                if n+ext in z.namelist():
+                    (OUT/(n+ext)).write_bytes(z.read(n+ext))
+            print('ORIGINAL_ACCEPTED '+n+' '+json.dumps(m,sort_keys=True),flush=True)
+        save(INPUT/'prior-positive-weighted-modules.json',status['accepted'])
+
 def gate():
     OUT.mkdir(exist_ok=True)
     OBJECTS.mkdir(parents=True,exist_ok=True)
@@ -207,6 +249,7 @@ def gate():
     assert set(verified)=={r['name'] for r in plan['prerequisites']}
     assert dep['cyclic_target'] in verified['CyclicFibrePhysical']['axioms']
     save(INPUT/'prerequisites.json',verified)
+    restore_weighted_predecessor(plan,it)
 
 def fill_cache(env,imports,revision):
     roots=[Path(s) if Path(s).is_absolute() else FORMAL/s for s in env['LEAN_PATH'].split(':') if s]
@@ -270,9 +313,19 @@ def compile_all():
             if source.is_file(): shutil.copyfile(source,FORMAL/source.name)
     imports={i for row in plan['compile']+plan['prerequisites'] for i in row['imports']}
     supplements=fill_cache(env,imports,common['mathlib'])
-    accepted,failed={},{}
+    accepted=meta(INPUT/'prior-positive-weighted-modules.json')
+    failed={}
+    for n,m in accepted.items():
+        for ext,key in (('.lean','source_sha256'),('.olean','olean_sha256')):
+            origin=OUT/(n+ext)
+            pinned_file(origin,m[key])
+            shutil.copyfile(origin,FORMAL/origin.name)
+        for ext in ('.olean.private','.olean.server','.ir'):
+            origin=OUT/(n+ext)
+            if origin.is_file(): shutil.copyfile(origin,FORMAL/origin.name)
     for row in plan['compile']:
         n=row['name']
+        if n in accepted: continue
         blocked=sorted(set(row['imports']) & failed.keys())
         if blocked:
             failed[n]={'blocked_by':blocked}

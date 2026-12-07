@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: proof
-          ref: e48b606a74285dbd2ebb79d6ad60dba8eb74d342
+          ref: 645e086a0ab36133edfde5448dceabcd2b46d147
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -133,4 +133,58 @@ jobs:
           name: w113-original-arbitrary-weighted-c5-${{ github.sha }}
           path: weighted-five-verdict/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90
+
+  preserve_higher_archive:
+    name: Complete the 15 remaining verified Vega16 ZIP parts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8160defc6320851626f3f0051ad0694ef87f0e42
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/checks/original-vega16-support/47710492630/archive.parts.json
+      - name: Authenticate the original ZIP and stage only its missing immutable Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, subprocess, zipfile
+          from pathlib import Path
+          repo='repos/tharunekam/math-work'
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',repo+path]))
+          base=Path('research/math-fleet/workers/w113/checks/original-vega16-support/47710492630')
+          plan=json.loads((base/'archive.parts.json').read_bytes())
+          zipid=16024338633
+          evidence=api('/actions/artifacts/'+str(zipid))
+          assert evidence['workflow_run']['id']==47710492630
+          assert evidence['workflow_run']['head_sha']=='caab040c42e0737cc347d727ca8396ff1879d557'
+          assert evidence['digest']=='sha256:'+plan['sha256'] and evidence['size_in_bytes']==plan['bytes']
+          assert plan['sha256']=='36da3e93ea1e6c625b006ad31a84ea5394c61eb06a1a8dbd3f48b9cd75e29bfd'
+          raw=Path('original.zip')
+          with raw.open('wb') as f:
+              subprocess.run(['gh','api',repo+'/actions/artifacts/'+str(zipid)+'/zip'],stdout=f,check=True)
+          assert raw.stat().st_size==plan['bytes'] and hashlib.sha256(raw.read_bytes()).hexdigest()==plan['sha256']
+          with zipfile.ZipFile(raw) as z:
+              assert len(z.infolist())==31 and z.testzip() is None
+          assert len(plan['parts'])==59
+          with raw.open('rb') as f:
+              for i,part in enumerate(plan['parts']):
+                  data=f.read(part['bytes'])
+                  assert hashlib.sha256(data).hexdigest()==part['sha256']
+                  blob=hashlib.sha1(b'blob '+str(len(data)).encode()+bytes(1)+data).hexdigest()
+                  assert blob==part['git_blob']
+                  if i<44: continue
+                  payload=json.dumps({'content':base64.b64encode(data).decode(),'encoding':'base64'}).encode()
+                  result=subprocess.run(['gh','api',repo+'/git/blobs','--method','POST','--input','-'],
+                                        input=payload,stdout=subprocess.PIPE,check=True)
+                  assert json.loads(result.stdout)['sha']==blob
+                  print('VERIFIED_IMMUTABLE_OBJECT',part['path'],blob,flush=True)
+              assert f.read(1)==b''
+          PY
