@@ -19,8 +19,11 @@ jobs:
           query() {
             local label="$1" path="$2" id="$3" code
             printf '%s\n' "$path" > "receipts/$label.path"
-            code=$(curl -sS -L --max-time 25 --get 'https://lefttosolve.com/api/queue' --data-urlencode 'view=earliest' --data-urlencode "path=$path" -D "receipts/$label.headers" -o "receipts/$label.json" -w '%{http_code}')
+            code=$(curl -sS -L --max-time 25 --get 'https://lefttosolve.com/api/queue' --data-urlencode 'view=earliest' --data-urlencode "paths=$path" -D "receipts/$label.headers" -o "receipts/$label.json" -w '%{http_code}')
             echo "$code" | tee "receipts/$label.http"
+            curl -sS -L --max-time 25 --get 'https://lefttosolve.com/api/pending' --data-urlencode 'view=earliest' --data-urlencode 'by=tharunekam' --data-urlencode "paths=$path" -D "receipts/$label.pr.headers" -o "receipts/$label.pr.json" -w '%{http_code}\n' > "receipts/$label.pr.http"
+            head -c 3500 "receipts/$label.pr.json"
+            echo
             head -c 4000 "receipts/$label.json"
             echo
             curl -sS -L --max-time 25 "https://lefttosolve.com/api/problems/$id" -o "receipts/$label.desk.json" -w '%{http_code}\n' > "receipts/$label.desk.http"
@@ -29,7 +32,26 @@ jobs:
           query rule30 'reductions/Rule30.centerColumn_frequency_half.R1.H2.R1.lean' 'Rule30.centerColumn_frequency_half.R1.H2'
           test "$(cat receipts/erdos107.http)" = 200
           test "$(cat receipts/rule30.http)" = 200
-          node -e 'const fs = require("fs"); for (const k of ["erdos107","rule30"]) { const j=JSON.parse(fs.readFileSync("receipts/"+k+".json")); if (typeof j !== "object" || !j) throw Error(k+" returned an invalid queue response"); }'
+          node <<'JS'
+          const fs = require('fs');
+          for (const label of ['erdos107', 'rule30']) {
+            const read = suffix => fs.readFileSync('receipts/'+label+suffix,'utf8');
+            const path = read('.path').trim();
+            const queue = JSON.parse(read('.json'));
+            const pending = JSON.parse(read('.pr.json'));
+            if (queue.live !== true || read('.pr.http').trim() !== '200') throw Error('Filing order unavailable');
+            const stem = path.split('/').pop().slice(0,-5).toLowerCase();
+            for (const [kind,resp] of [['signed',queue],['pr',pending]]) {
+              const rows=resp.earliest;
+              if (!rows || typeof rows!=='object' || Array.isArray(rows)) throw Error(kind+' missing earliest');
+              for (const key of Object.keys(rows)) {
+                if (key!==path && !(kind==='pr' && key.toLowerCase()===stem)) throw Error('Unexpected response key');
+                if (kind==='pr' && (!Number.isInteger(rows[key].pr) || rows[key].pr<1 || !rows[key].by)) throw Error('Invalid prior PR');
+              }
+              console.log(JSON.stringify({path,kind,earliest:rows}));
+            }
+          }
+          JS
       - name: Archive the original public responses
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
