@@ -1,0 +1,50 @@
+name: Read the original W9061560 H2 stock verdict
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths: ['.github/workflows/w9061560-h2-stock-verdict.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - name: Independently hash the failed proof artifact and print the exact diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/16050417607 >meta.json
+          gh api repos/tharunekam/math-work/actions/artifacts/16050417607/zip >original.zip
+          python3 - <<'PYTHON'
+          import base64, hashlib, io, json, pathlib, zipfile
+          meta = json.loads(pathlib.Path("meta.json").read_bytes())
+          archive = pathlib.Path("original.zip").read_bytes()
+          digest = hashlib.sha256(archive).hexdigest()
+          assert digest == "b6ff849dfa3700725645f5841fa026d47ce55c7d9f128d356d1e044ab9fb7058"
+          assert meta["id"] == 16050417607 and meta["size_in_bytes"] == len(archive) == 5073
+          assert meta["digest"] == "sha256:" + digest and meta["workflow_run"]["id"] == 47722837116
+          assert meta["workflow_run"]["head_sha"] == "356e76327e560b2d286dc61fbe8e9fafa670cce7"
+          with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+              assert zipped.testzip() is None
+              names = set(zipped.namelist())
+              assert len(names) == len(zipped.namelist())
+              authenticated = set()
+              for line in zipped.read("SHA256SUMS").decode().splitlines():
+                  checksum, name = line.split("  ./", 1)
+                  assert name not in authenticated and name in names
+                  assert hashlib.sha256(zipped.read(name)).hexdigest() == checksum
+                  authenticated.add(name)
+              assert authenticated == names - {"SHA256SUMS"}
+              print("ORIGINAL_MEMBERS", sorted(authenticated))
+              verdict = zipped.read("verdict.json")
+              object_ = json.loads(verdict)
+              assert object_["file"] == "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H2.lean"
+              print("ORIGINAL_STOCK_VERDICT", verdict.decode().strip())
+              print("ORIGINAL_STOCK_STDERR", zipped.read("checker.stderr").decode())
+              print("ORIGINAL_STOCK_EXIT", zipped.read("checker.exit").decode().strip())
+              print("ORIGINAL_STOCK_ARCHIVE", base64.b64encode(archive).decode())
+          PYTHON
