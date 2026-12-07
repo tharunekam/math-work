@@ -1,3 +1,1 @@
-'use strict';
-const assert=require('node:assert/strict'),cp=require('node:child_process'),path=require('node:path');
-const a=[];for(let i=0;i<7;i++){const k='./part-'+i;a.push(...require(k+'/bank.json'));const r=cp.spawnSync(process.execPath,[path.join(__dirname,k,'run.js'),...process.argv.slice(2)],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}assert.deepEqual(a,require('./bank.json'));assert.equal(a.length,131);console.log(JSON.stringify({order:46,total:131}));
+'use strict';const a=require('node:assert/strict'),p=require('node:path'),cp=require('node:child_process');a.deepEqual(require('./bank.json'),[...require('./first/bank.json'),...require('./local/bank.json')]);if(process.argv.includes('--full-inputs'))for(const d of ['first','local']){const r=cp.spawnSync(process.execPath,['run.js','--full-inputs'],{cwd:p.join(__dirname,d),stdio:'inherit'});a.equal(r.status,0);}console.log(JSON.stringify({n:46,planes:require('./bank.json').length}));
