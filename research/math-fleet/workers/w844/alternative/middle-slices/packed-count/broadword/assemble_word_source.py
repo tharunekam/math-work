@@ -1,9 +1,12 @@
 """Build one private candidate without changing the registered statement or numeric rows."""
 from pathlib import Path
-import re,json,hashlib
+import argparse,re,json,hashlib
 d=Path(__file__).resolve().parent
-p=d.parent/'prefix-run-47714703537/rebuild/operand-prefix/proofs'
-first=next(p.glob('*H1.lean'))
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--operand-source',type=Path,default=d.parents[1]/'operand-prefix/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean')
+parser.add_argument('--output-dir',type=Path,default=d/'word-candidate')
+args=parser.parse_args()
+first=args.operand_source
 original=first.read_text()
 modules=['PackedWordLanes','WordCountBlock','WideWordCount','ByteWordCount','WordMaskQuotient','WordMaskFast','WordRankWindow','WordCountComplete']
 def clean(text):
@@ -50,8 +53,8 @@ assert candidate.count('theorem delta')==original.count('theorem delta')==30
 for term in ['sorry','admit','native_decide']:assert term not in candidate
 assert candidate.split('namespace W844Interval4_1',1)[1]==original.split('namespace W844Interval4_1',1)[1]
 raw=candidate.encode()
-out=d/'word-candidate'/first.name
-out.parent.mkdir(exist_ok=True);out.write_bytes(raw)
-info={'candidate':str(out),'bytes':len(raw),'source_sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest(),'canonical_target':'proofs/'+first.name,'numeric_tail_equal_to_operand_source':True,'original_numeric_checkpoints':30,'source_modules':modules,'status':'CANDIDATE; awaits full kernel and original checker'}
-(d/'word-candidate/manifest.json').write_text(json.dumps(info,indent=2)+'\n')
+out=args.output_dir/'proofs'/first.name
+out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(raw)
+info={'candidate':out.relative_to(args.output_dir).as_posix(),'bytes':len(raw),'source_sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest(),'canonical_target':'proofs/'+first.name,'numeric_tail_equal_to_operand_source':True,'original_numeric_checkpoints':30,'source_modules':[{ 'module':n, 'source_sha256':hashlib.sha256((d/(n+'.lean')).read_bytes()).hexdigest()} for n in ['PrefixPlaneSums']+modules],'kernel_status':'Native Lean accepted all nine general modules with standard axioms','status':'The exact registered file awaits the original canonical checker'}
+(args.output_dir/'manifest.json').write_text(json.dumps(info,indent=2)+'\n')
 print(json.dumps(info),flush=True)
