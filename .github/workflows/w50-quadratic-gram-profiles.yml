@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /statements/erdos-132.lean
-      - name: Check exact quadratic ring decisions and hereditary clique coverage
+      - name: Check both quadratic edge-frequency bounds on canonical Euclidean pairMultiplicity
         shell: bash
         run: |
           set -euo pipefail
@@ -66,7 +66,7 @@ jobs:
           lake exe cache get
           export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
           failed=0
-          for m in OMAStatements/S_erdos_132 PlanarGram QuadProfile QuadCoverage QuadFinite; do
+          for m in OMAStatements/S_erdos_132 PlanarGram QuadProfile QuadCoverage QuadFinite QuadMetric QuadAnchors QuadFrequency; do
             if lean -o "$m.olean" "$m.lean" 2>&1 | tee "$(basename "$m").log"; then
               echo "$m exit=0"
             else
