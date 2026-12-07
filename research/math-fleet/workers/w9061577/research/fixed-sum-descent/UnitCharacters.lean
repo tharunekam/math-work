@@ -38,8 +38,8 @@ theorem character_zero [FiniteDimensional K V] (hfin : Module.finrank K V ≤ 2)
   ext x
   exact hs (show x ∈ (⊤ : Submodule K V) from trivial)
 
-local instance : Fact (Nat.Prime 23) := ⟨by decide⟩
-local instance : Fact (Nat.Prime 163) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 23) := ⟨by norm_num⟩
+local instance : Fact (Nat.Prime 163) := ⟨by norm_num⟩
 
 theorem at_23 {W : Type*} [AddCommGroup W] [Module (ZMod 23) W]
     [FiniteDimensional (ZMod 23) W] (hdim : Module.finrank (ZMod 23) W ≤ 2)
