@@ -58,9 +58,8 @@ theorem borderUnion_iff {w j : Nat} (bounded : w < 2^45) :
   · rintro ⟨k,member,hit⟩
     have hk := List.mem_range.mp member
     obtain ⟨a,b,p,q,r⟩ := (stepBorder_iff bounded (by omega : k+1≤22)).mp hit
-    refine ⟨k,member,?_⟩
-    simp only [Bool.and_eq_true,decide_eq_true_eq]
-    exact ⟨⟨⟨⟨a,b⟩,p⟩,q⟩,r⟩
+    exact ⟨k,member,by simpa only [Bool.and_eq_true,decide_eq_true_eq] using
+      (show (((3*(k+1)≤45+j ∧ 45+j-(k+1)<45) ∧ _) ∧ _) ∧ _ from ⟨⟨⟨⟨a,b⟩,p⟩,q⟩,r⟩)⟩
   · rintro ⟨k,member,hit⟩
     have hk := List.mem_range.mp member
     simp only [Bool.and_eq_true,decide_eq_true_eq] at hit

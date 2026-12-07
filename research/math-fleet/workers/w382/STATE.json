@@ -2313,7 +2313,22 @@
       "native_eight": "16b023462d8f38db4c81b233fc553096a0cb215a",
       "ordinary_decision_kernel": "c4eb8a5009ef7efe13775aa9e747e2f5aed37bdb",
       "largest_verified_nodes": 1257,
-      "stock_eight_run": 47707766303
+      "stock_eight_run": 47725759603,
+      "prior_run_failure": {
+        "run": 47707766303,
+        "job": 146266144458,
+        "reason": "Missing compiled WindowBound90 dependency. The corrected source explicitly restores it before the eight-case check.",
+        "corrected_run": 47725759603
+      },
+      "packed_encoding": {
+        "cases": 2894,
+        "nodes": 99578,
+        "leaves": 51236,
+        "characters": 323865,
+        "json_bytes": 391176,
+        "generic_soundness": "checker/balanced21/strict/PackedPhysicalDecision.json",
+        "full_case_replay": "pending"
+      }
     }
   },
   "dense33_window_case": {
@@ -2416,16 +2431,16 @@
     "global_join_verified": false
   },
   "protected_current": {
-    "control_commit": "7296eb1bcfca93c2dd2f94bbc2e0adfa437d6738",
-    "control_blob": "09f8be20eba023efbd98e3da993a9dd21a75329e",
+    "control_commit": "59946682a7a71ab95d75ed41f0eda6e60d66f36b",
+    "control_blob": "b5b59b5ba3c7d93fc7dde7c98a9ce76e509a2282",
     "legacy_commit": "f5130c09560b3e3aeb19cf795ab8b3ac2ff7d2a1",
     "generation": 2,
-    "expires_at": "2026-12-07T04:01:04Z",
+    "expires_at": "2026-12-07T05:02:17Z",
     "checkpoint": {
-      "commit": "3c79d1fad37f6f6229262243126c934a749ca5c5",
+      "commit": "bb67a8f272f08205c05add11a5e9866af8ba1605",
       "path": "research/math-fleet/workers/w382/STATE.json"
     },
-    "receipt": "checker/guarded-heartbeat-0231.json"
+    "receipt": "checker/guarded-heartbeat-0331.json"
   },
   "boolean_verified_bounds": {
     "lower": 40,
@@ -2516,7 +2531,7 @@
       "witness_convention": "zero-based start and positive step",
       "run": 47735973133,
       "arithmetic_bridge": {
-        "status": "PARTIAL_KERNEL_VERIFIED",
+        "status": "VERIFIED",
         "modules": [
           "ArithmeticBorder",
           "PhysicalArithmeticBorder"
@@ -2529,7 +2544,14 @@
           "Quot.sound"
         ],
         "receipt": "checker/balanced21/strict/ArithmeticBorder.json",
-        "remaining": "PhysicalArithmeticBorder is under ordinary kernel recheck."
+        "accepted_modules": [
+          "ArithmeticBorder",
+          "PhysicalArithmeticBorder"
+        ],
+        "receipts": [
+          "checker/balanced21/strict/ArithmeticBorder.json",
+          "checker/balanced21/strict/PhysicalArithmeticBorder.json"
+        ]
       },
       "bitmask_iff_verified": {
         "status": "VERIFIED",
@@ -2541,9 +2563,22 @@
         "scope": "For any physical half-words the per-site directional constraint is equivalent to an empty intersection of their 22-bit border masks. Both directions follow from a free 90-site board."
       },
       "attainment": {
-        "status": "RECHECKING_AFTER_INCOMPLETE_OUTPUT",
-        "rejected_receipt": "checker/balanced21/strict/incomplete-storage-attempt/assessment.json",
-        "required": "A fresh nonempty object and all original axiom audits are required by the repaired runner."
+        "status": "VERIFIED",
+        "receipts": [
+          "checker/balanced21/strict/BalancedAttainment.json",
+          "checker/balanced21/strict/BalancedSemanticAttainment.json"
+        ],
+        "one_based_removed": [
+          40,
+          44
+        ],
+        "attaining_population": 40,
+        "scope": "Unique ordered two-site deletion from the specified 42-point parent and the resulting free 40-point board.",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
     },
     "packed_progression_equivalence": {
@@ -2682,7 +2717,37 @@
         "full_forward_pairs": 806821094,
         "receipt": "census/opposed20/shards/checker/total-0-65536.json",
         "matches_original_joint_sum": true
-      }
+      },
+      "full_complete_parts": [
+        {
+          "part": 0,
+          "bounds": [
+            0,
+            4194304,
+            0,
+            1048576
+          ],
+          "forward_pairs": 2502229964,
+          "joint_pairs": 1190753,
+          "free_pairs": 0,
+          "fingerprint": "14056698239934923497",
+          "receipt": "census/opposed20/shards/checker/part-0-0-4194304.json"
+        },
+        {
+          "part": 1,
+          "bounds": [
+            0,
+            4194304,
+            1048576,
+            2097152
+          ],
+          "forward_pairs": 2051255839,
+          "joint_pairs": 500993,
+          "free_pairs": 0,
+          "fingerprint": "2712540851741521539",
+          "receipt": "census/opposed20/shards/checker/part-1-0-4194304.json"
+        }
+      ]
     }
   }
 }
