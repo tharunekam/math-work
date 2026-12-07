@@ -72,3 +72,30 @@ Thus the left side of (3) tends to **one** on these windows. Even conditional co
 For \(h=3\), a counterexample to the original zero-liminf assertion exists exactly when some infinite ordinary \(B_3\) row obeys (3), or equivalently the full simultaneous stopped two-lane continuation law above. This is a reformulation with an adaptive physical-angle observable. A proof that (3) fails on every such row remains open.
 
 The [finite arithmetic check](verify_angular_filtration.py) verifies the rank-spread, row-sum, weighted high-part and low-shift estimates on four actual \(B_h\) rows, including the 20-site cubic row. It also checks a quantitative form of the sliding-to-grid step over 61,440 binary patterns and grid-origin choices. For \(\|f\|_\infty\le C\) and \(|m|\le C\), writing \(S(x)\) for its sliding average on the interval of width \(\ell\) centered at \(x\), that inequality is \(q^{-1}\sum_{\rm grid}|S(c)-m|^3\le8C\int|S(x)-m|^2dx\): a grid error \(b\) persists at size at least \(b/2\) within distance \(b\ell/(4C)\), and these neighborhoods are disjoint. The exact rational [receipt](receipts/angular-filtration.json) concerns those finite computations. The conditional limit and equivalence are paper theorems. The martingale bounds used above are [Doob's weak and strong maximal inequalities, §2.4](https://www.statslab.cam.ac.uk/~jrn10/Lectures/ap.pdf#page=15).
+
+### An equivalent bounded test that sees only positive gaps
+
+For \(h\ge3\), (3) for every moving window can be replaced by the same mean-square prediction test for the single bounded real observable
+\[
+ B(\theta)=\frac{|X(1,\theta)|^2}{1+|X(1,\theta)|^2}.
+\]
+This test is invariant under every common integer translation of the frequencies in a window, and its boundedness allows ordinary convergence in probability of its prediction error. If \(\sup_i a_i/i^h=\infty\), there are moving windows with \(L\to\infty\) for which
+\[
+ \liminf\mathbb E\big(B-\mathbb E[B\mid\mathcal F_N]\big)^2
+ \ \ge\frac{1}{8\cdot17^4}.
+\]
+For the unbounded intensity \(Y=|X(1)|^2\) the corresponding lower bound is \(1/2\). This latter mean-square characterization holds already for \(h=2\). The coefficient phases may be arbitrary.
+
+Indeed, if the prices are unbounded, there are dyadic \(r\to\infty\) with \(a_{2r}-a_r=K r^h\), \(K\to\infty\). Otherwise summing the capped dyadic increments gives a global power cap. Set \(T=\min(K^{1/(2h)},\sqrt r)\), \(M=\lfloor r/T\rfloor\), \(N=\lfloor rT\rfloor\), and \(q=2^{k_N}\). The two groups \(M<i\le r\) and \(2r\le j\le N\) each carry harmonic energy tending to \(1/2\) because \(L=2\log T+o(1)\). All their cross gaps have absolute value at least \(b=K r^h\), whereas \(q/b\le K^{-1/2}\).
+
+Let \(G\) consist just of the cross terms of \(Y\) between these two groups, in both orders. The nonzero gap labels of a \(B_2\) row have unique ordered representations, so this is an orthogonal Fourier component of \(Y\) on the circle. Its squared norm \(E\) is twice the product of the group energies, tending to \(1/2\). The preceding cell-projection estimate, counting both signs of the high frequencies, gives \(\|P_qG\|_2^2\le (4q/b)E\) for \(b\ge2q\). Since \(\|Y\|_2\le\sqrt2\), duality against \(G/\sqrt E\) proves
+\[
+ \|(I-P_q)Y\|_2\ge \sqrt E-\sqrt{8q/b}.
+\]
+In particular a coherent cancellation from the other frequencies after cell projection cannot remove this lower bound.
+
+Take independent angular samples in the same revealed cell and write \(Y,Y'\) for their intensities. Their expected squared discrepancy is twice the prediction error for \(Y\), hence has lower limit at least one. For \(h\ge3\), the full-circle triple pairing bound gives \(\mathbb E Y^3\le6\) for each sample. The contribution to squared discrepancy from \(\max(Y,Y')>16\) is at most \(\mathbb E(Y^3+(Y')^3)/16\le3/4\). On the complementary event,
+\[
+ |B-B'|=|Y-Y'|/[(1+Y)(1+Y')]\ge |Y-Y'|/17^2.
+\]
+The half-discrepancy identity proves the displayed bounded lower bound. Conversely, under the cap the same-cell fourth moment of the endpoint difference is \(O_{D,h}(L^{-2})\) by the low-phase argument. Applying Cauchy to \(|Y-Y'|\le |X-X'|(|X|+|X'|)\) gives \(O_{D,h}(1/L)\) for the mean-square intensity prediction error, and the bounded test is 1-Lipschitz in \(Y\).

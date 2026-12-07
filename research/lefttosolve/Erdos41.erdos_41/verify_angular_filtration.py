@@ -47,9 +47,36 @@ def grid_transfer():
     return cases
 
 
+def high_gap_tests():
+    # Exact Fourier mass from cross pairs of the powers of four, a B3 row.
+    # A fixed finite test only needs pair-gap distinctness; check it directly.
+    n = 256
+    row = [4**i for i in range(n)]
+    positive = [row[j]-row[i] for i in range(n) for j in range(i+1,n)]
+    assert len(positive) == len(set(positive))
+    windows = []
+    for r,t in [(16,4),(32,5),(64,4)]:
+        m,n_end = r//t,r*t
+        left = sum((F(1,i) for i in range(m+1,r+1)), F(0))
+        right = sum((F(1,j) for j in range(2*r,n_end+1)), F(0))
+        total = sum((F(1,i) for i in range(m+1,n_end+1)), F(0))
+        energy = 2*left*right/(total**2)
+        direct = sum((F(2,i*j) for i in range(m+1,r+1)
+                      for j in range(2*r,n_end+1)), F(0))/(total**2)
+        assert energy == direct
+        threshold = row[2*r-1] - row[r-1]
+        q = 1 << ((n_end**3).bit_length()-1)
+        assert 8*q*10000**2 <= threshold
+        assert energy >= F(1,5)
+        windows.append({'m':m,'r':r,'n':n_end,'energy_milli_floor':int(1000*energy),
+                        'projection_amplitude_upper':'1/10000'})
+    return {'checked_positive_labels':len(positive),'windows':windows,
+            'bounded_separator':str(F(1,8*17**4))}
+
+
 rows=[(2,[0,1,4,9,15,22,32]),(3,[0,3,8,26,43,107,161,267,568,601,1071,1464,1810,2646,3333,3767,4543,5415,6610,7722]),
       (4,[5**k for k in range(9)]),(5,[6**k for k in range(8)])]
 report={'arithmetic':[check_kernel(row,h) for h,row in rows],
-        'grid_origin_transfer_cases':grid_transfer(),
+        'grid_origin_transfer_cases':grid_transfer(),'high_gap_tests':high_gap_tests(),
         'bounds':'Exact rational checks of rank separation, row sums, weighted concentration, low shift and sliding-to-fixed-grid transfer.'}
 print(json.dumps(report,indent=2))
