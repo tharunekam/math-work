@@ -76,7 +76,7 @@ theorem level_charge (s u v k N L D : Nat) (spos : 2≤s) (vpos : 0<v)
     calc
       _ = (2*(t+1)*v^k)*(L*b^e) := by ac_rfl
       _ ≤ (2*(t+1)*v^k)*s^(2*k) := Nat.mul_le_mul_left _ width
-      _ = 2*(t+1)*(v*s^2)^k := by rw [Nat.mul_pow,Nat.pow_mul]; ac_rfl
+      _ = 2*(t+1)*(v*s^2)^k := by rw [Nat.mul_pow v (s^2) k,Nat.pow_mul s 2 k]; ac_rfl
       _ ≤ u^k*b^e := scale
       _ ≤ (v^k*D)*b^e := Nat.mul_le_mul_right _ level
       _ = _ := by ac_rfl

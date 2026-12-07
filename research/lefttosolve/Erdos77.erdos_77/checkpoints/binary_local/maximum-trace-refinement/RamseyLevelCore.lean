@@ -6,6 +6,7 @@ import Init.Data.AC
 namespace Erdos77Level
 
 /-- The three-step entropy margin is exactly 128/125. -/
+set_option exponentiation.threshold 1024 in
 private theorem blocks (n : Nat) :
     2*(300+n+1)*125^(300+n) ≤ 128^(300+n) := by
   induction n with
@@ -35,7 +36,7 @@ theorem high_weight (k : Nat) (big : 900≤k) :
       _ = 5^(3*t+r) := by rw [split]
       _ = _ := by rw [Nat.pow_add,Nat.pow_mul]
   calc
-    _ = (2*(t+1)*125^t)*5^r := by rw [five]; ac_rfl
+    _ = (2*(t+1)*125^t)*5^r := by change 2*(t+1)*5^k=_; rw [five]; ac_rfl
     _ ≤ 128^t*8^r := Nat.mul_le_mul h (Nat.pow_le_pow_left (by decide : 5≤8) r)
     _ = 2^(7*t+3*r) := by rw [Nat.pow_add,Nat.pow_mul,Nat.pow_mul]
     _ = _ := by rw [exp]
@@ -71,7 +72,7 @@ theorem high_level_charge (k L D : Nat) (big : 900≤k)
         _ ≤ (2*(t+1)*5^k)*3^(2*k) := Nat.mul_le_mul_left _ width
         _ ≤ 2^(k+e)*3^(2*k) := Nat.mul_le_mul_right _ scale
         _ = 18^k*2^e := by
-          rw [Nat.pow_add,Nat.pow_mul,show 18^k=2^k*9^k by rw [←Nat.mul_pow]]
+          rw [Nat.pow_add 2 k e,Nat.pow_mul 3 2 k,show 18^k=2^k*9^k by rw [←Nat.mul_pow]]
           ac_rfl
         _ ≤ (5^k*D)*2^e := Nat.mul_le_mul_right _ level
         _ = _ := by ac_rfl
