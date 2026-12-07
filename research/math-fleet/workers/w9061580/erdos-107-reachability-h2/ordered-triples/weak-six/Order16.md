@@ -1,0 +1,7 @@
+# Complete adjacent-sign census for weak-six-free colourings on sixteen labels
+
+Exactly **6,272** length-fourteen adjacent-sign words occur. These are exactly the words with no run of four equal signs. Four consecutive equal signs would be a monochromatic six-chain. Conversely, the three JSON files supply a literal 560-sign table for each of the **1,602** orbits under reversal and exchange of the signs. Reading the order backwards and exchanging signs both preserve weak polygons. Thus these examples cover all 6,272 words.
+
+Of the 1,602 representatives, 1,155 were obtained by extending earlier fifteen-label colourings by one greatest label and applying these symmetries. For the other 447, a Boolean solver produced explicit assignments. Verification of every witness uses only its actual signs: the checker enumerates the positive and negative chains and counts all opposite pairs with the same endpoints for the five possible chain-length pairs. All counts are zero. The independent verifier reads the literal files, so reproducing the SAT search is unnecessary.
+
+Run `node verify-order16.mjs` in this directory. Array entries give the adjacent word followed by signs in lexicographic triple order; bit i of the adjacent word is the sign on (i,i+1,i+2). The result shows that the length-four run restriction describes the order-16 adjacent words exactly. It makes no unrestricted upper-bound assertion for seventeen labels.
