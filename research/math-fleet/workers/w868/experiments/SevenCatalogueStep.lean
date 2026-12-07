@@ -92,7 +92,8 @@ theorem advance {n c d : Nat} {old : Fin c → Nat} {next : Fin d → Nat}
       induction y using Fin.lastCases with
       | last => simpa [q,extension,Nat.ne_of_lt i.isLt] using (code i).symm
       | cast j =>
-        have comparison : (i.castSucc != j.castSucc) = (i != j) := rfl
+        have comparison : (i.castSucc != j.castSucc) = (i != j) :=
+          Bool.eq_iff_iff.mpr (bne_iff_ne.trans ((not_congr Fin.castSucc_inj).trans bne_iff_ne.symm))
         simpa [q,extension,Nat.ne_of_lt i.isLt,Nat.ne_of_lt j.isLt,bits,comparison] using ph i j
 
 def permAt (n w : Nat) (i : Fin (n+1)) : Fin (n+1) :=
