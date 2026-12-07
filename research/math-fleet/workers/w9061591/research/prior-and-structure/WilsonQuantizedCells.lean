@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Measure.Real
 namespace W9061591.WilsonQuantization
 open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
 open MeasureTheory Set
-open scoped BigOperators
+open scoped BigOperators Matrix.Norms.Frobenius
 
 noncomputable def bucket (M : ℕ) (x : ℝ) : Fin (2*M+1) :=
   ⟨min ⌊(M:ℝ)*(x+1)⌋₊ (2*M),Nat.lt_succ_of_le (min_le_right _ _)⟩
@@ -47,15 +47,19 @@ theorem code_card (g : GaugeGroup) (M : ℕ) : Fintype.card (Code g M) = (2*M+1)
 
 theorem code_measurable (g : GaugeGroup) (M : ℕ) : Measurable (code (g := g) M) := by
   have bm : Measurable (bucket M) := by
-    apply Measurable.subtype_mk
-    change Measurable (fun x : ℝ => min ⌊(M:ℝ)*(x+1)⌋₊ (2*M))
+    let cap : ℕ → Fin (2*M+1) := fun k => ⟨min k (2*M), Nat.lt_succ_of_le (min_le_right _ _)⟩
+    change Measurable (cap ∘ fun x : ℝ => ⌊(M:ℝ)*(x+1)⌋₊)
+    apply (measurable_of_countable cap).comp
     fun_prop
   apply measurable_pi_lambda
   intro i
   apply measurable_pi_lambda
   intro j
+  have mat : Continuous (fun u : g.image =>
+      (u.val.val : Matrix (Fin (g.n+1)) (Fin (g.n+1)) ℂ)) := by
+    exact continuous_subtype_val.comp continuous_subtype_val
   have ev : Continuous (fun u : g.image => u.val.val i j) :=
-    (continuous_apply j).comp ((continuous_apply i).comp (continuous_subtype_val.comp continuous_subtype_val))
+    (continuous_apply j).comp ((continuous_apply i).comp mat)
   exact (bm.comp (Complex.continuous_re.comp ev).measurable).prodMk
     (bm.comp (Complex.continuous_im.comp ev).measurable)
 
@@ -75,7 +79,7 @@ theorem entries_close {g : GaugeGroup} {M : ℕ} (hM : 0 < M) {a b : g.image} (h
       congrArg norm (Complex.re_add_im (z-w)).symm
     _ ≤ _ := (norm_add_le _ _).trans (by
       simp only [Complex.norm_real,Real.norm_eq_abs,norm_mul,Complex.norm_I,mul_one,Complex.sub_re,Complex.sub_im]
-      linarith)
+      simpa only [← add_div, one_add_one_eq_two] using add_le_add hr hi)
 
 theorem heavy_cell {X I : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     [Fintype I] [Nonempty I] (f : X → I) : ∃ i, 1/(Fintype.card I : ℝ) ≤ μ.real (f ⁻¹' {i}) := by
@@ -89,6 +93,6 @@ theorem heavy_cell {X I : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabi
   have one : (∑ _i : I, (1:ℝ)/(Fintype.card I : ℝ)) = 1 := by
     simp [nsmul_eq_mul,hpos.ne']
   rw [one] at lt
-  simpa using (not_le_of_gt lt full)
+  exact (not_le_of_gt lt) (by simpa using full)
 
 end W9061591.WilsonQuantization
