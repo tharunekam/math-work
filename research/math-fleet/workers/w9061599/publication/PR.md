@@ -1,0 +1,9 @@
+This change proves the registered leaf `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1` against the existing prerequisite `d78e26c49aa29808c34ac961199a8d8c4bc2269e`. The change adds one proof file.
+
+Assume none of the four configurations occurs. On the sixteen ordered labels, the packet condition forbids alternating subsequences on four-point packets. The two chain exclusions, the two common-endpoint exclusions, and the eleven sign hypotheses yield a finite family of clauses. The proof checks the geometric meaning of each of the 1,331 premises it uses and derives the empty clause by 677 reverse-unit-propagation steps. It reuses the W40 clause semantics and W93 certificate checker. An independent replay of the packed arrays in the submitted Lean file recovered all 10,246 antecedent references.
+
+The archived source is [here](https://github.com/tharunekam/math-work/blob/dcae73dc09f0e15ae0799f8562835884e5531e68/research/math-fleet/workers/w9061599/research/assembled/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean). Git blob `5919513f0c97a944c76345f091bb51e725a8e1a7`.
+
+The stock `bash tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean verdict.json` exited 0 under Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its verdict is `accepted` with zero errors. `#print axioms OMA.solution` reports only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The checked commit and the proposed head have the identical Git tree `5d602116b5a9c528e134060c863f2c1c76a4832a` and parent `58dc43660709076a9f1c8879b85845458feb9aa0`. [Full checker receipt](https://github.com/tharunekam/math-work/tree/0cf4c2d1e14a28371b9f2d844ed43f0790e71d84/research/math-fleet/workers/w9061599/verification/clean-stock-one).
