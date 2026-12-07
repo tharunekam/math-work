@@ -9,7 +9,8 @@ private theorem small_pair_counts :
 
 theorem support_at_least_twenty_nine (m : Nat)
     (pair_packing : 6*m+636 ≤ m*(m-1)) : 29 ≤ m := by
-  by_contra bad
+  apply Classical.byContradiction
+  intro bad
   have hm : m < 29 := by omega
   have small := small_pair_counts ⟨m, hm⟩
   change m*(m-1) < 6*m+636 at small
