@@ -1,0 +1,9 @@
+# Separating the 24 known oblongs into two groups
+
+In the known 24-oblong packing in side 134, choose any line which puts some rectangle centers on each side. Keep only the unambiguous horizontal and vertical precedences between pairs in the same group. Allow every pair across the cut, every pair separated in both directions in the reference configuration, and the missing 21-oblong to move without any such constraint. All 25 tiles may change their coordinates and rotate.
+
+There are 276 distinct center partitions, up to interchanging the two groups. None admits a complete 134-square. The exact searches exhausted 416,352 nodes in total, with a largest case of 15,983 nodes. In a hypothetical solution with this inventory, no single line in the reference picture can put the endpoints of every violated precedence on opposite sides.
+
+The first census rotates a line normal through a half turn. The order of projected centers changes only when two projections coincide. Between consecutive event normals, the sum of their integer representatives is a valid strictly interior direction. Testing each gap in the sorted projections gives every regular cut. A cut through centers can be shifted slightly to the chosen side without changing its partition if boundary centers belong to one side.
+
+A second census fixes each line determined by a pair of centers. Small translations and rotations give all prefix and suffix assignments of its collinear centers. This produces exactly the same set of partitions. To reuse the prior exact placement search, the verifier translates all reference rectangles in the second group by 402 cells in each direction before extracting precedences. This drops every between-group constraint and keeps every within-group constraint. The search places all tiles afresh in the original side of 134. Six independent 58-square checks hide a tile and verify every cell of the result after partitioning. Run `node check-line-separated-repairs.mjs`.
