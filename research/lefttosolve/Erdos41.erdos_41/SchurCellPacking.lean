@@ -26,11 +26,11 @@ private theorem label_unique {A : Set Nat} {T i j x : Nat}
   obtain ⟨_,lowJ,highJ⟩ := member.mp second
   rcases lt_trichotomy i j with lt|eq|gt
   · have ord := Nat.mul_le_mul_right T (show i+1≤j by omega)
-    rw [Nat.add_one_mul] at ord
+    rw [Nat.add_mul,Nat.one_mul] at ord
     omega
   · exact eq
   · have ord := Nat.mul_le_mul_right T (show j+1≤i by omega)
-    rw [Nat.add_one_mul] at ord
+    rw [Nat.add_mul,Nat.one_mul] at ord
     omega
 
 private theorem bounds {A : Set Nat} {T i j x y z : Nat} (iPos : 0<i) (jPos : 0<j)
