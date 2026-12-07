@@ -76,7 +76,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[private-depth]') && !contains(github.event.head_commit.message, '[terminal-bridge]') && !contains(github.event.head_commit.message, '[read-61-verdict]') && !contains(github.event.head_commit.message, '[evaluator-stock]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && !contains(github.event.head_commit.message, '[lucas-primes]') && !contains(github.event.head_commit.message, '[predecessor-support]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[private-depth]') && !contains(github.event.head_commit.message, '[terminal-bridge]') && !contains(github.event.head_commit.message, '[read-61-verdict]') && !contains(github.event.head_commit.message, '[evaluator-stock]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && !contains(github.event.head_commit.message, '[lucas-primes]') && !contains(github.event.head_commit.message, '[predecessor-support]') && !contains(github.event.head_commit.message, '[trace-ratio]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -3314,5 +3314,82 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w406-predecessor-support-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+  trace_ratio:
+    if: contains(github.event.head_commit.message, '[trace-ratio]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/TraceRatio.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/RegisteredTrace.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/OddEulerProduct.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/check_trace.py
+      - name: Read W854's original stock ZIP for its current publisher intake
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          recovered="https://api.github.com/repos/tharunekam/math-work/contents/research/math-fleet/workers/w854/publication/accepted-slope-pair/original/split.verdict.json?ref=research%2Fmath-fleet%2Fw854"
+          code=$(curl -sSI --max-time 15 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$recovered" || true)
+          if [[ $code == 200 ]]; then echo 'W854 original stock verdict already preserved by its owner'; exit 0; fi
+          w101="https://api.github.com/repos/tharunekam/math-work/contents/research/math-fleet/workers/w101/publication/reconciliation/w854-stock-16051814299.zip?ref=research%2Fmath-fleet%2Fw101"
+          w101_code=$(curl -sSI --max-time 15 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$w101" || true)
+          if [[ $w101_code == 200 ]]; then echo 'W101 already archived the original W854 ZIP for the publisher'; exit 0; fi
+          merged=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/pulls/436/merge || true)
+          if [[ $merged == 204 ]]; then echo 'The original W854 publisher intake already merged'; exit 0; fi
+          archive="$RUNNER_TEMP/w854-original.zip"
+          curl -fsSL --retry 2 --max-time 40 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16051814299/zip -o "$archive"
+          test "$(wc -c < "$archive")" -eq 15443
+          echo "8b0f8cac8dda9fad763ad4cfb55ef2aa08f5de779ecf686d5521e0ce1d0c216e  $archive" | sha256sum -c
+          cp "$archive" results/w854-original.zip
+          echo "W854_ORIGINAL_ZIP=$(base64 -w0 "$archive")"
+      - name: Install and authenticate pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          if ! command -v zstd >/dev/null; then
+            if command -v sudo >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install zstd; else apt-get -qq update && apt-get -qq install zstd; fi
+          fi
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c | tee results/lean-archive-check.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/lean-version.txt
+      - name: Compile the telescoping identities and test their axioms
+        run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/check_trace.py core
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Restore only the two required Mathlib imports
+        run: |
+          set -euo pipefail
+          cd mathlib
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Nat/Prime/Basic.lean > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+      - name: Compile the exact registered edge and the odd Euler-product injectivity theorem
+        run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/check_trace.py mathlib
+      - name: Archive original sources, kernel logs, objects, and per-theorem receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-trace-ratio-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
