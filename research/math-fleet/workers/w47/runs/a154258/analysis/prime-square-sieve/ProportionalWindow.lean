@@ -69,7 +69,7 @@ theorem macroscopic_rough (B : ℕ) :
   have fibLarge : 1 < Nat.fib i := by simpa using (Nat.fib_lt_fib (m := 2) (by decide)).2 ii
   have cap : Nat.fib i ≤ m * m + 1 := by rw [← pow_two]; omega
   have sum : residual m i + Nat.fib i = m ^ 2 + 1 := by
-    simpa only [pow_two] using (Nat.sub_add_cancel cap)
+    simpa only [residual, pow_two] using (Nat.sub_add_cancel cap)
   have gap : Nat.fib i ≤ 2 * (m ^ 2 - residual m i) := by omega
   have mult := Nat.mul_le_mul_left (2 ^ L) gap
   refine ⟨i, ii, by omega, ?_, ?_, ?_⟩
