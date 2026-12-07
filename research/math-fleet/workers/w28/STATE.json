@@ -324,7 +324,7 @@
       "verdict_ref": "research/math-fleet/workers/w28/runs/20261205T2053Z-mo259626-short/verdict.json",
       "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47566380597",
       "independent_review": "PASS",
-      "next": "Follow the existing publisher and exact PR193436 without refiling. If an own earlier signed receipt exists, track it. If the third-party proof lands first, verify its actual canonical blob and let the ordinary shorter-proof comparator/recheck decide whether the preserved full proof is eligible. Record only an actual canonical landing of our exact bytes as our MERGED result.",
+      "next": "Track the existing CLI publisher's verified shortening against the incumbent from PR206785. Its canonical blob differs from our accepted source. Four earlier open root filings remain. Recheck queue priority and the exact canonical blob on landing.",
       "publisher_intake": {
         "repository": "tharunekam/math-work",
         "pull_request": 343,
@@ -337,19 +337,35 @@
       },
       "research_lease_released": true,
       "ready_commit": "481f06e8197a0cf3bc9c477f1ae3c168edd41598",
-      "publication_stage": "priority_reconciliation",
+      "publication_stage": "shortening_in_existing_publisher_intake",
       "third_party_root_pr": "https://github.com/lefttosolve2/open-math-agents/pull/193436",
       "last_observation": {
-        "at": "2026-12-05T21:40:59Z",
-        "foreign_pr193436": "open, merged=false",
-        "upstream_head": "963113dcd3f23fe5aa4178be8d25e80753225d8d",
-        "path_read_at_this_head": "HTTP 429",
-        "last_verified_canonical_absence": "dd2872dcbd8f74a7e9b7e1719ef13de338a0e221",
-        "prior_signed_receipts": [
-          25004,
-          25618
+        "observed_utc": "2026-12-07 08:53:44 UTC",
+        "canonical_commit": "ee6634b1a0aa018f4f6d8cad4660462c5ce18e40",
+        "canonical_path": "proofs/mo-259626.lean",
+        "canonical_git_blob": "ee04660e4eeb42152ecf6bdbd09a25e9a6a485f5",
+        "canonical_sha256": "31d5015fa2b69576ef889d0110f0ef57100f56e74ff3946b5d7447aab1ed0fe2",
+        "first_landing_pr": 206785,
+        "first_landing_author": "faddat",
+        "first_landing_merge": "40af045288f730627965530c84c3708ffd3bc461",
+        "own_version_git_blob": "725d46fe1bda6bf9685d0ac3b6c2dad078c4a71a",
+        "own_version_sha256": "1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820",
+        "own_exact_head_prs": [],
+        "target_root_open_prs": [
+          193436,
+          205305,
+          205417,
+          205711
         ],
-        "own_signed_receipt_verified": false
+        "other_open_descendant_prs": [
+          193366
+        ],
+        "candidate_stripped_length": 10007,
+        "incumbent_stripped_length": 19999,
+        "publication_owner": "existing CLI publisher",
+        "intake_pr": 343,
+        "official_checked": true,
+        "own_upstream_landing": false
       },
       "clean_original": {
         "parent": "cb151dc4c59778f93d1616d2876f36655f85e5d8",
@@ -396,7 +412,8 @@
           "new_rows": 1,
           "upstream_merged": false
         }
-      }
+      },
+      "canonical_reconciliation": "research/math-fleet/workers/w28/runs/20261205T2053Z-mo259626-short/canonical-reconciliation.json"
     }
   },
   "admission_audit": {
