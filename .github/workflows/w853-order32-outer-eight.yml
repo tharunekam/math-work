@@ -1,0 +1,60 @@
+name: W853 order 32 eight reserved outer prefixes
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-order32-outer-eight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        case_id: ['3-2-1', '1-4-2', '2-4-1', '1-4-3', '4-1-2', '1-5-2', '4-2-1', '2-3-4']
+    env:
+      CASE_ID: ${{ matrix.case_id }}
+      CODE: research/math-fleet/workers/w853/arithmetic/column-block-capacity/order32-hosted-outer
+      NODE_OPTIONS: --max-old-space-size=5120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w853/arithmetic/column-block-capacity/order32-hosted-outer
+      - name: Verify the frozen control, including its exact archive
+        id: control
+        run: node "$CODE/runner.cjs" selftest
+      - name: Search the reserved prefix and reprice every packet with the original arithmetic
+        id: produce
+        timeout-minutes: 245
+        run: |
+          set -euo pipefail
+          mkdir -p "results/$CASE_ID"
+          node -e 'const fs=require("node:fs");fs.writeFileSync("results/"+process.env.CASE_ID+"/host.json",JSON.stringify({commit:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,node:process.version})+"\n")'
+          node "$CODE/runner.cjs" make "$CASE_ID" "results/$CASE_ID" 12800
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order32-outer-${{ matrix.case_id }}-packets
+          path: results/
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Independently reprice from saved archive bytes
+        id: replay
+        if: ${{ !cancelled() && steps.control.outcome == 'success' }}
+        timeout-minutes: 96
+        run: node "$CODE/runner.cjs" replay "$CASE_ID" "results/$CASE_ID" 5100
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order32-outer-${{ matrix.case_id }}-replay
+          path: results/*/replay.json
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Require a complete matching original replay
+        if: ${{ !cancelled() && steps.control.outcome == 'success' }}
+        run: node "$CODE/runner.cjs" gate "$CASE_ID" "results/$CASE_ID"

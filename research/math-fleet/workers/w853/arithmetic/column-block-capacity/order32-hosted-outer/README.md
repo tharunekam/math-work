@@ -1,0 +1,9 @@
+# Order 32 hosted outer prefixes
+
+The eight entries in `cases.json` are the hosted-only subdivision of the order-32 outer frontier. Each fixes three successive lag positions and contains 28! raw completions. The recorded low count includes energies through 184. The pinned production source certifies the remaining energies at the reflection-scale threshold 186.
+
+Run `node runner.cjs selftest` before processing a job. The disjoint control regenerates a previously archived packet and compares its compressed Git blob identity. To process a single assigned case, run `node runner.cjs make KEY OUTPUT`, then `node runner.cjs replay KEY OUTPUT` and `node runner.cjs gate KEY OUTPUT`. Optional final arguments to make and replay specify a positive time budget in seconds. The output directory can be supplied to make again to resume from its saved proposals.
+
+The producer writes every compressed proposal before original pricing, then atomically writes its ordinary receipt, any supplementary terminal proofs, and the updated queue. The original checker reprices all ordinary support planes and directed energy bounds. Genuine low-positive partial leaves are submitted as new fixed-prefix packets. Complete words may receive a six-block, eight-block or exact sparse-permanent certificate. A remaining full word is listed explicitly. The strict gate requires complete coverage and an identical verdict from a separate fresh pricing pass.
+
+Each job's first artifact contains all available original bytes, checkpoint receipts and host identity, even if a later independent replay fails. The separate replay artifact contains the complete comparison and pending frontier. A timeout can leave a proposal without its original receipt. Replaying or resuming then checks or regenerates the missing evidence. Run the worker on the pinned W853 branch with the workflow path given in the integration manifest.
