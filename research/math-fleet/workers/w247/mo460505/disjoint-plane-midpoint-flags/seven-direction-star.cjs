@@ -76,4 +76,9 @@ function verifyWitness(T){
   }}
  return {choice,added,initialTriples:seeds,nontrivialHulls:S.length,histogram:hist,distinctGenerationTraces:cache.size};
 }
-const T=markedPlaneTables(models[0]);assert.equal(T.length,40);console.log(JSON.stringify({tables:starTable(T),witness:verifyWitness(T)},null,2));
+if (require.main === module) {
+  const T=markedPlaneTables(models[0]);
+  assert.equal(T.length,40);
+  console.log(JSON.stringify({tables:starTable(T),witness:verifyWitness(T)},null,2));
+}
+module.exports = {markedPlaneTables, satMatch};
