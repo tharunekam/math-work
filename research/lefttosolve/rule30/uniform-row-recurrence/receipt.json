@@ -1,24 +1,15 @@
 {
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "dependency_base": "5efd8a6ee2e5298eb8342976ef79b299d52b9ccd",
+  "dependency_base": "743110e335cbf67d7b79ff7827a3717f1b7a2f30",
   "goal": "Finite-seed spatial recurrence research toward Rule30.centerColumn_frequency_half",
   "new_modules": [
-    "LeadingPairs",
-    "FirstArrival",
-    "LeadingCensus",
-    "FrontExcision",
-    "NearArrivals",
-    "ArrivalTally",
-    "NearSum",
-    "FarGap",
-    "GapPopulation",
-    "GapInduction",
-    "ExteriorReturns",
-    "UniformRowReturns",
-    "UniformHorizon",
-    "LogarithmicRate",
-    "LocalRecurrence",
-    "PeriodicRecurrence"
+    "InPlaceGaps",
+    "BlankInterval",
+    "LocalExtrema",
+    "LocalEight",
+    "RightFrontIsolation",
+    "MeetingFronts",
+    "FiniteWhiteFiber"
   ],
   "modules": [
     {
@@ -307,6 +298,55 @@
       "source_sha256": "edd8015ea788b6ef3509565b22a9cc87a2fb6214210b572bbb2d7fccd9aab010",
       "stdout": "'Rule30GapBudget.periodic_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "audits": 1
+    },
+    {
+      "name": "InPlaceGaps",
+      "path": "uniform-row-recurrence/InPlaceGaps.lean",
+      "source_sha256": "2f93341263446b3149b2a733a22611e5fa1f89fe95e5a6e8b02675b3793c35b6",
+      "stdout": "'Rule30GapBudget.interior_in_place' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "BlankInterval",
+      "path": "uniform-row-recurrence/BlankInterval.lean",
+      "source_sha256": "b9f88076c2b614f761cb5a418d4a768ff0783beb4da5090f15a625a6003e0ee5",
+      "stdout": "'Rule30GapBudget.blank_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "LocalExtrema",
+      "path": "uniform-row-recurrence/LocalExtrema.lean",
+      "source_sha256": "bc0c68f91e0713ec70d305bd6cc10b9c32fad98b375b4823d34cfe2e8169862a",
+      "stdout": "'Rule30GapBudget.endpoints' depends on axioms: [propext, Quot.sound]\n'Rule30GapBudget.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "LocalEight",
+      "path": "uniform-row-recurrence/LocalEight.lean",
+      "source_sha256": "6f43e3216df672a479c00d0b354df2c7ad2dd11390b5827b73103b813588fb4c",
+      "stdout": "'Rule30GapBudget.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.eight_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "RightFrontIsolation",
+      "path": "uniform-row-recurrence/RightFrontIsolation.lean",
+      "source_sha256": "52ba7bc00c38a9e4875649c77ef565b41e4b92ca7a60d0e23774a105d3026221",
+      "stdout": "'Rule30RightIsolation.tick_back' depends on axioms: [Quot.sound]\n'Rule30RightIsolation.inverse_exact' depends on axioms: [Quot.sound]\n'Rule30RightIsolation.physical' depends on axioms: [propext, Quot.sound]\n'Rule30RightIsolation.finite_prescription' depends on axioms: [propext, Quot.sound]\n'Rule30RightIsolation.isolated_arrival' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "MeetingFronts",
+      "path": "uniform-row-recurrence/MeetingFronts.lean",
+      "source_sha256": "ea04a8ce5e35bf1625a244b19d5d78e55d4f6c3f4aa11500c9845c9e588e7708",
+      "stdout": "'Rule30MeetingFronts.behind_left' depends on axioms: [propext, Quot.sound]\n'Rule30MeetingFronts.contact' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "FiniteWhiteFiber",
+      "path": "uniform-row-recurrence/FiniteWhiteFiber.lean",
+      "source_sha256": "3bb07d6931e25dc0b918995f2e05e31fee8c1631ffedd51478b41d800afb8f2b",
+      "stdout": "'Rule30WhiteFiber.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteFiber.white_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteFiber.first_black_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
     }
   ]
 }
