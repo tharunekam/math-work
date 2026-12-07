@@ -1,7 +1,7 @@
 "use strict";
 let seed=0x711d15c;
 function rng(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;}
-const out={families:0,triples:0,rowDisplacements:0,missingPairs:0,collisionClasses:0,fourBlockChecks:0,largeTTriples:0,negativeControls:0,failures:0};
+const out={families:0,triples:0,rowDisplacements:0,missingPairs:0,collisionClasses:0,fourBlockChecks:0,largeTTriples:0,largeTConstantChecks:0,sharpFourBlockChecks:0,negativeControls:0,failures:0};
 function check(ok,msg){if(!ok)throw Error(msg);}
 function tri(rows,n,i){
  const s=[0,1,2].map(j=>[...new Set(rows.flatMap(r=>r.blocks[i+j]))]);
@@ -67,20 +67,35 @@ for(let rep=0;rep<360;rep++){
  }
  out.families++;
 }
-// Large-t arithmetic examples use distinct periods clustered above n/2.
-// The full grids would be large; test exact displacement and inequalities
-// by counting collision multiplicities with frequency arrays rather than objects.
+// Actual row families in the range of the sharper four-block theorem.
+for(let rep=0;rep<12;rep++){
+ const n=320+rep*4,t=144+rep*2,K=4;
+ const rows=make(n,Array.from({length:t},(_,j)=>n-j),K,rng(1000000)-500000);
+ for(let i=0;i<2;i++)tri(rows,n,i);
+ const s=Array.from({length:4},(_,j)=>new Set(rows.flatMap(r=>r.blocks[j])).size);
+ const S=s.reduce((a,b)=>a+b,0);
+ check(200n**2n*BigInt(S)**2n>=801n**2n*BigInt(t),"sharp four block");
+ out.sharpFourBlockChecks++;out.fourBlockChecks++;out.families++;
+}
+// Separate arithmetic checks, not actual row families.
 for(let rep=0;rep<2;rep++) {
  const t=1600+rep*400;
- // Independent arithmetic replay of the near-square contradiction, in integers:
- // 76729/160000 - 72324/160000 > (21/20)/sqrt(t).
  check(4405n**2n*BigInt(t)>168000n**2n,"large t margin");
- out.largeTTriples++;
+ out.largeTConstantChecks++;
 }
 // Exact rational constant checks for the deduction.
 check(277**2-441*164===4405&&4405>4200,"constant margin");
 // Deliberate false inequality: three equal occupancies t=a^2, zero defect,
 // all singles would force the collision bound to fail for a>1.
 check(40**4>40*1600+40*40*(1600-1600),"reject saturated triple");
+out.negativeControls++;
+// 43/40+40/43 > 401/200, square-root and product bounds.
+check(43*43*200+40*40*200>401*43*40,"coordinate cap");
+check(13*13*4000>43*125*125,"middle sum cap");
+check(263**2*1000<1107*250**2&&401**2*1000<1107*400**2,"adjacent caps");
+check(801**2*1000<1003*800**2,"outer product cap");
+check(679**2-1107*324===102373&&43*1000000<480*102373,"sharp margin");
+// Negative control: 1.1 is too small as an upper bound on the derived middle product.
+check(263**2*10>11*250**2,"reject undersized middle cap");
 out.negativeControls++;
 console.log(JSON.stringify(out,null,2));
