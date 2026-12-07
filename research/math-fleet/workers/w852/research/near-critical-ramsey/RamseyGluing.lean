@@ -1,5 +1,6 @@
 import Support
 import Mathlib.Data.Finset.Sum
+import Mathlib.Data.Fintype.Sum
 
 namespace RamseyGluing
 open SimpleGraph
