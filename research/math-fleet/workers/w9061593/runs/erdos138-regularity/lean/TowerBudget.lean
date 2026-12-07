@@ -162,4 +162,67 @@ theorem tower_schedule {k : ℕ} (hk : 3 ≤ k) :
     lastStage_gain k, fun _ hi => stage_large_floor hk hi,
     fun _ hi _ _ hM hL => stage_step hk hi hM hL⟩
 
+/-- Half of the norm tolerance appearing in the registered local counting step. -/
+def intervalTolerance (k : ℕ) : ℝ := 1 / (8192 * ((k+1 : ℕ) : ℝ)^3 * (2:ℝ)^k)
+
+/-- The parameter in equation (3.4) of Chapman–Prendiville. -/
+def chapmanGain (k d : ℕ) : ℝ :=
+  (1/4) * (intervalTolerance k / (8*((d+2:ℕ):ℝ))) ^ (2^(d+1+2^(d+10)) : ℕ)
+
+private theorem gain_exp_bound {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
+    2 + (16+5*k)*2^(d+1+2^(d+10)) ≤ lossExponent k := by
+  let b := 2^(k+7)
+  have hka : k+1 ≤ 2^k := Nat.lt_two_pow_self
+  have hb : b = 128 * 2^k := by dsimp [b]; rw [pow_add]; ring
+  have hdexp : 2^(d+10) ≤ 2*b := by
+    have he : d+10 ≤ k+8 := by omega
+    have h : 2^(d+10) ≤ 2^(k+8) := Nat.pow_le_pow_right (by omega) he
+    rw [show k+8 = k+7+1 by omega, pow_succ] at h
+    simpa only [b, Nat.mul_comm] using h
+  have hsmall : 16+5*k ≤ 2^(k+3) := by rw [pow_add]; omega
+  let e := (k+3)+(d+1+2^(d+10))
+  have hge : 2 ≤ 2^e := by
+    have he : 1 ≤ e := by dsimp [e]; omega
+    have hh : 2^1 ≤ 2^e := Nat.pow_le_pow_right (by omega) he
+    simpa using hh
+  have he : e+1 ≤ 3*b := by dsimp [e]; omega
+  calc
+    _ ≤ 2 + 2^(k+3) * 2^(d+1+2^(d+10)) := Nat.add_le_add_left (Nat.mul_le_mul_right _ hsmall) _
+    _ = 2 + 2^e := by rw [← pow_add]
+    _ ≤ 2^(e+1) := by rw [pow_succ]; omega
+    _ ≤ _ := Nat.pow_le_pow_right (by omega) he
+
+/-- The explicit positive increment in the published inverse lemma dominates
+the fixed dyadic gain used throughout the schedule. -/
+theorem stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
+    stepGain k ≤ chapmanGain k d := by
+  let q : ℕ := 2^(d+1+2^(d+10))
+  let t : ℕ := 16+5*k
+  have hn : k+1 ≤ 2^k := Nat.lt_two_pow_self
+  have hden : 8192*(k+1)^3*2^k*(8*(d+2)) ≤ 2^t := by
+    calc
+      _ ≤ 8192*(2^k)^3*2^k*(8*(2^k)) := by gcongr <;> omega
+      _ = 2^t := by
+        change 2^13*(2^k)^3*2^k*(2^3*2^k) = 2^(16+5*k)
+        rw [show 16+5*k = 13 + (k*3) + k + (3+k) by omega]
+        rw [pow_add, pow_add, pow_add, pow_mul, pow_add]
+  have hfac : 1 / (2:ℝ)^t ≤ intervalTolerance k / (8*((d+2:ℕ):ℝ)) := by
+    have hden' : 8192*((k+1:ℕ):ℝ)^3*(2:ℝ)^k*(8*((d+2:ℕ):ℝ)) ≤ (2:ℝ)^t := by
+      exact_mod_cast hden
+    unfold intervalTolerance
+    rw [div_div]
+    exact (one_div_le_one_div_of_le (by positivity) hden')
+  have hp : (2:ℝ)^(2+t*q) ≤ (2:ℝ)^lossExponent k :=
+    pow_le_pow_right₀ (by norm_num) (gain_exp_bound hk hd)
+  calc
+    stepGain k ≤ 1/(2:ℝ)^(2+t*q) := by
+      change 1/(2:ℝ)^lossExponent k ≤ _
+      exact one_div_le_one_div_of_le (by positivity) hp
+    _ = (1/4) * (1/(2:ℝ)^t)^q := by
+      rw [pow_add, pow_mul]
+      simp only [one_div, inv_pow, mul_inv_rev]
+      ring
+    _ ≤ chapmanGain k d := by
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hfac q) (by norm_num)
+
 end OMA.E138Regularity
