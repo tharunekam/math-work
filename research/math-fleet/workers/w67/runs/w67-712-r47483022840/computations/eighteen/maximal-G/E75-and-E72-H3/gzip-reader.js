@@ -1,0 +1,13 @@
+function gunzip64(b64){
+ const bytes=Uint8Array.fromBase64(b64.replace(/\s/g,''));if(bytes[0]!==31||bytes[1]!==139||bytes[2]!==8)throw Error('gzip header');
+ const uint=i=>(bytes[i]|bytes[i+1]<<8|bytes[i+2]<<16|bytes[i+3]<<24)>>>0;let i=10,fl=bytes[3];if(fl&4){let l=bytes[i]|bytes[i+1]<<8;i+=2+l;}if(fl&8)while(bytes[i++]);if(fl&16)while(bytes[i++]);if(fl&2)i+=2;let bit=i*8,off=0,final=0;
+ const out=new Uint8Array(uint(bytes.length-4));function read(n){let v=0;for(let j=0;j<n;j++,bit++)v|=(bytes[bit>>3]>>(bit&7)&1)<<j;return v;}
+ function huff(lens){const counts=new Int16Array(16),start=new Int32Array(16),maps=Array.from({length:16},()=>new Map());for(const l of lens)if(l)counts[l]++;for(let j=1;j<16;j++)start[j]=(start[j-1]+counts[j-1])<<1;for(let j=0;j<lens.length;j++){const l=lens[j];if(l)maps[l].set(start[l]++,j);}return maps;}
+ function symbol(tree){let code=0;for(let l=1;l<16;l++){code=2*code+read(1);const v=tree[l].get(code);if(v!==undefined)return v;}throw Error('invalid huffman symbol');}
+ const lenBase=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],distBase=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+ while(!final){final=read(1);let type=read(2);if(type===0){bit=(bit+7)&~7;const l=read(16),anti=read(16);if((l^anti)!==65535)throw Error('stored block');for(let j=0;j<l;j++)out[off++]=read(8);continue;}
+ let ll,dd;if(type===1){ll=huff(Array.from({length:288},(_,j)=>j<144?8:j<256?9:j<280?7:8));dd=huff(Array(32).fill(5));}
+ else if(type===2){const n=257+read(5),d=1+read(5),c=4+read(4),ord=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],l=Array(19).fill(0);for(let j=0;j<c;j++)l[ord[j]]=read(3);let ls=[],tree=huff(l);while(ls.length<n+d){const z=symbol(tree);if(z<16){ls.push(z);continue;}const rep=(z===16?3:z===17?3:11)+read(z===16?2:z===17?3:7),v=z===16?ls.at(-1):0;if(v===undefined)throw Error('repeat');for(let j=0;j<rep;j++)ls.push(v);}if(ls.length!==n+d)throw Error('run');ll=huff(ls.slice(0,n));dd=huff(ls.slice(n));}else throw Error('reserved block');
+ for(;;){let z=symbol(ll);if(z<256){out[off++]=z;continue;}if(z===256)break;let ix=z-257,sz=lenBase[ix]+read(ix<8||ix===28?0:Math.floor(ix/4)-1),di=symbol(dd),distance=distBase[di]+read(Math.max(0,Math.floor(di/2)-1));if(distance>off||di>29)throw Error('invalid distance');for(let j=0;j<sz;j++){out[off]=out[off-distance];off++;}}
+ }if(off!==out.length)throw Error('size');let crc=0xffffffff;for(const c of out){crc^=c;for(let k=0;k<8;k++)crc=crc>>>1^((crc&1)?0xedb88320:0);}if(((crc^0xffffffff)>>>0)!==uint(bytes.length-8))throw Error('CRC');let result='';for(let j=0;j<out.length;j+=20000)result+=String.fromCharCode(...out.subarray(j,j+20000));return result;
+}
