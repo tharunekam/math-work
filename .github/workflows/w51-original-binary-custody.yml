@@ -1,0 +1,35 @@
+name: W51 preserve the verified original Rule 30 archive
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/canonical-original-native/publish_blob.py'
+      - '.github/workflows/w51-original-binary-custody.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: w51-original-binary-custody
+  cancel-in-progress: false
+jobs:
+  original:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/canonical-original-native
+      - name: Verify the original archive and preserve its exact Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/canonical-original-native/publish_blob.py
+      - name: Preserve original custody metadata and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-original-binary-${{ github.sha }}-${{ github.run_attempt }}
+          path: original-custody/
+          retention-days: 30
+          if-no-files-found: error
