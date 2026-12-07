@@ -1,0 +1,40 @@
+{
+  "module": "Optimal14Depth20",
+  "sourceGitRevision": "b22536df2c85891edb21f3a37ec428810b8b34ef",
+  "sourcePath": "research/lefttosolve/Erdos41.erdos_41/Optimal14Depth20.lean",
+  "gitBlob": "c1e5fe4da76a97253c5832a77faf3b2a836171d2",
+  "sourceSHA256": "f40056f073bac0df410d01597b4acf4608334c5e3176a16b6fe5c869b8dcd513",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compile": {
+    "source": "Recorded prior stock staging build. This certificate independently imports its object and checks both exported types and axioms.",
+    "firstBuildExitCode": 0,
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M720",
+      "-DwarningAsError=true",
+      "--setup=Optimal14Depth20.setup.json",
+      "-o",
+      "Optimal14Depth20.olean",
+      "Optimal14Depth20.lean"
+    ],
+    "objectSHA256": "bfefcb37bc818c9a5dd889e523d59ac85469dd015cb070e9958f357aa615e9d2"
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M720",
+      "-DwarningAsError=true",
+      "--setup=Optimal14Depth20Audit.setup.json",
+      "Optimal14Depth20Audit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "Erdos41.Optimal14Depth20.lower : \u2200 (xs : List Nat),\n  xs.length = 6 \u2192\n    List.Pairwise (fun x1 x2 => x1 < x2) (Erdos41.Optimal14Depth19.prefix ++ xs) \u2192\n      (Erdos41.PrefixTransplant.B3 fun x => x \u2208 Erdos41.Optimal14Depth19.prefix ++ xs) \u2192\n        \u2203 i, 7330 * (14 + \u2191i + 1) ^ 3 \u2264 6859 * xs[\u2191i]?.getD 0\n'Erdos41.Optimal14Depth20.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.Optimal14Depth20.attained : List.take 14 Erdos41.Optimal14Depth20.row = Erdos41.Optimal14Depth19.prefix \u2227\n  List.Pairwise (fun x1 x2 => x1 < x2) Erdos41.Optimal14Depth20.row \u2227\n    (Erdos41.PrefixTransplant.B3 fun x => x \u2208 Erdos41.Optimal14Depth20.row) \u2227\n      Erdos41.Optimal14Depth20.row.length = 20 \u2227\n        (\u2200 (i : Fin 20), 6859 * Erdos41.Optimal14Depth20.row[\u2191i]?.getD 0 \u2264 7330 * (\u2191i + 1) ^ 3) \u2227\n          6859 * Erdos41.Optimal14Depth20.row[18]?.getD 0 = 7330 * 19 ^ 3\n'Erdos41.Optimal14Depth20.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "wallSeconds": 26.01
+  },
+  "objectBytes": 22728,
+  "dependencyClosureReceipt": "e9281496f4bd84b623fb9a2a857c124b1476c478",
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean"
+}
