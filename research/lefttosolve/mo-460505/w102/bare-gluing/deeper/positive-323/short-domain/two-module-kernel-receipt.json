@@ -1,0 +1,24 @@
+{
+  "toolchain": "Lean v4.33.1 stock Linux x86_64",
+  "source_files": [
+    {
+      "name": "TranslatedPlaneConflict.lean",
+      "commit": "d297fb33becc58192971edb50f0cba520515540b",
+      "blob": "c5b138a6ad00e5b9a7531ca38dc7fbd77a3b0438"
+    },
+    {
+      "name": "ConditionalIntersectionLines.lean",
+      "commit": "1e860802f60ae478fd1bb01d4b20110f8098a82a",
+      "blob": "f1f09001e96c9edda597605fde06a44587692912"
+    }
+  ],
+  "commands": [
+    "Copy the two source files into a fresh empty directory and set LEAN_PATH to its absolute path.",
+    "lean -DwarningAsError=true -o TranslatedPlaneConflict.olean TranslatedPlaneConflict.lean",
+    "lean -DwarningAsError=true -o ConditionalIntersectionLines.olean ConditionalIntersectionLines.lean",
+    "lean -DwarningAsError=true Audit.lean"
+  ],
+  "audit_source": "import ConditionalIntersectionLines\n#print axioms PlaneTranslateCertificate.translated_conflict\n#print axioms PlaneTranslateCertificate.specimen323_signed1996\n#print axioms PlaneTranslateCertificate.line_of_separated_planes\n#print axioms PlaneTranslateCertificate.short1322_of_plane99\n#print axioms PlaneTranslateCertificate.sum850_of_planes2722_2400\n",
+  "exit_code": 0,
+  "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\nb689f4b667505e66ab63eb7caecb8b60f92f88501c1e528b86f5cb92b6c21ad3  TranslatedPlaneConflict.lean\nc1ef537bb7c3202f5ae5ecd4ad5895d024a7e9b188552af0831604b1c45e52d2  ConditionalIntersectionLines.lean\n'PlaneTranslateCertificate.translated_conflict' does not depend on any axioms\n'PlaneTranslateCertificate.specimen323_signed1996' depends on axioms: [propext]\n'PlaneTranslateCertificate.line_of_separated_planes' does not depend on any axioms\n'PlaneTranslateCertificate.short1322_of_plane99' depends on axioms: [propext]\n'PlaneTranslateCertificate.sum850_of_planes2722_2400' depends on axioms: [propext]\n'PlaneTranslateCertificate.translated_conflict' does not depend on any axioms\n'PlaneTranslateCertificate.specimen323_signed1996' depends on axioms: [propext]\n'PlaneTranslateCertificate.line_of_separated_planes' does not depend on any axioms\n'PlaneTranslateCertificate.short1322_of_plane99' depends on axioms: [propext]\n'PlaneTranslateCertificate.sum850_of_planes2722_2400' depends on axioms: [propext]\n"
+}
