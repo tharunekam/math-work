@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-ternary-third-grade.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ternary-third*
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ternary-six*
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/small-residue-palettes/small-rows.json
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette/public-282-embedding-frequency-replay.json
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette/small-physical-spectra.jsonl
@@ -34,6 +35,7 @@ jobs:
             seven-distances/certificates/L9.json
             seven-distances/certificates/L10.json
             seven-distances/fifteen/solutions9.json
+            seven-distances/fourteen/solutions8.json
           sparse-checkout-cone-mode: false
       - name: Replay the third level against the pinned catalogue
         working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
@@ -49,4 +51,11 @@ jobs:
           node ternary-third-ten.cjs "$class/certificates/L10.json"
           node ternary-third-five.cjs "$class/certificates/L9.json" "$class/fifteen/solutions9.json" "$spectra/small-physical-spectra.jsonl" > /tmp/ternary-third-five.json
           diff -u ternary-third-five-receipt.json /tmp/ternary-third-five.json
-          echo 'All three catalogue checks exited 0.'
+          node ternary-six-single-hue.cjs "$spectra/small-physical-spectra.jsonl"
+          node ternary-six-transversals.cjs "$class/certificates/L9.json" "$class/fifteen/solutions9.json" > /tmp/ternary-six-nine.json
+          diff -u ternary-six-nine-receipt.json /tmp/ternary-six-nine.json
+          node ternary-six-transversals.cjs "$class/certificates/L8.json" "$class/fourteen/solutions8.json" > /tmp/ternary-six-eight-first.json
+          diff -u ternary-six-eight-first.json /tmp/ternary-six-eight-first.json
+          node ternary-six-eight-close.cjs "$class/certificates/L8.json" "$class/fourteen/solutions8.json" /tmp/ternary-six-eight-first.json > /tmp/ternary-six-eight-close.json
+          diff -u ternary-six-eight-close.json /tmp/ternary-six-eight-close.json
+          echo 'All seven catalogue checks exited 0.'
