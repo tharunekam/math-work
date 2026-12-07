@@ -55,7 +55,8 @@ private theorem pair_of_no_three {V : Type} (S : V → Prop) (a : V) (ha : S a)
     | inl h => exact Or.inl h
     | inr h =>
       apply Or.inr
-      exact Classical.byContradiction (fun ib => test a b i ha hb hi ne.symm h.symm ib.symm)
+      exact Classical.byContradiction (fun ib => test a b i ha hb hi (fun eq => ne eq.symm)
+        (fun eq => h eq.symm) (fun eq => ib eq.symm))
 
 /-- If a complete bipartite graph has no two-by-three rectangle, its
 nontrivial component is a star or has at most two vertices on each side. -/
