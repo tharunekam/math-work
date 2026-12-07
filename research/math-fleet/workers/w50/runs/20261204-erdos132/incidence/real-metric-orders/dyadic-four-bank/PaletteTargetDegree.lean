@@ -95,10 +95,10 @@ theorem exceptional_small {S : Finset Plane} (measures : fits S exceptional)
     by_contra outside
     have N : w≠o ∧ w≠x ∧ w≠y ∧ w≠z := by
       simpa [Finset.mem_insert,Finset.mem_singleton,not_or] using outside
-    obtain ⟨u,eu⟩ := measures o ho w hw N.1.symm
-    obtain ⟨v,ev⟩ := measures x mx w hw N.2.1.symm
-    obtain ⟨a,ea⟩ := measures y my w hw N.2.2.1.symm
-    obtain ⟨b,eb⟩ := measures z mz w hw N.2.2.2.symm
+    obtain ⟨u,eu⟩ := measures o ho w hw (Ne.symm N.1)
+    obtain ⟨v,ev⟩ := measures x mx w hw (Ne.symm N.2.1)
+    obtain ⟨a,ea⟩ := measures y my w hw (Ne.symm N.2.2.1)
+    obtain ⟨b,eb⟩ := measures z mz w hw (Ne.symm N.2.2.2)
     exact no_fifth i j k u v a b (physical ex ey ez ei ej ek)
       (physical ex ey eu ei ev ea) (physical ex ez eu ej ev eb)
       (physical ey ez eu ek ea eb) (physical ei ej ev ek ea eb)
