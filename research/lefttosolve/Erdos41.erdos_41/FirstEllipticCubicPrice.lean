@@ -45,6 +45,24 @@ def data : ParameterizedPairGrid.Data where
       (Nat.pow_le_pow_left (by decide : B≤A) _) (Nat.pow_pos (by decide : 0<A))
       (by decide) radii).1
 
+private theorem transferred_tail (b a m k z : Nat) (aa : b+1=a) (zz : 4^k=z)
+    (long : k*(b+1)≤m+1) :
+    z*GeometricCellSequence.u (b^2) (m+1)≤GeometricCellSequence.v (a^2) (m+1) := by
+  subst a
+  subst z
+  exact GeometricOffsetPowers.tail b k (m+1) long
+
+private theorem literal (v : ParameterizedPairGrid.Data) (p q : Nat)
+    (h : p*((v.D^2*(8*v.J*(v.A^4-v.B^4)+16*v.A^4)*
+      (v.J*(v.A^12-v.B^12)+2*v.A^12))*(v.A^v.E)^2) <
+        q*((v.A^4-v.B^4)^4*(ParameterizedPairGrid.signal v)^2)) :
+    ParameterizedPairGrid.normalized v p q := by
+  unfold ParameterizedPairGrid.normalized
+  rw [Nat.mul_comm 2 v.E,Nat.pow_mul]
+  simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using h
+
+private theorem reorder (x y z : Nat) : x*y*z=x*z*y := by ac_rfl
+
 /-- The full finite comparison reduces to small integer arithmetic after
 the geometric cell telescope; the very large powers are never expanded. -/
 theorem normalized : ParameterizedPairGrid.normalized data p q := by
@@ -57,27 +75,24 @@ theorem normalized : ParameterizedPairGrid.normalized data p q := by
   have bp : 0<B := by decide
   have ap : 0<A := by decide
   have tp : 0<T := Nat.mul_pos (by decide) (Nat.pow_pos (Nat.pow_pos ap))
-  have endpointTail := GeometricOffsetPowers.tail B 10 (M+1) (by decide)
+  have endpointTail := transferred_tail B A M 10 z (by decide) (by decide) (by decide)
   have bounds := GeometricCellOrientation.lower (B^2) (A^2) M z
     (Nat.pow_le_pow_left (by decide : B≤A) 2) (by decide) endpointTail
   change F*T≤V*Vect at bounds
   have mass := FirstEllipticDiagonal.mass B J M G 2 radius kept bp room (by decide) radii
+  dsimp only at mass
+  rw [show B+1=A by decide] at mass
   change C*(B^6*P*(J-M-A)*Vect)^2≤(Y*T*S)^2 at mass
   have align : B^6*P*(J-M-A)=X*P := by
     change B^6*P*(J-M-A)=(B^6*(J-M-A))*P
-    ac_rfl
+    exact reorder (B^6) P (J-M-A)
   rw [align] at mass
   have angular := GeometricNormalizedSeparation.angular C (X*P) Y S V F T Vect tp mass bounds
   have final := GeometricNormalizedSeparation.normalized p q C R V F X Y cost P S
     (Nat.pow_pos ap) angular separation
-  have scale : A^(2*G)=P^2 := by
-    rw [Nat.mul_comm 2 G,Nat.pow_mul]
-  change p*(radius^2*A^(2*G)*(8*J*(A^4-B^4)+16*A^4)*(J*(A^12-B^12)+2*A^12)) <
-    q*((A^4-B^4)^4*S^2)
-  rw [scale]
-  change p*(cost*P^2)<q*(R*S^2) at final
-  unfold cost at final
-  simpa only [Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] using final
+  apply literal data p q
+  dsimp only [data]
+  exact final
 
 /-- A cofinal unconditional rational rank-price improvement over 3/2,
 for every genuine integer B3 row with distinct entries. -/
