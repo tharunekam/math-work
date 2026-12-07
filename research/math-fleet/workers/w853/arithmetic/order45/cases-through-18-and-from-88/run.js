@@ -3,7 +3,7 @@ const a=require('node:assert/strict'),fs=require('node:fs'),p=require('node:path
 const rd=k=>JSON.parse(fs.readFileSync(p.join(__dirname,k),'utf8'));
 const original=require('./kernel/original/order45'),raw=require('./kernel/original/input').raw(),b=original.open(raw),c=rd('cases.json'),d=rd('inputs/d.json'),low=rd('inputs/low.json'),bundle={d,low,p:Object.fromEntries(['row','lag','gram'].map(k=>[k,rd('inputs/'+k+'.json')]))};
 const full=process.argv.includes('--full-inputs'),index=process.argv.indexOf('--shard'),only=index<0?null:process.argv[index+1],records=process.argv.includes('--original-records');
-if(full||only==='high')require('./high/run').run();if(full)a.deepEqual(b.inputs(),bundle);
+if(!only||full||only==='high')require('./high/run').run();if(full)a.deepEqual(b.inputs(),bundle);
 const counts=require('./kernel/original/prefix-area-counts').counts(44,116),completed=[],claimed=Object.keys(c).map(Number).sort((a,b)=>a-b);
 if(only&&only!=='high')a(claimed.includes(Number(only)));
 for(const L of claimed){if(only&&String(L)!==only)continue;
