@@ -43,10 +43,11 @@ theorem prime_power (p e : ℕ) (hp : p.Prime) : Solves (ZMod (p^e)) := by
 private theorem map_solution {R S : Type*} [CommRing R] [CommRing S]
     (φ : R →+* S) (h : Solves R) : Solves S := by
   obtain ⟨a,b,c,h⟩ := h
+  have htwo : φ (2:R)=(2:S) := map_natCast φ 2
   have hn : φ (52692:R)=(52692:S) := map_natCast φ 52692
   refine ⟨φ a,φ b,φ c,?_⟩
   calc
-    _ = φ (sixP a + sixP b + sixP c) := by simp [sixP]
+    _ = φ (sixP a + sixP b + sixP c) := by simp only [sixP, map_add, map_mul, map_one, htwo]
     _ = φ (52692:R) := congrArg φ h
     _ = _ := hn
 
