@@ -1,0 +1,49 @@
+{
+  "verified_head": "c2e675183c3a23079050ea5c07032e5d067d2909",
+  "git_tree": "a48c2fb300a21c555fea6e6e41cf4231d33096a3",
+  "base": "e9969a6e96856644592f67a1287a4d60c0538548",
+  "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_archive": "git archive c2e675183c3a23079050ea5c07032e5d067d2909 research/math-fleet/workers/w388/research/constructive-primorial-covers/",
+  "commands": [
+    [
+      "python3",
+      "-I",
+      "verify_residues.py",
+      "canonical-residues.json"
+    ],
+    [
+      "python3",
+      "-I",
+      "lean/generate_lean.py",
+      "canonical-residues.json",
+      "300",
+      "/tmp/w388-pr422-replay/Numerical300.lean"
+    ],
+    [
+      "cmp",
+      "/tmp/w388-pr422-replay/Numerical300.lean",
+      "lean/Numerical300.lean"
+    ],
+    [
+      "python3",
+      "-I",
+      "lean/replay.py",
+      "--lean",
+      "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean"
+    ]
+  ],
+  "exit_status": 0,
+  "arithmetic_output_sha256": "5c90bd7383c88c1b47becc79c16cdc29196b0f1ab13eef4cfd94ee8fc7d687cd",
+  "arithmetic_matches_checked_in": true,
+  "native_output_sha256": "28bb0d887e301641a8b29084762512370dcc96edac06d4eb41d9873db8dfdcc7",
+  "native_harness_output_sha256": "1c9a23cd48463547b2436d7b2e3087a9ca223349727b12ff37bfaacc83b59935",
+  "regenerated_numerical_module_sha256": "4ab9105768704923065e50c023047e032ba334c421153fd576f279a29032c3a3",
+  "exact_gaps": [
+    7800,
+    11408,
+    15300,
+    42008,
+    725076
+  ],
+  "scope": "The native kernel replay checks the 7,799-site congruence certificate. Each of the five rows has a complete independent ordinary-integer replay."
+}
