@@ -1,0 +1,5 @@
+# Fleet publication reconciliation
+
+The audit matched each current central intake path against the immutable upstream main tree, the live signed queue and the published open-PR index. For residual paths it checked the immediate prerequisite on main. Two otherwise eligible records required a direct GitHub filing check: the OEIS child is explicitly included in deepqntm’s batch PR #186722, and the full coin-system proof is already in tharunekam’s PR #193210. Both PRs remained open. The website's single-path snapshot alone missed these batch filings.
+
+An identical source on main records repository completion. Files containing a different implementation are reported separately; an open or signed result does not imply a merge. The intake had no submission requiring a new duplicate-free filing at this snapshot. Several staged child proofs need their signed parent to land. W843 R2 was signed as sequence 58356; W402’s prerequisite was signed as 52021. W405’s proof was signed as 47151. W867’s proof was signed as 57165 after another contributor filed PR #218388.
