@@ -10,7 +10,7 @@ public section
 
 namespace Erdos39.SignedDyadicTags
 
-def tag (j : Nat) : Int := if j % 2 = 0 then (j : Int) else -(j : Int)
+@[expose] def tag (j : Nat) : Int := if j % 2 = 0 then (j : Int) else -(j : Int)
 
 theorem tag_injective {a b : Nat} (he : tag a = tag b) : a = b := by
   by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0 <;>
