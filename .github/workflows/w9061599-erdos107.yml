@@ -1,0 +1,91 @@
+name: Verify the finite Erdős 107 H1 proof
+on:
+  push:
+    branches: [research/math-fleet/w9061599]
+    paths: [.github/workflows/w9061599-erdos107.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Retrieve the published submission commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: b6d273e6d77a981d051c4ef612eb8c6bc627f9b4
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Erdos107.erdos_107.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean
+      - name: Retrieve pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install Lean and fetch the Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check and audit the exact submission
+        working-directory: checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proofs "$GITHUB_WORKSPACE/results"
+          target="proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean"
+          test "$(git rev-parse HEAD)" = b6d273e6d77a981d051c4ef612eb8c6bc627f9b4
+          test "$(git rev-parse HEAD^)" = 58dc43660709076a9f1c8879b85845458feb9aa0
+          test "$(git rev-parse 'HEAD^{tree}')" = 5d602116b5a9c528e134060c863f2c1c76a4832a
+          test "$(git diff --name-only HEAD^ HEAD)" = "$target"
+          test -z "$(git status --porcelain)"
+          test "$(git hash-object "$target")" = 5919513f0c97a944c76345f091bb51e725a8e1a7
+          test "$(git hash-object reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean)" = d78e26c49aa29808c34ac961199a8d8c4bc2269e
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/results"
+          { date -u; lean --version; git rev-parse HEAD; sha256sum "$target"; echo "bash tools/check.sh $target $out/verdict.json"; } > "$out/input.txt"
+          rc=0
+          bash tools/check.sh "$target" "$out/verdict.json" > "$out/checker.log" 2>&1 || rc=$?
+          echo "$rc" > "$out/checker.exit"
+          cat "$out/checker.log" "$out/verdict.json"
+          test "$rc" = 0
+          jq -e '.ok and .verdict=="accepted" and (.errors|length)==0' "$out/verdict.json"
+      - name: Read the official signed intake for this exact proof
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          curl -fsSG --max-time 25 https://lefttosolve.com/api/queue --data-urlencode view=earliest --data-urlencode 'paths=proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean' -o results/signed-intake.json || echo 'Official intake could not be read.'
+          if test -s results/signed-intake.json; then cat results/signed-intake.json; fi
+      - name: Preserve the full checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061599-erdos107-exact-check
+          path: results/
+          if-no-files-found: warn
