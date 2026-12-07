@@ -2,13 +2,14 @@
 
 Run python3 verify-native-59984.py. Optional positional arguments provide the
 original domain JSON, the all-121 proof JSON and the projection JSON, in this
-order. Locally supplied inputs are useful for offline verification.
+order. Append --export-binary rows.bin to emit the full verified native table.
 """
 import base64
 import hashlib
 import json
 import sys
 from pathlib import Path
+from struct import Struct
 from urllib.request import urlopen
 
 REPO = "https://raw.githubusercontent.com/tharunekam/math-work"
@@ -19,6 +20,15 @@ INPUTS = [
     ("ca0eea2e79f9152431033d29a2dcc151e27d2deb", B + "short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1664-exhausted-121.json"),
     ("d3aaf106724d5b94b8c9188399643961d89d9f20", S + "unique-native-gluing/forest-native/native-59984-after-primary1664.json"),
 ]
+export_path = None
+packed = bytearray()
+model_struct = Struct("<BH" + "HH"*13)
+if "--export-binary" in sys.argv:
+    index = sys.argv.index("--export-binary")
+    if index + 2 != len(sys.argv):
+        raise SystemExit("--export-binary and its path must be last")
+    export_path = Path(sys.argv[index + 1])
+    del sys.argv[index:]
 if len(sys.argv) == 4:
     bank, proof, result = [json.loads(Path(f).read_text()) for f in sys.argv[1:]]
 elif len(sys.argv) == 1:
@@ -111,6 +121,8 @@ for i, expected_count, encoded in bank["signed_domains"]:
         rows_before += 1
         removed = (i,row) == (7,1425)
         rows_after += not removed
+        if export_path is not None and not removed:
+            packed.extend(model_struct.pack(i, row, *(v for pair in table for v in pair)))
         if (1297,33) in table:
             active.append([i,row])
             key = "candidate_primary_1664" if removed else "forced_primary_1660"
@@ -128,4 +140,8 @@ assert [rows_before, rows_after] == [59985,59984]
 assert active == [[7,1351],[7,1425]]
 assert before == after and sum(b.bit_count() for b in after) == 100308
 assert hashlib.sha256(after).hexdigest() == result["native_sha256_after"] == "390b1bbbd78bff52519754916434ee738bffc04de6aa9c9e6c170ec944c623a0"
+if export_path is not None:
+    assert len(packed) == 3299120
+    assert hashlib.sha256(packed).hexdigest() == "1d3051bff86a057d68b3fc561c6115905b9fc2115d6d1ce052eed967df4fa5f5"
+    export_path.write_bytes(packed)
 print("59985 -> 59984 rows; 941 on support 7; 100308 signed cells; D1297=33 forces native 7#1351")
