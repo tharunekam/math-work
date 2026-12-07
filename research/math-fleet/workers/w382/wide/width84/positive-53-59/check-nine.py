@@ -1,4 +1,4 @@
-"""Compile the endpoint dichotomy and preserve the exact four axiom reports."""
+"""Check the nine-site classification, cardinalities, maximality and coordinate constraints."""
 import json
 import os
 from pathlib import Path
@@ -23,14 +23,18 @@ version = subprocess.check_output([lean, "--version"], text=True).strip()
 assert "4.33.1" in version and native["KERNEL"] in version
 base = worker / "census/sparse-midpoint/Sparse33Logic.lean"
 shutil.copyfile(base, build / base.name)
-module = here / "NineExteriorSites.lean"
-shutil.copyfile(module, build / module.name)
-names = ["Erdos142Interval90.NineExteriorSites." + n for n in ["forced","split","incompatible","all_iff"]]
+for module in ("NineExteriorSites", "NineExtremalExamples", "NineCoordinateClosure", "NineSiteIndependence"):
+    shutil.copyfile(here / (module+".lean"), build / (module+".lean"))
+names = ["Erdos142Interval90.NineExteriorSites." + n for n in ["forced","forced_five","split","incompatible","all_iff"]]
+names.extend("Erdos142Interval90.NineExtremalExamples." + n
+             for n in ["free_of_clean","checked","attains","maximal_in_interval"])
+names.extend("Erdos142Interval90.NineCoordinateClosure." + n for n in ["patterns","coordinates","cardinality_forty"])
+names.append("Erdos142Interval90.NineSiteIndependence.each_essential")
 audit = build / "NineSiteAudit.lean"
-audit.write_text("import NineExteriorSites\nset_option pp.width 1000\n" +
+audit.write_text("import NineCoordinateClosure\nimport NineSiteIndependence\nset_option pp.width 1000\n" +
                  "".join("#print axioms " + n + "\n" for n in names), encoding="utf-8")
 report = {"commit": head("current"), "run": os.environ["GITHUB_RUN_ID"], "version": version, "modules": {}}
-for name, exports in [("Sparse33Logic", []), ("NineExteriorSites", []), ("NineSiteAudit", names)]:
+for name, exports in [("Sparse33Logic", []), ("NineExteriorSites", []), ("NineExtremalExamples", []), ("NineCoordinateClosure", []), ("NineSiteIndependence", []), ("NineSiteAudit", names)]:
     native["compile_module"](lean, name, exports, report)
 assert set(report["modules"]["NineSiteAudit"]["axioms"]) == set(names)
 print("W382_NINE_SITE_KERNEL " + json.dumps(report), flush=True)

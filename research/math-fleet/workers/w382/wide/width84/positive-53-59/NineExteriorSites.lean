@@ -12,7 +12,7 @@ def off55 : Nat := 154742504910672534362390536
 def Missing (s : Nat → Bool) (w : Nat) : Prop :=
   ∀ i < 90, w.testBit i = true → s i = false
 
-/-- Two adjacent four-term progressions force the only common negative literals. -/
+/-- Two adjacent four-term progressions force the two common negative literals inside the twelve exterior sites. -/
 theorem forced {s : Nat → Bool} (free : Free s 90) (known : Known s 90 seed) :
     s 3 = false ∧ s 87 = false := by
   constructor
@@ -24,6 +24,24 @@ theorem forced {s : Nat → Bool} (free : Free s 90) (known : Known s 90 seed) :
     intro bad
     exact free 84 1 (by decide) (by decide) (known 84 (by decide)).2
       (known 85 (by decide)).2 (known 86 (by decide)).2 bad
+
+/-- Every admissible board omits these five sites, including three outside the exterior blocks. -/
+theorem forced_five {s : Nat → Bool} (free : Free s 90) (known : Known s 90 seed) :
+    s 3 = false ∧ s 6 = false ∧ s 82 = false ∧ s 83 = false ∧ s 87 = false := by
+  obtain ⟨off3,off87⟩ := forced free known
+  refine ⟨off3, ?_, ?_, ?_, off87⟩
+  · apply Bool.eq_false_iff.mpr
+    intro present
+    exact free 0 2 (by decide) (by decide) (known 0 (by decide)).2
+      (known 2 (by decide)).2 (known 4 (by decide)).2 present
+  · apply Bool.eq_false_iff.mpr
+    intro present
+    exact free 82 2 (by decide) (by decide) present (known 84 (by decide)).2
+      (known 86 (by decide)).2 (known 88 (by decide)).2
+  · apply Bool.eq_false_iff.mpr
+    intro present
+    exact free 83 1 (by decide) (by decide) present (known 84 (by decide)).2
+      (known 85 (by decide)).2 (known 86 (by decide)).2
 
 /-- The status of site 1 selects exactly one six-bit exterior on each end. -/
 theorem split {s : Nat → Bool} (free : Free s 90) (known : Known s 90 seed) :

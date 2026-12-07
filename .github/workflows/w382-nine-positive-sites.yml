@@ -1,10 +1,10 @@
-name: Verify the two complete exteriors forced by nine positive sites
+name: Verify 156 sharp witnesses and the nine-site exterior classification
 on:
   push:
     branches: [research/math-fleet/w382]
     paths:
       - '.github/workflows/w382-nine-positive-sites.yml'
-      - 'research/math-fleet/workers/w382/wide/width84/positive-53-59/NineExteriorSites.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/positive-53-59/Nine*.lean'
       - 'research/math-fleet/workers/w382/wide/width84/positive-53-59/check-nine.py'
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
-      - name: Compile the endpoint classification and audit its four theorems
+      - name: Check all 156 witnesses, their maximality and the endpoint dichotomy
         run: python -X utf8 -I current/research/math-fleet/workers/w382/wide/width84/positive-53-59/check-nine.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

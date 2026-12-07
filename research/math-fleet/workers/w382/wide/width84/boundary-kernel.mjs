@@ -45,8 +45,8 @@ function boundaryState(a, b) {
   };
 }
 
-/** Search physical boards with a specified exterior and at least 21 points in each half. */
-function searchBoundary(cap, a, b, leftTarget, rightTarget, interior, maxNodes=Infinity) {
+/** Search physical boards with a specified exterior and two exact half populations. */
+function searchBoundary(cap, a, b, leftTarget, rightTarget, interior, maxNodes=Infinity, onWitness=null) {
   const state = boundaryState(a, b);
   const cut = interior ? [6,26,45,65,84] : [0,23,45,68,90];
   const group = p => p<cut[1]?0:p<45?1:p<cut[3]?2:3;
@@ -71,6 +71,20 @@ function searchBoundary(cap, a, b, leftTarget, rightTarget, interior, maxNodes=I
   }
   let nodes=0,leftLeaves=0,found=null,limited=false;
   const room=(filled,avail,pop)=>Math.min(cap[avail],cap[filled|avail]-pop);
+  function checkedSites(groups) {
+    const sites = new Set(outside);
+    for (let g=0; g<4; g++) for (let p=cut[g]; p<cut[g+1]; p++) {
+      if (groups[g] & pick(p)) sites.add(p);
+    }
+    if (state.yes.some(p=>!sites.has(p)) || state.no.some(p=>sites.has(p)) ||
+        [...sites].filter(p=>p<45).length !== leftTarget || sites.size !== leftTarget+rightTarget) {
+      throw Error('witness does not match its boundary or population');
+    }
+    for (let d=1; 3*d<90; d++) for (let p=0; p+3*d<90; p++) {
+      if ([0,1,2,3].every(k=>sites.has(p+k*d))) throw Error('witness contains a progression');
+    }
+    return [...sites].sort((i,j)=>i-j);
+  }
   function visit(y0,y1,y2,y3,f0,f1,f2,f3,p0,p1,p2,p3) {
     nodes++;
     if(nodes>maxNodes){limited=true;return}
@@ -78,7 +92,12 @@ function searchBoundary(cap, a, b, leftTarget, rightTarget, interior, maxNodes=I
     const l=p0+p1,r=p2+p3;
     if(l+room(y0,f0,p0)+room(y1,f1,p1)<needL ||
        r+room(y2,f2,p2)+room(y3,f3,p3)<needR) return;
-    if(l===needL&&r===needR){found=[y0,y1,y2,y3];return}
+    if (l === needL && r === needR) {
+      const witness = checkedSites([y0,y1,y2,y3]);
+      if (onWitness) onWitness(witness);
+      else found = witness;
+      return;
+    }
     if(l===needL){if(f0||f1)leftLeaves++;f0=0;f1=0;}
     if(r===needR){f2=0;f3=0;}
     const g=f0?0:f1?1:f2?2:3, free=g===0?f0:g===1?f1:g===2?f2:f3;
@@ -98,20 +117,6 @@ function searchBoundary(cap, a, b, leftTarget, rightTarget, interior, maxNodes=I
     visit(y0,y1,y2,y3,f0,f1,f2,f3,p0,p1,p2,p3);
   }
   visit(...selected,...open,...qty);
-  if (found) {
-    const sites = new Set(outside);
-    for (let g=0; g<4; g++) for (let p=cut[g]; p<cut[g+1]; p++) {
-      if (found[g] & pick(p)) sites.add(p);
-    }
-    if (state.yes.some(p=>!sites.has(p)) || state.no.some(p=>sites.has(p)) ||
-        [...sites].filter(p=>p<45).length !== leftTarget || sites.size !== leftTarget+rightTarget) {
-      throw Error('witness does not match its boundary or population');
-    }
-    for (let d=1; 3*d<90; d++) for (let p=0; p+3*d<90; p++) {
-      if ([0,1,2,3].every(k=>sites.has(p+k*d))) throw Error('witness contains a progression');
-    }
-    found = [...sites].sort((i,j)=>i-j);
-  }
   return {a,b,leftTarget,rightTarget,nodes,leftLeaves,found,complete:!limited};
 }
 
