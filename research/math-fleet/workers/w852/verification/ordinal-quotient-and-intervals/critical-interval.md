@@ -1,0 +1,152 @@
+# Propagation beyond a negative principal ordinal
+
+For every positive additively principal κ and all β in [κ, κ·ω^ω), positivity at β implies positivity at κ. This applies in universe zero to the actual ordinal κ=ω₁^(ω+2) from the Erdős–Hajnal–Milner boundary question. Its truth value is left open. The implication has no cofinality assumption and does not require any extra set-theoretic axiom.
+
+The finite-prefix argument reflects positivity through finite multiples using a terminal copy. At the omega multiple it places copies of an arbitrary rayless graph in independent rows. If all row sections of an independent set had individual type below κ, their countable lexicographic sum would have type at most κ. A full independent set at κ·ω therefore supplies a full independent row at κ. Repeated application and the ordinal logarithm give the full half-open interval.
+
+The public Lean 4.36.0 checker compiled all new proof bodies and the supporting donor lemmas used in this argument. The eight deprecations are the previously documented historical donor references. Across all five requested declarations only propext, Classical.choice and Quot.sound appear. The repository-pinned check is queued independently. Source SHA-256 22196cefd0469bc974493fcc11925ece3b6a7eba376623cc15d07fa5da8b9c3b.
+
+```text
+
+  - generic "mathlib-stable.lean:809:0   ":
+    - text: mathlib-stable.lean:809:0
+    - generic "Updating ...": 
+    - generic "Pin state to top": 
+    - generic "Pause state": 
+  - generic: 
+  - text:  No info found.
+  - generic "All Messages (  8  5)  " [active]:
+    - text: All Messages (
+    - generic: 
+    - text: "8"
+    - generic: 
+    - text: 5)
+    - generic "Sort by message location": 
+    - generic "Pause 'All Messages'": 
+  - generic "mathlib-stable.lean:808:0 ":
+    - text: mathlib-stable.lean:808:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.ehm_boundary_of_positive_in_interval' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:807:0 ":
+    - text: mathlib-stable.lean:807:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.at_principal_of_at_interval' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:780:0 ":
+    - text: mathlib-stable.lean:780:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.at_omega_power_of_at_interval' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:762:0 ":
+    - text: mathlib-stable.lean:762:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.at_omega_power_of_at_finite_interval' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:761:0 ":
+    - text: mathlib-stable.lean:761:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.at_principal_of_at_between' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:89:50 ":
+    - text: mathlib-stable.lean:89:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:89:38 ":
+    - text: mathlib-stable.lean:89:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:85:50 ":
+    - text: mathlib-stable.lean:85:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:85:38 ":
+    - text: mathlib-stable.lean:85:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:80:50 ":
+    - text: mathlib-stable.lean:80:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:80:38 ":
+    - text: mathlib-stable.lean:80:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:50 ":
+    - text: mathlib-stable.lean:74:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:38 ":
+    - text: mathlib-stable.lean:74:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - button "Restart File":
+    - generic: Restart File
+- alert
+- alert
+```

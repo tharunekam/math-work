@@ -48,7 +48,45 @@ theorem at_omega_power_of_at_finite_interval (ξ : Ordinal.{0}) (n : ℕ)
         (Ordinal.isPrincipal_add_omega0_opow (ξ + n)) (le_of_not_ge lower) hi' good
       exact ih (Ordinal.opow_le_opow_right Ordinal.omega0_pos (le_self_add)) le_rfl transfer
 
+/-- A negative instance at any omega power propagates throughout an entire
+half-open interval, up to the next limit of the finite exponent increments. -/
+theorem at_omega_power_of_at_interval (ξ β : Ordinal.{0}) (lo : ω ^ ξ ≤ β)
+    (hi : β < ω ^ (ξ + ω)) (good : HasPathOrIndepSetOfType β) :
+    HasPathOrIndepSetOfType (ω ^ ξ) := by
+  have nz : β ≠ 0 := ((Ordinal.opow_pos ξ Ordinal.omega0_pos).trans_le lo).ne'
+  have logarithm := (Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 nz).mp hi
+  obtain ⟨d, finite, larger⟩ :=
+    (Ordinal.lt_add_iff_of_isSuccLimit Ordinal.isSuccLimit_omega0).mp logarithm
+  obtain ⟨n, rfl⟩ := Ordinal.lt_omega0.mp finite
+  exact at_omega_power_of_at_finite_interval ξ n lo
+    ((Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 nz).mpr larger).le good
+
+/-- A negative graph at an additively principal κ yields negative instances
+throughout [κ, κ·ω^ω), even when κ has countable cofinality. -/
+theorem at_principal_of_at_interval {κ β : Ordinal.{0}} (nz : κ ≠ 0)
+    (closed : Ordinal.IsPrincipal (· + ·) κ) (lo : κ ≤ β)
+    (hi : β < κ * ω ^ (ω : Ordinal.{0})) (good : HasPathOrIndepSetOfType β) :
+    HasPathOrIndepSetOfType κ := by
+  obtain z | ⟨ξ, eq⟩ := Ordinal.isPrincipal_add_iff_zero_or_omega0_opow.mp closed
+  · exact (nz z).elim
+  · rw [← eq] at lo hi ⊢
+    rw [← Ordinal.opow_add] at hi
+    exact at_omega_power_of_at_interval ξ β lo hi good
+
+/-- At the Erdős–Hajnal–Milner boundary, any positive ordinal in this entire
+interval implies a positive answer at the boundary itself. -/
+theorem ehm_boundary_of_positive_in_interval (β : Ordinal.{0})
+    (lo : (ω_ 1) ^ (ω + 2) ≤ β) (hi : β < (ω_ 1) ^ (ω + 2) * ω ^ (ω : Ordinal.{0}))
+    (good : HasPathOrIndepSetOfType β) : HasPathOrIndepSetOfType.{0} ((ω_ 1) ^ (ω + 2)) := by
+  have base : Ordinal.IsPrincipal (· + ·) (ω_ 1 : Ordinal.{0}) := by
+    simpa using Ordinal.isPrincipal_add_ord (Cardinal.aleph0_le_aleph (1 : Ordinal.{0}))
+  exact at_principal_of_at_interval (Ordinal.opow_pos _ (Ordinal.omega_pos 1)).ne'
+    (Ordinal.isPrincipal_add_opow_of_isPrincipal_add base _) lo hi good
+
 end OrdinalRay
 
 #print axioms OrdinalRay.at_principal_of_at_between
 #print axioms OrdinalRay.at_omega_power_of_at_finite_interval
+#print axioms OrdinalRay.at_omega_power_of_at_interval
+#print axioms OrdinalRay.at_principal_of_at_interval
+#print axioms OrdinalRay.ehm_boundary_of_positive_in_interval
