@@ -1,0 +1,11 @@
+# Joint Fibonacci residue counts for ordinary phases 2 and 4
+
+A point [a,b,r,c] gives the counts for both ordinary Fibonacci phases at the same residue r and the same fixed squared-index class c. For each phase and coordinate mask, the table retains every coordinatewise undominated pair (a,b), together with one realizing residue and class. For any nonnegative weights u,v the maximum of ua+vb over this table is exact.
+
+For period prime 185641 and all coordinates 7,13,17 free, squared-index phase 1 has exactly three undominated pairs, (31,14), (28,30) and (20,36). The previous inequalities A≤31, B≤36 and A+B≤58 allow 2A+B=89. The attainable maximum is 86. At phase 0 the corresponding bounds are 106 and 94. Across this prime's 42 combinations of phase and mask, 40 improve in at least one coprime direction (u,v) with weights 1 through 8.
+
+The seven-prime file has 294 frontiers and 1,350 undominated pairs. In the 43 coprime positive directions with both entries at most 8, 144 frontiers improve and 5,250 of 12,642 directional comparisons are strict. The prior left, right and combined maxima are recovered exactly in every row. The per-prime counts and the directional comparison totals are in joint-and-cross-phase-summary.json. All mode-1 primes have a single maximal pair of equal coordinates. Indeed modulo period 2D, the two ordinary progressions 6s+2 and 6s+4 each enumerate every even class when gcd(D,3)=1.
+
+For several covering primes sharing one coordinate support, sums of per-prime support functions bound the unions of the forbidden tuples. The downward closed convex hulls may be added before evaluating an affine loss. In applying the bounds the two counts for a prime must have the same residue and fixed class. The full six-coordinate matching problem has further compatibility constraints.
+
+Run `node replay-joint-frontiers.js seven-joint-frontiers.json`. The first enumeration uses modular fast doubling and groups by residue, and the second uses a forward Fibonacci recurrence and groups by complementary class. The recorded integer witnesses are reproduced in the residue-grouped enumeration. Each row uses its certified Fibonacci period. See the independent three-cap dataset in seven-prime-fibers.json for the previous bounds.
