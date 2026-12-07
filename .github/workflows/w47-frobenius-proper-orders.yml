@@ -1,0 +1,126 @@
+name: Verify synchronized Frobenius descent and proper-cofactor theorems
+on:
+  push:
+    branches: [verification/w47-frobenius-proper-orders-20261207]
+    paths: ['.github/workflows/w47-frobenius-proper-orders.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the stock checker's GNU commands
+        run: |
+          set -euo pipefail
+          for formula in coreutils zstd jq; do
+            brew list --versions "$formula" >/dev/null 2>&1 || brew install "$formula"
+          done
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          test "$(uname -m)" = x86_64
+          sw_vers
+      - name: Initialize verification records
+        run: mkdir -p results
+      - name: Restore and verify the pinned native compiler and formal workspace
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst -o "$archive"
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | sha256sum -c - | tee results/archive.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          toolchain="$RUNNER_TEMP/lean-4.33.1-darwin"
+          test -x "$toolchain/bin/lean"
+          export PATH="$toolchain/bin:$PATH"
+          echo "$toolchain/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          df -h "$RUNNER_TEMP" | tee results/disk.txt
+          success=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then success=1; break; fi
+            tail -20 results/cache.log
+            sleep 10
+          done
+          test "$success" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check out the separate W47 algebra source
+        if: success()
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: abd082d897df99d69424cfcd3db12d9771bdf90d
+          path: w47-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/FrobeniusDescent.lean
+      - name: Check out the separate E1052 cofactor source
+        if: success()
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: ede01925bf0991d5f66edc13710dc1ea89ee9d0d
+          path: cofactor-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/ProperSourceWindow.lean
+      - name: Check both original files and their exported axioms
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          combined=0
+          for id in W47 E1052; do
+            out="$root/results/$id"
+            mkdir -p "$out"
+            if test "$id" = W47; then
+              repo=w47-source
+              source=research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/FrobeniusDescent.lean
+              commit=abd082d897df99d69424cfcd3db12d9771bdf90d
+              expected=7
+            else
+              repo=cofactor-source
+              source=research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/ProperSourceWindow.lean
+              commit=ede01925bf0991d5f66edc13710dc1ea89ee9d0d
+              expected=3
+            fi
+            test "$(git -C "$repo" rev-parse HEAD)" = "$commit"
+            printf '%s\n' "$commit" >"$out/commit.txt"
+            git -C "$repo" rev-parse "HEAD:$source" >"$out/source-blob.txt"
+            cp "$repo/$source" "$out/Original.lean"
+            sha256sum "$out/Original.lean" > "$out/source-sha256.txt"
+            cp "$out/Original.lean" "$out/Audit.lean"
+            if test "$id" = W47; then
+              for thm in map_orbitPolynomial eval_orbitPolynomial_eq_zero common_exponent_of_stable_product order_of_prime_geometric_sum order_of_witness_product common_exponent_of_integer_descent synchronized_witness_product; do
+                printf '\n#print axioms A154258.FrobeniusDescent.%s\n' "$thm" >>"$out/Audit.lean"
+              done
+            fi
+            for src in Original Audit; do
+              printf 'lake env lean -j1 %s/%s.lean\n' "$out" "$src" >"$out/$src-command.txt"
+              code=0
+              (cd formal && /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' timeout -k 20s 1800s lake env lean -j1 "$out/$src.lean") >"$out/$src-stdout.txt" 2>"$out/$src-stderr.txt" || code=$?
+              printf '%s\n' "$code" >"$out/$src-exit.txt"
+              cat "$out/$src-stdout.txt" "$out/$src-stderr.txt"
+              if test "$code" != 0 || grep -E 'warning:|error:|sorryAx' "$out/$src-stdout.txt" "$out/$src-stderr.txt"; then combined=1; fi
+            done
+            python3 -I -c 'import pathlib,re,sys; s=pathlib.Path(sys.argv[1]).read_text(); groups=re.findall(r"depends on axioms: \[(.*?)\]",s); used={x.strip() for g in groups for x in g.split(",") if x.strip()}; print(sorted(used)); assert len(groups)+s.count("does not depend on any axioms")==int(sys.argv[2]); assert used<={"Classical.choice","propext","Quot.sound"}' "$out/Audit-stdout.txt" "$expected" >"$out/axioms.txt" || combined=1
+          done
+          test "$combined" = 0
+      - name: Preserve exact versions, commands, sources and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synchronized-descent-proper-cofactors-${{ github.sha }}
+          path: results/
+          retention-days: 30
