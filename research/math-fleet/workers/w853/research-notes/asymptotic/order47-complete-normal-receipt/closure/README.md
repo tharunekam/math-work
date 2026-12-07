@@ -1,0 +1,5 @@
+# Order 47
+
+The identity minimizes the path-distance permanent among all 5502622159812088949850305428800254892961651752960000000000 permutations of the 46 positive distances. Every nonidentity permutation has positive even squared displacement. The original finite calculations cover each of the 62 even energies from 2 through 124. The capacity and reflection inequalities cover every even energy from 126 upwards. This is the order-47 instance of A085807; other matrix orders are separate.
+
+Run `node run.js` to check the complete union and independent energy-36 prefix cardinalities. Run `node run.js --full` or `node run.js --full-inputs` for every original-source computation. For hosted jobs, `node shard.js --list` prints the disjoint execution tasks, and `node shard.js energy-34` runs the complete original-input energy-34 proof. Inside energy-36, `node replay-case.js` lists the independent prefix shards and `node replay-case.js p2-4 --full-inputs` checks one. Run the top-level `node run.js` after all shards to reconcile them.

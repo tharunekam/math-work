@@ -1,0 +1,1 @@
+'use strict';const assert=require('node:assert/strict'),n=require('./production/high/initial/spectral.json');require('./upstream-order48/scale').verifyScale(n);const r=require('./signed-gram').verify(n);assert.deepEqual(r,require('./gram.json'));console.log(JSON.stringify({n:n.n,forms:r.length}));

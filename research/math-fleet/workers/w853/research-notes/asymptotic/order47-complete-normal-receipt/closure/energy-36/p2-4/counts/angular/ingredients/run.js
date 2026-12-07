@@ -1,0 +1,1 @@
+'use strict';const a=require('node:assert/strict'),u=require('./helper/load'),s=require('./scope.json');a.deepEqual(u.prepare(__dirname,s).calculated(),require('./components.json'));console.log(JSON.stringify(s));
