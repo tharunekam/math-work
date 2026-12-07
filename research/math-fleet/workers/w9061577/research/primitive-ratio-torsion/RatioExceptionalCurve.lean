@@ -8,7 +8,8 @@ theorem cover (D w q : ℚ) (h : w^3+(1-3*w)*q-D*q^2=0) :
 
 theorem spread (D u v : ℚ) (h : u+v ≠ 0) :
     4*(D^2*((u^3+v^3)/(u+v)^3))-D^2=3*(D*(u-v)/(u+v))^2 := by
-  field_simp [h] <;> ring
+  field_simp [h]
+  ring
 
 theorem quartic (D X Y S : ℚ)
     (h : Y^2+3*X*Y-D*Y=X^3) (hs : 3*S^2=4*Y-D^2) :
