@@ -1,0 +1,98 @@
+name: W117 retained original proofs on the 33 remaining local guards and the previous four-red root
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-retained-local33.yml']
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 310
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 731ecaf2a52e36c4e344573520af60504ff30ef6
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/ranked_original.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/edge_order.cjs
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/plans.cjs
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/broad_driver.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/verify_ordinal.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/verify_source.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/collect.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/allocations.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-local-33/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/retained-original/frontier_source.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/retained-original/resume_partial.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0e7a7e9533adba39912e029481cc1165fa9cf616
+          path: roster
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+      - name: Verify and archive all completed source witnesses and every bounded prefix
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          test "$GITHUB_SHA" = "731ecaf2a52e36c4e344573520af60504ff30ef6"
+          root="$PWD"
+          packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211"
+          cp "$packet"/retained-original/{frontier_source.c,resume_partial.py} "$packet/"
+          cp "$packet"/hosted-local-33/{continue.py,local-33.json} "$packet/"
+          python3 "$packet/continue.py" "$root/roster/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json" "$root/signed" "$LANE" 6
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-retained-local33-${{ matrix.lane }}
+          path: signed/checked/
+  direct-four:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 731ecaf2a52e36c4e344573520af60504ff30ef6
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/four-reductions/source-continuation/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          path: cadical
+          persist-credentials: false
+      - name: Reuse checked first- and second-stage learned clauses on the four-red source
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "731ecaf2a52e36c4e344573520af60504ff30ef6"
+          test "$(git -C cadical rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          (cd cadical && ./configure && make -j2)
+          p="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/four-reductions/source-continuation"
+          python3 "$p/run_signed_rup.py" "$p" "$PWD/cadical/build/cadical" "$PWD/stages" "$p/four-166-input.json" "$PWD/evidence" four-166
+          if python3 -c 'import json; exit(0 if json.load(open("evidence/four-166.json"))["complete"] else 1)'; then
+            exit 0
+          fi
+          python3 "$p/continue_signed_rup.py" "$PWD/stages/four-166" "$PWD/cadical/build/cadical" "$PWD/evidence" --cap 1250000
+          if python3 -c 'import json; exit(0 if json.load(open("evidence/four-166-third.json"))["complete"] else 1)'; then
+            exit 0
+          fi
+          tar -C stages/four-166 -czf evidence/checked-continuation-inputs.tar.gz original-plus-guard.cnf first.lrat first.log second.lrat second.log third.lrat third.log restart.json third-warm.json resumed.cnf third-input.cnf
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-four-red-source
+          path: evidence/
