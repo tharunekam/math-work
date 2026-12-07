@@ -39,3 +39,14 @@ $$\#\{0\le n<N:D(T(n))\text{ is triangular}\}\ll N\exp(-c\sqrt{\log N}).$$
 To transfer the Fourier estimate, write $t=2n+1$ and partition by the leading digit and decimal length of $T(n)$. On the resulting $O(\log N)$ intervals the phase $e(h[D(T(n))-F(t^2)]/m)$ is constant. Detect odd $t$ by two linear twists. Prefix endpoints $t<\sqrt N$ cost at most $O(\sqrt N)$ apiece; at larger endpoints use the claim with $a$ reduced by a constant factor. Thus the canonical sums for $0<h<m$, $w(m)\le a'\sqrt\nu$, are $O(N(\log N)10^{-b'\nu/w(m)})$ with $b'>0$.
 
 Choose primes $p\in[P,2P]$ for $P=10^{u\sqrt\nu}$ and sufficiently small fixed $u>0$. For distinct such primes $p,q$, the periodic function $z\mapsto(\frac{8z+1}{p})(\frac{8z+1}{q})$ has mean zero by CRT and Fourier $\ell^1$ norm at most $\sqrt{pq}$. Apply the canonical bound with $m=pq$ to obtain correlation $O(N10^{-c_1\sqrt\nu})$ for some $c_1>0$ after choosing $u$ small compared to $a',\sqrt{b'}$. There are $K\asymp P/\log P$ such primes. For a true triangular output, $8D+1$ is a positive square and is at most $O(N^2)$; at most $O(\log N/\log P)$ of these primes divide it. The sum of its Legendre symbols over the chosen primes is at least $K/2$ for large $N$. Expand the second moment. The diagonal contributes at most $NK$, and the $K(K-1)$ off-diagonal terms each satisfy the preceding correlation bound. Dividing by $K^2/4$ yields the claimed result.
+
+## Uniformity for nearby triangles
+
+The bound is uniform under every integer translation of the output of polynomial size. Fix A>0 and let |v|≤N^A. In the character argument replace 8D+1 by 8(D+v)+1. Translation permutes the residues modulo pq and changes each Fourier coefficient only by a unit phase. Its mean remains zero and its Fourier coefficient norm has the same bound. Whenever D+v is a triangular integer, the new discriminant is a positive square at most O(N²+N^A), so at most O_A(log N/log P) of the chosen primes divide it. The diagonal second-moment bound is unchanged. Thus the count of n<N such that D(T(n))+v is triangular is O_A(N exp(−c√log N)), with one bound for all these v.
+
+In particular there are constants c₁,c₂>0 such that
+
+    #{n<N : min_{j≥0} |D(T(n))−T(j)| ≤ exp(c₁√log N)}
+         ≪ N exp(−c₂√log N).
+
+Sum the uniform bound over the integers |v|≤exp(c₁√log N), choosing c₁<c and decreasing c₂ to absorb the fixed factor. The exceptional set includes every exact hit. This almost-everywhere assertion complements the pointwise [growing exclusions on specified rational bands](RATIONAL-MOVING-INTERVALS.md).
