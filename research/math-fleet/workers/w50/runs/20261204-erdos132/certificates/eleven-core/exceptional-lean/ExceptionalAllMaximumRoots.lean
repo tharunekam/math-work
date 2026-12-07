@@ -1,0 +1,27 @@
+import ExceptionalSix5359
+import ExceptionalSix5364
+import ExceptionalSix5370
+import ExceptionalSix5373
+import ExceptionalSix5401
+import ExceptionalSix5420
+import ExceptionalSix5428
+import ExceptionalSix5445
+import ExceptionalSix5450
+import ExceptionalSix5453
+import ExceptionalSix5469
+import ExceptionalSeven5471
+import ExceptionalSeven5483
+
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5359
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5364
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5370
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5373
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5401
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5420
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5428
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5445
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5450
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5453
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5469
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5471
+#print axioms Erdos132.FieldTables.Exceptional.maximum_excluded_5483

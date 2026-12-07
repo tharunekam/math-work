@@ -16,8 +16,7 @@ private theorem base_slot (w : Nat) (stars : List Nat) (l : Nat)
     (Diagram.mk 6 w stars l).edge i.val j.val=old w i j := by
   have h : i.val≤j.val := lt.le
   simp only [Diagram.edge,smallEdge,Leaves.digit,slot,old,
-    min_eq_left h,max_eq_right h,j.isLt,if_true]
-  rfl
+    min_eq_left h,max_eq_right h,j.isLt,if_true] <;> rfl
 
 private theorem two_spoke (w a b : Nat) (l : Fin 5) (i : Fin 6) (j : Fin 2) :
     (pair w a b l).edge i.val (6+j.val)=Leaves.digit 3 (![a,b] j) i.val := by
