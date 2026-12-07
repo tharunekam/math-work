@@ -34,3 +34,37 @@ With arbitrary finitely many coefficients and \(\sum|c_i|^2=1\), the best unifor
 Each contraction of \(M\) has norm at most \(\|M\|_{\rm HS}\); the right-hand side is bounded by \(|b|^2+2|b|\|M\|_{\rm HS}+3\|M\|_{\rm HS}^2\), whose maximum normalized quotient is \(2+\sqrt2\). For sharpness take \(m\) sites with \(c_i=m^{-1/2}\) and let \(M\) be a scalar multiple \(t\) of the constant off-diagonal matrix of Hilbert–Schmidt norm one. Both contractions approach \(tc\) in norm for fixed real \(t\), and the last sum approaches \(t^2\). Optimizing \(b,t\ge0\) in the limit realizes the upper constant. Arbitrarily large finite \(B_3\) rows exist. The lower universal constant for arbitrarily many directions is left open here; the two-site formula determines the exact answer for two directions.
 
 The native checker enumerates all outside slices, adjacency steps, and central principal embeddings on ordinary examples of orders three, five and seven. The path formula and the universal extremal constant are proved on paper.
+
+## All orders: finite sharp universal upper constant
+
+For every \(s\), the least universal upper constant for normalized \(f\) is the largest eigenvalue of the \((s+1)\)-by-\((s+1)\) symmetric matrix with diagonal \(2k+1\), \(k=0,\ldots,s\), and successive off-diagonal entries \(1,2,\ldots,s\). Equivalently it is the largest root of the ordinary Laguerre polynomial \(L_{s+1}\). This refines the elementary \(s=1\) computation above.
+
+Work in the independent-phase model. Decompose the polynomial \(P=\sum_{k=0}^s P_k\) by exact positive mass \(k\) of its formal monomial and hence also its exact negative mass. Multiplication by \(f\) sends a term of \(P_k\) to either positive mass \(k+1\) or \(k\), according to whether the chosen positive coordinate cancels a negative occurrence. The first map has operator norm at most \(\sqrt{k+1}\): for each output, the positive site used must be among at most \(k+1\) distinct sites of positive multiplicity. Apply Cauchy–Schwarz with this count at the output, then sum over inputs, using \(\sum_a |c_a|^2=1\). The cancellation map has norm at most \(\sqrt k\): at each output apply Cauchy–Schwarz with the factor \(\sum_a |c_a|^2\le1\) over candidate incoming indices. Each input can then reappear at most \(k\) times since a negative site of the input must have cancelled. This proof includes repeated sites and does not presume identical phase coefficients.
+
+Writing \(t_k=\|P_k\|_2,\ t_{s+1}=0\), orthogonality of output layers and the triangle inequality within a layer give
+\[
+ \|fP\|_2^2\le\sum_{r=1}^{s+1}r(t_{r-1}+t_r)^2,\qquad \|P\|_2^2=\sum_{k=0}^s t_k^2 .
+\]
+The matrix of the first quadratic form is the displayed Jacobi matrix. Its largest eigenvalue is at most \(4s+2\) by row sums.
+
+For sharpness take \(c_a=m^{-1/2}\) on \(m\) different sites and \(P=q(|f|^2)\) for a real polynomial of degree at most \(s\), which is supported on \(sE-sE\) by padding. In the model of independent phases the first \(2s+1\) moments of \(|f|^2\) tend to \(j!\) at moment degree \(j\): distinct selected sites supply the leading \(j!\) term after normalization and repetitions cost \(O_j(1/m)\). Hence the tested Rayleigh quotient tends to
+\[
+ \int_0^\infty x |q(x)|^2 e^{-x}dx\ \big/\ \int_0^\infty |q(x)|^2 e^{-x}dx .
+\]
+In the orthonormal basis \((-1)^jL_j(x)\), \(0\le j\le s\), multiplication by \(x\) compressed to this polynomial space has exactly the displayed Jacobi matrix, by the ordinary Laguerre three-term recurrence. Alternatively the finite matrix and moment integrals may be checked directly from \(L_j(x)=\sum_{i=0}^j(-1)^i {j\choose i}x^i/i!\) and \(\int x^r e^{-x}dx=r!\) on \([0,\infty)\). Choosing \(q\) from a largest-eigenvalue eigenvector gives sharpness. The finite physical comparisons require just \(B_{2s+1}\), by the exact transfer in the companion note.
+
+## Explicit reverse estimate
+
+Uniformly in the number of sites the lower constant is at least
+\[
+ \frac{1-\gamma}{1+\gamma}=\tan^2\!\left(\frac{\pi}{4s+4}\right),\qquad
+ \gamma=\cos\!\left(\frac{\pi}{2s+2}\right).
+\]
+The exact two-site example gives the upper bound \(1-\gamma\) on the best universal lower constant. In particular the order \(s^{-2}\) is sharp.
+
+Fix any bipartition \(E=I\sqcup J\) in the independent model, and rotate every phase in \(I\) simultaneously by \(e(t)\). The scalar polynomial \(P\) in \(e(t)\) has exponents in \([-s,s]\); the linear form becomes \(f_J+e(t) f_I\). The one-dimensional tridiagonal path calculation gives, conditionally in all the original phases,
+\[
+ \int_{\mathbb T}|(f_J+e(t)f_I)P_t|^2dt
+ \ \ge (1-\gamma)(|f_J|^2+|f_I|^2)\int_{\mathbb T}|P_t|^2dt .
+\]
+Here \(|f_J|,|f_I|\) are unchanged by the rotation. Integration over the original independent phases therefore gives the same inequality with right side \((1-\gamma)\mathbb E[(|f_J|^2+|f_I|^2)|P|^2]\). Choose the bipartition by fair independent coin flips on the sites. At fixed phases its expected \(|f_J|^2+|f_I|^2\) is \((|f|^2+1)/2\), since off-diagonal pairs have probability \(1/2\) of remaining together. Rearrangement yields the stated estimate, including the explicit constant.
