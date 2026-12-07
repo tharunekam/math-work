@@ -1,0 +1,9 @@
+# Fixed logarithmic overhead for both Jacobsthal functions
+
+For a natural-valued function f put P(f) if some integers A,K satisfy f(k)≤k(1+⌊log₂ k⌋)^A for every k≥K. The new source targets the unconditional equivalence P(Erdos687.Y) ↔ P(Erdos970.jacobsthalFunction) on the actual catalog definitions. Because 1+⌊log₂ k⌋ is comparable to the natural logarithm for large k, and an additional logarithm absorbs a fixed positive multiplicative constant, P(f) is equivalent to a bound O(k(log k)^C) for some fixed real C. This result compares two open estimates. It does not prove either estimate or the full explicit Θ growth of Y.
+
+The earlier accepted near-linear comparison, math-work PR 378 and run 47674443334, compares the weaker property O(k^(1+ε)) for every ε>0. Its finite theorem jacobsthal_on_power_grid allowed the grid exponent r to vary. We use that same checked theorem with a different choice of grid.
+
+Given an exponent A for Y, put n=1+⌊log₂ k⌋, D=4(A+1), t=n^D, and let r be the smallest nonnegative integer with k≤t^r. Eventually n≥max(100,D). Then r≤n, t^r≤kt, and 8(r+6)<t. At the sampled cutoff z=t^(r+6) the binary digit count is ≤n^4: indeed n≤2^n, so log₂ z≤nD(r+6)≤2n³. Therefore (1+⌊log₂ z⌋)^A≤n^(4A)≤t. The hypothesis gives Y(z)≤z t=t^(r+7). The registered finite grid theorem now yields h(k)≤t^(r+7)+1≤k n^(8D+1). Conversely Y(k)<h(k) follows from the previously checked primorial comparison and π(k)≤k.
+
+The resulting exponent 8D+1 is deliberately coarse. The earlier asymptotic packing arguments give much tighter conditional exponents using additional sieve inputs. This formal route needs only the already registered Mathlib elementary Chebyshev argument and integer arithmetic. The source contains no custom axioms, placeholders, or native_decide. Its separate native 4.33.1 gate is pending; the previous run accepted its five imported local dependencies, not these three new declarations.
