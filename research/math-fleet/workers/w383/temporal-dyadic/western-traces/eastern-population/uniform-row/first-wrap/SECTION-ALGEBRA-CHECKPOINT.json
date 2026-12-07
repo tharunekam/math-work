@@ -1,0 +1,91 @@
+{
+  "status": "NATIVE_KERNEL_ACCEPTED",
+  "registered_parent": "Rule30.centerColumn_frequency_half",
+  "scope": "Boolean degree and exact truth-table properties of the two-track return section for every positive lag. The density of the singleton center is open.",
+  "modules": {
+    "BooleanCubeParity": {
+      "source": "prelude\nimport Init.Omega\n\nnamespace Rule30BooleanCube\nabbrev Bits := Nat→Bool\nabbrev Obs := Bits→Bool\n\ndef flip (v : Bits) (j : Nat) : Bits := fun i=>if i=j then !v i else v i\n\ntheorem commute (v : Bits) (j k : Nat) : flip (flip v j) k=flip (flip v k) j := by\n  by_cases eq:j=k\n  · subst k;rfl\n  · funext i\n    by_cases a:i=j\n    · subst i;simp [flip,eq]\n    · by_cases b:i=k\n      · subst i;simp [flip,Ne.symm eq]\n      · simp [flip,a,b]\n\ndef diff (F : Obs) (j : Nat) : Obs := fun v=>F v ^^ F (flip v j)\n\ndef cube (j : Nat) : Nat→Obs→Obs\n  | 0,F=>F\n  | n+1,F=>cube j n (diff F (j+n))\n\nprivate theorem rearrange (a b c d : Bool) :\n    ((a ^^ b) ^^ (c ^^ d))=((a ^^ c) ^^ (b ^^ d)) := by\n  cases a <;> cases b <;> cases c <;> cases d <;> rfl\n\ntheorem linear (j n : Nat) (F G : Obs) :\n    cube j n (fun v=>F v ^^ G v)=(fun v=>cube j n F v ^^ cube j n G v) := by\n  induction n generalizing F G with\n  | zero=>rfl\n  | succ n ih=>\n    rw [cube]\n    have h:diff (fun v=>F v ^^ G v) (j+n)=\n      (fun v=>diff F (j+n) v ^^ diff G (j+n) v):=by\n      funext v;exact rearrange _ _ _ _\n    rw [h,ih]\n    rfl\n\ntheorem unused_first (j n : Nat) (F : Obs) (skip : ∀v,F (flip v j)=F v) :\n    cube j (n+1) F=(fun _=>false) := by\n  induction n generalizing F with\n  | zero=>\n    funext v\n    change (F v ^^ F (flip v j))=false\n    rw [skip];cases F v <;> rfl\n  | succ n ih=>\n    apply ih (diff F (j+(n+1)))\n    intro v;unfold diff\n    rw [commute,skip,skip]\n\ntheorem complement (j n : Nat) (F : Obs) : cube j (n+1) (fun v=> !F v)=cube j (n+1) F := by\n  have eq:(fun v=> !F v)=(fun v=>true ^^ F v):=by funext v;cases F v <;> rfl\n  rw [eq,linear j _ (fun _=>true) F,unused_first j n (fun _=>true) (fun _=>rfl)]\n  funext v;cases cube j (n+1) F v <;> rfl\n\nend Rule30BooleanCube\n#print axioms Rule30BooleanCube.linear\n#print axioms Rule30BooleanCube.unused_first\n#print axioms Rule30BooleanCube.complement\n",
+      "receipt": {
+        "name": "BooleanCubeParity",
+        "source_sha256": "4e48ee6164985d46354116e757a531a9ab89f33519c51c36920ce063db223280",
+        "argv": [
+          "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-M550",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/w383-1439/wrap/objects/BooleanCubeParity.olean",
+          "BooleanCubeParity.lean"
+        ],
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "exit": 0,
+        "stdout": "'Rule30BooleanCube.linear' depends on axioms: [Quot.sound]\n'Rule30BooleanCube.unused_first' depends on axioms: [propext, Quot.sound]\n'Rule30BooleanCube.complement' depends on axioms: [propext, Quot.sound]\n",
+        "elapsed": 5.775
+      }
+    },
+    "SectionAlgebra": {
+      "source": "prelude\nimport BooleanCubeParity\n\nnamespace Rule30SectionAlgebra\nopen Rule30BooleanCube (Bits Obs flip diff cube)\n\n/-- A triangular first/second Boolean track, with the second bit initially free at each site. -/\nstructure Rule (A B : Nat→Nat→Obs) : Prop where\n  a0 : ∀ i v,A 0 i v=false\n  b0 : ∀ i v,B 0 i v=v i\n  leftA : ∀ t v,A (t+1) 0 v=A t 0 v\n  leftB : ∀ t v,B (t+1) 0 v=B t 0 v\n  stepA : ∀ t i v,A (t+1) (i+1) v=(A t (i+1) v ^^ (B t i v || A t i v))\n  stepB : ∀ t i v,B (t+1) (i+1) v=(B t (i+1) v ^^ (A (t+1) (i+1) v || B t i v))\n\nvariable {A B : Nat→Nat→Obs} (law : Rule A B)\ninclude law\n\nprivate theorem before (v : Bits) (t i k : Nat) (lt:i<k) :\n    A t i (flip v k)=A t i v ∧ B t i (flip v k)=B t i v := by\n  induction t generalizing i with\n  | zero=>simp [law.a0,law.b0,Rule30BooleanCube.flip,show i≠k by omega]\n  | succ t ih=>\n    cases i with\n    | zero=>simpa only [law.leftA,law.leftB] using ih 0 lt\n    | succ i=>\n      have old:=ih (i+1) lt\n      have src:=ih i (by omega)\n      have a:A (t+1) (i+1) (flip v k)=A (t+1) (i+1) v:=by\n        rw [law.stepA,law.stepA,old.1,src.1,src.2]\n      exact ⟨a,by rw [law.stepB,law.stepB,old.2,a,src.2]⟩\n\ntheorem directed (v : Bits) (t i : Nat) :\n    A t i (flip v i)=A t i v ∧ B t i (flip v i)= !(B t i v) := by\n  induction t with\n  | zero=>simp [law.a0,law.b0,Rule30BooleanCube.flip]\n  | succ t ih=>\n    cases i with\n    | zero=>\n      simpa only [law.leftA,law.leftB] using ih\n    | succ i=>\n      have prior:=before law v t i (i+1) (by omega)\n      have a:A (t+1) (i+1) (flip v (i+1))=A (t+1) (i+1) v:=by\n        rw [law.stepA,law.stepA,ih.1,prior.1,prior.2]\n      refine ⟨a,?_⟩\n      rw [law.stepB,law.stepB,ih.2,a,prior.2]\n      cases B t (i+1) v <;> cases A (t+1) (i+1) v <;> cases B t i v <;> rfl\n\nprivate theorem far (v : Bits) (t i j : Nat) (lt : j+t<i) :\n    A t i (flip v j)=A t i v ∧ B t i (flip v j)=B t i v := by\n  induction t generalizing i with\n  | zero=>simp [law.a0,law.b0,Rule30BooleanCube.flip,show i≠j by omega]\n  | succ t ih=>\n    cases i with\n    | zero=>omega\n    | succ i=>\n      have src:=ih i (by omega)\n      have old:=ih (i+1) (by omega)\n      have a:A (t+1) (i+1) (flip v j)=A (t+1) (i+1) v:=by\n        rw [law.stepA,law.stepA,old.1,src.1,src.2]\n      exact ⟨a,by rw [law.stepB,law.stepB,old.2,a,src.2]⟩\n\nomit law in\nprivate theorem xor_or (x y b a : Bool) :\n    ((x ^^ (b || a)) ^^ (y ^^ ((!b) || a)))=((x ^^ y) ^^ !a) := by\n  cases x <;> cases y <;> cases b <;> cases a <;> rfl\n\n/-- Flipping the rightmost input makes a new change exactly when the first\ntrack immediately to the west is white. -/\ntheorem derivative (t i : Nat) :\n    diff (A (t+1) (i+1)) i=(fun v=>diff (A t (i+1)) i v ^^ !A t i v) := by\n  funext v\n  unfold diff\n  rw [law.stepA,law.stepA,(directed law v t i).1,(directed law v t i).2]\n  exact xor_or _ _ _ _\n\n/-- The full Boolean derivative on all d consecutive free second-track bits is\none at every positive lag d. Equivalently, the d-input first-track truth table\nhas odd Hamming weight and algebraic degree exactly d. -/\ntheorem full (n j : Nat) :\n    cube j (n+1) (A (n+1) (j+(n+1)))=(fun _=>true) := by\n  induction n with\n  | zero=>\n    change diff (A 1 (j+1)) j=(fun _=>true)\n    rw [derivative law 0 j]\n    funext v; simp [diff,law.a0]\n  | succ n ih=>\n    let t:=n+1\n    let k:=j+t\n    change cube j t (diff (A (t+1) (k+1)) k)=(fun _=>true)\n    rw [derivative law,Rule30BooleanCube.linear]\n    have vzero: cube j t (diff (A t (k+1)) k)=(fun _=>false) := by\n      apply Rule30BooleanCube.unused_first j n\n      intro v\n      unfold diff\n      have lo:j+t<k+1:=by dsimp only [k];omega\n      rw [(far law v t (k+1) j lo).1,Rule30BooleanCube.commute,(far law (flip v k) t (k+1) j lo).1]\n    rw [vzero,Rule30BooleanCube.complement j n (A t k)]\n    change (fun v=>false ^^ cube j (n+1) (A (n+1) (j+(n+1))) v)=(fun _=>true)\n    rw [ih]\n    rfl\n\nend Rule30SectionAlgebra\n#print axioms Rule30SectionAlgebra.directed\n#print axioms Rule30SectionAlgebra.derivative\n#print axioms Rule30SectionAlgebra.full\n",
+      "receipt": {
+        "name": "SectionAlgebra",
+        "source_sha256": "5fde4f31c24fb9ca30c42aa9fc7faea3ec9e7704a1236bb5638af14f2614e6a5",
+        "argv": [
+          "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-M550",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/w383-1439/wrap/objects/SectionAlgebra.olean",
+          "SectionAlgebra.lean"
+        ],
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "exit": 0,
+        "stdout": "'Rule30SectionAlgebra.directed' depends on axioms: [propext, Quot.sound]\n'Rule30SectionAlgebra.derivative' depends on axioms: [propext, Quot.sound]\n'Rule30SectionAlgebra.full' depends on axioms: [propext, Quot.sound]\n",
+        "elapsed": 2.518
+      }
+    },
+    "SectionDegree": {
+      "source": "prelude\nimport SectionAlgebra\nimport DiagonalOrigin\n\nnamespace Rule30SectionDegree\nopen Rule30BooleanCube (Bits Obs flip diff cube)\nopen Rule30DiagonalReturn (Profile run step same)\n\ndef profile (v : Bits) : Profile := (fun _=>false,v)\ndef A (t i : Nat) : Obs := fun v=>(run t (profile v)).1 i\ndef B (t i : Nat) : Obs := fun v=>(run t (profile v)).2 i\n\nprivate theorem stepA (t i : Nat) (v : Bits) :\n    A (t+1) (i+1) v=(A t (i+1) v ^^ (B t i v || A t i v)) := by\n  unfold A B;rw [Rule30DiagonalOrigin.advance];rfl\n\nprivate theorem stepB (t i : Nat) (v : Bits) :\n    B (t+1) (i+1) v=(B t (i+1) v ^^ (A (t+1) (i+1) v || B t i v)) := by\n  unfold A B;rw [Rule30DiagonalOrigin.advance];rfl\n\ntheorem law : Rule30SectionAlgebra.Rule A B where\n  a0 := fun _ _=>rfl\n  b0 := fun _ _=>rfl\n  leftA := by intro t v;unfold A;rw [Rule30DiagonalOrigin.advance];rfl\n  leftB := by intro t v;unfold B;rw [Rule30DiagonalOrigin.advance];rfl\n  stepA := stepA\n  stepB := stepB\n\ntheorem directed (v : Bits) (t i : Nat) :\n    A t i (flip v i)=A t i v ∧ B t i (flip v i)= !(B t i v) := Rule30SectionAlgebra.directed law v t i\n\ntheorem derivative (t i : Nat) :\n    diff (A (t+1) (i+1)) i=(fun v=>diff (A t (i+1)) i v ^^ !A t i v) :=\n  Rule30SectionAlgebra.derivative law t i\n\ntheorem full (n j : Nat) :\n    cube j (n+1) (A (n+1) (j+(n+1)))=(fun _=>true) :=\n  Rule30SectionAlgebra.full law n j\n\nend Rule30SectionDegree\n#print axioms Rule30SectionDegree.directed\n#print axioms Rule30SectionDegree.derivative\n#print axioms Rule30SectionDegree.full\n",
+      "receipt": {
+        "name": "SectionDegree",
+        "source_sha256": "285caf775161b53099a7e5974b3e2813b2400ca8f78e27d83620b2f342130253",
+        "argv": [
+          "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-M550",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/w383-1439/wrap/objects/SectionDegree.olean",
+          "SectionDegree.lean"
+        ],
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "exit": 0,
+        "stdout": "'Rule30SectionDegree.directed' depends on axioms: [propext, Quot.sound]\n'Rule30SectionDegree.derivative' depends on axioms: [propext, Quot.sound]\n'Rule30SectionDegree.full' depends on axioms: [propext, Quot.sound]\n",
+        "elapsed": 2.026
+      }
+    },
+    "SectionTruthTable": {
+      "source": "prelude\nimport SectionDegree\n\nnamespace Rule30SectionTruthTable\nopen Rule30BooleanCube (Bits Obs diff cube)\nopen Rule30SectionDegree (A)\n\ndef bitWeight (b : Bool) : Nat := if b then 1 else 0\n\n/-- Number of true outputs when each specified bit is either kept or flipped. -/\ndef population (j : Nat) : Nat → Obs → Bits → Nat\n  | 0,F,v=>bitWeight (F v)\n  | n+1,F,v=>population j n F v+population j n F (Rule30BooleanCube.flip v (j+n))\n\nprivate theorem move (j n k : Nat) (F : Obs) (v : Bits) :\n    cube j n (fun w=>F (Rule30BooleanCube.flip w k)) v=cube j n F (Rule30BooleanCube.flip v k) := by\n  induction n generalizing F v with\n  | zero=>rfl\n  | succ n ih=>\n    rw [cube,cube]\n    have eq:diff (fun w=>F (Rule30BooleanCube.flip w k)) (j+n)=\n        (fun w=>diff F (j+n) (Rule30BooleanCube.flip w k)):=by\n      funext w;unfold diff\n      rw [Rule30BooleanCube.commute w k (j+n)]\n    rw [eq,ih]\n\nprivate theorem parity (j n : Nat) (F : Obs) (v : Bits) :\n    population j n F v % 2=bitWeight (cube j n F v) := by\n  induction n generalizing F v with\n  | zero=>cases h:F v <;> simp [population,cube,bitWeight,h]\n  | succ n ih=>\n    rw [population,Nat.add_mod,ih,ih,cube]\n    have eq: diff F (j+n) = (fun w=>F w ^^ F (Rule30BooleanCube.flip w (j+n))):=rfl\n    rw [eq,Rule30BooleanCube.linear]\n    dsimp only\n    rw [move]\n    cases cube j n F v <;> cases cube j n F (Rule30BooleanCube.flip v (j+n)) <;> decide\n\n/-- Each genuine all-white-section lag has an odd number of local patterns\nforcing the terminal first bit black. The unrestricted temporal lag is d=n+1. -/\ntheorem odd_population (n j : Nat) (v : Bits) :\n    population j (n+1) (A (n+1) (j+(n+1))) v % 2 = 1 := by\n  rw [parity,Rule30SectionDegree.full];rfl\n\nprivate theorem paircost (a b c x y : Bool)\n    (toggle : (x ^^ y)=((a ^^ b) ^^ !c)) :\n    1≤bitWeight c+(bitWeight a+bitWeight b)+(bitWeight x+bitWeight y) := by\n  cases c <;> cases a <;> cases b <;> cases x <;> cases y <;> simp_all [bitWeight]\n\n/-- The first-track response at a site, and the two alternative eastern-site\nresponses at two successive lags, cannot all be white. -/\ntheorem consecutive (t i : Nat) (v : Bits) :\n    1≤bitWeight (A t i v)+\n        (bitWeight (A t (i+1) v)+bitWeight (A t (i+1) (Rule30BooleanCube.flip v i)))+\n        (bitWeight (A (t+1) (i+1) v)+bitWeight (A (t+1) (i+1) (Rule30BooleanCube.flip v i))) :=\n  paircost _ _ _ _ _ (congrFun (Rule30SectionDegree.derivative t i) v)\n\nend Rule30SectionTruthTable\n#print axioms Rule30SectionTruthTable.odd_population\n#print axioms Rule30SectionTruthTable.consecutive\n",
+      "receipt": {
+        "name": "SectionTruthTable",
+        "source_sha256": "308919522c45fd113d8bb10713a1e530b21aabfcedce5a15e699dd441f27a80b",
+        "argv": [
+          "/workspace/scratch/659b5f8257d7/lean-replay/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-M550",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/w383-1439/wrap/objects/SectionTruthTable.olean",
+          "SectionTruthTable.lean"
+        ],
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "exit": 0,
+        "stdout": "'Rule30SectionTruthTable.odd_population' depends on axioms: [propext, Quot.sound]\n'Rule30SectionTruthTable.consecutive' depends on axioms: [propext, Quot.sound]\n",
+        "elapsed": 2.497
+      }
+    }
+  }
+}
