@@ -17,7 +17,7 @@ theorem diagonalize (domain : ∀ x y : R, x*y=0 → x=0 ∨ y=0) (unit : (1:R)�
       (p*x+q*y)^2=(p*u+q*v)^2 ∧ (q*x-p*y)^2=(q*u-p*v)^2 := by
   by_cases bz : b=0
   · have ac : a≠c := nonscalar.resolve_right (fun h => h bz)
-    refine ⟨1,0,by grind,?_⟩
+    refine ⟨1,0,by simpa only [Semiring.pow_two,Semiring.one_mul,Semiring.zero_mul,Semiring.add_zero] using unit,?_⟩
     intro x y u v h₁ h₂
     have row := tracefree a b c x y u v h₁ h₂
     have prod : (a-c)*(x^2-u^2)=0 := by grind

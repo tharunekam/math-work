@@ -1,0 +1,241 @@
+{
+  "scope": "Exact finite computations on the 5×4 and 5×5 integer grids. A four-site lock here consists of three physical edges of the same length in pairwise different unoriented directions supported on at most four sites.",
+  "exhaustive_5_by_4": {
+    "domain": "all subsets of the 5 by 4 integer rectangle",
+    "subsets": 1048576,
+    "below_floor_half": 316,
+    "profiles": {
+      "12,4": 100,
+      "13,4": 72,
+      "14,4": 92,
+      "11,4": 24,
+      "15,4": 24,
+      "16,4": 3,
+      "20,4": 1
+    },
+    "first": {
+      "4": {
+        "sites": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "mask": 105959,
+        "n": 12,
+        "rare": 5
+      }
+    }
+  },
+  "forbidden_subsets_5_by_5": {
+    "W": 5,
+    "H": 5,
+    "forbidden4": 536,
+    "no4": [
+      1,
+      25,
+      300,
+      2300,
+      12114,
+      44378,
+      112052,
+      189360,
+      205533,
+      137656,
+      55556,
+      13926,
+      2715,
+      590,
+      120,
+      16,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "below_with_no4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sample": null
+  },
+  "method_5_by_4": "Enumerate each subset via Gray code. Update individual distance multiplicities at the toggled site. Precompute the minimum support of any equal-length triple in distinct directions, then take the minimum over submasks with the subset transform.",
+  "method_5_by_5": "Precompute the 536 four-site forbidden masks. In a recursive increasing-site traversal, prune precisely those partial subsets already containing any forbidden mask and calculate the exact rarity for every remaining leaf.",
+  "pinned_center_5_by_5": {
+    "W": 5,
+    "H": 5,
+    "forbidden4": 144,
+    "no4": [
+      1,
+      25,
+      300,
+      2300,
+      12506,
+      50326,
+      151972,
+      343468,
+      572867,
+      689158,
+      581258,
+      333832,
+      126812,
+      30819,
+      4648,
+      440,
+      21,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "below_with_no4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sample": null
+  },
+  "terminal_checks_5_by_4": {
+    "size": [
+      5,
+      4
+    ],
+    "subsets": 1048576,
+    "min_terminal_by_card": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      5,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      8,
+      8,
+      9,
+      9
+    ],
+    "below_half": 316,
+    "below_half_without_four_star": 0,
+    "below_half_without_frequent_terminal": 1,
+    "frequent_terminal_histogram_below_half": {
+      "0": 1,
+      "1": 315
+    },
+    "examples_without_four_star": [],
+    "failures": 0
+  },
+  "pinned_replay_command": "node check_four_star_subsets.mjs 5 5 pinned",
+  "cpp_replay_command": "c++ -O2 -std=c++20 census_one_length_locks.cpp -o census && ./census"
+}
