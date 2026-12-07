@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "description": "Ordinary-module replay of the signed interlacing construction and cardinal-preserving induced vertex-Ramsey theorem.",
+  "verification_status": "PREPARED_FOR_LOCAL_REPLAY",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib": {
+    "repository_url": "https://github.com/leanprover-community/mathlib4",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+    "lake_manifest_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+    "packages": [
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "cache_roots": [
+      "Mathlib"
+    ]
+  },
+  "target_modules": [
+    "W868Draft.KomjathCardinalExtension"
+  ],
+  "provenance": {
+    "evidence_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+    "checker_path": "research/math-fleet/workers/w868/ci/hosted_modules.py",
+    "checker_sha256": "7c3bf2c33fbcc9605a4796c8ed8bb4f33f2bd92ee132a2a1df81d3f0509e0df7",
+    "launcher_sha256": "744165c472a6725bd99bb063f75dcd459e38a83c33d30556cd076dd04166c99f",
+    "supplemental_receipt": "research/lefttosolve/Erdos595.erdos_595/w868/KomjathCardinalExtension.supplemental.json",
+    "supplemental_receipt_sha256": "c1e40372bc70edc047ff92f0e36e16d94c5eccd35049da8eec5a5154174a52e1",
+    "supplemental_compiler": "4.37.0-rc2",
+    "supplemental_reports": 35
+  },
+  "local_replay": "python3 research/lefttosolve/Erdos595.erdos_595/w868/native/komjath-35/replay.py --evidence /path/to/evidence-at-af8de09a7a47471906dff5ad5ea9750c541a83e1 --workdir /path/to/fresh-komjath-project --receipts /path/to/fresh-receipts --jobs 1",
+  "theorem_scope": "The host has prescribed infinite cardinality, preserves the nonempty finite template’s finite clique spectrum and arrows the template for vertex colourings with fewer colours than that cardinality. The 35-report supplemental receipt is distinct from a completed pin replay.",
+  "modules": [
+    {
+      "module": "W868Draft.CofinalBlocks",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CofinalBlocks.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "3261fb0a830056a993e08094a41b02e971720ae9cf25b920a2124d453ce8bd1e",
+      "expected_declarations": [
+        "W868.CofinalBlocks.cofinal_colour",
+        "W868.CofinalBlocks.winning_colour",
+        "W868.CofinalBlocks.ordered_choices",
+        "W868.CofinalBlocks.realise_blocks",
+        "W868.CofinalBlocks.homogeneous_layout"
+      ]
+    },
+    {
+      "module": "W868Draft.CofinalCardinalLayouts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CofinalCardinalLayouts.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "267cd900e14a1b318f58c2c83f0a54bbf1b5efebe598f84f03a8ea389c566dc5",
+      "expected_declarations": [
+        "W868.CofinalBlocks.bounded_small",
+        "W868.CofinalBlocks.small_predecessors",
+        "W868.CofinalBlocks.regular_layout",
+        "W868.CofinalBlocks.successor_layout"
+      ]
+    },
+    {
+      "module": "W868Draft.CayleyRootBalance",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CayleyRootBalance.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "b5559751b66b052892a5aa4f03288ba6eab36c9af7d13d2bf54531d87b526c3b",
+      "expected_declarations": [
+        "W868.CayleyRootBalance.balanced_large",
+        "W868.CayleyRootBalance.balanced_three"
+      ]
+    },
+    {
+      "module": "W868Draft.KomjathClique",
+      "repository_path": "research/math-fleet/workers/w868/experiments/KomjathClique.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "6a818b65df06e5ade9f399b096e3c70c7ed38d9c582bdb507387fef7785c6510",
+      "expected_declarations": [
+        "W868.KomjathClique.offset_add_or_succ",
+        "W868.KomjathClique.reverse_example",
+        "W868.KomjathClique.common_side",
+        "W868.KomjathClique.complete_injective",
+        "W868.KomjathClique.signed_fan"
+      ],
+      "audit_namespace": "W868.KomjathClique"
+    },
+    {
+      "module": "W868Draft.KomjathOffsetArithmetic",
+      "repository_path": "research/math-fleet/workers/w868/experiments/KomjathOffsetArithmetic.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "a8d55f988c1b6a886185341625ebe8593b238b5d70450d6747a32e450670e297",
+      "expected_declarations": [
+        "W868.KomjathClique.no_carry",
+        "W868.KomjathClique.natural_fork",
+        "W868.KomjathClique.reflect_offsets",
+        "W868.KomjathClique.base_dvd_offset",
+        "W868.KomjathClique.interlaced_reflection"
+      ],
+      "audit_namespace": "W868.KomjathClique"
+    },
+    {
+      "module": "W868Draft.KomjathTupleGraph",
+      "repository_path": "research/math-fleet/workers/w868/experiments/KomjathTupleGraph.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "27cdf0f576f57daf646eb76f486741121059f18bb03acfecc408237bad2fd0ad",
+      "expected_declarations": [
+        "W868.KomjathClique.finite_graph_reflection",
+        "W868.KomjathClique.gap_injective_pair",
+        "W868.KomjathClique.short_row_counterexample",
+        "W868.KomjathClique.unique_offset",
+        "W868.KomjathClique.signed_graph_reflection"
+      ],
+      "audit_namespace": "W868.KomjathClique"
+    },
+    {
+      "module": "W868Draft.KomjathInducedRow",
+      "repository_path": "research/math-fleet/workers/w868/experiments/KomjathInducedRow.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "6f5cb1943e8aaeef1f01d9cf948cbc8c1f947b5c59cd7b2df5225a8070b7db45",
+      "expected_declarations": [
+        "W868.KomjathClique.canonical_interlaces",
+        "W868.KomjathClique.canonical_induced"
+      ],
+      "audit_namespace": "W868.KomjathClique"
+    },
+    {
+      "module": "W868Draft.KomjathVertexRamsey",
+      "repository_path": "research/math-fleet/workers/w868/experiments/KomjathVertexRamsey.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "5e5957a726ee948251514c81817cf6113f6455b252ee7c7cc94348668f98cd0c",
+      "expected_declarations": [
+        "W868.KomjathClique.interlaces_of_comparisons",
+        "W868.KomjathClique.vertex_ramsey_at",
+        "W868.KomjathClique.vertex_ramsey_successor"
+      ],
+      "audit_namespace": "W868.KomjathClique"
+    },
+    {
+      "module": "W868Draft.KomjathCardinalExtension",
+      "repository_path": "research/math-fleet/workers/w868/experiments/KomjathCardinalExtension.lean",
+      "source_commit": "af8de09a7a47471906dff5ad5ea9750c541a83e1",
+      "sha256": "66a01abc200ab42be19417a21da76f8563e72db170d59aa6b9e92b1e53837a92",
+      "expected_declarations": [
+        "W868.KomjathClique.exists_clique_preserving_vertex_ramsey",
+        "W868.KomjathClique.transfer_role_copy",
+        "W868.KomjathClique.finiteRow_cardinal",
+        "W868.KomjathClique.vertex_ramsey_all_infinite"
+      ],
+      "audit_namespace": "W868.KomjathClique"
+    }
+  ]
+}
