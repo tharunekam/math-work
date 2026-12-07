@@ -1,0 +1,24 @@
+# W104/W23: cubic norm-thirteen restricted classification
+
+Research-side continuation of cubic norm eleven (e1b13351b28b881825023388fd06fafc4c985877); no standalone registered slot or root proof. The canonical R1 is 24a1973c80bfc3b5abe949d11951e4748d931007, not the signed fca9c3e9901d6656f5808efe1e2b0d30591d28d9. The current dependent manifest remains HOLD_CANONICAL_PARENT_MISMATCH. Preserve original owners and credit.
+
+Let q=2^m, M=q-1, v=q²+q+1, K=GF(q), F=GF(q³), d=13+kv, 0<=k<M. Unit iff gcd(13,v)=gcd(13+3k,M)=1. Since 2 has order 12 modulo 13, 13|v iff 4|m and 3 does not divide m. Those entire classes are vacuous. For 3|m, restriction to GF(8) has exponent 13+3k modulo 7; residues 1,2,4 give eight inputs at derivative 1.
+
+For x outside K, write its irreducible cubic h=X³+sX²+rX+c. Its norm and translated norm are c,c'=c+s+r+1, both nonzero. A=c^k, B=(c')^k. The derivative is (A+B)x^13+B t(x) where t=X^12+X^9+X^8+X^5+X^4+X+1. Let a_i,b_i be coefficients of X^13,t modulo h. By linear independence of 1,x,x², a K-valued derivative is equivalent to (A+B)a_i+B b_i=0 for i=1,2. Its value is (A+B)a_0+B b_0. The three Frobenius conjugates and their translates by one are disjoint (translation is a fixed-point-free involution and cannot preserve an odd orbit). Thus six distinct inputs share that derivative. This criterion is exact for relative-real outputs outside K, not for general collisions.
+
+The determinant a_2 b_1+a_1 b_2 is a sextic in c, descending coefficients:
+- s^4+s+1
+- r^2+s^4+1
+- r^5+r^4 s^2+r^3 s^4+r^3+r+s^7+s^3+s^2
+- r^5+r^4 s+r s^4+s^5
+- r^8+r^6 s+r^5 s^2+r^4 s^5+r^4+r^2 s^5+r s^6+s^9+s^5
+- r^7 s^2+r^6 s^4+r^6 s^3+r^4+r^3 s^6+r^2 s^8+r^2 s^7+r^2 s^4+s^8
+- r^11+r^9+r^8 s^3+r^8 s^2+r^7 s^4+r^7+r^5 s^4+r^4 s^7+r^4 s^6+r^4 s^3+r^3 s^8+s^11.
+
+The coefficients follow by cubic remainder recurrence (a,b,e) -> (ce,a+re,b+se). Leading coefficient nonzero for 4 not dividing m because s^4+s+1 is irreducible over GF(2). For 4|m handle reduced-degree or zero determinant explicitly. For nonzero determinant use gcd with X^q-X and trace splitting; zero polynomial enumerates all c. Translation toggles the constant bit of s. Solve both coefficient equations via discrete logarithms, then test irreducibility. Independent verifier ignores determinant and generator and instead uses carryless arithmetic and generic polynomial GCD/remainder. Caps are not used as exclusions.
+
+Complete restricted classification m=1..16 (m=16 vacuous): 57,146 eligible keys, 42,054 independently verified irreducible cubic witnesses, 15,042 GF(8) exclusions, 33 direct six-input residuals, 17 positives. Exact-four pairs (m,k): (2,0),(2,1),(2,2),(3,2),(6,0),(10,0),(14,0). APN: (1,0),(3,0),(3,6),(5,0),(5,21),(7,0),(9,0),(11,0),(13,0),(15,0). The six large residual k=0 keys are settled by the classical Kasami theorem, not by extrapolation: 13=2^4-2^2+1 is APN for odd 3m and four-uniform for 3m=2 mod 4. Sources: https://link.springer.com/article/10.1007/s10623-020-00804-0 section 3.2; https://www.aimsciences.org/article/doi/10.3934/amc.2023027 Table 1. Eleven smaller positives independently replayed in full (1,213,284 normalized pairs), 43 original-field certificates (258 derivative evaluations), 15 independent ground moduli, all unit keys independently checked via original gcd(d,q³-1). The degree-one irreducibility utility was corrected to normalize the residue of X; all rows replayed successfully.
+
+Existing cubic norm descent transports exclusions at h to m=h*t for 3 not dividing t, reducing k modulo 2^h-1. The full m=12 negative class therefore excludes all units if 4|m and v_3(m)=1. Along with the vacuous v_3(m)=0 case this proves the entire restricted class excluded for 4|m and v_3(m)<=1. For any h in {6,7,9,10,11,13,14,15} satisfying h|m and 3 not dividing m/h, DU<=4 requires k=0 modulo 2^h-1. Intersect these congruences, with allowed residues {0,21} for h=5 and {0,2,6} for h=3 under the same conditions. A subfield survivor is not claimed to survive in the ambient field.
+
+Local reproducible archive cubic-norm-thirteen-20261207.zip SHA256 c49a03a9897bced3e20be5f08e7ba7e874d26feddf83844dca02728d026e7ee9; census b36c18c9e8984c25f128940f4c8e6ba2460d916eb85ff6a5c07e47d7ad41a842; 43 physical rows 743e32c43b754a351cba7ebfc50c79b040872b9788952a3fe02209c302f30afa; generated Lean candidate d271fdb24a2929c433ce4e409a11e7083039d5c614d1d72f0d76a149737e676c. No local Lean executable; abstract core and full finite result are not kernel accepted. No full corpus uploaded, no old blocked cubic-five packet retransmitted. No unrestricted dimension count or universal H4 proof; no new official filing.
