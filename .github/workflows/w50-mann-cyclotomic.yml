@@ -62,7 +62,7 @@ jobs:
           export LEAN_PATH="$PWD:$LEAN_PATH"
           sha256sum Mann*.lean ThirtyStar*.lean CyclotomicIntegralTransfer.lean ThreePrime*.lean | tee source-sha256.txt
           : > kernel.log
-          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannCoarsen MannFourSlots MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact ThreePrimeRawArm ThreePrimeMirror ThreePrimeUniversalArms ThreePrimeIntegralArms ThreePrimeIntrinsicStar; do
+          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannCoarsen MannFourSlots MannFourTerms MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact ThreePrimeRawArm ThreePrimeMirror ThreePrimeUniversalArms ThreePrimeIntegralArms ThreePrimeIntrinsicStar; do
             lean -j1 -o "$M.olean" "$M.lean" > "$M.log" 2>&1 || { cat "$M.log" | tee -a kernel.log; exit 1; }
             cat "$M.log" | tee -a kernel.log
           done
@@ -70,6 +70,8 @@ jobs:
           grep -F 'Erdos132.Mann.eight' kernel.log
           grep -F 'Erdos132.Mann.vanishing_fibers' kernel.log
           grep -F 'Erdos132.MannFourSlots.reflected' kernel.log
+          grep -F 'Erdos132.MannFourSlots.three_terms' kernel.log
+          grep -F 'Erdos132.MannFourSlots.four_terms' kernel.log
           grep -F 'Erdos132.MannMirror.cubic_bound' kernel.log
           grep -F 'Erdos132.ThreeFibers.matches_of_rational_relation' kernel.log
           grep -F 'Erdos132.SectorStar.mirror_or_thirtieth' kernel.log
