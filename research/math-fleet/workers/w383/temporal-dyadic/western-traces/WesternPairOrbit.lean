@@ -62,7 +62,7 @@ theorem pair_forces_flip (x : Orbit) (law : Law x) (a j : Nat) (z : Int)
     have zero (t : Nat) (ht : t≤2*j+2) := (fixed t ht).trans h
     have p:=white_pairs (viewed_back law a z) (fun t ht=>(same t).trans (zero t ht))
       (viewed_monotone law zero) j 0 (by omega)
-    have seen := p.1.symm.trans start_odd
+    have seen : w (2*j+0) 0=true := p.1.symm.trans start_odd
     have absent := p.2
     change w 0 (2*j+3)=rise (w (2*j+0) 0) (w (2*j+0+1) 0) at absent
     rw [seen] at absent
