@@ -1,0 +1,170 @@
+name: Check the pair reduction and both standalone A247824 bounds
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-two-slope-split.yml
+      - research/math-fleet/workers/w854/rank/two-slope-split/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Recover original slope-18 lint and slope-19 kernel records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          for record in '18 16015618557 76b79ac1713b9ff3ac549f119454baa560d17cee27b050eb2fd8fb420270aec0' '19 16016410054 4bf2d8f75e5a873af4118b2d18e3b12dd1dca169aad7d41305885e680552a5be'; do
+            read -r slope id digest <<< "$record"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "receipts/$slope.zip"
+            echo "$digest  receipts/$slope.zip" | sha256sum --check
+            unzip -tq "receipts/$slope.zip"
+            if test "$slope" = 18; then
+              unzip -p receipts/18.zip lint.json | jq -e '.ok == false'
+            else
+              unzip -p receipts/19.zip verdict.json | jq -e '.verdict == "accepted" and .ok == true'
+            fi
+            echo "W854_RECORD_${slope}=$(base64 -w0 "receipts/$slope.zip")"
+          done
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    env:
+      WORKER: research/math-fleet/workers/w854
+      BASE: a2111c8b20e3352d7064ca65112dc4eafe67d88c
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean
+      LATE: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean
+      CHILD: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean
+      SPLIT_DIR: research/math-fleet/workers/w854/rank/two-slope-split
+      PREREQUISITE: reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/rank/two-slope-split/
+            /research/math-fleet/workers/w854/tools/prewarm.py
+            /research/math-fleet/workers/w854/rank/single-slope-18/build.mjs
+            /research/math-fleet/workers/w854/rank/slope-pairs/reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean
+            /research/math-fleet/workers/w854/rank/slope-pairs/proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H1.lean
+            /research/math-fleet/workers/w854/rank/18-19.json
+            /research/math-fleet/workers/w854/rank/single-slope-18/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean
+            /research/math-fleet/workers/w854/rank/single-slope-18/scope.json
+            /research/math-fleet/workers/w854/rank/single-slope-19/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H2.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the numerical replay and stage the registered split and child
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/reductions canonical/proofs
+          node "work/$WORKER/rank/single-slope-18/build.mjs"
+          python3 "work/$SPLIT_DIR/build.py" --check
+          test "$(git hash-object "work/$WORKER/rank/slope-pairs/$PREREQUISITE")" = ac1d08fd85aae888c3d94b7dd2608802e407f0dc
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FCPIN"
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 6098833f653126b3398d5827a352e3c171291b22
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          cp "work/$WORKER/rank/slope-pairs/$PREREQUISITE" "canonical/$PREREQUISITE"
+          python3 "work/$SPLIT_DIR/build_slope19.py" \
+            "work/$WORKER/rank/single-slope-18/$(basename "$PROOF")" \
+            "work/$WORKER/rank/single-slope-19/$(basename "$LATE")" \
+            "$RUNNER_TEMP/rebuilt19.lean" --manifest "$RUNNER_TEMP/scope19.json"
+          cmp "$RUNNER_TEMP/rebuilt19.lean" "work/$SPLIT_DIR/$LATE"
+          cmp "$RUNNER_TEMP/scope19.json" "work/$SPLIT_DIR/slope19-scope.json"
+          for file in "$PROOF" "$CHILD" "$LATE"; do
+            cp "work/$SPLIT_DIR/$file" "canonical/$file"
+          done
+          cd canonical
+          sha256sum "$PREREQUISITE" "$PROOF" "$CHILD" "$LATE" > ../results/sources.sha256
+          git add --sparse -- "$PREREQUISITE" "$PROOF" "$CHILD" "$LATE"
+          git diff --cached --check
+          git -c user.name='math-fleet Lean checker' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Check the standalone pair split and slope 18'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/split.lint.json
+          python3 -I tools/lint.py "$CHILD" data/catalog.json | tee ../results/child.lint.json
+          jq -e '.ok and (.hypotheses | length == 2)' ../results/split.lint.json
+          jq -e '.ok' ../results/child.lint.json
+          python3 -I tools/lint.py "$LATE" data/catalog.json | tee ../results/late.lint.json
+          jq -e '.ok' ../results/late.lint.json
+      - name: Install the pinned compiler and Mathlib build
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Build the two unmodified canonical imports
+        run: python3 "work/$WORKER/tools/prewarm.py"
+      - name: Check the reduction and both proofs using the unmodified canonical checker
+        run: |
+          set -euo pipefail
+          cd canonical
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          failures=0
+          for leaf in split slope18 slope19; do
+            case "$leaf" in
+              split) target="$PROOF" ;;
+              slope18) target="$CHILD" ;;
+              slope19) target="$LATE" ;;
+            esac
+            printf 'OMA_FC=%q bash tools/check.sh %q ../results/%s.verdict.json\n' "$OMA_FC" "$target" "$leaf" > "../results/$leaf.command"
+            rc=0
+            bash tools/check.sh "$target" "../results/$leaf.verdict.json" > "../results/$leaf.stdout" 2> "../results/$leaf.stderr" || rc=$?
+            echo "$rc" > "../results/$leaf.exit"
+            cat "../results/$leaf.stderr" >&2
+            if test -f "../results/$leaf.verdict.json"; then jq '{file,verdict,reason,ok,errors}' "../results/$leaf.verdict.json"; fi
+            if ! test "$rc" = 0 || ! jq -e --arg path "$target" '.file == $path and .verdict == "accepted" and .ok == true' "../results/$leaf.verdict.json"; then
+              if test "$leaf" = split; then exit 1; fi
+              failures=1
+              continue
+            fi
+            if test "$leaf" = split; then
+              mkdir -p "$OMA_FC/OMAReductions"
+              cp "$target" "$OMA_FC/OMAReductions/R_OeisA247824_conjecture_2_R2_H2_R1_H1_R2_H2_R1.lean"
+              (cd "$OMA_FC" && lake build "OMAReductions.R_OeisA247824_conjecture_2_R2_H2_R1_H1_R2_H2_R1")
+            fi
+          done
+          exit "$failures"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: eligible-pair-and-both-proofs-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
