@@ -1,0 +1,3 @@
+import Stripe720ExteriorCapacity
+#print axioms Erdos203Work.ExteriorCapacity.escape_coordinate
+#print axioms Erdos203Work.ExteriorCapacity.simultaneous_escape
