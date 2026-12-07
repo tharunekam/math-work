@@ -17,15 +17,16 @@ open W868.TracePrecolouring W868.InfinitePaletteCore
 
 private theorem seedCliqueOfPairwise {A : Type} {G : SimpleGraph A} {n : ℕ}
     (h : ∀ f : Fin n → A, ¬ ∀ i j, i ≠ j → G.Adj (f i) (f j)) : G.CliqueFree n := by
-  rw [cliqueFree_iff]
-  exact ⟨fun f => h f (fun _ _ hij => f.toHom.map_rel hij)⟩
+  by_contra bad
+  obtain ⟨f⟩ := (SimpleGraph.not_cliqueFree_iff_top_isContained n).mp bad
+  exact h f (fun _ _ hij => f.toHom.map_rel hij)
 
 private theorem seedPairwiseImpossible {A : Type} {G : SimpleGraph A} {n : ℕ}
     (h : G.CliqueFree n) (f : Fin n → A) (hf : ∀ i j, i ≠ j → G.Adj (f i) (f j)) :
     False := by
-  rw [cliqueFree_iff] at h
-  exact h.false ⟨⟨f, fun hij => hf _ _ hij⟩,
-    fun _ _ he => not_not.mp fun hn => (hf _ _ hn).ne he⟩
+  apply (SimpleGraph.not_cliqueFree_iff_top_isContained n).mpr ?_ h
+  exact ⟨⟨⟨f, fun hij => hf _ _ hij⟩,
+    fun _ _ he => not_not.mp fun hn => (hf _ _ hn).ne he⟩⟩
 
 
 private def disjointGraph {K : Type} {V : K → Type} (G : ∀ k, SimpleGraph (V k)) :
@@ -97,7 +98,7 @@ theorem countable_resistant_seed :
   have block (p : Finset ℕ) := W868.FullChromaticLayers.finite_resistant_block_of.{0}
     W868.folkman_finite_from_accepted (↥p) inferInstance
   choose B fy F free hard using block
-  letI (p : Finset ℕ) : Fintype (B p) := fy p
+  let (p : Finset ℕ) : Fintype (B p) := fy p
   let G := disjointGraph F
   refine ⟨Σ p, B p, inferInstance, G, disjoint_free F free, ?_⟩
   intro c good p
@@ -126,7 +127,9 @@ private theorem transport_ramsey {A : Type} [Countable A] (G : SimpleGraph A)
   let B := (Cardinal.mk A).ord.ToType
   let e : A ≃ B :=
     (Cardinal.eq.mp (by rw [Cardinal.mk_toType, Cardinal.card_ord])).some
-  letI : Countable B := Countable.of_injective e.symm e.symm.injective
+  let : Countable B := by
+    obtain ⟨code, inject⟩ := Countable.exists_injective_nat A
+    exact ⟨⟨code ∘ e.symm, inject.comp e.symm.injective⟩⟩
   let F := G.comap e.symm
   have clear : F.CliqueFree 4 := by
     apply seedCliqueOfPairwise
@@ -153,7 +156,7 @@ theorem unconditional_core_host :
         InfiniteInside H c (core H c) ∧ Arrow (Contains G H) ℕ (core H c) := by
   classical
   obtain ⟨A,ca,G,clean,escape⟩ := countable_resistant_seed
-  letI : Countable A := ca
+  let : Countable A := ca
   obtain ⟨X,H,ch,covered,ordered,copies⟩ := transport_ramsey G clean
   refine ⟨A,ca,G,X,H,clean,escape,ch,covered,ordered,?_⟩
   intro c good
