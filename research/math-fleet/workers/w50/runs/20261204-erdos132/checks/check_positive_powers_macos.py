@@ -1,4 +1,4 @@
-"""Replay the exact source-pinned finite Boolean codes, physical two-scale palettes and conjugate frames."""
+"""Replay the selected source-pinned Lean modules and audit the actual kernel output."""
 from pathlib import Path
 import hashlib
 import json
@@ -10,7 +10,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 root = Path(os.environ["GITHUB_WORKSPACE"])
 packet = root / "evidence" / "research/math-fleet/workers/w50/runs/20261204-erdos132"
-manifest = json.loads((packet / "checks/positive-powers-macos-manifest.json").read_text(encoding="utf-8"))
+manifest = json.loads((packet / os.environ.get("W50_SOURCE_MANIFEST", "checks/positive-powers-macos-manifest.json")).read_text(encoding="utf-8"))
 results = root / "results"
 results.mkdir(exist_ok=True)
 env = os.environ.copy()

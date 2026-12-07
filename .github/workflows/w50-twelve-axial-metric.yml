@@ -1,0 +1,71 @@
+name: Stock Lean verification of squared distances in an equilateral frame
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-twelve-axial-metric.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/twelve-axial-manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: w50-twelve-axial-metric
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    env:
+      PYTHONUTF8: 1
+      W50_SOURCE_MANIFEST: checks/twelve-axial-manifest.json
+    steps:
+      - name: Read the axial frame and checker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the original planar Gram identities
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd2114a9527b27e4a950710d2a00e04ae5a3691a
+          path: fleet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$RUNNER_TEMP/lean-version.txt"
+      - name: Restore the exact source import closures
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Ring Mathlib.Tactic.Abel Mathlib.Tactic.LinearCombination
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Kernel-check the axial coordinate metric and all three basis sites
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_positive_powers_macos.py
