@@ -1,0 +1,11 @@
+# Cubic monomial recurrence and degree-three phase freezing
+
+For each real α and integer Q≥1 there is 1≤r≤Q^105 with distance of αr³ from an integer at most 1/Q. The sources give a direct proof using the same harmonic and partition identities as stock CubicFreezing, with an additional derivative step whose length stays bounded in Q. No dependence on the ambient interval enters the recurrence exponent. The native status belongs to the exact source revision and is recorded separately.
+
+For Q≥2 put H=Q², A=4H, B=4A², D=8A², E=8B² and V=6HDE. Work on the interval of integers 1 through R=16B²V²Q. The arithmetic gives V≤2²⁵ Q¹⁴, R≤2⁶⁶ Q³⁷≤Q¹⁰³ and 2V≤R. If all n≤R miss the target 1/Q, then the unnormalized Fejér kernel of order H is at most Q²/4 at each αn³. Summing its expansion in harmonics shows some 1≤h<H has exponential sum of norm at least R/(4H).
+
+For a phase f on an interval of length R and K bounding every derivative sum on its actual overlap of length R−d for d<D, Cauchy–Schwarz applied to the zero extension gives D²|S|² ≤ (R+D)(DR+D²K). This requires D≤R. If |S|≥R/A with D=8A², setting K=R/(4A²) would give 8DR²≤6DR². Hence some 1≤d<D has derivative sum of norm at least R/(4A²). Apply this argument first with A, then to the length M=R−d using B. Here M≥R/2 and E≤M. The second difference of hαn³ at d and e is the linear phase n·6hdeα+3hde(d+e)α, including its exact constant. Translation of the interval leaves the norm of the resulting geometric sum unchanged.
+
+Let v=6hde≤V, and let δ be the distance of vα from the nearest integer. If δ>0 the geometric sum gives M/(4B²)≤1/(2δ), hence Rδ≤4B². Consequently v²δ≤1/Q, which approximates αv³ by v² round(vα). The zero-distance case is exact. Q=1 follows with r=1. The pinned general phase-partition induction at d=2, with its stock degree-two base, now gives every cubic polynomial phase a disjoint progression partition with length at least N^(2^-128), whenever 2/ε≤N^(2^-128).
+
+The separate replay counts exact rational recurrence witnesses, the cubic mixed finite-difference identity, and truncated sum identities in the integral group ring. It uses integer residues throughout. These tests supplement the native checker. The general separately Freiman trilinear modeling implication for Erdős 138 is still open.
