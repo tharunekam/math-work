@@ -1,0 +1,31 @@
+name: Search for a smaller physical crossing cover
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/boundary/mutual21/upper-search/**'
+      - '.github/workflows/w382-integral-upper-search.yml'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/boundary
+      - name: Install the pinned CP-SAT solver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cover-solver"
+          "$RUNNER_TEMP/cover-solver/bin/pip" install --only-binary=:all: ortools==9.12.4544
+      - name: Check all physical witnesses after each search
+        run: |
+          "$RUNNER_TEMP/cover-solver/bin/python" research/math-fleet/workers/w382/boundary/mutual21/upper-search/solve.py "$RUNNER_TEMP/physical-covers"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-physical-covers
+          path: ${{ runner.temp }}/physical-covers/
+          if-no-files-found: error
