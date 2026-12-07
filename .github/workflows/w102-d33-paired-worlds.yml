@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   paired-worlds:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'mo-460505: run paired native worlds ')
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'mo-460505: run paired native worlds ')
     runs-on: ubuntu-24.04
     timeout-minutes: 201
     env:
