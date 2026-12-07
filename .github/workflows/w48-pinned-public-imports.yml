@@ -1,0 +1,122 @@
+name: W48 downloadable pinned public Lean imports
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-pinned-public-imports.yml
+      - research/lefttosolve/Erdos41.erdos_41/upstream/export_public_imports.py
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w48-authenticated-public-imports
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/Erdos41.erdos_41/upstream/export_public_imports.py
+      - name: Authenticate and export the retained public object tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15987791827/zip" \
+            -o "$RUNNER_TEMP/retained.zip"
+          python3 "research/lefttosolve/Erdos41.erdos_41/upstream/export_public_imports.py" "$RUNNER_TEMP/retained.zip" public-imports
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-manifest-${{ github.run_id }}
+          path: public-imports/manifest.json
+          retention-days: 7
+      - if: hashFiles('public-imports/part-00') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-00-${{ github.run_id }}
+          path: public-imports/part-00
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-01') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-01-${{ github.run_id }}
+          path: public-imports/part-01
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-02') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-02-${{ github.run_id }}
+          path: public-imports/part-02
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-03') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-03-${{ github.run_id }}
+          path: public-imports/part-03
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-04') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-04-${{ github.run_id }}
+          path: public-imports/part-04
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-05') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-05-${{ github.run_id }}
+          path: public-imports/part-05
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-06') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-06-${{ github.run_id }}
+          path: public-imports/part-06
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-07') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-07-${{ github.run_id }}
+          path: public-imports/part-07
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-08') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-08-${{ github.run_id }}
+          path: public-imports/part-08
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-09') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-09-${{ github.run_id }}
+          path: public-imports/part-09
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-10') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-10-${{ github.run_id }}
+          path: public-imports/part-10
+          compression-level: 0
+          retention-days: 7
+      - if: hashFiles('public-imports/part-11') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-public-import-part-11-${{ github.run_id }}
+          path: public-imports/part-11
+          compression-level: 0
+          retention-days: 7
