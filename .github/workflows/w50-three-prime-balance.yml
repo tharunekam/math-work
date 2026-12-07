@@ -1,0 +1,49 @@
+name: Stock finite-field and norm proof for three-adic balance
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeBalance.lean'
+      - '.github/workflows/w50-three-prime-balance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 45
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Provision the pinned stock kernel
+        run: |
+          set -euo pipefail
+          tool=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $tool" | sha256sum -c
+          bash "$tool" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Verify the characteristic-three and cyclotomic norm clauses
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee version.txt
+          sha256sum ThreePrimeBalance.lean | tee source-sha256.txt
+          lean -j1 -o ThreePrimeBalance.olean ThreePrimeBalance.lean > kernel.log 2>&1 || { cat kernel.log; exit 1; }
+          cat kernel.log
+          test "$(grep -c 'Erdos132.ThreePrimeBalance\.' kernel.log)" -eq 4
+          if grep -E 'sorryAx|warning:|error:' kernel.log; then exit 1; fi
+          sha256sum ThreePrimeBalance.olean > object-sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: three-adic-finite-kernel
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/
+          retention-days: 90
