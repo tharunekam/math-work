@@ -1,0 +1,71 @@
+name: W101 physical prefix covers with 190615 dissection rules
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-global-square-covers.yml'
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 27f4901f31a78c7285897ecf94d7f3c7b8a0c822
+          path: work
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/global-two-square-prefix/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/signed_squared_square_lifts.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/perfect-square-seeds-21-24.jsonl
+            /research/math-fleet/workers/w101/packing/n51-diagonal/imperfect-squared-layouts-13-20.json
+            /research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py
+      - name: Reconstruct all signed placements at the admissible square sides
+        run: |
+          set -euo pipefail
+          cd work
+          test "$(git rev-parse HEAD)" = 27f4901f31a78c7285897ecf94d7f3c7b8a0c822
+          for rev in 8d2c13d176b90f100ba8b9c1ff8537e05ec20260 7bfe097903cfaaa4b70b63215255457f62e03538 8f932ae84732595975e5a42125da66cc10b34874; do
+            git fetch --no-tags --filter=blob:none --depth=1 origin "$rev"
+          done
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$out"
+          node research/math-fleet/workers/w101/packing/global-two-square-prefix/signed-candidates.mjs "$out"
+      - name: Search all one-level substitutions on the template square
+        run: |
+          set -euo pipefail
+          python3 work/research/math-fleet/workers/w101/packing/global-two-square-prefix/prefix-covers.py "$GITHUB_WORKSPACE/results" --mode fixed
+      - name: Search substitutions on both squares
+        run: |
+          set -euo pipefail
+          if test ! -f results/full-inventory-witness.json; then
+            python3 work/research/math-fleet/workers/w101/packing/global-two-square-prefix/prefix-covers.py "$GITHUB_WORKSPACE/results" --mode both
+          fi
+      - name: Preserve completed dimensions and any candidate with its original source masks
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import importlib.util, os
+          from pathlib import Path
+          src=Path("work/research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py")
+          spec=importlib.util.spec_from_file_location("preserve",src)
+          mod=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          top=Path("results")
+          dest="research/math-fleet/workers/w101/packing/global-two-square-prefix/verification/"+os.environ["GITHUB_RUN_ID"]
+          names=["results-fixed.json","results-both.json","full-inventory-witness.json"]
+          files={dest+"/"+name:(top/name).read_bytes() for name in names if (top/name).is_file()}
+          if files:
+              mod.publish(files,"mo-314229: preserve completed global two-square substitution searches")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-global-square-covers-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
