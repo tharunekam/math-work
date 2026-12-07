@@ -1,0 +1,22 @@
+name: Recover original population-21 lane 43 from its accepted base
+on:
+  push:
+    branches: [research-w382-original-lane43-recovery-20261207]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  slice:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    uses: ./.github/workflows/w382-fibre21-lane43-recovery-stage.yml
+    with:
+      stage: recovery-slice
+      lane: ${{ matrix.lane }}
+  join:
+    needs: slice
+    uses: ./.github/workflows/w382-fibre21-lane43-recovery-stage.yml
+    with:
+      stage: recovery-join

@@ -172,8 +172,57 @@ elif mode=="join":
     audit=stock.audit(build,"Audit"+root,[(root,space+"."+n) for n in ("all_segments","upper21")])
     metadata=dict(identity,kind="joined",root=root,parts=len(checked),words=8281508,axioms=audit,exit_status=0)
     checksum=pack(output/"fibre21-universal.zip",owned((root,"Audit"+root)),metadata)
+elif mode in ("recovery-slice", "recovery-join"):
+    recovery = json.loads((HERE / "fibre21-lane43-recovery.json").read_bytes())
+    lane = recovery["lane"]
+    groups = recovery["groups"]
+    assert lane == plan_rows[43]
+    assert groups[0]["first"] == lane["first"] and groups[-1]["stop"] == lane["stop"]
+    assert all(left["stop"] == right["first"] for left, right in zip(groups, groups[1:]))
+    assert all(group["index"] == i and group["first"] < group["stop"] for i, group in enumerate(groups))
+    assert sum(group["words"] for group in groups) == lane["expected_words"]
+    assert sum(group["nodes"] for group in groups) == lane["front_nodes"]
+    parent_run = str(recovery["parent_run"])
+    original_id = dict(worker=recovery["source"], run=parent_run, compiler=version)
+    restore(archives / "fibre21-base.zip", build, dict(original_id, kind="base", exit_status=0))
+    caps = json.loads((build / "caps.json").read_bytes())
+    small = (build / "small.bin").read_bytes()
+    assert len(small) == 2**20
+    before = {p.name for p in build.iterdir()}
+    ancestry = dict(parent_run=parent_run, parent_job=recovery["parent_job"], base_artifact=recovery["base_artifact_id"])
+    if mode == "recovery-slice":
+        index = int(sys.argv[7])
+        assert 0 <= index < len(groups)
+        group = groups[index]
+        name = f"Fibre21Recovery43Slice{index:02}"
+        checked = prove_keys(name, group["first"], group["stop"])
+        assert (checked["words"], checked["front_nodes"]) == (group["words"], group["nodes"])
+        metadata = dict(identity, **ancestry, kind="recovered-slice", index=index, root=name, exit_status=0, **checked)
+        archive_name = f"fibre21-recovery43-slice-{index:02}.zip"
+    else:
+        slices = []
+        for group in groups:
+            index = group["index"]
+            expected = dict(identity, **ancestry, kind="recovered-slice", index=index,
+                            first=group["first"], stop=group["stop"], words=group["words"],
+                            front_nodes=group["nodes"], exit_status=0)
+            saved = restore(archives / f"fibre21-recovery43-slice-{index:02}.zip", build, expected)
+            slices.append(saved)
+        name = "Fibre21RecoveredLane43"
+        proof = fold([item["declaration"] for item in slices], lambda a,b: f"(combine {a} {b})")
+        decl = f"checked{lane['first']:04}to{lane['stop']:04}"
+        emit(name, [item["root"] for item in slices], [
+            f"theorem {decl} : Segment {lane['first']} {lane['stop']} := " + proof])
+        audit = stock.audit(build, "Audit" + name, [(name, space + "." + decl)])
+        metadata = dict(identity, **ancestry, kind="recovered-part", index=43, root=name,
+                        first=lane["first"], stop=lane["stop"], words=lane["expected_words"],
+                        front_nodes=lane["front_nodes"], declaration=decl, axioms=audit, exit_status=0)
+        archive_name = "fibre21-recovered-lane-43.zip"
+    added = [p for p in build.iterdir() if p.name not in before
+             and p.suffix in (".lean", ".olean", ".command", ".log", ".jsonl")]
+    checksum = pack(output / archive_name, added, metadata)
 else:
     raise ValueError(mode)
 record=dict(metadata,command=sys.argv,archive_sha256=checksum)
-(output/("receipt-"+mode+(("-"+str(index)) if mode=="part" else "")+".json")).write_text(json.dumps(record,indent=2)+"\n")
+(output/("receipt-"+mode+(("-"+str(index)) if mode in ("part", "recovery-slice") else "")+".json")).write_text(json.dumps(record,indent=2)+"\n")
 print(json.dumps(record),flush=True)
