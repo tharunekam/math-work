@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/**'
       - 'research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean'
+      - 'research/lefttosolve/erdos-601/verified-ordinal-families/HomogeneousPairs.lean'
       - '.github/workflows/erdos601-ordinal-quotients-and-intervals.yml'
 permissions:
   contents: read
@@ -32,6 +33,7 @@ jobs:
           sparse-checkout: |
             /research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/
             /research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean
+            /research/lefttosolve/erdos-601/verified-ordinal-families/HomogeneousPairs.lean
             /research/lefttosolve/oeis-a271648/checker/elan-init.sh
       - name: Check out the exact homogeneous order-copy lemmas
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -101,11 +103,11 @@ jobs:
         run: |
           set -euo pipefail
           cp evidence/"$SOURCE"/*.lean stage/
-          cp evidence/research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean stage/
+          cp evidence/research/lefttosolve/erdos-601/verified-ordinal-families/{Ray,HomogeneousPairs}.lean stage/
           cp point-evidence/research/lefttosolve/erdos-601/point-partitions/{FiberwiseLex,ConstantOrderCopy,HomogeneousOrdinalProducts}.lean stage/
           (cd stage && sha256sum --check ../evidence/"$SOURCE"/sources.sha256)
           if grep -En '\b(sorry|admit|axiom|unsafe|native_decide)\b' stage/*.lean; then exit 1; fi
-          python3 -I -u evidence/"$SOURCE"/check.py CanonicalDonorAudit OrdinalClassificationReduction PrincipalIntervalReflection EHMBoundaryInterval IndependentSpectrum UncountableDegreeCore CardinalRemainderClassification SingularNeighborhoodUnions CardinalThresholdContinuity TerminalDegreeThreshold FiniteDegreeClassification DisjointChromaticObstructions CompleteBranchingTrees RegularCardinalDegreeCore MixedCardinalProducts RaylessInductionCriterion RaylessListColoring PackingPrincipalForests FirstPrincipalDegreeLoss FixedPrefixPartition FiniteOrdinalLabelPartition RaylessUniversalityCardinals
+          python3 -I -u evidence/"$SOURCE"/check.py CanonicalDonorAudit OrdinalClassificationReduction PrincipalIntervalReflection EHMBoundaryInterval IndependentSpectrum UncountableDegreeCore CardinalRemainderClassification SingularNeighborhoodUnions CardinalThresholdContinuity TerminalDegreeThreshold FiniteDegreeClassification DisjointChromaticObstructions CompleteBranchingTrees RegularCardinalDegreeCore MixedCardinalProducts RaylessInductionCriterion RaylessListColoring PackingPrincipalForests FirstPrincipalDegreeLoss FixedPrefixPartition FiniteOrdinalLabelPartition RaylessUniversalityCardinals CanonicalPointCofinality FiniteUltrafilterBlockers IndependentConditionAntichains
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
