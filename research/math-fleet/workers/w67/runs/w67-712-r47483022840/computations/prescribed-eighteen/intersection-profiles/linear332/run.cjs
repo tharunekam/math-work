@@ -1,0 +1,1 @@
+const fs=require('node:fs'),path=require('node:path');const {solveRange}=require('./solver.cjs');const read=p=>JSON.parse(fs.readFileSync(path.join(__dirname,p)));const rows=read('shapes.json'),p=read('../../two-outsider-profiles/bounds.json').P;const lo=Number(process.argv[2]||0),hi=Number(process.argv[3]||rows.length);console.log(JSON.stringify(solveRange(rows,p,lo,hi)));

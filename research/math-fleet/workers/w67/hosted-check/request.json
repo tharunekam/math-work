@@ -1,123 +1,76 @@
 {
   "mode": "helpers",
-  "upstream": "a4e0dbf7e55f94fb328a79f9f6263d1c1ff13182",
+  "upstream": "7332a56d8dc881f1708481bf13626f9ceb3eaec5",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
     "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite",
     "Mathlib"
   ],
   "expected_environment": {
-    "upstream": "a4e0dbf7e55f94fb328a79f9f6263d1c1ff13182",
+    "upstream": "7332a56d8dc881f1708481bf13626f9ceb3eaec5",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Kernel and axiom audits for arbitrary marked-root links, ordinary one-root restoration, pair-star retuning, stationary interaction identities, and the signed four-cycle indicator.",
+  "purpose": "Validate exact clique swap losses, physical flag arithmetic and the independent residue correction on pinned Mathlib.",
   "helpers": [
     {
-      "module": "FleetHelpers.Deletion",
-      "git_blob": "ab9bb36c717fb172791070ff68fbed3b2e702849",
+      "module": "FleetHelpers.CliqueSwaps",
+      "git_blob": "fd7160a41cf2231fdfbb193950288791c877044e",
       "exports": [
-        "FleetHelpers.Deletion.upper_nine_of_eight"
+        "FleetHelpers.CliqueSwaps.full_mono",
+        "FleetHelpers.CliqueSwaps.bad_swaps_lower"
       ]
     },
     {
-      "module": "FleetHelpers.VertexDeletion",
-      "git_blob": "177f54b462361f3e8521103bb523e1af5e0dc976",
+      "module": "FleetHelpers.CliqueDegrees",
+      "git_blob": "845dc334132d7a6656811447acf693cbaabf5498",
       "exports": [
-        "FleetHelpers.VertexDeletion.exists_large_deletion"
+        "FleetHelpers.CliqueDegrees.degree_partition",
+        "FleetHelpers.CliqueDegrees.failed_extension_sum"
       ]
     },
     {
-      "module": "FleetHelpers.PairStarRestoration",
-      "git_blob": "cb131131b85baa2a013966b261594562a7baf97c",
+      "module": "FleetHelpers.CliqueSwapLoss",
+      "git_blob": "6a7dbfd6c5d093103cc0a21b9a5d2dc2446be7d7",
       "exports": [
-        "FleetHelpers.PairStarRestoration.restoreCriterion"
+        "FleetHelpers.CliqueSwapLoss.mem_goodSwaps",
+        "FleetHelpers.CliqueSwapLoss.mem_obstructions",
+        "FleetHelpers.CliqueSwapLoss.outsider_mem",
+        "FleetHelpers.CliqueSwapLoss.swap_iff",
+        "FleetHelpers.CliqueSwapLoss.goodSwaps_subset",
+        "FleetHelpers.CliqueSwapLoss.goodSwaps_card_le",
+        "FleetHelpers.CliqueSwapLoss.strict_of_distinct",
+        "FleetHelpers.CliqueSwapLoss.unique_obstruction",
+        "FleetHelpers.CliqueSwapLoss.clique_below_rank",
+        "FleetHelpers.CliqueSwapLoss.clique_at_rank",
+        "FleetHelpers.CliqueSwapLoss.deletionPoints_subset",
+        "FleetHelpers.CliqueSwapLoss.swap_as_deletion",
+        "FleetHelpers.CliqueSwapLoss.swap_deletion_card",
+        "FleetHelpers.CliqueSwapLoss.boundary_variance",
+        "FleetHelpers.CliqueSwapLoss.boundary_deficit",
+        "FleetHelpers.CliqueSwapLoss.floor_variance"
       ]
     },
     {
-      "module": "FleetHelpers.MarkedDeletionSum",
-      "git_blob": "f93ec53e0f57c80d644cb4379ca9ae5506d97383",
+      "module": "FleetHelpers.CliqueBoundaryFlags",
+      "git_blob": "8efe2632e32d3df5ad0864f0684ea4aba2a4abd3",
       "exports": [
-        "FleetHelpers.MarkedDeletionSum.markedSum"
+        "FleetHelpers.CliqueBoundaryFlags.boundary_count",
+        "FleetHelpers.CliqueBoundaryFlags.addition_mem",
+        "FleetHelpers.CliqueBoundaryFlags.failure_mem",
+        "FleetHelpers.CliqueBoundaryFlags.physical_boundary_sum"
       ]
     },
     {
-      "module": "FleetHelpers.MarkedExtremalEnvelope",
-      "git_blob": "c13573b78364ac9b54dcde88da57062b8fb8a04e",
+      "module": "FleetHelpers.CliqueResidueLoss",
+      "git_blob": "6d6ac678e68bbaecf53f8d8fad37884235be0ac8",
       "exports": [
-        "FleetHelpers.MarkedExtremalEnvelope.envelope"
-      ]
-    },
-    {
-      "module": "FleetHelpers.FullStarEnvelope",
-      "git_blob": "b92f365a48b13bf49f3e6ccb78ad9b4002b93e68",
-      "exports": [
-        "FleetHelpers.FullStarEnvelope.extremalFull"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TwoColourCompletion",
-      "git_blob": "f42e6e54f9ea4818d2c616c2da71a5e160efa3f4",
-      "exports": [
-        "FleetHelpers.TwoColourCompletion.free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ArbitraryRootLinks",
-      "git_blob": "d7d0bd1208ca403481792bb16a0f344512d9f102",
-      "exports": [
-        "FleetHelpers.ArbitraryRootLinks.tetrahedronAtRoot",
-        "FleetHelpers.ArbitraryRootLinks.oldIn_subset_compatible",
-        "FleetHelpers.ArbitraryRootLinks.oldIn_card_le",
-        "FleetHelpers.ArbitraryRootLinks.free_of_fibres"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SingleRootExtension",
-      "git_blob": "c56b61b3a23ce2e52cf520c87c622158a5f2c95c",
-      "exports": [
-        "FleetHelpers.SingleRootExtension.old_iff",
-        "FleetHelpers.SingleRootExtension.link_iff",
-        "FleetHelpers.SingleRootExtension.no_double",
-        "FleetHelpers.SingleRootExtension.free_iff",
-        "FleetHelpers.SingleRootExtension.restoringOld_iff",
-        "FleetHelpers.SingleRootExtension.restoringPair_iff"
-      ]
-    },
-    {
-      "module": "FleetHelpers.DistanceInteractionArithmetic",
-      "git_blob": "308836276a825cf1af357bf42f0f50774bcaa852",
-      "exports": [
-        "FleetHelpers.DistanceInteractionArithmetic.binary_distance",
-        "FleetHelpers.DistanceInteractionArithmetic.finite_square",
-        "FleetHelpers.DistanceInteractionArithmetic.weighted_cross_trace",
-        "FleetHelpers.DistanceInteractionArithmetic.cross_trace_nonnegative",
-        "FleetHelpers.DistanceInteractionArithmetic.variance_tangent",
-        "FleetHelpers.DistanceInteractionArithmetic.shifted_rank_identity"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PairStarRepair",
-      "git_blob": "d0f5a4239219b7d3f55e096092999b577485a2bb",
-      "exports": [
-        "FleetHelpers.PairStarRepair.independentAfterCut",
-        "FleetHelpers.PairStarRepair.missingAfterCut",
-        "FleetHelpers.PairStarRepair.retuneSafe",
-        "FleetHelpers.PairStarRepair.retuneUniform",
-        "FleetHelpers.PairStarRepair.retuneCard",
-        "FleetHelpers.PairStarRepair.retuneCodegree",
-        "FleetHelpers.PairStarRepair.conflictsFromCap"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SignedCycleArithmetic",
-      "git_blob": "bb9b8e80e2632bc40c837015ec3699e85862c7a9",
-      "exports": [
-        "FleetHelpers.SignedCycleArithmetic.alternating_signed_indicator",
-        "FleetHelpers.SignedCycleArithmetic.four_cell_balance",
-        "FleetHelpers.SignedCycleArithmetic.four_cell_interval"
+        "FleetHelpers.CliqueResidueLoss.cost_subadditive",
+        "FleetHelpers.CliqueResidueLoss.cost_sum",
+        "FleetHelpers.CliqueResidueLoss.local_cost",
+        "FleetHelpers.CliqueResidueLoss.obstruction_residue"
       ]
     }
   ]
