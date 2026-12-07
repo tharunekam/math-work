@@ -1,0 +1,98 @@
+[
+  {
+    "name": "PlanarGram",
+    "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+    "sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+    "imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Tactic.Ring"
+    ],
+    "audit": [
+      "sqDist_pos",
+      "sqDist_coords",
+      "gram_eq_zero"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "ExtensionAnchors",
+    "commit": "63772460eb1bbc5240a95b36d0c83a7b42a5e5a4",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionAnchors.lean",
+    "sha256": "b3e89d62aead1fa5ff3918022dd42321346bf3bc266d00944eb8c2ec56f0aa52",
+    "imports": [
+      "PlanarGram",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "audit": [
+      "heron_eq",
+      "reconstruct_actual",
+      "equal_radii",
+      "select_radii",
+      "enumerate_selected",
+      "enumerate"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "CollinearPaletteTriple",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/CollinearPaletteTriple.lean",
+    "sha256": "6e3fce2973af106abcdb016262b4adece86adeedfcb6a8bda4a44cf5171186cc",
+    "imports": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "audit": [
+      "separated_triple",
+      "three_spokes"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "CollinearPaletteGeometry",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/CollinearPaletteGeometry.lean",
+    "sha256": "5d1be112a58f03dd34484b691777d6ea42fc322d8c2471ad9f36c5362d8c0e1d",
+    "imports": [
+      "CollinearPaletteTriple",
+      "ExtensionAnchors"
+    ],
+    "audit": [
+      "lineChart",
+      "card_le"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "CollinearPaletteOutsider",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/CollinearPaletteOutsider.lean",
+    "sha256": "8c168861f88969db297b9df0d389eb9e38c58a6547d88a1c299421970a2fe3eb",
+    "imports": [
+      "CollinearPaletteGeometry"
+    ],
+    "audit": [
+      "find_triangle",
+      "outsider",
+      "ten_seven"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "PhysicalTenSevenAnchors",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/PhysicalTenSevenAnchors.lean",
+    "sha256": "c8a5b2d375a7edcc94779f0cd828ead9aa985c9198b619a0b925d1af9fd483d6",
+    "imports": [
+      "CollinearPaletteOutsider"
+    ],
+    "audit": [
+      "squared_card",
+      "physical_ten_seven"
+    ],
+    "stage": "new"
+  }
+]
