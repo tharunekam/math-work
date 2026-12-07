@@ -1,8 +1,8 @@
 # Four-point lines in the real plane: a strict improvement of the Melchior bound
 
-Let S be n≥400 distinct real planar points, with no five on one line. Write t₄ for the number of lines containing four points. The following mathematical argument gives
+Let S be n≥26 distinct real planar points, with no five on one line. Write t₄ for the number of lines containing four points. The following mathematical argument gives
 
-    t₄ ≤ (1/14 − 1/306000) n².
+    t₄ ≤ (1/14 − 1/130000) n².
 
 It addresses arbitrary real configurations. The registered Erdős 101 step asks for a bound for every positive ε below 1/14, which remains open in this work. The argument below is a manuscript. The pinned stock Lean checks in the worker folder cover component lemmas.
 
@@ -38,18 +38,20 @@ The elementary five-by-five grid theorem forces all five row lines through one p
 
 ## 3. Area and the coefficient
 
-Every regular point has a shortest path to the boundary. A shortest path reaching the interior of a boundary edge is perpendicular to it. The corresponding inward normal segments of lengths at most 4 cover area at most four times the edge length. A shortest path to a boundary vertex has its initial direction in a sector of angle at most 2π. The area swept out to radius 4 by these directions is at most 16π for each vertex. This is the usual area calculation with unit Jacobian for parallel normal rays and radial Jacobian r for rays from a vertex. Rays ending earlier at the boundary or overlapping other rays only reduce the area of their union. A shortest segment has no other boundary contact before its endpoint. This reasoning also applies in a nonorientable component via local flat coordinates.
+Every regular point has a shortest path to the boundary. A shortest path reaching the interior of a boundary edge is perpendicular to it. The corresponding inward normal segments of lengths at most 4 cover area at most four times the edge length. At a split boundary vertex with sector angle θ, a shortest ray giving the vertex as nearest boundary point must make an angle at least π/2 with each neighboring boundary edge on that side. Otherwise a nearby point of the edge is closer. The eligible angular interval has width at most max(θ−π,0). A boundary quadruple vertex has at most seven regular sectors of angle π/4. A boundary double vertex has at most three of angle π/2. Thus this interval has width at most 3π/4, and polar rays to radius four sweep area at most 6π per split boundary vertex. This is the usual area calculation with unit Jacobian for parallel normal rays and radial Jacobian r for rays from a vertex. Rays ending earlier at the boundary or overlapping other rays only reduce the area of their union. A shortest segment has no other boundary contact before its endpoint. This reasoning also applies in a nonorientable component via local flat coordinates.
 
-Consequently the total regular area is at most (4+16π)B. Each irregular chamber has at least three sides, so there are at most B/3 irregular chambers. With π<22/7 this gives
+Consequently the total regular area is at most (4+6π)B. Each irregular chamber has at least three sides, so there are at most B/3 irregular chambers. With π<22/7 this gives
 
-    F ≤ [4(4+16π)+1/3] B ≤ 9360 (D+3t₃).
+    F ≤ [4(4+6π)+1/3] B ≤ 3950 (D+3t₃).
 
 Now F≥3t₄, and counting pairs of lines gives
 
-    n(n−1)/2 = t₂+3t₃+6t₄ = 7t₄+3+D+3t₃ ≥ (7+3/9360)t₄+3.
+    n(n−1)/2 = t₂+3t₃+6t₄ = 7t₄+3+D+3t₃ ≥ (7+3/3950)t₄+3.
 
-The saving below the coefficient 1/14 is 6/(196·9360+84)=1/305774, which is greater than 1/306000. This concludes the claimed bound. It gives an upper bound for a fixed positive interval of tolerances. Further progress on R22.H2 requires a mechanism that applies when the four-line density is arbitrarily small.
+The saving below the coefficient 1/14 is 6/(196·3950+84)=6/774284, which is greater than 1/130000. This concludes the claimed bound. It gives an upper bound for a fixed positive interval of tolerances. Further progress on R22.H2 requires a mechanism that applies when the four-line density is arbitrarily small.
 
 ## Context
 
 Melchior's inequality supplies the classical coefficient 1/14 by pair counting. The chamber-distance method here uses that near equality forces many adjacent triangular chambers of type (2,4,4), whereas a sufficiently large straight grid of that type would violate the five-point cap. Green and Tao's triangular-grid lemmas give an alternate obstruction using two cubics. The elementary grid proof supplied here avoids that input. See [Green and Tao, On sets defining few ordinary lines, §4](https://arxiv.org/abs/1208.4714).
+
+The finite patch, wrap bound at n≥26, and angular boundary estimate are independently itemized in [B2-FOOTPRINT-AND-RADIUS.md](B2-FOOTPRINT-AND-RADIUS.md). The Lean declarations in ChamberGap.lean verify the chamber counting and final numerical coefficient given their geometric inputs.
