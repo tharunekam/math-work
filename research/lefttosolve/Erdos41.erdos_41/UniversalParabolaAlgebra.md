@@ -1,0 +1,29 @@
+# A universally inseparable pair and the parabola algebra of three concrete rows
+
+Fix \(D>0\) and a maximum degree \(d\ge2\). There is a computable horizon \(N(D,d)\) for rational \(D\) with this stronger finite consequence of [FiniteFieldParabolaModelHorizon.md](FiniteFieldParabolaModelHorizon.md). On every ordinary \(B_3\) row of that length with \(a_i\le Di^3\) at every rank, **some single pair of distinct sites** is identified by every field parameter \(t\) for which \(t\) and \(P(t)\) respect all mixed rank-parity \(2+2\) comparisons. The pair is fixed before the field, the map and the polynomial of degree \(2\) through \(d\) are chosen. In fact, for each fixed \(s\ge2\) there is a horizon forcing \(s\) distinct sites all mutually inseparable in this sense. For the square polynomial this rules out every injective map even into an arbitrary commutative reduced ring, which may be a product of fields of unrelated characteristics.
+
+Here is the finite-witness argument. On any hypothetical infinite branch the preceding paper supplies one common finite partition respected by every global model. Choose \(s\) sites in an infinite part. For each of the finitely many pairs among those sites and every one of the finitely many degrees, impose the linear and polynomial relations at every site over \(\mathbb Z\), invert the leading coefficient, and also impose \(y(t_i-t_j)=1\) for this *one* pair. The quotient cannot have a field quotient, so its ideal contains \(1\). A polynomial certificate already uses only some finite prefix. Taking the maximum over these finite tests forces all \(s\) sites inseparable even for finite-prefix models. If the asserted horizon failed, arbitrarily long rows avoiding such an \(s\)-set would form a finitely branching prefix-closed tree: removing later sites only removes constraints. An infinite branch contradicts the result just obtained. To compute a horizon search all finite rows, all \(s\)-subsets and all finite unit-ideal certificates, dovetailing as in the previous note. This is an existence and computability statement, without a practical value of \(N\).
+
+For the square polynomial let \(R\) be the quotient of \(\mathbb Z[X_1,\ldots,X_N]\) by the balanced relations on the \(X_i\) and the same relations on their squares. The preceding pair \((i,j)\) has \(X_i-X_j\) in every prime ideal: the fraction field of any domain quotient distinguishes it otherwise. Equivalently \((X_i-X_j)^e=0\) in \(R\) for some finite \(e\). Such a power identity rules out separation by any reduced coefficient ring. The exponents and the integer polynomial combinations witnessing these identities can also be enumerated until one works, uniformly over the finite list of rows at a successful horizon. An arbitrary characteristic is already included here. For \(P\) with variable leading coefficient, the same universal argument uses the ring in which that coefficient is inverted.
+
+The distinction is visible on the three-site example \(\{0,1,4\}\). Its uncolored four-sum relation excludes an injection into any one field parabola. Nevertheless \(t(a)=a\bmod 6\) is injective on those three sites and \(t^2=t\) there. The target \(\mathbb Z/6\) is reduced. Thus the single-field obstruction alone would not imply this theorem.
+
+## Exact computation on the rank-16, rank-19 and rank-20 witnesses
+
+Use the three rows and genuine uncolored four-sum comparisons in [ConcreteFourRelationLattices.md](ConcreteFourRelationLattices.md). Their integral four-relation group is free on an origin and a slope. Write \(u\) for the certified integer combination of vertex symbols with coefficient sum zero and physical sum one. It gives the identities \(X_i=\alpha+a_i v\), where \(\alpha=X_0\), \(a_0=0\) in zero-based indexing, and \(v=\sum u_iX_i\), in the algebra with just the linear four-sum relations. Conversely these substitutions satisfy all those relations, so that algebra is \(\mathbb Z[\alpha,v]\).
+
+Under a physical four-sum relation with integer coefficients \(r_i\), the square relation becomes \((\sum r_i a_i^2)v^2=0\). Both the constant and linear terms cancel. All coefficients \(\sum r_i a_i^2\) are even because \(a_i^2\equiv a_i\bmod 2\). On each of the three rows their gcd is exactly 2, already on the small list of genuine generator comparisons. Equivalently put \(c=\sum_i u_i a_i^2\). The integer certificate that \(e_i-e_0-a_i u\) lies in the relation lattice shows that \(a_i(a_i-c)\) are also valid square defects, with the same gcd. The adjacent replay independently checks the integral comparison witnesses, both gcd calculations and the Bézout combinations.
+
+| Rank | \(c\) | Relation generators checked | Even and odd sites | Universally identified unordered pairs over reduced rings |
+| --- | ---: | ---: | --- | ---: |
+| 16 | −595 | 14 | 10 and 6 | 60 |
+| 19 | −37 | 17 | 7 and 12 | 87 |
+| 20 | −37 | 18 | 9 and 11 | 91 |
+
+Hence each full uncolored universal parabola algebra is exactly
+\[
+       \mathbb Z[\alpha,v]/(2v^2).
+\]
+The map of the actual sites into this algebra is still injective, since the ideal has no linear terms and \(a_i\) are distinct integers. Its common field and reduced-ring partition is **exactly parity**. In odd or zero characteristic a field forces \(v=0\); in characteristic two, \(a\mapsto a\bmod2\) realizes both classes. In every commutative ring model the difference of two same-parity labels is square-zero. These exact examples pertain to *all* physical four-sums. The uniform all-price theorem above requires only the rank-parity mixed equations.
+
+Run \`node verify_parabola_algebra.js\` from this folder. Its input is the existing integer lattice certificate and its complete JSON output is in [the receipt](receipts/parabola-algebra-three-rows.json). The nonconstructive horizon is a written proof and the concrete lattice is checked by exact arithmetic.
