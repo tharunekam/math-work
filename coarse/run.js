@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),s=require('./source/sector/run').original(),r=require('./coarse.json'),m=s.model(r.L,require('./inputs/parts.json'));a.deepEqual(m.entries.map(g=>s.record(m,g.row)),r.coarse);console.log(JSON.stringify(r.missingIndices));

@@ -1,0 +1,3 @@
+# Order 48 natural data and high-energy ladder
+
+Run `node run.js`. It checks the original normalized permanent against its published first-cofactor data, the physical grid and scale residual, all 48 centered characteristic-polynomial roots, both leading modes, and the integer large-displacement capacity ladder. The two reflection sectors in even dimension have 24 coordinates each. The source verifies opposite characteristic-polynomial signs at disjoint endpoints and includes the certified scale perturbation allowance. The final ladder starts at even L=414. Further comparison is needed below 414.
