@@ -59,8 +59,8 @@ jobs:
           export LEAN_PATH="$PWD:$LEAN_PATH"
           lean --version | tee version.txt
           git rev-parse HEAD > source-commit.txt
-          sha256sum SignedValuationLevel.lean SignedKrullLevel.lean SignedColorCapacity.lean SignedValuationDomination.lean SignedActualGrades.lean SignedEquilateral.lean SignedTripleCapacity.lean SignedParentCounts.lean SignedBankLabels.lean SignedRichParent.lean QuadraticSignDenominator.lean QuadraticSignMap.lean QuadraticSignRational.lean > source-sha256.txt
-          for name in SignedValuationLevel SignedKrullLevel SignedColorCapacity SignedValuationDomination SignedActualGrades SignedEquilateral SignedTripleCapacity SignedParentCounts SignedBankLabels SignedRichParent QuadraticSignDenominator QuadraticSignMap QuadraticSignRational; do
+          sha256sum SignedValuationLevel.lean SignedKrullLevel.lean SignedColorCapacity.lean SignedValuationDomination.lean SignedActualGrades.lean SignedEquilateral.lean SignedTripleCapacity.lean SignedParentCounts.lean SignedBankLabels.lean SignedRichParent.lean QuadraticSignDenominator.lean QuadraticSignMap.lean QuadraticSignRational.lean QuadraticSignPhysical.lean > source-sha256.txt
+          for name in SignedValuationLevel SignedKrullLevel SignedColorCapacity SignedValuationDomination SignedActualGrades SignedEquilateral SignedTripleCapacity SignedParentCounts SignedBankLabels SignedRichParent QuadraticSignDenominator QuadraticSignMap QuadraticSignRational QuadraticSignPhysical; do
             lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; exit 1; }
             cat "$name.log"
             if grep -E 'sorryAx|warning:|error:' "$name.log"; then exit 1; fi
@@ -78,6 +78,7 @@ jobs:
           grep -F 'Erdos132.QuadraticSignDenominator.gaussian' QuadraticSignDenominator.log
           grep -F 'Erdos132.QuadraticSignMap.signed' QuadraticSignMap.log
           grep -F 'Erdos132.QuadraticSignRational.chart_signs' QuadraticSignRational.log
+          grep -F 'Erdos132.QuadraticSignPhysical.from_sites' QuadraticSignPhysical.log
           sha256sum Signed*.olean QuadraticSign*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
