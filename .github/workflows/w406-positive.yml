@@ -2989,3 +2989,78 @@ jobs:
           name: w406-retained-primes-${{ github.run_id }}-${{ github.run_attempt }}
           path: lucas-native/
           if-no-files-found: warn
+  diagnose_row_instances:
+    if: contains(github.event.head_commit.message, '[row-instance-probe]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read the priced, terminal and internal original certificate rows
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w406/positive/fallback/separate-rows/diagnostic
+      - name: Read the exact stock Formal Conjectures dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Keep the input source and expected digest with the compiler output
+        run: |
+          mkdir -p results
+          cp work/research/math-fleet/workers/w406/positive/fallback/separate-rows/diagnostic/RowsProbe.lean work/research/math-fleet/workers/w406/positive/fallback/separate-rows/diagnostic/input.json results/
+          cmp results/RowsProbe.lean work/research/math-fleet/workers/w406/positive/fallback/separate-rows/diagnostic/RowsProbe.lean
+          echo 'f127572366495b5db10a71a213f39956e47edc1cb772693de6d4759275bf8468  results/RowsProbe.lean' | sha256sum --check
+      - name: Install the pinned native Linux Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          digest=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          curl -fsSL --retry 3 -o "$release" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$digest" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          printf '%s\n' "$digest" > results/lean-archive.sha256
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the original instances and computational conditional under the pinned kernel
+        run: |
+          cd formal
+          command=(lake env lean --root="$GITHUB_WORKSPACE/results" -DwarningAsError=true "$GITHUB_WORKSPACE/results/RowsProbe.lean")
+          printf '%q ' "${command[@]}" > ../results/command.txt
+          printf '\n' >> ../results/command.txt
+          set +e
+          timeout -k 15s 1200s "${command[@]}" > ../results/lean.log 2>&1
+          status=$?
+          set -e
+          printf '%s\n' "$status" > ../results/lean.exit
+          cat ../results/lean.log
+          exit "$status"
+      - name: Retain the complete uncropped declaration diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-row-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
