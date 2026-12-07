@@ -5,6 +5,9 @@ import sys
 import replay_modern_endpoints
 
 ROOTS = {
+    "OriginalCnfDigitLimit.lean": ["finite","eventually_below","tendsto","zero"],
+    "CnfPolynomialDecay.lean": ["eventually_below","zero"],
+    "SidonMatchingBudget.lean": ["third"],
     "OriginalDigitExteriors.lean": ["one","strings"],
     "PairObservationLoss.lean": ["read_pair","possible_length","cover","budget"],
     "OriginalPairObservationLoss.lean": ["budget"],
