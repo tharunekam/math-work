@@ -41,6 +41,8 @@ TARGETS = {
     "ArcOriginSelection": ("Erdos39.ArcOriginSelection",
                            ["terminal_selection", "terminal_vertex_incidences", "terminal_edge_incidences",
                             "select_exact_quota"]),
+    "TwoLiftSmallWindow": ("Erdos39.TwoLiftSmallWindow", ["adjacent_exact", "window_pair", "scale76to98"]),
+    "ArcOriginFrequency": ("Erdos39.ArcOriginSelection", ["exact_origin_frequency", "shifted_vertex_incidences"]),
     "Horizon123Encoding": ("Erdos39.Horizon123Encoding", ["parameters", "encode_injective", "coded_band"]),
     "InfiniteGreedy": ("Erdos39.InfiniteGreedy",
                        ["mark_bounds", "mark_increasing", "range_sidon", "infinite_sidon_cubic", "cubic_cutoff"]),

@@ -1,0 +1,68 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:26:59.866594+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "PrimeOrderKernel.lean": "2776f0d5b22822afd79ab155a6a6d117adfaca181bca72d495a657ad8b09836d",
+    "PrimeOrderFacts.lean": "43d54a062c9115d0846902f363656c879a44e33400b0e56843b20e4e3e6f494a",
+    "LiftedPrime.lean": "d06d0c1a35b1f8dd3576bb3c5a0abe7e644f15e7994af4f9ac68897a18593ecb",
+    "LiftedPrimeAudit.lean": "147ad3d276c3d8a9146031c27150a9a88cd34ade4fb5d75280b108b42fe3fc62"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimeOrderKernel.olean",
+        "PrimeOrderKernel.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "30f2d2593d1ce73d39e917a3cce59881ae5903932402e4136b349b0e095bd2da"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimeOrderFacts.olean",
+        "PrimeOrderFacts.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "bd370fc1eb0fa754db59df953824e2d01af7f81a48034535d7be392bfe46a669"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "LiftedPrime.olean",
+        "LiftedPrime.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "4c0af25dd1ddb55d5585ddf16c7252416e071c1523c55573f435465c0d05811a"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "LiftedPrimeAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.PrimeOrderKernel.large_order_certificate' depends on axioms: [propext, Quot.sound]\n'Erdos39.PrimeOrderFacts.small_prime' depends on axioms: [propext, Quot.sound]\n'Erdos39.LiftedPrime.prime' depends on axioms: [propext, Quot.sound]\n'Erdos39.LiftedPrime.actual_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

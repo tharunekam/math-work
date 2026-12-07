@@ -1,0 +1,42 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:27:32.203654+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "TwoLiftSmallWindow.lean": "16fee648435b35d150a537426502a308625406c504cc0d1d34e3e80001e5f439",
+    "TwoLiftSmallWindowAudit.lean": "16c0227d9e4a7e4e05a94626302c6f41585679fcb6772c4b3f0a489a35139fe8"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftSmallWindow.olean",
+        "TwoLiftSmallWindow.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "0737d04dbd6cb37bb27d5c08b2d0eafe4ffe5d91cd8392ea765b8bc6d1291535"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "TwoLiftSmallWindowAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.TwoLiftSmallWindow.adjacent_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TwoLiftSmallWindow.window_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TwoLiftSmallWindow.scale76to98' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
