@@ -48,11 +48,11 @@ theorem on_conic_is_site (ht : 0<t) {g : L} (hg : IsPrimitiveRoot g t) {Q : L ×
   have ha := pow_ne_zero a.val nz
   have he := pow_ne_zero e.val nz
   have rpos := pow_ne_zero (a.val+e.val) nz
-  have example : square (g^(a.val+e.val),(g^(a.val+e.val))⁻¹) (g^a.val) = chord (g^e.val) := by
+  have matchingChord : square (g^(a.val+e.val),(g^(a.val+e.val))⁻¹) (g^a.val) = chord (g^e.val) := by
     rw [pow_add]
     unfold square chord
     field_simp [ha,he] <;> ring
-  rcases equal_unit_chords ha hx rpos (old.trans example.symm) with first | second
+  rcases equal_unit_chords ha hx rpos (old.trans matchingChord.symm) with first | second
   · exact ⟨a.val+e.val,by rw [first]⟩
   · have left : x*(g^a.val*g^e.val)=(g^a.val)^2 := by simpa only [pow_add] using second
     have cancelling : x*g^e.val=g^a.val := by

@@ -18,10 +18,10 @@ theorem spoke_fiber_le_two {K : Type*} [Field K] {t : ℕ} (ht : 0<t) {g : K}
   have inj : Function.Injective (fun j : Fin t => g^j.val) :=
     fun i j eq => Fin.ext (hg.pow_inj i.isLt j.isLt eq)
   have nz := (hg.isUnit ht.ne').ne_zero
-  have rec := recover q (pow_ne_zero _ nz) (pow_ne_zero _ nz) (pow_ne_zero _ nz)
+  have reconstruction := recover q (pow_ne_zero _ nz) (pow_ne_zero _ nz) (pow_ne_zero _ nz)
     (inj.ne ab.symm) (inj.ne ac.symm) (inj.ne bc)
   apply nc
-  exact Prod.ext (by simpa [ea,eb,ec] using rec.1) (by simpa [ea,eb,ec] using rec.2)
+  exact Prod.ext (by simpa [ea,eb,ec] using reconstruction.1) (by simpa [ea,eb,ec] using reconstruction.2)
 
 theorem unlisted_count {X Y : Type*} (A : Finset X) (f : X → Y) (B : Finset Y)
     (fib : ∀ (S : Finset X) (y : Y), (S.filter (fun x => f x=y)).card ≤ 2) :

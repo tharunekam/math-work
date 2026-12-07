@@ -57,7 +57,7 @@ theorem simultaneous (ht : 0<t) {z : K} {g : L} (hz : IsPrimitiveRoot z t)
   have ij : Function.Injective (fun s : Fin t => j (U s : Coeff t)) := vertices_distinct ht hz hg
   have di : i A.den≠0 := den_nonzero i _ _ _ _ _ _ (ii.ne vu) (ii.ne wu) (ii.ne vw)
   have dj : j A.den≠0 := den_nonzero j _ _ _ _ _ _ (ij.ne vu) (ij.ne wu) (ij.ne vw)
-  have rec : P=point i A := by
+  have reconstruction : P=point i A := by
     apply three_measurements i P (U u) (U v) (U w) (C a) (C b) (C c)
       (ii.ne vu) (ii.ne wu) (ii.ne vw)
     · simpa only [vi,ci] using ha
@@ -65,13 +65,13 @@ theorem simultaneous (ht : 0<t) {z : K} {g : L} (hz : IsPrimitiveRoot z t)
     · simpa only [vi,ci] using hc
   refine ⟨point j A, ?_, ?_⟩
   · intro s e eqp
-    rw [rec] at eqp
+    rw [reconstruction] at eqp
     have old : distance (point i A) (site i (coordinates (U s)))=i (C e) := by
       simpa only [site_square,vi,ci] using eqp
     have H := transfer_value i j (faithful ht hz) A (coordinates (U s)) (C e) di dj old
     simpa only [site_square,vj,cj] using H
   · intro s r eqp
-    rw [rec] at eqp
+    rw [reconstruction] at eqp
     have old : distance (point i A) (site i (coordinates (U s)))=
         distance (point i A) (site i (coordinates (U r))) := by
       simpa only [site_square,vi] using eqp
