@@ -1,0 +1,18 @@
+function separator(target,choices){const f=target.length,ms=choices.map(q=>q.v.length),dot=(v,w)=>v.reduce((s,x,i)=>s+x*w[i],0);
+ function oracle(w){let s=target.map(()=>0);for(let {v,n} of choices){let j=0,m=dot(v[0],w);for(let i=1;i<v.length;i++){let t=dot(v[i],w);if(t>m){j=i;m=t;}}for(let i=0;i<f;i++)s[i]+=n*v[j][i];}return s;}
+ const records=new Map;let zero=target.map(()=>0);for(let j=0;j<f;j++)for(let s of [1,-1]){let a=zero.slice();a[j]=s;let point=oracle(a);records.set(point.join(','),point);if(dot(a,target)>dot(a,point))return a;}
+ for(let step=0;step<80;step++){const pts=[...records.values()],w=2*f+2,m=pts.length+2,A=Array.from({length:m},()=>new Float64Array(w)),basis=Array.from({length:m},(_,i)=>w+i),cols=Array.from({length:w},(_,i)=>i);
+ A[0][w-1]=1;for(let [i,p] of pts.entries()){for(let j=0;j<f;j++){A[i+1][j+1]=p[j]-target[j];A[i+1][j+1+f]=-A[i+1][j+1];}A[i+1][w-1]=1;}
+ for(let j=1;j<w-1;j++)A[m-1][j]=1;A[m-1][0]=1;let solved=false;for(let it=0;it<1500;it++){let c=0,r=0;for(let j=1;j<w;j++)if(A[0][j]>1e-8&&(!c||A[0][j]>A[0][c]+1e-9))c=j;if(!c){solved=true;break;}let min=Infinity;for(let i=1;i<m;i++)if(A[i][c]>1e-8){let s=A[i][0]/A[i][c];if(s<min-1e-9||(Math.abs(s-min)<1e-9&&basis[i]<basis[r])){min=s;r=i;}}if(!r)return null;[basis[r],cols[c]]=[cols[c],basis[r]];let q=A[r][c];for(let j=0;j<w;j++)A[r][j]/=q;A[r][c]=1/q;for(let i=0;i<m;i++)if(i!==r){let p=A[i][c];if(Math.abs(p)<1e-15)continue;for(let j=0;j<w;j++)if(j!==c)A[i][j]-=p*A[r][j];A[i][c]=-p*A[r][c];}}
+ if(!solved||A[0][0]>=-1e-8)return null;let a=zero.slice();for(let i=1;i<m;i++){let j=basis[i]-1;if(j>=0&&j<f)a[j]+=A[i][0];else if(j>=f&&j<2*f)a[j-f]-=A[i][0];}
+ let pp=oracle(a);if(dot(a,target)>dot(a,pp)+1e-7){let max=Math.max(...a.map(Math.abs));for(let L of [4,8,16,32,64,256,2000,20000,1000000]){let x=a.map(u=>Math.round(L*u/max));if(dot(x,target)>dot(x,oracle(x)))return x;}return null;}if(records.has(pp.join(',')))return null;records.set(pp.join(','),pp);}
+ return null;}
+function localProfileBatch(F,profiles,rows,J){const C=pairDomains(F.degrees,rows,F.types,F.local,F.H,J),cache=new Map,proof=[],cases=[];const T=new Map(C.all.map(v=>[C.key(v),v])),units=[...new Set(profiles.flatMap(x=>x.map((t,j)=>F.types.indexOf(F.degrees[j])+'/'+t)))];
+ for(let a of units){let A=T.get(a),vmap={};for(let b of units){let B=T.get(b),opts=C.D.get(a+'|'+b)||[];vmap[b]=opts.map(x=>[x.to,...F.types.map((d,i)=>B.klass===i?x.from:0),x.c,x.hp,...x.cm]);}
+ cache.set(a,{vmap,T:[A.deg,...A.inc,2*A.p,2*A.hMax,...A.inc.map((t,i)=>t*(F.types[i]-1))],duals:[]});}
+ const dot=(a,b)=>a.reduce((s,q,i)=>s+q*b[i],0);for(let [ix,path] of profiles.entries()){let count={};for(let [j,t] of path.entries()){let a=F.types.indexOf(F.degrees[j])+'/'+t;count[a]=(count[a]||0)+1;}let record=null;
+ for(let a of Object.keys(count)){let {vmap,T:target,duals}=cache.get(a),opts=Object.keys(count).map(b=>({v:vmap[b],n:count[b]-(a===b),id:b})).filter(o=>o.n);if(opts.some(v=>!v.v.length)){record={root:a,empty:opts.find(v=>!v.v.length).id};break;}
+ let recompute=(w)=>opts.reduce((s,o)=>s+o.n*Math.max(...o.v.map(v=>dot(v,w))),0),id=duals.findIndex(({w})=>dot(w,target)>recompute(w));let w;if(id>=0)w=duals[id].w;else{w=separator(target,opts);if(w){duals.push({w});id=duals.length-1;}}
+ if(w){let left=dot(w,target),right=recompute(w);if(left<=right)throw Error('invalid local ray');record={root:a,w,left,right};break;}}
+ if(record)proof.push({ix,...record});else cases.push(ix);}
+ return {proof,cases};}

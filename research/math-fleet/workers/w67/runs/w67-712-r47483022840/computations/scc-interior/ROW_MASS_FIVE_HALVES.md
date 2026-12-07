@@ -1,0 +1,5 @@
+# Opposite mass above 5/2 when a part has mass at most 21/10
+
+In the unrestricted finite support-minimal stationary setting with min(A,B)≤21/10, the other part has mass strictly greater than 5/2. In particular a side with exactly three generic marks has total mass greater than 5/2, because its opposite side has mass at most 21/10. This strengthens the 7/3 conditional result in ROW_MASS_SQUARE.md; it does not use the super-half atom theorem.
+
+The proof applies precisely the two row bounds and outward interval formulas of ROW_MASS_SQUARE.md on 20/9≤A≤5/2, 4/3≤B≤21/10, B≤A. The lower B endpoint follows from T≥0, Z≤1/2. The original verifier can read the additional domain without any code changes. Run `node verify_row_mass_five_halves.mjs` beside row_mass_five_halves_tree.json. Its source differs from the original verifier only by the input filename. All 498058 leaves were checked by signed BigInt rational bounds, 2698 were empty and the maximum depth was 40. The receipt includes its exact strict minimum gap.
