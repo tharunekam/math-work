@@ -1,7 +1,9 @@
 module
 prelude
 public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Dvd
 public import Init.Grind
+import Init.ByCases
 
 @[expose] public section
 namespace Erdos41.RationalGapPaths
@@ -15,9 +17,9 @@ private theorem powers {r s L : Nat} {u : Nat → Nat}
     calc
       r^(k+1)*u (k+1) = r^k*(r*u (k+1)) := by rw [Nat.pow_succ, Nat.mul_assoc]
       _ = r^k*(s*u k) := by rw [step k (by omega)]
-      _ = s*(r^k*u k) := by ac_rfl
+      _ = s*(r^k*u k) := Nat.mul_left_comm _ _ _
       _ = s*(s^k*u 0) := by rw [ih (by omega)]
-      _ = s^(k+1)*u 0 := by rw [Nat.pow_succ]; ac_rfl
+      _ = s^(k+1)*u 0 := by rw [Nat.pow_succ, Nat.mul_comm (s^k) s, Nat.mul_assoc]
 
 /-- A length-L rational chain forces denominator-power divisibility at
 its initial site and numerator-power divisibility at its terminal site. -/
