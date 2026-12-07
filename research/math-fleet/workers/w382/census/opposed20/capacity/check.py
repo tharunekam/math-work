@@ -33,7 +33,23 @@ namespaces = {
     "OpposedCapacityCNF": "OpposedCapacityCNF",
 }
 
-if requested == "SharpWitnesses":
+if requested == "MidpointBounds":
+    mid = worker / "census" / "midpoint-eight"
+    stage_folders.extend([mid, worker/"census/sharp-fibres", worker/"census/balanced21/border-kernel"])
+    evidence = json.loads((mid/"physical.json").read_bytes())
+    exports = {"MidpointPacking":["absent_in_conflict","upper"],
+               "MidpointClass":["classify","seven_of_exclusions"],
+               "MidpointBounds":["assemble"]}
+    namespaces = {"MidpointPacking":"MidpointPacking","MidpointClass":"MidpointEight",
+                  "MidpointBounds":"MidpointEight"}
+    for item in evidence["left_counts"]:
+        if not item["left_words"]:
+            continue
+        core = str(item["core"])
+        module = "MidpointCore"+core
+        exports[module] = ["capacity"+str(w) for w in item["left_words"]] + ["excluded"]
+        namespaces[module] = "MidpointEight.C"+core
+elif requested == "SharpWitnesses":
     exports = {"SharpWitnesses": ["examples"]}
     namespaces = {"SharpWitnesses": "SharpWitnesses"}
 elif requested in {"CentralWindowCNF","WindowFormula"}:
