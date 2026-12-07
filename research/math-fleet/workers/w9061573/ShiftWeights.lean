@@ -122,3 +122,37 @@ theorem stopped_budget (weights : ℕ → ℝ) (pos : ∀ i, 0 ≤ weights i)
 #print axioms periodic_window_upper
 #print axioms stopped_budget
 end Erdos25ShiftWeights
+
+namespace Erdos25ShiftWeights
+
+open Finset
+
+/-- Harmonic interval sums change by at most b/(Y+1) under a translation
+of b integers, uniformly in the bounded function and its starting point. -/
+theorem dyadic_harmonic_translate (f : ℤ → ℝ)
+    (f0 : ∀ t, 0 ≤ f t) (f1 : ∀ t, f t ≤ 1) (a : ℤ) (Y b : ℕ) :
+    let w : ℕ → ℝ := fun k => 1 / ((Y:ℝ) + k + 1)
+    |window w f (a+b) Y - window w f a Y| ≤ (b:ℝ) / ((Y:ℝ)+1) := by
+  dsimp only
+  let w : ℕ → ℝ := fun k => 1 / ((Y:ℝ) + k + 1)
+  have nonneg (k : ℕ) : 0 ≤ w k := by dsimp [w]; positivity
+  have anti : Antitone w := by
+    intro j k hjk
+    apply one_div_le_one_div_of_le (by positivity)
+    have ord : (j:ℝ) ≤ (k:ℝ) := by exact_mod_cast hjk
+    linarith
+  calc
+    |window w f (a+b) Y - window w f a Y| ≤ ∑ k ∈ range (min b Y), w k :=
+      window_translate w anti nonneg f f0 f1 a Y b
+    _ ≤ ∑ _k ∈ range (min b Y), w 0 := by
+      apply sum_le_sum
+      intro k _
+      exact anti (Nat.zero_le k)
+    _ = ((min b Y : ℕ):ℝ)/((Y:ℝ)+1) := by simp [w, div_eq_mul_inv]
+    _ ≤ (b:ℝ)/((Y:ℝ)+1) := by
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      exact_mod_cast min_le_left b Y
+
+end Erdos25ShiftWeights
+
+#print axioms Erdos25ShiftWeights.dyadic_harmonic_translate
