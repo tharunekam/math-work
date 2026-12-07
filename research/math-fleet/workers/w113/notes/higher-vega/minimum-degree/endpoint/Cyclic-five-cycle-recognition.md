@@ -28,7 +28,7 @@ If \(P\) is the total weight of all full columns, their rows of degree exactly \
 
 ## Recovering the homomorphism on the original graph
 
-In each full column delete the edges between the cheapest adjacent pair of its six sites. Their mass is \(\min(xy,xz,yz)/4\le p^2/36\) by the geometric mean bound on the three products. The remaining directed cycle edges form a path, so the topological ordering of partial columns produces a word of singleton phases. Its forward-successor graph maps into an Andrásfai graph by the [threshold-order theorem](../C6-threshold-order.md). Apply the same deletions to \(G\). Their total unordered mass \(\xi\) satisfies
+In each full column delete the edges between the cheapest adjacent pair of its six sites. Their mass is \(\min(xy,xz,yz)/4\le p^2/36\) by the geometric mean bound on the three products. The remaining directed cycle edges form a path, so the topological ordering of partial columns produces a word of singleton phases. Its forward-successor graph maps into an Andrásfai graph by the [explicit angular embedding](Mixed-support-circular-windows.md). Apply the same deletions to \(G\). Their total unordered mass \(\xi\) satisfies
 \[
        \xi\le\sum_r p_r^2/36\le P^2/36\le2025\varepsilon^2,\qquad
        \varepsilon+\xi < 1/25000000 .
