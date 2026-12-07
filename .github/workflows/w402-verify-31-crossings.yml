@@ -1,0 +1,63 @@
+name: Verify a 31-progression lower bound on the 4433 balanced crossing pairs
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-verify-31-crossings.yml'
+permissions:
+  contents: read
+jobs:
+  bounded-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/peer-w382/mutual21-cover
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: physical
+          ref: df63115c71d2ac321c8344ed6453858305cd956d
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w382/boundary/crossing-residuals21.tsv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prices
+          ref: 8ecc65caa629c6d97742a5d2af49a7f075a4ca29
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w382/boundary/mutual21/fractional/optimal.json
+      - name: Produce eight disjoint positive integer packing trees
+        run: |
+          set -euo pipefail
+          export worker_dir="$PWD/worker/research/math-fleet/workers/w402/peer-w382/mutual21-cover"
+          export physical_data="$PWD/physical/research/math-fleet/workers/w382/boundary/crossing-residuals21.tsv"
+          export root_prices="$PWD/prices/research/math-fleet/workers/w382/boundary/mutual21/fractional/optimal.json"
+          printf '%s  %s\n' 881b2d36935980e53d4a015059e9dc40f62dce56042ee558a091d43b5ca34e7a "$physical_data" | sha256sum -c -
+          test "$(git hash-object "$root_prices")" = f5d86dd6786f0a2b785a9b6b3331472301362c0a
+          mkdir -p parts original
+          node --version | tee original/node-version.txt
+          seq 0 7 | xargs -P 2 -I '{}' bash -euo pipefail -c '
+            i=$1
+            prefix="[[306,$((i>>2))],[333,$(((i>>1)&1))],[6,$((i&1))]]"
+            file=$(printf "parts/part%02d.json" "$i")
+            node "$worker_dir/propose.mjs" "$physical_data" "$root_prices" 31 "$prefix" "$file"
+            sha256sum "$file"
+          ' _ '{}'
+      - name: Independently reconstruct the physical matrix and replay all integer inequalities
+        run: |
+          set -euo pipefail
+          node worker/research/math-fleet/workers/w402/peer-w382/mutual21-cover/verify-parts.mjs \
+            physical/research/math-fleet/workers/w382/boundary/crossing-residuals21.tsv parts original 31
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-crossing-31-${{ github.run_id }}
+          path: |
+            parts/
+            original/
+          if-no-files-found: warn
+          retention-days: 30
