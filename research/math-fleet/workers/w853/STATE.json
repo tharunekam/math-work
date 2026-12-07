@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07 10:31:51 UTC",
+  "updated_at": "2026-12-07T12:41:00Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -2892,7 +2892,7 @@
     "scope": "The worker handling the existing W853 claim is developing the order-31 exact cofactor comparison. Order 29 and order 49 are assigned to separate workers.",
     "code": "research/math-fleet/workers/w853/arithmetic/column-block-capacity/shared-first-minors/all-first-minors.js",
     "original_root_verdict": null,
-    "normal_outer_coverage": "First distance 10 through 30; for first distances 1 through 9, every second distance from 13 through 30.",
+    "normal_outer_coverage": "Every first distance 8 through 30, plus second distances 13 through 30 whenever the first distance is at most 7. The two newly completed first-distance sectors use 22 ordinary inner-prefix archives and the prior outer cover.",
     "low_energy": {
       "largest": 174,
       "assignments": "185103813434992717",
@@ -2911,15 +2911,18 @@
     "strict_outer_archive": "arithmetic/column-block-capacity/shared-first-minors/order31-outer-prefixes.json"
   },
   "order29_checkpoint": {
-    "records": 64,
-    "leaves": 8587,
-    "strict": "255330028523271360282624000000",
-    "identity": "0",
-    "open": "0",
-    "tree": "0a19ec11dfa3c692cc31cede4c78bb831cb5a8a7",
-    "path": "arithmetic/column-block-capacity/order29/partial-64",
-    "scope": "Disjoint covered cylinders only. Other order-29 assignments remain open.",
-    "original_root_verdict": null
+    "path": "arithmetic/column-block-capacity/order29/complete-replay",
+    "tree": "3dc99e03b037a2e7b196d1977215dd4d7801dc1e",
+    "prefixes": 234,
+    "leaves": 60024,
+    "strict": "304888344611713860501503999999",
+    "identity": "1",
+    "unresolvedInArchive": "0",
+    "independentInventory": "bc71bd68f1092ea4923a7df63795353de66afca2",
+    "fullArithmeticReplay": "https://github.com/tharunekam/math-work/actions/runs/47820922397",
+    "observedStatus": "queued",
+    "scope": "All 58 archives and all endpoint counts are reconciled against the original 28! partition. Several individual stock lower-bound replays and the last cold aggregate are still pending.",
+    "official_checked": false
   },
   "uniform_mixed_coefficients": {
     "result": "For all n >= 4 and all two nonnegative nondecreasing profiles, placing them in natural distance order minimizes the mixed quadratic coefficient at the uniform off-diagonal matrix.",
@@ -2946,7 +2949,45 @@
       "graphVisits": 5571,
       "graphSurvivors": 0
     },
-    "scope": "These three energies have complete mathematical runs. Orders 49, energies 42,44,46,48,50,52,54,56,58,60 remain pending.",
+    "scope": "The protocols at energies 40,62,64 are complete; finite_order49_checkpoint records subsequent achievements.",
     "original_root_verdict": null
+  },
+  "three_exceptional_bands": {
+    "proof": "research-notes/three-exceptional-bands/README.md",
+    "commit": "6e0f4638c7ae317fe2d2d99ff325c1b9d421eb4f",
+    "result": "Natural placement simultaneously minimizes every monomial coefficient for any uniform off-diagonal base with up to three exceptional nonnegative weights, at every order n >= 4.",
+    "counts": [
+      90,
+      493416,
+      8041
+    ],
+    "independentFullPolynomialCoefficientChecks": 1725438,
+    "registeredRootVerdict": null
+  },
+  "finite_order49_checkpoint": {
+    "energiesClosedByNewGraphCertificates": [
+      40,
+      42,
+      56,
+      60,
+      62,
+      64
+    ],
+    "remainingEvenEnergies": [
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      58
+    ],
+    "originalEnergy44Run": "https://github.com/tharunekam/math-work/actions/runs/47801318952",
+    "middleEnergyRun": "https://github.com/tharunekam/math-work/actions/runs/47821708077",
+    "ordinaryEvidence": [
+      "5a99adead9fd32f78aa9bd5845a7296630ce842a",
+      "8f81f03b565eeb09967ec19e3ddaf6ffe4a39f8b"
+    ],
+    "remaining": "Open cases listed here are tasks in the mathematical proof. The original Lean theorem has no official verdict."
   }
 }
