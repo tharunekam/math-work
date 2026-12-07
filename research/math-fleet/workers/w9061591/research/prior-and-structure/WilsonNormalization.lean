@@ -52,7 +52,7 @@ theorem energy_bounds (U : Configuration g l) :
 
 theorem energy_continuous : Continuous (wilsonEnergy (g := g) (l := l)) := by
   unfold wilsonEnergy
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   have ha : Continuous (fun U : Configuration g l => plaquette U p.1 p.2.val.1 p.2.val.2) := by
     unfold plaquette
@@ -63,6 +63,11 @@ theorem energy_continuous : Continuous (wilsonEnergy (g := g) (l := l)) := by
 
 theorem boltzmann_integrable (β : ℝ) (μ : Measure (Configuration g l)) [IsFiniteMeasure μ] :
     Integrable (fun U => Real.exp (-β * wilsonEnergy U)) μ := by
+  have : SecondCountableTopology (Matrix (Fin (g.n+1)) (Fin (g.n+1)) ℂ) := by
+    change SecondCountableTopology (Fin (g.n+1) → Fin (g.n+1) → ℂ)
+    infer_instance
+  have : SecondCountableTopology (UnitaryRepresentation g.n) := TopologicalSpace.Subtype.secondCountableTopology _
+  have : SecondCountableTopology g.image := TopologicalSpace.Subtype.secondCountableTopology _
   apply Integrable.of_mem_Icc 0 (Real.exp (|β| * (2 * (Fintype.card (Site l × Directions) : ℝ))))
   · exact (Real.continuous_exp.comp (continuous_const.mul energy_continuous)).measurable.aemeasurable
   · filter_upwards with U
