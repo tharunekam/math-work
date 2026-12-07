@@ -15,7 +15,7 @@ theorem soft_pair {X Y u v F a b ga gb : ℝ} (hX : 0 ≤ X)
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hF : u+v ≤ F)
     (hpay : (X-u)*(Y-v) ≤ ga+gb-(a+b)*F) :
     X*Y ≤ ga+gb+(max X Y-a-b)*F := by
-  nlinarith only [residual_product hX hu hv hF,hpay]
+  nlinarith only [residual_product (Y:=Y) hX hu hv hF,hpay]
 
 theorem lower_price {X Y F a b ga gb : ℝ}
     (h : X*Y ≤ ga+gb+(max X Y-a-b)*F) (hd : 0 < max X Y-a-b) :

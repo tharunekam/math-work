@@ -59,7 +59,7 @@ theorem rectangle_cover {I J : Type*} (left selectedL : I → Prop)
   classical
   by_cases h : ∀ i, left i → selectedL i
   · exact Or.inl h
-  · push_neg at h
+  · push Not at h
     obtain ⟨i,hi,hu⟩ := h
     exact Or.inr (fun j hj => (covers i hi j hj).resolve_left hu)
 
