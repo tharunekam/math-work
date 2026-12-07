@@ -13,7 +13,7 @@ theorem recover {w x γ : ℂ} (hw : w ≠ 0) (hx : x ≠ 0)
   have hc : conj w ≠ 0 := fun h => hw ((starRingEnd ℂ).injective (h.trans (map_zero _).symm))
   have hd : 1-γ ≠ 0 := sub_ne_zero.mpr hγ.symm
   field_simp [hw,hc,hx,hd]
-  linear_combination -realRay
+  first | linear_combination realRay | linear_combination -realRay
 
 /-- Telescoping powers on the unit circle transfers a small chord estimate
 to a power for which the root-of-unity factor disappears. -/
@@ -37,7 +37,7 @@ theorem separation {q Q p P ω : ℝ} (Qpos : 0<Q)
     1/(2*Q)<|q*ω-p| := by
   have identity : q*P-p*Q = q*(P-Q*ω) + Q*(q*ω-p) := by ring
   have triangle := abs_add_le (q*(P-Q*ω)) (Q*(q*ω-p))
-  rw [←identity,abs_mul,abs_of_pos Qpos] at triangle
+  rw [←identity,abs_mul Q (q*ω-p),abs_of_pos Qpos] at triangle
   apply (div_lt_iff₀ (by positivity : (0:ℝ)<2*Q)).mpr
   nlinarith
 
