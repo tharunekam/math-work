@@ -55,9 +55,9 @@ Using \(xy\le u^2/4\), \(o=1/3-u/2\) and \(\rho\le R_u\), this is at most
  H(u)=\frac{u^2/8+(1/3-u)(2/15+2u/15)+(1/3-u)^2(1/5-u/30)}
                      {(4/3-u)^2}.
 \]
-The exact gap is given by \(5400(4/3-u)^2(1/50-H(u))=\)
+The exact gap satisfies
 \[
-                      -168+932u-1047u^2+180u^3 .
+       5400(4/3-u)^2(1/50-H(u))=-168+932u-1047u^2+180u^3 .
 \]
 Its value at \(49/200\) is \(56371/400000\). Its derivative is at least \(932-2094/3=234\) on \([49/200,1/3]\). This proves strictness throughout the second interval.
 
@@ -70,3 +70,5 @@ Finally suppose \(u\ge1/3\). For any two phases of masses \(a\ge b\) with \(a+b\
 using \(p\le1/2\). This exhausts all possible full columns.
 
 For a finite graph distribute the selected mass back to the fibres and round by concave two-coordinate transfers. At most one fractional vertex remains; dropping it gives a floor half. The construction and scalar comparisons apply unchanged to real capacities. [Razborov, Theorem 3.6](https://people.cs.uchicago.edu/~razborov/files/halves.pdf).
+
+The [standalone replay](verify_all_cyclic_images.mjs) evaluates the exact scalar comparisons with integer fractions and checks the degree identities and physical selectors against the original cyclic adjacency rule. Its [deterministic receipt](all-cyclic-images-replay.json) records the sample counts.
