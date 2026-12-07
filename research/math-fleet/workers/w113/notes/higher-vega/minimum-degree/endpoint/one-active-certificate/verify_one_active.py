@@ -90,7 +90,9 @@ def models(s,t):
     return [common+sum(horiz)-h+v for v in [vertical,diag+vertical/2] for h in horiz]
 
 def replay(C):
-    assert [C['schema'],C['units'],C['half'],C['mixture_denominator']]==['six-landmark-one-active-v1',6,3,100000000]
+    assert [C['units'],C['half'],C['mixture_denominator']]==[6,3,100000000]
+    limits={'six-landmark-one-active-v1':(F(18,25),168),'six-landmark-one-active-uniform-gap-v1':(F(3591,5000),264)}
+    limit,terminals=limits[C['schema']]
     roots,vol=check_domain(C);counts=Counter();peak={};definitions=0;checks=0;corner_allocations=0
     leafvol=0
     for i,(D,t) in enumerate(zip(C['roots'],roots)):
@@ -111,6 +113,9 @@ def replay(C):
             elif type_name=='complement':
                 assert max(J)<=1
                 bound=1-(min(J)+min(gap)**2)/2
+            elif type_name=='passive':
+                assert min(J)>=1
+                bound=max(J)/2
             elif type_name=='endpoint':
                 cheap=max(F(0),min(*remain,*(1-T-(u-v)/2 for T,u,v in p)))
                 short=max(F(0),max(T-(u+v)/2 for T,u,v in p))
@@ -128,13 +133,13 @@ def replay(C):
                             m=[x+alpha*y for x,y in zip(m,models(s[a],s[b]))]
                         values+=m
                 checks+=len(values);bound=max(values)
-            assert bound<F(18,25),(i,path,type_name,bound)
+            assert bound<limit,(i,path,type_name,bound)
             counts[type_name]+=1
             energy=bound/36
             if type_name not in peak or energy>peak[type_name][0]:peak[type_name]=(energy,i,path)
             leafvol+=volume6(p)
         visit('',t);assert not nodes and not leaves
-    assert leafvol==vol and sum(counts.values())==168
+    assert leafvol==vol and sum(counts.values())==terminals
     return {'roots':7,'terminal_tetrahedra':sum(counts.values()),'domain_volume6':str(vol),
         'domain_volume_overlaps':0,'terminal_volume6':str(leafvol),'counts':dict(counts),
         'mixed_policy_terms':definitions,'feasible_corner_allocations':corner_allocations,
