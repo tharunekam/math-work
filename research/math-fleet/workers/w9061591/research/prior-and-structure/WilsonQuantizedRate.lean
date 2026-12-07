@@ -68,8 +68,10 @@ theorem quantized_mean (g : GaugeGroup) (haar : Measure g.image) [IsProbabilityM
   let ε : ℝ := 4*((g.n+1:ℕ):ℝ)/(M:ℝ)
   have hb : 0 < b := by dsimp [b]; positivity
   have lb : Real.log b = -(2*((g.n+1:ℕ):ℝ)^2)*Real.log (2*(M:ℝ)+1) := by
-    simp [b,code_card,Real.log_pow]
-    <;> ring
+    change Real.log (1 / ((Fintype.card (Code g M) : ℕ) : ℝ)) = _
+    rw [code_card g M, Nat.cast_pow, one_div, Real.log_inv, Real.log_pow]
+    push_cast
+    ring
   let P : ℝ := Fintype.card (Site l × Directions)
   let E := Fintype.card (Site l × Axis)
   let prior : Measure (Configuration g l) := Measure.pi fun _ => haar
