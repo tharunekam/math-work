@@ -1,4 +1,6 @@
-function primeGate(limit,N=210768){
+import { pathToFileURL } from "node:url";
+
+export function primeGate(limit,N=210768){
  if(!Number.isSafeInteger(limit)||limit<2||limit>10000000||!Number.isSafeInteger(N))throw Error('range');
  const isPrime=new Uint8Array(limit+1).fill(1),allowed=new Uint8Array(limit+1).fill(1);
  isPrime[0]=isPrime[1]=0;
@@ -19,8 +21,11 @@ function primeGate(limit,N=210768){
  }
  return {bad,allowed,isPrime};
 }
-const m=Number(process.argv[2]||1980986);
-const data=primeGate(m);
-let permitted=0,total=0;
-for(let s=2;s<=m;s+=2){total++;permitted+=data.allowed[s];}
-console.log(JSON.stringify({limit:m,badPrimes:data.bad.length,oddRatios:total,permitted,excluded:total-permitted},null,2));
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const m=Number(process.argv[2]||1980986);
+  const data=primeGate(m);
+  let permitted=0,total=0;
+  for(let s=2;s<=m;s+=2){total++;permitted+=data.allowed[s];}
+  console.log(JSON.stringify({limit:m,badPrimes:data.bad.length,oddRatios:total,permitted,excluded:total-permitted},null,2));
+}
