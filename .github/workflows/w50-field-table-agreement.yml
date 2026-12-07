@@ -31,6 +31,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NormalizedFieldList.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SmallFieldPullback.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourCoefficientReal.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/test_field_axiom_reports.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/field_axiom_reports.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-fields.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeAnchorCover.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTables.lean
@@ -92,6 +94,7 @@ jobs:
           python3 "$root/certificates/eleven-core/emit_table_links.py"
           python3 "$root/certificates/eleven-core/emit_registered_fields.py"
           git diff --exit-code -- "$root/certificates/eleven-core/table-links" "$root/certificates/eleven-core/registered"
+          python3 "$root/checks/test_field_axiom_reports.py"
           python3 "$root/checks/grade-field-table-links.py" "$root" work receipt "$SHARD"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

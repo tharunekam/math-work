@@ -1,5 +1,6 @@
 """Grade original field and quota declarations and their exact compatibility in stock Lean."""
 from pathlib import Path
+from field_axiom_reports import field_axiom_reports
 import hashlib
 import json
 import os
@@ -48,21 +49,20 @@ for source in sources:
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     output = result.stdout
     text = source.read_text()
-    ax = [line for line in output.splitlines() if 'depends on axioms:' in line or
-          'does not depend on any axioms' in line]
-    checked = len(ax) == text.count('#print axioms') and all(
-        'sorryAx' not in line and ('depends on axioms:' not in line or
-        {x.strip() for x in line.partition('depends on axioms:')[2].strip().strip('[]').split(',')}
-        <= {'propext','Quot.sound','Classical.choice'}) for line in ax)
-    checked = checked and not any(s in output for s in ['error:','warning:','sorryAx'])
+    try:
+        count = field_axiom_reports(text, output)
+        audit_error = None
+    except ValueError as error:
+        count, audit_error = None, str(error)
+    checked = audit_error is None and not any(s in output for s in ['error:','warning:','sorryAx'])
     info = dict(source=str(source), source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                 research_commit=commit, lean=version, command=cmd, exit_status=result.returncode,
-                stdout=output, axioms_reports=len(ax), clean=checked and result.returncode == 0)
+                stdout=output, axioms_reports=count, axiom_audit_error=audit_error, clean=checked and result.returncode == 0)
     (receipt / (source.stem+'.json')).write_text(json.dumps(info,indent=2)+'\n')
     print(source.name, result.returncode, output, flush=True)
     if not info['clean']:
         raise SystemExit(1)
-    reports.append({'module': source.stem, 'printed': len(ax)})
+    reports.append({'module': source.stem, 'printed': count})
 (receipt/'summary.json').write_text(json.dumps(dict(shard=shard, modules=reports,
     direct_original_declarations=len(audit), link_theorems=sum(x.read_text().count('theorem linked_') for x in links),
     anchor_theorems=sum(x.read_text().count('theorem anchors_') for x in links)),indent=2)+'\n')
