@@ -1,0 +1,69 @@
+name: Verify Paley witness list packing
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/**'
+      - '.github/workflows/verify-paley-list-packing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: paley-witness-lists-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 110
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: work
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install signed release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Check the combinatorial constructions in stock Lean
+        run: python -I work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/verify_paley_lists.py core
+      - name: Restore exact Mathlib
+        if: ${{ !cancelled() }}
+        working-directory: mathlib
+        run: lake exe cache get
+      - name: Check the hash existence theorem and the actual list-four construction
+        if: ${{ !cancelled() }}
+        run: python -I work/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/verify_paley_lists.py math
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: paley-lists-${{ env.SOURCE_SHA }}
+          path: |
+            audit/*.json
+            audit/logs/
+            audit/sources/
+          if-no-files-found: warn

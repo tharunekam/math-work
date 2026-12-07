@@ -72,3 +72,11 @@ python3 checker-pulse/verify-gap-potentials.py
 python3 checker-pulse/verify-gap-seeds.py
 node checker-pulse/check-record-neighbors.mjs
 ```
+
+## Short returns in the single-seed spacetime triangle
+
+The full replay includes seven modules on temporal returns in a growing spatial window. For every occupied center, a square of side 2·3ᵏ−1 contains at least 4ᵏ black observations. The resulting lower fractions for observations that follow a black at the same site within eight and seven ticks tend uniformly to 1/3 and 1/4. The same lower fractions hold across the genuine single-seed spacetime triangle. See [the finite bounds and scope](SPATIAL-SHORT-RETURNS.md).
+
+Two further modules prove an exact one-step spatial count identity and a sharp three-tick return bound. At least half of every full singleton row from age three onward has visited the same black coordinate within the preceding three ticks, among its black sites. The companion finite computation determines sharp row fractions for horizons one through nine. [Proofs, witnesses and replay instructions](ROW-RETURNS.md).
+
+A long white history also constrains the positions where black cells can reappear on a given terminal row. At most two arrivals can lie in any interval of ⌊h/6⌋+1 sites when an arrival follows h consecutive white ticks. In the full singleton row at age T, at most 24m black sites lack a predecessor in the last ⌊T/m⌋ ticks. [Spatial separation and the growing-horizon consequence](WHITE-WALL-SPACING.md).
