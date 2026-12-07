@@ -1,0 +1,1 @@
+'use strict';module.exports=function coldCases(stock,fast,rows,as,t,p,fit,arb,node,base,lead,eta,run){const x={o:stock.get('natural-occupancy-21-36.json').find(z=>z.n===31),e:{rows},L:stock.get('tangent').logBounds,as,t,p,fit,arb,fast,st:stock,node};return run(x,base,lead,eta);};

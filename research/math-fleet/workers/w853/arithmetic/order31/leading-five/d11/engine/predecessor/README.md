@@ -1,0 +1,3 @@
+# Order 31 with the first six lag labels fixed
+
+Run `node run.js` to rebuild the 276 minimum-ratio sectors and check all 24! completions. Add `--full-inputs` to rebuild the full covariance prerequisites. The first seven labels form the previously certified subcase. The terminal comparison uses the moment argument proved in prior/README.md. Here B is stored in thousandths. For instance the critical swap 7↔8 has X≥−3.809, from a directed logarithmic assignment lower bound and the shift log(82/100). Its verified relative gain is at least 94167229/10^12. Two high-energy cuts also use the original minimum-squared-displacement assignment and the original threshold 176.
