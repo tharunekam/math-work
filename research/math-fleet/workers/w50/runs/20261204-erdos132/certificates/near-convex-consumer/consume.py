@@ -14,7 +14,10 @@ WORK = Path(os.environ["GITHUB_WORKSPACE"])
 REPO = "tharunekam/math-work"
 HERE = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-PROVIDER_HASH = "c864a136a44554466cbd08e31c00201b96b61c649b1588560228175233b834c4"
+PROVIDER_SOURCES = {
+    "19fed62a92383e535b6237c97ab66aa61ca126197523f29d0040f150317c7c72": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/f4d47a3d6b2669d176ee3e05ba47c4559a953984/proofs/erdos-132.R1.H1.R1.H3.lean",
+    "c864a136a44554466cbd08e31c00201b96b61c649b1588560228175233b834c4": "https://raw.githubusercontent.com/uwe-schwarz/open-math-agents/7c4301714202b2599f152c6be982a301a6b3efed/proofs/erdos-132.R1.H1.R1.H3.lean",
+}
 RECEIPTS = WORK / "near-receipts"
 RECEIPTS.mkdir(exist_ok=True)
 
@@ -100,11 +103,13 @@ def main():
     if verdict["manifest_sha256"] != hashlib.sha256((agg / "manifest.json").read_bytes()).hexdigest():
         raise ValueError("circle manifest mismatch")
     donor = one(pub, "ConvexRigidityPublished.lean")
-    if hashlib.sha256(donor.read_bytes()).hexdigest() != PROVIDER_HASH:
+    provider_hash = hashlib.sha256(donor.read_bytes()).hexdigest()
+    if provider_hash not in PROVIDER_SOURCES:
         raise ValueError("unexpected external classification source")
     (RECEIPTS / "upstream.json").write_text(json.dumps({"sources": launch, "artifacts": artifacts,
         "version": subprocess.check_output(["lean","--version"],text=True).strip(),
-        "source_commit": os.environ["GITHUB_SHA"]},indent=2))
+        "source_commit": os.environ["GITHUB_SHA"], "convex_provider_sha256": provider_hash,
+        "convex_provider_source": PROVIDER_SOURCES[provider_hash]},indent=2))
     for task in ["prepare", "providers"]:
         subprocess.run([sys.executable, str(agg / "grade.py"), task], check=True)
     build = WORK / "near-build"

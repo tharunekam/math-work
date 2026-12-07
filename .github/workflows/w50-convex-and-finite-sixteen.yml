@@ -39,7 +39,7 @@ jobs:
           packet="$GITHUB_WORKSPACE/evidence/$ROOT"
           (cd "$packet/near-convex" && sha256sum -c SHA256SUMS && node audit_counts.mjs > "$GITHUB_WORKSPACE/grade/receipts/near.json" && cmp finite-counts.json "$GITHUB_WORKSPACE/grade/receipts/near.json")
           (cd "$packet/finite-sixteen-catalogue" && sha256sum -c SHA256SUMS && node check.mjs > "$GITHUB_WORKSPACE/grade/receipts/sixteen.json" && cmp counts.json "$GITHUB_WORKSPACE/grade/receipts/sixteen.json")
-          curl -fsSL --retry 4 https://raw.githubusercontent.com/uwe-schwarz/open-math-agents/7c4301714202b2599f152c6be982a301a6b3efed/proofs/erdos-132.R1.H1.R1.H3.lean -o grade/published.lean
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/lefttosolve2/open-math-agents/f4d47a3d6b2669d176ee3e05ba47c4559a953984/proofs/erdos-132.R1.H1.R1.H3.lean -o grade/published.lean
           python3 "$packet/near-convex/prepare_provider.py" grade/published.lean grade/ConvexRigidityPublished.lean | tee grade/receipts/provider-sha256.txt
           cp "$packet/near-convex/NearConvexCounts.lean" "$packet/finite-sixteen-catalogue/"*.lean grade/
           echo "$GITHUB_SHA" > grade/receipts/source-commit.txt
