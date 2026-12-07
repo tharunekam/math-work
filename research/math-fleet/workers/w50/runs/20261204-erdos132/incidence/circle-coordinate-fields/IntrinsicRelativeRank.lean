@@ -56,16 +56,15 @@ theorem rank_le_closure (G : IntermediateField ℚ ℂ) (X : Set ℂ) :
   rw [← basis.cardinalMk_eq_cRk]
   exact lifted.cardinalMk_le_cRk_of_subset basis.subset
 
-/-- The exact two parity bounds for an arbitrary finite extension of a
-base normalized at 0 and 1. All ranks and counts are intrinsic to the
-realized squared-distance palettes; no tower is an input. -/
-theorem normalized (B A : Finset ℂ) (sub : B ⊆ A) (zero : 0 ∈ B) (one : 1 ∈ B) (r : ℕ) :
-    (((2*r : ℕ) : Cardinal) ≤ rank B A →
-      (spectrum B).card+r*B.card+triangular r ≤ (spectrum A).card) ∧
-    (((2*r+1 : ℕ) : Cardinal) ≤ rank B A →
-      (spectrum B).card+(r+1)*B.card+triangular (r+1) ≤ (spectrum A).card+capacity B) := by
+noncomputable def metricClosure (B : Finset ℂ) : IntermediateField ℚ ℂ :=
+  (algebraicClosure (metricField B) ℂ).restrictScalars ℚ
+
+theorem closure_data (B : Finset ℂ) :
+    IsAlgClosed (metricClosure B) ∧
+    (∀ z ∈ metricClosure B, conj z ∈ metricClosure B) ∧
+    (∀ d ∈ spectrum B, d ∈ metricClosure B) := by
   let G := metricField B
-  let F := (algebraicClosure G ℂ).restrictScalars ℚ
+  let F := metricClosure B
   have cl : IsAlgClosed F := by
     change IsAlgClosed (algebraicClosure G ℂ)
     exact (IsAlgClosed.algebraicClosure_eq_bot_iff _ ℂ).mp (algebraicClosure.algebraicClosure_eq_bot G ℂ)
@@ -83,6 +82,19 @@ theorem normalized (B A : Finset ℂ) (sub : B ⊆ A) (zero : 0 ∈ B) (one : 1 
     simpa [value] using value_mem
   have st : ∀ z∈F,conj z∈F :=
     algebraic_envelope_le G (conjugated F) (IsAlgClosed.of_ringEquiv _ (conjEquiv F)) bar
+  exact ⟨cl,st,stored⟩
+
+/-- The exact two parity bounds for an arbitrary finite extension of a
+base normalized at 0 and 1. All ranks and counts are intrinsic to the
+realized squared-distance palettes; no tower is an input. -/
+theorem normalized (B A : Finset ℂ) (sub : B ⊆ A) (zero : 0 ∈ B) (one : 1 ∈ B) (r : ℕ) :
+    (((2*r : ℕ) : Cardinal) ≤ rank B A →
+      (spectrum B).card+r*B.card+triangular r ≤ (spectrum A).card) ∧
+    (((2*r+1 : ℕ) : Cardinal) ≤ rank B A →
+      (spectrum B).card+(r+1)*B.card+triangular (r+1) ≤ (spectrum A).card+capacity B) := by
+  let G := metricField B
+  let F := (algebraicClosure G ℂ).restrictScalars ℚ
+  obtain ⟨cl,st,stored⟩ := closure_data B
   have coords (z : ℂ) (hz : z∈B) : z∈F :=
     mem_closed cl (quadratic_algebraic (RelativeSquaredDistanceField.all_coordinates B F
       zero one stored z hz).1)
