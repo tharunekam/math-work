@@ -40,3 +40,27 @@ node density.mjs --p47
 ```
 
 `PeriodicDiagonal.lean` proves the selected row divisibility and the finite-extension witness. `AffineFiber.lean` contains the generic congruence-to-divisibility theorem, and `CompleteFibers.lean` gives the fifteen- and twenty-four-prime tables. Their shared import `DiagonalCover` is the worker's parent module. The algebraic seventh-grid theorem lives in the neighbouring `seventh-powers/SeventhPower.lean`. The exact intersection counts are computed by the executable JavaScript verifier.
+
+## Fifth-diagonal multiplier
+
+The fifth construction preserves the fourth-diagonal phases and both independent primes. Trial division of its exact modulus by every prime through 1,000,000 finds 98 distinct usable prime factors greater than 3, besides 2 and 3. Removing all powers of those factors leaves a 654-digit cofactor. For the positive residue the union of these 98 prime-divisibility conditions has exact density
+
+```
+425500502191126523415010478798366780557485106866110587
+/ 563902744594352596011270964599744938763651094445760000
+```
+
+This is 75.4563630466%. For the compatible seventh-power multiplier, adding the factorization on exponents both divisible by 7 raises the exact certified fraction to
+
+```
+106681918879463865329282409875519079240577350469666813
+/ 140975686148588149002817741149936234690912773611440000
+```
+
+This is 75.6739844962%. The 98 events have joint coordinate period 29187512660163177847374273530007502006400160168000. Other divisors, including possible factors of the remaining cofactor, can certify further exponent pairs.
+
+Run `node crt-transfer.mjs` from this directory after the fifth input JSON is available in the neighbouring `hybrid-fibers` directory. Alternatively run `node crt-transfer.mjs INPUT.json 1000000`. The input has decimal-string fields `modulus`, `residue` and an optional `root`. Each reported ordinary prime divides the input modulus, and the program checks the seventh power of the root before adding the algebraic grid.
+
+The checker constructs the discrete logarithms by baby-step/giant-step. For each maximal prime power Q dividing the common exponent period, it counts local pairs modulo Q that satisfy each combination of the active character congruences. The CRT makes the two-coordinate choices independent across these maximal prime powers. As the program combines two components, a prime remains possible exactly when its bit is present in both masks. A completed prime condition accounts for every extension of that point, so its whole state can be removed when counting the complement. The final tally contains precisely the period-square points with no certified divisor. The fifth computation reached at most 11,466 distinct pending masks; all multiplicities and printed fractions use integers.
+
+As a separate check, the transfer calculation reproduces both ordinary and seventh-grid fractions from the lattice-intersection inclusion–exclusion method for the 15-, 24-, 25- and 26-prime inputs above.
