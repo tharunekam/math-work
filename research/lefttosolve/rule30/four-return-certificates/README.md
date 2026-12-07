@@ -54,3 +54,5 @@ The recurrence and its binding to the genuine singleton phases are in [DiagonalR
 An unconditional lower width applies to every starting word and all positive multiples of a dyadic lag. The first 1+r−⌊B(r)/2⌋ sites of A repeat at lag 2^r, where B(r) counts an explicit sequence growing by iterated exponentiation. [Proof and finite checks](UNIVERSAL-WIDTH.md)
 
 For a resumable rank-16 replay, `node verify-shard.js 16 5 i clocked` and `node verify-shard.js 16 5 i interleaved` check shard i, from 0 through 15. The exported reconstruction function checks that all shards are present and accounts for their common shallow nodes.
+
+For three white sections, the exhaustive classification of all 1,024 lags has one exceptional periodic word. [Statement and finite decision bound](THREE-SECTIONS.md). Run `node verify-three.js` for both independent replays.
