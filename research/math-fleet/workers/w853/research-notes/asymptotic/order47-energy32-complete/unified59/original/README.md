@@ -1,0 +1,3 @@
+# Original order-47 finite cases
+
+Run `node run.js --full-inputs`. Each reported endpoint is the exact integer minimum from the original 47-site comparison. Every even positive energy 2 through 22 and 96 through 124 is covered here. Energies at least 126 are covered by the separate high comparison in production/high/. The graph at 20 eliminates every leaf; at 22 there are 21 terminal permutations, all strictly priced. The entries for 14, 16 and 18 give the exact number of unresolved primitive cells, zero. The command recomputes and emits every underlying comparison row for the selected finite energies. Optional integer arguments restrict replay to those energies.
