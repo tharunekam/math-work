@@ -10,6 +10,14 @@ Let \(A\) be an integer Sidon set with \(s\) marks contained in \(M\) consecutiv
 \]
 The positions of the new marks are unrestricted. In particular, if \(s\ge\sqrt M-O(M^{1/4})\), every interval of diameter \(\lfloor M^{5/4}\rfloor\) in every extension contains only \(O(\sqrt M)\) marks.
 
+## Kernel-verified finite and infinite bounds
+
+For every integer \(t\ge2\), suppose a Sidon set has at least \(t^2-t\) different marks in some interval of \(t^4\) consecutive integers. Every interval of diameter \(t^5\) then contains at most \(11t^2\) of its marks. Both intervals may start anywhere in the nonnegative integers. The proof selects exactly \(s=t^2-t\) of the old marks and takes \(h=t^3\) in (1).
+
+If these configurations occur at arbitrarily large \(t\), then arbitrarily large \(X=t^5\) satisfy \(A(X)^5\le 11^5X^2\), where \(A(X)\) counts all marks up to and including \(X\). More explicitly, for every integer \(C\ge1\) and cutoff \(T\), some \(X>T\) satisfies \(C A(X)^9<X^4\). This violates the registered lower bound at \(\epsilon=1/18\). The obstruction requires recurrent near-maximal configurations. The original problem permits thinner prefixes.
+
+The Lean proof of the first inequality in (1) uses integer arithmetic and retains the floor in the term \(X/(h+1)\). The more general asymptotic consequences and the cyclic expectation calculation below are mathematical derivations. [Interval inequality](DensePrefixBound.lean) · [Power-scale and infinite corollaries](DensePrefixScales.lean) · [Window moments](DenseWindowMoments.lean) · [Adjacent-gap count](UnspentAdjacentGaps.lean)
+
 ## Proof
 
 Write \(D_A\) for the positive differences of \(A\) and \(U_A(h)=|[1,h]\setminus D_A|\), counting integers. Sort only the genuinely new marks \((S\cap I)\setminus A\). Their adjacent gaps are distinct because \(S\) is Sidon. Each also differs from every positive gap of \(A\), since an equality would give a second representation with different endpoints. At most \(U_A(h)\) adjacent gaps are at most \(h\). The larger ones are at least \(h+1\), and all the adjacent gaps sum to at most \(X\). Hence

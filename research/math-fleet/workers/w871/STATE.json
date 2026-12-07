@@ -94,20 +94,20 @@
     "proof": "lifted-horizon.md",
     "full_existence_kernel_verified": true
   },
-  "formal_status": {
-    "finite_assembly_through": 113,
-    "modules": 15,
-    "cyclic_window_lemma": "Erdos39.CyclicWindow.exists_cyclic_arc",
-    "latest_known_earlier_check": "https://github.com/tharunekam/math-work/actions/runs/47713585557",
-    "kernel_verdict": "PENDING. Check the job attached to the current branch head."
-  },
   "uniform_criteria": {
     "anchor_equivalence": "sparse-anchor-criterion.md",
     "weighted_difference_law": "critical-block-law.md",
     "valuation_limit": "valuation-capacity.md",
     "status": "Mathematical proofs; all-scale construction remains open.",
     "single_cyclic_template": "cyclic-concentration.md",
-    "dense_prefix_obstruction": "dense-prefix-obstruction.md"
+    "dense_prefix_obstruction": "dense-prefix-obstruction.md",
+    "dense_prefix_lean": {
+      "source": "DensePrefixScales.lean",
+      "theorem": "Erdos39.DensePrefixScales.below_four_ninths",
+      "finite": "For t ≥ 2, t²−t marks in t⁴ consecutive integers force ≤ 11t² marks in every interval of diameter t⁵.",
+      "infinite": "Recurrence at unbounded t forces A(X)^5 ≤ 11^5 X² infinitely often, excluding the eventual lower bound at ε=1/18 for such sets.",
+      "status": "Pinned native Lean 4.33.1 passed; the registered root is open."
+    }
   },
   "core_kernel": {
     "lean": "4.33.1",
@@ -181,7 +181,9 @@
       "UnspentAdjacentGaps.lean",
       "GapWeightBudget.lean",
       "DenseWindowMoments.lean",
-      "DensePrefixPowers.lean"
+      "DensePrefixPowers.lean",
+      "DensePrefixBound.lean",
+      "DensePrefixScales.lean"
     ],
     "scope": "Standalone core lemmas including all 124 quotas, terminal arithmetic, conditional encoded Sidon assembly, sparse schedules, and an unconditional infinite cubic example. The general near-square-root lower bound remains open.",
     "replay": "check_core.py"
@@ -221,5 +223,12 @@
     },
     "declaration": "Erdos39.Finite113.finite_polynomial_envelope",
     "source": "Finite113.lean"
+  },
+  "earlier_mathlib_formal_status": {
+    "finite_assembly_through": 113,
+    "modules": 15,
+    "cyclic_window_lemma": "Erdos39.CyclicWindow.exists_cyclic_arc",
+    "latest_known_earlier_check": "https://github.com/tharunekam/math-work/actions/runs/47713585557",
+    "kernel_verdict": "PENDING. Check the job attached to the current branch head."
   }
 }
