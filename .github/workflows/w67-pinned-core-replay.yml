@@ -1,0 +1,69 @@
+name: W67 pinned core kernel replay
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [.github/workflows/w67-pinned-core-replay.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_REV: 859f3b0ad665862f250dbe2545511501965b96dd
+      PINS_BLOB: a187a13b8974772b9f7a8d528efba8a285a62b95
+      RUN_DIR: research/math-fleet/workers/w67/runs/w67-712-r47483022840
+    steps:
+      - name: Check out the immutable checker and source manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 859f3b0ad665862f250dbe2545511501965b96dd
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/replay/check-core.py
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/replay/core-module-pins.json
+      - name: Materialize the pinned sources
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          test "$(git rev-parse HEAD)" = "$SOURCE_REV"
+          pins="$RUN_DIR/verification/replay/core-module-pins.json"
+          test "$(git hash-object "$pins")" = "$PINS_BLOB"
+          jq -r --arg dir "$RUN_DIR" '.modules[] | "/" + $dir + "/FleetHelpers/" + .name + ".lean"' "$pins" |
+            git sparse-checkout add --stdin
+          cp "$pins" receipts/core-module-pins.json
+          git rev-parse HEAD > receipts/source-commit.txt
+      - name: Install and identify upstream Lean 4.33.1
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/w67-lean-darwin.zip"
+          curl --fail --location --silent --show-error --retry 3 --max-time 1200 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.zip -o "$archive"
+          printf '%s  %s\n' fe0b865ec22fdbbcad583417be2a67349683b82395d3d415fa8776f228740fc7 "$archive" |
+            shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/w67-compiler"
+          unzip -q "$archive" -d "$RUNNER_TEMP/w67-compiler"
+          compiler=$(find "$RUNNER_TEMP/w67-compiler" -type f -path '*/bin/lean')
+          test -x "$compiler"
+          "$compiler" --version | tee receipts/lean-version.txt
+          printf 'W67_COMPILER=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Compile every module and audit its exported theorems
+        run: |
+          set -euo pipefail
+          python3 -I "$RUN_DIR/verification/replay/check-core.py" \
+            --lean "$W67_COMPILER" --stream-modules --receipt "$PWD/receipts/pinned-core.json" |
+            tee receipts/module-stream.jsonl
+      - name: Preserve complete and partial checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-pinned-core-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
