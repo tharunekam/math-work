@@ -1,4 +1,5 @@
-import FieldExceptionalLeaves
+import FieldExceptionalMeasured
+import FieldExceptionalRadii
 import FieldExceptionalRechart
 import ReflectedGramSoundness
 
@@ -8,38 +9,8 @@ open Erdos132.ReflectedPattern (Certificate checked excludes colour)
 open Erdos132.FieldTables
 open Erdos132.FieldTables.Exceptional
 
-def Actual (d : Diagram) (f : Fin d.size ↪ Plane) (R : Nat → ℝ) : Prop :=
-  ∀ i j,i≠j → sqDist (f i) (f j)=(R (d.edge i.val j.val))^2
-
 def EmbeddingOf {d : Diagram} {s : Leaf} (fits : Fits d s) : Fin s.n ↪ Fin d.size :=
   ⟨fun i => ⟨s.site i.val,fits.1 i⟩,fun a b e => fits.2.1 a b (congrArg Fin.val e)⟩
-
-private theorem radius_positive {A n x R} (ctx : ElevenCoreContext A n x R) (i : Fin 5) :
-    0<R i.val := by
-  by_cases hi : i.val<4
-  · exact ctx.positive _ hi
-  have e : i.val=4 := by have := i.isLt; omega
-  rw [e]
-  exact (ctx.positive 0 (by decide)).trans (ctx.top 0 (by decide))
-
-theorem five_injective {A n x R} (ctx : ElevenCoreContext A n x R) :
-    Function.Injective (fun i : Fin 5 => (R i.val)^2) := by
-  intro i j same
-  have e : R i.val=R j.val := (sq_eq_sq₀ (radius_positive ctx i).le (radius_positive ctx j).le).mp same
-  by_cases hi : i.val<4
-  · by_cases hj : j.val<4
-    · have e′ : (fun t : Fin 4 => R t.val) ⟨i.val,hi⟩=(fun t : Fin 4 => R t.val) ⟨j.val,hj⟩ := e
-      exact Fin.ext (congrArg Fin.val (ctx.injective e′))
-    · have endJ : j.val=4 := by have := j.isLt; omega
-      rw [endJ] at e
-      exact False.elim ((ctx.top i.val hi).ne e)
-  · have endI : i.val=4 := by have := i.isLt; omega
-    by_cases hj : j.val<4
-    · rw [endI] at e
-      exact False.elim ((ctx.top j.val hj).ne e.symm)
-    · apply Fin.ext
-      have := j.isLt
-      omega
 
 /-- A signed Gram leaf checked on a small subset rules out the entire
 physical root-star diagram. The positive palette is the original one on A. -/

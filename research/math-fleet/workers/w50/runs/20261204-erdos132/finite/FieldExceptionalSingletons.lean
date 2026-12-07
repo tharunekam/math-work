@@ -1,4 +1,4 @@
-import FieldExceptionalRechart
+import FieldCoreContext
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace Erdos132.FieldTables.Exceptional

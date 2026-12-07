@@ -1,4 +1,4 @@
-import FieldExceptionalAppend
+import FieldExceptionalMeasured
 import FieldExceptionalFrequency
 import Mathlib.Algebra.BigOperators.Fin
 

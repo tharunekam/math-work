@@ -1,6 +1,5 @@
 import FieldExceptionalEncoding
 import FieldExceptionalSingletons
-import FieldExceptionalLeafGeometry
 import Mathlib.Data.Finset.Card
 
 namespace Erdos132.FieldTables.Exceptional

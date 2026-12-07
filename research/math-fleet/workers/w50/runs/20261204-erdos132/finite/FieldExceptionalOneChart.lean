@@ -1,5 +1,6 @@
 import FieldExceptionalSpokes
-import FieldExceptionalClassifiedScore
+import FieldExceptionalMeasured
+import ReflectedGramSoundness
 
 namespace Erdos132.FieldTables.Exceptional
 open Finset

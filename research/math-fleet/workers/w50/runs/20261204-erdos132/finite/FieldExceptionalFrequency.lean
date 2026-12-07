@@ -1,5 +1,5 @@
 import FieldExceptionalSingletons
-import FieldExceptionalLeafGeometry
+import FieldExceptionalRadii
 
 namespace Erdos132.FieldTables.Exceptional
 open Finset
