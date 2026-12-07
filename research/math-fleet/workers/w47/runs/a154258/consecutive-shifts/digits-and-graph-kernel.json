@@ -1,0 +1,20 @@
+{
+  "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "command": "lean -j1 --root=. -DautoImplicit=false -o MODULE.olean MODULE.lean",
+  "proofs": {
+    "ShiftDigits": {
+      "source_sha256": "69f335c829b1a0f433212ffd8b195148e24e3c301cfd393c3d9e44708864ca11",
+      "olean_sha256": "664ceef2f687535a3ce22d26ccbcc34128203e5f0f7f2d6eb8f850d87dda1b93",
+      "stdout": "'SunA154258.ConsecutiveShifts.padded_input' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.even_fib_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0
+    },
+    "ShiftMachine": {
+      "source_sha256": "55e5152c453ed1adec28675bc109cb5f138bfa5ff1ea88f255493cb8fe0ed31d",
+      "olean_sha256": "083f53a85499825f444ef49434646abd07ac7d90f2436b8743b5664fa390a01b",
+      "stdout": "'SunA154258.ConsecutiveShifts.Machine.closed_walk' depends on axioms: [propext, Quot.sound]\n",
+      "exit_status": 0
+    }
+  },
+  "verified": "All natural inputs have an arbitrarily high multiple-of-12 padding, F_n is even iff 3 divides n, and every walk in a graph satisfying the row checks has a classified endpoint.",
+  "pending": "The 9,626-row concrete graph and the equivalence between marked paths and original shifts are separate obligations."
+}
