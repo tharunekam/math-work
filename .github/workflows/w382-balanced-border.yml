@@ -1,0 +1,44 @@
+name: Rebuild the balanced border equivalence and the sharp two-site deletion in stock Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-balanced-border.yml'
+      - 'research/math-fleet/workers/w382/census/balanced21/border-kernel/**'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 115
+    steps:
+      - name: Preserve source bytes on Windows
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/census/balanced21/border-kernel
+      - name: Verify the stock release
+        shell: pwsh
+        run: |
+          curl.exe --fail --show-error --silent --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip -o stock.zip
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          if ((Get-FileHash stock.zip -Algorithm SHA256).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Invalid release hash' }
+          7z x stock.zip -y -bd -o'compiler' | Out-Null
+          if ($LASTEXITCODE) { throw 'Extraction failed' }
+      - name: Rebuild the complete import closure and audit every exported theorem
+        shell: pwsh
+        run: |
+          $lean = (Get-ChildItem compiler -Filter lean.exe -Recurse | Where-Object { $_.Directory.Name -eq 'bin' } | Select-Object -First 1).FullName
+          if (-not $lean) { throw 'Missing compiler' }
+          python -X utf8 research/math-fleet/workers/w382/census/balanced21/border-kernel/check.py $lean checked
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: balanced-border-and-deletion
+          path: |
+            checked/*.json
+            checked/*.jsonl
+            checked/*.lean
+          if-no-files-found: warn
