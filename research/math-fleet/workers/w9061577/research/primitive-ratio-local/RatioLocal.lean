@@ -34,4 +34,16 @@ theorem affine_seven : ∀ u v : ZMod 7, u+v≠0 →
   unfold SmoothAffine
   decide
 
+set_option maxRecDepth 4096 in
+theorem every_inert_constant_five : ∀ n : ZMod 5, (∀ t : ZMod 5, t^3-t ≠ n) →
+    ∀ u v : ZMod 5, u+v≠0 → ∃ x y : ZMod 5, SmoothAffine u v n x y := by
+  unfold SmoothAffine
+  decide
+
+set_option maxRecDepth 4096 in
+theorem every_inert_constant_seven : ∀ n : ZMod 7, (∀ t : ZMod 7, t^3-t ≠ n) →
+    ∀ u v : ZMod 7, u+v≠0 → ∃ x y : ZMod 7, SmoothAffine u v n x y := by
+  unfold SmoothAffine
+  decide
+
 end W9061577.RatioLocal

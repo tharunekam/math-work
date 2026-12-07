@@ -1,0 +1,7 @@
+# Uniformity in the square-pyramidal target
+
+For every nonzero integer target $n$ the change of variables $x=2a+1$, $y=2b+1$, $z=2c+1$ gives the same cubic with $N=24n$. The projective and affine-integral local equivalences in the main theorem remain valid verbatim with this value of $N$ and the associated set $\mathcal I_N=\{p:t^3-t-N\text{ has no root in }\mathbf F_p\}$.
+
+Primes 2 and 3 never belong to $\mathcal I_N$, and $N\in8\mathbf Z_2$ supplies the required odd dyadic point. At an inert prime, $N$ is a unit automatically since otherwise zero is a root. The probability-free geometric and valuation arguments for every $p\ge11$, and at inert primes dividing $u+v$, use only these facts and coprimality. The two small prime tests also apply uniformly. Modulo both 5 and 7 the only constants outside the image of $t^3-t$ are $2$ and $-2$. Simultaneous negation of the two affine coordinates transfers smoothness and solutions between the two signs. More directly, the additional Lean declarations `every_inert_constant_five` and `every_inert_constant_seven` exhaust all constants at the two primes.
+
+Every characteristic-zero ratio curve in this family is smooth. Indeed $1\le (u+v)^3/(u^3+v^3)\le4$, and the exact projective discriminant formula in `../primitive-ratio-flex/oriented.md` is nonzero for $|N|\ge2$. The criterion therefore also directly distinguishes everywhere locally soluble genus-one torsors from those excluded at an inert divisor of $u+v$. This generalization concerns local solubility for each target. It leaves the global 8782 problem open.
