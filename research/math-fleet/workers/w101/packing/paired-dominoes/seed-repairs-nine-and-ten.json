@@ -1,0 +1,64 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "source": "Two 63-prefix seeds and one 67-prefix seed for the known 208-square",
+  "method": "The component graph enumerates all releases of the indicated size. Checkerboard balance and fitting area subsets are necessary for each component. All remaining geometries are decided by exhaustive branching on cells with a blocked horizontal neighbor and a blocked vertical neighbor, whose covering rectangle must have a corner there.",
+  "previous_program": "160ed7a7e3342ddff4dedbf3fa307b26465afc51",
+  "rows": [
+    {
+      "seed": 67,
+      "k": 9,
+      "domain": 3124550,
+      "eligible": 51631,
+      "nodes": 62204,
+      "max": 3,
+      "unknown": 0,
+      "solutions": 0
+    },
+    {
+      "seed": 63,
+      "k": 9,
+      "domain": 2042975,
+      "eligible": 85883,
+      "nodes": 103593,
+      "max": 140,
+      "unknown": 0,
+      "solutions": 0
+    },
+    {
+      "seed": "63-panel",
+      "k": 9,
+      "domain": 3124550,
+      "eligible": 211852,
+      "nodes": 270811,
+      "max": 224,
+      "unknown": 0,
+      "solutions": 0
+    },
+    {
+      "seed": 67,
+      "k": 10,
+      "domain": 5311735,
+      "eligible": 223543,
+      "nodes": 284870,
+      "max": 4,
+      "unknown": 0,
+      "solutions": 0
+    }
+  ],
+  "conclusion": "At least ten previously placed oblongs must change in either prefix-63 seed. At least eleven must change in the prefix-67 seed. The unrestricted instances remain open.",
+  "commands": [
+    "node check-208-seed-repairs.mjs 9 9 --all-corners",
+    "node check-208-seed-repairs.mjs 10 10 --all-corners (use the prefix-67 result for the last row)"
+  ],
+  "status": "finite integer geometry",
+  "count_convention": "The independent enumeration in this receipt additionally uses checkerboard parity. The checked-in replay can visit more cases while confirming the same absence of complete layouts.",
+  "source_refs": {
+    "endpoint_placements": "5ebedd938bfb6b9b1d39d4fd30747264935d351f",
+    "panel_placements": "c992d68bc92a00c915b2a3598a06ce1efd2fd727",
+    "seven": "c2053da9e155be887ee6c7cc4d1464a21733ddab",
+    "forced_corner_solver": "160ed7a7e3342ddff4dedbf3fa307b26465afc51"
+  },
+  "total_new_release_sets": 13603810,
+  "total_exact_physical_runs": 572909,
+  "total_physical_nodes": 721478
+}
