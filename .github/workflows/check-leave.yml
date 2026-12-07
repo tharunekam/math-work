@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$MODULE_NAME" in
-            LeaveParity|LiftedDiagonal|PairMoments) ;;
+            LeaveParity|LiftedDiagonal|PairMoments|PrivatePairs) ;;
             *) exit 2 ;;
           esac
           mkdir -p results
@@ -73,7 +73,7 @@ jobs:
           lake exe cache get > "$GITHUB_WORKSPACE/results/cache.log" 2>&1
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
 
-      - name: Compile the exact source and audit both declarations
+      - name: Compile the exact source and audit its declarations
         shell: bash
         run: |
           set -euo pipefail
@@ -99,6 +99,12 @@ jobs:
                   "four_dvd_diag_square_sub_row_squares",
                   "no_symmetric_square_lifting_binary_of_bad_diagonal",
               ),
+              "PrivatePairs": (
+                  "private_pair_block_opposite_parity",
+                  "private_pair_block_same_parity",
+                  "common_neighbor_grid_bound",
+                  "private_pair_order_le_degree_product_add_two",
+              ),
               "PairMoments": (
                   "private_pair_cap_of_incidence_moments",
                   "shifted_profile_bound_of_private_pair_cap",
@@ -108,7 +114,7 @@ jobs:
           if re.search(r"\b(sorry|admit|sorryAx)\b", text):
               raise ValueError("The proof contains a placeholder")
           if re.findall(r"^#print axioms (\S+)\s*$", text, re.M) != names:
-              raise ValueError("The exact two declaration audits are required")
+              raise ValueError("The exact declaration audits for the chosen module are required")
           module = formal / f"{module_name}.lean"
           if module.exists():
               raise FileExistsError(module)
