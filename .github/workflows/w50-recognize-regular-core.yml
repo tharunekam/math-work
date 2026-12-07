@@ -36,6 +36,12 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          path: majority
+          ref: 8ca6993a9a006f69b544e6b4b966c69638c7241c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
@@ -53,7 +59,7 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version
           lake exe cache get Mathlib
-      - name: Check the chord product and the actual finite-plane regular polygon equality
+      - name: Check physical angular quotients, full polygon assemblies and even minimizers
         working-directory: formal
         shell: bash
         run: |
