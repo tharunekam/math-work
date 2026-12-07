@@ -1,0 +1,117 @@
+name: Verify the physical endpoint encodings and obtain LRAT refutations
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - "research/math-fleet/workers/w382/wide/width84/ExteriorCNF.lean"
+      - "research/math-fleet/workers/w382/wide/width84/exterior-formul*"
+      - "research/math-fleet/workers/w382/wide/width84/exterior-coverage.mjs"
+      - "research/math-fleet/workers/w382/wide/width84/exterior-solver.py"
+      - "research/math-fleet/workers/w382/wide/width84/check-exterior.py"
+      - ".github/workflows/w382-exterior-formulas.yml"
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/wide/width84
+            research/math-fleet/workers/w382/checker
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/segments
+            research/math-fleet/workers/w382/search
+            research/math-fleet/workers/w382/pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          python3 -m py_compile current/research/math-fleet/workers/w382/census/opposed20/capacity/check.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Reconstruct the shared clause pages and all three exact endpoint formulas
+        run: node current/research/math-fleet/workers/w382/wide/width84/exterior-coverage.mjs generated
+      - name: Kernel-check every clause against the physical board
+        run: python3 current/research/math-fleet/workers/w382/wide/width84/check-exterior.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" generated
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exterior-clauses-${{ github.sha }}
+          path: build/
+          retention-days: 30
+  solve:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {a: 55, b: 55}
+          - {a: 55, b: 59}
+          - {a: 59, b: 59}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/wide/width84
+            research/math-fleet/workers/w382/checker
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/segments
+            research/math-fleet/workers/w382/search
+            research/math-fleet/workers/w382/pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          python3 -m py_compile current/research/math-fleet/workers/w382/census/opposed20/capacity/check.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Hash and bind the original DIMACS formula and its annotations
+        run: node current/research/math-fleet/workers/w382/wide/width84/exterior-formula.mjs ${{ matrix.a }} ${{ matrix.b }} result
+      - name: Run the pinned solver and replay its LRAT trace
+        run: python3 current/research/math-fleet/workers/w382/wide/width84/exterior-solver.py result ${{ matrix.a }} ${{ matrix.b }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exterior-lrat-${{ matrix.a }}-${{ matrix.b }}-${{ github.sha }}
+          path: result/
+          retention-days: 30
