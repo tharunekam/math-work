@@ -33,7 +33,8 @@ theorem count_from_correlations {k p : ℕ} (hk : 3 ≤ k)
       have hg (j : Fin k) (_ : j ∈ S) (z : ZMod p) : |g j z| ≤ 1 :=
         oddFactor_abs_le_one δ (fun _ => u z) hδ (fun _ => hu z) m i j
       have term := bound i S hiS hcS g hg
-      simpa only [oddCorrelation, F, S, g, oddFactor, hole] using term
+      change |L (fun a => F a i * ∏ j ∈ S, oddFactor δ (F a) m i j)| ≤ C
+      simpa only [F, g, oddFactor, hole] using term
     refine (odd_aggregate_bound special.1 L δ C F hc).trans ?_
     have hcast : ((k - 1 : ℕ) : ℝ) ≤ (k : ℝ) := by exact_mod_cast Nat.sub_le k 1
     apply mul_le_mul_of_nonneg_right _ hC
@@ -42,10 +43,11 @@ theorem count_from_correlations {k p : ℕ} (hk : 3 ≤ k)
   · have deg : uniformityOrder k = k - 1 := by
       unfold uniformityOrder
       by_cases ho : Odd k
-      · have hsmall : k < 5 := by omega
-        obtain ⟨t, e⟩ := ho
-        have eq : k = 3 := by omega
-        subst k
+      · have hsmall : ¬ 5 ≤ k := fun hn => special ⟨ho, hn⟩
+        have eq : k = 3 := by
+          obtain ⟨t, e⟩ := ho
+          omega
+        rw [if_pos ho, eq]
         decide
       · simp only [if_neg ho]
         omega
