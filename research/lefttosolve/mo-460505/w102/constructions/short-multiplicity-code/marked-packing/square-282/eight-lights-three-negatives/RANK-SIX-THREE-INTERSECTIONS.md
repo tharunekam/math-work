@@ -1,0 +1,25 @@
+# The fully intersecting six-dimensional case is impossible
+
+In the square-282 histogram (8,3,22,4), suppose each of the three opposite pairs of double-maximum planes meets at a marked point. The signed core classification gives four six-dimensional models. All four have layout 30. With physical basis fixed, their kernel labels are 1032,1152,1275 and 1395 in the universal seven-space. This note excludes all four.
+
+## The 19 positive marks in the hyperplane
+
+Let K be the six-dimensional span. The 16 known marks in K comprise the four maxima, eight lights, three weight-two marks, and one weight-three mark. Within K all 364 possible pivot rays fail the cap or the compulsory secants from the pivot to the known marks. Thus the pivot is outside K. All 729 exterior coordinate pivots are equivalent in the chart with K fixed pointwise. Write t for the total number of weight-three marks in K. Its weight sum is 30+3t. The hyperplane weight formula W(K)=24+3p gives p=2+t vector hosts in K, which include all six double planes. Hence t≥4.
+
+K has n=15+t positive marks. At a fixed maximum h, the twelve nonpivot planes partition the other 36 positive marks into triples. A plane outside K has at most one further K mark, by the cap condition on its section line. If h belongs to p_h whole K planes, then n−1≤12+2p_h. The sum of the four p_h is at most p+6 because the six double-maximum planes count twice. Consequently 2(t+2)≤p+6=t+8, giving t≤4. Equality forces t=4, n=19 and p=6. Each of the 36 single-maximum planes meets K in h and exactly one further marked ray. The eighteen external marks all have weight three.
+
+Testing the three additional weight-three marks gives 3,384 compatible cap extensions for each of the four cores. For a hyperplane J of K, sum W=24+3p over the three ambient hyperplane lifts of J other than K. The total number of the 103 remaining host section lines contained in J is W(J)−2−3d, where d is the number of the six K host planes contained in J. Subtracting the required 36 single-maximum section lines gives a nonnegative integer. The 364 resulting inequalities leave 684 sections for each core.
+
+## Heavy partners in K
+
+For each nonmaximum K mark x let w be its weight and let j be the number of double-maximum planes containing x. Its remaining encounters with maxima comprise 4−2j single-maximum planes. The number of its planes meeting no maximum is 3w−4+j. Each of those has at most one further K mark. If x has k such partners, the total number of its outside neighbors is 2(4−2j)+3(3w−4+j)−k. These neighbors are all different and there are only eighteen available. Thus k≥9w−22−j.
+
+Each of the three additional heavy points needs five partners and sees all eighteen exterior marks. The original heavy point needs at least four. The remaining K marks can be partners only up to their available degrees. A selected partner pair occupies the two ordinary points of its section line. Those points cannot belong to any other host. Checking these constraints leaves 20 sections, five above each core. Enumerating all possible partner graphs for the heavy vertices leaves 52 graphs in total. Edges joining two other low vertices can be omitted from this necessary test. All 52 still satisfy the strengthened section-line hyperplane count.
+
+## Affine completion
+
+Choose the pivot as affine origin in the exterior chart and identify the vectors of K with the 729 affine points. For each required two-mark K section (a,b), enumerate every possible affine plane coset of their 2-dimensional span. The two marked exterior points x,y must satisfy y−x=±a±b, the quadrangle condition. The seven other points in that affine coset belong to this host alone. A projected nonpivot mark cannot lie on an ordinary point already assigned in K. Conversely the pivot ray to a known K mark cannot hit an ordinary affine point of the proposed host. These checks use the actual signed exterior vectors and retain every admissible lift.
+
+The 36 maximum sections partition the eighteen exterior marks into pairs for each maximum. The five prescribed high-free edges at each additional heavy point, together with its four single-maximum edges, give the same required perfect matching on all eighteen exterior marks. For every chosen exterior point the search enforces each of these seven matchings, the cap condition, the upper bound of eighteen points, and all ordinary-point exclusivities. On all 52 graphs this gives 854,112 initial affine options across the various required lines. All 14,712 first-line choices were exhausted in 1,789,740 nodes with 1,034,886 terminal contradictions. The largest individual search used 60,737 nodes against a per-instance limit of 2,000,000. No instance stopped at a limit and no complete matching exists.
+
+The three seven-dimensional cores and the cases with fewer than three intersecting pairs lie outside this conclusion. The stage's raw output is in `affine-fixed.tsv`; the partition and construction of its exact inputs are in `six-flat-sections.py`, `six-flat-partners.py`, and `enumerate-mandatory-partners.py`.
