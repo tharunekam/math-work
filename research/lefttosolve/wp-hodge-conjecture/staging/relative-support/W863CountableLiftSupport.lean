@@ -1,4 +1,5 @@
 import «reductions».«wp-hodge-conjecture.R2»
+import Mathlib.Topology.Bases
 
 /-! Staged research candidate. Countable differentiable homogeneous lifts
 suffice for the registered hyperplane bound. No native verdict.
@@ -6,7 +7,7 @@ The projector-column lift adapter below avoids quotient differentiation. -/
 namespace OMA.R_wp_hodge_conjecture_R2
 
 open OMA.S_wp_hodge_conjecture
-open Set MeasureTheory
+open Set MeasureTheory TopologicalSpace
 open scoped BigOperators
 
 /-- Countable differentiable lift cover, with no immersion or chart inverse
@@ -155,5 +156,39 @@ theorem smallSupport_of_countable_mixed_projector_charts_w863 {n k : ℕ}
       rwa [hx]
     · change F a (π a x) = y
       rwa [hx]
+
+/-- Countability need not be supplied by the geometric atlas. Select a
+countable subcover on the second-countable source, not on its possibly
+singular image. The map f need not be injective or immersive. The local
+parametrizations may cover more than f '' V a. -/
+theorem smallSupport_of_secondCountable_source_w863 {n k : ℕ}
+    {X : Type*} [TopologicalSpace X] [SecondCountableTopology X]
+    {ι : Type*} {Y : Set (HSpace n)} (hAlg : ProjAlg n Y)
+    (f : X → HSpace n)
+    (d : ι → ℕ) (hd : ∀ a, d a ≤ k)
+    (V : ι → Set X) (hV : ∀ a, IsOpen (V a))
+    (hVcover : (⋃ a, V a) = univ)
+    (U : (a : ι) → Set (HChartSpace (d a)))
+    (F : (a : ι) → HChartSpace (d a) → HSpace n)
+    (hU : ∀ a, IsOpen (U a))
+    (hF : ∀ a, DifferentiableOn ℝ (F a) (U a))
+    (hchart : ∀ a x, x ∈ V a → ∃ u, u ∈ U a ∧ F a u = f x)
+    (hY : ∀ y ∈ Y, ∃ x, f x = y) : SmallSupport n k Y := by
+  classical
+  obtain ⟨T, hT, hEq⟩ := TopologicalSpace.isOpen_iUnion_countable V hV
+  letI : Countable T := hT.to_subtype
+  refine smallSupport_of_countable_mixed_projector_charts_w863
+    (ι := T) hAlg (fun a => d a.1) (fun a => hd a.1)
+    (fun a => U a.1) (fun a => F a.1)
+    (fun a => hU a.1) (fun a => hF a.1) ?_
+  intro y hy
+  obtain ⟨x, hxy⟩ := hY y hy
+  have hx : x ∈ ⋃ a ∈ T, V a := by
+    rw [hEq, hVcover]
+    exact mem_univ x
+  obtain ⟨a, ha⟩ := mem_iUnion.mp hx
+  obtain ⟨haT, hxa⟩ := mem_iUnion.mp ha
+  obtain ⟨u, hu, he⟩ := hchart a x hxa
+  exact ⟨⟨a, haT⟩, u, hu, he.trans hxy⟩
 
 end OMA.R_wp_hodge_conjecture_R2
