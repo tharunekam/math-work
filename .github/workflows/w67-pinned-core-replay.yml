@@ -14,14 +14,14 @@ jobs:
       run:
         shell: bash
     env:
-      SOURCE_REV: db3623d7a4dc21f4f92881472549fa9ffe8da6b2
-      PINS_BLOB: bda7914d78fe90ce1b162aa1c64c410df69540d2
+      SOURCE_REV: 9071479cec208abe2060900d277cd207823576c8
+      PINS_BLOB: 03159da877ea72ff0c31fb82bb7cfd24fe45e6d2
       RUN_DIR: research/math-fleet/workers/w67/runs/w67-712-r47483022840
     steps:
       - name: Check out the immutable checker and source manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: db3623d7a4dc21f4f92881472549fa9ffe8da6b2
+          ref: 9071479cec208abe2060900d277cd207823576c8
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -53,22 +53,12 @@ jobs:
           test -x "$compiler"
           "$compiler" --version | tee receipts/lean-version.txt
           printf 'W67_COMPILER=%s\n' "$compiler" >> "$GITHUB_ENV"
-      - name: Compile the twelve new modules and their dependencies
+      - name: Compile the 958-word roster and marked-core envelope
         run: |
           set -euo pipefail
           python3 -I "$RUN_DIR/verification/replay/check-core.py" \
-            --module SignedTripleDeletion \
-            --module OrdinarySeven \
-            --module MarkedCore \
-            --module MarkedAncestor \
-            --module MarkedHigherOrders \
-            --module MarkedApexObstructions \
-            --module FamilyIsomorphism \
-            --module MarkedDeletion \
-            --module RootRestriction \
-            --module OrdinaryRestriction \
-            --module SevenPhysicalUpper \
-            --module TenHoleMatchingExclusion \
+            --module AllFiveCodegrees \
+            --module MarkedCoreEnvelope \
             --lean "$W67_COMPILER" --stream-modules --receipt "$PWD/receipts/pinned-core.json" |
             tee receipts/module-stream.jsonl
       - name: Preserve complete and partial checker evidence

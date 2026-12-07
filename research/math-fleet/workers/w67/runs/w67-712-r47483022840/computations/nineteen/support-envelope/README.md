@@ -1,0 +1,15 @@
+# Two universal order-eighteen support inequalities and the order-nineteen frontier
+
+For every eighteen-point template let E count ordinary triples, A directed pairs, and H unselected nonfork triples. The signed bound E−H≤452 and the fork slope ΣC(d,2)≥6A−378 give 2E+6A≤1646. The sharp score bound is 2E+A≤1080, while ordinary sizes 485 and 486 separately permit at most 108 arcs. If E≤483 then 6(E+A)≤1646+4E≤3578, which gives E+A≤596. At E=484 use the sharp score, and at the two higher tiers use their arc caps. Equality E+A=596 can occur only at E483/A113 or E484/A112.
+
+Further, E+2A≤709 for E≤481 since 3(E+2A)≤1646+E≤2127. Check 482,483,484,485,486 using the same integer caps. For every n≥18, averaging over all eighteen-subsets now gives 4896E+306(n−2)A≤596n(n−1)(n−2) and 4896E+612(n−2)A≤709n(n−1)(n−2). Each ordinary triple survives with probability 18·17·16/[n(n−1)(n−2)], and each directed pair with probability 18·17/[n(n−1)].
+
+In particular 16E+17A≤11324 at order nineteen. Its signed deletion cap is E−H≤536, giving 2E+6A≤1904 from C(19,3)=969 and ΣC(d,2)≥6A−399. With the ordinary cap574 this implies 2E+A≤1273. At score at least1271 only E574/A123,A124,A125 or E573/A125,A126 remain. The formerly possible E574/A126 violates the transferred support inequality by two. E574/A125 is the unique remaining top score. At E574/A125 the nineteen E18+A18 deficits from596 sum15, so at least four deletions attain equality. At E573/A126 at least five do.
+
+## Marked ordinary constraints
+
+The rational verifier treats a marked centre with K independent destinations O in its ordinary link, with other vertices R. It bounds the six edge-orbit densities OOO,OOR,ORR,RRR,cOR,cRR by all known smaller exact ordinary/marked caps. Every certificate row is the average over all subsets with the listed counts of O,R,centre. The integer orbit densities times their binomial counts recover the labelled total without assuming any symmetry of the original graph. The exact rational duals produce F(17,10)≤399, F(18,10)≤481 and F(19,10)≤572. Thus every E573/E574 family has all outgoing row sizes ≤9. The supplementary rank-19 mark-nine relaxation gives only F(19,9)≤574 and supplies the listed exact defect identity. The necessary per-row marginal DP still has feasible projections in every allowed row-size histogram for E574/A125; it provides no new exclusion. The E574/A125 template itself remains unresolved.
+
+The order-nineteen inequalities also imply E+A≤699 and E+2A≤825. Equality at 699 can occur only for E573/A126 or E574/A125, and equality at 825 only for E571/A127 or E573/A126. Consequently for every n≥19, 5814E+342(n−2)A≤699n(n−1)(n−2) and 5814E+684(n−2)A≤825n(n−1)(n−2).
+
+For the unique E574/A125 top case, write t=p−90, u=d−6, and D=596−(E+A)(V−v). The incoming degree is 7−t−u+D, and Σt=12, Σu=11, ΣD=15. Each D=0 daughter attains E+A=596, so its 18-point replacements cannot improve E+A. Summing replacements into a particular vertex j yields 16(p′_j+d′_j)+17(d′_j+a′_j)≤3E′+2A′∈{1675,1676}. The weaker consequence p′_j+2d′_j+a′_j≤104 gives c_ij+2·1[j→i]+1[i→j]≥5+u_j+D_j whenever D_i=0. Here c is ordinary pair codegree and a is indegree.
