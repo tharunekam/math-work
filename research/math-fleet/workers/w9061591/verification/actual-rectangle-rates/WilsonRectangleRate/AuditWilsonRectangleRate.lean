@@ -1,0 +1,3 @@
+import WilsonRectangleRate
+#print axioms W9061591.WilsonOrdered.growing_rectangle_log_budget
+#print axioms W9061591.WilsonOrdered.running_fixed_rectangle
