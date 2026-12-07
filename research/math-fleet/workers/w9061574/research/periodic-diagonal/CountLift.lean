@@ -1,0 +1,47 @@
+import FiniteBaseCount
+import HorizontalCRT
+
+namespace Erdos203Work.PeriodicDiagonal
+
+def liftedBlock (b : Fin 45) : ℕ :=
+  ((List.range 16).map fun j =>
+    ((List.range 720).map fun k =>
+      (List.range 253).countP (fun t => baseHit k (16*b.val+j) || extraHit t)).sum).sum
+
+private theorem weighted_count {α : Type*} (xs : List α) (hit : α → Bool) :
+    (xs.map (fun k => if hit k then 253 else 33)).sum =
+      220 * xs.countP hit + 33 * xs.length := by
+  induction xs with
+  | nil => simp
+  | cons k xs ih =>
+    cases h : hit k <;> simp [List.countP_cons, h, ih] <;> omega
+
+private theorem sum_linear {α : Type*} (xs : List α) (f : α → ℕ) (a c : ℕ) :
+    (xs.map (fun x => a * f x + c)).sum = a * (xs.map f).sum + c * xs.length := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, ih, Nat.mul_add, Nat.mul_succ]
+    omega
+
+private theorem fold_map_sum {α : Type*} (xs : List α) (f : α → ℕ) (z : ℕ) :
+    xs.foldl (fun a x => a + f x) z = z + (xs.map f).sum := by
+  induction xs generalizing z with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.add_assoc]
+
+theorem liftedBlock_eval (b : Fin 45) :
+    liftedBlock b = 220 * blockCount b + 33 * 720 * 16 := by
+  unfold liftedBlock blockCount
+  simp_rw [lift_multiplicity, weighted_count]
+  rw [fold_map_sum]
+  simp only [List.length_range, Nat.zero_add]
+  rw [sum_linear, List.length_range]
+
+/-- An exact count of covered coordinates before the disjoint horizontal CRT lift. -/
+theorem disjoint_lift_count : (∑ b : Fin 45, liftedBlock b) = 87721920 := by
+  simp_rw [liftedBlock_eval]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, base_count_exact]
+  norm_num
+
+end Erdos203Work.PeriodicDiagonal
