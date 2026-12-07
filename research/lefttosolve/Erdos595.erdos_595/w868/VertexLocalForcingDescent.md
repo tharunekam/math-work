@@ -26,11 +26,19 @@ The existence of the decision family is a substantive additional hypothesis; mer
 
 ## Arbitrarily large Cohen products
 
-Take finite partial functions I -> 2, ordered by reverse inclusion. Any finite pairwise compatible family has its union as a common extension, independently of the size of I.
+Let P consist of finite partial functions I -> 2, ordered by reverse inclusion. Any finite pairwise compatible family has its union as a common extension, independently of the size of I. For S contained in I, let P_S be the coordinate subforcing on S.
 
-Suppose a graph name on ground V is forced to be K4-free and to resist countable covers, with a ground countable coordinate set S_v subset I assigned to each vertex. Require the following local *positive finite decision* property: in each generic extension containing p, for every actual edge uv there is a finite restriction d of the generic assignment on S_u union S_v such that p union d forces the edge. This is stronger than just saying the edge is determined by the generic on the union of two countable supports; arbitrary Borel or Boolean decisions need not have such a finite restriction.
+Suppose p forces a graph on a ground set V to be K4-free and to resist countable triangle-free covers. Assign a ground countable coordinate set S_v to each vertex v. Assume that the Boolean value of each edge uv belongs to the canonical complete subalgebra for P_(S_u union S_v). Under this precise support hypothesis the conditional descent theorem applies.
 
-In the extension choose q_(v,n) to be p united with the restriction of the generic assignment to the first n coordinates of a fixed ground enumeration of S_v (use all coordinates once a finite set is exhausted). For each actual edge choose n large enough to include all coordinates of its finite decision in the appropriate enumerations. The union of the two conditions then extends p union d, so every common extension forces that edge. The conditional descent theorem constructs H in the ground model. This applies even where the entire Cohen product has no countable centered decomposition.
+Here is the finite-decision argument. Work in a generic extension containing p and consider an actual edge uv. Write S = S_u union S_v. The projected generic on S meets the Boolean value of that edge. By the forcing theorem for P_S, some finite condition d in the projected generic forces the edge. The inclusion of P_S into P is complete, so this edge decision also holds in P.
+
+The same implication can be seen directly from the product factorization. Choose a condition t in the full generic forcing the edge. Its restriction to S forces the edge in P_S. Indeed, any strengthening of that restriction forcing the negation could be combined with t restricted to I minus S. The resulting condition would extend t and force both statements. Thus a finite positive decision is supplied by the coordinate support assumption.
+
+In the extension choose q_(v,n) to be p united with the generic assignment on the first n coordinates in a fixed ground enumeration of S_v. Use the entire set after a finite enumeration ends. These are conditions in the generic filter below p. For each edge choose n large enough to include every coordinate of d that lies in S_u in the u-enumeration and every coordinate of d that lies in S_v in the v-enumeration. Every common extension of q_(u,n) and q_(v,n) extends d, hence forces the edge. The ground graph H from the preceding theorem is therefore a witness to Erdos 595.
+
+Ground-coded Borel edge predicates on these countable supports also satisfy the hypothesis. Their Boolean values belong to the corresponding Cohen algebra. The required finite forcing decision follows from genericity and the Boolean interpretation. Standard accounts give the complete coordinate embedding and the Borel Boolean-value identity. [Milovich, Section 1.7, printed p. 24](https://dkmj.org/academic/thesis.pdf#page=31) [Wroclaw Forcing Notes, Proposition 6.1](https://www.math.uni.wroc.pl/~pborod/forcing/Forcing-notes-2023.pdf#page=21)
+
+The earlier draft imposed an additional finite-decision assumption and described Borel or Boolean support as insufficient. The coordinate-subalgebra formulation above supplies the finite decisions by the forcing theorem. The countable support assigned to each vertex remains a substantive hypothesis. An arbitrary graph name only gives countable supports for individual edges, and their union over all edges incident to a vertex may be uncountable.
 
 ## Why the actual Shelah forcing does not immediately qualify
 
@@ -38,4 +46,4 @@ The particular forcing in Sh289 Lemma 5.1 has conditions given by K4-free graphs
 
 ## Remaining obligation
 
-Find a forced Ramsey graph with four-way-compatible decisions and the vertex-local positive decision property, or construct the corresponding ground graph directly. Such a construction would settle the full root; none is supplied here. The pullback lemma and conditional extraction proof are written mathematics only, not pinned Lean verification. The finite numerical certificate and graph theorem work remain independent.
+Find a forced Ramsey graph with four-way-compatible decisions and the vertex-local decision property, or construct the corresponding ground graph directly. For arbitrary Cohen products, countable vertex supports for the edge Boolean values suffice. Such a construction would settle the full root; none is supplied here. The pullback lemma and conditional extraction proof are written mathematics only, not pinned Lean verification. The finite numerical certificate and graph theorem work remain independent.
