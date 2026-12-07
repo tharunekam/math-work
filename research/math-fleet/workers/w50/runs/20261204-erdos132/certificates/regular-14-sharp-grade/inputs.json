@@ -1,0 +1,557 @@
+[
+  {
+    "name": "TraceDoubling",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceDoubling.lean",
+    "sha256": "34500f45a19304ae3916d72606d58869ad2d14ae64eaf23225108fdd1c5fa8f0",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "affine_identity",
+      "at_most_two",
+      "equation_nonzero",
+      "equation_root",
+      "at_most_four",
+      "sharp_pair"
+    ]
+  },
+  {
+    "name": "TraceInterpolation",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceInterpolation.lean",
+    "sha256": "a23d8c706dc63ba3c26561411ad6a1324f6a391bcdaaf7139fc973b55b08187c",
+    "imports": [
+      "TraceDoubling"
+    ],
+    "audit": [
+      "affine_coefficients",
+      "quadratic_coefficients",
+      "spoke_coefficients"
+    ]
+  },
+  {
+    "name": "AmbientTrace",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/AmbientTrace.lean",
+    "sha256": "541470b94c659379410f4a1a0284e2bebbd30b713b9554d399340e6208f14265",
+    "imports": [
+      "TraceInterpolation"
+    ],
+    "audit": [
+      "affine_three",
+      "arbitrary_spokes",
+      "banks_overlap"
+    ]
+  },
+  {
+    "name": "PhysicalOddSpokes",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/PhysicalOddSpokes.lean",
+    "sha256": "b9f0cea8853801d13d48fdaa5bffde2156d86b6c51652762f1c3939f59098d9b",
+    "imports": [
+      "AmbientTrace"
+    ],
+    "audit": [
+      "squared",
+      "old_squared",
+      "trace_doubled",
+      "four"
+    ]
+  },
+  {
+    "name": "OddGridAxis",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/OddGridAxis.lean",
+    "sha256": "0263c0398c70d5b1d5eb6d246159f30586f6e1d25b6be56de2420c1687197341",
+    "imports": [
+      "PhysicalOddSpokes"
+    ],
+    "audit": [
+      "trace_fiber",
+      "missing_unit",
+      "signed_of_collision",
+      "axial_for"
+    ]
+  },
+  {
+    "name": "OddGridSpectrum",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/OddGridSpectrum.lean",
+    "sha256": "b40cf62ef0f10276bd059c7147eab21b9bd61987f15192be1240d7a9b3892fdb",
+    "imports": [
+      "OddGridAxis"
+    ],
+    "audit": [
+      "traces_degree",
+      "radial_missing",
+      "core_size",
+      "outsider_room_for"
+    ]
+  },
+  {
+    "name": "OddSignedOrbit",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/OddSignedOrbit.lean",
+    "sha256": "695b635369451681426488de6773612658dfb8e8a3fbb6ba26d2c1bff628447c",
+    "imports": [
+      "OddGridSpectrum"
+    ],
+    "audit": [
+      "valid_traces",
+      "radial_in_palette",
+      "overlaps_core",
+      "unique_radius_for",
+      "single_orbit_for",
+      "single_orbit",
+      "population"
+    ]
+  },
+  {
+    "name": "OddOrbitPure",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/OddOrbitPure.lean",
+    "sha256": "b93b66401b4dd11a5420964e5ddf0fca47e1a7057fe20628ed9e5bce4aa9f006",
+    "imports": [
+      "OddSignedOrbit"
+    ],
+    "audit": [
+      "plenty",
+      "scale_sqd",
+      "second_label",
+      "cross_only"
+    ]
+  },
+  {
+    "name": "OddOrbitRows",
+    "checkout": "provider",
+    "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/OddOrbitRows.lean",
+    "sha256": "285e01fa74e7dabf0b61a8b442262de9a9b012e238969989a71fde12385f6339",
+    "imports": [
+      "OddOrbitPure"
+    ],
+    "audit": [
+      "two_neighbors",
+      "besides_grid",
+      "outsider_rows",
+      "outsider_size"
+    ]
+  },
+  {
+    "name": "CyclotomicPowerWitness",
+    "checkout": "power",
+    "commit": "ab3bdffc6b1d69a462304c460a899d9c01259425",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cyclotomic-power-witness/CyclotomicPowerWitness.lean",
+    "sha256": "333522a792af77f83c23aec06f41d2281700f99b36e46a37b31a6071f2cf8eac",
+    "imports": [
+      "Mathlib.NumberTheory.Cyclotomic.Gal",
+      "Mathlib.RingTheory.RootsOfUnity.Complex",
+      "Mathlib.RingTheory.Polynomial.Cyclotomic.Roots",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "audit": [
+      "power_automorphism",
+      "physical_power",
+      "physical_double",
+      "embed_generator",
+      "root_lift",
+      "trace_doubling"
+    ]
+  },
+  {
+    "name": "CyclotomicTripling",
+    "checkout": "power",
+    "commit": "ab3bdffc6b1d69a462304c460a899d9c01259425",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cyclotomic-power-witness/CyclotomicTripling.lean",
+    "sha256": "1ae3fdf615cba66f93fd06d421d740702f6f374920b780a52b6a4d03fda7cdf8",
+    "imports": [
+      "CyclotomicPowerWitness",
+      "Mathlib.Algebra.Polynomial.Roots"
+    ],
+    "audit": [
+      "tripled_trace",
+      "three_affine_matches",
+      "six_old_hits",
+      "fourteen_old_hits"
+    ]
+  },
+  {
+    "name": "Regular14OffsetData",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14OffsetData.lean",
+    "sha256": "800589c869a7b66f83ec446a54d9ecdf2981a8b4e66cfd2a25aaeff716f39f51",
+    "imports": [
+      "Init"
+    ],
+    "audit": [
+      "row_0",
+      "row_1",
+      "row_2",
+      "row_3",
+      "row_4",
+      "row_5",
+      "row_6"
+    ]
+  },
+  {
+    "name": "Regular14OffsetSound",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14OffsetSound.lean",
+    "sha256": "77721dc54bf8dc5429bf3c17b879a847f093c33e4bfa80d50409dd5d72500558",
+    "imports": [
+      "Regular14OffsetData",
+      "Mathlib.Tactic"
+    ],
+    "audit": [
+      "admitted_of_palette",
+      "nonunit_card",
+      "value_mul",
+      "value_ne_of_norm",
+      "checked_cell",
+      "unique_offset"
+    ]
+  },
+  {
+    "name": "Regular14PhysicalOffsets",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14PhysicalOffsets.lean",
+    "sha256": "bd3c09b3c1db896744352b02aab8f4f6464ac6ee7e2fcf7c8a31bb8a67c58bc6",
+    "imports": [
+      "Regular14OffsetSound",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Analysis.Complex.Trigonometric"
+    ],
+    "audit": [
+      "generator_cubic",
+      "old_cos",
+      "half_cases",
+      "secondary_formula",
+      "secondary_sites_at_most_two"
+    ]
+  },
+  {
+    "name": "Regular14SharpCounts",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14SharpCounts.lean",
+    "sha256": "de3ec886e0c14c3a0018e5bbfa8f19e9936adb70239aaaf438177309648cbd99",
+    "imports": [
+      "Regular14OffsetData"
+    ],
+    "audit": [
+      "vertex_pin_0",
+      "vertex_pin_1",
+      "vertex_pin_2",
+      "vertex_pin_3",
+      "vertex_pin_4",
+      "vertex_pin_5",
+      "vertex_pin_6",
+      "vertex_pin_7",
+      "edge_pin_0",
+      "edge_pin_1",
+      "edge_pin_2",
+      "edge_pin_3",
+      "edge_pin_4",
+      "edge_pin_5",
+      "edge_pin_6",
+      "vertex_ratio_0",
+      "vertex_ratio_1",
+      "vertex_ratio_2",
+      "vertex_ratio_3",
+      "vertex_ratio_4",
+      "vertex_ratio_5",
+      "vertex_ratio_6",
+      "edge_ratio_0",
+      "edge_ratio_1",
+      "edge_ratio_2",
+      "edge_ratio_3",
+      "edge_ratio_4",
+      "edge_ratio_5",
+      "edge_ratio_6",
+      "distinct_ratios",
+      "quartet_0",
+      "quartet_1",
+      "quartet_2",
+      "quartet_3",
+      "quartet_4",
+      "quartet_5",
+      "quartet_6",
+      "quartet_7",
+      "quartet_8",
+      "quartet_9",
+      "quartet_10",
+      "quartet_11",
+      "quartet_12",
+      "quartet_13"
+    ]
+  },
+  {
+    "name": "Regular14PhysicalAxes",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14PhysicalAxes.lean",
+    "sha256": "9a83adc8d3f91de6ee3004349d14146ef75875bfed5ad68ca9640fe0a195a922",
+    "imports": [
+      "CyclotomicTripling",
+      "OddOrbitRows"
+    ],
+    "audit": [
+      "six",
+      "chords_seven",
+      "signed_of_repeat",
+      "axes"
+    ]
+  },
+  {
+    "name": "Regular14AmbientBanks",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14AmbientBanks.lean",
+    "sha256": "79e2ddddd2f10bf4b7d3a77a898f207cbcaec7047a7f19037ba8ee144ba84d6b",
+    "imports": [
+      "CyclotomicTripling",
+      "AmbientTrace"
+    ],
+    "audit": [
+      "affine",
+      "intersection",
+      "physical28"
+    ]
+  },
+  {
+    "name": "Regular14PinSound",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14PinSound.lean",
+    "sha256": "bfe249bae7848e351f4ee8758fd5cc219c52babc27d05afc85a7a16918b3219b",
+    "imports": [
+      "Regular14SharpCounts",
+      "Regular14PhysicalOffsets"
+    ],
+    "audit": [
+      "H_square",
+      "two"
+    ]
+  },
+  {
+    "name": "Regular14Rows",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14Rows.lean",
+    "sha256": "8bf25a971931284106056dfe6740a41cffcbbedfad9cf52fdcab3563ed9acd54",
+    "imports": [
+      "Regular14PinSound"
+    ],
+    "audit": [
+      "H_nonzero",
+      "oCard",
+      "pCard",
+      "two_records",
+      "overlap",
+      "six_new"
+    ]
+  },
+  {
+    "name": "Regular14DoubleRing",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14DoubleRing.lean",
+    "sha256": "54d683e7dd34cfeabdad66e5fca0c08f05d54cf2bf5a7c71b2d6decdac6480d5",
+    "imports": [
+      "Regular14Rows"
+    ],
+    "audit": [
+      "internal_overlap",
+      "secondary_overlap",
+      "sixteen",
+      "collide"
+    ]
+  },
+  {
+    "name": "Regular14PhysicalRows",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14PhysicalRows.lean",
+    "sha256": "edfa41a2cbfb262c853a265991a75caa45e1675bcb3f7974f6246575aa0ade25",
+    "imports": [
+      "Regular14DoubleRing",
+      "Regular14PhysicalAxes",
+      "Regular14AmbientBanks"
+    ],
+    "audit": [
+      "prim14",
+      "trace_code",
+      "grid_indices",
+      "old_in",
+      "angular_value",
+      "angular_in",
+      "old_witness"
+    ]
+  },
+  {
+    "name": "Regular14OrbitAgreement",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14OrbitAgreement.lean",
+    "sha256": "88cbcea22f8816d59bf2b5d91da078a04f3f39622da2ee12bff83b1397f9f637",
+    "imports": [
+      "Regular14PhysicalRows"
+    ],
+    "audit": [
+      "distinct_radii",
+      "character",
+      "same_parity",
+      "agree"
+    ]
+  },
+  {
+    "name": "Regular14SingleOrbit",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14SingleOrbit.lean",
+    "sha256": "dd5b68774956611941e7df26e0dadc61aba603569589cb9d4cf87f39943d7ba9",
+    "imports": [
+      "Regular14OrbitAgreement"
+    ],
+    "audit": [
+      "squared_card",
+      "unit_fresh",
+      "fresh",
+      "orbit_member",
+      "cover",
+      "scaled_contained"
+    ]
+  },
+  {
+    "name": "Regular14SharpCardinality",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14SharpCardinality.lean",
+    "sha256": "62fb2fdde41ab2777bdc1542d716b6178cb5f2b6b42adb44245adfb8dc67387d",
+    "imports": [
+      "Regular14SingleOrbit"
+    ],
+    "audit": [
+      "regular28",
+      "radial_absent",
+      "central_obstruction",
+      "population"
+    ]
+  },
+  {
+    "name": "Regular14OffsetForcing",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14OffsetForcing.lean",
+    "sha256": "a8ec45c4f199067db4117432067d52f6131cef7e1219fb4fe849e4394a2f3be8",
+    "imports": [
+      "Regular14SingleOrbit"
+    ],
+    "audit": [
+      "ratio"
+    ]
+  },
+  {
+    "name": "Regular14LineBudget",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14LineBudget.lean",
+    "sha256": "b74d818d63e6d7ce51bdecce1d7707d994b1b5205533c7228bd5ac34e742d846",
+    "imports": [
+      "Regular14OffsetForcing"
+    ],
+    "audit": [
+      "fifteen_of_line"
+    ]
+  },
+  {
+    "name": "Regular14ObservedLine",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14ObservedLine.lean",
+    "sha256": "91d0bd8839202958a0d7bce043dbc525daca33e7b268cea2e73b5f83663b7b56",
+    "imports": [
+      "Regular14LineBudget",
+      "Mathlib.Data.Finset.Sort"
+    ],
+    "audit": [
+      "coordinates",
+      "edge",
+      "record",
+      "few"
+    ]
+  },
+  {
+    "name": "Regular14Nineteen",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14Nineteen.lean",
+    "sha256": "696aba86536953b63cc17f0cc7fc49a3fe3ee45479250ad63e33647fecfdb81f",
+    "imports": [
+      "Regular14SharpCardinality",
+      "Regular14ObservedLine"
+    ],
+    "audit": [
+      "center_block",
+      "nonunit_size",
+      "dichotomy"
+    ]
+  },
+  {
+    "name": "Regular14SharpExample",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14SharpExample.lean",
+    "sha256": "a6059c766e2292e93ccb03f03b5adf6e998e6f4d754e056ccf9868af32374472",
+    "imports": [
+      "Regular14Nineteen"
+    ],
+    "audit": [
+      "distance",
+      "exact_counts",
+      "sharp"
+    ]
+  },
+  {
+    "name": "Regular14EqualityCounts",
+    "checkout": "physical",
+    "commit": "57f05a3a59b8aabfa6b6c35aa94e790296b5c846",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30/Regular14EqualityCounts.lean",
+    "sha256": "9beeaa64a5be37c53be6d50ab6fa28f67c9540ad740aff52ef54161b65af2565",
+    "imports": [
+      "Init"
+    ],
+    "audit": [
+      "listed_keys",
+      "triple_orbits",
+      "row_0_0",
+      "row_0_1",
+      "row_0_2",
+      "row_0_3",
+      "row_0_4",
+      "row_0_5",
+      "row_0_6",
+      "row_0_7",
+      "row_1_0",
+      "row_1_1",
+      "row_1_2",
+      "row_1_3",
+      "row_1_4",
+      "row_1_5",
+      "row_1_6"
+    ]
+  }
+]
