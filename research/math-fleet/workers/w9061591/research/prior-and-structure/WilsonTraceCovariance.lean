@@ -31,7 +31,7 @@ theorem samplePair_complex (g : GaugeGroup) (s : ℝ) (haar : Measure g.image)
   simp_rw [← Complex.ofReal_mul]
   exact integral_ofReal.symm
 
-private theorem actual_inputs (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs : 0 < s)
+private theorem actual_inputs (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs : 0 ≤ s)
     (haar : Measure g.image) [hp : IsProbabilityMeasure haar] [hh : haar.IsHaarMeasure]
     {vol : ℕ → ℕ} (N : ℕ) :
     (∀ a b : TraceSample vol, Integrable
@@ -45,16 +45,15 @@ private theorem actual_inputs (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs :
   have := WilsonHaar.compact_image g
   have : IsProbabilityMeasure (law g s haar N (vol N)) := WilsonNormalization.law_probability _ haar
   have cont (a : TraceSample vol) : Continuous (sampleValue g s haar a N) :=
-    Complex.continuous_re.comp ((family_regular g s hs haar hp hh).continuous N (vol N)
-      (standardizedTrace g s haar a.first a.second) (a.site N))
+    Complex.continuous_re.comp ((standardizedTrace g s haar a.first a.second).continuous N (vol N) (a.site N))
   constructor
   · intro a b
     exact ((cont a).mul (cont b)).integrable_of_hasCompactSupport isClosed_closure.isCompact
   · intro a
-    exact (normalized_statistics g hg s hs.le haar a.first a.second a.distinct N (vol N) (a.site N)).2.1
+    exact (normalized_statistics g hg s hs haar a.first a.second a.distinct N (vol N) (a.site N)).2.1
 
 theorem trace_covariance_subsequence {I : Type*} [Countable I] (g : GaugeGroup) (hg : g.IsSimple)
-    (s : ℝ) (hs : 0 < s) (haar : Measure g.image) [IsProbabilityMeasure haar] [haar.IsHaarMeasure]
+    (s : ℝ) (hs : 0 ≤ s) (haar : Measure g.image) [IsProbabilityMeasure haar] [haar.IsHaarMeasure]
     {vol : ℕ → ℕ} (t : I → TraceSample vol) :
     ∃ (φ : ℕ → ℕ) (z : Cube I), StrictMono φ ∧ Correlation (entry z) ∧
       ∀ i j, Tendsto (fun n => samplePair g s haar (φ n) (t i) (t j)) atTop (𝓝 (entry z i j)) := by
@@ -67,7 +66,7 @@ theorem trace_covariance_subsequence {I : Type*} [Countable I] (g : GaugeGroup) 
     exact corr_gram _ (Z n) (fun i j => (H n).1 _ _) (fun i => (H n).2 _)
 
 theorem trace_separated_increment {I : Type*} [Countable I] (g : GaugeGroup) (hg : g.IsSimple)
-    (s : ℝ) (hs : 0 < s) (haar : Measure g.image) [IsProbabilityMeasure haar] [haar.IsHaarMeasure]
+    (s : ℝ) (hs : 0 ≤ s) (haar : Measure g.image) [IsProbabilityMeasure haar] [haar.IsHaarMeasure]
     {vol : ℕ → ℕ} (t : I → TraceSample vol) (i j : I) {ε : ℝ}
     (visit : ∃ᶠ n : ℕ in atTop, (∫ U, (sampleValue g s haar (t i) n U-sampleValue g s haar (t j) n U)^2
       ∂law g s haar n (vol n)) ≤ 2-2*ε) :
@@ -84,7 +83,7 @@ theorem trace_separated_increment {I : Type*} [Countable I] (g : GaugeGroup) (hg
 whose registered place coordinates have uniformly positive Euclidean separation
 along the extracted regulator. -/
 theorem separated_place_nonzero {I : Type*} [Countable I] (g : GaugeGroup) (hg : g.IsSimple)
-    (s : ℝ) (hs : 0 < s) (haar : Measure g.image) [hp : IsProbabilityMeasure haar] [hh : haar.IsHaarMeasure]
+    (s : ℝ) (hs : 0 ≤ s) (haar : Measure g.image) [hp : IsProbabilityMeasure haar] [hh : haar.IsHaarMeasure]
     {vol : ℕ → ℕ} (t : I → TraceSample vol) (i j : I) {ε ρ : ℝ} (ep : 0 < ε) (rp : 0 < ρ)
     (sep : ∀ᶠ n : ℕ in atTop,
       ρ ≤ dist ((family g s haar hp hh).place n (vol n) ((t i).site n))
