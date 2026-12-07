@@ -24,6 +24,7 @@ def load_rows(here):
                 rows.extend(stage["rows"])
         else:
             rows.extend(data["rows"])
+    rows = [tuple(row) for row in rows]
     assert len(rows)==len({r[0] for r in rows})==7735
     digest=sha256()
     for row in sorted(rows):
