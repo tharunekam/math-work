@@ -10,14 +10,14 @@ def evenParity (x:Nat→Int→Bool) (m:Nat) : Nat→Bool
   | 0=>false
   | k+1=>evenParity x m k ^^ front x ((2*(k+1):Nat):Int) (m+k)
 
-private theorem xor_rotate (a b c:Bool) : a ^^ (b ^^ c)=b ^^ (c ^^ a) := by
+private theorem xor_rotate (a b c:Bool) : (a ^^ (b ^^ c))=(b ^^ (c ^^ a)) := by
   cases a <;> cases b <;> cases c <;> decide
 
 /-- The bit adjacent to a white odd-column ray is the running XOR of
 the even-column values alongside it. -/
 theorem beside_white (x:Nat→Int→Bool) (ux:RuleLaw x) (m k:Nat)
     (white:∀i:Nat,i<k→front x ((2*i+1:Nat):Int) (m+i)=false) :
-    front x ((2*k:Nat):Int) (m+k)=front x 0 m ^^ evenParity x m k := by
+    front x ((2*k:Nat):Int) (m+k)=(front x 0 m ^^ evenParity x m k) := by
   induction k with
   | zero=>simp [evenParity]
   | succ k ih=>
@@ -59,11 +59,11 @@ theorem diagonal_stage (x:Nat→Int→Bool) (ux:RuleLaw x)
 /-- At an even record the signed stage cancels exactly between the two
 lifts of each phase of the old period. -/
 theorem opposite_stage (x:Nat→Int→Bool) (k p:Nat)
-    (repeat:∀m,stageGate x (m+p) k=stageGate x m k)
+    (rep:∀m,stageGate x (m+p) k=stageGate x m k)
     (flip:∀t,front x ((2*k:Nat):Int) (t+p)= !front x ((2*k:Nat):Int) t) (m:Nat) :
     signedStage x (m+p) k= -signedStage x m k := by
   unfold signedStage
-  rw [repeat,show m+p+k=(m+k)+p by omega,flip]
+  rw [rep,show m+p+k=(m+k)+p by omega,flip]
   cases stageGate x m k <;> cases front x ((2*k:Nat):Int) (m+k) <;> decide
 
 end Rule30FirstWrap

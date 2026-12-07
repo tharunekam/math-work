@@ -13,8 +13,8 @@ theorem ring_shift (w:List Bool) (t:Nat) (z:Int) :
     change Rule30RingCount.letter w ((-(z+(w.length:Int))%(w.length:Int)).toNat)=_
     rw [show -(z+(w.length:Int))= -z-(w.length:Int) by omega,Int.sub_emod_right] <;> rfl
   | succ t ih=>
-    change ringRow w t (z+(w.length:Int)-1) ^^
-      (ringRow w t (z+(w.length:Int)) || ringRow w t (z+(w.length:Int)+1))=_
+    change (ringRow w t (z+(w.length:Int)-1) ^^
+      (ringRow w t (z+(w.length:Int)) || ringRow w t (z+(w.length:Int)+1)))=_
     rw [show z+(w.length:Int)-1=z-1+(w.length:Int) by omega,
         show z+(w.length:Int)+1=z+1+(w.length:Int) by omega,ih,ih,ih] <;> rfl
 

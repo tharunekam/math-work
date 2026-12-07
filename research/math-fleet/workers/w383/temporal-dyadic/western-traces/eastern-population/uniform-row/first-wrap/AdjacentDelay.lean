@@ -8,7 +8,7 @@ open Rule30RingCount (ringRow)
 def west (x:Nat→Int→Bool) (j:Int) (t:Nat) := x t (j-(t:Int))
 
 theorem west_tick (x:Nat→Int→Bool) (ux:RuleLaw x) (j:Int) (t:Nat) :
-    west x j (t+1)=west x (j-2) t ^^ (west x (j-1) t || west x j t) := by
+    west x j (t+1)=(west x (j-2) t ^^ (west x (j-1) t || west x j t)) := by
   unfold west
   rw [ux t (j-((t+1:Nat):Int)),
       show j-((t+1:Nat):Int)-1=(j-2)-(t:Int) by omega,
@@ -68,8 +68,8 @@ private def prefixBit (p:Fin 4) (j:Int) : Bool :=
 private theorem table :
     ∀p:Fin 4,∀j:Fin 8,
       prefixBit (advance p) (j.val:Int) =
-        prefixBit p ((j.val:Int)-2) ^^
-        (prefixBit p ((j.val:Int)-1) || prefixBit p (j.val:Int)) := by
+        (prefixBit p ((j.val:Int)-2) ^^
+        (prefixBit p ((j.val:Int)-1) || prefixBit p (j.val:Int))) := by
   decide +kernel
 
 private theorem seed_prefix (x:Nat→Int→Bool) (ux:RuleLaw x)
@@ -79,7 +79,7 @@ private theorem seed_prefix (x:Nat→Int→Bool) (ux:RuleLaw x)
   | zero=>
     intro j small
     by_cases neg:j<0
-    · simp [west,seed,phase,prefixBit,neg,show j≠0 by omega]
+    · simp [west,seed,prefixBit,neg,show j≠0 by omega]
     · simp [west,seed,phase,prefixBit,neg]
   | succ t ih=>
     intro j small

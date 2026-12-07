@@ -39,9 +39,9 @@ theorem corrected_eq (x:Nat→Int→Bool) (ux:RuleLaw x)
 def sign (b:Bool) : Int := if b then 1 else -1
 def errorTerm (n:Nat) : Int :=
   if n=0 then 0 else if clearRay n then sign (diagonal n) else 0
-def partial (f:Nat→Int) : Nat→Int
+def signedSum (f:Nat→Int) : Nat→Int
   | 0=>0
-  | n+1=>partial f n+f n
+  | n+1=>signedSum f n+f n
 
 theorem corrected_sign (n:Nat) :
     sign (corrected n)=2*errorTerm n-sign (diagonal n) := by
@@ -52,12 +52,12 @@ theorem corrected_sign (n:Nat) :
 
 theorem signed_prefix (x:Nat→Int→Bool) (ux:RuleLaw x)
     (seed:∀z:Int,x 0 z=decide (z=0)) (N:Nat) :
-    partial (fun t=>sign (x t 0)) N =
-      2*partial errorTerm N-partial (fun t=>sign (diagonal t)) N := by
+    signedSum (fun t=>sign (x t 0)) N =
+      2*signedSum errorTerm N-signedSum (fun t=>sign (diagonal t)) N := by
   induction N with
   | zero=>rfl
   | succ N ih=>
-    rw [partial,partial,partial,ih,←corrected_eq x ux seed N,corrected_sign]
+    rw [signedSum,signedSum,signedSum,ih,←corrected_eq x ux seed N,corrected_sign]
     omega
 
 end Rule30FirstWrap

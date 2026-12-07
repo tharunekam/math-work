@@ -7,7 +7,7 @@ open Rule30PairSeparation (RuleLaw)
 def front (x:Nat→Int→Bool) (j:Int) (t:Nat) := x t ((t:Int)-j)
 
 theorem front_tick (x:Nat→Int→Bool) (ux:RuleLaw x) (j:Int) (t:Nat) :
-    front x j (t+1)=front x j t ^^ (front x (j-1) t || front x (j-2) t) := by
+    front x j (t+1)=(front x j t ^^ (front x (j-1) t || front x (j-2) t)) := by
   unfold front
   rw [ux]
   rw [show ((t+1:Nat):Int)-j-1=(t:Int)-j by omega,
@@ -65,8 +65,11 @@ theorem third (x:Nat→Int→Bool) (ux:RuleLaw x) (seed:∀z:Int,x 0 z=decide (z
     have pair:=first_two x ux seed t
     rw [show (3:Int)-2=1 by decide,show (3:Int)-1=2 by decide,pair.1,pair.2,ih] at b
     rw [b]
-    by_cases hi:2≤t%4 <;> by_cases parity:t%2=1 <;>
-      simp [hi,parity,show (2≤(t+1)%4) ↔ ((2≤t%4) ≠ (t%2=1)) by omega]
+    have cases4 : t%4=0 ∨ t%4=1 ∨ t%4=2 ∨ t%4=3:=by omega
+    have mod2 : t%2=(t%4)%2 := (Nat.mod_mod_of_dvd t (by decide : 2∣4)).symm
+    have mod4 : (t+1)%4=(t%4+1)%4:=by omega
+    rw [mod2,mod4]
+    rcases cases4 with h|h|h|h <;> rw [h] <;> decide
 
 theorem not_multiple_eight (x:Nat→Int→Bool) (ux:RuleLaw x)
     (seed:∀z:Int,x 0 z=decide (z=0)) (n:Nat) (res:n%8≠0) :
