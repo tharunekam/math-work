@@ -8,10 +8,10 @@
   "status": "IN_PROGRESS",
   "scope": "Full part (ii), existence of an infinite Sidon set with a positive logarithmically normalized lower counting density.",
   "upstream_path": "proofs/Erdos1191.erdos_1191.parts.ii.lean",
-  "verification": "Exact infinite root remains open. The finite R1 construction and all terminal pre-mark cutoffs have passed two numerical checks. The R1 witness concerns within-row differences. A separate 5,432-mark witness is globally Sidon.",
+  "verification": "The finite R1 family covers every integer cutoff through 3,021,420,525,731,517,924. Independent numerical replays reproduced both receipts. The Lean kernel separately checked the concrete tail packing and the conditional transfer of prefix counts. The infinite root remains open.",
   "ownership": "W876 holds the create-only GitHub reservation for the exact target. The public desk at the latest check showed open and zero active desk users. The previous desk renewal was blocked by automatic approval review.",
-  "last_checkpoint_utc": "2026-12-07T00:11:00Z",
-  "research_commit": "5a9cc9f6cdccae1b1e661819afce1e026c4e0022",
+  "last_checkpoint_utc": "2026-12-07T00:37:26Z",
+  "research_commit": "e015adcb67ac0b201ad0d130fd434497d2637387",
   "finite_certificate": {
     "points": 5432,
     "unique_unordered_sums_including_doubles": 14756028,
@@ -38,7 +38,7 @@
     ],
     "last_hosted_status_check_utc": "2026-12-06T23:46:53Z"
   },
-  "next_proof_obligation": "Prove R1.H1 for arbitrarily large horizons with one fixed d,K or prove the root directly. The fourth finite epoch uses older quadratic-row boundaries to prevent collisions. A mechanism regenerating suitable boundaries without a growing density penalty is still missing.",
+  "next_proof_obligation": "Construct jointly packed near-square-root rows with gaps bounded by O(log j) and fixed polynomial losses in j, or establish R1.H1 directly at all horizons. Preserve enough unused short differences for the later rows. Neither the finite certificate nor the short-distance lower bound supplies this construction.",
   "prior_work": "R1 already supplies compactness and the encoding theorem. W871 works on the separate Erdős 39 root.",
   "upstream_submission": null,
   "infinite_construction": {
@@ -75,30 +75,49 @@
       "RulerEpoch.md",
       "RulerEpoch.py",
       "RulerEpochReceipt.json",
-      "RulerEpochCount.md"
+      "RulerEpochCount.md",
+      "QuadraticLabels.lean",
+      "RowPacking.lean",
+      "EpochCount.lean",
+      "GluingKernelReceipt.json"
     ],
     "verification": "The first three epochs give the initial count certificate. The seam construction replaces rows 51–61; every translated parameter, row endpoint and pre-mark cutoff in the new tail was checked with exact integers. Algebraic recovery of directed differences proves within-row uniqueness."
   },
   "kernel_checkpoint": {
     "release": "4.33.1",
-    "commit": "5a9cc9f6cdccae1b1e661819afce1e026c4e0022",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "source_commit": "7a95c04497b7372b39b4a9a62bb10015926a8bc4",
+    "receipt_commit": "e015adcb67ac0b201ad0d130fd434497d2637387",
+    "receipt": "GluingKernelReceipt.json (density_kernel)",
     "modules": [
+      "CyclicRotation",
+      "SeparatedGluing",
       "BlockCounting",
       "CubicFloor",
       "PhaseWindow",
       "PhaseLabels",
       "WindowEnergy",
-      "RowPacking",
       "QuadraticLabels",
+      "RowPacking",
       "EpochCount"
     ],
-    "verified_public_theorems": 32,
-    "scope": "All eight worker sources compiled with warnings as errors and passed individual import and #print axioms audits using the pinned kernel. Only propext, Classical.choice and Quot.sound appeared. The research components do not constitute a proof of the infinite root.",
-    "additional_checked_local": [
-      "SeamRecovery (3 lemmas)",
-      "SeamCrossing (7 lemmas)",
-      "PrefixExtension (2 lemmas)"
-    ],
+    "verified_public_theorems": 77,
+    "gluing_prerequisites_in_total": 4,
+    "scope": "Ten compiled modules were re-imported together. All 77 public declarations, including four gluing prerequisites, passed #print axioms. The source hashes and compiled object hashes of the seven unchanged modules match prior pinned checks. The three consolidated modules compiled freshly. Warnings were errors and the only axioms observed were propext, Classical.choice and Quot.sound.",
+    "concrete_scope": "The quadratic recovery lemmas, concrete translated tail, compatibility with the earlier ruler, marker totals and a conditional prefix-transfer theorem are formalized. The earlier prefix and counts at every cutoff of the full witness are justified by the mathematical construction and independent exact-integer replay.",
     "verification_of_infinite_root": "pending"
+  },
+  "density_hosted_replay": {
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47722336310",
+    "source_commit": "7a95c04497b7372b39b4a9a62bb10015926a8bc4",
+    "status": "queued",
+    "last_checked_utc": "2026-12-07T00:36:47Z"
+  },
+  "extension_results": {
+    "sparse_rows": "RowExtension.md",
+    "sparse_rows_commit": "46e0e10350a3245ba1fde900182a3fea0447c641",
+    "short_distance_requirement": "WindowEnergy.md",
+    "short_distance_commit": "25ce27dc9e420f78224383a87632f720384e76a3",
+    "result": "For fixed d=2 and the registered count bound, the rows at scales between H and H squared must use at least ((1−1/√2)^2/2−o(1)) H/log₂H distinct distances less than H. Nearly disjoint distance ranges across successive large cuts force a power loss. A sufficient and necessary alternative formulation, allowing the fixed logarithmic exponent to change, uses jointly packed rows of near-square-root size at gaps O(log j) in the row index."
   }
 }
