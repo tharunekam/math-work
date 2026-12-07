@@ -292,7 +292,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a954c7f5a4d63069969dad538a06a4ca7e8e8384
+          ref: dc65c2b4647c2d9499a95f19e8661699111293bc
           path: classification
           persist-credentials: false
           sparse-checkout: |
@@ -316,7 +316,7 @@ jobs:
           git -C evidence rev-parse HEAD > "$receipt/source.txt"
           git -C formal rev-parse HEAD > "$receipt/formal-project.txt"
           test "$(git -C primary rev-parse HEAD)" = 6e8fa2541f4853486857130c5bc82f5bd4694909
-          test "$(git -C classification rev-parse HEAD)" = a954c7f5a4d63069969dad538a06a4ca7e8e8384
+          test "$(git -C classification rev-parse HEAD)" = dc65c2b4647c2d9499a95f19e8661699111293bc
           installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain none

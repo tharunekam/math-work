@@ -10,8 +10,9 @@ from zipfile import ZipFile
 
 from restore_field_shards import REPO, api, digest, restore_run, unpack_checked
 
-COMPACT_RUN = 47760159031
-COMPACT_COMMIT = "a954c7f5a4d63069969dad538a06a4ca7e8e8384"
+COMPACT_RUN = 47775313861
+COMPACT_WORKFLOW_COMMIT = "718277a5c27798d8ad8ef099c42c337f1513ce70"
+COMPACT_COMMIT = "dc65c2b4647c2d9499a95f19e8661699111293bc"
 PRIMARY_COMMIT = "6e8fa2541f4853486857130c5bc82f5bd4694909"
 
 def obtain(run, source, name, output):
@@ -45,20 +46,22 @@ def check_original_inputs(directories):
 def load_compact(packet, pinned, provider, work, receipt):
     from assemble_nine_ten import NAMES, RETAINED_SLOT, slot
     remote = api(f"actions/runs/{COMPACT_RUN}")
-    if remote["head_sha"] != COMPACT_COMMIT or remote["path"] != ".github/workflows/w50-compact-four-colour-physical.yml":
+    if remote["head_sha"] != COMPACT_WORKFLOW_COMMIT or remote["path"] != ".github/workflows/w50-compact-four-colour-physical.yml":
         raise ValueError("incorrect compact classifier producer")
     classifier = provider/"certificates/five-colour/four-colour-amalgamation"
     compact = work/"compact"
     compact.mkdir()
     if remote["conclusion"] == "success":
         zipped_file = work/"compact.zip"
-        provenance = obtain(COMPACT_RUN, COMPACT_COMMIT, "checked-compact-four-colour-physical", zipped_file)
+        provenance = obtain(COMPACT_RUN, COMPACT_WORKFLOW_COMMIT, "checked-compact-four-colour-physical", zipped_file)
         with TemporaryDirectory(dir=work) as temporary, ZipFile(zipped_file) as archive:
             temp = Path(temporary)
             manifest = json.loads(archive.read("compact-classification.json"))
             grade = json.loads(archive.read("amalgamation-geometry-grade.json"))
             (receipt/"compact-grade.json").write_text(json.dumps(grade,indent=2)+"\n")
             payload = manifest["objects_and_source"]
+            if payload.get("AmalgamationBatch.lean") != digest(classifier/"AmalgamationBatch.lean"):
+                raise ValueError("compact proof archive does not contain the corrected recovery theorem")
             if grade["mode"] != "all" or grade["finite_branches"] != 23712 or manifest["finite_branches"] != 23712:
                 raise ValueError("incomplete compact coverage")
             expected_providers = {slot(m["name"]):m for m in json.loads(
@@ -86,6 +89,7 @@ def load_compact(packet, pinned, provider, work, receipt):
         subprocess.run([sys.executable,str(classifier/"archive_compact.py"),str(verify/"amalgamation"),str(output)],check=True)
         compact = verify/"amalgamation"
         provenance = {"source":COMPACT_COMMIT,"primary_source":PRIMARY_COMMIT,"method":"original stock Lean build"}
+    provenance["classifier_source"] = COMPACT_COMMIT
     (receipt/"compact-provenance.json").write_text(json.dumps(provenance,indent=2)+"\n")
     return compact
 
