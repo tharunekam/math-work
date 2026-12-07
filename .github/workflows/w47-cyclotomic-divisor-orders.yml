@@ -1,0 +1,104 @@
+name: Check finite-ring cyclotomic prime-divisor certificates
+on:
+  push:
+    branches: [verification/w47-cyclotomic-divisor-orders-20261207]
+    paths: ['.github/workflows/w47-cyclotomic-divisor-orders.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8e68e1f68b0d3e84db79a3d9388e4de796ffc25b
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/CyclotomicDivisorOrders.lean
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-cyclotomic-degree.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-partial-orders.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/cyclotomic-crt.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-cyclotomic-count.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-cyclotomic-prefixes.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-partial-orders.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-cyclotomic-degree-*.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-cyclotomic-count-*.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Replay the exact extension and residue certificates
+        working-directory: evidence/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          node --version > "$GITHUB_WORKSPACE/results/node-version.txt"
+          node verify-1119-cyclotomic-count.js | tee "$GITHUB_WORKSPACE/results/complete-census.log"
+          node verify-1119-cyclotomic-prefixes.js 1119-cyclotomic-count-17.json | tee "$GITHUB_WORKSPACE/results/prefix-census.log"
+      - name: Install and verify the pinned toolchain
+        id: toolchain
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C ../evidence rev-parse HEAD)" = 8e68e1f68b0d3e84db79a3d9388e4de796ffc25b
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/version.txt
+          git -C ../evidence rev-parse HEAD | tee ../results/evidence-commit.txt
+          lake exe cache get Mathlib > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the source and axiom dependencies
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/CyclotomicDivisorOrders.lean"
+          cp "$src" CyclotomicDivisorOrders.lean
+          sha256sum CyclotomicDivisorOrders.lean | tee ../results/source.sha256
+          python3 - <<'PY'
+          import pathlib, re
+          source = pathlib.Path("CyclotomicDivisorOrders.lean").read_text()
+          assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", source)
+          PY
+          cat > AuditCyclotomic.lean <<'LEAN'
+          import CyclotomicDivisorOrders
+          #print axioms A154258.CyclotomicDivisors.single_fixed_point_dvd
+          #print axioms A154258.CyclotomicDivisors.geometric_sum_card_dvd
+          #print axioms A154258.CyclotomicDivisors.mapped_coordinate_divisor
+          #print axioms A154258.CyclotomicDivisors.monic_quotient_prime_divisor
+          LEAN
+          printf '%s\n' 'lake env lean -o CyclotomicDivisorOrders.olean CyclotomicDivisorOrders.lean' > ../results/commands.txt
+          cat >> ../results/commands.txt <<'COMMAND'
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditCyclotomic.lean'
+          COMMAND
+          lake env lean -o CyclotomicDivisorOrders.olean CyclotomicDivisorOrders.lean 2>&1 | tee ../results/checker.log
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditCyclotomic.lean' 2>&1 | tee ../results/axioms.log
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path('../results/axioms.log').read_text()
+          lines = [line for line in text.splitlines() if 'depends on axioms' in line or 'does not depend on any axioms' in line]
+          assert len(lines) == 4, text
+          for deps in re.findall(r'\[([^\]]*)\]', text, flags=re.S):
+              found = {part.strip() for part in deps.split(',')} - {''}
+              assert found <= {'propext', 'Quot.sound', 'Classical.choice'}, found
+          PY
+          printf '0\n' > ../results/exit-status.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cyclotomic-divisor-orders-kernel
+          path: results/
