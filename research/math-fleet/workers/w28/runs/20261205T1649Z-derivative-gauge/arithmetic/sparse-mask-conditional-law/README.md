@@ -37,3 +37,7 @@ If Z_H counts selected extras, then P(Z_H≤r)≤P(dist(x,K_(C,r))≤h_H)→0. S
 Put L=log H, Q=L^(1+η) for fixed η>0 and T_Q=∑_{p>Q}B_p/p. Since e^u−1≤(e−1)u on [0,1], independence gives E exp(Q T_Q) ≤ exp((e−1)Q∑_{p>Q}p^(−2)) ≤ exp(2(e−1)). Under conditioning, T_Q≤(D+1)L/Q with probability tending to one. For P_H<Q, the entire deterministic reciprocal sum between P_H and Q is at most log(1+η)+o(1) by Mertens. For P_H≥Q it is unnecessary. Letting η↓0 proves that the discarded reciprocal sum after P_H vanishes in conditional probability. Set marks after P_H equal to zero and apply the preceding compactness and stopped-count argument to this truncated window law. It has the same conditional prefix probabilities and its ratios still converge to x in probability.
 
 These are necessary conditions. They give no contradiction at an individual candidate, no universal divergence rate, and no verdict for the registered prize theorem. The earlier fixed-intensity transfer is in ../../prime-intensity-tilt.md. Source question: https://www.erdosproblems.com/50.
+
+## Exact finite replay
+
+Run `node verify.cjs`. It enumerates all 19,683 pairs of nested nine-prime masks and 98,415 prefix comparisons. The conditional controls use the actual ordinary finite Euler law on four rational windows and two possible intensities. They check both joint-law marginals, the predictable compensation identity, 32 compact-set bounds and 72 stopped-count bounds in exact rational arithmetic. These finite controls do not assume differentiability at the test centre 7/10.
