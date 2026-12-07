@@ -2,12 +2,13 @@
   "worker": "w9061562",
   "branch": "research/math-fleet/w9061562",
   "problem": "Erdos66.erdos_66",
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINTED",
   "url": "https://www.lefttosolve.com/p/Erdos66.erdos_66",
   "upstream_target": "proofs/Erdos66.erdos_66.lean",
   "pr": null,
   "run": "research/math-fleet/workers/w9061562/runs/erdos66",
   "progress": [
+    "The entire registered H2 (all a>0) is equivalent to the existence of a bounded-prefix binary rounding with o(log n) centered quadratic error for one exact shifted harmonic target g_c(n)=Σ_{j=0}^n c/(c+j), where c=πa². The fractional family is checked in Lean 4.36.0; the all-amplitudes Tauberian identification and two-sided transfer are ordinary mathematics. See all-amplitudes-exact-profile.md and verification/fractional-family-lean4web-436.json.",
     "For the compatible amplitude a=1/sqrt(π log 2), pointwise solutions with bounded prefix error in the exact logarithmic square-root weights and the prescribed H2 weights are equivalent after changing the set. The transfer preserves each representation count to O(log n/log log n). The cumulative mass difference grows like 2a(log 2−1/2)sqrt(N/log N), so one and the same set cannot satisfy both prefix bounds. See fractional-rounding-transfer.md and fractional-coefficient-asymptotics.md.",
     "The generic existence and uniqueness of an antitone [0,1]-valued convolution square root and its exact special case log₂(n+2) have clean Lean 4.36.0 kernel receipts. Both sources are active in formal/registered with exact upstream-pin workflow routing. Fifteen older modules have local Lean 4.33.1 receipts, and the exact 4.33.1 web kernel additionally checked AlternatingSumWalk and ProgressionCell at git hash 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. See verification/two-stock-lean4web-4331.json.",
     "One 748-element binary prefix through 32,891 simultaneously satisfies the wider ordered-count band, prefix discrepancy <0.998548 for a=1/sqrt(π log 2), and |(e*e)(n)|≤3.478756 sqrt(1+floor(log₂(n+1))) for every target. Once the choices through 32,767 are fixed, 32,892 is impossible because 28 fixed ordered pairs exceed its upper limit of 27. See balanced-prefix.md. The count-only certificate separately reaches 65,634.",
@@ -25,8 +26,9 @@
     "Lean verifies arbitrary binary-digit decomposition, its mixed-shift bijection, finite counting, parity, dyadic extension and a fixed-band finite-feasibility equivalence. Verified finite prefixes also expose two concrete extension obstructions.",
     "The fixed band |r(n)−floor(log₂(n+1))|≤ceil(sqrt(floor(log₂(n+1))))+4 is feasible at every n through 9864. The 383-element witness has a globally upper-safe truncation through 8957. With its prefix through 9858 fixed, 9864 is the exact maximal feasible horizon. See prefix-feasible.json, verify_prefixes.py and dyadic-search.md."
   ],
-  "open_obligation": "Construct or rule out a binary set with centered quadratic convolution o(log n) at every sufficiently large integer. The uniform estimate on long progressions permits isolated large deviations, and typical independent stratified choices exhibit such deviations. The exact fractional-root and prescribed H2 formulations at their matched coefficient are now equivalent via sparse changes of the set.",
+  "open_obligation": "Prove or refute the existence of a coordinated binary rounding with pointwise quadratic error o(log n) at all sufficiently large integers. All positive choices of the asymptotic coefficient now have an equivalent exact fractional formulation. The registered root has no completed proof or upstream filing from this work.",
   "resume": [
+    "Read all-amplitudes-exact-profile.md first. FractionalLogProfile.lean at 13554951d7f98e893c9af39e4a7f081a72191dc5 contains the parameterized shifted-harmonic theorem. The immutable checkpoint a06eb4c2498197af6b4a66ecfa0421bf114a23fa includes its clean 4.36 receipt. Record any later 4.33.1 native results against their exact bytes.",
     "Start with fractional-rounding-transfer.md, fractional-coefficient-asymptotics.md, stratified-excursion-spectrum.md, balanced-prefix.md and formal/registered/FractionalLogProfile.lean. The two fractional alternatives require distinct binary witnesses with bounded prefix discrepancy.",
     "Read stratified-quadratic-rounding.md, exact-fractional-profile.md, every-scale-random-edits.md and wider-band-prefix.md first. The bounded-prefix stratified selection and the edit obstruction for independently selected points concern different models.",
     "Read strict-square-root-obstruction.md before any new finite search. Further brute-force extension of the coefficient-one band cannot establish the root.",
