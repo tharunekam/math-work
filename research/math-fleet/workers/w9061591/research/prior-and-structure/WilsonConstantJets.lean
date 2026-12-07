@@ -77,4 +77,15 @@ theorem orientedPair_card : Fintype.card OrientedPair = 6 := by decide
 theorem constantJet_finrank (m : ℕ) : Module.finrank ℝ (shell m 0) = 6*m := by
   have h := (constantJetEquiv m).finrank_eq
   simpa [Module.finrank_pi_fintype,Color,orientedPair_card] using h
+theorem coordinates_rank_zero {g : GaugeGroup} (B : Coordinates g) : B.rank 0 = 6*B.m := by
+  have hS : B.shell 0 = shell B.m 0 := by
+    apply Submodule.ext
+    intro A
+    exact (B.shell_iff 0 A).trans (mem_shell A).symm
+  calc
+    B.rank 0 = Module.finrank ℝ (B.shell 0) := by
+      simpa only [Fintype.card_fin] using (finrank_eq_card_basis (B.basis 0)).symm
+    _ = Module.finrank ℝ (shell B.m 0) := congrArg (fun S : Submodule ℝ (TwoJet B.m 0) => Module.finrank ℝ S) hS
+    _ = 6*B.m := constantJet_finrank B.m
+
 end W9061591.MaxwellJets

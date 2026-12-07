@@ -11,8 +11,8 @@ theorem constant_mem {g : GaugeGroup} (B : Maxwell.Coordinates g) (d : ℕ) (c :
     change Finsupp.weight (fun i : B.Key => i.1+2) 0 ≤ d
     simp
   · intro u A
-    change MvPolynomial.eval _ (MvPolynomial.C c) = MvPolynomial.eval _ (MvPolynomial.C c)
-    simp
+    change (B.eval _) (algebraMap ℂ B.Pol c) = (B.eval _) (algebraMap ℂ B.Pol c)
+    simp only [AlgHom.commutes]
 
 theorem mul_mem_sector {g : GaugeGroup} (B : Maxwell.Coordinates g) {a b : ℕ}
     {p q : B.Pol} (hp : p ∈ sector B a) (hq : q ∈ sector B b) : p*q ∈ sector B (a+b) := by
