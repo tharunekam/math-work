@@ -112,7 +112,7 @@ theorem scoreWithLoss (p : Profile) (h : legal (p.b0) (p.b1) (p.b2) (p.b3) (p.b4
     (mask_score (p.b0) (p.b1) (p.b2) (p.b3) (p.b4) (p.b5) (p.b6) (p.b7) (p.b8) (p.b9) (p.b10) h)
 
 theorem forbidden {V : Type} {E : V → V → Bool} (tri : TriangleRule E)
-    {x i j : V} (e : E i j = true) : !(E x i && E x j) = true := by
+    {x i j : V} (e : E i j = true) : (!(E x i && E x j)) = true := by
   cases h : E x i with
   | false => rfl
   | true => rw [tri x i j h e]; rfl
@@ -120,11 +120,16 @@ theorem forbidden {V : Type} {E : V → V → Bool} (tri : TriangleRule E)
 def incident {V : Type} (E : V → V → Bool) (s : Sites V) (x : V) : Nat :=
   count (E x s.m0) + count (E x s.m1) + count (E x s.m2) + count (E x s.m3) + count (E x s.m4) + count (E x s.m5) + count (E x s.m6) + count (E x s.m7) + count (E x s.m8) + count (E x s.m9) + count (E x s.h0) + count (E x s.h1) + count (E x s.h2) + count (E x s.h3) + count (E x s.h4)
 
+private theorem combineRows {a b : Bool} (ha : a = true) (hb : b = true) : (a && b) = true := by
+  cases ha
+  cases hb
+  rfl
+
 theorem incident_loss {V : Type} (E : V → V → Bool) (s : Sites V)
     (tri : TriangleRule E) (marks : Marked E s) (x : V) :
     incident E s x + hardLoss (profile E s x) ≤ 5 := by
   have legalRow : legal (E x s.m0) (E x s.m1) (E x s.m2) (E x s.m3) (E x s.m4) (E x s.m5) (E x s.m6) (E x s.m7) (E x s.m8) (E x s.m9) (E x s.m10) = true := by
-    simp only [legal, forbidden tri (x := x) marks.a0_1, forbidden tri (x := x) marks.a0_4, forbidden tri (x := x) marks.a0_6, forbidden tri (x := x) marks.a0_9, forbidden tri (x := x) marks.a1_2, forbidden tri (x := x) marks.a1_5, forbidden tri (x := x) marks.a1_7, forbidden tri (x := x) marks.a2_3, forbidden tri (x := x) marks.a2_6, forbidden tri (x := x) marks.a2_8, forbidden tri (x := x) marks.a3_4, forbidden tri (x := x) marks.a3_7, forbidden tri (x := x) marks.a3_9, forbidden tri (x := x) marks.a4_5, forbidden tri (x := x) marks.a4_8, forbidden tri (x := x) marks.a5_10, forbidden tri (x := x) marks.a6_10, forbidden tri (x := x) marks.a7_10, forbidden tri (x := x) marks.a8_10, forbidden tri (x := x) marks.a9_10, Bool.true_and]
+    exact combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows (combineRows ((forbidden tri (x := x) marks.a0_1)) (forbidden tri (x := x) marks.a0_4)) (forbidden tri (x := x) marks.a0_6)) (forbidden tri (x := x) marks.a0_9)) (forbidden tri (x := x) marks.a1_2)) (forbidden tri (x := x) marks.a1_5)) (forbidden tri (x := x) marks.a1_7)) (forbidden tri (x := x) marks.a2_3)) (forbidden tri (x := x) marks.a2_6)) (forbidden tri (x := x) marks.a2_8)) (forbidden tri (x := x) marks.a3_4)) (forbidden tri (x := x) marks.a3_7)) (forbidden tri (x := x) marks.a3_9)) (forbidden tri (x := x) marks.a4_5)) (forbidden tri (x := x) marks.a4_8)) (forbidden tri (x := x) marks.a5_10)) (forbidden tri (x := x) marks.a6_10)) (forbidden tri (x := x) marks.a7_10)) (forbidden tri (x := x) marks.a8_10)) (forbidden tri (x := x) marks.a9_10)
   have c0 : count (E x s.h0) ≤ count (!(E x s.m0) && !(E x s.m5) && !(E x s.m7) && !(E x s.m8)) := by
     cases e : E x s.h0 with
     | false => exact Nat.zero_le _
@@ -177,7 +182,7 @@ theorem total_bound {V : Type} (E : V → V → Bool) (s : Sites V)
     (tri : TriangleRule E) (marks : Marked E s) (xs : List V) :
     totalDegree E s xs + hardCount E s xs ≤ 5 * xs.length := by
   induction xs with
-  | nil => decide
+  | nil => exact Nat.le_refl 0
   | cons x xs ih =>
     have one := incident_loss E s tri marks x
     simp only [totalDegree, degree, hardCount, List.length_cons] at ih ⊢
