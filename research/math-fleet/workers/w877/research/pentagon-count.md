@@ -59,6 +59,18 @@ W41 already identified the exact distance-two branches with triangles present, t
 
 ## A power saving from a bound on the number of pentagons
 
-Let $0<\eta<5/6$, let $K$ be fixed and suppose the graph has at most $K n^{5/2-\eta}$ pentagons. Write $s=10/(5+2\eta)>3/2$. Then
-$$n=O_{K,\eta}\bigl((a/\log(2a))^s\bigr).$$
-Indeed choose $u=(3/2+s)/2$. If $n\le a^u$, the claim follows for large $a$ because $u<s$. Otherwise $n\ge 2^{16}a^{3/2}$ for large $a$, and both $\log(n/a)$ and $\log(n^2/a^3)$ are bounded below by positive multiples, depending on $\eta$, of $\log a$. Comparing the global lower bound with $K n^{5/2-\eta}$ gives $n^{5/2+\eta}(\log a)^5=O_{K,\eta}(a^5)$. The finitely many small independence numbers are covered by $n\le a(2a+1)$. If $\eta\ge5/6$, the original displayed lower bound, applied above $2^{16}a^{3/2}$, already implies $n=O_K(a^{3/2})$.
+Suppose $G$ has at most $K n^{5/2-\eta}$ pentagons, with $K\ge0$ and $\eta>0$. Put $A=\log_2(2a)$. For $0<\eta<5/6$, let $s=10/(5+2\eta)$, $u=(3/2+s)/2$ and $\gamma=(s-u)/s$. Then $3/2<u<s$ and
+$$
+n\le C_{K,\eta}(a/A)^s,\qquad
+C_{K,\eta}=\max\left\{
+2^{16}\left(1+\frac{1}{e\gamma\ln2}\right)^s,\quad
+\left(\frac{2^{59}K}{(u-1)^4(2u-3)}\right)^{s/5}
+\right\}.
+$$
+Indeed $A\le(1+1/(e\gamma\ln2))a^\gamma$, by maximizing $\ln x/x^\gamma$ for $x\ge1$. This proves the bound if $n\le2^{16}a^u$. Otherwise the first pentagon-count estimate applies, with $\log R\ge(u-1)A$ and $\log M\ge(2u-3)A$. Comparison with the hypothesized upper bound gives $n^{5/2+\eta} A^5\le 2^{59}Ka^5/((u-1)^4(2u-3))$.
+
+For every $\eta\ge5/6$, the endpoint estimate is
+$$
+n\le \max\{2^{25},(2^{67}K)^{3/10}\}\,\frac{a^{3/2}}{\log_2(2a)} .
+$$
+It suffices to handle $n>2^{25}a^{3/2}/A$. The inequality above with $\gamma=1/4$ gives $A\le4a^{1/4}$. Consequently $R>2^{23}a^{1/4}\ge2^{16}$ and $\log R\ge A/4$. Also $X=(n^2/a^3)(\log R)^2>2^{50}/16=2^{46}$. The wider count is therefore at least $2^{-67}R^5A^4$, since $\log X\ge1$. At the same time $K n^{5/2-\eta}\le K n^{5/3}$. Comparing gives $n^{10/3}A^4\le2^{67}Ka^5$. Taking the $3/10$ power and using $A\ge1$ proves the bound, including for $a=1$.
