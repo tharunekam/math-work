@@ -51,18 +51,24 @@ function forEachMiddleRow(s3,tops,visit) {
         const u=-e5/8;
         if (u%2===0 || u%5!==0) continue;
         for (let d3=0;d3<10;d3++) {
-          const [B3,d4]=decode(-4*u*v,d3);
-          if (B3%5!==0) continue;
-          const left=75*s3*s2*s2, right=570*s3*v*v+361*B3;
+          // u and v are multiples of five. The two low jumps of E3 vanish identically.
+          const reducedSigned=-(u/5)*(v/5);
+          if (!Number.isSafeInteger(reducedSigned)) throw Error('unsafe reduced signed group three');
+          const [hundreds,d4]=decode(reducedSigned,d3);
+          const B3Fifth=20*hundreds;
+          if (!Number.isSafeInteger(B3Fifth)) throw Error('unsafe reduced unsigned group three');
+          const left=3*(s3/4)*s2*s2, right=570*(s3/4)*(v/5)**2+361*hundreds;
           if (Number.isSafeInteger(left) && Number.isSafeInteger(right)) {
             if (left>right) continue;
           } else {
-            const largeBound=570n*BigInt(s3)*BigInt(v)**2n+361n*BigInt(B3);
-            if (75n*BigInt(s3)*BigInt(s2)**2n>largeBound) continue;
+            const largeBound=570n*BigInt(s3/4)*BigInt(v/5)**2n+361n*BigInt(hundreds);
+            if (3n*BigInt(s3/4)*BigInt(s2)**2n>largeBound) continue;
           }
-          const ymax=Math.floor((B3/5-2*s2)/s3);
+          const ymax=Math.floor((B3Fifth-2*s2)/s3);
           if (ymax<1) continue;
-          visit({u,v,s2,d3,d4,d5,B3,ymax});
+          const full=100*hundreds;
+          const B3=Number.isSafeInteger(full) ? full : undefined;
+          visit({u,v,s2,d3,d4,d5,B3,B3Fifth,ymax});
         }
       }
     }
