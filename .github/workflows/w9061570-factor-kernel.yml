@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/w9061570-factor-kernel.yml'
       - 'research/math-fleet/workers/w9061570/research/*.lean'
+concurrency:
+  group: w9061570-factor-kernel
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -50,13 +53,14 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor DecimalTail PowerObstruction SquareTail TrailingSingletonCount ConcatenationBound SquareWidthObstruction SmallPrimeGain; do
+          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor DecimalTail PowerObstruction SquareTail TrailingSingletonCount ConcatenationBound SquareWidthObstruction SmallPrimeGain FactorListBound; do
             cp "$dir/$mod.lean" "$mod.lean"
             git hash-object "$mod.lean" > "../result/$mod.source-git"
             case "$mod" in
               FactorWitness) decls='factorList_from_certificate exists_of_factor_certificate' ;;
               ThreeSeventh) decls='three_seventh_encoding fixed_point_of_three_seventh_prime' ;;
               ConcatenationBound) decls='fold_code_lt_width_product factor_block_lt_width repeated_exponent_width exponent_le_twice_power factor_exponent_replacement' ;;
+              FactorListBound) decls='factor_list_square_bound factor_tail_bound large_repeated_block_width' ;;
               SmallPrimeGain) decls='even_small_prime_gain even_no_five_small_prime_gain odd_no_five_small_prime_gain cube_small_prime_gain' ;;
               SquareWidthObstruction) decls='exponent_width_after_six terminal_exponent_at_most_five square_ne_odd_tens_four cube_full_maximum_prime_bound' ;;
               TrailingSingletonCount) decls='singleton_count_of_trailing_width' ;;
@@ -77,6 +81,8 @@ jobs:
             echo "$status" > "../result/$mod.exit"
             cat "../result/$mod.stdout"
             test "$status" -eq 0
+            mkdir -p .lake/build/lib/lean
+            cp "$mod.olean" .lake/build/lib/lean/
             if grep -E 'sorryAx|: (error|warning):' "../result/$mod.stdout"; then exit 1; fi
             python3 - "$mod" $decls <<'PY'
           import pathlib, re, sys

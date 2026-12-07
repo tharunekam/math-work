@@ -27,9 +27,9 @@ theorem exponent_width_after_six {q a E : Nat} (hq : 2 ≤ q)
     omega
 
 /-- The exact rational contribution bound for even powerful encodings
-forces a small terminal exponent as soon as the largest prime is at least 43. -/
+forces a small terminal exponent as soon as the largest prime is at least 41. -/
 theorem terminal_exponent_at_most_five {q a D E : Nat}
-    (hq : 43 ≤ q) (hD : D ≤ 10*q)
+    (hq : 41 ≤ q) (hD : D ≤ 10*q)
     (hsmall : a < 10 → E ≤ 10) (hwidth : E ≤ 10*a)
     (hbound : q^a * 402245102011858274169 < 3*10^26*D*E) : a ≤ 5 := by
   by_cases ha : a ≤ 5
@@ -41,7 +41,7 @@ theorem terminal_exponent_at_most_five {q a D E : Nat}
       simpa only [show a-5=(a-6)+1 by omega, Nat.pow_succ,
         Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using hh
     have hconstant : 3*10^28 ≤ 402245102011858274169*q^5 := by
-      have hbase : 3*10^28 ≤ 402245102011858274169*43^5 := by decide
+      have hbase : 3*10^28 ≤ 402245102011858274169*41^5 := by decide
       exact Nat.le_trans hbase (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hq 5))
     have lower := Nat.mul_le_mul_right (q^(a-5)) hconstant
     have upper := Nat.mul_le_mul_left (3*10^26) hw
