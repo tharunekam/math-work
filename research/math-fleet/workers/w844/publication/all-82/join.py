@@ -81,7 +81,7 @@ whole = json.loads(locate(five, "all-five/whole-kernel.json").read_bytes())
 inv_file = locate(five, "all-five/object-sha256.json")
 inventory = json.loads(inv_file.read_bytes())
 exact = registered_source(here.parent / "all-five/AllEndpoints.lean",
-                          "45f0720e9ff9e280c173b8a0c1b8b2842f610a3c")
+                          pins["five"]["source_blob"])
 if (whole["exit"] != 0 or whole["source_sha256"] != exact
     or inventory["W844AllEndpoints.olean"] != whole["olean_sha256"]):
     raise ValueError("Five-endpoint theorem receipt mismatch")

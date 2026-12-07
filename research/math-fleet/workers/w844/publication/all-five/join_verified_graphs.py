@@ -23,10 +23,9 @@ used = {}
 def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
-def restore(rows_path, object_dir, expected):
-    rows = json.loads(rows_path.read_bytes())
+def restore(rows, object_dir, expected):
     if len(rows) != len(expected) or {row["module"] for row in rows} != set(expected):
-        raise ValueError("Incomplete module set in " + str(rows_path))
+        raise ValueError("Incomplete module set in " + str(object_dir))
     for row in rows:
         module = row["module"]
         source = expected[module]
@@ -74,15 +73,32 @@ prefix_inputs=json.loads((here/"sources.json").read_bytes())
 small={row["name"]: checked_wrapper(row,row["name"]) for row in prefix_inputs}
 small.update({"W844FourthArithmetic":digest(here/"FourthArithmetic.lean"),
               "W844FourthClosed":digest(here/"FourthClosed.lean"), "W844AllPrefix":digest(here/"AllPrefix.lean")})
-restore(args.first_four/"prefix/modules.json", args.first_four/"prefix-objects", small)
+restore(json.loads((args.first_four/"prefix/modules.json").read_bytes()),
+        args.first_four/"prefix-objects", small)
 fifth_dir=here.parent/"e4-closure"
 large={"W844Input"+row["name"]:checked_wrapper(row,"W844Input"+row["name"]) for row in json.loads((fifth_dir/"sources.json").read_bytes())}
 large.update({"W844FifthArithmetic":digest(fifth_dir/"Arithmetic.lean"),
               "W844FifthBinding":digest(fifth_dir/"Binding.lean"),"W844FifthClosed":digest(fifth_dir/"ClosedCount.lean")})
-restore(args.fifth/"fifth/modules.json", args.fifth/"fifth-objects", large)
 frozen=json.loads((fifth_dir/"both-windows-kernel-receipt.json").read_bytes())
 windows={m["name"]:m["sha256"] for m in frozen["native"]["all_25_modules"]}
-restore(args.fifth/"windows/modules.json", args.fifth/"fifth-objects", windows)
+checkpoint=json.loads((fifth_dir/"resume-477025/resume-input.json").read_bytes())
+resumed=args.fifth/"fifth-resume"
+completion=json.loads((resumed/"completion.json").read_bytes())
+reused=json.loads((resumed/"reused-modules.json").read_bytes())
+new=json.loads((resumed/"new-modules.json").read_bytes())
+if (completion["accepted"] is not True
+    or completion["original_artifact"] != checkpoint["artifact_id"]
+    or completion["original_sha256"] != checkpoint["artifact_sha256"]
+    or completion["reused"] != 29 or completion["new"] != 4
+    or completion["exact_count"] != {"argument":30110134441897,"prime_counting":1003670521508}
+    or reused != checkpoint["accepted_modules"]
+    or [row["module"] for row in new] != checkpoint["remaining"]):
+    raise ValueError("The completed fifth graph does not match its original checkpoint")
+restore(reused+new, args.fifth/"fifth-objects", large | windows)
+fifth_log=(resumed/"W844FifthClosed.log").read_text(encoding="utf-8")
+for theorem in ["W844Fifth.registered","W844Fifth.exact_count"]:
+    if f"'{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]" not in " ".join(fifth_log.split()):
+        raise ValueError("Missing resumed fifth axiom audit of "+theorem)
 
 src=formal/"W844AllEndpoints.lean"
 shutil.copy2(here/"AllEndpoints.lean", src)
@@ -93,7 +109,7 @@ with (results/"whole-kernel.log").open("wb") as stream:
 log=(results/"whole-kernel.log").read_text(encoding="utf-8",errors="replace")
 print(log,flush=True)
 record={"compiler":compiler, "command":command,"exit":p.returncode,"source_sha256":digest(src),
-        "inputs":used, "olean_sha256":digest(out) if p.returncode==0 and out.is_file() else None}
+        "inputs":used, "fifth_completion":completion, "olean_sha256":digest(out) if p.returncode==0 and out.is_file() else None}
 (results/"whole-kernel.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
 p.check_returncode()
 for theorem in ["W844AllEndpoints.registered","W844AllEndpoints.exact_counts"]:

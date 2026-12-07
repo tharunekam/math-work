@@ -21,7 +21,8 @@ def api(path):
 def verify_artifact(entry):
     run=api("/actions/runs/"+str(entry["run_id"]))
     if (run["head_sha"] != entry["worker_commit"] or run["conclusion"] != "success"
-            or run["head_branch"] != "research/math-fleet/w844" or run["run_attempt"] != entry["attempt"]):
+            or run["head_branch"] != "research/math-fleet/w844" or run["run_attempt"] != entry["attempt"]
+            or run["path"] != entry["workflow"]):
         raise ValueError("Native run provenance changed")
     artifact=api("/actions/artifacts/"+str(entry["artifact"]))
     if (artifact["workflow_run"]["id"] != run["id"] or artifact["expired"]
