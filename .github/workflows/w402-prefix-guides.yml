@@ -19,9 +19,10 @@ jobs:
       - name: Check out immutable sources and certificate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 04149328d58a24cb8a76373b001f04b208cadb02
+          ref: ffcd9365a4998c0aa630f2804d028eefecc14c1c
           path: evidence
           sparse-checkout: |
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/shared-mask-repair
             research/math-fleet/workers/w402/checker/prefix-guides
             research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate
             research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/complete-closure
@@ -63,7 +64,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w402-path-guides-04149328d5
+          name: w402-path-guides-ffcd9365a4
           retention-days: 30
           path: |
             result

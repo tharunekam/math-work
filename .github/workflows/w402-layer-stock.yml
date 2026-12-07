@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: 1b33fd6692a85766c568f054f7bd299e18ae3e31
+          ref: ffcd9365a4998c0aa630f2804d028eefecc14c1c
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w402/physical-replay
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 08db28fcd5c34e119dc4505b2efe16e15fa0b543
+          ref: 5f302851fdad06232e043f894cce5cc07b09bb80
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -56,26 +56,8 @@ jobs:
           path: formal
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           persist-credentials: false
-      - name: Extract the original pre-kernel linter reports for two superseded sources
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -I harness/research/math-fleet/workers/w402/checker/layer-stock/previous.py
-      - name: Commit and lint only the signed ancestors and the 337855-byte exact source
+      - name: Commit and lint only the signed ancestors and the 338714-byte repaired source
         run: python3 -I harness/research/math-fleet/workers/w402/checker/layer-stock/prepare.py
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        continue-on-error: true
-        with:
-          path: planner
-          ref: 784d135de55b5dfe9d7d5f3e96f650008658e899
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/agent_claims.py
-      - name: Compare the 12:31 ownership checkpoint with the original Python planner
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -I evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py harness/research/math-fleet/workers/w402/checker/layer-stock/heartbeat.json planner/tools/agent_claims.py result/heartbeat
       - name: Install pinned Lean and restore locked Mathlib
         shell: bash
         run: |

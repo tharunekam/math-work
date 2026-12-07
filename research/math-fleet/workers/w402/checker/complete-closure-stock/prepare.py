@@ -28,7 +28,8 @@ def check(command, directory=None):
 
 def main():
     RESULT.mkdir(exist_ok=True)
-    check(["node", WORK / "unseeded-pair/memo/positive-subgraphs/complete-closure/reproduce.mjs"])
+    check(["node", WORK / "unseeded-pair/memo/positive-subgraphs/placement-guides/prefix-selection/wire/reproduce.mjs"])
+    check(["node", WORK / "unseeded-pair/memo/positive-subgraphs/shared-mask-repair/reproduce.mjs"])
     frozen = [("harness", os.environ["GITHUB_SHA"]), ("evidence", CONTRACT["worker"]),
               ("canonical", CONTRACT["base"]), ("formal", CONTRACT["formal"])]
     for checkout, expected in frozen:
@@ -83,7 +84,7 @@ def main():
             raise ValueError("clean tree source differs: " + row["path"])
     save("clean-tree.json", CONTRACT | {"commit":object_id, "tree":tree})
     leaf = CONTRACT["files"]["Root"]
-    if (WORK / "unseeded-pair/memo/positive-subgraphs/complete-closure/candidate.lean").read_bytes() != (canonical / leaf["path"]).read_bytes():
+    if (WORK / leaf["source"]).read_bytes() != (canonical / leaf["path"]).read_bytes():
         raise ValueError("reconstructed upstream proof differs")
     print(json.dumps({"commit": object_id, "tree": tree, "source": leaf}), flush=True)
 

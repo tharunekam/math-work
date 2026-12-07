@@ -1,4 +1,4 @@
-name: Verify the structural graph theorem and its complete finite certificate on native Windows
+name: Verify the repaired guided graph theorem on native Windows
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: 0d8b822fd61f20855bab6547ccb072ead7ef76e8
+          ref: ffcd9365a4998c0aa630f2804d028eefecc14c1c
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -41,10 +41,16 @@ jobs:
             /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/packed-images/
             /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/complete-closure/
             /research/math-fleet/workers/w402/unseeded-pair/memo/interchange/OrientedCopy.lean
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/shared-mask-repair/
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/placement-guides/prefix-selection/wire/
+            /research/math-fleet/workers/w402/seeded-d4/layers/candidate.lean
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/root/
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/placement-guides/prefix-selection/select.mjs
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/placement-guides/prefix-selection/traversal.mjs
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
-          ref: 5b4bee70a075a4f1dba88a9b869aadbfa67777b7
+          ref: 5f302851fdad06232e043f894cce5cc07b09bb80
           repository: lefttosolve2/open-math-agents
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -78,8 +84,6 @@ jobs:
           $env:CHERE_INVOKING = '1'
           & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Verify the universal implication with its explicit finite certificate argument
-        run: python -X utf8 -I evidence/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/complete-closure/semantics/check.py
       - name: Run each unmodified upstream checker and archive its exact verdict
         if: ${{ !cancelled() && steps.posix.outcome == 'success' }}
         run: |
