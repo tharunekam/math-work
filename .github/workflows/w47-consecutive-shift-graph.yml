@@ -1,0 +1,45 @@
+name: W47 exact consecutive Fibonacci shift graph
+on:
+  push:
+    branches: [verification/w47-proth-rectangles]
+    paths: ['.github/workflows/w47-consecutive-shift-graph.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ed668156bc9cdbd198b5f6aba465f1f9ac0c16ee
+          persist-credentials: false
+      - name: Install the upstream Lean release
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y elan; fi
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version
+      - name: Replay the independent classifiers and the full stock kernel certificate
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/research/math-fleet/workers/w47/runs/a154258"
+          proof="$root/consecutive-shifts"
+          python3 "$proof/check_clusters.py"
+          node "$proof/check-packed.mjs"
+          python3 "$proof/few_prime_windows.py" 2
+          python3 "$proof/few_prime_windows.py" 3
+          node "$proof/few-prime-windows.mjs" 2
+          node "$proof/few-prime-windows.mjs" 3
+          python3 "$proof/verify_graph.py" --source "$root" --out "$RUNNER_TEMP/shift-graph" --source-commit ed668156bc9cdbd198b5f6aba465f1f9ac0c16ee --jobs 3
+      - name: Preserve the complete verification output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-consecutive-shift-graph-kernel
+          path: |
+            ${{ runner.temp }}/shift-graph/*.log
+            ${{ runner.temp }}/shift-graph/kernel-graph-receipt.json
+          if-no-files-found: warn
