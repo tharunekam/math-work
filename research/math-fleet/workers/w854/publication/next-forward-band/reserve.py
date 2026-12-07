@@ -19,7 +19,7 @@ import zipfile
 
 repo = Path.cwd()
 folder = repo / "research/math-fleet/workers/w854/publication/next-forward-band"
-shared = repo / "research/math-fleet/workers/w844/priority/audit.py"
+shared = repo / "priority-snapshot/research/math-fleet/workers/w844/priority/audit.py"
 target = "OeisA247824.conjecture_2.R2.H2.R1.H2"
 parent = "OeisA247824.conjecture_2.R2.H2.R1"
 path = "proofs/" + target + ".lean"
