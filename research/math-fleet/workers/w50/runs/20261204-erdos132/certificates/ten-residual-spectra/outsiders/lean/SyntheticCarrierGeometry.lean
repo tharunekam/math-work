@@ -60,7 +60,9 @@ theorem exact_matrix (N : ℕ) (ten : 10≤N) (P : ℕ → Plane) (rows : ℕ �
     · have tail : 10≤e := by omega
       obtain ⟨hi,hj,hk,hne⟩ := pins e he tail
       have law := eqn e he tail w hw
-      dsimp only at law
+      change (rows e).h^2*v e w = (rows e).formula (v (rows e).i w) (v (rows e).j w)
+        (v (rows e).k w) (v (rows e).i (rows e).j) (v (rows e).i (rows e).k)
+        (v (rows e).j (rows e).k) at law
       rw [col _ hi,col _ hj,col _ hk,old _ hi _ hj,old _ hi _ hk,old _ hj _ hk] at law
       have tested := point_measure (rows e) hne (P (rows e).i) (P (rows e).j)
         (P (rows e).k) (complete P rows w) L
