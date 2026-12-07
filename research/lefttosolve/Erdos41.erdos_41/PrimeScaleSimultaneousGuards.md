@@ -28,6 +28,14 @@ Each r∈W is represented uniquely by r=2t² mod p using a core parameter from t
 
 For completeness, L separates the number of new summands in any equality of triples, and B separates the three coordinates after that count matches (p also exceeds the old height). With three new sites the first three power sums of the finite-field parameters agree, giving identical triples by Newton's identities. With one new site the first moment determines it. With two new sites their first and third moments determine the unordered pair unless their field sum is zero. In that case each is one of the selected antipodal pairs and its integer sum is 2L+4p+r. Equating two such outputs up to an old-site gap is excluded by independence of W unless the pairs and the old sites are the same. With no new sites use the old B₃ property. The previously derived cubic location and >4000p² internal spacing bounds apply to the same coordinate widths.
 
+## A matching order-of-growth obstruction for this lift
+
+The first missing integer p itself can never be guarded by these new sites, even using pairs outside the selected antipodal family. More generally no two distinct unordered pairs of E, repeats allowed, have pair-sum difference v with
+
+    p divides v,   0<|v|<B²−2Bp−12p.
+
+If the high-digit integer sums differ, their contribution to the difference has magnitude ≥B², whereas the middle-digit disagreement has magnitude <2Bp and the low disagreement <12p. The stipulated bound forces equality of the high-digit sums and hence of the first parameter moments over the field. Reducing the difference v modulo p gives equality of the second parameter moments from the low digits. For odd p these two moments recover both the sum and product of the two parameters, hence their unordered pair; there is just one site per included parameter. This is impossible for nonzero v. In particular p>diam F is a genuinely missing old gap, but no four-site witness for p can lie in E. The all-missing-gap interval through p/16 is optimal in growth order for the stated lifting scheme.
+
 ## Consequences for folding
 
 At each stage of PersistentGuardsAndAffineCutCongestion.md take a prime p_i sufficiently large that the preceding assertions hold, p_i/(1+|F_(i−1)|)^4→∞, and the prescribed deletion envelope satisfies ε(n)<1/[4096(D_i+1)²] whenever n≥(p_i−1)/2. Impose all desired lacunarity and moving-radius conditions as before. The new test range can be taken as G_i=floor(p_i/16). A single retained block therefore forces, for every interval of length d_i G_i in any genuine affine-fold target Y,

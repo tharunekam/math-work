@@ -36,7 +36,16 @@ function integerAudit(P,F,full){
    extras.push(site);
  }
  if(!full)return 0;
- const A=[...F.map(BigInt),...core,...extras],sums=new Set();
+ const E=[...core,...extras], pairResidues=new Map();
+ for(let i=0;i<E.length;i++)for(let j=i;j<E.length;j++){
+   const z=E[i]+E[j],r=Number(z%bp); if(!pairResidues.has(r))pairResidues.set(r,[]);pairResidues.get(r).push(z);
+ }
+ const barrier=B*B-2n*B*bp-12n*bp;
+ for(const list of pairResidues.values()){
+   list.sort((a,b)=>a<b?-1:a>b?1:0);
+   for(let i=1;i<list.length;i++)insist(list[i]-list[i-1]>=barrier,'prime-multiple separation');
+ }
+ const A=[...F.map(BigInt),...E],sums=new Set();
  for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++)for(let k=j;k<A.length;k++){
    const t=A[i]+A[j]+A[k];insist(!sums.has(t),'three-term collision');sums.add(t);
  }
