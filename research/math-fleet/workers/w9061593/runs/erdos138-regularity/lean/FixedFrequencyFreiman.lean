@@ -32,7 +32,7 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
     ∃ D : Finset (ZMod p), D.Nonempty ∧ (δ/2)^10000 ≤ density D ∧
       IsAddFreimanHom 6 (D : Set (ZMod p)) Set.univ (fun h => AddChar.zmodAddEquiv.symm (φ h)) ∧
       ∀ h ∈ D, δ^8/2 ≤ Complex.normSq (fourierCoeff (fun x => ((f x*f (x+h) : ℝ):ℂ))
-        (AddChar.zmodAddEquiv (AddChar.zmodAddEquiv.symm (φ h)))) := by
+        (φ h)) := by
   classical
   let α := δ^8
   have hα : 0 ≤ α := pow_nonneg hδ.le 8
@@ -65,7 +65,6 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
     frequency_graph_small_difference H φ (α/2) (by dsimp [α]; positivity) hmass hg
   change (δ^8/2)^9 * (Fintype.card (ZMod p):ℝ) ≤ 8*C.card at hsize
   change (δ^8/2)^72 * ((C-C).card:ℝ) ≤ 524288*(Fintype.card (ZMod p):ℝ) at hdiff
-  have hcoeff := hφ
   simp only [ZMod.card] at hsize hdiff
   let η : ℝ := δ ^ 8 / 2
   have hη : 0 < η := by dsimp [η]; positivity
@@ -123,9 +122,6 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
     have hx := ((mem_finiteGraph H φ x y).mp (hCgraph hxy)).1
     change x = a at he
     simpa only [he] using hx
-  have he : (AddChar.zmodAddEquiv (ξ h) : AddChar (ZMod p) ℂ) = φ h := by
-    exact (AddChar.zmodAddEquiv : ZMod p ≃+ AddChar (ZMod p) ℂ).apply_symm_apply _
-  rw [he]
-  simpa only [derivative] using hcoeff h (hAH (hDA hh))
+  simpa only [derivative] using hφ h (hAH (hDA hh))
 
 end E138Regularity.Higher
