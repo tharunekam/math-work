@@ -22,6 +22,13 @@ for(let r=1;r+1<rows.length;r++){
   if(newPeriod!==2*P)throw Error('bad double');
   const q=j=>val(r+1,j)^val(r+1,j-1);
   for(let j=0;j<P;j++)if(q(j)+q(j+P)!==((j%2)^val(r-1,j+1)))throw Error('wrong paired increment');
+  const mismatch=Array.from({length:rows[r-1].length},(_,j)=>val(r-1,j)^val(r-1,j-1)).reduce((a,b)=>a+b,0)/rows[r-1].length;
+  if(d(rows[r+1])+mismatch/4<1/4)throw Error("two-step inequality");
+  if(previous && P>=8){
+    const olderRecord=r>=4 && out.summary[r-3].period>Math.max(2,...out.summary.slice(0,r-3).map(z=>z.period));
+    const olderHole=olderRecord?0:d(rows[r-3]);
+    if(d(rows[r+1])+(d(rows[r-2])+olderHole)/4<3/16)throw Error("pair two-step");
+  }
   if(d(rows[r+1])+d(rows[r-1])/4<1/8)throw Error('density inequality');
   if(previous && P>=4 && (rows[r+1].length>2*P||d(rows[r+1])<1/8))throw Error('pair end');
   checked.push({r,P,previous,dleft:d(rows[r-1]),dright:d(rows[r+1])});

@@ -124,7 +124,7 @@ private theorem highest (m : Nat) : (words (16+4*m)).2.testBit (9+3*m)=true := b
   have pair := fringe_for_all_blocks m
   have bounds : 4 ≤ (blocks m).1 >>> (7+3*m) ∧ (blocks m).1 >>> (7+3*m)<8 ∧
       4 ≤ (blocks m).2 >>> (7+3*m) ∧ (blocks m).2 >>> (7+3*m)<8 := by
-    simpa only [decide_eq_true_eq] using (Bool.and_eq_true.mp pair).1
+    simpa only [decide_eq_true_eq] using (Bool.and_eq_true_iff.mp pair).1
   have little : ∀ v : Fin 8, 4≤v.val → v.val.testBit 2=true := by decide +kernel
   have h := little ⟨_,bounds.2.2.2⟩ bounds.2.2.1
   rw [indexed_blocks]

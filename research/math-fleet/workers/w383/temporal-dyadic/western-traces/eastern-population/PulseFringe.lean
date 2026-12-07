@@ -40,7 +40,7 @@ private def Above (k lo x y : Nat) : Prop :=
 
 private theorem top (k x : Nat) : Above k 0 x (x >>> k) := by
   intro i _
-  simp [Nat.testBit_shiftRight, Nat.add_comm]
+  simp [Nat.testBit_shiftRight]
 
 private theorem local_congruence (odd : Bool) (k a b u e c s t : Nat)
     (he : Above k a e s) (hc : Above k b c t) (xe : a+2 ≤ u) (xc : b+1 ≤ u) :
@@ -86,7 +86,7 @@ theorem propagate (e c k : Nat) (h : good (e >>> (k+2)) (c >>> (k+2)) = true) :
   rw [second_cut k 2 e, second_cut k 2 c] at h
   have bounds : 4 ≤ (e >>> k) >>> 2 ∧ (e >>> k) >>> 2 < 8 ∧
       4 ≤ (c >>> k) >>> 2 ∧ (c >>> k) >>> 2 < 8 := by
-    simpa only [decide_eq_true_eq] using (Bool.and_eq_true.mp h).1
+    simpa only [decide_eq_true_eq] using (Bool.and_eq_true_iff.mp h).1
   have cap (x : Nat) (hx : x >>> 2 < 8) : x < 32 := by
     rw [Nat.shiftRight_eq_div_pow] at hx
     change x/4 < 8 at hx
