@@ -13,7 +13,7 @@ private theorem orthogonal_frame {a b c d x y : ℝ}
   have det : a*d-b*c≠0 := by
     intro eq
     rw [eq,zero_pow (by decide : 2≠0)] at area
-    exact (mul_pos v w).ne area.symm
+    exact (mul_pos v w).ne area
   have zx : (a*d-b*c)*x=0 := by linear_combination d*vz-b*wz
   have zy : (a*d-b*c)*y=0 := by linear_combination a*wz-c*vz
   exact ⟨(mul_eq_zero.mp zx).resolve_left det,(mul_eq_zero.mp zy).resolve_left det⟩
