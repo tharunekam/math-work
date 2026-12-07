@@ -1,6 +1,6 @@
 # Cubic violations between ranks m and 126m
 
-Let $a_1<a_2<\cdots$ be nonnegative integers with the ordinary B₃ property, allowing repeated summands. For every integer $m\ge16384$, the interval $[m,126m]$ contains at least $\lfloor m/301\rfloor+1$ **consecutive** ranks $i$ for which $a_i>i^3$. For $m\ge65536$ the guaranteed run length increases to $\lfloor m/151\rfloor+1$. A shorter window $[m,111m]$ already contains a run of length $\lfloor m/3001\rfloor+1$ for $m\ge16384$. The statements apply to finite rows long enough to contain the specified window.
+Let $a_1<a_2<\cdots$ be nonnegative integers with the ordinary B₃ property, allowing repeated summands. For every integer $m\ge16384$, the interval $[m,126m]$ contains at least $\lfloor m/301\rfloor+1$ **consecutive** ranks $i$ for which $a_i>i^3$. For $m\ge65536$ the guaranteed run length increases to $\lfloor m/151\rfloor+1$. A shorter window $[m,111m]$ already contains a run of length $\lfloor m/3001\rfloor+1$ for $m\ge16384$. In each case the run beginning at rank $j$ actually continues through $j+\lfloor j/b\rfloor$, where $b$ is the indicated divisor. The statements apply to finite rows long enough to contain the specified window.
 
 The estimates hold at every starting rank in the stated range. In the original counting convention for a positive-integer set $A$, each violating rank $i$ satisfies $|A\cap[1,i^3]|<i$. These are fixed-price results for Erdős 41. The unrestricted root requires all cubic multipliers.
 
@@ -38,6 +38,22 @@ At dilation $d$, multiply every physical endpoint by $d^3$ and every ordered pai
 
 ## Moving the window to any starting rank
 
-For a row of the table take $d=\lceil m/K\rceil$, and let $b$ denote its run divisor. The violating index $j$ satisfies $m\le Kd\le j\le Nd$. The checker verifies $q(b+1)^3\le p b^3$. Every integer $i$ from $j$ through $j+\lfloor m/b\rfloor$ therefore satisfies $a_i\ge a_j>(p/q)j^3\ge i^3$. Writing $C$ for the window factor and $m_0=Kd_0$, the checker verifies $N(m_0+K-1)(b+1)\le CKm_0b$. Since $(m+K-1)/m$ decreases with $m$, the entire run ends by $Cm$.
+For a row of the table take $d=\lceil m/K\rceil$, and let $b$ denote its run divisor. The violating index $j$ satisfies $m\le Kd\le j\le Nd$. The checker verifies $q(b+1)^3\le p b^3$. Every integer $i$ from $j$ through $j+\lfloor j/b\rfloor$ therefore satisfies $a_i\ge a_j>(p/q)j^3\ge i^3$. Writing $C$ for the window factor and $m_0=Kd_0$, the checker verifies $N(m_0+K-1)(b+1)\le CKm_0b$. Since $(m+K-1)/m$ decreases with $m$, the entire run ends by $Cm$.
+
+Consequently every complete window $[m,126m]$ with $m\ge65536$ has harmonic mass at least $1/152$ in violating ranks. The run contains at least $j/151$ terms and each is at most $152j/151$. Using disjoint windows $[127^t m,126\cdot127^t m]$ gives lower logarithmic Banach density at least $1/(152\log127)$ for the violating ranks. Indeed an arbitrary integer interval $[x,y)$ of large logarithmic length contains $\lfloor\log(y/x)/\log127\rfloor$ such windows when $x\ge65536$. Raising a smaller starting point to 65536 costs a uniformly bounded initial logarithmic length.
+
+## Consecutive shortfalls for the original counting function
+
+Let $A(T)=|A\cap[1,T]|$ for an infinite positive-integer B₃ set. Every integer interval $[X,2000000X]$ with $X\ge2^{48}$ contains at least $\lfloor X/100\rfloor$ consecutive integers $T$ satisfying
+$
+ 101 A(T)^3<100T,\qquad
+ \frac{A(T)}{T^{1/3}}<\left(\frac{100}{101}\right)^{1/3}.
+$
+Indeed choose $d=\lceil X^{1/3}/16\rceil$. Then $d\ge4096$ and $d\le(1+1/4096)X^{1/3}/16$. The third certificate supplies $16d\le j\le2000d$ with $50a_j>51j^3$. For every integer $T$ in $[101j^3/100,51j^3/50]$, the $j$th element exceeds $T$, so $A(T)<j$ and the displayed inequality follows. This physical interval has length $j^3/100\ge X/100$. Its lower endpoint is at least $X$, and its upper endpoint is at most $2000000X$ by the exact integer inequality
+$
+ 51(2000\cdot4097)^3\le 50\cdot2000000(16\cdot4096)^3.
+$
+
+An independent audit visits all 11,097,600 ordered individual base-rank pairs for the three certificates. It accumulates changes of slope at the start and end of each smoothing interval, reconstructs cumulative mass from its slope and first moment, and checks the resulting pool counts, costs, masses and strict margins against the committed results. Run `node audit_clamped_cubic_windows.js` for this second calculation.
 
 Run `node verify_clamped_cubic_windows.js`. The [integer results](receipts/clamped-cubic-windows.json) give each lower numerator, upper fraction, and full rank-pair normalization. The exact finite arithmetic and the mathematical scaling proof above establish these windows. Their full Lean translation remains outstanding.
