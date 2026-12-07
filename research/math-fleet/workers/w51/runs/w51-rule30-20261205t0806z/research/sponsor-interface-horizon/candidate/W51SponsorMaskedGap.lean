@@ -89,13 +89,13 @@ theorem masked_gap (x : Int → Bool) (d T p : Nat) (positive : 0<p) (black : x 
   have before (q : Int) (west : q < -(m:Int)) : y q=false := by
     by_cases keep : -(d:Int)≤q
     · have eq : q=-(↑((-q).toNat):Int) := by omega
-      rw [show y q=x q from if_pos keep,eq]
+      rw [show y q=x q from ite_eq_left keep,eq]
       exact off _ (by omega) (by omega)
-    · exact if_neg keep
+    · exact ite_eq_right keep
   have agreement (q : Int) (near : -(↑(d+2*(T+p)):Int)≤q) : y q=x q := by
     by_cases keep : -(d:Int)≤q
-    · exact if_pos keep
-    · rw [show y q=false from if_neg keep]
+    · exact ite_eq_left keep
+    · rw [show y q=false from ite_eq_right keep]
       cases color : x q with
       | false => rfl
       | true =>
