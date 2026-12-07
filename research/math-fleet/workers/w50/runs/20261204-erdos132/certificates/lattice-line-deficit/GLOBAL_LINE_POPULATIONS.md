@@ -41,6 +41,17 @@ The unsafe rectangles cover at most \(\sum p_i^2/4\) of the rank triangle. Each 
 \]
 unordered site pairs. The remaining pairs number at most \((3/8-\sum p_i^2/4)n^2\).
 
+## Discrete proof by shifting ranks
+
+An alternative avoids areas and gives a finite statement with at most one additional unit of error after conversion to \(R\). Number the sites from \(0\) to \(n-1\) by height, keeping equal heights in contiguous integer intervals \([L_i,U_i)\). Put \(d=\lceil n/2\rceil\). If no row contains at least half the sites, every pair of ranks \(x<y\) with \(x+d<y\) is nonhorizontal. There are \(\binom{n-d}{2}\) such pairs, by shifting the second coordinate down by \(d\).
+
+For an unsafe pair of this kind, the two half-open interval tests give \(L_y<L_x+d\) and \(U_y<U_x+d\), writing the boundaries of the block that contains the given rank. Hence \(x<y-d<U_x\), and \(L_y\le x+d<y\). The two compressed pairs \((x,y-d)\), \((x+d,y)\) are both horizontal. Each assignment is injective. Their images are disjoint because the former lie entirely below \(d\), and the latter entirely at or above \(d\). Thus the number of unsafe far pairs is at most half of all horizontal pairs. Together the horizontal edges and the safe far pairs give
+\[
+  \#\{\text{safe site pairs}\}\ \ge\
+  \binom{n-d}{2}+\tfrac12\sum_i\binom{w_i}{2}.
+\]
+The source module VerticalFarCompression.lean states the exact finite compression, its two disjoint copies, the far-pair count and the resulting safe budget.
+
 ## Converting the pair budget to rare values
 
 Every frequent length that occurs in just one palette uses at least \(n+1\) pairs at an unsafe gap. The number of such lengths is at most \((3/8-\sum p_i^2/4)n\). All lengths occurring across two or more palettes cost at most \(E_\delta(n)\). Subtract this bound from the \(n-1-E_\delta(n)\) positive lengths above, absorbing constants in the error, to get (1). The arithmetic and the area argument involve all heights, including those of points outside the initially marked set.
