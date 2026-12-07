@@ -1,0 +1,56 @@
+name: Natural-number and split-field polygon row adapter
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/residue-row/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the stock compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib
+        if: always() && !cancelled()
+        working-directory: mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get
+      - name: Verify the integral coefficient ring and the finite outsider
+        if: always() && !cancelled()
+        run: python "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/residue-row/grade.py" mathlib
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: split-circle-numeric-row-kernels
+          path: |
+            circle-row-adapter-receipt/*.log
+            circle-row-adapter-receipt/*.json
