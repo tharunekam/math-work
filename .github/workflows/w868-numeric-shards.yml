@@ -1,0 +1,254 @@
+name: W868 numerical shard and ordinary import verification
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-numeric-shards.yml
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: Numerical interval selection
+        type: choice
+        options: [canary, production]
+        default: canary
+      companions:
+        description: Compiled objects for transfer
+        type: choice
+        options: [public, all]
+        default: public
+permissions:
+  contents: read
+concurrency:
+  group: w868-numeric-shards-${{ inputs.preset || 'canary' }}
+  cancel-in-progress: false
+env:
+  SHARD_PRESET: ${{ inputs.preset || 'canary' }}
+  OBJECT_MODE: ${{ inputs.companions || 'public' }}
+jobs:
+  left:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    outputs:
+      digest: ${{ steps.build.outputs.bundle_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the left interval and export its hash-verified compiler objects
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py build \
+            --evidence evidence --out-dir out-left --preset "$SHARD_PRESET" \
+            --side left --jobs 4 --object-mode "$OBJECT_MODE"; then
+            cat out-left/shard-result.json
+          else
+            for f in out-left/logs/*.stdout; do
+              if test -f "$f"; then tail -n 40 "$f"; fi
+            done
+            exit 1
+          fi
+      - name: Transfer the verified left bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-left-${{ github.run_attempt }}
+          path: out-left/shard-left.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve left source and compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-left-receipts-${{ github.run_attempt }}
+          path: |
+            out-left/logs/
+            out-left/receipts/
+            out-left/shard-result.json
+            out-left/campaign/campaign.json
+          if-no-files-found: warn
+          retention-days: 14
+  right:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    outputs:
+      digest: ${{ steps.build.outputs.bundle_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the right interval and export its hash-verified compiler objects
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py build \
+            --evidence evidence --out-dir out-right --preset "$SHARD_PRESET" \
+            --side right --jobs 4 --object-mode "$OBJECT_MODE"; then
+            cat out-right/shard-result.json
+          else
+            for f in out-right/logs/*.stdout; do
+              if test -f "$f"; then tail -n 40 "$f"; fi
+            done
+            exit 1
+          fi
+      - name: Transfer the verified right bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-right-${{ github.run_attempt }}
+          path: out-right/shard-right.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve right source and compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-right-receipts-${{ github.run_attempt }}
+          path: |
+            out-right/logs/
+            out-right/receipts/
+            out-right/shard-result.json
+            out-right/campaign/campaign.json
+          if-no-files-found: warn
+          retention-days: 14
+  join:
+    needs: [left, right]
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Receive the left compiler bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-left-${{ github.run_attempt }}
+          path: downloads/left
+      - name: Receive the right compiler bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-right-${{ github.run_attempt }}
+          path: downloads/right
+      - name: Verify both producer digests and compile the exact interval join
+        shell: bash
+        env:
+          LEFT_SHA: ${{ needs.left.outputs.digest }}
+          RIGHT_SHA: ${{ needs.right.outputs.digest }}
+        run: |
+          set -euo pipefail
+          if python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py join \
+            --evidence evidence --out-dir joined --preset "$SHARD_PRESET" \
+            --left downloads/left/shard-left.tar.gz --left-sha256 "$LEFT_SHA" \
+            --right downloads/right/shard-right.tar.gz --right-sha256 "$RIGHT_SHA"; then
+            cat joined/receipts/W868Draft-NineJoinOrdinaryProbe.stdout
+          else
+            for f in joined/receipts/*.stdout; do
+              if test -f "$f"; then tail -n 40 "$f"; fi
+            done
+            exit 1
+          fi
+      - name: Preserve the final ordinary import and its verified dependency hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ env.SHARD_PRESET }}-joined-${{ github.run_attempt }}
+          path: |
+            joined/join-result.json
+            joined/receipts/
+            joined/kernel-project/W868Draft/
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
