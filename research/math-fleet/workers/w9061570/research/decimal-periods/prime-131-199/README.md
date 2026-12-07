@@ -1,0 +1,7 @@
+# Prime multiplicative orders through 199
+
+For every prime period from 131 through 199, the 15 published factorizations of $10^k-1$ yield 3,108 positive divisors. Excluding the divisors of 9 leaves precisely 3,063 denominators of exact order $k$. Two independent complete searches found 21,639 width-compatible residues and one viable prefix, $F=2401,C=74,L=136$ at $k=199$. Combined with the earlier independently certified prime periods through 130, this would classify all largest-prime, exponent-one prefixes of prime period at most 199. The 15 new factorizations have been multiplied out and the full independent certificate replay is pending. [Published factor table](https://stdkmd.net/nrr/repunit/tm.cgi?p=2)
+
+The serial verifier considers every divisor and every inverse power; it allows composite bases during the decimal factorization parse. Its sole surviving parse is the genuine $7^4$. The second verifier scans runs in cyclic decimal expansions and uses the separately implemented factorization parser. Both reconstruct the same registered R1 family.
+
+Run `node crosscheck.mjs` to reproduce both searches. Run `python3 prove_factors.py result` with PARI/GP installed to generate all 32 elliptic primality certificates and independently verify them, together with all 38 smaller factors. On an archived result directory the same Python command with `--verify-only` makes no request to PARI and uses only the integer-arithmetic replay. A positive signed source result or a fixed point has not been inferred from the period classification.

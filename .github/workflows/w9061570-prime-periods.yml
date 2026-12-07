@@ -1,0 +1,46 @@
+name: W9061570 prime-period certificates through 199
+on:
+  push:
+    branches: [research/math-fleet/w9061570]
+    paths:
+      - '.github/workflows/w9061570-prime-periods.yml'
+      - 'research/math-fleet/workers/w9061570/research/decimal-periods/prime-131-199/**'
+concurrency:
+  group: w9061570-prime-periods
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061570/research
+      - name: Generate the 32 elliptic certificates and independently check all 70 primes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          src=research/math-fleet/workers/w9061570/research/decimal-periods/prime-131-199
+          mkdir -p result
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends pari-gp
+          gp --version > result/pari-version.txt 2>&1
+          node "$src/crosscheck.mjs" | tee result/two-scans.json
+          python3 "$src/prove_factors.py" result | tee result/independent-proof.stdout
+          cp result/verified.json result/first-replay.json
+          python3 "$src/prove_factors.py" --verify-only result
+          cmp result/first-replay.json result/verified.json
+          echo "$GITHUB_SHA" > result/worker-commit
+      - name: Archive all original certificates and exact replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061570-prime-periods-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
