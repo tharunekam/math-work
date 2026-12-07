@@ -110,7 +110,9 @@ const barker = developBarker(extractBarker(sageText));
 // Add 0, 20, or 40 to the primed coordinates. The five-point orbit starts at 60.
 const bhr = developBHR([[0,2,13,37,51,52],[0,5,10,15,60,65],[0,6,12,32,39,40],[0,21,22,38,43,55],[0,25,34,41,54,57],[2,3,21,33,49,60],[6,9,22,41,52,60],[20,22,24,26,28,65],[20,25,30,35,60,61],[40,42,44,46,48,65],[40,45,50,55,60,62]]);
 const keys = ["Zagreb 1", "Zagreb 2", "Zagreb 3", "BHR", "W247 A4", "W247 V4", "Barker"];
-const objects = [...zagreb, bhr, JSON.parse(a4Text).blocks, JSON.parse(kleinText).blocks, barker];
+const newTables = [JSON.parse(a4Text), JSON.parse(kleinText)];
+const objects = [...zagreb, bhr, ...newTables.map(d => d.blocks), barker];
+export { objects, newTables };
 const counts = objects.map(countDesign);
 assert.deepEqual(counts, [53053, 52884, 53729, 51680, 52032, 51460, 53729]);
 checkBarkerIsomorphism(barker, zagreb[2]);
