@@ -99,7 +99,6 @@ theorem stage_prime_size {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     _ = 2 ^ (2*k+10) := by rw [← pow_add, ← pow_add]; congr 1; omega
     _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
 
-set_option exponentiation.threshold 800 in
 theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     max (2^500) (1024*k*2^k) ≤ lengthAt (stageLevel k i) := by
   refine max_le ?_ (stage_prime_size hk hi)
@@ -109,7 +108,8 @@ theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     Nat.pow_le_pow_right (by omega) (by omega)
   have hr := stageLevel_reserve hk hi
   have h : stageLevel k i < 2 ^ stageLevel k i := Nat.lt_two_pow_self
-  exact Nat.pow_le_pow_right (by omega) (by omega)
+  have exponentBound : 500 ≤ 2 ^ stageLevel k i := by omega
+  exact Nat.pow_le_pow_right (by decide : 0 < 2) exponentBound
 
 /-- Losing the factor θ in θ·N^θ costs at most one extra binary level. -/
 theorem stage_rpow_floor {k i M : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
@@ -175,6 +175,20 @@ theorem tower_schedule {k : ℕ} (hk : 3 ≤ k) :
   exact ⟨lastStage k, fun i => lengthAt (stageLevel k i), stage_zero_twice_le_host,
     lastStage_gain k, fun _ hi => stage_large_floor hk hi,
     fun _ hi _ _ hM hL => stage_step hk hi hM hL⟩
+
+/-- A finite schedule whose every step pays for both the next interval length
+and the reciprocal of the fixed density gain. -/
+theorem schedule_with_reserve {k : ℕ} (hk : 3 ≤ k) :
+    ∃ T : ℕ, ∃ lengths : ℕ → ℕ,
+      2 * lengths 0 ≤ 2^(2^(2^(2^(2^(k+9))))) ∧
+      1 < (T:ℝ) * stepGain k ∧
+      (∀ i ≤ T, max (2^500) (1024*k*2^k) ≤ lengths i) ∧
+      (∀ i < T, ∀ M : ℕ, lengths i ≤ M →
+        max (lengths (i+1):ℝ) (stepGain k)⁻¹ ≤ stepGain k * (M:ℝ)^stepGain k) := by
+  refine ⟨lastStage k, fun i => lengthAt (stageLevel k i), stage_zero_twice_le_host,
+    lastStage_gain k, fun _ hi => stage_large_floor hk hi, ?_⟩
+  intro i hi M hM
+  exact max_le (stage_rpow_floor hk hi hM) (stage_reciprocal_reserve hk hi hM)
 
 /-- Half of the norm tolerance appearing in the registered local counting step. -/
 noncomputable def intervalTolerance (k : ℕ) : ℝ := 1 / (8192 * ((k+1 : ℕ) : ℝ)^3 * (2:ℝ)^k)

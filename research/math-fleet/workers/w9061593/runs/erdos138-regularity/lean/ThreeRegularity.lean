@@ -25,14 +25,15 @@ theorem quantitative_three (χ : ℕ → Fin 2) :
   intro i hi M hM ψ
   have floorN : (2 : ℕ)^500 ≤ M := (le_max_left _ _).trans ((hfloor i hi.le).trans hM)
   have floorR : (2 : ℝ)^500 ≤ M := by exact_mod_cast floorN
-  have hscale : (64/(1/2^45 : ℝ))^8 ≤ (M : ℝ) :=
-    (by norm_num : (64/(1/2^45 : ℝ))^8 ≤ 2^500).trans floorR
+  have hscale : (64/(1/2^45 : ℝ))^8 ≤ (M : ℝ) := by
+    rw [show 64/(1/2^45 : ℝ) = 2^51 by norm_num, ← pow_mul]
+    exact (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (by decide : 51*8 ≤ 500)).trans floorR
   rcases three_window ψ M hscale with hg | ⟨V, hlen, hdens⟩
   · exact Or.inl hg
-  · have hMone : 1 ≤ (M : ℝ) := le_trans (by norm_num : (1:ℝ) ≤ 2^500) floorR
+  · have hMone : 1 ≤ (M : ℝ) := le_trans (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2)) floorR
     have hθone : stepGain 3 ≤ 1 := dyadic_gain_le.trans (by norm_num)
     have hθlen : stepGain 3 * (M : ℝ)^stepGain 3 ≤ (V.len : ℝ) := calc
-      _ ≤ (M : ℝ)^stepGain 3 := mul_le_of_le_one_left (by positivity) hθone
+      _ ≤ (M : ℝ)^stepGain 3 := mul_le_of_le_one_left (Real.rpow_nonneg (Nat.cast_nonneg _) _) hθone
       _ ≤ (M : ℝ)^(1/2^45 : ℝ) := Real.rpow_le_rpow_of_exponent_le hMone dyadic_gain_le
       _ ≤ _ := hlen
     exact Or.inr ⟨V,hnext i hi M V.len hM hθlen,
