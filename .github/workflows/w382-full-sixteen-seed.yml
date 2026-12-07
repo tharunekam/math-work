@@ -1,0 +1,39 @@
+name: Prove the full 90-site maximum of 38 and classify all 14 maximizing boards
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-full-sixteen-seed.yml'
+      - 'research/math-fleet/workers/w382/native/compact23-packed/supports/full/**'
+      - 'research/math-fleet/workers/w382/native/compact23-packed/supports/emit-cover.mjs'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 330
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/native/compact23-packed/supports
+            research/math-fleet/workers/w382/census/sparse-midpoint
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check the sharp bound, all equality cases and all 14 whole-board witnesses
+        run: python -X utf8 -I current/research/math-fleet/workers/w382/native/compact23-packed/supports/full/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sixteen-site-full-sharp-fibre-${{ github.run_id }}
+          path: w843-windows-results
+          if-no-files-found: warn
+          retention-days: 30
