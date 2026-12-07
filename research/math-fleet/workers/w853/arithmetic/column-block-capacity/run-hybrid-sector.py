@@ -57,6 +57,11 @@ def solve(order, first, folder):
 def solve_locked(order, first, folder):
     rows = []
 
+    def subdivide(prefix):
+        for distance in range(order - 1, 0, -1):
+            if distance not in prefix:
+                visit((*prefix, distance))
+
     def visit(prefix):
         name = "prefix-" + "-".join(map(str, prefix))
         packet = folder / (name + ".json.gz")
@@ -64,6 +69,11 @@ def solve_locked(order, first, folder):
         row = read_verified(packet, receipt, order, prefix)
         if row is not None:
             rows.append(row)
+            return
+
+        # An earlier budget split can have durable children without its parent.
+        if any(folder.glob(name + "-*.receipt.json")):
+            subdivide(prefix)
             return
 
         with tempfile.TemporaryDirectory(dir=folder) as temporary:
@@ -88,9 +98,7 @@ def solve_locked(order, first, folder):
                 print("verified", order, prefix, row["receipt"]["strict"], flush=True)
                 return
 
-        for distance in range(order - 1, 0, -1):
-            if distance not in prefix:
-                visit((*prefix, distance))
+        subdivide(prefix)
 
     if first <= 3:
         for second in range(order - 1, 0, -1):

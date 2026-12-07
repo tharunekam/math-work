@@ -8,7 +8,7 @@ const {makePermanent}=require("./half-permanent");
 const {makeColexLower}=require("./colex-lower");
 const {exact:twoEndedPermanent}=require("./two-ended-permanent");
 function verifyShard(packet,options={}){
- let positiveOracle=null;
+ let positiveOracle=null,compactOracle=null;
  const {n,first,groups}=packet;
  const fixed=packet.fixedPrefix||[first];
  if(fixed[0]!==first||fixed.length>n-1||new Set(fixed).size!==fixed.length||fixed.some(x=>!Number.isInteger(x)||x<1||x>=n))throw Error("invalid fixed prefix");
@@ -40,6 +40,12 @@ function verifyShard(packet,options={}){
      if(c.natural==="identity minimum"){equal++;strict+=count-1n;}else strict+=count;
    }else if(c.anchor){
      if(anchorCut(f,row.permanent)!==c.anchor)throw Error("unverified cofactor anchor");strict+=count;
+   }else if(c.compactLower){
+     if(n!==26||f.slice(1).some(x=>x===0))throw Error("invalid compact lower-bound leaf");
+     if(!compactOracle)compactOracle=makeColexLower(n,32);
+     const value=compactOracle(f);
+     if(String(value)!==c.compactLower||value<=BigInt(row.permanent))throw Error("unverified compact lower bound");
+     strict+=count;
    }else if(c.certifiedLower){
      if(f.slice(1).some(x=>x===0))throw Error("incomplete lower-bound leaf");
      const value=makeColexLower(n)(f);if(String(value)!==c.certifiedLower||value<=BigInt(row.permanent))throw Error("unverified lower-bound leaf");

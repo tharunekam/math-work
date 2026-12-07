@@ -11,5 +11,5 @@ if(mode==="generate"){
 }else if(mode==="replay"){
   const raw=zlib.gunzipSync(fs.readFileSync(file)),p=JSON.parse(raw),result=verifyShard(p);
   if(p.analyticEnergy!=="reflection-scale-panel"||result.open!=="0")throw Error("incomplete analytic shard");
-  console.log(JSON.stringify({prefix:p.fixedPrefix||[p.first],receipt:result,sourceSHA256:crypto.createHash("sha256").update(raw).digest("hex"),energyCuts:p.cuts.filter(v=>v.energy).length,exactFallbacks:p.cuts.filter(v=>v.certifiedLower||v.exact).length,originalRootVerdict:null}));
+  console.log(JSON.stringify({prefix:p.fixedPrefix||[p.first],receipt:result,sourceSHA256:crypto.createHash("sha256").update(raw).digest("hex"),energyCuts:p.cuts.filter(v=>v.energy).length,exactFallbacks:p.cuts.filter(v=>v.certifiedLower||v.compactLower||v.exact).length,originalRootVerdict:null}));
 }else throw Error("use generate FILE ORDER PREFIX... or replay FILE");

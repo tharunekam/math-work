@@ -8,19 +8,28 @@ const natural=require("../natural-normalized-21-169.json");
 function generate(n,first,fixedPrefix=[first],energyTable=null){
   const q=search(n,first,12000,n-3,fixedPrefix,energyTable);
   const reference=natural.rows.find(r=>r.order===n);
-  const exact=[];let oracle=null;
+  const exact=[];let oracle=null,compactOracle=null;
   for(const prefix of q.open){
     const rest=[];for(let d=1;d<n;d++)if(!prefix.includes(d))rest.push(d);
     if(rest.length!==2)throw Error("search budget left a prefix of depth "+prefix.length);
-    if(!oracle){
-      if(n>29)oracle=f=>BigInt(twoEndedPermanent(n,f).permanent);
-      else oracle=n>=24?makeColexLower(n):makePermanent(n);
-      const ref=BigInt(reference.permanent),baseline=oracle(Array.from({length:n},(_,i)=>i));
-      if(baseline>ref||baseline*1000000n<ref*999999n||((n<24||n>29)&&baseline!==ref))throw Error("natural calibration");
-    }
     for(const tail of [rest,rest.slice().reverse()]){
       const completed=prefix.concat(tail),f=Array(n).fill(0);
       completed.forEach((d,i)=>{f[d]=i+1;});
+      // The hybrid replay checks every compact leaf using the same directed integer bound.
+      if(energyTable&&n===26){
+        if(!compactOracle)compactOracle=makeColexLower(n,32);
+        const lower=compactOracle(f);
+        if(lower>BigInt(reference.permanent)){
+          exact.push({prefix:completed,compactLower:String(lower)});
+          continue;
+        }
+      }
+      if(!oracle){
+        if(n>29)oracle=f=>BigInt(twoEndedPermanent(n,f).permanent);
+        else oracle=n>=24?makeColexLower(n):makePermanent(n);
+        const ref=BigInt(reference.permanent),baseline=oracle(Array.from({length:n},(_,i)=>i));
+        if(baseline>ref||baseline*1000000n<ref*999999n||((n<24||n>29)&&baseline!==ref))throw Error("natural calibration");
+      }
       const v=oracle(f);
       if(v<=BigInt(reference.permanent))throw Error("comparison requires review at "+JSON.stringify(f));
       exact.push(n>=24&&n<=29?{prefix:completed,certifiedLower:String(v)}:{prefix:completed,exact:String(v)});
