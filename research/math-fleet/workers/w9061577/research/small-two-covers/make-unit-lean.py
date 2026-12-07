@@ -65,7 +65,7 @@ for row in all_routes:
         entries=["u","v"]
         for p in prime_list:
             assert (h//content)%p==0
-            print(f"    have h{p} := quotient_mod {p} primitive s t {h//content//p} (by convert hprimitive using 1)")
+            print(f"    have h{p} := quotient_mod {p} primitive s t {h//content//p} (hprimitive.trans (by norm_num))")
             for letter,(x,y) in zip(entries,[(sign*d,-sign*b),(-sign*c,sign*a)]):
                 print(f"    obtain ⟨{letter}{p},h{letter}{p}⟩ := adjugate_dvd {p} primitive {integer(x)} {integer(y)} (by decide) (by decide) s t h{p}")
         factors=[den//p for p in prime_list];cs=[1];r=factors[0]
