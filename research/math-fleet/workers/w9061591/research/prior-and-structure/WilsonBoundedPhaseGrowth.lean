@@ -33,7 +33,7 @@ theorem bounded_moments_bound_average {g : GaugeGroup} {C : WilsonFamily g} {T :
     continuousOn_const.mul (P.reconstruction.smooth none _).continuousOn
   have weak := WilsonKernel.smooth_Wilson_limit_bound cv v₂ sm contracted (timePair_separated hr)
   have small : (B+1)⁻¹^2*‖averagedTraceTwo T r‖ ≤ 1 := by
-    simpa only [v₂,id_comp,Function.comp_def,represents,Finset.prod_const,Finset.card_univ,
+    simpa only [v₂,Function.comp_def,id_eq,represents,Finset.prod_const,Finset.card_univ,
       Fintype.card_fin,norm_mul,norm_pow,normw,averagedTraceTwo] using weak
   rw [inv_pow,← div_eq_inv_mul] at small
   exact (div_le_one (sq_pos_of_pos pos)).mp small
@@ -52,6 +52,22 @@ theorem bounded_moments_force_phase_growth {g : GaugeGroup} {C : WilsonFamily g}
   have tri := norm_add_le (T.traceTwo r-averagedTraceTwo T r) (averagedTraceTwo T r)
   rw [sub_add_cancel] at tri
   linarith
+
+theorem singleton_requires_unbounded_moments {g : GaugeGroup} {C : WilsonFamily g}
+    {T : Hierarchy C} [Subsingleton T.Character] {order : ℕ → ℕ} (P : T.Properties order)
+    (v : C.Token) (represents : T.project v = ⟨4,T.centeredTrace⟩) (M : ℝ) :
+    ∃ N p (x : Fin 2 → Site (C.period p*C.denominator N)),
+      M < ‖C.finiteMoment N p (fun _ : Fin 2 => v) x‖ := by
+  by_contra! no
+  let B := max M 0
+  have positive : 0 ≤ B := le_max_right _ _
+  have bound (N p x) : ‖C.finiteMoment N p (fun _ : Fin 2 => v) x‖ ≤ B :=
+    (no N p x).trans (le_max_left _ _)
+  have growth := bounded_moments_force_phase_growth P v represents B positive bound
+  have pos : ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r := self_mem_nhdsWithin
+  obtain ⟨r,hr,large⟩ := (pos.and (growth.eventually (eventually_gt_atTop 0))).exists
+  rw [averagedTrace_eq_of_subsingleton P.reconstruction hr,sub_self,norm_zero] at large
+  exact (lt_irrefl _ large)
 
 end W9061591.WilsonShortDistance
 

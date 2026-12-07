@@ -17,7 +17,7 @@ theorem pair_smear_local (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs : 0 �
     (bound : ∀ y, ‖q.test y‖ ≤ B) (support : ∀ y, q.test y ≠ 0 → ‖y‖ ≤ (r:ℝ)) :
     ‖pairSmear g s haar N q‖ ≤ (2*(r:ℝ)+1)^8*B := by
   let C := family g s haar hp hh
-  simpa only [mul_one] using (local_smear_bound C N q.box r _ q.test hb (by norm_num : (0:ℝ) ≤ 1)
+  simpa only [pairSmear,C,mul_one,show (4*2:ℕ)=8 by decide] using (local_smear_bound C N q.box r _ q.test hb (by norm_num : (0:ℝ) ≤ 1)
     bound support (pair_moment_bound g hg s hs haar N q))
 
 theorem moving_box_smear_limits {I : Type*} [Countable I] (g : GaugeGroup) (hg : g.IsSimple)

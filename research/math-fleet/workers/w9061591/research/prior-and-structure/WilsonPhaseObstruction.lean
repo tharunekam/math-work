@@ -9,13 +9,15 @@ open scoped Topology
 theorem timePair_separated {r : ℝ} (positive : 0 < r) :
     Hierarchy.timePair r ∈ WilsonFamily.separated 2 := by
   have leftTime : time ((Hierarchy.timePair r) 0) = -(r/2) := by
-    change Fin.snoc _ _ (Fin.last 3) = _
-    rw [Fin.snoc_last]
-    exact Fin.append_left _ _ (0 : Fin 1)
+    first
+    | rfl
+    | simp only [time,Hierarchy.timePair,WithLp.ofLp_toLp,Fin.snoc_last]
+      exact Fin.append_left (fun _ : Fin 1 => -(r/2)) (fun _ : Fin 1 => r/2) (0 : Fin 1)
   have rightTime : time ((Hierarchy.timePair r) 1) = r/2 := by
-    change Fin.snoc _ _ (Fin.last 3) = _
-    rw [Fin.snoc_last]
-    exact Fin.append_right _ _ (0 : Fin 1)
+    first
+    | rfl
+    | simp only [time,Hierarchy.timePair,WithLp.ofLp_toLp,Fin.snoc_last]
+      exact Fin.append_right (fun _ : Fin 1 => -(r/2)) (fun _ : Fin 1 => r/2) (0 : Fin 1)
   have ne : (Hierarchy.timePair r) 0 ≠ (Hierarchy.timePair r) 1 := by
     intro eq
     have e := congrArg time eq
@@ -58,26 +60,30 @@ theorem phase_difference_diverges {g : GaugeGroup} {C : WilsonFamily g} {T : Hie
       _ ≤ _ := norm_add_le _ _
   linarith
 
+theorem averagedTrace_eq_of_subsingleton {g : GaugeGroup} {C : WilsonFamily g}
+    {T : Hierarchy C} [Subsingleton T.Character] (R : T.Reconstructed)
+    {r : ℝ} (hr : 0 < r) : averagedTraceTwo T r = T.traceTwo r := by
+  have : IsProbabilityMeasure T.phaseMeasure := R.normalized
+  let a : Fin 2 → T.Tag := fun _ => ⟨4,T.centeredTrace⟩
+  have mix := R.mixture a (Hierarchy.timePair r) (timePair_separated hr)
+  have same : (fun i => T.correlation (some i) a (Hierarchy.timePair r)) = fun _ => T.traceTwo r := by
+    funext i
+    rw [Subsingleton.elim i T.selected]
+    rfl
+  rw [same] at mix
+  simpa only [averagedTraceTwo,a,integral_const,probReal_univ,one_smul] using mix.symm
+
 theorem phase_nontrivial {g : GaugeGroup} {C : WilsonFamily g} {T : Hierarchy C}
     {order : ℕ → ℕ} (P : T.Properties order) (v : C.Token)
     (represents : T.project v = ⟨4,T.centeredTrace⟩)
     (bound : ∀ N p x, ‖C.finiteMoment N p (fun _ : Fin 2 => v) x‖ ≤ 1) :
     Nontrivial T.Character := by
   by_contra falseHyp
-  haveI : Subsingleton T.Character := not_nontrivial_iff_subsingleton.mp falseHyp
-  haveI : IsProbabilityMeasure T.phaseMeasure := P.reconstruction.normalized
+  have : Subsingleton T.Character := not_nontrivial_iff_subsingleton.mp falseHyp
   have positive : ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r := self_mem_nhdsWithin
   obtain ⟨r,hr,large⟩ := (positive.and ((phase_difference_diverges P v represents bound).eventually
     (eventually_gt_atTop 0))).exists
-  let a : Fin 2 → T.Tag := fun _ => ⟨4,T.centeredTrace⟩
-  have mix := P.reconstruction.mixture a (Hierarchy.timePair r) (timePair_separated hr)
-  have same : (fun i => T.correlation (some i) a (Hierarchy.timePair r)) = fun _ => T.traceTwo r := by
-    funext i
-    rw [Subsingleton.elim i T.selected]
-    rfl
-  rw [same] at mix
-  have equal : T.traceTwo r = averagedTraceTwo T r := by simpa only [integral_const,probReal_univ,one_smul] using mix
-  rw [equal,sub_self,norm_zero] at large
+  rw [averagedTrace_eq_of_subsingleton P.reconstruction hr,sub_self,norm_zero] at large
   exact (lt_irrefl _ large)
 
 end W9061591.WilsonShortDistance

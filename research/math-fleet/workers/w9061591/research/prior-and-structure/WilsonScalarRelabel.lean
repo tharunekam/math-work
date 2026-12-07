@@ -8,7 +8,8 @@ open scoped Topology BigOperators
 
 def relabel {g : GaugeGroup} (C : WilsonFamily g) (E : Type)
     (label : E → C.Token) (weight : E → ℂ) : WilsonFamily g :=
-  { C with Token := E,
+  { C with
+    Token := E
     insertion := fun N p v x U => weight v * C.insertion N p (label v) x U }
 
 theorem regular {g : GaugeGroup} {C : WilsonFamily g} (h : WilsonRegularity C)

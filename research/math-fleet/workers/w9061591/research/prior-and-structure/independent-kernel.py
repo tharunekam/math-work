@@ -37,7 +37,8 @@ roots = [
     "WilsonBareTraceMoments", "WilsonQuadratureExact", "WilsonTestQuadrature",
     "WilsonBareTraceConvergence", "WilsonKernelGaussian", "WilsonSusceptibility",
     "WilsonSmoothLimitBound", "WilsonSeparatedKernel", "WilsonTokenObstruction",
-    "WilsonPhaseObstruction", "WilsonScalarRelabel", "WilsonBoundedPhaseGrowth", "WilsonJointPlaquette"
+    "WilsonPhaseObstruction", "WilsonScalarRelabel", "WilsonBoundedPhaseGrowth", "WilsonJointPlaquette",
+    "WilsonMeanActionRate", "WilsonGrowingPatch", "WilsonPatchWeakLimit", "WilsonPatchLogRate"
 ]
 audits = {
     "WilsonTokenCardinality": ["W9061591.WilsonReconstruction.complex_token_embedding"],
@@ -46,7 +47,13 @@ audits = {
     "WilsonPhaseObstruction": ["W9061591.WilsonShortDistance.phase_nontrivial"],
     "WilsonScalarRelabel": ["W9061591.WilsonRescaling.converges"],
     "WilsonBoundedPhaseGrowth": ["W9061591.WilsonShortDistance.bounded_moments_force_phase_growth",
+        "W9061591.WilsonShortDistance.singleton_requires_unbounded_moments",
         "W9061591.WilsonUV.complex_weighted_bare_convergence"],
+    "WilsonMeanActionRate": ["W9061591.WilsonQuantization.mean_action_rate"],
+    "WilsonGrowingPatch": ["W9061591.WilsonFreeEnergy.growing_patch_flatness"],
+    "WilsonPatchWeakLimit": ["W9061591.WilsonFreeEnergy.patch_law_weak_limit",
+        "W9061591.WilsonFreeEnergy.continuous_patch_expectation"],
+    "WilsonPatchLogRate": ["W9061591.WilsonFreeEnergy.growing_patch_log_budget"],
     "WilsonJointPlaquette": ["W9061591.WilsonFreeEnergy.continuous_patch_concentrates"],
     "WilsonSmoothLimitBound": ["W9061591.WilsonKernel.smooth_Wilson_limit_bound"],
     "WilsonSeparatedKernel": ["W9061591.WilsonUV.separated_pair_kernel"],
@@ -78,6 +85,10 @@ def run(relpath, audit=False):
         result = subprocess.run(command, cwd=build, env=env, stdout=f, stderr=subprocess.STDOUT)
     rec = {"source":str(relpath), "source_sha256":hashlib.sha256((build/relpath).read_bytes()).hexdigest(),
            "command":command,"exit":result.returncode,"duration_s":round(time.monotonic()-started,3)}
+    warnings = [line for line in log.read_text().splitlines() if ": warning:" in line]
+    rec["warnings"] = warnings
+    if warnings:
+        print("\n".join(warnings), flush=True)
     records[stem] = rec
     print(stem, rec["exit"], rec["duration_s"], flush=True)
     if result.returncode:
