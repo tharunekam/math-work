@@ -84,8 +84,55 @@ theorem old_generator {K L:IntermediateField ℚ ℂ} (inc:K≤L) {p x:ℂ} (out
     field_simp [sub_ne_zero.mpr ne] <;> ring
   exact refl ▸ L.add_mem (inc cx) (L.div_mem (inc dx) (L.sub_mem pm (inc kx)))
 
+noncomputable def mirror {K : IntermediateField ℚ ℂ} (u v : K) (x : ℂ) : ℂ :=
+  (conj x-(v:ℂ))/(u:ℂ)
+
+/-- All repeated values across an arbitrary known core use a single
+unit-slope affine reflection fixing the observer. The equivalence also
+gives the geometric converse for every fixed ordered pair of sites. -/
+theorem common_mirror (K:IntermediateField ℚ ℂ) (B:Finset ℂ) (p:ℂ) (out:p∉K)
+    (bk:∀x∈B,x∈K) (ck:∀x∈B,conj x∈K) {x y:ℂ} (xb:x∈B) (yb:y∈B)
+    (ne:x≠y) (same:value p x=value p y) :
+    ∃u v:K,u≠0 ∧ ‖(u:ℂ)‖=1 ∧ mirror u v p=p ∧
+     (∀a b:ℂ,dist (mirror u v a) (mirror u v b)=dist a b) ∧
+     ∀a∈B,∀b∈B,a≠b → (value p a=value p b ↔ mirror u v a=b) := by
+  obtain ⟨u,v,un,aff⟩ := bisector K p x y ne (bk _ xb) (bk _ yb) (ck _ xb) (ck _ yb) same
+  have nzu : (u:ℂ)≠0 := fun h => un (Subtype.ext h)
+  have first := partner K out ne (bk _ xb) (bk _ yb) (ck _ xb) (ck _ yb) aff same
+  have second := partner K out ne.symm (bk _ yb) (bk _ xb) (ck _ yb) (ck _ xb) aff same.symm
+  have dif : (u:ℂ)*(y-x)=conj (x-y) := by rw [map_sub]; linear_combination first-second
+  have norms := congrArg (fun t:ℂ => ‖t‖) dif
+  change ‖(u:ℂ)*(y-x)‖=‖conj (x-y)‖ at norms
+  rw [norm_mul,Complex.norm_conj] at norms
+  have unit : ‖(u:ℂ)‖=1 := by
+    apply mul_right_cancel₀ (norm_ne_zero_iff.mpr (sub_ne_zero.mpr ne.symm))
+    exact norms.trans ((norm_sub_rev x y).trans (one_mul _).symm)
+  have fixed : mirror u v p=p := by
+    apply (div_eq_iff nzu).mpr
+    linear_combination aff
+  have isometry (a b:ℂ) : dist (mirror u v a) (mirror u v b)=dist a b := by
+    have diff : mirror u v a-mirror u v b=conj (a-b)/(u:ℂ) := by
+      rw [map_sub]
+      dsimp only [mirror]
+      ring
+    rw [dist_eq_norm,dist_eq_norm,diff,norm_div,Complex.norm_conj,unit,div_one]
+  refine ⟨u,v,un,unit,fixed,isometry,?_⟩
+  intro a ab b bb diff
+  constructor
+  · intro eq
+    have recovers := partner K out diff (bk _ ab) (bk _ bb) (ck _ ab) (ck _ bb) aff eq
+    apply (div_eq_iff nzu).mpr
+    linear_combination -recovers
+  · intro matches
+    have agree : dist p a=dist p b := by
+      calc
+        _=dist (mirror u v p) (mirror u v a) := (isometry p a).symm
+        _=dist p b := by rw [fixed,matches]
+    simp only [value,agree]
+
 end Erdos132.ArbitraryFieldRows
 #print axioms Erdos132.ArbitraryFieldRows.row_two
 #print axioms Erdos132.ArbitraryFieldRows.old_one
 #print axioms Erdos132.ArbitraryFieldRows.old_injective
 #print axioms Erdos132.ArbitraryFieldRows.old_generator
+#print axioms Erdos132.ArbitraryFieldRows.common_mirror
