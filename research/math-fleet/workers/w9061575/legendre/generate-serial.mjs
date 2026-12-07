@@ -28,5 +28,11 @@ function serialSource(source) {
   out.push(tail);
   return {source:out.join("\n"),sets};
 }
+const args=process.argv.slice(2);
+if(args.length>1||args.length===1&&args[0]!=="--ordinary")throw Error("usage: node generate-serial.mjs [--ordinary]");
 const source=readFileSync(new URL("./SolutionFoldBounded.lean",import.meta.url),"utf8");
-process.stdout.write(serialSource(source).source);
+let result=serialSource(source).source;
+if(args[0]==="--ordinary")result=result.replace("import FoldSerial","import FoldNormal")
+  .replace("open FoldRank (Packet ranked combine)\nopen FoldStrict (tested)\nopen FoldSerial (extend)",
+    "open FoldRank (Packet ranked tested)\nopen FoldNormal (extend)");
+process.stdout.write(result);
