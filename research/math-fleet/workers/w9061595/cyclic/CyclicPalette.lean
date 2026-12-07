@@ -52,7 +52,12 @@ theorem available_avoids_pairs (L : Finset Block)
   · exact hvw bad
   · have hne : P ≠ K := fun h => by subst K; omega
     have upper := linear P hpL K hKL hne
-    have sub : P ⊆ K := by simp [he,hvK,hwK]
+    have sub : P ⊆ K := by
+      intro x hx
+      rw [he] at hx
+      rcases Finset.mem_insert.mp hx with h | h
+      · simpa only [h] using hvK
+      · simpa only [Finset.mem_singleton.mp h] using hwK
     rw [Finset.inter_eq_left.mpr sub] at upper
     omega
 
