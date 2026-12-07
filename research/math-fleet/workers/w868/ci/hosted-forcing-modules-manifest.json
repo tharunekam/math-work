@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "description": "Compile the six probability and finite-prescription modules with ordinary imports in upstream's pinned Mathlib.",
+  "verification_status": "PREPARED_PENDING_PINNED_RUN",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib": {
+    "repository_url": "https://github.com/leanprover-community/mathlib4",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+    "lake_manifest_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+    "packages": [
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "cache_roots": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Prod",
+      "Mathlib.Data.Nat.Find",
+      "Mathlib.Data.Set.Countable",
+      "Mathlib.Data.Set.Finite.Lattice",
+      "Mathlib.MeasureTheory.Constructions.Cylinders",
+      "Mathlib.MeasureTheory.Measure.MeasuredSets",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.MeasureTheory.SetAlgebra",
+      "Mathlib.Probability.Independence.InfinitePi",
+      "Mathlib.Tactic.Linarith"
+    ]
+  },
+  "target_modules": [
+    "W868Draft.CoherentSupportRanks",
+    "W868Draft.ResidualMeasure",
+    "W868Draft.ResidualLabels",
+    "W868Draft.ResidualProduct",
+    "W868Draft.CylinderApproximation",
+    "W868Draft.MixedLabels"
+  ],
+  "provenance": {
+    "canonical_base": "43b93376863504b013d32a228979b5b85199cabd",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "sources": "f2afc1d21c9b275430fadcf59c55c0b96fd518be"
+  },
+  "theorem_scope": "Seventeen supporting declarations on synchronized supports, product measures, finite Boolean cylinders, and countable selectors. The existence question Erdős 595 remains open.",
+  "modules": [
+    {
+      "module": "W868Draft.CoherentSupportRanks",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CoherentSupportRanks.lean",
+      "sha256": "9f8018db0e7759b5366b7fc252432e017c3f91ad02cb9dc47397bd44b5def0ca",
+      "source_commit": "f2afc1d21c9b275430fadcf59c55c0b96fd518be",
+      "expected_declarations": [
+        "W868.CoherentSupportRanks.synchronized_of_coherent",
+        "W868.CoherentSupportRanks.coherent_of_synchronized",
+        "W868.CoherentSupportRanks.coherent_iff_synchronized",
+        "W868.CoherentSupportRanks.coherent_ranks_iff_synchronized_exhaustions"
+      ]
+    },
+    {
+      "module": "W868Draft.ResidualMeasure",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ResidualMeasure.lean",
+      "sha256": "237b8a97b23ea048d4f8bfd533e5bb18b0f94df75eddfadfe887a559b08ea1ef",
+      "source_commit": "f2afc1d21c9b275430fadcf59c55c0b96fd518be",
+      "expected_declarations": [
+        "W868.ResidualMeasure.transfer_density",
+        "W868.ResidualMeasure.sixfold_mass",
+        "W868.ResidualMeasure.sixfold_positive_of_approximations"
+      ]
+    },
+    {
+      "module": "W868Draft.ResidualLabels",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ResidualLabels.lean",
+      "sha256": "69c5495bdd67d2d7d4ded431a10bfb091e5efee8a3c2ce823eb848bc85d672d1",
+      "source_commit": "29ef151adc68559e1e804e6614472908e0c9ce23",
+      "expected_declarations": [
+        "W868.ResidualLabels.countable_labels",
+        "W868.ResidualLabels.exists_label",
+        "W868.ResidualLabels.countable_family_for_supports"
+      ]
+    },
+    {
+      "module": "W868Draft.ResidualProduct",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ResidualProduct.lean",
+      "sha256": "6ca38384299b5495d29816e6dd676036dedd9b869d5988c4f3eb5880e37c35bf",
+      "source_commit": "f2afc1d21c9b275430fadcf59c55c0b96fd518be",
+      "expected_declarations": [
+        "W868.ResidualProduct.measurable_cylinder",
+        "W868.ResidualProduct.disjoint_cylinders",
+        "W868.ResidualProduct.sixfold_cylinders"
+      ]
+    },
+    {
+      "module": "W868Draft.CylinderApproximation",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CylinderApproximation.lean",
+      "sha256": "8af0afeff12f99c323d5cd50577a36e2dcf1e2f2162d70117992f1ec42944233",
+      "source_commit": "f2afc1d21c9b275430fadcf59c55c0b96fd518be",
+      "expected_declarations": [
+        "W868.CylinderApproximation.finite_approximation",
+        "W868.CylinderApproximation.high_density_atom"
+      ]
+    },
+    {
+      "module": "W868Draft.MixedLabels",
+      "repository_path": "research/math-fleet/workers/w868/experiments/MixedLabels.lean",
+      "sha256": "b9932d55019979bcb332aa81c946da6e5900e99e24dc94a62ae591573473f37e",
+      "source_commit": "f5b959dbdbef130c33533c7241c614df9785a6ce",
+      "expected_declarations": [
+        "W868.MixedLabels.label_of_fibers",
+        "W868.MixedLabels.selectors_iff_real_coloring"
+      ]
+    }
+  ]
+}
