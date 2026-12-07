@@ -1,0 +1,57 @@
+name: W853 whole order 48 arithmetic replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order48-complete.yml'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/order48-independent/**'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/order48-complete/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w853/research-notes/asymptotic/order48-complete
+            research/math-fleet/workers/w853/research-notes/asymptotic/order48-independent
+            research/math-fleet/workers/w853/arithmetic/column-block-capacity/indecomposable-energy
+      - name: Reconcile all 70 Git blob identities and both complete ledgers
+        run: |
+          node research/math-fleet/workers/w853/research-notes/asymptotic/order48-complete/run.js
+          node research/math-fleet/workers/w853/research-notes/asymptotic/order48-independent/verify.cjs
+      - name: Run the original arithmetic programs
+        working-directory: research/math-fleet/workers/w853/research-notes/asymptotic/order48-complete
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          node --version
+          node - <<'NODE' | tee "$RUNNER_TEMP/order48-originals.log"
+          const {spawnSync} = require('node:child_process');
+          const dirs = ['baseline', ...Object.keys(require('./added.json')).map(v => 'energy-' + v)];
+          const shard = Number(process.env.SHARD);
+          for (const [i, cwd] of dirs.entries()) {
+            if (i % 4 !== shard) continue;
+            const flag = cwd === 'baseline' ? '--full' : '--full-inputs';
+            console.log(cwd, 'node run.js', flag);
+            const r = spawnSync(process.execPath, ['run.js', flag], {cwd, stdio: 'inherit'});
+            if (r.error || r.status !== 0) throw Error(cwd + ' failed: ' + (r.error || r.status));
+          }
+          NODE
+      - name: Retain original calculation output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order48-originals-${{ matrix.shard }}
+          path: ${{ runner.temp }}/order48-originals.log
+          if-no-files-found: warn
