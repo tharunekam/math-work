@@ -1,8 +1,8 @@
-name: W50 original Euclidean rare-distance operator on odd regular cores
+name: W50 canonical rare distances on extensions of odd regular polygons
 on:
   push:
     branches: [research/math-fleet/w50]
-    paths: ['research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-core-canonical/**','research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/**','.github/workflows/w50-odd-core-canonical.yml']
+    paths: ['research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-core-canonical/**','research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/**','research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-polygon-extensions/**','.github/workflows/w50-odd-core-canonical.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
             /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/marked-core-transfer/**
             /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/**
             /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-core-canonical/**
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-polygon-extensions/**
           sparse-checkout-cone-mode: false
       - name: Read the required formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

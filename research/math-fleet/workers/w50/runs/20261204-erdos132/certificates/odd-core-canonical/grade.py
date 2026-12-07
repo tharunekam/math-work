@@ -205,4 +205,42 @@ grade.MODULES = grade.MODULES[:3] + [
     ]
   ]
 ]
+for name, reports in [
+  [
+    "BareSpectrum",
+    [
+      "old_size",
+      "old_contained",
+      "outsider_room"
+    ]
+  ],
+  [
+    "BareOddGeometry",
+    [
+      "overlaps_old",
+      "unique_radius",
+      "single_orbit_for",
+      "geometry"
+    ]
+  ],
+  [
+    "BareOddRare",
+    [
+      "core_rare",
+      "orbit_rare",
+      "capped"
+    ]
+  ],
+  [
+    "BareOddCanonical",
+    [
+      "repeat_arc",
+      "capped",
+      "canonical",
+      "similarity"
+    ]
+  ]
+]:
+    shutil.copyfile(here.parent / 'odd-polygon-extensions' / (name + '.lean'), base / (name + '.lean'))
+    grade.MODULES.append((name, reports))
 sys.exit(grade.run())
