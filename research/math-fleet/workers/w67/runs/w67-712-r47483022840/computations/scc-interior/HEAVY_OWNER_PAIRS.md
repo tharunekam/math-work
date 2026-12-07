@@ -1,4 +1,6 @@
-# Pairwise limits for arbitrary heavy vertices
+# Heavy-owner bounds on five- and six-vertex supports
+
+HEAVY_ATOM_CODES.md already establishes that at most one arbitrary vertex per side exceeds 3/4 and that at most one unmarked vertex exceeds 1/2. UNMARKED_HEAVY_CONCENTRATION.md gives the owner-pair inequality below with the additional residuals retained. HEAVY_PAIRS_AND_DIRECTIONS.md gives the stronger unrestricted cross-side result that at least one entire side has at most one vertex above 1/2. The following self-contained derivations apply these constraints to the five-by-six frontier, include the sum of charged owner endpoint marginals and record the general two-threshold count.
 
 Take the coefficient-eight generic stationary reduction at threshold one, with fixed positive limiting support. Let i,j lie in part A, of weights p_i,p_j>1/2. Their nonempty marked predecessor sets are disjoint, since any common marked predecessor would have outgoing mass at least p_i+p_j>1. Choose one distinct opposite marked owner s→i, t→j; then i→t and j→s. In this square any face using both i and j costs p_i p_j>1/4 in its middle marginal, contradicting M_b≤3Z_A/4<1/4. Hence the pair s,t has a selected middle i or j, so M_st≥min(p_i,p_j). By the same-side difference test,
 

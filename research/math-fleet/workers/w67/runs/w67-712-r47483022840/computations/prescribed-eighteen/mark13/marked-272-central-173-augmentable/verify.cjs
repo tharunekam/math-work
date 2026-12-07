@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,p)),json=p=>JSON.parse(read(p)),lines=b=>b.toString('ascii').trim().split(/\s+/),roots=lines(read('marked-roots.txt'));
+const first=require('./inverse.cjs').inverseRepair(roots),other=require('./inverse-independent.cjs').independentInverse(roots),full=require('./maximum173.cjs'),low=full.saturatedSelection(lines(zlib.gunzipSync(read('E173.gz')))),high=full.deletionCoverage(lines(read('E174.txt'))),r=json('receipt.json');
+assert.deepEqual(first,r.first);assert.deepEqual(other,r.second);assert.deepEqual(low,r.ordinary);assert.deepEqual([high.physical,high.orbits,high.types],[24012,9031,8981]);assert.equal(high.types+low.ids.length,13577);assert.equal(first.words.length+other.cases.length,0);console.log(JSON.stringify({primary:first.st,independent:[other.checkedPairs,other.uniqueOld],ordinary:low.augmentationDegrees,augmentable:high.types}));

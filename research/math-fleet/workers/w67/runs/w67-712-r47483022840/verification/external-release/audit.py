@@ -14,7 +14,8 @@ def check(path, name):
         return []
     raise ValueError("missing actual axiom report for " + name)
 
-audit = {"published_majorant": check("bridge.log", "published_majorant")}
+audit = {name: check("bridge.log", name) for name in
+         ("published_majorant", "edge_mean", "disjoint_mean", "common_mean")}
 if sys.argv[2] == "target":
     for theorem in ("registered_clique", "registered_extremum", "registered_limit"):
         audit[theorem] = check("endpoint.log", theorem)
