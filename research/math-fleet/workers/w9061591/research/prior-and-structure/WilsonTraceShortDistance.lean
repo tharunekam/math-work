@@ -27,7 +27,8 @@ theorem trace_product_limit {g : GaugeGroup} {C : WilsonFamily g} {T : Hierarchy
     Tendsto (fun r => traceScale r*‖T.traceTwo r‖) (𝓝[>] (0:ℝ))
       (𝓝 (3*(Module.finrank ℝ g.lieAlgebra : ℝ)/Real.pi^4)) := by
   have cv := law.shortDistance.norm
-  simpa only [← traceScale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (traceScale_nonneg _),
+  have pos (r : ℝ) : 0 ≤ r^8 * (Real.log r⁻¹)^2 := mul_nonneg (by positivity) (sq_nonneg _)
+  simpa only [traceScale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pos _),
     Complex.norm_real,abs_of_pos law.amplitudePositive] using cv
 
 theorem trace_lower_bound {g : GaugeGroup} {C : WilsonFamily g} {T : Hierarchy C}
