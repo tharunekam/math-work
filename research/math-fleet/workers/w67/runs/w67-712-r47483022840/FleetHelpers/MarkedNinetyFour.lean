@@ -25,7 +25,7 @@ theorem disjointDegreeRanges (s forced : Int)
     (unmarked : forced = s+2 ∨ forced = s+3) : False := by omega
 
 theorem uniqueMarkedBit (s forced h k a b : Int)
-    (bitH : h = 0 ∨ h = 1) (bitK : k = 0 ∨ k = 1)
+    (_bitH : h = 0 ∨ h = 1) (_bitK : k = 0 ∨ k = 1)
     (bitA : a = 0 ∨ a = 1) (bitB : b = 0 ∨ b = 1)
     (first : a = s + 3 - forced - 3*h)
     (second : b = s + 3 - forced - 3*k) : h = k ∧ a = b := by omega

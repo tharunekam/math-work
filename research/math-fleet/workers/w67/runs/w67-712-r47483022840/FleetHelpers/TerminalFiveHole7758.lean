@@ -1656,8 +1656,8 @@ theorem strictCertificate :
 
 /-- Exclusion for every positive integer denominator of the finite orbit average. -/
 theorem impossible (denominator : Int) (positive : 0 < denominator) (value : Nat → Int)
-    (box : ∀ c ∈ allColumns blocks, 0 ≤ value c.index ∧ value c.index ≤ denominator)
-    (bounds : ∀ r ∈ rows, total (allColumns blocks) (fun c => entry r c * value c.index) ≤
+    (box : ∀ c, c ∈ allColumns blocks → 0 ≤ value c.index ∧ value c.index ≤ denominator)
+    (bounds : ∀ r, r ∈ rows → total (allColumns blocks) (fun c => entry r c * value c.index) ≤
       denominator * r.bound) : False :=
   excludesAssignment rows blocks strictCertificate denominator positive value box bounds
 

@@ -29,11 +29,11 @@ theorem localPrice (v : Target) (h : Valid v) :
   by_cases htwo : v.row = 2
   · have hfive : v.row ≠ 5 := by omega
     have eqn := ht htwo
-    simp only [two, five, if_pos htwo, if_neg hfive]
+    simp [two, five, htwo]
     rcases casesQ with h0 | h1 | h2 | h3 <;> omega
   · by_cases hfive : v.row = 5
     · have eqn := hp hfive
-      simp only [two, five, if_neg htwo, if_pos hfive]
+      simp [two, five, hfive]
       rcases casesQ with h0 | h1 | h2 | h3 <;> omega
     · simp [two, five, htwo, hfive]
 
@@ -41,20 +41,20 @@ def total (f : Target → Nat) : List Target → Nat
   | [] => 0
   | x :: xs => f x + total f xs
 
-theorem totalPrice (xs : List Target) (h : ∀ v ∈ xs, Valid v) :
+theorem totalPrice (xs : List Target) (h : ∀ v, v ∈ xs → Valid v) :
     3 * total two xs + 4 * total five xs ≤
       3 * total Target.fromTwo xs + total Target.fromFour xs + 2 * total Target.isolated xs := by
   induction xs with
   | nil => simp [total]
   | cons v xs ih =>
-    have hv := localPrice v (h v (by simp))
-    have hs := ih (fun w hw => h w (by simp [hw]))
+    have hv := localPrice v (h v (List.Mem.head xs))
+    have hs := ih (fun w hw => h w (List.Mem.tail v hw))
     simp only [total]
     omega
 
 /-- The B histogram needs at least 34 units. Its two two-rows, three
 four-rows and three isolated vertices supply only 30. -/
-theorem noHistogramB (xs : List Target) (h : ∀ v ∈ xs, Valid v)
+theorem noHistogramB (xs : List Target) (h : ∀ v, v ∈ xs → Valid v)
     (twoCount : total two xs = 2) (fiveCount : total five xs = 7)
     (twoArcs : total Target.fromTwo xs = 4) (fourArcs : total Target.fromFour xs = 12)
     (isolates : total Target.isolated xs = 3) : False := by

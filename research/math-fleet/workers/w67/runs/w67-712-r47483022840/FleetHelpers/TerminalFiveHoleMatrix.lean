@@ -49,8 +49,8 @@ theorem checkedLower (rows : List Row) (blocks : List (Block rows)) :
 theorem excludesAssignment (rows : List Row) (blocks : List (Block rows))
     (strict : total rows (fun r => weight r * r.bound) < total blocks (fun b => b.lower))
     (denominator : Int) (positive : 0 < denominator) (value : Nat → Int)
-    (box : ∀ c ∈ allColumns blocks, 0 ≤ value c.index ∧ value c.index ≤ denominator)
-    (bounds : ∀ r ∈ rows, total (allColumns blocks) (fun c => entry r c * value c.index) ≤
+    (box : ∀ c, c ∈ allColumns blocks → 0 ≤ value c.index ∧ value c.index ≤ denominator)
+    (bounds : ∀ r, r ∈ rows → total (allColumns blocks) (fun c => entry r c * value c.index) ≤
       denominator * r.bound) : False := by
   refine IntegerBoxCertificate.excludes rows (allColumns blocks) entry weight Row.bound
       ?_ ?_ denominator positive (fun c => value c.index) box bounds
