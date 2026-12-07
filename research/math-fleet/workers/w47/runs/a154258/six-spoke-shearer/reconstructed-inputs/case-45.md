@@ -1,0 +1,7 @@
+# A second independent odd-tuple improvement at budget 25
+
+For U = (7,17,19,23,29,31), choosing free coordinates (19,29,31) gives a positive survivor bound in every one of 70 odd orientations at 25 higher-support groups. This tuple was one of the twelve outstanding after the prior run17b frontier. The new independently certified (19,31) period-3534 prime reduces the upper bound from six distinct period factors to one; all local incidence caps for this single prime were independently enumerated. The worst admissible orientation gives 1,205,585,776 survivors out of 1,455,481,810,734 grid points. All 70 orientation scenarios have access to loss row [0]. The alternative [1] and [2] rows have negative lower estimates and are unnecessary for this conclusion.
+
+For each of the three possible loss rows, the signed matching expansion with sorted complementary-triple increments and the vertex-deletion recurrence with a separate budget dynamic program return the same minimum over 32,768 pair allocation vertices. Each algorithm checked 98,304 endpoint problems. The orientation union uses the committed eleven singleton orientation tables.
+
+From 24/28 even at 24 and 20/28 odd at 25, this contributes one previously outstanding odd case, making **45/56** across the two next-level budgets. The event model assumes the established six-component squarefree split-period hypotheses. Both the pointwise prime-plus-Fibonacci assertion and its general Lean theorem remain open.
