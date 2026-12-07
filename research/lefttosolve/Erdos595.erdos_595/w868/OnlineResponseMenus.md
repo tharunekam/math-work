@@ -1,0 +1,29 @@
+# How many response vectors can an online triangle painter need?
+
+This is a restriction on candidate strategies for Erdős 595. It already applies to an class of individually two-layer-coverable plays. It does not prove that every online rule fails.
+
+## Menus on the actual incident edges
+
+Let $I$ be any linearly ordered set. At index $j$ a rule outputs a natural-number colour for each revealed edge $ij$, $i<j$. Fix a family $M_j$ of functions $I_{<j}\to\mathbb N$ before the play. Being a menu for the rule means that in each allowed play there is a single $f\in M_j$ agreeing with the output on **all actual earlier neighbours** of $j$. There is no restriction on its values at nonneighbours. The selection of $f$ may use the entire revealed history. Empty menus can be padded with the zero function if necessary.
+
+The test plays used below are formed from a triangle-free graph $U$ on a subset of the indices, one private earlier vertex $a_b<b$ for each $b\in U$, and isolated unused indices. Add $a_b b$ and $a_b k$ whenever $b<k$ and $bk\in E(U)$. Use no other edges. All triangles are exactly $a_b,b,k$ for these same pairs $b<k$: the private vertices are independent and the old neighbours of $b$ are independent in $U$. Distinct triangles belonging to a fixed $b$ share the spine $a_b b$; books for different indices $b$ share no edges. All neighbourhoods are bipartite. The old edges form one triangle-free layer and all edges meeting a private vertex form another, bipartite, layer.
+
+**Menu bound.** Suppose an infinite cardinal $\rho$ bounds the number of distinct word profiles of the following form, for $i<j$:
+$$
+(f(i): f\text{ in the fixed enumeration of } M_j).
+$$
+Enumerations at different vertices need a common indexing set, or distinct lengths can be included in the profile. If $|I|>2^\rho$, no rule with these menus avoids monochromatic triangles on all the test plays above. Thus menus of size at most an infinite $\mu$ fail on $|I|>2^{\aleph_0^\mu}=2^{2^\mu}$. Arbitrarily large **finite** menus, with no uniform finite bound, fail already above $2^{\aleph_0}$, since finite natural-number words form a countable set.
+
+**Proof.** Colour each unordered pair $\{i,j\}$, $i<j$, by the word above. The Erdős–Rado pair relation $(2^\rho)^+\to(\rho^+)^2_\rho$ gives a homogeneous uncountable set $T$. Consequently, for every $j\in T$ each single vector $f\in M_j$ is constant across *all* earlier points of $T$. Nothing says that a rule must choose the same vector at two different stages. For the finite-menu case, the exact countable-colour partition theorem used here has also been checked in the ordinary Lean module [CountablePairPartition.lean](https://github.com/tharunekam/math-work/blob/66bd882f47b9b666c56a495701d7a7dbf7c9696e/research/math-fleet/workers/w868/experiments/CountablePairPartition.lean). For arbitrary infinite $\rho$, the general partition theorem is from [P. Erdős and R. Rado, *A partition calculus in set theory*, Bull. Amer. Math. Soc. 62 (1956), 427–489](https://www.renyi.hu/~p_erdos/1956-02.pdf).
+
+Choose $\aleph_1$ disjoint two-element subsets of $T$. In each pair call the smaller point $a_b$, the larger point $b$. On the larger points put a triangle-free graph $U$ of size and vertex chromatic number $\aleph_1$. This is the ZFC theorem explicitly proved, without CH, in [P. Erdős and R. Rado, *A construction of graphs without triangles having pre-assigned order and chromatic number*, J. London Math. Soc. 35 (1960), 445–448](https://www.renyi.hu/~p_erdos/1960-01.pdf). An elementary ordinal-triple proof of this very instance is also given in the worker's [ContinuumFixedRim.md](https://github.com/tharunekam/math-work/blob/2e87cf7a46dc70ad126921b4707c949ee7858119/research/lefttosolve/Erdos595.erdos_595/w868/ContinuumFixedRim.md). Form the indicated test play. It is valid for every linear order on $I$; no least point or uncountable increasing subsequence of $T$ is needed.
+
+Let $d(b)$ be the actual colour of $a_b b$. For $b<k$ adjacent in $U$, the neighbours $a_b,b,a_k$ all precede $k$ in $T$. The vector selected at $k$ gives the *same* value $d(k)$ on all three. Hence $a_b,b,k$ has colours $d(b),d(k),d(k)$. Avoiding monochromatic triangles implies $d(b)\ne d(k)$ on every edge of $U$, contradicting its uncountable vertex chromatic number.
+
+## Sharp boundary for finite menus and a large family of expensive stages
+
+At or below the continuum choose distinct binary tags for all indices and colour each pair by the first coordinate on which the tags differ. This fixed assignment has no monochromatic triangle and gives one vector per row. Hence **finite menus suffice on every test play if and only if the index set has cardinal at most the continuum**. No matching upper bound is asserted for infinite menus.
+
+The estimates apply inside any fixed subset $A\subseteq I$, by leaving the other indices isolated and restricting all proposed vectors to earlier points of $A$. In particular, if a fixed family of menus works everywhere, the set of stages with menu size at most an infinite $\mu$ has size at most $2^{2^\mu}$; the set of finite-menu stages has size at most the continuum. These are bounds on stages of a *single* rule and its assigned menus, not merely lower bounds on a worst-case strategy.
+
+For example, let $\sigma=\beth_\omega$ and $|I|=\sigma^+$. For each infinite $\mu<\sigma$, one has $2^{2^\mu}<\sigma$. There are at most $\sigma$ cardinals below $\sigma$. Taking their union and the finite-menu stages shows that **all but at most $\sigma$ stages require at least $\sigma$ candidate vectors** in any such menu presentation. This is an unconditional necessary complexity bound. Unrestricted rules may have as many as $2^{|I_{<j}|}$ on an infinite domain; the argument places no universal bound on their repertoire and does not settle the original problem.
