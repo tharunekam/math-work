@@ -4,9 +4,12 @@ import Mathlib
 
 namespace Erdos132.QuadraticPalette
 open Erdos132.PlanarGram
+set_option maxHeartbeats 2000000
 
 noncomputable def root : {r : ℝ // r*r=((3:ℤ):ℝ)} :=
-  ⟨Real.sqrt 3,by norm_num [←pow_two,Real.sq_sqrt (by norm_num : (0:ℝ)≤3)]⟩
+  ⟨Real.sqrt 3,by
+    change Real.sqrt 3*Real.sqrt 3=(3:ℝ)
+    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ)≤3)]⟩
 
 noncomputable def ev : K →+* ℝ := Zsqrtd.lift root
 

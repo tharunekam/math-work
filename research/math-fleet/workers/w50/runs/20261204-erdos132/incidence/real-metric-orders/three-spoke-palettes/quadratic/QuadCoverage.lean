@@ -1,13 +1,7 @@
-import QuadProfile
+import QuadRelations
 import Mathlib
 
 namespace Erdos132.QuadraticPalette
-
-def Frame.hit_symm (f : Frame) (p q : Profile) : f.hit p q = f.hit q p := by
-  have he : f.pair p q = f.pair q p := by
-    unfold Frame.pair Frame.form
-    split <;> ring
-  simp only [Frame.hit, he]
 
 variable {α : Type*}
 
@@ -48,9 +42,6 @@ theorem search_sound (adj hit : α → α → Bool) (fuel : ℕ)
 open Finset
 
 variable [DecidableEq α]
-
-def ordered (hit : α → α → Bool) (C : Finset α) : ℕ :=
-  (C.offDiag.filter (fun e => hit e.1 e.2=true)).card
 
 private theorem add_vertex (hit : α → α → Bool) (sym : ∀ p q, hit p q=hit q p) (p : α) (chosen : List α) :
     ordered hit (p::chosen).toFinset ≤ ordered hit chosen.toFinset +
@@ -107,7 +98,7 @@ theorem checked_subset (f : Frame) (nonzero : f.den≠0) (ok : f.check=true)
     ordered f.hit C ≤ 2*C.card := by
   classical
   let wanted := (f.pool.filter (fun p => decide (p∈C))).dedup
-  have sub : wanted.Sublist f.pool := (List.dedup_sublist _).trans (List.filter_sublist ..)
+  have sub : wanted.Sublist f.pool := (List.dedup_sublist _).trans List.filter_sublist
   have hm (p : Profile) : p∈wanted ↔ p∈C := by
     change p∈(f.pool.filter _).dedup ↔ _
     simp only [List.mem_dedup,List.mem_filter,decide_eq_true_eq]
@@ -129,6 +120,12 @@ theorem checked_subset (f : Frame) (nonzero : f.den≠0) (ok : f.check=true)
   simp only [List.append_nil,eq,List.toFinset_nil,zero,zero_add] at cmp
   simp only [List.length_nil,zero_add] at h
   omega
+
+theorem budget_of_search {d : K} (grade : checked d=true) : TargetBudget d := by
+  obtain ⟨one,two⟩ := Bool.and_eq_true.mp grade
+  refine ⟨fun nz => checked_subset _ nz one, ?_⟩
+  intro e he m hm nz
+  exact checked_subset _ nz (List.all_eq_true.mp (List.all_eq_true.mp two e he) m hm)
 
 #print axioms checked_subset
 end Erdos132.QuadraticPalette

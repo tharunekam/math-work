@@ -1,0 +1,82 @@
+name: W50 quadratic lengths from three incident spokes
+on:
+  push:
+    branches: ['research/w50-rational-gram-anchors-20261205']
+    paths:
+      - '.github/workflows/w50-quadratic-three-neighbours.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: installer
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 96aecbbb4cfe71cce54ae170b948154623fef2b6
+          path: geometric
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ThirdGradeKernel.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Check both quadratic edge-frequency bounds on canonical Euclidean pairMultiplicity
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=installer/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git -C evidence rev-parse HEAD
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/quadratic/*.lean .
+          cp ../geometric/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean .
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          sha256sum OMAStatements/S_erdos_132.lean PlanarGram.lean Quad*.lean
+          lake exe cache get
+          export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
+          failed=0
+          for m in OMAStatements/S_erdos_132 PlanarGram QuadProfile QuadRelations QuadMetric QuadAnchors QuadCharge QuadOrientation QuadLocal QuadLocalCharge; do
+            if lean -o "$m.olean" "$m.lean" 2>&1 | tee "$(basename "$m").log"; then
+              echo "$m exit=0"
+            else
+              echo "$m exit=1"; failed=1
+            fi
+          done
+          if grep -E 'warning:|error:|sorryAx' Quad*.log; then failed=1; fi
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quadratic-three-neighbours-stock-lean
+          path: formal/*.log

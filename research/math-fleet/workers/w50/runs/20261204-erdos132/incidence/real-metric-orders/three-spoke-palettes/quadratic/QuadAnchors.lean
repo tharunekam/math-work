@@ -1,4 +1,4 @@
-import QuadCoverage
+import QuadRelations
 import QuadMetric
 
 namespace Erdos132.QuadraticPalette
@@ -9,7 +9,7 @@ def HasPalette (A : Finset Plane) : Prop :=
 
 /-- The search counts each physical ordered pair by its two profile labels. -/
 theorem from_profiles (A : Finset Plane) (f : Frame) (nonzero : f.den≠0)
-    (grade : f.check=true) (code : Plane→Profile)
+    (budget : f.Budget) (code : Plane→Profile)
     (represented : ∀ x∈A, code x∈f.pool)
     (pair : ∀ x∈A, ∀ y∈A, ev (f.pair (code x) (code y))=ev f.den*scaled x y)
     (values : HasPalette A) :
@@ -39,7 +39,7 @@ theorem from_profiles (A : Finset Plane) (f : Frame) (nonzero : f.den≠0)
     refine List.any_eq_true.mpr ⟨d,hd,decide_eq_true (ev_inj ?_)⟩
     rw [map_mul,←eq]
     exact pair x hx y hy
-  have bound := checked_subset f nonzero grade C subset cl
+  have bound := budget nonzero C subset cl
   have hcard : C.card=A.card := card_image_of_injOn inj
   rw [←hcard]
   refine le_trans ?_ bound
@@ -60,7 +60,7 @@ theorem anchored (A : Finset Plane) (values : HasPalette A) (a b c : Plane)
     (ha : a∈A) (hb : b∈A) (hc : c∈A) (f : Frame)
     (hd : ev f.d=scaled a b) (he : ev f.e=scaled a c) (hm : ev f.m=scaled b c)
     (line : f.line=true → c=a ∧ ∀x∈A, gram a b x=0)
-    (nonzero : f.den≠0) (grade : f.check=true) :
+    (nonzero : f.den≠0) (budget : f.Budget) :
     (A.offDiag.filter (fun e => scaled e.1 e.2=ev f.d)).card≤2*A.card := by
   classical
   have known (x : Plane) (hx : x∈A) (y : Plane) (hy : y∈A) :
@@ -93,7 +93,7 @@ theorem anchored (A : Finset Plane) (values : HasPalette A) (a b c : Plane)
         map_ofNat,u x hx,u y hy,hd] using (line_identity a b x y (hline x hx) (hline y hy))
   have ua : f.U (code a)=0 := ev_inj ((u a ha).trans ((coord_origin a b).trans ev.map_zero.symm))
   have va : f.V (code a)=0 := ev_inj ((v a ha).trans ((coord_origin a c).trans ev.map_zero.symm))
-  apply from_profiles A f nonzero grade code _ pair values
+  apply from_profiles A f nonzero budget code _ pair values
   intro x hx
   have norm : f.form (f.U (code x)) (f.V (code x))=f.den*(code x).1 := by
     apply ev_inj
