@@ -38,7 +38,7 @@ the ether on its entire western half at every tick. -/
 theorem background_left (tail : Int → Bool) (t : Nat) (x : Int) (hx : x ≤ 0) :
     whole (background tail) t x = etherZ 2 x t := by
   have start (j : Int) (hj : j ≤ 21) : whole (background tail) 0 j = initRow 2 0 j := by
-    simp only [whole, background, if_pos hj]
+    simp only [whole, background, ite_eq_left hj]
   by_cases late : 8 ≤ t
   · have pinned := pinned_of_check_tail (M := 21) entry_2_0 (by decide)
       (whole_rule (background tail)) start t late
@@ -75,7 +75,7 @@ private theorem absent_black (q : Nat) (tail : Int → Bool) :
     background tail (omitted q) = true := by
   have neg : omitted q < 0 := by unfold omitted; omega
   have rem : (omitted q + (2:Int)) % 7 = 2 := by unfold omitted; omega
-  simp only [background, if_pos (show omitted q ≤ 21 by omega), initRow, if_pos neg,
+  simp only [background, ite_eq_left (show omitted q ≤ 21 by omega), initRow, ite_eq_left neg,
     etherZ, rem]
   decide
 
@@ -84,10 +84,10 @@ private theorem arrives (q : Nat) (tail : Int → Bool) (t : Nat) :
       ∀ x, omitted q+t < x → whole (initial q tail) t x = whole (background tail) t x := by
   apply front (whole_rule _) (whole_rule _)
   · change initial q tail (omitted q) ≠ background tail (omitted q)
-    rw [absent_black, initial, if_neg (by omega)]
+    rw [absent_black, initial, ite_eq_right (by omega)]
     decide
   · intro x hx
-    exact if_pos hx
+    exact ite_eq_left hx
 
 /-- Simultaneous exact first differing time at every site from the omitted
 particle through the last black cell, for every western truncation length. -/
@@ -142,7 +142,7 @@ theorem support (q : Nat) (x : Int) :
   by_cases hleft : omitted q < x
   · by_cases hwest : x < 0
     · have hz : x ≤ 21 := by omega
-      simp only [initial, if_pos hleft, background, if_pos hz, initRow, if_pos hwest,
+      simp only [initial, ite_eq_left hleft, background, ite_eq_left hz, initRow, ite_eq_left hwest,
         ether_black, decide_eq_true_eq]
       unfold omitted at hleft
       constructor
