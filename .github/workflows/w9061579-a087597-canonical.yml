@@ -1,0 +1,115 @@
+name: Check A087597 canonical chain classification
+
+on:
+  push:
+    branches: [research/math-fleet/w9061579]
+    paths:
+      - .github/workflows/w9061579-a087597-canonical.yml
+      - research/math-fleet/workers/w9061579/blocks/ChainClassification.lean
+      - research/math-fleet/workers/w9061579/blocks/CanonicalChains.lean
+      - research/math-fleet/workers/w9061579/blocks/check_canonical_chains.py
+      - research/math-fleet/workers/w9061579/Prefix.lean
+      - research/math-fleet/workers/w9061579/Consecutive.lean
+permissions:
+  contents: read
+
+jobs:
+  canonical:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061579'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      WORKER: research/math-fleet/workers/w9061579
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Initialize evidence
+        run: |
+          mkdir results
+          echo "$GITHUB_SHA" > results/research-commit.txt
+          date -u +%FT%TZ > results/start-utc.txt
+
+      - name: Check out the triggering proof modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061579/Prefix.lean
+            /research/math-fleet/workers/w9061579/Consecutive.lean
+            /research/math-fleet/workers/w9061579/blocks/
+
+      - name: Fetch the official catalog statement at its pinned upstream commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 997928d93fc1e23fe4f786e20b162f2d22330dcb
+          path: upstream
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a087597.lean
+            /data/catalog.json
+
+      - name: Check out the verified elan bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
+      - name: Check out pinned FormalConjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Bind the compiler and all package revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C upstream rev-parse HEAD)" = 997928d93fc1e23fe4f786e20b162f2d22330dcb
+          test "$(git -C upstream rev-parse HEAD:statements/oeis-a087597.lean)" = f52fb8fdafb9e832bf15f6914680f987e572d1da
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          sha256sum --check <<EOF
+          a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  runtime/$INSTALLER
+          c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json
+          e2243da71d74f9d226d6259c76ccd6c236c9097fdce10708809a3e718b75855c  upstream/statements/oeis-a087597.lean
+          EOF
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "runtime/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          (cd formal && lean --githash) | tee results/lean-commit.txt
+          grep -Fxq '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-commit.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+
+      - name: Build the helper modules and check the canonical theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -I "evidence/$WORKER/blocks/check_canonical_chains.py" "$PWD/formal" "$PWD/upstream" "$PWD/results"
+
+      - name: Archive complete compiler output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061579-canonical-chains-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
