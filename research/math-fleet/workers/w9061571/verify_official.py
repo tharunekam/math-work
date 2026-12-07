@@ -21,27 +21,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("sha256")
-    parser.add_argument("role", choices=["initial", "fork"])
+    parser.add_argument("check", help="Exact named entry in official-checks.json")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
-    manifest = json.loads((directory / "certificate/fork-check.json").read_bytes())
-    source = (directory / "certificate" / manifest["path"]).read_bytes()
-    roles = {
-        "initial": {
-            "worker": "f4cb88d43d0261088c60980e4e860282d2104649",
-            "base": "30300bd2b2327458abd89fad15dd6a64901bae42",
-            "run": 47738685738,
-            "job": 146364623815,
-        },
-        "fork": {
-            "worker": "20133b5ff2eee3c21f71a8f2b48334f32272acad",
-            "base": manifest["base"],
-            "run": 47739026057,
-            "job": 146365689709,
-        },
-    }
-    pin = roles[args.role]
+    pins = json.loads((directory / "official-checks.json").read_bytes())
+    pin = pins[args.check]
+    role = pin["role"]
+    require(role in ("initial", "fork"), "Unknown checker role")
+    manifest = json.loads((directory / pin["manifest"]).read_bytes())
+    source = (directory / pin["source"]).read_bytes()
     require(digest(args.archive.read_bytes()) == args.sha256, "Artifact digest mismatch")
     require(digest(source) == manifest["source_sha256"], "Submission digest mismatch")
     source_git = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
@@ -67,7 +56,7 @@ def main():
     require(inputs["canonical_base"] == pin["base"], "Unexpected upstream base")
     require(inputs["file"] == manifest["path"], "Unexpected submission path")
     require(inputs["parent_git"] == manifest["parent_blob"], "Unexpected registered prerequisite")
-    if args.role == "initial":
+    if role == "initial":
         numeric = json.loads(files["numeric-receipt.json"])
         require(numeric["source_git"] == source_git, "Worker source object mismatch")
         require(numeric["source_sha256"] == digest(source), "Worker source digest mismatch")
@@ -130,7 +119,7 @@ def main():
         **expected,
         "worker_commit": pin["worker"],
         "base": pin["base"],
-        "fork": manifest["head"] if args.role == "fork" else None,
+        "fork": manifest["head"] if role == "fork" else None,
         "run": pin["run"],
         "job": pin["job"],
         "source_git": source_git,

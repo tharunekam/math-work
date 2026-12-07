@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 30300bd2b2327458abd89fad15dd6a64901bae42
+          ref: 52a5bf97b57f004e2716fd7df4de65bde0ef7c5b
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git -C canonical rev-parse HEAD)" = "30300bd2b2327458abd89fad15dd6a64901bae42"
+          test "$(git -C canonical rev-parse HEAD)" = "52a5bf97b57f004e2716fd7df4de65bde0ef7c5b"
           test "$(git -C canonical rev-parse HEAD:reductions/${TARGET%.*}.lean)" = "$PARENT_BLOB"
           test "$(git -C canonical rev-parse HEAD:statements/oeis-a262982.lean)" = "2b930e12349c45f4e0aa099c7d71aa182732bb2b"
           test "$(git -C canonical rev-parse HEAD:proofs/$TARGET.lean 2>/dev/null || true)" != "$(git -C evidence rev-parse HEAD:$WORKER/certificate/proofs/$TARGET.lean)"
@@ -59,7 +59,7 @@ jobs:
           mkdir -p result canonical/proofs
           cp "$src" "canonical/$item"
           cp "$meta" result/numeric-receipt.json
-          jq -n --arg worker "$GITHUB_SHA" --arg base "30300bd2b2327458abd89fad15dd6a64901bae42" --arg file "$item" --arg parent "$PARENT_BLOB" '{worker_commit:$worker,canonical_base:$base,file:$file,parent_git:$parent}' >result/input.json
+          jq -n --arg worker "$GITHUB_SHA" --arg base "52a5bf97b57f004e2716fd7df4de65bde0ef7c5b" --arg file "$item" --arg parent "$PARENT_BLOB" '{worker_commit:$worker,canonical_base:$base,file:$file,parent_git:$parent}' >result/input.json
           echo "ITEM=$item" >> "$GITHUB_ENV"
           echo "EXPECTED=OMA.R_oeis_a262982_R2.H1" >> "$GITHUB_ENV"
           echo "THEOREM=OMA.solution" >> "$GITHUB_ENV"

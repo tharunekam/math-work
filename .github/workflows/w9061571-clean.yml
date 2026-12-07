@@ -42,8 +42,8 @@ jobs:
               assert re.fullmatch(r"[0-9a-f]{40}", m[key]), key
           assert re.fullmatch(r"[0-9a-f]{64}", m["source_sha256"])
           assert m["path"] == "proofs/" + os.environ["TARGET"] + ".lean"
-          assert m["source_blob"] == "ae93b1d98ef14e83f952a4baed3f4378f13dd78a"
-          assert m["source_sha256"] == "245d3d292afbb5b88ba9eb79b2ac4863ddccbd845c1d326d70d087c976435c8e"
+          assert m["source_blob"] == "d0b864c5c151f98f47c9157d6e9629d2f0e6b6c8"
+          assert m["source_sha256"] == "6fabe5e3da35ec3b96fb4319008e141110b29b1317ee40448bf03a454aa6842f"
           assert m["parent_blob"] == os.environ["PARENT_BLOB"]
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               for key in ("base", "head"):
@@ -95,7 +95,7 @@ jobs:
           test "$(git -C canonical ls-tree HEAD -- "$item" | cut -f1)" = "100644 blob $(jq -r .source_blob "$meta")"
           test "$(git -C canonical hash-object "$item")" = "$(jq -r .source_blob "$meta")"
           test "$(sha256sum "canonical/$item" | cut -d' ' -f1)" = "$(jq -r .source_sha256 "$meta")"
-          test "$(wc -c < "canonical/$item")" = 272926
+          test "$(wc -c < "canonical/$item")" = 279748
           test "$(wc -c < "canonical/$item")" -le 524288
           jq -e --arg pin "$FORMAL" '.meta.upstreamCommit == $pin' canonical/data/catalog.json >/dev/null
           mkdir -p result
