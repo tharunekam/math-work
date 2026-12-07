@@ -62,6 +62,9 @@ def selected_sources(workspace, mode):
     if mode == "outer61-proper":
         return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
                 (workspace / "work", "fallback/prime61-divisors", "proofs/" + FIRST + ".H2.lean")]
+    if mode == "outer61-subset":
+        return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+                (workspace / "work", "fallback/separate-rows/subset-pruning", "proofs/" + FIRST + ".H2.lean")]
     if mode == "outer61-paged":
         return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
                 (workspace / "work", "fallback/separate-rows/paged", "proofs/" + FIRST + ".H2.lean")]
@@ -130,7 +133,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "outer61-subset", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -175,7 +178,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "outer61-subset"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -200,6 +203,8 @@ def stage(workspace):
     inventory = []
     for repo, folder, name in selected_sources(workspace, mode):
         source_path = SOURCE_ROOT + "/" + folder + "/" + name
+        if mode == "outer61-subset" and name.startswith("proofs/"):
+            source_path = SOURCE_ROOT + "/" + folder + "/Subset61.lean"
         data = (repo / source_path).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
@@ -245,6 +250,12 @@ def stage(workspace):
                 "b78183e1817d0943912cf2ad532e1005a85e429323ddac29ac1297a39d92bea4", 144048,
             ):
                 raise ValueError("The independently reconstructed prime61 divisor proof differs")
+        if mode == "outer61-subset" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != (
+                "1018955de219b5e505dde4a9f782dcdc01ff3a71",
+                "2b09476db38312d3d2919c0f444b5205c4c10165fa9211e4e1a46447f8440d52", 457494,
+            ):
+                raise ValueError("The registered subset-scanning candidate differs from its repaired source")
         if mode == "outer61-paged" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("6092b16879326a6df120e2dbe0f62380671afe56", "85c064d918e326ef6c19f0a4c62282d086440267ad3896b87d65fb69ae8c43bd", 452838):
                 raise ValueError("The paged data or bounded-doubling prime61 proof differs")

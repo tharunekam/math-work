@@ -1020,6 +1020,20 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
           timeout 1200 lake build 'FormalConjectures.ErdosProblems.«1052»' > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean
+      - name: Check the corrected two-row subset pilot and all five kernel axiom lists
+        if: env.MODE == 'outer61-subset'
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="$GITHUB_WORKSPACE/work/research/math-fleet/workers/w406/positive/fallback/separate-rows/subset-pruning/SubsetPilot.lean"
+          printf '%s  %s\n' b85caae1da95277efab2cd9ce5da7b4c83ddf322799fcb8d80418dd6af3499c9 "$probe" | sha256sum --check
+          cd formal
+          timeout -k 10 300 lake env lean -DwarningAsError=true "$probe" > ../results/subset-pilot.log 2>&1 || { cat ../results/subset-pilot.log; exit 1; }
+          cat ../results/subset-pilot.log
+          if grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|warning:|error:' ../results/subset-pilot.log; then exit 1; fi
+          for name in covered_scan specials_ok prices_ok edges_ok allRows; do
+            grep -F "$name' depends on axioms:" ../results/subset-pilot.log > /dev/null
+          done
       - name: Record the seventeen literal positive evaluator checks under the same Mathlib
         if: env.MODE == 'compact-cuts'
         shell: bash
@@ -1370,6 +1384,28 @@ jobs:
     env:
       MODE: ${{ contains(github.event.head_commit.message, '[outer61-paged]') && 'outer61-paged' || 'outer61-rows' }}
       BASE: b9a7a7d8de5b763686d753e336ac5542892b3225
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: *w406_bounded_steps
+
+  bounded_outer61_subset:
+    permissions:
+      contents: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[outer61-subset]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-bounded-outer61-subset
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      MODE: outer61-subset
+      BASE: b10fc742a331659b20d2ea250fd9f7ac866733b7
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean
