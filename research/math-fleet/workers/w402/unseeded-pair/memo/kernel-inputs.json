@@ -116,5 +116,129 @@
       "Init"
     ],
     "exports": []
+  },
+  "EndpointMasks": {
+    "path": "physical-replay/EndpointMasks.lean",
+    "sha256": "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34",
+    "imports": [
+      "Init"
+    ],
+    "exports": [
+      "W402.EndpointMasks.member_unionMasks",
+      "W402.EndpointMasks.endpoints_iff"
+    ]
+  },
+  "TargetPruning": {
+    "path": "unseeded-pair/memo/TargetPruning.lean",
+    "sha256": "bd061564979f9c76e5fbfce54ad9b45d5983a21497299c682529f95e79f0e98e",
+    "imports": [
+      "EndpointMasks"
+    ],
+    "exports": [
+      "W402.EndpointMasks.eraseTarget_bit",
+      "W402.EndpointMasks.prune_keeps",
+      "W402.EndpointMasks.prune_removed",
+      "W402.EndpointMasks.pruneCycles_keeps",
+      "W402.EndpointMasks.pruneCycles_removed"
+    ]
+  },
+  "PruningRows": {
+    "path": "unseeded-pair/memo/calibration/PruningRows.lean",
+    "sha256": "ea160c62d7303213c3c368c97b37ab65d334f435bebdf677f90945812bcc1edf",
+    "imports": [
+      "TargetPruning"
+    ],
+    "exports": [
+      "W402.PruningRows.cached_eq",
+      "W402.PruningRows.pruning_eq"
+    ]
+  },
+  "PruningDirect00": {
+    "path": "unseeded-pair/memo/calibration/PruningDirect00.lean",
+    "sha256": "10651ce3b651cbf06c14e1daa0c876eb014f4368ef22e0f59e6a71c96a274991",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningDirect00.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningCached00": {
+    "path": "unseeded-pair/memo/calibration/PruningCached00.lean",
+    "sha256": "e28c0d2ace957d160dae8d57b7782338c0a0a6667f69fe171aecbcb2432aeec9",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningCached00.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningDirect01": {
+    "path": "unseeded-pair/memo/calibration/PruningDirect01.lean",
+    "sha256": "10e346b614b12b7d0da7e37fdf524783938dd73405cb1ad1a52f90ddbb35d287",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningDirect01.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningCached01": {
+    "path": "unseeded-pair/memo/calibration/PruningCached01.lean",
+    "sha256": "cee53da90517791d49a77371a75deac0970ea671d76fd814f2e699bbe6dd166e",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningCached01.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningDirect02": {
+    "path": "unseeded-pair/memo/calibration/PruningDirect02.lean",
+    "sha256": "c19fe0e41096b49d1116a9040d017ca887dd267fd6cc8bce8bada403cfc7a91c",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningDirect02.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningCached02": {
+    "path": "unseeded-pair/memo/calibration/PruningCached02.lean",
+    "sha256": "47b1435764c671815cf9079c15580faf1e8259e2cf8df1911f1d095ccdbdf7c2",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningCached02.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningDirect03": {
+    "path": "unseeded-pair/memo/calibration/PruningDirect03.lean",
+    "sha256": "951167b09f8f844305ae972e523d6f55f4129a614dac5720e42d2914550c2f85",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningDirect03.checked"
+    ],
+    "timeout_seconds": 180
+  },
+  "PruningCached03": {
+    "path": "unseeded-pair/memo/calibration/PruningCached03.lean",
+    "sha256": "2335c20fda3882af9a502fd4ff83418b21b8d808fa6b360f2c79bfd09900614c",
+    "imports": [
+      "PruningRows"
+    ],
+    "exports": [
+      "W402.PruningCalibration.PruningCached03.checked"
+    ],
+    "timeout_seconds": 180
   }
 }

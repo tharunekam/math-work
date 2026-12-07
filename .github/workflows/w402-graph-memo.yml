@@ -8,10 +8,11 @@ on:
       - 'research/math-fleet/workers/w402/unseeded-pair/memo/stage.py'
 permissions:
   contents: read
+  actions: read
 jobs:
   check:
     runs-on: ubuntu-slim
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,6 +39,12 @@ jobs:
           set -eu
           python3 research/math-fleet/workers/w402/unseeded-pair/memo/stage.py stage
           python3 stage/local-balls/verify_modules.py "$(command -v lean)" graph-receipts
+      - name: Recover the original accepted geometry sources and rejected compiler streams
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w402/unseeded-pair/memo/calibration/recover_geometry3.py graph-receipts/original-geometry3
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
