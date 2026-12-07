@@ -31,7 +31,7 @@ def module_body(text):
                     before = first
             result[before:before] = [f'set_option {k} {v} in' for k,v in options.items()]
         result.append(line)
-    return '\n'.join(result).strip()
+    return '\n'.join(result).replace('/-!', '/-').strip()
 
 
 def build(bundle, output):
@@ -46,6 +46,15 @@ def build(bundle, output):
     texts['TableCompletion'] = tables[:tables.index('/-- The witnesses')].replace('import RegisteredColoring','import OrbitInduction') + '\nend EFL11.CodeBridge\n'
     old = texts['IntersectCompletion']
     texts['IntersectCompletion'] = 'import TableCompletion\nnamespace EFL11.Intersecting\nopen E19Enum EFL11.Cyclic EFL11.CodeBridge EFL11.PaletteCheck\n' + old[old.index('private theorem relabel_identity'):old.index('def inTable')] + '\nend EFL11.Intersecting\n'
+    # The stock checker uses its default recursion budget and elaborates the
+    # flattened numeral identities directly. Preserve each needed fact explicitly.
+    for name in ('private theorem member_bit', 'theorem disjoint_of_apart'):
+        texts['M2Semantics'] = texts['M2Semantics'].replace(name, 'set_option maxRecDepth 200000 in\nset_option maxHeartbeats 3000000 in\n'+name)
+    for width, word, mask in [(11,'base',2047),(121,'edge',2**121-1)]:
+        source = f'have eqn := E19Limb.expand_get {width} {word} i (List.mem_range.mp hi)\n  simpa only [eqn]'
+        target = f'have eqn := E19Limb.expand_get {width} {word} i (List.mem_range.mp hi)\n  have maskEq : (2:Nat)^{width} - 1 = {mask} := by decide +kernel\n  simpa only [eqn,maskEq]'
+        assert source in texts['E19LimbBridge']
+        texts['E19LimbBridge'] = texts['E19LimbBridge'].replace(source,target)
     texts['M2PaletteCompact'] = (bundle/'M2PaletteCompact.lean').read_text()
     geo = root/'matching-two'/'movable'
     texts['GeoNumerical'] = 'import M2Core\n' + (geo/'GeoNumerical.lean.inc').read_text()

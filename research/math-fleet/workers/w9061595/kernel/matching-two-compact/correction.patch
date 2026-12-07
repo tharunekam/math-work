@@ -1,0 +1,29 @@
+--- Proof.lean
++++ Proof.lean
+@@ -17,3 +17,3 @@
+ section
+-/-! Public point and triangle codes for the eleven-point rank-three coloring certificate. -/
++/- Public point and triangle codes for the eleven-point rank-three coloring certificate. -/
+ namespace E19Enum
+@@ -1048,2 +1048,4 @@
+ 
++set_option maxRecDepth 200000 in
++set_option maxHeartbeats 3000000 in
+ private theorem member_bit {i : Nat} (hi : i < 165) {v : Point} (h : v ∈ decodeBlock i) :
+@@ -1060,2 +1062,4 @@
+ 
++set_option maxRecDepth 200000 in
++set_option maxHeartbeats 3000000 in
+ theorem disjoint_of_apart {a b : Nat} (ha : a < 165) (hb : b < 165)
+@@ -3156,3 +3160,4 @@
+   have eqn := E19Limb.expand_get 11 base i (List.mem_range.mp hi)
+-  simpa only [eqn] using (List.all_eq_true.mp h i hi)
++  have maskEq : (2:Nat)^11 - 1 = 2047 := by decide +kernel
++  simpa only [eqn,maskEq] using (List.all_eq_true.mp h i hi)
+ 
+@@ -3163,3 +3168,4 @@
+   have eqn := E19Limb.expand_get 121 edge i (List.mem_range.mp hi)
+-  simpa only [eqn] using (List.all_eq_true.mp h i hi)
++  have maskEq : (2:Nat)^121 - 1 = 2658455991569831745807614120560689151 := by decide +kernel
++  simpa only [eqn,maskEq] using (List.all_eq_true.mp h i hi)
+ 

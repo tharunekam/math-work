@@ -15,7 +15,7 @@ pairs and compatible colors for its triple blocks.
 
 /- EnumCodes -/
 section
-/-! Public point and triangle codes for the eleven-point rank-three coloring certificate. -/
+/- Public point and triangle codes for the eleven-point rank-three coloring certificate. -/
 namespace E19Enum
 
 abbrev Triple := Nat × Nat × Nat
@@ -1046,6 +1046,8 @@ theorem noThree_relabel (p : Point ≃ Point) (P : Finset Block) (h : noThree P)
   obtain ⟨C0,c,rfl⟩ := Finset.mem_image.mp hC
   exact h ⟨A0,a,B0,b,C0,c,empty_back p ab,empty_back p ac,empty_back p bc⟩
 
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 3000000 in
 private theorem member_bit {i : Nat} (hi : i < 165) {v : Point} (h : v ∈ decodeBlock i) :
     (vmask i).testBit v.val = true := by
   rcases e : rawDecode i with ⟨a,b,c⟩
@@ -1058,6 +1060,8 @@ private theorem member_bit {i : Nat} (hi : i < 165) {v : Point} (h : v ∈ decod
   · exact marks.1.2
   · exact marks.2
 
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 3000000 in
 theorem disjoint_of_apart {a b : Nat} (ha : a < 165) (hb : b < 165)
     (ap : apart a b = true) : decodeBlock a ∩ decodeBlock b = ∅ := by
   apply Finset.not_nonempty_iff_eq_empty.mp
@@ -3154,14 +3158,16 @@ theorem limbUse_sound (base : Nat) (h : limbUseOK base = true) :
   apply List.all_eq_true.mpr
   intro i hi
   have eqn := E19Limb.expand_get 11 base i (List.mem_range.mp hi)
-  simpa only [eqn] using (List.all_eq_true.mp h i hi)
+  have maskEq : (2:Nat)^11 - 1 = 2047 := by decide +kernel
+  simpa only [eqn,maskEq] using (List.all_eq_true.mp h i hi)
 
 theorem limbEdge_sound (labels : List Nat) (edge : Nat) (h : limbEdgeOK labels edge = true) :
     edgeTableOK labels (E19Limb.expand 121 edge) = true := by
   apply List.all_eq_true.mpr
   intro i hi
   have eqn := E19Limb.expand_get 121 edge i (List.mem_range.mp hi)
-  simpa only [eqn] using (List.all_eq_true.mp h i hi)
+  have maskEq : (2:Nat)^121 - 1 = 2658455991569831745807614120560689151 := by decide +kernel
+  simpa only [eqn,maskEq] using (List.all_eq_true.mp h i hi)
 
 theorem limb_palette (base edge diag d sw cw : Nat) (labels : List Nat)
     (hu : limbUseOK base = true) (he : limbEdgeOK labels edge = true)
