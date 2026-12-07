@@ -1,7 +1,6 @@
 prelude
 import Init.Data.List.Count
 import Init.Data.List.Range
-import Init.Data.List.Sort.Basic
 import Init.Data.List.Lemmas
 import Init.ByCases
 import Init.NotationExtra
@@ -32,8 +31,12 @@ def listed : List (List Nat) :=
 def counts (word : List Nat) : List Nat :=
   (List.range 5).map fun colour => word.count colour
 
+private def insertCount (x : Nat) : List Nat → List Nat
+  | [] => [x]
+  | y::ys => if x ≤ y then x::y::ys else y::insertCount x ys
+
 def sortedCounts (word : List Nat) : List Nat :=
-  (counts word).mergeSort (fun a b => decide (a ≤ b))
+  (counts word).foldr insertCount []
 
 def capped (word : List Nat) : Prop := (counts word).all (fun m => decide (m ≤ 13)) = true
 
@@ -48,6 +51,8 @@ def valid (word : List Nat) : Bool :=
     (!(counts word).all (fun m => decide (m ≤ 13)) ||
       (s == [3,8,9,12,13] || s == [5,10,10,10,10] || s == [9,9,9,9,9]))
 
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 0 in
 theorem checked : listed.all valid = true := by decide +kernel
 
 theorem histogram_of_cap {word : List Nat} (hw : word ∈ listed) (hc : capped word) :
