@@ -20,7 +20,7 @@ theorem bounds (r : List Nat) : ∀x∈r,x≤origin r := by
     intro x hx
     rcases List.mem_cons.mp hx with rfl|hx
     · exact Nat.le_max_left _ _
-    · exact (ih x hx).trans (Nat.le_max_right _ _)
+    · exact Nat.le_trans (ih x hx) (Nat.le_max_right _ _)
 
 /-- The origin follows each new maximum. A lower candidate, possible only
 at an inconsistent starting order, reuses the generic exact search. -/
@@ -55,7 +55,7 @@ theorem empty_eq (deadline : Nat → Nat) (k depth : Nat) (row : List Nat) (m : 
         intro a ha
         rcases List.mem_cons.mp ha with rfl|ha
         · exact Nat.le_refl _
-        · exact (bound a ha).trans hx
+        · exact Nat.le_trans (bound a ha) hx
       rw [ih (depth+1) (x::row) x (MovingSignedGrid.advance s m x)
         (MovingSignedGrid.advance_matches s row m x hx valid bound) next]
     · simp [hx]

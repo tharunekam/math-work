@@ -15,6 +15,7 @@ structure Grid where
   K : Nat → Nat
   W : Nat → Nat
   T : Nat → Nat
+  rankCap : Nat → Nat := T
   G : Nat → Nat
   selection : Nat → Nat → Option Nat
   H : Nat
@@ -26,9 +27,9 @@ structure Grid where
   K_down : ∀j k,j≤k → k≤J → K k≤K j
   G_up : ∀j k,j≤k → k≤J → G j≤G k
   maximum : ∀j,j<J → (W j:Int)^4≤(maxFourth:Int)
-  fits : ∀j,j<J → ∀k,k<J → T j+T k≤top
-  selected : ∀j,j<J → ∀k,k<J → ∀u,selection j k=some u → u≤J ∧ T j+T k≤T u
-  cube : ∀j,(K j)^3=T j
+  fits : ∀j,j<J → ∀k,k<J → rankCap j+rankCap k≤top
+  selected : ∀j,j<J → ∀k,k<J → ∀u,selection j k=some u → u≤J ∧ rankCap j+rankCap k≤T u
+  cube : ∀j,(K j)^3=rankCap j
   quartic : CubicGeometricCertificate.quartic J K W=(Q:Int)
   norm : testNorm H J T G=(testCost:Int)
   lower : (lowSignal:Int)≤signal J K W G selection
@@ -43,8 +44,7 @@ private theorem square_mono (x y : Int) (pos : 0≤x) (le : x≤y) : x^2≤y^2 :
   have b : 0≤y := by omega
   have first := Int.mul_le_mul_of_nonneg_right le pos
   have second := Int.mul_le_mul_of_nonneg_left le b
-  simp only [Int.pow_succ,Int.pow_one]
-  exact Int.le_trans first second
+  simpa only [Int.pow_succ,Int.pow_zero,Int.one_mul] using (Int.le_trans first second)
 
 theorem strict (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
     (qpos : 0<q) (qp : q≤p) (scale : q*b≤p*a^3) (sep : g.Separates p q) :
@@ -61,10 +61,10 @@ theorem strict (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
     simpa only [cast_pow,cast_mul] using h
   have scaled := Int.mul_le_mul_of_nonneg_left g.lower (Int.sq_nonneg (a:Int))
   have upper := Int.mul_le_mul_of_nonneg_left scaled
-    (Int.mul_nonneg (Int.ofNat_zero_le b) (Int.ofNat_zero_le g.H))
+    (Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg g.H))
   have final := Int.lt_of_lt_of_le lift (square_mono _ _
-    (Int.mul_nonneg (Int.mul_nonneg (Int.ofNat_zero_le b) (Int.ofNat_zero_le g.H))
-      (Int.mul_nonneg (Int.sq_nonneg (a:Int)) (Int.ofNat_zero_le g.lowSignal))) upper)
+    (Int.mul_nonneg (Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg g.H))
+      (Int.mul_nonneg (Int.sq_nonneg (a:Int)) (Int.natCast_nonneg g.lowSignal))) upper)
   rw [GeometricDilation.quartic,g.quartic,GeometricDilation.norm,g.norm,GeometricDilation.signal]
   rw [GeometricDilation.cast_noise] at final
   simpa only [cast_mul] using final
@@ -79,17 +79,18 @@ theorem violation (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
     ∃i,a*g.K g.J<i ∧ i≤a*g.K 0 ∧ p*i^3<q*image i := by
   let R := GeometricDilation.scale a g.K
   let V := GeometricDilation.scale b g.T
+  let C := GeometricDilation.scale b g.rankCap
   have downR (j k : Nat) (jk : j≤k) (kj : k≤g.J) : R k≤R j :=
     Nat.mul_le_mul_left a (g.K_down j k jk kj)
-  have cover (j : Nat) (hj : j<g.J) (k : Nat) (hk : k<g.J) : V j+V k≤b*g.top := by
-    change b*g.T j+b*g.T k≤b*g.top
+  have cover (j : Nat) (hj : j<g.J) (k : Nat) (hk : k<g.J) : C j+C k≤b*g.top := by
+    change b*g.rankCap j+b*g.rankCap k≤b*g.top
     rw [←Nat.mul_add]
     exact Nat.mul_le_mul_left b (g.fits j hj k hk)
   have grid (j : Nat) (hj : j<g.J) (k : Nat) (hk : k<g.J) (u : Nat) (h : g.selection j k=some u) :
-      u≤g.J ∧ V j+V k≤V u := by
+      u≤g.J ∧ C j+C k≤V u := by
     have w := g.selected j hj k hk u h
     refine ⟨w.1,?_⟩
-    change b*g.T j+b*g.T k≤b*g.T u
+    change b*g.rankCap j+b*g.rankCap k≤b*g.T u
     rw [←Nat.mul_add]
     exact Nat.mul_le_mul_left b w.2
   have limits (i j : Nat) (hj : j<g.J) (hi : i∈members R j) : R g.J<i ∧ i≤R 0 := by
@@ -106,7 +107,7 @@ theorem violation (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
   have U : ListTripleBridge.Unique (fun x => x∈(ranks R g.J).map image) := by
     intro left right hl hr n m eq
     exact unique left right (fun x h => site x (hl x h)) (fun x h => site x (hr x h)) n m eq
-  have forbidden := CubicGeometricCertificate.excludes (b*g.H) g.J (b*g.top) g.maxFourth R g.W V V g.G g.selection
+  have forbidden := CubicGeometricCertificate.excludes (b*g.H) g.J (b*g.top) g.maxFourth R g.W C V g.G g.selection
     downR g.G_up g.maximum cover grid (g.strict p q a b apos bpos qpos qp (Nat.le_of_eq scale) sep) image
     (fun i hi k hk => inj i k (whole i hi).1 (whole i hi).2 (whole k hk).1 (whole k hk).2) U
   apply Classical.byContradiction
@@ -120,8 +121,8 @@ theorem violation (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
     · exact False.elim (no ⟨i,left,right,by omega⟩)
   have rank := (RankIntervals.mem R j i).mp hi
   have toCube := Nat.mul_le_mul_left p (Nat.pow_le_pow_left rank.2 3)
-  have eq : p*(R j)^3=q*V j := by
-    change p*(a*g.K j)^3=q*(b*g.T j)
+  have eq : p*(R j)^3=q*C j := by
+    change p*(a*g.K j)^3=q*(b*g.rankCap j)
     rw [Nat.mul_pow,←Nat.mul_assoc,←Nat.mul_assoc,scale,g.cube]
   rw [eq] at toCube
   exact Nat.le_of_mul_le_mul_left (Nat.le_trans cap toCube) qpos
