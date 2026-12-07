@@ -8,7 +8,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Topology Pointwise BigOperators
 
-abbrev Flat (n : ℕ) := (i : Fin n) × Axis
+abbrev Flat (n : ℕ) := (_i : Fin n) × Axis
 
 noncomputable def coordinates (n : ℕ) : (Flat n → ℝ) ≃ₜ Points n :=
   (PiLp.homeomorph 2 (fun _ : Flat n => ℝ)).symm.trans

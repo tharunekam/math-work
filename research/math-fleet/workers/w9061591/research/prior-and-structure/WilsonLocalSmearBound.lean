@@ -49,7 +49,6 @@ theorem local_smear_mesh_bound {g : GaugeGroup} (C : WilsonFamily g) {n : ℕ} (
   have scale : δ*((2*k+1:ℕ):ℝ) = 2*(r:ℝ)+δ := by
     simp only [k,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_one,mesh]
     field_simp [hd.ne']
-    <;> ring
   change ‖(δ:ℂ)^(4*n)*∑ x, f x‖ ≤ _
   rw [norm_mul,norm_pow,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg pos]
   calc

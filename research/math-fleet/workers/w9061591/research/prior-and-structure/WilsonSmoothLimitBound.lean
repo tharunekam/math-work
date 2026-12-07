@@ -18,7 +18,6 @@ theorem candidate_test_integrable {n : ℕ} {F : Points n → ℂ}
       have ev := notMem_tsupport_iff_eventuallyEq.mp out
       apply (show ContinuousAt (fun _ : Points n => (0:ℂ)) x from continuousAt_const).congr
       filter_upwards [ev] with y hy
-      change (0:ℂ) = t y*F y
       rw [show t y = 0 from hy,zero_mul]
   exact c.integrable_of_hasCompactSupport (TestFunctionClass.map_hasCompactSupport t).mul_right
 
