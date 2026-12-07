@@ -1,0 +1,39 @@
+"""Check the native sumset characterization and reflected-pair zero criterion against the original predicate."""
+from pathlib import Path
+import sys
+
+import replay_modern_endpoints
+
+ROOTS = {
+    "JointNativeGapSum.lean": [
+        "slice_of_unique",
+        "mixed",
+        "iff_slice"
+    ],
+    "DisjointPairTranslations.lean": [
+        "separate",
+        "recover",
+        "packing"
+    ],
+    "DisjointPairPrice.lean": [
+        "small"
+    ],
+    "OriginalJointNativeGapSum.lean": [
+        "iff_slice",
+        "mixed"
+    ],
+    "OriginalDisjointPairWidth.lean": [
+        "finite",
+        "zero"
+    ]
+}
+
+if __name__ == "__main__":
+    base = Path("research/lefttosolve/Erdos41.erdos_41")
+    replay_modern_endpoints.TARGETS = {
+        Path(file).stem: [f"Erdos41.{Path(file).stem}.{name}" for name in theorems]
+        for file, theorems in ROOTS.items()
+    }
+    for file in ROOTS:
+        sys.argv.extend(["--changed", str(base / file)])
+    sys.exit(replay_modern_endpoints.main())
