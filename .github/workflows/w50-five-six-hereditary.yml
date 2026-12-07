@@ -1,0 +1,55 @@
+name: Exact rooted five-to-six catalogue joins with every surviving isomorphism
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - '.github/workflows/w50-five-six-hereditary.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w50-five-six-hereditary
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    steps:
+      - name: Read the independent join and witness exporter
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d2a3980b5ca2cf36ff336f2b88e9e108f81d356
+          path: source
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/lower-six
+      - name: Read the exact primary orbit tables
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          path: primary
+          persist-credentials: false
+          sparse-checkout: seven-distances/certificates
+      - name: Replay every rooted candidate via five-site deletion and recover literal six-site permutations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          curl -fL --retry 3 https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level6.jsonl.gz -o level6.jsonl.gz
+          echo "64a1448ddc027ed1464551385f9f41b9531724b55dfa5941dcc56625daca9fab  level6.jsonl.gz" | sha256sum -c
+          python3 source/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/lower-six/prepare.py 6 primary/seven-distances/certificates level6.jsonl.gz result
+          c++ --version
+          c++ -O3 -std=c++17 -Wall -Wextra source/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/lower-six/lower-stage.cpp -o lower-six
+          /usr/bin/time -v ./lower-six result/L5.tsv result/L6.tsv result/negative6.tsv result
+          cat result/lower-stage-receipt.json
+          gzip -n result/lower-stage-witnesses.tsv
+          sha256sum result/* > five-to-six.sha256
+      - name: Preserve the surviving branch witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: five-to-six-physical-witness-inputs
+          path: |
+            result
+            five-to-six.sha256
+          retention-days: 60
