@@ -1,6 +1,22 @@
 {
   "modules": [
     {
+      "name": "TraceDoubling",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceDoubling.lean",
+      "imports": [],
+      "blob": "fdb9289efbe52edc5ea41a0b46cfd05bab89cb91"
+    },
+    {
+      "name": "TraceInterpolation",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceInterpolation.lean",
+      "imports": [
+        "TraceDoubling"
+      ],
+      "blob": "85e87d1d45e2dc9f16e9a704a26e10784e598c1d"
+    },
+    {
       "name": "DiamondPhysical",
       "checkout": "evidence",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
@@ -30,7 +46,7 @@
       "imports": [
         "TraceGalois"
       ],
-      "blob": "7250480cc4f5806e2f6ad433023a8dbc962a6f9a"
+      "blob": "c719fc13e2a31b39fac1b31be08ae3c94d657ba7"
     },
     {
       "name": "PhysicalOldSpokes",
@@ -94,6 +110,15 @@
     "Erdos132.TraceGalois.compressed_sites",
     "Erdos132.TraceGalois.old_spokes_at_multiplier",
     "Erdos132.TraceGalois.complex_quartic_general",
-    "Erdos132.TraceGalois.four_old_offsets"
+    "Erdos132.TraceGalois.four_old_offsets",
+    "Erdos132.TraceDoubling.affine_identity",
+    "Erdos132.TraceDoubling.at_most_two",
+    "Erdos132.TraceDoubling.equation_nonzero",
+    "Erdos132.TraceDoubling.equation_root",
+    "Erdos132.TraceDoubling.at_most_four",
+    "Erdos132.TraceDoubling.sharp_pair",
+    "Erdos132.TraceInterpolation.affine_coefficients",
+    "Erdos132.TraceInterpolation.quadratic_coefficients",
+    "Erdos132.TraceInterpolation.spoke_coefficients"
   ]
 }
