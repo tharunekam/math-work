@@ -42,7 +42,7 @@ function capPolygon(A,B,T) {
   return lo===hi?[[hi,t-hi]]:[[lo,t-lo],[hi,t-hi]];
 }
 
-function buildProblem(data,p,u,free,loss,j) {
+function buildProblem(data,p,u,free,loss,j,exactComplement=false) {
   const kfull=63, points=Array.from({length:64},()=>null);
   const supports=Array.from({length:64},(_,s)=>u.filter((_,i)=>s&(1<<i)));
   const pair=[],higher=[];
@@ -56,7 +56,7 @@ function buildProblem(data,p,u,free,loss,j) {
     });
     grid[h][0]=1;
     for(let s=1;s<=63;s++){const b=s&-s;grid[h][s]=grid[h][s^b]*sizes[31-Math.clz32(b)];}
-    if(256*grid[h][63]>Number.MAX_SAFE_INTEGER)throw Error("grid requires bigger integers");
+    if((!exactComplement&&256*grid[h][63]>Number.MAX_SAFE_INTEGER)||!Number.isSafeInteger(grid[h][63]))throw Error("grid requires bigger integers");
   }
   for(let s=1;s<=kfull;s++) {
     const U=supports[s];if(U.length<2)continue;
