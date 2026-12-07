@@ -49,7 +49,7 @@ def assemble(worker: Path) -> str:
             dependency = matched.group(1)
             if dependency == CANONICAL:
                 canonical_seen = True
-            elif dependency == "Mathlib":
+            elif dependency == "Mathlib" or dependency.startswith("Mathlib."):
                 continue
             elif dependency in modules:
                 visit(dependency)
