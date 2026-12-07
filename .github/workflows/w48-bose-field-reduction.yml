@@ -59,6 +59,26 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/MomentCountMarker.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/SparseTripleSort.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/QuadraticMomentExample.lean
+      - research/lefttosolve/Erdos41.erdos_41/MixedFourLinearCertificate.lean
+      - research/lefttosolve/Erdos41.erdos_41/MixedFourTwentyData.lean
+      - research/lefttosolve/Erdos41.erdos_41/MixedFourTwenty.lean
+      - research/lefttosolve/Erdos41.erdos_41/TwentyThree13041Upper.lean
+      - research/lefttosolve/Erdos41.erdos_41/TwentyFour15769Upper.lean
+      - research/lefttosolve/Erdos41.erdos_41/AbsolutePatternWitnesses.lean
+      - research/lefttosolve/Erdos41.erdos_41/AbsoluteCatalogueMinimality.lean
+      - research/lefttosolve/Erdos41.erdos_41/MinimalBatchIrredundance.lean
+      - research/lefttosolve/Erdos41.erdos_41/MomentFreimanCircle.lean
+      - research/lefttosolve/Erdos41.erdos_41/FiniteMomentObstruction.lean
+      - research/lefttosolve/Erdos41.erdos_41/Moment23DefiningSeed.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank20Minimax.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank21Minimax.lean
+      - research/lefttosolve/Erdos41.erdos_41/DepthNineteen6339Upper.lean
+      - research/lefttosolve/Erdos41.erdos_41/RootedFrontierPartition.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank22Branches0.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank22Branches1.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank22Branches2.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank22Branches3.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16Rank22Minimax.lean
 permissions:
   contents: write
 concurrency:
@@ -146,6 +166,26 @@ jobs:
           dependencies["MomentPairCoordinates"]=[]
 
           passed=set()
+          extra_roots=["MixedFourLinearCertificate","MixedFourTwentyData","MixedFourTwenty","TwentyThree13041Upper","TwentyFour15769Upper","AbsolutePatternWitnesses","AbsoluteCatalogueMinimality","MinimalBatchIrredundance","MomentFreimanCircle","FiniteMomentObstruction","Moment23DefiningSeed","Optimal16Rank20Minimax","Optimal16Rank21Minimax","DepthNineteen6339Upper","Optimal16Rank22Minimax"]
+          supplemental_support=set()
+          def register(module):
+              if module in dependencies:
+                  return
+              source=root/(module+'.lean')
+              if not source.is_file():
+                  source=folder/(module+'.lean')
+              contents=source.read_text()
+              imports=re.findall(r'^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z_][\w\.]*)',contents,re.M)
+              local=[m for m in imports if (root/(m+'.lean')).is_file() or (folder/(m+'.lean')).is_file()]
+              for required in local:
+                  register(required)
+              if source.parent!=folder:
+                  shutil.copyfile(source,folder/source.name)
+              dependencies[module]=local
+              if module not in extra_roots and '#print axioms' not in contents:
+                  supplemental_support.add(module)
+          for leaf in extra_roots:
+              register(leaf)
           for module, prerequisites in dependencies.items():
               missing=set(prerequisites)-passed
               if missing:
@@ -159,7 +199,7 @@ jobs:
               axiom_lists=re.findall(r'depends on axioms: \[([^\]]*)\]',result.stdout)
               output=folder/(module+'.olean')
               good=(result.returncode==0 and output.exists() and output.stat().st_size>0
-                    and ('axioms' in result.stdout or module in {'PrefixTransplant','SortedTripleMask'}) and not re.search(r'warning:|error:|sorryAx',result.stdout)
+                    and ('axioms' in result.stdout or module in {'PrefixTransplant','SortedTripleMask'} or module in supplemental_support) and not re.search(r'warning:|error:|sorryAx',result.stdout)
                     and all({x.strip() for x in ax.split(',')}<=allowed for ax in axiom_lists))
               if good: passed.add(module)
               receipt['modules'].append({'module':module,'command':command,'source_sha256':hashlib.sha256((folder/(module+'.lean')).read_bytes()).hexdigest(),'exit_status':result.returncode,'seconds':round(time.monotonic()-start,3),'validated':good,'stdout':result.stdout})
