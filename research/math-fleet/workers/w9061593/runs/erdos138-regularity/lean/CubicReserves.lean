@@ -12,6 +12,9 @@ private theorem small_dyadic (n : ℕ) (h : 8 ≤ n) : 256 ≤ (2:ℕ)^n :=
 private theorem cast_dyadic (n : ℕ) : ((2^n : ℕ):ℝ) = (2:ℝ)^n := by
   simp only [Nat.cast_pow, Nat.cast_ofNat]
 
+private theorem pow_mono_at {a b : ℕ} (h : a ≤ b) : (2:ℕ)^a ≤ 2^b :=
+  Nat.pow_le_pow_right Nat.zero_lt_two h
+
 private theorem loss_large {k : ℕ} (hk : 4 ≤ k) :
     6 + 2 * 2^280 ≤ lossExponent k := by
   have base := small_dyadic 280 (by decide)
@@ -21,7 +24,7 @@ private theorem loss_large {k : ℕ} (hk : 4 ≤ k) :
   have inner : 282 ≤ 3 * 2^(k+7) := calc
     282 ≤ 3*2^11 := by decide
     _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (by omega))
-  exact h.trans (Nat.pow_le_pow_right (by decide) inner)
+  exact h.trans (pow_mono_at inner)
 
 private theorem exp_cost_bound :
     Real.exp ((2:ℝ)^280) ≤ (4:ℝ)^((2:ℕ)^280) := by
