@@ -1,0 +1,35 @@
+{
+  "original_run": 47762294828,
+  "job": 146439357475,
+  "receipt_commit": "e1ed88476a45e62e08e354f0f3ca95185354af14",
+  "receipt_blob": "0bbd3acb9b6d90b86360f832283a1971083c0626",
+  "original_diagnostics": "D:\\a\\math-work\\math-work\\lucas-native\\MathFleet\\W406\\LucasArithmetic\\PrimalityAPI.lean:67:9: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nD:\\a\\math-work\\math-work\\lucas-native\\MathFleet\\W406\\LucasArithmetic\\PrimalityAPI.lean:67:42: error: Tactic `rcases` failed: `x✝ : ?m.3` is not an inductive datatype\n'MathFleet.W406.PrimeCertificates.certify_of_checks' depends on axioms: [propext, sorryAx]\n",
+  "original_module": {
+    "module": "MathFleet.W406.LucasArithmetic.PrimalityAPI",
+    "path": "MathFleet/W406/LucasArithmetic/PrimalityAPI.lean",
+    "sha256": "6f583a69b9cfb9329b772eb0c4952aa3098e540c5d08540dfadb6da22f062b2e",
+    "bytes": 3198,
+    "imports": [
+      "Mathlib.NumberTheory.LucasPrimality",
+      "MathFleet.W406.LucasArithmetic.Core"
+    ],
+    "theorem": "MathFleet.W406.PrimeCertificates.certify_of_checks",
+    "wall_limit_seconds": 1800,
+    "memory_limit_mib": 1024
+  },
+  "corrected_module": {
+    "module": "MathFleet.W406.LucasArithmetic.PrimalityAPI",
+    "path": "MathFleet/W406/LucasArithmetic/PrimalityAPI.lean",
+    "sha256": "64ad4ba1ee8f1fcd2d4b9cd941ae0fc4dd313f6a2ab9f02090a3a5492e7e1d5b",
+    "bytes": 3122,
+    "imports": [
+      "Mathlib.NumberTheory.LucasPrimality",
+      "MathFleet.W406.LucasArithmetic.Core"
+    ],
+    "theorem": "MathFleet.W406.PrimeCertificates.certify_of_checks",
+    "wall_limit_seconds": 1800,
+    "memory_limit_mib": 1024
+  },
+  "source_delta": "Unfold checks and simplify the concrete Boolean equalities with Bool.and_eq_true before destructuring the three nested conjunctions. The previous .mp field notation was unavailable on Lean 4.33.1. All Lucas premises, prime witnesses and 70 sibling module sources retain their exact bytes.",
+  "canonical_publication": "Private mathematical support; the eligible registered submissions stay on their existing signed publisher."
+}

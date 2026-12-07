@@ -64,9 +64,8 @@ theorem certify (n a : ℕ) (xs : List ℕ) (hx : PrimeList xs) (factor : xs.pro
 
 theorem certify_of_checks (n a : Nat) (xs : List Nat) (prime : PrimeList xs)
     (checked : checks ⟨n, a, xs⟩ = true) : n.Prime := by
-  rcases Bool.and_eq_true.mp checked with ⟨previous, proper⟩
-  rcases Bool.and_eq_true.mp previous with ⟨previous, one⟩
-  rcases Bool.and_eq_true.mp previous with ⟨factor, bound⟩
+  simp only [checks, Bool.and_eq_true] at checked
+  obtain ⟨⟨⟨factor, bound⟩, one⟩, proper⟩ := checked
   exact certify n a xs prime (of_decide_eq_true factor) (of_decide_eq_true bound)
     (of_decide_eq_true one) proper
 
