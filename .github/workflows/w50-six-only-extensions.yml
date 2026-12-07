@@ -1,0 +1,33 @@
+name: Check complete induced-six extension catalogue
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/six-hereditary/check_six_hereditary.mjs'
+      - '.github/workflows/w50-six-only-extensions.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/six-hereditary/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: input
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - run: node research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/six-hereditary/check_six_hereditary.mjs input/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv through-ten.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-six-only-extensions
+          path: through-ten.json
+          retention-days: 45
