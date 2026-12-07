@@ -1,0 +1,276 @@
+{
+  "repository": "tharunekam/math-work",
+  "branch": "research/math-fleet/w48",
+  "source_commit": "6f4bb968e6acd7f544e4a365a097a5e8b5f151d5",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "node_version": "v24.22.3",
+  "warnings_are_fatal": true,
+  "public_import_setup_generator": "from pathlib import Path\nimport os,sys,subprocess,json,hashlib,time\ncwd=Path.cwd()\nbase=Path('/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux')\nwarm=Path('/dev/shm/w16-lean-core-4331'); lib=Path('/dev/shm/w16-core-lib-4331')\nenv=dict(os.environ,LD_LIBRARY_PATH=str(lib),LEAN_PATH='.: '+str(warm)+':'+str(base/'lib/lean'))\nenv['LEAN_PATH']='.:'+str(warm)+':'+str(base/'lib/lean')\narts={}\nfor path in [base/'lib/lean',warm]:\n    if not path.is_dir(): continue\n    for p in list((path/'Init').rglob('*.olean'))+[path/'Init.olean']:\n        if not p.exists():continue\n        name=str(p.relative_to(path))[:-6].replace('/','.')\n        ir=[str(p.with_suffix(e)) for e in ['.ir.sig','.ir'] if p.with_suffix(e).exists()]\n        arts[name]=[[str(p)],ir] if ir else [[str(p)]]\nfor m in sys.argv[1:]:\n    for p in cwd.glob('*.olean'):\n        ir=[str(p.with_suffix(e)) for e in ['.ir.sig','.ir'] if p.with_suffix(e).exists()]\n        arts[p.stem]=[[str(p)],ir] if ir else [[str(p)]]\n    fn=m+'.setup.json'\n    Path(fn).write_text(json.dumps(dict(name=m,isModule=True,dynlibs=[],plugins=[],options={},importArts=arts),separators=(',',':')))\n    cmd=[str(base/'bin/lean'),'--setup',fn,'-j1','-M320','-DwarningAsError=true','-o',m+'.olean',m+'.lean']\n    print('START',m,flush=True)\n    at=time.time()\n    try:\n        with open(m+'.log','w') as out:\n            code=subprocess.run(cmd,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=180).returncode\n    except subprocess.TimeoutExpired:code=124\n    log=Path(m+'.log').read_text()\n    meta=dict(module=m,command=cmd,sha256=hashlib.sha256(Path(m+'.lean').read_bytes()).hexdigest(),exit=code,elapsed=round(time.time()-at,2),stdout=log,object_bytes=Path(m+'.olean').stat().st_size if Path(m+'.olean').is_file() else 0)\n    Path(m+'.receipt.json').write_text(json.dumps(meta,indent=2)+'\\n')\n    print(m,code,meta['elapsed'],log[:1100],flush=True)\n\n",
+  "approved_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "ListTripleBridge",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "ListTripleBridge.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "ListTripleBridge.olean",
+        "ListTripleBridge.lean"
+      ],
+      "sha256": "8e3830f531f4a084ee20e7807e922dd9777e55b084aaea122dce04c25da6bc65",
+      "exit": 0,
+      "elapsed": 0.9,
+      "stdout": "'Erdos41.ListTripleBridge.rectangle' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.quotient_iff' does not depend on any axioms\n'Erdos41.ListTripleBridge.permutation_quotient_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.list_iff_multiset_quotient' depends on axioms: [propext, Quot.sound]\n",
+      "object_bytes": 28880,
+      "git_blob_sha1": "67203b0cac0d25040b8fadd6714bfbd9127b6810",
+      "setup_sha256": "97882f69f7ce2dfcc4f0250a586fcf3c312b6e4a0a10d5e34cee20d9b5f8a257"
+    },
+    {
+      "module": "CrossPairProgressions",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "CrossPairProgressions.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "CrossPairProgressions.olean",
+        "CrossPairProgressions.lean"
+      ],
+      "sha256": "021cb821838db1f3b2b9348917a7d1e9480055c369366b29bc44fd90675707f7",
+      "exit": 0,
+      "elapsed": 1.45,
+      "stdout": "'Erdos41.CrossPairProgressions.adjacency' depends on axioms: [propext, Quot.sound]\n'Erdos41.CrossPairProgressions.progression_bound' depends on axioms: [propext, Quot.sound]\n",
+      "object_bytes": 13088,
+      "git_blob_sha1": "fa0940a1403779442c5273c4e7f39bdc4ad53c9f",
+      "setup_sha256": "34054cefe5dff8cfc204adc5f74ecd3cf28c69b16808c9ab9b3994e45e147e85"
+    },
+    {
+      "module": "RecurrentPairPatterns",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "RecurrentPairPatterns.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "RecurrentPairPatterns.olean",
+        "RecurrentPairPatterns.lean"
+      ],
+      "sha256": "bf73cc44863ca0754a6b27af8be4eaef00a18f4166a6559d61d7956918bdcf19",
+      "exit": 0,
+      "elapsed": 0.89,
+      "stdout": "'Erdos41.RecurrentPairPatterns.shared' depends on axioms: [propext, Quot.sound]\n'Erdos41.RecurrentPairPatterns.anchor' depends on axioms: [propext, Quot.sound]\n'Erdos41.RecurrentPairPatterns.classify' depends on axioms: [propext, Quot.sound]\n'Erdos41.RecurrentPairPatterns.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 18304,
+      "git_blob_sha1": "670fcfac190d843157458214298ce709dc1fb498",
+      "setup_sha256": "b619f2626b651c362622fba0cb9bacb142f178c77acc086311384e7063664f99"
+    },
+    {
+      "module": "PairTranslateLimits",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "PairTranslateLimits.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "PairTranslateLimits.olean",
+        "PairTranslateLimits.lean"
+      ],
+      "sha256": "0c036d3c58f848cf7fb25f4bcaf59c291505bff5a2518ecc681a7c6b49e0ed9d",
+      "exit": 0,
+      "elapsed": 1.08,
+      "stdout": "'Erdos41.PairTranslateLimits.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 12240,
+      "git_blob_sha1": "5a1e4a1bed9391ba5847552df3763f3e9d78130a",
+      "setup_sha256": "d65d30fa153a568182ba658e4706db1d592b27a4048102c9c08dec635a94af1f"
+    },
+    {
+      "module": "RecurrentPatternPrice",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "RecurrentPatternPrice.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "RecurrentPatternPrice.olean",
+        "RecurrentPatternPrice.lean"
+      ],
+      "sha256": "d1bebce4470fc258833c9cfbc4442bfccd71694aeeaa3d26f524d1368fe30394",
+      "exit": 0,
+      "elapsed": 1.63,
+      "stdout": "'Erdos41.RecurrentPatternPrice.direct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RecurrentPatternPrice.collision_of_width' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RecurrentPatternPrice.windows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 17632,
+      "git_blob_sha1": "f9aa7f37c20e8f57b7ac66cf8e7ef4b198112b73",
+      "setup_sha256": "ccd12233e49df86000a37abed1ce4919cf7a41abae17d49a7b2fe137e4d8eb30"
+    },
+    {
+      "module": "RecurrentPatternTwo",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "RecurrentPatternTwo.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "RecurrentPatternTwo.olean",
+        "RecurrentPatternTwo.lean"
+      ],
+      "sha256": "7aa357d7097b4224ec8f3843c1db2c461c4f0b3a3ab96916208da210d8d6e09c",
+      "exit": 0,
+      "elapsed": 2.9,
+      "stdout": "'Erdos41.RecurrentPatternTwo.two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RecurrentPatternTwo.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 18968,
+      "git_blob_sha1": "96ab3e001e64c794056ac335c3beb93539e7638d",
+      "setup_sha256": "917a88da2d65d1e32fe6e3ba6d401d5c82b9f23d9390348713b996712da1ba71"
+    },
+    {
+      "module": "HigherSumsetAnchors",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "HigherSumsetAnchors.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "HigherSumsetAnchors.olean",
+        "HigherSumsetAnchors.lean"
+      ],
+      "sha256": "7e050359abc88de8d1bf14cf46763be2464d3828bdae22979c89cd08bbc3f0bf",
+      "exit": 0,
+      "elapsed": 0.73,
+      "stdout": "'Erdos41.HigherSumsetAnchors.shared' depends on axioms: [propext, Quot.sound]\n'Erdos41.HigherSumsetAnchors.offsite_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 15928,
+      "git_blob_sha1": "da7a5f9c27ffbf05c4edf0bfbbbb3af4df7dce8b",
+      "setup_sha256": "0d77608db449e6509a717949e850873d9aac1a4737ef0bacdf201d108fdadad7"
+    },
+    {
+      "module": "CommonMultisetTransport",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "CommonMultisetTransport.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "CommonMultisetTransport.olean",
+        "CommonMultisetTransport.lean"
+      ],
+      "sha256": "ea88d74045d45c85eabd330762e6e4d6e2815cc4e60416dfc5c26b1012dcd087",
+      "exit": 0,
+      "elapsed": 1.65,
+      "stdout": "'Erdos41.CommonMultisetTransport.coordinate' depends on axioms: [propext, Quot.sound]\n'Erdos41.CommonMultisetTransport.replace' depends on axioms: [propext, Quot.sound]\n",
+      "object_bytes": 23352,
+      "git_blob_sha1": "3d201af76bd297abeea2a0c75865bd37fdade65f",
+      "setup_sha256": "6eb261d45e5c78fb5345474e265ac70078b15505ea33888daa494d639dcf0769"
+    },
+    {
+      "module": "FirstCellNormalizedScalar",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "FirstCellNormalizedScalar.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "FirstCellNormalizedScalar.olean",
+        "FirstCellNormalizedScalar.lean"
+      ],
+      "sha256": "255646d0c683c0ba87201914fa6781d43458868bfc73d85bef9039030d3e241a",
+      "exit": 0,
+      "elapsed": 1.01,
+      "stdout": "'Erdos41.FirstCellNormalizedScalar.endpoint' does not depend on any axioms\n'Erdos41.FirstCellNormalizedScalar.separation' does not depend on any axioms\n'Erdos41.FirstCellNormalizedScalar.strict_above_three_halves' does not depend on any axioms\n",
+      "object_bytes": 26072,
+      "git_blob_sha1": "e32a3034a621eadb34b4460497df9fa5eee0de74",
+      "setup_sha256": "7b61dddf1bba31c18f12127d07273a805cf7b9dc7bfa4c533391ce966e1c8503"
+    },
+    {
+      "module": "GeneralRadialCharge",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "GeneralRadialCharge.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "GeneralRadialCharge.olean",
+        "GeneralRadialCharge.lean"
+      ],
+      "sha256": "53be6feb286e41887c376e6767906ab92470560c089dbc46ceaef05425d4c5ff",
+      "exit": 0,
+      "elapsed": 3.85,
+      "stdout": "'Erdos41.GeneralRadialCharge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 15048,
+      "git_blob_sha1": "fa9180011565c510e9efc51c159e6d6538302a74",
+      "setup_sha256": "a1713b9109205b0768070da9a4057520dfee621d29db1b2e62d7450d4bc643d9"
+    },
+    {
+      "module": "GeometricRadialCoefficients",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "--setup",
+        "GeometricRadialCoefficients.setup.json",
+        "-j1",
+        "-M320",
+        "-DwarningAsError=true",
+        "-o",
+        "GeometricRadialCoefficients.olean",
+        "GeometricRadialCoefficients.lean"
+      ],
+      "sha256": "1dfc3f86d9f12857da9d2b6da317234942b4bfc6034366a822c392309f5aef05",
+      "exit": 0,
+      "elapsed": 3.96,
+      "stdout": "'Erdos41.GeometricRadialCoefficients.angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.GeometricRadialCoefficients.fine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 20384,
+      "git_blob_sha1": "75f3086129a1de20da82244341590233f9866c41",
+      "setup_sha256": "19746a18380936933b1eaffb738687a8a84425119a8d44778a772f44ed5d293a"
+    }
+  ],
+  "native": [
+    {
+      "command": [
+        "node",
+        "verify_recurrent_pair_patterns.mjs"
+      ],
+      "exit": 0,
+      "stdout": "{\"b3Patterns\":8056,\"anchored\":17,\"unique\":157,\"unoccupied\":7882,\"generalTests\":1890}\n",
+      "sha256": "a9095512b0dcb63284be5899ffbda3caa0bbbd58c8f177cca2bea33c4206e8a4"
+    },
+    {
+      "command": [
+        "node",
+        "verify_recurrent_pair_price.mjs"
+      ],
+      "exit": 0,
+      "stdout": "{\"sites\":97,\"tripleLabels\":156849,\"pairLabels\":4753,\"patternSize\":24,\"windowWidth\":30,\"occurrences\":[\"1073290264914881830555831049026020342559825461248\",\"8586322119319054644446648392208162740478603689984\"],\"rank\":2,\"rankValue\":\"94\",\"twiceCube\":\"16\"}\n",
+      "sha256": "ad973e66310aff2f5a9a51612d1af9af1cf215352df7e2bb3623ebdfc4cfde3a"
+    },
+    {
+      "command": [
+        "node",
+        "verify_full_first_offset_grid.mjs"
+      ],
+      "exit": 0,
+      "stdout": "{\"exactRows\":100,\"offsets\":2560,\"endpointNumerator\":\"4501980121759674\",\"endpointDenominator\":\"515364618240\",\"normalizedNumerator\":\"9911084404967886512024146615361682780652982825920590761369100953180229812414617170035622915359618210937095510781277866352407128173981071027951925985280000\",\"normalizedDenominator\":\"6578544631465873862607215441571147264737926379623492793704822770944734076471057960360940267521484274135259181650342413382308833886169394283806720000000000\",\"priceFloorQuintillionths\":\"1506577056202085016\"}\n",
+      "sha256": "c4724d64f29da549f0281d2a78fa6267415ca2523baca02ebe41a485a7ec4162"
+    }
+  ]
+}
