@@ -32,6 +32,16 @@ There is a quantitative subsequence effect. For b=(j+1)^2 one has d_b=b/2+sqrt(b
 
 An exhaustive JavaScript replay of the exact thickening identity used every subset of [0,w−1], w=1,…,8, each m=1,…,6, and each 0≤n<2mw. Direct ordered convolution agreed in all 150,612 fibers over 3,060 choices of (w, subset, m). These results are ordinary mathematics and finite checks. The finite exceptions at each scale include unbounded normalized spikes as the scale increases. The original all-integers limit is still open.
 
+## How many summands must change to repair a digital witness?
+
+Let B be any set with r_B(n)=O_B(log(n+2)) for all nonnegative n. For A from this construction one has
+
+    |A∩B∩[0,N]| ≤ N^(1/4) exp(O_(F,B)(sqrt(log N))).
+
+To prove this, split the portion of A through N into at most O_F(1+log N) pieces lying in translates of mD or mE. There are only m choices of the residue digit, and only O(1+log N) shifts have reached the prefix. Take T to be the intersection of any one of these pieces with B∩[0,N]. The original digit-sum bounds imply |T+T|≤sqrt(2N) exp(O(sqrt(log N))): removing the nonnegative translation and the factor m reduces the count to a prefix of D+D or E+E. Each ordered pair from T has sum at most 2N, with at most O_B(log(N+2)) ordered pairs per sum. Hence |T|²≤O_B(log(N+2)) |T+T|. Summing the resulting cardinality bound over the pieces proves the claim.
+
+In particular, let F(n)=c log n and suppose B were a solution to the full problem with any positive limiting coefficient. Both A and B then have at least a positive constant times sqrt(N log N) summands through N, since their cumulative ordered counts through N are bounded above by the squares of their prefix cardinalities. Their intersection is a vanishing fraction of each prefix. Although the offending target sums in the digital construction have square-root exponent, repairing it to a full solution would require replacing asymptotically almost every summand.
+
 ## Classical precedent
 
 Erdős and Nathanson's Theorem 2 gives a basis of order two with exactly one unordered representation outside O_ε(N^(1/2+ε)) exceptions. Their mixed-radix proof supplies the underlying idea of uniquely representing all numbers across digit classes and bounding sums within one class. The coded shifts, their Sidon intersections and the thinning above allow the target count to grow with n. No mathematical priority claim is made. [P. Erdős and M. B. Nathanson, *Minimal asymptotic bases for the natural numbers*, Journal of Number Theory 12 (1980), 154–159, Theorem 2](https://www.theoryofnumbers.com/melnathanson/pdfs/nath1980-42.pdf).
