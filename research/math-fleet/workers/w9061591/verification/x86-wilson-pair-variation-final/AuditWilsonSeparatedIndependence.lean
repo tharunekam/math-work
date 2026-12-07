@@ -1,0 +1,4 @@
+import WilsonSeparatedIndependence
+#print axioms W9061591.WilsonLocalEnergy.independent_of_product_tests
+#print axioms W9061591.WilsonLocalEnergy.separated_plaquettes_independent
+#print axioms W9061591.WilsonLocalEnergy.separated_plaquette_covariance_zero

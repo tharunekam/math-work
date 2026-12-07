@@ -1,0 +1,4 @@
+import WilsonTwoPlaquetteMarginal
+#print axioms W9061591.WilsonLocalEnergy.plaquette_unaffected
+#print axioms W9061591.WilsonLocalEnergy.separated_plaquette_pair_bounds
+#print axioms W9061591.WilsonLocalEnergy.separated_plaquette_pair_zero

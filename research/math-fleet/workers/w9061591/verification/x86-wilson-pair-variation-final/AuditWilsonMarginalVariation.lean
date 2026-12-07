@@ -1,0 +1,3 @@
+import WilsonMarginalVariation
+#print axioms W9061591.WilsonVariation.four_bounds
+#print axioms W9061591.WilsonVariation.test_comparison_events

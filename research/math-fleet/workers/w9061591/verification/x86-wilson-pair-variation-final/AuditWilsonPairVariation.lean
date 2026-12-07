@@ -1,0 +1,3 @@
+import WilsonPairVariation
+#print axioms W9061591.WilsonLocalEnergy.separated_plaquette_event_bound
+#print axioms W9061591.WilsonLocalEnergy.vanishing_coupling_pair_events

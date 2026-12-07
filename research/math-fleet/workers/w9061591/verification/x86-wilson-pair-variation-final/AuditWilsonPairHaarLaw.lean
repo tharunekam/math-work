@@ -1,0 +1,2 @@
+import WilsonPairHaarLaw
+#print axioms W9061591.WilsonLocalEnergy.pair_marginal_bounds
