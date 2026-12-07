@@ -1,0 +1,7 @@
+# Verified attainment and first complete native range
+
+Stock Lean 4.33.1 accepted PhysicalArithmeticBorder.physical_border_omission and all three BalancedAttainment exports with warningAsError enabled. The fresh receipts include compiler version, exact source hashes, nonempty object hashes, and every original axiom report. The proof identifies positions 40 and 44 as the unique ordered two-site removal from the specified parent that can leave a free board, and verifies the resulting 40-point witness. The separate semantic XOR corollary is being rechecked after removing one unused simp argument.
+
+The first full native left-word partition covered rows 0 through 1048575 and all 4194304 facing borders. It counted 2502229964 forward pairs and 1190753 pairs satisfying both directional constraints. Every jointly compatible pair contains a physical four-term progression. The raw receipt retains the exact 64-bit fingerprint. Its source hashes and each per-step count were checked against the earlier pilot. Seven disjoint left-word partitions remain in the full run.
+
+The eight-case physical suffix workflow failed because its prepared build lacked WindowBound90.olean. Repairing that dependency build is in progress. The complete compact case family has also been re-encoded with explicit checked leaf partitions, retaining 2894 cases and 99578 tree nodes in 391176 JSON bytes. Its ordinary Lean replay is the next step.
