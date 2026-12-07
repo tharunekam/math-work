@@ -1,5 +1,6 @@
 prelude
 import RamseyTensorSums
+import Init.Data.AC
 
 namespace Erdos77WitnessProduct
 

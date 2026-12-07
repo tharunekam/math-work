@@ -1,5 +1,6 @@
 prelude
 import RamseyPaleyTensor
+import Init.Data.Nat.Lemmas
 
 namespace Erdos77PaleyFixedLists
 
