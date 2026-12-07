@@ -20,22 +20,22 @@ private theorem restrict_top {A Q : Finset Plane} {d : ℝ} {K : ℕ}
     exact mem_filter.mpr ⟨length_mem (sub x) (sub y) ne,lt⟩
   exact mem_top.mpr ⟨present,lt_of_le_of_lt (card_le_card inc) (mem_top.mp topA).2⟩
 
-/-- A common one-pencil support after deletions, for any sharp estimate on the
-number of incidences of two upper-ranked lengths to the exceptional centres. -/
-theorem shallow_of_centre_excess (A Q : Finset Plane) (sub : Q⊆A) (o : Plane)
+/-- Two distinct frequent upper-ranked lengths share the same small angular
+support away from the deleted sites and the specified exposed vertex. -/
+theorem shallow_two_row_support (A Q : Finset Plane) (sub : Q⊆A) (o : Plane)
     (size : 3≤Q.card) (exposed : IsExposed ℝ (Q : Set Plane) {o})
-    (enough : (rareDistances A).card+2≤(lengths A).card)
-    (extra : ℕ)
-    (cost : ∀ d ∈ top ((rareDistances A).card+2) (lengths A),
-      ∀e∈top ((rareDistances A).card+2) (lengths A), d≠e→
-      (∑z∈A,((insert o (A\Q)).filter (fun w=>dist z w∈({d,e}:Finset ℝ))).card)≤A.card+extra) :
-    A.card+2≤extra+4*(4*((rareDistances A).card+1)+1)*((rareDistances A).card+2)*
-      ((rareDistances A).card+(pinnedFrequent A o).card+1) := by
+    (enough : (rareDistances A).card+2≤(lengths A).card) :
+    ∃d e : ℝ,d∈top ((rareDistances A).card+2) (lengths A) ∧
+      e∈top ((rareDistances A).card+2) (lengths A) ∧ d≠e ∧
+      A.card<pairMultiplicity A d ∧ A.card<pairMultiplicity A e ∧
+      ∃B : Finset Plane,B⊆A ∧ B.card≤((rareDistances A).card+(pinnedFrequent A o).card+1)*
+          (2*((rareDistances A).card+2)) ∧
+        ∀x∈A,∀y∈A,x≠y→x∉insert o (A\Q)→y∉insert o (A\Q)→
+          (dist x y=d ∨ dist x y=e)→x∈B ∧ y∈B := by
   classical
   let R := (rareDistances A).card
   let K := R+2
   let M := R+(pinnedFrequent A o).card+1
-  let C := 4*(R+1)+1
   let T := insert 0 (rareDistances A ∪ pinnedFrequent A o)
   let W := insert o (A\Q)
   obtain ⟨ho,wx,wy,axis,normal⟩ := strict_coordinates Q o size exposed
@@ -93,13 +93,34 @@ theorem shallow_of_centre_excess (A Q : Finset Plane) (sub : Q⊆A) (o : Plane)
       · rw [q]; exact dtop
       · rw [q]; exact etop
     exact ⟨endpoint xq yq xo yo xy (by rwa [dist_comm y x]),endpoint yq xq yo xo xy.symm rank⟩
+  exact ⟨d,e,dtop,etop,ne,popular hd,popular he,B,inA,bcard,support⟩
+
+/-- A common one-pencil support after deletions, for any sharp estimate on the
+number of incidences of two upper-ranked lengths to the exceptional centres. -/
+theorem shallow_of_centre_excess (A Q : Finset Plane) (sub : Q⊆A) (o : Plane)
+    (size : 3≤Q.card) (exposed : IsExposed ℝ (Q : Set Plane) {o})
+    (enough : (rareDistances A).card+2≤(lengths A).card)
+    (extra : ℕ)
+    (cost : ∀ d ∈ top ((rareDistances A).card+2) (lengths A),
+      ∀e∈top ((rareDistances A).card+2) (lengths A), d≠e→
+      (∑z∈A,((insert o (A\Q)).filter (fun w=>dist z w∈({d,e}:Finset ℝ))).card)≤A.card+extra) :
+    A.card+2≤extra+4*(4*((rareDistances A).card+1)+1)*((rareDistances A).card+2)*
+      ((rareDistances A).card+(pinnedFrequent A o).card+1) := by
+  classical
+  let R := (rareDistances A).card
+  let K := R+2
+  let M := R+(pinnedFrequent A o).card+1
+  let C := 4*(R+1)+1
+  let W := insert o (A\Q)
+  obtain ⟨d,e,dtop,etop,ne,dp,ep,B,inA,bcard,support⟩ :=
+    shallow_two_row_support A Q sub o size exposed enough
   have cap {r : ℝ} (hr : r∈top K (lengths A)) :
       (Erdos132.RobustPencilIncidence.edges B r).card≤2*(C*B.card) := by
     have h := row_on_subset inA hr
     have index : K-1=R+1 := by dsimp [K]; omega
     change (row B r).card≤2*(C*B.card)
     simpa only [index,C,Nat.mul_assoc] using h
-  have bound := two_frequent_of_centre_excess A B W ne (popular hd) (popular he)
+  have bound := two_frequent_of_centre_excess A B W ne dp ep
     extra (C*B.card) (cost d dtop e etop ne) (cap dtop) (cap etop) support
   change A.card+2≤extra+4*C*K*M
   calc
@@ -164,3 +185,5 @@ end PinnedPencils.Linear
 #print axioms PinnedPencils.Linear.shallow_of_centre_excess
 #print axioms PinnedPencils.Linear.shallow_exposed
 #print axioms PinnedPencils.Linear.shallow_vertex_dichotomy
+
+#print axioms PinnedPencils.Linear.shallow_two_row_support
