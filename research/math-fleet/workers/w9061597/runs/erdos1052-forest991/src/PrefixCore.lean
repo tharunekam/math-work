@@ -1,8 +1,13 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H1_R1_H2_R1_H2_R2_H3_R1_H1_R1
 
--- Credit: @tharunekam
--- The sound ternary search and its accelerated kernel evaluator are from
--- the K4Split reduction by @astandrik. The registered 991/1531 starting state is new.
+/-!
+# The 991 and 1531 prefix in the fourth-power case of Erdős 1052
+
+This certificate excludes the registered prime prefix by a finite ternary search.
+The search and its soundness theorem come from @astandrik's K4Split reduction.
+The starting invariant, frontier decomposition and computed certificates are
+specific to the 991 and 1531 case. Contribution by @tharunekam.
+-/
 open Finset
 open scoped BigOperators
 
