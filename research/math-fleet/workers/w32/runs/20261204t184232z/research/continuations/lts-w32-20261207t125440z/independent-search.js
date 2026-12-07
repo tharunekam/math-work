@@ -1,0 +1,15 @@
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+
+function decode(index,base,m){let out=[0];for(let j=1;j<m;j++){out.push(index%base);index=Math.floor(index/base)}return out}
+
+function directPalette(m,r,q,h,ph){let A=[],B=[];for(let i=0;i<m;i++)for(let k=0;k<r;k++)((k+ph[i])%2?B:A).push([q*i,q*k+h[i]]);if(A.length!==B.length)throw Error("balance");let S=new Set();for(let [x,y] of A)for(let [u,v] of B)S.add((x-u)**2+(y-v)**2);return [...S].sort((a,b)=>a-b)}
+
+function directSearch(m,r,q){let best=Infinity,non=Infinity,w=null,wn=null,count=0;for(let hc=0;hc<q**(m-1);hc++){let h=decode(hc,q,m);for(let pc=0;pc<2**(m-1);pc++){let p=decode(pc,2,m),S=directPalette(m,r,q,h,p);count++;if(S.length<best){best=S.length;w=[h,p,S]}if(hc&&S.length<non){non=S.length;wn=[h,p,S]}}}let base=directPalette(m,r,q,Array(m).fill(0),Array.from({length:m},(_,i)=>i%2)).length;return {m,r,q,n:m*r/2,count,best,best_non:non,checkerboard:base,witness:w,witness_non:wn}}
+
+function factors(q){let f=[];for(let p=2;p*p<=q;p++)if(q%p===0){let e=0,pow=1;while(q%p===0){q/=p;e++;pow*=p}f.push([p,e,pow])}if(q>1)f.push([q,1,q]);return f}
+
+function slots(q,a,b){let minus=1,plus=1;for(let [p,e,pp] of factors(q)){if(p===2&&e===1)continue;let test=p===2?4:p,weight=p===2?pp/2:pp;if((a-b)%test===0)minus*=weight;else if((a+b)%test===0)plus*=weight;else return null}if(minus*plus!==q/gcd(q,2))throw Error("slot product");return [minus,plus]}
+
+function denominatorAudit(){let scopes=0,comparisons=0,collisions=0,multiple=0,sharp=0,high=0,highHits=0,evenPowerHits=0,examples=[],denominatorChecks=0;let map=new Map();for(let q=1;q<=80;q++){let units=Array.from({length:q},(_,a)=>a).filter(a=>gcd(a,q)===1);for(let a of units)for(let x=0;x<=4;x++)for(let k=-2;k<=4;k++){let v=(q*x)**2+(q*k+a)**2;let den=q*q;if(gcd(v,den)!==1)throw Error("nonreduced denominator");let key=v+"/"+den;if(map.has(key)&&map.get(key)!==q)throw Error("denominator collision");map.set(key,q);denominatorChecks++}if(q===1)continue;for(let R of [3,7]){let rows=Array.from({length:R+1},(_,k)=>k-2);let vals=Array.from({length:5},(_,x)=>Object.fromEntries(units.map(a=>[a,rows.map(k=>(q*x)**2+(q*k+a)**2)])));for(let a of units)for(let b of units){let s=slots(q,a,b),bound=s?1+Math.floor(2*R/Math.max(...s)):0;for(let x=0;x<5;x++)for(let X=x+1;X<5;X++){let count=0;for(let v of vals[x][a])for(let w of vals[X][b])if(v===w)count++;scopes++;comparisons+=(R+1)**2;collisions+=count;if(count>bound)throw Error(JSON.stringify({q,a,b,R,x,X,s,count,bound}));if(count>=2)multiple++;if(count>0&&count===bound)sharp++;if(q/gcd(q,2)>4*R*R){high++;if(count)highHits++}if(q%4===0&&count)evenPowerHits++;if(count>=2&&examples.length<12)examples.push({q,a,b,R,x,X,s,count,bound})}}}}return {scopes,comparisons,collisions,multiple,sharp,high,highHits,evenPowerHits,denominatorChecks,examples}}
+const scopes=[[4,4,2],[4,6,3],[4,8,5],[5,6,3],[6,6,2],[6,6,3],[6,8,3],[8,8,2],[6,6,5],[4,10,7]];
+console.log(JSON.stringify({search:scopes.map(x=>directSearch(...x)),denominatorAudit:denominatorAudit()},null,2));
