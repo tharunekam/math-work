@@ -151,7 +151,7 @@ theorem compressed_determines_row {x y : Int → Bool} {T p : Nat} (positive : 0
   apply Fin.ext
   have e := congrArg (fun xs : List Nat => xs[j.val]?) hs
   rw [sample x 0 n 0 j.val j.isLt,sample y 0 n 0 j.val j.isLt] at e
-  simpa only [Nat.zero_add] using Option.some.inj e
+  simpa only [Nat.zero_add,trit,signature] using Option.some.inj e
 
 /-- A positive integer potential for the three-state word counter. -/
 def weight (n : Nat) := 184*(counts n).1+121*(counts n).2.1+48*(counts n).2.2
@@ -176,8 +176,50 @@ theorem weight_bound (n : Nat) : 23^n*weight n≤58^n*353 := by
 constant times (58/23)^n. The constant remains explicit over Nat. -/
 theorem capacity_bound (n : Nat) : 23^n*(184*capacity n .free)≤58^n*353 := by
   apply Nat.le_trans (Nat.mul_le_mul_left (23^n) ?_) (weight_bound n)
-  unfold weight capacity
+  dsimp only [weight,capacity]
   omega
+
+
+private def shift (x : Int → Bool) (a : Int) := fun j => x (j+a)
+
+private theorem evolution_shift (x : Int → Bool) (a : Int) (n : Nat) :
+    evol (shift x a) n=shift (evol x n) a := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    funext j
+    simp only [evol,shift,ih]
+    rw [show j-1+a=j+a-1 by omega,show j+1+a=j+a+1 by omega]
+
+private theorem shift_returns {x : Int → Bool} {T p : Nat} (back : Returns x T p) (a : Int) :
+    Returns (shift x a) T p := by
+  unfold Returns
+  rw [evolution_shift,evolution_shift,back]
+
+/-- Returning whole-line rows have a spatial period bounded by the three-state
+masked-history capacity, with the explicit 58/23 upper rate above. -/
+theorem compressed_spatial_period {x : Int → Bool} {T p : Nat} (positive : 0<p)
+    (back : Returns x T p) :
+    ∃ k : Nat, 0<k ∧ k≤capacity (T+p) .free ∧ ∀ i : Int, x (i+k)=x i := by
+  let Row := {y : Int → Bool // Returns y T p}
+  let step : Row → Row := fun y => ⟨shift y.val (-1),shift_returns y.property (-1)⟩
+  let rows : Int → Row := fun a => ⟨shift x a,shift_returns back a⟩
+  have chain : W51.BilateralFiniteMap.Chain step rows := by
+    intro a
+    apply Subtype.ext
+    funext j
+    change x (j+(-1)+(a+1))=x (j+a)
+    congr 1
+    omega
+  let encode : Row → Nat := fun y => compressed y.val (T+p)
+  have bounded (y : Row) : encode y<capacity (T+p) .free := compressed_lt y.val _
+  have injective (y z : Row) (eq : encode y=encode z) : y=z :=
+    Subtype.ext (compressed_determines_row positive y.property z.property eq)
+  obtain ⟨k,pos,bound,period⟩ :=
+    W51.BilateralFiniteMap.spatial_period chain encode _ bounded injective
+  refine ⟨k,pos,bound,fun i => ?_⟩
+  have eq := congrArg (fun y : Row => y.val 0) (period i)
+  simpa only [rows,shift,Int.zero_add] using eq
 
 #print axioms no_ten
 #print axioms no_one_two_one
@@ -187,4 +229,5 @@ theorem capacity_bound (n : Nat) : 23^n*(184*capacity n .free)≤58^n*353 := by
 #print axioms weight_step
 #print axioms weight_bound
 #print axioms capacity_bound
+#print axioms compressed_spatial_period
 end W51.SponsorPhysicalWords
