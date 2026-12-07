@@ -1,0 +1,61 @@
+name: W47 exact period 5346 composite incidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/primitive-5346/phase.py'
+      - '.github/workflows/w47-exact-5346.yml'
+permissions:
+  contents: read
+jobs:
+  phases:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: ['0-2 2-0', '4-0 0-1', '2-3 4-3', '3-2 1-0', '3-1 1-3', '2-2 4-2', '2-1 4-1', '1-2 1-1']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/conditional-discriminant.c
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/primitive-5346/phase.py
+          persist-credentials: false
+      - name: Compile the pinned discriminant routine
+        env:
+          SOURCE: research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/conditional-discriminant.c
+        run: |
+          test "$(git hash-object "$SOURCE")" = 78ef5032a3de100ba0fb5df2adba39b7656c8d95
+          sudo apt-get -qq update
+          sudo apt-get -qq install libflint-dev
+          cc -O2 "$SOURCE" -o "$RUNNER_TEMP/discriminant" -lflint -lgmp -lmpfr
+      - name: Check every residue stripe
+        env:
+          PHASES: ${{ matrix.pair }}
+        run: |
+          for phase in $PHASES; do
+            python 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/primitive-5346/phase.py' --out results --phase "$phase" --binary "$RUNNER_TEMP/discriminant"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: W47-5346-${{ strategy.job-index }}
+          path: results
+          if-no-files-found: error
+  joint:
+    runs-on: ubuntu-26.04
+    needs: phases
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/primitive-5346/phase.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: W47-5346-*
+          path: results
+          merge-multiple: true
+      - run: python 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/primitive-5346/phase.py' --out results
