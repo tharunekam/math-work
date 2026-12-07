@@ -1,0 +1,40 @@
+{
+  "reviewer": "h4_kernel",
+  "status": "MATHEMATICAL_REVIEW_PASSED",
+  "kernel_status": "PENDING",
+  "native_small_boards": 30340,
+  "cnf_sha256": "58c4ad94339359cc01689d529a073ad5003a037f7456abdecfb92f52d07d2e40",
+  "variable_intervals": [
+    [
+      "left physical",
+      1,
+      45
+    ],
+    [
+      "right physical",
+      46,
+      90
+    ],
+    [
+      "left auxiliary",
+      91,
+      825
+    ],
+    [
+      "right auxiliary",
+      826,
+      1535
+    ]
+  ],
+  "clauses": {
+    "left_circuit_and_unit": 2875,
+    "right_circuit_and_unit": 2776,
+    "left_AP": 315,
+    "right_AP": 315,
+    "crossing_AP": 675,
+    "total": 6956
+  },
+  "semantics": "A free 90-site selector with left count at least21 and right count at least20 satisfies all clauses by assigning each prefix-threshold variable its exact cardinality truth value. The side maps are disjoint and all physical coordinates agree.",
+  "canonical_reflection": "For one-based1..90, i maps to91-i and exchanges1..45 with46..90. For zero-based0..89, i maps to89-i.",
+  "consequence": "A kernel-checked UNSAT certificate implies max-half=21 forces min-half<=19. It also rules out21+21 directly. Exact21+20 certificates can use hereditary freeness after deleting surplus right-half points."
+}

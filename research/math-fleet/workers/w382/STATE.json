@@ -1055,11 +1055,11 @@
       "summary": "checker/finset-stock-original/summary.json",
       "dense_half": "ACCEPTED",
       "whole_interval": "FAULT_PREREQUISITE_BUILD_TIMEOUT",
-      "remaining": [
-        "half-capacity",
-        "extremal-continuation"
-      ],
-      "retry": "One exact checker retry preserves the initial timeout artifacts."
+      "remaining": [],
+      "retry": "One exact checker retry preserves the initial timeout artifacts.",
+      "half_capacity": "CHECKER_EXIT_1_ORIGINAL_DIAGNOSTICS_RECOVERY_PENDING",
+      "extremal_continuation": "CHECKER_EXIT_1_ORIGINAL_DIAGNOSTICS_RECOVERY_PENDING",
+      "whole_interval_retry": 47753834171
     }
   },
   "independent_complete_native_proof": {
@@ -2369,14 +2369,15 @@
           "receipt": "checker/compact23-packed/strict/first-rejected-data-attempt/NumericPhysicalData.json"
         },
         "reduced_dependencies": {
-          "status": "AWAITING_KERNEL",
+          "status": "KERNEL_ACCEPTED",
           "modules": 34,
           "source_bytes": 103850,
           "maximum_width": 23,
           "source": "census/compact23-packed/reduced-dependencies",
           "entry_module": "NumericPhysicalDecision",
           "source_sha256": "188a2bd78b50ea75a5cdc2b42a1543c6819e28dc0d1e37581829f884caf26559",
-          "audited_exports_requested": 6
+          "audited_exports_requested": 6,
+          "receipt": "checker/strict-milestone-0507/NumericPhysicalDecision/NumericPhysicalDecision.json"
         }
       }
     },
@@ -2393,11 +2394,11 @@
       "covered_fixed_halves": 2894,
       "original_archive": "checker/dense-spectrum/original-parts/manifest.json",
       "recovery": "census/dense-spectrum-recovery",
-      "aggregate_kernel_status": "PENDING",
+      "aggregate_kernel_status": "KERNEL_ACCEPTED",
       "current_replay": {
         "entry": "census/dense-spectrum-recovery/DenseRightResults.lean",
         "mode": "Serial aggregate, cardinality, upper17, sorted distinctness, contacts and histogram.",
-        "status": "IN_PROGRESS",
+        "status": "AGGREGATE_ACCEPTED_REMAINING_CALCULATIONS_PENDING",
         "axiom_scope": "The aggregate theorem audit covers every imported case proof."
       }
     },
@@ -2956,6 +2957,18 @@
         "all_input_words_validated": true,
         "ordinary_lean_domain_coverage": false
       }
+    },
+    "cnf_refutation": {
+      "status": "SEARCH_STARTED_OUTCOME_UNRECOVERED",
+      "source_sha256": "58c4ad94339359cc01689d529a073ad5003a037f7456abdecfb92f52d07d2e40",
+      "variables": 1535,
+      "clauses": 6956,
+      "crossing_rows": 675,
+      "native_small_assignments": 30340,
+      "independent_mathematical_review": "census/opposed20/sat-mathematical-review.json",
+      "formal_bridge": "census/opposed20/OpposedCNF.lean",
+      "formal_bridge_accepted": false,
+      "complete_refutation_accepted": false
     }
   }
 }
