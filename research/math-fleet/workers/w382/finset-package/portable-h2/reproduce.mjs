@@ -1,4 +1,5 @@
 /** Enumerate every admissible 22-point left half and exhaust its 19-point continuation search. */
+import {pathToFileURL} from "node:url";
 import {createHash} from "node:crypto";
 const room=[0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13];
 function popcount(x){let n=0;for(;x;x&=x-1)n++;return n;}
@@ -96,17 +97,21 @@ function implicit(words,width=12) {
  }
  return {words:words.length,width,nodes,leaves,nearBranches,farBranches,rootClosed,maxNodes,maxDepth,fails};
 }
-const words=[],rank=[];
-const start=Date.now();
-for(let k=14;k>=9;k--)rank.push(generateRank(k,words));
-const leftMs=Date.now()-start;
-words.sort((a,b)=>a-b);
-if(words.length!==265779||words.some((w,i)=>i&&w===words[i-1]))throw Error("Left classification mismatch");
-const raw=Buffer.alloc(words.length*8);
-for(let i=0;i<words.length;i++)raw.writeBigUInt64LE(BigInt(words[i]),8*i);
-const sha256=createHash("sha256").update(raw).digest("hex");
-if(sha256!=="cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb7717f230101f0")throw Error("Left checksum mismatch");
-const then=Date.now();
-const right=implicit(words,12);
-if(right.fails||right.nodes!==14724163||right.leaves!==7494971||right.maxDepth!==21)throw Error("Continuation mismatch");
-console.log(JSON.stringify({rank,sha256,right,left_ms:leftMs,right_ms:Date.now()-then},null,2));
+export {generateRank,implicit};
+
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  const words=[],rank=[];
+  const start=Date.now();
+  for(let k=14;k>=9;k--)rank.push(generateRank(k,words));
+  const leftMs=Date.now()-start;
+  words.sort((a,b)=>a-b);
+  if(words.length!==265779||words.some((w,i)=>i&&w===words[i-1]))throw Error("Left classification mismatch");
+  const raw=Buffer.alloc(words.length*8);
+  for(let i=0;i<words.length;i++)raw.writeBigUInt64LE(BigInt(words[i]),8*i);
+  const sha256=createHash("sha256").update(raw).digest("hex");
+  if(sha256!=="cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb7717f230101f0")throw Error("Left checksum mismatch");
+  const then=Date.now();
+  const right=implicit(words,12);
+  if(right.fails||right.nodes!==14724163||right.leaves!==7494971||right.maxDepth!==21)throw Error("Continuation mismatch");
+  console.log(JSON.stringify({rank,sha256,right,left_ms:leftMs,right_ms:Date.now()-then},null,2));
+}
