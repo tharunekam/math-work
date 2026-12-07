@@ -58,7 +58,7 @@ theorem partition_lower_bound (g : GaugeGroup) (haar : Measure g.image)
         ∂Measure.pi (fun _ : Site l × Axis => haar) := by
   obtain ⟨B,oB,oneB,localBound⟩ := identity_neighborhood g pos
   have bpos : 0 < haar.real B := ENNReal.toReal_pos (oB.measure_pos haar ⟨1,oneB⟩).ne' (measure_ne_top _ _)
-  have ble : haar.real B ≤ 1 := by simpa using measureReal_mono (μ := haar) (subset_univ B)
+  have ble : haar.real B ≤ 1 := by simp
   refine ⟨haar.real B,bpos,ble,?_⟩
   intro l β hβ
   let μ : Measure (Configuration g l) := Measure.pi fun _ => haar
