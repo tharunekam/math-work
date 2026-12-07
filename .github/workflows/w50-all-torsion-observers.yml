@@ -1,0 +1,95 @@
+name: W50 arbitrary torsion four-pin theorem
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: ['.github/workflows/w50-all-torsion-observers.yml','research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/least-norm-diamond/modular-observers/*.lean','research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/Mann*.lean']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observer-grid:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/least-norm-diamond/modular-observers
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms
+      - name: Replay the complete split-field census
+        working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/least-norm-diamond/modular-observers
+        run: |
+          set -euo pipefail
+          node replay.mjs > /tmp/modular-observers.json
+          diff -u receipt.json /tmp/modular-observers.json
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Compile Mann, the modular table and the unrestricted-order observer result
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../receipts
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD | tee ../receipts/worker-head.txt
+          git rev-parse HEAD | tee ../receipts/project-head.txt
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lean --version | tee ../receipts/lean-version.txt
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          for mod in MannBuckets MannDegree MannConductor MannShort MannBlocks ModularObservers ObserverFrequencies AllTorsionObservers; do
+            case "$mod" in
+              Mann*) src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/$mod.lean" ;;
+              *) src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/least-norm-diamond/modular-observers/$mod.lean" ;;
+            esac
+            cp "$src" "$mod.lean"
+            sha256sum "$mod.lean" | tee -a ../receipts/source-sha256.txt
+            echo "lean -j2 -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
+            lean -j2 -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.log"
+            echo "$mod exit 0" | tee -a ../receipts/module-exits.txt
+          done
+          echo 'import AllTorsionObservers' > FourPinAudit.lean
+          echo '#check @Erdos132.AllTorsionObservers.chord_alternative' >> FourPinAudit.lean
+          echo '#print axioms Erdos132.AllTorsionObservers.chord_alternative' >> FourPinAudit.lean
+          lean FourPinAudit.lean 2>&1 | tee ../receipts/public-axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for line in Path('../receipts/source-sha256.txt').read_text().splitlines():
+              name=line.split()[-1]
+              assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', Path(name).read_text()), name
+          contents=Path('../receipts/public-axioms.txt').read_text()
+          assert 'Erdos132.AllTorsionObservers.chord_alternative' in contents
+          assert 'sorryAx' not in contents
+          found=re.findall(r'depends on axioms: \[([^\]]*)\]',contents)
+          assert len(found)==1 and set(found[0].split(', ')) <= {'propext','Quot.sound','Classical.choice'},contents
+          PY
+          echo 'public reimport exit 0' | tee -a ../receipts/module-exits.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-all-torsion-observers
+          path: receipts
