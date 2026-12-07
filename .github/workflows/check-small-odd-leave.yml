@@ -1,0 +1,18 @@
+name: Check Erdős 552 small odd leave components
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061569
+    paths:
+      - research/math-fleet/workers/w9061569/regular/SmallOddLeave.lean
+      - .github/workflows/check-small-odd-leave.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check-leave.yml
+    with:
+      module: SmallOddLeave
