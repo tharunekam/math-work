@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+
 // node cubic-zero-terminal.mjs
 // Independently replay both orientations of the decimal signed/unsigned word test.
 function modulo(n, m) {
@@ -41,20 +43,39 @@ function signedResidues(unsigned, modulus, terminal) {
   return result;
 }
 
-function tests(modulus, terminal, inverse) {
-  const cache = new Map();
-  const first = new Map();
-  if (inverse) {
-    for (let a = 0; a < modulus; a++) {
-      for (const e of signedResidues(a, modulus, terminal)) {
-        if (first.has(e) && first.get(e) !== a) throw new Error("nonunique terminal word");
-        first.set(e, a);
-      }
+// Independently reconstruct each next digit by directly checking all ten
+// possibilities against the supplied signed units residue at that step.
+function exhaustiveFirst(signed, lower, modulus) {
+  let value = 0;
+  for (let place = 1; place < modulus; place *= 10) {
+    for (let upper = 0; upper < 10; upper++) {
+      const jump = upper - lower;
+      if ((signed - jump) % 10 !== 0) continue;
+      signed = (signed - jump) / 10;
+      value += Math.abs(jump) * place;
+      lower = upper;
+      break;
     }
   }
+  return value;
+}
+
+function inverseUnit(value, modulus) {
+  let a = value, b = modulus, x = 1, y = 0;
+  while (b) {
+    const q = Math.floor(a / b);
+    [a, b] = [b, a % b];
+    [x, y] = [y, x - q * y];
+  }
+  if (a !== 1) throw new Error("the terminal factor must be a unit");
+  return modulo(x, modulus);
+}
+
+function tests(modulus, terminal, inverse, cache) {
   return {
     first(signed) {
-      return inverse ? first.get(modulo(signed, modulus)) : unsignedEndingAt(signed, terminal, modulus);
+      return inverse ? exhaustiveFirst(signed, terminal, modulus) :
+        unsignedEndingAt(signed, terminal, modulus);
     },
     accepts(signed, unsigned) {
       signed = modulo(signed, modulus);
@@ -77,9 +98,10 @@ function tests(modulus, terminal, inverse) {
 // An actual tuple modulo 10m reduces to a retained tuple modulo m. Every
 // lift is obtained by appending one independently chosen base-ten digit to
 // U,z,B,C. The first group determines A from U and the fixed terminal seam.
-function lift(prior, modulus, r, inverse) {
+export function lift(prior, modulus, r, inverse, terminal = r === 1 ? 1 : 0, y = 1, cache = new Map()) {
   const step = modulus / 10;
-  const test = tests(modulus, r === 1 ? 1 : 0, inverse);
+  const test = tests(modulus, terminal, inverse, cache);
+  const inverseY = inverseUnit(y, modulus);
   const survivors = [];
   for (const row of prior) {
     const sign = row.sign;
@@ -90,13 +112,12 @@ function lift(prior, modulus, r, inverse) {
         if (C % 5 !== 0 && test.accepts(-4 * sign * z, 8 * C * C)) possibleC.push(C);
       if (possibleC.length === 0) continue;
       for (let U = row.U; U < modulus; U += step) {
-        const A = test.first(-r * U);
-        if (A === undefined) throw new Error("missing terminal decoding");
+        const A = modulo(inverseY * test.first(-r * U), modulus);
         for (let B = row.B; B < modulus; B += step) {
-          if (B % 2 !== 1 || !test.accepts(-20 * U * U - r * z, 2 * A * A + 5 * B)) continue;
+          if (B % 2 !== 1 || !test.accepts(-20 * U * U - r * z, 2 * A * A + 5 * y * B)) continue;
           for (const C of possibleC) {
             if (!test.accepts(-4 * sign * U, 4 * B * C)) continue;
-            if (!test.accepts(-4 * U * z, 2 * (C + A * B))) continue;
+            if (!test.accepts(-4 * U * z, 2 * (y * C + A * B))) continue;
             if (!test.accepts(-2 * z * z - sign * r, 5 * B * B + 8 * A * C)) continue;
             survivors.push({sign, U, z, B, C});
           }
@@ -107,18 +128,22 @@ function lift(prior, modulus, r, inverse) {
   return survivors;
 }
 
-const output = [];
-for (const r of [1, 3]) {
-  let rows = [-1, 1].map(sign => ({sign, U: 0, z: 0, B: 0, C: 0}));
-  for (let width = 1; width <= 4 && rows.length; width++) {
-    const modulus = 10 ** width;
-    const direct = lift(rows, modulus, r, false);
-    const inverse = lift(rows, modulus, r, true);
-    if (JSON.stringify(direct) !== JSON.stringify(inverse)) throw new Error("orientation mismatch");
-    output.push({r, width, negative: direct.filter(row => row.sign < 0).length,
-      positive: direct.filter(row => row.sign > 0).length, total: direct.length});
-    rows = direct;
+function zeroTerminalChecks() {
+  const output = [];
+  for (const r of [1, 3]) {
+    let rows = [-1, 1].map(sign => ({sign, U: 0, z: 0, B: 0, C: 0}));
+    for (let width = 1; width <= 4 && rows.length; width++) {
+      const modulus = 10 ** width;
+      const direct = lift(rows, modulus, r, false);
+      const inverse = lift(rows, modulus, r, true);
+      if (JSON.stringify(direct) !== JSON.stringify(inverse)) throw new Error("orientation mismatch");
+      output.push({r, width, negative: direct.filter(row => row.sign < 0).length,
+        positive: direct.filter(row => row.sign > 0).length, total: direct.length});
+      rows = direct;
+    }
+    if (rows.length) throw new Error("a terminal survived");
   }
-  if (rows.length) throw new Error("a terminal survived");
+  console.log(JSON.stringify(output, null, 2));
 }
-console.log(JSON.stringify(output, null, 2));
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) zeroTerminalChecks();
