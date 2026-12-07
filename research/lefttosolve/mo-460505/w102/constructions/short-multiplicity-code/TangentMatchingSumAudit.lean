@@ -1,0 +1,3 @@
+import TangentMatchingSum
+#print axioms TangentMatchingSum.sum_type_bounds
+#print axioms TangentMatchingSum.all_plane_bound

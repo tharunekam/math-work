@@ -1,0 +1,38 @@
+# A rational matching bound at a maximal short
+
+In the regular ternary 2,187-point construction, suppose that a short \(z\) has weight 12. For the other short axes the squared weights satisfy
+\[
+          \boxed{\sum_{y\ne z} w_y^2\le 492.}
+\]
+The bound holds for every choice of the maximal short and every root catalogue. It uses all possible four-weight lists in a projected plane; the final arithmetic can be checked independently of the optimizer. [Base projection](MAXIMAL-PIVOT-PROJECTION.md) · [Plane and solid incidence double counts](MAXIMAL-TANGENT-GRAPH.md) · [Independent analytic treatment](WEIGHTED-TANGENT-PROJECTION.md)
+
+**Plane types.** There are 72 projected nonpivot planes. A plane has four marked points of weights between 1 and 9, inclusive. Their positivity follows from projected degree \(3w_y\); the upper bound follows because two distinct short weights total at most 21 and \(w_z=12\). The remaining nine points of the plane have projected degree three. Let \(k\) count neighbors meeting the plane in a line, let \(d=3j\) count disjoint planes, and let \(W\) be the sum of its four weights. The point-incidence double count gives \(W=19+k-j\). Thus \(0\le j\le19\). A plane either has \(0\le k\le4\) different shared tangents, or has one triply occupied tangent, in which case \(k=2\). Distinct tangents mark different points.
+
+**Compatibility of two tangent incidences.** Suppose projected planes \(P,Q\) share a tangent at \(y\). They span a solid containing at least seven marks. The inverse image of that solid with the pivot is a rank-five section of weight at most 51, leaving at most 39 away from the pivot. At most \(3(40-7)+3\cdot39=216\) plane incidences lie in the solid. If \(p\) planes lie inside and \(l\) meet it in a line, all others meet it in a point; the total is \(72+12p+3l\). Since \(p\ge2\), at least 30 other planes meet the solid in only one point. To meet both \(P,Q\), that point must be on their common tangent. Its three ordinary points can take at most one further plane each, and \(y\) can take at most \(3w_y-2\) further planes. Taking account of the multiples of three for \(d_P,d_Q\) gives \(j_P+j_Q\ge10-w_y\). For a triply occupied tangent, the ordinary slots are already full and the third plane already occupies the marked point, giving \(j_P+j_Q\ge11-w_y\).
+
+Fix a weight \(w\) and let \(v\) be the appropriate bound, either \(10-w\) or \(11-w\). For an integer \(0\le t<v/2\) an endpoint with \(j\le t\) requires a partner of the same weight with \(j\ge v-t\). On a triply occupied tangent it requires two such partners, and a triple contains at most one low endpoint. Thus the total number of low incidences, multiplied by one or two respectively, is at most the number of high incidences. This gives 54 valid inequalities. The check counts endpoints separately when a plane has repeated numerical weights.
+
+**Components containing a degree-four plane.** Such a plane \(P\) belongs to an isolated graph component of five planes. If a neighbor \(Q\) had a further neighbor \(R\) outside the closed neighborhood of \(P\), the shared tangents in \(Q\) would be distinct. In case they coincide all three planes are adjacent. Their meeting point \(a\) is ordinary and its three planes are exactly \(Q,P,R\). In \(P\) a second tangent goes through \(a\), since the four marks have an even number of tangents at an ordinary point. All four tangents of \(P\) are shared. The partner of this second tangent must then be \(R\), a contradiction.
+
+Partition the four neighbors of \(P\) by the solids they span together with \(P\). Two neighbors in the same solid share a line. Conversely two adjacent neighbors necessarily lie in the same solid, since their two common tangents with \(P\) are different and meet at an ordinary point. Thus each part is a clique of size \(t\), whose members have graph degree \(t\). The possible partitions are \(4\), \(3+1\), \(2+2\), \(2+1+1\), and \(1+1+1+1\). In the first case all five vertices have degree four. Each other partition has one degree-four vertex.
+
+For a triangle of planes on three distinct tangents, the solid has at least nine marks. The above incidence bound gives at least 35 further planes meeting the solid only in one point. The point shared by all three planes is already saturated, so each of these outside planes misses a triangle member. The sum of disjoint incidences of the component containing that triangle is at least 36, by divisibility. For four mutually adjacent planes in a solid, there are at least ten marks, at least 39 outside planes meeting it at a point, and every triple point is saturated. Each outside plane therefore misses at least two of the four, giving a bound of 78.
+
+In the complete five-plane case the six intersections of pairs of the four tangents of each plane are ordinary. Four component planes cannot share one of those points, by degree three. The component has ten triply occupied ordinary points, ten doubly occupied marked points, and fifteen singly occupied ordinary points. A plane from outside the component cannot lie in the solid or meet it on a line contained in a component plane. Its line section, when it has one, meets the five component planes with multiplicity partition \(2+2+1\) or \(2+1+1+1\): the section misses all saturated triple points and a projective line has four points. In the first type its two double points represent disjoint pairs of the five component planes, for otherwise the section lies in a component plane. There are fifteen such pairs of disjoint pairs, and each resulting secant supports at most one outside plane since a shared line between outside planes would have to be tangent. If \(a,b\) count the two section types then \(a\le15\) and \(a+3b\le30\) from the spare slots at the fifteen singly occupied ordinary points. Hence \(a+b\le20\). At least 47 of the 67 outside planes meet the solid only in a point and miss at least three component planes each. The component thus contributes at least 141 disjoint incidences.
+
+Write \(r,u\) for the numbers of degree-four vertices and leaves, respectively. Applying the five partitions and the preceding disjoint incidence lower bounds, component by component, gives
+\[
+             564r\ \le\ 141u +20\sum_P d_P .
+\]
+For verification the five triples (degree-four vertices, leaves, lower bound on total disjoint incidences) are \((5,0,141),(1,1,78),(1,0,36),(1,2,36),(1,4,0)\). Components without a degree-four vertex can only increase the right-hand side.
+
+**Exact certificate.** For each of the 54 matching inequalities let \(b_i(P)\) be its signed contribution from a plane: the number of its matching low endpoints counted with the coefficient above, minus the number of its matching high endpoints. The certificate supplies nonnegative integer multipliers \(a_i\), with 31 used from these 54 inequalities; its independently checked pointwise assertion is
+\[
+ 2244 W_P\ \le\ 46032+564\,1_{k=4}-141\,1_{k=1}-60j_P+\sum_i a_i b_i(P).
+\]
+Every quadruple of weights in \(1,\ldots,9\), choice of tangent marks and permissible \(j\) was tested with exact rational arithmetic. Summing the pointwise assertion uses \(\sum_P b_i(P)\le0\) and the component inequality. As each marked point \(y\) occurs in \(3w_y\) planes, \(\sum_P W_P=3\sum w_y^2\). Thus
+\[
+       \sum w_y^2\le\frac{72\cdot46032}{3\cdot2244}
+                    =\frac{92064}{187}<493 .
+\]
+The independent rational replay checks 4,491 distinct plane types and the five component types; it uses no optimizer after the fixed multipliers are supplied. [Certificate](tangent-component-dual.json) · [Complete enumeration and rational replay](tangent-component-lp.py) · [Plane types and matching cuts](tangent-pointwise-lp.py)
