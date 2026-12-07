@@ -1,0 +1,59 @@
+name: W14 cube-grid order bounds
+on:
+  push:
+    branches: [research/math-fleet/w14]
+    paths:
+      - research/magic-cubes/20261204/root/mixed36/lean/CubeGridOrderBounds.lean
+      - .github/workflows/w14-order-bounds.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/magic-cubes/20261204/root/mixed36/lean/CubeGridOrderBounds.lean
+      - name: Compile the conditional order and cube-spacing theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp 'research/magic-cubes/20261204/root/mixed36/lean/CubeGridOrderBounds.lean' results/CubeGridOrderBounds.lean
+          cd results
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          ln -s "$HOME/.elan/bin/lean" ./lean
+          printf '%s\n' 'leanprover/lean4:v4.33.1' > lean-toolchain
+          ./lean --version | tee version.txt
+          git rev-parse HEAD | tee commit.txt
+          sha256sum CubeGridOrderBounds.lean | tee sha256.txt
+          printf '%s\n' './lean -DwarningAsError=true CubeGridOrderBounds.lean' > command.txt
+          set +e
+          ./lean -DwarningAsError=true CubeGridOrderBounds.lean 2>&1 | tee checker.log
+          result="${PIPESTATUS[0]}"
+          set -e
+          echo "$result" | tee exit-code.txt
+          test "$result" = 0
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("checker.log").read_text()
+          for name in ["sorted_shapes", "no_small_hooks", "gap_from_upper"]:
+              line = next(l for l in text.splitlines() if "OrderBounds." + name + "'" in l)
+              if "does not depend on any axioms" in line:
+                  continue
+              axioms = re.search(r"depends on axioms: \[(.*?)\]", line)
+              assert axioms and set(axioms[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, line
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w14-order-bounds-${{ github.sha }}
+          path: |
+            results/*.txt
+            results/*.log
+            results/*.lean
