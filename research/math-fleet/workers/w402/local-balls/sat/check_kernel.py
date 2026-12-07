@@ -18,10 +18,12 @@ print(version,flush=True)
 archive=base64.b64decode((HERE/'ball-unsat.zip.b64').read_bytes())
 expected=json.loads((HERE/'verified-traces.json').read_bytes())
 assert len(archive)==expected['size'] and digest(archive)==expected['sha256']
-modules=['UnitResolution','BallModel']
+modules=['UnitResolution','BallModel','BallLabels']
 exports={
  'UnitResolution':['W402.UnitResolution.inference_sound','W402.UnitResolution.database_sound'],
  'BallModel':['W402.BallModel.rule_sound'],
+ 'BallLabels':['W402.BallLabels.pair_identity','W402.BallLabels.read_internal','W402.BallLabels.Table.to_model'],
+ 'TenSlotGraph':['W402.BallLabels.no_ten_slot_model'],
  'OpenBall':['W402.BallOpen.no_model'],
  'TriangleBall':['W402.BallTriangle.no_model'],
 }
@@ -39,6 +41,8 @@ with zipfile.ZipFile(io.BytesIO(archive)) as z:
   core=z.read(tag+'-core.json')
   assert digest(core)==anchored['core_sha256']
   modules+=generate(json.loads(core),OUT,name)
+shutil.copyfile(HERE/'TenSlotGraph.lean',OUT/'TenSlotGraph.lean')
+modules.append('TenSlotGraph')
 env=dict(os.environ,LEAN_PATH=str(OUT),LEAN_NUM_THREADS='1')
 summary=[]
 for name in modules:
