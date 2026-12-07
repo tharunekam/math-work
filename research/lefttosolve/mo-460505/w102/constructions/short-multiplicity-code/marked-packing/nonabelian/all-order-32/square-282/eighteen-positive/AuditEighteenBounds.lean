@@ -1,0 +1,5 @@
+import EighteenBounds
+#print axioms MO460505.EighteenBounds.repeated_maximum_budget
+#print axioms MO460505.EighteenBounds.four_affine_two_flat_fibres
+#print axioms MO460505.EighteenBounds.exterior_rank_six_impossible
+#print axioms MO460505.EighteenBounds.interior_rank_six_limit
