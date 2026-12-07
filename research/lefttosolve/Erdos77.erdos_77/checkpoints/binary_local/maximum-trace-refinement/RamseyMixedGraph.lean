@@ -34,7 +34,7 @@ theorem mixed_partition (u v : V) :
   have count := Finset.card_sdiff_add_card_inter S T
   by_cases edge : G.Adj u v
   · have hv : v ∈ S \ T := Finset.mem_sdiff.mpr ⟨SimpleGraph.mem_neighborFinset.mpr edge,
-      fun h => G.loopless v (SimpleGraph.mem_neighborFinset.mp h)⟩
+      fun h => G.irrefl (SimpleGraph.mem_neighborFinset.mp h)⟩
     have one := Finset.card_erase_add_one hv
     rw [if_pos edge]
     omega
