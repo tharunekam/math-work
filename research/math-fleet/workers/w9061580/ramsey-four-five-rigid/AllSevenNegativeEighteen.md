@@ -1,0 +1,9 @@
+# All seven negative roots with the 18-triangle antineighborhood
+
+Among the catalogue pairs of minimum deficit −2 with t(B)=18, the only antineighborhood is B4430. The seven possible rooted neighborhoods are A3, A9, A12, A40, A64, A70, and A78. The six indices other than A40 had complete unrestricted physical exclusions by commit 6448f085a4192b9fc8e2249590b23cd3508df76e.
+
+A40 has 165 admissible choices for the marked row. The existing prefix covers positions 0 through 84 and the new 16 disjoint five-row slices cover positions 85 through 164. This completes the unrestricted A40/B4430 physical search. The suffix included 3,205,422,188 geometric frames and 668,081,059 row-admissible callbacks. Its 1,169 post-union frames took 1,221 incidence search nodes and led to zero physical leaves. Across prefix and suffix there were 910,122,188 eligible callbacks and no admissible completion.
+
+It follows that every remaining negative vertex has local type A44, a 19-triangle antineighborhood, and deficit −2. Each such vertex has one incident edge with one common neighbor. Those edges form a matching, because none of the 86 local ten-vertex catalogues has two vertices of internal degree one. Since the sum of all deficits is zero, if any negative vertex exists at least one of these edges has nonpositive combined deficit. Its opposite endpoint has deficit at most two. The ordered matching search covers the 344 possible rooted 19-triangle antineighborhoods under exactly that necessary condition. The individual roots already excluded without the matching restriction retain their stronger conclusion.
+
+The linked JSON supplies the 16 literal suffix receipts and the immutable prefix reference. For a standalone suffix slice rerun verify-indexed-codegree-two.cjs with arguments 40 4430 lo hi. The code and catalogues were already available at the prefix commit.
