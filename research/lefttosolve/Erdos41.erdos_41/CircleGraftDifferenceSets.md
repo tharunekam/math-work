@@ -1,0 +1,29 @@
+# Circular difference sets characterize sharp cubic graft limits
+
+Let $F$ be an $m$-site integer $B_h$ seed, $m\ge2$, and let $L(F)$ denote the limiting optimal donor dilation for the freely translated graft onto the dilates $tF$. The continuous description from [HomotheticSeedGraftLimit.md](HomotheticSeedGraftLimit.md) has a direct additive interpretation. At phases $u,v$ use the following $m+2$ labelled circle sites:
+$$E = uF\ \cup\ \{v,v-1\}.$$
+A packing is feasible if and only if **all labelled $(h-1)$-multiset sums of $E$ are mutually at circular distance at least 1**. The labels distinguish all original seed sites and both new sites. In particular, a collision of the sites cannot create an artificial feasible packing.
+
+For the proof split each arc of length $k$ at endpoint $au+kv$ into its $k$ unit cells. The right endpoints are $au+kv-r$, $0\le r<k$. Upon subtracting $v$, these are the sums of the $h-k$ original marks for the particular old multiset representing $a$, together with $k-1-r$ copies of $v$ and $r$ copies of $v-1$. These are precisely all the required labelled multisets, once each. Two unit cells have overlapping interiors exactly when their endpoints are at distance less than 1.
+
+## Equality in order three
+
+Put $h=3$, $n=m+2$ and $N=n(n-1)+1$. Then $L(F)\ge N$. Indeed the $n(n-1)$ oriented differences of distinct labels, together with zero, are mutually 1-separated by pair-sum spacing. At equality these $N$ points must have successive circle gaps exactly 1. Since zero is among them, the differences are precisely the integer residues modulo $N$, each nonzero residue occurring once. Consequently the marks, up to common translation, form a cyclic perfect difference set. Conversely a phase realization of $uF\cup\{v,v-1\}$ by a cyclic perfect difference set modulo $N$ supplies a packing at this bound.
+
+For a primitive seed with minimum 0 the equality test is finite: $u(f-g)$ is integral for every pair of seed sites, whence $u$ is integral by Bézout. The extra mark $v$ differs by an integer from the mark 0, so $v$ is integral too. One thus tests at most $N^2$ phase pairs. An arbitrary seed can first be translated and divided by the gcd of its differences, which does not change $L(F)$ when the two free phases are allowed to vary.
+
+For the two-site shape $F=\{0,1\}$ the four residues $\{0,2,3,7\}$ are a perfect difference set modulo 13. Here $u=7$, $v=3$. This proves the limiting constant 13 directly, without the general vertex enumeration. The least possible limiting inferior over large positive dilates is 7: for $t\equiv1\bmod7$, select $C\equiv3\bmod7$ sufficiently large. The integer modulus 7 works because $\{0,1,3\}$ is Sidon modulo 7. Every real safe slope is at least $3\cdot2+1=7$ by [the physical difference bound](RoundedGraftResiduePacking.md). The limiting superior is 13 by the dilation theorem.
+
+## Existence in each cardinality
+
+There exists an $m$-site integer $B_3$ seed with $L(F)=(m+2)(m+1)+1$ **if and only if** there is a cyclic perfect difference set of size $m+2$ at that modulus. For the reverse implication, take the unique ordered pair of residues of difference 1 as the two spare sites $v,v-1$. The other $m$ residues can be lifted to an integer $B_3$ set while preserving those residues. For instance, to representatives $0\le r_i<N$ add $4N\cdot4^i$. Triple sums of the lower parts are less than $4N$; their higher parts then identify every multiplicity by its base-4 digit. Choose $u=1$. The reverse implication now follows from the attained circular packing. Singer's theorem supplies such a difference set whenever $m+1$ is a prime power. [Singer's original paper](https://doi.org/10.1090/S0002-9947-1938-1501951-4)
+
+The lower and upper subsequential constants can both be sharp for the same seed. If $m$ and $m+1$ are prime powers, put $N_0=m(m+1)+1,\ N_1=(m+1)(m+2)+1$. They are coprime, since $N_1-N_0=2(m+1)$ and $N_0$ is odd and coprime to $m+1$. In a Singer difference set modulo $N_0$, reserve one site as the integer donor residue and keep the remaining $m$. Independently keep $m$ sites from the order-$N_1$ difference set after reserving a pair of difference 1. Match these two lists arbitrarily, combine their residue prescriptions by the Chinese remainder theorem, and lift the resulting residues to $B_3$ as above with modulus $N_0N_1$. For every $t\equiv1\bmod N_0$, the original smaller perfect difference set reappears at integer slope $N_0$ after an appropriate translation $C$, giving the universal all-real lower bound $N_0$. The larger difference set gives $L(F)=N_1$. Hence this single seed satisfies
+$$\liminf_{t\to\infty}\lambda(tF)=N_0,\qquad
+\limsup_{t\to\infty}\lambda(tF)=N_1.$$
+
+## Finite denominator rates
+
+For $t\ge h$, all physical tag blocks belonging to different labels in the graft onto $tF$ are disjoint before reduction (within a count class successive old sums have gap at least $t$; distinct count classes are separated by the translation). For a rational safe slope $p/q$ the circular arcs have exact lengths $k-(k-1)/q\ge k(1-(h-1)/(hq))$. Scaling the whole configuration and its two phases by the reciprocal of this last factor produces a full-length feasible packing. Therefore
+$$p/q\ \ge\ L(F)\left(1-\frac{h-1}{hq}\right).$$
+At any fixed threshold $V<L(F)$, all successful slopes $\le V$ on such dilates have denominators bounded by $L(F)(h-1)/(h(L(F)-V))$. Only finitely many numerators can occur. For freely chosen translations, the actual rational test depends on $t\bmod p$ and $C\bmod p$, and every translation residue is attainable beyond the old sites. Thus the set of large integer dilations $t$ for which a universal slope at most $V$ exists is periodic. This statement uses the physical separation of tag blocks so that two blocks which overlap after reduction really do constitute an obstruction.

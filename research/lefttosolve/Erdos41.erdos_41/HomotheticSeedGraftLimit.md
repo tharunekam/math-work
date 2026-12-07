@@ -21,7 +21,7 @@ A feasible circle is obtained by taking $u>h$, placing count groups far apart wi
 $$\{(a-b)x+(k-l)y\}\ge k d.$$
 This bounds the clockwise gap into each source label; the reverse direction gives the corresponding bound at the other label. Since the coefficients are fixed integers there are finitely many regions of the unit square cut by lines $(a-b)x+(k-l)y\in\mathbb Z$. On any positive feasible region the floors are fixed and all remaining constraints in $(x,y,d)$ are linear with rational coefficients. Taking the maximum of $d>0$ over these finitely many bounded closed polyhedra yields a rational vertex. Points on a floor discontinuity for distinct labels cannot be positive feasible points, because the endpoints would coincide. Thus the polyhedral maximizer computes the original packing.
 
-## Two sites in orders two, three and four
+## Two sites in orders two through six
 
 For $F=\{0,1\}$ the labels are precisely $(a,k)$ with $0\le a\le h-k$, $1\le k\le h$. The exact rational optima are:
 
@@ -30,5 +30,9 @@ For $F=\{0,1\}$ the labels are precisely $(a,k)$ with $0\le a\le h-k$, $1\le k\l
 | 2 | 3 | 4 | $(3/4,2/4)$ |
 | 3 | 6 | 13 | $(7/13,3/13)$ |
 | 4 | 10 | 30 | $(16/30,5/30)$ |
+| 5 | 15 | 59 | $(40/59,5/59)$ |
+| 6 | 21 | 102 | $(35/102,75/102)$ |
 
 For instance, in order three any prescribed two-site seed $\{0,t\}$ as $t\to\infty$ admits every infinite $B_3$ donor with a common slope at most $13+o(1)$ and some integer translation exceeding $3t+3$. Along factorial $t$ this is best possible. The order-three lower certificate enumerates 82,160 triples of bounding planes and checks all relevant modular inequalities at vertices with positive candidate $d$. Each repeated directed label difference uses only its largest required $k$, an equivalent simplification. The code uses signed integer determinants. For $h\le6$ the absolute coefficients of $x,y,d$ are at most 6 and the left-hand constants have magnitude at most 11; all determinants are below $6\cdot 11^3$ and their products used for comparisons are far below $2^{53}$. [Exact vertex enumeration](two_site_circle_packing.js) · [Counts and certificates](receipts/two-site-circle-packing.json)
+
+In order three there is also an elementary proof of the lower bound and the attaining four-site difference set. [Difference-set characterization](CircleGraftDifferenceSets.md)
