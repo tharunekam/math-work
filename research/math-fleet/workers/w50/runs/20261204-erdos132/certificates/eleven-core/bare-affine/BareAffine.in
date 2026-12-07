@@ -1,0 +1,54 @@
+prelude
+import Init.Prelude
+
+namespace Erdos132.BareAffine
+
+structure Signed where
+  pos : Nat
+  neg : Nat
+
+def pos (n : Nat) : Signed := Signed.mk n 0
+def neg (n : Nat) : Signed := Signed.mk 0 n
+def plus (a b : Signed) : Signed :=
+  Signed.mk (Nat.add a.pos b.pos) (Nat.add a.neg b.neg)
+def times (a b : Signed) : Signed :=
+  Signed.mk (Nat.add (Nat.mul a.pos b.pos) (Nat.mul a.neg b.neg))
+    (Nat.add (Nat.mul a.pos b.neg) (Nat.mul a.neg b.pos))
+
+structure Coeff where
+  c0 : Signed
+  c1 : Signed
+  c2 : Signed
+  c3 : Signed
+  c4 : Signed
+
+structure Naturals where
+  n0 : Nat
+  n1 : Nat
+  n2 : Nat
+  n3 : Nat
+  n4 : Nat
+
+def zero : Coeff := Coeff.mk (pos 0) (pos 0) (pos 0) (pos 0) (pos 0)
+
+def hornerStep (a b c : Signed) (q : Coeff) : Coeff :=
+  Coeff.mk (plus c (times b q.c0))
+    (plus (times a q.c0) (times b q.c1))
+    (plus (times a q.c1) (times b q.c2))
+    (plus (times a q.c2) (times b q.c3))
+    (plus (times a q.c3) (times b q.c4))
+
+def transform (a b : Signed) (p : Coeff) : Coeff :=
+  hornerStep a b p.c0 (hornerStep a b p.c1 (hornerStep a b p.c2
+    (hornerStep a b p.c3 (hornerStep a b p.c4 zero))))
+
+def scale (n : Signed) (p : Coeff) : Coeff :=
+  Coeff.mk (times n p.c0) (times n p.c1) (times n p.c2) (times n p.c3) (times n p.c4)
+
+def cross (u v : Coeff) : Naturals :=
+  Naturals.mk (Nat.add u.c0.pos v.c0.neg) (Nat.add u.c1.pos v.c1.neg)
+    (Nat.add u.c2.pos v.c2.neg) (Nat.add u.c3.pos v.c3.neg) (Nat.add u.c4.pos v.c4.neg)
+
+def same (u v : Coeff) : Prop := Eq (cross u v) (cross v u)
+def agrees (a b k : Signed) (p q : Coeff) : Prop := same (transform a b p) (scale k q)
+
