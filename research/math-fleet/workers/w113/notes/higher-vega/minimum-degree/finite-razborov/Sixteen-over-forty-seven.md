@@ -2,6 +2,8 @@
 
 If a finite triangle-free graph of order n>0 has chromatic number at least four and minimum degree at least 16n/47, then some floor(n/2) vertices span at most (1999/100000)n² edges. This is a direct finite certificate for the original marking branch.
 
+For integer degrees above n/3 this covers every n≤47, every n≡1 modulo 3 up to 94, and every n divisible by 3 up to 141. The unified sufficient condition is n+47(n mod 3)≤141.
+
 Apply the canonical maximal completion and marking lemmas. Use the same five cyclic defect-one patterns as in Marked-fifteen-and-fourteen.md. A spread triple has forbidden threshold 16/47 with strict inequality. For its representative family 417,834,360, the mark weights are (25,25,15,25,15,10,10,20,20,20,20), plus 10 per representative. The total is 235 and the maximum row incidence is 80. Each represented row has positive incidence deficit. Rotating or reflecting gives all five spread triples. Any four patterns contain such a triple. It follows that all represented defect-one patterns fit in three cyclically consecutive positions.
 
 Fix u=6/47, so e=un. The 11 surplus generators and 92 independent-row generators still recover the actual capacities exactly, using the earlier formula, even if some virtual supply entries are negative. Classes absent in the physical graph have zero row-generator coefficient. The following two cases cover all possibilities up to a cyclic rotation.
