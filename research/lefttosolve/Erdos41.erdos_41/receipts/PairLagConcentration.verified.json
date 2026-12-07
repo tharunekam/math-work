@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "d8d5c86060a92eb12e81ba7dc44dbcf9a6601cad35ba8761ffaf37a3f3b2ffae",
+  "gitBlob": "4831a14e6965483f7acbd2da574df9efd6ed33d1",
+  "oleanSHA256": "436d9e67fa8d5b3ec6d702dc8dae6a068a8bdd43362b4d07028268f324082fb6",
+  "objectBytes": 19032,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "PairLagConcentration.olean",
+      "PairLagConcentration.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 3.75
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "PairLagConcentrationAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.PairLagConcentration.two_contacts : \u2200 {mask : Int \u2192 Prop} {a b c d x y u v : Int},\n  Erdos41.PairLagConcentration.Two x a b \u2192\n    Erdos41.PairLagConcentration.Two u a b \u2192\n      Erdos41.PairLagConcentration.Two y c d \u2192\n        Erdos41.PairLagConcentration.Two v c d \u2192\n          x \u2260 u \u2228 y \u2260 v \u2192\n            mask (x - y) \u2192\n              mask (u - v) \u2192\n                Erdos41.PairLagConcentration.DoubledMask mask (a + b - (c + d)) \u2228\n                  (\u2203 z,\n                      Erdos41.PairLagConcentration.Two z c d \u2227\n                        Erdos41.PairLagConcentration.DoubledMask mask (a + b - 2 * z)) \u2228\n                    \u2203 z,\n                      Erdos41.PairLagConcentration.Two z a b \u2227\n                        Erdos41.PairLagConcentration.DoubledMask mask (2 * z - (c + d))\n@Erdos41.PairLagConcentration.anchored_contacts : \u2200 {h a b x u y v : Int},\n  0 \u2264 h \u2192\n    3 * h < b - a \u2192\n      Erdos41.PairLagConcentration.Close h x a \u2192\n        Erdos41.PairLagConcentration.Close h y b \u2192\n          Erdos41.PairLagConcentration.Close h x y \u2228\n              Erdos41.PairLagConcentration.Close h x v \u2228\n                Erdos41.PairLagConcentration.Close h u y \u2228 Erdos41.PairLagConcentration.Close h u v \u2192\n            Erdos41.PairLagConcentration.Close (3 * h) (x + u) (a + b) \u2228\n              Erdos41.PairLagConcentration.Close (3 * h) (y + v) (a + b) \u2228\n                Erdos41.PairLagConcentration.Close (3 * h) (x + u - (y + v)) (a - b)\n'Erdos41.PairLagConcentration.two_contacts' depends on axioms: [propext, Quot.sound]\n'Erdos41.PairLagConcentration.anchored_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.11
+  }
+}
