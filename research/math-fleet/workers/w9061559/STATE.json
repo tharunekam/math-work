@@ -460,5 +460,65 @@
     "seeds": 40,
     "nodes": 3438,
     "joins": 257850
-  }
+  },
+  "canonical_stock_macos": {
+    "status": "accepted by the canonical full stock checker in the research repository",
+    "run": 47775604793,
+    "job": 146482025175,
+    "artifact": 16049372832,
+    "artifact_digest": "sha256:ae87d1cb72b1a5fd14b849d5b966741e03be375274e9bc4ce390a48c917c15ab",
+    "worker_commit": "9eb02bd6e6db8432b5e7d66d5f91a0819e47f438",
+    "canonical_checkout": "13dcb1256cb0b57b465ad61cf237dff9c29cf9e9",
+    "checker_tree": "9114b01532510c9a84cad6b6eaa24d9a1940975f",
+    "checker_sha256": "0632959945bb0cb2a7a99f31b8a40792e9007eed12ce5b1c22900ad05c1e4b2a",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "commands": [
+      "bash tools/check.sh reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean <parent-verdict.json>",
+      "bash tools/check.sh proofs/Erdos711.erdos_711.parts.i.R3.H2.R1.H1.lean <child-verdict.json>"
+    ],
+    "parent": {
+      "path": "reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean",
+      "theorem": "OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1.main",
+      "target": "OMA.R_Erdos711_erdos_711_parts_i_R3.H2",
+      "blob": "0a637cc3ddc6cbcbec3bee2b0c1ee1640ffd1738",
+      "sha256": "549a30f9ac5e993948a94a11ebc0f1b10dc6fe7112821a8d533fa8a1f721435a",
+      "verdict": "accepted"
+    },
+    "child": {
+      "path": "proofs/Erdos711.erdos_711.parts.i.R3.H2.R1.H1.lean",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1.H1",
+      "blob": "357703e196a185a4d45df1e4e04fdaa563b89f91",
+      "sha256": "a8d9adce40b687fe650b5500aaa190a7a2f5a3ad87e65407e42bcaf2ad9271c4",
+      "prerequisite": "exact accepted parent locally committed in upstream checkout",
+      "verdict": "accepted"
+    },
+    "axioms_each": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "job_log_excerpt": [
+      "2026-12-07T09:56:56.4811640Z Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "2026-12-07T09:56:56.4930840Z Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "2026-12-07T10:14:47.9386110Z reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean: accepted; axioms ['Classical.choice', 'Quot.sound', 'propext']",
+      "2026-12-07T10:16:54.8768100Z proofs/Erdos711.erdos_711.parts.i.R3.H2.R1.H1.lean: accepted; axioms ['Classical.choice', 'Quot.sound', 'propext']",
+      "2026-12-07T10:16:58.5458700Z SHA256 digest of uploaded artifact zip is ae87d1cb72b1a5fd14b849d5b966741e03be375274e9bc4ce390a48c917c15ab",
+      "2026-12-07T10:16:58.9239930Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47775604793/artifacts/16049372832"
+    ],
+    "upstream_pr": {
+      "submission_prepared_at": "2026-12-07",
+      "base": "5a22216c4a7910e1954f8c6af1b2acae01cfcac0",
+      "base_checker_tree": "9114b01532510c9a84cad6b6eaa24d9a1940975f",
+      "research_branch": "tharunekam/open-math-agents:w9061559-erdos711-r3-h2-r1",
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "paths_added": [
+        "reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean"
+      ],
+      "status": "prepared; GitHub App returned upstream 403 Resource not accessible by integration; no PR found on subsequent exact-head search"
+    }
+  },
+  "open_pr_711_reduction": null
 }
