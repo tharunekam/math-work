@@ -22,7 +22,8 @@ theorem normalize (A B N r : ℚ) (hB : B ≠ 0)
     (h : tangentEq A B N r = 0) : quad N (r/B) (A/B^3) = 0 := by
   have H : B^8*quad N (r/B) (A/B^3) = tangentEq A B N r := by
     unfold quad leading middle tangentEq jacConst
-    field_simp [hB] <;> ring
+    field_simp [hB]
+    ring
   exact (mul_eq_zero.mp (H.trans h)).resolve_left (pow_ne_zero _ hB)
 
 theorem complete_square (N t q : ℚ) (h : quad N t q=0) :
@@ -42,7 +43,8 @@ theorem fixed_mordell (t q : ℚ) (ht : t ≠ 0) (h : quad 210768 t q=0) :
   refine ⟨(1-3*t^2)/(36*t^2), b/(864*t^5), ?_, ?_⟩
   · field_simp [ht]
     nlinarith only [H']
-  · field_simp [ht] <;> ring
+  · field_simp [ht]
+    ring
 
 theorem no_three_mod_three :
     ∀ A B r : ZMod 3, A=B → B ≠ 0 →
