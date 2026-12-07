@@ -33,16 +33,31 @@ base_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cw
 parts = [str((formal / p).resolve()) for p in base_path.split(os.pathsep) if p]
 env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(build), *parts]))
 roots = [
-    "WilsonTraceShortDistance", "WilsonTokenCardinality", "WilsonPermutation", "WilsonKernelRiesz", "WilsonQuadratureGrid",
+    "WilsonLatticeReflection", "WilsonReflectionLaw",
+    "WilsonExponentialGram", "WilsonPositiveType", "WilsonBoundaryPositive", "WilsonBoundaryIntegral",
+    "WilsonL1Extension", "WilsonUnitDensity", "WilsonUnitPairKernel",
+    "WilsonComplexCharacter", "WilsonWord", "WilsonPathAlgebra", "WilsonLoopTransport", "WilsonEquivariantLaw",
+    "WilsonRectangleTranslation", "WilsonRectangleMarginal", "WilsonPairHaarLaw", "WilsonTwoPlaquetteMarginal",
+    "WilsonSeparatedIndependence", "WilsonZeroCouplingTrace", "WilsonMarginalVariation", "WilsonPairVariation",
+    "WilsonAllPairLimits", "WilsonPairFunctionals", "WilsonTraceShortDistance", "WilsonTokenCardinality", "WilsonPermutation", "WilsonKernelRiesz", "WilsonQuadratureGrid",
     "WilsonBareTraceMoments", "WilsonQuadratureExact", "WilsonTestQuadrature",
     "WilsonBareTraceConvergence", "WilsonKernelGaussian", "WilsonSusceptibility",
     "WilsonSmoothLimitBound", "WilsonSeparatedKernel", "WilsonTokenObstruction",
     "WilsonPhaseObstruction", "WilsonScalarRelabel", "WilsonBoundedPhaseGrowth", "WilsonJointPlaquette",
     "WilsonMeanActionRate", "WilsonGrowingPatch", "WilsonPatchWeakLimit", "WilsonPatchLogRate",
     "WilsonConstantMomentLimit", "WilsonNonlinearTrace", "WilsonFrobeniusIsometry",
-    "WilsonOrderedProduct", "WilsonSurfaceWord", "WilsonStripBoundary", "WilsonRectangleBoundary", "WilsonRectangleRate", "WilsonLoopGauge", "WilsonEquivariantLaw", "WilsonRectangleMarginal"
+    "WilsonOrderedProduct", "WilsonSurfaceWord", "WilsonStripBoundary", "WilsonRectangleBoundary", "WilsonRectangleRate", "WilsonLoopGauge", "WilsonLoopCharacter"
 ]
 audits = {
+    "WilsonReflectionLaw": ["W9061591.WilsonReflection.haar_reflection_law"],
+    "WilsonLatticeReflection": ["W9061591.WilsonReflection.temporal_plaquette", "W9061591.WilsonReflection.reflection_energy"],
+    "WilsonL1Extension": ["W9061591.WilsonKernel.global_weighted_representer"],
+    "WilsonUnitDensity": ["W9061591.WilsonKernel.represent_by_unit_density"],
+    "WilsonUnitPairKernel": ["W9061591.WilsonUV.unit_separated_pair_kernel"],
+    "WilsonExponentialGram": ["W9061591.PositiveKernel.exponential_gram"],
+    "WilsonPositiveType": ["W9061591.WilsonReflection.weight_positive"],
+    "WilsonBoundaryPositive": ["W9061591.WilsonReflection.weighted_boundary_form"],
+    "WilsonBoundaryIntegral": ["W9061591.WilsonReflection.integral_boundary_nonnegative"],
     "WilsonTokenCardinality": ["W9061591.WilsonReconstruction.complex_token_embedding"],
     "WilsonPermutation": ["W9061591.WilsonPermutation.any_limit_pairing_permute"],
     "WilsonTokenObstruction": ["W9061591.WilsonReconstruction.bare_trace_excludes_reconstruction"],
@@ -58,11 +73,23 @@ audits = {
     "WilsonRectangleTranslation": ["W9061591.WilsonOrdered.rectangle_translate"],
     "WilsonEquivariantLaw": ["W9061591.WilsonLocalEnergy.equivariant_marginal_bounds"],
     "WilsonRectangleMarginal": ["W9061591.WilsonOrdered.rectangle_marginal_bounds"],
-    "WilsonLoopGauge": ["W9061591.WilsonOrdered.forward_transform", "W9061591.WilsonOrdered.rectangle_transform", "W9061591.WilsonOrdered.rectangle_action_invariant"],
+    "WilsonAllPairLimits": ["W9061591.WilsonUV.all_separated_pair_limits"],
+    "WilsonPairFunctionals": ["W9061591.WilsonQuadrature.limiting_functional", "W9061591.WilsonUV.all_L1_pair_functionals"],
+    "WilsonPairHaarLaw": ["W9061591.WilsonLocalEnergy.pair_marginal_bounds"],
+    "WilsonTwoPlaquetteMarginal": ["W9061591.WilsonLocalEnergy.separated_plaquette_pair_bounds", "W9061591.WilsonLocalEnergy.separated_plaquette_pair_zero"],
+    "WilsonZeroCouplingTrace": ["W9061591.WilsonLocalEnergy.positive_variances_zero_covariance"],
+    "WilsonSeparatedIndependence": ["W9061591.WilsonLocalEnergy.separated_plaquettes_independent", "W9061591.WilsonLocalEnergy.separated_plaquette_covariance_zero"],
+    "WilsonMarginalVariation": ["W9061591.WilsonVariation.four_bounds", "W9061591.WilsonVariation.test_comparison_events"],
+    "WilsonPairVariation": ["W9061591.WilsonLocalEnergy.separated_plaquette_event_bound", "W9061591.WilsonLocalEnergy.vanishing_coupling_pair_events"],
+    "WilsonComplexCharacter": ["W9061591.WilsonCharacter.normalized_bound", "W9061591.WilsonCharacter.normalized_control"],
+    "WilsonLoopCharacter": ["W9061591.WilsonOrdered.rectangle_character_moment", "W9061591.WilsonOrdered.rectangle_character_vanishes"],
+    "WilsonPathAlgebra": ["W9061591.WilsonOrdered.strip_stokes", "W9061591.WilsonOrdered.stack_stokes", "W9061591.WilsonOrdered.rectangle_stack"],
+    "WilsonLoopTransport": ["W9061591.WilsonOrdered.forward_transform", "W9061591.WilsonOrdered.rectangle_transform"],
+    "WilsonLoopGauge": ["W9061591.WilsonOrdered.rectangle_action_invariant"],
     "WilsonRectangleRate": ["W9061591.WilsonOrdered.running_fixed_rectangle", "W9061591.WilsonOrdered.growing_rectangle_log_budget"],
-    "WilsonRectangleBoundary": ["W9061591.WilsonOrdered.stack_stokes", "W9061591.WilsonOrdered.rectangle_action_mean",
+    "WilsonRectangleBoundary": ["W9061591.WilsonOrdered.rectangle_action_mean",
         "W9061591.WilsonOrdered.rectangle_frobenius_moment", "W9061591.WilsonOrdered.rectangle_mean_square_vanishes"],
-    "WilsonStripBoundary": ["W9061591.WilsonOrdered.strip_stokes", "W9061591.WilsonOrdered.strip_boundary_action"],
+    "WilsonStripBoundary": ["W9061591.WilsonOrdered.strip_boundary_action"],
     "WilsonMeanActionRate": ["W9061591.WilsonQuantization.mean_action_rate"],
     "WilsonGrowingPatch": ["W9061591.WilsonFreeEnergy.growing_patch_flatness"],
     "WilsonPatchWeakLimit": ["W9061591.WilsonFreeEnergy.patch_law_weak_limit",
@@ -148,5 +175,9 @@ print("Binary tetrahedral rectangle check:", fixture_result, single_link, flush=
 for root in roots:
     execute(root)
 (receipt/"modules.json").write_text(json.dumps(records, indent=2) + "\n")
-(receipt/"summary.json").write_text(json.dumps({k:status[k] for k in roots},indent=2)+"\n")
+root_results = {k: status[k] for k in roots}
+(receipt/"summary.json").write_text(json.dumps(root_results, indent=2)+"\n")
+print("W91_ROOT_OUTCOMES " + json.dumps(root_results, separators=(",",":")), flush=True)
+blocked = {k: r["dependencies"] for k,r in records.items() if r.get("state") == "blocked_by_dependency"}
+print("W91_BLOCKED_DEPENDENCIES " + json.dumps(blocked, separators=(",",":")), flush=True)
 sys.exit(int(not all(status[r] for r in roots)))
