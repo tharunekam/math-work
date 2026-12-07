@@ -1,0 +1,1523 @@
+﻿2026-12-06T23:46:57.7639298Z Current runner version: '2.338.2'
+2026-12-06T23:46:57.7667509Z ##[group]Runner Image Provisioner
+2026-12-06T23:46:57.7668361Z Hosted Compute Agent
+2026-12-06T23:46:57.7668949Z Version: 20261111.635
+2026-12-06T23:46:57.7669545Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T23:46:57.7670305Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T23:46:57.7670969Z Worker ID: {a9f4c218-3b22-4a15-9496-1313db3c9d82}
+2026-12-06T23:46:57.7671612Z Region: eastus
+2026-12-06T23:46:57.7672108Z Cloud: Azure
+2026-12-06T23:46:57.7672599Z ##[endgroup]
+2026-12-06T23:46:57.7673918Z ##[group]Operating System
+2026-12-06T23:46:57.7674595Z Microsoft Windows Server 2025
+2026-12-06T23:46:57.7675176Z 10.0.26100
+2026-12-06T23:46:57.7675686Z Datacenter
+2026-12-06T23:46:57.7676167Z ##[endgroup]
+2026-12-06T23:46:57.7676658Z ##[group]Runner Image
+2026-12-06T23:46:57.7677189Z Image: windows-2025-vs2026
+2026-12-06T23:46:57.7677762Z Version: 20261129.326.1
+2026-12-06T23:46:57.7679301Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-06T23:46:57.7683044Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-06T23:46:57.7684838Z ##[endgroup]
+2026-12-06T23:46:57.7686695Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T23:46:57.7689229Z Contents: read
+2026-12-06T23:46:57.7690239Z Metadata: read
+2026-12-06T23:46:57.7691112Z ##[endgroup]
+2026-12-06T23:46:57.7694025Z Secret source: Actions
+2026-12-06T23:46:57.7695472Z Cache mode: write
+2026-12-06T23:46:57.7696526Z Prepare workflow directory
+2026-12-06T23:46:57.8206917Z Prepare all required actions
+2026-12-06T23:46:57.8309547Z Getting action download info
+2026-12-06T23:46:57.9689039Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T23:46:58.1559797Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T23:46:58.2724185Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T23:46:58.6422578Z Complete job name: check
+2026-12-06T23:46:58.8166406Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T23:46:58.8167262Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T23:46:58.8829608Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T23:46:58.8830598Z env:
+2026-12-06T23:46:58.8830990Z   PYTHONUTF8: 1
+2026-12-06T23:46:58.8831444Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:46:58.8832074Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:46:58.8833031Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:46:58.8833774Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:46:58.8834436Z   ENDPOINT: 4
+2026-12-06T23:46:58.8834867Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:46:58.8835318Z ##[endgroup]
+2026-12-06T23:46:59.7680915Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-06T23:46:59.7681869Z with:
+2026-12-06T23:46:59.7682290Z   python-version: 3.12
+2026-12-06T23:46:59.7682822Z   check-latest: false
+2026-12-06T23:46:59.7686639Z   token: ***
+2026-12-06T23:46:59.7687089Z   update-environment: true
+2026-12-06T23:46:59.7687603Z   allow-prereleases: false
+2026-12-06T23:46:59.7688098Z   freethreaded: false
+2026-12-06T23:46:59.7688542Z env:
+2026-12-06T23:46:59.7688923Z   PYTHONUTF8: 1
+2026-12-06T23:46:59.7689403Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:46:59.7690325Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:46:59.7691010Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:46:59.7691981Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:46:59.7692706Z   ENDPOINT: 4
+2026-12-06T23:46:59.7693150Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:46:59.7695275Z ##[endgroup]
+2026-12-06T23:46:59.9501532Z ##[group]Installed versions
+2026-12-06T23:46:59.9698700Z (node:6244) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:46:59.9701738Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:46:59.9703562Z Successfully set up CPython (3.12.10)
+2026-12-06T23:46:59.9705514Z ##[endgroup]
+2026-12-06T23:47:00.0254173Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T23:47:00.0255968Z with:
+2026-12-06T23:47:00.0256614Z   path: work
+2026-12-06T23:47:00.0257440Z   ref: 3402a3490de9f412f5c487a4ae25c540c5ae4e2b
+2026-12-06T23:47:00.0258713Z   persist-credentials: false
+2026-12-06T23:47:00.0259769Z   sparse-checkout-cone-mode: false
+2026-12-06T23:47:00.0262729Z   sparse-checkout: /research/math-fleet/workers/w844/
+/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+
+2026-12-06T23:47:00.0265660Z   repository: tharunekam/math-work
+2026-12-06T23:47:00.0278288Z   token: ***
+2026-12-06T23:47:00.0279006Z   ssh-strict: true
+2026-12-06T23:47:00.0279756Z   ssh-user: git
+2026-12-06T23:47:00.0280482Z   clean: true
+2026-12-06T23:47:00.0281194Z   fetch-depth: 1
+2026-12-06T23:47:00.0282144Z   fetch-tags: false
+2026-12-06T23:47:00.0282946Z   show-progress: true
+2026-12-06T23:47:00.0283737Z   lfs: false
+2026-12-06T23:47:00.0284436Z   submodules: false
+2026-12-06T23:47:00.0285284Z   set-safe-directory: true
+2026-12-06T23:47:00.0286272Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:47:00.0287284Z env:
+2026-12-06T23:47:00.0287921Z   PYTHONUTF8: 1
+2026-12-06T23:47:00.0288778Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:00.0290124Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:00.0291527Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:00.0293246Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:00.0294801Z   ENDPOINT: 4
+2026-12-06T23:47:00.0295539Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:00.0296856Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:00.0299003Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:00.0301160Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:00.0305771Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:00.0307762Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:00.0309268Z ##[endgroup]
+2026-12-06T23:47:00.1514158Z Syncing repository: tharunekam/math-work
+2026-12-06T23:47:00.1515797Z ##[group]Getting Git version info
+2026-12-06T23:47:00.1516652Z Working directory is 'D:\a\math-work\math-work\work'
+2026-12-06T23:47:00.2412081Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T23:47:00.2773461Z git version 2.56.1.windows.1
+2026-12-06T23:47:00.2825601Z ##[endgroup]
+2026-12-06T23:47:00.2838392Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\b11c908d-6e7c-41f2-8008-be9627d0350a\.gitconfig'
+2026-12-06T23:47:00.2860065Z Temporarily overriding HOME='D:\a\_temp\b11c908d-6e7c-41f2-8008-be9627d0350a' before making global git config changes
+2026-12-06T23:47:00.2862900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:47:00.2869861Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\work
+2026-12-06T23:47:00.3239172Z ##[group]Initializing the repository
+2026-12-06T23:47:00.3248054Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\work
+2026-12-06T23:47:00.4139348Z Initialized empty Git repository in D:/a/math-work/math-work/work/.git/
+2026-12-06T23:47:00.4189099Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T23:47:00.4882532Z ##[endgroup]
+2026-12-06T23:47:00.4885025Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:47:00.4891517Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T23:47:00.5260033Z ##[endgroup]
+2026-12-06T23:47:00.5261544Z ##[group]Setting up auth
+2026-12-06T23:47:00.5273208Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:00.5662473Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:02.0101978Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:02.0504871Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:02.6460693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:02.6840958Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:03.2265764Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T23:47:03.2663072Z ##[endgroup]
+2026-12-06T23:47:03.2663849Z ##[group]Fetching the repository
+2026-12-06T23:47:03.2676275Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 3402a3490de9f412f5c487a4ae25c540c5ae4e2b
+2026-12-06T23:47:04.1127867Z From https://github.com/tharunekam/math-work
+2026-12-06T23:47:04.1128716Z  * branch            3402a3490de9f412f5c487a4ae25c540c5ae4e2b -> FETCH_HEAD
+2026-12-06T23:47:04.1181236Z ##[endgroup]
+2026-12-06T23:47:04.1181855Z ##[group]Determining the checkout info
+2026-12-06T23:47:04.1184533Z ##[endgroup]
+2026-12-06T23:47:04.1185153Z ##[group]Setting up sparse checkout
+2026-12-06T23:47:04.1195327Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T23:47:04.1597439Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T23:47:04.2154567Z .git/info/sparse-checkout
+2026-12-06T23:47:04.2201887Z ##[endgroup]
+2026-12-06T23:47:04.2202308Z ##[group]Checking out the ref
+2026-12-06T23:47:04.2210478Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 3402a3490de9f412f5c487a4ae25c540c5ae4e2b
+2026-12-06T23:47:05.2936426Z Updating files:  57% (534/931)
+2026-12-06T23:47:05.2972464Z Updating files:  58% (540/931)
+2026-12-06T23:47:05.3009344Z Updating files:  59% (550/931)
+2026-12-06T23:47:05.3043970Z Updating files:  60% (559/931)
+2026-12-06T23:47:05.3081224Z Updating files:  61% (568/931)
+2026-12-06T23:47:05.3120550Z Updating files:  62% (578/931)
+2026-12-06T23:47:05.3145331Z Updating files:  63% (587/931)
+2026-12-06T23:47:05.3176595Z Updating files:  64% (596/931)
+2026-12-06T23:47:05.3209902Z Updating files:  65% (606/931)
+2026-12-06T23:47:05.3236584Z Updating files:  66% (615/931)
+2026-12-06T23:47:05.3275098Z Updating files:  67% (624/931)
+2026-12-06T23:47:05.3304559Z Updating files:  68% (634/931)
+2026-12-06T23:47:05.3335395Z Updating files:  69% (643/931)
+2026-12-06T23:47:05.3382451Z Updating files:  70% (652/931)
+2026-12-06T23:47:05.3417550Z Updating files:  71% (662/931)
+2026-12-06T23:47:05.3454398Z Updating files:  72% (671/931)
+2026-12-06T23:47:05.3489307Z Updating files:  73% (680/931)
+2026-12-06T23:47:05.3542436Z Updating files:  74% (689/931)
+2026-12-06T23:47:05.3579454Z Updating files:  75% (699/931)
+2026-12-06T23:47:05.3615604Z Updating files:  76% (708/931)
+2026-12-06T23:47:05.3662520Z Updating files:  77% (717/931)
+2026-12-06T23:47:05.3717979Z Updating files:  78% (727/931)
+2026-12-06T23:47:05.3743446Z Updating files:  79% (736/931)
+2026-12-06T23:47:05.3770343Z Updating files:  80% (745/931)
+2026-12-06T23:47:05.3816316Z Updating files:  81% (755/931)
+2026-12-06T23:47:05.3839721Z Updating files:  82% (764/931)
+2026-12-06T23:47:05.3880763Z Updating files:  83% (773/931)
+2026-12-06T23:47:05.3919483Z Updating files:  84% (783/931)
+2026-12-06T23:47:05.3945153Z Updating files:  85% (792/931)
+2026-12-06T23:47:05.3973391Z Updating files:  86% (801/931)
+2026-12-06T23:47:05.3999747Z Updating files:  87% (810/931)
+2026-12-06T23:47:05.4026558Z Updating files:  88% (820/931)
+2026-12-06T23:47:05.4052481Z Updating files:  89% (829/931)
+2026-12-06T23:47:05.4076293Z Updating files:  90% (838/931)
+2026-12-06T23:47:05.4105030Z Updating files:  91% (848/931)
+2026-12-06T23:47:05.4132383Z Updating files:  92% (857/931)
+2026-12-06T23:47:05.4160967Z Updating files:  93% (866/931)
+2026-12-06T23:47:05.4231845Z Updating files:  94% (876/931)
+2026-12-06T23:47:05.4294503Z Updating files:  95% (885/931)
+2026-12-06T23:47:05.4319466Z Updating files:  96% (894/931)
+2026-12-06T23:47:05.4355420Z Updating files:  97% (904/931)
+2026-12-06T23:47:05.4379391Z Updating files:  98% (913/931)
+2026-12-06T23:47:05.4413358Z Updating files:  99% (922/931)
+2026-12-06T23:47:05.4413773Z Updating files: 100% (931/931)
+2026-12-06T23:47:05.4414030Z Updating files: 100% (931/931), done.
+2026-12-06T23:47:05.4587312Z Note: switching to '3402a3490de9f412f5c487a4ae25c540c5ae4e2b'.
+2026-12-06T23:47:05.4587607Z 
+2026-12-06T23:47:05.4587809Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:47:05.4588275Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:47:05.4588822Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:47:05.4589335Z 
+2026-12-06T23:47:05.4589676Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:47:05.4590257Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:47:05.4590715Z 
+2026-12-06T23:47:05.4590822Z   git switch -c <new-branch-name>
+2026-12-06T23:47:05.4590996Z 
+2026-12-06T23:47:05.4591087Z Or undo this operation with:
+2026-12-06T23:47:05.4591238Z 
+2026-12-06T23:47:05.4591308Z   git switch -
+2026-12-06T23:47:05.4591425Z 
+2026-12-06T23:47:05.4591643Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:47:05.4591949Z 
+2026-12-06T23:47:05.4592337Z HEAD is now at 3402a34 A247824: run the exact fifth absolute prime count and both registered endpoints through the pinned kernel
+2026-12-06T23:47:05.4668814Z ##[endgroup]
+2026-12-06T23:47:05.5120533Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T23:47:05.5617422Z 3402a3490de9f412f5c487a4ae25c540c5ae4e2b
+2026-12-06T23:47:05.5678007Z ##[group]Removing auth
+2026-12-06T23:47:05.5687261Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:05.6073702Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:06.2197632Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:06.2540066Z http.https://github.com/.extraheader
+2026-12-06T23:47:06.2587089Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:47:06.2978210Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:06.8629096Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:06.9011063Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:07.4696955Z ##[endgroup]
+2026-12-06T23:47:07.5086061Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T23:47:07.5086487Z with:
+2026-12-06T23:47:07.5086699Z   repository: lefttosolve2/open-math-agents
+2026-12-06T23:47:07.5086999Z   ref: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:07.5087265Z   path: canonical
+2026-12-06T23:47:07.5087464Z   persist-credentials: false
+2026-12-06T23:47:07.5087737Z   sparse-checkout-cone-mode: false
+2026-12-06T23:47:07.5088720Z   sparse-checkout: /tools/
+/data/
+/reductions/OeisA247824.conjecture_2.R2.lean
+/reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
+/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
+
+2026-12-06T23:47:07.5091603Z   token: ***
+2026-12-06T23:47:07.5091790Z   ssh-strict: true
+2026-12-06T23:47:07.5091991Z   ssh-user: git
+2026-12-06T23:47:07.5092157Z   clean: true
+2026-12-06T23:47:07.5092321Z   fetch-depth: 1
+2026-12-06T23:47:07.5092495Z   fetch-tags: false
+2026-12-06T23:47:07.5092678Z   show-progress: true
+2026-12-06T23:47:07.5092909Z   lfs: false
+2026-12-06T23:47:07.5093079Z   submodules: false
+2026-12-06T23:47:07.5093267Z   set-safe-directory: true
+2026-12-06T23:47:07.5093490Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:47:07.5093720Z env:
+2026-12-06T23:47:07.5093884Z   PYTHONUTF8: 1
+2026-12-06T23:47:07.5094086Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:07.5094376Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:07.5094671Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:07.5095036Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:07.5095358Z   ENDPOINT: 4
+2026-12-06T23:47:07.5095541Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:07.5095834Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:07.5096273Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:07.5096706Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:07.5097532Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:07.5097911Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:07.5098216Z ##[endgroup]
+2026-12-06T23:47:07.6219257Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-06T23:47:07.6228265Z ##[group]Getting Git version info
+2026-12-06T23:47:07.6229397Z Working directory is 'D:\a\math-work\math-work\canonical'
+2026-12-06T23:47:07.7068924Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T23:47:07.7416538Z git version 2.56.1.windows.1
+2026-12-06T23:47:07.7471853Z ##[endgroup]
+2026-12-06T23:47:07.7485464Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\033c4380-d9aa-4ba2-9388-b0ee5eba7780\.gitconfig'
+2026-12-06T23:47:07.7509412Z Temporarily overriding HOME='D:\a\_temp\033c4380-d9aa-4ba2-9388-b0ee5eba7780' before making global git config changes
+2026-12-06T23:47:07.7510687Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:47:07.7521328Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\canonical
+2026-12-06T23:47:07.7937117Z ##[group]Initializing the repository
+2026-12-06T23:47:07.7947416Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\canonical
+2026-12-06T23:47:07.8391830Z Initialized empty Git repository in D:/a/math-work/math-work/canonical/.git/
+2026-12-06T23:47:07.8442561Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-06T23:47:07.8924843Z ##[endgroup]
+2026-12-06T23:47:07.8925612Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:47:07.8938883Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T23:47:07.9336584Z ##[endgroup]
+2026-12-06T23:47:07.9336924Z ##[group]Setting up auth
+2026-12-06T23:47:07.9352801Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:07.9736427Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:08.5772405Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:08.6149699Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:09.1677565Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:09.2074607Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:09.7551548Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T23:47:09.7933680Z ##[endgroup]
+2026-12-06T23:47:09.7934112Z ##[group]Fetching the repository
+2026-12-06T23:47:09.7946784Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:10.4705517Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-06T23:47:10.4706239Z  * branch            58f2b5d07e1fbf279135337cb036311643791fb7 -> FETCH_HEAD
+2026-12-06T23:47:10.4756487Z ##[endgroup]
+2026-12-06T23:47:10.4757032Z ##[group]Determining the checkout info
+2026-12-06T23:47:10.4759917Z ##[endgroup]
+2026-12-06T23:47:10.4760600Z ##[group]Setting up sparse checkout
+2026-12-06T23:47:10.4773882Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T23:47:10.5183339Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T23:47:10.5527900Z .git/info/sparse-checkout
+2026-12-06T23:47:10.5569305Z ##[endgroup]
+2026-12-06T23:47:10.5569955Z ##[group]Checking out the ref
+2026-12-06T23:47:10.5578133Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:12.9784472Z Updating files:   0% (1/108)
+2026-12-06T23:47:12.9799845Z Updating files:   1% (2/108)
+2026-12-06T23:47:13.0260392Z Updating files:   2% (3/108)
+2026-12-06T23:47:13.0467498Z Updating files:   3% (4/108)
+2026-12-06T23:47:13.0496452Z Updating files:   4% (5/108)
+2026-12-06T23:47:13.0502235Z Updating files:   5% (6/108)
+2026-12-06T23:47:13.0506158Z Updating files:   6% (7/108)
+2026-12-06T23:47:13.0532937Z Updating files:   7% (8/108)
+2026-12-06T23:47:13.0551041Z Updating files:   8% (9/108)
+2026-12-06T23:47:13.0554195Z Updating files:   9% (10/108)
+2026-12-06T23:47:13.0569410Z Updating files:  10% (11/108)
+2026-12-06T23:47:13.0578917Z Updating files:  11% (12/108)
+2026-12-06T23:47:13.0588994Z Updating files:  12% (13/108)
+2026-12-06T23:47:13.0594519Z Updating files:  13% (15/108)
+2026-12-06T23:47:13.0635331Z Updating files:  14% (16/108)
+2026-12-06T23:47:13.0640453Z Updating files:  15% (17/108)
+2026-12-06T23:47:13.0663084Z Updating files:  16% (18/108)
+2026-12-06T23:47:13.0781012Z Updating files:  17% (19/108)
+2026-12-06T23:47:13.0787454Z Updating files:  18% (20/108)
+2026-12-06T23:47:13.0795665Z Updating files:  19% (21/108)
+2026-12-06T23:47:13.0804125Z Updating files:  20% (22/108)
+2026-12-06T23:47:13.0807617Z Updating files:  21% (23/108)
+2026-12-06T23:47:13.0811871Z Updating files:  22% (24/108)
+2026-12-06T23:47:13.0819110Z Updating files:  23% (25/108)
+2026-12-06T23:47:13.0822576Z Updating files:  24% (26/108)
+2026-12-06T23:47:13.0829527Z Updating files:  25% (27/108)
+2026-12-06T23:47:13.0835861Z Updating files:  26% (29/108)
+2026-12-06T23:47:13.0842653Z Updating files:  27% (30/108)
+2026-12-06T23:47:13.0845514Z Updating files:  28% (31/108)
+2026-12-06T23:47:13.0849911Z Updating files:  29% (32/108)
+2026-12-06T23:47:13.0854308Z Updating files:  30% (33/108)
+2026-12-06T23:47:13.0860390Z Updating files:  31% (34/108)
+2026-12-06T23:47:13.0863450Z Updating files:  32% (35/108)
+2026-12-06T23:47:13.0866911Z Updating files:  33% (36/108)
+2026-12-06T23:47:13.0871197Z Updating files:  34% (37/108)
+2026-12-06T23:47:13.0876285Z Updating files:  35% (38/108)
+2026-12-06T23:47:13.0879956Z Updating files:  36% (39/108)
+2026-12-06T23:47:13.0887744Z Updating files:  37% (40/108)
+2026-12-06T23:47:13.0891107Z Updating files:  38% (42/108)
+2026-12-06T23:47:13.0894246Z Updating files:  39% (43/108)
+2026-12-06T23:47:13.0897624Z Updating files:  40% (44/108)
+2026-12-06T23:47:13.0900904Z Updating files:  41% (45/108)
+2026-12-06T23:47:13.0903875Z Updating files:  42% (46/108)
+2026-12-06T23:47:13.0909748Z Updating files:  43% (47/108)
+2026-12-06T23:47:13.0913088Z Updating files:  44% (48/108)
+2026-12-06T23:47:13.0916376Z Updating files:  45% (49/108)
+2026-12-06T23:47:13.0919029Z Updating files:  46% (50/108)
+2026-12-06T23:47:13.0921812Z Updating files:  47% (51/108)
+2026-12-06T23:47:13.0925100Z Updating files:  48% (52/108)
+2026-12-06T23:47:13.0928766Z Updating files:  49% (53/108)
+2026-12-06T23:47:13.0935752Z Updating files:  50% (54/108)
+2026-12-06T23:47:13.0939942Z Updating files:  51% (56/108)
+2026-12-06T23:47:13.0942827Z Updating files:  52% (57/108)
+2026-12-06T23:47:13.0945885Z Updating files:  53% (58/108)
+2026-12-06T23:47:13.0948565Z Updating files:  54% (59/108)
+2026-12-06T23:47:13.0953208Z Updating files:  55% (60/108)
+2026-12-06T23:47:13.0956508Z Updating files:  56% (61/108)
+2026-12-06T23:47:13.0959365Z Updating files:  57% (62/108)
+2026-12-06T23:47:13.0962669Z Updating files:  58% (63/108)
+2026-12-06T23:47:13.0970814Z Updating files:  59% (64/108)
+2026-12-06T23:47:13.0974351Z Updating files:  60% (65/108)
+2026-12-06T23:47:13.0977849Z Updating files:  61% (66/108)
+2026-12-06T23:47:13.0983258Z Updating files:  62% (67/108)
+2026-12-06T23:47:13.0986537Z Updating files:  63% (69/108)
+2026-12-06T23:47:13.0989948Z Updating files:  64% (70/108)
+2026-12-06T23:47:13.0993237Z Updating files:  65% (71/108)
+2026-12-06T23:47:13.0996150Z Updating files:  66% (72/108)
+2026-12-06T23:47:13.1000019Z Updating files:  67% (73/108)
+2026-12-06T23:47:13.1004443Z Updating files:  68% (74/108)
+2026-12-06T23:47:13.1014284Z Updating files:  69% (75/108)
+2026-12-06T23:47:13.1017582Z Updating files:  70% (76/108)
+2026-12-06T23:47:13.1021905Z Updating files:  71% (77/108)
+2026-12-06T23:47:13.1035110Z Updating files:  72% (78/108)
+2026-12-06T23:47:13.1038076Z Updating files:  73% (79/108)
+2026-12-06T23:47:13.1041490Z Updating files:  74% (80/108)
+2026-12-06T23:47:13.1047737Z Updating files:  75% (81/108)
+2026-12-06T23:47:13.1050748Z Updating files:  76% (83/108)
+2026-12-06T23:47:13.1053482Z Updating files:  77% (84/108)
+2026-12-06T23:47:13.1056727Z Updating files:  78% (85/108)
+2026-12-06T23:47:13.1059988Z Updating files:  79% (86/108)
+2026-12-06T23:47:13.1063487Z Updating files:  80% (87/108)
+2026-12-06T23:47:13.1066723Z Updating files:  81% (88/108)
+2026-12-06T23:47:13.1070389Z Updating files:  82% (89/108)
+2026-12-06T23:47:13.1075192Z Updating files:  83% (90/108)
+2026-12-06T23:47:13.1078732Z Updating files:  84% (91/108)
+2026-12-06T23:47:13.1081585Z Updating files:  85% (92/108)
+2026-12-06T23:47:13.1091511Z Updating files:  86% (93/108)
+2026-12-06T23:47:13.1101704Z Updating files:  87% (94/108)
+2026-12-06T23:47:13.1104768Z Updating files:  88% (96/108)
+2026-12-06T23:47:13.1113889Z Updating files:  89% (97/108)
+2026-12-06T23:47:13.1118172Z Updating files:  90% (98/108)
+2026-12-06T23:47:13.1123579Z Updating files:  91% (99/108)
+2026-12-06T23:47:13.1129352Z Updating files:  92% (100/108)
+2026-12-06T23:47:13.1135096Z Updating files:  93% (101/108)
+2026-12-06T23:47:13.1138813Z Updating files:  94% (102/108)
+2026-12-06T23:47:13.1142021Z Updating files:  95% (103/108)
+2026-12-06T23:47:13.1145668Z Updating files:  96% (104/108)
+2026-12-06T23:47:13.1148297Z Updating files:  97% (105/108)
+2026-12-06T23:47:13.1153095Z Updating files:  98% (106/108)
+2026-12-06T23:47:13.1156392Z Updating files:  99% (107/108)
+2026-12-06T23:47:13.1156653Z Updating files: 100% (108/108)
+2026-12-06T23:47:13.1157070Z Updating files: 100% (108/108), done.
+2026-12-06T23:47:13.2197980Z Note: switching to '58f2b5d07e1fbf279135337cb036311643791fb7'.
+2026-12-06T23:47:13.2198576Z 
+2026-12-06T23:47:13.2198992Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:47:13.2200292Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:47:13.2201084Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:47:13.2201572Z 
+2026-12-06T23:47:13.2201863Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:47:13.2202575Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:47:13.2203017Z 
+2026-12-06T23:47:13.2203169Z   git switch -c <new-branch-name>
+2026-12-06T23:47:13.2203433Z 
+2026-12-06T23:47:13.2203576Z Or undo this operation with:
+2026-12-06T23:47:13.2203817Z 
+2026-12-06T23:47:13.2203937Z   git switch -
+2026-12-06T23:47:13.2204112Z 
+2026-12-06T23:47:13.2204458Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:47:13.2204981Z 
+2026-12-06T23:47:13.2205128Z HEAD is now at 58f2b5d mo-87099 (#211560)
+2026-12-06T23:47:13.2340646Z ##[endgroup]
+2026-12-06T23:47:13.2771713Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T23:47:13.3115090Z 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:13.3152763Z ##[group]Removing auth
+2026-12-06T23:47:13.3160900Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:13.3520701Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:13.9165766Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:13.9501501Z http.https://github.com/.extraheader
+2026-12-06T23:47:13.9541688Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:47:13.9919874Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:14.5627098Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:14.6012428Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:15.1523783Z ##[endgroup]
+2026-12-06T23:47:15.1850222Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T23:47:15.1850632Z with:
+2026-12-06T23:47:15.1850856Z   repository: google-deepmind/formal-conjectures
+2026-12-06T23:47:15.1851176Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:15.1851439Z   path: formal
+2026-12-06T23:47:15.1851631Z   persist-credentials: false
+2026-12-06T23:47:15.1853974Z   token: ***
+2026-12-06T23:47:15.1854159Z   ssh-strict: true
+2026-12-06T23:47:15.1854340Z   ssh-user: git
+2026-12-06T23:47:15.1854505Z   clean: true
+2026-12-06T23:47:15.1854691Z   sparse-checkout-cone-mode: true
+2026-12-06T23:47:15.1854920Z   fetch-depth: 1
+2026-12-06T23:47:15.1855304Z   fetch-tags: false
+2026-12-06T23:47:15.1855490Z   show-progress: true
+2026-12-06T23:47:15.1855672Z   lfs: false
+2026-12-06T23:47:15.1855837Z   submodules: false
+2026-12-06T23:47:15.1856020Z   set-safe-directory: true
+2026-12-06T23:47:15.1856241Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:47:15.1856493Z env:
+2026-12-06T23:47:15.1856642Z   PYTHONUTF8: 1
+2026-12-06T23:47:15.1856847Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:15.1857143Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:15.1857448Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:15.1857816Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:15.1858147Z   ENDPOINT: 4
+2026-12-06T23:47:15.1858322Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:15.1858609Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:15.1859045Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:15.1859488Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:15.1859869Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:15.1860241Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:15.1860542Z ##[endgroup]
+2026-12-06T23:47:15.2979213Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T23:47:15.2987809Z ##[group]Getting Git version info
+2026-12-06T23:47:15.2988841Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-06T23:47:15.3852158Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T23:47:15.4263681Z git version 2.56.1.windows.1
+2026-12-06T23:47:15.4318296Z ##[endgroup]
+2026-12-06T23:47:15.4332800Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\cf09ad9d-0d48-4bea-a133-486a3acdcf09\.gitconfig'
+2026-12-06T23:47:15.4357801Z Temporarily overriding HOME='D:\a\_temp\cf09ad9d-0d48-4bea-a133-486a3acdcf09' before making global git config changes
+2026-12-06T23:47:15.4359066Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:47:15.4370253Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T23:47:15.4760101Z ##[group]Initializing the repository
+2026-12-06T23:47:15.4770334Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-06T23:47:15.5191572Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-06T23:47:15.5232714Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T23:47:15.5609439Z ##[endgroup]
+2026-12-06T23:47:15.5609967Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:47:15.5619140Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T23:47:15.5991884Z ##[endgroup]
+2026-12-06T23:47:15.5992558Z ##[group]Setting up auth
+2026-12-06T23:47:15.5993345Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:15.6377202Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:16.2150978Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:16.2524707Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:16.8403249Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:16.8770095Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:17.3915047Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T23:47:17.4293023Z ##[endgroup]
+2026-12-06T23:47:17.4293441Z ##[group]Fetching the repository
+2026-12-06T23:47:17.4305671Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:17.8255434Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T23:47:17.8256026Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T23:47:17.8292020Z ##[endgroup]
+2026-12-06T23:47:17.8292437Z ##[group]Determining the checkout info
+2026-12-06T23:47:17.8294822Z ##[endgroup]
+2026-12-06T23:47:17.8303802Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T23:47:17.8810919Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T23:47:17.9176975Z ##[group]Checking out the ref
+2026-12-06T23:47:17.9186467Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:18.5441261Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T23:47:18.5441768Z 
+2026-12-06T23:47:18.5442008Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:47:18.5442495Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:47:18.5443281Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:47:18.5443603Z 
+2026-12-06T23:47:18.5443793Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:47:18.5444227Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:47:18.5444477Z 
+2026-12-06T23:47:18.5444578Z   git switch -c <new-branch-name>
+2026-12-06T23:47:18.5444760Z 
+2026-12-06T23:47:18.5444848Z Or undo this operation with:
+2026-12-06T23:47:18.5445002Z 
+2026-12-06T23:47:18.5445075Z   git switch -
+2026-12-06T23:47:18.5445189Z 
+2026-12-06T23:47:18.5445396Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:47:18.5445706Z 
+2026-12-06T23:47:18.5446044Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T23:47:18.5505031Z ##[endgroup]
+2026-12-06T23:47:18.5893656Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T23:47:18.6249716Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:18.6291003Z ##[group]Removing auth
+2026-12-06T23:47:18.6300002Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:18.6691919Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:19.2973466Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:19.3329214Z http.https://github.com/.extraheader
+2026-12-06T23:47:19.3373038Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:47:19.3755828Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:19.9079499Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:19.9458361Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:20.5184363Z ##[endgroup]
+2026-12-06T23:47:20.5512571Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T23:47:20.5512974Z with:
+2026-12-06T23:47:20.5513180Z   repository: tharunekam/open-math-agents
+2026-12-06T23:47:20.5513471Z   ref: f23406421331edab8d05630a459c149eb145769e
+2026-12-06T23:47:20.5513737Z   path: public-fork
+2026-12-06T23:47:20.5513937Z   persist-credentials: false
+2026-12-06T23:47:20.5514588Z   sparse-checkout-cone-mode: false
+2026-12-06T23:47:20.5515855Z   sparse-checkout: /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H1.lean
+/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H2.lean
+/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H4.lean
+/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean
+/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H4.lean
+
+2026-12-06T23:47:20.5519239Z   token: ***
+2026-12-06T23:47:20.5519436Z   ssh-strict: true
+2026-12-06T23:47:20.5519629Z   ssh-user: git
+2026-12-06T23:47:20.5519838Z   clean: true
+2026-12-06T23:47:20.5520006Z   fetch-depth: 1
+2026-12-06T23:47:20.5520183Z   fetch-tags: false
+2026-12-06T23:47:20.5520367Z   show-progress: true
+2026-12-06T23:47:20.5520547Z   lfs: false
+2026-12-06T23:47:20.5520708Z   submodules: false
+2026-12-06T23:47:20.5520890Z   set-safe-directory: true
+2026-12-06T23:47:20.5521113Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:47:20.5521329Z env:
+2026-12-06T23:47:20.5521490Z   PYTHONUTF8: 1
+2026-12-06T23:47:20.5521690Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:20.5521987Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:20.5522282Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:20.5522646Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:20.5522964Z   ENDPOINT: 4
+2026-12-06T23:47:20.5523141Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:20.5523435Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:20.5523872Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:20.5524317Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:20.5524696Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:20.5525074Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:20.5525371Z ##[endgroup]
+2026-12-06T23:47:20.6700170Z Syncing repository: tharunekam/open-math-agents
+2026-12-06T23:47:20.6709440Z ##[group]Getting Git version info
+2026-12-06T23:47:20.6710038Z Working directory is 'D:\a\math-work\math-work\public-fork'
+2026-12-06T23:47:20.7542796Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T23:47:20.7910161Z git version 2.56.1.windows.1
+2026-12-06T23:47:20.7959602Z ##[endgroup]
+2026-12-06T23:47:20.7974165Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\66b7a824-714a-48ee-a1e8-2ac9307e2ba0\.gitconfig'
+2026-12-06T23:47:20.7997820Z Temporarily overriding HOME='D:\a\_temp\66b7a824-714a-48ee-a1e8-2ac9307e2ba0' before making global git config changes
+2026-12-06T23:47:20.7998568Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:47:20.8012172Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\public-fork
+2026-12-06T23:47:20.8403384Z ##[group]Initializing the repository
+2026-12-06T23:47:20.8413536Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\public-fork
+2026-12-06T23:47:20.8870672Z Initialized empty Git repository in D:/a/math-work/math-work/public-fork/.git/
+2026-12-06T23:47:20.8920177Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/open-math-agents
+2026-12-06T23:47:20.9402397Z ##[endgroup]
+2026-12-06T23:47:20.9403007Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:47:20.9413418Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T23:47:20.9797673Z ##[endgroup]
+2026-12-06T23:47:20.9798138Z ##[group]Setting up auth
+2026-12-06T23:47:20.9809050Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:21.0188965Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:21.5966413Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:21.6334938Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:22.1922529Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:22.2302063Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:22.8330522Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T23:47:22.8704815Z ##[endgroup]
+2026-12-06T23:47:22.8705493Z ##[group]Fetching the repository
+2026-12-06T23:47:22.8717954Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f23406421331edab8d05630a459c149eb145769e
+2026-12-06T23:47:23.3617504Z From https://github.com/tharunekam/open-math-agents
+2026-12-06T23:47:23.3618182Z  * branch            f23406421331edab8d05630a459c149eb145769e -> FETCH_HEAD
+2026-12-06T23:47:23.3658735Z ##[endgroup]
+2026-12-06T23:47:23.3659139Z ##[group]Determining the checkout info
+2026-12-06T23:47:23.3661057Z ##[endgroup]
+2026-12-06T23:47:23.3661489Z ##[group]Setting up sparse checkout
+2026-12-06T23:47:23.3671001Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T23:47:23.4067507Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T23:47:23.4395095Z .git/info/sparse-checkout
+2026-12-06T23:47:23.4433439Z ##[endgroup]
+2026-12-06T23:47:23.4433884Z ##[group]Checking out the ref
+2026-12-06T23:47:23.4442105Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force f23406421331edab8d05630a459c149eb145769e
+2026-12-06T23:47:23.9851555Z Note: switching to 'f23406421331edab8d05630a459c149eb145769e'.
+2026-12-06T23:47:23.9852339Z 
+2026-12-06T23:47:23.9852654Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:47:23.9853425Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:47:23.9853890Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:47:23.9854179Z 
+2026-12-06T23:47:23.9854373Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:47:23.9854795Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:47:23.9855039Z 
+2026-12-06T23:47:23.9855131Z   git switch -c <new-branch-name>
+2026-12-06T23:47:23.9855292Z 
+2026-12-06T23:47:23.9855376Z Or undo this operation with:
+2026-12-06T23:47:23.9855523Z 
+2026-12-06T23:47:23.9855591Z   git switch -
+2026-12-06T23:47:23.9855703Z 
+2026-12-06T23:47:23.9855915Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:47:23.9856213Z 
+2026-12-06T23:47:23.9856452Z HEAD is now at f234064 A247824: stage 20 verified endpoint reductions and proofs (0 sorry)
+2026-12-06T23:47:23.9919147Z ##[endgroup]
+2026-12-06T23:47:24.0311419Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T23:47:24.0649665Z f23406421331edab8d05630a459c149eb145769e
+2026-12-06T23:47:24.0690859Z ##[group]Removing auth
+2026-12-06T23:47:24.0701103Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:24.1069669Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:24.6988190Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:24.7333058Z http.https://github.com/.extraheader
+2026-12-06T23:47:24.7373961Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:47:24.7741786Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:25.3481932Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:25.3982418Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:25.9660485Z ##[endgroup]
+2026-12-06T23:47:25.9980030Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T23:47:25.9980437Z with:
+2026-12-06T23:47:25.9980644Z   ref: 34895fbd05be8c9e1fc5a6e7ca6de433551ccd23
+2026-12-06T23:47:25.9980912Z   path: joined
+2026-12-06T23:47:25.9981099Z   persist-credentials: false
+2026-12-06T23:47:25.9981354Z   sparse-checkout-cone-mode: false
+2026-12-06T23:47:25.9981760Z   sparse-checkout: /research/math-fleet/workers/w844/alternative/middle-slices/stock/
+
+2026-12-06T23:47:25.9982193Z   repository: tharunekam/math-work
+2026-12-06T23:47:25.9984928Z   token: ***
+2026-12-06T23:47:25.9985116Z   ssh-strict: true
+2026-12-06T23:47:25.9985293Z   ssh-user: git
+2026-12-06T23:47:25.9985460Z   clean: true
+2026-12-06T23:47:25.9985622Z   fetch-depth: 1
+2026-12-06T23:47:25.9985796Z   fetch-tags: false
+2026-12-06T23:47:25.9985984Z   show-progress: true
+2026-12-06T23:47:25.9986164Z   lfs: false
+2026-12-06T23:47:25.9986327Z   submodules: false
+2026-12-06T23:47:25.9986535Z   set-safe-directory: true
+2026-12-06T23:47:25.9986762Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:47:25.9986979Z env:
+2026-12-06T23:47:25.9987129Z   PYTHONUTF8: 1
+2026-12-06T23:47:25.9987327Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:25.9987622Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:25.9987917Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:25.9988281Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:25.9988600Z   ENDPOINT: 4
+2026-12-06T23:47:25.9988781Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:25.9989088Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:25.9989521Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:25.9989967Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:25.9990353Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:25.9990731Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:25.9991034Z ##[endgroup]
+2026-12-06T23:47:26.1094975Z Syncing repository: tharunekam/math-work
+2026-12-06T23:47:26.1106030Z ##[group]Getting Git version info
+2026-12-06T23:47:26.1106610Z Working directory is 'D:\a\math-work\math-work\joined'
+2026-12-06T23:47:26.1966689Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T23:47:26.2323000Z git version 2.56.1.windows.1
+2026-12-06T23:47:26.2369100Z ##[endgroup]
+2026-12-06T23:47:26.2381530Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\e7499adf-2598-4b40-aa50-544b874b9a24\.gitconfig'
+2026-12-06T23:47:26.2404003Z Temporarily overriding HOME='D:\a\_temp\e7499adf-2598-4b40-aa50-544b874b9a24' before making global git config changes
+2026-12-06T23:47:26.2405792Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:47:26.2414982Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\joined
+2026-12-06T23:47:26.2803078Z ##[group]Initializing the repository
+2026-12-06T23:47:26.2812952Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\joined
+2026-12-06T23:47:26.3240578Z Initialized empty Git repository in D:/a/math-work/math-work/joined/.git/
+2026-12-06T23:47:26.3284369Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T23:47:26.3665517Z ##[endgroup]
+2026-12-06T23:47:26.3665893Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:47:26.3675938Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T23:47:26.4061875Z ##[endgroup]
+2026-12-06T23:47:26.4062216Z ##[group]Setting up auth
+2026-12-06T23:47:26.4076391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:26.4482895Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:27.0177591Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:27.0558282Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:27.6133304Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:27.6510283Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:28.2037317Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T23:47:28.2408258Z ##[endgroup]
+2026-12-06T23:47:28.2409302Z ##[group]Fetching the repository
+2026-12-06T23:47:28.2420929Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 34895fbd05be8c9e1fc5a6e7ca6de433551ccd23
+2026-12-06T23:47:28.4928080Z From https://github.com/tharunekam/math-work
+2026-12-06T23:47:28.4928788Z  * branch            34895fbd05be8c9e1fc5a6e7ca6de433551ccd23 -> FETCH_HEAD
+2026-12-06T23:47:28.4964864Z ##[endgroup]
+2026-12-06T23:47:28.4965305Z ##[group]Determining the checkout info
+2026-12-06T23:47:28.4967019Z ##[endgroup]
+2026-12-06T23:47:28.4967967Z ##[group]Setting up sparse checkout
+2026-12-06T23:47:28.4976301Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T23:47:28.5356471Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T23:47:28.5695057Z .git/info/sparse-checkout
+2026-12-06T23:47:28.5735125Z ##[endgroup]
+2026-12-06T23:47:28.5735980Z ##[group]Checking out the ref
+2026-12-06T23:47:28.5743957Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 34895fbd05be8c9e1fc5a6e7ca6de433551ccd23
+2026-12-06T23:47:28.8472375Z Note: switching to '34895fbd05be8c9e1fc5a6e7ca6de433551ccd23'.
+2026-12-06T23:47:28.8472941Z 
+2026-12-06T23:47:28.8473294Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:47:28.8474160Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:47:28.8474879Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:47:28.8476427Z 
+2026-12-06T23:47:28.8476709Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:47:28.8477183Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:47:28.8477437Z 
+2026-12-06T23:47:28.8477535Z   git switch -c <new-branch-name>
+2026-12-06T23:47:28.8477700Z 
+2026-12-06T23:47:28.8477801Z Or undo this operation with:
+2026-12-06T23:47:28.8477955Z 
+2026-12-06T23:47:28.8478024Z   git switch -
+2026-12-06T23:47:28.8478138Z 
+2026-12-06T23:47:28.8478345Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:47:28.8478642Z 
+2026-12-06T23:47:28.8479085Z HEAD is now at 34895fb A247824: run the 25-module second-endpoint Lean check with 61 individually localized kernel terms and original axiom reports
+2026-12-06T23:47:28.8532188Z ##[endgroup]
+2026-12-06T23:47:28.8927103Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T23:47:28.9272226Z 34895fbd05be8c9e1fc5a6e7ca6de433551ccd23
+2026-12-06T23:47:28.9312925Z ##[group]Removing auth
+2026-12-06T23:47:28.9322100Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:47:28.9700507Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T23:47:29.5199710Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:47:29.5524978Z http.https://github.com/.extraheader
+2026-12-06T23:47:29.5564512Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:47:29.5926351Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T23:47:30.1488205Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:47:30.1862743Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T23:47:30.7375446Z ##[endgroup]
+2026-12-06T23:47:30.7652886Z ##[group]Run set -euo pipefail
+2026-12-06T23:47:30.7653231Z [36;1mset -euo pipefail[0m
+2026-12-06T23:47:30.7653469Z [36;1mmkdir -p results[0m
+2026-12-06T23:47:30.7653763Z [36;1mtest "$(git -C canonical rev-parse HEAD)" = "$BASE"[0m
+2026-12-06T23:47:30.7654553Z [36;1mcp work/research/math-fleet/workers/w844/publication/first-three-ready/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean canonical/reductions/[0m
+2026-12-06T23:47:30.7655791Z [36;1mcp work/research/math-fleet/workers/w844/publication/next-eight/verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean canonical/reductions/[0m
+2026-12-06T23:47:30.7656845Z [36;1mcp work/"$WORKER"/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean canonical/reductions/[0m
+2026-12-06T23:47:30.7674383Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T23:47:30.7674766Z env:
+2026-12-06T23:47:30.7674960Z   PYTHONUTF8: 1
+2026-12-06T23:47:30.7675183Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:30.7675484Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:30.7675795Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:30.7676167Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:30.7676493Z   ENDPOINT: 4
+2026-12-06T23:47:30.7676675Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:30.7676965Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:30.7677575Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:30.7678015Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:30.7678412Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:30.7678796Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:30.7679101Z ##[endgroup]
+2026-12-06T23:47:31.0984113Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-06T23:47:31.0984690Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-06T23:47:31.0985449Z [36;1mcurl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip[0m
+2026-12-06T23:47:31.0986181Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }[0m
+2026-12-06T23:47:31.0986898Z [36;1m$digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-06T23:47:31.0987655Z [36;1mif ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }[0m
+2026-12-06T23:47:31.0988280Z [36;1m7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'[0m
+2026-12-06T23:47:31.0988683Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }[0m
+2026-12-06T23:47:31.0989299Z [36;1m$compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName[0m
+2026-12-06T23:47:31.0989849Z [36;1mif (-not $compiler) { throw 'missing native compiler' }[0m
+2026-12-06T23:47:31.0990208Z [36;1m$compilerDirectory = Split-Path $compiler[0m
+2026-12-06T23:47:31.0990644Z [36;1m$compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-06T23:47:31.0991095Z [36;1m$version = (& $compiler --version | Out-String)[0m
+2026-12-06T23:47:31.0991462Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }[0m
+2026-12-06T23:47:31.0992049Z [36;1mif (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }[0m
+2026-12-06T23:47:31.0992657Z [36;1m$version | Set-Content results/lean-version.txt -Encoding utf8[0m
+2026-12-06T23:47:31.0993105Z [36;1m$digest | Set-Content results/lean-archive.sha256 -Encoding utf8[0m
+2026-12-06T23:47:31.0993464Z [36;1mRemove-Item lean.zip[0m
+2026-12-06T23:47:31.1063140Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T23:47:31.1063483Z env:
+2026-12-06T23:47:31.1063649Z   PYTHONUTF8: 1
+2026-12-06T23:47:31.1063861Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:47:31.1064155Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:47:31.1064460Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:47:31.1064829Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:47:31.1065157Z   ENDPOINT: 4
+2026-12-06T23:47:31.1065513Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:47:31.1065896Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:31.1066356Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:47:31.1066798Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:31.1067384Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:31.1067771Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:47:31.1068076Z ##[endgroup]
+2026-12-06T23:47:31.4751767Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-06T23:47:31.4752553Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-06T23:47:31.4752975Z 
+2026-12-06T23:47:31.5694085Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T23:47:31.5695032Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T23:47:31.5696133Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T23:47:31.6392386Z 
+2026-12-06T23:47:32.6400397Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T23:47:33.6397716Z  23 803.4M  23 190.2M   0      0 160.6M      0   00:05   00:01   00:04 190.1M
+2026-12-06T23:47:34.6387637Z  46 803.4M  46 374.8M   0      0 171.6M      0   00:04   00:02   00:02 187.3M
+2026-12-06T23:47:35.6387685Z  71 803.4M  71 572.8M   0      0 179.9M      0   00:04   00:03   00:01 190.9M
+2026-12-06T23:47:35.6867351Z  97 803.4M  97 783.9M   0      0 187.4M      0   00:04   00:04         196.0M
+2026-12-06T23:47:35.6868583Z 100 803.4M 100 803.4M   0      0 189.8M      0   00:04   00:04         196.0M
+2026-12-06T23:47:35.6869359Z 100 803.4M 100 803.4M   0      0 189.8M      0   00:04   00:04         196.0M
+2026-12-06T23:47:35.6871015Z 100 803.4M 100 803.4M   0      0 189.8M      0   00:04   00:04         196.0M
+2026-12-06T23:48:02.3222620Z ##[group]Run set -euo pipefail
+2026-12-06T23:48:02.3222978Z [36;1mset -euo pipefail[0m
+2026-12-06T23:48:02.3223269Z [36;1mcd formal[0m
+2026-12-06T23:48:02.3223552Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-06T23:48:02.3223946Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-06T23:48:02.3224418Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-06T23:48:02.3224948Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-06T23:48:02.3225481Z [36;1mlake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-06T23:48:02.3226038Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-06T23:48:02.3226580Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-06T23:48:02.3227013Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-06T23:48:02.3227290Z [36;1mimport json, pathlib, subprocess[0m
+2026-12-06T23:48:02.3227714Z [36;1mpins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))[0m
+2026-12-06T23:48:02.3228137Z [36;1mfor entry in pins["packages"]:[0m
+2026-12-06T23:48:02.3228476Z [36;1m    directory = pathlib.Path(".lake/packages") / entry["name"][0m
+2026-12-06T23:48:02.3229025Z [36;1m    head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-06T23:48:02.3229581Z [36;1m    assert head == entry["rev"], (entry["name"], head, entry["rev"])[0m
+2026-12-06T23:48:02.3229915Z [36;1mPY[0m
+2026-12-06T23:48:02.3247635Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T23:48:02.3248019Z env:
+2026-12-06T23:48:02.3248188Z   PYTHONUTF8: 1
+2026-12-06T23:48:02.3248413Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:48:02.3248722Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:48:02.3249028Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:48:02.3249421Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:48:02.3249755Z   ENDPOINT: 4
+2026-12-06T23:48:02.3249937Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:48:02.3250234Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:48:02.3250673Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:48:02.3251115Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:48:02.3251514Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:48:02.3251911Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:48:02.3252222Z ##[endgroup]
+2026-12-06T23:48:02.4723977Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T23:50:17.1662343Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:50:18.4306680Z ##[group]Run python3 -X utf8 work/"$WORKER"/prewarm.py
+2026-12-06T23:50:18.4308078Z [36;1mpython3 -X utf8 work/"$WORKER"/prewarm.py[0m
+2026-12-06T23:50:18.4328545Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T23:50:18.4329074Z env:
+2026-12-06T23:50:18.4329372Z   PYTHONUTF8: 1
+2026-12-06T23:50:18.4329689Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-06T23:50:18.4330080Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T23:50:18.4330460Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T23:50:18.4330949Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-06T23:50:18.4331365Z   ENDPOINT: 4
+2026-12-06T23:50:18.4331630Z   W844_PREWARM_INTERVAL: 1
+2026-12-06T23:50:18.4332024Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:50:18.4332575Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T23:50:18.4333181Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:50:18.4333717Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:50:18.4334240Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T23:50:18.4334640Z ##[endgroup]
+2026-12-07T00:10:37.3210334Z {"endpoint": 4, "candidate_included": false, "predecessors": {"reductions/OeisA247824.conjecture_2.R2.lean": "418b6fa8d7e9c5d3b3bd24b492648f37a52de711", "reductions/OeisA247824.conjecture_2.R2.H4.R1.lean": "eecb63fc023f1190e97123a0ffd16c3404076a9e", "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean": "ef16c23edab3e656240a53630b59f6b570b7de88", "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean": "1f55277f63deb7338ca87b396d3861d9edc8fc45", "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean": "58259404c898148cc8ff9c4b7ca1b8c72705f553", "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean": "dd91ffe3e8c7310ffdad032d5ad957592ac75e78"}, "command": ["lake", "build", "OMAReductions.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1_H3_R1"], "exit": 0, "olean": ".lake\\build\\lib\\lean\\OMAReductions\\R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1_H3_R1.olean", "olean_sha256": "324b46bd6b9d46befaf37a5b6ef832d5de5afa8a3f1060fe607ce8b0e4090c29"}
+2026-12-07T00:10:37.3568237Z ##[group]Run python -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/check.py components
+2026-12-07T00:10:37.3569247Z [36;1mpython -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/check.py components[0m
+2026-12-07T00:10:37.3589253Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:10:37.3589701Z env:
+2026-12-07T00:10:37.3589924Z   PYTHONUTF8: 1
+2026-12-07T00:10:37.3590200Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-07T00:10:37.3590566Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T00:10:37.3590935Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-07T00:10:37.3591374Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-07T00:10:37.3591772Z   ENDPOINT: 4
+2026-12-07T00:10:37.3592007Z   W844_PREWARM_INTERVAL: 1
+2026-12-07T00:10:37.3592394Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T00:10:37.3592967Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-07T00:10:37.3593706Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T00:10:37.3594168Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T00:10:37.3594618Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T00:10:37.3595008Z ##[endgroup]
+2026-12-07T00:10:37.5119597Z Checking W844InputPart1
+2026-12-07T01:55:03.6534684Z : warning: Definition `state1764` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6535500Z 
+2026-12-07T01:55:03.6535918Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6537212Z W844InputPart1.lean:2057:0: warning: Definition `state1768` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6539656Z 
+2026-12-07T01:55:03.6540056Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6541288Z W844InputPart1.lean:2058:0: warning: Definition `state1772` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6542008Z 
+2026-12-07T01:55:03.6542264Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6542924Z W844InputPart1.lean:2059:0: warning: Definition `state1776` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6543385Z 
+2026-12-07T01:55:03.6543594Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6544248Z W844InputPart1.lean:2060:0: warning: Definition `state1780` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6544694Z 
+2026-12-07T01:55:03.6544923Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6545557Z W844InputPart1.lean:2061:0: warning: Definition `state1784` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6545966Z 
+2026-12-07T01:55:03.6546207Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6546834Z W844InputPart1.lean:2062:0: warning: Definition `state1788` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6547274Z 
+2026-12-07T01:55:03.6547469Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6548098Z W844InputPart1.lean:2063:0: warning: Definition `state1792` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6548554Z 
+2026-12-07T01:55:03.6548760Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6549435Z W844InputPart1.lean:2064:0: warning: Definition `state1796` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6549852Z 
+2026-12-07T01:55:03.6550077Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6550709Z W844InputPart1.lean:2065:0: warning: Definition `state1800` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6551148Z 
+2026-12-07T01:55:03.6553752Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6554529Z W844InputPart1.lean:2066:0: warning: Definition `state1804` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6554993Z 
+2026-12-07T01:55:03.6555298Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6555945Z W844InputPart1.lean:2067:0: warning: Definition `state1808` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6556364Z 
+2026-12-07T01:55:03.6556594Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6557217Z W844InputPart1.lean:2068:0: warning: Definition `state1812` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6557669Z 
+2026-12-07T01:55:03.6557862Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6558499Z W844InputPart1.lean:2069:0: warning: Definition `state1816` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6558938Z 
+2026-12-07T01:55:03.6559640Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6560324Z W844InputPart1.lean:2070:0: warning: Definition `state1820` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6560742Z 
+2026-12-07T01:55:03.6560980Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6561613Z W844InputPart1.lean:2071:0: warning: Definition `state1824` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6562050Z 
+2026-12-07T01:55:03.6562242Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6562875Z W844InputPart1.lean:2072:0: warning: Definition `state1828` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6563506Z 
+2026-12-07T01:55:03.6563730Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6564362Z W844InputPart1.lean:2073:0: warning: Definition `state1832` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6564769Z 
+2026-12-07T01:55:03.6564995Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6565622Z W844InputPart1.lean:2074:0: warning: Definition `state1836` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6566084Z 
+2026-12-07T01:55:03.6566281Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6566922Z W844InputPart1.lean:2075:0: warning: Definition `state1840` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6567593Z 
+2026-12-07T01:55:03.6567985Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6568971Z W844InputPart1.lean:2076:0: warning: Definition `state1844` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6569395Z 
+2026-12-07T01:55:03.6569640Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6570276Z W844InputPart1.lean:2077:0: warning: Definition `state1846` is a proposition; use `theorem` instead of `def`
+2026-12-07T01:55:03.6570722Z 
+2026-12-07T01:55:03.6570919Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T01:55:03.6571239Z 
+2026-12-07T01:55:03.6571353Z Checking W844InputPart2
+2026-12-07T02:02:33.6552816Z W844InputPart2.lean:9:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T02:02:33.6553504Z 
+2026-12-07T02:02:33.6553842Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T02:02:33.6554796Z W844InputPart2.lean:320:47: warning: Variable name `hk` is not explicitly referenced.
+2026-12-07T02:02:33.6555229Z 
+2026-12-07T02:02:33.6555688Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:02:33.6557670Z   [apply] _hk
+2026-12-07T02:02:33.6557987Z 
+2026-12-07T02:02:33.6558256Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:02:33.6558879Z W844InputPart2.lean:673:13: warning: This simp argument is unused:
+2026-12-07T02:02:33.6559315Z   mul_left_comm
+2026-12-07T02:02:33.6559450Z 
+2026-12-07T02:02:33.6559608Z Hint: Omit it from the simp argument list.
+2026-12-07T02:02:33.6560001Z   [apply] simp only [mul_comm, mul_assoc, add_comm]
+2026-12-07T02:02:33.6560272Z 
+2026-12-07T02:02:33.6560505Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:02:33.6561070Z W844InputPart2.lean:856:22: warning: This simp argument is unused:
+2026-12-07T02:02:33.6561489Z   true_and
+2026-12-07T02:02:33.6561665Z 
+2026-12-07T02:02:33.6561787Z Hint: Omit it from the simp argument list.
+2026-12-07T02:02:33.6562719Z   [apply] simp only [Nat.add_zero, dvd_mul_right, Nat.mul_div_cancel_left _ hg, true_implies, hlim] at he
+2026-12-07T02:02:33.6563177Z 
+2026-12-07T02:02:33.6563460Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:02:33.6564018Z W844InputPart2.lean:856:32: warning: This simp argument is unused:
+2026-12-07T02:02:33.6564431Z   hlim
+2026-12-07T02:02:33.6564580Z 
+2026-12-07T02:02:33.6564701Z Hint: Omit it from the simp argument list.
+2026-12-07T02:02:33.6565239Z   [apply] simp only [Nat.add_zero, dvd_mul_right, Nat.mul_div_cancel_left _ hg, true_implies, true_and] at he
+2026-12-07T02:02:33.6565683Z 
+2026-12-07T02:02:33.6565907Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:02:33.6566539Z W844InputPart2.lean:1055:32: warning: Variable name `dd` is not explicitly referenced.
+2026-12-07T02:02:33.6567120Z 
+2026-12-07T02:02:33.6567580Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:02:33.6568227Z   [apply] _dd
+2026-12-07T02:02:33.6568393Z 
+2026-12-07T02:02:33.6568618Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:02:33.6569234Z W844InputPart2.lean:1057:43: warning: Variable name `hdd` is not explicitly referenced.
+2026-12-07T02:02:33.6569612Z 
+2026-12-07T02:02:33.6570193Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:02:33.6571007Z   [apply] _hdd
+2026-12-07T02:02:33.6571142Z 
+2026-12-07T02:02:33.6571417Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:02:33.6572100Z W844InputPart2.lean:1230:0: warning: Definition `sortedB31110` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:02:33.6572540Z 
+2026-12-07T02:02:33.6572779Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:02:33.6573310Z W844InputPart2.lean:1311:106: warning: this tactic is never executed
+2026-12-07T02:02:33.6573635Z 
+2026-12-07T02:02:33.6573868Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-07T02:02:33.6574695Z W844InputPart2.lean:1311:106: warning: Unused tactic linter: `omega` does nothing
+2026-12-07T02:02:33.6575062Z 
+2026-12-07T02:02:33.6575351Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-07T02:02:33.6576019Z W844InputPart2.lean:1426:0: warning: Definition `size2399` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:02:33.6576439Z 
+2026-12-07T02:02:33.6576674Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:02:33.6577312Z W844InputPart2.lean:1431:0: warning: Definition `size31110` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:02:33.6577772Z 
+2026-12-07T02:02:33.6577968Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:02:33.6578699Z W844InputPart2.lean:1521:46: warning: Variable name `hRey` is not explicitly referenced.
+2026-12-07T02:02:33.6579098Z 
+2026-12-07T02:02:33.6579556Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:02:33.6580192Z   [apply] _hRey
+2026-12-07T02:02:33.6580328Z 
+2026-12-07T02:02:33.6580586Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:02:33.6581129Z W844InputPart2.lean:1543:58: warning: this tactic is never executed
+2026-12-07T02:02:33.6581445Z 
+2026-12-07T02:02:33.6581676Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-07T02:02:33.6582618Z W844InputPart2.lean:1543:58: warning: Unused tactic linter: `omega` does nothing
+2026-12-07T02:02:33.6583020Z 
+2026-12-07T02:02:33.6583272Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-07T02:02:33.6583982Z W844InputPart2.lean:1806:0: warning: Definition `size2342` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:02:33.6584400Z 
+2026-12-07T02:02:33.6584631Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:02:33.6584926Z 
+2026-12-07T02:02:33.6585061Z Checking W844InputPart4
+2026-12-07T02:03:54.9151591Z inter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9152426Z W844InputPart4.lean:1748:0: warning: Definition `seg1835008` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9152980Z 
+2026-12-07T02:03:54.9153257Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9154465Z W844InputPart4.lean:1753:0: warning: Definition `seg1966080` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9155411Z 
+2026-12-07T02:03:54.9155684Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9156442Z W844InputPart4.lean:1758:0: warning: Definition `seg2097152` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9156960Z 
+2026-12-07T02:03:54.9157336Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9158200Z W844InputPart4.lean:1763:0: warning: Definition `seg2228224` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9158722Z 
+2026-12-07T02:03:54.9159182Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9159936Z W844InputPart4.lean:1768:0: warning: Definition `seg2359296` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9160450Z 
+2026-12-07T02:03:54.9160670Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9161647Z W844InputPart4.lean:1773:0: warning: Definition `seg2490368` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9162187Z 
+2026-12-07T02:03:54.9162419Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9163218Z W844InputPart4.lean:1778:0: warning: Definition `seg2621440` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9163678Z 
+2026-12-07T02:03:54.9163903Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9164530Z W844InputPart4.lean:1783:0: warning: Definition `seg2743635` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9164974Z 
+2026-12-07T02:03:54.9165174Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9165743Z W844InputPart4.lean:1849:31: warning: Variable name `s` is not explicitly referenced.
+2026-12-07T02:03:54.9166117Z 
+2026-12-07T02:03:54.9166541Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:03:54.9167216Z   [apply] _s
+2026-12-07T02:03:54.9167344Z 
+2026-12-07T02:03:54.9167606Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:03:54.9168479Z W844InputPart4.lean:1863:0: warning: Definition `v2P2` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9168891Z 
+2026-12-07T02:03:54.9169123Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9169734Z W844InputPart4.lean:1865:0: warning: Definition `v2N2` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9170156Z 
+2026-12-07T02:03:54.9170350Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9170953Z W844InputPart4.lean:1873:0: warning: Definition `v2P3` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9171370Z 
+2026-12-07T02:03:54.9171594Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9172201Z W844InputPart4.lean:1875:0: warning: Definition `v2N3` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9172590Z 
+2026-12-07T02:03:54.9172823Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9176097Z W844InputPart4.lean:1883:0: warning: Definition `v2P5` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9176555Z 
+2026-12-07T02:03:54.9176774Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9177417Z W844InputPart4.lean:1885:0: warning: Definition `v2N5` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9177850Z 
+2026-12-07T02:03:54.9178078Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9178744Z W844InputPart4.lean:1893:0: warning: Definition `v2P7` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9179408Z 
+2026-12-07T02:03:54.9179612Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9180462Z W844InputPart4.lean:1895:0: warning: Definition `v2N7` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9180886Z 
+2026-12-07T02:03:54.9181113Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9181732Z W844InputPart4.lean:1903:0: warning: Definition `v2P11` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9182128Z 
+2026-12-07T02:03:54.9182342Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9182935Z W844InputPart4.lean:1905:0: warning: Definition `v2N11` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9183352Z 
+2026-12-07T02:03:54.9183562Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9184149Z W844InputPart4.lean:1913:0: warning: Definition `v2P13` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9184560Z 
+2026-12-07T02:03:54.9184758Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9185373Z W844InputPart4.lean:1915:0: warning: Definition `v2N13` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:03:54.9185765Z 
+2026-12-07T02:03:54.9185983Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:03:54.9186263Z 
+2026-12-07T02:03:54.9188542Z Checking W844InputWindow3
+2026-12-07T02:45:52.9648056Z e simp argument list.
+2026-12-07T02:45:52.9651791Z   [apply] simp only [hk', hm, and_self, decide_true, List.filter_cons, hd]
+2026-12-07T02:45:52.9652129Z 
+2026-12-07T02:45:52.9652398Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:45:52.9655718Z W844InputWindow3.lean:579:16: warning: This simp argument is unused:
+2026-12-07T02:45:52.9656218Z   List.filter_cons
+2026-12-07T02:45:52.9656385Z 
+2026-12-07T02:45:52.9656531Z Hint: Omit it from the simp argument list.
+2026-12-07T02:45:52.9713987Z   [apply] simp [hm, hd]
+2026-12-07T02:45:52.9714316Z 
+2026-12-07T02:45:52.9714783Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:45:52.9717999Z W844InputWindow3.lean:945:79: warning: Variable name `hry` is not explicitly referenced.
+2026-12-07T02:45:52.9718494Z 
+2026-12-07T02:45:52.9719330Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:45:52.9720084Z   [apply] _hry
+2026-12-07T02:45:52.9720263Z 
+2026-12-07T02:45:52.9720529Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:45:52.9721438Z W844InputWindow3.lean:1091:8: warning: This simp argument is unused:
+2026-12-07T02:45:52.9867736Z   show r ≤ i + r by omega
+2026-12-07T02:45:52.9868055Z 
+2026-12-07T02:45:52.9868248Z Hint: Omit it from the simp argument list.
+2026-12-07T02:45:52.9868609Z   [apply] simp
+2026-12-07T02:45:52.9868746Z 
+2026-12-07T02:45:52.9869069Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:45:52.9869682Z W844InputWindow3.lean:1155:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T02:45:52.9870090Z 
+2026-12-07T02:45:52.9870328Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T02:45:52.9870953Z W844InputWindow3.lean:1179:47: warning: Variable name `hk` is not explicitly referenced.
+2026-12-07T02:45:52.9871350Z 
+2026-12-07T02:45:52.9871988Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:45:52.9872660Z   [apply] _hk
+2026-12-07T02:45:52.9872790Z 
+2026-12-07T02:45:52.9873779Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:45:52.9874431Z W844InputWindow3.lean:1542:58: warning: Variable name `ha` is not explicitly referenced.
+2026-12-07T02:45:52.9876025Z 
+2026-12-07T02:45:52.9876473Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:45:52.9877131Z   [apply] _ha
+2026-12-07T02:45:52.9877305Z 
+2026-12-07T02:45:52.9877579Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:45:52.9878282Z W844InputWindow3.lean:1634:37: warning: This simp argument is unused:
+2026-12-07T02:45:52.9878714Z   and_assoc
+2026-12-07T02:45:52.9878832Z 
+2026-12-07T02:45:52.9878980Z Hint: Omit it from the simp argument list.
+2026-12-07T02:45:52.9898394Z   [apply] simp [h, show ¬b ≤ n by omega, show n < c by omega]
+2026-12-07T02:45:52.9898762Z 
+2026-12-07T02:45:52.9899028Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:45:52.9899610Z W844InputWindow3.lean:1744:8: warning: This simp argument is unused:
+2026-12-07T02:45:52.9900038Z   Nat.lt_succ_iff
+2026-12-07T02:45:52.9900231Z 
+2026-12-07T02:45:52.9900391Z Hint: Omit it from the simp argument list.
+2026-12-07T02:45:52.9900726Z   [apply] simp
+2026-12-07T02:45:52.9900858Z 
+2026-12-07T02:45:52.9901131Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:45:52.9901828Z W844InputWindow3.lean:1776:0: warning: Definition `sortedB31110` is a proposition; use `theorem` instead of `def`
+2026-12-07T02:45:52.9902308Z 
+2026-12-07T02:45:52.9902521Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T02:45:52.9903069Z W844InputWindow3.lean:1962:15: warning: This simp argument is unused:
+2026-12-07T02:45:52.9903482Z   cntBits
+2026-12-07T02:45:52.9903632Z 
+2026-12-07T02:45:52.9903754Z Hint: Omit it from the simp argument list.
+2026-12-07T02:45:52.9904331Z   [apply] simp only [mem_filter, mem_range, Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq]
+2026-12-07T02:45:52.9904732Z 
+2026-12-07T02:45:52.9904997Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T02:45:52.9905624Z W844InputWindow3.lean:2076:49: warning: Variable name `hr` is not explicitly referenced.
+2026-12-07T02:45:52.9906022Z 
+2026-12-07T02:45:52.9906699Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T02:45:52.9907377Z   [apply] _hr
+2026-12-07T02:45:52.9907537Z 
+2026-12-07T02:45:52.9907761Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T02:45:52.9908438Z W844InputWindow3.lean:2084:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T02:45:52.9908805Z 
+2026-12-07T02:45:52.9909071Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T02:45:52.9909691Z W844InputWindow3.lean:2374:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T02:45:52.9910045Z 
+2026-12-07T02:45:52.9910325Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T02:45:52.9911354Z W844InputWindow3.lean:2411:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+2026-12-07T02:45:52.9912136Z 
+2026-12-07T02:45:52.9912382Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T02:45:52.9913059Z W844InputWindow3.lean:2485:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T02:45:52.9913830Z 
+2026-12-07T02:45:52.9914125Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T02:45:52.9914467Z 
+2026-12-07T02:45:52.9914641Z Checking W844InputWindow4
+2026-12-07T03:01:44.8127703Z W844InputWindow4.lean:9:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:01:44.8128670Z 
+2026-12-07T03:01:44.8129792Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:01:44.8130426Z W844InputWindow4.lean:177:71: warning: This simp argument is unused:
+2026-12-07T03:01:44.8130867Z   List.length_cons
+2026-12-07T03:01:44.8131014Z 
+2026-12-07T03:01:44.8131169Z Hint: Omit it from the simp argument list.
+2026-12-07T03:01:44.8131615Z   [apply] simp only [hk', hm, and_self, decide_true, List.filter_cons, hd]
+2026-12-07T03:01:44.8132154Z 
+2026-12-07T03:01:44.8132432Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T03:01:44.8132991Z W844InputWindow4.lean:181:16: warning: This simp argument is unused:
+2026-12-07T03:01:44.8133642Z   List.filter_cons
+2026-12-07T03:01:44.8134071Z 
+2026-12-07T03:01:44.8134315Z Hint: Omit it from the simp argument list.
+2026-12-07T03:01:44.8134749Z   [apply] simp [hm, hd]
+2026-12-07T03:01:44.8134931Z 
+2026-12-07T03:01:44.8135207Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T03:01:44.8136091Z W844InputWindow4.lean:547:79: warning: Variable name `hry` is not explicitly referenced.
+2026-12-07T03:01:44.8136454Z 
+2026-12-07T03:01:44.8136937Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T03:01:44.8137798Z   [apply] _hry
+2026-12-07T03:01:44.8137964Z 
+2026-12-07T03:01:44.8138193Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T03:01:44.8138735Z W844InputWindow4.lean:693:8: warning: This simp argument is unused:
+2026-12-07T03:01:44.8139589Z   show r ≤ i + r by omega
+2026-12-07T03:01:44.8140021Z 
+2026-12-07T03:01:44.8140188Z Hint: Omit it from the simp argument list.
+2026-12-07T03:01:44.8145059Z   [apply] simp
+2026-12-07T03:01:44.8145267Z 
+2026-12-07T03:01:44.8145551Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T03:01:44.8149191Z W844InputWindow4.lean:757:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T03:01:44.8149675Z 
+2026-12-07T03:01:44.8150200Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T03:01:44.8150845Z W844InputWindow4.lean:781:47: warning: Variable name `hk` is not explicitly referenced.
+2026-12-07T03:01:44.8154399Z 
+2026-12-07T03:01:44.8156505Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T03:01:44.8158971Z   [apply] _hk
+2026-12-07T03:01:44.8159122Z 
+2026-12-07T03:01:44.8162063Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T03:01:44.8162757Z W844InputWindow4.lean:1144:58: warning: Variable name `ha` is not explicitly referenced.
+2026-12-07T03:01:44.8164753Z 
+2026-12-07T03:01:44.8165236Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T03:01:44.8168567Z   [apply] _ha
+2026-12-07T03:01:44.8168764Z 
+2026-12-07T03:01:44.8169035Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T03:01:44.8173007Z W844InputWindow4.lean:1236:37: warning: This simp argument is unused:
+2026-12-07T03:01:44.8173891Z   and_assoc
+2026-12-07T03:01:44.8174020Z 
+2026-12-07T03:01:44.8174171Z Hint: Omit it from the simp argument list.
+2026-12-07T03:01:44.8177123Z   [apply] simp [h, show ¬b ≤ n by omega, show n < c by omega]
+2026-12-07T03:01:44.8177450Z 
+2026-12-07T03:01:44.8177688Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T03:01:44.8178228Z W844InputWindow4.lean:1346:8: warning: This simp argument is unused:
+2026-12-07T03:01:44.8180957Z   Nat.lt_succ_iff
+2026-12-07T03:01:44.8182666Z 
+2026-12-07T03:01:44.8184506Z Hint: Omit it from the simp argument list.
+2026-12-07T03:01:44.8187818Z   [apply] simp
+2026-12-07T03:01:44.8188259Z 
+2026-12-07T03:01:44.8188543Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T03:01:44.8189250Z W844InputWindow4.lean:1378:0: warning: Definition `sortedB31110` is a proposition; use `theorem` instead of `def`
+2026-12-07T03:01:44.8192542Z 
+2026-12-07T03:01:44.8192809Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-07T03:01:44.8193702Z W844InputWindow4.lean:1564:15: warning: This simp argument is unused:
+2026-12-07T03:01:44.8196413Z   cntBits
+2026-12-07T03:01:44.8196711Z 
+2026-12-07T03:01:44.8196929Z Hint: Omit it from the simp argument list.
+2026-12-07T03:01:44.8197903Z   [apply] simp only [mem_filter, mem_range, Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq]
+2026-12-07T03:01:44.8200860Z 
+2026-12-07T03:01:44.8201327Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T03:01:44.8202351Z W844InputWindow4.lean:1678:49: warning: Variable name `hr` is not explicitly referenced.
+2026-12-07T03:01:44.8202975Z 
+2026-12-07T03:01:44.8206658Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T03:01:44.8207748Z   [apply] _hr
+2026-12-07T03:01:44.8207985Z 
+2026-12-07T03:01:44.8208355Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T03:01:44.8326076Z W844InputWindow4.lean:1686:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T03:01:44.8326566Z 
+2026-12-07T03:01:44.8326943Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T03:01:44.8355153Z W844InputWindow4.lean:1905:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T03:01:44.8355800Z 
+2026-12-07T03:01:44.8356170Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T03:01:44.8356630Z 
+2026-12-07T03:01:44.8356764Z Checking W844FifthArithmetic
+2026-12-07T03:02:11.6886128Z 'W844Fifth.exact4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T03:02:11.6886547Z 
+2026-12-07T03:02:11.6895772Z Checking W844FifthBinding
+2026-12-07T03:02:38.1462507Z 'W844Fifth.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T03:02:38.1463256Z 
+2026-12-07T03:02:38.4963520Z ##[group]Run python3 -X utf8 joined/research/math-fleet/workers/w844/alternative/middle-slices/stock/modular/check.py formal results/windows
+2026-12-07T03:02:38.4968368Z [36;1mpython3 -X utf8 joined/research/math-fleet/workers/w844/alternative/middle-slices/stock/modular/check.py formal results/windows[0m
+2026-12-07T03:02:38.4994209Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-07T03:02:38.4994698Z env:
+2026-12-07T03:02:38.4994940Z   PYTHONUTF8: 1
+2026-12-07T03:02:38.4997333Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-07T03:02:38.4997705Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T03:02:38.5000235Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-07T03:02:38.5000729Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-07T03:02:38.5001116Z   ENDPOINT: 4
+2026-12-07T03:02:38.5003799Z   W844_PREWARM_INTERVAL: 1
+2026-12-07T03:02:38.5004303Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T03:02:38.5007230Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-07T03:02:38.5007739Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T03:02:38.5010022Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T03:02:38.5010526Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T03:02:38.5010931Z ##[endgroup]
+2026-12-07T03:02:41.6793082Z {"modules":25,"numeric_rows":[30,31],"kernel_source":"a7359c1194a3254b1f5e62d16b187f635368d8dc921b26b48218f339993e0291"}
+2026-12-07T03:03:28.4831668Z W844JoinedCore 0 n linter.unusedSimpArgs false`
+2026-12-07T03:03:28.4832754Z W844JoinedCore.lean:2070:49: warning: Variable name `hr` is not explicitly referenced.
+2026-12-07T03:03:28.4833208Z 
+2026-12-07T03:03:28.4833736Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T03:03:28.4834511Z   [apply] _hr
+2026-12-07T03:03:28.4834652Z 
+2026-12-07T03:03:28.4834938Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T03:03:28.4835622Z W844JoinedCore.lean:2078:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T03:03:28.4836347Z 
+2026-12-07T03:03:28.4836854Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T03:03:28.4837581Z W844JoinedCore.lean:2368:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T03:03:28.4838027Z 
+2026-12-07T03:03:28.4838307Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T03:03:28.4839529Z W844JoinedCore.lean:2405:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+2026-12-07T03:03:28.4840388Z 
+2026-12-07T03:03:28.4840712Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:03:28.4841427Z W844JoinedCore.lean:2479:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T03:03:28.4841867Z 
+2026-12-07T03:03:28.4842135Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T03:03:28.4842553Z 
+2026-12-07T03:04:04.8168064Z W844JoinedWindow1Part01 0 W844JoinedWindow1Part01.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:04:04.8168783Z 
+2026-12-07T03:04:04.8169055Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:04:04.8169475Z 
+2026-12-07T03:08:26.1936464Z W844JoinedWindow1Part02 0 W844JoinedWindow1Part02.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:08:26.1937448Z 
+2026-12-07T03:08:26.1940600Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:08:26.1941121Z 
+2026-12-07T03:13:47.7436105Z W844JoinedWindow1Part03 0 W844JoinedWindow1Part03.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:13:47.7437181Z 
+2026-12-07T03:13:47.7437486Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:13:47.7437990Z 
+2026-12-07T03:17:43.9172044Z W844JoinedWindow1Part04 0 W844JoinedWindow1Part04.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:17:43.9179027Z 
+2026-12-07T03:17:43.9182685Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:17:43.9183200Z 
+2026-12-07T03:20:42.1345413Z W844JoinedWindow1Part05 0 W844JoinedWindow1Part05.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:20:42.1346153Z 
+2026-12-07T03:20:42.1346432Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:20:42.1346825Z 
+2026-12-07T03:40:44.3757765Z W844JoinedWindow1Part06 0 W844JoinedWindow1Part06.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:40:44.3772154Z 
+2026-12-07T03:40:44.3772852Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:40:44.3773590Z 
+2026-12-07T03:46:11.1644324Z W844JoinedWindow1Part07 0 W844JoinedWindow1Part07.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:46:11.1782287Z 
+2026-12-07T03:46:11.1782844Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:46:11.1785816Z 
+2026-12-07T03:49:13.4843516Z W844JoinedWindow1Part08 0 W844JoinedWindow1Part08.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:49:13.4894589Z 
+2026-12-07T03:49:13.4895263Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:49:13.4898643Z 
+2026-12-07T03:51:28.8638212Z W844JoinedWindow1Part09 0 W844JoinedWindow1Part09.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:51:28.8638983Z 
+2026-12-07T03:51:28.8639729Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:51:28.8640362Z 
+2026-12-07T03:53:13.1669857Z W844JoinedWindow1Part10 0 W844JoinedWindow1Part10.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:53:13.1670976Z 
+2026-12-07T03:53:13.1673743Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:53:13.1674171Z 
+2026-12-07T03:53:41.1990295Z W844JoinedWindow1 0 W844JoinedWindow1.lean:12:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:53:41.1991135Z 
+2026-12-07T03:53:41.1991444Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:53:41.1998468Z 'W844JoinedValues.window1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T03:53:41.1998961Z 
+2026-12-07T03:55:11.8611306Z W844JoinedWindow2Part01 0 W844JoinedWindow2Part01.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:55:11.8612219Z 
+2026-12-07T03:55:11.8612560Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:55:11.8612951Z 
+2026-12-07T03:56:30.4833592Z W844JoinedWindow2Part02 0 W844JoinedWindow2Part02.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:56:30.4836469Z 
+2026-12-07T03:56:30.4836806Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:56:30.4837209Z 
+2026-12-07T03:57:42.9889530Z W844JoinedWindow2Part03 0 W844JoinedWindow2Part03.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:57:42.9890618Z 
+2026-12-07T03:57:42.9890982Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:57:42.9895253Z 
+2026-12-07T03:58:48.0898909Z W844JoinedWindow2Part04 0 W844JoinedWindow2Part04.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T03:58:48.0899652Z 
+2026-12-07T03:58:48.0903214Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T03:58:48.0903759Z 
+2026-12-07T04:00:15.2154023Z W844JoinedWindow2Part05 0 W844JoinedWindow2Part05.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T04:00:15.2155788Z 
+2026-12-07T04:00:15.2156169Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T04:00:15.2156590Z 
+2026-12-07T04:02:07.9016164Z W844JoinedWindow2Part06 0 W844JoinedWindow2Part06.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T04:02:07.9021782Z 
+2026-12-07T04:02:07.9022267Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T04:02:07.9023035Z 
+2026-12-07T04:03:36.0032553Z W844JoinedWindow2Part07 0 W844JoinedWindow2Part07.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T04:03:36.0033255Z 
+2026-12-07T04:03:36.0037464Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T04:03:36.0038124Z 
+2026-12-07T04:04:52.8052360Z W844JoinedWindow2Part08 0 W844JoinedWindow2Part08.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T04:04:52.8053118Z 
+2026-12-07T04:04:52.8056234Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T04:04:52.8056689Z 
+2026-12-07T04:05:58.9147106Z W844JoinedWindow2Part09 0 W844JoinedWindow2Part09.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T04:05:58.9148170Z 
+2026-12-07T04:05:58.9151908Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T04:05:58.9152363Z 
+2026-12-07T04:06:58.7454130Z W844JoinedWindow2Part10 0 W844JoinedWindow2Part10.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T04:06:58.7454848Z 
+2026-12-07T04:06:58.7459370Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T04:06:58.7459892Z 
+2026-12-07T04:07:05.3076939Z ##[error]The operation was canceled.
+2026-12-07T04:07:05.6440676Z ##[group]Run mkdir -p results/fifth-objects
+2026-12-07T04:07:05.6441387Z [36;1mmkdir -p results/fifth-objects[0m
+2026-12-07T04:07:05.6441785Z [36;1mpython - <<'PY'[0m
+2026-12-07T04:07:05.6442112Z [36;1mimport pathlib,shutil[0m
+2026-12-07T04:07:05.6442526Z [36;1msource=pathlib.Path("formal/.lake/build/lib/lean")[0m
+2026-12-07T04:07:05.6443075Z [36;1mfor selector in ("W844Joined*.olean","W844Input*.olean","W844Fifth*.olean"):[0m
+2026-12-07T04:07:05.6444056Z [36;1m    for file in source.glob(selector): shutil.copy2(file,"results/fifth-objects")[0m
+2026-12-07T04:07:05.6444576Z [36;1mPY[0m
+2026-12-07T04:07:05.6468952Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-07T04:07:05.6469475Z env:
+2026-12-07T04:07:05.6469960Z   PYTHONUTF8: 1
+2026-12-07T04:07:05.6470645Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-07T04:07:05.6471061Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T04:07:05.6471755Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-07T04:07:05.6472263Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-07T04:07:05.6472702Z   ENDPOINT: 4
+2026-12-07T04:07:05.6472977Z   W844_PREWARM_INTERVAL: 1
+2026-12-07T04:07:05.6473359Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:05.6474203Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-07T04:07:05.6474828Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:05.6475340Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:05.6475819Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:05.6476624Z ##[endgroup]
+2026-12-07T04:07:06.4780556Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T04:07:06.4781108Z with:
+2026-12-07T04:07:06.4781373Z   name: w844-absolute-fifth-47702578082-1
+2026-12-07T04:07:06.4781728Z   path: results/
+2026-12-07T04:07:06.4781986Z   if-no-files-found: warn
+2026-12-07T04:07:06.4782468Z   compression-level: 6
+2026-12-07T04:07:06.4782736Z   overwrite: false
+2026-12-07T04:07:06.4782983Z   include-hidden-files: false
+2026-12-07T04:07:06.4783285Z env:
+2026-12-07T04:07:06.4783505Z   PYTHONUTF8: 1
+2026-12-07T04:07:06.4783784Z   BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
+2026-12-07T04:07:06.4784407Z   FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T04:07:06.4784767Z   MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-07T04:07:06.4785190Z   WORKER: research/math-fleet/workers/w844/components-partitioned
+2026-12-07T04:07:06.4785600Z   ENDPOINT: 4
+2026-12-07T04:07:06.4785836Z   W844_PREWARM_INTERVAL: 1
+2026-12-07T04:07:06.4786896Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:06.4788552Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-07T04:07:06.4791034Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:06.4791962Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:06.4792454Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T04:07:06.4792826Z ##[endgroup]
+2026-12-07T04:07:07.3268611Z (node:7448) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:07:07.3269668Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:07:07.3714387Z With the provided path, there will be 68 files uploaded
+2026-12-07T04:07:07.3721324Z Artifact name is valid!
+2026-12-07T04:07:07.3723074Z Root directory input is valid!
+2026-12-07T04:07:07.6060726Z Beginning upload of artifact content to blob storage
+2026-12-07T04:07:08.5841489Z (node:7448) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T04:07:08.7717188Z Uploaded bytes 8388608
+2026-12-07T04:07:09.5144780Z Uploaded bytes 15101881
+2026-12-07T04:07:09.5337434Z Finished uploading artifact content to blob storage!
+2026-12-07T04:07:09.5339615Z SHA256 digest of uploaded artifact zip is 0b2f5e071a57ec92e462c45ad457d97ef274f5265af1dc5282fa7fabea01b1b8
+2026-12-07T04:07:09.5342361Z Finalizing artifact upload
+2026-12-07T04:07:09.8396821Z Artifact w844-absolute-fifth-47702578082-1.zip successfully finalized. Artifact ID 16028201996
+2026-12-07T04:07:09.8397919Z Artifact w844-absolute-fifth-47702578082-1 has been successfully uploaded! Final size is 15101881 bytes. Artifact ID is 16028201996
+2026-12-07T04:07:09.8414127Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47702578082/artifacts/16028201996
+2026-12-07T04:07:10.0815934Z Post job cleanup.
+2026-12-07T04:07:10.5754039Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T04:07:10.6191255Z git version 2.56.1.windows.1
+2026-12-07T04:07:10.6267089Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\7d417fae-d373-4e06-a754-7e8d7a97639e\.gitconfig'
+2026-12-07T04:07:10.6294060Z Temporarily overriding HOME='D:\a\_temp\7d417fae-d373-4e06-a754-7e8d7a97639e' before making global git config changes
+2026-12-07T04:07:10.6295247Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:07:10.6307012Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\joined
+2026-12-07T04:07:10.6776226Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:07:10.7235996Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T04:07:11.4374193Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:07:11.4799040Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T04:07:12.1146484Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:07:12.1560509Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T04:07:13.0056208Z Post job cleanup.
+2026-12-07T04:07:13.4402743Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T04:07:13.4800498Z git version 2.56.1.windows.1
+2026-12-07T04:07:13.4875506Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\ad74410b-69fe-4354-9b6d-fbac15080ada\.gitconfig'
+2026-12-07T04:07:13.4899152Z Temporarily overriding HOME='D:\a\_temp\ad74410b-69fe-4354-9b6d-fbac15080ada' before making global git config changes
+2026-12-07T04:07:13.4900298Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:07:13.4911974Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\public-fork
+2026-12-07T04:07:13.5356910Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:07:13.5805399Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T04:07:14.2594091Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:07:14.3018784Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T04:07:14.9809926Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:07:15.0236370Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T04:07:15.9137512Z Post job cleanup.
+2026-12-07T04:07:16.4062722Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T04:07:16.4445474Z git version 2.56.1.windows.1
+2026-12-07T04:07:16.4527822Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\1d9cc2e2-c684-4c72-9ae8-87ef2ab97a63\.gitconfig'
+2026-12-07T04:07:16.4552491Z Temporarily overriding HOME='D:\a\_temp\1d9cc2e2-c684-4c72-9ae8-87ef2ab97a63' before making global git config changes
+2026-12-07T04:07:16.4553670Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:07:16.4564671Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-07T04:07:16.5012754Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:07:16.5435168Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T04:07:17.1734996Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:07:17.2152861Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T04:07:17.8377001Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:07:17.8810639Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T04:07:18.7292602Z Post job cleanup.
+2026-12-07T04:07:19.1932622Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T04:07:19.2325036Z git version 2.56.1.windows.1
+2026-12-07T04:07:19.2401592Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\bf170700-d06d-42bd-ab54-f6738a42aa10\.gitconfig'
+2026-12-07T04:07:19.2428340Z Temporarily overriding HOME='D:\a\_temp\bf170700-d06d-42bd-ab54-f6738a42aa10' before making global git config changes
+2026-12-07T04:07:19.2429572Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:07:19.2440322Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\canonical
+2026-12-07T04:07:19.2896978Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:07:19.3337404Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T04:07:20.0016742Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:07:20.0449489Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T04:07:20.7286032Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:07:20.7735280Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T04:07:21.6478850Z Post job cleanup.
+2026-12-07T04:07:22.1111796Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T04:07:22.1501920Z git version 2.56.1.windows.1
+2026-12-07T04:07:22.1570172Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\d1b02ada-f082-4a99-90de-88bf968599a3\.gitconfig'
+2026-12-07T04:07:22.1592481Z Temporarily overriding HOME='D:\a\_temp\d1b02ada-f082-4a99-90de-88bf968599a3' before making global git config changes
+2026-12-07T04:07:22.1593594Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:07:22.1605113Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\work
+2026-12-07T04:07:22.2042407Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:07:22.2472678Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T04:07:22.8806799Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:07:22.9237982Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T04:07:23.5505677Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:07:23.6017086Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T04:07:24.2783797Z Cleaning up orphan processes
+2026-12-07T04:07:24.3298629Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

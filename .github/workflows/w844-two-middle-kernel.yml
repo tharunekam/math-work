@@ -1,12 +1,13 @@
-name: Prove the absolute count at the fifth A247824 endpoint from all seven checked inputs
+name: Finish the fifth A247824 endpoint from the authenticated 29-object checkpoint
 on:
   push:
     branches: [research/math-fleet/w844]
     paths:
       - .github/workflows/w844-two-middle-kernel.yml
-      - research/math-fleet/workers/w844/publication/e4-closure/ClosedCount.lean
+      - research/math-fleet/workers/w844/publication/e4-closure/resume-477025/**
 permissions:
   contents: read
+  actions: read
 jobs:
   check:
     runs-on: windows-2025
@@ -75,15 +76,26 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w844/alternative/middle-slices/stock/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3402a3490de9f412f5c487a4ae25c540c5ae4e2b
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/publication/e4-closure/
+            /research/math-fleet/workers/w844/publication/first-three-ready/reductions/
+            /research/math-fleet/workers/w844/publication/next-eight/verification/oma-publication/reductions/
+            /research/math-fleet/workers/w844/components-partitioned/
       - name: Stage the three authenticated prerequisite reductions
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p results
           test "$(git -C canonical rev-parse HEAD)" = "$BASE"
-          cp work/research/math-fleet/workers/w844/publication/first-three-ready/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean canonical/reductions/
-          cp work/research/math-fleet/workers/w844/publication/next-eight/verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean canonical/reductions/
-          cp work/"$WORKER"/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean canonical/reductions/
+          cp original/research/math-fleet/workers/w844/publication/first-three-ready/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean canonical/reductions/
+          cp original/research/math-fleet/workers/w844/publication/next-eight/verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean canonical/reductions/
+          cp original/"$WORKER"/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean canonical/reductions/
       - name: Install the previously verified native Windows compiler
         shell: pwsh
         run: |
@@ -126,16 +138,12 @@ jobs:
           PY
       - name: Build the exact enrolled parent library and retain its olean hash
         shell: bash
-        run: python3 -X utf8 work/"$WORKER"/prewarm.py
-      - name: Check five original public-fork proofs and the exact arithmetic bridge
+        run: python3 -X utf8 original/"$WORKER"/prewarm.py
+      - name: Restore 29 authenticated modules and check the four remaining declarations
         shell: bash
-        run: python -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/check.py components
-      - name: Check all 61 original equations and their two registered conclusions
-        shell: bash
-        run: python3 -X utf8 joined/research/math-fleet/workers/w844/alternative/middle-slices/stock/modular/check.py formal results/windows
-      - name: Prove the unconditional fifth absolute prime count and registered parent bound
-        shell: bash
-        run: python -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/check.py join
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/resume-477025/resume.py
       - name: Preserve reusable kernel objects for these exact arithmetic certificates
         if: always()
         shell: bash
@@ -151,6 +159,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w844-absolute-fifth-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w844-absolute-fifth-resume-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
