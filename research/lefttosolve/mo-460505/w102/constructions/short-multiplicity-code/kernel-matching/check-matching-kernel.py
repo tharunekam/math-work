@@ -5,6 +5,10 @@ import argparse, hashlib, json, os, subprocess
 HERE = Path(__file__).resolve().parent
 types = [(False, k) for k in range(5)] + [(True, 2)]
 def build():
+    total=(HERE.parent/'TangentMatchingSum.lean').read_bytes()
+    if hashlib.sha1(b'blob '+str(len(total)).encode()+b'\x00'+total).hexdigest()!='f6b64707bc9e3f8a7e6e7bd96ae4699abf681c22':
+        raise ValueError('the aggregate theorem differs from the verified source')
+    (HERE/'TangentMatchingSum.lean').write_bytes(total)
     for j in range(20):
         lines = ['import TangentMatchingSplit', '', 'set_option maxRecDepth 100000',
                  'set_option maxHeartbeats 0', '', 'namespace TangentMatchingSplit', '']
