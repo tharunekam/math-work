@@ -23,15 +23,14 @@ theorem matrix_radical_dimension (A : Matrix ι ι F) (symmetric : A.IsSymm) :
       change A.mulVec x = 0
       funext i
       have z := LinearMap.congr_fun hx (Pi.single i 1)
-      rw [sym.eq x _,Matrix.toBilin'_apply',Matrix.single_one_dotProduct] at z
+      rw [sym.eq x _,Matrix.toBilin'_apply',single_one_dotProduct] at z
       exact z
     · intro hx
       change A.mulVec x = 0 at hx
       change Matrix.toBilin' A x = 0
       apply LinearMap.ext
       intro y
-      rw [sym.eq x y,Matrix.toBilin'_apply',hx,Matrix.dotProduct_zero]
-      rfl
+      rw [sym.eq x y,Matrix.toBilin'_apply',hx,dotProduct_zero]
   have dq := (LinearMap.ker (Matrix.toBilin' A)).finrank_quotient_add_finrank
   have dm := A.mulVecLin.finrank_range_add_finrank_ker
   have dk := congrArg (fun S : Submodule F (ι → F) => finrank F S) kernels
