@@ -35,6 +35,10 @@ jobs:
           echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Cross-check exact powers, cyclic cuts, and a sharp additional warmup
+        run: |
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-cycle-warmup/compare-clocks.mjs > "$RUNNER_TEMP/clock-comparison.json"
+          cmp "$RUNNER_TEMP/clock-comparison.json" research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-cycle-warmup/clock-comparison.json
       - name: Replay all 4088 small-width clock cases
         run: node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-cycle-warmup/audit.mjs
       - name: Check both universal saturation theorems and exact axiom reports

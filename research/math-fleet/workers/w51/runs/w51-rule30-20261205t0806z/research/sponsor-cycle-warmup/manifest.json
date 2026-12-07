@@ -6,10 +6,28 @@
     "W51SponsorStripWarmup"
   ],
   "source_sha256": {
-    "W51SponsorStripWarmup": "7185729818a38be7aba45e583eb07f792aa05bca119efa50e4269ceea89cabb4"
+    "W51SponsorStripWarmup": "9a6f591f8f95e21a5ebfe59f0a99aad5784644f460662f9a184a052647f2c22c"
   },
   "status": "KERNEL_CHECK_REQUESTED",
-  "scope": "At a fixed strip width K, the published cyclic certificate has some successful warmup iff it succeeds after 2^K−1 complete periods. The bound is uniform in the word, including the empty word and K=0. No claim of optimality for Rule 30 is made.",
+  "scope": "At a fixed strip width K, the published cyclic certificate has some successful warmup iff it succeeds after 2^K−1 complete periods. The bound is uniform in the word, including the empty word and K=0. No claim of optimality for Rule 30 is made. Every repeated word gives the same Boolean result at the scaled warmup. Cyclic rotations agree at saturation, with at most one additional warmup needed before saturation.",
   "numerical_evidence": "4,088 exact width/word pairs and 9,004 complete-period reachability updates (all binary words of length at most eight; widths one through eight).",
-  "active_canonical_claim": "open"
+  "active_canonical_claim": "open",
+  "clock_comparison": {
+    "script": "compare-clocks.mjs",
+    "receipt": "clock-comparison.json",
+    "scope": "Widths 0–8 including all 511 words of length at most eight. Full-width original strip masks directly compared powers and every cyclic cut.",
+    "sharp_rotation": {
+      "width": 5,
+      "word": "11111110",
+      "cut": 4,
+      "rotation": "11101111",
+      "warmup": 1
+    }
+  },
+  "prior_work": {
+    "commit": "86e18fa1a764f0b208cb6de174422dfcc345dfdd",
+    "semantic_word_rotation": "Rule30WordRotation.lean treats eventual occurrence in an actual space-time diagram.",
+    "parametric_saturation": "Rule30ParametricStripCertificates.lean treats the union of all run exponents above a threshold.",
+    "tail_checks": "Rule30LongRunTails.tailOK and tailOK_append, reused directly."
+  }
 }
