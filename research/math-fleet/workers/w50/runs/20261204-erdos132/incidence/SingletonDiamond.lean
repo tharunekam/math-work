@@ -79,9 +79,43 @@ theorem no_changed_diamond {a b p q a' b' p' q' : XY} {d d' : ℝ}
   have unchanged := frozen different
   linarith only [unchanged,h,k]
 
+/-- An exceptional squared-distance graph contains no four-cycle, including
+both induced cycles and cycles with additional marked diagonals. -/
+theorem no_field_four_cycle (F : Subfield ℝ) {a b p q : XY} {d : ℝ} (ab : a≠b) (pq : p≠q)
+    (foreign : d∉F) (base : dSq a b=d ∨ dSq a b∈F) (tip : dSq p q=d ∨ dSq p q∈F)
+    (ap : dSq a p=d) (aq : dSq a q=d) (bp : dSq b p=d) (bq : dSq b q=d) : False := by
+  have e := equal_circle_diagonals ab pq ap aq bp bq
+  apply foreign
+  rcases base with u|u <;> rcases tip with v|v
+  · have h : d=0 := by linarith only [e,u,v]
+    rw [h]
+    exact F.zero_mem
+  · have h : d=dSq p q/3 := by linarith only [e,u]
+    rw [h]
+    exact F.div_mem v (F.natCast_mem 3)
+  · have h : d=dSq a b/3 := by linarith only [e,v]
+    rw [h]
+    exact F.div_mem u (F.natCast_mem 3)
+  · have h : d=(dSq a b+dSq p q)/4 := by linarith only [e]
+    rw [h]
+    exact F.div_mem (F.add_mem u v) (F.natCast_mem 4)
+
+theorem no_changed_four_cycle {a b p q a' b' p' q' : XY} {d d' : ℝ}
+    (ab : a≠b) (pq : p≠q) (ab' : a'≠b') (pq' : p'≠q')
+    (ap : dSq a p=d) (aq : dSq a q=d) (bp : dSq b p=d) (bq : dSq b q=d)
+    (ap' : dSq a' p'=d') (aq' : dSq a' q'=d') (bp' : dSq b' p'=d') (bq' : dSq b' q'=d')
+    (base : dSq a' b'-dSq a b=0 ∨ dSq a' b'-dSq a b=d'-d)
+    (tip : dSq p' q'-dSq p q=0 ∨ dSq p' q'-dSq p q=d'-d) : d'=d := by
+  have u := equal_circle_diagonals ab pq ap aq bp bq
+  have v := equal_circle_diagonals ab' pq' ap' aq' bp' bq'
+  rcases base with s|s <;> rcases tip with t|t <;> linarith only [u,v,s,t]
+
 end Erdos132.CircleCubes
 
 #print axioms Erdos132.CircleCubes.equal_circle_diagonals
 #print axioms Erdos132.CircleCubes.diamond_tip_square
 #print axioms Erdos132.CircleCubes.no_field_diamond
 #print axioms Erdos132.CircleCubes.no_changed_diamond
+
+#print axioms Erdos132.CircleCubes.no_field_four_cycle
+#print axioms Erdos132.CircleCubes.no_changed_four_cycle
