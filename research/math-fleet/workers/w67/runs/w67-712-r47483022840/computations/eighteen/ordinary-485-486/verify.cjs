@@ -48,14 +48,16 @@ function patterns18(){
  function f(){nodes++;let total=0;for(const s of rows)total+=pop[s];if(total<target)return false;let a=-1,b=-1;for(let i=0;i<k&&a<0;i++)for(let m=rows[i]&~((2<<i)-1);m;m&=m-1){const j=first(m);if(rows[j]>>i&1){a=i;b=j;break}}
  if(a<0)return true;for(const [i,j] of [[a,b],[b,a]]){const s=rows[i];allowed[i]^=1<<j;rows[i]=best(i);if(f())return true;rows[i]=s;allowed[i]^=1<<j}return false}const yes=f();return {yes,nodes}}
  function topRows(options,emit){const rows=Array(k).fill(0),eligible=options.map(v=>v.filter(s=>pop[s]===6));if(options.some(r=>pop[r[0]]!==6))throw Error('maximum row size differs');function dfs(rest,opts){if(!rest){emit(rows.slice());return}let i=-1,size=Infinity;for(let m=rest;m;m&=m-1){const a=first(m);if(opts[a].length<size){size=opts[a].length;i=a}}const next=rest^(1<<i);for(const r of opts[i]){const o=opts.slice();let good=true;for(let z=next&r;z;z&=z-1){const j=first(z);o[j]=o[j].filter(s=>!(s>>i&1));if(!o[j].length){good=false;break}}if(good){rows[i]=r;dfs(next,o)}}}dfs(all,eligible)}
- function geometry(H,rows){const incoming=new Int32Array(k),groups=[];for(let i=0;i<k;i++)for(let m=rows[i];m;m&=m-1)incoming[first(m)]|=1<<i;if(incoming.some(s=>pop[s]!==6))throw Error('unbalanced sharp orientation');
+ function geometry(H,rows,sharp=true){const incoming=new Int32Array(k),groups=[];for(let i=0;i<k;i++)for(let m=rows[i];m;m&=m-1)incoming[first(m)]|=1<<i;const balanced=!incoming.some(s=>pop[s]!==6);if(sharp&&!balanced)throw Error('unbalanced sharp orientation');
  const blank=rows.map((r,i)=>all^(r|incoming[i]|1<<i));let seen=0;
  for(let i=0;i<k;i++)if(!(seen>>i&1)){let m=1<<i,c=m;while(m){let more=0;for(let z=m;z;z&=z-1)more|=blank[first(z)];m=more&~c;c|=m}groups.push(c);seen|=c}
  const blocks=groups.map(m=>pop[m]).sort((a,b)=>a-b).join('/');let cycles=0,outside=0,missing=0;
  for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)for(let l=j+1;l<k;l++){
  const t=1<<i|1<<j|1<<l;const edges=[i,j,l].map(v=>pop[rows[v]&t]);const dirs=[i,j,l].map(v=>pop[(rows[v]|incoming[v])&t]);const admissible=!edges.includes(2)&&!dirs.includes(0),yes=Boolean(H.links[i][j]&(1<<l));if(yes&&!admissible)outside++;if(!yes&&admissible)missing++}
  for(let a=0;a<k;a++)for(let b=a+1;b<k;b++)if(blank[a]>>b&1){const f=rows[a]&incoming[b],g=rows[b]&incoming[a];for(let s=f;s;s&=s-1)cycles+=pop[blank[first(s)]&g]}
- return {blocks,cycles:cycles/2,outside,missing}}
+ if(sharp)return {blocks,cycles:cycles/2,outside,missing};
+ const complete=groups.every(g=>{for(let m=g;m;m&=m-1){const v=first(m);if((blank[v]|1<<v)!==g)return false}return true});
+ return {blocks,complete,balanced,cycles:cycles/2,outside,missing}}
  return {canonicalTypes,sets,arcSearch,topRows,geometry}
 }
 
@@ -66,6 +68,9 @@ function directedQuotient(orientations){const n=18,full=(1<<n)-1,pop=new Uint8Ar
  function iso(A,B){let img=Array(n).fill(-1),used=0,order=[];function visit(){if(order.length===n)return true;let v=-1,mask=0,min=Infinity;for(let i=0;i<n;i++)if(img[i]<0){let m=0;for(let j=0;j<n;j++)if(!(used>>j&1)&&A.col[i]===B.col[j]){let ok=true;for(const x of order){if((A.rows[i]>>x&1)!==(B.rows[j]>>img[x]&1)||(A.rows[x]>>i&1)!==(B.rows[img[x]]>>j&1)){ok=false;break}}if(ok)m|=1<<j}if(!m)return false;if(pop[m]<min){v=i;mask=m;min=pop[m]}}order.push(v);for(let m=mask;m;m&=m-1){const j=fst(m);img[v]=j;used^=1<<j;if(visit())return true;used^=1<<j}img[v]=-1;order.pop();return false}return visit()}
  const pools=new Map(),reps=[],ids=[];for(const r of orientations){const a=graph(r);const key=a.id+'|'+a.fp;if(!pools.has(key))pools.set(key,[]);let hit=pools.get(key).find(o=>iso(a,o.a));if(!hit){hit={a,id:reps.length};reps.push(r);pools.get(key).push(hit)}ids.push(hit.id)}return {reps,ids}}
 
+module.exports = {computations18, patterns18, directedQuotient};
+
+function main() {
 const c = computations18();
 const p = patterns18();
 function readCatalogue(relative, vertices, edges, classes) {
@@ -121,3 +126,6 @@ console.log(JSON.stringify({
   ordinaryTypes:types.length, sharpAssignments:orientations.length,
   orientedTypes:quotient.reps.length, assignmentsByModel:byType, nearArcThresholds:arcCounts
 }, null, 2));
+}
+
+if (require.main === module) main();
