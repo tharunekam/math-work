@@ -38,7 +38,7 @@ def count (f : Nat → Bool) (t : Nat) : Nat → Nat
 
 private theorem costs (a b u v : Bool) (h : (a ^^ b)= !(u ^^ v)) :
     (decide (u=v)).toNat≤a.toNat+b.toNat := by
-  cases a <;> cases b <;> cases u <;> cases v <;> decide at h ⊢
+  cases a <;> cases b <;> cases u <;> cases v <;> first | decide | cases h
 
 /-- On any interval, equal interior bits at lag four require actual positive residuals
 on that interval or its translate. No independence or limiting distribution is assumed. -/
@@ -79,7 +79,50 @@ theorem balanced (s : Nat) (inside : Nat → Bool) (period : ∀ i,inside (i+4)=
       omega
   exact (count_join _ t 4 4).trans (split 4)
 
+
+private theorem bound_count (f : Nat → Bool) (t n : Nat) : count f t n≤n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change count f t n + (f (t+n)).toNat≤n+1
+    cases f (t+n) <;> simp_all
+
+private theorem slack (a b u v : Bool) (h : (a ^^ b)= !(u ^^ v)) :
+    1≤a.toNat+b.toNat+(decide (u≠v)).toNat ∧
+      a.toNat+b.toNat≤1+(decide (u≠v)).toNat := by
+  cases a <;> cases b <;> cases u <;> cases v <;> first | decide | cases h
+
+/-- Absolute discrepancy from half on every interval is bounded by the number of interior
+lag-four changes plus the four boundary positions of the shift. -/
+theorem discrepancy (s : Nat) (inside : Nat → Bool) (t n : Nat) :
+    let d:=count (fun i=>decide (inside i≠inside (i+4))) t n
+    let b:=count (response s inside) t n
+    n≤2*b+d+4 ∧ 2*b≤n+d+4 := by
+  let f:=response s inside
+  let g (i : Nat):=decide (inside i≠inside (i+4))
+  have sums (k : Nat) :
+      k≤count f t k+count f (t+4) k+count g t k ∧
+      count f t k+count f (t+4) k≤k+count g t k := by
+    induction k with
+    | zero => decide
+    | succ k ih =>
+      have h:=slack _ _ _ _ (lag_four s inside (t+k))
+      change 1≤(f (t+k)).toNat+(f (t+k+4)).toNat+(g (t+k)).toNat ∧
+        (f (t+k)).toNat+(f (t+k+4)).toNat≤1+(g (t+k)).toNat at h
+      rw [show t+k+4=t+4+k by omega] at h
+      simp only [count]
+      omega
+  have ends : count f t n+count f (t+n) 4=count f t 4+count f (t+4) n :=
+    (count_join f t n 4).symm.trans
+      ((congrArg (count f t) (Nat.add_comm n 4)).trans (count_join f t 4 n))
+  have e0:=bound_count f t 4
+  have e1:=bound_count f (t+n) 4
+  have a:=sums n
+  change n≤2*count f t n+count g t n+4 ∧ 2*count f t n≤n+count g t n+4
+  omega
+
 end Rule30BoundaryObstruction
 #print axioms Rule30BoundaryObstruction.lag_four
 #print axioms Rule30BoundaryObstruction.residual_count
 #print axioms Rule30BoundaryObstruction.balanced
+#print axioms Rule30BoundaryObstruction.discrepancy
