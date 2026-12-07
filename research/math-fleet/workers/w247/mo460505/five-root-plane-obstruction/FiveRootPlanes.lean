@@ -10,7 +10,7 @@ structure PlaneIncidence (Point Plane : Type) where
   third : Point → Point → Point
   onPlane : Plane → Point → Prop
   closed : ∀ {P a b}, onPlane P a → onPlane P b → onPlane P (third a b)
-  throughThree : ∀ a b c, ∃ P, onPlane P a ∧ onPlane P b ∧ onPlane P c
+  throughThree : ∀ a b c, Exists (fun P => onPlane P a ∧ onPlane P b ∧ onPlane P c)
   uniquePlane : ∀ {P Q a b c}, a ≠ b → a ≠ c → b ≠ c → third a b ≠ c →
     onPlane P a → onPlane P b → onPlane P c →
     onPlane Q a → onPlane Q b → onPlane Q c → P = Q
@@ -40,10 +40,12 @@ theorem fivePrescribedProducts {F : Type} (G : PlaneIncidence (Fin 133) F) (P : 
     (h1 : ¬ G.onPlane P 1) (h15 : G.third 1 2 = 15)
     (h9 : G.third 1 24 = 9) (h39 : G.third 2 24 = 39)
     (h7 : G.third 39 9 = 7) (h16' : G.third 7 15 = 16) : False := by
-  apply returnToLine G P 2 24 1 h2 h24 h1 (by decide) 16 _ (by decide) (by decide) _ h16
-  · rw [h39, h9, h7, h15, h16']
-  · rw [h39]
+  have hword : (16 : Fin 133) = G.third (G.third (G.third 2 24) (G.third 1 24)) (G.third 1 2) := by
+    rw [h39, h9, h7, h15, h16']
+  have hneq : G.third 2 24 ≠ 16 := by
+    rw [h39]
     decide
+  exact returnToLine G P 2 24 1 h2 h24 h1 (by decide) 16 hword (by decide) (by decide) hneq h16
 
 /-- The 42 products from the five tables force all 45 different point labels
     from the seed 1, 2, 24 in any closed subset of any Steiner completion. -/
