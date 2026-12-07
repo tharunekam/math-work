@@ -48,7 +48,7 @@ theorem windowCertificate {ι κ : Type*} (rows : Finset ι) (slots : ι → Fin
     (c : ι → κ → ℤ) (u v : ι → ℤ) (h : ℤ)
     (mass : ∀ i ∈ rows, (∑ x ∈ slots i, c i x) = ((slots i).card : ℤ) * u i + v i)
     (budget : (∑ i ∈ rows, ∑ x ∈ slots i, pairs₂ (c i x)) ≤ pairs₂ h) :
-    (∑ i ∈ rows, ((slots i).card : ℤ) * pairs₂ (u i) + 2 * u i * v i) ≤ pairs₂ h :=
+    (∑ i ∈ rows, (((slots i).card : ℤ) * pairs₂ (u i) + 2 * u i * v i)) ≤ pairs₂ h :=
   le_trans (Finset.sum_le_sum fun i hi => fixedTotal (slots i) (c i) (u i) (v i) (mass i hi))
     budget
 
@@ -63,7 +63,7 @@ theorem eightMass : ∀ i : Fin 8, rowMass i = rowSlots i * level i + extra i :=
   decide
 
 theorem eightCost :
-    (∑ i : Fin 8, rowSlots i * pairs₂ (level i) + 2 * level i * extra i) = 4735174 := by
+    (∑ i : Fin 8, (rowSlots i * pairs₂ (level i) + 2 * level i * extra i)) = 4735174 := by
   decide
 
 /-- No family of occupancy rows has both the masses from the eight dyadic
