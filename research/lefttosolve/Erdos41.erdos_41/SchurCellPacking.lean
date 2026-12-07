@@ -20,7 +20,7 @@ theorem member {A : Set Nat} {T i x : Nat} :
   simp only [cell,Finset.mem_filter,Finset.mem_Ico]
   exact ⟨fun h => ⟨h.2,h.1⟩,fun h => ⟨h.2,h.1⟩⟩
 
-private theorem label_unique {A : Set Nat} {T i j x : Nat}
+theorem label_unique {A : Set Nat} {T i j x : Nat}
     (first : x∈cell A T i) (second : x∈cell A T j) : i=j := by
   obtain ⟨_,lowI,highI⟩ := member.mp first
   obtain ⟨_,lowJ,highJ⟩ := member.mp second
