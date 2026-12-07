@@ -1,4 +1,9 @@
-import Init
+module
+prelude
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Int.Basic
+public section
 
 namespace Erdos41.SignedRecordPivot
 
