@@ -44,7 +44,7 @@ function translationContacts(raw,signs,mask,mark,firstCandidate,endCandidate){
  }
  return {mark,indexed_anchored_triangles:at,eligible:eligible.length,first_candidate:firstCandidate,end_exclusive:Math.min(endCandidate,eligible.length),tested,enlarged,queried_translates:totalQueries,forced_equality_contacts:forcedEqual,witnesses}
 }
-function twoChangingPlanes(raw,base,mask,mark,avoid){
+function twoChangingPlanes(raw,base,mask,mark,avoid,handledPartners=[]){
  const points=[],owners=Array.from({length:N},()=>[]),native=new Int16Array(N).fill(-1);
  for(let [d,s] of base)native[d]=s;
  for(let f=0;f<raw.length/N;f++){
@@ -67,7 +67,7 @@ function twoChangingPlanes(raw,base,mask,mark,avoid){
   }
   const A=hull(points[mark],z=>raw[mark*N+z]===2?['first-original-exterior',z]:null,false);if(!A.steps.length)continue;tried++;let found=null;
   const partners=new Set([...owners[d],...owners[a],...owners[b]]);
-  for(const g of partners){if(found)break;const B=hull(points[g],z=>raw[g*N+z]===2?['second-original-exterior',z]:null,false);if(!B.steps.length)continue;pairsChecked++;const shifts=[];
+  for(const g of partners){if(found)break;if(handledPartners.includes(g))continue;const B=hull(points[g],z=>raw[g*N+z]===2?['second-original-exterior',z]:null,false);if(!B.steps.length)continue;pairsChecked++;const shifts=[];
    for(let x of A.ps)for(let y of B.ps){const t=sub(x,y);if(++freq[t]===3)shifts.push(t)}
    for(let x of A.ps)for(let y of B.ps)freq[sub(x,y)]=0;
    for(let t of shifts){if(found||g===mark&&!t)continue;const common=A.ps.filter(x=>B.inside.has(sub(x,t)));if(!common.some(x=>raw[mark*N+x]!==1)||!common.some(x=>raw[g*N+sub(x,t)]!==1))continue;
@@ -105,7 +105,7 @@ function checkCrossProofs(packet,raw,base,mask){
 }
 const [mode,markText,earlierPath,out]=process.argv.slice(2);
 const m=Number(markText);
-if(!['one-sided','two-sided'].includes(mode)||!Number.isInteger(m)||m<0||m>=3481||!earlierPath||!out)throw Error('usage: node translated-singletons.mjs one-sided|two-sided MARK earlier-keys.json result.json');
+if(!['one-sided','two-sided','combined'].includes(mode)||!Number.isInteger(m)||m<0||m>=3481||!earlierPath||!out)throw Error('usage: node translated-singletons.mjs one-sided|two-sided|combined MARK earlier-keys-or-resume.json result.json');
 const physical=new Uint8Array(N*3481);
 for(const k of [0,1150,2300,3450]){let o=read(path.join(corpus,'short-domain','bare-physical-flags-'+k+'.json')),x=inflateSync(Buffer.from(o.flags_zlib_base64,'base64'));if(o.plane_start!==k||x.length!==N*o.planes||sha256(x)!==o.sha256)throw Error('raw flag digest');physical.set(x,N*k)}
 const overlay=read(path.join(corpus,'nonvector-plane-1/conditional-39/native-host-check/marked-635162/bare-physical-class-4586-overlay.json'));
@@ -115,8 +115,21 @@ if(sha256(physical)!=='6118b3248ead3ff9804931b764cefa738409f2d417ba3339c8508da08
 const flags=read(path.join(root,'absolute-complete-3481.json')),mask=inflateSync(Buffer.from(flags.bitmask_zlib_base64,'base64'));
 if(sha256(mask)!=='9fea842a67b5f8cd5791457c6a0046531d5f0d4fa423295d68f4411d58844cc6')throw Error('wrong complete preceding mask');
 const signs=original(read(path.join(corpus,'short-domain/direct-census.json')).sample_record);
-const previous=read(earlierPath);if(!Array.isArray(previous)||new Set(previous).size!==previous.length)throw Error('bad earlier key file');
-let r;if(mode==='one-sided'){if(previous.length)throw Error('one-sided scan starts from the complete bare mask');r=translationContacts(physical,signs,mask,m,0,10000000)}
-else r=twoChangingPlanes(physical,signs,mask,m,previous);
-r.replay=checkCrossProofs(r,physical,signs,mask);
+const input=read(earlierPath);
+const prior=Array.isArray(input)?input:input.previous_global_keys;
+const handled=Array.isArray(input)?[]:input.previous_pair_anchors;
+if(!Array.isArray(prior)||!Array.isArray(handled)||new Set(prior).size!==prior.length||new Set(handled).size!==handled.length||handled.some(x=>!Number.isInteger(x)||x<0||x>=3481))throw Error('bad earlier key or partner list');
+let added=0;
+function block(keys){for(const key of keys){const d=Math.floor(key/N),s=key%N;if(key!==fam(d,s)||key<=0||key>=N*N)throw Error('noncanonical prior');for(let a of new Set([d,rep(add(d,s)),rep(sub(d,s))])){const j=a*N+s;if(mask[j>>3]&(1<<(j&7)))throw Error('already in existing signed mask');mask[j>>3]|=1<<(j&7);added++}}}
+block(prior);let r;
+if(mode==='combined'){
+ const before=sha256(mask),one=translationContacts(physical,signs,mask,m,0,10000000);
+ const a=checkCrossProofs(one,physical,signs,mask);block(a.normalized_keys);
+ const middle=sha256(mask),two=twoChangingPlanes(physical,signs,mask,m,[],handled);
+ const b=checkCrossProofs(two,physical,signs,mask);block(b.normalized_keys);
+ r={mark:m,previous_pair_anchors:handled,start_sha256:before,one_sided:one,one_sided_audit:a,two_sided_starts_sha256:middle,two_sided:two,two_sided_audit:b,global_final_sha256:sha256(mask),global_count:653133+added};
+}else{
+ r=mode==='one-sided'?translationContacts(physical,signs,mask,m,0,10000000):twoChangingPlanes(physical,signs,mask,m,[],handled);
+ r.replay=checkCrossProofs(r,physical,signs,mask);
+}
 fs.writeFileSync(out,JSON.stringify(r)+'\n',{flag:'wx'});
