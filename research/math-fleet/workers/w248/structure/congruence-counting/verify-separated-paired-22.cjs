@@ -1,9 +1,9 @@
 'use strict';
 const {enumerateCandidates}=require('./verify-terminal-through-32.cjs');
 const {fixedProfile}=require('./compact-terminal-profile.cjs');
-function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1]){
+function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1],respectReflection=false){
  const budget=2*(q+r)-1-na-nb;
- if(budget!==0&&budget!==1)throw Error('unsupported deficit');
+ if(budget<0||budget>3)throw Error('unsupported deficit');
  const stats={arrangements:0,disjoint:0,withRot:0,withBoth:0,compatible:0,maxTrace:0,maxProductTrace:0,gcd:0,examples:[]};
  let mat=[],lut=new Map(),H=[],invs=[];
  function put(a,b,c,d){
@@ -24,6 +24,10 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1]){
  }
  for(const A0 of Ashapes){
    const A=A0.map(x=>put(...x)),NA=N(A),anchors=A.slice(0,budget+1).map(inv);
+   const reflect=i=>{const [a,b,c,d]=mat[i];return put(a,-b,-c,d);};
+   const AR=A.map(reflect),aset=new Set(A);
+   const sym=respectReflection?A.map(x=>mul(x,inv(AR[0]))).filter(t=>AR.every(x=>aset.has(mul(t,x)))):[];
+   if(respectReflection&&!sym.length)throw Error('missing symmetry of larger shape');
    for(const B0 of Bshapes)for(const delta of orientations){
      const B=B0.map(([a,b,c,d])=>put(a,delta*b,delta*c,d)),NB=N(B),rel=new Set();
      for(const a of A)for(const w of words){const aw=mul(a,w);for(const b of B)rel.add(mul(aw,inv(b)));}
@@ -32,6 +36,11 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1]){
      for(const g of rel){
        const X=A.concat(B.map(x=>mul(g,x))),Y=NA.concat(NB.map(x=>mul(g,x))),targets=new Set(Y);
        if(targets.size!==na+nb)continue;stats.disjoint++;
+       const Bplaced=X.slice(A.length);
+       if(respectReflection){
+         if(!sym.some(h=>Bplaced.every(x=>{const y=mul(h,reflect(x));return Bplaced.some(v=>canEqual(y,v));})))continue;
+         stats.reflectionFixed=(stats.reflectionFixed||0)+1;
+       }
        let maxY=0;for(const y of Y)maxY=Math.max(maxY,H[y]);
        const candidates=new Set(Y.flatMap(y=>anchors.map(a=>mul(y,a))));
        function coverage(h){
@@ -53,7 +62,7 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1]){
        for(const [u,e]of rot)for(const [v,f]of trans){
          const trace=tr(mul(u,v));stats.maxProductTrace=Math.max(stats.maxProductTrace,trace);
          if(trace!==1&&trace+1<1025)continue;
-         if(e.length&&f.length&&!canEqual(e[0],f[0]))continue;
+         if(budget<=1&&e.length&&f.length&&!canEqual(e[0],f[0]))continue;
          stats.compatible++;if(stats.examples.length<3)stats.examples.push({A:A0,B:B0,g:mat[g],u:mat[u],v:mat[v]});
        }
      }
