@@ -1,0 +1,76 @@
+name: Verify the exact Paley witness square
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/**'
+      - '.github/workflows/verify-paley-witness-square.yml'
+concurrency:
+  group: paley-witness-square-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve canonical Lean source bytes in all working trees
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: patch
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyBase.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyDuality.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyFourCores.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyTensorSums.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyTensor.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyTensorPacking.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyIntegerCap.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyRoundedTensor.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyCompression.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleySquare.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleySquareMaximum.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/RamseyPaleyHandle.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/verify_paley_tensor.py
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/verify_paley_pareto.mjs
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/paley_pareto.json
+      - name: Recompute all 476 maximal cores and their exact optima
+        run: |
+          mkdir -p results
+          node "patch/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/verify_paley_pareto.mjs" > results/paley-pareto.json
+          python -I -c "import json; assert json.load(open('results/paley-pareto.json'))==json.load(open('patch/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/paley_pareto.json'))"
+      - name: Install the hash-pinned Windows Lean release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          test -f "$bin/lean.exe"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+          "$bin/lean.exe" --version | tee results/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/toolchain.txt
+      - name: Check twelve sources and every kernel-verified named declaration
+        run: python -X utf8 -I -u patch/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/maximum-trace-refinement/published-increment/verify_paley_tensor.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: paley-witness-square-${{ env.SOURCE_SHA }}
+          path: results/
+          retention-days: 30
