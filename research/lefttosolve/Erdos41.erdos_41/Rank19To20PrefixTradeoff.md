@@ -18,7 +18,11 @@ Thus the first rank-19 optimizer extends with price at least $2531/2000$. The se
 1. If $D_{20}<2531/2000$, then $D_{19}\ge3813/4096$.
 2. If $D_{20}<8791/8000$, then $D_{19}\ge3142/3375$.
 
-The second bound uses the rank price grid. For $1\le j\le19$, the least price with denominator $j^3$ strictly above $3813/4096$ is $(1+\lfloor3813j^3/4096\rfloor)/j^3$. The smallest of these 19 numbers is $3142/3375$, attained at $j=15$. This arithmetic step does not assert existence of a row at that next price.
+The second bound uses the rank price grid. For $1\le j\le19$, the least price with denominator $j^3$ strictly above $3813/4096$ is $(1+\lfloor3813j^3/4096\rfloor)/j^3$. The smallest of these 19 numbers is $3142/3375$, attained at $j=15$. The price $3142/3375$ is attained. The exhaustive branch with eighth site 333 in the inclusive $15/16$ search returned the row below; its fifteenth site is 3142 and its first legal twentieth site is 9960. The price-grid bound and this witness together determine the third distinct price. Its multiplicity is still being checked. [Full branch receipt](receipts/depth19-seven210-frontier-fifteensixteenths.json)
+
+```
+0, 3, 8, 26, 43, 107, 210, 333, 426, 778, 1109, 1481, 1802, 2312, 3142, 3760, 4159, 5384, 6328
+```
 
 ## Exhaustion and replay
 
