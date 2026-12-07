@@ -1,0 +1,251 @@
+name: Verify Sidon insertion, decoding and prefix obstructions
+on:
+  push:
+    branches: [research/math-fleet/w9061565]
+    paths:
+      - .github/workflows/w9061565-insertion.yml
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11Obstruction.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11InsertionPacking.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11InsertionLower.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/SidonInsertion.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/RuzsaDecoder.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11RuzsaData.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11RuzsaCore.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11CrossData.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11ExceptionalDifferences.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11CrossExclusion.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11Complete.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11InsertionUpper.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankPrefixStabilization.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankPrefixObstruction.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankLexObstruction.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankExchangeObstruction.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/verification/shard-finite.py
+permissions:
+  contents: read
+concurrency:
+  group: w9061565-insertion
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      SOURCE_DIR: research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      MODULES: H11Obstruction H11InsertionPacking H11InsertionLower SidonInsertion RuzsaDecoder H11RuzsaData H11RuzsaCore H11CrossData H11ExceptionalDifferences H11CrossExclusion H11Complete H11InsertionUpper RankPrefixStabilization RankPrefixObstruction RankLexObstruction RankExchangeObstruction
+      DECLARATIONS: >-
+        H11Obstruction.all_shifts_have_collision
+        H11Obstruction.binding_rank
+        H11Obstruction.bounds_at_all_scales
+        H11Obstruction.unique_binding_scale
+        H11Obstruction.ordered_improvement_has_collision
+        H11InsertionPacking.row_forces_label
+        H11InsertionPacking.packing_sound
+        H11InsertionLower.lower_bound
+        SidonInsertion.fixed_partner
+        SidonInsertion.fixed_singleton
+        SidonInsertion.singleton_rows_eq
+        SidonInsertion.partner_rows_eq
+        SidonInsertion.degree_le_two
+        SidonInsertion.deletion_meets_row
+        SidonInsertion.deletion_bound
+        RuzsaDecoder.field_decode
+        RuzsaDecoder.field_unique
+        RuzsaDecoder.unique_nonzero_solution
+        RuzsaDecoder.exp_ne_zero
+        RuzsaDecoder.character_difference
+        RuzsaDecoder.decode_lower
+        RuzsaDecoder.decode_ordinate
+        RuzsaDecoder.ordinate_difference_ne_zero
+        RuzsaDecoder.projected_difference_unique
+        RuzsaDecoder.difference_unique
+        RuzsaDecoder.core_isSidon
+        H11RuzsaCore.period
+        H11RuzsaCore.fast_eq_pow
+        H11RuzsaCore.point_data
+        H11RuzsaCore.slot_point
+        H11RuzsaCore.point_injective
+        H11RuzsaCore.phase_nat
+        H11RuzsaCore.ordinate_nat
+        H11RuzsaCore.point_graph
+        H11RuzsaCore.core_subset_original
+        H11RuzsaCore.index_injOn
+        H11RuzsaCore.core_int_isSidon
+        H11RuzsaCore.core_isSidon
+        H11RuzsaCore.core_ncard
+        H11RuzsaCore.phase_of_difference
+        H11RuzsaCore.lower_phase_of_difference
+        H11RuzsaCore.phase_ne_one_of_difference
+        H11RuzsaCore.upper_phase_of_difference
+        H11CrossData.coord_point
+        H11CrossData.exceptional_check
+        H11ExceptionalDifferences.lower_recovers
+        H11ExceptionalDifferences.exceptional_pair_unique
+        H11CrossExclusion.core_difference_codes
+        H11CrossExclusion.core_difference_not_excluded
+        H11CrossExclusion.cross_exclusion
+        H11Complete.classify
+        H11Complete.pair_cases
+        H11Complete.positive_difference_unique
+        H11Complete.original_isSidon
+        H11Complete.original_strictMono
+        H11Complete.original_ncard
+        H11Complete.finite_horizon
+        H11InsertionUpper.deleted_card
+        H11InsertionUpper.deleted_subset
+        H11InsertionUpper.new_outside
+        H11InsertionUpper.restored
+        H11InsertionUpper.minimum_deletions
+        RankPrefixStabilization.infiniteExtension_iff_all
+        RankPrefixStabilization.projected_sets_stabilize
+        RankPrefixObstruction.exists_uniformly_minimal_prefix
+        RankPrefixObstruction.exists_finite_collision_barrier
+        RankLexObstruction.exists_simultaneous_prefix_minimum
+        RankLexObstruction.cofinal_improvement_obstructs
+        RankExchangeObstruction.exists_uniform_exchange_obstruction
+        RankExchangeObstruction.summand_determines_collision
+    steps:
+      - name: Check out the insertion and decoding modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11Obstruction.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11InsertionPacking.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11InsertionLower.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/SidonInsertion.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/RuzsaDecoder.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11RuzsaData.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11RuzsaCore.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11CrossData.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11ExceptionalDifferences.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11CrossExclusion.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11Complete.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11InsertionUpper.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankPrefixStabilization.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankPrefixObstruction.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankLexObstruction.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankExchangeObstruction.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/verification/shard-finite.py
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned compiler and Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          trap 'echo "$?" > ../results/setup.exit' EXIT
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Compile the insertion and decoding theorems
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p InsertionObjects "$out/sources"
+          exec > >(tee "$out/check.log") 2>&1
+          trap 'echo "$?" > "$out/check.exit"' EXIT
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Source %s\nFormal Conjectures %s\nMathlib %s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" | tee "$out/revisions.txt"
+          for module in $MODULES; do
+            file="$module.lean"
+            case "$module" in
+              RankPrefixStabilization|RankPrefixObstruction|RankLexObstruction|RankExchangeObstruction) source="$SOURCE_DIR/$file" ;;
+              *) source="$SOURCE_DIR/finite/$file" ;;
+            esac
+            cp "../evidence/$source" "$out/sources/$file"
+            cp "$out/sources/$file" "$file"
+            expected=$(git -C ../evidence rev-parse "HEAD:$source")
+            test "$(git hash-object "$file")" = "$expected"
+            printf '%s  %s\n' "$expected" "$file" >> "$out/git-blobs.txt"
+            sha256sum "$file" >> "$out/sources.sha256"
+          done
+          driver="$out/shard-finite.py"
+          cp "../evidence/$SOURCE_DIR/verification/shard-finite.py" "$driver"
+          test "$(git hash-object "$driver")" = "$(git -C ../evidence rev-parse "HEAD:$SOURCE_DIR/verification/shard-finite.py")"
+          sha256sum "$driver" > "$out/driver.sha256"
+          export SHARD_DIR="$RUNNER_TEMP/insertion-shards"
+          run_lean() {
+            lake env bash -c 'export LEAN_PATH="$PWD/InsertionObjects:$SHARD_DIR/objects${LEAN_PATH:+:$LEAN_PATH}"; exec lean "$@"' check "$@"
+          }
+          set -x
+          lake build FormalConjecturesForMathlib.Combinatorics.Basic
+          python3 "$driver" generate --source "$out/sources" --out "$SHARD_DIR" --all-families
+          mkdir -p "$out/generated"
+          cp "$SHARD_DIR"/{*.lean,plan.json} "$out/generated/"
+          rc=0
+          lake env python3 "$driver" compile --out "$SHARD_DIR" > "$out/shard-check.log" 2>&1 || rc=$?
+          cat "$out/shard-check.log"
+          printf '%s\n' "$rc" > "$out/shard-check.exit"
+          if [[ -d $SHARD_DIR/logs ]]; then cp -a "$SHARD_DIR/logs" "$out/shard-logs"; fi
+          if [[ $rc != 0 ]]; then exit "$rc"; fi
+          cp "$SHARD_DIR/checked.json" "$out/shard-checked.json"
+          for module in $MODULES; do
+            if jq -e --arg key "$module" '.modules | has($key)' "$SHARD_DIR/plan.json" >/dev/null; then
+              test -s "$SHARD_DIR/objects/$module.olean"
+              if cmp -s "$module.lean" "$SHARD_DIR/$module.lean"; then mode=original; else mode=split; fi
+              printf '%s\t%s\n' "$module" "$mode" >> "$out/module-forms.tsv"
+              continue
+            fi
+            rc=0
+            run_lean -DwarningAsError=true -o "InsertionObjects/$module.olean" "$module.lean" > "$out/$module.log" 2>&1 || rc=$?
+            cat "$out/$module.log"
+            printf '%s\n' "$rc" > "$out/$module.exit"
+            if [[ $rc != 0 ]]; then exit "$rc"; fi
+            printf '%s\toriginal\n' "$module" >> "$out/module-forms.tsv"
+          done
+          set +x
+          printf '%s\n' 'import H11InsertionUpper' 'import SidonInsertion' 'import RankPrefixObstruction' 'import RankExchangeObstruction' 'set_option pp.width 10000' > Audit.lean
+          for decl in $DECLARATIONS; do
+            printf '#print axioms %s\n' "$decl" >> Audit.lean
+          done
+          cp Audit.lean "$out/Audit.lean"
+          run_lean Audit.lean | tee "$out/axioms.txt"
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          expected = set(os.environ['DECLARATIONS'].split())
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          reports = {}
+          for line in Path('../results/axioms.txt').read_text().splitlines():
+              match = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
+              if match:
+                  reports[match[1]] = {a.strip() for a in (match[2] or '').split(',') if a.strip()}
+          if set(reports) != expected or any(axioms - allowed for axioms in reports.values()):
+              raise SystemExit(f'Unexpected axiom audit: {reports}, expected {expected}')
+          PY
+      - name: Save sources, compiler output and kernel axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: insertion-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
