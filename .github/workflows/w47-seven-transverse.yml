@@ -14,6 +14,9 @@ on:
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-new-order-certificates.json'
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/powers-arithmetic.mjs'
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/ProgressionCutoff.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-seven-products-26.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-products-26.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-unbounded-four.json'
 permissions:
   contents: read
 jobs:
@@ -27,14 +30,14 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
-      - name: Check the 29 full progression products, both parities, and the unbounded tails
+      - name: Check both progression cutoffs, both parities, and the unbounded tails
         working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
         run: |
           set -euo pipefail
           node --version
           node check-period-divisor.mjs
           node check-seven-prime-orders.mjs
-          node --max-old-space-size=512 check-seven-progression-bounds.mjs
+          node --max-old-space-size=512 check-seven-products-26.mjs
       - name: Independently confirm the 21 partially factored characteristics with GMP
         working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
         run: |

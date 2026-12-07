@@ -21,7 +21,11 @@ function checkDirectPrime(n){
   assert(Number.isSafeInteger(n)&&n>=2);
   for(let k=2;k*k<=n;k++)assert(n%k!==0);
 }
+const verifiedInputs=new Map();
 function recount(row,explicit,R,m,a,k){
+  if(!verifiedInputs.has(row.T)){
+    verifiedInputs.set(row.T,{explicit:[...explicit],R,m,a,k});
+  }
   assert.equal(row.T,2*row.h);
   assert.equal(row.h,a*7**m*3**k);
   if(row.cofactor!==undefined)assert.equal(row.cofactor,String(R));
@@ -58,6 +62,9 @@ function recount(row,explicit,R,m,a,k){
   }
   const current=prices.get(m).find(r=>r.a===a&&r.k===k);
   for(const side of [0,1])if(both[side]<current.charge[side])current.charge[side]=both[side];
+  const context=verifiedInputs.get(row.T);
+  context.lastQuota=Number(quota);
+  context.lastMultiplier=row.multiplier;
   return Number(quota);
 }
 const oldPeriods=new Map(first.map(row=>[row.T,row])),newPeriods=new Map(second.map(row=>[row.T,row]));
@@ -94,3 +101,5 @@ const expected=read('seven-product-bounds.json');
 const proved=expected.map(e=>bound(e.maximum7,e.maximum3));
 assert.deepEqual(proved,expected);
 console.log('Exact progression-product bounds',JSON.stringify(proved));
+
+export {verifiedInputs, recount, bound};
