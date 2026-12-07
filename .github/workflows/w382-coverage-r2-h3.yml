@@ -1,0 +1,84 @@
+name: Check coverage of the 2892 physical masks on 45 sites
+on:
+  push:
+    branches: [prepared-w382-catalogue45-coverage-20261207]
+    paths:
+      - .github/workflows/w382-coverage-r2-h3.yml
+      - research/math-fleet/workers/w382/finset-package/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.R1.H1.lean
+      - research/math-fleet/workers/w382/finset-package/coverage-r2-h3/stock.sh
+      - research/math-fleet/workers/w382/finset-package/coverage-r2-h3/contract.json
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-2025
+    timeout-minutes: 320
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Keep pins and exact file bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          fetch-depth: 2
+          ref: 795074345a80330d8500ab61be9caa510ec3590e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Verify inputs and restore the pinned release and Mathlib cache
+        run: |
+          Copy-Item worker/research/math-fleet/workers/w382/finset-package/windows/prepare.py worker/research/math-fleet/workers/w382/finset-package/coverage-r2-h3/prepare.py
+          python -X utf8 -I worker/research/math-fleet/workers/w382/finset-package/coverage-r2-h3/prepare.py
+      - name: Install the POSIX Python and GNU timeout used by the original checker
+        run: |
+          $msys = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys)) { throw 'MSYS2 Bash is unavailable' }
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the registered catalogue coverage proof
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc worker/research/math-fleet/workers/w382/finset-package/coverage-r2-h3/stock.sh coverage
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w382-coverage-r2-h3-${{ github.run_id }}
+          path: result/coverage/
+          if-no-files-found: warn
+          retention-days: 30
