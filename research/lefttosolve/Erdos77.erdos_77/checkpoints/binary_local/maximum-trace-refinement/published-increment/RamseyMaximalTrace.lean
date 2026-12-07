@@ -110,7 +110,7 @@ theorem maximal_trace_diversity {V : Type*} [Fintype V] (G : SimpleGraph V) (M :
     _ ≤ ∑ _S∈O.image (trace G M),max k l := Finset.sum_le_sum (fun S _ => bounded S)
     _ = _ := by simp
 
-private theorem exists_maximal_old {V : Type*} [Fintype V] [DecidableEq V]
+theorem exists_maximal_old {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (k l : ℕ) (hk : 0<k) (hl : 0<l) :
     ∃ M : Finset V,AvoidsOn G M k l ∧ ∀ v∉M,¬AvoidsOn G (insert v M) k l := by
   classical
