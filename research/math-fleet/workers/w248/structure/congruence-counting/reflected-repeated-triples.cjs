@@ -89,4 +89,4 @@ function repeatedLargeTriple(E0,H0,n,b,checkFixed=false){
  return {k,n,b,...stats,gcdTests:countGcd()};
 }
 
-module.exports={exchangedSmallTriple,repeatedLargeTriple};
+module.exports={exchangedSmallTriple,repeatedLargeTriple,chart};
