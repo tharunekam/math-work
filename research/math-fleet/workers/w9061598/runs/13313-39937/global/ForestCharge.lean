@@ -1,6 +1,7 @@
 prelude
 import Init.Omega
 import Init.Data.Nat.Lemmas
+import Init.Data.List.Find
 import Init.Data.List.Erase
 
 /-! An additive version of the supplier charges used by @csjune and the
@@ -133,4 +134,75 @@ theorem forest_charge (nodes : List Nat) (weight parent : Nat → Nat) (attached
 #print axioms weighted_subset
 #print axioms label_nodup
 #print axioms forest_charge
+
+def sharedDen : List Nat → Nat
+  | [] => 1
+  | p::ps => p*sharedDen ps
+
+private theorem member_dvd_den (nodes : List Nat) (p : Nat) (hp : p ∈ nodes) : p ∣ sharedDen nodes := by
+  induction nodes with
+  | nil => simp at hp
+  | cons a as ih =>
+    change p ∣ a * sharedDen as
+    rcases List.mem_cons.mp hp with eq | rest
+    · subst a
+      exact Nat.dvd_mul_right _ _
+    · exact Nat.dvd_trans (ih rest) (Nat.dvd_mul_left ..)
+
+def chosen (nodes : List Nat) (q : Nat) : Option Nat :=
+  nodes.find? (fun p => (q+1)%p == 0)
+
+private theorem chosen_details {nodes : List Nat} {q : Nat} (attached : (chosen nodes q).isSome=true) :
+    (chosen nodes q).getD 0 ∈ nodes ∧ (chosen nodes q).getD 0 ∣ q+1 := by
+  obtain eq | ⟨p,eq⟩ := Option.eq_none_or_eq_some (chosen nodes q)
+  · simp [eq] at attached
+  · have prop := List.find?_some (p:=(fun p : Nat => (q+1)%p == 0)) (l:=nodes) eq
+    refine ⟨by simpa [eq] using List.mem_of_find?_eq_some eq,?_⟩
+    simpa [eq] using Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp prop)
+
+private theorem odd_edge {p q : Nat} (hp : p%2=1) (hq : q%2=1) (div : p∣q+1) :
+    2*p ≤ q+1 := by
+  obtain ⟨m,hm⟩ := div
+  have hmpos : m≠0 := by intro e; simp [e] at hm
+  have h1 : m≠1 := by
+    intro e
+    rw [e,Nat.mul_one] at hm
+    omega
+  have low : 2≤m := by omega
+  calc 2*p = p*2 := Nat.mul_comm _ _
+       _ ≤ p*m := Nat.mul_le_mul_left _ low
+       _ = q+1 := hm.symm
+
+theorem roots_iff (nodes : List Nat) (q : Nat) :
+    (chosen nodes q).isNone=true ↔ ∀ p ∈ nodes, ¬ p∣q+1 := by
+  rw [Option.isNone_iff_eq_none, chosen, List.find?_eq_none]
+  simp only [beq_iff_eq, Nat.dvd_iff_mod_eq_zero]
+
+/-- For any list of distinct odd divisors and its full actual divisibility graph,
+only the uniqueness of each supplier is assumed. The common units, reciprocal
+weights, predecessors, attached vertices and terminal partition are computed. -/
+theorem charge_by_divisors (nodes : List Nat) (l : Nat) (hl : 0<l)
+    (hn : nodes.Nodup) (floor : ∀ p ∈ nodes, l≤p) (odd : ∀ p ∈ nodes, p%2=1)
+    (exclusive : ∀ x ∈ nodes, ∀ y ∈ nodes, ∀ p ∈ nodes, p∣x+1 → p∣y+1 → x=y) :
+    (l-1)*weightSum (fun p => sharedDen nodes/p) nodes ≤
+    (2*l-1)*weightSum (fun p => sharedDen nodes/p) (nodes.filter (fun q => !(chosen nodes q).isSome)) := by
+  let parent := fun q => (chosen nodes q).getD 0
+  let attached := fun q => (chosen nodes q).isSome
+  apply forest_charge nodes _ parent attached l (sharedDen nodes) hl hn floor
+  · intro p hp
+    exact Nat.mul_div_cancel' (member_dvd_den nodes p hp)
+  · intro q _ hq
+    exact (chosen_details hq).1
+  · intro q hq h
+    obtain ⟨hp,hd⟩ := chosen_details h
+    exact odd_edge (odd _ hp) (odd q hq) hd
+  · intro x hx y hy ax ay eq
+    obtain ⟨px,dx⟩ := chosen_details ax
+    have dy := (chosen_details ay).2
+    change (chosen nodes x).getD 0 = (chosen nodes y).getD 0 at eq
+    exact exclusive x hx y hy _ px dx (eq ▸ dy)
+
+#print axioms roots_iff
+#print axioms charge_by_divisors
+
 end E1052ForestCharge
