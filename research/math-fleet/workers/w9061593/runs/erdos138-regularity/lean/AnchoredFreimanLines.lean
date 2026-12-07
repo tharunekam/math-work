@@ -86,11 +86,11 @@ theorem anchored_frequency_freiman_lines {p n : ℕ} [Fact p.Prime]
   let v := frequencyCubePoint (n+1) s h z
   cases bit : frequencyBitAt (n+1) z i
   · have eq (a : ZMod p) : frequencyCubePoint (n+1) s (Function.update h i a) z=v := by
-      rw [frequency_corner_update,bit]; rfl
+      rw [frequency_corner_update,bit] <;> rfl
     simp only [eq]
     exact isAddFreimanHom_const (Set.mem_univ _)
   · have eq (a : ZMod p) : frequencyCubePoint (n+1) s (Function.update h i a) z=Function.update v i (s i+a) := by
-      rw [frequency_corner_update,bit]; rfl
+      rw [frequency_corner_update,bit] <;> rfl
     simp only [eq]
     have inDomain : Set.MapsTo (fun a => s i+a) D {z | Function.update v i z∈B} := by
       intro a ha

@@ -63,6 +63,8 @@ theorem shared_anchored_bohr_extension {I : Type*} {p n : ℕ} [Fact p.Prime]
     frequency_zero_side (n+1) F s (Function.update (h j) i 0) i (by simp)
   intro a ha j
   have eq := congrFun (agree a ha 0 present) j
-  simpa only [sub_zero,Pi.sub_apply,atZero,φ] using eq
+  change L (a-0) j=φ j a-φ j 0 at eq
+  rw [sub_zero,atZero,sub_zero] at eq
+  exact eq
 
 end E138Regularity.Higher
