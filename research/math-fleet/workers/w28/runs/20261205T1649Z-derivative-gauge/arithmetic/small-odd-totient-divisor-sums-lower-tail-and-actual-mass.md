@@ -91,4 +91,13 @@ $$
 $$
 Combine with the arithmetic lower and let $\delta$ decrease to prove (1).
 
+
+## One large witness and a genuinely deep last offset
+
+For any fixed $D>0$ and $\eta>0$, (1) retains its exact exponent after requiring simultaneously $0<p-Q_{m/p}\le p^{-D}$ and $P^+(m/p)<p^\eta$, where $p=P^+(m)$ and $Q_n=R_n/(R_n-x)$. The terminal time can also be bounded by a fixed power of $p$. Indeed choose $0<a<b<c<1/(D+2)$ with $a<b\eta$. In the lower argument allow earlier added primes only up to $Y^a$ and take exactly one last prime $p\in(Y^b,Y^c]$ avoiding $1\bmod\ell$ for $\ell\in F$, with $Y=e^L$. The former pool still has mass $(\log Y)^{\rho_F+o(1)}$; the latter independent mark has harmonic mass tending to $\rho_F\log(c/b)>0$. For this single mark weighted by $1/(p-1)$ and normalized, the expected sum of reciprocals of prime divisors of $p-1$ above $H=\log_2Y$ is $o(1)$ by the same unrestricted double sum used for (2), divided by its positive total mass. The old small-prime saturation bound still holds across both factors. The expected additional Euler loss from the last prime is $o(1)$, so the seed interval and full divisor restriction again retain a fixed positive proportion. Now $\log m\ge bL$ supplies the lower moment bound in place of $L/2$. For all $t$ on the full shelf the exact identity
+$
+ p-Q_{m/p}={p\over1+R_m t/(p-1)}
+$
+gives the stated positive depth because $R_m$ stays bounded below, $t\ge Y$ and $(D+2)c<1$. Also $P^+(m/p)\le Y^a<p^\eta$ and $t\le Y^2\le p^{2/b}$. All terminal labels remain uniquely indexed by the last prime. The general upper of (1) applies without change.
+
 The proof uses Mertens' and Siegel–Walfisz's theorems in their classical forms, and the interval Brun–Titchmarsh inequality of H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika **20** (1973), 119–134. The ordinary natural-density normal order of $\sigma(\phi(n))/\phi(n)$ goes back to L. Alaoglu and P. Erdős, *A conjecture in elementary number theory*, Bull. Amer. Math. Soc. **50** (1944), 881–882. For related iterates see P. Erdős, A. Granville, C. Pomerance and C. Spiro, *On the normal behavior of the iterates of some arithmetic functions*, especially Theorem 4.2 for $\phi(n)/\phi_2(n)$. The present leading exponent concerns the reciprocal squarefree pool and the genuine terminal moments integrated over their original centre, including their lower-tail deviation. The proof above gives that exponent directly. The exceptional set can still contain individual centres of interest to the derivative question.
