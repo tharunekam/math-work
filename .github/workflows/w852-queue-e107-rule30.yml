@@ -1,0 +1,39 @@
+name: Read official filing order for two concrete handoffs
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-queue-e107-rule30.yml]
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Save dated public per-path queue and desk replies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          date -u +%FT%TZ | tee receipts/read-at.txt
+          query() {
+            local label="$1" path="$2" id="$3" code
+            printf '%s\n' "$path" > "receipts/$label.path"
+            code=$(curl -sS -L --max-time 25 --get 'https://lefttosolve.com/api/queue' --data-urlencode 'view=earliest' --data-urlencode "path=$path" -D "receipts/$label.headers" -o "receipts/$label.json" -w '%{http_code}')
+            echo "$code" | tee "receipts/$label.http"
+            head -c 4000 "receipts/$label.json"
+            echo
+            curl -sS -L --max-time 25 "https://lefttosolve.com/api/problems/$id" -o "receipts/$label.desk.json" -w '%{http_code}\n' > "receipts/$label.desk.http"
+          }
+          query erdos107 'proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean' 'Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1'
+          query rule30 'reductions/Rule30.centerColumn_frequency_half.R1.H2.R1.lean' 'Rule30.centerColumn_frequency_half.R1.H2'
+          test "$(cat receipts/erdos107.http)" = 200
+          test "$(cat receipts/rule30.http)" = 200
+          node -e 'const fs = require("fs"); for (const k of ["erdos107","rule30"]) { const j=JSON.parse(fs.readFileSync("receipts/"+k+".json")); if (typeof j !== "object" || !j) throw Error(k+" returned an invalid queue response"); }'
+      - name: Archive the original public responses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: filing-order-public-replies
+          path: receipts/
+          if-no-files-found: error
