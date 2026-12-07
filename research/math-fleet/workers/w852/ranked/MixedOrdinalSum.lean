@@ -2,6 +2,7 @@ import PolarizedFiniteMaps
 import CofiniteOrdinalCopy
 import InitialOrdinal
 import OrdinalCopyTransport
+import IndependentOrderCopyOnEmbedding
 import CanonicalFiniteOrientation
 
 /-! Prepending a sufficiently large initial ordinal preserves the registered partition
@@ -11,23 +12,6 @@ namespace OrdinalRay
 
 open Set Cardinal Ordinal Order SimpleGraph
 open scoped Cardinal
-
-/-- Pull a ray-free graph back along an injection. A positive ordinal supplies a
-full order copy in the parameter space whose image is independent in the graph. -/
-theorem independent_order_copy_on_injection (α : Ordinal.{0})
-    (good : Erdos601.HasPathOrIndepSetOfType α) {V : Type} (G : SimpleGraph V)
-    (noRay : ¬ HasRay G) (put : α.ToType ↪ V) :
-    ∃ f : (fun x y : α.ToType => x < y) ↪r (fun x y : α.ToType => x < y),
-      ∀ x y, x ≠ y → ¬ G.Adj (put (f x)) (put (f y)) := by
-  classical
-  rcases good (G.comap put) with ⟨g, inj, path⟩ | ⟨S, independent, value⟩
-  · exact (noRay ⟨fun n => put (g n), put.injective.comp inj, path⟩).elim
-  · let q := (Ordinal.type_eq.mp ((Ordinal.type_toType α).trans value.symm)).some
-    let f := q.toRelEmbedding.trans (Subtype.relEmbedding (fun x y : α.ToType => x < y) (· ∈ S))
-    refine ⟨f, ?_⟩
-    intro x y ne
-    exact (isIndepSet_iff _).mp independent (q x).property (q y).property
-      (fun h => ne (f.injective h))
 
 /-- If α is a positive limit ordinal and its cardinality is smaller than the
 cofinality of the initial ordinal κ, then κ + α is also positive. -/
@@ -82,5 +66,4 @@ theorem at_initial_add_smaller_limit (κ : Cardinal.{0}) (α : Ordinal.{0})
 
 end OrdinalRay
 
-#print axioms OrdinalRay.independent_order_copy_on_injection
 #print axioms OrdinalRay.at_initial_add_smaller_limit

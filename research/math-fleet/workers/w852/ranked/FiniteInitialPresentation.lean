@@ -1,5 +1,6 @@
 import FiniteFullIndependentSelection
-import RaylessInitialSums
+import InitialOrderCopyInSubset
+import OrdinalCopyTransport
 
 /-! Finite presentations by infinite initial ordinals.  The carrier can use
 any concrete encoding; a presentation records how to assemble order copies. -/
@@ -32,7 +33,7 @@ theorem at_finite_initial_presentation {X : Type} {r : X → X → Prop} [IsWell
   have card (i : model.Idx) : #(D i) = model.size i := by
     calc
       #(D i) = #((model.size i).ord.ToType) := by
-        simpa [D] using Cardinal.mk_range_eq_of_injective (model.put i).injective
+        exact Cardinal.mk_range_eq _ (model.put i).injective
       _ = _ := by simp
   apply ordinal_of_full_copy r _ rfl
   intro G nr

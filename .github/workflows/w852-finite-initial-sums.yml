@@ -5,12 +5,10 @@ on:
     paths:
       - '.github/workflows/w852-finite-initial-sums.yml'
       - 'research/math-fleet/workers/w852/clean/verify_initial_sums.py'
-      - 'research/math-fleet/workers/w852/ranked/IndependentColumnAssembly.lean'
-      - 'research/math-fleet/workers/w852/ranked/CofinalBucketSequence.lean'
-      - 'research/math-fleet/workers/w852/ranked/LabeledFiniteRectangles.lean'
-      - 'research/math-fleet/workers/w852/ranked/CountableBucketCover.lean'
-      - 'research/math-fleet/workers/w852/ranked/FiniteRightPartitions.lean'
-      - 'research/math-fleet/workers/w852/ranked/CountableCrossNeighbors.lean'
+      - 'research/math-fleet/workers/w852/**/*.lean'
+concurrency:
+  group: w852-finite-initial-sums
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -122,7 +120,7 @@ jobs:
           echo "cb520916b01dce4a132a0330464947074cd4fba1e74e65824b2f72076c3ff861  stage/CanonicalFiniteOrientation.lean" | sha256sum --check
           cp stage/CanonicalFiniteOrientation.lean formal/CanonicalFiniteOrientation.lean
           (cd formal && lake env lean -DwarningAsError=true -o ../stage/CanonicalFiniteOrientation.olean CanonicalFiniteOrientation.lean) >result/finite-orientation.log 2>&1 || { cat result/finite-orientation.log; exit 1; }
-          python3 -I -u evidence/"$WORKER"/clean/verify_initial_sums.py FiniteInitialOrdinalSums RaylessOrdinalProducts PredecessorMapSharpness FiniteSimultaneousRectangles IndependentColumnAssembly
+          python3 -I -u evidence/"$WORKER"/clean/verify_initial_sums.py FiniteInitialOrdinalSums RaylessInitialSums MixedOrdinalSum RaylessOrdinalProducts PredecessorMapSharpness FiniteSimultaneousRectangles IndependentColumnAssembly
       - name: Preserve all diagnostics and successful checker outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

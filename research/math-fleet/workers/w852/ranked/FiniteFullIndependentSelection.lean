@@ -1,6 +1,7 @@
 import RaylessBlockRectangles
 import FiniteSimultaneousRectangles
-import MixedOrdinalSum
+import IndependentOrderCopyOnEmbedding
+import InitialOrdinal
 
 /-! Simultaneous full-size independent selections in finitely many disjoint infinite sets. -/
 
