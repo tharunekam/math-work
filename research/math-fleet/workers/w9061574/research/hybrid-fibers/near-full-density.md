@@ -16,6 +16,18 @@ Here is an elementary proof that sufficiently many admissible primes exist with 
 
 The stronger analytic assertion ∑_{p≤y,p≡−1 mod 7}1/p ∼ (1/6) log log y also suffices. See A. V. Sutherland, [MIT 18.785, Lecture 18, §18.4, p. 7](https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7). The elementary proof above uses the larger union of admissible classes and needs no distribution theorem for an individual class.
 
+## How frequent are the successful integer multipliers?
+
+Fix the original progression C={x≥1 : x≡x₀ (mod A)}. For each such x, let D(x) be the upper asymptotic density in the exponent plane of pairs for which x⁷·2ᵏ3ˡ+1 is prime. For every fixed ε>0,
+
+    lim_{N→∞} #{x∈C : x≤N and D(x)≥ε} / #{x∈C : x≤N} = 0.
+
+Allow *all* p residues of x at each new admissible prime p, including zero. The seventh-power map extends its permutation of units to a permutation of the whole field, and the target −(2ᵏ3ˡ)⁻¹ is nonzero. Thus exactly one of the p residues hits a fixed pair. For finite P let d_P(x) be the density of the old periodic residual that also misses these primes. Its average within C, by CRT and finite double counting, is exactly ρ·∏_{p∈P}(1−1/p). This average is an ordinary limit in x because d_P is periodic modulo the product of P on C.
+
+For fixed P and x satisfying x⁷>max(P) and exceeding any previous strict-divisor threshold, every hit witnesses compositeness. The finitely many smaller x may be discarded when computing density in C. For the remaining x, D(x)≤d_P(x) by the definition of upper density and the exact periodic density of the residual. The relative upper density of the exceptional x with D(x)≥ε is consequently at most ρ·∏(1−1/p)/ε, by the elementary inequality 1_{d_P≥ε}≤d_P/ε. Taking arbitrarily large finite P drives this upper bound to zero using the elementary divergence argument above. For each ε separately, the complementary set of sufficiently good multipliers therefore has relative density one in C. This controls x with respect to the *root* parameter sampled along C; seventh powers as integers have density zero in all integers.
+
+The countable union of exceptional zero-density sets can have positive density. These estimates do not establish D(x)=0 for a fixed x or simultaneously for a density-one family under every positive ε. They do also give zero joint density of prime triples when x ranges along C and x,k,l range in expanding boxes: for fixed P, the finitely many small x contribute a vanishing fraction, and periodic counting bounds the remaining triple density by the same product. The product can be made arbitrarily small.
+
 ## Explicit independent improvements
 
 The previously documented 24 prime fibres, together with the seventh-power lattice, cover 52322012890415729/80922110989356000. Without the lattice they cover 22218933884041781/34680904709724000. These two baseline calculations are certified by exact lattice intersection and inclusion–exclusion in [the companion density computation](https://github.com/tharunekam/math-work/tree/d4a87032d42bf4be1008a5901129451055a923a2/research/math-fleet/workers/w9061574/research/periodic-diagonal).
