@@ -27,3 +27,7 @@ The uncovered four-point lines each have at least three points in R. Selecting o
 ## The remaining mathematical obligation
 
 It would suffice to show that every r-point five-free real planar set with quadratically many collinear triples has some cubic carrying more than C_δ r^(1−σ) points for every fixed C_δ and sufficiently large r. For example, a lower bound c_δ r^(1−σ') with any fixed 0≤σ'<σ would suffice. Green's positive-proportion conjecture would supply this with σ'=0. Establishing even the required weaker concentration for arbitrary real configurations remains open in this work. The extracted R has many collinear triples; the construction does not assert that its four-line density stays positive.
+
+## Quantitative refinement
+
+The uniform weighted incidence estimate now gives an explicit scale. For every fixed h with 0<h<1/8, one can take a residual set R of size r comparable to n with at least (δ−o_h(1))n² collinear triples and at most O_{δ,h}(r^(7/8+h)) points on any cubic. The constant is uniform over the cubic. The proof uses a four-dimensional algebraic family for the composed chord correspondences and a separate weighted conic estimate. See [the parameter-family proof](deletion/CUBIC-PARAMETERS.md) and [the full coefficient-space estimate](deletion/CUBIC-EXPONENT.md). Preceding qualitative statements remain valid. In particular, an inverse theorem forcing at least c_δ r^α points on some cubic for one fixed α>7/8 in every such triple-rich set would suffice. This argument leaves that inverse theorem open.
