@@ -1,44 +1,58 @@
-name: W101 exact 34-oblong 376-square search
+name: W101 first 38-oblong exact 376-square search
 on:
   push:
     branches: [research/math-fleet/w101]
     paths: [.github/workflows/w101-376-constrained.yml]
 permissions:
   contents: read
+  actions: write
 jobs:
   search:
-    if: startsWith(github.event.head_commit.message, '[w101-376-cp]')
+    if: startsWith(github.event.head_commit.message, '[w101-376-first38]')
     runs-on: ubuntu-24.04
     timeout-minutes: 42
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: fecc49f9f585e11498a267216db2a93abe5bc502
-          fetch-depth: 1
-          sparse-checkout: |
-            research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-34
-          sparse-checkout-cone-mode: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install pinned OR-Tools
-        run: python -m pip install --disable-pip-version-check ortools==9.14.6206
-      - name: Check the 16-square control and search all 34 labels
-        working-directory: research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-34
+      - name: Retire the superseded private check if it is still queued
+        continue-on-error: true
         env:
-          OMP_NUM_THREADS: '2'
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p results
+          previous=47815935766
+          expected=9b794262631b0435e24ff90b5aa703a0eaef3c77
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$previous"
+          for check in 1 2; do
+            gh api "$endpoint" > "results/superseded-$check.json"
+            jq -e --arg head "$expected" '(.head_sha == $head) and (.status == "queued") and (.path == ".github/workflows/w101-376-constrained.yml")' "results/superseded-$check.json" > /dev/null || exit 0
+          done
+          gh api --method POST "$endpoint/cancel"
+      - name: Read the exact model and both coordinate inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 40459d8d271e963b2dac6367a895c9c3ec055735
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/first-anchor-cp/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/sequence-pair/fit38.py
+      - name: Install the pinned solver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/packing"
+          "$RUNNER_TEMP/packing/bin/pip" install --disable-pip-version-check ortools==9.14.6206
+      - name: Check the positive control and the two bounded 376-square solver trials
+        working-directory: research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/first-anchor-cp
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = fecc49f9f585e11498a267216db2a93abe5bc502
-          python -VV
-          python -c 'import ortools; print("OR-Tools", ortools.__version__)'
-          git hash-object constrained_cp.py optional-square-exclusion.json 376-boundaries.json refined-all-5045.json nearby-coordinate-boards.json
-          python -u constrained_cp.py --workers 2 --seconds 1500 --output result.json 2>&1 | tee solver.log
-      - uses: actions/upload-artifact@v4
+          test "$(git hash-object ../sequence-pair/fit38.py)" = 76ce5276ccabd8db6f28be27d07f73b1232d31bb
+          "$RUNNER_TEMP/packing/bin/python" search.py | tee solver.log
+      - name: Preserve solver outcomes and any complete validated placements
         if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w101-376-constrained-native
+          name: w101-first38-376-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-34/result.json
-            research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-34/solver.log
+            research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/first-anchor-cp/results/
+            research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/first-anchor-cp/solver.log
+            results/superseded-*.json
           if-no-files-found: warn
