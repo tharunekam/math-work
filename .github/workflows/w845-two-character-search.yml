@@ -1,0 +1,53 @@
+name: W845 partition search with only weights 2 and 3 digit-multiplicative
+on:
+  push:
+    branches: [research/math-fleet/w845]
+    paths:
+      - '.github/workflows/w845-two-character-search.yml'
+      - 'research/math-fleet/workers/w845/research/binary-digit-higher-rows/two-character-search.cjs'
+      - 'research/math-fleet/workers/w845/research/binary-digit-higher-rows/character-families.cjs'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w845/research/binary-digit-higher-rows
+          persist-credentials: false
+      - name: Exhaust the assigned first-row prefixes
+        run: node research/math-fleet/workers/w845/research/binary-digit-higher-rows/two-character-search.cjs ${{ matrix.shard }} results 140
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w845-two-character-part-${{ matrix.shard }}
+          path: results/
+          if-no-files-found: error
+  reconcile:
+    needs: search
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w845/research/binary-digit-higher-rows
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w845-two-character-part-*
+          path: parts
+          merge-multiple: true
+      - name: Check all sixteen prefixes and reconstruct raw witnesses
+        run: node research/math-fleet/workers/w845/research/binary-digit-higher-rows/two-character-search.cjs join parts 140 > classification.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w845-two-character-result
+          path: classification.json
+          if-no-files-found: error
