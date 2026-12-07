@@ -1,6 +1,6 @@
 # Excluding the smaller-exceptional order 64 at gap two
 
-For \(K=64,\ Q=66\), an exceptional smaller side would have 61 exceptional and 65 ordinary moving marks. We exclude that orientation for every positive set of velocities and every height. Together with [the earlier gap test](StationarySupportDecision.md), order 64 can only remain at gap two with the smaller side ordinary. The argument below does not exclude that opposite orientation.
+For \(K=64,\ Q=66\), an exceptional smaller side would have 61 exceptional and 65 ordinary moving marks. We exclude that orientation for every positive set of velocities and every height.
 
 The earlier [smaller-ordinary theorem](SmallerOrdinaryTerminal.md) excludes the opposite orientation at \(K=64\) because its binary exponent is even. Together with the [small-order table](MovingOrderBand.md), the two results exclude every possible orientation and gap at \(K=64\). The [separate divisibility and formalization note](OrdinaryTerminalCongruences.md) records the exact combination.
 
