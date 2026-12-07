@@ -12,7 +12,7 @@ noncomputable def scaleForm (t : ℝ) (g : Form ℝ) : Form ℝ := ⟨t*g.xx,t*g
 
 theorem distance_scaled (s t : ℝ) (g : Form ℝ) (x y : ℝ × ℝ) :
     distance (scaleForm s g) (stretch t x) (stretch t y) = s*t^2*distance g x y := by
-  simp only [distance,norm,difference,scaleForm,stretch]
+  simp only [distance,Erdos132.FieldTrilateration.norm,difference,scaleForm,stretch]
   ring
 
 private theorem solve_axis (g : Form ℝ) (q : ℝ × ℝ) (h : gramDet g≠0) :
@@ -36,10 +36,10 @@ theorem transfer {ι : Type*} (q : ι → ℝ × ℝ) (p : ι → Plane) (a b c 
     ∃ X : Plane → ℝ × ℝ, (∀ i,X (p i)=q i) ∧
       ∀ x y,distance g (X x) (X y)=sqDist x y := by
   have first (i : ι) : polar (p a) (p b) (p i)=g.xx*(q i).1+g.xy*(q i).2 := by
-    simp only [polar,←h,oa,ob,distance,norm,difference]
+    simp only [polar,←h,oa,ob,distance,Erdos132.FieldTrilateration.norm,difference]
     ring
   have second (i : ι) : polar (p a) (p c) (p i)=g.xy*(q i).1+g.yy*(q i).2 := by
-    simp only [polar,←h,oa,oc,distance,norm,difference]
+    simp only [polar,←h,oa,oc,distance,Erdos132.FieldTrilateration.norm,difference]
     ring
   have formEq : physicalForm (p a) (p b) (p c)=g := by
     cases g with

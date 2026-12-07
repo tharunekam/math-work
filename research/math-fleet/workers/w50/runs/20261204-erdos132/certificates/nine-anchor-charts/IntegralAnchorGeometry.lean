@@ -20,7 +20,7 @@ theorem distance_value (d : Datum) {β : ℝ} (shape : β^2=(d.trace:ℝ)*β+d.c
   simp only [Erdos132.IntegralAnchor.distance,Erdos132.IntegralAnchor.pointMinus,
     Erdos132.IntegralAnchor.value_scale,Erdos132.IntegralAnchor.value_plus,
     Erdos132.IntegralAnchor.value_multiply d shape,Erdos132.IntegralAnchor.value_minus,
-    point,metric,distance,norm,difference,Int.cast_ofNat]
+    point,metric,distance,Erdos132.FieldTrilateration.norm,difference,Int.cast_ofNat]
   ring
 
 noncomputable def shift (p q : ℝ × ℝ) : ℝ × ℝ := (p.1+q.1,p.2+q.2)
@@ -34,7 +34,7 @@ theorem gap_combine (g : Form ℝ) (a b o u v w z : ℝ × ℝ) :
     gap g a b (combine o u v w z) =
       gap g a b (shift o u) - gap g a b (shift o v) +
       gap g a b (shift o w) - gap g a b (shift o z) + gap g a b o := by
-  simp only [gap,combine,shift,distance,norm,difference]
+  simp only [gap,combine,shift,distance,Erdos132.FieldTrilateration.norm,difference]
   ring
 
 theorem same_reconstruction {g : Form ℝ} {a b c p : ℝ × ℝ} {r s t : ℝ}
