@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-quota-and-fields.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTables*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
@@ -87,14 +88,14 @@ jobs:
           mkdir receipt
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
-          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldSpoke,FieldSpokeRecognition,FieldSpokeReal,FieldSpokeGroups,FieldSpokeFamily,PlanarGram,ExtensionAnchors,FieldQuota,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldReparam,FieldReparamReal}.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldSpoke,FieldSpokeRecognition,FieldSpokeReal,FieldSpokeGroups,FieldSpokeFamily,PlanarGram,ExtensionAnchors,FieldQuota,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldTables,FieldTablesReal,FieldTablesPalette,FieldTablesDiameter,FieldReparam,FieldReparamReal}.lean formal/
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean formal/
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lean --version | tee ../receipt/lean-version.txt
-          for f in SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldReparam FieldReparamData FieldReparamReal; do
+          for f in SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldReparam FieldReparamData FieldReparamReal; do
             lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -j1 -s 65536 -o "$1.olean" "$1.lean"' _ "$f" 2>&1 | tee "../receipt/$f.log"
           done
           shasum -a 256 Spectrum*.lean Spectrum*.olean FourCoefficient*.lean FourCoefficient*.olean SmallField*.lean SmallField*.olean NormalizedField*.lean NormalizedField*.olean Field*.lean Field*.olean > ../receipt/sha256.txt
