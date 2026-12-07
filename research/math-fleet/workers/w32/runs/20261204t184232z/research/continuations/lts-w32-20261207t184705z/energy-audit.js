@@ -1,0 +1,12 @@
+function energyAudit(){
+let state=721226;const rand=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n};const pick=(lo,hi)=>lo+rand(hi-lo+1),mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],norm=([x,y])=>x*x+y*y,gcd=(x,y)=>{x=Math.abs(x);y=Math.abs(y);while(y)[x,y]=[y,x%y];return x},rat=(x,y)=>{let g=gcd(x,y);return [x/g,y/g].join("/")},parab=(a,b,D,d)=>{let [X,Y]=mul(a,d),[x,y]=mul(b,d);if(!y)return null;let C=X*X+D*(x*x+y*y),L=2*X*x,Q=4*y*y;return {key:[rat(1,Q),rat(-2*L,Q),rat(L*L+C*Q,Q)].join(","),X,Y,x,y,C,L,Q}},lab=(p,t)=>[(p.Y+t)**2+p.C,2*p.y*(p.Y+t)+p.L].join(",");
+let tests=0,points=0,energyChecks=0,groupPairChecks=0,sharpTwo=null,sharpFour=null,sharpTwoGroup=null,maxGroup=0,maxOverlap=0;
+for(let z=0;z<5000;z++){let a=[pick(-3,3),pick(-3,3)],b=[pick(-3,3),pick(-3,3)];if(!b[0]&&!b[1])b[0]=1;let D=[2,3,5,7][rand(4)],c=a[0]*b[1]===a[1]*b[0]?4:2,columns=new Map(),groups=new Map(),labels=new Map();
+for(let i=0;i<30;i++){let d=[pick(-5,5),pick(-5,5)],p=parab(a,b,D,d);if(!p||columns.has(d.join(",")))continue;let row=[];for(let t=-10;t<=10;t++)if(rand(4)!==0)row.push(t);if(!row.length)continue;let k=d.join(","),g=groups.get(p.key)||{columns:[],hist:new Map()};g.columns.push(k);for(let t of row){let L=lab(p,t);g.hist.set(L,(g.hist.get(L)||0)+1);labels.set(L,(labels.get(L)||0)+1);points++}groups.set(p.key,g);columns.set(k,{d,row,p})}
+let N=[...labels.values()].reduce((a,b)=>a+b,0),M=columns.size,E=[...labels.values()].reduce((s,x)=>s+x*x,0),K=labels.size;
+if(E>c*N+2*M*(M-1)||N*N>K*E)throw Error("energy inequality");energyChecks++;
+let gs=[...groups.values()];for(let g of gs){if(g.columns.length>c)throw Error("group cap");maxGroup=Math.max(maxGroup,g.columns.length);if(g.columns.length===4&&!sharpFour)sharpFour={D,a,b,columns:g.columns};if(g.columns.length===2&&c===2&&!sharpTwoGroup)sharpTwoGroup={D,a,b,columns:g.columns};for(let k of g.hist.values())if(k>g.columns.length)throw Error("single column injection");}
+for(let i=0;i<gs.length;i++)for(let j=0;j<i;j++){let L=[...gs[i].hist.keys()].filter(k=>gs[j].hist.has(k));if(L.length>2)throw Error("parabola intersection");groupPairChecks++;maxOverlap=Math.max(maxOverlap,L.length);if(L.length===2&&!sharpTwo)sharpTwo={D,a,b,columns:[gs[i].columns,gs[j].columns],labels:L,witnesses:[gs[i],gs[j]].map(g=>g.columns.map(k=>{let {d,row,p}=columns.get(k);return {d,rows:row.filter(t=>L.includes(lab(p,t)))}}))}}tests++}
+return {tests,points,energyChecks,groupPairChecks,maxGroup,maxOverlap,sharpFour,sharpTwoGroup,sharpTwo}
+}
+console.log(JSON.stringify(energyAudit(),null,2));
