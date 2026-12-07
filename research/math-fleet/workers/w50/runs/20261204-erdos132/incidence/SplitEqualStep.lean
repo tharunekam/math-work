@@ -56,8 +56,9 @@ theorem four_steps (a b c d : Z) (hb : 4*a=4*b)
     4*(a+b+c+d) = 4*a+4*b+4*c+4*d := by ring
     _ = 4*a+4*a+4*a+4*a := by rw [←hb,←hc,←hd]
     _ = (16 : Z)*a := by ring
-    _ = 0 := by have h : (16 : Z)=0 := by decide
-                rw [h,zero_mul]
+    _ = 0 := by
+      have h : (16 : Z)=0 := by decide
+      rw [h,zero_mul]
 
 theorem four_annihilates_product (u v : Z) (hu : 4*u=0) (hv : 4*v=0) :
     u*v=0 := by
@@ -97,7 +98,7 @@ theorem odd_three (a b c : Z) (ha : 8*a=8) (hb : 8*b=8)
   · exact Or.inl h
   rcases odd_cases a c ha hc with j|j
   · exact Or.inr (Or.inl j)
-  · exact Or.inr (Or.inr (by linear_combination j-h))
+  · exact Or.inr (Or.inr (by linear_combination h-j))
 
 /-- On components with one to four vertices and at most v-1 edges,
 the total number of edges is bounded by three quarters of the sites. -/
@@ -115,6 +116,46 @@ theorem component_budget {T : Type*} (S : Finset T) (v m : T → ℕ)
       omega)
     _ = 3*(∑ t∈S,v t) := by rw [Finset.mul_sum]
 
+/-- Exact equal-product factorization over the chart fraction field.
+At a split prime, the valuation of the last factor is twice the
+valuation of the normalized left difference. -/
+theorem wedge_factor {F : Type*} [Field F] (a b c d : F)
+    (ha : a≠0) (hc : c≠0) (hp : a*b=c*d) :
+    (a-c)*(b-d)=-(a*b)*(a-c)^2/(a*c) := by
+  apply (eq_div_iff (mul_ne_zero ha hc)).2
+  linear_combination a*(a-c)*hp
+
+theorem right_difference_factor {F : Type*} [Field F] (a b c d : F)
+    (ha : a≠0) (hc : c≠0) (hp : a*b=c*d) :
+    b-d=-(a*b)*(a-c)/(a*c) := by
+  apply (eq_div_iff (mul_ne_zero ha hc)).2
+  linear_combination a*hp
+
+/-- An injection into the odd residues below 2^(t+1) has cardinality
+at most 2^t. This is the finite arithmetic part of the all-slack
+degree bound; DVR residue injectivity is a separate obligation. -/
+theorem odd_residue_budget {V : Type*} (S : Finset V) (res : V → ℕ)
+    (t : ℕ) (odd : ∀ x∈S, res x%2=1)
+    (bound : ∀ x∈S, res x<2^(t+1))
+    (inj : ∀ x∈S, ∀ y∈S, res x=res y → x=y) :
+    S.card≤2^t := by
+  classical
+  calc
+    S.card≤(Finset.range (2^t)).card := by
+      apply Finset.card_le_card_of_injOn (fun x => res x/2)
+      · intro x hx
+        apply Finset.mem_range.mpr
+        have h := bound x hx
+        rw [pow_succ] at h
+        omega
+      · intro x hx y hy eq
+        apply inj x hx y hy
+        have h := odd x hx
+        have j := odd y hy
+        change res x/2=res y/2 at eq
+        omega
+    _ = 2^t := by simp
+
 end Erdos132.SplitEqualStep
 
 #print axioms Erdos132.SplitEqualStep.odd_cases
@@ -128,3 +169,6 @@ end Erdos132.SplitEqualStep
 #print axioms Erdos132.SplitEqualStep.no_four_cycle
 #print axioms Erdos132.SplitEqualStep.odd_three
 #print axioms Erdos132.SplitEqualStep.component_budget
+#print axioms Erdos132.SplitEqualStep.wedge_factor
+#print axioms Erdos132.SplitEqualStep.right_difference_factor
+#print axioms Erdos132.SplitEqualStep.odd_residue_budget

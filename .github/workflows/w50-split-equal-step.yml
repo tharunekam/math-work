@@ -68,7 +68,7 @@ jobs:
             lean -j1 -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
             python "$packet/checks/audit_lean_log.py" "$name.lean" "../results/$name.log"
           done
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitEqualStep.log)" = 11
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitEqualStep.log)" = 14
           printf '%s\n' 'import SplitEqualStep' '#check @Erdos132.SplitEqualStep.no_four_cycle' '#print axioms Erdos132.SplitEqualStep.no_four_cycle' > SplitEqualStepReimport.lean
           lean -j1 SplitEqualStepReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitEqualStepReimport.lean ../results/reimport.log
