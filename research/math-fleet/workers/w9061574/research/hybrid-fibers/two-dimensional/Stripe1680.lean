@@ -41,8 +41,8 @@ theorem nonprime (s k t : ℕ) : ¬ Nat.Prime (2^k * 3^(1680*t) * (m + A*s) + 1)
   have hbase : p ∣ C*m+1 := hseed
   have hmore : p ∣ C*(A*s) := dvd_mul_of_dvd_right (dvd_mul_of_dvd_left hA s) C
   have hall : p ∣ C*(m+A*s)+1 := by
-    have hd := dvd_add hbase hmore
-    convert hd using 1 <;> ring
+    rw [Nat.mul_add, add_right_comm (C*m) (C*(A*s)) 1]
+    exact dvd_add hbase hmore
   have hc : 0 < C := by dsimp [C]; positivity
   have hmle : m+A*s ≤ C*(m+A*s) := by
     simpa only [one_mul] using Nat.mul_le_mul_right (m+A*s) (show 1 ≤ C by omega)
