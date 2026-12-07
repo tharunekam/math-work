@@ -65,10 +65,10 @@ theorem radius_absent {B : Finset Plane} {o : Plane} {r : ℝ}
     (rows : ∀ x∈B,∀d∈lengths B,deg B x d=2) : r∉lengths B := by
   classical
   intro occurs
-  have positive : 0<r := CollinearRare.realized_pos occurs
   obtain ⟨⟨x,v⟩,old,edge⟩ := mem_image.mp occurs
-  obtain ⟨hx,hv,_⟩ := mem_offDiag.mp old
+  obtain ⟨hx,hv,xv⟩ := mem_offDiag.mp old
   change dist x v=r at edge
+  have positive : 0<r := edge ▸ dist_pos.mpr xv
   have offCenter (z : Plane) (hz : z∈B) : z≠o := by
     intro eq
     have t := circle z hz
