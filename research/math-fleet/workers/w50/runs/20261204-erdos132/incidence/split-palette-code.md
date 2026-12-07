@@ -1,0 +1,13 @@
+# Split-dyadic palette-coded neighborhood bound
+
+Independent continuation of dcf98963c4faac88c63130b37e9a43ea359c6e1a. Scope: two normalized charts over an unramified dyadic DVR with residue F2 and uniformizer 2, with common exact product for each physical squared-length label up to common nonzero scale. Distinct from foreground stable/inertia signed-level argument.
+
+Write G for the realized grades k=l+r after separate normalization. For fixed label d let k be its grade, U its odd normalized product modulo 8, and S its realized first-coordinate valuation splits. The gap graph on S joins different a,b iff k-|a-b| belongs to G; c is its clique number. Let J(d) consist of positive j for which grade k+2j contains an odd part in {U,5U} for j=1, {3U} for j=2, or {7U} for j>=3 (all modulo 8).
+
+**Ordinary theorem.** Every site has at most c*2^|J(d)| neighbors at d, so 2m(d)<=n*c*2^|J(d)|. A positive grade label with c*2^|J(d)|<=2 is rare, giving two rare distances alongside the previously established rare grade-zero label.
+
+Proof: at one site distinct splits a,b force chord grade k-|a-b| by the unequal-depth identity, so occupied splits form a clique. Within one split divide the directed steps by their common valuation powers; write (a,b),(c,d') with ab=cd'=D, a unit. Write c-a=2^j t, d'-b=2^j s with units t,s. Equal products give c*s=-b*t, hence ac*(ts)=-D*t^2. Here j>=1, and the chord grade is k+2j. Odd squares equal 1 modulo 8, so the chord odd part W=ts is -Dac. Since ac=1+2^j at modulo 8, W belongs to {D,5D} at j=1, equals 3D at j=2 and 7D at j>=3. Thus j belongs to J. Record only bits at those positions in the first normalized step (unramified binary DVR completion, canonically Z_2). Two distinct steps have first differing bit at their difference valuation j, which is recorded. The resulting code is injective, giving 2^|J| neighbors per split. Sum and double count. The same code proof can be phrased via successive binary residue classes, avoiding a completeness assumption.
+
+At terminal K, J is empty. If {K-g:g in G,g<K} is sum-free, the split graph has no triangle because the successive positive differences and their sum would all be in the gap set. Hence every terminal label is rare even with more than two realized splits. This refines the previous half-spectrum-gap criterion, and the new degree bound combines by minimum with the earlier sign-class edge budget.
+
+Lean candidates cover the polynomial identity, residue cases and cardinal arithmetic; actual chart-to-bit and graph transfer remain separate obligations. Native check pending. No claim of unrestricted geometric coverage.
