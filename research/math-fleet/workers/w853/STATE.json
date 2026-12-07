@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T05:06:11.261551+00:00",
+  "updated_at": "2026-12-07 05:40:08 UTC",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -17,9 +17,9 @@
   },
   "claimed_scope": "Full root. The remaining assertion compares the natural Toeplitz band order to every legal permutation at every dimension. The canonical R1 supplies the prime congruence.",
   "targets_excluded": [
-    "Previously exhausted all legal orders n \u2264 10",
+    "Previously exhausted all legal orders n ≤ 10",
     "Prime congruence already proved by predecessors",
-    "Middle reversal for all n \u2265 5 already handled"
+    "Middle reversal for all n ≥ 5 already handled"
   ],
   "fleet_lease": {
     "head": "cb9625564064e7a3935e9e1a7c2a47a16cbff8ad",
@@ -113,14 +113,14 @@
   ],
   "linear_width": {
     "paper": "proofs/positive-fraction-outer-bands.md",
-    "condition": "8192 K \u2264 n",
+    "condition": "8192 K ≤ n",
     "scope": "all permutations supported on the K farthest distance bands",
     "strict": "every nonidentity band permutation in that range",
     "review": "Independent check of insertion uniqueness, cofactor estimates and rearrangement envelope; paper only."
   },
   "outer_two": {
     "proof": "proofs/outer-two-discrete-and-transfer.md",
-    "range": "all n\u22653",
+    "range": "all n≥3",
     "independent_argument": "proofs/outer-two-derivative.md",
     "calibration": "arithmetic/distance-minor-receipt.json"
   },
@@ -218,7 +218,7 @@
       "proofs/toeplitz-rearrangement-capacity.md",
       "proofs/global-permanent-mean-square-restriction.md"
     ],
-    "inequality": "per(A_f)/per(D) \u2265 20^(\u221220/19) exp(3\u03a3(f(d)\u2212d)\u00b2/(64n\u00b2)) for n \u2265 8",
+    "inequality": "per(A_f)/per(D) ≥ 20^(−20/19) exp(3Σ(f(d)−d)²/(64n²)) for n ≥ 8",
     "verification": "paper proofs; general minimum remains unresolved",
     "natural_radial_majorant": {
       "thresholds": [
@@ -288,7 +288,7 @@
       "sha256": "173b2a194228d154b9f23a3c030dce77d11a549c16d9fb82e3c27d4ec72bc761",
       "goal": "ToeplitzJensenExpected.lean",
       "goal_sha256": "df6f12ac9ec92ee60197a08dadb43750d5ec80b4d7bc5f0ccc5f00e5223b0fb8",
-      "scope": "The normalized natural derangement mean of the log likelihood ratio is nonnegative \u21d2 the precise registered integer permanent inequality.",
+      "scope": "The normalized natural derangement mean of the log likelihood ratio is nonnegative ⇒ the precise registered integer permanent inequality.",
       "run": 47626869786
     },
     "run": 47621181937,
@@ -459,10 +459,11 @@
         "declaration": "MathFleet.W853.centered_permanent_coefficient",
         "universe_count": 0
       },
-      "status": "candidate_awaiting_kernel",
+      "status": "queued",
       "independent_fraction_replay": "lean/research/permanent-coefficients/root-coefficient-replay.json",
       "scope": "Exact coefficient of the actual matrix permanent as a signed graph contraction; every k<=n including n=0",
-      "official_root_verdict": null
+      "official_root_verdict": null,
+      "run": 47753920059
     }
   },
   "outer_five": {
@@ -910,8 +911,8 @@
     "scope": "All n, paper proof"
   },
   "inner_swap_high_coefficients": {
-    "scope": "In every dimension, the nine top coefficients (r=0 through 8) of per(B+x E_1)\u2212per(B+x E_2) are nonnegative, with B(1)=B(2)=1 and the other bands natural.",
-    "mechanism": "On each residue modulo four the r-th coefficient from the top is eventually polynomial of degree \u22643r. All 36 lists of Newton coefficients and their finite exceptions verified by exact recurrence.",
+    "scope": "In every dimension, the nine top coefficients (r=0 through 8) of per(B+x E_1)−per(B+x E_2) are nonnegative, with B(1)=B(2)=1 and the other bands natural.",
+    "mechanism": "On each residue modulo four the r-th coefficient from the top is eventually polynomial of degree ≤3r. All 36 lists of Newton coefficients and their finite exceptions verified by exact recurrence.",
     "receipt": "arithmetic/high-band-rook-receipt.json",
     "replay": "node high-band-rook-verify.js",
     "root_claimed": false,
@@ -928,12 +929,12 @@
         3,
         109
       ],
-      "scope": "Strict first-two exchange throughout n\u22653 by joining this finite calculation to the all-large-dimension proof."
+      "scope": "Strict first-two exchange throughout n≥3 by joining this finite calculation to the all-large-dimension proof."
     }
   },
   "inner_swap_sparse_long": {
     "paper": "arithmetic/sparse-long-edges/sparse-long-edges.md",
-    "scope": "The total weight contributed by permutations using exactly r edges of length at least three is at least the natural-sector weight after the innermost transposition whenever 0\u2264r\u2264max(4,floor(n/2048)). The unrestricted sum remains open."
+    "scope": "The total weight contributed by permutations using exactly r edges of length at least three is at least the natural-sector weight after the innermost transposition whenever 0≤r≤max(4,floor(n/2048)). The unrestricted sum remains open."
   },
   "linear_convex_hull": {
     "manuscript": "research-notes/asymptotic/linear-convex-band-hull.md",
@@ -952,7 +953,7 @@
     "sharper_proof": "research-notes/asymptotic/sharper-effective-cutoff.md",
     "sharper_review": "research-notes/asymptotic/sharper-cutoff-independent-review.md",
     "constant_ledger": "research-notes/asymptotic/sharper-cutoff-constant-ledger.json",
-    "scope": "All band permutations satisfy the logarithmic gap L/(256n\u00b2) at n\u22653000. Unrestricted orders 21 through 2999 remain open.",
+    "scope": "All band permutations satisfy the logarithmic gap L/(256n²) at n≥3000. Unrestricted orders 21 through 2999 remain open.",
     "best_endpoint": "3000",
     "best_gap": "L/(256n^2)",
     "best_proof": "research-notes/asymptotic/cutoff-3000.md",
@@ -964,11 +965,11 @@
     "natural_profile": {
       "source": "research-notes/asymptotic/natural-profile/proof.md",
       "receipt": "research-notes/asymptotic/natural-profile/receipt.json",
-      "scope": "1.06 < n u_i < 2.57 and minimum stochastic row overlap > 0.38 for n\u226532768.",
+      "scope": "1.06 < n u_i < 2.57 and minimum stochastic row overlap > 0.38 for n≥32768.",
       "frobenius": {
         "paper": "research-notes/asymptotic/natural-profile/frobenius.md",
         "constants": "research-notes/asymptotic/natural-profile/frobenius-constants.json",
-        "conclusion": "tr(B\u00b2)<.36; per(S0)/(n!/n^n)<1.28 for n\u2265131072, covering L\u22656n\u00b2."
+        "conclusion": "tr(B²)<.36; per(S0)/(n!/n^n)<1.28 for n≥131072, covering L≥6n²."
       },
       "small_order_profile": {
         "paper": "research-notes/asymptotic/natural-profile/small-grid.md",
@@ -985,18 +986,18 @@
       "large_displacement_3000": {
         "paper": "research-notes/asymptotic/natural-profile/large-displacement-3000.md",
         "replay": "research-notes/asymptotic/natural-profile/large-displacement-3000.json",
-        "scope": "L\u22656n\u00b2 for every n\u22653000; relative natural permanent strictly below 1.29."
+        "scope": "L≥6n² for every n≥3000; relative natural permanent strictly below 1.29."
       }
     },
     "capacity_at_024": {
       "paper": "research-notes/asymptotic/capacity-displacement-024.md",
       "cutoff": 3000,
-      "displacement": "L\u22650.24n\u00b2",
+      "displacement": "L≥0.24n²",
       "receipt": "research-notes/asymptotic/capacity-displacement-024.json"
     },
     "uniform_scale": {
       "paper": "research-notes/asymptotic/global-minimum-scale.md",
-      "scope": "n min u > .317 for every band permutation in every order n\u22651000.",
+      "scope": "n min u > .317 for every band permutation in every order n≥1000.",
       "receipt": "research-notes/asymptotic/global-minimum-scale.json"
     },
     "cutoff_220": {
@@ -1004,7 +1005,7 @@
       "arithmetic_receipt": "research-notes/asymptotic/cutoff-220.json",
       "small_cells": 314,
       "medium_cells": 144,
-      "statement": "Per(A)/Per(D) \u2265 exp(q/256) throughout orders 220\u2013259, completing the paper comparison for n\u2265220.",
+      "statement": "Per(A)/Per(D) ≥ exp(q/256) throughout orders 220–259, completing the paper comparison for n≥220.",
       "finite_gap": [
         22,
         219
@@ -1041,7 +1042,7 @@
     "scope": "Exact positive-weight marked gap identity for the natural cofactors. The four-block component at order 8 has the opposite adjacent slope to the sum.",
     "exact_first_gap": {
       "manuscript": "proofs/path-midpoint-cofactors.md",
-      "claim": "The first natural band cofactor sum exceeds the second at every n\u22653. A local midpoint identity represents the difference as a nonnegative exterior partition coefficient plus endpoints.",
+      "claim": "The first natural band cofactor sum exceeds the second at every n≥3. A local midpoint identity represents the difference as a nonnegative exterior partition coefficient plus endpoints.",
       "tested_triples": 78,
       "program": "arithmetic/path-midpoint-check.js"
     },
@@ -1053,7 +1054,7 @@
     "neighboring_triangles": {
       "source": "proofs/overlapping-midpoint-updates.md",
       "check": "arithmetic/overlapping-midpoint-updates.json",
-      "scope": "The second neighboring midpoint update after the first half-strength update has positive gain at all orders n\u22654 in a natural exterior. Finite positive prefix-sweep certificates through thirteen. Full exchange remains open."
+      "scope": "The second neighboring midpoint update after the first half-strength update has positive gain at all orders n≥4 in a natural exterior. Finite positive prefix-sweep certificates through thirteen. Full exchange remains open."
     }
   },
   "order19_candidate": {
@@ -1107,7 +1108,7 @@
     "verified_unique": true
   },
   "first_two_exchange": {
-    "scope": "per(B)>per(D) in every admissible order n\u22653 for interchanging bands one and two in the uncapped distance matrix",
+    "scope": "per(B)>per(D) in every admissible order n≥3 for interchanging bands one and two in the uncapped distance matrix",
     "status": "mathematical proof with independent review and exact finite arithmetic",
     "manuscript": "proofs/first-two-exchange/README.md",
     "finite": "arithmetic/first-two-transfer/through-109.json",
@@ -1386,7 +1387,7 @@
       "official_root_verdict": null
     },
     "index": "research-notes/increment-polynomial/index.json",
-    "replay_scope": "Four arbitrarily raised bands in every order; every placement of K raises whenever n\u226510K; any K\u2264n/2 when their distances are \u2265K; sparse and dense degree estimates; cyclic metric relabelings for the full integer profile.",
+    "replay_scope": "Four arbitrarily raised bands in every order; every placement of K raises whenever n≥10K; any K≤n/2 when their distances are ≥K; sparse and dense degree estimates; cyclic metric relabelings for the full integer profile.",
     "metric_lean": {
       "request": {
         "mode": "lemma",
@@ -1499,7 +1500,7 @@
       "K2": 14.254025572,
       "halfRange2": 6.429910606
     },
-    "scope": "Explicit cofactor ratios of the natural matrix. Unrestricted finite gap still 22\u2013219.",
+    "scope": "Explicit cofactor ratios of the natural matrix. Unrestricted finite gap still 22–219.",
     "cubic": {
       "proof": "research-notes/asymptotic/natural-omitted-signed-cubic.md",
       "sample_receipt": "research-notes/asymptotic/natural-omitted-cubic-samples.json",
@@ -1922,12 +1923,14 @@
       }
     },
     "positive_majorant_obligation": {
-      "status": "invalid cross-representation minimum identified; replay in progress",
+      "status": "Confirmed by two actual-path counterexamples and repaired in the base61 module; dependent range replay continues",
       "expression": "z=min(rawF,sqrt(25.595)*rho)*vmax^2",
       "issue": "rawF bounds the signed perturbation E. The positive Fourier majorant requires its independently proved bound.",
       "affected": "conditional medium comparison through the 61-style template",
-      "replacement": "Use the independent Fourier/Schur majorant for the positive block and retain rawF only where it bounds the actual signed perturbation."
-    }
+      "replacement": "Use the independent Fourier/Schur majorant for the positive block and retain rawF only where it bounds the actual signed perturbation.",
+      "root_replay": "research-notes/asymptotic/positive-fourier-root-replay.json"
+    },
+    "recovery_packet": "research-notes/asymptotic/audit-recovery-20261207/delivery/medium-recovery.json"
   },
   "partial_order51": {
     "index": "research-notes/asymptotic/finite-energy-51-first/index.json",
@@ -1950,22 +1953,12 @@
       32,
       34,
       36,
-      38
-    ],
-    "remaining_even_energies": [
+      38,
       40,
       42,
-      44,
-      46,
-      48,
       50,
-      52,
       54,
       56,
-      58,
-      60,
-      62,
-      64,
       66,
       68,
       70,
@@ -2005,11 +1998,21 @@
       138,
       140
     ],
+    "remaining_even_energies": [
+      44,
+      46,
+      48,
+      52,
+      58,
+      60,
+      62,
+      64
+    ],
     "checked_terminal_profiles": 735784,
     "independent_gram_paths": 24924,
     "continuous_range": "q>=.054 reflected/static capacity range is independent of the medium dumbbell coefficient; its geometry is independently repaired.",
     "root_verdict": null,
-    "audit_status": "The repaired dumbbell packet has a further positive-majorant proof obligation. Medium-dependent thresholds and graph coverage are being regenerated again.",
+    "audit_status": "Both connected-diagram and positive Fourier corrections are applied. Direct66–140 and the explicitly listed native graph cases have receipts. Remaining eight shells await terminal verification.",
     "independently_unaffected_low_even_energies": [
       2,
       4,
@@ -2031,8 +2034,8 @@
       36,
       38
     ],
-    "coverage_requires_superseding_medium_receipts": true,
-    "corrected_packet": "research-notes/asymptotic/finite-energy-51-repaired/index.json",
+    "coverage_requires_superseding_medium_receipts": false,
+    "corrected_packet": "research-notes/asymptotic/finite-energy-51-corrected/coverage.json",
     "independent_signed_extrema": 27048,
     "direct_variance_cells": 901,
     "numerically_regenerated_even_energies": [
@@ -2108,7 +2111,9 @@
       74,
       76,
       78
-    ]
+    ],
+    "native_graph_evidence": "research-notes/asymptotic/finite-energy-51-corrected/native-checks.json",
+    "original_root_verdict": null
   },
   "adjacent_exchange_analysis": {
     "paper": "research-notes/adjacent-exchange/parity-ramp-counterexample.md",
@@ -2151,5 +2156,14 @@
     "independent_deletion_minors": 1152,
     "scope": "Exact band cofactor sums and Gibbs supporting planes for changes in the first six distance bands",
     "root_verdict": null
+  },
+  "execution_recovery": {
+    "native_workspace": "offline",
+    "branch_progress": "GitHub checkpoint continues through connector",
+    "pending_native_replay": "Order64 root replay interrupted at disconnect",
+    "remote_packet_trees": [
+      "cce2f997151b614c36bc4ff2b8aadfb9f543a503",
+      "ada064fe8eee78bcb82828a5955aeafbb8de2678"
+    ]
   }
 }

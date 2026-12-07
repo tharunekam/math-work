@@ -128,7 +128,7 @@ function cell(N,r,rawFloor,low,high,varianceLow,varianceHigh,rawGain){const rawF
  const cross=up(add(add(mul(V,power(M,2)),mul(2,power(M,3),tv)),add(mul(power(M,2),power(edge,2)),mul(M,add(tv,edge)))));
  const crossLow=down(sub(sub(mul(q(30985,100000),power(vmin,4)),mul(2,power(vmax,2),lambda0,varV)),div(mul(2,cross,high),N)));
 
- const x=opx,z=mul(min(rawF,mul(sqrtup(q(25587,1000)),rho)),power(vmax,2)),signedOp=mul(min(rawF,mul(sqrtup(q(25550,1000)),rho)),power(vmax,2));
+ const x=opx,z=mul(sqrtup(q(25587,1000)),rho,power(vmax,2)),signedOp=mul(min(rawF,mul(sqrtup(q(25550,1000)),rho)),power(vmax,2));
  const topOdd=min(mul(lambda0,power(vmax,2)),add(lambda0,div(mul(1,spv,high),N)));
  const topEven=min(mul(q(235,1000),power(vmax,2)),add(q(235,1000),div(mul(spv,high),N)));
  const mixOdd=up(mul(high,power(add(sqrtup(q(314467880,1000000000)),sqrtup(errorEnergy)),2)));

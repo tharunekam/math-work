@@ -1,0 +1,77 @@
+{
+  "observed_at": "2026-12-07T05:16:00Z",
+  "native_workspace": "/workspace/scratch/594793f51e18/math-followthrough",
+  "last_published_w853": "97a4ae8d85224925ce049ba70bfd43d9899511d4",
+  "positive_fourier_counterexamples": {
+    "checks": [
+      {
+        "command": "python3 exhibit.py",
+        "exit_status": 0,
+        "source_sha256": "306291ab68687477e87e8f93cb32a2401ddc86493c76495af53030c8585c6ab9",
+        "stdout": "n=64, bands 54 and 62 interchanged, L=128, q=1/32; moment averages 4,36\ncertified true vmax < 1000809/1000000\ntrue projected Fourier-majorant operator exceeds (1.05)^2 times signed natural Frobenius\nlower squared ratio against true vmax² times signed Frobenius: 1263932 / 1000000\n"
+      },
+      {
+        "command": "python3 cell-exhibit.py",
+        "exit_status": 0,
+        "source_sha256": "46c4306c8ce1aa0a6a34d727f352d1cc068fdcf30ebf46125bf049d503064ef8",
+        "stdout": "n=64, swaps 56 and 63, L=98, q=49/2048, in physical raw-variance bin [0,.04]\nR upper millionths: 4842 Rayleigh lower millionths: 35513\nsquared ratio lower against vmax=1.05 and variance-bin upper .04: 1084164 / 1000000\n"
+      }
+    ],
+    "original_root_verdict": null
+  },
+  "gibbs27": {
+    "order": 27,
+    "independent_permanent": {
+      "permanent": "148715719414185321496791666315718086602435294079564744",
+      "near": 2,
+      "tail": 0,
+      "peak": 14601
+    },
+    "reference_log_lower_billionths": 5061222,
+    "source_sha256": "4caeea72ee47efb681deca9b518cc896e65a8eaf63898ae30780df4c23aaf580",
+    "occupancy_sha256": "c7ea8d30ed59d8e13f47f7827d677df6a22e62ec294687b6df8b58beaedd9909",
+    "original_root_verdict": null
+  },
+  "medium64_root_replay": {
+    "status": "interrupted_by_executor_disconnect",
+    "completed": false
+  },
+  "pending_native_packets": [
+    {
+      "path": "../w853-fourier-majorant",
+      "tree": "121ffe85e38e2339ab27ee9913a352111d2762df",
+      "scope": "Exact counterexamples and corrected positive covariance bound"
+    },
+    {
+      "path": "../w853-medium-64-primary",
+      "tree": "1f81739233a3a28e13c38c704a697d1642478fca",
+      "scope": "Both repairs, 53 even energies,22 rectangles"
+    },
+    {
+      "path": "../w853-medium-region-primary",
+      "trees": [
+        "c5753bd1097122945b81cc63326606691a4d1bca",
+        "7b2d36bfed44d598971ef72043e0b5b7f108c8ac"
+      ],
+      "scope": "Both repairs,65–69,27plus13 rectangles"
+    },
+    {
+      "path": "w28-critical-spatial-sieve",
+      "main_sha256": "9acfb846013c9008a7c2336dcf4a6a4edbc8a0a5fddc9113170f8244cb5a4230",
+      "scope": "Actual critical terminal sieve, mathematical proof pending root review"
+    }
+  ],
+  "geometry70": {
+    "command": "bounded-memory shape-dependent consumer replay against cutoff-70.json",
+    "interpolation_shape_sha256": "d54e410e9cb593a0bd954212c8005d6f4506f63346985525ae6636b64b34c12e",
+    "field_sha256": {
+      "natural": "75c7da43aee1941a89eea5cbf9ebf9e609124bf2bd1261e3f9ad412e3850d3b4",
+      "smallShape": "26e9555657048e98e1760188052f7cf0dc7cf4e94723bd246213f73ddbff9fc9",
+      "mediumShape": "6e7e25e5d2abd91efd10526d845c489b8d03a5945c3a4ec848b4154cc190c2c3",
+      "block": "3b7fcb87e4af1ab090a97333eca39f7c13e8aa9941c597adbfa454098ea6d8a4",
+      "capacity": "fdcfc5eff1ff75b2dceb5277e6960f1a47b61edaff58ed84b8c6c24a25768efa"
+    },
+    "verification": "Reviewer reports all five actual field objects match the historical reference; full receipt local before disconnect.",
+    "original_root_verdict": null
+  }
+}
