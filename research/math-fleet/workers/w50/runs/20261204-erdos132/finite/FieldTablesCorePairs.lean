@@ -1,4 +1,5 @@
 import FieldTablesLabels
+import FieldQuotaEnumerated
 
 namespace Erdos132.FieldTables
 open Erdos132.FourCoefficient
@@ -69,7 +70,8 @@ theorem core_digit {m : Model} {s t D : ℝ} {x : Nat → Plane}
     (map_at m.palette (fun z => eval z t) FieldSpoke.zero 0 hidx).trans physical
   have member : length s (x i) (x j)∈old := by
     rw [←oldat]
-    simpa [List.getD_eq_getElem?_getD,hlen] using (List.getElem_mem (l:=old) hlen)
+    have retrieved : old[k]∈old := List.mem_iff_getElem.mpr ⟨k,hlen,rfl⟩
+    simpa [List.getD_eq_getElem?_getD,hlen] using retrieved
   apply (label_iff_range (evaluated_palette chart indexed fresh) (Or.inl member) k hlen.le).2
   exact oldat.symm.trans (append_at old [D] 0 hlen).symm
 
