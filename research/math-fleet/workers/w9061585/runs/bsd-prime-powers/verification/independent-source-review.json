@@ -1,0 +1,63 @@
+{
+  "reviewer": "exact_checker",
+  "review": "independent source, statement, mathematical sufficiency and attribution",
+  "result": "PASS",
+  "reviewedUTC": "2026-12-07 09:56:09 UTC",
+  "worker": "w9061585",
+  "workerCommit": "d92c5e6473cb2c4d881bf3fa28243dd18afc02e9",
+  "workerPath": "research/math-fleet/workers/w9061585/runs/bsd-prime-powers/proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R5.H1.R1.H2.lean",
+  "targetPath": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R5.H1.R1.H2.lean",
+  "candidate": {
+    "bytes": 80288,
+    "sha256": "310e8fbd7029b95debccdc641a132024e731129e007b5207cb0ae853caaa5a7b",
+    "git": "f33b2b5e883843c86e0d93a8a7d9d615d01a0143"
+  },
+  "prerequisite": {
+    "path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R5.H1.R1.lean",
+    "bytes": 2879,
+    "sha256": "3f25af41023f3ca1e1131f02d459cc51f24fddf0b7dc035a2ec3211b2ba1d471",
+    "git": "b082abdd8ae1a282ba0fd78416d381594f687f60"
+  },
+  "resultDeclaration": "theorem OMA.solution : OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R5_H1_R1.H2",
+  "scopeReview": [
+    "The prerequisite universally quantifies over rational Weierstrass affine curves with an IsElliptic instance; the wrapper takes that whole input and returns all four conjuncts.",
+    "LFunction_rat_props supplies IsMultiplicative with value at one and coprime product laws. Its prime-power estimate holds for every prime and every natural exponent including zero. The large-prime estimate has P0=900 and M=36, for every prime p≥900 and every exponent. The proof 1≤36 discharges the only remaining numerical hypothesis.",
+    "The common arithmetic proof covers quadratic good-reduction and all bad-reduction local Euler factors, obtains a 35√p point-count/trace bound and the stated 36√p coefficient bound, and identifies coefficients of the Euler product over Q with local coefficients.",
+    "The analytic Euler-majorant criterion and summability conclusion are outside this arithmetic assertion; neither is assumed in the proof."
+  ],
+  "attribution": {
+    "targetAuthor": "@Oceanswave",
+    "originalAuthor": "@yhay81",
+    "adaptationAuthor": "@alex036",
+    "originalPR": "https://github.com/lefttosolve2/open-math-agents/pull/31794",
+    "originalPath": "proofs/HasseWeil.exists_hasAnalyticContinuation_rat.R1.H1.lean",
+    "originalCommit": "6964e14170378518bcaf9897d5b380033ae1a749",
+    "original": {
+      "bytes": 100804,
+      "sha256": "4fa049cc2fdf510013539309fcf3ab4a9070a38dd9d97c7d8926d92289b3e0aa",
+      "git": "9a2173a5f6a381f87f0b07090b33222ce89591c0"
+    },
+    "acceptedAdaptation": {
+      "bytes": 100382,
+      "sha256": "135242e18dc58fdfa7237f92ac1912b4a44a7e14e2ea1c6b0d3bbeca0b055c10",
+      "git": "f337f7911a56addcf03f40ddef7eaafd29ce220d"
+    },
+    "commonBlock": {
+      "boundary": "open Polynomial Finset BigOperators through the end of LFunction_rat_props, including the separating empty line",
+      "bytes": 79298,
+      "sha256": "cfb2b7ee84ab6600a5b24730b219244b13a40bfa9b232c74b76f4016df61c551",
+      "git": "ac8dd598b56ce2f7aee8420e1f94ad7d1549bdc0",
+      "identicalAcrossAllThree": true
+    },
+    "licenseCreditInCandidate": "Apache License 2.0"
+  },
+  "sourceAudit": {
+    "codeOnlyForbiddenTokenMatches": [],
+    "imports": [
+      "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R5_H1_R1",
+      "Mathlib"
+    ],
+    "publicSolutionDeclarations": 1
+  },
+  "verificationBoundary": "This is an independent immutable source review. The separate stock-checker receipt supplies the Lean kernel and axiom verdict."
+}
