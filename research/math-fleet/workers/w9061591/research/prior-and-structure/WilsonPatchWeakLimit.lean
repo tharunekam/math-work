@@ -71,5 +71,28 @@ theorem patch_law_weak_limit (g : GaugeGroup) (haar : Measure g.image)
   rw [map_measureReal_apply (patch_measurable _ _) openO.measurableSet.compl]
   exact cut (β n) hn (l n) (x n) (d n)
 
+theorem continuous_patch_expectation (g : GaugeGroup) (haar : Measure g.image)
+    [IsProbabilityMeasure haar] [Measure.IsOpenPosMeasure haar] {m : ℕ}
+    (β : ℕ → ℝ) (run : Tendsto β atTop atTop) (l : ℕ → ℕ+)
+    (x : (n : ℕ) → Fin m → Site (l n)) (d : ℕ → Fin m → Directions)
+    (F : (Fin m → g.image) → ℂ) (cont : Continuous F) :
+    Tendsto (fun n => ∫ U, F (patchMap (x n) (d n) U) ∂wilsonLaw g (l n) (β n) haar)
+      atTop (𝓝 (F (fun _ => 1))) := by
+  have := image_second_countable g
+  have := WilsonHaar.compact_image g
+  let f : (Fin m → g.image) →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact ⟨F,cont⟩
+  have cv := (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℂ).mp
+    (patch_law_weak_limit g haar β run l x d) f
+  have eq (n : ℕ) :
+      (∫ y, f y ∂(patchLaw haar (β n) (l n) (x n) (d n) : Measure (Fin m → g.image))) =
+      ∫ U, F (patchMap (x n) (d n) U) ∂wilsonLaw g (l n) (β n) haar := by
+    change (∫ y, F y ∂(wilsonLaw g (l n) (β n) haar).map (patchMap (x n) (d n))) = _
+    rw [integral_map (patch_measurable _ _).aemeasurable cont.aestronglyMeasurable]
+  have right : (∫ y, f y ∂Measure.dirac (fun _ : Fin m => (1 : g.image))) = F (fun _ => 1) := by
+    rw [integral_dirac]
+    rfl
+  change Tendsto _ atTop (𝓝 (∫ y, f y ∂Measure.dirac (fun _ : Fin m => (1 : g.image)))) at cv
+  simpa only [eq,right] using cv
+
 end W9061591.WilsonFreeEnergy
 end
