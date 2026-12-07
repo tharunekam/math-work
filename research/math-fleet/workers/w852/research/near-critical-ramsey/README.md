@@ -24,6 +24,10 @@ Suppose a rank-at-most-r matrix disagrees with a critical graph on some off-diag
 
 On the five-cycle, `node errors.mjs` counts the undirected errors of all 961 ordered binary rank-one matrices and the zero matrix. The rank-one cases all have at least four erroneous pairs, vertex-cover number at least two, and maximum matching size exactly two. The zero matrix has five erroneous pairs, vertex-cover number three and maximum matching size two. These are exactly the ranks for which the residual bound can be positive on this graph. `node matching.mjs` also checks all 4,096 loop-free directed relations on four vertices. Across all 30,721 possible maximal greedy executions it checks endpoint distinctness, exact unmatched cardinality and coverage of every directed error.
 
+## The exact five-cycle example
+
+On the five-cycle the minimum number of incorrect unordered pairs over every field is 5, 4, 2 and 0 at rank bounds 0, 1, 2 and at least 3. At rank two only five rotated pairs of disjoint chords can attain the minimum. The matrix on each such support is determined by one nonzero scalar, even with arbitrary directed errors. The full finite theorem, explicit matrices, extremizer counts and known enumeration of invertible exact fits are in [five-cycle.md](five-cycle.md).
+
 ## Verification
 
 `RamseyGluing.lean` defines the actual graph, proves the clique decomposition and the exact inequality for `SimpleGraph.classicalRamsey`. The finite Ramsey existence and transport lemmas come from W16's unchanged `Support.lean`, blob `10a78b356b751e3ea398f287eb83b948cfc42569`. `FittingDeficit.lean` applies W16's unchanged `RamseyHollowRank.lean` to principal submatrices. It gives both rank-dependent deficits and both lower bounds on the number of vertices needed to cover errors of an approximate matrix. Its two conclusions allow a rank upper bound and impose no matrix symmetry assumption.

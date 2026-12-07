@@ -1,0 +1,205 @@
+{
+  "problem": "Erdos77.erdos_77",
+  "scope": "Five-cycle fitting rigidity; all fields, arbitrary diagonal, directed entries",
+  "unsigned_research_result": true,
+  "pr": "https://github.com/tharunekam/math-work/pull/494",
+  "source_blobs": {
+    "README.md": "ac8563650e26ac47cdb98bb676e534663775cf57",
+    "CycleRigidity.lean": "1c01e0e02a73bace80cf9953518c32e9de5dd028",
+    "cycle-rigidity.mjs": "b1a28c776147b754287c12db9d9217d18cb8ce5f",
+    "five-cycle.md": "180b8b69a9a5503221b02130830c25d2c21b3470"
+  },
+  "reproduction": "node cycle-rigidity.mjs --check-lean",
+  "executed": "Finite checks executed in the foreground V8 JavaScript evaluator. The literal Lean table and integer matrix comparisons were independently evaluated on the same source string. The Node command above is the standalone reproducer; the native workflow records its own stdout.",
+  "result": [
+    {
+      "triangularCertificates": [
+        386,
+        176,
+        51
+      ],
+      "exceptionalTwoPairMasks": [
+        34,
+        66,
+        68,
+        260,
+        288
+      ],
+      "fits": [
+        {
+          "rankAtMost": 0,
+          "errors": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "rankAtMost": 1,
+          "errors": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "rankAtMost": 2,
+          "errors": [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "rankAtMost": 3,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "rankTwoEqualityCases": [
+        {
+          "fieldOrder": 2,
+          "extremaOnFixedSupport": 1,
+          "allRotations": 5
+        },
+        {
+          "fieldOrder": 3,
+          "extremaOnFixedSupport": 2,
+          "allRotations": 10
+        },
+        {
+          "fieldOrder": 5,
+          "extremaOnFixedSupport": 4,
+          "allRotations": 20
+        },
+        {
+          "fieldOrder": 7,
+          "extremaOnFixedSupport": 6,
+          "allRotations": 30
+        },
+        {
+          "fieldOrder": 11,
+          "extremaOnFixedSupport": 10,
+          "allRotations": 50
+        },
+        {
+          "fieldOrder": 13,
+          "extremaOnFixedSupport": 12,
+          "allRotations": 60
+        }
+      ]
+    },
+    {
+      "rankOneEqualityCases": [
+        {
+          "fieldOrder": 2,
+          "rankOneMatrices": 961,
+          "extrema": 10
+        },
+        {
+          "fieldOrder": 3,
+          "rankOneMatrices": 29282,
+          "extrema": 20
+        },
+        {
+          "fieldOrder": 5,
+          "rankOneMatrices": 2439844,
+          "extrema": 40
+        }
+      ]
+    },
+    {
+      "exactFitRanks": [
+        {
+          "fieldOrder": 2,
+          "rank3": 5,
+          "rank4": 16,
+          "rank5": 11
+        },
+        {
+          "fieldOrder": 3,
+          "rank3": 10,
+          "rank4": 81,
+          "rank5": 152
+        },
+        {
+          "fieldOrder": 4,
+          "rank3": 17,
+          "rank4": 256,
+          "rank5": 751
+        },
+        {
+          "fieldOrder": 5,
+          "rank3": 26,
+          "rank4": 625,
+          "rank5": 2474
+        },
+        {
+          "fieldOrder": 7,
+          "rank3": 50,
+          "rank4": 2401,
+          "rank5": 14356
+        },
+        {
+          "fieldOrder": 8,
+          "rank3": 65,
+          "rank4": 4096,
+          "rank5": 28607
+        },
+        {
+          "fieldOrder": 9,
+          "rank3": 82,
+          "rank4": 6561,
+          "rank5": 52406
+        }
+      ]
+    }
+  ],
+  "lean_table_entries_matched": 3072,
+  "ground_known_model_entries_matched": 16,
+  "embedded_nonempty_integer_factorizations_matched": 3,
+  "least_costs": [
+    5,
+    4,
+    2,
+    0
+  ],
+  "independent_review": "W16 independently recovered the two-error mask partition, fixed identity minor, all parameter identities, and support argument at rank one.",
+  "native_status": "awaiting pinned Lean 4.33.1 run"
+}
