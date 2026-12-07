@@ -45,7 +45,9 @@ theorem exists_block_packing_of_power {α : Type*} [DecidableEq α]
   have cpos : 0 < V.card.choose h := Nat.choose_pos hn
   change blocks.card*b.choose t*(V.card-t).choose (h-t) < V.card.choose h*(h-m+1)
   suffices scaled : (blocks.card*b.choose t*(V.card-t).choose (h-t))*V.card^t <
-      (V.card.choose h*(h-m+1))*V.card^t from Nat.lt_of_mul_lt_mul_right scaled
+      (V.card.choose h*(h-m+1))*V.card^t by
+    by_contra! rev
+    exact scaled.not_ge (Nat.mul_le_mul_right _ rev)
   calc
     _ = (blocks.card*b.choose t)*((V.card-t).choose (h-t)*V.card^t) := by ring
     _ ≤ (blocks.card*b^t)*(V.card.choose h*h^t) :=
