@@ -9,6 +9,12 @@ Write a sign on each increasing triple of an ordered set. An increasing chain of
 
 These are conditions on arbitrary signs. Interior labels of two chains may coincide.
 
+## Exact maximum with unrestricted triple signs
+
+Fifteen is the largest number of labels that can satisfy all four conditions. Every sixteen-label table has a forbidden chain or a forbidden pair of chains with the same endpoints. Restriction to any sixteen labels proves the upper bound for larger tables. The fifteen-label witnesses below attain it.
+
+The length-14 adjacent-sign words avoiding three consecutive positive signs and four consecutive negative signs number 2,970. Reversal gives 1,503 representatives. For each representative the search produced a contradiction. The independent reverse unit propagation checker verified the traces with 317,089,827 propagations. There were 774,364 conflicts, 1,037,495 branch decisions and 13,324,807 learned literals across the traces. Run `node verify.mjs sixteen` to regenerate and check the full computation.
+
 ## Sixteen labels with the specified central signs
 
 If 678 and 679 are positive and 689 and 789 negative, no such table exists on 16 labels. The four conditions suffice without any packet assumption. The independent RUP checker accepted all 990 cases, using 100,887,681 unit propagations to check 247,089 conflicts. There were 335,876 branch decisions. Both the configuration at 15 labels and the examples below show why the distinction between sizes matters.
