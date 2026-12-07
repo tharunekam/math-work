@@ -1,0 +1,23 @@
+{
+  "subject": "Existing Lean inverse theorems compared to the explicit local density increment in Erdos138.erdos_138.variants.upper.R2.H2",
+  "canonicalProof": {
+    "repository": "https://github.com/openai/math",
+    "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+    "files": {
+      "lean/OAI/Combinatorics/Progressions/Estimates/AxisCompression.lean": "73ed8e0e189ea424c6a271b08ae76e57ccccdb10",
+      "lean/OAI/Combinatorics/Progressions/Lattices/NativeIntegerIntervalInverse.lean": "d695705190d8e7a3757770257b19eb721dcd73b0",
+      "lean/OAI/Combinatorics/Progressions/Fourier/PolynomialTorusDensityIncrement.lean": "36c64e4b21cd159de6fc47894ae8cdac91913f77"
+    },
+    "cyclic": "OAI.Erdos3.exists_cyclicNativeInverse_positive, AxisCompression.lean:292, returns an existential complexity C>=2 for every degree. Its inductive step consumes a new parameter from exists_mixed_primitive_correlation_large_modulus and a polynomial-budget witness.",
+    "interval": "OAI.Erdos3.exists_native_integer_interval_inverse, NativeIntegerIntervalInverse.lean:15, takes an interval-supported Gowers norm bound exp(-p) and yields a rational nilmanifold test of complexity (p+C)^C and correlation >= exp(-(p+C)^C).",
+    "density": "OAI.Erdos3.polynomial_torus_density_increment yields a progression of strictly larger density for correlation with a polynomial torus test. It accepts a sup-norm and Lipschitz bound and states existential constants and a qualitative strict density gain."
+  },
+  "independentConsumer": {
+    "repository": "https://github.com/cadamcat/hindman-sums-products-lean4",
+    "commit": "3064cac5f9133a968482886ab1c7a1d69c16207f",
+    "guideBlob": "5a1615dc7f3c569728ce03a127feacddf2df1fce",
+    "inverseBridgeAssemblyBlob": "c9d115726026adc1b2090a7a20b6c6743b6b8af0",
+    "use": "exists_inverse_native_model uses the OAI cyclic inverse: for order t>=2 and tolerance delta>0 the formal test correlation is at least exp(-(max(2,-log delta)+C)^C). This supplies the Hindman prediction machinery."
+  },
+  "remainingForRegistration": "The interval theorem alone provides neither a positive arithmetic-progression increment of the precise magnitude in Chapman-Prendiville (3.4) nor a bound for C as a function of degree strong enough to instantiate the registered fifth tower. A transfer from general nilmanifold tests to progressions with controlled length and gain would also be needed. The published one-set Gowers lemma supplies exactly these conclusions on paper."
+}
