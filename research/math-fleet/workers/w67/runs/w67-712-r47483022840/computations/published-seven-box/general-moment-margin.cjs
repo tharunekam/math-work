@@ -20,11 +20,17 @@ function descriptors(od,os,extra){
   }return vars;
 }
 function at(co,p,t){return co.reduce((a,v,i)=>a+BigInt(v)*p**BigInt(i)*t**BigInt(5-i),0n)}
-function optimize(physical,table,refined,od,os,extra,rootTable=new Map()){
-  const vars=descriptors(od,os,extra),rows=physical.rows.map(([e,s,p0,p1])=>{
+function optimize(physical,table,refined,od,os,extra,rootTable=new Map(),splits=new Map()){
+  const vars=descriptors(od,os,extra),rows=physical.rows.flatMap(([e,s,p0,p1])=>{
     const p2=e*(e-1)/2-p0-p1,key=[e,s,p0,p1].join(','),k=[e,s].join(',');
     if((e>=16||s)&&!table.has(k))throw Error('lost coarse price');
-    return {a:vars.map(v=>v.value(e,s,p0,p1,p2,rootTable.get(key))),b:U-(refined.get(key)??table.get(k)??U),profile:[e,s,p0,p1]};
+    const root=rootTable.get(key),coarse=refined.get(key)??table.get(k)??U,split=splits.get(key);
+    if(!split)return [{a:vars.map(v=>v.value(e,s,p0,p1,p2,root)),b:U-coarse,profile:[e,s,p0,p1]}];
+    let mass=0;const expanded=Object.entries(split.bins).map(([v,b])=>{const h=Number(v);
+      if(!root||h<root.low[split.type]||h>root.high[split.type]||BigInt(b.maximum)>coarse)throw Error('rooted price outside previous bounds');
+      const local={low:root.low.slice(),high:root.high.slice()};local.low[split.type]=local.high[split.type]=h;mass+=b.labelled;
+      return {a:vars.map(m=>m.value(e,s,p0,p1,p2,local)),b:U-BigInt(b.maximum),profile:[e,s,p0,p1],root_stat:h};
+    });if(mass!==split.labelled||mass<=0)throw Error('incomplete marked projection');return expanded;
   });
   const w=vars.map(v=>at(v.coeff,q,Q));
   const {x,den,A,active,rounds}=search(rows,w.map(v=>Number(v)/Number(Q**5n)));
