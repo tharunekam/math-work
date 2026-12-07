@@ -1,0 +1,63 @@
+name: Five-site dodecagon distance classification
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - '.github/workflows/w50-five-circle-deck.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/FiveCircularDeck.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w50-five-circle-deck
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check the fixed-arity kernel against stock Lean 4.33.1
+        env:
+          SOURCE: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/FiveCircularDeck.lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          toolchain=leanprover/lean4:v4.33.1
+          elan toolchain install "$toolchain"
+          mkdir -p "$RUNNER_TEMP/deck"
+          echo "9b3bd332f7b60f419d41b83ea0c9a52430d26c3e4979353379731053a7f52ccd  $SOURCE" | sha256sum --check
+          cp "$SOURCE" "$RUNNER_TEMP/deck"
+          cd "$RUNNER_TEMP/deck"
+          lean +"$toolchain" --version | tee lean-version.txt
+          grep -F 819816b2e0a3 lean-version.txt
+          gitSource="$GITHUB_SHA"
+          echo "$gitSource" > source-commit.txt
+          echo 'lean +leanprover/lean4:v4.33.1 -j1 -o FiveCircularDeck.olean FiveCircularDeck.lean' > command.txt
+          lean +"$toolchain" -j1 -o FiveCircularDeck.olean FiveCircularDeck.lean 2>&1 | tee kernel.txt
+          python3 - <<'PY'
+          import pathlib, re
+          log = pathlib.Path("kernel.txt").read_text(encoding="utf8")
+          pattern = r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+          reports = re.findall(pattern, log)
+          assert {x for x, _ in reports} == {"Erdos132.FiveCircularDeck.certified", "Erdos132.FiveCircularDeck.classified"}, reports
+          assert len(reports) == 2
+          for _, axioms in reports:
+              assert not (set(filter(None, (x.strip() for x in axioms.split(",")))) - {"propext", "Classical.choice", "Quot.sound"}), axioms
+          assert "warning:" not in log and "error:" not in log
+          pathlib.Path("exit-status.txt").write_text("0\n")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: five-circle-angular-deck
+          path: ${{ runner.temp }}/deck
+          if-no-files-found: warn
+          retention-days: 60
