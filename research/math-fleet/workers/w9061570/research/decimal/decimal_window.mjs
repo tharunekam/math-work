@@ -18,7 +18,7 @@ export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8) {
   }
   let cq=1;while(BigInt(cq)**3n<=limit)cq*=2;
   let lo=1,hi=cq;while(lo+1<hi){const m=Math.floor((lo+hi)/2);if(BigInt(m)**3n<=limit)lo=m;else hi=m;}
-  const bound=Math.max(lo,D<4?0:10**Math.floor((D-4)/2)-1);
+  const bound=Math.max(lo,D<4?0:Math.min(9999999,10**Math.floor((D-4)/2)-1));
   const comp=new Uint8Array(bound+1),primes=[];
   for(let p=2;p<=bound;p++)if(!comp[p]){primes.push(p);for(let i=p*p;i<=bound;i+=p)comp[i]=1;}
   function prime(n){if(n<2n)return false;for(const p of primes){const z=BigInt(p);if(z*z>n)return true;if(n%z===0n)return n===z;}
@@ -106,16 +106,54 @@ export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8) {
       }
     }
   }
-  visit(1n,0n,0,0,1,0,false,false);return out;
+  visit(1n,0n,0,0,1,0,false,false);
+  if(D===20){
+    out.large_middle_tests=0;out.large_middle_integer_roots=0;
+    // Any omitted nonterminal prime is at least 10^7. The whole decimal
+    // length forces exactly one preceding 2-digit block and one following
+    // 9-digit block. Both large exponents must be 1 by the numeric bound.
+    // Consequently the first prime is 3 or 7 and its exponent is one digit.
+    const y=10n**8n,A=100n*y;
+    for(const p0 of [3,7])if(firstLow<=p0&&p0<=firstHigh)for(let e=1;e<=9;e++){
+      const P=BigInt(p0)**BigInt(e),C=10n*BigInt(p0)+BigInt(e);
+      if(P<=100n*C||P>=10000n*(C+1n))continue;
+      const B=100n*C*y*y+10n*y+1n;
+      const limit=100000000n;
+      // q=(A*p+B)/(P*p−10). Its positive rational value decreases in p.
+      if(P*limit<=A)continue;
+      let lower=(B+10n*limit)/(P*limit-A)+1n;
+      if(lower<10000000n)lower=10000000n;
+      if(lower%2n===0n)lower++;
+      const K=P*B+10n*A;
+      for(let p=lower;p<limit;p+=2n){
+        const denom=P*p-10n;
+        if(p*denom>=A*p+B)break;
+        if(p%5n===0n)continue;
+        out.large_middle_tests++;
+        if(K%denom!==0n)continue;
+        const num=A*p+B;if(num%denom!==0n)continue;
+        const q=num/denom;if(!(p<q&&q<limit))throw Error("eight-digit crossing");
+        out.large_middle_integer_roots++;
+        if(prime(p)&&prime(q))record(P*p*q);
+      }
+    }
+  }
+  return out;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const record=JSON.parse(readFileSync(new URL("./exact-19.json",import.meta.url)));
-  const which=process.argv[2]===undefined?null:Number(process.argv[2]);
-  const parts=record.parts.filter(x=>which===null||x.firstLow===which);
+  const args=process.argv.slice(2);
+  const digits=args[0]==="--digits"?Number(args.splice(0,2)[1]):19;
+  assert(digits===19||digits===20);
+  const record=JSON.parse(readFileSync(new URL("./exact-"+digits+".json",import.meta.url)));
+  const low=args[0]===undefined?null:Number(args[0]);
+  const high=args[1]===undefined?null:Number(args[1]);
+  assert(args.length<=2);
+  const parts=(record.parts??record.rows).filter(x=>
+    (low===null||x.firstLow===low)&&(high===null||x.firstHigh===high));
   assert(parts.length>0);
   for(const row of parts){
-    const got=fixedDigits(row.digits,row.firstLow,row.firstHigh,row.threshold);
+    const got=fixedDigits(digits,row.firstLow,row.firstHigh,row.threshold);
     assert.deepEqual(got,row);
     console.log(JSON.stringify(got));
   }
