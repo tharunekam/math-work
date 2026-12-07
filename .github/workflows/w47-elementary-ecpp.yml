@@ -1,0 +1,95 @@
+name: Kernel-check elementary elliptic primality certificates on pinned Mathlib
+on:
+  push:
+    branches: [verification/w47-elementary-ecpp-20261207]
+    paths: ['.github/workflows/w47-elementary-ecpp.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { digits: 226, runner: ubuntu-26.04-arm }
+          - { digits: 318, runner: ubuntu-26.04 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8c492f232a83211af36a97f2159577bd3315b941
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/affine-primality/*
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the pinned toolchain
+        id: toolchain
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C ../evidence rev-parse HEAD)" = 8c492f232a83211af36a97f2159577bd3315b941
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/version.txt
+          git -C ../evidence rev-parse HEAD | tee ../results/evidence-commit.txt
+          lake exe cache get Mathlib > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build certificate source and check each theorem in dependency order
+        working-directory: formal
+        env:
+          DIGITS: ${{ matrix.digits }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/affine-primality"
+          cp "$root"/ElementaryEC{,Replay}.lean .
+          node "$root/generate-lean-links.js" "$root/strong-$DIGITS.json" . | tee ../results/generator.json
+          modules=(ElementaryEC ElementaryECReplay "Prime${DIGITS}Base")
+          for file in Prime"${DIGITS}"Step*.lean; do modules+=("${file%.lean}"); done
+          chmod 755 .
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          for name in "${modules[@]}"; do
+            sha256sum "$name.lean" >> ../results/inputs.sha256
+            printf 'lean -DwarningAsError=true -o %s.olean %s.lean\n' "$name" "$name" >> ../results/commands.txt
+            lean -DwarningAsError=true -o "$name.olean" "$name.lean" 2>&1 | tee -a ../results/checker.log
+          done
+          python3 - <<'PY'
+          import json, pathlib, re
+          r=json.loads(pathlib.Path("../results/generator.json").read_text())
+          sources=list(pathlib.Path().glob("Prime"+str(r["digits"])+"*.lean"))
+          sources+=[pathlib.Path("ElementaryEC.lean"),pathlib.Path("ElementaryECReplay.lean")]
+          for f in sources:
+              assert not re.search(r"\b(?:sorry|admit|axiom|native_decide|unsafe)\b",f.read_text()),f
+          pathlib.Path("AuditEC.lean").write_text("import "+r["finalModule"]+"\n#print axioms "+r["finalTheorem"]+"\n")
+          PY
+          echo 'lean AuditEC.lean' >> ../results/commands.txt
+          lean AuditEC.lean 2>&1 | tee ../results/axioms.log
+          python3 - <<'PY'
+          import re,pathlib
+          a=pathlib.Path("../results/axioms.log").read_text()
+          assert "depends on axioms" in a or "does not depend on any axioms" in a,a
+          for deps in re.findall(r"\[([^\]]*)\]",a,flags=re.S):
+              assert {d.strip() for d in deps.split(",") if d.strip()} <= {"propext","Quot.sound","Classical.choice"},a
+          PY
+          echo 0 > ../results/exit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: elementary-prime-${{ matrix.digits }}
+          path: results/
