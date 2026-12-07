@@ -1,0 +1,43 @@
+import json
+import hashlib
+from pathlib import Path
+import subprocess
+import tempfile
+import os
+import sys
+import shutil
+import re
+
+base=Path(sys.argv[1]).resolve()
+runner=base/"ten-site"
+out=Path(sys.argv[2]).resolve()
+out.mkdir(parents=True,exist_ok=True)
+tasks=["DoubleMatchingSelection","RareEdgeDeletion","MatchingEndpoints","TenSparseCore"]
+packet=base
+h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory() as loc:
+    tmp=Path(loc)
+    env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(tmp)]+[str(Path(p).resolve()) for p in os.environ.get("LEAN_PATH","").split(os.pathsep) if p]))
+    version=subprocess.check_output(["lean","--version"],encoding="utf-8").strip()
+    assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+    receipt={"lean":version,"modules":[]}
+    for name in tasks:
+        path=(runner if name=="TenSparseCore" else packet/"rare-deletions")/(name+".lean")
+        shutil.copy2(path,tmp/path.name)
+        command=["lean","-j1","-o",name+".olean",path.name]
+        proc=subprocess.run(command,cwd=tmp,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding="utf-8",errors="replace")
+        print(proc.stdout,flush=True)
+        (out/(name+".log")).write_text(proc.stdout,encoding="utf-8")
+        row={"module":name,"command":command,"source_sha256":h(path),"exit":proc.returncode,"log":proc.stdout}
+        if proc.returncode==0:row["object_sha256"]=h(tmp/(name+".olean"))
+        receipt["modules"].append(row)
+        (out/"kernel.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+        proc.check_returncode()
+        if re.search(r"\b(sorry|admit|native_decide|unsafe|axiom)\b",path.read_text(encoding="utf-8")):raise ValueError(name)
+        for th in re.findall(r"^#print axioms ([\w.]+)",path.read_text(encoding="utf-8"),re.M):
+            matches=[line for line in proc.stdout.splitlines() if "'"+th+"'" in line]
+            if len(matches)!=1 or "sorryAx" in matches[0]:raise ValueError((name,th,matches))
+            if "depends on axioms:" in matches[0]:
+                actual=set(re.findall(r"[\w.]+",matches[0].split("[",1)[1].split("]",1)[0]))
+                assert actual<={"Classical.choice","propext","Quot.sound"},matches[0]
+            else:assert "does not depend on any axioms" in matches[0],matches[0]
