@@ -1,5 +1,4 @@
 import BaseReflectionCapacity
-import RelativeMirrorRare
 import RelativeFieldGenerators
 
 namespace Erdos132.FixedBaseRelativeBudget
