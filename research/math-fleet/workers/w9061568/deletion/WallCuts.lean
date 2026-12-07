@@ -627,5 +627,99 @@ theorem antipodal_wall_distance {A : Finset Line} {x v : ℝ × ℝ}
     have bound := wall_walk_lower_bound path
     rwa [antipodal_disagreements reg] at bound
 
+
+/-- At a point lying only on l, every incident chamber is one of the
+two explicit sign patterns. The sign on l determines which one. -/
+theorem only_two_at_regular {A C : Finset Line} {l : Line} {x : ℝ × ℝ}
+    (hc : C ∈ chambers A) (hx : x ∈ closure {p | inReg A C p})
+    (regular : ∀ h ∈ A.erase l, evalL h x ≠ 0) :
+    C=pattern A l x true ∨ C=pattern A l x false := by
+  have weak := (closure_iff_weak hc).mp hx
+  have sub := Finset.mem_powerset.mp (Finset.mem_filter.mp hc).1
+  have other {h : Line} (hh : h ∈ A.erase l) : h∈C ↔ 0<evalL h x := by
+    have hw := weak h (Finset.mem_of_mem_erase hh)
+    have ne := regular h hh
+    by_cases hm : h∈C
+    · rw [sgnC_mem hm,one_mul] at hw
+      simpa [hm] using (lt_of_le_of_ne hw ne.symm)
+    · rw [sgnC_notMem hm,neg_one_mul] at hw
+      have no : ¬ 0<evalL h x := by linarith
+      simp [hm,no]
+  have eq (side : Bool) (on : (l∈C ↔ l∈pattern A l x side)) : C=pattern A l x side := by
+    ext h
+    by_cases same : h=l
+    · simpa [same] using on
+    by_cases ha : h∈A
+    · have hh := Finset.mem_erase.mpr ⟨same,ha⟩
+      exact (other hh).trans (mem_other hh x side).symm
+    · have cm : h∉C := fun hm => ha (sub hm)
+      cases side <;> simp [pattern,positiveOthers,ha,cm,same]
+  by_cases plus : l∈C
+  · exact Or.inl (eq true (by simp [pattern,plus]))
+  · exact Or.inr (eq false (by simp [pattern,positiveOthers,plus]))
+
+/-- With no interior intersection on a finite interval of l, the two
+chambers seen at an interior parameter contain the whole closed edge
+in their closures, including both possibly multiple endpoints. -/
+theorem entire_edge_in_closure {A : Finset Line} {l : Line}
+    (hl : l∈A) (hn : l.1≠0 ∨ l.2.1≠0)
+    (transverse : ∀ h∈A.erase l, crossL l h≠0)
+    {a t b : ℝ} (left : a<t) (right : t<b)
+    (outside : ∀ h∈A.erase l, interParam l h ≤ a ∨ b ≤ interParam l h)
+    (side : Bool) :
+    pattern A l (linePt l t) side ∈ chambers A ∧
+      ∀ u∈Set.Icc a b,
+        linePt l u ∈ closure {p | inReg A (pattern A l (linePt l t) side) p} := by
+  let C := pattern A l (linePt l t) side
+  have reg (h : Line) (hh : h∈A.erase l) : evalL h (linePt l t)≠0 := by
+    rw [evalL_linePt_eq_mul_sub (transverse h hh)]
+    apply mul_ne_zero _ (transverse h hh)
+    rcases outside h hh with low | high <;> linarith
+  have chamber := realized hl hn _ (evalL_linePt_self hn t) reg side
+  refine ⟨chamber,?_⟩
+  intro u hu
+  apply (closure_iff_weak chamber).mpr
+  intro h hm
+  by_cases same : h=l
+  · subst h
+    simp [evalL_linePt_self hn]
+  · have hh := Finset.mem_erase.mpr ⟨same,hm⟩
+    have good : 0 < sgnC C h * evalL h (linePt l t) :=
+      signed_positive (reg h hh) (mem_other hh _ side)
+    change 0 ≤ sgnC C h * evalL h (linePt l u)
+    have rearrange (v : ℝ) : sgnC C h * evalL h (linePt l v) =
+        (v-interParam l h)*(sgnC C h*crossL l h) := by
+      rw [evalL_linePt_eq_mul_sub (transverse h hh)]
+      ring
+    rw [rearrange] at good ⊢
+    obtain ⟨lo,hi⟩ := hu
+    rcases outside h hh with before | after
+    · have pos : 0 < t-interParam l h := by linarith
+      exact mul_nonneg (by linarith) (le_of_lt (pos_of_mul_pos_right good pos.le))
+    · have neg : t-interParam l h < 0 := by linarith
+      rcases mul_pos_iff.mp good with impossible | both
+      · linarith [impossible.1]
+      · exact mul_nonneg_of_nonpos_of_nonpos (by linarith) both.2.le
+
+theorem exact_edge_chambers {A : Finset Line} {l : Line}
+    (hl : l∈A) (hn : l.1≠0 ∨ l.2.1≠0)
+    (transverse : ∀ h∈A.erase l, crossL l h≠0)
+    {a t b : ℝ} (left : a<t) (right : t<b)
+    (outside : ∀ h∈A.erase l, interParam l h ≤ a ∨ b ≤ interParam l h) :
+    (chambers A).filter (fun C => ∀ u∈Set.Icc a b, linePt l u ∈ closure {p | inReg A C p}) =
+      {pattern A l (linePt l t) true, pattern A l (linePt l t) false} := by
+  ext C
+  simp only [Finset.mem_filter,Finset.mem_insert,Finset.mem_singleton]
+  constructor
+  · rintro ⟨hc,edge⟩
+    apply only_two_at_regular (l:=l) hc (edge t ⟨left.le,right.le⟩)
+    intro h hh
+    rw [evalL_linePt_eq_mul_sub (transverse h hh)]
+    apply mul_ne_zero _ (transverse h hh)
+    rcases outside h hh with low | high <;> linarith
+  · rintro (rfl | rfl)
+    · exact entire_edge_in_closure hl hn transverse left right outside true
+    · exact entire_edge_in_closure hl hn transverse left right outside false
+
 end
 end OMA.P_Erdos101_erdos_101_R22_H1.WallCuts
