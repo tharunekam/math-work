@@ -1,7 +1,8 @@
 import {readFileSync} from "node:fs";
-import * as machine from "./fused-machine-reference.mjs";
+import * as fused from "./fused-machine-reference.mjs";
+import * as fixed from "./fixed-machine-reference.mjs";
 
-function verifyTransport(source,rows,api){
+function verifyTransport(source,rows,api,expectedHeavy){
   const mod=1n<<29n, mask=(1n<<39n)-1n, tables=new Map(), ranks=new Map();
   const pattern=/private def d(\d+) \(j : ℕ\) : ℕ :=\n  \(0x([0-9a-f]+) >>> \(39\*j\)\) % 549755813888/g;
   for(const match of source.matchAll(pattern))tables.set(Number(match[1]),BigInt('0x'+match[2]));
@@ -19,9 +20,16 @@ function verifyTransport(source,rows,api){
     if((bits>>BigInt(39*a))!==0n)throw Error('unreachable encoded data');
     if(api.terminalValue(x,0)-loss+(a+5)-1!==r)throw Error('bad output rank '+x);
   }
-  if(tables.size!==73 || heavy!==4120)throw Error('incomplete tables');
+  if(tables.size!==73 || heavy!==expectedHeavy)throw Error('incomplete tables');
   return {large_ranks:tables.size,heavy_cells:heavy,implicit_cells:implicit,total_fused_heavy_steps:total,max_fused_steps_per_child:max,status:'PASS'};
 }
 
-const read=name=>readFileSync(new URL(name,import.meta.url),"utf8");
-console.log(JSON.stringify(verifyTransport(read("../legendre/SolutionCells.lean"),JSON.parse(read("../search/witnesses.json")),machine),null,2));
+const args = process.argv.slice(2);
+if (!(args.length === 0 || (args.length === 1 && args[0] === "--fixed"))) {
+  throw Error("usage: node verify-cell-transport.mjs [--fixed]");
+}
+const fourPrimes = args.length === 1;
+const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
+const source = read(fourPrimes ? "../legendre/SolutionFixed.lean" : "../legendre/SolutionCells.lean");
+const rows = JSON.parse(read("../search/witnesses.json"));
+console.log(JSON.stringify(verifyTransport(source, rows, fourPrimes ? fixed : fused, fourPrimes ? 3828 : 4120), null, 2));
