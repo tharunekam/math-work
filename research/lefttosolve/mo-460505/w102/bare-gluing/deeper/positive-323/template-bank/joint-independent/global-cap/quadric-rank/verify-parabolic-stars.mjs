@@ -1,0 +1,50 @@
+// Independent original-coordinate replay on the entire 155,376-star domain.
+// With the standard form x*z + y.y in seven coordinates, a normalized affine
+// point is (-y.y,1,y). Its 243 possible y-labels are the ambient affine domain.
+// Reproduction: node verify-parabolic-stars.mjs
+function rrefPolar(n,sign){
+ const size=3**n,POW=Array.from({length:n},(_,i)=>3**i),digits=Array.from({length:size},(_,x)=>POW.map(p=>(x/p|0)%3)),ng=digits.map(v=>v.reduce((k,x,i)=>k+(3-x)%3*POW[i],0)),q=digits.map(v=>v.reduce((k,x,i)=>k+x*x*(i===n-1?sign:1),0)%3),repr=x=>Math.min(x,ng[x]),orth=(a,b)=>digits[a].reduce((k,x,i)=>k+x*digits[b][i]*(i===n-1?sign:1),0)%3===0;
+ const U=[[],[],[],[]];for(let k=1;k<=Math.min(n,3);k++){const rows=Array(k).fill(0),piv=[];
+ function choose(j,low){if(j<k){for(let p=low;p<=n-(k-j);p++){piv.push(p);choose(j+1,p+1);piv.pop();}return;}
+ let gener=Array.from({length:k},(_,r)=>{let A=[POW[piv[r]]];for(let c=piv[r]+1;c<n;c++)if(!piv.includes(c))A=A.flatMap(t=>[t,t+POW[c],t+2*POW[c]]);return A.filter(t=>!q[t]);});
+ function visit(r){if(r===k){U[k].push(rows.slice());return;}for(let v of gener[r]){let ok=true;for(let s=0;s<r;s++)if(!orth(v,rows[s])){ok=false;break;}if(ok){rows[r]=v;visit(r+1);}}}visit(0);}
+ choose(0,0);}
+ function points(basis){let k=basis.length,out=[];for(let x=1;x<3**k;x++){let co=Array.from({length:k},(_,i)=>(x/3**i|0)%3);if(co.find(t=>t)!==1)continue;
+ let pp=0;for(let j=0;j<n;j++){let v=0;for(let i=0;i<k;i++)v+=co[i]*digits[basis[i]][j];pp+=(v%3)*POW[j];}out.push(repr(pp));}return out;}
+ const hit=new Map(U[1].map(b=>[repr(b[0]),[0,0]])),lineByPair=new Map,through=[];
+ U[2].forEach((basis,i)=>{const A=points(basis);for(let a of A){hit.get(a)[0]++;for(let b of A)if(a<b)lineByPair.set(a*size+b,i);}through[i]=0;});
+ for(let basis of U[3]){let A=points(basis),edges=new Set;for(let a of A){hit.get(a)[1]++;for(let b of A)if(a<b){let l=lineByPair.get(a*size+b);if(l===undefined)throw Error('missing isotropic line');edges.add(l);}}if(edges.size!==13)throw Error('local projective plane');for(let k of edges)through[k]++;}
+ function count(T){let freq={};for(let x of T)freq[x]=1+(freq[x]||0);return freq;}
+ return {points:U[1].map(b=>repr(b[0])),lines:U[2].map(b=>points(b)),planes:U[3].map(b=>points(b))};
+}
+function q4classification(S){let n=5,N=243,d=Array.from({length:N},(_,x)=>Array.from({length:n},(_,i)=>Math.floor(x/3**i)%3)),dot=(a,b)=>d[a].reduce((s,z,i)=>s+z*d[b][i],0)%3,neg=x=>d[x].reduce((s,z,i)=>s+((3-z)%3)*3**i,0),points=S.points.slice().sort((a,b)=>a-b),li=S.lines.map(ls=>ls.map(x=>points.indexOf(x))),H=[],sol=[];for(let a=1;a<N;a++)if(a<neg(a)){let sect=points.flatMap((p,i)=>dot(a,p)?[]:[i]);if(sect.length===10)H.push([a,sect]);}const candidates=points.map((_,i)=>[i,...new Set(li.filter(l=>l.includes(i)).flat())]),L=li.map(l=>l.toSorted((a,b)=>a-b)),sel=[],block=new Uint8Array(points.length),count=[0];function dfs(){count[0]++;let best;for(const l of L){if(l.some(x=>sel.includes(x)))continue;let f=l.filter(x=>!block[x]);if(!f.length)return;if(!best||f.length<best.length)best=f;}if(!best){sol.push([...sel].sort((a,b)=>a-b));return;}for(const x of best){sel.push(x);for(const y of candidates[x])block[y]++;dfs();for(const y of candidates[x])block[y]--;sel.pop();}}dfs();let hh=new Set(H.map(x=>x[1].join())),ss=new Set(sol.map(x=>x.join()));if(hh.size!==ss.size||[...ss].some(x=>!hh.has(x)))throw Error('mismatch');return{ovoid_count:ss.size,all_are_elliptic_sections:true,search_nodes:count[0],normal:H[0][0],ovoid:H[0][1].map(i=>points[i]),all_normals:H.map(x=>x[0]),S:{points,lines:S.lines}};}
+function starEquations(local){const P=local.S.points.filter(p=>!local.ovoid.includes(p)),F=[],N=P.length;for(let l of local.S.lines){let T=l.filter(x=>P.includes(x));if(T.length!==3)throw Error('ovoid');let weights;for(let u of [1,2])for(let v of [1,2]){if([0,1,2,3,4].every(j=>([1,u,v].reduce((s,c,k)=>s+c*(T[k]/3**j|0),0))%3===0))weights=[1,u,v];}if(!weights)throw Error('linear');F.push(P.map(p=>T.includes(p)?weights[T.indexOf(p)]:0));}let piv=[],ind=[];for(let i=0;i<F.length;i++){let v=F[i].slice();for(let [a,w]of piv){let c=v[a];for(let k=0;k<N;k++)v[k]=(v[k]-c*w[k]+6)%3;}let a=v.findIndex(x=>x);if(a!==-1){let b=v[a];v=v.map(x=>x*b%3);piv.push([a,v]);ind.push(i);}}let mats=ind.map((i,j)=>F[i].concat(ind.map((_,k)=>j===k?1:0))),pp=[];for(let i=0;i<mats.length;i++){let v=mats[i];for(let [a,w]of pp){let c=v[a];for(let k=0;k<v.length;k++)v[k]=(v[k]-c*w[k]+6)%3;}let a=v.slice(0,N).findIndex(x=>x),t=v[a];pp.push([a,v.map(x=>t*x%3)]);}let dep=[];for(let i=0;i<F.length;i++)if(!ind.includes(i)){let v=F[i].concat(ind.map(()=>0));for(let [a,w]of pp){let c=v[a];for(let k=0;k<v.length;k++)v[k]=(v[k]-c*w[k]+6)%3;}if(v.slice(0,N).some(x=>x))throw Error('span');dep.push([i,v.slice(N).map(x=>(3-x)%3)]);}return{points:P,rows:F,ind,dep,independent_equations:ind.length,nullity:N-ind.length};}
+
+function parabolicHeights(eq){let r=eq.ind.length,L=r>>1,R=r-L,h=[];function half(n,off){let res=[];for(let mask=0;mask<2**n;mask++){let a=[0,0,0];for(let j=0;j<eq.dep.length;j++){let u=0,w=eq.dep[j][1];for(let i=0;i<n;i++)u+=w[i+off]*(1+((mask>>i)&1));u%=3;a[u]|=1<<j;}res.push(a);}return res;}let A=half(L,0),B=half(R,L);for(let a=0;a<A.length;a++){let [v0,v1,v2]=A[a];for(let b=0;b<B.length;b++){let u=B[b];if(!(v0&u[0])&&!(v1&u[2])&&!(v2&u[1]))h.push(a+b*2**L);}}return h;}
+function directResidues(local,P){
+ const N=2187,dim=7,pow=[1,3,9,27,81,243,729],d=Array.from({length:N},(_,x)=>pow.map(p=>(Math.floor(x/p)%3))),ng=d.map(a=>a.reduce((u,v,i)=>u+pow[i]*((3-v)%3),0)),rep=x=>Math.min(x,ng[x]),plus=(x,y)=>d[x].reduce((u,v,i)=>u+pow[i]*((v+d[y][i])%3),0),dot=(x,y)=>d[x].reduce((u,v,i)=>u+v*d[y][i],0)%3;
+ let q=new Set;for(let x=1;x<N;x++)if(x===rep(x)){let a=d[x];if((a[0]*a[1]+a.slice(2).reduce((u,v)=>u+v*v,0))%3===0)q.add(x);}
+ const full=[...q],s=1,H=new Set(full.filter(x=>d[x][1]===0)),aff=new Map;for(let y=0;y<243;y++){let yin=y*9,yy=dot(yin,yin),a=rep(3+9*y+(3-yy)%3);if(!q.has(a))throw Error('affine flag');aff.set(a,y);}
+ const dirs=P.map(r=>[0,1,2].map(h=>rep(h+9*r))),lookup=Array.from({length:N},()=>null);for(let [i,col]of dirs.entries())for(let h=0;h<3;h++)lookup[col[h]]=[i,h];const cache=[];
+ for(let [i,C]of dirs.entries())for(let h=0;h<3;h++){let t=C[h],lines=new Map;for(let p of full)if(p!==t){let a=rep(plus(t,p)),b=rep(plus(t,ng[p]));if(!q.has(a)||!q.has(b))continue;let ls=[p,a,b].sort((x,y)=>x-y);lines.set(ls.join(),ls);}
+ if(lines.size!==40)throw Error('local singular axes');let ls=[...lines.values()].sort((x,y)=>(H.has(x[0])?-1:1)-(H.has(y[0])?-1:1)||x[0]-y[0]),tang=ls.filter(v=>v.every(p=>H.has(p))),outside=ls.slice(tang.length);if(tang.length!==13||outside.some(v=>v.some(p=>!aff.has(p))))throw Error('point slice');
+ let out=new Map;for(let l=1;l<N;l++)if(l===rep(l)&&dot(l,t)===0){let zeros=ls.map((v,j)=>dot(l,v[0])===0?j:-1).filter(j=>j>=0);if(zeros.length!==10)continue;let key=zeros.join();if(!out.has(key))out.set(key,zeros);}if(out.size!==36)throw Error('all tangent ovoids');let localIndex={},block=(1<<13)-1;for(let z of out.values()){let m=0,neg=[];for(let j of z)if(j<13)m|=1<<j;else neg.push(...ls[j].map(p=>aff.get(p)));if(m&(1<<tang.findIndex(x=>x.includes(s))))continue;if(localIndex[m])throw Error('nonunique extendible local hyperplane');localIndex[m]=neg;}
+ let table=tang.map(v=>v.map(p=>p===s?[-1,0]:lookup[p]).filter(x=>x!==null));cache.push({id:i,h,lines:table,extend:localIndex});}
+ return cache;
+}
+function wideRecheck(E,validSigs,look){
+ let n=E.points.length,rank=E.ind.length;const eq=[];for(let i=0;i<rank;i++)eq.push(E.rows[E.ind[i]].concat(Array.from({length:rank+1},(_,j)=>Number(i===j))));
+ const digit=(v,j)=>Math.floor(v/3**j)%3;
+ let span=[];for(let k=0;k<n;k++){let r=Array.from({length:5},(_,j)=>digit(E.points[k],j));for(let [p,w]of span){let c=r[p];for(let j=0;j<5;j++)r[j]=(r[j]+(3-c)*w[j])%3;}let p=r.findIndex(x=>x);if(p!==-1){let c=r[p];span.push([p,r.map(a=>c*a%3)]);eq.push(Array.from({length:n+rank+1},(_,i)=>Number(i===k)));}}if(span.length!==5)throw Error('linear shear rank');let G=[];function insert(v){v=v.slice();for(let [p,h]of G){let c=v[p];for(let j=0;j<v.length;j++)v[j]=(v[j]+(3-c)*h[j])%3;}let p=v.slice(0,n).findIndex(x=>x);if(p===-1)throw Error('inconsistent solve');let c=v[p];G.push([p,v.map(a=>c*a%3)]);}
+ for(let v of eq)insert(v);if(G.length!==29)throw Error('remaining nonlinear gauge');let p=0;while(G.some(q=>q[0]===p))p++;let last=Array(n+rank+1).fill(0);last[p]=1;last[n+rank]=1;insert(last);
+ for(let i=G.length-1;i>=0;i--){let [p,w]=G[i];for(let j=0;j<i;j++){let v=G[j][1],c=v[p];for(let k=0;k<v.length;k++)v[k]=(v[k]+(3-c)*w[k])%3;}}
+ let linear=Array(n);for(let [p,v] of G)linear[p]=v.slice(n);let accepted=[],stars=0,firstMiss={};for(let mask of validSigs){let value=linear.map(w=>{let x=0;for(let k=0;k<rank;k++)x+=w[k]*(1+(mask>>k&1));return x%3;});for(let u=0;u<3;u++){stars++;let h=value.map((a,i)=>(a+u*linear[i][rank])%3),absent=new Set,ok=true;for(let i=0;i<n;i++){let d=look[3*i+h[i]],mask=0;for(let j=0;j<d.lines.length;j++){let had=false;for(let [k,v] of d.lines[j])if(k<0||h[k]===v){had=true;break;}if(!had)mask|=1<<j;}let forbidden=d.extend[mask];if(!forbidden){firstMiss[i]=1+(firstMiss[i]||0);ok=false;break;}for(let y of forbidden)absent.add(y);}if(ok)accepted.push([mask,u,243-absent.size]);}}
+ return {independent_linear_slope_rows:rank,first_sweep_nonzero_signatures:validSigs.length,tangent_star_choices:stars,missing_projective_tangent:firstMiss,feasible_local_tangents:accepted.length,ceiling_histogram:accepted.reduce((o,r)=>(o[r[2]]=(o[r[2]]||0)+1,o),{}),physical_cases:accepted};}
+const quotient=q4classification(rrefPolar(5,1));
+const eq=starEquations(quotient);
+const signatures=parabolicHeights(eq);
+const fullResidues=directResidues(quotient,eq.points);
+const answer=wideRecheck(eq,signatures,fullResidues);
+if(answer.tangent_star_choices!==155376 || answer.feasible_local_tangents!==342 ||
+   JSON.stringify(answer.ceiling_histogram)!=='{"60":90,"65":180,"72":72}')throw Error('parabolic witness mismatch');
+console.log(JSON.stringify(answer));
