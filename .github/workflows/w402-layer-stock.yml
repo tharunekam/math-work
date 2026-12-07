@@ -40,6 +40,12 @@ jobs:
             research/lefttosolve/oeis-a271648/checker
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          path: repairs
+          ref: bf3fb2209c6230008573a35f1727ed0e035c4b82
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/shared-mask-repair/segmented
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           repository: lefttosolve2/open-math-agents
           ref: 5f302851fdad06232e043f894cce5cc07b09bb80
           path: canonical
@@ -56,7 +62,7 @@ jobs:
           path: formal
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           persist-credentials: false
-      - name: Commit and lint only the signed ancestors and the 338714-byte repaired source
+      - name: Commit and lint only the signed ancestors and the 338847-byte repaired source
         run: python3 -I harness/research/math-fleet/workers/w402/checker/layer-stock/prepare.py
       - name: Install pinned Lean and restore locked Mathlib
         shell: bash

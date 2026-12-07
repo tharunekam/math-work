@@ -10,6 +10,7 @@ ROOT = Path.cwd()
 AREA = Path(__file__).resolve().parent
 CONTRACT = json.loads((AREA / "inputs.json").read_bytes())
 WORK = ROOT / "evidence/research/math-fleet/workers/w402"
+REPAIRS = ROOT / "repairs/research/math-fleet/workers/w402"
 RESULT = ROOT / "result"
 FORMAL = ROOT / "formal"
 
@@ -31,7 +32,9 @@ def main():
     check(["node", WORK / "seeded-d4/layers/replay.mjs"])
     check(["node", WORK / "seeded-d4/layers/assemble.mjs"])
     check(["node", WORK / "unseeded-pair/memo/positive-subgraphs/shared-mask-repair/reproduce.mjs"])
+    check(["node", REPAIRS / "unseeded-pair/memo/positive-subgraphs/shared-mask-repair/segmented/reproduce.mjs", WORK])
     frozen = [("harness", os.environ["GITHUB_SHA"]), ("evidence", CONTRACT["worker"]),
+              ("repairs", CONTRACT["repair_commit"]),
               ("canonical", CONTRACT["base"]), ("formal", CONTRACT["formal"])]
     for checkout, expected in frozen:
         if git(ROOT / checkout, "rev-parse", "HEAD") != expected:
@@ -51,7 +54,7 @@ def main():
         found = git(canonical, "ls-tree", "HEAD", "--", path)
         if found and (path == CONTRACT["files"][target]["path"] or row["blob"] not in found):
             raise ValueError("conflicting occupied canonical path: " + path)
-        raw = (WORK / row["source"]).read_bytes()
+        raw = ((REPAIRS if path == CONTRACT["files"][target]["path"] else WORK) / row["source"]).read_bytes()
         if (sha256(raw).hexdigest() != row["sha256"] or len(raw) != row.get("bytes", len(raw)) or len(raw) > 524288
                 or sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != row["blob"]):
             raise ValueError("source bytes differ for " + path)
@@ -85,7 +88,7 @@ def main():
             raise ValueError("clean tree source differs: " + row["path"])
     save("clean-tree.json", CONTRACT | {"commit":object_id, "tree":tree})
     leaf = CONTRACT["files"]["Leaf"]
-    if (WORK / leaf["source"]).read_bytes() != (canonical / leaf["path"]).read_bytes():
+    if (REPAIRS / leaf["source"]).read_bytes() != (canonical / leaf["path"]).read_bytes():
         raise ValueError("reconstructed upstream proof differs")
     print(json.dumps({"commit": object_id, "tree": tree, "source": leaf}), flush=True)
 
