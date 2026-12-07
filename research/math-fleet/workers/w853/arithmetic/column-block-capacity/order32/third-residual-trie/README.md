@@ -1,0 +1,5 @@
+# Order 32 disjoint certificate update
+
+Run `node trie-splice.cjs` to compare two exact energy calculations coefficient by coefficient at even energies 0 through 184. Run `node verify-new.cjs` to reproduce the original four-block support bounds, directed Gibbs tests and terminal certificates for every listed prefix. A comma-separated prefix argument selects one row. Run `node verify-cylinders.cjs`, `node energy-four/verify.cjs`, and the order-two verifier under `energy-four/energy-two/` for the supplementary certificates. Previous full endpoints and original matrix inputs are embedded in the named subdirectories. The analytical high-energy cutoff enters at 186.
+
+The exact low-energy count has 368741399043375334 strict configurations, one identity and 656007271099632507 unresolved configurations. All energies together have 8222838654177922161718291780367492 certified strict configurations. The order remains open. Original-price receipts for the latest 11 prefixes are named by their fixed prefix.

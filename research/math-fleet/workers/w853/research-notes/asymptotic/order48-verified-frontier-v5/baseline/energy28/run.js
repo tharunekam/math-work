@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('node:assert/strict');
+const src=require('./source/high/run'),base=require('./source/high/order48').open(src.originals()),inputs=require('./source/production/inputs.json'),G=require('./graph').instantiate(base,src.originals(),inputs,28);
+if(process.argv.includes('--full-inputs'))assert.deepEqual(base.inputs(),inputs);
+const scalar=G.scalar();assert.deepEqual(scalar,require('./scalar.json'));
+const planes=G.standard([[],[1,3],[1,4]]);assert.deepEqual(planes,require('./planes.json'));
+const out=G.search(scalar,planes,15000);assert.deepEqual(out,require('./terminal.json'));
+const c=G.close(out.words);assert.deepEqual(c,require('./closure.json'));assert.ok(c.covered&&BigInt(c.minimum)>0n);
+console.log(JSON.stringify({n:48,L:28,cells:scalar.cuts.length,planes:planes.length,terminals:out.words.length,minimum:c.minimum,complete:true}));
