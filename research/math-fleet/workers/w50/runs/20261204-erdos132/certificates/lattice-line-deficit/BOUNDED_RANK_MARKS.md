@@ -21,6 +21,12 @@ In particular a fixed positive density of arbitrary collinear points has the sha
 
 A stronger version retains the full old spectrum. Put \(\ell=(|B-B|-1)/2\). If \(\ell\le Cn\) and \(|B-B|\le K j\), for fixed \(C,K\) one obtains \(R\ge\ell-O_{C,K}(n^{1/2+o(1)})\). Indeed it suffices to consider \(R<\ell\), so \(Z\le(C+1/2)n\). For \(j\ge c_C\sqrt{Hn}\), (2) and (3) below give \(g=O_C(n/j)\) and \(P=O_C(\sqrt{Hn})\). For smaller \(j\), use \(\ell\le Kj/2\). Thus any fixed positive-density line supplies \(R\ge(1-o_\delta(1))\ell\), uniformly over the line set. For \(\ell\le Cn\) use \(|B-B|\le(2C+1)n\) and \(j\ge\delta n\). For \(\ell>Cn\), the global pair budget permits fewer than \(n/2\) frequent distances, giving \(R\ge(1-1/(2C))\ell\). Let \(C\) grow after fixing the desired relative error.
 
+When \(R<j-1\) and \(j>4\sqrt{Hn}\), the number \(P\) of frequent old lengths actually satisfies
+\[
+             P\le\min\{4\sqrt{Hn},\,128H(n/j)^2\}.
+\]
+Every positive horizontal distance has fewer than \(n\) horizontal edges in the entire configuration, by orienting edges rightward. Every frequent old length must therefore occur at two distinct heights. Each pair of parts at different heights supplies at most \(H\) such length values, by the factorization below. It follows that \(P\le H\binom{s}{2}<128H(n/j)^2\). For fixed-density marks and \(D=O(n)\), this counts all frequent old lengths by \(n^{o(1)}\). The earlier W50 paper already proves the sharper noncollinear fixed-density two-palette conclusion \(R\ge\lfloor 3j/2\rfloor-n^{o(1)}\), including the sharp order of its error. The component proof here reaches structured sublinear marks and tracks the entire old difference set. [Earlier W50 dense-line result](../../notes/sharp-rare-distances-from-a-dense-line.md)
+
 ## Factorization input
 
 For two translates of rank-at-most-\(r\) real progressions of coefficient width \(J\), and any fixed nonzero real number \(w\), the number of ordered pairs of factor values \(xy=w\) is at most \(H\), enlarging \(C_r\) if necessary. Mei-Chu Chang proves this for complex generators, unrelated translations and possibly nonproper progressions. The estimate counts distinct factor values, which is exactly what the two injections below require. [Chang, Proposition 3, Remark 1 and equation (3.3)](https://math.ucr.edu/~mcc/paper/110%20Factor.pdf)
