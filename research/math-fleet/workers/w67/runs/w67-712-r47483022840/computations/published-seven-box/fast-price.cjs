@@ -64,7 +64,7 @@ function scorer(cert){
       if(s===1)parts[3]+=72n*v;else if(s===3)parts[g.type===0?4:5]+=8n*v;else if(s===4)parts[1]+=2n*v;
       else per5.set(g.type,(per5.get(g.type)||0n)+2n*v);
     }
-    let total=parts.reduce((a,b)=>a+b,0n);for(const v of per5.values())total+=v;return {parts,per5,total};
+    let total=parts.reduce((a,b)=>a+b,0n);for(const v of per5.values())total+=v;return {parts,per5,total,edges:ec,p0,p1};
   };
 }
 module.exports={scorer};
