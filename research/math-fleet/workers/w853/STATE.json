@@ -17,9 +17,9 @@
   },
   "claimed_scope": "Full root. The remaining assertion compares the natural Toeplitz band order to every legal permutation at every dimension. The canonical R1 supplies the prime congruence.",
   "targets_excluded": [
-    "Previously exhausted all legal orders n ≤ 10",
+    "Previously exhausted all legal orders n \u2264 10",
     "Prime congruence already proved by predecessors",
-    "Middle reversal for all n ≥ 5 already handled"
+    "Middle reversal for all n \u2265 5 already handled"
   ],
   "fleet_lease": {
     "head": "cb9625564064e7a3935e9e1a7c2a47a16cbff8ad",
@@ -113,14 +113,14 @@
   ],
   "linear_width": {
     "paper": "proofs/positive-fraction-outer-bands.md",
-    "condition": "8192 K ≤ n",
+    "condition": "8192 K \u2264 n",
     "scope": "all permutations supported on the K farthest distance bands",
     "strict": "every nonidentity band permutation in that range",
     "review": "Independent check of insertion uniqueness, cofactor estimates and rearrangement envelope; paper only."
   },
   "outer_two": {
     "proof": "proofs/outer-two-discrete-and-transfer.md",
-    "range": "all n≥3",
+    "range": "all n\u22653",
     "independent_argument": "proofs/outer-two-derivative.md",
     "calibration": "arithmetic/distance-minor-receipt.json"
   },
@@ -218,7 +218,7 @@
       "proofs/toeplitz-rearrangement-capacity.md",
       "proofs/global-permanent-mean-square-restriction.md"
     ],
-    "inequality": "per(A_f)/per(D) ≥ 20^(−20/19) exp(3Σ(f(d)−d)²/(64n²)) for n ≥ 8",
+    "inequality": "per(A_f)/per(D) \u2265 20^(\u221220/19) exp(3\u03a3(f(d)\u2212d)\u00b2/(64n\u00b2)) for n \u2265 8",
     "verification": "paper proofs; general minimum remains unresolved",
     "natural_radial_majorant": {
       "thresholds": [
@@ -288,7 +288,7 @@
       "sha256": "173b2a194228d154b9f23a3c030dce77d11a549c16d9fb82e3c27d4ec72bc761",
       "goal": "ToeplitzJensenExpected.lean",
       "goal_sha256": "df6f12ac9ec92ee60197a08dadb43750d5ec80b4d7bc5f0ccc5f00e5223b0fb8",
-      "scope": "The normalized natural derangement mean of the log likelihood ratio is nonnegative ⇒ the precise registered integer permanent inequality.",
+      "scope": "The normalized natural derangement mean of the log likelihood ratio is nonnegative \u21d2 the precise registered integer permanent inequality.",
       "run": 47626869786
     },
     "run": 47621181937,
@@ -877,8 +877,8 @@
     "scope": "All n, paper proof"
   },
   "inner_swap_high_coefficients": {
-    "scope": "In every dimension, the nine top coefficients (r=0 through 8) of per(B+x E_1)−per(B+x E_2) are nonnegative, with B(1)=B(2)=1 and the other bands natural.",
-    "mechanism": "On each residue modulo four the r-th coefficient from the top is eventually polynomial of degree ≤3r. All 36 lists of Newton coefficients and their finite exceptions verified by exact recurrence.",
+    "scope": "In every dimension, the nine top coefficients (r=0 through 8) of per(B+x E_1)\u2212per(B+x E_2) are nonnegative, with B(1)=B(2)=1 and the other bands natural.",
+    "mechanism": "On each residue modulo four the r-th coefficient from the top is eventually polynomial of degree \u22643r. All 36 lists of Newton coefficients and their finite exceptions verified by exact recurrence.",
     "receipt": "arithmetic/high-band-rook-receipt.json",
     "replay": "node high-band-rook-verify.js",
     "root_claimed": false,
@@ -895,12 +895,12 @@
         3,
         109
       ],
-      "scope": "Strict first-two exchange throughout n≥3 by joining this finite calculation to the all-large-dimension proof."
+      "scope": "Strict first-two exchange throughout n\u22653 by joining this finite calculation to the all-large-dimension proof."
     }
   },
   "inner_swap_sparse_long": {
     "paper": "arithmetic/sparse-long-edges/sparse-long-edges.md",
-    "scope": "The total weight contributed by permutations using exactly r edges of length at least three is at least the natural-sector weight after the innermost transposition whenever 0≤r≤max(4,floor(n/2048)). The unrestricted sum remains open."
+    "scope": "The total weight contributed by permutations using exactly r edges of length at least three is at least the natural-sector weight after the innermost transposition whenever 0\u2264r\u2264max(4,floor(n/2048)). The unrestricted sum remains open."
   },
   "linear_convex_hull": {
     "manuscript": "research-notes/asymptotic/linear-convex-band-hull.md",
@@ -919,7 +919,7 @@
     "sharper_proof": "research-notes/asymptotic/sharper-effective-cutoff.md",
     "sharper_review": "research-notes/asymptotic/sharper-cutoff-independent-review.md",
     "constant_ledger": "research-notes/asymptotic/sharper-cutoff-constant-ledger.json",
-    "scope": "All band permutations satisfy the logarithmic gap L/(256n²) at n≥3000. Unrestricted orders 21 through 2999 remain open.",
+    "scope": "All band permutations satisfy the logarithmic gap L/(256n\u00b2) at n\u22653000. Unrestricted orders 21 through 2999 remain open.",
     "best_endpoint": "3000",
     "best_gap": "L/(256n^2)",
     "best_proof": "research-notes/asymptotic/cutoff-3000.md",
@@ -931,11 +931,11 @@
     "natural_profile": {
       "source": "research-notes/asymptotic/natural-profile/proof.md",
       "receipt": "research-notes/asymptotic/natural-profile/receipt.json",
-      "scope": "1.06 < n u_i < 2.57 and minimum stochastic row overlap > 0.38 for n≥32768.",
+      "scope": "1.06 < n u_i < 2.57 and minimum stochastic row overlap > 0.38 for n\u226532768.",
       "frobenius": {
         "paper": "research-notes/asymptotic/natural-profile/frobenius.md",
         "constants": "research-notes/asymptotic/natural-profile/frobenius-constants.json",
-        "conclusion": "tr(B²)<.36; per(S0)/(n!/n^n)<1.28 for n≥131072, covering L≥6n²."
+        "conclusion": "tr(B\u00b2)<.36; per(S0)/(n!/n^n)<1.28 for n\u2265131072, covering L\u22656n\u00b2."
       },
       "small_order_profile": {
         "paper": "research-notes/asymptotic/natural-profile/small-grid.md",
@@ -952,18 +952,18 @@
       "large_displacement_3000": {
         "paper": "research-notes/asymptotic/natural-profile/large-displacement-3000.md",
         "replay": "research-notes/asymptotic/natural-profile/large-displacement-3000.json",
-        "scope": "L≥6n² for every n≥3000; relative natural permanent strictly below 1.29."
+        "scope": "L\u22656n\u00b2 for every n\u22653000; relative natural permanent strictly below 1.29."
       }
     },
     "capacity_at_024": {
       "paper": "research-notes/asymptotic/capacity-displacement-024.md",
       "cutoff": 3000,
-      "displacement": "L≥0.24n²",
+      "displacement": "L\u22650.24n\u00b2",
       "receipt": "research-notes/asymptotic/capacity-displacement-024.json"
     },
     "uniform_scale": {
       "paper": "research-notes/asymptotic/global-minimum-scale.md",
-      "scope": "n min u > .317 for every band permutation in every order n≥1000.",
+      "scope": "n min u > .317 for every band permutation in every order n\u22651000.",
       "receipt": "research-notes/asymptotic/global-minimum-scale.json"
     },
     "cutoff_220": {
@@ -971,7 +971,7 @@
       "arithmetic_receipt": "research-notes/asymptotic/cutoff-220.json",
       "small_cells": 314,
       "medium_cells": 144,
-      "statement": "Per(A)/Per(D) ≥ exp(q/256) throughout orders 220–259, completing the paper comparison for n≥220.",
+      "statement": "Per(A)/Per(D) \u2265 exp(q/256) throughout orders 220\u2013259, completing the paper comparison for n\u2265220.",
       "finite_gap": [
         22,
         219
@@ -1008,7 +1008,7 @@
     "scope": "Exact positive-weight marked gap identity for the natural cofactors. The four-block component at order 8 has the opposite adjacent slope to the sum.",
     "exact_first_gap": {
       "manuscript": "proofs/path-midpoint-cofactors.md",
-      "claim": "The first natural band cofactor sum exceeds the second at every n≥3. A local midpoint identity represents the difference as a nonnegative exterior partition coefficient plus endpoints.",
+      "claim": "The first natural band cofactor sum exceeds the second at every n\u22653. A local midpoint identity represents the difference as a nonnegative exterior partition coefficient plus endpoints.",
       "tested_triples": 78,
       "program": "arithmetic/path-midpoint-check.js"
     },
@@ -1020,7 +1020,7 @@
     "neighboring_triangles": {
       "source": "proofs/overlapping-midpoint-updates.md",
       "check": "arithmetic/overlapping-midpoint-updates.json",
-      "scope": "The second neighboring midpoint update after the first half-strength update has positive gain at all orders n≥4 in a natural exterior. Finite positive prefix-sweep certificates through thirteen. Full exchange remains open."
+      "scope": "The second neighboring midpoint update after the first half-strength update has positive gain at all orders n\u22654 in a natural exterior. Finite positive prefix-sweep certificates through thirteen. Full exchange remains open."
     }
   },
   "order19_candidate": {
@@ -1074,7 +1074,7 @@
     "verified_unique": true
   },
   "first_two_exchange": {
-    "scope": "per(B)>per(D) in every admissible order n≥3 for interchanging bands one and two in the uncapped distance matrix",
+    "scope": "per(B)>per(D) in every admissible order n\u22653 for interchanging bands one and two in the uncapped distance matrix",
     "status": "mathematical proof with independent review and exact finite arithmetic",
     "manuscript": "proofs/first-two-exchange/README.md",
     "finite": "arithmetic/first-two-transfer/through-109.json",
@@ -1353,7 +1353,7 @@
       "official_root_verdict": null
     },
     "index": "research-notes/increment-polynomial/index.json",
-    "replay_scope": "Four arbitrarily raised bands in every order; every placement of K raises whenever n≥10K; any K≤n/2 when their distances are ≥K; sparse and dense degree estimates; cyclic metric relabelings for the full integer profile.",
+    "replay_scope": "Four arbitrarily raised bands in every order; every placement of K raises whenever n\u226510K; any K\u2264n/2 when their distances are \u2265K; sparse and dense degree estimates; cyclic metric relabelings for the full integer profile.",
     "metric_lean": {
       "request": {
         "mode": "lemma",
@@ -1466,7 +1466,7 @@
       "K2": 14.254025572,
       "halfRange2": 6.429910606
     },
-    "scope": "Explicit cofactor ratios of the natural matrix. Unrestricted finite gap still 22–219.",
+    "scope": "Explicit cofactor ratios of the natural matrix. Unrestricted finite gap still 22\u2013219.",
     "cubic": {
       "proof": "research-notes/asymptotic/natural-omitted-signed-cubic.md",
       "sample_receipt": "research-notes/asymptotic/natural-omitted-cubic-samples.json",
@@ -1794,5 +1794,22 @@
     "observed_at": "2026-12-07T03:13:06.602628+00:00",
     "role": "lead",
     "evidence": "coordination/20261207-public-desk/claim.json"
+  },
+  "fixed_law_prefix_bounds": {
+    "paper": "research-notes/asymptotic/finite-energy-52/prefix-subtrees/quota-prefix.md",
+    "certified_prefixes": 6,
+    "orders": [
+      27,
+      30,
+      51
+    ],
+    "methods": [
+      "exact-energy rearrangement",
+      "joint log chords",
+      "column-mass interval repair",
+      "quadratic logarithm bound"
+    ],
+    "scope": "Uniform lower bounds for every completion of each stated prefix and exact energy.",
+    "root_verdict": null
   }
 }
