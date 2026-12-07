@@ -1,0 +1,60 @@
+name: Check the finite prime matching width at 59
+on:
+  push:
+    branches: [research/math-fleet/w9061559]
+    paths:
+      - .github/workflows/w9061559-prime59.yml
+      - research/math-fleet/workers/w9061559/erdos711/prime-widths/*.lean
+      - research/math-fleet/workers/w9061559/erdos711/prime-widths/*.py
+      - research/math-fleet/workers/w9061559/erdos711/prime-widths/hall-111-dag.json
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - name: Fetch exactly the finite proof packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061559/erdos711/prime-widths
+          persist-credentials: false
+      - name: Replay the independent exhaustive calculations and check the DAG
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w9061559/erdos711/prime-widths
+          mkdir -p "$GITHUB_WORKSPACE/evidence"
+          ev="$GITHUB_WORKSPACE/evidence"
+          git rev-parse HEAD > "$ev/source-commit.txt"
+          sha256sum *.lean *.py *.js *.json > "$ev/inputs.sha256"
+          node phase_search.js > "$ev/phase-boundaries.json"
+          cmp "$ev/phase-boundaries.json" phase-boundaries.json
+          python3 independent_check.py phase-boundaries.json > "$ev/independent.json"
+          cmp "$ev/independent.json" independent-receipt.json
+          python3 hall_dag.py verify hall-111-dag.json > "$ev/dag.json"
+          cmp "$ev/dag.json" hall-111-dag-receipt.json
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/install-elan.sh"
+          sh "$RUNNER_TEMP/install-elan.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1" >> "$GITHUB_ENV"
+          ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 "$HOME/.elan/bin/lean" --version | tee evidence/toolchain.txt
+          grep -F '819816b2e0a3' evidence/toolchain.txt
+      - name: Elaborate finite certificates and inspect their kernel axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w9061559/erdos711/prime-widths
+          python3 run_kernel_replay.py "$GITHUB_WORKSPACE/evidence"
+      - name: Archive inputs, numerical replays and all kernel diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prime59-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
