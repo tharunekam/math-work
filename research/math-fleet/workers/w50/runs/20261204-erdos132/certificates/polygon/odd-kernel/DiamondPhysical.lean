@@ -37,12 +37,12 @@ theorem equality_iff {p q x y : ℂ} (xu : ‖x‖=1) (yu : ‖y‖=1) :
       rw [square p x xu,square q y yu]
       linear_combination zero
     have realEq := Complex.ofReal_injective eq
-    nlinarith only [realEq,dist_nonneg p x,dist_nonneg q y]
+    nlinarith only [realEq,(dist_nonneg : 0 ≤ dist p x),(dist_nonneg : 0 ≤ dist q y)]
 
 /-- Any finite universal bound on inhomogeneous diamond zeros transfers
 to actual ordered spoke coincidences, with all five coefficient nonzero
 conditions proved from the physical observer hypotheses. -/
-theorem ordered_bound (S : Finset (ℂ×ℂ)) (p q : ℂ) (pn : p≠0) (qn : q≠0)
+theorem ordered_bound (S : Finset (Prod ℂ ℂ)) (p q : ℂ) (pn : p≠0) (qn : q≠0)
     (unequal : ‖p‖≠‖q‖) (units : ∀e∈S,‖e.1‖=1 ∧ ‖e.2‖=1) (N : ℕ)
     (zeros : ∀A B C E H : ℂ,A≠0 → B≠0 → C≠0 → E≠0 → H≠0 →
       (S.filter (fun e => diamond A B C E H e.1 e.2=0)).card≤N) :

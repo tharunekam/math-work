@@ -70,10 +70,10 @@ theorem erase_singleton {A : Finset Plane} {v w : Plane} {d : ℝ}
 
 /-- Under failure at the even palette boundary one may keep every marked
 point of B, provided each of B's labels has two witnesses within B. -/
-theorem protected_deletion {A B : Finset Plane} {m : ℕ} (hm : 1≤m)
+theorem protected_deletion {A B : Finset Plane} {m : ℕ} (hm : 1 ≤ m)
     (size : A.card=2*m) (maximal : (spectrum A).card=m) (few : (rareDistances A).card≤1)
     (sub : B⊆A) (repeated : ∀d∈spectrum B,2≤pairMultiplicity B d) :
-    ∃v∈A, B⊆A.erase v ∧ (spectrum (A.erase v)).card≤m-1 := by
+    ∃v∈A, B⊆A.erase v ∧ (spectrum (A.erase v)).card≤ m-1 := by
   classical
   have two : 2≤A.card := by omega
   have budget := FrequencyBudget.distinct_lt_rare_add_half A two
@@ -91,7 +91,7 @@ theorem protected_deletion {A B : Finset Plane} {m : ℕ} (hm : 1≤m)
   obtain ⟨hp,hq,ne⟩ := mem_offDiag.mp off
   have choose {v w : Plane} (vA : v∈A) (wA : w∈A) (diff : v≠w)
       (vw : dist v w=d) (outside : v∉B) :
-      ∃v∈A,B⊆A.erase v ∧ (spectrum (A.erase v)).card≤m-1 := by
+      ∃v∈A,B⊆A.erase v ∧ (spectrum (A.erase v)).card≤ m-1 := by
     have miss := erase_singleton vA wA diff vw single
     have keep : B⊆A.erase v := by
       intro z hz

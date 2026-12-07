@@ -14,7 +14,8 @@ theorem bank_count {g m R : ℕ} (pos : 1≤g)
     cases g with
     | zero => simpa using bounds
     | succ k =>
-      simp only [Nat.succ_eq_add_one] at bounds ⊢
+      change m ≤ R+10*(k+1+1-1)+4*(k+1+1-1)*(k+1+1-2) at bounds
+      change m ≤ R+(k+1+1-1)*(4*(k+1+1)+2)
       have a : k+1+1-1=k+1 := by omega
       have b : k+1+1-2=k := by omega
       rw [a,b] at bounds

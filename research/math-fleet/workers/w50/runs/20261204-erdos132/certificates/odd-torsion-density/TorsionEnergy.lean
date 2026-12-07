@@ -14,6 +14,7 @@ theorem expand {ι α : Type*} (G : Finset ι) (T : Finset α) (w : ι→α→�
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.sum_comm]
+  simp only [Nat.mul_comm]
 
 theorem representatives {ι α : Type*} [DecidableEq ι] (G : Finset ι) (T : Finset α)
     (w : ι→α→ℕ) (j C : ℕ) (occupied : 0<G.card)
@@ -35,8 +36,10 @@ theorem representatives {ι α : Type*} [DecidableEq ι] (G : Finset ι) (T : Fi
     simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_erase_of_mem hi] at sum
     have atI := diagonal i hi
     have split := Finset.sum_erase_add G (fun k => ∑t∈T,w i t*w k t) hi
-    rw [←split,Nat.mul_comm C]
-    omega
+    calc
+      _ = (∑ k ∈ G.erase i, ∑ t ∈ T, w i t*w k t) + ∑ t ∈ T, w i t*w i t := split.symm
+      _ ≤ (G.card-1)*C + 2*j := Nat.add_le_add sum atI
+      _ = _ := by ac_rfl
   have upper := Finset.sum_le_sum (s:=G) one
   simp only [Finset.sum_const,nsmul_eq_mul] at upper
   have moment : (∑t∈T,W t^2)≤G.card*(2*j+C*(G.card-1)) := by
