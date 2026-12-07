@@ -1,0 +1,19 @@
+# Sharp host-density threshold for globally maximal B_h subsets
+
+For every h≥2, every H⊂ℕ of upper asymptotic density strictly greater than 1/h contains a globally maximal B_h set extending any prescribed finite B_h seed F⊂H. The strict threshold is best possible: there is a host of natural density exactly 1/h in which no B_h subset is globally maximal. For h=3 the construction can simultaneously enforce all the positive-critical permanent matching targets of *PositiveDensityHostsForPermanentMatchings.md*. Thus the sufficient threshold one half in that preliminary argument improves to the sharp one third. Global maximality here refers to all of ℕ.
+
+Choose dense prefixes on which the host density tends to δ>1/h and every fixed pair correlation c(d)=lim N⁻¹|{y∈[0,N]: y,y+d∈H}| exists. For any fixed integer d, Bonferroni's inequality applied to the h translates H,H+d,...,H+(h−1)d gives
+```
+Σ_{0≤i<j<h} c((j−i)d) ≥ hδ−1.
+```
+Thus some integer 1≤k<h satisfies c(kd)≥κ=(hδ−1)/binom(h,2)>0. This constant is uniform over all d. At any finite stage one may avoid previously protected residue classes with sum of their fractional costs β<κ/3: their union has upper density at most β, and excluding both endpoints of a fixed difference costs at most 2β.
+
+Given a currently missing x admissible over the finite current B_h row F, pick a new anchor a∈H arbitrarily large and clear of the forbidden lists. It may also be required to be above all earlier recorded endpoints. For all sufficiently large choices of a the following holds simultaneously for 1≤k<h: with d=x−a, adjoining a and a sufficiently far pair y,y+kd preserves B_h. To check this, a far single a preserves B_h of F (and of F∪{x}) by separating counts of a. For fixed a the two future sites have size y+O_a(1); when y is sufficiently large the numbers j of future sites in an h-sum comparison must agree. If their multiplicities within this pair differ, let m≠0 be the difference of the counts of y+kd. Subtract the common y contributions. The remaining equality has the form
+```
+mk(x−a) = s a+σ,
+```
+where the right side is the difference of two equal-length (h−j)-term sums on F∪{a}, s is the difference of their a-counts, and σ is the residual difference on F. All possible m,j,k,s,σ are drawn from finite sets determined by h,F. If s≠−mk the displayed equation excludes just one a. If s=−mk the equation gives sx+σ=0, a collision between the same-length sums after replacing every old-side occurrence of a by x. Their x-counts differ by s≠0, contradicting that F∪{x} is B_h (shorter sums are unique by padding). Therefore the multiplicities of both future sites agree. Cancelling them reduces the comparison to F∪{a}. This proves the uniform anchor claim.
+
+Take k supplied by the translate inequality at d=x−a and choose arbitrarily large y with y,y+kd∈H outside the finite forbidden lists. Adjoin a,y,y+kd. These points permanently exclude x, since kx+y=ka+(y+kd) is a nontrivial comparison of k+1≤h summands, and it may be padded to h. Process each integer in turn, acting only if it is absent and still admissible. The resulting union is globally maximal. In the positive-density matching construction interleave these finite steps with the dense blocks and choose the total protection budget below κ/3 and the earlier host-density budget. Their small number of sites can always be absorbed in the next large prefix. Permanent congruence pairs and positive critical subsequences are preserved.
+
+For sharpness fix x=1 and let H be the integers ≥h+2 congruent to 2 modulo h. In an h-term comparison on A∪{x}, for any B_h subset A⊂H, reduction mod h forces the two x multiplicities equal or differing by h. The former comparison reduces to A. The latter would set the sum of h elements above x equal to hx, impossible. Thus x can always be adjoined. This host has natural density 1/h.
