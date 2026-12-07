@@ -1,6 +1,6 @@
 "use strict";
 function progressionProduct(n, a, step, count, block, onBatch = ()=>{}) {
- if (n<3n || !(n&1n) || count<0 || !Number.isSafeInteger(count) || !Number.isSafeInteger(block) || block<2 || (block&(block-1))!==0)
+ if (n<3n || !(n&1n) || count<0 || !Number.isSafeInteger(count) || !Number.isSafeInteger(block) || block<2 || (BigInt(block)&(BigInt(block)-1n))!==0n)
    throw Error("positive odd modulus, safe length and power-of-two block required");
  const norm=x=>{x%=n;return x<0n?x+n:x;};
  function inverse(x) {
