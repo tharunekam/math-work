@@ -9,7 +9,7 @@ root = Path.cwd()
 receipt = Path(sys.argv[1]).resolve()
 receipt.mkdir(exist_ok=True)
 env = {**os.environ, 'LEAN_PATH': os.pathsep.join([str(root), os.environ.get('LEAN_PATH', '')])}
-modules = ["SingletonDistanceField","SingletonCircleCubes","SingletonTwoHeights","SingletonCircumradius","SingletonFieldSharp","SingletonFieldChart","SingletonPairCount","SingletonActualAnchors","SingletonFrozenLine","SingletonParallelBisectors"]
+modules = ["SingletonDistanceField","SingletonCircleCubes","SingletonTwoHeights","SingletonCircumradius","SingletonFieldSharp","SingletonFieldChart","SingletonPairCount","SingletonActualAnchors","SingletonFrozenLine","SingletonParallelBisectors","SingletonTwoAlternatives"]
 version = subprocess.check_output(['lean', '--version'], text=True).strip()
 if '4.33.1' not in version or '819816b2' not in version:
     raise SystemExit('Unexpected Lean: ' + version)
