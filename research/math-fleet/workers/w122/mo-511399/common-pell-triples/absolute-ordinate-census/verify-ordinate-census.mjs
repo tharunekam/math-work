@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
 
-function ordinateRange(yLo,yHi,threshold=5) {
+export function ordinateRange(yLo,yHi,threshold=5) {
   if(yLo<1||yHi>90000000||!Number.isInteger(yHi)||threshold<2)throw Error('Unsupported exact arithmetic window');
   const spf=new Uint32Array(yHi+1);
   for(let p=2;p<=yHi;p++)if(!spf[p]){
@@ -44,20 +45,10 @@ function ordinateRange(yLo,yHi,threshold=5) {
   return {yLo,yHi,threshold,factorizations,eligible,work,hits};
 }
 
-function orderedTripleControl(lo,hi){
+export function orderedTripleControl(lo,hi){
  const exp=new Uint32Array(hi+1);for(let p=2;p<=hi;p++){if(exp[p])continue;for(let k=p;k<=hi;k+=p)if(!exp[k])exp[k]=p}
  let out=0;for(let y=Math.max(2,lo);y<=hi;y++){let n=y,prod=1,sqTau=1,tau=1,isCube=true;while(n>1){const p=exp[n];let e=0;do{n/=p;e++}while(n%p===0);prod*=(2*e+2)*(2*e+1)/2;sqTau*=2*e+1;tau*=e+1;if(e%3)isCube=false}const ordered=prod-3*sqTau+3-3*(tau-2)+2*Number(isCube);if(ordered%6)throw Error('symmetric orbit count');out+=ordered/6}return out;
 }
-const receipt=JSON.parse(readFileSync(new URL('./ordinate-census.json',import.meta.url),'utf8'));
-const chunks=receipt.chunks.map(({yLo,yHi,threshold})=>ordinateRange(yLo,yHi,threshold));
-assert.deepEqual(chunks,receipt.chunks);
-assert.equal(chunks[0].yLo,1);
-for(let i=1;i<chunks.length;i++)assert.equal(chunks[i].yLo,chunks[i-1].yHi+1);
-const total=chunks.reduce((s,r)=>s+r.factorizations,0);
-assert.equal(orderedTripleControl(1,chunks.at(-1).yHi),total);
-for(const expected of receipt.small)assert.deepEqual(ordinateRange(expected.yLo,expected.yHi,expected.threshold),expected);
-console.log(JSON.stringify({bound:chunks.at(-1).yHi,factorizations:total,hits:chunks.flatMap(r=>r.hits)}));
-
 function smallGapCensus(threshold,limit,enumerate){
  const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
  const hits=[];
@@ -79,6 +70,20 @@ function smallGapCensus(threshold,limit,enumerate){
  }
  return {threshold,limit,subsets,minimum:String(minimum),hits};
 }
-for(const expected of receipt.gapMinima){
-  assert.deepEqual(smallGapCensus(expected.threshold,expected.limit,ordinateRange),expected);
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const receipt=JSON.parse(readFileSync(new URL('./ordinate-census.json',import.meta.url),'utf8'));
+  const chunks=receipt.chunks.map(({yLo,yHi,threshold})=>ordinateRange(yLo,yHi,threshold));
+  assert.deepEqual(chunks,receipt.chunks);
+  assert.equal(chunks[0].yLo,1);
+  for(let i=1;i<chunks.length;i++)assert.equal(chunks[i].yLo,chunks[i-1].yHi+1);
+  const total=chunks.reduce((s,r)=>s+r.factorizations,0);
+  assert.equal(orderedTripleControl(1,chunks.at(-1).yHi),total);
+  for(const expected of receipt.small)assert.deepEqual(ordinateRange(expected.yLo,expected.yHi,expected.threshold),expected);
+  console.log(JSON.stringify({bound:chunks.at(-1).yHi,factorizations:total,hits:chunks.flatMap(r=>r.hits)}));
+  
+    for(const expected of receipt.gapMinima){
+    assert.deepEqual(smallGapCensus(expected.threshold,expected.limit,ordinateRange),expected);
+  }
+  
 }
