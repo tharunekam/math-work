@@ -28,19 +28,17 @@ private theorem injective_encode (row : ℕ) : Function.Injective (encode row) :
   have hl := combine_base (show p.2.val ≡ q.2.val [MOD 16] from congrArg (fun z : Code => z.1.2.val) h)
     (show p.2.val ≡ q.2.val [MOD 9] from congrArg (fun z : Code => z.2.1.2.val) h)
     (show p.2.val ≡ q.2.val [MOD 5] from congrArg (fun z : Code => z.2.2.1.2.val) h)
-  have leq : p.2 = q.2 := Fin.ext (by simpa only [Nat.ModEq, Nat.mod_eq_of_lt p.2.isLt,
-    Nat.mod_eq_of_lt q.2.isLt] using hl)
+  have leq : p.2 = q.2 := Fin.ext (by simpa only [Nat.ModEq, Nat.mod_eq_of_lt p.2.isLt, Nat.mod_eq_of_lt q.2.isLt] using hl)
   have ht : p.1.val+19*(720*row+p.2.val) ≡ q.1.val+19*(720*row+q.2.val) [MOD 253] :=
     congrArg (fun z : Code => z.2.2.2.val) h
   have hs : 19*(720*row+p.2.val) ≡ 19*(720*row+q.2.val) [MOD 253] := by rw [leq]
   have hk' := (Nat.modEq_and_modEq_iff_modEq_mul (by decide : Nat.Coprime 720 253)).mp
     ⟨hk,hs.add_right_cancel ht⟩
-  exact Prod.ext (Fin.ext (by simpa only [Nat.ModEq, Nat.mod_eq_of_lt p.1.isLt,
-    Nat.mod_eq_of_lt q.1.isLt] using hk')) leq
+  exact Prod.ext (Fin.ext (by simpa only [Nat.ModEq, Nat.mod_eq_of_lt p.1.isLt, Nat.mod_eq_of_lt q.1.isLt] using hk')) leq
 
 private noncomputable def tileEquiv (row : ℕ) : Tile ≃ Code :=
   Equiv.ofBijective (encode row) ((Fintype.bijective_iff_injective_and_card _).mpr
-    ⟨injective_encode row,by simp [Tile,Code,Point] <;> decide⟩)
+    ⟨injective_encode row,by simp [Tile,Code,Point]⟩)
 
 private abbrev Good (z : Code) : Prop :=
   common (tag16 z.1) (tag9 z.2.1) (tag5 z.2.2.1) ≠ 0 ∨ extraHit z.2.2.2.val = true

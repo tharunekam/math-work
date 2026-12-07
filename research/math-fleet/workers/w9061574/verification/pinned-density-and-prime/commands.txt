@@ -1,0 +1,10 @@
+Use native Lean 4.33.1 and the formal-conjectures toolchain previously pinned in this worker. Include compiled CompleteFibers, HorizontalCRT and IndependentPhases in LEAN_PATH. Each source commit is on this worker.
+3b6acbc328d6bcde1b7c2064e6e8169d7a79b436: python3 split-small-crt.py SmallCRTData.lean ./partition --chunk 3 --lean /absolute/path/to/lean
+With partition prepended to LEAN_PATH:
+3b6acbc328d6bcde1b7c2064e6e8169d7a79b436: lean -o SmallCRTGlue.olean SmallCRTGlue.lean
+18373d94c2c5230f4e5ffa4ecc3b8f90c2b27c24: lean -o SmallCRTProof.olean SmallCRTProof.lean
+Current worker research/periodic-diagonal/ActualTile.lean: lean -o ActualTile.olean ActualTile.lean
+lean ActualTileAudit.lean
+57d1c026bc3a959b5fb505ebec60a5f1d372cbc2: lean -o CertResidueCounterexample.olean CertResidueCounterexample.lean
+lean CounterexampleAudit.lean
+The theorem applies to every tile in the natural tiling by blocks of width 182,160 and height 720. Its left side counts 87,721,920 actual nonprime terms. This is a lower bound of 923/1380 of the 131,155,200 positions per tile. The same explicit multiplier produces a proven prime at (4,2).
