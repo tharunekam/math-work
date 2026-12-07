@@ -1,0 +1,61 @@
+name: W102 verified native1352 eight-root continuation
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted-prefix/eight-20261207/requests/*.json'
+permissions:
+  contents: write
+concurrency:
+  group: w102-native1352-eight-20261207
+  cancel-in-progress: false
+jobs:
+  native:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, 'mo-460505 W102: run reserved eight-root native1352 proof search')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      W102_SOURCE: 7ae43b4e3e1112adaae2f2f3fd31363ac8a58387
+      W102_DIRECTORY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Check out dedicated request and Git parent
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted-prefix
+      - name: Bind request bytes, native archive, and exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          root=os.environ["W102_DIRECTORY"]+"hosted-prefix/eight-20261207/requests/"
+          rev=os.environ["GITHUB_SHA"]
+          diff=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-status","-r",rev+"^",rev],text=True).splitlines()
+          if len(diff)!=1: raise ValueError("request-only commit required")
+          change,name=diff[0].split("\t")
+          if change!="A" or not name.startswith(root) or not re.fullmatch(r"[0-9a-f]{64}\.json",name[len(root):]):raise ValueError("invalid request")
+          data=pathlib.Path(name).read_bytes()
+          if name!=root+hashlib.sha256(data).hexdigest()+".json":raise ValueError("request checksum")
+          req=json.loads(data)
+          if req["source_commit"]!=os.environ["W102_SOURCE"] or not re.fullmatch(r"[0-9a-f]{40}",req["parent_commit"]):raise ValueError("source pin")
+          if req["roots"]!=[2226,2228,2087,4149,4151,503,504,693]:raise ValueError("reserved roots changed")
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"native-eight-request.json").write_bytes(data)
+          PY
+          parent=$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/native-eight-request.json"))["parent_commit"])')
+          git fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$W102_SOURCE"
+          git fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$parent"
+          git sparse-checkout set "${W102_DIRECTORY%/}"
+          git checkout --quiet --detach "$W102_SOURCE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Verify original-coordinate branches and save every material result
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "${W102_DIRECTORY}hosted-prefix/advance.py" "$RUNNER_TEMP/native-eight-request.json"
