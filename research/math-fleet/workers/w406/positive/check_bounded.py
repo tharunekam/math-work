@@ -57,6 +57,9 @@ def selected_sources(workspace, mode):
         return [(workspace / "work", "compact-release/isolated-ranked", "proofs/" + ROOT_ID + ".lean")]
     if mode == "ranked-cuts":
         return [(workspace / "work", "compact-release/deferred-checkpoints", "proofs/" + ROOT_ID + ".lean")]
+    if mode == "outer61-proper":
+        return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+                (workspace / "work", "fallback/prime61-divisors", "proofs/" + FIRST + ".H2.lean")]
     if mode == "outer61-paged":
         return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
                 (workspace / "work", "fallback/separate-rows/paged", "proofs/" + FIRST + ".H2.lean")]
@@ -120,7 +123,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -158,7 +161,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -214,6 +217,14 @@ def stage(workspace):
         if mode == "outer61-deferred" and name.startswith("proofs/"):
             if (blob, len(data)) != ("f76ac681edb162f3fbe580484b9351ffe41dd475", 163282):
                 raise ValueError("The registered prime-61 witness differs from its corrected source")
+        if mode == "outer61-proper":
+            if name.startswith("reductions/") and blob != "a85f570615805b4f734d39b1c2969d3d8f81d114":
+                raise ValueError("The signed immediate prime61 reduction differs")
+            if name.startswith("proofs/") and (blob, digest, len(data)) != (
+                "3d52673746c6b7f090c3af19fb293ac7bb968c2c",
+                "b78183e1817d0943912cf2ad532e1005a85e429323ddac29ac1297a39d92bea4", 144048,
+            ):
+                raise ValueError("The independently reconstructed prime61 divisor proof differs")
         if mode == "outer61-paged" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("6092b16879326a6df120e2dbe0f62380671afe56", "85c064d918e326ef6c19f0a4c62282d086440267ad3896b87d65fb69ae8c43bd", 452838):
                 raise ValueError("The paged data or bounded-doubling prime61 proof differs")
