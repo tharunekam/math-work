@@ -17,7 +17,7 @@ original_lean_path = [str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].sp
 imports = restore_nine_ten(packet/"certificates/nine-ten-checked-release.json", dest, packet)
 local = Path.cwd().resolve()
 compiled = {f.stem for folder in [local, *imports] for f in folder.glob("*.olean")}
-targets = ["TenSpokeMeasurement", "TwelveWordCoverage"]
+targets = ["TenStarGeometry", "TwelveWordCoverage"]
 todo = order(packet, targets, compiled)
 if not todo or todo[-1].stem != targets[-1]:
     raise ValueError("the twelve-point reduction must be checked from source")
@@ -26,7 +26,7 @@ for f in todo:
 env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(local), *map(str, imports), *original_lean_path]))
 subprocess.run([sys.executable, str(packet/"checks/grade-eleven-fields.py"), *[f.stem for f in todo]],
                env=env, check=True)
-for name in ["TenSpokeMeasurement", "TenProfileSignature", "TenPhysicalProfile", "TenNontriangularDeck", "TenAxialWordForms", "TenAxialPhysical", "ElevenAxialWordForms", "ElevenAxialPhysical", "TwelveElevenFiveTypes", "TwelveWordCoverage"]:
+for name in ["TenStarGeometry", "TenSpokeMeasurement", "TenProfileSignature", "TenPhysicalProfile", "TenNontriangularDeck", "TenAxialWordForms", "TenAxialPhysical", "ElevenAxialWordForms", "ElevenAxialPhysical", "TwelveElevenFiveTypes", "TwelveWordCoverage"]:
     row = json.loads((receipt/(name+".json")).read_text())
     if not row["clean"] or row["exit_status"] or row["axiom_reports"] != 1:
         raise ValueError("missing clean original declaration for "+name)

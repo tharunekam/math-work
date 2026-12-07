@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenAxial*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenStarGeometry.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenSpokeMeasurement.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenStarCounts.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenProfileSignature.lean
@@ -17,6 +18,9 @@ on:
       - .github/workflows/w50-twelve-triangular.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TwelveTriangular*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/twelve-triangular/**
+concurrency:
+  group: w50-twelve-planar-charts
+  cancel-in-progress: false
 permissions:
   contents: read
   actions: read
