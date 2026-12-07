@@ -78,8 +78,9 @@ theorem cyclic_row_bound {M L r W : ℕ} (χ : ℕ → Fin 2) {θ X η : ℝ}
     have nz : ¬(1 ≤ ((a+(j:ℤ)*c)%p).toNat ∧ ((a+(j:ℤ)*c)%p).toNat ≤ M) := by omega
     exact if_neg nz
   have Zsum : (∑ l ∈ S, Z l) = ∑ j ∈ range L, (F j:ℂ)*localPhase A B j :=
-    supported_sum _ hp hM hr hW eqn small (fun j hj => by simp [off j hj])
-  have Dsum : (∑ l ∈ S, D l) = ∑ j ∈ range L, F j := supported_sum _ hp hM hr hW eqn small off
+    supported_sum (a:=a) (L:=L) (fun j : ℕ => (F j:ℂ)*localPhase A B j) hp hM hr hW eqn small
+      (fun j hj => by rw [off j hj,Complex.ofReal_zero,zero_mul])
+  have Dsum : (∑ l ∈ S, D l) = ∑ j ∈ range L, F j := supported_sum (a:=a) (L:=L) F hp hM hr hW eqn small off
   rwa [← Zsum,← Dsum]
 
 end E138Regularity.Cubic

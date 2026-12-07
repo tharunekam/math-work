@@ -67,12 +67,14 @@ theorem cube_as_cubic {K : Type*} [Field K] [Fintype K] (n : ℕ) (f : K → ℝ
   have pack (t : Fin n → K) : (𝔼 x : K, 𝔼 a : K, 𝔼 b : K, 𝔼 c : K, B t x a b c) =
       cubicEnergy (multiDerivative f t) := by
     rw [cubicEnergy_eq_standardCubic]
-    unfold standardCubic
-    rw [expect_pair]
-    congr 1; funext x
-    rw [expect_pair]
-    congr 1; funext a
-    rw [expect_pair]
+    calc
+      _ = 𝔼 x : K, 𝔼 a : K, 𝔼 z : K×K, B t x a z.1 z.2 := by
+        congr 1; funext x; congr 1; funext a
+        exact (expect_pair (B t x a)).symm
+      _ = 𝔼 x : K, 𝔼 z : K×K×K, B t x z.1 z.2.1 z.2.2 := by
+        congr 1; funext x
+        exact (expect_pair (fun (a:K) (z:K×K) => B t x a z.1 z.2)).symm
+      _ = _ := (expect_pair (fun (x:K) (z:K×K×K) => B t x z.1 z.2.1 z.2.2)).symm
   calc
     _ = 𝔼 x : K, 𝔼 a : K, 𝔼 b : K, 𝔼 c : K, 𝔼 t : Fin n → K, B t x a b c := by
       congr 1; funext x

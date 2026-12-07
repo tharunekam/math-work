@@ -74,7 +74,7 @@ theorem registered_prime_pays {k : ℕ} {M p : ℝ} (hM : 1 ≤ M) (hp : M ≤ p
     apply cmp.trans (cb.trans _)
     have twoE : e+2 ≤ (2:ℕ)^(2*k+10) := by
       change 2^(2*k+8)+2 ≤ 2^(2*k+10)
-      rw [show 2*k+10=(2*k+8)+2 by omega,pow_add]
+      rw [show 2*k+10=(2*k+8)+2 by omega,pow_add (2:ℕ) (2*k+8) 2]
       rw [show (2:ℕ)^2=4 by decide]
       have := Nat.one_le_pow (2*k+8) 2 (by decide)
       omega
