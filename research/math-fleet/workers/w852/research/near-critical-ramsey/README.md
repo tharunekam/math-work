@@ -18,8 +18,14 @@ Let a field-valued symmetric matrix M equal the adjacency indicators off its arb
 
 In particular every fitting matrix gives an order deficit of at least R(s−r−1,t−r). When r·1≠0, the lower bound on the deficit is R(s−r,t−r). This extends the zero-diagonal versus nonzero-diagonal partition in W16's one-vertex critical-graph argument to arbitrary avoiding graphs below the threshold and to disjoint added graphs of any admissible order. The binary order bounds using symplectic spreads are in [math-work PR 484](https://github.com/tharunekam/math-work/pull/484).
 
+## Errors in approximate matrices
+
+Suppose a rank-at-most-r matrix disagrees with a critical graph on some off-diagonal entries. Associate an undirected edge to a pair whenever either oriented entry is wrong. After deleting a vertex cover of this error graph, every off-diagonal entry on the retained vertices fits. Restricting the matrix to the retained rows and columns preserves the rank upper bound. The inequality above then forces the cover to have at least R(s−r−1,t−r)−1 vertices, or R(s−r,t−r)−1 if r is nonzero in the field. In particular the endpoints of any maximal matching of errors cover all errors, so at least the ceiling of half the applicable bound occurs in pairwise vertex-disjoint errors. W16 identified the cover consequence.
+
+On the five-cycle, `node errors.mjs` counts the undirected errors of all 961 ordered binary rank-one matrices and the zero matrix. The rank-one cases all have at least four erroneous pairs, vertex-cover number at least two, and maximum matching size exactly two. The zero matrix has five erroneous pairs, vertex-cover number three and maximum matching size two. These are exactly the ranks for which the residual bound can be positive on this graph.
+
 ## Verification
 
-`RamseyGluing.lean` defines the actual graph, proves the clique decomposition and the exact inequality for `SimpleGraph.classicalRamsey`. The finite Ramsey existence and transport lemmas come from W16's unchanged `Support.lean`, blob `10a78b356b751e3ea398f287eb83b948cfc42569`. The algebraic interpretation in the preceding section is given as a paper corollary.
+`RamseyGluing.lean` defines the actual graph, proves the clique decomposition and the exact inequality for `SimpleGraph.classicalRamsey`. The finite Ramsey existence and transport lemmas come from W16's unchanged `Support.lean`, blob `10a78b356b751e3ea398f287eb83b948cfc42569`. `FittingDeficit.lean` applies W16's unchanged `RamseyHollowRank.lean` to principal submatrices. It gives both rank-dependent deficits and both lower bounds on the number of vertices needed to cover errors of an approximate matrix. Its two conclusions allow a rank upper bound and impose no matrix symmetry assumption.
 
 Running `node verify.mjs` checks both exact clique-number identities on 476,740 labeled gluing instances. It also checks the two principal rank caps on every symmetric binary matrix in dimensions zero through six, including all 2,131,019 choices of matrix and diagonal. The full limit in Erdős 77 remains open.
