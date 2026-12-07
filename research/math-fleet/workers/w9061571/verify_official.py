@@ -36,7 +36,7 @@ def main():
         else "6098833f653126b3398d5827a352e3c171291b22"
     )
     runner = pin.get("runner", "ubuntu-24.04")
-    require(runner in ("ubuntu-24.04", "macos-15-intel"), "Unknown execution runner")
+    require(runner in ("ubuntu-24.04", "ubuntu-24.04-arm", "macos-15-intel"), "Unknown execution runner")
     require(role in ("initial", "fork"), "Unknown checker role")
     manifest = json.loads((directory / pin["manifest"]).read_bytes())
     source = (directory / pin["source"]).read_bytes()
@@ -138,6 +138,11 @@ def main():
         "version 4.33.1," in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version,
         "Unexpected compiler pin",
     )
+    if runner == "ubuntu-24.04-arm":
+        require(role == "fork", "ARM role requires the canonical one-file fork")
+        require(inputs.get("execution_platform") == runner and inputs.get("machine") == "aarch64", "ARM architecture binding failed")
+        require(inputs.get("hard_memory_limit") == 6442450944, "ARM Linux six-GiB bound differs")
+        require("aarch64" in version, "Incorrect native ARM compiler")
     expected = {
         "file": manifest["path"],
         "target": "OMA.R_oeis_a262982_R2.H1",

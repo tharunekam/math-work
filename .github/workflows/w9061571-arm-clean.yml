@@ -1,0 +1,243 @@
+name: W9061571 original clean checker on Linux ARM and fork census
+on:
+  push:
+    branches: [research/math-fleet/w9061571]
+    paths:
+      - '.github/workflows/w9061571-arm-clean.yml'
+permissions:
+  contents: read
+env:
+  TARGET: oeis-a262982.R2.H1
+  PARENT_BLOB: 9978534713fde5eeb51e0754aa81841a7fbb9187
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  WORKER: research/math-fleet/workers/w9061571
+jobs:
+  verify:
+    name: Stock checker on the genuine immutable fork in 6 GiB
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 125
+    steps:
+      - name: Check out immutable worker inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061571/shift-join
+            research/math-fleet/workers/w9061571/ci
+            research/lefttosolve/oeis-a271648/checker
+      - name: Bind the native runner architecture
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          command -v docker
+          command -v jq
+          command -v timeout
+      - name: Validate the immutable clean fork manifest
+        id: source
+        env:
+          MANIFEST: research/math-fleet/workers/w9061571/shift-join/fork-check.json
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PYTHON'
+          import json, os, pathlib, re
+          m = json.loads((pathlib.Path("evidence") / os.environ["MANIFEST"]).read_bytes())
+          for key in ("base", "head", "source_blob", "parent_blob"):
+              assert re.fullmatch(r"[0-9a-f]{40}", m[key]), key
+          assert re.fullmatch(r"[0-9a-f]{64}", m["source_sha256"])
+          assert m["path"] == "proofs/" + os.environ["TARGET"] + ".lean"
+          assert m["source_blob"] == "59d63585ecfe816824d707f33327647bb5a3e7c6"
+          assert m["source_sha256"] == "79467dbb53873ae3f49f8c35a86cfa61786e22b502bb0a180bb2acc4914378f8"
+          assert m["parent_blob"] == os.environ["PARENT_BLOB"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              for key in ("base", "head"):
+                  print(f"{key}={m[key]}", file=out)
+          PYTHON
+      - name: Obtain the trusted upstream base commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.source.outputs.base }}
+          path: authority
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+      - name: Read the submitted one-file tree directly from the fork
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.source.outputs.head }}
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/oeis-a262982.R2.lean
+            /statements/oeis-a262982.lean
+            /proofs/oeis-a262982.R2.H1.lean
+      - name: Verify the unique addition, canonical checker, parent and signed-off bytes
+        env:
+          BASE: ${{ steps.source.outputs.base }}
+          HEAD_SHA: ${{ steps.source.outputs.head }}
+        run: |
+          set -euo pipefail
+          meta="evidence/$WORKER/shift-join/fork-check.json"
+          item="proofs/$TARGET.lean"
+          parent="reductions/${TARGET%.*}.lean"
+          test "$(git -C authority rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-list --parents -1 HEAD)" = "$HEAD_SHA $BASE"
+          test -z "$(git -C authority ls-tree "$BASE" -- "$item")"
+          test "$(git -C authority rev-parse "$BASE:$parent")" = "$PARENT_BLOB"
+          test "$(git -C canonical rev-parse "HEAD:$parent")" = "$PARENT_BLOB"
+          test "$(git -C canonical rev-parse HEAD:statements/oeis-a262982.lean)" = "2b930e12349c45f4e0aa099c7d71aa182732bb2b"
+          cmp <(git -C canonical diff-tree --no-commit-id --no-renames --name-status -z -r "$BASE" "$HEAD_SHA") <(printf 'A\0%s\0' "$item")
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = "$(git -C authority rev-parse "$BASE:tools/check.sh")"
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = "$(git -C authority rev-parse "$BASE:tools/lint.py")"
+          test "$(git -C canonical ls-tree HEAD -- "$item" | cut -f1)" = "100644 blob $(jq -r .source_blob "$meta")"
+          test "$(git -C canonical hash-object "$item")" = "$(jq -r .source_blob "$meta")"
+          test "$(sha256sum "canonical/$item" | cut -d' ' -f1)" = "$(jq -r .source_sha256 "$meta")"
+          test "$(wc -c < "canonical/$item" | tr -d '[:space:]')" = "$(jq -er '.source_bytes | select(type == "number" and . > 0 and . <= 524288)' "$meta")"
+          test "$(wc -c < "canonical/$item")" -le 524288
+          jq -e --arg pin "$FORMAL" '.meta.upstreamCommit == $pin' canonical/data/catalog.json >/dev/null
+          mkdir -p result
+          cp "$meta" result/fork-check.json
+          jq -n --arg worker "$GITHUB_SHA" --arg base "$BASE" --arg head "$HEAD_SHA" --arg file "$item" --arg checker "$(git -C canonical rev-parse HEAD:tools/check.sh)" --arg lint "$(git -C canonical rev-parse HEAD:tools/lint.py)" --arg parent "$PARENT_BLOB" '{worker_commit:$worker,canonical_base:$base,fork_head:$head,file:$file,checker_blob:$checker,lint_blob:$lint,parent_git:$parent,execution_platform:"ubuntu-24.04-arm",machine:"aarch64",hard_memory_limit:6442450944}' >result/input.json
+          echo "ITEM=$item" >> "$GITHUB_ENV"
+          echo "EXPECTED=OMA.R_oeis_a262982_R2.H1" >> "$GITHUB_ENV"
+          echo "THEOREM=OMA.solution" >> "$GITHUB_ENV"
+          echo "KIND=step" >> "$GITHUB_ENV"
+
+      - name: Run the original syntax checker on the registered target
+        run: |
+          set -euo pipefail
+          code=0
+          (cd canonical && python3 -I tools/lint.py "$ITEM" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
+          printf '%s\n' "$code" >result/lint.exit
+          cat result/lint.json
+          test "$code" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" '.ok and .errors == [] and .file == $file and .target == $target and .type == $kind and .theorem == $theorem' result/lint.json >/dev/null
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          grep -F aarch64 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Run unmodified official kernel checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          rootfs="$RUNNER_TEMP/w9061571-rootfs"
+          out="$RUNNER_TEMP/w9061571-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w9061571-stock-verified-step:local >/dev/null
+          cmd=(bash /repo/tools/check.sh "$ITEM" /out/verdict.json)
+          printf '%s ' "${cmd[@]}" >result/command.txt
+          printf '\n' >>result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --memory=6g --memory-swap=6g --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w9061571-stock-verified-step:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          printf '%s\n' "$rc" >result/checker.exit
+          if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          if [[ -f result/verdict.json ]]; then cat result/verdict.json; fi
+          test "$rc" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" \
+            '.verdict == "accepted" and .ok and .errors == [] and .file == $file and  .type == $kind and .theorem == $theorem and .target == $target' \
+            result/verdict.json >/dev/null
+          cat result/verdict.json
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061571-corrected-clean-arm-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
+  census:
+    name: Compare the source directories of all public fork heads
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the immutable reader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: ${{ env.WORKER }}/clearance/refresh_fork.py
+          sparse-checkout-cone-mode: false
+      - name: Hash every original object and reread all advertised refs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "$WORKER/clearance/refresh_fork.py")" = 51ba5d82b7b9541e179ee89b7b294c4773753055
+          CENSUS_OUTPUT="$GITHUB_WORKSPACE/census" python3 -u "$WORKER/clearance/refresh_fork.py"
+      - name: Preserve the exact original object map
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061571-complete-fork-source-trees-${{ github.run_id }}
+          path: census/
+          if-no-files-found: error
+          retention-days: 30
