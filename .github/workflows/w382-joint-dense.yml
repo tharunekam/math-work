@@ -37,6 +37,15 @@ jobs:
           path: prior
           ref: ea256c557a19175ef7970286c71faa34f7479641
           sparse-checkout: research/math-fleet/workers/w128
+      - name: Read the original compact-catalogue compiler diagnostic
+        continue-on-error: true
+        run: python3 current/research/math-fleet/workers/w382/joins/original_compact_diagnostic.py
+      - name: Preserve the byte-exact diagnostic
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && hashFiles('original-compact-diagnostic/origin.json') != '' }}
+        with:
+          name: original-compact-chunk-zero
+          path: original-compact-diagnostic/
       - name: Verify the pinned native compiler and both source heads
         run: |
           set -euo pipefail

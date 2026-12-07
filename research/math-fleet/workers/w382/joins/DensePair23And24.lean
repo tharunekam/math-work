@@ -19,8 +19,8 @@ theorem upper_of_dense_either {s : Nat → Bool} (free : Free s 90)
   · exact upper_of_at_least_twenty_three free left
   · have right : 23 ≤ count s 45 45 := by
       rcases Nat.le_total (count s 0 45) (count s 45 45) with le | ge
-      · simpa only [max_eq_right le] using high
-      · rw [max_eq_left ge] at high
+      · simpa only [Nat.max_eq_right le] using high
+      · rw [Nat.max_eq_left ge] at high
         omega
     have swap : count (Orientation.reflect 90 s) 0 45 = count s 45 45 :=
       Orientation.count_reflect s 90 0 45 (by decide)
