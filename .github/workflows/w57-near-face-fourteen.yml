@@ -1,0 +1,100 @@
+name: Check the n/14 face-packing bound for Erdős 99 minimizers
+
+on:
+  push:
+    branches: [research/math-fleet/w57]
+    paths:
+      - '.github/workflows/w57-near-face-fourteen.yml'
+      - 'research/math-fleet/workers/w57/erdos99/outer/W57NearFaceDependencies.json'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      SOURCE: research/math-fleet/workers/w57/erdos99/outer
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - id: worker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w57/erdos99
+          persist-credentials: false
+
+      - id: statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - id: prior
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: factory-ahmet-demirbas/erdos99-reduction
+          ref: 6ac62e9246e8433fd5cec887b956282201c992be
+          path: prior
+          sparse-checkout: |
+            SRC/SkeletonChain
+            SRC/Reduction
+          persist-credentials: false
+
+      - id: upstream
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 08673a086d873c7356819d670227d6bc3c7516d8
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos99.erdos_99.R2.lean
+          persist-credentials: false
+
+      - name: Compile, kernel-replay and audit the geometric theorem
+        id: replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          set +e
+          python3 -u "evidence/$SOURCE/check-near-face-optimizer.py" 2>&1 | tee results/checker.log
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${codes[0]}" > results/checker-exit.txt
+          if (( codes[0] )); then exit "${codes[0]}"; fi
+          exit "${codes[1]}"
+
+      - name: Preserve step outcomes even if a checkout fails
+        if: always()
+        env:
+          WORKER_OUTCOME: ${{ steps.worker.outcome }}
+          STATEMENT_OUTCOME: ${{ steps.statement.outcome }}
+          PRIOR_OUTCOME: ${{ steps.prior.outcome }}
+          UPSTREAM_OUTCOME: ${{ steps.upstream.outcome }}
+          REPLAY_OUTCOME: ${{ steps.replay.outcome }}
+        shell: bash
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          keys = ['GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'WORKER_OUTCOME',
+                  'STATEMENT_OUTCOME', 'PRIOR_OUTCOME', 'UPSTREAM_OUTCOME', 'REPLAY_OUTCOME']
+          Path('results/steps.json').write_text(json.dumps({k: os.environ[k] for k in keys}, indent=2) + '\n')
+          PY
+
+      - name: Retain the exact inputs, command log, signatures and kernel receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos99-near-face-fourteen-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
