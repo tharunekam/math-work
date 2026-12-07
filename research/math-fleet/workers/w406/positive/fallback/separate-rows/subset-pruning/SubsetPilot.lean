@@ -403,7 +403,7 @@ private theorem specials_ok (i : ℕ) (flags : scanFlags i) (passed : specialSca
   intro positive small large
   have one : j.val=1 := by have h := j.isLt; omega
   have ident : v 1 j U = 6*(∏ f∈U,f)-1 := by
-    simp only [v,one,Nat.pow_one]; omega
+    simp only [v,one,Nat.pow_one]
   rw [ident] at small large ⊢
   have lim : 6*(∏ f∈U,f) ≤ max (cutoff i-1) (horizon i)+1 := by omega
   have checked := covered_scan _ (fun seed _ => decide
