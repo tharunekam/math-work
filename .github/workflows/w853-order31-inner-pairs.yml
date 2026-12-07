@@ -1,0 +1,46 @@
+name: W853 order 31 fixed-prefix proof search
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-order31-inner-pairs.yml']
+permissions:
+  contents: read
+jobs:
+  prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [1, 2]
+        second_group: [low, high]
+    env:
+      FIRST: ${{ matrix.first }}
+      GROUP: ${{ matrix.second_group }}
+      CODE: research/math-fleet/workers/w853/arithmetic/column-block-capacity/shared-first-minors
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w853/arithmetic/column-block-capacity/shared-first-minors
+            research/math-fleet/workers/w853/arithmetic/column-block-capacity/order29/complete-replay
+      - name: Search the leased prefix and verify its exact closed and open counts
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          if [ "$GROUP" = low ]; then first_second=1; last_second=6; else first_second=7; last_second=12; fi
+          for ((second=first_second; second<=last_second; second++)); do
+            if [ "$FIRST" = "$second" ]; then continue; fi
+            name="receipts/$FIRST-$second"
+            node "$CODE/order31-mixed-search.js" make "[$FIRST,$second]" 12000 > "$name.json"
+            node "$CODE/order31-mixed-search.js" verify "$name.json" > "$name-verdict.json"
+            gzip "$name.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order31-first-${{ matrix.first }}-${{ matrix.second_group }}
+          path: receipts/
+          retention-days: 60
+          if-no-files-found: warn
