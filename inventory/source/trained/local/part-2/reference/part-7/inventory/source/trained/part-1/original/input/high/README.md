@@ -1,1 +1,0 @@
-Original order-46 weighted capacity shelves, static capacities and the reflected endpoint ladder. All even displacement energies from 122 upwards are covered. Run node run.js to reproduce the calibrated original inputs and every displayed inequality.
