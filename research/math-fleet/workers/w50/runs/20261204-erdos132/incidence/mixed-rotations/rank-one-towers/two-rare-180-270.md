@@ -1,0 +1,14 @@
+# Two rare distances at rotation orders 180 and 270
+
+For every population \(n\ge5\), a planar set whose ratios of equally long nonzero oriented displacements are contained in \(\mu_{180}\) or in \(\mu_{270}\) has at least two rare positive distances. Rarity counts unordered pairs and has threshold \(n\). These are computer-assisted mathematical proofs. The native stock verification of supporting general lemmas is tracked independently; these chart enumerations are exact JavaScript arithmetic.
+
+Under the one-rare hypothesis normalize the diameter to \([0,1]\). The independent dyadic-support graph enumerations in ../split-dyadic/120-180-210.json and ../split-dyadic/240-270-300.json terminate with no open or closed core. Thus every doubled direction is a dyadic unit. There are exactly two dyadic primes, interchanged by complex conjugation; the generators in cutoffs.md have valuations \(+1,-1\) up to orientation. Apply the exponent bound there, and the relative-norm reduction in phase-sieve.md. All remaining nonreal and real site coordinates are reconstructed in the exact cyclotomic power basis, by the lens identities of ../dyadic-complete-chart.md. The algebraic sign comparison stops on any unproved sign. Division now uses a primitive polynomial Euclidean algorithm; every returned inverse is verified by multiplication in the original field representation.
+
+| order | nonreal before diameter test | physical nonreal | physical real extras | pair constraints tested | partial cliques | surviving one-rare subsets |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 180 | 41,374 | 272 | 469 | 68,074 | 19,141,235 | 0 |
+| 270 | 58,252 | 242 | 181 | 45,947 | 74,574 | 0 |
+
+The computed maximum real-recovery coefficient norm is \(2^{48}\) for 180 and \(2^{72}\) for 270, validating the initial exponent cutoff for every actual real anchor as well. In the 180 chart, 58 partial cliques of size eleven and three of size twelve survive the size and pair-budget tests; all have at least two rare lengths. At 270 all eligible branches are pruned by the verified small-size bound or the pair budget. Neither the raw site counts nor these partial-clique counts assert that the configurations are all realizable under the original rotations. The tests form a superset containing every one-rare configuration. The all-real case and all populations through ten are already covered separately.
+
+Run phases-180-270.mjs after checking the numerical cutoffs, then replay-180.mjs and replay-270.mjs. The latter recheck the complete exact per-anchor receipts and graph summaries. The detached hosted replay also recomputes dyadic support in a fresh process from the original source at 9eebb663abe20eb8f6ca3aac50077ad9dba63a46. These same arguments cover connected unitary specializations into either group with original-color retention, by the earlier finite-cyclotomic-endpoint theorem.
