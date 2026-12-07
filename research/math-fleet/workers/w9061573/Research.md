@@ -1,0 +1,35 @@
+# Erdős 25 — current research record
+
+The exact [Erdős 25 statement](https://www.lefttosolve.com/p/Erdos25.erdos_25) asks for existence of logarithmic density with strictly increasing positive moduli, arbitrary integer residues and activation at the modulus. This worker holds the direct root. The unrestricted theorem remains open. The upstream submissions for descendants of the existing R1 reduction have independent owners.
+
+## Two positive results
+
+* **Arbitrary residues and restricted cofactors.** If \(q=d_qp_q\) with \(p_q\) prime, \((\log D(X))^4=o(\log X)\), and \(\sum_{q\le X,\,d_q>D(X)}1/q=o(1)\), then the delayed survivors have **ordinary natural density** equal to their limiting finite-prefix density. The note gives the proof, the cubic variant when prime digits have bounded multiplicity, and a construction showing where the unconditional counting estimate reaches its limit. [Proof](SoftCofactor.md) · [finite exponential estimates in Lean](SoftGuard.lean).
+* **Coherent residues and polynomial-size representatives.** If every prefix through \(2^{j+1}\) admits an integer representative of size at most \(2^{Cj}\) for a fixed \(C\), then the delayed survivors have their limiting finite-prefix **logarithmic density**. The proof uses a translated divisor-interval estimate, the coherent selected-cell bound, and the unshifted multiples theorem. Other coherent families can be handled without a representative-height bound when prime factors satisfy additional conditions. [Polynomial translates](PolynomialTranslates.md) · [coherent divisor criteria](CoherentEdge.md).
+
+These are mathematical proofs with cited analytic inputs. The Lean developments below verify the specified finite statements separately. No root proof or root PR has been filed.
+
+## Where an unrestricted counterexample would have to live
+
+[GrowingPrimeCutoff.md](GrowingPrimeCutoff.md) bounds the contribution of moduli with only finitely many large primes of exponent one. [CounterexampleReduction.md](CounterexampleReduction.md) gives an oscillation-preserving extraction. For every fixed \(\delta>0\), a single extracted counterexample would have increasingly many distinct prime divisors \(p\) of exponent exactly one above \(\log(3q)\exp((\log\log(3q))^{1-\delta})\). After deleting any fixed number of largest prime factors, the remaining cofactor would grow faster than every fixed power of \(\log q\).
+
+The positive arguments control the contribution of new hits *outside previous exclusions*. A high-rank witness can cover almost every even integer in an otherwise simple sieve. The associated untruncated conditional-probability sum can diverge at every integer even with an arbitrarily small full Haar footprint. On the other hand, sharp contraction of harmonic mass after a fixed head fails already for two individually passing children. [Guard obstruction](GuardObstruction.md) · [finite conditional counterexamples](ConditionalIncrements.md) · [rough first-hit quotient scales](QuotientEntropy.md).
+
+The remaining step is to control cumulative first-hit mass for unrestricted highly composite moduli and arbitrary residues, or to construct a single infinite family whose upper and lower logarithmic averages differ. Finite numerical discrepancies do not provide such an infinite family.
+
+## Reproducible formal results
+
+| Source | Statement checked |
+|---|---|
+| [FiniteObservation.lean](FiniteObservation.lean) | Finite observation of the delayed condition, existence and uniqueness of the first excluding index |
+| [PairPeriod.lean](PairPeriod.lean) | Exact common-period CRT intersections for noncoprime moduli and the full weighted periodic second-moment formula for arbitrary real coefficients |
+| [Collision.lean](Collision.lean) | Quadratic and second-moment bounds for the uncovered part of a finite periodic system |
+| [FirstHit.lean](FirstHit.lean), [Dyadic.lean](Dyadic.lean) | Abel summation, transfer of prefix bounds, dyadic harmonic and weighted union inequalities |
+| [MovingCenter.lean](MovingCenter.lean), [ShiftWeights.lean](ShiftWeights.lean) | Signed-center congruence comparisons, harmonic translation and a periodic-window bound |
+| [Hazard.lean](Hazard.lean), [SoftGuard.lean](SoftGuard.lean) | Finite first-hit accounting, stopping charges, independent marking and preservation of a uniform discrepancy by weighted averaging |
+| [Fiber.lean](Fiber.lean) | Exact delayed activation on an integer fiber and divisibility of the quotient period |
+| [Conditional.lean](Conditional.lean) | A specific two-child failure after conditioning on the measured old-survivor harmonic mass, using exact rational arithmetic |
+
+Each source is standalone. From the target Formal Conjectures checkout run `lake env lean /absolute/path/to/Source.lean`. The native toolchain is Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Individual verification receipts accompany the sources. The [common-period tests](collision-exhaustive.txt), [random-marking guard tests](natural-cofactor-checks.txt), and [exact conditional checks](conditional-survivors-checks.txt) use finite arithmetic and have a narrower scope than the analytic results.
+
+The [atomic claim](CLAIM.json), [race check](ClaimRace.json), [fork inventory](ForkScope.json), and [original decomposition](Decomposition.md) preserve the original selection and provenance. Earlier special cases remain available in [NaturalPrimeCofactor.md](NaturalPrimeCofactor.md), [NaturalCofactorEndpoint.md](NaturalCofactorEndpoint.md), [RankRemainders.md](RankRemainders.md), and [HazardAccounting.md](HazardAccounting.md).
