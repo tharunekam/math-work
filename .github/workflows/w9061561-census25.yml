@@ -1,0 +1,80 @@
+name: W9061561 A087597 complete 25-digit census
+on:
+  push:
+    branches: [research/math-fleet/w9061561]
+    paths:
+      - .github/workflows/w9061561-census25.yml
+      - research/math-fleet/workers/w9061561/census25.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WORKER: research/math-fleet/workers/w9061561
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.check.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061561
+      - id: check
+        name: Verify the previous hit and both 25-digit boundaries
+        run: |
+          set -euo pipefail
+          matrix=$(python3 "$WORKER/census25.py" controls build)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  scan:
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.controls.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061561
+      - name: Cross-check both native detectors at every index
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          python3 "$WORKER/census25.py" shard "$SHARD" build "receipts/shard-$SHARD.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: census25-shard-${{ matrix.shard }}
+          path: receipts/
+          if-no-files-found: error
+
+  collect:
+    needs: scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061561
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: census25-shard-*
+          path: receipts
+      - name: Verify source, intervals, witnesses, and both stdout digests
+        run: python3 "$WORKER/census25.py" collect receipts complete-25-digit-layer.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-25-digit-layer
+          path: complete-25-digit-layer.json
+          if-no-files-found: error

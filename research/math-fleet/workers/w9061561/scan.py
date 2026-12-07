@@ -12,10 +12,10 @@ assert STOP==1414213562372 and STOP*(STOP+1)//2<10**24<=(STOP+1)*(STOP+2)//2
 def blob(raw):
     return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
 
-def build(work):
+def build(work, stop=STOP):
     work.mkdir(parents=True,exist_ok=True)
-    specs=[('wide','wide.cpp',WIDE,'stop>1000000000000ULL',f'stop>{STOP}ULL'),
-           ('independent','independent.cc',INDEPENDENT,'hi>36000000001ULL',f'hi>{STOP+1}ULL')]
+    specs=[('wide','wide.cpp',WIDE,'stop>1000000000000ULL',f'stop>{stop}ULL'),
+           ('independent','independent.cc',INDEPENDENT,'hi>36000000001ULL',f'hi>{stop+1}ULL')]
     pins={}
     for name,path,h,old,new in specs:
         raw=(ROOT/'scanners'/path).read_bytes()
