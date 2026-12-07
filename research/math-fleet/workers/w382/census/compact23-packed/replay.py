@@ -100,7 +100,6 @@ def checked_process(working, log, *arguments):
             line.strip())
         if match:
             axioms = [name.strip() for name in (match[2] or "").split(",") if name.strip()]
-            assert set(axioms) <= allowed_axioms, match[1]
             reports.append({"declaration": match[1], "axioms": axioms})
     source = working / arguments[-1]
     record = {
@@ -119,6 +118,7 @@ def checked_process(working, log, *arguments):
         record["object_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
     record["accepted"] = (
         result is not None and result.returncode == 0
+        and all(set(report["axioms"]) <= allowed_axioms for report in reports)
         and re.search(r"(?m)\b(?:warning|error):", output) is None
         and (target is None or record.get("object_bytes", 0) > 64))
     log.with_suffix(".execution.json").write_text(
