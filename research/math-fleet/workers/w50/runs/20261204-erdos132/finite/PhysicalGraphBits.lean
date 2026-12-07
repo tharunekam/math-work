@@ -10,7 +10,7 @@ def pack : Nat → (Nat→Bool) → Nat
 
 theorem pack_lt (n : Nat) (f : Nat→Bool) : pack n f<2^n := by
   induction n with
-  | zero => decide
+  | zero => simp [pack]
   | succ n ih =>
     cases hf : f n <;> simp [pack,hf,Nat.pow_succ] <;> omega
 
@@ -32,14 +32,12 @@ theorem pack_bit {n i : Nat} (f : Nat→Bool) (hi : i<n) :
 theorem old_row {g : Graph} (k i : Nat) (hi : i<g.size) :
     (extend g k)[i]! = g[i]!+(if k.testBit i then 2^g.size else 0) := by
   have a : i<(extend g k).size := by rw [extend_size]; omega
-  rw [getElem!_pos _ _ a]
-  unfold extend
-  rw [Array.getElem_push_lt (by simpa [indices] using hi)]
-  simp [indices]
+  rw [getElem!_pos (extend g k) i a]
+  simp [extend,indices,Array.getElem_push,hi]
 
 theorem last_row (g : Graph) (k : Nat) : (extend g k)[g.size]! = k := by
   have a : g.size<(extend g k).size := by rw [extend_size]; omega
-  rw [getElem!_pos _ _ a]
+  rw [getElem!_pos (extend g k) g.size a]
   simp [extend,indices,Array.getElem_push]
 
 theorem old_old {g : Graph} {i j : Nat} (k : Nat) (hi : i<g.size) (hj : j<g.size) :
@@ -61,8 +59,7 @@ theorem old_new {g : Graph} {i : Nat} (k : Nat) (hi : i<g.size)
   | false => simp [b]
   | true =>
     simp only [if_true]
-    rw [Nat.add_comm,Nat.testBit_two_pow_add_eq,b]
-    rfl
+    rw [Nat.add_comm,Nat.testBit_two_pow_add_eq,b] <;> rfl
 
 theorem new_old (g : Graph) (k j : Nat) : adjacent (extend g k) g.size j=k.testBit j := by
   simp only [adjacent,last_row]
