@@ -40,7 +40,7 @@ private theorem injective_encode (row : ℕ) : Function.Injective (encode row) :
 
 private noncomputable def tileEquiv (row : ℕ) : Tile ≃ Code :=
   Equiv.ofBijective (encode row) ((Fintype.bijective_iff_injective_and_card _).mpr
-    ⟨injective_encode row,by simp [Tile,Code,Point]; decide⟩)
+    ⟨injective_encode row,by simp [Tile,Code,Point] <;> decide⟩)
 
 private abbrev Good (z : Code) : Prop :=
   common (tag16 z.1) (tag9 z.2.1) (tag5 z.2.2.1) ≠ 0 ∨ extraHit z.2.2.2.val = true
@@ -68,8 +68,9 @@ private theorem mark_sum (row : ℕ) : (∑ p : Tile, marker (encode row p)) = 8
     _ = 87721920 := by
       change (∑ x : Point 16, ∑ y : Point 9, ∑ z : Point 5, ∑ t : Fin 253,
         if common (tag16 x) (tag9 y) (tag5 z) ≠ 0 ∨ extraHit t.val = true then 1 else 0) = _
-      simp_rw [tail]
-      exact product_lift_exact
+      refine Eq.trans ?_ product_lift_exact
+      exact Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun y _ =>
+        Finset.sum_congr rfl (fun z _ => tail _)))
 
 private theorem translated_nonprime (col row : ℕ) (p : Tile) (h : Good (encode row p)) :
     ¬ (2^((720*253)*col+p.1.val)*3^(720*row+p.2.val)*certResidue+1).Prime := by
@@ -80,8 +81,8 @@ private theorem translated_nonprime (col row : ℕ) (p : Tile) (h : Good (encode
       720*row+p.2.val ≡ (point n p.1.val p.2.val hn).2.val [MOD n] :=
     ⟨(Nat.ModEq.of_dvd (dvd_trans d (by decide : 720 ∣ 720*253)) hk).trans (Nat.mod_modEq _ _).symm,
      (Nat.ModEq.of_dvd d hl).trans (Nat.mod_modEq _ _).symm⟩
-  apply protected_code (point 16 _ _ (by decide)) (point 9 _ _ (by decide))
-    (point 5 _ _ (by decide)) (encode row p).2.2.2
+  apply protected_code (point 16 p.1.val p.2.val (by decide)) (point 9 p.1.val p.2.val (by decide))
+    (point 5 p.1.val p.2.val (by decide)) (encode row p).2.2.2
   · exact loc 16 (by decide) (by decide)
   · exact loc 9 (by decide) (by decide)
   · exact loc 5 (by decide) (by decide)

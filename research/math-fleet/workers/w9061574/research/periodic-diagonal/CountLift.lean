@@ -46,13 +46,17 @@ theorem liftedBlock_eval (b : Fin 45) :
   simpa only [List.length_range] using
     lift_generic (List.range 16) (List.range 720) (fun j k => baseHit k (16*b.val+j))
 
-/-- An exact count of covered coordinates before the disjoint horizontal CRT lift. -/
-theorem disjoint_lift_count : (∑ b : Fin 45, liftedBlock b) = 87721920 := by
+private theorem total_linear {ι : Type*} [Fintype ι] (f g : ι → ℕ) (a c s : ℕ)
+    (h : ∀ i, g i = a*f i+c) (hs : (∑ i, f i) = s) :
+    (∑ i, g i) = a*s + Fintype.card ι*c := by
   calc
-    (∑ b : Fin 45, liftedBlock b) = ∑ b : Fin 45, (220 * blockCount b + 33 * 720 * 16) :=
-      Finset.sum_congr rfl (fun b _ => liftedBlock_eval b)
-    _ = 87721920 := by
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, base_count_exact]
-      norm_num
+    _ = ∑ i, (a*f i+c) := Finset.sum_congr rfl (fun i _ => h i)
+    _ = _ := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, hs]
+      simp
+
+/-- An exact count of covered coordinates before the disjoint horizontal CRT lift. -/
+theorem disjoint_lift_count : (∑ b : Fin 45, liftedBlock b) = 87721920 :=
+  total_linear blockCount liftedBlock 220 (33*720*16) 320976 liftedBlock_eval base_count_exact
 
 end Erdos203Work.PeriodicDiagonal
