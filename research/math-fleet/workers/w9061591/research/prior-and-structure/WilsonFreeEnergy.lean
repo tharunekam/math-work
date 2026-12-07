@@ -30,9 +30,10 @@ theorem exponential_tilt {X : Type*} [MeasurableSpace X]
     rw [ENNReal.toReal_ofReal (div_nonneg (Real.exp_pos _).le hZ.le), smul_eq_mul,
       Real.exp_neg, div_eq_mul_inv]
     calc
-      _ = (Real.exp (s x))⁻¹ * Real.exp (s x) * Z⁻¹ := by ac_rfl
+      _ = (Real.exp (s x))⁻¹ * Real.exp (s x) * Z⁻¹ := by ring
       _ = _ := by rw [inv_mul_cancel₀ (Real.exp_pos _).ne',one_mul]
-  simp only [cancel,integral_const,measureReal_univ,one_smul]
+  simp only [cancel,integral_const]
+  simp [measureReal_def]
 
 private theorem image_sc (g : GaugeGroup) : SecondCountableTopology g.image := by
   have : SecondCountableTopology (Matrix (Fin (g.n+1)) (Fin (g.n+1)) ℂ) := by
@@ -61,7 +62,7 @@ theorem energy_le_free_energy {g : GaugeGroup} {l : ℕ+}
   have jensen := convexOn_exp.map_integral_le Real.continuous_exp.continuousOn isClosed_univ
     (Filter.Eventually.of_forall fun U => Set.mem_univ (s U)) hi hix
   have tilt : (∫ U, Real.exp (s U) ∂μ) = Z⁻¹ := by
-    simpa only [μ,wilsonLaw,prior,s,neg_mul] using exponential_tilt prior s hs.measurable hz
+    simpa only [μ,wilsonLaw,Z,prior,s,neg_mul] using exponential_tilt prior s hs.measurable hz
   rw [tilt] at jensen
   have hj := Real.log_le_log (Real.exp_pos _) jensen
   rw [Real.log_exp,Real.log_inv] at hj
