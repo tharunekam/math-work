@@ -1,0 +1,57 @@
+name: Verify all 159 original field and quota declarations and their shared scales
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTables.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpoke.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourCoefficient.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-field-table-links.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/table-links/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/spoke-lean/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_table_links.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/four-coefficient-spokes.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Load pinned Lean
+        run: |
+          set -euo pipefail
+          f=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $f" | sha256sum -c
+          bash "$f" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reproduce every original data field and verify the actual Lean modules
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          python3 "$root/certificates/eleven-core/emit_table_links.py"
+          git diff --exit-code -- "$root/certificates/eleven-core/table-links"
+          python3 "$root/checks/grade-field-table-links.py" "$root" work receipt "$SHARD"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-original-field-table-agreement-${{ matrix.shard }}
+          path: receipt/
