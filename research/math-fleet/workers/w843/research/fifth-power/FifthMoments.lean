@@ -17,26 +17,25 @@ theorem fifth_scale_mass (x r : ℕ) (large : 11 ≤ r) :
     exact mem_filter.mpr ⟨mem_Ioc.mpr ⟨lo,square ▸ hi⟩,prime⟩
   exact (sum_le_sum_of_subset_of_nonneg subset (fun p _ _ => by positivity)).trans (fifth_square_mass _ big)
 
-theorem fifth_low_moments (x r : ℕ) (large : 11 ≤ r) :
-    let P := scaleBlock x r
+theorem fifth_low_moments_of (P : Finset ℕ)
+    (massBound : (∑ p ∈ P,(p:ℝ)⁻¹) ≤ 193/250)
+    (siteBound : ∀ p ∈ P,(p:ℝ)⁻¹ ≤ 1/100) :
     let v := fun p:ℕ => (p:ℝ)⁻¹
     (13/25 ≤ blockTrunc P v 2 ∧
       (blockTrunc P v 2 - blockTrunc P v 3)/blockTrunc P v 2 ≤ ((193:ℝ)/250)^3*(25/78)) ∧
     (1/3 ≤ blockTrunc P v 4 ∧
       (blockTrunc P v 4 - blockTrunc P v 5)/blockTrunc P v 4 ≤ ((193:ℝ)/250)^5/40) := by
-  let P := scaleBlock x r
   let v := fun p : ℕ => (p:ℝ)⁻¹
   let S := ∑ p ∈ P,v p
-  have data := scale_block_small_mass x r (by omega : 7 ≤ r)
   have nonneg (p : ℕ) : 0≤v p := by dsimp [v]; positivity
-  have mass : S≤193/250 := fifth_scale_mass x r large
+  have mass : S≤193/250 := massBound
   have s0 : 0≤S := sum_nonneg (fun p _ => nonneg p)
   have scale : (∑ p ∈ P,(v p)^2) ≤ S/100 := by
     dsimp only [S]
     rw [div_eq_mul_inv,Finset.sum_mul]
     apply sum_le_sum
     intro p hp
-    have hi := (data.2 p hp).2
+    have hi := siteBound p hp
     exact (by nlinarith only [mul_nonneg (nonneg p) (sub_nonneg.mpr hi)] :
       (v p)^2 ≤ v p*(100:ℝ)⁻¹)
   have two : 13/25 ≤ blockTrunc P v 2 := by
@@ -62,7 +61,18 @@ theorem fifth_low_moments (x r : ℕ) (large : 11 ≤ r) :
   · refine ⟨four,(div_le_iff₀ (by linarith only [four])).mpr ?_⟩
     linarith only [five,power5,four]
 
+theorem fifth_low_moments (x r : ℕ) (large : 11 ≤ r) :
+    let P := scaleBlock x r
+    let v := fun p:ℕ => (p:ℝ)⁻¹
+    (13/25 ≤ blockTrunc P v 2 ∧
+      (blockTrunc P v 2 - blockTrunc P v 3)/blockTrunc P v 2 ≤ ((193:ℝ)/250)^3*(25/78)) ∧
+    (1/3 ≤ blockTrunc P v 4 ∧
+      (blockTrunc P v 4 - blockTrunc P v 5)/blockTrunc P v 4 ≤ ((193:ℝ)/250)^5/40) := by
+  exact fifth_low_moments_of _ (fifth_scale_mass x r large) (fun p hp =>
+    ((scale_block_small_mass x r (by omega : 7≤r)).2 p hp).2)
+
 end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.fifth_scale_mass
+#print axioms Fleet687.Bonferroni.fifth_low_moments_of
 #print axioms Fleet687.Bonferroni.fifth_low_moments

@@ -5,7 +5,7 @@ namespace Fleet687.Bonferroni
 
 open Finset Real
 
-private theorem corrected_shell {a X : ℕ} (ha : 128 ≤ a) (hx : 2^a ≤ X) :
+theorem fifth_shell_from_ratio {a X : ℕ} (ha : 128 ≤ a) (hx : 2^a ≤ X) :
     (∑ p ∈ (Ioc (2^a) X).filter Nat.Prime,(p:ℝ)⁻¹) ≤
       (11112/10000)*Real.log (Real.log X/Real.log ((2:ℝ)^a)) + 2/(a:ℝ) := by
   have large : (2:ℝ)^128 ≤ 2^a := pow_le_pow_right₀ (by norm_num) ha
@@ -29,7 +29,7 @@ theorem fifth_square_mass (a : ℕ) (ha : 2048 ≤ a) :
     (∑ p ∈ (Ioc (2^a) ((2^a)^2)).filter Nat.Prime,(p:ℝ)⁻¹) ≤ 193/250 := by
   have A : 1 ≤ (2:ℕ)^a := by positivity
   have high : (2:ℕ)^a ≤ (2^a)^2 := by nlinarith only [A]
-  have estimate := corrected_shell (by omega : 128≤a) high
+  have estimate := fifth_shell_from_ratio (by omega : 128≤a) high
   have logA : Real.log ((2:ℝ)^a) ≠ 0 := (Real.log_pos
     (one_lt_pow₀ (by norm_num : (1:ℝ)<2) (by omega : a≠0))).ne'
   have ratio : Real.log ((((2:ℕ)^a)^2:ℕ):ℝ)/Real.log ((2:ℝ)^a) = 2 := by
@@ -53,13 +53,13 @@ private theorem logarithm_ratio_of_scale {a X k l : ℕ} (ha : 2048 ≤ a) (hx :
   rw [Real.log_pow, Real.log_pow] at compare
   exact (div_le_div_iff₀ lpos kp).mpr (by linarith only [compare])
 
-private theorem outer_mass_lemma {a X k l : ℕ} (ha : 1048576 ≤ a) (hk : 0<k)
+theorem fifth_outer_from_log {a X k l : ℕ} (ha : 1048576 ≤ a) (hk : 0<k)
     (scale : X^k ≤ ((2:ℕ)^a)^l) {c : ℝ} (hc : 0≤c)
     (compare : Real.log ((l:ℝ)/k) ≤ c) :
     (∑ p ∈ (Ioc (2^a) X).filter Nat.Prime,(p:ℝ)⁻¹) ≤
       (11112/10000)*c + 2/1048576 := by
   by_cases hi : 2^a < X
-  · have estimate := corrected_shell (by omega : 128≤a) hi.le
+  · have estimate := fifth_shell_from_ratio (by omega : 128≤a) hi.le
     have ratio := logarithm_ratio_of_scale (by omega : 2048≤a) hi hk scale
     have xpos : (1:ℝ)<X := by
       exact_mod_cast (show 1<X from (one_lt_pow₀ (by decide : 1<(2:ℕ)) (by omega : a≠0)).trans hi)
@@ -78,7 +78,7 @@ theorem fifth_outer_second {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^5 ≤ ((2
   rw [Real.log_pow] at h
   have base := Real.log_le_sub_one_of_pos (by norm_num : 0<(1+(472:ℝ)/(1000*256)))
   have coarse : Real.log ((8:ℝ)/5) ≤ 472/1000 := by linarith only [h,base]
-  have estimate := outer_mass_lemma ha (by decide) scale (by norm_num) coarse
+  have estimate := fifth_outer_from_log ha (by decide) scale (by norm_num) coarse
   linarith only [estimate]
 
 theorem fifth_outer_third {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^3 ≤ ((2:ℕ)^a)^4) :
@@ -88,7 +88,7 @@ theorem fifth_outer_third {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^3 ≤ ((2:
   rw [Real.log_pow] at h
   have base := Real.log_le_sub_one_of_pos (by norm_num : 0<(1+(289:ℝ)/(1000*256)))
   have coarse : Real.log ((4:ℝ)/3) ≤ 289/1000 := by linarith only [h,base]
-  have estimate := outer_mass_lemma ha (by decide) scale (by norm_num) coarse
+  have estimate := fifth_outer_from_log ha (by decide) scale (by norm_num) coarse
   linarith only [estimate]
 
 theorem fifth_outer_fourth {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^43 ≤ ((2:ℕ)^a)^50) :
@@ -98,7 +98,7 @@ theorem fifth_outer_fourth {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^43 ≤ ((
   rw [Real.log_pow] at h
   have base := Real.log_le_sub_one_of_pos (by norm_num : 0<(1+(152:ℝ)/(1000*256)))
   have coarse : Real.log ((50:ℝ)/43) ≤ 152/1000 := by linarith only [h,base]
-  have estimate := outer_mass_lemma ha (by decide) scale (by norm_num) coarse
+  have estimate := fifth_outer_from_log ha (by decide) scale (by norm_num) coarse
   linarith only [estimate]
 
 theorem fifth_outer_fifth {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^183 ≤ ((2:ℕ)^a)^200) :
@@ -108,18 +108,20 @@ theorem fifth_outer_fifth {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^183 ≤ ((
   rw [Real.log_pow] at h
   have base := Real.log_le_sub_one_of_pos (by norm_num : 0<(1+(9:ℝ)/(100*256)))
   have coarse : Real.log ((200:ℝ)/183) ≤ 9/100 := by linarith only [h,base]
-  have estimate := outer_mass_lemma ha (by decide) scale (by norm_num) coarse
+  have estimate := fifth_outer_from_log ha (by decide) scale (by norm_num) coarse
   linarith only [estimate]
 
 theorem fifth_outer_last {a X : ℕ} (ha : 1048576 ≤ a) (scale : X^39 ≤ ((2:ℕ)^a)^40) :
     (∑ p ∈ (Ioc (2^a) X).filter Nat.Prime,(p:ℝ)⁻¹) ≤ 29/1000 := by
   have coarse : Real.log ((40:ℝ)/39) ≤ 1/39 := by
     linarith only [Real.log_le_sub_one_of_pos (by norm_num : 0<(40:ℝ)/39)]
-  have estimate := outer_mass_lemma ha (by decide) scale (by norm_num) coarse
+  have estimate := fifth_outer_from_log ha (by decide) scale (by norm_num) coarse
   linarith only [estimate]
 
 end Fleet687.Bonferroni
 
+#print axioms Fleet687.Bonferroni.fifth_shell_from_ratio
+#print axioms Fleet687.Bonferroni.fifth_outer_from_log
 #print axioms Fleet687.Bonferroni.fifth_square_mass
 #print axioms Fleet687.Bonferroni.fifth_outer_second
 #print axioms Fleet687.Bonferroni.fifth_outer_third
