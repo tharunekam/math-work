@@ -1,4 +1,4 @@
-name: W843 prime increments, parity and the two-prime six-site wheel
+name: W843 prime-increment repair and three remaining certified lower witnesses
 on:
   push:
     branches: [research/math-fleet/w843]
@@ -11,7 +11,7 @@ permissions:
 jobs:
   kernel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 65
+    timeout-minutes: 180
     env:
       WORKER: research/math-fleet/workers/w843
       INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
@@ -24,7 +24,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w843/finite-published/PublishedLower.lean
+            /research/math-fleet/workers/w843/finite-published/
+            /research/math-fleet/workers/w843/finite-weeks/
             /research/math-fleet/workers/w843/quadratic/QuadraticResidual.lean
             /research/math-fleet/workers/w843/prime-increments/
             /research/math-fleet/workers/w843/finite-next/check.py
@@ -36,6 +37,7 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Restore the pinned Lean and Mathlib environment
+        id: prepare
         run: |
           set -euo pipefail
           mkdir results
@@ -73,6 +75,20 @@ jobs:
           cd formal
           lake env python3 -I "$src/finite-next/check.py" "$out/sources" "$out/objects" "$out/kernel" "$out/sources/audit.json"
           python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["exit"]==0 and r["modules"]==4 and r["theorems"]==11' "$out/kernel/success.json"
+      - name: Independently verify the three remaining published lower witnesses
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER"
+          out="$PWD/results/section"
+          mkdir -p "$out"
+          python3 -I "$src/finite-weeks/replay.py" "$out/sources" --kernel-group section
+          python3 -I "$src/finite-weeks/replay.py" "$out/repeated" --kernel-group section
+          diff -r "$out/sources" "$out/repeated"
+          cd formal
+          lake env python3 -I "$src/finite-next/check.py" "$out/sources" "$out/objects" "$out/kernel" "$out/sources/audit.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["exit"]==0 and r["modules"]==4 and r["theorems"]==13' "$out/kernel/success.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

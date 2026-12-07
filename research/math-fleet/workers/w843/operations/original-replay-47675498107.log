@@ -1,0 +1,896 @@
+﻿2026-12-06T20:24:12.7257724Z Current runner version: '2.338.2'
+2026-12-06T20:24:12.7316605Z ##[group]Runner Image Provisioner
+2026-12-06T20:24:12.7317385Z Hosted Compute Agent
+2026-12-06T20:24:12.7318218Z Version: 20261111.635
+2026-12-06T20:24:12.7318827Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T20:24:12.7319508Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T20:24:12.7320200Z Worker ID: {684e8db4-6a2f-4833-8fa7-f3b2fae68b05}
+2026-12-06T20:24:12.7320866Z Region: eastus
+2026-12-06T20:24:12.7321376Z Cloud: Azure
+2026-12-06T20:24:12.7321874Z ##[endgroup]
+2026-12-06T20:24:12.7323247Z ##[group]VM Image
+2026-12-06T20:24:12.7334327Z - OS: Linux (x64)
+2026-12-06T20:24:12.7335046Z - Source: Docker
+2026-12-06T20:24:12.7335683Z - Name: ubuntu:24.04
+2026-12-06T20:24:12.7336270Z - Version: 20261129.67.1
+2026-12-06T20:24:12.7336847Z ##[endgroup]
+2026-12-06T20:24:12.7338010Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T20:24:12.7340107Z Contents: read
+2026-12-06T20:24:12.7340688Z Metadata: read
+2026-12-06T20:24:12.7341399Z ##[endgroup]
+2026-12-06T20:24:12.7343650Z Secret source: Actions
+2026-12-06T20:24:12.7355148Z Cache mode: write
+2026-12-06T20:24:12.7356002Z Prepare workflow directory
+2026-12-06T20:24:12.8191923Z Prepare all required actions
+2026-12-06T20:24:12.8332258Z Getting action download info
+2026-12-06T20:24:13.0860695Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T20:24:13.3280659Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T20:24:13.7342362Z Complete job name: replay
+2026-12-06T20:24:13.8266269Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T20:24:13.8267349Z with:
+2026-12-06T20:24:13.8267831Z   ref: f8fdc224a4279b1b0933bf25f23af4530521e7bc
+2026-12-06T20:24:13.8268430Z   persist-credentials: false
+2026-12-06T20:24:13.8269070Z   sparse-checkout: research/math-fleet/workers/w843/operations
+2026-12-06T20:24:13.8269781Z   repository: tharunekam/math-work
+2026-12-06T20:24:13.8273366Z   token: ***
+2026-12-06T20:24:13.8273800Z   ssh-strict: true
+2026-12-06T20:24:13.8274613Z   ssh-user: git
+2026-12-06T20:24:13.8275036Z   clean: true
+2026-12-06T20:24:13.8275487Z   sparse-checkout-cone-mode: true
+2026-12-06T20:24:13.8276010Z   fetch-depth: 1
+2026-12-06T20:24:13.8276436Z   fetch-tags: false
+2026-12-06T20:24:13.8276880Z   show-progress: true
+2026-12-06T20:24:13.8277320Z   lfs: false
+2026-12-06T20:24:13.8277725Z   submodules: false
+2026-12-06T20:24:13.8278161Z   set-safe-directory: true
+2026-12-06T20:24:13.8278659Z   allow-unsafe-pr-checkout: false
+2026-12-06T20:24:13.8279515Z ##[endgroup]
+2026-12-06T20:24:14.2716893Z Syncing repository: tharunekam/math-work
+2026-12-06T20:24:14.2721378Z ##[group]Getting Git version info
+2026-12-06T20:24:14.2722203Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T20:24:14.2724467Z [command]/usr/bin/git version
+2026-12-06T20:24:14.2903557Z git version 2.56.1
+2026-12-06T20:24:14.2919884Z ##[endgroup]
+2026-12-06T20:24:14.2934595Z Temporarily overriding HOME='/home/runner/work/_temp/d677d619-d169-413e-9017-9d215db73428' before making global git config changes
+2026-12-06T20:24:14.2936009Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T20:24:14.2937694Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T20:24:14.3026139Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T20:24:14.3027324Z ##[group]Initializing the repository
+2026-12-06T20:24:14.3028048Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T20:24:14.3446288Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T20:24:14.3447469Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T20:24:14.3448468Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T20:24:14.3449709Z hint: call:
+2026-12-06T20:24:14.3450166Z hint:
+2026-12-06T20:24:14.3450737Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T20:24:14.3451396Z hint:
+2026-12-06T20:24:14.3452020Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T20:24:14.3452984Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T20:24:14.3453762Z hint:
+2026-12-06T20:24:14.3454652Z hint: 	git branch -m <name>
+2026-12-06T20:24:14.3455182Z hint:
+2026-12-06T20:24:14.3455842Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T20:24:14.3588257Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T20:24:14.3590009Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T20:24:14.3671786Z ##[endgroup]
+2026-12-06T20:24:14.3672554Z ##[group]Disabling automatic garbage collection
+2026-12-06T20:24:14.3673228Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T20:24:14.3706585Z ##[endgroup]
+2026-12-06T20:24:14.3707440Z ##[group]Setting up auth
+2026-12-06T20:24:14.3716557Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T20:24:14.3749623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T20:24:14.4199555Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T20:24:14.4231506Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T20:24:14.4413132Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T20:24:14.4444885Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T20:24:14.4622252Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T20:24:14.4694933Z ##[endgroup]
+2026-12-06T20:24:14.4695844Z ##[group]Fetching the repository
+2026-12-06T20:24:14.4699058Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f8fdc224a4279b1b0933bf25f23af4530521e7bc
+2026-12-06T20:24:15.0717770Z From https://github.com/tharunekam/math-work
+2026-12-06T20:24:15.0723209Z  * branch            f8fdc224a4279b1b0933bf25f23af4530521e7bc -> FETCH_HEAD
+2026-12-06T20:24:15.0748013Z ##[endgroup]
+2026-12-06T20:24:15.0748791Z ##[group]Determining the checkout info
+2026-12-06T20:24:15.0749613Z ##[endgroup]
+2026-12-06T20:24:15.0750321Z ##[group]Setting up sparse checkout
+2026-12-06T20:24:15.0751169Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w843/operations
+2026-12-06T20:24:15.0753280Z ##[endgroup]
+2026-12-06T20:24:15.0754519Z ##[group]Checking out the ref
+2026-12-06T20:24:15.0755360Z [command]/usr/bin/git checkout --progress --force f8fdc224a4279b1b0933bf25f23af4530521e7bc
+2026-12-06T20:24:15.0756344Z Note: switching to 'f8fdc224a4279b1b0933bf25f23af4530521e7bc'.
+2026-12-06T20:24:15.0756822Z 
+2026-12-06T20:24:15.0757193Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T20:24:15.0758253Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T20:24:15.0759231Z state without impacting any branches by switching back to a branch.
+2026-12-06T20:24:15.0759774Z 
+2026-12-06T20:24:15.0760122Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T20:24:15.0760936Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T20:24:15.0761406Z 
+2026-12-06T20:24:15.0761615Z   git switch -c <new-branch-name>
+2026-12-06T20:24:15.0761947Z 
+2026-12-06T20:24:15.0762154Z Or undo this operation with:
+2026-12-06T20:24:15.0762674Z 
+2026-12-06T20:24:15.0762862Z   git switch -
+2026-12-06T20:24:15.0763099Z 
+2026-12-06T20:24:15.0763486Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T20:24:15.0764293Z 
+2026-12-06T20:24:15.0764972Z HEAD is now at f8fdc22 Erdos687: retain verified 20-transaction replay and renew at the two shorter stock proofs; 0 placeholders
+2026-12-06T20:24:15.0766823Z ##[endgroup]
+2026-12-06T20:24:15.0767802Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T20:24:15.0768373Z f8fdc224a4279b1b0933bf25f23af4530521e7bc
+2026-12-06T20:24:15.0769693Z ##[group]Removing auth
+2026-12-06T20:24:15.0770370Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T20:24:15.0772363Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T20:24:15.0774742Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T20:24:15.0775679Z http.https://github.com/.extraheader
+2026-12-06T20:24:15.0776998Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T20:24:15.0779281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T20:24:15.0781568Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T20:24:15.0783481Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T20:24:15.0785491Z ##[endgroup]
+2026-12-06T20:24:15.0983816Z ##[group]Run set -euo pipefail
+2026-12-06T20:24:15.1105283Z [36;1mset -euo pipefail[0m
+2026-12-06T20:24:15.1106616Z [36;1mpython3 -I research/math-fleet/workers/w843/operations/replay_original.py heartbeat-replay-1649.json | tee replay.json[0m
+2026-12-06T20:24:15.1116917Z shell: /usr/bin/bash -e {0}
+2026-12-06T20:24:15.1117551Z env:
+2026-12-06T20:24:15.1122676Z   GH_TOKEN: ***
+2026-12-06T20:24:15.1123199Z ##[endgroup]
+2026-12-06T20:24:38.9015965Z [
+2026-12-06T20:24:38.9064802Z   {
+2026-12-06T20:24:38.9095983Z     "before": "617b8ee48a34717892b0bfefb4f21b1444e7d252",
+2026-12-06T20:24:38.9096555Z     "after": "fd931caf4a090d457d89f057f9c247a26cd2ae2b",
+2026-12-06T20:24:38.9097004Z     "observed_blob": "8bbfdf55149bde5cece5ac240656c129bfc1acf4",
+2026-12-06T20:24:38.9097506Z     "official_planner_blob": "8bbfdf55149bde5cece5ac240656c129bfc1acf4",
+2026-12-06T20:24:38.9097995Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9098518Z     "byte_count": 195141,
+2026-12-06T20:24:38.9098810Z     "same_content": true,
+2026-12-06T20:24:38.9099101Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9099447Z     "lease": "2026-12-05T20:29:56.420163Z",
+2026-12-06T20:24:38.9099778Z     "command": [
+2026-12-06T20:24:38.9100037Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9100366Z       "-I",
+2026-12-06T20:24:38.9100659Z       "planner.py",
+2026-12-06T20:24:38.9100944Z       "--state",
+2026-12-06T20:24:38.9101202Z       "state.json",
+2026-12-06T20:24:38.9101444Z       "--action",
+2026-12-06T20:24:38.9101710Z       "action.json",
+2026-12-06T20:24:38.9101959Z       "--head",
+2026-12-06T20:24:38.9102273Z       "617b8ee48a34717892b0bfefb4f21b1444e7d252",
+2026-12-06T20:24:38.9102627Z       "--blob",
+2026-12-06T20:24:38.9102912Z       "da809fc2ecda69855ab41476bd5bb7839bd63722",
+2026-12-06T20:24:38.9103249Z       "--legacy-state",
+2026-12-06T20:24:38.9103513Z       "legacy.json",
+2026-12-06T20:24:38.9103773Z       "--legacy-head",
+2026-12-06T20:24:38.9104402Z       "09d0e3a8a80ac1c2bb195ddb5c0aa792cc80a629",
+2026-12-06T20:24:38.9104788Z       "--legacy-blob",
+2026-12-06T20:24:38.9105087Z       "434bf51331f114d1b385b3e5d17b0fc0413673e0"
+2026-12-06T20:24:38.9105785Z     ]
+2026-12-06T20:24:38.9106051Z   },
+2026-12-06T20:24:38.9106267Z   {
+2026-12-06T20:24:38.9106548Z     "before": "11572c8e1945b10e30d200ff7adc9995bf825acb",
+2026-12-06T20:24:38.9106945Z     "after": "898959a16f695ebbf37f005a661b46f29176104c",
+2026-12-06T20:24:38.9107357Z     "observed_blob": "4a6e7af52a4a6dc3131b470e16272b6da21da39c",
+2026-12-06T20:24:38.9107832Z     "official_planner_blob": "4a6e7af52a4a6dc3131b470e16272b6da21da39c",
+2026-12-06T20:24:38.9108309Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9108691Z     "byte_count": 196528,
+2026-12-06T20:24:38.9108972Z     "same_content": true,
+2026-12-06T20:24:38.9109245Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9109538Z     "lease": "2026-12-05T21:43:04Z",
+2026-12-06T20:24:38.9109827Z     "command": [
+2026-12-06T20:24:38.9110083Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9110345Z       "-I",
+2026-12-06T20:24:38.9110580Z       "planner.py",
+2026-12-06T20:24:38.9110824Z       "--state",
+2026-12-06T20:24:38.9111067Z       "state.json",
+2026-12-06T20:24:38.9111308Z       "--action",
+2026-12-06T20:24:38.9111546Z       "action.json",
+2026-12-06T20:24:38.9111796Z       "--head",
+2026-12-06T20:24:38.9112068Z       "11572c8e1945b10e30d200ff7adc9995bf825acb",
+2026-12-06T20:24:38.9112390Z       "--blob",
+2026-12-06T20:24:38.9112650Z       "46f195045a722a5b62ed8238ca2ebb463a13ad28",
+2026-12-06T20:24:38.9112975Z       "--legacy-state",
+2026-12-06T20:24:38.9113238Z       "legacy.json",
+2026-12-06T20:24:38.9113498Z       "--legacy-head",
+2026-12-06T20:24:38.9113789Z       "09d0e3a8a80ac1c2bb195ddb5c0aa792cc80a629",
+2026-12-06T20:24:38.9134762Z       "--legacy-blob",
+2026-12-06T20:24:38.9135133Z       "434bf51331f114d1b385b3e5d17b0fc0413673e0"
+2026-12-06T20:24:38.9135479Z     ]
+2026-12-06T20:24:38.9135707Z   },
+2026-12-06T20:24:38.9136292Z   {
+2026-12-06T20:24:38.9136599Z     "before": "3d0a042516d6196e8dc06519084611c027b00dca",
+2026-12-06T20:24:38.9137019Z     "after": "97be236a2d8dd4a68d2788ef8ec5b17c3a716b24",
+2026-12-06T20:24:38.9137486Z     "observed_blob": "9c9ad6f95f9094fab1424469eac56d6b58ea20f5",
+2026-12-06T20:24:38.9138005Z     "official_planner_blob": "9c9ad6f95f9094fab1424469eac56d6b58ea20f5",
+2026-12-06T20:24:38.9138504Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9138900Z     "byte_count": 196766,
+2026-12-06T20:24:38.9139183Z     "same_content": true,
+2026-12-06T20:24:38.9139458Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9139757Z     "lease": "2026-12-05T23:02:55Z",
+2026-12-06T20:24:38.9140046Z     "command": [
+2026-12-06T20:24:38.9140298Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9140557Z       "-I",
+2026-12-06T20:24:38.9140791Z       "planner.py",
+2026-12-06T20:24:38.9141036Z       "--state",
+2026-12-06T20:24:38.9141269Z       "state.json",
+2026-12-06T20:24:38.9141512Z       "--action",
+2026-12-06T20:24:38.9141750Z       "action.json",
+2026-12-06T20:24:38.9142002Z       "--head",
+2026-12-06T20:24:38.9142263Z       "3d0a042516d6196e8dc06519084611c027b00dca",
+2026-12-06T20:24:38.9142594Z       "--blob",
+2026-12-06T20:24:38.9142855Z       "9f2ee0a4dd0fbb63d39024bf3f11e08555db7be2",
+2026-12-06T20:24:38.9143186Z       "--legacy-state",
+2026-12-06T20:24:38.9143441Z       "legacy.json",
+2026-12-06T20:24:38.9143694Z       "--legacy-head",
+2026-12-06T20:24:38.9164679Z       "09d0e3a8a80ac1c2bb195ddb5c0aa792cc80a629",
+2026-12-06T20:24:38.9165111Z       "--legacy-blob",
+2026-12-06T20:24:38.9165422Z       "434bf51331f114d1b385b3e5d17b0fc0413673e0"
+2026-12-06T20:24:38.9165760Z     ]
+2026-12-06T20:24:38.9165997Z   },
+2026-12-06T20:24:38.9166213Z   {
+2026-12-06T20:24:38.9166493Z     "before": "b9f1ca6bb34271999076379f385d67ff7a5b1d92",
+2026-12-06T20:24:38.9166903Z     "after": "85c84e2c9fad2d5c0eb08cf3ad1fc23641fc5785",
+2026-12-06T20:24:38.9167349Z     "observed_blob": "bcfd091a815212a72b96165d73957f66e0ce691b",
+2026-12-06T20:24:38.9167820Z     "official_planner_blob": "bcfd091a815212a72b96165d73957f66e0ce691b",
+2026-12-06T20:24:38.9168307Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9168930Z     "byte_count": 197410,
+2026-12-06T20:24:38.9169212Z     "same_content": true,
+2026-12-06T20:24:38.9169496Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9169790Z     "lease": "2026-12-06T00:07:30Z",
+2026-12-06T20:24:38.9170090Z     "command": [
+2026-12-06T20:24:38.9170339Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9170601Z       "-I",
+2026-12-06T20:24:38.9170836Z       "planner.py",
+2026-12-06T20:24:38.9171093Z       "--state",
+2026-12-06T20:24:38.9171337Z       "state.json",
+2026-12-06T20:24:38.9171584Z       "--action",
+2026-12-06T20:24:38.9171828Z       "action.json",
+2026-12-06T20:24:38.9172078Z       "--head",
+2026-12-06T20:24:38.9172351Z       "b9f1ca6bb34271999076379f385d67ff7a5b1d92",
+2026-12-06T20:24:38.9288178Z       "--blob",
+2026-12-06T20:24:38.9288599Z       "2a0a15cc829db030125ffc406225f89325208049",
+2026-12-06T20:24:38.9288991Z       "--legacy-state",
+2026-12-06T20:24:38.9289273Z       "legacy.json",
+2026-12-06T20:24:38.9289564Z       "--legacy-head",
+2026-12-06T20:24:38.9289869Z       "09d0e3a8a80ac1c2bb195ddb5c0aa792cc80a629",
+2026-12-06T20:24:38.9290225Z       "--legacy-blob",
+2026-12-06T20:24:38.9290522Z       "434bf51331f114d1b385b3e5d17b0fc0413673e0"
+2026-12-06T20:24:38.9290851Z     ]
+2026-12-06T20:24:38.9291071Z   },
+2026-12-06T20:24:38.9291287Z   {
+2026-12-06T20:24:38.9291570Z     "before": "715a6df91ca1c63d043b8f867ead239d17b099da",
+2026-12-06T20:24:38.9291978Z     "after": "1f4f4cc2c9166d3e092cb2f62697ae78ec1d5379",
+2026-12-06T20:24:38.9292406Z     "observed_blob": "59c73ff44e8467f22ba6b2e4e9302496a5c70736",
+2026-12-06T20:24:38.9292882Z     "official_planner_blob": "59c73ff44e8467f22ba6b2e4e9302496a5c70736",
+2026-12-06T20:24:38.9293370Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9294460Z     "byte_count": 197869,
+2026-12-06T20:24:38.9294829Z     "same_content": true,
+2026-12-06T20:24:38.9295130Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9295433Z     "lease": "2026-12-06T01:06:48Z",
+2026-12-06T20:24:38.9295752Z     "command": [
+2026-12-06T20:24:38.9296006Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9296272Z       "-I",
+2026-12-06T20:24:38.9296519Z       "planner.py",
+2026-12-06T20:24:38.9296769Z       "--state",
+2026-12-06T20:24:38.9297008Z       "state.json",
+2026-12-06T20:24:38.9297260Z       "--action",
+2026-12-06T20:24:38.9297504Z       "action.json",
+2026-12-06T20:24:38.9297752Z       "--head",
+2026-12-06T20:24:38.9298023Z       "715a6df91ca1c63d043b8f867ead239d17b099da",
+2026-12-06T20:24:38.9298359Z       "--blob",
+2026-12-06T20:24:38.9298618Z       "3665531022681564496140050562d423f5efa3e3",
+2026-12-06T20:24:38.9298944Z       "--legacy-state",
+2026-12-06T20:24:38.9299205Z       "legacy.json",
+2026-12-06T20:24:38.9299459Z       "--legacy-head",
+2026-12-06T20:24:38.9299758Z       "09d0e3a8a80ac1c2bb195ddb5c0aa792cc80a629",
+2026-12-06T20:24:38.9300095Z       "--legacy-blob",
+2026-12-06T20:24:38.9300377Z       "434bf51331f114d1b385b3e5d17b0fc0413673e0"
+2026-12-06T20:24:38.9300699Z     ]
+2026-12-06T20:24:38.9300919Z   },
+2026-12-06T20:24:38.9301133Z   {
+2026-12-06T20:24:38.9301413Z     "before": "063d7b8bd4f2411986140e31984babadf9545f47",
+2026-12-06T20:24:38.9301813Z     "after": "c2a0223e0ca0468f7da21de156898141c2e1242e",
+2026-12-06T20:24:38.9302238Z     "observed_blob": "2dc4f3715b2e4256198b0c193f0d6f0100645696",
+2026-12-06T20:24:38.9302703Z     "official_planner_blob": "2dc4f3715b2e4256198b0c193f0d6f0100645696",
+2026-12-06T20:24:38.9303180Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9303563Z     "byte_count": 198402,
+2026-12-06T20:24:38.9303836Z     "same_content": true,
+2026-12-06T20:24:38.9304380Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9304680Z     "lease": "2026-12-06T02:37:10Z",
+2026-12-06T20:24:38.9304985Z     "command": [
+2026-12-06T20:24:38.9305234Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9305498Z       "-I",
+2026-12-06T20:24:38.9305744Z       "planner.py",
+2026-12-06T20:24:38.9306166Z       "--state",
+2026-12-06T20:24:38.9306405Z       "state.json",
+2026-12-06T20:24:38.9306646Z       "--action",
+2026-12-06T20:24:38.9306888Z       "action.json",
+2026-12-06T20:24:38.9307138Z       "--head",
+2026-12-06T20:24:38.9307407Z       "063d7b8bd4f2411986140e31984babadf9545f47",
+2026-12-06T20:24:38.9307742Z       "--blob",
+2026-12-06T20:24:38.9308018Z       "57a3b9c1efd1677aae3fd348a27a8a5c67884561",
+2026-12-06T20:24:38.9308352Z       "--legacy-state",
+2026-12-06T20:24:38.9308612Z       "legacy.json",
+2026-12-06T20:24:38.9308862Z       "--legacy-head",
+2026-12-06T20:24:38.9309156Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9309479Z       "--legacy-blob",
+2026-12-06T20:24:38.9309758Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9310072Z     ]
+2026-12-06T20:24:38.9310295Z   },
+2026-12-06T20:24:38.9310510Z   {
+2026-12-06T20:24:38.9310776Z     "before": "c894dd811523b332a5f3218d572e1ec141306811",
+2026-12-06T20:24:38.9311165Z     "after": "791103722456c2847bb9213197f682bcc9d1866c",
+2026-12-06T20:24:38.9311593Z     "observed_blob": "e305f5577a4cd71a84e2a6293c0f15aba1879697",
+2026-12-06T20:24:38.9312059Z     "official_planner_blob": "e305f5577a4cd71a84e2a6293c0f15aba1879697",
+2026-12-06T20:24:38.9312536Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9312914Z     "byte_count": 198327,
+2026-12-06T20:24:38.9313180Z     "same_content": true,
+2026-12-06T20:24:38.9313448Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9313735Z     "lease": "2026-12-06T03:23:13Z",
+2026-12-06T20:24:38.9317597Z     "command": [
+2026-12-06T20:24:38.9318031Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9318355Z       "-I",
+2026-12-06T20:24:38.9318599Z       "planner.py",
+2026-12-06T20:24:38.9318848Z       "--state",
+2026-12-06T20:24:38.9319316Z       "state.json",
+2026-12-06T20:24:38.9319579Z       "--action",
+2026-12-06T20:24:38.9319827Z       "action.json",
+2026-12-06T20:24:38.9320081Z       "--head",
+2026-12-06T20:24:38.9320350Z       "c894dd811523b332a5f3218d572e1ec141306811",
+2026-12-06T20:24:38.9320689Z       "--blob",
+2026-12-06T20:24:38.9320953Z       "4089c112e270bc732af945cc15917758bedba160",
+2026-12-06T20:24:38.9321285Z       "--legacy-state",
+2026-12-06T20:24:38.9321547Z       "legacy.json",
+2026-12-06T20:24:38.9321800Z       "--legacy-head",
+2026-12-06T20:24:38.9322083Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9322410Z       "--legacy-blob",
+2026-12-06T20:24:38.9322689Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9323012Z     ]
+2026-12-06T20:24:38.9323226Z   },
+2026-12-06T20:24:38.9323441Z   {
+2026-12-06T20:24:38.9324463Z     "before": "c0d676d5ab9aacbcc5099d33f2826b98ba90d559",
+2026-12-06T20:24:38.9324911Z     "after": "abe3ae1c443870fd302f091be1166642d09351e3",
+2026-12-06T20:24:38.9325356Z     "observed_blob": "cea078c04b1e185b850aae4755cedc09ceec60ee",
+2026-12-06T20:24:38.9325846Z     "official_planner_blob": "cea078c04b1e185b850aae4755cedc09ceec60ee",
+2026-12-06T20:24:38.9326345Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9326729Z     "byte_count": 198306,
+2026-12-06T20:24:38.9327043Z     "same_content": true,
+2026-12-06T20:24:38.9327327Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9327620Z     "lease": "2026-12-06T04:08:44Z",
+2026-12-06T20:24:38.9327912Z     "command": [
+2026-12-06T20:24:38.9328168Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9328431Z       "-I",
+2026-12-06T20:24:38.9328672Z       "planner.py",
+2026-12-06T20:24:38.9328916Z       "--state",
+2026-12-06T20:24:38.9329147Z       "state.json",
+2026-12-06T20:24:38.9329385Z       "--action",
+2026-12-06T20:24:38.9329622Z       "action.json",
+2026-12-06T20:24:38.9329866Z       "--head",
+2026-12-06T20:24:38.9330136Z       "c0d676d5ab9aacbcc5099d33f2826b98ba90d559",
+2026-12-06T20:24:38.9330476Z       "--blob",
+2026-12-06T20:24:38.9330742Z       "b9f4c4106f006061bd438767b81135b9bd0bc920",
+2026-12-06T20:24:38.9331069Z       "--legacy-state",
+2026-12-06T20:24:38.9331325Z       "legacy.json",
+2026-12-06T20:24:38.9331768Z       "--legacy-head",
+2026-12-06T20:24:38.9332057Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9332378Z       "--legacy-blob",
+2026-12-06T20:24:38.9332653Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9332968Z     ]
+2026-12-06T20:24:38.9333183Z   },
+2026-12-06T20:24:38.9333398Z   {
+2026-12-06T20:24:38.9333678Z     "before": "dafbbcde1ca16d2b27f43051ab02e90c563ec090",
+2026-12-06T20:24:38.9334337Z     "after": "4a2934522dd00299424a470b5c7d8b2a3cb0990f",
+2026-12-06T20:24:38.9334764Z     "observed_blob": "ea3872d0a4f0f22c9c6f465dbafc5827a4638843",
+2026-12-06T20:24:38.9335239Z     "official_planner_blob": "ea3872d0a4f0f22c9c6f465dbafc5827a4638843",
+2026-12-06T20:24:38.9335731Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9336111Z     "byte_count": 198559,
+2026-12-06T20:24:38.9336380Z     "same_content": true,
+2026-12-06T20:24:38.9336650Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9336945Z     "lease": "2026-12-06T04:52:05Z",
+2026-12-06T20:24:38.9337232Z     "command": [
+2026-12-06T20:24:38.9337478Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9337739Z       "-I",
+2026-12-06T20:24:38.9353750Z       "planner.py",
+2026-12-06T20:24:38.9354565Z       "--state",
+2026-12-06T20:24:38.9354837Z       "state.json",
+2026-12-06T20:24:38.9355101Z       "--action",
+2026-12-06T20:24:38.9355360Z       "action.json",
+2026-12-06T20:24:38.9355614Z       "--head",
+2026-12-06T20:24:38.9355897Z       "dafbbcde1ca16d2b27f43051ab02e90c563ec090",
+2026-12-06T20:24:38.9356229Z       "--blob",
+2026-12-06T20:24:38.9356501Z       "b6d0de1a77757f8d8c3bddf1f2a45e593be18e1a",
+2026-12-06T20:24:38.9356830Z       "--legacy-state",
+2026-12-06T20:24:38.9357088Z       "legacy.json",
+2026-12-06T20:24:38.9357558Z       "--legacy-head",
+2026-12-06T20:24:38.9357865Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9358192Z       "--legacy-blob",
+2026-12-06T20:24:38.9358473Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9358811Z     ]
+2026-12-06T20:24:38.9359025Z   },
+2026-12-06T20:24:38.9359242Z   {
+2026-12-06T20:24:38.9359520Z     "before": "37ac33ee6d010ea7e07f5a087695d59b93b95731",
+2026-12-06T20:24:38.9359919Z     "after": "59c063d6833ed34893941c2b7f5d7847cb82879a",
+2026-12-06T20:24:38.9360329Z     "observed_blob": "679dda92b905a30df241c5fc67969be8e844dda7",
+2026-12-06T20:24:38.9360814Z     "official_planner_blob": "679dda92b905a30df241c5fc67969be8e844dda7",
+2026-12-06T20:24:38.9361289Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9361665Z     "byte_count": 199397,
+2026-12-06T20:24:38.9361974Z     "same_content": true,
+2026-12-06T20:24:38.9362253Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9362550Z     "lease": "2026-12-06T05:41:47Z",
+2026-12-06T20:24:38.9362839Z     "command": [
+2026-12-06T20:24:38.9363086Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9363474Z       "-I",
+2026-12-06T20:24:38.9363715Z       "planner.py",
+2026-12-06T20:24:38.9364202Z       "--state",
+2026-12-06T20:24:38.9364444Z       "state.json",
+2026-12-06T20:24:38.9364683Z       "--action",
+2026-12-06T20:24:38.9364921Z       "action.json",
+2026-12-06T20:24:38.9365162Z       "--head",
+2026-12-06T20:24:38.9365434Z       "37ac33ee6d010ea7e07f5a087695d59b93b95731",
+2026-12-06T20:24:38.9365776Z       "--blob",
+2026-12-06T20:24:38.9366042Z       "4cd694995ff755e43d6e7bdba4377c9387b1bb56",
+2026-12-06T20:24:38.9366378Z       "--legacy-state",
+2026-12-06T20:24:38.9366637Z       "legacy.json",
+2026-12-06T20:24:38.9366889Z       "--legacy-head",
+2026-12-06T20:24:38.9367178Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9367511Z       "--legacy-blob",
+2026-12-06T20:24:38.9367790Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9368110Z     ]
+2026-12-06T20:24:38.9368334Z   },
+2026-12-06T20:24:38.9368557Z   {
+2026-12-06T20:24:38.9368830Z     "before": "049a9b3fc3592d6d1d46fd42c6f60430276dbee0",
+2026-12-06T20:24:38.9369225Z     "after": "49ab01f3575bbc92707fc5dc0047e64f63797d84",
+2026-12-06T20:24:38.9369784Z     "observed_blob": "bbb7097f43db9ad7990e1cdfd574a9fde8c865a2",
+2026-12-06T20:24:38.9370267Z     "official_planner_blob": "bbb7097f43db9ad7990e1cdfd574a9fde8c865a2",
+2026-12-06T20:24:38.9370740Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9371115Z     "byte_count": 199440,
+2026-12-06T20:24:38.9371385Z     "same_content": true,
+2026-12-06T20:24:38.9371662Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9371951Z     "lease": "2026-12-06T06:20:09Z",
+2026-12-06T20:24:38.9372256Z     "command": [
+2026-12-06T20:24:38.9372499Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9372753Z       "-I",
+2026-12-06T20:24:38.9372982Z       "planner.py",
+2026-12-06T20:24:38.9373221Z       "--state",
+2026-12-06T20:24:38.9373455Z       "state.json",
+2026-12-06T20:24:38.9373692Z       "--action",
+2026-12-06T20:24:38.9374126Z       "action.json",
+2026-12-06T20:24:38.9374383Z       "--head",
+2026-12-06T20:24:38.9374651Z       "049a9b3fc3592d6d1d46fd42c6f60430276dbee0",
+2026-12-06T20:24:38.9374970Z       "--blob",
+2026-12-06T20:24:38.9375230Z       "6fc92b9e613387e54bfaf5b3934f75c7943914fd",
+2026-12-06T20:24:38.9375558Z       "--legacy-state",
+2026-12-06T20:24:38.9375819Z       "legacy.json",
+2026-12-06T20:24:38.9376065Z       "--legacy-head",
+2026-12-06T20:24:38.9376341Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9376658Z       "--legacy-blob",
+2026-12-06T20:24:38.9376930Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9377246Z     ]
+2026-12-06T20:24:38.9377461Z   },
+2026-12-06T20:24:38.9377673Z   {
+2026-12-06T20:24:38.9377945Z     "before": "56cdec3346f38be6b6467ce4881f8668dc7b4e54",
+2026-12-06T20:24:38.9378329Z     "after": "9f4688740a07496a4d85b205e8fc33f7612395cf",
+2026-12-06T20:24:38.9378857Z     "observed_blob": "8582020c4b0a229867be61fbf311b4504eed6f80",
+2026-12-06T20:24:38.9379323Z     "official_planner_blob": "8582020c4b0a229867be61fbf311b4504eed6f80",
+2026-12-06T20:24:38.9379791Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9380164Z     "byte_count": 199378,
+2026-12-06T20:24:38.9380435Z     "same_content": true,
+2026-12-06T20:24:38.9380713Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9381002Z     "lease": "2026-12-06T07:10:31Z",
+2026-12-06T20:24:38.9381290Z     "command": [
+2026-12-06T20:24:38.9381536Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9381798Z       "-I",
+2026-12-06T20:24:38.9382038Z       "planner.py",
+2026-12-06T20:24:38.9382283Z       "--state",
+2026-12-06T20:24:38.9382518Z       "state.json",
+2026-12-06T20:24:38.9382758Z       "--action",
+2026-12-06T20:24:38.9383001Z       "action.json",
+2026-12-06T20:24:38.9383244Z       "--head",
+2026-12-06T20:24:38.9383514Z       "56cdec3346f38be6b6467ce4881f8668dc7b4e54",
+2026-12-06T20:24:38.9383830Z       "--blob",
+2026-12-06T20:24:38.9384288Z       "71643d8575acc8d47e4bffabd883fcd2e2c65230",
+2026-12-06T20:24:38.9384619Z       "--legacy-state",
+2026-12-06T20:24:38.9384886Z       "legacy.json",
+2026-12-06T20:24:38.9385135Z       "--legacy-head",
+2026-12-06T20:24:38.9385420Z       "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+2026-12-06T20:24:38.9385744Z       "--legacy-blob",
+2026-12-06T20:24:38.9386021Z       "988f64d314c66c59aaa8a613773b89acb512a0d9"
+2026-12-06T20:24:38.9386335Z     ]
+2026-12-06T20:24:38.9386546Z   },
+2026-12-06T20:24:38.9386756Z   {
+2026-12-06T20:24:38.9387021Z     "before": "bb1e215cf5a194a5274edee8ad71894ea516baed",
+2026-12-06T20:24:38.9387412Z     "after": "87c9df2b7b40d4e45e6a0c62904a238904098a6e",
+2026-12-06T20:24:38.9387818Z     "observed_blob": "91e5fe6ef25124104f2515f4acf7aa03f2502453",
+2026-12-06T20:24:38.9388282Z     "official_planner_blob": "fb20f8e5e1e27bcce623c9ee2cb9c1a15fb96241",
+2026-12-06T20:24:38.9388766Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9389138Z     "byte_count": 199184,
+2026-12-06T20:24:38.9389404Z     "same_content": false,
+2026-12-06T20:24:38.9389682Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9390097Z     "lease": "2026-12-06T08:03:55Z",
+2026-12-06T20:24:38.9390386Z     "command": [
+2026-12-06T20:24:38.9390631Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9390892Z       "-I",
+2026-12-06T20:24:38.9391126Z       "planner.py",
+2026-12-06T20:24:38.9391367Z       "--state",
+2026-12-06T20:24:38.9391600Z       "state.json",
+2026-12-06T20:24:38.9391837Z       "--action",
+2026-12-06T20:24:38.9392084Z       "action.json",
+2026-12-06T20:24:38.9392325Z       "--head",
+2026-12-06T20:24:38.9392588Z       "bb1e215cf5a194a5274edee8ad71894ea516baed",
+2026-12-06T20:24:38.9392912Z       "--blob",
+2026-12-06T20:24:38.9393175Z       "4eeac194f12a1492af876f458e9cc9e6883fe85a",
+2026-12-06T20:24:38.9393503Z       "--legacy-state",
+2026-12-06T20:24:38.9393758Z       "legacy.json",
+2026-12-06T20:24:38.9394206Z       "--legacy-head",
+2026-12-06T20:24:38.9394510Z       "3c7734c28bd5c2782e1285a94de090217e5c1183",
+2026-12-06T20:24:38.9394848Z       "--legacy-blob",
+2026-12-06T20:24:38.9395140Z       "272b3f91ee46ddcbc49f823dc574e313316434d4"
+2026-12-06T20:24:38.9395468Z     ]
+2026-12-06T20:24:38.9395688Z   },
+2026-12-06T20:24:38.9395901Z   {
+2026-12-06T20:24:38.9396182Z     "before": "2a2aa504c6f26edb8340b3e96d8aca4cf1da205d",
+2026-12-06T20:24:38.9396583Z     "after": "75bac7e7898ff831220dbd23fb2f7916b27ce820",
+2026-12-06T20:24:38.9397002Z     "observed_blob": "4cf67433c3ca375e9ab623e44eadfc5e3e8c2c29",
+2026-12-06T20:24:38.9397475Z     "official_planner_blob": "4cf67433c3ca375e9ab623e44eadfc5e3e8c2c29",
+2026-12-06T20:24:38.9397953Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9398326Z     "byte_count": 200522,
+2026-12-06T20:24:38.9398595Z     "same_content": true,
+2026-12-06T20:24:38.9398875Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9399275Z     "lease": "2026-12-06T09:04:48Z",
+2026-12-06T20:24:38.9399566Z     "command": [
+2026-12-06T20:24:38.9399817Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9400077Z       "-I",
+2026-12-06T20:24:38.9400316Z       "planner.py",
+2026-12-06T20:24:38.9400562Z       "--state",
+2026-12-06T20:24:38.9400800Z       "state.json",
+2026-12-06T20:24:38.9401044Z       "--action",
+2026-12-06T20:24:38.9401284Z       "action.json",
+2026-12-06T20:24:38.9401529Z       "--head",
+2026-12-06T20:24:38.9401795Z       "2a2aa504c6f26edb8340b3e96d8aca4cf1da205d",
+2026-12-06T20:24:38.9402127Z       "--blob",
+2026-12-06T20:24:38.9402391Z       "ac58463cb05f585d899a3cdc9ec0b5136d110847",
+2026-12-06T20:24:38.9402716Z       "--legacy-state",
+2026-12-06T20:24:38.9402978Z       "legacy.json",
+2026-12-06T20:24:38.9403230Z       "--legacy-head",
+2026-12-06T20:24:38.9403513Z       "3c7734c28bd5c2782e1285a94de090217e5c1183",
+2026-12-06T20:24:38.9403829Z       "--legacy-blob",
+2026-12-06T20:24:38.9404308Z       "272b3f91ee46ddcbc49f823dc574e313316434d4"
+2026-12-06T20:24:38.9404639Z     ]
+2026-12-06T20:24:38.9404854Z   },
+2026-12-06T20:24:38.9405065Z   {
+2026-12-06T20:24:38.9405346Z     "before": "d38a19b66d0b6e89928cf7f604172d981f6b5389",
+2026-12-06T20:24:38.9405751Z     "after": "3e3fbb4ecbe6c9702042890d6666251ec98e43e8",
+2026-12-06T20:24:38.9406166Z     "observed_blob": "66755c59b9be994a2804e9ceba6c8324e44d6804",
+2026-12-06T20:24:38.9406638Z     "official_planner_blob": "66755c59b9be994a2804e9ceba6c8324e44d6804",
+2026-12-06T20:24:38.9407112Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9407485Z     "byte_count": 200376,
+2026-12-06T20:24:38.9407752Z     "same_content": true,
+2026-12-06T20:24:38.9408027Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9408312Z     "lease": "2026-12-06T10:03:03Z",
+2026-12-06T20:24:38.9408600Z     "command": [
+2026-12-06T20:24:38.9408861Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9409119Z       "-I",
+2026-12-06T20:24:38.9409352Z       "planner.py",
+2026-12-06T20:24:38.9409596Z       "--state",
+2026-12-06T20:24:38.9409832Z       "state.json",
+2026-12-06T20:24:38.9410067Z       "--action",
+2026-12-06T20:24:38.9410319Z       "action.json",
+2026-12-06T20:24:38.9410562Z       "--head",
+2026-12-06T20:24:38.9410939Z       "d38a19b66d0b6e89928cf7f604172d981f6b5389",
+2026-12-06T20:24:38.9411261Z       "--blob",
+2026-12-06T20:24:38.9411526Z       "3f60fcce674b8991be14e3f013d57f1216997872",
+2026-12-06T20:24:38.9411854Z       "--legacy-state",
+2026-12-06T20:24:38.9412110Z       "legacy.json",
+2026-12-06T20:24:38.9412364Z       "--legacy-head",
+2026-12-06T20:24:38.9412647Z       "3c7734c28bd5c2782e1285a94de090217e5c1183",
+2026-12-06T20:24:38.9412976Z       "--legacy-blob",
+2026-12-06T20:24:38.9413252Z       "272b3f91ee46ddcbc49f823dc574e313316434d4"
+2026-12-06T20:24:38.9413592Z     ]
+2026-12-06T20:24:38.9413806Z   },
+2026-12-06T20:24:38.9414196Z   {
+2026-12-06T20:24:38.9414470Z     "before": "3160a587fa4360f5a01a51c0909f72d29d74a845",
+2026-12-06T20:24:38.9414863Z     "after": "38233d357c8cf84957e623d99c11b3099fe3d4ca",
+2026-12-06T20:24:38.9415273Z     "observed_blob": "dcb83011c9e667fb798ba12f4337ea36f2b4cd80",
+2026-12-06T20:24:38.9415740Z     "official_planner_blob": "dcb83011c9e667fb798ba12f4337ea36f2b4cd80",
+2026-12-06T20:24:38.9416211Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9416590Z     "byte_count": 200560,
+2026-12-06T20:24:38.9416861Z     "same_content": true,
+2026-12-06T20:24:38.9417130Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9417416Z     "lease": "2026-12-06T11:00:38Z",
+2026-12-06T20:24:38.9417702Z     "command": [
+2026-12-06T20:24:38.9417952Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9418211Z       "-I",
+2026-12-06T20:24:38.9418440Z       "planner.py",
+2026-12-06T20:24:38.9418686Z       "--state",
+2026-12-06T20:24:38.9418926Z       "state.json",
+2026-12-06T20:24:38.9419168Z       "--action",
+2026-12-06T20:24:38.9419407Z       "action.json",
+2026-12-06T20:24:38.9419660Z       "--head",
+2026-12-06T20:24:38.9420029Z       "3160a587fa4360f5a01a51c0909f72d29d74a845",
+2026-12-06T20:24:38.9420358Z       "--blob",
+2026-12-06T20:24:38.9420632Z       "f711deff2eef251986c60f4199eacc7c72288199",
+2026-12-06T20:24:38.9420963Z       "--legacy-state",
+2026-12-06T20:24:38.9421226Z       "legacy.json",
+2026-12-06T20:24:38.9421474Z       "--legacy-head",
+2026-12-06T20:24:38.9421758Z       "3c7734c28bd5c2782e1285a94de090217e5c1183",
+2026-12-06T20:24:38.9422075Z       "--legacy-blob",
+2026-12-06T20:24:38.9422353Z       "272b3f91ee46ddcbc49f823dc574e313316434d4"
+2026-12-06T20:24:38.9422669Z     ]
+2026-12-06T20:24:38.9422890Z   },
+2026-12-06T20:24:38.9423102Z   {
+2026-12-06T20:24:38.9423377Z     "before": "adf3c1eb6a80589d1797623a9e1765bd52f94ed5",
+2026-12-06T20:24:38.9423774Z     "after": "a466afe6c7f3e481bbf8b5538d2da13997135750",
+2026-12-06T20:24:38.9424385Z     "observed_blob": "ea1b1dcab0021ca212e0006bcd2926a03e593621",
+2026-12-06T20:24:38.9424859Z     "official_planner_blob": "ea1b1dcab0021ca212e0006bcd2926a03e593621",
+2026-12-06T20:24:38.9425337Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9425721Z     "byte_count": 200729,
+2026-12-06T20:24:38.9425989Z     "same_content": true,
+2026-12-06T20:24:38.9426264Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9426551Z     "lease": "2026-12-06T11:57:16Z",
+2026-12-06T20:24:38.9426834Z     "command": [
+2026-12-06T20:24:38.9427126Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9427380Z       "-I",
+2026-12-06T20:24:38.9427606Z       "planner.py",
+2026-12-06T20:24:38.9427841Z       "--state",
+2026-12-06T20:24:38.9428074Z       "state.json",
+2026-12-06T20:24:38.9428310Z       "--action",
+2026-12-06T20:24:38.9428545Z       "action.json",
+2026-12-06T20:24:38.9428788Z       "--head",
+2026-12-06T20:24:38.9429052Z       "adf3c1eb6a80589d1797623a9e1765bd52f94ed5",
+2026-12-06T20:24:38.9429370Z       "--blob",
+2026-12-06T20:24:38.9429638Z       "387339d12dc5a6e090a9f6af76d959226710a956",
+2026-12-06T20:24:38.9429961Z       "--legacy-state",
+2026-12-06T20:24:38.9430223Z       "legacy.json",
+2026-12-06T20:24:38.9430473Z       "--legacy-head",
+2026-12-06T20:24:38.9430752Z       "3c7734c28bd5c2782e1285a94de090217e5c1183",
+2026-12-06T20:24:38.9431077Z       "--legacy-blob",
+2026-12-06T20:24:38.9431664Z       "272b3f91ee46ddcbc49f823dc574e313316434d4"
+2026-12-06T20:24:38.9431986Z     ]
+2026-12-06T20:24:38.9432200Z   },
+2026-12-06T20:24:38.9432414Z   {
+2026-12-06T20:24:38.9432689Z     "before": "21d310a47f9a5aa7416a1f6af0767b2056f8f965",
+2026-12-06T20:24:38.9433085Z     "after": "2ade42e6e6ecd74861487f6751743273b2c90b0b",
+2026-12-06T20:24:38.9433495Z     "observed_blob": "b365988f638014a3ee44f26f2b7df1e4ab66b5f5",
+2026-12-06T20:24:38.9434143Z     "official_planner_blob": "b365988f638014a3ee44f26f2b7df1e4ab66b5f5",
+2026-12-06T20:24:38.9434626Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9435001Z     "byte_count": 200733,
+2026-12-06T20:24:38.9435269Z     "same_content": true,
+2026-12-06T20:24:38.9435544Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9435836Z     "lease": "2026-12-06T12:55:55Z",
+2026-12-06T20:24:38.9436125Z     "command": [
+2026-12-06T20:24:38.9436372Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9436643Z       "-I",
+2026-12-06T20:24:38.9436882Z       "planner.py",
+2026-12-06T20:24:38.9437133Z       "--state",
+2026-12-06T20:24:38.9437370Z       "state.json",
+2026-12-06T20:24:38.9437614Z       "--action",
+2026-12-06T20:24:38.9437858Z       "action.json",
+2026-12-06T20:24:38.9438103Z       "--head",
+2026-12-06T20:24:38.9438366Z       "21d310a47f9a5aa7416a1f6af0767b2056f8f965",
+2026-12-06T20:24:38.9438688Z       "--blob",
+2026-12-06T20:24:38.9438953Z       "ac0f26958a56f324d4335bdef2f9fb5a84660b40",
+2026-12-06T20:24:38.9439276Z       "--legacy-state",
+2026-12-06T20:24:38.9439535Z       "legacy.json",
+2026-12-06T20:24:38.9439794Z       "--legacy-head",
+2026-12-06T20:24:38.9440070Z       "3c7734c28bd5c2782e1285a94de090217e5c1183",
+2026-12-06T20:24:38.9440385Z       "--legacy-blob",
+2026-12-06T20:24:38.9440767Z       "272b3f91ee46ddcbc49f823dc574e313316434d4"
+2026-12-06T20:24:38.9441088Z     ]
+2026-12-06T20:24:38.9441305Z   },
+2026-12-06T20:24:38.9441519Z   {
+2026-12-06T20:24:38.9441790Z     "before": "73096644ef3fe98e4cafaf091f10cdb7a82b510e",
+2026-12-06T20:24:38.9442190Z     "after": "10c62f544284b7d352ba0abe00e4b3cf442665c6",
+2026-12-06T20:24:38.9442599Z     "observed_blob": "8dd5b6ec50cddc0959b699e5872958dc60a6bf29",
+2026-12-06T20:24:38.9443069Z     "official_planner_blob": "8dd5b6ec50cddc0959b699e5872958dc60a6bf29",
+2026-12-06T20:24:38.9443541Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9444089Z     "byte_count": 200757,
+2026-12-06T20:24:38.9444369Z     "same_content": true,
+2026-12-06T20:24:38.9444644Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9444931Z     "lease": "2026-12-06T13:54:01Z",
+2026-12-06T20:24:38.9445225Z     "command": [
+2026-12-06T20:24:38.9445468Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9445726Z       "-I",
+2026-12-06T20:24:38.9445961Z       "planner.py",
+2026-12-06T20:24:38.9446209Z       "--state",
+2026-12-06T20:24:38.9446447Z       "state.json",
+2026-12-06T20:24:38.9446694Z       "--action",
+2026-12-06T20:24:38.9446930Z       "action.json",
+2026-12-06T20:24:38.9447179Z       "--head",
+2026-12-06T20:24:38.9447443Z       "73096644ef3fe98e4cafaf091f10cdb7a82b510e",
+2026-12-06T20:24:38.9447764Z       "--blob",
+2026-12-06T20:24:38.9448022Z       "18a46909d5ffdb2051e223d41893b78b79644483",
+2026-12-06T20:24:38.9448348Z       "--legacy-state",
+2026-12-06T20:24:38.9448604Z       "legacy.json",
+2026-12-06T20:24:38.9448854Z       "--legacy-head",
+2026-12-06T20:24:38.9449136Z       "f9c78f6b63f4aad22466721e1158c7d0a9a70088",
+2026-12-06T20:24:38.9449466Z       "--legacy-blob",
+2026-12-06T20:24:38.9449751Z       "7d01a7e6c31c801e53c9837a62620ca4b029cf51"
+2026-12-06T20:24:38.9450070Z     ]
+2026-12-06T20:24:38.9450285Z   },
+2026-12-06T20:24:38.9450497Z   {
+2026-12-06T20:24:38.9450766Z     "before": "085a08f24f245385bcd2e57390d43df95b945755",
+2026-12-06T20:24:38.9451157Z     "after": "dc66239c407ee71e5c9f2be3420d958b787b9a23",
+2026-12-06T20:24:38.9451570Z     "observed_blob": "94c26c9456a4a2bcee2b425e78da6228a3f84a34",
+2026-12-06T20:24:38.9452039Z     "official_planner_blob": "94c26c9456a4a2bcee2b425e78da6228a3f84a34",
+2026-12-06T20:24:38.9452629Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9453010Z     "byte_count": 200262,
+2026-12-06T20:24:38.9453284Z     "same_content": true,
+2026-12-06T20:24:38.9453555Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9453998Z     "lease": "2026-12-06T14:49:33Z",
+2026-12-06T20:24:38.9454301Z     "command": [
+2026-12-06T20:24:38.9454547Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9454811Z       "-I",
+2026-12-06T20:24:38.9455041Z       "planner.py",
+2026-12-06T20:24:38.9455288Z       "--state",
+2026-12-06T20:24:38.9455526Z       "state.json",
+2026-12-06T20:24:38.9455764Z       "--action",
+2026-12-06T20:24:38.9455996Z       "action.json",
+2026-12-06T20:24:38.9456237Z       "--head",
+2026-12-06T20:24:38.9456507Z       "085a08f24f245385bcd2e57390d43df95b945755",
+2026-12-06T20:24:38.9456822Z       "--blob",
+2026-12-06T20:24:38.9457085Z       "d97080fae3e8e5250257b606745401feb2eeb96c",
+2026-12-06T20:24:38.9457412Z       "--legacy-state",
+2026-12-06T20:24:38.9457666Z       "legacy.json",
+2026-12-06T20:24:38.9457916Z       "--legacy-head",
+2026-12-06T20:24:38.9458196Z       "f9c78f6b63f4aad22466721e1158c7d0a9a70088",
+2026-12-06T20:24:38.9458516Z       "--legacy-blob",
+2026-12-06T20:24:38.9458793Z       "7d01a7e6c31c801e53c9837a62620ca4b029cf51"
+2026-12-06T20:24:38.9459113Z     ]
+2026-12-06T20:24:38.9459326Z   },
+2026-12-06T20:24:38.9459543Z   {
+2026-12-06T20:24:38.9459814Z     "before": "67c5e3a7168be42ac6c807b8c091ef1484ec60d5",
+2026-12-06T20:24:38.9460202Z     "after": "54265300722d5641cb1f67f6272326f3a99a289e",
+2026-12-06T20:24:38.9460609Z     "observed_blob": "8f3c630c58d6d3d3faf35a54671d72391e3c1251",
+2026-12-06T20:24:38.9461068Z     "official_planner_blob": "8f3c630c58d6d3d3faf35a54671d72391e3c1251",
+2026-12-06T20:24:38.9461638Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9462123Z     "byte_count": 201398,
+2026-12-06T20:24:38.9462394Z     "same_content": true,
+2026-12-06T20:24:38.9462679Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9462966Z     "lease": "2026-12-06T15:45:17Z",
+2026-12-06T20:24:38.9463257Z     "command": [
+2026-12-06T20:24:38.9463503Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9463759Z       "-I",
+2026-12-06T20:24:38.9464180Z       "planner.py",
+2026-12-06T20:24:38.9464428Z       "--state",
+2026-12-06T20:24:38.9464665Z       "state.json",
+2026-12-06T20:24:38.9464904Z       "--action",
+2026-12-06T20:24:38.9465150Z       "action.json",
+2026-12-06T20:24:38.9465391Z       "--head",
+2026-12-06T20:24:38.9465656Z       "67c5e3a7168be42ac6c807b8c091ef1484ec60d5",
+2026-12-06T20:24:38.9465976Z       "--blob",
+2026-12-06T20:24:38.9466239Z       "1e6f8d331819f613251b77fec3ec3bc6d2371b53",
+2026-12-06T20:24:38.9466571Z       "--legacy-state",
+2026-12-06T20:24:38.9466834Z       "legacy.json",
+2026-12-06T20:24:38.9467085Z       "--legacy-head",
+2026-12-06T20:24:38.9467366Z       "f9c78f6b63f4aad22466721e1158c7d0a9a70088",
+2026-12-06T20:24:38.9467692Z       "--legacy-blob",
+2026-12-06T20:24:38.9467970Z       "7d01a7e6c31c801e53c9837a62620ca4b029cf51"
+2026-12-06T20:24:38.9468282Z     ]
+2026-12-06T20:24:38.9468501Z   },
+2026-12-06T20:24:38.9468709Z   {
+2026-12-06T20:24:38.9468982Z     "before": "ccbe4f43378af7496d8536f3ddadb71a2129db9c",
+2026-12-06T20:24:38.9469379Z     "after": "9f9b63d07702d85ed1a2821ad5bd21aaed617c96",
+2026-12-06T20:24:38.9469796Z     "observed_blob": "b9d6fa3637533cce6d1e7f2cbb875d7ba5305577",
+2026-12-06T20:24:38.9492363Z     "official_planner_blob": "b9d6fa3637533cce6d1e7f2cbb875d7ba5305577",
+2026-12-06T20:24:38.9493246Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9493750Z     "byte_count": 201663,
+2026-12-06T20:24:38.9494324Z     "same_content": true,
+2026-12-06T20:24:38.9494708Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9495082Z     "lease": "2026-12-06T16:40:06Z",
+2026-12-06T20:24:38.9495448Z     "command": [
+2026-12-06T20:24:38.9495759Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9496308Z       "-I",
+2026-12-06T20:24:38.9496610Z       "planner.py",
+2026-12-06T20:24:38.9496919Z       "--state",
+2026-12-06T20:24:38.9497213Z       "state.json",
+2026-12-06T20:24:38.9497512Z       "--action",
+2026-12-06T20:24:38.9497813Z       "action.json",
+2026-12-06T20:24:38.9498129Z       "--head",
+2026-12-06T20:24:38.9498472Z       "ccbe4f43378af7496d8536f3ddadb71a2129db9c",
+2026-12-06T20:24:38.9498882Z       "--blob",
+2026-12-06T20:24:38.9499210Z       "f56362d66f5a13043237b604ab1c83e55415244c",
+2026-12-06T20:24:38.9499613Z       "--legacy-state",
+2026-12-06T20:24:38.9499936Z       "legacy.json",
+2026-12-06T20:24:38.9500263Z       "--legacy-head",
+2026-12-06T20:24:38.9500629Z       "63014a5357d1fa55621d64e6b4d7a1bcf5573806",
+2026-12-06T20:24:38.9501021Z       "--legacy-blob",
+2026-12-06T20:24:38.9501308Z       "0e8d9adb294e710fd3a55ae8ee1b87e27949de6a"
+2026-12-06T20:24:38.9501627Z     ]
+2026-12-06T20:24:38.9501847Z   },
+2026-12-06T20:24:38.9502061Z   {
+2026-12-06T20:24:38.9502336Z     "before": "b15b6ccf5383fd3696cdbd73c1316476118d3f1a",
+2026-12-06T20:24:38.9502740Z     "after": "7d11eb031a02e60ae90cd697fcb5a22cc384563f",
+2026-12-06T20:24:38.9509655Z     "observed_blob": "23eea389c660fd2b9b5363afabae30b27c3fad3d",
+2026-12-06T20:24:38.9510154Z     "official_planner_blob": "23eea389c660fd2b9b5363afabae30b27c3fad3d",
+2026-12-06T20:24:38.9510641Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9511019Z     "byte_count": 201649,
+2026-12-06T20:24:38.9511292Z     "same_content": true,
+2026-12-06T20:24:38.9513281Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9513580Z     "lease": "2026-12-06T17:29:09Z",
+2026-12-06T20:24:38.9514043Z     "command": [
+2026-12-06T20:24:38.9514309Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9514567Z       "-I",
+2026-12-06T20:24:38.9514959Z       "planner.py",
+2026-12-06T20:24:38.9515222Z       "--state",
+2026-12-06T20:24:38.9515459Z       "state.json",
+2026-12-06T20:24:38.9515697Z       "--action",
+2026-12-06T20:24:38.9515944Z       "action.json",
+2026-12-06T20:24:38.9516196Z       "--head",
+2026-12-06T20:24:38.9516466Z       "b15b6ccf5383fd3696cdbd73c1316476118d3f1a",
+2026-12-06T20:24:38.9516790Z       "--blob",
+2026-12-06T20:24:38.9517049Z       "7ad8025d134530cea43327a025163d035ab039c0",
+2026-12-06T20:24:38.9517370Z       "--legacy-state",
+2026-12-06T20:24:38.9517631Z       "legacy.json",
+2026-12-06T20:24:38.9517881Z       "--legacy-head",
+2026-12-06T20:24:38.9518166Z       "63014a5357d1fa55621d64e6b4d7a1bcf5573806",
+2026-12-06T20:24:38.9518496Z       "--legacy-blob",
+2026-12-06T20:24:38.9518783Z       "0e8d9adb294e710fd3a55ae8ee1b87e27949de6a"
+2026-12-06T20:24:38.9519110Z     ]
+2026-12-06T20:24:38.9519327Z   },
+2026-12-06T20:24:38.9519537Z   {
+2026-12-06T20:24:38.9519814Z     "before": "8bb00ced545c740f463785cf46c8d250734e19fa",
+2026-12-06T20:24:38.9520213Z     "after": "d46e9daa0ce1645318e85fee2d371c86dc61f706",
+2026-12-06T20:24:38.9520635Z     "observed_blob": "b6475b1b1bdd7241fc3a537e085f66ab02b42d94",
+2026-12-06T20:24:38.9521109Z     "official_planner_blob": "b6475b1b1bdd7241fc3a537e085f66ab02b42d94",
+2026-12-06T20:24:38.9521579Z     "planner_source": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+2026-12-06T20:24:38.9521951Z     "byte_count": 201589,
+2026-12-06T20:24:38.9522224Z     "same_content": true,
+2026-12-06T20:24:38.9522499Z     "same_decoded_state": true,
+2026-12-06T20:24:38.9522782Z     "lease": "2026-12-06T18:19:55Z",
+2026-12-06T20:24:38.9523066Z     "command": [
+2026-12-06T20:24:38.9523307Z       "/usr/bin/python3",
+2026-12-06T20:24:38.9523678Z       "-I",
+2026-12-06T20:24:38.9524071Z       "planner.py",
+2026-12-06T20:24:38.9524331Z       "--state",
+2026-12-06T20:24:38.9524572Z       "state.json",
+2026-12-06T20:24:38.9524809Z       "--action",
+2026-12-06T20:24:38.9525045Z       "action.json",
+2026-12-06T20:24:38.9525295Z       "--head",
+2026-12-06T20:24:38.9525567Z       "8bb00ced545c740f463785cf46c8d250734e19fa",
+2026-12-06T20:24:38.9525897Z       "--blob",
+2026-12-06T20:24:38.9526163Z       "292f0abebb7992ae133ab7fce95c54e89fd7bc6b",
+2026-12-06T20:24:38.9526616Z       "--legacy-state",
+2026-12-06T20:24:38.9526869Z       "legacy.json",
+2026-12-06T20:24:38.9527114Z       "--legacy-head",
+2026-12-06T20:24:38.9527390Z       "63014a5357d1fa55621d64e6b4d7a1bcf5573806",
+2026-12-06T20:24:38.9527708Z       "--legacy-blob",
+2026-12-06T20:24:38.9527984Z       "0e8d9adb294e710fd3a55ae8ee1b87e27949de6a"
+2026-12-06T20:24:38.9528299Z     ]
+2026-12-06T20:24:38.9528511Z   }
+2026-12-06T20:24:38.9528720Z ]
+2026-12-06T20:24:38.9651502Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T20:24:38.9652071Z with:
+2026-12-06T20:24:38.9652495Z   name: w843-verified-registry-replay-f8fdc224a4279b1b0933bf25f23af4530521e7bc
+2026-12-06T20:24:38.9652979Z   path: replay.json
+2026-12-06T20:24:38.9653251Z   if-no-files-found: warn
+2026-12-06T20:24:38.9653546Z   compression-level: 6
+2026-12-06T20:24:38.9653811Z   overwrite: false
+2026-12-06T20:24:38.9654479Z   include-hidden-files: false
+2026-12-06T20:24:38.9654783Z ##[endgroup]
+2026-12-06T20:24:39.2108051Z (node:784) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T20:24:39.2109430Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T20:24:39.2220497Z With the provided path, there will be 1 file uploaded
+2026-12-06T20:24:39.2232035Z Artifact name is valid!
+2026-12-06T20:24:39.2238957Z Root directory input is valid!
+2026-12-06T20:24:39.4448435Z Beginning upload of artifact content to blob storage
+2026-12-06T20:24:39.4858734Z (node:784) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T20:24:39.5319286Z Uploaded bytes 3616
+2026-12-06T20:24:39.5522960Z Finished uploading artifact content to blob storage!
+2026-12-06T20:24:39.5528177Z SHA256 digest of uploaded artifact zip is 25c0083e38c51f678deee7545416cd73b58af3f2e977ee5c5ef7528c892be4b1
+2026-12-06T20:24:39.5533249Z Finalizing artifact upload
+2026-12-06T20:24:39.8737111Z Artifact w843-verified-registry-replay-f8fdc224a4279b1b0933bf25f23af4530521e7bc.zip successfully finalized. Artifact ID 16008040857
+2026-12-06T20:24:39.8741703Z Artifact w843-verified-registry-replay-f8fdc224a4279b1b0933bf25f23af4530521e7bc has been successfully uploaded! Final size is 3616 bytes. Artifact ID is 16008040857
+2026-12-06T20:24:39.8751522Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47675498107/artifacts/16008040857
+2026-12-06T20:24:39.8963708Z Post job cleanup.
+2026-12-06T20:24:39.9908525Z [command]/usr/bin/git version
+2026-12-06T20:24:40.0121400Z git version 2.56.1
+2026-12-06T20:24:40.0175850Z Temporarily overriding HOME='/home/runner/work/_temp/eb7537e5-dd5f-4eb8-b52f-399c7bb2f7ca' before making global git config changes
+2026-12-06T20:24:40.0179456Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T20:24:40.0189324Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T20:24:40.0231091Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T20:24:40.0271469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T20:24:40.0479503Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T20:24:40.0515610Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T20:24:40.0712659Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T20:24:40.0742347Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T20:24:40.1216524Z Cleaning up orphan processes
+2026-12-06T20:24:40.1378550Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

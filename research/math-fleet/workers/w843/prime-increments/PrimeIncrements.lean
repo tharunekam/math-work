@@ -86,7 +86,9 @@ private theorem all_steps (x d : ℕ) (hx : 2 ≤ x) :
     rw [interval, Finset.filter_insert]
     by_cases prime : (x + d + 1).Prime
     · rw [if_pos prime, Finset.card_insert_of_notMem absent]
-      have extra := prime_jump (x := x+d) (q := x+d+1) (by omega) (by omega) prime
+      have extra : Erdos687.Y (x+d) + 2 ≤ Erdos687.Y (x+(d+1)) := by
+        simpa only [Nat.add_assoc] using
+          prime_jump (x := x+d) (q := x+d+1) (by omega) (by omega) prime
       omega
     · rw [if_neg prime]
       have mono : Erdos687.Y (x+d) ≤ Erdos687.Y (x+(d+1)) :=
