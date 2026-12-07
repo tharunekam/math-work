@@ -14,8 +14,11 @@ PIN="819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 ALLOWED={"Classical.choice","propext","Quot.sound"}
 
 def canonical():
-    inputs={"Residual41":(HERE/"Residual41.lean",None),
+    inputs={"ResidualArithmetic":(HERE/"ResidualArithmetic.lean",None),
+        "Residual41":(HERE/"Residual41.lean",None),
         "IntervalBridge":(HERE.parent/"extrema/CanonicalBridge.lean",None),
+        "SharpResidual":(HERE/"SharpResidual.lean",None),
+        "SharpPopulationCases":(HERE/"SharpPopulationCases.lean",None),
         "CountTransfer":(PRIOR/"CountTransfer.lean","2fdd2d3e8bded76cdfc78b65367f4ca7e68cbfb9"),
         "SharpWitness90":(PRIOR/"SharpWitness90.lean","f110a93cb3f9a6164939c5f79bfbc6b514493079"),
         "SharpWitness90Finset":(PRIOR/"SharpWitness90Finset.lean","53e1323c3460c173e070284743c98ca2443a26dd"),
@@ -43,9 +46,10 @@ def canonical():
         run(name,"-DwarningAsError=true","-j1","-o",name+".olean",name+".lean")
     names=["Erdos142Interval90.DenseHalves.Global42.exact_twenty_two","Erdos142Interval90.DenseHalves.Global42.upper42",
         "Erdos142Interval90.Remaining.opposite","Erdos142Interval90.Remaining.populations","Erdos142Interval90.remaining_pairs",
-        "Erdos142Interval90.Remaining.finish",
+        "Erdos142Interval90.Remaining.finish","Erdos142Interval90.opposite_of_exact24",
+        "Erdos142Interval90.balanced_at_42","Erdos142Interval90.pairs_at_41",
         "FourAP90.intervalBound_of_count","FourAP90.sharp_example","Erdos142Interval90.finset_le42","Erdos142Interval90.bounds90_le42"]
-    (BUILD/"AuditCanonical42.lean").write_text("import Bounds90Finset42\n"+"".join("#print axioms "+n+"\n" for n in names))
+    (BUILD/"AuditCanonical42.lean").write_text("import Bounds90Finset42\nimport SharpPopulationCases\n"+"".join("#print axioms "+n+"\n" for n in names))
     raw=run("axioms42","--json","AuditCanonical42.lean")
     audit={}
     for line in raw.splitlines():
@@ -58,7 +62,7 @@ def canonical():
     assert set(audit)==set(names)
     record={"worker":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"compiler":version,
         "formal_conjectures":os.environ["FC"],"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474",
-        "replayed_original_22_census":root,"commands":commands,"axioms":audit,"lower":40,"upper":42,"exit_status":0}
+        "replayed_original_22_census":root,"original_24":json.loads((BUILD/"restored-P24.json").read_bytes()),"commands":commands,"axioms":audit,"lower":40,"upper":42,"exit_status":0}
     (BUILD/"canonical42.receipt.json").write_text(json.dumps(record,indent=2)+"\n")
     print(json.dumps(record),flush=True)
 assert sys.argv[1]=="canonical"
