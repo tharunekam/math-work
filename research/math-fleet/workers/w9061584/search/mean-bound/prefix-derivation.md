@@ -1,0 +1,5 @@
+Run `install-prefix.py W9061584_SOURCE_DIR` after the per-tail AM–GM installer. This moves a consequence of the same theorem ahead of both CRT inversion and prime recursion, while preserving the original cut tables. The exact replays in `prefix-replay.json` reuse every original cut: all 194 ordinary markers and all 142 two-adic markers still get visited, their totals equal the uncut execution, and no new certificate table is needed.
+
+For each true R, if δ ≤ R and d = 2a−s, the divisor-sum equality implies s(z−R) ≤ (d+1)R. Multiplying the tail AM–GM inequality by s^m and cancelling the positive R^(m−1) yields (s m)^m ≤ (d+1)^m R. An entire prefix can therefore be discarded when the right hand side at the maximum possible R is too small and every remaining δ is at most the independently known lower bound lo^m for R.
+
+At the baseline inputs the stronger placement lowers complete prefixes from 156,936 to 129,326 and Euclidean solves from 53,801 to 32,329. With the two-adic denominator it lowers prefixes from 109,438 to 94,624 and Euclidean solves from 38,927 to 24,343. The full factor-trial totals are exactly consistent with the earlier per-tail AM–GM cutoff.
