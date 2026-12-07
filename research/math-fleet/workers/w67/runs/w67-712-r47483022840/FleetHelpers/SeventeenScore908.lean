@@ -49,7 +49,7 @@ theorem other_supports (E A : Nat) (signed : 2*E+5*A≤1312)
   · omega
 
 theorem excludes_335 (p h k e b : Int)
-    (local : 2*(p+h)+3*e ≤ 122+k+9*b)
+    (localBound : 2*(p+h)+3*e ≤ 122+k+9*b)
     (hn : 0≤h) (he : 0≤e) (hk : k≤4) (hb : b≤1) : p<69 := by omega
 
 end SeventeenScore908

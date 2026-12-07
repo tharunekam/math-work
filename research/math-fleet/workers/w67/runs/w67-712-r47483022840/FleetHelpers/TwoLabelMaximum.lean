@@ -17,7 +17,7 @@ theorem small_owner (a x y c : ℝ) (hx : 11/16 < x) (hy : y ≤ 1)
     (hp : 8*x ≤ 3*(x+y+c)) (hc : 4*a ≤ 3*(1-x-c)) :
     a < 1/8 := by linarith
 
-theorem tiny_incoming (a r : ℝ) (ha : 0 ≤ a) (ha' : a < 1/8)
+theorem tiny_incoming (a r : ℝ) (_ha : 0 ≤ a) (ha' : a < 1/8)
     (hr : 0 ≤ r) (hr' : r < 1/22) : a*r < 1/176 := by
   have h := mul_le_mul_of_nonneg_right ha'.le hr
   linarith
