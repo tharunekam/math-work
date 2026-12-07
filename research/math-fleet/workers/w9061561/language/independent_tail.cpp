@@ -3,13 +3,16 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <string>
 
 using U = std::uint64_t;
 using Mask = std::uint32_t;
 using Counts = std::array<U,32>;
 constexpr unsigned precision = 18;
 
-int main() {
+int main(int argc, char **argv) {
+    const bool weighted = argc == 2 && std::string(argv[1]) == "--index-weights";
+    if (argc != 1 && !weighted) return 2;
     unsigned transition[32][10]{};
     for (unsigned state=0; state<32; ++state) {
         unsigned endpoints=0;
@@ -39,7 +42,7 @@ int main() {
         return mask;
     };
     Counts lower{}, singular{};
-    U q=1, power10=1;
+    U q=1, power10=1, root_weight=2;
     for (unsigned r=1; r<=precision; ++r) {
         Counts next{};
         for (unsigned s=0; s<32; ++s)
@@ -58,11 +61,12 @@ int main() {
             Mask mask=accepts(y,r);
             while (mask) {
                 unsigned s=__builtin_ctz(mask);
-                ++tally[s];
+                tally[s] += weighted && unit ? root_weight : 1;
                 mask&=mask-1;
             }
         }
         q*=5;
+        if (r%2 == 0) root_weight*=5;
     }
     for (unsigned s=0; s<32; ++s)
         std::cout << s << ' ' << lower[s] << ' ' << singular[s] << '\n';
