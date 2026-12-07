@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
 function det(rows){let a=rows.map(r=>r.map(BigInt)),n=a.length,sg=1n,den=1n;for(let i=0;i<n-1;i++){let p=i;while(p<n&&!a[p][i])p++;if(p===n)return 0n;if(p!==i){[a[i],a[p]]=[a[p],a[i]];sg=-sg}let d=a[i][i];for(let j=i+1;j<n;j++)for(let k=i+1;k<n;k++)a[j][k]=(a[j][k]*d-a[j][i]*a[i][k])/den;den=d}return sg*a[n-1][n-1]}
 function characterize(sites,w,edges){
@@ -59,6 +59,9 @@ function verify(graph,packet,soft){
  }
  return{schema:packet.schema,models:out};
 }
-const original=read('./verified-jin.json');
-const soft=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('./verify-neighbor-branches.mjs',import.meta.url))],{encoding:'utf8'}));
-console.log(JSON.stringify(verify(original.data??original,read('./hard-boundary-trees.json'),soft),null,2));
+export {det, characterize};
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  const original=read('./verified-jin.json');
+  const soft=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('./verify-neighbor-branches.mjs',import.meta.url))],{encoding:'utf8'}));
+  console.log(JSON.stringify(verify(original.data??original,read('./hard-boundary-trees.json'),soft),null,2));
+}
