@@ -39,7 +39,7 @@ private theorem normalized_chord (a b : ℂ) (ha : a≠0) :
     ‖b/a-1‖*‖a‖=‖b-a‖ := by
   rw [←norm_mul]
   congr 1
-  field_simp [ha]
+  field_simp [ha] <;> ring
 
 /-- Three consecutive distinct sites on a circle, with the same two chord
 lengths, must make the same oriented multiplicative step. -/
@@ -57,7 +57,7 @@ theorem same_step {a b c : ℂ} (ha : a≠0) (hb : b≠0)
   · exfalso
     apply noReturn
     calc a = (c/b*(b/a))*a := by rw [returning,one_mul]
-      _ = c := by field_simp [ha,hb]
+      _ = c := by field_simp [ha,hb] <;> ring
 
 /-- An injective equichordal path follows consecutive powers of one unit
 number. A two-step no-return condition is sufficient. -/
@@ -70,7 +70,7 @@ theorem progression (p : ℕ → ℂ) {n : ℕ} (two : 2≤n)
   have nz (j : ℕ) (hj : j<n) : p j≠0 := by
     intro h
     have positive := norm_ne_zero_iff.mpr base
-    exact positive ((radius j hj).symm.trans (h ▸ norm_zero))
+    exact positive ((radius j hj).symm.trans (by simp [h]))
   have ratio (j : ℕ) (hj : j+1<n) : p (j+1)/p j=z := by
     induction j with
     | zero => rfl
