@@ -1,0 +1,3 @@
+# Irregular E130/H6 twelve-point parents for E169/H8
+
+E130/H6 has signed score 124. A vertex with signed degree at most 30 leaves an eleven-point score at least 94 and at most six holes. The complete possible (ordinary,holes) pairs are (98,4), (99,5), (100,5), (100,6). The 44, 2384 and 67 ordinary inputs come from published complete W67 censuses at exact instrumented bounds. The program permits all orientations, including empty rows and singletons; it checks the new link against every ordinary triple and enumerates every allowed zero-, one-, or two-hole repair. Children are restricted by no further template hypotheses. This is an in-progress source checkpoint. The E100/H5 branch is known to be nonempty. A future assertion must include all appropriate branch receipts.
