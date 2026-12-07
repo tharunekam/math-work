@@ -92,7 +92,7 @@ function separateOriginCheck(c){
  }
  return hits.sort();
 }
-for(const num of [149,187,211]){
+for(const num of [149,187,211,1199]){
  const c=JSON.parse(readFileSync(new URL('./class-'+num+'.json',import.meta.url),'utf8'));
  const roots=c.field.roots.map(BigInt),labels=[-1n,...c.primes.map(BigInt)];
  assert.equal(selmer(c).rankBound,3);
@@ -103,8 +103,9 @@ for(const num of [149,187,211]){
  const d=c.minDen;
  // Since (6/pi)^2<4, the packing bound gives the displayed integer index cap.
  assert(Math.sqrt(4*c.upper.reduce((a,b)=>a*b,1)*d**3)<c.index+1);
- const r2=num===149?6:4;
- assert(0.5*Math.log(c.q)-r2*Math.log(2)/6-Math.log(c.q/(c.q-c.p))/3>16/d);
+ const r2=[149,1199].includes(num)?6:4;
+ const oddCost=num===1199?2*Math.log(3)/3:0;
+ assert(0.5*Math.log(c.q)-r2*Math.log(2)/6-oddCost-Math.log(c.q/(c.q-c.p))/3>16/d);
  assert.deepEqual(verifySat(c),c.finite);
  assert.equal(c.finite.counts.map(r=>r[1]).reduce(gcd),4);
  const order=c.finite.counts.find(row=>row[0]===c.frob)[1],trace=c.frob+1-order;
