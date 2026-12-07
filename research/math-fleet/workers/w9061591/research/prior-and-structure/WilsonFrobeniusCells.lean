@@ -1,4 +1,4 @@
-import WilsonFrobenius
+import WilsonFrobeniusIsometry
 import WilsonQuantizedCells
 
 namespace W9061591.WilsonQuantization
@@ -22,16 +22,7 @@ theorem frob_unitary_left {g : GaugeGroup} (a : g.image) (X : Mat g) :
   nlinarith [norm_nonneg (A*X),norm_nonneg X]
 
 theorem frob_unitary_right {g : GaugeGroup} (a : g.image) (X : Mat g) :
-    ‖X*a.val.val‖ = ‖X‖ := by
-  let A := a.val.val
-  have hu : A*Aᴴ = 1 := a.val.property.2
-  have ht : ((X*A)*(X*A)ᴴ).trace = (X*Xᴴ).trace := by
-    rw [Matrix.conjTranspose_mul,mul_assoc X A (Aᴴ*Xᴴ),←mul_assoc A Aᴴ Xᴴ,hu,one_mul]
-  have h := Matrix.frobenius_norm_sq_eq_trace (X*A)
-  rw [ht,← Matrix.frobenius_norm_sq_eq_trace X] at h
-  have hh : ‖X*A‖^2 = ‖X‖^2 := by exact_mod_cast h
-  change ‖X*A‖ = ‖X‖
-  nlinarith [norm_nonneg (X*A),norm_nonneg X]
+    ‖X*a.val.val‖ = ‖X‖ := WilsonGeometry.frobenius_right_invariant a X
 
 theorem sandwich_dist {g : GaugeGroup} (u v a b : g.image) :
     ‖((u*a)*v).val.val-((u*b)*v).val.val‖ = ‖a.val.val-b.val.val‖ := by
