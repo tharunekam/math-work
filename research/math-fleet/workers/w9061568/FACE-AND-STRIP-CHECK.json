@@ -561,5 +561,37 @@
   "process_note": "The observed checker was the interactive Lean server. It has no shell exit status or separate stdout stream. The per-declaration output above transcribes its axiom messages. The CLI commands are for reproduction.",
   "native_required_release": "4.33.1",
   "native_compilation_acceptance_for_these_94": false,
-  "registered_H2_proof": false
+  "registered_H2_proof": false,
+  "equivalence_supplement": {
+    "source_commit": "c0be5e79bab1a959fe4122c7ee855c69329244e1",
+    "source": "deletion/StripSparsity.lean",
+    "file_git_blob": "1927fdb0e04cdfddc3f43da37e320b5c5e74238c",
+    "upstream_definition": {
+      "path": "reductions/Erdos101.erdos_101.R22.lean",
+      "commit": "def3976f019e278b2142b7f9f83e6916f1589aff",
+      "git_blob": "f446d5de5ce4394e0c7dd189ef47ad33160dea7f",
+      "one_based_lines": [
+        44,
+        51
+      ]
+    },
+    "generator_commit": "0ab4b608f5590e93628710ce70f594f57cc43ad1",
+    "command": "python3 \"$worker/prepare-face-and-strip-check.py\" equivalence --upstream \"$upstream\" --formal-conjectures \"$formal_conjectures\" --output EquivalenceAudit.lean",
+    "replay": "lake env lean EquivalenceAudit.lean",
+    "input_git_blob": "880550f6e025d1ff32b3dadf4c409ed3ca46431e",
+    "errors": 0,
+    "warnings": [],
+    "audit_count": 1,
+    "axiom_report": "FourPointLines.StripCuts.separated_iff_registered [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+    "native_acceptance": null
+  },
+  "whole_comparison_audit_count": 95,
+  "main_native_replay": {
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47782399562/job/146504287997",
+    "worker_source_commit": "85c9a0bf8725ad30f9f3cdae3b95a525aa1a4b82",
+    "modules": 25,
+    "requested_axiom_audits": 195,
+    "observed_status": "queued",
+    "scope": "Both main suites are covered. The supplemental separated_iff_registered theorem was checked on 4.36.0 after this pinned snapshot."
+  }
 }
