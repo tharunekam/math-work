@@ -2,7 +2,7 @@ import Init.Omega
 
 namespace NineteenSupportEnvelope
 
-theorem eighteen_facets (e a : Int) (ce : e≤486) (ca : 2*e+a≤1080)
+theorem eighteen_facets (e a : Int) (_ce : e≤486) (ca : 2*e+a≤1080)
     (tangent : 2*e+6*a≤1646) (at485 : e=485 → a≤108)
     (at486 : e=486 → a≤108) : e+a≤596 ∧ e+2*a≤709 := by
   by_cases x : e=486
@@ -20,7 +20,7 @@ theorem eighteen_facets (e a : Int) (ce : e≤486) (ca : 2*e+a≤1080)
   omega
 
 theorem nineteen_ceiling (e a : Int) (ordinary : e≤574)
-    (fork : 2*e+6*a≤1904) (transfer : 16*e+17*a≤19*596) : 2*e+a≤1273 := by omega
+    (_fork : 2*e+6*a≤1904) (transfer : 16*e+17*a≤19*596) : 2*e+a≤1273 := by omega
 
 theorem remaining (e a : Int) (ordinary : e≤574) (large : 1271≤2*e+a)
     (fork : 2*e+6*a≤1904) (transfer : 16*e+17*a≤19*596) :
@@ -40,7 +40,7 @@ theorem eighteen_facet_equality (e a : Int) (ce : e≤486)
   omega
 
 theorem sharp_pair_at_top (e a : Int) (ce : e≤574)
-    (fork : 2*e+6*a≤1904) (transfer : 16*e+17*a≤19*596)
+    (_fork : 2*e+6*a≤1904) (transfer : 16*e+17*a≤19*596)
     (eq : 2*e+a=1273) : e=574 ∧ a=125 := by omega
 
 theorem next_facets (e a : Int) (ordinary : e≤574)
