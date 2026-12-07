@@ -1,0 +1,191 @@
+import Stripe1680Data
+
+namespace Erdos203Work.Stripe1680
+
+open PeriodicDiagonal StripeCertificate
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+
+private def words98 : Fin 52 → ℕ :=
+  ![0xb0650ac2a0b0630ac2a0b0580ac2a0b05d0ac2a0b0570ac2a0b0640ac2a0b0590ac2a0b0660ac2a0b05e0ac2a0b0610ac2a0b0560ac2a0b05b0ac2a0b05a0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0690ac2a0b05b0ac2a0b0560ac2a0b0580ac2a0b05a0ac2a0b0600ac2a0b0570ac2a0b0650ac2a0b0630ac2a0b0590ac2a0b06d0ac2a0b05d0ac2a0b05e0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0640ac2a0b0650ac2a0b0630ac2a0b05e0ac2a0b0580ac2a0b0750ac2a0b05d0ac2a0b0560ac2a0b0570ac2a0b05a0ac2a0b06b0ac2a0b0600ac2a0b0590ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0610ac2a0b05a0ac2a0b0590ac2a0b0760ac2a0b0600ac2a0b0580ac2a0b0620ac2a0b05b0ac2a0b0650ac2a0b0630ac2a0b0570ac2a0b0660ac2a0b0560ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb06b0ac2a0b0620ac2a0b0650ac2a0b0630ac2a0b0560ac2a0b0590ac2a0b0580ac2a0b06d0ac2a0b0640ac2a0b05d0ac2a0b05b0ac2a0b05e0ac2a0b0570ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb05b0ac2a0b0570ac2a0b05e0ac2a0b0600ac2a0b05d0ac2a0b0660ac2a0b0670ac2a0b0580ac2a0b0590ac2a0b0560ac2a0b0630ac2a0b05a0ac2a0b0640ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb05f0ac2a0b0560ac2a0b05f0ac2a0b0570ac2a0b05f0ac2a0b05f0ac2a0b05e0ac2a0b05f0ac2a0b0580ac2a0b05f0ac2a0b05f0ac2a0b0590ac2a0b05d0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0670ac2a0b0590ac2a0b0600ac2a0b0690ac2a0b06d0ac2a0b0570ac2a0b0560ac2a0b05d0ac2a0b05a0ac2a0b0580ac2a0b05e0ac2a0b0630ac2a0b0620ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb05a0ac2a0b05e0ac2a0b05d0ac2a0b06d0ac2a0b0590ac2a0b0630ac2a0b06b0ac2a0b0570ac2a0b0600ac2a0b05b0ac2a0b0580ac2a0b0560ac2a0b06a0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb06a0ac2a0b0600ac2a0b0620ac2a0b0560ac2a0b0690ac2a0b05a0ac2a0b0660ac2a0b0590ac2a0b0610ac2a0b0570ac2a0b05d0ac2a0b0580ac2a0b05b0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb06c0ac2a0b06a0ac2a0b05b0ac2a0b0660ac2a0b0670ac2a0b05d0ac2a0b0630ac2a0b0600ac2a0b0560ac2a0b05e0ac2a0b0590ac2a0b0570ac2a0b0580ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0560ac2a0b05c0ac2a0b05a0ac2a0b05c0ac2a0b05c0ac2a0b05b0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0620ac2a0b0580ac2a0b0570ac2a0b0590ac2a0b05e0ac2a0b0560ac2a0b0600ac2a0b05a0ac2a0b05b0ac2a0b06e0ac2a0b0660ac2a0b0670ac2a0b0610ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0650ac2a0b0630ac2a0b0580ac2a0b05d0ac2a0b0570ac2a0b0640ac2a0b0590ac2a0b0660ac2a0b05e0ac2a0b0610ac2a0b0560ac2a0b05b0ac2a0b05a0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0690ac2a0b05b0ac2a0b0560ac2a0b0580ac2a0b05a0ac2a0b0600ac2a0b0570ac2a0b0650ac2a0b0630ac2a0b0590ac2a0b06d0ac2a0b05d0ac2a0b05e0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0640ac2a0b0650ac2a0b0630ac2a0b05e0ac2a0b0580ac2a0b0750ac2a0b05d0ac2a0b0560ac2a0b0570ac2a0b05a0ac2a0b06b0ac2a0b0600ac2a0b0590ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0610ac2a0b05a0ac2a0b0590ac2a0b0760ac2a0b0600ac2a0b0580ac2a0b0620ac2a0b05b0ac2a0b0650ac2a0b0630ac2a0b0570ac2a0b0660ac2a0b0560ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb06b0ac2a0b0620ac2a0b0650ac2a0b0630ac2a0b0560ac2a0b0590ac2a0b0580ac2a0b06d0ac2a0b0640ac2a0b05d0ac2a0b05b0ac2a0b05e0ac2a0b0570ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb05b0ac2a0b0570ac2a0b05e0ac2a0b0600ac2a0b05d0ac2a0b0660ac2a0b0670ac2a0b0580ac2a0b0590ac2a0b0560ac2a0b0630ac2a0b05a0ac2a0b0640ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb05f0ac2a0b0560ac2a0b05f0ac2a0b0570ac2a0b05f0ac2a0b05f0ac2a0b05e0ac2a0b05f0ac2a0b0580ac2a0b05f0ac2a0b05f0ac2a0b0590ac2a0b05d0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0670ac2a0b0590ac2a0b0600ac2a0b0690ac2a0b06d0ac2a0b0570ac2a0b0560ac2a0b05d0ac2a0b05a0ac2a0b0580ac2a0b05e0ac2a0b0630ac2a0b0620ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb05a0ac2a0b05e0ac2a0b05d0ac2a0b06d0ac2a0b0590ac2a0b0630ac2a0b06b0ac2a0b0570ac2a0b0600ac2a0b05b0ac2a0b0580ac2a0b0560ac2a0b06a0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb06a0ac2a0b0600ac2a0b0620ac2a0b0560ac2a0b0690ac2a0b05a0ac2a0b0660ac2a0b0590ac2a0b0610ac2a0b0570ac2a0b05d0ac2a0b0580ac2a0b05b0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb06c0ac2a0b06a0ac2a0b05b0ac2a0b0660ac2a0b0670ac2a0b05d0ac2a0b0630ac2a0b0600ac2a0b0560ac2a0b05e0ac2a0b0590ac2a0b0570ac2a0b0580ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0560ac2a0b05c0ac2a0b05a0ac2a0b05c0ac2a0b05c0ac2a0b05b0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a0b05c0ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429,
+    0xb0620ac2a0b0580ac2a0b0570ac2a0b0590ac2a0b05e0ac2a0b0560ac2a0b0600ac2a0b05a0ac2a0b05b0ac2a0b06e0ac2a0b0660ac2a0b0670ac2a0b0610ac2a,
+    0xa4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a4290a429]
+
+private def factor98 (u v : ℕ) : ℕ :=
+  digit (words98 ⟨u % 52, Nat.mod_lt _ (by decide)⟩) v
+
+private abbrev accepts98 (u v : ℕ) : Prop :=
+  RowCheck (row (factor98 u v)) (4375 + 5040 * u) (3360 + 5040 * v) 262080
+
+private theorem check98Rows0 : ∀ (j : Fin 12) (v : Fin 52),
+    accepts98 (0 + j.val) v.val := by decide
+
+private theorem check98Rows12 : ∀ (j : Fin 12) (v : Fin 52),
+    accepts98 (12 + j.val) v.val := by decide
+
+private theorem check98Rows24 : ∀ (j : Fin 12) (v : Fin 52),
+    accepts98 (24 + j.val) v.val := by decide
+
+private theorem check98Rows36 : ∀ (j : Fin 12) (v : Fin 52),
+    accepts98 (36 + j.val) v.val := by decide
+
+private theorem check98Rows48 : ∀ (j : Fin 4) (v : Fin 52),
+    accepts98 (48 + j.val) v.val := by decide
+
+private theorem check98 (u v : Fin 52) : accepts98 u.val v.val := by
+  by_cases bound0 : u.val < 12
+  · let j : Fin 12 := ⟨u.val - 0, by omega⟩
+    have heq : 0 + j.val = u.val := by dsimp [j]; omega
+    simpa only [heq] using check98Rows0 j v
+  by_cases bound1 : u.val < 24
+  · let j : Fin 12 := ⟨u.val - 12, by omega⟩
+    have heq : 12 + j.val = u.val := by dsimp [j]; omega
+    simpa only [heq] using check98Rows12 j v
+  by_cases bound2 : u.val < 36
+  · let j : Fin 12 := ⟨u.val - 24, by omega⟩
+    have heq : 24 + j.val = u.val := by dsimp [j]; omega
+    simpa only [heq] using check98Rows24 j v
+  by_cases bound3 : u.val < 48
+  · let j : Fin 12 := ⟨u.val - 36, by omega⟩
+    have heq : 36 + j.val = u.val := by dsimp [j]; omega
+    simpa only [heq] using check98Rows36 j v
+  let j : Fin 4 := ⟨u.val - 48, by omega⟩
+  have heq : 48 + j.val = u.val := by dsimp [j]; omega
+  simpa only [heq] using check98Rows48 j v
+
+theorem cell98 : Cell A m 4375 3360 5040 := by
+  apply split_cell (A := A) (m := m) (k := 4375) (l := 3360) (H := 5040) (n := 52) (by decide)
+  intro u v
+  exact row_cell (row_valid _) (check98 u v)
+
+private def words99 : Fin 3 → ℕ :=
+  ![0x2107c27,
+    0x2707c21,
+    0x2407c24]
+
+private def factor99 (u v : ℕ) : ℕ :=
+  digit (words99 ⟨u % 3, Nat.mod_lt _ (by decide)⟩) v
+
+private abbrev accepts99 (u v : ℕ) : Prop :=
+  RowCheck (row (factor99 u v)) (4555 + 5040 * u) (3360 + 5040 * v) 15120
+
+private theorem check99 : ∀ (u v : Fin 3), accepts99 u.val v.val := by decide
+
+theorem cell99 : Cell A m 4555 3360 5040 := by
+  apply split_cell (A := A) (m := m) (k := 4555) (l := 3360) (H := 5040) (n := 3) (by decide)
+  intro u v
+  exact row_cell (row_valid _) (check99 u v)
+
+private def words100 : Fin 3 → ℕ :=
+  ![0x1f08020,
+    0x1f08823,
+    0x1f08828]
+
+private def factor100 (u v : ℕ) : ℕ :=
+  digit (words100 ⟨u % 3, Nat.mod_lt _ (by decide)⟩) v
+
+private abbrev accepts100 (u v : ℕ) : Prop :=
+  RowCheck (row (factor100 u v)) (4711 + 5040 * u) (3360 + 5040 * v) 15120
+
+private theorem check100 : ∀ (u v : Fin 3), accepts100 u.val v.val := by decide
+
+theorem cell100 : Cell A m 4711 3360 5040 := by
+  apply split_cell (A := A) (m := m) (k := 4711) (l := 3360) (H := 5040) (n := 3) (by decide)
+  intro u v
+  exact row_cell (row_valid _) (check100 u v)
+
+private def words101 : Fin 3 → ℕ :=
+  ![0x1f0a023,
+    0x1f08c28,
+    0x1f08020]
+
+private def factor101 (u v : ℕ) : ℕ :=
+  digit (words101 ⟨u % 3, Nat.mod_lt _ (by decide)⟩) v
+
+private abbrev accepts101 (u v : ℕ) : Prop :=
+  RowCheck (row (factor101 u v)) (4891 + 5040 * u) (3360 + 5040 * v) 15120
+
+private theorem check101 : ∀ (u v : Fin 3), accepts101 u.val v.val := by decide
+
+theorem cell101 : Cell A m 4891 3360 5040 := by
+  apply split_cell (A := A) (m := m) (k := 4891) (l := 3360) (H := 5040) (n := 3) (by decide)
+  intro u v
+  exact row_cell (row_valid _) (check101 u v)
+
+private def words102 : Fin 11 → ℕ :=
+  ![0x480f8450fc40118491044411c42,
+    0x4d1144b1044a0fc4911c3e10042,
+    0x4514c501003e11c490fc5113441,
+    0x3e1544a11c4e1204112c400fc42,
+    0x3f110401184b134490f85511442,
+    0x4a1203f0f850144491004510442,
+    0x55100461103f104491144712c3e,
+    0x5210452144441483e1184812842,
+    0x401183e12c471104814c3f13842,
+    0x4b144471404110044128530f83f,
+    0x410fc481144d0f8491104b14c40]
+
+private def factor102 (u v : ℕ) : ℕ :=
+  digit (words102 ⟨u % 11, Nat.mod_lt _ (by decide)⟩) v
+
+private abbrev accepts102 (u v : ℕ) : Prop :=
+  RowCheck (row (factor102 u v)) (5005 + 5040 * u) (3360 + 5040 * v) 55440
+
+private theorem check102 : ∀ (u v : Fin 11), accepts102 u.val v.val := by decide
+
+theorem cell102 : Cell A m 5005 3360 5040 := by
+  apply split_cell (A := A) (m := m) (k := 5005) (l := 3360) (H := 5040) (n := 11) (by decide)
+  intro u v
+  exact row_cell (row_valid _) (check102 u v)
+
+end Erdos203Work.Stripe1680
