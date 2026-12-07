@@ -53,7 +53,21 @@
     "private_pairs_lean": "6ebe5b6af7b6d5e3f21ecbc2b617fefa0b7a50ce",
     "zero_leave_vertices": "fa322bf5ca5e5d0841f0b458ea85a2664e91ed42",
     "signed_weight_separation": "e79e02919260f0f8c76b410525009015da1bf16f",
-    "private_pair_classification": "1acea82951a4d0b3ae5d83377bac275c2ba37466"
+    "private_pair_classification": "1acea82951a4d0b3ae5d83377bac275c2ba37466",
+    "small_odd_leave_components": {
+      "proof": "7091d784bcb8aff629eea6ec6e1f42e1cf96b4a0",
+      "audit_source": "2667dd29b0ba0418960157087d5f371aac4846ed",
+      "audit_result": "afa68ad09f2ae334e783032dda9ed15a08fb6cfb",
+      "lean_source": "edae4325dfc42eca6d616119613cb5e0bd9df907",
+      "checker_request": "570dedece0af397e4a8642e0c7d06bf1faa5d2d1",
+      "git_blobs": [
+        "09f184ad0eaadd87a37373832cc4f762e4f42c21",
+        "fbc621a6a40db250b65723e5144ae759b0330b5f",
+        "8a85a9da99e613a0ea4e2111850a91ebf7444993",
+        "fe57030a5ca6bbff4cf5559b05b3bc0bfc71083b"
+      ],
+      "scope": "Mathematical classification of connected max-degree-two leave components consisting of odd original degrees: K2, P4 with endpoint degrees two higher than the interior, or C4 with all degrees equal. C4 cross blocks zero or special permutation; odd K2 and C4 have zero cross edges and equal degrees. Exact exterior common-neighbor capacity. Applies to the actual q,q+1 shifted-order profile, but does not cover components of higher leave degree. The first proof-note revision reversed the commutator; finite regression detected it and corrected proof was committed at 7091d784 before the passing audit."
+    }
   },
   "results": [
     "An infinite family of prescribed quartic leaves has rational square roots with the necessary row sum and zero trace, but an odd finite-field eigenspace excludes an adjacency square root.",
@@ -65,12 +79,13 @@
     "At every fixed c>0 there are connected prescribed leaves on the true Ramsey scale whose real Gram matrix is positive semidefinite and which violate W103's rounded integer cut bound. At an unbounded sequence of fixed offsets a deterministic construction even gives a rectangular zero-one Gram matrix. Neither excludes every leave at a single such order.",
     "A 12-vertex positive-definite candidate Gram matrix passes all 4,096 rounded indicator-cut tests but violates the integer squared-norm condition for a signed vector supported on six vertices. Repeated blocks retain the separation at every multiple of 12.",
     "At projective order N=D(D−1)+1 and original degrees D−1 or D, the limiting isolate fraction in the leave is at most 1/2 and this is attained by odd-order polarity graphs. One vertex below that order, an even maximum D≥4 forces at least D+2 vertices of degree D−1.",
-    "All endpoint-degree and order triples for an isolated two-vertex component of the leave are classified. For odd positive degrees a,b, precisely a+b≤N≤ab+1 are attained. For even positive degrees, both must equal D≥4 and precisely 2D+2≤N≤D²+2 are attained. Degree 0 occurs only at (0,0,2). The constructions impose no positive minimum degree on the remaining vertices."
+    "All endpoint-degree and order triples for an isolated two-vertex component of the leave are classified. For odd positive degrees a,b, precisely a+b≤N≤ab+1 are attained. For even positive degrees, both must equal D≥4 and precisely 2D+2≤N≤D²+2 are attained. Degree 0 occurs only at (0,0,2). The constructions impose no positive minimum degree on the remaining vertices.",
+    "Every leave component of maximum degree <=2 consisting of odd original degrees is K2, P4 (endpoint degrees D+2, interiors D), or C4 (all degrees D). The P4 case is excluded by degree spread <=1. Between such C4 components the original cross block is zero or a permutation transporting the internal matching to the other alternating matching. Odd K2 components and C4 components cannot have original cross edges; all their endpoint degrees agree. The 2p opposite pairs of p such C4 components need exterior witnesses, and 2p <= sum floor(g_w/2) outside those cycles and odd private pairs. The finite audit passed on 8,598 labelled C4-free graphs through order six and positive controls, including a ten-vertex host with two C4 leave components. All 65,536 abstract 4x4 cross blocks were independently tested; five survived, one zero and four permutations. No exact root solution."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-07T00:56:07Z",
+    "last_observed_utc": "2026-12-07T01:47:29Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -90,12 +105,20 @@
       "declarations": 4,
       "status": "queued",
       "observed_utc": "2026-12-07T01:14:00Z"
+    },
+    "small_odd_leave": {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47731281130",
+      "source_commit": "edae4325dfc42eca6d616119613cb5e0bd9df907",
+      "blob": "fe57030a5ca6bbff4cf5559b05b3bc0bfc71083b",
+      "declarations": 5,
+      "status": "queued",
+      "scope": "Five exact local commutator arithmetic lemmas; graph-level classification proved mathematically, not fully formalized."
     }
   },
   "next_action": [
-    "Read the four existing kernel jobs across the three 552 workflows. Verify each source blob, command, stdout, axioms and status. Repair actual failures. All ten declarations were awaiting pinned verification at handoff.",
-    "Seek a necessary obstruction on all regular hosts which pass the signed integer tests, or bound irregular graphs with few isolated or private leave vertices at N=d²+(2c+1)d+O(1). The published even and odd pair constructions allow low-degree other vertices; they cannot serve as minimum-degree Ramsey witnesses without a new argument. Preserve W103's prior perfect-matching and rounded-cut results.",
-    "The canonical target is still the unweakened arbitrary-c infinitude statement. Use the existing signed publisher paths for W103 and the two 1052 cases; update credit only after the actual canonical landing."
+    "Read actual five existing workflows (including W121 separately); do not replay queued jobs. For W9061569 four earlier jobs in three workflows and new 47731281130 are queued; require exact output, axiom audits, pinned source and status before acceptance.",
+    "For shifted N=q²+q+1−t, q,t even, q−t>2, degree-q vertices cannot lie in leave components of max degree two. New classification shows the remaining small components are K2 and C4; their cross-incidence rigidity and special exterior witnesses are exact. Focus on components with leave degree >=3 or on using the exterior capacity together with degree-surplus and spectral block constraints. For regular graphs at the actual fixed-offset scale, the leave degree is large; this theorem does not exclude that case.",
+    "Maintain original signed publication receipts and W103 dependency. No prize root proof yet."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -119,10 +142,18 @@
       "connected_c4_free_orders_2_to_10": 4405,
       "even_construction_instances": 285,
       "odd_construction_instances": 425
+    },
+    "small_odd_leave": {
+      "command": "node small_odd_leave_audit.js | cmp - small_odd_leave_audit.json",
+      "labelledC4Free": 8598,
+      "abstractCrossBlocks": 65536,
+      "controls": 2,
+      "passed": true,
+      "k2c4ActualPairs": 0
     }
   },
   "successor": "The existing scheduled worker may resume this exact run label and branch after the current session hands off. Read the live lease first. If generation 16 expires or is released, obtain a fresh generation through the stock planner; respect intervening owners.",
   "generation": 16,
   "current_scope": "Regular weighted integer-cut tests, isolated leave vertices, and mutual leave pairs with even or differing original degrees.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47727504056"
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47731281130"
 }
