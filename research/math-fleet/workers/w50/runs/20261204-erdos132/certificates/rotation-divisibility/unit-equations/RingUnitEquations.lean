@@ -45,7 +45,10 @@ theorem difference_inverse {R : Subring K} {z w : K}
   have eq : (lensUnit w - lensUnit z)⁻¹ = (1/w + 1/(z-w)) * w^2 := by
     calc
       _ = (lensUnit w - lensUnit z)⁻¹ * 1 := (mul_one _).symm
-      _ = _ := by nth_rw 1 [←one]; rw [←mul_assoc,inv_mul_cancel₀ nd,one_mul]
+      _ = (lensUnit w - lensUnit z)⁻¹ *
+          ((lensUnit w - lensUnit z) * ((1/w + 1/(z-w)) * w^2)) :=
+        congrArg (fun y => (lensUnit w - lensUnit z)⁻¹ * y) one.symm
+      _ = _ := by rw [←mul_assoc,inv_mul_cancel₀ nd,one_mul]
   rw [eq]
   exact R.mul_mem (R.add_mem aw pair) (R.pow_mem wmem 2)
 
@@ -91,7 +94,7 @@ theorem residue_count {ι k : Type*} [DecidableEq ι] [Field k] [Fintype k]
   rw [Finset.card_union_of_disjoint disjoint,Finset.card_image_of_injOn hinj] at capacity
   have two : ({0,1} : Finset k).card = 2 := by simp
   rw [two] at capacity
-  have partition := S.card_filter_add_card_filter_not (fun i => a i = 0)
+  have partition := Finset.card_filter_add_card_filter_not (s := S) (fun i => a i = 0)
   change (S.filter (fun i => a i = 0)).card + T.card = S.card at partition
   omega
 
