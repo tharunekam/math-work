@@ -64,8 +64,32 @@ theorem finite_degree_partition_iff_no_final_pair (d : ℕ) (positive : 0 < d) (
       (by simpa only [Cardinal.ord_aleph0] using rem) G
       (smallNeighborhoodUnions_of_uniform le_rfl (Cardinal.natCast_lt_aleph0 (n := d)) G degree)
 
+/-- When all degrees are zero the entire carrier is independent, for
+every ordinal. -/
+theorem zero_degree_full_copy (α : Ordinal.{0}) (G : SimpleGraph α.ToType)
+    (degree : ∀ x, #(G.neighborSet x) ≤ 0) : α ∈ independentSpectrum G := by
+  refine ⟨Set.univ,(isIndepSet_iff G).mpr ?_,OMA.Erdos601EHM.typeLT_univ.trans (Ordinal.type_toType α)⟩
+  intro x _ y _ _ edge
+  have empty := Cardinal.mk_eq_zero_iff.mp (le_antisymm (degree x) bot_le)
+  exact empty.false ⟨y,edge⟩
+
+/-- Complete classification for all natural maximum degrees and all
+ordinals, including the degree-zero boundary case. -/
+theorem nat_degree_partition_criterion (d : ℕ) (α : Ordinal.{0}) :
+    (∀ G : SimpleGraph α.ToType, (∀ x, #(G.neighborSet x) ≤ (d : Cardinal)) →
+      HasRay G ∨ α ∈ independentSpectrum G) ↔ d = 0 ∨ ¬ ∃ a : Ordinal.{0}, α = a+2 := by
+  cases d with
+  | zero =>
+    exact ⟨fun _ => Or.inl rfl,fun _ G degree => Or.inr (zero_degree_full_copy α G degree)⟩
+  | succ d =>
+    simpa only [Nat.succ_ne_zero, false_or] using
+      finite_degree_partition_iff_no_final_pair (d+1) (Nat.succ_pos d) α
+
 end OrdinalRay
 
 #print axioms OrdinalRay.degree_le_one_of_two_supported
 #print axioms OrdinalRay.obstruction_on_final_pair
 #print axioms OrdinalRay.finite_degree_partition_iff_no_final_pair
+
+#print axioms OrdinalRay.zero_degree_full_copy
+#print axioms OrdinalRay.nat_degree_partition_criterion
