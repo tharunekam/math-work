@@ -166,3 +166,30 @@ theorem star_collapse {G : SimpleGraph V} (free : G.CliqueFree 4) {a b c : V →
 end W868.JohnsonEight
 
 #print axioms W868.JohnsonEight.star_collapse
+
+namespace W868.JohnsonEight
+
+variable {V : Type*}
+
+/-- Public form of the local incidence test: a two-endpoint xor which is
+still an edge forces the two generating edges to intersect. -/
+theorem intersect_edgevec_sum {G : SimpleGraph V} {a b c d : V}
+    (ab : G.Adj a b) (cd : G.Adj c d)
+    (sum : EdgeVec G (add (edgePair a b) (edgePair c d))) :
+    a = c ∨ a = d ∨ b = c ∨ b = d :=
+  intersect_of_sum ab cd sum
+
+theorem align_edgevec {G : SimpleGraph V} {a b : V → Bool}
+    (ea : EdgeVec G a) (eb : EdgeVec G b) (es : EdgeVec G (add a b)) :
+    ∃ p q r, G.Adj p q ∧ G.Adj p r ∧ a = edgePair p q ∧ b = edgePair p r :=
+  align ea eb es
+
+theorem fork_edgevec_adj {G : SimpleGraph V} {p q r : V}
+    (e : EdgeVec G (add (edgePair p q) (edgePair p r))) : G.Adj q r :=
+  fork_adj e
+
+end W868.JohnsonEight
+
+#print axioms W868.JohnsonEight.intersect_edgevec_sum
+#print axioms W868.JohnsonEight.align_edgevec
+#print axioms W868.JohnsonEight.fork_edgevec_adj
