@@ -88,7 +88,7 @@ function prove(n,maxEnergy,natural,refs,logBounds,depth) {
 }
 module.exports={energyOracle,scores,prove};
 if(require.main===module){
-  const n=31,ref=require("./order31-swap12.json"),cash=require("../../natural-occupancy-21-36.json").find(r=>r.n===n);
-  const nat={permanent:cash.naturalPermanent,weights:["0",...cash.occupancyNumerators],inner:[0]};
+  const n=31,ref=require("./order31-swap12.json"),occupancy=require("../../natural-occupancy-21-36.json").find(r=>r.n===n);
+  const nat={permanent:occupancy.naturalPermanent,weights:["0",...occupancy.occupancyNumerators],inner:[0]};
   console.log(JSON.stringify(prove(n,174,nat.permanent,[nat,ref],require("../tangent").logBounds,3)));
 }

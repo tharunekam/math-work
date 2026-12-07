@@ -1,0 +1,7 @@
+# Order 31 with displacement budget 174
+
+The reflection panel gives strict comparison from energy 176 at this order. The total energy is even. On the remaining assignments, an index mask records the distances already selected for labels 1 through k. The cheapest remaining energy is the square-displacement sum for the sorted assignment. Every other completion has the same energy parity. For a fixed integer lower price on each edge, minimizing price over the admissible completions gives exactly the recurrence in energy-score.js. A missing completion certifies the prefix purely by the reflection result. Each exact Gibbs reference supplies a lower price by directed logarithms and rounding toward minus infinity. A finite positive lower bound certifies a prefix jointly with the reflection result.
+
+The two reference planes were evaluated over all first-three-label prefixes. They close 2900 cylinders by the energy threshold alone and leave 1112 cylinders, totalling 12108422828865207602774016000000 assignments. The two reference scores did not close any additional cylinder at this depth. Each price oracle visited 742926 distinct subset-budget states. The complete list is order31-energy174-depth3.json. Run node energy-score.js in this directory.
+
+The assignment solver in energy-dual.js returns integer row and column potentials and tests both dual feasibility and equality on a matching. The strict lower bound is independently checkable by energy-dual-check.js in the parent directory.
