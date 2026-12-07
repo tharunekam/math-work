@@ -26,8 +26,7 @@ theorem budget (A : Set Nat) (B : NtupleCondition A 3) (F deleted : List Nat)
     · rw [chosen z hz] at eq
       have same := Option.some.inj eq
       exact same ▸ hz.choose_spec
-    · simp only [pick,dif_neg hz] at eq
-      cases eq
+    · simp [pick,hz] at eq
   have represented : ∀ s∈missing,s.1∈A ∧ s.2∈A := by
     intro s hs
     obtain ⟨z,_,eq⟩ := List.mem_filterMap.mp hs

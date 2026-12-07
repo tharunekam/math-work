@@ -5,6 +5,8 @@ import sys
 import replay_modern_endpoints
 
 ROOTS = {
+    "PairObservationLoss.lean": ["read_pair","possible_length","cover","budget"],
+    "OriginalPairObservationLoss.lean": ["budget"],
     "CensoredPairRecords.lean": ["disjoint_bottom","cutoff","early"],
     "UnmarkedPairPeak.lean": ["upper","lower","exact_count","first_overlap","positive_count"],
     "OriginalUnmarkedPairPeak.lean": ["count","liminf"],
