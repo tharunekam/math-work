@@ -142,7 +142,96 @@ struct Basis {
     }
 };
 
-int main() {
+// Return every coefficient vector a for which Y*a belongs to the evaluation space.
+std::vector<int> projectionKernel(const Basis& evaluation,
+                                  const std::array<TritVector,7>& observed) {
+    Basis extended = evaluation;
+    std::array<int,observations> tag{};
+    std::vector<int> kernel{0};
+    int unit = 1;
+    for (int i = 0; i < 7; ++i, unit *= 3) {
+        TritVector column = observed[i];
+        int weight = unit;
+        for (;;) {
+            int j = column.pivot();
+            if (j < 0) {
+                const int oldSize = static_cast<int>(kernel.size());
+                for (int k = 0; k < oldSize; ++k) {
+                    kernel.push_back(plus(kernel[k], weight));
+                    kernel.push_back(plus(kernel[k], weight, -1));
+                }
+                break;
+            }
+            if (!extended.occupied[j]) {
+                if (column.isTwo(j)) {
+                    column.one.swap(column.two);
+                    weight = plus(0, weight, -1);
+                }
+                extended.occupied[j] = true;
+                extended.pivotRows[j] = column;
+                tag[j] = weight;
+                break;
+            }
+            bool subtract = !column.isTwo(j);
+            column.add(extended.pivotRows[j], subtract);
+            weight = plus(weight, tag[j], subtract ? -1 : 1);
+        }
+    }
+    return kernel;
+}
+
+int power(const Field& f, int x, int exponent) {
+    int result=1;
+    while (exponent) {
+        if (exponent%2) result=f.multiply(result,x);
+        exponent/=2;
+        if (exponent) x=f.multiply(x,x);
+    }
+    return result;
+}
+
+void vectorInterpolation(int modulus, const Field& field,
+                         const std::map<int,int>& labels, bool zeroOrigin) {
+    std::vector<int> z, y;
+    for (auto [point, label] : labels) {
+        z.push_back(field.multiply(point,point));
+        y.push_back(label);
+    }
+    if (zeroOrigin) {z.push_back(0); y.push_back(0);}
+    const int n=static_cast<int>(z.size());
+    std::vector<int> barycentric(n);
+    int valueAtZero=0;
+    for (int i=0;i<n;++i) {
+        int denominator=1, constant=1;
+        for (int j=0;j<n;++j) if (i!=j) {
+            denominator=field.multiply(denominator,plus(z[i],z[j],-1));
+            constant=field.multiply(constant,plus(0,z[j],-1));
+        }
+        if (denominator==0) throw std::runtime_error("Repeated square");
+        barycentric[i]=field.multiply(y[i],power(field,denominator,order-2));
+        valueAtZero=plus(valueAtZero,field.multiply(barycentric[i],constant));
+    }
+    // Triangular coefficient expansion of the Lagrange polynomials: the first
+    // nonzero moment sum_i (y_i / P'(z_i))*z_i^h is the leading coefficient.
+    for (int h=0;h<n;++h) {
+        int moment=0;
+        for (int i=0;i<n;++i) moment=plus(moment,barycentric[i]);
+        if (moment) {
+            std::cout<<modulus<<' '<<int(zeroOrigin)<<' '<<2*(n-1-h)<<' '<<moment<<' '<<valueAtZero<<'\n';
+            return;
+        }
+        for(int i=0;i<n;++i)barycentric[i]=field.multiply(barycentric[i],z[i]);
+    }
+    throw std::runtime_error("All original signed labels zero");
+}
+
+#ifndef W102_FIELD_REUSE
+int main(int argc, char** argv) {
+    const bool extrema = argc == 2 && std::string(argv[1]) == "--extrema";
+    const bool vectorMode = argc == 2 && std::string(argv[1]) == "--vector";
+    if (argc != 1 && !extrema && !vectorMode) throw std::runtime_error("Use --vector, --extrema or no argument");
+    std::array<std::array<int,order>,2> best{}, worst{}, witness{};
+    for(auto& row : best) row.fill(order);
     for(int n=0;n<order;++n) {
         int r=n; for(int i=0;i<7;++i){digits[n][i]=r%3;r/=3;}
     }
@@ -169,6 +258,11 @@ int main() {
     for(int p=1;p<order;++p) if(irreducible(p)) {
         ++checked;
         Field field(p);
+        if (vectorMode) {
+            vectorInterpolation(p,field,data,false);
+            vectorInterpolation(p,field,data,true);
+            continue;
+        }
         std::array<std::array<int,12>,observations> powers{};
         for(int k=0;k<observations;++k) {
             powers[k][0]=X[k];
@@ -178,6 +272,7 @@ int main() {
         for(int j:{1,3})for(auto v:observed)basis[j].insert(v);
         basis[2].insert(one);basis[3].insert(one);
         int prev[2]={0,0};
+        std::array<std::array<bool,order>,2> recorded{};
         for(auto [bound,e,len]:orbits) {
             std::array<TritVector,7> columns{};
             int many=len==1?1:7;
@@ -189,7 +284,19 @@ int main() {
             for(int j=0;j<many;++j)for(auto& b:basis)b.insert(columns[j]);
             for(int j=0;j<2;++j) {
                 int dim=7+basis[2*j].rank-basis[2*j+1].rank;
-                if(dim!=prev[j])std::cout<<p<<' '<<(1-j)<<' '<<bound<<' '<<dim<<'\n';
+                if (dim != prev[j]) {
+                    if (!extrema) std::cout<<p<<' '<<(1-j)<<' '<<bound<<' '<<dim<<'\n';
+                    else {
+                        auto kernel=projectionKernel(basis[2*j], observed);
+                        int size=1; for(int i=0;i<dim;++i)size*=3;
+                        if (static_cast<int>(kernel.size())!=size) throw std::runtime_error("kernel rank mismatch");
+                        for(int a:kernel) if(a && !recorded[j][a]) {
+                            recorded[j][a]=true;
+                            if(bound<best[j][a]) {best[j][a]=bound;witness[j][a]=p;}
+                            worst[j][a]=std::max(worst[j][a],bound);
+                        }
+                    }
+                }
                 prev[j]=dim;
             }
             if(prev[0]==7&&prev[1]==7)break;
@@ -197,4 +304,7 @@ int main() {
         if(prev[0]!=7||prev[1]!=7)throw std::runtime_error("not all projections interpolated");
     }
     if(checked!=312)throw std::runtime_error("irreducible count");
+    if (extrema) for (int j=0;j<2;++j) for (int a=1;a<order;++a)
+        std::cout<<(1-j)<<' '<<a<<' '<<best[j][a]<<' '<<worst[j][a]<<' '<<witness[j][a]<<'\n';
 }
+#endif
