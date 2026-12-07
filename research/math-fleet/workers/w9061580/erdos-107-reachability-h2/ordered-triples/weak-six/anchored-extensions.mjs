@@ -67,4 +67,4 @@ function anchoredCheck(cnf, n, table, seed, solveCNF, verifyRUP, cap=250000){
  if(r.unsat===false){const t=r.assignment.slice(1,681).map(v=>v>0?'1':'0').join('');return [false,r.conflicts,r.decisions,t]}
  return [null,r.conflicts,r.decisions];
 }
-export {countTop,countByBranches,extendAtTop,anchoredCheck};
+export {topConstraints,countTop,countByBranches,extendAtTop,anchoredCheck};

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {weakCount} from './formula.mjs';
+import {countTop,countByBranches,extendAtTop,topConstraints} from './anchored-extensions.mjs';
+import {boundaryProfile,reverseTable,unreverseMask,leastMark,testBoundaryAtSix} from './gluing.mjs';
+const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
+const bases=read('../fifteen.json').filter(r=>typeof r[4]==='string'&&r[4].length===455);
+assert.equal(bases.length,873);let total=0n,chains=0,maximum=0;
+const rows=bases.map(r=>{
+ const t=r[4],rev=reverseTable(15,t);
+ const left=countTop(15,rev).total,right=countTop(15,t).total;
+ assert.equal(countByBranches(15,rev),left);assert.equal(countByBranches(15,t),right);
+ const l=unreverseMask(15,leastMark(15,rev,topConstraints)),q=leastMark(15,t,topConstraints);
+ const profile=boundaryProfile(15,t,l,q),forced=profile.counts[2][1];
+ assert.ok(forced>0);assert.equal(profile.choices,'0');
+ const product=BigInt(left)*BigInt(right);
+ total+=product;chains+=forced;maximum=Math.max(maximum,forced);
+ return [r[0],left,right,String(product),forced,profile.example];
+});
+assert.equal(String(total),'1116838078263888');assert.equal(chains,46005);assert.equal(maximum,132);
+const small=testBoundaryAtSix(weakCount,extendAtTop);
+assert.deepEqual(small,{fullTables:1048576,boundaries:65536,individuallyViable:21202,distribution:{0:12984,1:4164,16:4054},weakSixFree:69028});
+assert.deepEqual(rows,read('gluing-873.json'));
+console.log(JSON.stringify({middleTables:rows.length,windowPairs:String(total),forcedPositiveChains:chains,maximum,small}));
