@@ -1,0 +1,9 @@
+# Counting the exact energy shells at order 47
+
+For the n−1 permuted labels write L(f)=Σᵢ(f(i)−i)². A displacement t of absolute size r costs at least r²+r. Indeed all other displacements sum to −t, and each integer displacement satisfies x²≥|x|. Consequently a band of radius floor((sqrt(1+4L)−1)/2) contains every allowed edge.
+
+The integer recurrence in count.js sweeps the rows in increasing order. Before row i the mask records used columns in [i−r,i+r], including columns outside the index set. Columns below that interval have already been assigned. A transition chooses an unused column j in the interval. The new leftmost bit must be occupied before the mask shifts, since the next row cannot reach that column. The node also retains the complete energy accumulated so far. Terminal state means the mask is full and the accumulated energy equals L. The recurrence adds counts as arbitrary precision integers. The first rows can be fixed independently of any variance estimate or supporting plane.
+
+The same executable compares all transitions against 216 small brute permutation counts and checks both first-label and second-label partitions exactly. The counts describe physical assignment domains before any graph or spectral exclusions. Permanent comparisons require the separate scalar or terminal certificates.
+
+At L=38 the only nonempty prefixes after f(1)=3 are f(2)∈{1,2,4,5,6}. For the seemingly possible f(2)=7, filling the remaining label positions in increasing order yields the least possible energy. Monotonicity follows by uncrossing any reversed pair, which reduces the squared-displacement sum by twice the product of its positive index and label differences. The minimal completion starts [3,7,1,2,4,5,6]. Its energy is 4+25+4+4+1+1+1=40. This establishes the ten-branch coverage for L=38 as a purely integer assertion, independently of the interval optimizer.
