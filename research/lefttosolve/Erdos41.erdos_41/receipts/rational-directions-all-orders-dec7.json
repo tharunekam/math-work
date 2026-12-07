@@ -1,0 +1,34 @@
+{
+  "problem": "Erdos41.erdos_41",
+  "worker": "research/math-fleet/w48",
+  "checked_at_utc": "2026-12-07T09:52:07Z",
+  "toolchain": {
+    "version": "Lean 4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "tar_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "working_directory": "/tmp/w48-discrete-new",
+  "environment": {
+    "LD_LIBRARY_PATH": "/dev/shm/w16-core-lib-4331",
+    "LEAN_PATH": ".:/dev/shm/w16-lean-core-4331:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean"
+  },
+  "scope": "Generic integral direction refinements and the concrete sixth-degree radial envelope.",
+  "checks": [
+    {
+      "module": "SixthRationalDirection",
+      "source_commit": "8e1bb2a0c92a865e7e081312fedf646b8a65b80f",
+      "source_blob_sha1": "62c11992c96f44e1b6d133aca3f1d830ff7ed343",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup SixthRationalDirection.fixed.setup.json -j1 -M250 -DwarningAsError=true -o SixthRationalDirection.olean SixthRationalDirection.lean",
+      "combined_stdout_stderr": "'Erdos41.SixthRationalDirection.identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.SixthRationalDirection.radial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0
+    },
+    {
+      "module": "RationalNormRefinement",
+      "source_commit": "bad0e759184db275bcaa6315c9eb572f88594520",
+      "source_blob_sha1": "a8b6469c9788a2d9e57e525cc675c427db24e777",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup RationalNormRefinement.fixed.setup.json -j1 -M250 -DwarningAsError=true -o RationalNormRefinement.olean RationalNormRefinement.lean",
+      "combined_stdout_stderr": "'Erdos41.RationalNormRefinement.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RationalNormRefinement.valid_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0
+    }
+  ]
+}
