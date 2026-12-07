@@ -28,7 +28,9 @@ theorem observable_lipschitz (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs : 
     dist (observable g s haar N p j f) (observable g s haar N p j h) ≤
       (2*(j.1:ℝ)+1)^8*dist f h := by
   let C := family g s haar hp hh
-  let v := fun a : Fin 2 => standardizedTrace g s haar (j.2 a).val.1 (j.2 a).val.2
+  let v : Fin 2 → C.Token := fun a => by
+    change LocalObservable g
+    exact standardizedTrace g s haar (j.2 a).val.1 (j.2 a).val.2
   rw [dist_eq_norm]
   change ‖C.smear N p v (representative f).val-C.smear N p v (representative h).val‖ ≤ _
   rw [← smear_sub]
