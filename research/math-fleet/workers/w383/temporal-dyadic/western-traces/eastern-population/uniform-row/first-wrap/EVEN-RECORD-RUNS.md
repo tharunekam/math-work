@@ -1,4 +1,4 @@
-# Consecutive even records suffice for sparse first-wrap agreements
+# Sparse record masks in the Rule 30 return language
 
 Let e_r be the first right-front site of the actual singleton Rule 30 orbit which changes between phases 0 and 2^r. Write J={e_r/2 : e_r is even}. If J contains intervals of arbitrarily large integer length, the set of positive circumferences for which the line and ring have equal first-wrap center bits has upper natural density zero. This criterion applies even when e_r/r has unbounded lower limit. It concerns the exceptional correction; the signed average on the ring diagonal remains unresolved.
 
@@ -27,4 +27,18 @@ Conversely suppose that upper density is positive. Then μ(E)>0. There are finit
 `e_(s+m)−e_s ≥ 2m + 2 floor(m/(d−1)).`
 This is a uniform statement over starting ranks. The earlier global criterion with liminf e_r/r≤2 follows. A long localized stretch of two-step growth still suffices if the initial or intervening jumps are very large.
 
-The proof uses the existing record flip, prefix periodicity, phase translation and local two-track laws. This document records a mathematical deduction. The complete infinite criterion has no new Lean certificate here. The criterion does not determine which alternative holds for the singleton records.
+## Sparse record masks and local density
+
+There is a sharper condition that uses only the record positions tested by a returning language. Fix d and let X_d contain all two-sided B for which a blank first track is blank again at d, 2d and 3d. Let F_d be the corresponding fourfold intersection of E in the actual dyadic phase. An anchored B arising from F_d extends into X_d by filling both tracks with white west of the anchor. Site zero then keeps A_0 white and B_0 black at every tick.
+
+For any finite subset I of J, let p_d(I) be the fraction of the 2^|I| bit assignments on I realized by the projection of X_d. For every family of pairwise disjoint finite masks I_1,…,I_m in J,
+`μ(F_d) ≤ ∏ p_d(I_j).`
+Each separate assignment event is measured against the unconditioned independent record bits. Compatibility of their joint extensions can only reduce the left side. In particular, if F_d has positive measure then for each fixed q there is a spatial threshold beyond which **every choice of q even-record sites realizes every q-bit assignment** in X_d. Otherwise greedily select infinitely many disjoint bad q-site masks; each costs a factor at most 1−2^(−q). This rule permits arbitrarily large gaps within every mask.
+
+Let P_d(L) count length-L blocks occurring anywhere in X_d, and let U(L) be the maximum number of record sites from J in any length-L interval. The projection bound on a maximizing interval gives `P_d(L) ≥ μ(F_d) 2^U(L)`. The block count is submultiplicative, and U is subadditive, so if F_d has positive measure the spatial entropy of X_d is at least the **upper Banach density** of J, namely lim U(L)/L. Consequently positive upper density of actual first-wrap agreements forces this bound at every sufficiently two-divisible d. This compares the full bulk language with the densest windows in the actual record set, allowing those windows to begin arbitrarily far to the east. Earlier prefix-entropy bounds used a window beginning at the fixed origin and an anchored language. Bulk and anchored entropies need not coincide.
+
+The mask test can be used directly without an entropy estimate. For each of a sequence of increasingly two-divisible d, it suffices to find disjoint record masks with divergent sum of the missing fractions 1−p_d(I_j). The product bound then makes μ(F_d)=0. As an illustration of the distinction in hypotheses, long bursts of a repeated 110 record-occupancy pattern interspersed with long deserts have upper Banach density 2/3, can have zero density along origin-based prefixes, and need never contain three consecutive record sites. This illustrates the criterion's form; it is not a description of the observed Rule 30 records.
+
+## Relation to the verified sources
+
+`PulseCensus.bound` and `Rule30RecordThickness.corrections_sparse` in the existing #480 package already prove the single forbidden pulse counting argument and the thick consecutive-record criterion. `RecordSpeed.runs_of_slow` supplies the global-speed corollary. The first three sections give a Haar-space proof and an explicit uniform inequality over starting ranks. The disjoint sparse-mask projection bound, eventual shattering of every fixed-size tail mask, and upper-Banach-density entropy criterion are subsequent mathematical deductions. Their all-scale hypotheses for the singleton remain open.
