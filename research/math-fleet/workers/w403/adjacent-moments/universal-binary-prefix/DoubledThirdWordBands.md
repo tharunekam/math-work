@@ -1,0 +1,13 @@
+# Doubling anchor spacings permit a larger width
+
+Under the hypotheses and notation of [GoldenRatioThirdWordBands.md](GoldenRatioThirdWordBands.md), strengthen the ratio of consecutive positive starts to at least 2. Then the necessary area bound improves to
+
+    ΣS−ΣT ≥ (3/35)Rd−d(d−1)/12−R(N_m E+336).
+
+In particular widths B≤d/[1000(m+2)²] are excluded at d≥2^26; the original smaller d are already covered by the hundred-million narrow result. The count of intervals is unrestricted. As in that paper use M(t,u,v), L(u,v) and G(v) for the incomplete and settled phase credits.
+
+At positive start j, preceding starts p,q, j≥2p gives all old spread/product terms. The exact M region is [j+q,j+p); the exact L region is [j+p,2j), and if the next start exceeds 2j the intervening settled region earns G. Ignore positive credit on [j,j+q). All these endpoints are integer, so no artificial-boundary rounding is needed. Through any one of the terminal endpoints j,j+q,j+p,2j the area and length are homogeneous linear in j₁ and the nonnegative gaps j_i−2j_(i−1). Thus it suffices to check rays where only one such gap is nonzero. The prior collapsed pieces have zero length and the subsequent positive starts double exactly. On other trajectories this is simply linear interpolation, and intermediate positions between the terminal endpoints are handled by affine interpolation too.
+
+At an exact doubling window normalize j=1; p=1/2, q=1/4. From earlier height D(t,u) measured relative to p, the successive cumulative credits divided by j are D/2 at 1 and 5/4, D/2+M/4 at 3/2, and D/2+M/4+L/2 at 2. Minimize the last expression over predecessors to obtain the new distribution. For three windows starting with zero, the four endpoint area fractions are respectively 3/28,3/35,13/84,9/56. The verifier computes every one of the 3,176,523 triples in each of three exact integer stages. For more starts only use the last three windows; for one or two starts the initial fully settled area contributes at least (8/7)/4 before the last endpoint. If a prior start is missing, insert unchanged prefix residues t=u for that fictitious subdivision; M and L then agree in the real longer interval and a nonnegative portion is merely dropped. A sole band at zero is settled. Summing the signed baseline and transients from the linked paper proves the bound.
+
+For x=log₂ d≥26 we have m≤2+x and the width part of N_m E/d is at most 1/50. The remaining loss is ≤[(x+4)²(600+20x)+336]/2^x by ceil(log₂(m+1))≤x−20. It decreases for x≥26, and at x=26 the remaining credit 3/35−1/24−1/50 minus this loss exceeds 1/128 by exact integer comparison. This suffices for the factorial term. The proof remains an ordinary partial W403 obstruction; original reduction attribution: @kamijyojapan.
