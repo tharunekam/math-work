@@ -16,8 +16,8 @@ for(let i=index;i<cells.length;i+=count){
  const [n,...H]=cells[i],D=H.length-1;assert.deepEqual([base[i][0],base[i][1],base[i][3],base[i][4]],[n,D,H[D-5],H[D-6]]);
  const upper=H[D-5],actual=H[D-6];let q;
  if(base[i][2]>=upper)q={n,depth:D-6,method:"authenticated parabolic propagation",sum:base[i][2],threshold:upper};
- else if(binary)q={...JSON.parse(execFileSync(binary,[String(n),String(D),String(upper)],{encoding:"utf8",maxBuffer:4*1024*1024})),method:"Borel chart"};
- else q={...sixth(n,D,upper),method:"Borel chart"};
+ else if(binary)q={...JSON.parse(execFileSync(binary,[String(n),String(D),String(upper),"all"],{encoding:"utf8",maxBuffer:4*1024*1024})),method:"Borel chart"};
+ else q={...sixth(n,D,upper,undefined,true),method:"Borel chart"};
  assert(q.sum<=actual);const pass=q.sum>=upper;accepted+=Number(pass);total++;queries+=q.charts?.length??0;
  fs.appendFileSync(result,JSON.stringify({...q,actual,pass})+"\n");
  console.log(JSON.stringify([n,q.method,q.sum,upper,pass]));

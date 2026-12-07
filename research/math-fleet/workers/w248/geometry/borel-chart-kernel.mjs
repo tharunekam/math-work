@@ -96,22 +96,48 @@ export function markedDirections(radius) {
   return dirs;
 }
 
-export function sixth(n,D,threshold,progress) {
+// All finite projective rows, with determinant-one representatives. Coordinates
+// stay reduced during this BFS; the visited key is the unit-projective line.
+export function* finiteDirections(g) {
+  const n=g.n,mod=v=>(v%n+n)%n,queue=[[1,0,0,1]],seen=new Set([g.index[n]]);
+  for(let i=0;i<queue.length;i++){
+    const A=queue[i],[a,b,c,d]=A;yield A;
+    for(const v of [[-c,-d,a,b],[a+c,b+d,c,d],[a-c,b-d,c,d]]){
+      const w=v.map(mod),id=g.index[w[0]*n+w[2]];
+      if(!seen.has(id)){seen.add(id);queue.push(w);}
+    }
+  }
+  if(seen.size!==g.repr.length)throw Error("incomplete projective line");
+}
+
+export function sixth(n,D,threshold,progress,exhaustive=false) {
   const M=D-6,r=prepareBorel(n,[1,0,0,1],M),g=r.g,seen=new Set(),charts=[];
-  let sum=0;const mod=x=>(x%n+n)%n;
-  for(const {A} of markedDirections(10)){
+  let sum=0,pure=0,possiblePure=0;const mod=x=>(x%n+n)%n;
+  function account(A) {
     const a=mod(A[0]),c=mod(A[2]),id=g.index[a*n+c],mirror=g.index[a*n+mod(-c)];
-    if(seen.has(id))continue;
+    if(seen.has(id))return;
     if(seen.has(mirror))throw Error("overlapping projective-line orbit");
     seen.add(id);seen.add(mirror);
     const orbit=id===mirror?1:2,q=r.query(A);let exact=0,deeper=0;
+    if(A.join(",")==="1,0,0,1"||A.join(",")==="0,-1,1,0"){
+      const target=M-Number(A[0]===0);
+      for(let k=0;k<n;k++)possiblePure+=Number(q.out[k]===target);
+    }
     for(let j=0;j<g.canonical.length;j++){
       if(id===g.index[n]&&g.canonical[j]===1)continue;
       for(let k=0;k<n;k++){const h=q.out[j*n+k];if(h===M)exact++;else if(h>M)deeper++;}
     }
     sum+=2*orbit*exact;charts.push([A[0],A[2],q.pairs,2*exact,2*deeper,orbit,sum]);
     if(progress)progress(charts.length,sum);
-    if(sum>=threshold)break;
   }
-  return {n,depth:M,threshold,sum,charts};
+  for(const {A} of markedDirections(10)){
+    account(A);if(sum>=threshold)break;
+  }
+  if(exhaustive&&sum<threshold){
+    pure=possiblePure;sum+=pure;
+    for(const A of finiteDirections(g)){
+      if(sum>=threshold)break;account(A);
+    }
+  }
+  return {n,depth:M,threshold,sum,charts,pure};
 }

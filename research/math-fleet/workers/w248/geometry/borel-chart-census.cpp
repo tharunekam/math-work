@@ -61,7 +61,7 @@ public:
   left=ball(a);
  }
  int line(int x,int y)const{return row[small(x)*n+small(y)];}
- std::array<std::uint64_t,3> counts(const Mat& L)const {
+ std::array<std::uint64_t,4> counts(const Mat& L)const {
   std::vector<std::uint8_t> out(units*n,std::uint8_t(cut+1));std::uint64_t pairs=0;
   const int id0=row[1],u0=scale[1],n2=n*n;const auto [la,lb,lc,ld]=L;
   for(const Point& z:left){const auto [x,y,w,t]=z.g;
@@ -78,19 +78,42 @@ public:
   }
   const int start=line(la,lc)==line(1,0)?n:0;
   std::uint64_t exact=0,deep=0;for(int i=start;i<int(out.size());i++){exact+=out[i]==cut;deep+=out[i]>cut;}
-  return {pairs,2*exact,2*deep};
+  std::uint64_t pure=0;
+  if(L==Mat{1,0,0,1}||L==Mat{0,-1,1,0}){
+   const int distance=cut-int(la==0);
+   for(int i=0;i<n;i++)pure+=out[i]==distance;
+  }
+  return {pairs,2*exact,2*deep,pure};
  }
 };
 int main(int argc,char** argv){
- if(argc<4){std::cerr<<"usage: borel n diameter previous-mass [direction-radius]"<<std::endl;return 2;}
- const int n=std::stoi(argv[1]),D=std::stoi(argv[2]),radius=argc>4?std::stoi(argv[4]):10;const unsigned long long threshold=std::stoull(argv[3]);
- Oracle oracle(n,D-6);std::set<int> seen;std::uint64_t sum=0;int cnt=0;
+ if(argc<4){std::cerr<<"usage: borel n diameter previous-mass [direction-radius|all]"<<std::endl;return 2;}
+ const int n=std::stoi(argv[1]),D=std::stoi(argv[2]);
+ const bool complete=argc>4&&std::string(argv[4])=="all";
+ const int radius=argc>4&&!complete?std::stoi(argv[4]):10;
+ const unsigned long long threshold=std::stoull(argv[3]);
+ Oracle oracle(n,D-6);std::set<int> seen;std::uint64_t sum=0,possiblePure=0,pure=0;int cnt=0;
  std::cout<<"{\"n\":"<<n<<",\"depth\":"<<D-6<<",\"threshold\":"<<threshold<<",\"charts\":[";
- for(const Mat& A:directions(radius)){const int id=oracle.line(A[0],A[2]),op=oracle.line(A[0],-A[2]);
-  if(seen.count(id))continue;if(seen.count(op))throw std::runtime_error("orbit overlap");seen.insert(id);seen.insert(op);
-  const auto [pairs,sharp,deep]=oracle.counts(A);const int orbit=id==op?1:2;sum+=sharp*orbit;
+ auto accept=[&](const Mat& A){
+  const int id=oracle.line(A[0],A[2]),op=oracle.line(A[0],-A[2]);
+  if(seen.count(id))return;if(seen.count(op))throw std::runtime_error("orbit overlap");
+  seen.insert(id);seen.insert(op);
+  const auto [pairs,sharp,deep,p]=oracle.counts(A);possiblePure+=p;
+  const int orbit=id==op?1:2;sum+=sharp*orbit;
   if(cnt++)std::cout<<",";std::cout<<"["<<A[0]<<","<<A[2]<<","<<pairs<<","<<sharp<<","<<deep<<","<<orbit<<","<<sum<<"]";
-  if(sum>=threshold)break;
+ };
+ for(const Mat& A:directions(radius)){accept(A);if(sum>=threshold)break;}
+ if(complete&&sum<threshold){
+  pure=possiblePure;sum+=pure;
+  std::vector<Mat> queue={{1,0,0,1}};std::set<int> generated={oracle.line(1,0)};
+  for(std::size_t i=0;i<queue.size()&&sum<threshold;i++){
+   const Mat A=queue[i];accept(A);
+   const auto [a,b,c,d]=A;
+   for(Mat B:{Mat{-c,-d,a,b},Mat{a+c,b+d,c,d},Mat{a-c,b-d,c,d}}){
+    for(int& z:B)z=(z%n+n)%n;
+    if(generated.insert(oracle.line(B[0],B[2])).second)queue.push_back(B);
+   }
+  }
  }
- std::cout<<"],\"sum\":"<<sum<<"}\n";return 0;
+ std::cout<<"],\"sum\":"<<sum<<",\"pure\":"<<pure<<"}\n";return 0;
 }
