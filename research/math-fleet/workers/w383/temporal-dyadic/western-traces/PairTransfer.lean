@@ -20,7 +20,7 @@ theorem exact_flip_count (x : Orbit) (law : Law x) (a n : Nat) (z : Int) :
   | succ n ih =>
     have h:=fall (x (a+n) (z-1)) (x (a+n) z) (x (a+n) (z+1))
     rw [←law] at h
-    simp only [flips,pairs,Nat.mul_add]
+    simp only [flips,pairs,Nat.mul_add,show a+(n+1)=a+n+1 by omega]
     omega
 
 private theorem telescope (x : Orbit) (a : Nat) (w z : Int) (factor bound : Nat)
@@ -33,19 +33,29 @@ private theorem telescope (x : Orbit) (a : Nat) (w z : Int) (factor bound : Nat)
     | zero => simp [pairs]
     | succ i ih =>
       have e:=step (a+i)
-      simp only [pairs,Nat.mul_add]
+      simp only [pairs,Nat.mul_add,show a+(i+1)=a+i+1 by omega]
       omega
   have h:=total n
   have e:=bounded (a+n)
   omega
 
-private def table3 : Array Nat := #[
-  0, 0, 1, 0, 1, 0, 1, 1, 3, 2, 2, 2, 3, 3, 3, 2,
-  2, 1, 1, 1, 1, 0, 1, 1, 3, 2, 2, 2, 3, 3, 3, 2]
-
-/-- Index bits run from the westernmost cell to the easternmost cell. -/
+/-- Shared binary decision diagram for the adjacent-pair potential. -/
 def potential3 (b0 b1 b2 b3 b4 : Bool) : Nat :=
-  table3[bit b0 + 2*bit b1 + 4*bit b2 + 8*bit b3 + 16*bit b4]!
+  let branch0 : Nat := if b0 then 0 else 1
+  let branch1 : Nat := if b1 then branch0 else 0
+  let branch2 : Nat := if b1 then 1 else branch0
+  let branch3 : Nat := if b2 then branch2 else branch1
+  let branch4 : Nat := if b0 then 2 else 3
+  let branch5 : Nat := if b1 then 2 else branch4
+  let branch6 : Nat := if b1 then branch4 else 3
+  let branch7 : Nat := if b2 then branch6 else branch5
+  let branch8 : Nat := if b3 then branch7 else branch3
+  let branch9 : Nat := if b0 then 1 else 2
+  let branch10 : Nat := if b1 then 1 else branch9
+  let branch11 : Nat := if b2 then branch2 else branch10
+  let branch12 : Nat := if b3 then branch7 else branch11
+  let branch13 : Nat := if b4 then branch12 else branch8
+  branch13
 
 set_option maxRecDepth 8192 in
 private theorem bounded3 : ∀ b0 b1 b2 b3 b4 : Bool, potential3 b0 b1 b2 b3 b4 ≤ 3 := by decide
@@ -62,8 +72,9 @@ private def along3 (x : Orbit) (z : Int) (t : Nat) :=
 private theorem step3 (x : Orbit) (law : Law x) (t : Nat) (z : Int) :
     bit (x t (z-4) && x t (z-3)) + along3 x z t ≤
     3 * bit (x t (z-1) && x t z) + along3 x z (t+1) := by
+  have forward (s : Nat) (i : Int) : x (s+1) i=tick (x s (i-1)) (x s i) (x s (i+1)) := law s i
   unfold along3
-  simp only [law,show (z-3)-1=z-4 by omega,
+  simp only [forward,show (z-3)-1=z-4 by omega,
     show (z-3)+1=z-2 by omega,
     show (z-2)-1=z-3 by omega,
     show (z-2)+1=z-1 by omega,
@@ -81,27 +92,73 @@ theorem west3 (x : Orbit) (law : Law x) (a n : Nat) (z : Int) :
   intro t
   simpa only [show z-3-1=z-4 by omega] using step3 x law t z
 
-private def table6 : Array Nat := #[
-  0, 0, 1, 0, 1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1,
-  2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 2, 2, 1,
-  2, 1, 2, 2, 3, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1,
-  2, 1, 1, 1, 2, 1, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1,
-  5, 4, 4, 4, 5, 4, 5, 5, 5, 4, 5, 5, 5, 5, 6, 5,
-  5, 4, 4, 4, 4, 3, 4, 4, 5, 5, 5, 4, 5, 4, 4, 4,
-  5, 5, 5, 4, 5, 4, 4, 4, 6, 5, 5, 5, 5, 4, 5, 5,
-  6, 5, 6, 6, 6, 5, 5, 5, 6, 5, 5, 5, 5, 5, 5, 4,
-  4, 3, 3, 3, 3, 2, 3, 3, 3, 2, 2, 2, 3, 3, 3, 2,
-  3, 2, 2, 2, 3, 2, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2,
-  2, 1, 2, 2, 3, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1,
-  2, 2, 2, 1, 3, 2, 2, 2, 3, 2, 2, 2, 3, 2, 3, 3,
-  5, 4, 4, 4, 5, 4, 5, 5, 5, 4, 5, 5, 5, 5, 6, 5,
-  5, 4, 4, 4, 4, 3, 4, 4, 5, 5, 5, 4, 5, 4, 4, 4,
-  5, 5, 5, 4, 5, 4, 4, 4, 6, 5, 5, 5, 5, 4, 5, 5,
-  6, 5, 6, 6, 6, 5, 5, 5, 6, 5, 5, 5, 5, 5, 5, 4]
-
-/-- Index bits run from the westernmost cell to the easternmost cell. -/
+/-- Shared binary decision diagram for the adjacent-pair potential. -/
 def potential6 (b0 b1 b2 b3 b4 b5 b6 b7 : Bool) : Nat :=
-  table6[bit b0 + 2*bit b1 + 4*bit b2 + 8*bit b3 + 16*bit b4 + 32*bit b5 + 64*bit b6 + 128*bit b7]!
+  let branch0 : Nat := if b0 then 0 else 1
+  let branch1 : Nat := if b1 then branch0 else 0
+  let branch2 : Nat := if b1 then 1 else branch0
+  let branch3 : Nat := if b2 then branch2 else branch1
+  let branch4 : Nat := if b0 then 1 else 2
+  let branch5 : Nat := if b1 then 1 else branch4
+  let branch6 : Nat := if b2 then 1 else branch5
+  let branch7 : Nat := if b3 then branch6 else branch3
+  let branch8 : Nat := if b1 then branch4 else 2
+  let branch9 : Nat := if b2 then branch8 else branch5
+  let branch10 : Nat := if b3 then branch9 else branch5
+  let branch11 : Nat := if b4 then branch10 else branch7
+  let branch12 : Nat := if b1 then 2 else branch4
+  let branch13 : Nat := if b0 then 2 else 3
+  let branch14 : Nat := if b1 then 2 else branch13
+  let branch15 : Nat := if b2 then branch14 else branch12
+  let branch16 : Nat := if b3 then branch9 else branch15
+  let branch17 : Nat := if b2 then branch12 else branch5
+  let branch18 : Nat := if b2 then branch5 else branch8
+  let branch19 : Nat := if b3 then branch18 else branch17
+  let branch20 : Nat := if b4 then branch19 else branch16
+  let branch21 : Nat := if b5 then branch20 else branch11
+  let branch22 : Nat := if b0 then 4 else 5
+  let branch23 : Nat := if b1 then 4 else branch22
+  let branch24 : Nat := if b1 then 5 else branch22
+  let branch25 : Nat := if b2 then branch24 else branch23
+  let branch26 : Nat := if b0 then 5 else 6
+  let branch27 : Nat := if b1 then branch26 else 5
+  let branch28 : Nat := if b2 then branch27 else branch24
+  let branch29 : Nat := if b3 then branch28 else branch25
+  let branch30 : Nat := if b0 then 3 else 4
+  let branch31 : Nat := if b1 then 4 else branch30
+  let branch32 : Nat := if b2 then branch31 else branch23
+  let branch33 : Nat := if b1 then branch22 else 5
+  let branch34 : Nat := if b2 then branch23 else branch33
+  let branch35 : Nat := if b3 then branch34 else branch32
+  let branch36 : Nat := if b4 then branch35 else branch29
+  let branch37 : Nat := if b1 then 5 else branch26
+  let branch38 : Nat := if b2 then branch24 else branch37
+  let branch39 : Nat := if b3 then branch38 else branch34
+  let branch40 : Nat := if b1 then 6 else branch26
+  let branch41 : Nat := if b2 then branch37 else branch40
+  let branch42 : Nat := if b2 then branch33 else branch37
+  let branch43 : Nat := if b3 then branch42 else branch41
+  let branch44 : Nat := if b4 then branch43 else branch39
+  let branch45 : Nat := if b5 then branch44 else branch36
+  let branch46 : Nat := if b6 then branch45 else branch21
+  let branch47 : Nat := if b1 then 3 else branch30
+  let branch48 : Nat := if b1 then 3 else branch13
+  let branch49 : Nat := if b2 then branch48 else branch47
+  let branch50 : Nat := if b1 then branch13 else 3
+  let branch51 : Nat := if b2 then branch50 else branch14
+  let branch52 : Nat := if b3 then branch51 else branch49
+  let branch53 : Nat := if b2 then branch48 else branch14
+  let branch54 : Nat := if b1 then branch13 else 2
+  let branch55 : Nat := if b2 then 2 else branch54
+  let branch56 : Nat := if b3 then branch55 else branch53
+  let branch57 : Nat := if b4 then branch56 else branch52
+  let branch58 : Nat := if b2 then branch14 else branch8
+  let branch59 : Nat := if b3 then branch53 else branch58
+  let branch60 : Nat := if b4 then branch59 else branch16
+  let branch61 : Nat := if b5 then branch60 else branch57
+  let branch62 : Nat := if b6 then branch45 else branch61
+  let branch63 : Nat := if b7 then branch62 else branch46
+  branch63
 
 set_option maxRecDepth 8192 in
 private theorem bounded6 : ∀ b0 b1 b2 b3 b4 b5 b6 b7 : Bool, potential6 b0 b1 b2 b3 b4 b5 b6 b7 ≤ 6 := by decide
@@ -118,8 +175,9 @@ private def along6 (x : Orbit) (z : Int) (t : Nat) :=
 private theorem step6 (x : Orbit) (law : Law x) (t : Nat) (z : Int) :
     bit (x t (z-7) && x t (z-6)) + along6 x z t ≤
     5 * bit (x t (z-1) && x t z) + along6 x z (t+1) := by
+  have forward (s : Nat) (i : Int) : x (s+1) i=tick (x s (i-1)) (x s i) (x s (i+1)) := law s i
   unfold along6
-  simp only [law,show (z-6)-1=z-7 by omega,
+  simp only [forward,show (z-6)-1=z-7 by omega,
     show (z-6)+1=z-5 by omega,
     show (z-5)-1=z-6 by omega,
     show (z-5)+1=z-4 by omega,
