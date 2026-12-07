@@ -1,0 +1,9 @@
+# Sixteen complete maximum-independent-set domains on original support 24542
+
+On physical Vega sites {1,2,3,4,6,7,8,9,10,11,12,14}, let capacities be nonnegative and have total one. Whenever {6,7,8,12} is a maximum-weight independent set, a physical half has unordered edge mass at most 1/50. This adds a sixteenth complete choice of maximum set to the fifteen listed previously. The statement includes ties with another maximum set and capacities on the boundary by the compactness argument in the earlier owner proof.
+
+The exact price reduction leaves fifteen physical exceptional systems owned by local independent-set mask 1136. The earlier coverage included thirteen. Representative 45, with eligible mask 640, adds one physical system. Its 330 leaf certificates use 3,641 portfolio terms and check 2,063,238 polarized coefficients. Representative 47 adds the remaining system with 328 leaves, 3,029 terms and 4,308,751 coefficients. The verifier derives the respective facets and ray order from the original signed rows. On every accepted leaf it checks the half-mass constraint, each capacity bound and the required energy inequality.
+
+The complete rows across all owners now cover 91 of the 94 original representatives, corresponding to 174 of 179 physical systems. They contain 2,151 terminal pieces, 16,717 positive terms and 31,628,600 polarized coefficient checks. The outstanding representative indices are 7, 85 and 87. The two physical images of index 7 are owned by {3,4,8,10} and {1,2,10,12}. Both indices 85 and 87 are owned by {6,7,9,11,14}.
+
+The two added root files and their receipts are at the standard checkpoint paths. Run `node replay_all_24542.mjs` to reconstruct the original sign forest, verify the stored certificates and compare the physical automorphism orbits. The aggregate counts only wholly certified exceptional systems.
