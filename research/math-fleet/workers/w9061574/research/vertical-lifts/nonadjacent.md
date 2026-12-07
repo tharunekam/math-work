@@ -22,6 +22,16 @@ For the transverse line choose $y$ with $dy\equiv\ell+w\pmod{237600}$. Its row f
 
 The dilation and two independent translations move the source diagonals. The theorem here covers the three periodic lines and the seventh grid. The restriction on $d$ involves only the six small primes above. For example $d=7,19,23,29,31$ all qualify.
 
+## A prescribed higher power
+
+Let $h$ divide the allowed gap $d$. If $\gcd(h,U)$ divides $K$ and $\gcd(h,V)$ divides $L$, the multiplier can be taken to be a $(7h)$-th power. Choose $t,w$ as before with the stronger condition $7h\mid t,w$. The solvability conditions are exactly the two displayed divisibilities, since $U,V$ are coprime to seven. Prescribe
+$
+c\equiv n_0^{d/h}2^{t/(7h)}3^{w/(7h)}\pmod H,\qquad c\equiv1\pmod6 .
+$
+The previous row argument now uses $c^{7h}$ as the multiplier. For each odd prime $q$ dividing $7h$, the expression on $q\mid k$ and $q\mid\ell$ becomes $1+z^q$, with proper divisor $1+z$. These grids all hold for the same $c$.
+
+In particular, taking $d=h=7^j$ works at every pair of positions $K,L$. Taking $d=h$ to be a product of any finite number of odd primes coprime to $72930UV$ gives one simultaneous grid for each such prime, in addition to the seventh grid and all three prescribed lines. The example below takes $K=L=0$, $d=h=133$, and verifies multiplier degree 931 with both the 7- and 19-grids.
+
 ## Replay
 
 From this directory run the following command to reproduce the example $K=100,L=938,d=19$.
@@ -31,5 +41,6 @@ From this directory run the following command to reproduce the example $K=100,L=
 The program checks all 435 transformed rows, both modular periods for each divisor, the complete coverage arrays and properness of the divisors. A different example can be requested with this command.
 
     node nonadjacent.mjs K L d
+    node nonadjacent.mjs 0 0 133 133 | diff -u nonadjacent-power-receipt.json -
 
 The source and the arithmetic receipt support partial results on the Erdős 203 worker. The full conjecture remains open.
