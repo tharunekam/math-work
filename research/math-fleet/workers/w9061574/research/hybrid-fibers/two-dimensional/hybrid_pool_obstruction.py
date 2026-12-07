@@ -92,6 +92,10 @@ def main():
                         help="also compute the common gcd directly; requires no downloaded data")
     args = parser.parse_args()
     digest = verify_pool(args.full_gcd)
+    tail = Fraction(1, 128) + sum(Fraction(1, p*p) for p in range(5, 129)
+                                 if prime_factors(p) == [p])
+    assert tail < Fraction(1, 10)
+    assert Fraction(9, 20) * Fraction(38537, 3243240) > Fraction(1, 200)
     # Restriction by e|N is complete for every N dividing the main period.
     subperiods = [55440, 65520, 110880, 166320, 332640, 720720, PERIOD]
     assert all(PERIOD % n == 0 for n in subperiods)
