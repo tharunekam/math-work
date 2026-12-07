@@ -1,2 +1,0 @@
-'use strict';
-const assert=require('node:assert/strict'),q=require('./corrected/input/run').inputs(),G=require('./corrected/graph').instantiate(q.b,q.raw,q.p,36),s=G.scalar(),O=require('./observed.json');assert.deepEqual(s.cuts.map(r=>r.slice(0,2)),O.scalarPossibleFailures);assert(s.cuts.every(q=>q[6]===false));assert.equal(Math.min(...s.local.failures.map(r=>r.rawMinimum)),206741);console.log(JSON.stringify({order:s.n,L:s.L,primitiveFailures:s.local.failures.length,cuts:s.cuts,last:s.cuts.at(-1)}));

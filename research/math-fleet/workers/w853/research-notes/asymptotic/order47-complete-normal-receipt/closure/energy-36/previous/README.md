@@ -1,1 +1,0 @@
-This disjoint order-47 energy-36 checkpoint lists exactly the currently certified and still-open first/second-label cylinders. Only the [2,1] row of its mixed angular file is used here. Every source comparison targets 1193443547836 in trillionths. Run node run.js for the exact full-shell arithmetic, or node run.js --full-inputs for the original numerical engine replays.

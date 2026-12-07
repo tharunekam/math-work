@@ -1,1 +1,0 @@
-One deterministic layer rebuilds all Gram/weight inputs for the exact order-49 graph and prices tangent supports on the remaining full band permutations. The next layer receives the exact ordered pending-index list. Comparing the transitions from the full original list through the empty list certifies complete coverage; partial and failed layers retain all still-pending indices.
