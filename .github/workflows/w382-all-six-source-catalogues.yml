@@ -1,0 +1,147 @@
+name: Verify all remaining six-site certificates for the seven-site midpoint bound
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/complete-sources.json'
+concurrency:
+  group: w382-complete-six-site-ground-proofs
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues
+            research/math-fleet/workers/w382/boundary
+      - name: Rebuild each physical formula and replay all 78 resolution traces
+        run: |
+          set -euo pipefail
+          node research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/check-manifest.mjs --replay | tee all-source-replay.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: six-site-inventory-${{ github.sha }}
+          path: all-source-replay.log
+  prove:
+    needs: inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [219, 311, 461, 571, 791, 795, 797, 819, 822, 870, 917, 1133, 1181, 1191, 1205, 1325, 1337, 1351, 1355, 1358, 1385, 1457, 1590, 1644, 1733, 1740, 1829, 1834, 2103, 2265, 2277, 2331, 2403, 2439, 2443, 2451, 2505, 2506, 2587, 2589, 2631, 2638, 2643, 2650, 2674, 2701, 2702, 2710, 2764, 2858, 2865, 2968, 3130, 3155, 3174, 3178, 3211, 3241, 3270, 3274, 3349, 3363, 3397, 3468, 3480, 3591, 3621, 3626, 3633, 3668, 3729, 3736]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/segments
+            research/math-fleet/workers/w382/search
+            research/math-fleet/workers/w382/pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          python3 -m py_compile current/research/math-fleet/workers/w382/boundary/check_positive_fibre_resolution.py current/research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/check_catalogue.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Recompute all physical input rows and verify every resolution pivot
+        run: node current/research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/replay.mjs ${{ matrix.core }}
+      - name: Prove the complete alternatives for this six-site support
+        timeout-minutes: 300
+        run: python3 current/research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/check_catalogue.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" ${{ matrix.core }}
+      - name: Keep each generated proof and complete compiler outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-source-catalogue-${{ matrix.core }}-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.olean*
+            build/*.command
+            build/*.log
+            build/*.jsonl
+            build/*-receipt.json
+          if-no-files-found: error
+          retention-days: 30
+  assemble:
+    needs: prove
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/segments
+            research/math-fleet/workers/w382/search
+            research/math-fleet/workers/w382/pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          python3 -m py_compile current/research/math-fleet/workers/w382/boundary/check_positive_fibre_resolution.py current/research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/check_catalogue.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Compile the 224-class projection and its terminal geometric obstructions
+        run: python3 current/research/math-fleet/workers/w382/census/opposed20/capacity/check.py joined prior/research/math-fleet/workers/w128 "$W382_LEAN" SevenJoint
+      - name: Restore all 78 original proofs and compile the unconditional exclusion
+        timeout-minutes: 270
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 current/research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/resolution/join-originals.py joined "$W382_LEAN" final-receipt
+      - name: Preserve the proof, audit and original input identifiers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-site-unconditional-${{ github.sha }}
+          path: |
+            final-receipt/
+            joined/SevenComplete.*
+          if-no-files-found: warn
