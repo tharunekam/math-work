@@ -14,13 +14,15 @@ def scan (p : Nat → Bool) : Nat → Nat → Nat → Bool
       scan p fuel ((code >>> 21)%2^21) base &&
         scan p fuel (code%2^21) (base+2^(code>>>42))
 
-def Covered (p : Nat → Bool) (fuel id base : Nat) : Prop :=
-  ∀ x, walk fuel id x = true → p (base+x) = true
+def All (property : Nat → Prop) (fuel id base : Nat) : Prop :=
+  ∀ x, walk fuel id x = true → property (base+x)
 
-theorem join {p : Nat → Bool} {fuel id base : Nat} (branch : 2 ≤ id)
-    (no : Covered p fuel (((entry id) >>> 21)%2^21) base)
-    (yes : Covered p fuel ((entry id)%2^21) (base+2^((entry id)>>>42))) :
-    Covered p (fuel+1) id base := by
+abbrev Covered (p : Nat → Bool) := All (fun w => p w = true)
+
+theorem join_all {p : Nat → Prop} {fuel id base : Nat} (branch : 2 ≤ id)
+    (no : All p fuel (((entry id) >>> 21)%2^21) base)
+    (yes : All p fuel ((entry id)%2^21) (base+2^((entry id)>>>42))) :
+    All p (fuel+1) id base := by
   intro x accepted
   let code := entry id
   let bit := 2^(code>>>42)
@@ -32,7 +34,8 @@ theorem join {p : Nat → Bool} {fuel id base : Nat} (branch : 2 ≤ id)
   · by_cases on : bit ≤ x
     · have h := yes (x-bit) (by simpa only [if_neg high,if_pos on] using current)
       have eq : base+bit+(x-bit)=base+x := by omega
-      simpa only [←eq,code,bit] using h
+      change p (base+bit+(x-bit)) at h
+      simpa only [eq] using h
     · exact no x (by simpa only [if_neg high,if_neg on] using current)
 
 theorem scan_sound (p : Nat → Bool) (fuel id base : Nat)
@@ -49,7 +52,7 @@ theorem scan_sound (p : Nat → Bool) (fuel id base : Nat)
       obtain ⟨rfl,rfl⟩ := hit
       simpa only [scan,if_pos terminal,if_pos rfl,Nat.add_zero] using check
     · simp only [scan,if_neg terminal,Bool.and_eq_true] at check
-      exact join (Nat.le_of_not_gt terminal) (ih _ _ check.1) (ih _ _ check.2)
+      exact join_all (Nat.le_of_not_gt terminal) (ih _ _ check.1) (ih _ _ check.2)
 
 def route (cap : Nat → Nat) (left : Nat) : Bool :=
   survivorMember left || excluded cap left
@@ -67,5 +70,34 @@ theorem physical_safe {cap : Nat → Nat} (oracle : GroupedMask.Oracle 23 cap)
   have checked : route cap left = true := by simpa only [Nat.zero_add] using all left inZdd
   exact bank_or_cuts oracle bank (member_or_cut checked) foot
 
+theorem reject_all (p : Nat → Prop) (fuel base : Nat) : All p fuel 0 base := by
+  intro x h
+  cases fuel <;> simp [walk] at h
+
+theorem bank_leaf (bank : Bank survivorWords) {fuel id base : Nat}
+    (all : Covered survivorMember fuel id base) : All Safe fuel id base := by
+  intro x h
+  exact bank _ (survivorMember_mem (all x h))
+
+def containsSeed (seed w : Nat) : Bool := decide (seed &&& w = seed)
+
+private theorem seed_known {s : Nat → Bool} {seed w : Nat}
+    (sub : containsSeed seed w = true) (held : Erdos142Interval90.PhysicalDecision.Known s w) :
+    Erdos142Interval90.PhysicalDecision.Known s seed := by
+  intro i bit
+  have eq : seed &&& w = seed := of_decide_eq_true sub
+  have present := congrArg (fun m : Nat => m.testBit i) eq
+  simp only [Nat.testBit_and,bit,Bool.true_and] at present
+  exact held i present
+
+theorem seed_leaf {cap : Nat → Nat} (oracle : GroupedMask.Oracle 23 cap)
+    (foot : ∀ s, Free s 90 → 20 ≤ count s 45 45 → ∃ p, Reaches s p)
+    {seed fuel id base : Nat} (all : Covered (containsSeed seed) fuel id base)
+    (cut : excluded cap seed = true) : All Safe fuel id base := by
+  intro x hit s free held
+  exact Erdos142Interval90.MixedFront.excluded_sound oracle cut free
+    (seed_known (all x hit) held) (foot s free)
+
+#print axioms seed_leaf
 #print axioms physical_safe
 end FourTermInterval.LeftZdd
