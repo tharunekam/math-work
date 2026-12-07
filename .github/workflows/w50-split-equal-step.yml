@@ -4,6 +4,7 @@ on:
     branches: [evidence/w50-integral-profile-20261206]
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SplitEqualStep.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SplitSignPaths.lean'
       - '.github/workflows/w50-split-equal-step.yml'
 permissions:
   contents: read
@@ -52,6 +53,7 @@ jobs:
           git -C formal rev-parse HEAD | tee results/formal-head.txt
           sha256sum upstream/statements/erdos-132.lean | tee results/canonical-statement-sha256.txt
           node "$packet/checks/replay_split_equal_step.js" | tee results/replay.json
+          node "$packet/checks/replay_split_sign_paths.js" | tee results/sign-path-replay.json
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee ../results/lean-version.txt
@@ -61,7 +63,7 @@ jobs:
           mkdir -p OMAStatements
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../results/statement.log
-          for module in incidence/SplitEqualStep; do
+          for module in incidence/SplitEqualStep incidence/SplitSignPaths; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean"
             sha256sum "$packet/$module.lean" | tee -a ../results/source-sha256.txt
@@ -69,7 +71,8 @@ jobs:
             python "$packet/checks/audit_lean_log.py" "$name.lean" "../results/$name.log"
           done
           test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitEqualStep.log)" = 14
-          printf '%s\n' 'import SplitEqualStep' '#check @Erdos132.SplitEqualStep.no_four_cycle' '#print axioms Erdos132.SplitEqualStep.no_four_cycle' > SplitEqualStepReimport.lean
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitSignPaths.log)" = 6
+          printf '%s\n' 'import SplitEqualStep' 'import SplitSignPaths' '#check @Erdos132.SplitEqualStep.no_four_cycle' '#print axioms Erdos132.SplitEqualStep.no_four_cycle' '#check @Erdos132.SplitSignPaths.sign_class_budget' '#print axioms Erdos132.SplitSignPaths.sign_class_budget' > SplitEqualStepReimport.lean
           lean -j1 SplitEqualStepReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitEqualStepReimport.lean ../results/reimport.log
       - if: always()
