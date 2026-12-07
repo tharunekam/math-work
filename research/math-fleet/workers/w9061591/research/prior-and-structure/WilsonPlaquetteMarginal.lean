@@ -1,5 +1,4 @@
-import WilsonOneLinkTranslation
-import Mathlib.MeasureTheory.Measure.Prod
+import WilsonEquivariantLaw
 
 /-!
 # A Wilson plaquette marginal compares to Haar, uniformly in the lattice size
@@ -32,18 +31,6 @@ theorem plaquette_translate {g : GaugeGroup} {l : ℕ+} (large : 1 < l.val)
   simp only [plaquette,translate,if_neg h2,if_neg h3,if_neg h4,one_mul,mul_assoc]
   simp
 
-private theorem averaged_translate {G X : Type*} [Group G] [MeasurableSpace G]
-    [MeasurableMul₂ G] [MeasurableInv G] [MeasurableSpace X]
-    (haar : Measure G) (μ : Measure X) [IsProbabilityMeasure haar] [IsProbabilityMeasure μ]
-    [Measure.IsMulLeftInvariant haar] (p : X → G) (hp : Measurable p) (f : G → ℝ≥0∞) (hf : Measurable f) :
-    (∫⁻ h, ∫⁻ x, f (h * p x) ∂μ ∂haar) = ∫⁻ h, f h ∂haar := by
-  have joint : Measurable (Function.uncurry fun (h : G) (x : X) => f (h*p x)) :=
-    hf.comp (measurable_fst.mul (hp.comp measurable_snd))
-  rw [lintegral_lintegral_swap joint.aemeasurable]
-  have inner (x : X) : (∫⁻ h, f (h*p x) ∂haar) = ∫⁻ h, f h ∂haar :=
-    (WilsonGauge.probability_mul_right haar (p x)).lintegral_comp hf
-  simp only [inner,lintegral_const,measure_univ,mul_one]
-
 /-- Both inequalities also cover zero and infinite test integrals. -/
 theorem plaquette_marginal_bounds {g : GaugeGroup} {l : ℕ+} (large : 1 < l.val)
     (β : ℝ) (haar : Measure g.image) [IsProbabilityMeasure haar] [Measure.IsMulLeftInvariant haar]
@@ -57,31 +44,10 @@ theorem plaquette_marginal_bounds {g : GaugeGroup} {l : ℕ+} (large : 1 < l.val
     infer_instance
   have : SecondCountableTopology (UnitaryRepresentation g.n) := TopologicalSpace.Subtype.secondCountableTopology _
   have : SecondCountableTopology g.image := TopologicalSpace.Subtype.secondCountableTopology _
-  let μ := wilsonLaw g l β haar
-  have : IsProbabilityMeasure μ := WilsonNormalization.law_probability β haar
-  let p : Configuration g l → g.image := fun U => plaquette U x i j
-  have hp : Measurable p := by
-    apply Continuous.measurable
-    dsimp [p,plaquette]
-    fun_prop
-  let K := ENNReal.ofReal (Real.exp (12*|β|))
-  let M := ∫⁻ U, f (p U) ∂μ
-  let A := fun h : g.image => ∫⁻ U, f (h*p U) ∂μ
-  have hm : Measurable A :=
-    (hf.comp (measurable_fst.mul (hp.comp measurable_snd))).lintegral_prod_right'
-  have avg : (∫⁻ h, A h ∂haar) = ∫⁻ h, f h ∂haar := averaged_translate haar μ p hp f hf
-  have each (h : g.image) : A h ≤ K*M ∧ M ≤ K*A h := by
-    have t := law_translate_comparison β haar (x,i) h (f ∘ p) (hf.comp hp)
-    simpa only [A,M,p,Function.comp_apply,plaquette_translate large x i j distinct] using t
-  constructor
-  · rw [← avg]
-    calc
-      _ ≤ ∫⁻ _ : g.image, K*M ∂haar := lintegral_mono fun h => (each h).1
-      _ = _ := by simp [M,K,μ,p]
-  · change M ≤ K * _
-    rw [← avg, ← lintegral_const_mul K hm]
-    calc
-      _ = ∫⁻ _ : g.image, M ∂haar := by simp
-      _ ≤ _ := lintegral_mono fun h => (each h).2
+  refine equivariant_marginal_bounds β haar (x,i) (fun U => plaquette U x i j) ?_
+    (plaquette_translate large x i j distinct) f hf
+  apply Continuous.measurable
+  dsimp only [plaquette]
+  fun_prop
 
 end W9061591.WilsonLocalEnergy
