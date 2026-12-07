@@ -34,10 +34,10 @@ private theorem bounds {P : Nat → Prop} (m q : Nat)
     have tail := ih (fun x hx => supp x (List.mem_cons_of_mem _ hx))
     change (xs.length+1)*(2*q)+(xs.length+1) ≤ (m*a)%(7*q)+payload m q xs ∧
       (m*a)%(7*q)+payload m q xs+(xs.length+1) ≤ (xs.length+1)*(3*q)
-    simp only [Nat.succ_mul]
+    rw [Nat.succ_mul xs.length (2*q), Nat.succ_mul xs.length (3*q)]
     omega
 
-private theorem apart (q x y : Nat) (hq : 0<q) (lx : 2*q<x) (hx : x<6*q)
+private theorem apart (q x y : Nat) (_hq : 0<q) (lx : 2*q<x) (hx : x<6*q)
     (ly : 6*q<y) (hy : y<9*q) : x%(7*q)≠y%(7*q) := by
   rw [Nat.mod_eq_of_lt (by omega : x<7*q)]
   rcases Nat.lt_or_ge y (7*q) with small | large

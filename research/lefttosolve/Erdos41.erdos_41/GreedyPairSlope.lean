@@ -1,6 +1,9 @@
-import Init
-import Init.Grind
+module
+prelude
+public import Init
+public import Init.Grind
 
+@[expose] public section
 namespace Erdos41.GreedyPairSlope
 
 /-- The only possible nonzero balanced multiplicities of the two fresh slopes. -/
