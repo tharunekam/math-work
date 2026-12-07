@@ -54,6 +54,9 @@ if PART is not None:
         proof = {1: "706e9cb9caff1935aae468e0b47f10d5cfe545c3",
                  2: "c280371b448e49087545dca5264ad6b0fa29a196"}[PART]
         PROOF_FOLDER = "alternative/middle-slices/fixed-planes"
+    if (ENDPOINT, PART) == (4, 1) and os.environ.get("W844_SCALAR_GROUPS") == "1":
+        proof = "e8aee191a539ceccaf43fb2a6371f2cb60f61d55"
+        PROOF_FOLDER = "bounded/joined-window-partition/numeric-core/scalar-bounded"
     EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
     EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
 
