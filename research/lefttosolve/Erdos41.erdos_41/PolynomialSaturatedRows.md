@@ -1,0 +1,29 @@
+# Prescribed polynomial growth for robust gap-saturated B_h rows
+
+For any h≥3 and 0<α≤1/(2h−1), every finite B_h seed extends to an infinite B_h set A with
+```
+A(X) ≍ X^α,     |(A−A)∩[1,X]| ≍ X^(2α).
+```
+Its positive site gaps are exactly the complement of the 2(h−1)-distinct-site discrepancy spectrum. Every non-gap has infinitely many pairwise disjoint proper witnesses. Any subset S⊂A of upper relative density one has A as its unique globally maximal B_h extension. Independent Bernoulli thinning with any fixed retention probability p>0 has this uniqueness almost surely as well. In particular an order-three row can have count comparable to X^(1/5), with precisely order X^(2/5) holes in its proper four-term spectrum and all other discrepancies robustly witnessed.
+
+## Choosing a stage by finite avoidance
+
+Use the positive-frequency schedule d_i=1+v₂(i), i≥1. At stage i the previous row F has Θ_h(i) sites (up to constants from the initial seed). Put r=h−1 and choose an integer scale L_i comparable to a sufficiently large constant times (i+1)^(1/α), increasing the starting constant for the initial seed if necessary. When d_i is a non-gap, pick 2r−1 independent integer variables uniformly from an interval [T,T+L_i−1] with T=3hL_i. Define the last site by the relation that the sum of the first r is d_i plus the sum of the last r. Its value and all other sites are between c_h L_i and C_h L_i. This statement only uses d_i=O(i).
+
+After substituting the last site into an h-sum comparison, any nonzero coefficient of a free variable gives probability at most 1/L_i for equality, upon fixing all the other variables. There are at most O_h((|F|+1)^(2h−1)) comparisons using at least one new site: the position of one new summand has 2h choices and its index has O_h(1) choices. The union of all these accidental hyperplanes has probability <1/4 when the scale constant is large enough. When all free coefficients vanish, the new signed multiplicities are an integer multiple of the designated r-versus-r relation. The zero multiple reduces to the old B_h property after cancellation. The only nonzero possibilities are ±1, leaving space for at most one old term per side. Equality would then require the old site gap d_i, which is absent. Repeated summands are included in this argument.
+
+Also require that each new site lies at distance at least c L_i/(i+1) from each previous site and from the other new sites. Each such difference has a nonzero free coefficient, since the sole formal dependence uses 2r≥4 endpoints. Conditional on the remaining variables the forbidden interval costs O(c/(i+1)+1/L_i). Summing over O_h(i+1) comparisons gives probability <1/4 for sufficiently small fixed c and sufficiently large scale constant. Take a choice avoiding both failures. If d_i already occurs as a site gap, add one fresh site at the same scale by the identical single-variable avoidance argument. Thus each stage adds between one and 2r sites. These finite choices can be made by exhaustive enumeration.
+
+All sites born at stage i are comparable to i^(1/α), with fixed constants, and each new site is separated from every previous site and its own stage companions by at least c' i^(1/α−1). These two estimates give A(X)≍X^α. They also give local spacing ≫Y^(1−α) between sites in [Y/2,3Y], for sufficiently large Y, by applying the new-site spacing at the later birth stage.
+
+To count differences up to X, pairs with both sites at most 4X number O(X^(2α)). In each dyadic block [Y,2Y] with Y≥2X there are O(Y^α) higher endpoints, and each has O(X/Y^(1−α)) possible smaller partners within distance X. If the spacing exceeds X there are none; otherwise the additive 1 in the spacing count is absorbed. The sum of O(X Y^(2α−1)) over dyadic Y≥2X is O(X^(2α)) because 2α<1. Conversely, pairs of sites in [1,X] give Ω(X^(2α)) different positive differences by B₂. This proves the exact order, counting differences generated arbitrarily far above X.
+
+## Signed triples and deletion stability
+
+For **any** B_h set A with h≥3 and x∉A, at most two a∈A have |a−x| in the site-gap set of A. Orient the old difference so that a−x=b−e. Then a+e−b=x, and b belongs to neither positive slot because x∉A. Such a proper signed triple determines its unordered positive pair and its negative site uniquely by B₃, as seen by comparing two triples after cross-addition. Therefore a must be one of the two positive slots in a single representation.
+
+A subset S⊂A need only have at least three sites and retain one proper witness for **each original non-gap**. Then every B_h superset of S lies in A. For any x∉A one of the three anchors a has |a−x| a non-gap. The retained proper witness rules out that site difference after adjoining x. Global maximality of A and uniqueness of the maximal extension follow.
+
+At every sufficiently large X a positive fraction (depending on d) of the sites through X belongs to disjoint witnesses for any fixed final non-gap d. Indeed all stages through cX^α are present and a positive fraction of them target d, while A(X)=O(X^α). If S has upper relative density one then along a sequence of prefixes the number of deletions is o(A(X)), insufficient to hit each such witness. This works for every fixed d and gives the stated deterministic result. For Bernoulli p thinning, independent survival of each disjoint witness has probability p^(2h−2)>0. Almost surely at least one witness survives for each d, simultaneously by countability; at least three sites survive almost surely as well. This random conclusion uses only infinitely many disjoint witnesses and applies to the other robust saturation schedules from *SaturatedPrimitiveGapPartition.md*.
+
+The zero-relative-density uniqueness claim for the earlier sparse construction therefore also holds with upper relative density one for S; neither an upper bound on deleted endpoints nor a gap-to-height comparison is needed for this stronger argument.
