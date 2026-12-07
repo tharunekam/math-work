@@ -12,7 +12,7 @@ import subprocess
 
 here = Path(__file__).resolve().parent
 evidence = here.parents[1]
-loader = evidence / 'late-primes/admissible-components/review/windows/check.py'
+loader = here / 'frozen_windows_driver.py'
 raw = loader.read_bytes()
 assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == '8c0b8fb00eb8392100d37c716d3695d96b1bbb6f'
 api = runpy.run_path(str(loader))
