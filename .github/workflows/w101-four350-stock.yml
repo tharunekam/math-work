@@ -6,24 +6,40 @@ on:
       - .github/workflows/w101-four350-stock.yml
 permissions:
   contents: read
+  actions: write
 concurrency:
-  group: w101-four350-canonical-stock
+  group: w101-four350-lemma-only-stock
   cancel-in-progress: false
 jobs:
   official_four350:
     runs-on: ubuntu-24.04
     timeout-minutes: 140
     env:
-      BASE: d82d8decb23594e6f00c6e2a75ca14772054b062
+      BASE: b10fc742a331659b20d2ea250fd9f7ac866733b7
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      SOURCE_COMMIT: 86b31f2c66e31a632278705a7d2f4ff38a737937
+      SOURCE_COMMIT: 520ef7cb201cfdf726df0ebe7a5a25c711949468
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: 6G
     steps:
+      - name: Retire the superseded private check if it is still queued
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p results
+          previous=47749628853
+          expected=587f63d3571cddd51145ffb8d9482a6403ec2b02
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$previous"
+          for check in 1 2; do
+            gh api "$endpoint" > "results/superseded-$check.json"
+            jq -e --arg head "$expected" '(.head_sha == $head) and (.status == "queued") and (.path == ".github/workflows/w101-four350-stock.yml")' "results/superseded-$check.json" > /dev/null || exit 0
+          done
+          gh api --method POST "$endpoint/cancel"
       - name: Read the exact two claimed source files and checker driver
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -87,6 +103,35 @@ jobs:
       - name: Check each file at its own exact parent with the original stock limits
         shell: bash
         run: python3 work/research/math-fleet/workers/w101/publication/four350/check_stock.py check "$GITHUB_WORKSPACE"
+      - name: Record the exact public signed and pending paths
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          paths = ",".join([
+              "reductions/mo-314229.R1.H2.R1.lean",
+              "proofs/mo-314229.R1.H2.R1.H1.lean",
+              "proofs/mo-314229.R1.H2.lean",
+          ])
+          for route in ("queue", "pending"):
+              url = "https://www.lefttosolve.com/api/" + route + "?" + urlencode({"view": "earliest", "paths": paths})
+              record = {"observed": datetime.now(timezone.utc).isoformat(), "requested": url}
+              try:
+                  req = Request(url, headers={"User-Agent": "math-work-proof-priority-audit/1.0"})
+                  with urlopen(req, timeout=25) as response:
+                      record.update(status=response.status, url=response.url, body=json.load(response))
+              except (HTTPError, URLError, OSError, ValueError) as reason:
+                  record["error"] = str(reason)
+              Path("results/site-" + route + ".json").write_text(json.dumps(record, indent=2) + "\n")
+          PY
       - name: Preserve final resource observations
         if: always()
         shell: bash
