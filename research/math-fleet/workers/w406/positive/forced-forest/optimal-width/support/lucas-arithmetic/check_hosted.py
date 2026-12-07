@@ -13,7 +13,7 @@ WORKSPACE = Path(os.environ["GITHUB_WORKSPACE"])
 HERE = (WORKSPACE / "work/research/math-fleet/workers/w406/positive/forced-forest/"
         "optimal-width/support/lucas-arithmetic")
 OUTPUT = WORKSPACE / "lucas-native"
-SOURCE_COMMIT = "094f105b5195081994a5ae4171d8655d03085101"
+SOURCE_COMMIT = "19665dcf7712e0d314cee6fb7d2757c156eddb8b"
 FORMAL_COMMIT = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
 
