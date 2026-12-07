@@ -1,6 +1,5 @@
 import WilsonNormalization
 import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Function.Floor
 
 namespace W9061591.WilsonQuantization
 open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
