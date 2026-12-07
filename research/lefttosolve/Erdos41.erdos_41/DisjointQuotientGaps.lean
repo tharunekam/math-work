@@ -42,16 +42,16 @@ private theorem keep_remove {ι : Type} (decode : Nat → Option ι) (lo hi : ι
   | nil => exact ⟨rfl,rfl⟩
   | cons a l ih => simp [keep,remove,ih.1,ih.2]
 
-/-- The positive M-quotient gaps of any vertex-disjoint matching in an ordinary B_h
-row are unique through every order b with 2*b ≤ h, with repetitions. The partial
-inverse decode recovers each upper endpoint label and discards every lower endpoint. -/
-theorem unique {ι : Type} {P : Nat → Prop} {h b M seed : Nat}
-    (old : UniqueAt h P) (base : P seed) (hb : 2*b≤h)
+/-- Any two lists of quotient labels, even of different sizes, with total length
+at most h and the same sum must be equal up to permutation. Shared lower
+endpoints are permitted; the decoder separates and recovers the upper labels. -/
+theorem all_short {ι : Type} {P : Nat → Prop} {h M seed : Nat}
+    (old : UniqueAt h P) (base : P seed)
     (lo hi gap : ι → Nat) (decode : Nat → Option ι)
     (low_in : ∀ i,P (lo i)) (high_in : ∀ i,P (hi i))
     (labels : ∀ i,hi i=lo i+M*gap i) (keep : ∀ i,decode (hi i)=some i)
     (remove : ∀ i,decode (lo i)=none) {u v : List ι}
-    (hu : u.length=b) (hv : v.length=b) (equal : (u.map gap).sum=(v.map gap).sum) : u.Perm v := by
+    (cost : u.length+v.length≤h) (equal : (u.map gap).sum=(v.map gap).sum) : u.Perm v := by
   have cover (s t : List ι) : ∀ z ∈ s.map hi ++ t.map lo, P z := by
     intro z hz
     rcases List.mem_append.mp hz with hiMem|loMem
@@ -62,13 +62,26 @@ theorem unique {ι : Type} {P : Nat → Prop} {h b M seed : Nat}
   have left := total lo hi gap M labels u
   have right := total lo hi gap M labels v
   rw [equal] at left
-  have perm := shorten old base hb _ _ (cover u v) (cover v u)
-    (by simp [hu,hv]; omega) (by simp [hu,hv]; omega)
+  have perm := shorten old base cost _ _ (cover u v) (cover v u)
+    (by simp) (by simp [Nat.add_comm])
     (by simp only [List.sum_append]; omega)
   have decoded := perm.filterMap decode
   have du := keep_remove decode lo hi keep remove u
   have dv := keep_remove decode lo hi keep remove v
   simpa only [List.filterMap_append,du.1,dv.2,dv.1,du.2,List.append_nil] using decoded
 
+/-- The positive M-quotient gaps of any vertex-disjoint matching in an ordinary B_h
+row are unique through every order b with 2*b ≤ h, with repetitions. The partial
+inverse decode recovers each upper endpoint label and discards every lower endpoint. -/
+theorem unique {ι : Type} {P : Nat → Prop} {h b M seed : Nat}
+    (old : UniqueAt h P) (base : P seed) (hb : 2*b≤h)
+    (lo hi gap : ι → Nat) (decode : Nat → Option ι)
+    (low_in : ∀ i,P (lo i)) (high_in : ∀ i,P (hi i))
+    (labels : ∀ i,hi i=lo i+M*gap i) (keep : ∀ i,decode (hi i)=some i)
+    (remove : ∀ i,decode (lo i)=none) {u v : List ι}
+    (hu : u.length=b) (hv : v.length=b) (equal : (u.map gap).sum=(v.map gap).sum) : u.Perm v := by
+  exact all_short old base lo hi gap decode low_in high_in labels keep remove (by omega) equal
+
 end Erdos41.DisjointQuotientGaps
+#print axioms Erdos41.DisjointQuotientGaps.all_short
 #print axioms Erdos41.DisjointQuotientGaps.unique
