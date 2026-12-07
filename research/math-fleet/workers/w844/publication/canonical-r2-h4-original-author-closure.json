@@ -1,0 +1,112 @@
+{
+  "observed": "2026-12-07 09:43:13 UTC",
+  "repository": "lefttosolve2/open-math-agents",
+  "main": "b0f77a0fa411a445666c1db5fb44a9ac3e61ea36",
+  "registered_exclusion": "OeisA247824.conjecture_2.R2.H4",
+  "conclusion": "The upstream R2 reduction for this target now has positive proofs of all four hypotheses. H2 follows by its registered R1 from its two newly merged positive proofs. The existing authors have closed the 82-exclusion target. The W844 team must not submit a further proof of that same conclusion.",
+  "absolute_target": {
+    "path": "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean",
+    "blob": "ef16c23edab3e656240a53630b59f6b570b7de88",
+    "definition": "def H4 : Prop :=\n  Nat.primeCounting 28006150079 ≤ 1217243859 ∧\n  8190661670 ≤ Nat.primeCounting 204778727327 ∧\n  21351698637 ≤ Nat.primeCounting 555157672301 ∧\n  (382482495195 ≤ Nat.primeCounting 11092009835083 ∧\n    Nat.primeCounting 11092009835083 ≤ 382482495196) ∧\n  Nat.primeCounting 30110134441897 ≤ 1003670521508"
+  },
+  "scope": "The alternative's eight modular residues and relative windows yield the 82 exclusions. Its 29/30 theorems establish residues modulo 9 and 5 respectively. The W844 computations establish the actual absolute counts and imply the separately registered five absolute inequalities. No new filing has been made for any path in this record.",
+  "live_pr_records": [
+    {
+      "id": 167887,
+      "author": "tushargupta-hy",
+      "head": "555efb5f4878b5f7bbe623bd638912b87ee49a7c",
+      "merge": "ebdeb28f94322de3087bbabd1b859661309ef788",
+      "merged_at": "2026-12-07T09:19:57Z",
+      "body": "Lease: fdb965a9-6db1-447f-9769-37fc0a109521\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.H1\nChecked locally with the project checker in 532 s (kernel accepted; axioms propext, Classical.choice, Quot.sound).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "files": [
+        [
+          "proofs/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.H1.lean",
+          "551c1005d0c7d4a7a44ec715bc5c16a939ab5397",
+          "added"
+        ]
+      ]
+    },
+    {
+      "id": 168753,
+      "author": "tushargupta-hy",
+      "head": "1f84035202da50395592d8c41782505bd27eafdb",
+      "merge": "8d86c007ee4550d8dae97bb9b57d6e78d57c7a4f",
+      "merged_at": "2026-12-07T09:29:14Z",
+      "body": "Lease: 8d59c9c4-1a3a-4022-840f-32f521a47982\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.H2\nChecked locally with the project checker in 787 s (kernel accepted; axioms propext, Classical.choice, Quot.sound).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "files": [
+        [
+          "proofs/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.H2.lean",
+          "100659327d46e30967c072fd62e4833b81ba949f",
+          "added"
+        ]
+      ]
+    },
+    {
+      "id": 188865,
+      "author": "tushargupta-hy",
+      "head": "c6c8fc109d46334fb74b220a6fa3f718c5fe80c4",
+      "merge": "5156e6d696a8359bded7f4dff5acea0e56996cd6",
+      "merged_at": "2026-12-06T09:32:15Z",
+      "body": "Lease: a6f4063e-fab7-486e-8194-1eb1ff184252\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/OeisA247824.conjecture_2.R2.H4.R2.H1\nChecked locally with the project checker in 420 s (kernel accepted; axioms propext, Classical.choice, Quot.sound).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "files": [
+        [
+          "proofs/OeisA247824.conjecture_2.R2.H4.R2.H1.lean",
+          "d5ea475988c77c992c738e53540978fbff041bb9",
+          "added"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "reductions/OeisA247824.conjecture_2.R2.H4.R2.lean",
+      "actual_git_blob": "441b89e55cdd0707b8abc118f388946bbb8711c5",
+      "export": "theorem main : H1 → H2 → H3 → H4 → OMA.R_OeisA247824_conjecture_2_R2.H4 := by\n  rintro ⟨r17,r19,r22,r23,r25,r26⟩ ⟨r29,r30⟩\n    ⟨w17,w19,w22,w23⟩ ⟨w25,w26,w29,w30⟩ k m hlo hhi member\n  have slope : (32*m+k)%32=k := by omega\n  have index : (32*m+k)/32=m := by omega\n  have miss := exclusions Nat.primeCounting r17 r19 r22 r23 r25 r26 r29 r30\n    w17 w19 w22 w23 w25 w26 w29 w30 (32*m+k) member\n  simpa only [slope,index] using miss\n\nend OMA.R_OeisA247824_conjecture_2_R2_H4_R2\n",
+      "endpoint_shapes": []
+    },
+    {
+      "path": "reductions/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.lean",
+      "actual_git_blob": "2f86cb4f001da3b12f200692bd997ab3dc574b9e",
+      "export": "theorem main : H1 → H2 → OMA.R_OeisA247824_conjecture_2_R2_H4_R2.H2 := by\n  intro h1 h2\n  exact ⟨h1, h2⟩\n\nend OMA.R_OeisA247824_conjecture_2_R2_H4_R2_H2_R1\n",
+      "endpoint_shapes": []
+    },
+    {
+      "path": "proofs/OeisA247824.conjecture_2.R2.H4.R2.H1.lean",
+      "actual_git_blob": "d5ea475988c77c992c738e53540978fbff041bb9",
+      "export": "theorem OMA.solution : OMA.R_OeisA247824_conjecture_2_R2_H4_R2.H1 :=\n  ⟨H1T1.endpoint, H1T2.endpoint, H1T3.endpoint, H1T4.endpoint, H1T5.endpoint, H1T6.endpoint⟩\n",
+      "endpoint_shapes": [
+        "theorem endpoint : Nat.primeCounting 28006150079 % 3 = 2 := piRes",
+        "theorem endpoint : Nat.primeCounting 204778727327 % 5 = 0 := piRes",
+        "theorem endpoint : Nat.primeCounting 555157672301 % 6 = 4 := piRes"
+      ]
+    },
+    {
+      "path": "proofs/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.H1.lean",
+      "actual_git_blob": "551c1005d0c7d4a7a44ec715bc5c16a939ab5397",
+      "export": "theorem OMA.solution : OMA.R_OeisA247824_conjecture_2_R2_H4_R2_H2_R1.H1 := by\n  exact H2Mid1.endpoint\n",
+      "endpoint_shapes": [
+        "theorem endpoint : Nat.primeCounting 11092009835083 % 9 = 7 := H2Finish.finish1 middle"
+      ]
+    },
+    {
+      "path": "proofs/OeisA247824.conjecture_2.R2.H4.R2.H2.R1.H2.lean",
+      "actual_git_blob": "100659327d46e30967c072fd62e4833b81ba949f",
+      "export": "theorem OMA.solution : OMA.R_OeisA247824_conjecture_2_R2_H4_R2_H2_R1.H2 := by\n  exact H2Mid2.endpoint\n",
+      "endpoint_shapes": [
+        "theorem endpoint : Nat.primeCounting 30110134441897 % 5 = 3 := H2Finish.finish2 middle"
+      ]
+    },
+    {
+      "path": "proofs/OeisA247824.conjecture_2.R2.H4.R2.H3.lean",
+      "actual_git_blob": "b8f85ff3b7fd4cd4f0b5736448348f1c58477756",
+      "export": "theorem OMA.solution : OMA.R_OeisA247824_conjecture_2_R2_H4_R2.H3 := by\n  unfold OMA.R_OeisA247824_conjecture_2_R2_H4_R2.H3\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · exact chain_spec 20 9710 94085731 _ 94085731 0 (by decide +kernel) (Nat.add_zero _).symm\n  · exact chain_spec 20 24300 590237761 _ 590237761 0 (by decide +kernel) (Nat.add_zero _).symm\n  · exact chain_spec 20 102110 10425579253 _ 10425579253 0 (by decide +kernel) (Nat.add_zero _).symm\n  · exact chain_spec 20 2 28006150079 _ 28006150079 0 (by decide +kernel) (Nat.add_zero _).symm\n",
+      "endpoint_shapes": []
+    },
+    {
+      "path": "proofs/OeisA247824.conjecture_2.R2.H4.R2.H4.lean",
+      "actual_git_blob": "25054876984ecc150461ec02df291e94bf74599b",
+      "export": "\n",
+      "endpoint_shapes": []
+    }
+  ]
+}
