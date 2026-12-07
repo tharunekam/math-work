@@ -1,6 +1,7 @@
 """Check the pinned original polynomial sieve and retain the independent diagnostics."""
 from hashlib import sha1, sha256
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -24,7 +25,8 @@ def main():
     source, out = map(Path, sys.argv[1:])
     out.mkdir(parents=True)
     (out / "sources").mkdir()
-    pin = json.loads((source / "windows/polynomial-pin.json").read_bytes())
+    pin_path = source / os.environ.get("W843_POLYNOMIAL_PIN", "windows/polynomial-pin.json")
+    pin = json.loads(pin_path.read_bytes())
     save(out / "input-contract.json", pin)
     verify_blob(source / "check.py", pin["checker"])
     for name, blob in pin["models"].items():
@@ -63,7 +65,10 @@ def main():
                 raise ValueError("incomplete original module receipt: " + name)
             records[name]["theorems"] = list(detail["theorems"])
     passed = all(record["exit"] == 0 for record in records.values())
-    full = passed and pin["target"] in records["BlockThirty"].get("theorems", [])
+    target_module = pin.get("target_module", "BlockThirty")
+    if target_module not in known:
+        raise ValueError("unknown target module")
+    full = passed and pin["target"] in records[target_module].get("theorems", [])
     result = {"complete": full, "exit": 0 if full else 1, "modules": records,
               "named_theorems": sum(len(row.get("theorems", [])) for row in records.values())}
     if full and result["named_theorems"] != pin["total_axiom_reports"]:
