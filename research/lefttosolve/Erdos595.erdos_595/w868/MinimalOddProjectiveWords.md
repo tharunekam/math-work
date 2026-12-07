@@ -22,6 +22,18 @@ Write $m(A)$ for the negative coordinate. In $A+B=C$ lift the coefficients indiv
 
 The calculation also excludes every other positive odd word length with exactly one negative. The integer discrepancy is $n-2$, a multiple of three and at most three. Thus $n=5$.
 
+## The even words below length five
+
+At lengths two and four, vanishing of the coordinate sum requires equal numbers of plus and minus signs. Each such balanced word gives a four-clique. In length two take four distinct basis vectors. In length four take $v_i=e_{a_i}+e_{b_i}$ for $i=1,2,3,4$ on eight distinct coordinates with $a_i<b_i$. Three choices suffice for $v_i-v_j$, $i<j$.
+
+| Relative positions of the four support pairs | Signed differences |
+|---|---|
+| $a_1<b_1<a_2<b_2<a_3<b_3<a_4<b_4$ | $++--$ |
+| $a_1<a_2<a_3<a_4<b_1<b_2<b_3<b_4$ | $+-+-$ |
+| $a_1<a_2<a_3<a_4<b_4<b_3<b_2<b_1$ | $+--+$ |
+
+Changing the sign of a word preserves its direction layer. The three cases therefore exhaust the six balanced length-four words. On an ordered basis with at least eight positions, the classification of all 62 nonempty words of lengths one through five is complete. Eight balanced even words contain four-cliques. The six signed length-five words in the first table and its sign reversal are exactly the four-clique-free layers with a projective face. The remaining 48 have no projective face and require precisely two edge colours to separate their affine triangles. Thus five is the least possible support size without an odd-length restriction.
+
 ## Excluding four-cliques without a computation
 
 Four clique vertices in a ternary affine plane require all four projective directions. Omitting a direction partitions the plane into three independent parallel lines. Yet the sum of the four support sizes of any linear plane is divisible by three. Every active coordinate functional vanishes on one of the four directions and is nonzero on the other three. Four directions of support size five would give twenty. Therefore a four-clique cannot have a collinear triple of vertices.
@@ -41,15 +53,14 @@ Write $p,q,r,s,t$ for the middles of $U,V,T,W,Y$. The distinct middles $q,t$ of 
 
 ## Finite palettes distinguish the three surviving words
 
-For the position-two word orient each edge by its positive vector. Record the values of its initial endpoint at support positions two, three and four. There are 27 records. A monochromatic affine generator line is impossible because its three initial entries at the negative position run through all ternary values.
+For the position-two word orient each edge positively and take its initial values on the first three support coordinates. For a triple $(a,p,q)$ give the edge colour $p\in\mathbb F_3$, except that it receives a fourth colour $\star$ precisely when $p=a+1$ and $q\ne a$. All additions below are ternary.
 
-For a transitive triangle use $A+B=C$ with $p=m(A)<q=m(B)$ as before. Suppose its three records are the same $(t_2,t_3,t_4)$. If its consecutive edges add $A$ first and $B$ second, comparison with the $C$ edge at coordinate $s$ gives $t_4=t_2$. At $q$ the second edge starts with $t_2=t_3+1$. At $s$ it starts with $t_3=t_4+1$. This requires $2=0$. If the consecutive edges add $B$ first and $A$ second, the $B,C$ edges give $t_3=t_2$ at $s$, whereas the $A$ edge gives $t_3=t_2-1$ at $q$. Both cases are impossible. Reversal handles the position-four word.
+To check a transitive triangle use the support description above. Write $a,p,q,s,h$ also for the initial values on the five relevant coordinates. The smaller-middle summand starts on $(a,p,q)$, the larger on $(p,q,s)$, and their sum on $(a,s,h)$. There are two orders of adding the summands.
 
-Four colours already suffice using the initial endpoint values on the **first three** support coordinates. Number their triples by $t_1+3t_2+9t_3$. Read this table starting at zero.
+* **Smaller then larger.** The three input triples to the rule are $(a,p,q)$, $(p-1,q+1,s+1)$ and $(a,s,h)$. Equal ordinary colours would imply $p=q+1=s$, forcing the second colour to be $\star$. If all three colours were $\star$, the first two give $p=a+1$, $q\ne a$ and $q+1=p$, a contradiction.
+* **Larger then smaller.** The three triples are $(p,q,s)$, $(a,p+1,q-1)$ and $(a,s,h)$. Equal ordinary colours would imply $q=p+1=s$, forcing the first colour to be $\star$. If all three colours were $\star$, the first two give $q=p+1$, $p=a$ and $q-1\ne a$, again a contradiction.
 
-    0 0 0 1 0 1 2 1 2 0 0 0 3 3 1 0 2 2 2 1 3 3 3 1 2 3 2
-
-For an explicit verification, let $a,p,q,s,h$ now denote the ternary initial values on the five specified coordinates: the smaller-middle summand starts on coordinates $(a,p,q)$, the larger on $(p,q,s)$, and the sum on $(a,s,h)$, with $h$ the first of its three private tail coordinates. In the order smaller then larger, look up the entries for $(a,p,q)$, $(p-1,q+1,s+1)$ and $(a,s,h)$. In the opposite order, look up $(p,q,s)$, $(a,p+1,q-1)$ and $(a,s,h)$. Every one of the $2\cdot 3^5$ tests has unequal colours among the three. On an affine line the step on the first three values is $(1,-1,1)$, and all 27 tests likewise pass. An independent enumeration of all seven-coordinate backgrounds for the six possible ordered support pairs gives 486 distinct unordered record triples after affine lines are included. The companion verifier checks the table on every triple. The exact minimum over arbitrary edge colourings of the flanking word graphs remains undetermined here.
+On an affine generator line the step on the first three entries is $(1,-1,1)$. The three second entries are distinct, and the equality of the second entry with the first plus one holds only once. Neither an ordinary colour nor $\star$ can colour the whole line. Order reversal gives the same four-colour bound for the position-four word. The accompanying verifier enumerates all 486 possible unordered record triples independently and checks the closed-form rule. This upper bound applies to arbitrary edge colourings. The minimum over all such colourings remains undetermined here.
 
 For each of the other 36 signed words of lengths one, three and five, every Cayley triangle is an affine generator line: a noncollinear triangle would give a face on its three directions. Every edge belongs to exactly one such line. Choosing one distinguished edge per line and assigning it the first colour, with its other two edges the second colour, separates every triangle. On any basis large enough for one generator this optimum is two.
 
@@ -62,3 +73,9 @@ A colouring of the directions colours the five-subsets of the basis. Erdős–Ra
 For the Cayley edge cover, orient edges using any well-order of the **vertices**. Record both endpoint coefficient words and the finite relation of equal basis indices across their support positions. There are countably many records. In a monochromatic triangle the three endpoint words coincide and the three pair relations coincide. For any pair $(i,j)$ in the common relation, its equalities on all three vertex pairs imply that positions $i,j$ of the middle vertex denote the same coordinate, so $i=j$. Removing the common diagonal positions leaves pairwise disjoint supports of equal size $k$, with equal coefficients on all removed coordinates. Every edge difference would then have even support $2k$, contradicting support five.
 
 For an independent finite check translate a candidate four-clique to contain zero. Its six Hamming distances sum to thirty. Every active coordinate distinguishes at least three unordered pairs of vertices, so their union of supports has size at most ten. Increasingly embed these coordinates in ten slots. For each negative position the link of zero has $2\binom{10}{5}=504$ vertices. Test all $\binom{504}{2}$ differences for membership in the generators and intersect the two neighbour sets of each link edge. For negative positions one through five the link edge counts are 252, 2,412, 972, 2,412, 252. Every link has zero triangles. The accompanying Python verifier also checks the three support equations directly.
+
+## Optimality among rules using the five starting coordinates
+
+For the word with its unique negative in position two, consider a rule which reads the five initial coordinate values of an edge oriented in the positive direction. There are 243 possible inputs. A three-colour rule would assign one of three colours to each input. The six ordered sums of positive generators supported on seven positions, all their ternary translations, and the affine lines give 10,251 unordered triples of inputs. Every triple must use at least two colours. The resulting finite constraints are inconsistent. The fourth-position case follows by reversing the basis order on the finite configuration. The four-colour formula above attains the optimum in this class. It remains possible that a colouring using other information about an edge could use fewer colours.
+
+The standard-library verifier builds the 31,726-clause formula, fixes the colour of the all-zero input by renaming colours, and checks 560 resolution-by-unit-propagation additions ending with the empty clause. Run `python flank_five_trit_optimum.py full-five-3.lrat`. The script and proof trace are in the worker experiments directory. The same regenerated formula and trace also passed `lrat-check` independently.

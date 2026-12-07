@@ -77,7 +77,20 @@ def audit():
             assert sum_vectors(a, b) == c and len({a, b, c, neg(a), neg(b), neg(c)}) == 6
         counts.append(link_counts(symbols))
     assert [r["edges"] for r in counts] == [252, 2412, 972, 2412, 252]
-    return {"tested_words": tested, "projective_face_words": sorted(faces),
+    even_cliques = set()
+    for groups in [[(0,), (1,), (2,), (3,)], [(0,1),(2,3),(4,5),(6,7)],
+                   [(0,4),(1,5),(2,6),(3,7)], [(0,7),(1,6),(2,5),(3,4)]]:
+        vectors = [tuple(int(i in pair) for i in range(8)) for pair in groups]
+        signs = {tuple(t for t in difference(a,b) if t) for a,b in combinations(vectors,2)}
+        assert len(signs) == 1
+        only = signs.pop()
+        even_cliques.update([signed_word(only),signed_word(neg(only))])
+    assert len(even_cliques) == 8
+    for size in (2,4):
+        for symbols in product((1,2),repeat=size):
+            assert projective_face_exists(symbols) == (signed_word(symbols) in even_cliques)
+    return {"tested_words": tested+4+16, "tested_odd_words": tested,
+            "short_even_clique_words": sorted(even_cliques), "odd_projective_face_words": sorted(faces),
             "support_examples": examples, "ten_coordinate_link_counts": counts}
 
 
