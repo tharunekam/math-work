@@ -1,4 +1,76 @@
 export const skylineFactory = () => {
+  function componentColorBounds(skyline, side, remainingLabels) {
+    let exceptionalTiles = 0;
+    for (const label of remainingLabels) {
+      if (label % 3 === 1) exceptionalTiles++;
+    }
+
+    const components = [];
+    let requiredExceptionalTiles = 0;
+    let checkerboardBalanced = true;
+    let firstColumn = 0;
+    let area = 0;
+    let checkerboardDifference = 0;
+    const rising = [0, 0, 0];
+    const falling = [0, 0, 0];
+
+    function finishComponent(endColumn) {
+      if (area === 0) return;
+      const risingMinimum = 3 * Math.max(...rising) - area;
+      const fallingMinimum = 3 * Math.max(...falling) - area;
+      const minimumExceptionalTiles = Math.max(risingMinimum, fallingMinimum);
+      requiredExceptionalTiles += minimumExceptionalTiles;
+      if (checkerboardDifference !== 0) checkerboardBalanced = false;
+      components.push({
+        firstColumn,
+        endColumn,
+        area,
+        checkerboardDifference,
+        rising: rising.slice(),
+        falling: falling.slice(),
+        minimumExceptionalTiles,
+      });
+      area = 0;
+      checkerboardDifference = 0;
+      rising.fill(0);
+      falling.fill(0);
+    }
+
+    for (let column = 0; column <= side; column++) {
+      const height = column === side ? side : skyline[column];
+      const free = side - height;
+      if (free === 0) {
+        finishComponent(column);
+        continue;
+      }
+      if (area === 0) firstColumn = column;
+      area += free;
+      if (free % 2 === 1) {
+        checkerboardDifference += (column + height) % 2 === 0 ? 1 : -1;
+      }
+
+      const completePeriods = Math.floor(free / 3);
+      for (let color = 0; color < 3; color++) {
+        rising[color] += completePeriods;
+        falling[color] += completePeriods;
+      }
+      for (let offset = 0; offset < free % 3; offset++) {
+        const row = height + offset;
+        rising[(column + row) % 3]++;
+        falling[((column - row) % 3 + 3) % 3]++;
+      }
+    }
+
+    return {
+      checkerboardBalanced,
+      modThreePossible: requiredExceptionalTiles <= exceptionalTiles,
+      exceptionalTiles,
+      requiredExceptionalTiles,
+      components,
+    };
+  }
+
+
   function boundaryMargins(labels) {
     const ordered = [...labels].sort((a, b) => a - b);
     const margins = new Map(ordered.map(label => [label, 0]));
@@ -23,7 +95,7 @@ export const skylineFactory = () => {
     }
     return { side, labels: ordered, hints, symmetry, nodes: 0,
       metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, domain: 0,
-        boundaryChoice: 0, boundaryPrefix: 0, boundarySection: 0, clippedSection: 0, componentArea: 0, emptyChoices: 0 },
+        boundaryChoice: 0, boundaryPrefix: 0, boundarySection: 0, clippedSection: 0, componentArea: 0, checkerboard: 0, diagonalColor: 0, componentInventory: 0, emptyChoices: 0 },
       frames: [{ skyline: Array(side).fill(0),
         remaining: ordered.length === 32 ? 0xffffffff : 2 ** ordered.length - 1,
         entered: false, placed: null }],
@@ -39,6 +111,9 @@ export const skylineFactory = () => {
     state.metrics.boundarySection ??= 0;
     state.metrics.clippedSection ??= 0;
     state.metrics.componentArea ??= 0;
+    state.metrics.checkerboard ??= 0;
+    state.metrics.diagonalColor ??= 0;
+    state.metrics.componentInventory ??= 0;
     const side = state.side;
     const allLabels = state.labels;
     const margins = boundaryMargins(allLabels);
@@ -172,6 +247,42 @@ export const skylineFactory = () => {
       return tested.every(area => ((reachable >> BigInt(area)) & 1n) !== 0n);
     }
 
+    // In a separated component, the same subset must supply both area and color.
+    function componentInventoriesFit(color, indices) {
+      if (color.components.length < 2) return true;
+      const components = [...color.components].sort((left, right) => left.area - right.area);
+      const tests = components.length === 2 ? components.slice(0, 1) : components;
+      const maximum = tests[tests.length - 1].area;
+      const cutoff = (1n << BigInt(maximum + 1)) - 1n;
+      const byCount = Array(color.exceptionalTiles + 1).fill(0n);
+      byCount[0] = 1n;
+      let exceptionalSeen = 0;
+      for (const index of indices) {
+        const label = allLabels[index];
+        const area = label * (label + 1);
+        if (area > maximum) continue;
+        const cost = Number(label % 3 === 1);
+        exceptionalSeen += cost;
+        for (let count = exceptionalSeen; count >= cost; count--) {
+          byCount[count] |= (byCount[count - cost] << BigInt(area)) & cutoff;
+        }
+      }
+      for (const component of tests) {
+        const lower = component.minimumExceptionalTiles;
+        const upper = color.exceptionalTiles - (color.requiredExceptionalTiles - lower);
+        const bit = 1n << BigInt(component.area);
+        let feasible = false;
+        for (let count = lower; count <= upper; count++) {
+          if ((byCount[count] & bit) !== 0n) {
+            feasible = true;
+            break;
+          }
+        }
+        if (!feasible) return false;
+      }
+      return true;
+    }
+
     function admissible(skyline, mask, indices) {
       if (!hasLargestPlacement(skyline, indices)) return "domain";
       const reachable = reachableLengths(mask);
@@ -193,7 +304,11 @@ export const skylineFactory = () => {
         if (!possible(reachableLengths(eligible), length)) return "boundarySection";
         if (!possible(clippedLengths(eligible, height, side), length)) return "clippedSection";
       }
+      const color = componentColorBounds(skyline, side, indices.map(index => allLabels[index]));
+      if (!color.checkerboardBalanced) return "checkerboard";
+      if (!color.modThreePossible) return "diagonalColor";
       if (closestColumn.has(side) && !componentAreasFit(skyline, indices)) return "componentArea";
+      if (!componentInventoriesFit(color, indices)) return "componentInventory";
       const horizontal = new Uint32Array(side + 1);
       const vertical = new Uint32Array(side + 1);
       const joint = new Uint32Array(side + 1);

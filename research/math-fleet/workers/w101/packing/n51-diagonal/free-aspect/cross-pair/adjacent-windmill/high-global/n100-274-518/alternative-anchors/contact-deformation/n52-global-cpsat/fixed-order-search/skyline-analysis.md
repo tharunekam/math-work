@@ -37,3 +37,13 @@ node resume-skyline.mjs skyline-frontiers-v3-5520000.json skyline-frontiers-next
 ```
 
 The original control and search execution used the same factory and replay functions in the available JavaScript runtime. The command-line wrapper awaits execution after the local executor reconnects.
+
+## Component color and area constraints
+
+Color the integer cells by parity of x+y. Every oblong has even area and an even side, so every oblong has equal color populations. The uncovered cells between two full-height columns form a connected component. Every remaining oblong lies in one such component, hence each component has equal parity populations.
+
+For either diagonal coloring x+y or x−y modulo 3, an oblong with label k congruent to 0 or 2 gives equal populations of all colors. When k is congruent to 1, a modulo-3 strip decomposition leaves a 1-by-2 rectangle or its transpose. It supplies one cell to each of two colors and none to the third. For a component of area A and largest color count C, at least 3C−A of its oblongs must have labels congruent to 1. The maximum of the two diagonal lower bounds applies to the same oblongs. These bounds add over disjoint components.
+
+The exact subset-sum refinement records attainable areas separately by the number of labels congruent to 1. A component needs an attainable pair with its exact area and at least its own lower bound, leaving enough exceptional labels for all other components. With two components the complement automatically has the required area. With three or more components each test is necessary and a consistent simultaneous partition can require further checks.
+
+The self-contained skyline kernel includes the color scanner validated in commit 29ba5e8155bd97e97ecbc287ebaf02480bae63e2. All 37 reference inventories, 148 previous-version resumptions and 22 known 102-square packings retain their outcomes. On the reference instances the plain search took 2704 nodes and the symmetric search 808. The independent abstract subset controls found 145 cases where separate area and color tests passed and their joint requirement failed.
