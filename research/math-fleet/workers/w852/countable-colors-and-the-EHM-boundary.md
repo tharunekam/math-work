@@ -13,7 +13,7 @@ The coloring proves that countable monochromatic full copies cannot supply the g
 Baumgartner and Larson showed that Jensen's diamond principle supplies a graph without an infinite path and without an independent set of the full order type for every ordinal α in [ω₁^(ω+2), ω₂). Larson proved under Martin's axiom that the positive relation holds for every limit ordinal below the continuum. If the continuum exceeds ℵ₁, the initial ordinal of its cardinal exceeds α because |α| = ℵ₁. The boundary instance therefore has opposite answers in these two relatively consistent settings. The registered problem asks for a classification of limit ordinals. The finite products of initial ordinals in the accompanying sources establish a different sufficient condition in ZFC once checked.
 
 - James E. Baumgartner and Jean A. Larson, *A diamond example of an ordinal graph with no infinite paths*, Annals of Pure and Applied Logic 47 (1990). https://doi.org/10.1016/0168-0072(90)90013-R
-- Jean A. Larson, *Martin's axiom and ordinal graphs: large* (1990). https://doi.org/10.1016/0168-0072(90)90015-T
+- Jean A. Larson, *Martin’s Axiom and ordinal graphs: large independent sets or infinite paths* (1990). https://doi.org/10.1016/0168-0072(90)90015-T
 - The UC San Diego Erdős archive states the quantifiers and the diamond interval explicitly. https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/InfinitePaths.html
 
 ## A uniform ceiling from Milner–Rado

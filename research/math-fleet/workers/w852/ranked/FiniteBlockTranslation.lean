@@ -10,7 +10,7 @@ universe u
 
 /-- All points in a finite list of blocks and levels lie below one common level. -/
 theorem finite_levels_bounded {I : Type u} (bad : List (I × Nat)) :
-    ∃ k : Nat, ∀ p ∈ bad, p.2 < k := by
+    ∃ k : Nat, ∀ p, p ∈ bad → p.2 < k := by
   induction bad with
   | nil =>
     refine ⟨0, ?_⟩
