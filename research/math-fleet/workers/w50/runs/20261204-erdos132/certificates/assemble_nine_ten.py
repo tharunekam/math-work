@@ -216,6 +216,7 @@ def main(path, dest, packet, retained_join=False, eleven_deletion=False, eleven_
                 if f"'Erdos132.NineTenComplete.{decl}' depends on axioms:" not in log.read_text():
                     raise ValueError("missing final axiom audit")
         print("Lean exit 0", flush=True)
+    return [dest, *imports]
 
 
 if __name__ == "__main__":

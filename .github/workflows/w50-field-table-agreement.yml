@@ -248,8 +248,10 @@ jobs:
           blocks=(FieldAtlas[0-9]*.lean)
           test "${#blocks[@]}" = 22
           lake env python3 "../$root/checks/grade-eleven-fields.py" FieldAtlasCases "${blocks[@]%.lean}" FieldRootAtlas
-          sha256sum FieldAtlas*.lean FieldAtlas*.olean FieldRootAtlas.{lean,olean} > ../receipt/atlas-sha256sums.txt
-          files=(FieldAtlas*.lean FieldAtlas*.olean* FieldRootAtlas.lean FieldRootAtlas.olean*)
+          shopt -s nullglob
+          files=(FieldAtlas*.lean FieldAtlas*.olean* FieldAtlas*.ir FieldRootAtlas.lean FieldRootAtlas.olean* FieldRootAtlas.ir)
+          if [[ ! -f FieldRootAtlas.ir ]]; then unset 'files[-1]'; fi
+          sha256sum "${files[@]}" > ../receipt/atlas-sha256sums.txt
           tar --zstd -cf ../receipt/atlas-compiled.tar.zst "${files[@]}"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
