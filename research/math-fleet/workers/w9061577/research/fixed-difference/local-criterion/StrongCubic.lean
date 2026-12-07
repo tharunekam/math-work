@@ -13,6 +13,7 @@ private def A (b : K) := univ.filter (fun x => f x=b)
 private def Q : Finset (K×K) := univ.filter (fun t => t.1^2+t.1*t.2+t.2^2=1)
 private def B (b : K) := (Q : Finset (K×K)).filter (fun t => f t.1=b)
 
+omit [Fintype K] [DecidableEq K] in
 private theorem collide (x y : K) (h : f x=f y) (hne : x≠y) : x^2+x*y+y^2=1 := by
   have h' : (x-y)*(x^2+x*y+y^2-1)=0 := by unfold f at h; linear_combination h
   exact sub_eq_zero.mp ((mul_eq_zero.mp h').resolve_left (sub_ne_zero.mpr hne))
@@ -64,7 +65,7 @@ private theorem fiber_bound (b : K) : 3*(A b).card ≤ (B b).card+3 := by
       have hy' := (mem_filter.mp hy).2
       exact mem_union_left _ (mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,collide x y (hx'.trans hy'.symm) he⟩,hx'⟩)
   have hcap : (A b).card*(A b).card ≤ (B b).card+(A b).card := calc
-    _ = ((A b) ×ˢ (A b)).card := card_product.symm
+    _ = ((A b) ×ˢ (A b)).card := by rw [card_product]
     _ ≤ (B b ∪ diag).card := card_le_card hsub
     _ ≤ (B b).card+diag.card := card_union_le ..
     _ ≤ _ := Nat.add_le_add_left card_image_le _
@@ -77,13 +78,13 @@ private theorem fiber_bound (b : K) : 3*(A b).card ≤ (B b).card+3 := by
 /-- An elementary two-thirds lower bound for the value set of X³−X. -/
 theorem strong_cubic_bound (h3 : (3:K)≠0) :
     2*Fintype.card K ≤ 3*((univ : Finset K).image f).card+1 := by
-  have hm : Fintype.card K = ∑ b ∈ imf, (A b).card := by
+  have hm : Fintype.card K = ∑ b ∈ (imf : Finset K), (A b).card := by
     simpa [imf,A] using card_eq_sum_card_image (f : K→K) univ
-  have hq : (Q : Finset (K×K)).card = ∑ b ∈ imf, (B b).card :=
+  have hq : (Q : Finset (K×K)).card = ∑ b ∈ (imf : Finset K), (B b).card :=
     card_eq_sum_card_fiberwise (fun z _ => mem_image_of_mem _ (mem_univ z.1))
   have hsum : 3*Fintype.card K ≤ (Q : Finset (K×K)).card+3*(imf : Finset K).card := calc
-    _ = ∑ b ∈ imf, 3*(A b).card := by rw [←mul_sum,←hm]
-    _ ≤ ∑ b ∈ imf, ((B b).card+3) := sum_le_sum (fun b _ => fiber_bound b)
+    _ = ∑ b ∈ (imf : Finset K), 3*(A b).card := by rw [←mul_sum,←hm]
+    _ ≤ ∑ b ∈ (imf : Finset K), ((B b).card+3) := sum_le_sum (fun b _ => fiber_bound b)
     _ = _ := by rw [sum_add_distrib,←hq]; simp [mul_comm]
   have hu : (Q : Finset (K×K)).card ≤ Fintype.card K+1 :=
     W9061577.LocalFieldValues.conic_card_le h3
