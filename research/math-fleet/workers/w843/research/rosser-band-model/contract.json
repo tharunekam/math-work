@@ -1,7 +1,7 @@
 {
   "formal_status": "RESEARCH_KERNEL_PENDING",
   "target": "Fleet687.Rosser.ChargedBand.model_bounds",
-  "statement": "For every valid ordered family of the 509 charged bands at level 1229, the ordinary integer root identity (30358820,25214538) at precision 2^25 bounds the lower and upper normalized Rosser boundary errors by those numerators over 33554432.",
+  "statement": "Both integer-certified normalized error bounds apply to the exact, duplicate-free list of all primes in (2^(3*b), min(x,2^(512*b))], for every b≥2500.",
   "numerical_reproduction": "node replay-model.mjs",
   "canonical": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -1196,6 +1196,16 @@
       "expected_reports": 4,
       "sha256": "de25eb5b7e1deb744b2fcfa2808f18eb9747afb28984b148ec3c62d50cb520bd",
       "git_blob": "fd3e504ad39c2ca102c25ed1b011408a5719888e"
+    },
+    "PrimeBandCover": {
+      "source": "research/rosser-band-model/PrimeBandCover.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.mem_highPrimes",
+        "Fleet687.Rosser.HornerBound.highPrimes_nodup"
+      ],
+      "expected_reports": 2,
+      "sha256": "662287050037cfe8791553365e731c93dfcfe271120f05cb4f64887cfdaac066",
+      "git_blob": "e356d8fb1a7d27abf1a30bae794ca8f8324e9d9a"
     }
   },
   "secondary_target": "Fleet687.Rosser.Horner.small_original_models",
@@ -1227,9 +1237,10 @@
     "HornerGate",
     "HornerTable",
     "HornerEnvelope",
-    "ActualPrimeBands"
+    "ActualPrimeBands",
+    "PrimeBandCover"
   ],
-  "expected_new_axiom_reports": 47,
+  "expected_new_axiom_reports": 49,
   "scientific_invariants": {
     "floor": "2^-96",
     "frontiers": [
@@ -1239,7 +1250,7 @@
     "proposed_global_exponent": "5/2",
     "global_kernel_acceptance": false
   },
-  "target_module": "ActualPrimeBands",
+  "target_module": "PrimeBandCover",
   "secondary_module": "HornerCertificate",
   "roots": [
     "ExplicitWindow",
@@ -1247,7 +1258,8 @@
     "HornerCertificate",
     "HornerBound",
     "HornerEnvelope",
-    "ActualPrimeBands"
+    "ActualPrimeBands",
+    "PrimeBandCover"
   ],
   "prior_fractional_source": "18d9d5045c586eb805fcbed11baa3a1a1dc3013b",
   "prior_fractional_run": 47836989988,
