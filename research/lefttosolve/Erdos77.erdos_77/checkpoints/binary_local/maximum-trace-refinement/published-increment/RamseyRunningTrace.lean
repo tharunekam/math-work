@@ -6,9 +6,9 @@ namespace Erdos77SplitTrace
 
 open Finset SimpleGraph
 
+open scoped Classical in
 /-- Profile size at old order n+1, minimized over all genuine (n+2)-
 critical graphs and all maximal old avoiding sets inside those graphs. -/
-open scoped Classical in
 def RealizedProfile (n t : ℕ) : Prop :=
   ∃ (G : SimpleGraph (Fin (diagonalRamsey (n+2)-1)))
     (M : Finset (Fin (diagonalRamsey (n+2)-1))),
