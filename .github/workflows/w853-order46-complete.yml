@@ -1,0 +1,63 @@
+name: W853 whole order 46 arithmetic replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order46-complete.yml'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/order46-complete/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/research-notes/asymptotic/order46-complete
+      - name: Fetch the immutable public evidence commits
+        env:
+          EVIDENCE: research/math-fleet/workers/w853/research-notes/asymptotic/order46-complete
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/order46-objects"
+          git init -q "$work"
+          git -C "$work" remote add origin https://github.com/tharunekam/math-work.git
+          git -C "$work" config remote.origin.promisor true
+          git -C "$work" config remote.origin.partialclonefilter blob:none
+          node -e 'const a=require("./"+process.env.EVIDENCE+"/sources.json").commits; if(!a.length || !a.every(x=>/^[0-9a-f]{40}$/.test(x))) throw Error("invalid source commit"); process.stdout.write(a.join("\n")+"\n")' > "$RUNNER_TEMP/order46-commits"
+          mapfile -t refs < "$RUNNER_TEMP/order46-commits"
+          git -C "$work" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin "${refs[@]}"
+      - name: Reconcile order 46 and regenerate the assigned cases
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          export W853_GIT_DIR="$RUNNER_TEMP/order46-objects/.git"
+          export W853_MASTER="$GITHUB_WORKSPACE/research/math-fleet/workers/w853/research-notes/asymptotic/order46-complete/master"
+          cd "$RUNNER_TEMP/order46-objects"
+          node --version
+          node - <<'NODE' | tee "$RUNNER_TEMP/order46.log"
+          const {execFileSync}=require('node:child_process');
+          const path=require('node:path');
+          const master=process.env.W853_MASTER, receipt=require(path.join(master,'receipt.json'));
+          const cases=[...receipt.finite.filter(x=>x!==34),'high'];
+          const cmd=path.join(master,'ci.js');
+          execFileSync(process.execPath,[cmd],{stdio:'inherit'});
+          for(const [i,L] of cases.entries()) if(i%8===Number(process.env.GROUP)) {
+            console.log('Replaying original case', L);
+            execFileSync(process.execPath,[cmd,'--shard',String(L)],{stdio:'inherit'});
+          }
+          NODE
+      - name: Preserve original checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order46-originals-${{ matrix.group }}
+          path: ${{ runner.temp }}/order46.log

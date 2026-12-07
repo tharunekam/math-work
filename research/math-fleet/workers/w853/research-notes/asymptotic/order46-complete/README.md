@@ -1,0 +1,7 @@
+# Complete order 46
+
+The natural band assignment is the unique minimizer of the zero-diagonal Toeplitz permanent in order 46. The zero-energy permutation is the identity. Fifty-five finite certificates cover all even energies from 2 through 110, and the calibrated capacity bound covers every remaining energy from 112. The 119622220865480194561963161495657715064383733760000000000 assignments therefore consist of the identity and 119622220865480194561963161495657715064383733759999999999 strict competitors.
+
+The last two cases use 66 stock fragments from 283 new reference choices and 597 older donors. In energy 32, the new constraints leave 1,752 candidate indices and the donors leave 10,281. In energy 34 the corresponding counts are 262 and 1,479. Both intersections are empty. The original matrix comparisons, complete graph reductions and the two independent energy-population calculations are retained. Run `node master/ci.js` from the repository for ordinary reconciliation or `node master/ci.js --full-inputs` for full regeneration. From outside a populated repository set W853_GIT_DIR to its Git directory. The workflow fetches the exact public evidence commits from sources.json.
+
+This is a finite mathematical certificate for the minimization clause of the registered conjecture. Orders 30 through 45 and the all-orders Lean submission remain outstanding. The separate prime congruence has already been proved in the registered reduction.
