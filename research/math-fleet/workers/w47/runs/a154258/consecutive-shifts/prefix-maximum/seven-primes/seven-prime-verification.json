@@ -1,0 +1,267 @@
+{
+  "problem": "Sun A154258",
+  "scope": "Seven-prime supporting result",
+  "native": {
+    "working_repository": "tharunekam/math-work",
+    "source_revision": "2d5c1ff2e0eb08bbe94023300dd006dc73916fb7",
+    "classification_revision": "ae39e634b051c1a414899c2bbb211152b308ee37",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "compile_command": "g++ -O3 -std=c++20 -Wall -Wextra -o strong sharp_prime_windows.cpp",
+    "native_command": "./strong",
+    "exit_status": 0,
+    "source_sha256": "8535c80bcf2ffefd35654c76c98bd841de3718ad581c5e190cc0e0dc52de08c6",
+    "native_stdout": "width=128 anchor_parity=0 maximal_masks=187 winning_configurations=9 nodes=2996065\nq=3 anchors -94 -46 -40 -4 -2 0 2\nq=5 anchors -58 -42 -36 -30 -10 -4 2\nq=3 anchors -84 -50 -40 -36 -10 -4 2\nq=3 anchors -82 -50 -42 -36 -10 -4 2\nq=5 anchors -84 -52 -46 -40 -10 -4 2\nq=3 anchors -88 -56 -48 -42 -10 -4 2\nq=5 anchors -56 -40 -34 -28 -8 -2 4\nq=3 anchors -80 -48 -40 -34 -8 -2 4\nq=3 anchors -86 -54 -46 -40 -8 -2 4\nanchor_tuples=9 prime_realizations=0\nwidth=128 anchor_parity=1 maximal_masks=188 winning_configurations=4 nodes=3005909\nq=3 anchors -79 -47 -39 -33 -7 -1 5\nq=5 anchors -57 -41 -35 -29 -9 -3 3\nq=3 anchors -81 -49 -41 -35 -9 -3 3\nq=3 anchors -87 -55 -47 -41 -9 -3 3\nanchor_tuples=4 prime_realizations=0\nmaximum=127 on [7,133]\nwidth=127 anchor_parity=0 maximal_masks=186 winning_configurations=16 nodes=3006879\nq=3 anchors -96 -46 -40 -4 -2 0 2\nq=3 anchors -94 -46 -40 -4 -2 0 2\nq=3 anchors -78 -44 -30 -12 0 2 52\nq=3 anchors -76 -56 -44 -38 -12 -2 2\nq=5 anchors -58 -42 -36 -30 -10 -4 2\nq=3 anchors -84 -50 -40 -36 -10 -4 2\nq=3 anchors -82 -50 -42 -36 -10 -4 2\nq=5 anchors -84 -52 -46 -40 -10 -4 2\nq=5 anchors -76 -52 -46 -40 -10 -4 2\nq=3 anchors -104 -66 -52 -40 -10 -4 2\nq=3 anchors -88 -56 -48 -42 -10 -4 2\nq=5 anchors -44 -38 -32 -6 -2 0 64\nq=3 anchors -78 -46 -38 -32 -6 0 6\nq=5 anchors -56 -40 -34 -28 -8 -2 4\nq=3 anchors -80 -48 -40 -34 -8 -2 4\nq=3 anchors -86 -54 -46 -40 -8 -2 4\nanchor_tuples=16 prime_realizations=1\nwidth=127 anchor_parity=1 maximal_masks=186 winning_configurations=9 nodes=3022099\nq=3 anchors -93 -45 -39 -3 -1 1 3\nq=5 anchors -55 -39 -33 -27 -7 -1 5\nq=3 anchors -79 -47 -39 -33 -7 -1 5\nq=3 anchors -85 -53 -45 -39 -7 -1 5\nq=5 anchors -57 -41 -35 -29 -9 -3 3\nq=3 anchors -83 -49 -39 -35 -9 -3 3\nq=3 anchors -81 -49 -41 -35 -9 -3 3\nq=5 anchors -83 -51 -45 -39 -9 -3 3\nq=3 anchors -87 -55 -47 -41 -9 -3 3\nanchor_tuples=9 prime_realizations=0\neven_start_maximum=126 on [8,133]\n",
+    "native_stdout_sha256": "0c78b7533c94a574b519439bbc276fbfef66c7358223ede32e8bd6a41e2d8d78",
+    "python_classification_output_sha256": "9ad31c896dfaefe2d73e87e530aa15e979a1c89495be9c56dfae469427716736",
+    "finite_enumerations": {
+      "width128-even.json": "ae653859af2e7d63a156557fb52be4472a7be00a81d56ff85c8efe74101e6991",
+      "width128-odd.json": "d322d20b7095da6937f63539f8fb5c7c03a84dd3cca789435c4ca31852f556d9",
+      "width127-even.json": "24df66f36c408ef8f2a8d4284ae6771c4ea1c99a56447268ba866c542a2abd84",
+      "width127-odd.json": "623cf463e9b2427088b233a0cdfb7172d259ffde439373b30856500525f96a9e"
+    }
+  },
+  "stock_kernel": {
+    "base_commit": "ee37bf4dc60a08f46bbc2c8c9d742bf8d767752a",
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "modules": [
+      {
+        "file": "RectangleArithmetic.lean",
+        "blob": "23431a67b9e260385fc459ffd71d56b9d8fd58af",
+        "command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "RectangleArithmetic.olean",
+          "RectangleArithmetic.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "source_sha256": "e2a18d658e426f4eb41965fa77e7b268f1d4a776f444deed1f842b814d573cbf",
+        "olean_sha256": "73e18398636519cb75fddda6df9c22b4d6b6c497331197b7d874bbe0b47c162e"
+      },
+      {
+        "file": "QuartetCore.lean",
+        "blob": "5443be27d2a3a85a17a1cc45f5d422dbb611d4fd",
+        "command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "QuartetCore.olean",
+          "QuartetCore.lean"
+        ],
+        "exit": 0,
+        "stdout": "'SunA154258.QuartetCore.lower_gap' depends on axioms: [propext, Quot.sound]\n'SunA154258.QuartetCore.square_split' depends on axioms: [propext, Quot.sound]\n",
+        "source_sha256": "24f335847cbc087891d25ddff8fdc54aad1abcc17cec1f1a054300aaac95b8bc",
+        "olean_sha256": "7a1427641e4ce422e6279b0b2e01ac5a3d4f8a0dbc5694033072825411f11aab"
+      },
+      {
+        "file": "ShiftDigits.lean",
+        "blob": "2d9abd947626b5845ca7b0d57e2ebd6b738fb015",
+        "command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "ShiftDigits.olean",
+          "ShiftDigits.lean"
+        ],
+        "exit": 0,
+        "stdout": "'SunA154258.ConsecutiveShifts.padded_input' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.even_fib_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "source_sha256": "69f335c829b1a0f433212ffd8b195148e24e3c301cfd393c3d9e44708864ca11",
+        "olean_sha256": "664ceef2f687535a3ce22d26ccbcc34128203e5f0f7f2d6eb8f850d87dda1b93"
+      },
+      {
+        "file": "ExplicitWindows.lean",
+        "blob": "ab00dcf56d2b96b9b9b2b7a6cb2e0a3fd67b1dfe",
+        "command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "ExplicitWindows.olean",
+          "ExplicitWindows.lean"
+        ],
+        "exit": 0,
+        "stdout": "'SunA154258.ConsecutiveShifts.Windows.cover17' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.Windows.cover16' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.Windows.cover46' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.Windows.cover45' depends on axioms: [propext, Quot.sound]\n",
+        "source_sha256": "d7dbbf5458c6867db208e2de83c8baae8db9e5421b32f129b43d76e2d2a27bb9",
+        "olean_sha256": "c75802af4b066ae7b67c960bc0031d07a93284203dbd643a2260aa3c129c7cda"
+      },
+      {
+        "file": "SevenPrimeWindows.lean",
+        "blob": "44c47ca5d3671253c9a990349040b0c05c36f3b8",
+        "command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "SevenPrimeWindows.olean",
+          "SevenPrimeWindows.lean"
+        ],
+        "exit": 0,
+        "stdout": "'SunA154258.ConsecutiveShifts.SevenPrimeWindows.actual127' depends on axioms: [propext, Quot.sound]\n",
+        "source_sha256": "bd9085d6de4a7020de05b6495c07df7bbf0c53ceb9896dcbfb8abb31c7dbc6e3",
+        "olean_sha256": "ae999bcb76aae653b95df90d45e3d05a62dd3613815c72ab3918c087d3da6e7f"
+      }
+    ],
+    "exit": 0,
+    "invocation_environment": {
+      "working_directory": "/tmp/w47-sharp-recovery/exact",
+      "LEAN_PATH": "/tmp/w47-sharp-recovery/exact",
+      "MALLOC_ARENA_MAX": "1"
+    },
+    "primality_aware_standalone_replay_commit": "0a5b9434ecb144abd04ac1779cb726f36057774c",
+    "modules_verified_by_exact_replay": 5,
+    "additional_checks": [
+      {
+        "source_sha256": "29163c1ff5a7e33a86652e6d1e7bcf77a84f79e444b312a71f7e1b1ebc255f9a",
+        "source_git_blob": "1c88f223edf2d3c1acf8b10926a16ca7c44d71a8",
+        "file": "ArithmeticCore.lean",
+        "replay_command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "ArithmeticCore.olean",
+          "ArithmeticCore.lean"
+        ],
+        "working_directory": "/tmp/w47-sharp-recovery",
+        "replay_dependency_search_path": [
+          "/tmp/w47-sharp-recovery",
+          "/tmp/w47-sharp-recovery/exact",
+          "/tmp/w47-sharp-recovery"
+        ],
+        "stdout": "'SunA154258.ConsecutiveShifts.PrimeObstructions.all_base_restrictions' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0,
+        "object_sha256": "7cc24d9cc21c5b20841a48ab03d88659da6a10ee26f1184339e58220b1a4aad9"
+      },
+      {
+        "source_sha256": "c664ec281cbdfa8eee83796c0ca93fc471a07e3fd0a2f6138124b656479a6bac",
+        "source_git_blob": "d52368eff2d40520fa4c5ac8ec616a681af7931c",
+        "file": "PrimeObstructions.lean",
+        "replay_command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "PrimeObstructions.olean",
+          "PrimeObstructions.lean"
+        ],
+        "working_directory": "/tmp/w47-sharp-recovery/fast-prime",
+        "replay_dependency_search_path": [
+          "/tmp/w47-sharp-recovery/fast-prime",
+          "/tmp/w47-sharp-recovery/exact",
+          "/tmp/w47-sharp-recovery"
+        ],
+        "stdout": "'SunA154258.ConsecutiveShifts.PrimeObstructions.only_surviving_pattern' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.PrimeObstructions.prime_block' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.PrimeObstructions.all_base_restrictions' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0,
+        "object_sha256": "558043f9ea3eb7e3ed84c607146a1020963dcac0ffc1ed65552195e183bd1981",
+        "actual_command": [
+          "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "PrimeObstructions.olean",
+          "PrimeObstructions.lean"
+        ],
+        "actual_environment": {
+          "LEAN_PATH": ".:/tmp/w47-sharp-recovery",
+          "MALLOC_ARENA_MAX": "1",
+          "LD_LIBRARY_PATH": "/tmp/w47-sieve-native/runtime:/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/lib"
+        }
+      },
+      {
+        "source_sha256": "eb51fcb244f41ac252568028d32bdc5f88fee2f96a5eb8dee5da6588425ae0ce",
+        "source_git_blob": "e1eb31450f22f32450b3f2bd7fa56724f94245dd",
+        "file": "CheckedCandidates.lean",
+        "replay_command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "CheckedCandidates.olean",
+          "CheckedCandidates.lean"
+        ],
+        "working_directory": "/tmp/w47-sharp-recovery/modules",
+        "replay_dependency_search_path": [
+          "/tmp/w47-sharp-recovery/modules",
+          "/tmp/w47-sharp-recovery/exact",
+          "/tmp/w47-sharp-recovery"
+        ],
+        "stdout": "'SunA154258.ConsecutiveShifts.CheckedCandidates.only_candidate' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0,
+        "object_sha256": "000a9aa51d84ebe988907e11f65ebbebf2aefda63cd2483c6efa402dead8874c",
+        "actual_command": [
+          "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "CheckedCandidates.olean",
+          "CheckedCandidates.lean"
+        ],
+        "actual_environment": {
+          "LEAN_PATH": ".:/tmp/w47-sharp-recovery",
+          "MALLOC_ARENA_MAX": "1"
+        }
+      }
+    ]
+  },
+  "python_replay": {
+    "exit": 0,
+    "checker_revision": "705fc88874ba4ede3c5e4145252bec86af8c4678",
+    "corrected_checker": {
+      "source_sha256": "215d107b10d40d0fcaf5f28b60b5c52d0195c79aa6cd1adca2d68b5a4b446326",
+      "source_git_blob": "c66926e0d03b734b2f2c49d6a85999dee471ffb0"
+    },
+    "command": "python classify_prime_covers.py width126-even.json width126-odd.json width125-odd.json width127-even.json width127-odd.json width128-even.json width128-odd.json",
+    "stdout_sha256": "22417f143fdc94444bd8c6c82575b892df2d1eedf1b68f004d76d6bb29e18c65",
+    "case_counts": [
+      [
+        125,
+        1,
+        29
+      ],
+      [
+        126,
+        0,
+        27
+      ],
+      [
+        126,
+        1,
+        18
+      ],
+      [
+        127,
+        0,
+        16
+      ],
+      [
+        127,
+        1,
+        9
+      ],
+      [
+        128,
+        0,
+        9
+      ],
+      [
+        128,
+        1,
+        4
+      ]
+    ]
+  }
+}
