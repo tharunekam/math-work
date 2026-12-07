@@ -1,0 +1,53 @@
+name: W51 ordinary kernel for infinite western separation
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation/*.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation/kernel-manifest.json'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation/kernel-check.py'
+      - '.github/workflows/w51-period-separation.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/isolated-phase-occupancy
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+          persist-credentials: false
+      - name: Verify the exact official upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
+          curl -fsSL --retry 3 --max-time 480 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/release.tar.zst"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$RUNNER_TEMP/release.tar.zst" | sha256sum --strict --check
+          tar --zstd -xf "$RUNNER_TEMP/release.tar.zst" -C "$RUNNER_TEMP"
+          rm -- "$RUNNER_TEMP/release.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Reproduce scalar and packed physical first witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          node 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation/audit.mjs' > receipt/finite-replay.json
+          cmp 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation/finite-replay.json' receipt/finite-replay.json
+      - name: Compile seven pinned modules and check all 37 original axiom reports
+        run: python3 -I 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation/kernel-check.py' . 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-separation' receipt
+      - name: Preserve original archives and streams on every outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-period-separation-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
