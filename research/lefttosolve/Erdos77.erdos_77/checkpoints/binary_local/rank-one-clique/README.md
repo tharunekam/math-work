@@ -8,4 +8,6 @@ For Paley17 the kernel checks the integer Gram matrix of the order-18 symmetric 
 
 For a graph of order $n$ with zero signed row sums and a bordered signed table whose Gram matrix is $nI$, the same argument gives $16t(E-e)\le n(n+t^2)$ for every nonnegative integer $t$. Here $E$ is the edge count and $e$ counts errors of any width-one approximation over any field.
 
-The manifest records all 19 source modules, their Git blobs and SHA-256 hashes, and 48 named axiom audits. The original raw logs and receipts for the seven new modules are adjacent to their sources. To reproduce the proof, run `python verify.py` with stock Lean 4.33.1 on PATH. The result concerns this finite graph and gives no value for the unrestricted normalized diagonal Ramsey limit.
+The final bridge derives the signed row sums and the entire Gram identity directly when $n=4b+1$, every vertex has degree $2b$, and two distinct vertices have $b-1$ or $b$ common neighbors according as they are adjacent or nonadjacent. This uses only elementary graph counts.
+
+The manifest records all 21 source modules, their Git blobs and SHA-256 hashes, and 53 named axiom audits. The original raw logs and receipts for the nine new modules are adjacent to their sources. To reproduce the proof, run `python verify.py` with stock Lean 4.33.1 on PATH. The result concerns this finite graph and gives no value for the unrestricted normalized diagonal Ramsey limit.
