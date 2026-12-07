@@ -124,5 +124,18 @@ function census(s3) {
   }
   return {s3,top,valid,highMiddleRows:rows.length,maxY,maxR,maxS,roots,stats};
 }
-const s3=Number(process.argv[2] ?? 8);
-console.log(JSON.stringify(census(s3)));
+if (process.argv[2] === '--top-through-31') {
+  const rows=[];
+  for (let s3=1;s3<=31;s3++) for (const [r4,top] of [[8,8],[400,2],[8000,8]]) {
+    for (const [lower,e] of downward(5*s3*s3,top)) {
+      if ((-4*e)%(20*r4)!==0) continue;
+      const r2=-4*e/r4;
+      rows.push({s3,r4,r2,lower,e,correctParity:
+        Math.abs(r2/4)%2===(r4===8 ? 1 : 0)});
+    }
+  }
+  console.log(JSON.stringify(rows));
+} else {
+  const s3=Number(process.argv[2] ?? 8);
+  console.log(JSON.stringify(census(s3)));
+}
