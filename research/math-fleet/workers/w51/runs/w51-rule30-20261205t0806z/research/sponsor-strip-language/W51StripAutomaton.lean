@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! A deterministic six-cell observer. Each row records a set of eastern
 strips, its two successor states, and an integer weight for counting words.
