@@ -1,0 +1,13 @@
+# Independent selectors on the physical target 22526
+
+Let I and J be disjoint independent sets. Write A=w(I), B=w(J) and d(j)=w(I∩N(j)) for nonnegative normalized original weights. For any t>0 the following closed linear conditions suffice for an unordered sparse half of cost ≤1/50:
+
+    A+B ≥ 1/2,        A − 50 t² d(j) ≥ 1/2 − 2t  for all j in J.
+
+If A≥1/2 a half fits in I at zero cost. Otherwise fill I and take the remaining r=1/2−A from J. The half respects the capacities by the first inequality. Write D=max d(j) over J. Its unordered energy is at most rD. The second condition gives r/t+50tD≤2, hence rD≤1/50 by the arithmetic–geometric mean inequality. All hypotheses and weights here refer to the actual graph and allow zero coordinates.
+
+There are 263 original normalized extreme rays in the 12-site capacity polytope with independent mass ≤2/5. The registered 294 choices of (I,J,t) simultaneously certify the complete convex hull of the rays named by each choice, since their hypotheses are linear. Every ray occurs. At least 117 of these separate hulls have affine dimension 11. Four of the largest choices each cover 110 rays. For example I={1,2,9,14}, J={7,12}, t=1/10 works whenever w(I∪J)≥1/2 and w(I)≥3/10+max(w(2),w(14))/2. The result also applies to every weighting elsewhere in each defined polyhedral region, irrespective of its position relative to the listed rays. This is a partial full-dimensional certificate on target 22526. An arbitrary point of the capacity polytope can lie outside the union even when every vertex belongs to it. Each of the twenty source supports registered in fac3f2948069027986bc474cb595024fb0adf7b2 inherits the certificate whenever the weights pushed onto the target satisfy a listed region.
+
+A stronger general selector permits two price levels. Choose H⊆J and 0≤λ≤1 with w(H)≥λr. Fill at least λr from H, filling from its least expensive sites first, and the rest from J. The cost is at most r[λD_H+(1−λ)D_J]. It is enough to impose A−50t²[λd(h)+(1−λ)d(j)]≥1/2−2t for every h∈H,j∈J. Those guards and the capacity constraints are rational halfspaces when t and λ are rational. This variant gives a finite linear search strategy for the remaining weights.
+
+The replay reconstructs the physical graph from its canonical formula, independently verifies each integer guard at every listed ray, checks the physical sets are independent, then certifies full dimension over the prime field of order 1,000,003. The original extreme-ray generator and domain calculation are registered at 90d006ee46bbf025ac10c04efd5c2e96001763c8 in ../minimal-capacity-triangles. The JSON uses local masks over the twelve physical sites listed in the file. Run node replay-physical-regions.mjs.
