@@ -141,5 +141,6 @@ def verify_fiber(j):
         print(f'{j:+d}, class {i}: remaining authoritative unit cases {sorted(rhs)}')
     print(f'{j:+d}: all {len(models)} nonneutral classes verified')
 
-for midpoint in [-267,-269,269]:
-    verify_fiber(midpoint)
+if __name__=='__main__':
+    for midpoint in [-267,-269,269]:
+        verify_fiber(midpoint)
