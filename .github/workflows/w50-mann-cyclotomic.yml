@@ -62,7 +62,7 @@ jobs:
           export LEAN_PATH="$PWD:$LEAN_PATH"
           sha256sum Mann*.lean ThirtyStar*.lean CyclotomicIntegralTransfer.lean ThreePrime*.lean | tee source-sha256.txt
           : > kernel.log
-          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannCoarsen MannFourSlots MannFourTerms ThreePrimeTorsion ThreePrimeLastOrder MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact ThreePrimeRawArm ThreePrimeMirror ThreePrimeUniversalArms ThreePrimeIntegralArms ThreePrimeIntrinsicStar ThreePrimeTriangleFirst; do
+          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannCoarsen MannFourSlots MannFourTerms ThreePrimeTorsion ThreePrimeLastOrder MannMirror MannThreeFibers MannReflection MannSectorStar CyclotomicIntegralTransfer ThirtyStarSieve ThirtyStarSplit ThirtyStarAngles MannStarFinal ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeSpecialization ThreePrimePhysicalContact ThreePrimeRawArm ThreePrimeMirror ThreePrimeUniversalArms ThreePrimeIntegralArms ThreePrimeIntrinsicStar ThreePrimeTriangleFirst ThreePrimeTriangleEnd; do
             lean -j1 -o "$M.olean" "$M.lean" > "$M.log" 2>&1 || { cat "$M.log" | tee -a kernel.log; exit 1; }
             cat "$M.log" | tee -a kernel.log
           done
