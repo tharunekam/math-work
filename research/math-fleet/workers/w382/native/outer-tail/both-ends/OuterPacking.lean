@@ -55,7 +55,9 @@ theorem packing_sound {s : Nat → Bool} {on : Nat} (free : Free s 90) (held : K
       have eq := same_masks 0 90 sub (Nat.le_antisymm le reverse)
       have bit := congrArg (fun w : Nat => w.testBit j) eq
       have erased : (sites r).contains j = true := List.contains_iff_mem.mpr mem
-      simpa only [Extrema.mask_testBit _ 0 90 j inside,Nat.zero_add,holes,without,erased,allowed,off] using bit
+      have mismatch : false = true := by
+        simpa only [Extrema.mask_testBit _ 0 90 j inside,Nat.zero_add,holes,without,erased,allowed,off] using bit
+      exact Bool.noConfusion mismatch
     simp only [List.length_cons]
     omega
 
