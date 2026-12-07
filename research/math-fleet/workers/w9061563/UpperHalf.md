@@ -50,3 +50,11 @@ $$
 The last inequality uses $r/(r+1)\ge3/4$. Thus $(r+1)s-T_S\le rm+(r+1)$.
 
 An empty suffix has weighted size zero. Combining the worst terminal loss and all deletion losses gives the explicit constant stated above. This proves the upper-half estimate. The lower-half hypothesis in the parent reduction is a separate open step.
+
+## Dependence on the arity
+
+The unrestricted estimate cannot hold with $C_r\le Kr$ for a single absolute $K$. This also explains why the proof counts small indices separately.
+
+Choose any $k$ distinct primes $p_1,\ldots,p_k$. Let $P_0=1$, $P_i=p_1\cdots p_i$, and $L=P_k$. The Chinese remainder theorem gives arbitrarily large $r$ satisfying $r\equiv -P_{i-1}\pmod{p_i}$ for every $i$. Take $r>2L$ and set $m=1$ and $a_i=r-L+P_{i-1}$. These $k$ distinct points lie in $((r+1)/2,r]$. For each $i$, $p_i$ divides $a_i$, whereas every $a_j$ with $j>i$ is congruent to $r$ modulo $p_i$. A sum of $r$ such larger elements is congruent to $r^2\ne0\pmod{p_i}$. It cannot be divisible by $a_i$.
+
+Here $T=0$ and $|U|=k$, so $C_r\ge (r+1)k-r$. Because $k$ is arbitrary, $C_r/r$ is unbounded along a sequence of arities in the unrestricted formulation. For a concrete instance inside the catalog's stated range, take $r=649$, $m=1$, and $U=\{440,441,445,469\}$, using primes $2,3,5,7$. This forces $C_{649}\ge1951$.
