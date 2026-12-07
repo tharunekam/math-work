@@ -15,7 +15,7 @@ def plus : List Int → List Int → List Int
   | u, [] => u
   | a::u, b::v => (a+b)::plus u v
 
-private theorem plus_len (u v : List Int) (h : u.length=v.length) :
+theorem plus_len (u v : List Int) (h : u.length=v.length) :
     (plus u v).length=u.length := by
   induction u generalizing v with
   | nil => cases v <;> simp_all [plus]
@@ -25,7 +25,7 @@ private theorem plus_len (u v : List Int) (h : u.length=v.length) :
     | cons b v => simp only [List.length_cons,Nat.succ.injEq] at h
                   simp [plus,ih v h]
 
-private theorem plus_val (u v : List Int) (h : u.length=v.length) (x y : Int) :
+theorem plus_val (u v : List Int) (h : u.length=v.length) (x y : Int) :
     value (plus u v) x y = value u x y+value v x y := by
   induction u generalizing v with
   | nil => cases v <;> simp_all [plus,value]
@@ -37,16 +37,16 @@ private theorem plus_val (u v : List Int) (h : u.length=v.length) (x y : Int) :
       simp only [plus,value,plus_len u v h,ih v h,←h,Int.add_mul,Int.mul_add]
       ac_rfl
 
-private theorem pad (u : List Int) (x y : Int) :
+theorem pad (u : List Int) (x y : Int) :
     value (u++[0]) x y=y*value u x y := by
   induction u with
   | nil => simp [value]
   | cons a u ih =>
     simp only [List.cons_append,value,List.length_append,List.length_cons,List.length_nil,
-      Nat.zero_add,Nat.add_zero,Int.pow_succ,ih,Int.mul_add]
+      Nat.zero_add,Int.pow_succ,ih,Int.mul_add]
     ac_rfl
 
-private theorem scale (u : List Int) (c x y : Int) :
+theorem scale (u : List Int) (c x y : Int) :
     value (u.map (fun a => c*a)) x y=c*value u x y := by
   induction u with
   | nil => simp [value]
@@ -99,7 +99,7 @@ theorem identity (u : List Int) (x y : Int) :
     rw [plus_val _ _ (by simp [bin_len,transform_len]),scale,bin_val]
     simp [value,ih]
 
-private theorem nonnegative (u : List Int) (x y : Int) (hx : 0≤x) (hy : 0≤y)
+theorem nonnegative (u : List Int) (x y : Int) (hx : 0≤x) (hy : 0≤y)
     (coeff : ∀a∈u,0≤a) : 0≤value u x y := by
   induction u with
   | nil => exact Int.le_refl _
