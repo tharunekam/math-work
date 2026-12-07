@@ -1,0 +1,7 @@
+# Verifying the additive constant at slope seven
+
+The proposed theorem improves the sponsor's published necessary constant from 9 to 21. Both observations use its original `Rule30PeriodTwoMass.GWord`, including the pair of even-time checks. The concrete witness has 27,214 black sites. Its even and odd lengths are 190,518 and 190,519. Both lengths and the first failed test are computed from the physical trace. The user's general center-column conjecture and the existence of any slope-seven mass floor remain open.
+
+The sponsor's public lemmas propagate an arbitrary successful base word and count its weight. The finite sample bridge appends two new theorems after the unmodified sponsor module, so its existing private light-cone proofs stay in their defining module. The original blob and the exact extended blob are recorded separately. The remaining ten modules are ordinary independent imports. The calculation uses 42 active lanes, a 16-bit physical prefix, and 186 kernel evaluations of at most 1,024 ticks each. Eight verified segment endpoints compose to the exact sampled row.
+
+The source is ready for stock Lean 4.35.0 verification, at compiler `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. Acceptance requires all 12 sponsor modules, all 10 new modules, clean diagnostics, nonempty objects and all 18 exact new axiom reports, each using standard axioms. This is a worker research contribution to the Rule 30 analysis; the single-seed prize theorem is still pending.
