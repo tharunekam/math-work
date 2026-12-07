@@ -1,0 +1,1 @@
+At order 48 and exact energy 54 the full original variance domain is [0,682089] in millionths. Run `node run.js --full-inputs` to regenerate the original numerical inputs, exact all-label row moments, reflection-paired site intervals, signed-sector prices and each terminal rational bound. See scope.json and ledger.json for the precise coverage and thresholds.

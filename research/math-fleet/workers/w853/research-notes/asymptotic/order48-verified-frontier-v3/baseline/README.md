@@ -1,0 +1,1 @@
+At order 48 each positive even energy through 28 and each positive even energy from 94 upward has been verified strictly against the natural value. The 32 even energies 30,…,92 remain open in this checkpoint. Each component directory has its own executable Node entry. `node run.js --full` runs every component in sequence.
