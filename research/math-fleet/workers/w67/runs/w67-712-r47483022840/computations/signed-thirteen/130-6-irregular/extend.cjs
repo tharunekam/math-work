@@ -1,0 +1,12 @@
+function extend(P,targetE,targetA,Z,lowE=targetE===169?37:38){
+ const {R,H}=P,n=12,N=4096,F=N-1,pc=new Uint8Array(N);for(let m=1;m<N;m++)pc[m]=1+pc[m&(m-1)];const D=R.map(v=>pc[v]),T=[],HS=new Set(H),P0=Array(n).fill(0),SH=Array(n).fill(0),incoming=R.map((_,j)=>R.reduce((s,v,i)=>s+((v>>j&1)<<i),0)),B=R.map((v,i)=>11-D[i]-pc[incoming[i]]);for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++){let m=1<<a|1<<b|1<<c;if(HS.has(m)){for(let i of [a,b,c])SH[i]++;continue;}if([a,b,c].some(i=>pc[R[i]&m]===2))continue;
+ let src=0;for(let i of [a,b,c]){if(R[i]&m)src|=1<<i;P0[i]++;}T.push({m,src});}
+ const oldA=D.reduce((a,b)=>a+b,0),w=Z-H.length,core=T.length,total=targetA-oldA,rhs=66+core-targetE-w,inc=new Uint8Array(N),delta=new Float64Array(N),freq=d=>Math.pow(16,d),base=D.reduce((a,d)=>a+freq(d),0),hist=(targetE===169?['3444455555555','4444444555556']:['3444445555555','4444444455556']).map(s=>[...s].reduce((a,k)=>a+freq(+k),0));
+ for(let m=1;m<N;m++){let b=m&-m,j=31-Math.clz32(b);inc[m]=inc[m^b]+D[j];delta[m]=delta[m^b]+15*freq(D[j]);}
+ const cap=new Int8Array(n),cnt=[0,0,0,0,0];let witness=null;
+ function covers(U,left,limited){if(!U.length)return true;if(!left)return false;let mask=U[0];for(let t=mask;t;t&=t-1){let p=mask^(t&-t),a=p&-p,i=31-Math.clz32(a),j=31-Math.clz32(p^a);if(limited&&(!cap[i]||!cap[j]))continue;let next=[];for(let s of U)if((s&p)!==p)next.push(s);if(limited){cap[i]--;cap[j]--;}let ok=covers(next,left-1,limited);if(limited){cap[i]++;cap[j]++;}if(ok)return true;}return false;}
+ for(let O=0;O<N;O++){let k=pc[O],nI=total-k,cost=rhs-k*(k-1)/2,free=F^O;if(k<3||k>6||nI<0||nI>pc[free]||cost<0||cost>inc[free])continue;let req=T.filter(t=>pc[t.m&O]<2),strong=req.filter(t=>!(t.src&free)).map(t=>t.m);if(!covers(strong,w,false))continue;cnt[0]++;for(let I=free;;I=(I-1)&free){if(pc[I]===nI&&inc[I]===cost&&hist.includes(base+delta[I]+freq(k))){cnt[1]++;let ok=true,smax=0,smin=0;for(let i=0;i<n;i++){let u=O>>i&1,v=I>>i&1,f=pc[I&incoming[i]]+v*D[i]+u*(k-1),ord=P0[i]+11-f,s=ord-SH[i],lo=Math.max(0,Math.ceil((s+D[i]+v-B[i]-(1-u-v)-42)/2));cap[i]=Math.min(w,ord-lowE,Math.floor((s-35)/2));if(cap[i]<lo){ok=false;break;}smax+=cap[i];smin+=lo;}
+ if(ok&&smax>=2*w&&smin<=2*w){cnt[2]++;let unc=[];for(let t of req)if(!(t.src&I))unc.push(t.m);if(covers(unc,w,true)){cnt[3]++;if(!witness)witness={I,O,H,R};}}}if(!I)break;}}
+ return {cnt,witness};
+}
+module.exports=extend;
