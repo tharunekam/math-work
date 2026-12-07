@@ -1,0 +1,129 @@
+name: W853 order 49 energy 44
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order49-energy44.yml'
+permissions:
+  contents: read
+env:
+  PROOF: research/math-fleet/workers/w853/research-notes/asymptotic/order49-native-44
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ddacb4e81ddcc9b99232b0274b618d8a201b983a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/research-notes/asymptotic/order49-native-44
+      - name: Enumerate the permutation graph and assign every surviving word
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "HEAD:$PROOF")" = d67b7703dd87d314014610d613ca00b0cccc9ba2
+          mkdir -p receipts
+          {
+            git rev-parse HEAD
+            node --version
+            node "$PROOF/run.js" prepare work 64 64
+          } | tee receipts/prepare.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order49-energy44-words
+          path: work/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order49-energy44-prepare-log
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 60
+  price:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ddacb4e81ddcc9b99232b0274b618d8a201b983a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/research-notes/asymptotic/order49-native-44
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: order49-energy44-words
+          path: work
+      - name: Price eight disjoint shards and retain unresolved words
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          result=0
+          for (( shard=LANE; shard<64; shard+=8 )); do
+            if node "$PROOF/run.js" shard work "$shard" >"receipts/shard-$shard.log" 2>&1; then
+              echo "complete shard $shard"
+            else
+              code=$?
+              echo "shard $shard returned $code; see receipt"
+              result=1
+            fi
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order49-energy44-states-${{ matrix.lane }}
+          path: work/shard-*.json
+          if-no-files-found: warn
+          retention-days: 60
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order49-energy44-log-${{ matrix.lane }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 60
+  verify:
+    needs: price
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ddacb4e81ddcc9b99232b0274b618d8a201b983a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/research-notes/asymptotic/order49-native-44
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: order49-energy44-words
+          path: work
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: order49-energy44-states-*
+          merge-multiple: true
+          path: work
+      - name: Regenerate the full graph and verify every final inequality
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          {
+            git rev-parse HEAD
+            node --version
+            echo "node $PROOF/run.js check-all work"
+            node "$PROOF/run.js" check-all work
+            echo "exit status 0"
+          } | tee receipts/final.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order49-energy44-combined-replay
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 60
