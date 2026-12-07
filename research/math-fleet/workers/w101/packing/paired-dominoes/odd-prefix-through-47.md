@@ -1,0 +1,9 @@
+# No odd prefix through 47 with just one separated pair
+
+The required dissection uses at least two integral squares. By the signed-balance argument in `odd-prefix.md`, an odd prefix with at most one separated consecutive pair has length $4j-1$. Its exceptions $2j-1,2j,4j-1$ all occupy one square. The two normalized inventories in `odd-prefix-half-grid.md` keep the other labels grouped into $i\times2i$ dominoes for $1\le i<2j$, $i\ne j$.
+
+The original complete atlas of square tilings by at most ten distinct dominoes of scales through 32 is attached to commit blob `157ca2f633da9fca8ec8daba708fb55d72213e76`. Its six masks have orders nine and ten. Thus every ordinary board needs at least nine dominoes. With at most 22 ordinary dominoes through $j=12$, there can be only one or two ordinary boards alongside the exceptional one. For every subset of the ordinary inventory the replay computes its exact area and tests its possible square side and largest piece. If a proposed ordinary board has nine or ten dominoes, its inventory must occur in the complete atlas. The quotient area residue eliminates $j\equiv2,3\pmod4$.
+
+There are no surviving arithmetically compatible partitions for $j=1,4,5,8,9,12$. At $j=12$ the scan considered 18,055 candidate ordinary inventories and 26,324 possible inventories for the exceptional square. Together with the residue classes this excludes every odd prefix through 47 with at most one separated consecutive pair, for any admissible number of squares. Run `node classify-odd-prefix.mjs 12` to replay it. The general physical packing problem is open.
+
+The older paired-prefix atlas excludes two or more boards for even prefixes through 68. For one board the normalized areas $m(m+1)(2m+1)/3$ are strictly between successive squares for every $1\le m\le34$. The JSON includes each area and floor square root, so the one-board portion of the general coalescence observation can also be checked directly.
