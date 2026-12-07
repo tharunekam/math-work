@@ -13,6 +13,7 @@ def sieve(n):
     for p in range(2,math.isqrt(n)+1):
         if s[p]: s[p*p::p]=b'\0'*((n-p*p)//p+1)
     return s
+
 def norm(a):return sum(x*x for x in a)
 def dot(a,b):return sum(x*y for x,y in zip(a,b))
 def mul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])

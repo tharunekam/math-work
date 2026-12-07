@@ -14,3 +14,5 @@ Review of the proof:
 The staged ShellRows.lean contains four algebraic declarations only. Local Lean/lake are absent; no kernel compilation or official root verdict is claimed. The Python replay is implementation-independent from the JS, but was authored by the same worker, not independently human reviewed. The bounded prime choices and test scopes are worker-selected.
 
 Local SHA256 (Python source and Python JSON stdout): bb34a0f11388587917aae2629ba95471e6c0b107d52cbcf8c9874910fd97c079, 83c8c5c5616a883ed0c26da5b2e721ce034a1c6e0a955ea450654ddc885d0e25. The committed JSON was reconstructed from the exact reported Python rows and matching JS fingerprints; digest readback is checked separately.
+
+Readback reconciliation: the committed independent JSON blob exactly matched the local Git hash 53e75901a62ae9c439a5053d07202bea27da0f66. The Python source had one omitted blank line after sieve; restored the exact local source (expected blob 2989b3c501ba1debe6d84cde2abdfd63a2fb1804). This is a whitespace-only repair; the verified Python output is unchanged.
