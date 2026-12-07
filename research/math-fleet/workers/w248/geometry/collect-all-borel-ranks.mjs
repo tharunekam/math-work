@@ -23,7 +23,7 @@ for(let i=idx;i<all.length;i+=num){
  }else r=fullProfile(n,H,outer);
  assert.equal(r.n,n);assert.equal(r.D,D);const mode=H.indexOf(Math.max(...H));assert.equal(r.mode,mode);
  for(let j=1;j<=r.initial;j++){
-  const thresh=Math.max(j<=mode?H[j-1]:0,j>=mode?H[j+1]:0);
+  const thresh=Math.max(j<=mode?H[j-1]:0,j>=mode&&j<D-outer?H[j+1]:0);
   assert.equal(r.need[j],thresh);assert(r.lower[j]>=thresh&&r.lower[j]<=H[j]);
  }
  const totals=r.pure.slice();for(const [a,c,cut,orbit,pairs,hist] of r.charts){

@@ -10,10 +10,10 @@ int main(int argc,char** argv){
  const int n=std::stoi(argv[1]),outer=std::stoi(argv[2]);
  std::string raw;std::getline(std::cin,raw);std::replace(raw.begin(),raw.end(),',',' ');std::istringstream in(raw);
  std::vector<std::uint64_t> H;std::uint64_t v;while(in>>v)H.push_back(v);
- const int D=int(H.size())-1,m=std::max_element(H.begin(),H.end())-H.begin(),initial=D-outer-1;
- if(initial<=0||m>initial)throw std::runtime_error("invalid profile/cutoff");
+ const int D=int(H.size())-1,m=std::max_element(H.begin(),H.end())-H.begin(),boundary=D-outer,initial=boundary-int(m<boundary);
+ if(initial<=0||boundary>D||boundary<1)throw std::runtime_error("invalid profile/cutoff");
  std::vector<std::uint64_t> need(initial+1),lower(initial+1),pure(initial+1);
- for(int j=1;j<=initial;j++)need[j]=std::max(j<=m?H[j-1]:0,j>=m?H[j+1]:0);
+ for(int j=1;j<=initial;j++)need[j]=std::max(j<=m?H[j-1]:0,j>=m&&j<boundary?H[j+1]:0);
  int cut=initial,cnt=0;auto oracle=std::make_unique<Oracle>(n,cut);std::set<int> seen;
  std::cout<<"{\"n\":"<<n<<",\"D\":"<<D<<",\"mode\":"<<m<<",\"outerAlready\":"<<outer<<",\"initial\":"<<initial<<",\"charts\":[";
  auto accept=[&](const Mat& A){

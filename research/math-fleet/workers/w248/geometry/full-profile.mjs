@@ -1,8 +1,8 @@
 import {prepareBorel,markedDirections,finiteDirections} from "./borel-chart-kernel.mjs";
 
 export function fullProfile(n,H,outerAlready=6,progress){
- const D=H.length-1,m=H.indexOf(Math.max(...H)),initial=D-outerAlready-1,need=H.map((_,j)=>{
-  if(j<1||j>initial)return 0;return Math.max(j<=m?H[j-1]:0,j>=m?H[j+1]:0);
+ const D=H.length-1,m=H.indexOf(Math.max(...H)),boundary=D-outerAlready,initial=boundary-Number(m<boundary),need=H.map((_,j)=>{
+  if(j<1||j>initial)return 0;return Math.max(j<=m?H[j-1]:0,j>=m&&j<boundary?H[j+1]:0);
  });
  const lower=Array(initial+1).fill(0),pure=Array(initial+1).fill(0),charts=[],seen=new Set,mod=v=>(v%n+n)%n;
  let cut=initial,oracle=prepareBorel(n,[1,0,0,1],cut),g=oracle.g;
