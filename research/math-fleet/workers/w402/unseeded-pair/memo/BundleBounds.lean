@@ -21,12 +21,12 @@ theorem addEdge_bounded {board : Board} (bounded : Bounded board)
   rcases (adjacent_add board pivotBound targetBound hj).mp edge with
     old | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · have prior := bounded i j hi hj old
-    exact ⟨lt_of_lt_of_le prior.1 (Nat.le_max_left _ _),
-      lt_of_lt_of_le prior.2 (Nat.le_max_left _ _)⟩
-  · exact ⟨lt_of_lt_of_le inside (Nat.le_max_left _ _),
-      lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _)⟩
-  · exact ⟨lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _),
-      lt_of_lt_of_le inside (Nat.le_max_left _ _)⟩
+    exact ⟨Nat.lt_of_lt_of_le prior.1 (Nat.le_max_left _ _),
+      Nat.lt_of_lt_of_le prior.2 (Nat.le_max_left _ _)⟩
+  · exact ⟨Nat.lt_of_lt_of_le inside (Nat.le_max_left _ _),
+      Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _)⟩
+  · exact ⟨Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _),
+      Nat.lt_of_lt_of_le inside (Nat.le_max_left _ _)⟩
 
 def Placement.restrict {V : Type u} {edge : V → V → Prop} {a b : V}
     {before after : Board} (placement : Placement edge a b after)
@@ -34,11 +34,11 @@ def Placement.restrict {V : Type u} {edge : V → V → Prop} {a b : V}
     Placement edge a b before where
   name := placement.name
   injective := fun i j hi hj => placement.injective i j
-    (lt_of_lt_of_le hi extension.1) (lt_of_lt_of_le hj extension.1)
+    (Nat.lt_of_lt_of_le hi extension.1) (Nat.lt_of_lt_of_le hj extension.1)
   first := placement.first
   second := placement.second
   large := large
-  small := extension.1.trans placement.small
+  small := Nat.le_trans extension.1 placement.small
   holds := by
     intro i j hi hj edge
     have limits := bounded i j hi hj edge
