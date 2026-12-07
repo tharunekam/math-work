@@ -121,3 +121,5 @@ if(require.main===module){
   const read=p=>fs.readFileSync(p,"utf8"),args=[JSON.parse(read(patterns)),JSON.parse(read(sol)),read(shapes).trim().split(/\r?\n/).map(JSON.parse)];
   process.stdout.write(JSON.stringify(checkThirdFive(...args,ternaryUpper),null,2)+"\n");
 }
+
+module.exports={rationalPlace};
