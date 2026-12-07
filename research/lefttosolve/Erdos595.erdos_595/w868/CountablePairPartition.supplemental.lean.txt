@@ -1,0 +1,521 @@
+import Mathlib.Data.Set.Countable
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Tactic.Choose
+import Mathlib.SetTheory.Cardinal.Order
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 1500000
+
+namespace W868.TracePrecolouring
+open SimpleGraph
+variable {V : Type*}
+
+/-- Colours are symmetric on ordered endpoint pairs; values on nonedges are irrelevant. -/
+structure Good (G : SimpleGraph V) (c : V → V → ℕ) : Prop where
+  sym : ∀ x y, c x y = c y x
+  noTri : ∀ x y z n, G.Adj x y → G.Adj x z → G.Adj y z →
+    c x y = n → c x z = n → c y z = n → False
+
+def Covered (G : SimpleGraph V) : Prop := ∃ c, Good G c
+
+private noncomputable def firstLayer (P : ℕ → Prop) : ℕ := by
+  classical
+  exact if h : ∃ n, P n then Nat.find h else 0
+
+private theorem firstLayer_spec {P : ℕ → Prop} (h : ∃ n, P n) :
+    P (firstLayer P) := by
+  classical
+  dsimp only [firstLayer]
+  rw [dite_eq_left h]
+  exact Nat.find_spec h
+
+theorem covered_of_layers (G : SimpleGraph V) (L : ℕ → SimpleGraph V)
+    (safe : ∀ n, (L n).CliqueFree 3)
+    (cover : ∀ x y, G.Adj x y → ∃ n, (L n).Adj x y) : Covered G := by
+  let c x y := firstLayer fun n => (L n).Adj x y
+  refine ⟨c, ⟨?_, ?_⟩⟩
+  · intro x y
+    exact congrArg firstLayer (funext fun n => propext ((L n).adj_comm x y))
+  · intro x y z n xy xz yz ax bx cx
+    have h₁ : (L (c x y)).Adj x y := firstLayer_spec (cover x y xy)
+    have h₂ : (L (c x z)).Adj x z := firstLayer_spec (cover x z xz)
+    have h₃ : (L (c y z)).Adj y z := firstLayer_spec (cover y z yz)
+    rw [ax] at h₁
+    rw [bx] at h₂
+    rw [cx] at h₃
+    classical
+    exact safe n {x,y,z} (is3Clique_triple_iff.mpr ⟨h₁,h₂,h₃⟩)
+
+/-- Finite codegree is only required for distinct centres. -/
+def FiniteCommon (M : SimpleGraph V) : Prop :=
+  ∀ x y : V, x ≠ y → {z : V | M.Adj x z ∧ M.Adj y z}.Finite
+
+def Sides (M : SimpleGraph V) (side : V → Bool) : Prop :=
+  ∀ x y : V, M.Adj x y → side x ≠ side y
+
+/-- All preassigned edge colours are retained as natural numbers. -/
+theorem extend (G M : SimpleGraph V) (side : V → Bool) (bip : Sides M side)
+    (fin : FiniteCommon M) (old : Covered G) (d : V → V → ℕ)
+    (dsym : ∀ x y, d x y = d y x) :
+    ∃ c, Good G c ∧ ∀ x y, M.Adj x y → c x y = d x y := by
+  classical
+  obtain ⟨o, ho⟩ := old
+  have bounded (x y : V) : ∃ t : ℕ, ∀ z, x ≠ y → M.Adj x z → M.Adj y z → d x z ≤ t := by
+    by_cases eq : x = y
+    · exact ⟨0, fun _ ne => (ne eq).elim⟩
+    · obtain ⟨t, ht⟩ := ((fin x y eq).image (d x)).bddAbove
+      exact ⟨t, fun z _ hx hy => ht ⟨z, ⟨hx,hy⟩, rfl⟩⟩
+  choose height hheight using bounded
+  let limit x y := max (height x y) (height y x)
+  let c x y := if side x = side y then Nat.pair (o x y) (limit x y) + 1
+    else if M.Adj x y then d x y else 0
+  have csym (x y : V) : c x y = c y x := by
+    by_cases s : side x = side y
+    · simp only [c, ite_eq_left s, ite_eq_left s.symm, limit, ho.sym x y, max_comm (height x y)]
+    · by_cases e : M.Adj x y
+      · simp only [c, ite_eq_right s, ite_eq_right (Ne.symm s), ite_eq_left e, ite_eq_left e.symm, dsym x y]
+      · have f : ¬ M.Adj y x := fun h => e h.symm
+        simp only [c, ite_eq_right s, ite_eq_right (Ne.symm s), ite_eq_right e, ite_eq_right f]
+  have mark (x y : V) (e : M.Adj x y) : c x y = d x y := by
+    simp only [c, ite_eq_right (bip x y e), ite_eq_left e]
+  have mixed (x y z : V) (n : ℕ) (xy : G.Adj x y)
+      (s : side x = side y) (u : side x ≠ side z)
+      (a : c x y = n) (b : c x z = n) (f : c y z = n) : False := by
+    have v : side y ≠ side z := fun h => u (s.trans h)
+    have pos : 0 < n := by rw [← a]; simp [c,s]
+    have mx : M.Adj x z := by
+      by_contra h
+      have : 0 = n := by simpa only [c, ite_eq_right u, ite_eq_right h] using b
+      omega
+    have my : M.Adj y z := by
+      by_contra h
+      have : 0 = n := by simpa only [c, ite_eq_right v, ite_eq_right h] using f
+      omega
+    have value : d x z = n := (mark x z mx).symm.trans b
+    have small := hheight x y z xy.ne mx my
+    have middle : height x y ≤ limit x y := le_max_left _ _
+    have large := Nat.right_le_pair (o x y) (limit x y)
+    have encoded : Nat.pair (o x y) (limit x y) + 1 = n := by simpa only [c,ite_eq_left s] using a
+    omega
+  refine ⟨c, ⟨csym, ?_⟩, mark⟩
+  intro x y z n xy xz yz a b f
+  by_cases s : side x = side y
+  · by_cases u : side x = side z
+    · have v := s.symm.trans u
+      have dec (p q : V) (same : side p = side q) (val : c p q = n) :
+          o p q = (Nat.unpair n.pred).1 := by
+        rw [← val]
+        simp [c, same]
+      exact ho.noTri x y z _ xy xz yz (dec x y s a) (dec x z u b) (dec y z v f)
+    · exact mixed x y z n xy s u a b f
+  · by_cases u : side x = side z
+    · exact mixed x z y n xz u s b a ((csym z y).trans f)
+    · have v : side y = side z := by
+        cases hx : side x <;> cases hy : side y <;> cases hz : side z <;> simp_all
+      exact mixed y z x n yz v (Ne.symm s) f ((csym y x).trans a) ((csym z x).trans b)
+
+private theorem triangleFree_of_sides (M : SimpleGraph V) (side : V → Bool)
+    (bip : Sides M side) : M.CliqueFree 3 := by
+  classical
+  intro t ht
+  obtain ⟨x,y,z,xy,xz,yz,_⟩ := is3Clique_iff.mp ht
+  have a := bip x y xy
+  have b := bip x z xz
+  have c := bip y z yz
+  cases hx : side x <;> cases hy : side y <;> cases hz : side z <;> simp_all
+
+/-- Universal extension is tested only on K4-free supergraphs on the same vertices. -/
+def Universal (M : SimpleGraph V) : Prop :=
+  ∀ (G : SimpleGraph V), M ≤ G → G.CliqueFree 4 → Covered G →
+    ∀ d : V → V → ℕ, (∀ x y, d x y = d y x) →
+      ∃ c, Good G c ∧ ∀ x y, M.Adj x y → c x y = d x y
+
+theorem universal_iff (M : SimpleGraph V) (side : V → Bool) (bip : Sides M side) :
+    Universal M ↔ FiniteCommon M := by
+  classical
+  refine ⟨?_, fun fin G _ _ covered d dsym => extend G M side bip fin covered d dsym⟩
+  intro extAll a b ne
+  by_contra notFin
+  let S : Set V := {w | M.Adj a w ∧ M.Adj b w}
+  have inf : S.Infinite := notFin
+  let seq : ℕ ↪ S := Set.Infinite.natEmbedding S inf
+  let w (n : ℕ) : V := (seq n).val
+  have inject : Function.Injective w := fun _ _ eq => seq.injective (Subtype.ext eq)
+  have left (n : ℕ) : M.Adj a (w n) := (seq n).property.1
+  have right (n : ℕ) : M.Adj b (w n) := (seq n).property.2
+  let lab (x : V) := if x = a ∨ x = b then 0 else Function.invFun w x
+  have zeros : lab a = 0 ∧ lab b = 0 := by simp [lab]
+  have label (n : ℕ) : lab (w n) = n := by
+    have ha := (left n).ne.symm
+    have hb := (right n).ne.symm
+    have no : ¬ (w n = a ∨ w n = b) := fun q => q.elim ha hb
+    simpa only [lab, ite_eq_right no] using Function.leftInverse_invFun inject n
+  let d (x y : V) := lab x + lab y
+  let G := M ⊔ edge a b
+  have bound : M ≤ G := le_sup_left
+  have free := triangleFree_of_sides M side bip
+  have cov : Covered G := by
+    have b2 : (⊥ : SimpleGraph V).CliqueFree 2 := by simp
+    have e3 : (edge a b).CliqueFree 3 := by simpa using b2.sup_edge a b
+    let L (n : ℕ) := if n = 0 then M else edge a b
+    apply covered_of_layers G L
+    · intro n
+      by_cases h : n = 0
+      · simpa only [L,ite_eq_left h] using free
+      · simpa only [L,ite_eq_right h] using e3
+    · intro x y h
+      rcases h with m | e
+      · exact ⟨0, by simpa only [L,ite_eq_left rfl] using m⟩
+      · exact ⟨1, by simpa [L] using e⟩
+  obtain ⟨c,hc,kept⟩ := extAll G bound (free.sup_edge a b) cov d (fun x y => Nat.add_comm _ _)
+  let n := c a b
+  have ab : G.Adj a b := Or.inr ((edge_adj a b a b).2 ⟨Or.inl ⟨rfl,rfl⟩,ne⟩)
+  apply hc.noTri a b (w n) n ab (bound (left n)) (bound (right n)) rfl
+  · rw [kept a _ (left n)]
+    simp [d, zeros.1, label]
+  · rw [kept b _ (right n)]
+    simp [d, zeros.2, label]
+
+end W868.TracePrecolouring
+
+#print axioms W868.TracePrecolouring.covered_of_layers
+#print axioms W868.TracePrecolouring.extend
+#print axioms W868.TracePrecolouring.universal_iff
+
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 2500000
+
+namespace W868.CompletePalette
+open W868.TracePrecolouring
+
+section Pivots
+variable {V : Type*} [LinearOrder V] [WellFoundedLT V] (c : V → V → ℕ)
+
+noncomputable def pivot (y : V) : V → Prop :=
+  wellFounded_lt.fix fun x past => x < y ∧ ∀ z (hz : z < x), past z hz → c z x = c z y
+
+theorem pivot_iff (x y : V) :
+    pivot c y x ↔ x < y ∧ ∀ z, z < x → pivot c y z → c z x = c z y := by
+  exact Iff.of_eq (WellFounded.fix_eq (C := fun _ : V => Prop) wellFounded_lt
+    (fun (t : V) (past : ∀ z, z < t → Prop) =>
+      t < y ∧ ∀ z (hz : z < t), past z hz → c z t = c z y) x)
+
+def diagram (y : V) (n m : ℕ) : Prop :=
+  ∃ i j : V, pivot c y i ∧ pivot c y j ∧ c i y = n ∧ c j y = m ∧ i ≤ j
+
+variable (noTri : ∀ a b d, a < b → b < d → c a b = c a d → c a d = c b d → False)
+
+include noTri in
+theorem pivot_label_inj {y i j : V} (hi : pivot c y i) (hj : pivot c y j)
+    (same : c i y = c j y) : i = j := by
+  rcases lt_trichotomy i j with h | h | h
+  · have e := (pivot_iff c j y).mp hj
+    exact False.elim (noTri i j y h e.1 (e.2 i h hi) same)
+  · exact h
+  · have e := (pivot_iff c i y).mp hi
+    exact False.elim (noTri j i y h e.1 (e.2 j h hj) same.symm)
+
+theorem match_label {x y i : V} (eqd : ∀ a b, diagram c x a b ↔ diagram c y a b)
+    (hi : pivot c x i) : ∃ j, pivot c y j ∧ c j y = c i x := by
+  have d : diagram c x (c i x) (c i x) := ⟨i,i,hi,hi,rfl,rfl,le_rfl⟩
+  obtain ⟨j,_,hj,_,lab,_,_⟩ := (eqd _ _).mp d
+  exact ⟨j,hj,lab⟩
+
+include noTri in
+theorem preserve_order {x y i j i' j' : V}
+    (eqd : ∀ a b, diagram c x a b ↔ diagram c y a b)
+    (hi : pivot c x i) (hj : pivot c x j) (hi' : pivot c y i') (hj' : pivot c y j')
+    (ei : c i x = c i' y) (ej : c j x = c j' y) (ij : i ≤ j) : i' ≤ j' := by
+  have d : diagram c x (c i x) (c j x) := ⟨i,j,hi,hj,rfl,rfl,ij⟩
+  obtain ⟨p,q,hp,hq,ep,eq,pq⟩ := (eqd _ _).mp d
+  have e₁ := pivot_label_inj c noTri hp hi' (ep.trans ei)
+  have e₂ := pivot_label_inj c noTri hq hj' (eq.trans ej)
+  simpa only [e₁,e₂] using pq
+
+include noTri in
+theorem agree_below {x y : V} (eqd : ∀ a b, diagram c x a b ↔ diagram c y a b)
+    (s : V) : s < x → s < y →
+    (pivot c x s ↔ pivot c y s) ∧ (pivot c x s → c s x = c s y) := by
+  refine (wellFounded_lt : WellFounded ((· < ·) : V → V → Prop)).induction
+    (C := fun t => t < x → t < y →
+      (pivot c x t ↔ pivot c y t) ∧ (pivot c x t → c t x = c t y)) s ?_
+  intro s ih sx sy
+  have earlier (z : V) (zs : z < s) := ih z zs (zs.trans sx) (zs.trans sy)
+  have co : pivot c x s ↔ pivot c y s := by
+    rw [pivot_iff c s x, pivot_iff c s y]
+    constructor
+    · rintro ⟨_,acc⟩
+      refine ⟨sy, ?_⟩
+      intro z zs zy
+      have zx := (earlier z zs).1.mpr zy
+      exact (acc z zs zx).trans ((earlier z zs).2 zx)
+    · rintro ⟨_,acc⟩
+      refine ⟨sx, ?_⟩
+      intro z zs zx
+      exact (acc z zs ((earlier z zs).1.mp zx)).trans ((earlier z zs).2 zx).symm
+  refine ⟨co, ?_⟩
+  intro px
+  have py := co.mp px
+  obtain ⟨u,pu,eu⟩ := match_label c eqd px
+  obtain ⟨v,pv,ev⟩ := match_label c (fun a b => (eqd a b).symm) py
+  have su : s ≤ u := le_of_not_gt (by
+    intro us
+    have ux := (earlier u us).1.mpr pu
+    exact us.ne (pivot_label_inj c noTri ux px (((earlier u us).2 ux).trans eu)))
+  have sv : s ≤ v := le_of_not_gt (by
+    intro vs
+    have vy := (earlier v vs).1.mp pv
+    exact vs.ne (pivot_label_inj c noTri vy py (((earlier v vs).2 pv).symm.trans ev)))
+  have us := preserve_order c noTri eqd px pv pu py eu.symm ev sv
+  have e : u = s := le_antisymm us su
+  simpa only [e] using eu.symm
+
+include noTri in
+theorem lower_diagram_diff {x y : V} (xy : x < y) :
+    ¬ ∀ a b, diagram c x a b ↔ diagram c y a b := by
+  intro eqd
+  have earlier (s : V) (sx : s < x) := agree_below c noTri eqd s sx (sx.trans xy)
+  have px : pivot c y x := (pivot_iff c x y).mpr ⟨xy, by
+    intro s sx py
+    exact (earlier s sx).2 ((earlier s sx).1.mpr py)⟩
+  obtain ⟨s,ps,es⟩ := match_label c (fun a b => (eqd a b).symm) px
+  have sx := ((pivot_iff c s x).mp ps).1
+  have p := earlier s sx
+  exact sx.ne (pivot_label_inj c noTri (p.1.mp ps) px ((p.2 ps).symm.trans es))
+
+include noTri in
+theorem encode : Nonempty (V ↪ (ℕ → Bool)) := by
+  classical
+  let tag (y : V) (k : ℕ) := decide (diagram c y k.unpair.1 k.unpair.2)
+  refine ⟨⟨tag, ?_⟩⟩
+  intro y z same
+  have eqd (a b : ℕ) : diagram c y a b ↔ diagram c z a b := by
+    have bits : decide (diagram c y a b) = decide (diagram c z a b) := by
+      simpa only [tag, Nat.unpair_pair] using congrFun same (Nat.pair a b)
+    have h : decide (diagram c y a b) = true ↔ decide (diagram c z a b) = true := by rw [bits]
+    simpa only [decide_eq_true_eq] using h
+  rcases lt_trichotomy y z with yz | yz | yz
+  · exact False.elim (lower_diagram_diff c noTri yz eqd)
+  · exact yz
+  · exact False.elim (lower_diagram_diff c noTri yz (fun a b => (eqd a b).symm))
+end Pivots
+
+theorem complete_covered_iff {V : Type*} :
+    Covered (⊤ : SimpleGraph V) ↔ Nonempty (V ↪ (ℕ → Bool)) := by
+  classical
+  constructor
+  · rintro ⟨c,hc⟩
+    let : LinearOrder V := linearOrderOfSTO WellOrderingRel
+    let : WellFoundedLT V := by
+      have wf : WellFounded ((· < ·) : V → V → Prop) := WellOrderingRel.isWellOrder.wf
+      exact ⟨by solve_by_elim [wf.apply]⟩
+    apply encode c
+    intro a b d ab bd first second
+    exact hc.noTri a b d (c a d) (by simpa using ab.ne) (by simpa using (ab.trans bd).ne)
+      (by simpa using bd.ne) first rfl second.symm
+  · rintro ⟨tag⟩
+    let cut (n : ℕ) : SimpleGraph V := {
+      Adj x y := tag x n ≠ tag y n
+      symm := ⟨fun _ _ h => h.symm⟩
+      loopless := ⟨fun _ h => h rfl⟩ }
+    apply covered_of_layers _ cut
+    · intro n t ht
+      obtain ⟨x,y,z,hxy,hxz,hyz,_⟩ := SimpleGraph.is3Clique_iff.mp ht
+      have two : ∀ a b d : Bool, a ≠ b → a ≠ d → b ≠ d → False := by decide
+      exact two _ _ _ hxy hxz hyz
+    · intro x y xy
+      by_contra none
+      apply xy.ne
+      apply tag.injective
+      funext n
+      by_contra different
+      exact none ⟨n,different⟩
+
+#print axioms W868.CompletePalette.pivot_label_inj
+#print axioms W868.CompletePalette.agree_below
+#print axioms W868.CompletePalette.encode
+#print axioms W868.CompletePalette.complete_covered_iff
+end W868.CompletePalette
+
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 3000000
+
+namespace W868.CountablePairPartition
+open W868.CompletePalette
+section Ordered
+variable {V : Type*} [LinearOrder V] [WellFoundedLT V] (c : V → V → ℕ)
+
+abbrev History (x : V) := {i : V // pivot c x i}
+
+/-- An order-preserving matching of two labelled pivot histories fixes their
+underlying positions. Labels may repeat arbitrarily often. -/
+theorem matching_fixed {x y : V} (R : V → V → Prop)
+    (data : ∀ a b, R a b → pivot c x a ∧ pivot c y b ∧ c a x = c b y)
+    (forth : ∀ a, pivot c x a → ∃ b, R a b)
+    (back : ∀ b, pivot c y b → ∃ a, R a b)
+    (order : ∀ {a b d e}, R a b → R d e → (a < d ↔ b < e))
+    (a b : V) (rel : R a b) : a = b := by
+  revert b
+  refine (wellFounded_lt : WellFounded ((· < ·) : V → V → Prop)).induction
+    (C := fun t => ∀ b, R t b → t = b) a ?_
+  intro a ih b r
+  have info := data a b r
+  rcases lt_trichotomy a b with ab | eq | ba
+  · have py : pivot c y a := (pivot_iff c a y).mpr ⟨ab.trans ((pivot_iff c b y).mp info.2.1).1, by
+      intro z za pz
+      obtain ⟨p,rp⟩ := back z pz
+      have pa := (order rp r).mpr (za.trans ab)
+      have ez := ih p pa z rp
+      subst p
+      exact (((pivot_iff c a x).mp info.1).2 z za (data z z rp).1).trans (data z z rp).2.2⟩
+    obtain ⟨p,rp⟩ := back a py
+    have pa := (order rp r).mpr ab
+    exact False.elim (pa.ne (ih p pa a rp))
+  · exact eq
+  · have px : pivot c x b := (pivot_iff c b x).mpr ⟨ba.trans ((pivot_iff c a x).mp info.1).1, by
+      intro z zb pz
+      obtain ⟨p,rp⟩ := forth z pz
+      have ez := ih z (zb.trans ba) p rp
+      subst p
+      exact (((pivot_iff c b y).mp info.2.1).2 z zb (data z z rp).2.1).trans
+        (data z z rp).2.2.symm⟩
+    obtain ⟨p,rp⟩ := forth b px
+    have pb := (order rp r).mp ba
+    exact False.elim (pb.ne (ih b ba p rp).symm)
+
+theorem matching_endpoints {x y : V} (R : V → V → Prop)
+    (data : ∀ a b, R a b → pivot c x a ∧ pivot c y b ∧ c a x = c b y)
+    (forth : ∀ a, pivot c x a → ∃ b, R a b)
+    (back : ∀ b, pivot c y b → ∃ a, R a b)
+    (order : ∀ {a b d e}, R a b → R d e → (a < d ↔ b < e)) : x = y := by
+  have fixed := matching_fixed c R data forth back @order
+  have both (s : V) : pivot c x s ↔ pivot c y s := by
+    constructor
+    · intro h
+      obtain ⟨b,r⟩ := forth s h
+      simpa only [← fixed s b r] using (data s b r).2.1
+    · intro h
+      obtain ⟨a,r⟩ := back s h
+      simpa only [fixed a s r] using (data a s r).1
+  have lab (s : V) (hs : pivot c x s) : c s x = c s y := by
+    obtain ⟨b,r⟩ := forth s hs
+    simpa only [← fixed s b r] using (data s b r).2.2
+  rcases lt_trichotomy x y with xy | eq | yx
+  · have p : pivot c y x := (pivot_iff c x y).mpr ⟨xy, by
+      intro s _ hy
+      exact lab s ((both s).mpr hy)⟩
+    exact False.elim ((lt_irrefl x) (((pivot_iff c x x).mp ((both x).mpr p)).1))
+  · exact eq
+  · have p : pivot c x y := (pivot_iff c y x).mpr ⟨yx, by
+      intro s _ hx
+      exact (lab s hx).symm⟩
+    exact False.elim ((lt_irrefl y) (((pivot_iff c y y).mp ((both y).mp p)).1))
+
+variable (slot : (x : V) → History c x → ℕ)
+
+def op (x : V) (n m : ℕ) : Prop :=
+  ∃ a b : History c x, slot x a = n ∧ slot x b = m ∧ a.val < b.val
+
+def lp (x : V) (n k : ℕ) : Prop :=
+  ∃ a : History c x, slot x a = n ∧ c a.val x = k
+
+theorem codes_determine (inj : ∀ x, Function.Injective (slot x)) {x y : V}
+    (eqO : ∀ n m, op c slot x n m ↔ op c slot y n m)
+    (eqL : ∀ n k, lp c slot x n k ↔ lp c slot y n k) : x = y := by
+  let R (a b : V) := ∃ (pa : pivot c x a) (pb : pivot c y b), slot x ⟨a,pa⟩ = slot y ⟨b,pb⟩
+  apply matching_endpoints c R
+  · intro a b r
+    obtain ⟨pa,pb,eq⟩ := r
+    have lx : lp c slot x (slot x ⟨a,pa⟩) (c a x) := ⟨⟨a,pa⟩,rfl,rfl⟩
+    obtain ⟨p,sp,col⟩ := (eqL _ _).mp lx
+    have pe : p = ⟨b,pb⟩ := inj y (sp.trans eq)
+    exact ⟨pa,pb,by simpa only [pe] using col.symm⟩
+  · intro a pa
+    have lx : lp c slot x (slot x ⟨a,pa⟩) (c a x) := ⟨⟨a,pa⟩,rfl,rfl⟩
+    obtain ⟨p,sp,_⟩ := (eqL _ _).mp lx
+    exact ⟨p.val,pa,p.property,sp.symm⟩
+  · intro b pb
+    have ly : lp c slot y (slot y ⟨b,pb⟩) (c b y) := ⟨⟨b,pb⟩,rfl,rfl⟩
+    obtain ⟨p,sp,_⟩ := (eqL _ _).mpr ly
+    exact ⟨p.val,p.property,pb,sp⟩
+  · intro a b d e rab rde
+    obtain ⟨pa,pb,sab⟩ := rab
+    obtain ⟨pd,pe,sde⟩ := rde
+    constructor
+    · intro ad
+      have ox : op c slot x (slot x ⟨a,pa⟩) (slot x ⟨d,pd⟩) := ⟨⟨a,pa⟩,⟨d,pd⟩,rfl,rfl,ad⟩
+      obtain ⟨j,k,sj,sk,jk⟩ := (eqO _ _).mp ox
+      have ej : j = ⟨b,pb⟩ := inj y (sj.trans sab)
+      have ek : k = ⟨e,pe⟩ := inj y (sk.trans sde)
+      simpa only [ej,ek] using jk
+    · intro be
+      have oy : op c slot y (slot y ⟨b,pb⟩) (slot y ⟨e,pe⟩) := ⟨⟨b,pb⟩,⟨e,pe⟩,rfl,rfl,be⟩
+      obtain ⟨j,k,sj,sk,jk⟩ := (eqO _ _).mpr oy
+      have ej : j = ⟨a,pa⟩ := inj x (sj.trans sab.symm)
+      have ek : k = ⟨d,pd⟩ := inj x (sk.trans sde.symm)
+      simpa only [ej,ek] using jk
+
+theorem encode_countable_histories (small : ∀ x, Countable (History c x)) :
+    Nonempty (V ↪ (ℕ → Bool)) := by
+  classical
+  have existsSlot (x : V) : ∃ f : History c x → ℕ, Function.Injective f := by
+    let : Countable (History c x) := small x
+    exact exists_injective_nat _
+  choose sl isl using existsSlot
+  let test (x : V) (k n m : ℕ) := if k = 0 then op c sl x n m else lp c sl x n m
+  let tag (x : V) (b : ℕ) := decide (test x b.unpair.1 b.unpair.2.unpair.1 b.unpair.2.unpair.2)
+  refine ⟨⟨tag, ?_⟩⟩
+  intro x y same
+  have ht (k n m : ℕ) : test x k n m ↔ test y k n m := by
+    have e : decide (test x k n m) = decide (test y k n m) := by
+      simpa only [tag,Nat.unpair_pair] using congrFun same (Nat.pair k (Nat.pair n m))
+    have h : decide (test x k n m) = true ↔ decide (test y k n m) = true := by rw [e]
+    simpa only [decide_eq_true_eq] using h
+  apply codes_determine c sl isl
+  · intro n m
+    simpa [test] using ht 0 n m
+  · intro n m
+    simpa [test] using ht 1 n m
+end Ordered
+
+/-- The countable-colour pair partition theorem: above the continuum, an
+arbitrary symmetric countable edge colouring has an uncountable monochromatic
+clique. No finite or infinite Ramsey theorem is invoked. -/
+theorem uncountable_monochromatic {V : Type*} (large : ¬ Nonempty (V ↪ (ℕ → Bool)))
+    (c : V → V → ℕ) (sym : ∀ x y, c x y = c y x) :
+    ∃ n : ℕ, ∃ T : Set V, ¬ T.Countable ∧ T.Pairwise (fun x y => c x y = n) := by
+  classical
+  let : LinearOrder V := linearOrderOfSTO WellOrderingRel
+  let : WellFoundedLT V := by
+    have wf : WellFounded ((· < ·) : V → V → Prop) := WellOrderingRel.isWellOrder.wf
+    exact ⟨by solve_by_elim [wf.apply]⟩
+  let fibre (y : V) (n : ℕ) : Set V := {i | pivot c y i ∧ c i y = n}
+  by_cases h : ∀ y n, (fibre y n).Countable
+  · apply False.elim
+    apply large
+    apply encode_countable_histories c
+    intro y
+    have pc : {i | pivot c y i}.Countable := (Set.countable_iUnion (h y)).mono (by
+      intro i hi
+      exact Set.mem_iUnion.mpr ⟨c i y,hi,rfl⟩)
+    exact pc.to_subtype
+  · push_neg at h
+    obtain ⟨y,n,hn⟩ := h
+    refine ⟨n,fibre y n,hn,?_⟩
+    intro i hi j hj ne
+    rcases lt_or_gt_of_ne ne with ij | ji
+    · exact (((pivot_iff c j y).mp hj.1).2 i ij hi.1).trans hi.2
+    · exact (sym i j).trans ((((pivot_iff c i y).mp hi.1).2 j ji hj.1).trans hj.2)
+
+#print axioms W868.CountablePairPartition.matching_fixed
+#print axioms W868.CountablePairPartition.codes_determine
+#print axioms W868.CountablePairPartition.encode_countable_histories
+#print axioms W868.CountablePairPartition.uncountable_monochromatic
+end W868.CountablePairPartition
