@@ -56,7 +56,7 @@ theorem quartic_middle (a b c d : Int) (constant : b*d=1) :
     subst d
     left
     grind
-  · have negprod : (-b)*(-d)=1 := by simpa using constant
+  · have negprod : (-b)*(-d)=1 := by grind
     have hb := Int.eq_one_of_mul_eq_one_right (show 0 ≤ -b by omega) negprod
     have eb : b= -1 := by omega
     subst b
