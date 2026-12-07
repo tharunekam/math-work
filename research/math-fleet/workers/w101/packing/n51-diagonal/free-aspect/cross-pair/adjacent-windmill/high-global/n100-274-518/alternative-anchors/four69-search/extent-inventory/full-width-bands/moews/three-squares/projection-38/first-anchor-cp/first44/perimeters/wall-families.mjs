@@ -24,8 +24,8 @@ export function wallPoses(labels, wall, side) {
   return result;
 }
 
-export function searchWalls(walls, side, labels, hint, limit) {
-  const banks = walls.map((labels, wall) => wallPoses(labels, wall, side));
+export function searchWalls(walls, side, labels, hint, limit, propagate = null) {
+  const banks = walls.map((labels, wall) => labels === null ? [[]] : wallPoses(labels, wall, side));
   const poses = [], occupied = new Map(), indices = [];
   let checked = 0, nodes = 0, maxNodes = 0, answer = null;
   const unresolved = [];
@@ -33,7 +33,7 @@ export function searchWalls(walls, side, labels, hint, limit) {
   function join(wall) {
     if (wall === 4) {
       checked++;
-      const result = completeFrame(side, labels, poses, limit, hint);
+      const result = completeFrame(side, labels, poses, limit, hint, propagate);
       nodes += result.nodes;
       maxNodes = Math.max(maxNodes, result.nodes);
       if (result.cutoff) unresolved.push(indices.slice());

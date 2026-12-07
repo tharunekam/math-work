@@ -1,5 +1,5 @@
 /** Search all integer placements of a prescribed full-area oblong inventory extending pinned poses. */
-export function completeFrame(side, labels, pinned, limit = 10000, hint = []) {
+export function completeFrame(side, labels, pinned, limit = 10000, hint = [], propagate = null) {
   if (!Number.isSafeInteger(side) || side < 1 || !Number.isSafeInteger(limit) || limit < 0) {
     throw new Error("invalid side or node limit");
   }
@@ -96,12 +96,29 @@ export function completeFrame(side, labels, pinned, limit = 10000, hint = []) {
     }
     const sums = possibleWidths(remaining, mask);
     const rows = freeSlabs(0, sums);
-    if (!rows || !freeSlabs(1, sums)) {
+    const columns = rows ? freeSlabs(1, sums) : null;
+    if (!columns) {
       spanFails++;
       return false;
     }
 
     let best = null;
+    if (propagate) {
+      const omitted = new Map();
+      const sumsWithout = k => {
+        if (!omitted.has(k)) {
+          const others = remaining.filter(v => v !== k);
+          omitted.set(k, possibleWidths(others, mask & ~(1n << BigInt(k))));
+        }
+        return omitted.get(k);
+      };
+      const support = propagate(side, poses, remaining, rows, columns, sumsWithout);
+      if (support.impossible) {
+        spanFails++;
+        return false;
+      }
+      best = support.best;
+    }
     for (let s = 0; s < rows.length; s++) {
       const {y, top, free} = rows[s];
       for (const [left, right] of free) {

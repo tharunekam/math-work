@@ -1,0 +1,11 @@
+# Retiling the two smaller N100 squares
+
+The recorded partial placement contains full 350- and 282-squares and 37 of the 38 intended oblongs in the 376-square. This search frees a rectangular union of complete tiles inside one smaller board, then tries to retile that room so the large board could acquire a different inventory.
+
+The two fixed drawings contain 37 and 50 such rooms, including the whole boards. For the 85 proper rooms, 35,128 exact-area candidate subsets of up to seven oblongs were tested by a first-empty-cell placement search. The pool for each room contained its original labels and all 38 large-board labels. The 97,083,906 placement nodes found only original room inventories.
+
+The 679,182 rows of the physical rectangle archive contained 7,276 entries with matching room dimensions. Allowing a tile to be borrowed from the other smaller board gave 23 alternative room inventories on the 350-square. Each was tested with all other 350 poses fixed. On the 282-square the borrowed tiles were removed, together with zero, one or two additional tiles, then each resulting region was filled with arbitrary unused raw labels. All 7,965 release choices exhausted. Each released region is a union of original rectangles. Its connected components and the available-label area subset sums restrict traversal before a cell search tries the actual placements.
+
+A separate restriction applies to recursively replacing individual anchor tiles by the 190,615 published worker-catalogue dissection recipes. Exactly 3,820 have parents at most 100. All proper children have a smaller label than their parent. In each round a root tile is forced whenever all of its alternative recipes require a label already forced in a different root, even after recursive replacement of that label. Three rounds force all 62 original anchor tiles, in groups of 9, 33 and 20. The obstruction concerns this particular pair of anchor inventories and this recipe catalogue.
+
+From a checkout containing the original compressed source shards, run `node replay.mjs`. The script reopens all 29 physical files, checks their Git blob IDs, and verifies the geometric and catalogue results. The area-subset searches permit arbitrary rotations and otherwise free integer origins of every newly placed tile.
