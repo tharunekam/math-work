@@ -34,7 +34,7 @@ By the binomial theorem, (1+1/D)^D≥2. Therefore D^D/(D+1)^(D+1)<1/(2D). We now
     h! C(n−k,h) ≥ (3h·2^u)^h,
     8^h h! ≤ 3h(3h)^h,        K ≥ 3h,        K=uh+3h+1.
 
-The factorial inequality is proved in the companion odd-profile note by four binomial terms. These lines give 2D≥2K C(n−k,h)≥2^K. This excludes all choices of uniform edge probability and even individually varying charges in the original lopsided product criterion throughout the asserted odd range.
+For the factorial inequality, summing log(j) for 1≤j≤h under the endpoint integral gives h!≤e h(h/e)^h. Since 8/3≤e≤3, multiplication by 8^h gives 8^h h!≤3h(3h)^h. These lines give 2D≥2K C(n−k,h)≥2^K. This excludes all choices of uniform edge probability and even individually varying charges in the original lopsided product criterion throughout the asserted odd range.
 
 ## A dependency-graph obstruction at every odd k≥187
 

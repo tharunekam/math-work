@@ -19,6 +19,18 @@ for (let k=5; k<=417; k+=2) {
     degree:k<=15?D.toString():null,
     exactDegreeOverK2K_floor_million:(1000000n*D/(BigInt(K)*scale)).toString()});
 }
+// Exact bounds 693147/1e6 < log(2) < 694/1000 and 2718/1000 < e < 3.
+// log(2) = 2 sum_(j>=0) 1/((2j+1)3^(2j+1)).
+let den=1n,num=0n;
+for(let j=0n;j<6n;j++){const d=(2n*j+1n)*3n**(2n*j+1n);num=num*d+2n*den;den*=d;}
+if(num*1000000n<=693147n*den)throw Error('log lower');
+// Dropping all remaining odd factors dominates the tail by (9/4)·3^(-13).
+if(1000n*(4n*3n**13n*num+9n*den)>=694n*den*4n*3n**13n)throw Error('log upper');
+let factorial=1n, partial=1n;
+for(let j=1n;j<=6n;j++){factorial*=j;partial=partial*j+1n;}
+if(1000n*partial<=2718n*factorial)throw Error('e lower');
+// Tail from 1/7! is bounded by (1/7!)/(1-1/8).
+if(49n*partial+8n>=147n*factorial)throw Error('e upper');
 if(4077n**416n < 6n*416n*4000n**416n) throw Error('analytic tail');
 console.log(JSON.stringify({finite_odd_profile_k:[5,417],total_odd_inputs:207,
   star_excluded_odd_inputs:[187,417],last_balanced_star_allows_k:185,
