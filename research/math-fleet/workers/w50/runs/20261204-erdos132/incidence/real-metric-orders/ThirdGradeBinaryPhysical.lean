@@ -46,8 +46,8 @@ theorem four_binary_observers {s : Fin 3} {a b c : Plane} {l h : ℝ}
     have mem : f i ∈ C := C.orderEmbOfFin_mem rfl _
     obtain ⟨x, _, hx⟩ := Finset.mem_image.mp mem
     apply (div_eq_iff (ne_of_gt pos)).mpr
-    rw [← hx,mul_comm]
-    exact normalized_line e₀ e₁ e₂ (hc x)
+    rw [← hx]
+    exact (normalized_line e₀ e₁ e₂ (hc x)).trans (mul_comm _ _)
   have eqs : ∀ u : Fin 4, Y=((four s (f 0) (f 1) (f 2) (f 3) u).1:ℝ) +
       h*((four s (f 0) (f 1) (f 2) (f 3) u).2:ℝ) := by
     intro u
@@ -59,7 +59,9 @@ theorem four_binary_observers {s : Fin 3} {a b c : Plane} {l h : ℝ}
   obtain ⟨shape,steps,z⟩ := intersection (increasing (by decide : (0:Fin 4)<1))
     (increasing (by decide : (1:Fin 4)<2)) (increasing (by decide : (2:Fin 4)<3)) pos eqs
   subst s
-  have z' : (3*l-1)/h=0 := by simpa [Y,sideR,sideT,den] using z
+  have z' : (3*l-1)/h=0 := by
+    norm_num [Y,sideR,sideT,den] at z
+    exact z
   have low := (div_eq_zero_iff.mp z').resolve_right (ne_of_gt pos)
   refine ⟨rfl,by linarith,?_⟩
   rcases steps with step|step
