@@ -12,7 +12,7 @@ abbrev Test := WilsonFamily.SeparatedTest 2
 
 def Supported (r : ℕ) (t : Test) : Prop := ∀ x, t x ≠ 0 → ‖x‖ ≤ (r:ℝ)
 
-def restrictTest (r : ℕ) (t : Test) : C(Ball r,ℂ) :=
+noncomputable def restrictTest (r : ℕ) (t : Test) : C(Ball r,ℂ) :=
   ⟨fun x => t x.val,(map_continuous t).comp continuous_subtype_val⟩
 
 abbrev Block (r : ℕ) := ↥(Set.range (fun t : {q : Test // Supported r q} => restrictTest r t.val))
@@ -22,7 +22,7 @@ noncomputable def representative {r : ℕ} (f : Block r) : {q : Test // Supporte
 theorem agree {r : ℕ} (f : Block r) (x : Ball r) : (representative f).val x = f.val x :=
   congrArg (fun u : C(Ball r,ℂ) => u x) f.property.choose_spec
 
-def pack (r : ℕ) (t : Test) (h : Supported r t) : Block r := ⟨restrictTest r t,⟨⟨t,h⟩,rfl⟩⟩
+noncomputable def pack (r : ℕ) (t : Test) (h : Supported r t) : Block r := ⟨restrictTest r t,⟨⟨t,h⟩,rfl⟩⟩
 
 theorem pack_repr (r : ℕ) (t : Test) (h : Supported r t) : (representative (pack r t h)).val = t := by
   ext x

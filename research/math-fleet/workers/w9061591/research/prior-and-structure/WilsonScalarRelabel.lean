@@ -31,7 +31,8 @@ theorem moment {g : GaugeGroup} (C : WilsonFamily g) {E : Type}
     (v : Fin n → E) (x : Fin n → Site (C.period p*C.denominator N)) :
     (relabel C E label weight).finiteMoment N p v x =
     (∏ i, weight (v i))*C.finiteMoment N p (label ∘ v) x := by
-  simp only [WilsonFamily.finiteMoment,relabel,Function.comp_apply,Finset.prod_mul_distrib,integral_const_mul]
+  simp only [WilsonFamily.finiteMoment,relabel,Function.comp_apply,Finset.prod_mul_distrib]
+  exact integral_const_mul (∏ i, weight (v i)) (fun U => ∏ i, C.insertion N p (label (v i)) (x i) U)
 
 theorem smear {g : GaugeGroup} (C : WilsonFamily g) {E : Type}
     (label : E → C.Token) (weight : E → ℂ) (N p : ℕ) {n : ℕ}
@@ -43,9 +44,11 @@ theorem smear {g : GaugeGroup} (C : WilsonFamily g) {E : Type}
   let a := fun x : Fin n → Site (C.period p*C.denominator N) =>
     t (WithLp.toLp 2 fun i => C.place N p (x i))
   let b := fun x => C.finiteMoment N p (label ∘ v) x
-  unfold WilsonFamily.smear
-  simp only [moment]
-  change m * (∑ x, a x * (w*b x)) = w*(m*∑ x, a x*b x)
+  let X := Fin n → Site (C.period p*C.denominator N)
+  have point (x : X) : (relabel C E label weight).finiteMoment N p v x = w*b x :=
+    moment C label weight N p v x
+  change m * (∑ x : X, a x * (relabel C E label weight).finiteMoment N p v x) = w*(m*∑ x, a x*b x)
+  simp_rw [point]
   calc
     _ = m * (∑ x, w * (a x*b x)) := by
       congr 1
@@ -64,7 +67,8 @@ theorem converges {g : GaugeGroup} {C : WilsonFamily g} {order : ℕ → ℕ}
   obtain ⟨suitable,row,inside,outside⟩ := cv n (label ∘ v) t
   refine ⟨suitable,fun p => w*row p,?_,?_⟩
   · intro p ok
-    simpa only [smear,w] using (inside p ok).const_mul w
+    exact ((inside p ok).const_mul w).congr' (Eventually.of_forall fun N =>
+      (smear C label weight N p v t).symm)
   · have eq : (∫ x, t x * (w*K (label ∘ v) x)) = w * ∫ x, t x*K (label ∘ v) x := by
       simp_rw [mul_left_comm _ w]
       rw [integral_const_mul]

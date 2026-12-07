@@ -38,7 +38,9 @@ roots = [
     "WilsonBareTraceConvergence", "WilsonKernelGaussian", "WilsonSusceptibility",
     "WilsonSmoothLimitBound", "WilsonSeparatedKernel", "WilsonTokenObstruction",
     "WilsonPhaseObstruction", "WilsonScalarRelabel", "WilsonBoundedPhaseGrowth", "WilsonJointPlaquette",
-    "WilsonMeanActionRate", "WilsonGrowingPatch", "WilsonPatchWeakLimit", "WilsonPatchLogRate"
+    "WilsonMeanActionRate", "WilsonGrowingPatch", "WilsonPatchWeakLimit", "WilsonPatchLogRate",
+    "WilsonConstantMomentLimit", "WilsonNonlinearTrace", "WilsonFrobeniusIsometry",
+    "WilsonOrderedProduct", "WilsonSurfaceWord", "WilsonStripBoundary"
 ]
 audits = {
     "WilsonTokenCardinality": ["W9061591.WilsonReconstruction.complex_token_embedding"],
@@ -49,6 +51,11 @@ audits = {
     "WilsonBoundedPhaseGrowth": ["W9061591.WilsonShortDistance.bounded_moments_force_phase_growth",
         "W9061591.WilsonShortDistance.singleton_requires_unbounded_moments",
         "W9061591.WilsonUV.complex_weighted_bare_convergence"],
+    "WilsonConstantMomentLimit": ["W9061591.WilsonUV.constant_limit_from_moments"],
+    "WilsonNonlinearTrace": ["W9061591.WilsonUV.nonlinear_converges"],
+    "WilsonOrderedProduct": ["W9061591.WilsonOrdered.action_word"],
+    "WilsonSurfaceWord": ["W9061591.WilsonOrdered.mean_surface_action"],
+    "WilsonStripBoundary": ["W9061591.WilsonOrdered.strip_stokes", "W9061591.WilsonOrdered.strip_boundary_action"],
     "WilsonMeanActionRate": ["W9061591.WilsonQuantization.mean_action_rate"],
     "WilsonGrowingPatch": ["W9061591.WilsonFreeEnergy.growing_patch_flatness"],
     "WilsonPatchWeakLimit": ["W9061591.WilsonFreeEnergy.patch_law_weak_limit",
