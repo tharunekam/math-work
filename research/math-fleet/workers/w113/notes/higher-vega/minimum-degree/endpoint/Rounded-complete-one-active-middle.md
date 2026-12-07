@@ -1,8 +1,8 @@
 # The entire rounded one-active middle polytope
 
-Assume the graph, induced tight six-cycle, single active outer diagonal, and in-polytope parameters of [the rounded selector theorem](Rounded-six-landmark-selector-atlas.md). Write \(n=3k+r\), \(r=1,2\). **For \(n\ge500000r\), all 264 terminal tetrahedra of the original middle polytope admit an ordinary floor-half inducing strictly fewer than \(n^2/50\) edges.** The 238 previously covered tetrahedra keep their stronger bound \(n\ge32456r\). This conclusion concerns the stated polytope; the rounded graph's degree constraints alone are not asserted to imply its membership.
+Assume the graph, induced tight six-cycle, single active outer diagonal, and in-polytope parameters of [the rounded selector theorem](Rounded-six-landmark-selector-atlas.md). Write \(n=3k+r\), \(r=1,2\). **For \(n\ge32456r\), all 264 terminal tetrahedra of the original middle polytope admit an ordinary floor-half inducing strictly fewer than \(n^2/50\) edges.** The same threshold therefore applies across the 238 original selector tetrahedra and the 26 structural charts. This conclusion concerns the stated polytope; the rounded graph's degree constraints alone are not asserted to imply its membership.
 
-Use that theorem's rescaling of the actual nine classes. The change of weights has total variation \(d\le7r/(2n)\) and every original vertex has ideal weighted degree at least \(1/3-e\), \(e=23r/(6n)\). Set \(T=t_0,\ u=t_1\ge v=t_2,\ J=u+v,\ D=1/3-2T,\ X=X_0\), and let \(P=A_0B_0\), \(Q=X_1X_2\). In the 26 remaining chart tetrahedra every closure satisfies
+Use that theorem's rescaling of the actual nine classes. The change of weights has total variation \(d\le7r/(2n)\) and every original vertex has ideal weighted degree at least \(1/3-e\), \(e=23r/(6n)\). For a normal outer vertex the deficit sharpens to \(e_P=10r/(3n)\), and for a normal internal vertex to \(e_X=17r/(6n)\). A vertex with landmark mask \(S\) cannot see any type meeting \(S\). Sum only the positive original-to-ideal capacity losses on types disjoint from \(S\), then add the original degree deficit \(r/(3n)\). Enumeration of all 79 and 1,444 defect states gives these exact maxima at both residues. Set \(T=t_0,\ u=t_1\ge v=t_2,\ J=u+v,\ D=1/3-2T,\ X=X_0\), and let \(P=A_0B_0\), \(Q=X_1X_2\). In the 26 remaining chart tetrahedra every closure satisfies
 \[
        T-J\ge1/768,\qquad T+D+v-2J\ge1/768,\qquad
        6\max(u,v)\le61/128.
@@ -30,22 +30,18 @@ Put \(w_4,w_5,w_6,w_7\) for the four quadrant masses in row-major order. Their r
 \]
 In particular, \(w_5-w_6\) differs from \(c-f\) by at most \(15e\). If \(f>0\), an isolated \(X_2\)-point has available mass at most \(x_0+2v\), giving \(u-v\le e\). In this approximately symmetric branch simultaneously swap row and column labels, if needed, to arrange \(c\ge f\); either order of \(u,v\) then has difference at most \(e\). If \(f=0\) keep the original order, and again \(c\ge f\).
 
-The rounded parameters are constructed explicitly. For \(f>0\) set \(U=V=(u+v)/2\); for \(f=0\) set \(U=u,V=v\). When \(w_6\le16e\), set \(M=0,\ C=\min(c,U),\ F=\min(f,U)\) in the symmetric branch, and \(C=\min(c,u),F=0\) otherwise. When \(w_6>16e\), the preceding difference inequality implies \(w_5>0\). Both off-matching quadrants are now occupied, so \(a+f\ge v-e,\ b+c\ge u-e\). In the symmetric branch set \(C=F=\min((c+f)/2,U)\) and \(M=\min(w_6,1/6-U)\). Otherwise set \(C=u-v,F=0\) and \(M=\min(w_6,1/6-(3u-v)/2)\).
+The rounded parameters are constructed explicitly. Retain the symmetric or asymmetric branch chosen before relabeling. Set \(U=V=(u+v)/2\) in the former and \(U=u,V=v\) in the latter. When either off-matching quadrant is empty, set \(M=0,\ C=\min(c,U),\ F=\min(f,U)\) in the symmetric branch, and \(C=\min(c,u),F=0\) otherwise. When both off-matching quadrants are occupied, \(a+f\ge v-e,\ b+c\ge u-e\). In the symmetric branch set \(C=F=\min((c+f)/2,U)\) and \(M=\min(w_6,1/6-U)\). Otherwise set \(C=u-v,F=0\) and \(M=\min(w_6,1/6-(3u-v)/2)\).
 
 In each branch set \(T'=1/6-(C+F)/2,\ A'=U-C,\ B'=V-F,\ P'=T'-A',\ Q'=T'-B'\). The nominal sixteen capacities are
 \[
  (P',Q',Q',P',T'-U+F-M,\ C-F+M,\ M,\ Q'-M,\ A',U,V,B',U,V,C,F).
 \]
-They belong respectively to an original A1, A2, B1 or B2 domain. The [rational linear-combination verifier](verify_rounded_16site_duals.py) checks feasibility and the coordinatewise errors, in units of \(e\),
-\[
-             (42,42,41,41,58,65,16,63,23,1,1,23,1,1,17,17).
-\]
-It uses 642 exact target certificates in 12 clipping cases. Its default mode requires only the standard library and checks every coefficient of the [supplied exact duals](rounded-16site-duals.json).
+They belong respectively to an original A1, A2, B1 or B2 domain. The [rational linear-combination verifier](verify_rounded_16site_duals.py) checks feasibility and signed coordinatewise errors using the actual outer and core deficits. The two isolate-sum bounds lose at most \(2e_P,2e_X\); a quadrant or column bound loses \(e_X\), and a row bound loses \(e_P\). An occupied \(X_2\) isolate forces \(|u-v|\le e_X\) after relabeling. These bounds are homogeneous in \(r/n\). For each support and clipping choice, sum the positive-coordinate caps on a subset and the negative caps on its complement. Actual deviations sum to zero, so twice the smaller sum bounds the \(L^1\) change for that sign pattern. Exact finite subset maximization gives \(773r/(6n)\) across all cases. The verifier uses 960 rational target certificates in 18 support and clipping cases. Its default mode requires only the standard library and checks every coefficient of the [supplied exact duals](rounded-16site-duals.json).
 
-The \(L^1\) capacity change is at most \(452e\). The physical and nominal capacities live on the same finite allowed host, so clipping/refilling its sparse half costs at most one quarter of this \(L^1\) error. A nominal empty physical fiber can be handled as an unused site during the final clip. The original 3,303-simplex proof gives an unordered cost at most \(17/900\), and the final transport to the original graph adds \(d/2\). Thus the true cost is at most
+The \(L^1\) capacity change is at most \(773r/(6n)\). The physical and nominal capacities live on the same finite allowed host, so clipping/refilling its sparse half costs at most one quarter of this \(L^1\) error. A nominal empty physical fiber can be handled as an unused site during the final clip. The original 3,303-simplex proof gives an unordered cost at most \(17/900\), and the final transport to the original graph adds \(d/2\). Thus the true cost is at most
 \[
-                \frac{17}{900}+\frac{5219}{12}\frac rn
-                       <\frac1{50}\qquad(n\ge500000r).
+                \frac{17}{900}+\frac{815}{24}\frac rn
+                       <\frac1{50}\qquad(n\ge32456r).
 \]
 Coordinate transfer on a single site costs no further energy because the host bounds every actual pair of links.
 

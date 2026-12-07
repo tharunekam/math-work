@@ -14,6 +14,30 @@ def git_blob(data):
     return sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
 
 
+def degree_losses():
+    from verify_rounded_six_landmark import comp
+    outer=[7^(1<<i) for i in range(3)]+[56^(1<<(3+i)) for i in range(3)]
+    core=[(1<<i)|(1<<(3+i)) for i in range(3)]
+    types=outer+core+[1<<i for i in range(6)]+[0]
+    result={}
+    for r in (1,2):
+        maxima=[F(0)]*9
+        for zero in range(r+1):
+            for row in comp(2*(r-zero),12):
+                e,o,a,b=[row[3*i:3*i+3] for i in range(4)]
+                eta=[e[i]-o[i]-a[i]+b[i] for i in range(3)]
+                delta=F(sum(eta),2)
+                h=[(delta-y)/2 for y in eta]
+                z=[F(e[i]+o[i]-a[i]-b[i],2)-F(r,3) for i in range(3)]
+                removed=h+[-x for x in h]+z+list(a)+list(b)+[zero]
+                for i,label in enumerate(types[:9]):
+                    loss=F(1,3)+sum((max(0,v) for v,w in zip(removed,types) if not (label&w)),F(0))/r
+                    maxima[i]=max(maxima[i],loss)
+        assert maxima==[F(10,3)]*6+[F(17,6)]*3
+        result[str(r)]=list(map(str,maxima))
+    return result
+
+
 def run(middle, templates):
     base=check_atlas(middle)
     from verify_one_active import check_domain,volume6
@@ -43,7 +67,8 @@ def run(middle, templates):
     assert max(mixed_empty)==F(31,2048)
     assert F(base['unconditional_domain_volume'])+chartvol/vol==1
     dual=check_duals(False)
-    assert dual['distance_L1_per_degree_deficit']==452
+    losses=degree_losses()
+    assert F(dual['distance_L1_per_r_over_n'])==F(773,6)
     raw={}
     for filename,oid in [('verify_c6_four_domains.js','cadedda8c98c1022581d798d94a678ffa4b99170'),
                          ('c6-active-all-chart-policies.json','525860b5149f772f98306d9866ed932b756e3a27')]:
@@ -52,10 +77,10 @@ def run(middle, templates):
     old=subprocess.run(['node','verify_c6_four_domains.js'],cwd=templates,check=True,capture_output=True)
     output=old.stdout.decode()
     assert '3303' in output and '33030' in output
-    ratio=500000
+    ratio=32456
     b=F(23,6*ratio)
     assert 7*b<min(gap) and F(31,2048)+F(7,4*ratio)<F(1,50)
-    tol=F(452,4)*F(23,6)+F(7,4)
+    tol=F(773,24)+F(7,4)
     assert F(17,900)+tol/ratio<F(1,50)
     assert F(2,75)*1512>F(17,3)
     return {'complete_middle_polytope_tetrahedra':count+base['unconditional_tetrahedra'],
@@ -65,7 +90,7 @@ def run(middle, templates):
         'strict_chart_guard_minimum':str(min(gap)),'chart_passive_scaled_maximum':str(max(umax)),
         'empty_Q_original_chart_energy':str(max(mixed_empty)),'occupied_Q_baseline_energy':'17/900',
         'occupied_Q_transport_coefficient':str(tol),'chart_tetrahedra':count,'source_hashes':raw,
-        'original_16_site_verifier_output':output.strip(),'rounded_16_site_duals':dual}
+        'original_16_site_verifier_output':output.strip(),'rounded_16_site_duals':dual,'real_normal_type_degree_loss_per_r_over_n':losses}
 
 if __name__=='__main__':
     here=Path(__file__).resolve().parent

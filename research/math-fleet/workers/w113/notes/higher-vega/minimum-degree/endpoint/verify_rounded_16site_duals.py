@@ -28,6 +28,8 @@ def vec(x):
 def var(i):return V(F(j==i) for j in range(N+1))
 
 H,T,u,v,a,b,c,d,w4,w5,m,w7=map(var,range(N))
+outer=F(10,3)
+core=F(17,6)
 D=2*H-2*T
 J=u+v
 R=[w4+w5,m+w7]
@@ -38,24 +40,25 @@ def minimum(x,y,take_x):
     return (x,[y-x]) if take_x else (y,[x-y])
 
 def strata():
-    # Normalize the error in the reweighted minimum-degree bound to one;
-    # H is (1/6) divided by this strictly positive error.
+    # Normalize the residue fraction r/n to one;
+    # H is (1/6) divided by r/n. The outer, core degree losses differ.
     base=[H,T,u,v,a,b,c,d,w4,w5,m,w7, H/2-u,H/2-v,
-          J-D+2-a-b,D+2-c-d,b+d-v+1,a+c-u+1,
-          R[0]-(T+D-J+b)+1,R[1]-(T+D-J+a)+1,
-          C[0]-(T-u+d)+1,C[1]-(T-v+c)+1,
+          J-D+2*outer-a-b,D+2*core-c-d,b+d-v+core,a+c-u+core,
+          R[0]-(T+D-J+b)+outer,R[1]-(T+D-J+a)+outer,
+          C[0]-(T-u+d)+core,C[1]-(T-v+c)+core,
           *equal(w4+w5+m+w7-(2*H-J)),c-d]
     nonisol=[T-a,T-b,T+D-v-c,T+D-u-d]
     actual=nonisol+[w4,w5,m,w7,a,u,v,b,u,v,c,d]
-    for symmetric,large in product([False,True],repeat=2):
+    for symmetric,mode in product([False,True],['m0','w50','both']):
+        large=mode=='both'
         rows=base.copy()
         if symmetric:
-            U=W=(u+v)/2;rows.extend([1-u+v,1+u-v])
+            U=W=(u+v)/2;rows.extend([core-u+v,core+u-v])
         else:
             U,W=u,v;rows.extend(equal(d));rows.append(u-v)
         if large:
-            rows.extend([m-16,a+d-v+1,b+c-u+1])
-        else:rows.append(16-m)
+            rows.extend([a+d-v+core,b+c-u+core])
+        else:rows.extend(equal(m if mode=='m0' else w5))
         choose=2 if symmetric and not large else (1 if symmetric or not large else 0)
         for bits in product([False,True],repeat=choose+(1 if large else 0)):
             rr=rows.copy()
@@ -81,9 +84,9 @@ def strata():
             maxerr=[42,42,41,41,58,65,16,63,23,1,1,23,1,1,17,17]
             targets={f'host-nonnegative-{i}':expr for i,expr in enumerate(guards)}
             for i,(p,q,h) in enumerate(zip(actual,ideal,maxerr)):
-                targets[f'distance-{i}-positive']=h-(p-q)
-                targets[f'distance-{i}-negative']=h+(p-q)
-            yield f'{int(symmetric)}{int(large)}-'+''.join(str(int(x)) for x in bits),rr,targets
+                targets[f'distance-{i}-positive']=4*h-(p-q)
+                targets[f'distance-{i}-negative']=4*h+(p-q)
+            yield f'{int(symmetric)}-{mode}-'+''.join(str(int(x)) for x in bits),rr,targets
 
 
 def proof(target,rows):
@@ -115,7 +118,7 @@ def verify(p,target,rows):
 def run(discover):
     f=Path(__file__).with_name('rounded-16site-duals.json')
     allproofs={} if discover else json.loads(f.read_text())
-    checked=0; branches=0
+    checked=0; branches=0; l1=F(0); branch_bounds={}
     for k,rows,targets in strata():
         if discover:
             p={}
@@ -131,12 +134,32 @@ def run(discover):
         else:
             assert set(p)==set(targets)
             for name,t in targets.items():verify(p[name],t,rows);checked+=1
+            signed=[]
+            for i in range(16):
+                costs=[]
+                for sign in ('positive','negative'):
+                    name=f'distance-{i}-{sign}'
+                    constant=sum((rows[j][-1]*F(q) for j,q in p[name]),F(0))
+                    costs.append(max(F(0),constant))
+                signed.append(costs)
+            # Exact zero-sum changes: test every possible positive-sign subset.
+            # For fixed positive capacity retain the minimum removed negative capacity.
+            dp={F(0):F(0)}
+            for a,b in signed:
+                prior=dp.copy()
+                for pos,neg in prior.items():
+                    nxt=pos+a
+                    dp[nxt]=min(dp.get(nxt,neg+b),neg+b)
+            total_neg=sum((b for a,b in signed),F(0))
+            bound=2*max(min(s,total_neg-wasted) for s,wasted in dp.items())
+            branch_bounds[k]=str(bound)
+            l1=max(l1,bound)
         branches+=1
     assert branches==len(allproofs)
     if discover:f.write_text(json.dumps(allproofs,sort_keys=True,separators=(',',':'))+'\n')
     return {'piecewise_rounded_cases':branches,'nonnegative_target_certificates':checked,
-            'distance_coordinate_envelope':[42,42,41,41,58,65,16,63,23,1,1,23,1,1,17,17],
-            'distance_L1_per_degree_deficit':sum([42,42,41,41,58,65,16,63,23,1,1,23,1,1,17,17]),
+            'outer_degree_loss_per_r_over_n':str(outer),'core_degree_loss_per_r_over_n':str(core),
+            'distance_L1_per_r_over_n':str(l1),'support_case_distance_bounds':branch_bounds,
             'source_sha256':sha256(f.read_bytes()).hexdigest()}
 
 if __name__=='__main__':print(json.dumps(run('--discover' in sys.argv),sort_keys=True,indent=2))
