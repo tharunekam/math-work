@@ -41,7 +41,7 @@ theorem physical_power {n e : ℕ} [NeZero n] {z : ℂ}
       ∀ x : circleField z, x^n=1 → σ x=x^e := by
   letI : IsCyclotomicExtension {n} ℚ (circleField z) :=
     (IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin
-      (n:=n) (F:=circleField z) hz).mpr rfl
+      (n:=n) (K:=ℚ) (L:=ℂ) (F:=circleField z) (hζ:=hz)).mpr rfl
   exact power_automorphism _ cop
 
 theorem physical_double {n : ℕ} [NeZero n] {z : ℂ}
