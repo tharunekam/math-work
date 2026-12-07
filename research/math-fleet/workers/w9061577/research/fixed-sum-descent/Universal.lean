@@ -42,14 +42,14 @@ theorem halving_rational_nonroot (j z d : ℤ) (hj : j ≠ 0) (t : ℚ) :
     apply (Int.cast_injective (α := ℚ))
     unfold halving at h ⊢
     push_cast
-    norm_num at h ⊢
     exact h
   let u : ℚ := (t' : ℚ)^2/(6*(j : ℚ))
   have hjQ : (j : ℚ) ≠ 0 := by exact_mod_cast hj
   have evalU : normalized (z : ℚ) d t' u =
       halving (j : ℚ) z d t' / (6*(j : ℚ))^2 := by
     unfold normalized halving u
-    field_simp [hjQ] <;> ring
+    field_simp [hjQ]
+    ring
   have hu : normalized (z : ℚ) d t' u = 0 := by rw [evalU,h]; simp
   let Q : Polynomial ℤ := X^2+6*C z*X+4-3*(C z)^2+8*C d*C t'
   have hQ : Q.Monic := by dsimp [Q]; monicity!
@@ -63,7 +63,6 @@ theorem halving_rational_nonroot (j z d : ℤ) (hj : j ≠ 0) (t : ℚ) :
   apply (Int.cast_injective (α := ℚ))
   unfold normalized at hu ⊢
   push_cast
-  norm_num at hu ⊢
   exact hu
 
 private theorem tangent_contact (a x y l : ℚ) (hl : 2*y*l=3*x^2+a) :
