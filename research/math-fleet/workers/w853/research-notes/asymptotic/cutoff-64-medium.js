@@ -177,7 +177,7 @@ function cell(N,r,rawFloor,low,high){
  function dumb(a,b,v){return mul(sqrtup(mul(dv(a),dv(b))),power(evenCap,v));}
     for(let a=2;a<=k;a+=2){for(let b=2;a+b<=k;b+=2){
     if(a+b===k&&a<=b)mark=add(mark,mul(q(3,a===b?2:1),f8(a,b),invN));
-    const v=k-a-b;if(v>=1)mark=add(mark,mul(q(1,4),dumb(a,b,v),invN));
+    const v=k-a-b;if(v>=1)mark=add(mark,mul(dumb(a,b,v),invN));
    }}
    for(let a=1;a<=k;a++){for(let b=1;a+b<k;b++){const d=k-a-b;if(a%2!==b%2||a%2!==d%2)continue;
     const trF=z=>sqrtup(min(mul(f2,power(eta,2*z-2)),add(power(eta,2*z),mul(restSquare,power(xiSound,2*z-2)))));let th=k===3?min(cubeUpperBound,mul(min(q(1,2),f2),sub(1,min(q(1,2),f2)))):mul(rowSquare,f2,power(eta,k-4));for(const [l,j,t] of [[a,b,d],[b,d,a],[d,a,b]])if(l>=2)th=min(th,mul(rowSquare,power(eta,l-2),trF(j),trF(t)));for(const [l,j,t]of [[a,b,d],[b,d,a],[d,a,b]]){const peakA=l===1?peak:mul(rowSquare,power(eta,l-2)),peakB=j===1?peak:mul(rowSquare,power(eta,j-2));
