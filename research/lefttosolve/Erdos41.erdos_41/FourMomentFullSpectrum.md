@@ -1,0 +1,25 @@
+# Complete Freiman-five spectrum of the four-coordinate moment curve
+
+Let K=F_q have p=char K>5 and Γ₄(K)={(x,x²,x³,x⁴):x∈K}. Its universal integral Freiman-five group is ℤ⊕(K,+)^4 for **every q except 7**. At q=7 the whole curve is B₅, all 462 unordered five-term sums are distinct, and the Freiman-five group is free abelian of rank seven. At q=7 its next group, at order six, is ℤ⊕F₇⁴. For every other q a single orbit of a five-term relation under parameter-affine maps already presents the whole integral Freiman-five group, and every Freiman-five function into a torsion-free abelian group is constant.
+
+The proof combines a uniform analytic-free count of splitting polynomial fibres, a finite witness table in 62 explicitly specified fields, and the integral torsion argument. The strong claim about the characteristic-p functions and the integral group is proved below; the finite witness table is checked by exact native field arithmetic. The finite arithmetic has a separate verification status from later Lean modules.
+
+## All but 62 prime powers
+
+Write q=p^n and D={5}∪{1+p^j:1≤j≤⌊n/2⌋}. For two degree-five monic polynomials with the same X⁴,X³,X²,X¹ coefficients c and varying constant t, define the m-th power sum P_m(c,t). Its t-degree is at most ⌊m/5⌋. The coefficient of t is a nonzero polynomial in c of degree ≤m−5 for every m∈D; this follows immediately by differentiating the reciprocal-polynomial Newton series as in [the general proof](UniformMomentFreimanGroup.md). Therefore at most q⁴ Σ_(m∈D)(m−5) squarefree split polynomials lie in fibres on which at least one such coefficient vanishes. In each remaining fibre, from any one split constant the union of constants agreeing in any selected moment has size at most Σ_(m∈D)⌊m/5⌋. A single disjoint squarefree relation with all these power discrepancies nonzero exists as soon as
+
+    binom(q,5) > q⁴ Σ_(m∈D) (m−5+⌊m/5⌋).
+
+All q>921600 satisfy the earlier 64(5!)² bound. For q≤921600, prime sources p≥131 satisfy the displayed inequality because q∏_(j=1)^4(1−j/q)/120 is increasing and already exceeds one at 131. All extension degrees n≥2 here have p≤960. Exact integer evaluation over primes 7≤p≤997 and powers with q≤921600 therefore gives the complete residual list. The 62 cases are listed in [the exact arithmetic table](receipts/four-moment-small-fields.json).
+
+## The finite certificate
+
+At q=7 enumerate the binomial(11,5)=462 nondecreasing lists of five residues and compare their four field power sums. All 462 signatures occur once. Equivalently, a nonzero five-collision's signed multiplicity residue would be affine-linear on F₇ by [the high-order spectrum](PrimeMomentFreimanSpectrum.md); a nonconstant affine vector has centered absolute sum 12, whereas five copies on each side have total absolute sum ≤10. A nonzero constant residue also costs at least six per side. At order six, a constant residue and a centered nonconstant affine residue both occur (minimum order (7²−1)/8=6), so the prime-field residue-span computation gives ℤ⊕F₇⁴.
+
+For every other residual field the table supplies an irreducible field polynomial (coefficients in ascending order), two explicit length-five parameter multisets A,B, and all nonzero next/mixed discrepancies. Its field elements are encoded by base-p polynomial coordinates. Each row is verified simply by checking Σ_A u^j=Σ_B u^j for j=1,2,3,4, and inequality for every j∈D. Repetitions are allowed. If a proper prime-field subrelation from common sites existed it would contradict B₄, so the supports are disjoint. The accompanying [Node replay](four_moment_small_fields.js) checks the field polynomial in degrees 2–4, enumerates the F₇ exception and finds/verifies every other displayed witness deterministically; the replay is independent of any Lean axiom.
+
+## From one witness orbit to the integral group
+
+Over K the affine orbit's scalar function space is invariant under translations and nonzero dilations. It therefore admits each occurring monomial and all its positive p-shadow degrees. A digit ≥5 would force degree 5 (up to Frobenius), and two occupied digit positions would force a mixed degree 1+p^j. The table or large-field witness excludes these; j>n/2 follows by Frobenius conjugation. Thus precisely the constant and the monomials u^(a p^j), 1≤a≤4, 0≤j<n, span the characteristic-p solutions.
+
+Even if a repeated-site witness had no unit coefficient, the gcd of all its integer coefficients is one. A larger gcd would divide both sides' total five and after dividing give a shorter nontrivial equality, impossible since p>5 and Γ₄ is B₄. For every template coefficient c at a role, put that role at zero and sum all dilations about x. This gives c(q e_x−Σ_z e_z)=0. Bézout across the roles shows q e_x−Σ_z e_z=0. Hence the integral augmentation kernel E is finite p-primary. The digit bound gives I⁵M⊂pE for the translation augmentation ideal, and since p≥7 the relation (1+(T−1))^p=1 yields pE=I(pE). Nilpotence on E forces pE=0. The computed mod-p dimension now gives the asserted canonical isomorphism by e_x↦(1,x,x²,x³,x⁴). All further Freiman-five relations vanish in this group.
