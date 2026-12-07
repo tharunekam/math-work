@@ -1,8 +1,9 @@
 import {readFileSync} from "node:fs";
 import * as fused from "./fused-machine-reference.mjs";
 import * as fixed from "./fixed-machine-reference.mjs";
+import {divisorCover} from "../legendre/divisor-cover.mjs";
 
-function verifyTransport(source,rows,api,expectedHeavy){
+function verifyTransport(source,rows,api,expectedHeavy,expectedTables=73){
   const mod=1n<<29n, mask=(1n<<39n)-1n, tables=new Map(), ranks=new Map();
   const pattern=/private def d(\d+) \(j : ℕ\) : ℕ :=\n  \(0x([0-9a-f]+) >>> \(39\*j\)\) % 549755813888/g;
   for(const match of source.matchAll(pattern))tables.set(Number(match[1]),BigInt('0x'+match[2]));
@@ -20,16 +21,18 @@ function verifyTransport(source,rows,api,expectedHeavy){
     if((bits>>BigInt(39*a))!==0n)throw Error('unreachable encoded data');
     if(api.terminalValue(x,0)-loss+(a+5)-1!==r)throw Error('bad output rank '+x);
   }
-  if(tables.size!==73 || heavy!==expectedHeavy)throw Error('incomplete tables');
+  if(tables.size!==expectedTables || heavy!==expectedHeavy)throw Error('incomplete tables');
   return {large_ranks:tables.size,heavy_cells:heavy,implicit_cells:implicit,total_fused_heavy_steps:total,max_fused_steps_per_child:max,status:'PASS'};
 }
 
 const args = process.argv.slice(2);
-if (!(args.length === 0 || (args.length === 1 && args[0] === "--fixed"))) {
-  throw Error("usage: node verify-cell-transport.mjs [--fixed]");
+if (!(args.length === 0 || (args.length === 1 && ["--fixed","--cover"].includes(args[0])))) {
+  throw Error("usage: node verify-cell-transport.mjs [--fixed|--cover]");
 }
 const fourPrimes = args.length === 1;
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
-const source = read(fourPrimes ? "../legendre/SolutionFixed.lean" : "../legendre/SolutionCells.lean");
-const rows = JSON.parse(read("../search/witnesses.json"));
-console.log(JSON.stringify(verifyTransport(source, rows, fourPrimes ? fixed : fused, fourPrimes ? 3828 : 4120), null, 2));
+const cover=args[0]==="--cover";
+const source = read(cover ? "../legendre/SolutionCover.lean" : fourPrimes ? "../legendre/SolutionFixed.lean" : "../legendre/SolutionCells.lean");
+const original = JSON.parse(read("../search/witnesses.json"));
+const rows = cover ? divisorCover(original) : original;
+console.log(JSON.stringify(verifyTransport(source, rows, fourPrimes ? fixed : fused, cover ? 3163 : fourPrimes ? 3828 : 4120, cover ? 47 : 73), null, 2));
