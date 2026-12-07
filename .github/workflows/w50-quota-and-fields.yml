@@ -7,6 +7,11 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparam*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpoke*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SmallFieldPullback.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NormalizedFieldList.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourCoefficient*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFields.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFieldList.lean
@@ -60,7 +65,9 @@ jobs:
         with:
           path: evidence
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             cleanup/issue84-divisor-density-proof-review/checker
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -80,16 +87,17 @@ jobs:
           mkdir receipt
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
-          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal}.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldSpoke,FieldSpokeRecognition,FieldSpokeReal,FieldReparam,FieldReparamReal}.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean formal/
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lean --version | tee ../receipt/lean-version.txt
-          for f in SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal; do
+          for f in SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldReparam FieldReparamData FieldReparamReal; do
             lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -j1 -s 65536 -o "$1.olean" "$1.lean"' _ "$f" 2>&1 | tee "../receipt/$f.log"
           done
-          shasum -a 256 Spectrum*.lean Spectrum*.olean FourCoefficient*.lean FourCoefficient*.olean > ../receipt/sha256.txt
+          shasum -a 256 Spectrum*.lean Spectrum*.olean FourCoefficient*.lean FourCoefficient*.olean SmallField*.lean SmallField*.olean NormalizedField*.lean NormalizedField*.olean Field*.lean Field*.olean > ../receipt/sha256.txt
           if grep -E 'sorryAx|warning:|error:' ../receipt/*.log; then exit 1; fi
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
