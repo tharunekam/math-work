@@ -62,8 +62,13 @@ def publish(root,raw,pre):
             if push.returncode==0:
                 assert at(child,path)==raw
                 print('published',root,child,flush=True);return
-        if b'non-fast-forward' not in push.stderr and b'fetch first' not in push.stderr and b'stale info' not in push.stderr:
-            raise RuntimeError(push.stderr.decode()[:500])
+        # A receive-pack race may report 'cannot lock ref' without a standard
+        # fast-forward message. Inspect the actual ref and never force a push.
+        observed=latest(); saved=at(observed,path)
+        if saved is not None:
+            assert inspect(saved,root,pre)['result_sha256']==inspect(raw,root,pre)['result_sha256']
+            return
+        if observed==old:raise RuntimeError(push.stderr.decode()[:500])
         time.sleep(min(4,0.3*(attempt+1)))
     raise RuntimeError('W102 fast-forward contention')
 def run():
