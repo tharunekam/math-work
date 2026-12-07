@@ -2,7 +2,7 @@
 
 Consider a nonconstant positive affine family for @kamijyojapan's registered adjacent-support problem. Write \(k,j>0\) for the numbers of ordinary and exceptional moving marks, \(C,B\) for the stationary sets, \(c=|C|,\ b=|B|\), and \(M=k+c,\ N=j+b+2\). Thus \(M=|S|\) and \(N=|T|+2\). Let \(K=\min(k+1,j+3)=2^A\), \(Q=\max(k+1,j+3)=K+g\). The [endpoint results](TerminalFixedGrowth.md) give \(A\ge4,\ g\ge1\) and rule out \(g=1\). Both stationary sets have at least two marks. The results for positive affine families concern potential integer polynomial identities along rays, irrespective of the number of distinct velocities. The two registered residuals also allow isolated finite equalities.
 
-**Theorem.** For the registered odd cardinalities, \(Q\) is even. Both moving counts are odd, and the smaller exact collision \(W_1(C)=W_3(B)\) has two even cardinalities. For all cardinality parities the orders satisfy
+**Theorem.** The larger terminal \(Q\) is even for every positive affine family. Both moving counts are odd. Under the registered odd total cardinalities, the smaller exact collision \(W_1(C)=W_3(B)\) has two even cardinalities. The [unrestricted parity completion](OddMovingCounts.md) uses @YizhiJiao's canonical two-count exclusion. For all cardinality parities the orders satisfy
 \[
                     K<Q<2K,\qquad
                     g<2+\frac{K+A}{A-1}.
@@ -47,7 +47,7 @@ Thus \((A-1)(g+2)<K+A-4\). Both estimates imply \(g<K\): for \(A\ge4,\ K\ge16\),
 
 ## Odd larger order
 
-In the smaller ordinary orientation, an odd \(Q\) gives \(\Delta\ge1\), hence \(c\le b+2\). Every paired factor in the preceding proof is now at least one. If \(g\ge5\) then \(d=g-2\ge3\); the resulting lower bound \(K^d\) contradicts the strict upper bound \(2^{d+1}K\), since \(K\ge16\). In the smaller exceptional orientation an odd \(Q\) gives \(\Delta\le-1\), hence \(b+2\le c\). Here \(d=g+2\ge3\), the matched factors are again at least one, and \(K^d\) contradicts the upper bound \(2^{d-1}K\). For unrestricted cardinality parities the sole surviving odd possibility is smaller ordinary \(g=3\); this requires odd \(A\ge5\) by [the smaller-ordinary theorem](SmallerOrdinaryTerminal.md).
+In the smaller ordinary orientation, an odd \(Q\) gives \(\Delta\ge1\), hence \(c\le b+2\). Every paired factor in the preceding proof is now at least one. If \(g\ge5\) then \(d=g-2\ge3\); the resulting lower bound \(K^d\) contradicts the strict upper bound \(2^{d+1}K\), since \(K\ge16\). In the smaller exceptional orientation an odd \(Q\) gives \(\Delta\le-1\), hence \(b+2\le c\). Here \(d=g+2\ge3\), the matched factors are again at least one, and \(K^d\) contradicts the upper bound \(2^{d-1}K\). These estimates reduce an odd larger terminal to smaller ordinary \(g=3\), which requires odd \(A\ge5\) by [the smaller-ordinary theorem](SmallerOrdinaryTerminal.md).
 
 At \(g=3\) in that orientation, \(k=K-1,\ j=K\). We have \(N\ge M+1\). If \(N\ge M+2\), cancellation gives
 \[
@@ -55,7 +55,7 @@ At \(g=3\) in that orientation, \(k=K-1,\ j=K\). We have \(N\ge M+1\). If \(N\ge
   \ge \frac{N^{\underline K}}{(N-2)^{\underline{K-1}}}
   =\frac{N(N-1)}{N-K}.
 \]
-The upper bound here is exactly \(2K\), since \(\nu_2((K+2)!)-\nu_2((K-1)!)=A+1\). The quotient is at least \(N\), so \(N<2K\). But \(N/(N-K)>2\) and \(N-1\ge K\), a contradiction. Hence \(N=M+1\). The registered input makes \(M\) and \(N\) both odd. It therefore excludes this last odd order.
+The upper bound here is exactly \(2K\), since \(\nu_2((K+2)!)-\nu_2((K-1)!)=A+1\). The quotient is at least \(N\), so \(N<2K\). But \(N/(N-K)>2\) and \(N-1\ge K\), a contradiction. Hence \(N=M+1\), giving \(c=b+2\). The constant equality \(W_1(C)=W_3(B)\) contradicts @YizhiJiao's canonical theorem \(\texttt{no\_equal\_prime\_factor\_count\_collision}\), whose hypotheses impose no parity restriction. Thus the last odd order is excluded for all full cardinality parities. The [complete argument](OddMovingCounts.md) records the exact predecessor and an alternative proof of the recession dimension bound.
 
 ## The first gaps and small orders
 
