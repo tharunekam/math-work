@@ -1,0 +1,84 @@
+name: Mehta asymptotic theorem and canonical definition transfer
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-mehta-part-two.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/mehta-part-two/MehtaTransfer.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/mehta-part-two/grade.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: author
+            project: source/part-2/lean
+            lean_version: v4.35.0
+            mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+          - mode: stock
+            project: formal
+            lean_version: v4.33.1
+            mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/mehta-part-two/
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: dwijm12/erdos-132
+          ref: 83ad87b6d1ca47cb606b9518ca75f7042833d17f
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ee31f6fd336afcf8217adbcfca4810caa68abd72
+          path: oma
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - if: matrix.mode == 'stock'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install verified elan
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load locked dependencies
+        working-directory: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:${{ matrix.lean_version }}"
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "${{ matrix.mathlib }}"
+      - if: matrix.mode == 'author'
+        name: Build the author's Solution
+        working-directory: ${{ matrix.project }}
+        run: lake build Solution
+      - name: Check all endpoint axioms and the exact upstream asymptotic statement
+        working-directory: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/receipts"
+          lake env python3 -u "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/mehta-part-two/grade.py" "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/oma" "$GITHUB_WORKSPACE/evidence" "$GITHUB_WORKSPACE/build" "${{ matrix.mode }}" | tee "$GITHUB_WORKSPACE/receipts/replay.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mehta-transfer-${{ matrix.mode }}
+          path: receipts/
