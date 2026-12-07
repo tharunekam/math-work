@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {replay} from './cover-search.mjs';
+const expected=JSON.parse(readFileSync(new URL('./search.json',import.meta.url),'utf8'));
+const control=replay(9932,57059,[0,2,20,22,23,24,25,45],[2],2500,true);
+assert.deepEqual(control,expected.control);
+const all=Array.from({length:32},(_,i)=>i);
+const special=replay(100831,579234,all,[0,1,2],10000);
+assert.deepEqual(special,expected.special);
+const count=r=>r.rows.reduce((v,x)=>v+x.search.found.length,0);
+console.log(JSON.stringify({specialModels:special.rows.length,specialParameterPairs:count(special),controlModels:control.rows.length,controlParameterPairs:count(control)}));
