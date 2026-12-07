@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "ae535384cf9c6474411d2db9c0a475169c9988e6",
+  "source_commit": "4df91db7f9bbd5ccd2b28ab634188f21653561e3",
+  "run_id": "47693663296",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyCriticalWitnessFans",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/CriticalWitnessFans.lean",
+      "sha256": "11a35cc42cf6efb76dcfc0204b6c3bc6adad913c5de61935f4e882c7c7d4bf70",
+      "bytes": 13476
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyCriticalWitnessFans.olean",
+        "RamseyCriticalWitnessFans.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "f9df5aea0efcb558c43f0e64ebb03bcf16df56ff089a17339662d63a2890d070"
+}

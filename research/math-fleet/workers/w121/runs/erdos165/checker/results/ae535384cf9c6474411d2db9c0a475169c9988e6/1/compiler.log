@@ -1,0 +1,38 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (845ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (861ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (892ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.2s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyCriticalWitnessFans.olean RamseyCriticalWitnessFans.lean
+RamseyCriticalWitnessFans.lean:54:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+RamseyCriticalWitnessFans.lean:110:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 2
+  a ≤ 2
+  a ≥ 2
+where
+ a := ↑(∑ x ∈ S, f x)
+RamseyCriticalWitnessFans.lean:348:21: error(lean.unknownIdentifier): Unknown identifier `z`
+'Erdos165.CriticalWitnessFans.replacement_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CriticalWitnessFans.disjoint_gain_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CriticalWitnessFans.sum_slots' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.CriticalWitnessFans.semicomplete_fan_capacity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.CriticalWitnessFans.sum_slots_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CriticalWitnessFans.arbitrary_fan_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CriticalWitnessFans.induced_matching_extension' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyCriticalWitnessFans.olean', 'RamseyCriticalWitnessFans.lean']' returned non-zero exit status 1.
