@@ -1,6 +1,6 @@
 # Fixed-leading quartic reconstruction by signed decimal suffixes
 
-No normalized quartic plateau with $s_3=32,48,52,68,92$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le111$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
+No normalized quartic plateau with $s_3=32,48,52,68,92,112,132,148,152,168,188,192$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le207$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
 
 ## Upper and middle groups
 
@@ -32,6 +32,22 @@ r_0=(-E_4-2V^2)/(2\eta).
 $$
 Keep positive odd multiples of five satisfying $6r_0<19(2s_0+1)$. Decode the full terminal word from its true lower digit $a$ with this exact $r_0$, and compare it to $5s_0(s_0+1)$. The program further checks group one and group two with their actual seams if a candidate reaches them. These final terminal calculations and products use BigInt.
 
+## Additional residue and interval checks for larger leading coefficients
+
+The executable supports several independent necessary filters. The first receipts use only the three-place test above. Its four-place extension uses the same four groups modulo 10000. For every common terminal-root residue modulo 1000 it checks all ten lifts modulo 10000. The terminal relation is computed from every compatible odd $r_0\bmod40000$. The final exact checks are unchanged.
+
+A stronger option uses the actual seams modulo nine. The value of every signed word modulo nine equals its upper input digit minus its lower input digit. Put $\tau=\eta r_0\bmod9$. The fourth group gives
+$
+\tau=5(d_4-d_5-2v^2)\bmod9 .
+$
+The upper digit of the terminal group is $(9-r_0^2)/8\bmod9=\tau^2\bmod9$. Therefore the lower digits of the first two groups are, respectively,
+$
+d_0=\tau^2\bmod9,\qquad d_1=d_0-\tau u\bmod9.
+$
+When the residue is zero both decimal digits zero and nine are tried. Otherwise the digit is unique. The fixed lower digit of group three must satisfy $d_3\equiv d_1-2u^2-\tau v\pmod9$. This checks a whole middle row before any coefficient enumeration. The signed group-one test uses the actual orientation when its origin is specified.
+
+A final optional filter uses the leading digits of group four. Over a fixed finite progression, $B_4=5(s_2^2+2s_1s_3)$ is increasing with $s_1$. If its least and greatest values have different lengths, no prefix filter is applied. Otherwise use their longest common prefix. Decode that prefix downwards from $d_5$. If its signed value is $F$ and $t$ decimal positions remain, every completion is within $10^t-1$ of $F10^t$, since its unexamined signed digits have absolute value at most nine. Some signed prefix interval must meet the range $E_4=-2v^2-2\eta r_0$ with $0<6r_0<19 y_{\max}$. The implementation uses inclusive outer bounds at this preliminary step.
+
 ## Completed ranges
 
 | $s_3$ | Possible $r_2$ at $r_4=8$ | Middle rows | Nonempty linear progressions | Arithmetic candidates before sign | Signed candidates after the modular tests | Exact fourth groups and positive roots | Exact terminals |
@@ -41,5 +57,14 @@ Keep positive odd multiples of five satisfying $6r_0<19(2s_0+1)$. Decode the ful
 | 52 | −6,260, 3,260 | 246,169 | 114,779 | 767,228,890 | 1,254,140 | 4,320 | 0 |
 | 68 | −11,540, −11,460 | 615,856 | 291,071 | 3,481,143,190 | 8,390,556 | 33,182 | 0 |
 | 92 | −20,860, −19,140, −18,860 | 1,436,615 | 686,919 | 12,474,804,571 | 19,297,408 | 91,067 | 0 |
+| 112 | −30,660 | 741,841 | 325,798 | 12,454,906,729 | 58,500 | 0 | 0 |
+| 132 | −36,540, −36,460 | 1,809,480 | 157,057 | 4,392,927,555 | 2,078,968 | 101 | 0 |
+| 148 | 45,740 | 1,192,946 | 127,036 | 2,065,997,572 | 930,554 | 8 | 0 |
+| 152 | −57,260, −47,260, 42,740 | 3,839,059 | 390,331 | 6,650,271,921 | 627,902 | 9 | 0 |
+| 168 | −70,540, −70,460, −69,540, −69,460, 29,460, 29,540 | 8,236,175 | 714,233 | 52,984,940,076 | 814,832 | 5 | 0 |
+| 188 | 17,660 | 578,916 | 60,126 | 448,747,666 | 58,190 | 0 | 0 |
+| 192 | 11,860, 12,140 | 763,677 | 61,481 | 480,892,007 | 3,906 | 0 | 0 |
 
-After the full initial upper-group sweep of normalized $32\le s_3\le111$, the unit-at-five phase leaves precisely these twelve upper rows at 32, 48, 52, 68 and 92. The only additional top rows in that range have $s_3=80$, $|r_4|=400$. Those rows are eliminated by the [independently verified bound for phase 400](./QUARTIC_PHASE_400_BOUNDS.md). The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 111` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
+The four-place test retained zero candidates at 112, 11,746 at 132, 822 at 148 and 1,728 at 152. The signed seam modulo nine was used for 132, 148 and 152 before evaluating the finite linear progressions. The common-prefix test was additionally applied at 168, 188 and 192. The table reports each count at the stage actually used.
+
+After the full initial upper-group sweep of normalized $32\le s_3\le207$, the unit-at-five phase leaves precisely the upper rows at the twelve displayed values. Any additional rows in that range have $|r_4|=400$. Those rows are eliminated by the [independently verified bound for phase 400](./QUARTIC_PHASE_400_BOUNDS.md). The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 207` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
