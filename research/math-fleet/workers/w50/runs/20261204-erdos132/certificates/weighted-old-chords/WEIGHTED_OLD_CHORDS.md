@@ -64,3 +64,7 @@ $$
 $$
 
 These statements are ordinary mathematical results under the stated marked-set hypotheses. The associated stock Lean grades are tracked independently.
+
+## Exact characteristic-zero replay
+
+The companion JavaScript file reduces all coordinates, conjugates, and squared lengths in the integral cyclotomic basis, without approximating a distance. It checks 115 configurations at 23 orders from 5 to 31. There are 99,787 unordered edges, 34,661 noncentral off-circle old incidences and 11,159 comparisons of distinct representative rows. Seventy configurations have at least one frequent old label, and the sample attains both the four old neighbors and eight row coincidences allowed for odd order. Run `node replay.mjs` to reproduce the entire JSON.
