@@ -62,8 +62,7 @@ theorem physical_offset {i j : ℕ} (hi : i<15) (lt : j<i) :
   rw [(grid_squared (by decide : 0<15) (index_root i) (index_root j)).1,quotient,power_trace]
   unfold evalCode
   rw [folded_old (i-j) lower upper]
-  push_cast
-  rfl
+  push_cast <;> rfl
 
 theorem observed_excess {A B : Finset ℂ} {s : ℂ} (hs : s∈grid 15)
     (core : (grid 15).erase s⊆A) (cap : (OddGridSpectrum.palette A).card≤14)
