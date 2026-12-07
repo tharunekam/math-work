@@ -1,0 +1,5 @@
+# A sufficient condition for zero density of singleton first-wrap corrections
+
+For each width k, let g_k(m) test whether the first k+1 odd right-diagonal observations of the actual singleton trajectory at m vanish. Its period divides 2^(2k). Suppose that for every k there are f≥k and a whole multiple d of 2^(2k) such that the all-white first track at width f cannot return to itself after d reverse steps for any second track with its boundary bit black. Translation by d preserves g_k and separates any two passing g_f phases. The fraction of passing phases therefore halves along a sequence of widths. A partial last period costs at most one full period; the first k half-sizes can be discarded. Hence the actual first-wrap corrections have upper natural density zero under that premise.
+
+SectionDensity.lean checks both the dyadic decay and the full natural-number quantifier statement on the actual singleton. The unbounded obstruction premise remains open. The numerical all-input eliminations at six finite lags supply tests; they do not establish this premise or the assigned Rule 30 frequency conjecture.
