@@ -339,5 +339,151 @@ theorem incident_chamber_count {A : Finset Line} {x : ℝ × ℝ}
   exact card_asymp_eq _ hne (fun l hl => hnz l (Finset.mem_filter.mp hl).1)
     (fun l hl h hh => hnp l (Finset.mem_filter.mp hl).1 h (Finset.mem_filter.mp hh).1)
 
+
+/-- A central affine arrangement has exactly the strict sign patterns of
+its linear directions. Translation by the common point gives the witness. -/
+theorem central_chambers {I : Finset Line} {x : ℝ × ℝ}
+    (central : ∀ h ∈ I, evalL h x=0) : chambers I = asymp I := by
+  apply Finset.Subset.antisymm _ (asymp_subset_chambers I)
+  intro C hc
+  obtain ⟨sub,y,hy⟩ := Finset.mem_filter.mp hc
+  refine Finset.mem_filter.mpr ⟨sub,(y.1-x.1,y.2-x.2),?_⟩
+  intro h hh
+  have difference : evalLin h (y.1-x.1,y.2-x.2)=evalL h y := by
+    calc
+      _ = evalL h y-evalL h x := by dsimp [evalLin,evalL]; ring
+      _ = _ := by rw [central h hh,sub_zero]
+  rw [difference]
+  exact hy h hh
+
+theorem central_vertices {I : Finset Line} {x : ℝ × ℝ}
+    (central : ∀ h ∈ I, evalL h x=0) (size : 2 ≤ I.card)
+    (hnp : ∀ l ∈ I, ∀ h ∈ I, l ≠ h → crossL l h ≠ 0) :
+    verts I = {x} := by
+  have meet (a : Line) (ha : a ∈ I) (b : Line) (hb : b ∈ I) (ne : a≠b) :
+      interL a b=x :=
+    (eq_interL_of_evalL_zero (hnp a ha b hb ne) (central a ha) (central b hb)).symm
+  ext p
+  simp only [verts,Finset.mem_image,Finset.mem_singleton]
+  constructor
+  · rintro ⟨⟨a,b⟩,hab,rfl⟩
+    obtain ⟨ha,hb,ne⟩ := Finset.mem_offDiag.mp hab
+    exact meet a ha b hb ne
+  · rintro rfl
+    obtain ⟨a,ha,b,hb,ne⟩ := Finset.one_lt_card.mp (by omega : 1<I.card)
+    exact ⟨(a,b),Finset.mem_offDiag.mpr ⟨ha,hb,ne⟩,meet a ha b hb ne⟩
+
+/-- Every sector of a real pencil of at least two lines has precisely two
+walls. The total wall count and the lower bound for individual sectors
+both come from the accepted upstream affine arrangement proof. -/
+theorem pencil_two_walls {I C : Finset Line} {x : ℝ × ℝ}
+    (central : ∀ h ∈ I, evalL h x=0) (size : 2 ≤ I.card)
+    (hnz : ∀ l ∈ I, l.1 ≠ 0 ∨ l.2.1 ≠ 0)
+    (hnp : ∀ l ∈ I, ∀ h ∈ I, l ≠ h → crossL l h ≠ 0)
+    (hc : C ∈ chambers I) : (walls I C).card=2 := by
+  have eq := central_chambers central
+  have lower (B : Finset Line) (hb : B ∈ chambers I) : 2 ≤ (walls I B).card :=
+    two_le_walls_of_asymp I B hnz hnp size (eq ▸ hb)
+  have card : (chambers I).card=2*I.card := by
+    rw [eq]
+    exact card_asymp_eq I (Finset.card_pos.mp (by omega)) hnz hnp
+  have multi : mult I x=I.card := by
+    unfold mult
+    rw [Finset.filter_true_of_mem central]
+  have total := sum_walls_eq I hnz hnp
+  rw [central_vertices central size hnp,Finset.sum_singleton,multi] at total
+  have atLeast := lower C hc
+  by_contra neq
+  have strict : (∑ _B ∈ chambers I, (2:ℕ)) < ∑ B ∈ chambers I, (walls I B).card :=
+    Finset.sum_lt_sum lower ⟨C,hc,by omega⟩
+  simp only [Finset.sum_const,smul_eq_mul,card] at strict
+  omega
+
+
+private theorem flip_union {B P : Finset Line} {h : Line} (out : h ∉ P) :
+    flipC (B ∪ P) h = flipC B h ∪ P := by
+  ext j
+  by_cases eq : j=h
+  · subst j
+    by_cases hb : h ∈ B <;> simp [flipC,hb,out]
+  · by_cases hb : h ∈ B <;> simp [flipC,hb,out,eq]
+
+private theorem lift_iff {A B : Finset Line} {x : ℝ × ℝ} (sub : B ⊆ incident A x) :
+    B ∪ fixedPositive A x ∈ (chambers A).filter (fun C => x ∈ closure {p | inReg A C p}) ↔
+      B ∈ asymp (incident A x) := by
+  rw [incident_chambers]
+  constructor
+  · intro h
+    obtain ⟨D,hD,eq⟩ := Finset.mem_image.mp h
+    have ds := Finset.mem_powerset.mp (Finset.mem_filter.mp hD).1
+    have same : D=B := by
+      ext j
+      by_cases hi : j ∈ incident A x
+      · have zero := (Finset.mem_filter.mp hi).2
+        have out : j ∉ fixedPositive A x := by simp [fixedPositive,zero]
+        have he := Finset.ext_iff.mp eq j
+        simpa only [Finset.mem_union,out,or_false] using he
+      · have hd : j ∉ D := fun hm => hi (ds hm)
+        have hb : j ∉ B := fun hm => hi (sub hm)
+        simp [hd,hb]
+    exact same ▸ hD
+  · intro hb
+    exact Finset.mem_image.mpr ⟨B,hb,rfl⟩
+
+/-- For every incident chamber, keeping its walls through x gives exactly
+the walls of its local pencil sector. This transfers local adjacency to
+the sibling's original wall relation. -/
+theorem local_walls {A B : Finset Line} {x : ℝ × ℝ} (hb : B ∈ asymp (incident A x)) :
+    (walls A (B ∪ fixedPositive A x)).filter (fun h => evalL h x=0) =
+      walls (incident A x) B := by
+  have sub := Finset.mem_powerset.mp (Finset.mem_filter.mp hb).1
+  have mem := Finset.mem_filter.mp ((lift_iff sub).mpr hb)
+  have weak := (closure_iff_weak mem.1).mp mem.2
+  have central (j : Line) (hj : j ∈ incident A x) := (Finset.mem_filter.mp hj).2
+  ext h
+  by_cases hi : h ∈ incident A x
+  · obtain ⟨hm,zero⟩ := Finset.mem_filter.mp hi
+    have out : h ∉ fixedPositive A x := by simp [fixedPositive,zero]
+    have membership : flipC (B ∪ fixedPositive A x) h ∈ chambers A ↔
+        flipC B h ∈ chambers (incident A x) := by
+      rw [central_chambers central,← lift_iff (flipC_subset sub hi),← flip_union out]
+      constructor
+      · intro ch
+        apply Finset.mem_filter.mpr
+        refine ⟨ch,(closure_iff_weak ch).mpr ?_⟩
+        intro j hj
+        by_cases e : j=h
+        · subst j
+          simp [zero]
+        · rw [sgnC_flipC_eq e]
+          exact weak j hj
+      · intro ch
+        exact (Finset.mem_filter.mp ch).1
+    simp only [walls,Finset.mem_filter,hm,hi,zero,true_and,and_true,membership]
+  · constructor
+    · intro hh
+      obtain ⟨hw,hz⟩ := Finset.mem_filter.mp hh
+      exact (hi (Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hw).1,hz⟩)).elim
+    · intro hh
+      exact (hi (Finset.mem_filter.mp hh).1).elim
+
+/-- A chamber touching a point of multiplicity at least two has exactly
+two actual walls containing that point. -/
+theorem two_incident_walls {A C : Finset Line} {x : ℝ × ℝ} (hc : C ∈ chambers A)
+    (hx : x ∈ closure {p | inReg A C p}) (size : 2 ≤ mult A x)
+    (hnz : ∀ l ∈ A, l.1 ≠ 0 ∨ l.2.1 ≠ 0)
+    (hnp : ∀ l ∈ A, ∀ h ∈ A, l ≠ h → crossL l h ≠ 0) :
+    ((walls A C).filter (fun h => evalL h x=0)).card = 2 := by
+  have mem : C ∈ (chambers A).filter (fun D => x ∈ closure {p | inReg A D p}) :=
+    Finset.mem_filter.mpr ⟨hc,hx⟩
+  rw [incident_chambers] at mem
+  obtain ⟨B,hb,rfl⟩ := Finset.mem_image.mp mem
+  rw [local_walls hb]
+  have central (l : Line) (hl : l ∈ incident A x) := (Finset.mem_filter.mp hl).2
+  apply pencil_two_walls central size
+  · exact fun l hl => hnz l (Finset.mem_filter.mp hl).1
+  · exact fun l hl h hh => hnp l (Finset.mem_filter.mp hl).1 h (Finset.mem_filter.mp hh).1
+  · rwa [central_chambers central]
+
 end
 end OMA.P_Erdos101_erdos_101_R22_H1.WallCuts
