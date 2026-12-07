@@ -356,5 +356,7 @@ function replay(p){
     U:p.u,retained_rows:rows.length,rays:h.count,full_pole_equality_rays:equal,physical_edges:E.length,verified_edges:R.accepted,subsegments_by_depth:R.hist
   };
 }
-const result=reduced.map(replay);
-console.log(JSON.stringify(result,null,2));
+export { physicalAdj, exactPhysical, vHull, witnessData };
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  console.log(JSON.stringify(reduced.map(replay), null, 2));
+}

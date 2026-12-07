@@ -55,4 +55,7 @@ for(const kind of ['joint','owner']){const constraints=kind==='joint'?A.rows:c.o
 assert(cert.length===ext.length,'certificate coverage');for(let i=0;i<V.length;i++){const v=project(V[i],kind);assert(constraints.every(q=>q.reduce((a,x,j)=>a+x*v[j],0)>=0),'outer implication');const k=lookup.get(v.join());if(k!==undefined)ids[k].push(i);}
 assert(ids.every(x=>x.length>0),'every projected extreme ray has a physical lift');let control=0,rankLower=0;for(let k=0;k<ext.length;k++){fiberVerify(V,ids[k],cert[k],G,ord,false);control+=ids[k].length*(1+ids[k].length)/2;rankLower=Math.max(rankLower,rankMod(ids[k].map(i=>V[i]))-1);}
 results[kind]={extreme_fibers:ext.length,strictly_mixed_certificates:cert.filter(x=>x.length>1).length,polarized_checks:control,largest_ray_count:Math.max(...ids.map(x=>x.length)),maximum_dimension_lower_bound:rankLower};}return {U,...results};}
-console.log(JSON.stringify(regions.map(verifyRegion),null,2));
+export { poleOrderList, physicalOrder, rankMod };
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  console.log(JSON.stringify(regions.map(verifyRegion), null, 2));
+}
