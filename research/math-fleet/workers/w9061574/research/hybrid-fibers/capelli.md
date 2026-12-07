@@ -1,0 +1,16 @@
+# Rational polynomial factors on rectangular progressions
+
+Let a,b be nonnegative integers, let u,v be positive integers, and let m>0 be coprime to 6. Write c=m·2^a·3^b and g=gcd(u,v). The polynomial 1+cX^uY^v is reducible over the rationals if and only if at least one of the following holds.
+
+* Some odd prime q divides g and c is a q-th power in the rationals.
+* Four divides g and c is four times a rational fourth power.
+
+For the proof, use the Laurent ring Q[X^±1,Y^±1]. The vector (u/g,v/g) is primitive, hence can form a row of a matrix in GL₂(Z) by Bézout. The resulting invertible monomial substitution turns 1+cX^uY^v into 1+cT^g. An irreducible polynomial h(T) in Q[T] with nonzero constant term remains irreducible in the two-variable Laurent ring. Indeed, adjoining a polynomial variable preserves primality because Q[T]/(h) is a field. Inverting T and the new variable then preserves this nonzero proper prime ideal, since neither variable belongs to it. Multiplication by the nonzero constant c does not affect irreducibility. Conversely, any nontrivial factorization of 1+cT^g in Q[T] has two nonconstant factors with nonzero constant terms. Substitution T=X^(u/g)Y^(v/g) gives a factorization into two nonconstant ordinary polynomials. An ordinary nontrivial factorization of 1+cX^uY^v also remains nontrivial upon localization: a polynomial factor that becomes a Laurent unit is a scalar times a monomial, and the nonzero constant term makes such a factor constant.
+
+The Vahlen–Capelli criterion applied to T^g−α with α=−1/c now decides the univariate case, with g=1 immediate. Because α<0, any nontrivial d-th power α=b^d has odd d. Choosing an odd prime divisor q of d yields c=(−b^(d/q))^(−q), so c is a rational q-th power and q divides g. Conversely a q-th power c=z^q for odd q gives α=(−1/z)^q. In the exceptional case α=−4b^4 we have c=1/(4b^4)=4·(1/(2b))^4. Conversely c=4z^4 gives α=−4(1/(2z))^4. This proves both implications with the signs in the exceptional case.
+
+If m>1 and R is its maximal perfect-power exponent (the gcd of its prime valuations), the first condition on c is equivalent to q dividing R,a,b. For integer c a rational fourth-power multiplier in c=4z^4 has integral z: a reduced denominator of z has fourth power dividing 4. Because m is coprime to 6, the second condition is equivalent to 4 dividing R, a=2 (mod 4), and b=0 (mod 4). For m=1 the same equivalences hold without the conditions on R. These conclusions classify rational-polynomial factors of the stated monomial family. Specialized exponential values can have additional ordinary divisors.
+
+For the adjacent diagonals take any t₀≥0, d≥1 and c equal to 2m·6^t₀ or 3m·6^t₀. Then 1+cT^d is irreducible over the rationals. In either case the two valuations of c at 2 and 3 differ by one. No odd prime divides both of them, and the fourth-power exception would require (v₂(c),v₃(c))=(2,0) modulo 4, whose difference is 2 modulo 4. Evaluating the irreducible polynomial at 6^n can still yield a composite number for every n by a congruence cover.
+
+B. Koley and A. Satyanarayana Reddy, “Irreducibility of xⁿ−a”, *The Mathematics Student* **89** (2020), 169–174, Theorem 1. [Published paper and theorem text](https://indianmathsoc.org/ms/mathstudent-part-1-2020.pdf#page=176) · [arXiv:2006.03787](https://arxiv.org/abs/2006.03787).
