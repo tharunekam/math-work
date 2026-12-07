@@ -44,7 +44,11 @@ private theorem map_solution {R S : Type*} [CommRing R] [CommRing S]
     (φ : R →+* S) (h : Solves R) : Solves S := by
   obtain ⟨a,b,c,h⟩ := h
   have hn : φ (52692:R)=(52692:S) := map_natCast φ 52692
-  exact ⟨φ a,φ b,φ c,by simpa [sixP,hn] using congrArg φ h⟩
+  refine ⟨φ a,φ b,φ c,?_⟩
+  calc
+    _ = φ (sixP a + sixP b + sixP c) := by simp [sixP]
+    _ = φ (52692:R) := congrArg φ h
+    _ = _ := hn
 
 private theorem product_solution {R S : Type*} [CommRing R] [CommRing S]
     (hR : Solves R) (hS : Solves S) : Solves (R × S) := by
@@ -72,7 +76,7 @@ theorem every_modulus (m : ℕ) (hm : m>0) :
     ∃ a b c : ℤ, (m:ℤ) ∣ sixP a / 6 + sixP b / 6 + sixP c / 6 - 8782 := by
   let M := 6*m
   have hM : M≠0 := by dsimp [M]; omega
-  haveI : NeZero M := ⟨hM⟩
+  have hNZ : NeZero M := ⟨hM⟩
   obtain ⟨x,y,z,h⟩ := modular M hM
   let a : ℤ := x.val
   let b : ℤ := y.val
