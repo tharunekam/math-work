@@ -14,11 +14,11 @@ variable {T A W V : Type*}
 def Adapted (G : SimpleGraph T) (q : T → T → ℕ) (a : T → ℕ) : Prop :=
   ∀ x y, G.Adj x y → a x = q x y → a y = q x y → False
 
-private def skip (j v : ℕ) : ℕ := if v < j then v else v+1
+def skip (j v : ℕ) : ℕ := if v < j then v else v+1
 
 private def erase (j v : ℕ) : ℕ := if v < j then v else v-1
 
-private theorem skip_ne (j v : ℕ) : skip j v ≠ j := by
+theorem skip_ne (j v : ℕ) : skip j v ≠ j := by
   unfold skip
   split <;> omega
 
@@ -26,7 +26,8 @@ private theorem skip_erase {j v : ℕ} (ne : v ≠ j) : skip j (erase j v) = v :
   by_cases h : v < j
   · simp [erase, skip, h]
   · have after : ¬ v - 1 < j := by omega
-    simp [erase, skip, h, after] <;> omega
+    simp [erase, skip, h, after]
+    omega
 
 /-- A guard assignment extends over every private matching and relabelled rim. -/
 def Pin (G : SimpleGraph T) (q : T → T → ℕ) (n : ℕ) (guard : A → ℕ) : Prop :=
