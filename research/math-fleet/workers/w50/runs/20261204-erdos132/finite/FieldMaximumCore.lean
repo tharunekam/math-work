@@ -1,4 +1,4 @@
-import FieldMaximalCore
+import FieldCoreContext
 
 namespace Erdos132.FieldTables
 open Finset

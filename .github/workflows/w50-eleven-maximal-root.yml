@@ -4,12 +4,18 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-eleven-maximal-root.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenPhysicalInputs.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCoreContext.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldMaximumCore.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenDeletion.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MaximalRootSignatures.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SparseDiameterCore.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterMatchingCrossings.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenMaximalRoot.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/order_proof_modules.py
+concurrency:
+  group: w50-eleven-maximal-root
+  cancel-in-progress: false
 permissions:
   contents: read
   actions: read
@@ -66,9 +72,9 @@ jobs:
           export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
           lean --version
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --eleven-deletion --target ElevenMaximalRoot | tee "$GITHUB_WORKSPACE/assembly.log"
+          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --eleven-deletion --target ElevenPhysicalInputs | tee "$GITHUB_WORKSPACE/assembly.log"
           mkdir "$GITHUB_WORKSPACE/verified"
-          cp "$RUNNER_TEMP/nine-ten/ElevenMaximalRoot."* "$RUNNER_TEMP/nine-ten/SparseDiameterCore."* "$RUNNER_TEMP/nine-ten/ElevenDeletion."* "$RUNNER_TEMP/nine-ten/NineTenComplete."* "$GITHUB_WORKSPACE/verified/"
+          cp "$RUNNER_TEMP/nine-ten/FieldCoreContext."* "$RUNNER_TEMP/nine-ten/FieldMaximumCore."* "$RUNNER_TEMP/nine-ten/ElevenPhysicalInputs."* "$RUNNER_TEMP/nine-ten/ElevenMaximalRoot."* "$RUNNER_TEMP/nine-ten/SparseDiameterCore."* "$RUNNER_TEMP/nine-ten/ElevenDeletion."* "$RUNNER_TEMP/nine-ten/NineTenComplete."* "$GITHUB_WORKSPACE/verified/"
           cp "$packet/certificates/nine-ten-checked-release.json" "$GITHUB_WORKSPACE/verified/"
           cp "$GITHUB_WORKSPACE/assembly.log" "$GITHUB_WORKSPACE/verified/"
           lean --version > "$GITHUB_WORKSPACE/verified/lean-version.txt"
