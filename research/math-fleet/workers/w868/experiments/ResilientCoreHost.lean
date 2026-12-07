@@ -9,7 +9,7 @@ set_option maxHeartbeats 4000000
 namespace W868.CountableHK
 open SimpleGraph W868.TracePrecolouring W868.InfinitePaletteCore
 
-private theorem finite_escape {A : Type} (G : SimpleGraph A) (hard : Escapes G)
+theorem finite_escape {A : Type} (G : SimpleGraph A) (hard : Escapes G)
     (n : ℕ) (L : Fin n → SimpleGraph A) (free : ∀ i, (L i).CliqueFree 3) :
     ∃ x y, G.Adj x y ∧ ∀ i, ¬ (L i).Adj x y := by
   classical
