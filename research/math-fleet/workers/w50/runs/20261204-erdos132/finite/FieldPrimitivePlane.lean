@@ -1,5 +1,5 @@
 import FieldHomogeneous
-import FieldTablesCorePairs
+import FieldPairIndices
 
 namespace Erdos132.FieldReparam
 open Erdos132.FourCoefficient (Closed)
@@ -59,7 +59,7 @@ theorem realizes_of_packed_measurements {m : Model} {s t : ℝ} (spos : 0<s)
       apply List.mem_range.mp
       rw [←(of_decide_eq_true order :
         (FieldQuota.PairIndices.pairs m.n).map (offset m.n)=List.range (m.n*(m.n-1)/2))]
-      exact List.mem_map.mpr ⟨(i,j),FieldTables.core_mem.mpr ⟨ij,jn⟩,rfl⟩
+      exact List.mem_map.mpr ⟨(i,j),FieldQuota.PairIndices.mem_pairs.mpr ⟨ij,jn⟩,rfl⟩
     have small : k<4 := bounds _ inside
     have fits : k<m.palette.length := by omega
     have mem : m.palette.getD k FieldSpoke.zero∈m.palette := by

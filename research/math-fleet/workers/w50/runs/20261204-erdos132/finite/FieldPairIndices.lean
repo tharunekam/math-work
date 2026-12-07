@@ -39,7 +39,22 @@ theorem colour_bounds {m : Model} (ok : paletteOK m=true) :
   intro i hi
   exact of_decide_eq_true (List.all_eq_true.mp ranks i (List.mem_range.mpr hi))
 
+theorem mem_pairs {n i j : Nat} :
+    (i,j)∈pairs n ↔ i<j ∧ j<n := by
+  constructor
+  · intro h
+    obtain ⟨a,_,t⟩ := List.mem_flatMap.mp h
+    obtain ⟨b,hb,eq⟩ := List.mem_map.mp t
+    obtain ⟨rfl,rfl⟩ := Prod.mk.inj eq
+    obtain ⟨bn,ab⟩ := List.mem_filter.mp hb
+    exact ⟨of_decide_eq_true ab,List.mem_range.mp bn⟩
+  · rintro ⟨ij,jn⟩
+    apply List.mem_flatMap.mpr
+    refine ⟨i,List.mem_range.mpr (by omega),List.mem_map.mpr ⟨j,?_,rfl⟩⟩
+    exact List.mem_filter.mpr ⟨List.mem_range.mpr jn,decide_eq_true ij⟩
+
 end Erdos132.FieldQuota.PairIndices
+#print axioms Erdos132.FieldQuota.PairIndices.mem_pairs
 #print axioms Erdos132.FieldQuota.PairIndices.actual_sizes
 #print axioms Erdos132.FieldQuota.PairIndices.digits_in_order
 #print axioms Erdos132.FieldQuota.PairIndices.colour_bounds

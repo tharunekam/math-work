@@ -10,18 +10,7 @@ open Erdos132.FieldQuota (digit)
 open Erdos132.FieldQuota.PairIndices (pairs offset)
 
 theorem core_mem {n i j : Nat} :
-    (i,j)∈pairs n ↔ i<j ∧ j<n := by
-  constructor
-  · intro h
-    obtain ⟨a,_,t⟩ := List.mem_flatMap.mp h
-    obtain ⟨b,hb,eq⟩ := List.mem_map.mp t
-    obtain ⟨rfl,rfl⟩ := Prod.mk.inj eq
-    obtain ⟨bn,ab⟩ := List.mem_filter.mp hb
-    exact ⟨of_decide_eq_true ab,List.mem_range.mp bn⟩
-  · rintro ⟨ij,jn⟩
-    apply List.mem_flatMap.mpr
-    refine ⟨i,List.mem_range.mpr (by omega),List.mem_map.mpr ⟨j,?_,rfl⟩⟩
-    exact List.mem_filter.mpr ⟨List.mem_range.mpr jn,decide_eq_true ij⟩
+    (i,j)∈pairs n ↔ i<j ∧ j<n := FieldQuota.PairIndices.mem_pairs
 
 private theorem map_at {α β : Type*} (xs : List α) (f : α → β) (a : α) (b : β)
     {i : Nat} (hi : i<xs.length) : (xs.map f).getD i b=f (xs.getD i a) := by

@@ -65,7 +65,7 @@ theorem physical_branch {s : System} {prior : Poly} {weights : List Int}
       apply List.mem_range.mp
       rw [←(of_decide_eq_true order :
         (FieldQuota.PairIndices.pairs m.n).map (offset m.n)=List.range (m.n*(m.n-1)/2))]
-      exact List.mem_map.mpr ⟨(i,j),FieldTables.core_mem.mpr ⟨ij,jn⟩,rfl⟩
+      exact List.mem_map.mpr ⟨(i,j),FieldQuota.PairIndices.mem_pairs.mpr ⟨ij,jn⟩,rfl⟩
     have small := bounds _ ins
     have colourEq := colour_value (k:=s.palette) s.word ab
     rw [word,Nat.mod_eq_of_lt (show digit m.word (offset m.n (a.val,b.val))<s.palette by simpa only [palette] using small)] at colourEq
