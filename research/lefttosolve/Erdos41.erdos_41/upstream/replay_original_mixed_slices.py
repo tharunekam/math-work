@@ -5,6 +5,9 @@ import sys
 import replay_modern_endpoints
 
 ROOTS = {
+    "OriginalFullSchurCellCounts.lean": ["actual"],
+    "OriginalFullSchurCellPalette.lean": ["joint"],
+    "ScrambledMomentExponents.lean": ["five","seven","counts","first_collisions"],
     "OriginalDenseCentreGame.lean": ["round"],
     "OriginalDenseWindowMultiplicity.lean": ["blocks"],
     "OriginalSchurCellPacking.lean": ["budget"],
