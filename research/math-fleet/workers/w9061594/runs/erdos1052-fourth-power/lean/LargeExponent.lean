@@ -6,7 +6,7 @@ namespace E1052Fourth
 has reached nine. Smaller exponents are handled by their forced prime divisors. -/
 theorem exclude_large {a : ℕ} {T : Finset ℕ} (ha : 9 ≤ a)
     (primes : ∀ p ∈ T, p.Prime)
-    (balance : (2^a+1)*(∏ p ∈ T,p+1) = 2^(a-4)*3^3*(∏ p ∈ T,p))
+    (balance : (2^a+1)*(∏ p ∈ T,(p+1)) = 2^(a-4)*3^3*(∏ p ∈ T,p))
     (upper : (∏ p ∈ T, (1+1/(p:ℚ))) ≤ 16384/9765) : False := by
   rw [abundance primes] at upper
   push_cast at upper

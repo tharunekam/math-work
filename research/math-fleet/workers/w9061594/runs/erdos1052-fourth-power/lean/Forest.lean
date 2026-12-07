@@ -15,7 +15,7 @@ open scoped BigOperators
 /-- The rational abundance of the residual primes for the fourth-power core. -/
 theorem forest_abundance {a : ℕ} {T : Finset ℕ} (hodd : Odd a)
     (hT : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 7)
-    (hbal : (2^a+1) * (∏ p ∈ T, p+1) = 2^(a-4) * 3^3 * (∏ p ∈ T, p)) :
+    (hbal : (2^a+1) * (∏ p ∈ T, (p+1)) = 2^(a-4) * 3^3 * (∏ p ∈ T, p)) :
     (∏ p ∈ T, (1 + 1/(p:ℚ))) ≤ 16384/9765 := by
   classical
   have hprime (p : ℕ) (hp : p ∈ T) : p.Prime := (hT p hp).1
