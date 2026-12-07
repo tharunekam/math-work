@@ -1,0 +1,28 @@
+name: W853 complete order 29 arithmetic replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order29-complete.yml'
+      - 'research/math-fleet/workers/w853/arithmetic/column-block-capacity/order29/complete-replay/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        working-directory: research/math-fleet/workers/w853/arithmetic/column-block-capacity/order29/complete-replay
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/arithmetic/column-block-capacity/order29/complete-replay
+      - name: Verify archive bytes and the complete permutation partition
+        run: node inventory.cjs
+      - name: Recompute every original lower bound and the independent permutation trie
+        run: node --max-old-space-size=6144 join.cjs

@@ -1,0 +1,1 @@
+Run node independent.js for direct finite coefficient checks, then node run.js for both complete integer examples. The natural example includes every signed expansion coefficient from degrees two through ten. The stated two-mode core covers every degree in the original normalization.
