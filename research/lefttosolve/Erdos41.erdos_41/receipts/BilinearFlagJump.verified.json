@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "3941b5ef42f3bf10befd805eacdc5c4c78bdffff73b8d492157a75bafd22a929",
+  "gitBlob": "65a1cbc087350c3e9a242c5a53a8d4a136541743",
+  "oleanSHA256": "c7be6db1b411a15cd36e308fb1a07f7c99c1369aa8ab5a7a3bd71e1799c26af7",
+  "objectBytes": 14032,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "BilinearFlagJump.olean",
+      "BilinearFlagJump.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 4.37
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "BilinearFlagJumpAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.BilinearFlagJump.kernel_forces_jump : \u2200 {m r d k oldDim : Nat},\n  m \u2264 k + r * d \u2192 oldDim < m + r \u2192 (0 < k \u2192 m + r \u2264 oldDim) \u2192 m \u2264 r * d\n@Erdos41.BilinearFlagJump.terminal_window : \u2200 {m C : Nat} (w : Nat \u2192 Nat),\n  m \u2264 w m \u2192\n    (\u2200 (i : Nat), m \u2264 i \u2192 i \u2264 m + C + 1 \u2192 w i \u2264 i + C) \u2192\n      (\u2200 (r : Nat), r \u2264 C + 1 \u2192 w m < m + r \u2192 m \u2264 r * (w (m + r) - w m)) \u2192 m \u2264 (C + 1) * (C + 1)\n@Erdos41.BilinearFlagJump.finite_horizon : \u2200 {N C : Nat} (w : Nat \u2192 Nat),\n  (\u2200 (i : Nat), i \u2264 N \u2192 i \u2264 w i) \u2192\n    (\u2200 (i : Nat), i \u2264 N \u2192 w i \u2264 i + C) \u2192\n      (\u2200 (i r : Nat), i + r \u2264 N \u2192 w i < i + r \u2192 i \u2264 r * (w (i + r) - w i)) \u2192 N \u2264 (C + 1) * (C + 2)\n'Erdos41.BilinearFlagJump.kernel_forces_jump' depends on axioms: [propext, Quot.sound]\n'Erdos41.BilinearFlagJump.terminal_window' depends on axioms: [propext, Quot.sound]\n'Erdos41.BilinearFlagJump.finite_horizon' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.98
+  }
+}
