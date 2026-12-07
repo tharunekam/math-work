@@ -84,7 +84,7 @@ theorem robust_identity_blocks {V : Type} (R : V → V → Bool) (k t q : Nat)
     by_cases h : a=b
     · simp [h]
     · have ne : t+b.val ≠ t+a.val := fun eq => h (Fin.ext (by omega))
-      simp [ne,h]
+      simp only [ne,h,decide_false]
   refine ⟨e,into,inj,disjoint,cross,?_⟩
   intro A M zero one r bounded j
   obtain ⟨bad,unq,many,edits⟩ := identity_edited_rows M zero one r t bounded
@@ -122,7 +122,7 @@ theorem forbidden_test_set_small {V A : Type} (R : V → V → Bool) (M : V → 
     by_cases eq : a=b
     · simpa [eq] using q
     · have no : t+b.val ≠ t+a.val := fun h => eq (Fin.ext (by omega))
-      simpa [no,eq] using q
+      simpa only [no,eq,decide_false] using q
   · omega
 
 /-- Exact agreement with a low-rank matrix is an instance of the universal

@@ -7,7 +7,7 @@ namespace Erdos77HashConditional
 private theorem length_uniform {α β : Type} (xs : List α) (f : α → List β) (n : Nat)
     (fixed : ∀ x, (f x).length = n) : (xs.flatMap f).length = xs.length * n := by
   induction xs with
-  | nil => rfl
+  | nil => simp
   | cons x xs ih => simp [List.flatMap_cons, fixed, ih, Nat.add_mul, Nat.add_comm]
 
 theorem words_length {α : Type} (L : List α) : (words L).length = L.length ^ 5 := by
@@ -18,7 +18,7 @@ theorem words_length {α : Type} (L : List α) : (words L).length = L.length ^ 5
   rw [length_uniform L _ (n * (n * (n*n))) (fun a =>
     length_uniform L _ (n * (n*n)) (fun b =>
     length_uniform L _ (n*n) (fun c => length_uniform L _ n (inner a b c))))]
-  simp [n,Nat.pow_succ,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
+  simp [n,Nat.pow_succ,Nat.mul_comm]
 
 def candidates (m : Nat) : List (Word (Fin m)) :=
   (words (List.finRange m)).filter fun t => decide t.rows.Nodup
@@ -41,7 +41,7 @@ theorem iterated_columns {m : Nat} (n : Nat) (ts : List (Word (Fin m)))
     have bad_distinct : ∀ t ∈ bad, t.rows.Nodup :=
       fun t h => distinct t (List.mem_filter.mp h).1
     obtain ⟨F,rest,small,cover⟩ := ih bad bad_distinct
-    let H := fun x => Fin.cases (col x) (F x)
+    let H : Fin m → Fin (n+1) → Symbol := fun x j => Fin.cases (motive := fun _ => Symbol) (col x) (F x) j
     refine ⟨H,rest,?_,?_⟩
     · rw [Nat.pow_succ,Nat.pow_succ]
       calc
