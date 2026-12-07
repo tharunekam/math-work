@@ -72,10 +72,13 @@ def main():
         mark=case['mandated']; assert mark!=case['original_pending_hosted_support']
         fixed=[dict(roster['native_tables'][k]) for k in case['keys']]
         candidates={i:H for i,H in scan(bank,mark) if valid(H,fixed,neg)}
-        assert sorted(candidates)==case['required_initial_ids']
+        assert sorted(candidates)==sorted(case['required_initial_ids'])
         assert candidates=={r['id']:dict(r['cells']) for r in case['candidate_tables']}
         joins=0; open_rows=[]; by={}
-        for i,r in zip(sorted(candidates),case['direct'],strict=True):
+        records={int(r['keys'][-1].split(':')[1]):r for r in case['direct']}
+        assert len(records)==len(case['direct']) and set(records)==set(candidates)
+        for i in sorted(candidates):
+            r=records[i]
             assert r['keys']==case['keys']+[f'{mark}:{i}']
             status,n=G['replay']({'reason':None,'proof':r['record']},
                 [H.items() for H in [*fixed,candidates[i]]],bare,flags)
