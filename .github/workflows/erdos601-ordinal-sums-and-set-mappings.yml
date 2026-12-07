@@ -129,7 +129,7 @@ jobs:
           cp dependencies/research/math-fleet/workers/w852/ranked/WellFoundedColoring.lean stage/WellFoundedColoring.lean
           cp "$GITHUB_WORKSPACE"/formal/CanonicalFiniteOrientation.lean stage/
           (cd stage && sha256sum --check ../evidence/"$SOURCE"/sources.sha256)
-          python3 -I -u evidence/"$SOURCE"/check.py AtCofinalOrdinalSum CountableLimitOrdinals FiniteInitialOrdinalSums FiniteListIndependentCopy FullSizeOrderCopyCriterion HajnalBoundedOrdinalStrips HajnalOrdinalStrips IndependentColumnAssembly MixedOrdinalSum OmegaToOmega PredecessorMapSharpness RaylessInitialSums RaylessOrdinalProducts RegularOrdinalStrips SmallOrderCover
+          python3 -I -u evidence/"$SOURCE"/check.py AtCofinalOrdinalSum CountableLimitOrdinals FiniteInitialOrdinalSums FiniteListIndependentCopy FullSizeOrderCopyCriterion HajnalBoundedOrdinalStrips HajnalOrdinalStrips IndependentColumnAssembly MixedOrdinalSum OmegaToOmega PredecessorMapSharpness RaylessInitialSums RaylessOrdinalProducts RegularOrdinalStrips SmallOrderCover MixedOverlappingReservoirs
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
