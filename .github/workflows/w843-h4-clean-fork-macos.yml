@@ -1,0 +1,62 @@
+name: Check the repaired five-eighths H4 first on its accepted R2 fork
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-h4-clean-fork-macos.yml'
+      - 'research/math-fleet/workers/w843/research/h4-clean-fork-macos/**'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/h4-clean-fork-macos
+            research/math-fleet/workers/w843/research/stock-explicit-endpoint
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          ref: c4d7657dd68756f54901d321e0d3096f5e29885e
+          fetch-depth: 2
+          repository: tharunekam/open-math-agents
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - name: Cross-check the original 9 KB clean-fork R2 ZIP against its recovered verdict
+        id: prior
+        continue-on-error: true
+        run: python3 -I harness/research/math-fleet/workers/w843/research/h4-clean-fork-macos/original.py
+      - name: Prepare the standard POSIX checker utilities
+        run: |
+          brew list --versions bash coreutils zstd || brew install bash coreutils zstd
+          python3 --version
+      - name: Compile the exact H4 first with the unchanged upstream checker
+        run: python3 -I harness/research/math-fleet/workers/w843/research/h4-clean-fork-macos/check.py
+      - name: Require the original archive cross-check as a separately reported result
+        if: always() && steps.prior.outcome != 'success'
+        run: exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-h4-clean-fork-macos-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
