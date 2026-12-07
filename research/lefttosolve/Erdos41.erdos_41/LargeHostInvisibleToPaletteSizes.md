@@ -1,0 +1,16 @@
+# A host of near-full counting size separated by affine holes alone
+
+There is a single integer host H with all the following properties.
+
+* |H∩[1,N]|=N^{1−o(1)} at every sufficiently large N, and H has natural density zero.
+* Modulo each restricted prime its allowed residues occupy more than half the group. Its twofold and threefold additive residue sumsets are consequently full at every modulus.
+* The support-cardinality loss remains uniformly bounded for every finite list of moduli, including repeated or noncoprime lists.
+* Every ordinary B₃ subset A⊂H has |A∩[1,N]|/N^(1/3)→0. The conclusion follows from the independently visible affine holes of fixed size at infinitely many primes, whose reciprocal sum converges.
+
+Choose primes p₁>1000 and pⱼ₊₁>(10Pⱼ)^{j+2}, where Pⱼ=∏_{i≤j}pᵢ. Define H to consist of the positive integers x whose least nonnegative residue mod every pⱼ lies below 3pⱼ/4. Let Sⱼ denote these permitted residues. The missing complementary intervals have relative size bounded below by 1/5. The fixed-prime corollary of `SeparatedPrimeResidueSieve.md` gives the asserted vanishing upper critical density for every B₃ subset. This also follows from the stronger interval concentration bounds.
+
+For each positive modulus q the projection of H contains exactly the classes whose reductions mod every pⱼ dividing q lie in Sⱼ. To realize any such q-class choose j large enough to include its constrained prime factors and to have qPⱼ<3pⱼ₊₁/4. Solve the finitely many conditions by CRT, imposing residue zero at every pᵢ for i≤j that does not divide q. A positive representative x≤qPⱼ obeys all remaining constraints automatically. Consequently if J(q)={i:pᵢ|q} then the number s(q) of occupied classes is q∏_{i∈J(q)} |Sᵢ|/pᵢ≥q(3/4)^|J(q)|. Since |Sᵢ|>pᵢ/2, its twofold sum covers Z/pᵢZ. The complete inverse image mod pᵢ^e has the same property. CRT gives full local twofold and threefold sumsets at q.
+
+For ordinary density, the first j tests alone have density ∏_{i≤j}|Sᵢ|/pᵢ→0. For the all-scale lower count, let j be the largest index with 3pⱼ/4≤N. All subsequent constraints are automatic up to N. The previous j−1 constraints have periodic density d≥(3/4)^(j−1) in periods of length Pⱼ₋₁. In an interval of length ⌊3pⱼ/4⌋ they allow at least (pⱼ/2)d, since pⱼ≫Pⱼ₋₁. If N≥pⱼ, the first ⌊N/pⱼ⌋ such complete allowed intervals contribute at least Nd/4; if N<pⱼ the initial allowed interval contributes at least Nd/3 after harmless integer endpoints. The index j=o(log N) by the chosen growth. This proves the all-scale exponent 1.
+
+Finally write g(q)=1+(q/s(q)−1)²/(q−1) for q≥2. If J(q) is empty this equals 1. Otherwise g(q)−1≤2∏_{j∈J(q)}[(16/9)/pⱼ]. Thus every g(q)<2, and the sum of g(q)−1 over any pairwise coprime family is bounded by 2(∏ⱼ(1+(16/9)/pⱼ)−1)<∞, because their nonempty supports are distinct. For arbitrary lists, their net physical loss is [lcm(q₁,…,qₖ)/(∏qᵢ)]∏g(qᵢ). Insert moduli in order. A modulus sharing a prime with the previous period contributes a multiplicative factor at most g(q)/2<1. The remaining positive contributions correspond to pairwise coprime moduli and have bounded product. Enlarging any chosen supporting palette beyond the actual support can only decrease this loss. Hence the original support-size obstruction, even with all composite moduli, cannot by itself prove this example's B₃ sparsity.
