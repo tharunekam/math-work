@@ -1,0 +1,99 @@
+name: Check W852 row interactions with the registered Lean compiler
+on:
+  push:
+    branches: ['research/math-fleet/w852']
+    paths:
+      - 'research/math-fleet/workers/w852/research/ehm-interaction-packing/auxiliary/interaction-coloring-replay.lean'
+      - '.github/workflows/w852-row-interaction-native.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      PROOF: research/math-fleet/workers/w852/research/ehm-interaction-packing/auxiliary/interaction-coloring-replay.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact worker and its Lean installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w852/research/ehm-interaction-packing/auxiliary/interaction-coloring-replay.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check out the registered Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Run the native compiler and check every named axiom list
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo "$GITHUB_SHA" > result/source-commit.txt
+          sha256sum "evidence/$PROOF" > result/source-sha256.txt
+          echo "99827f892feccc14cc6eb2d3278197e6de5de4d8d8b3d4ab2ed4357e0df7fd35  evidence/$PROOF" | sha256sum --check
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cp "evidence/$PROOF" formal/RowInteractions.lean
+          cd formal
+          lake env lean --version | tee ../result/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1 || { tail -70 ../result/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          git -C .lake/packages/mathlib rev-parse HEAD > ../result/mathlib-commit.txt
+          echo 'lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o ../result/RowInteractions.olean RowInteractions.lean' > ../result/command.txt
+          set +e
+          lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o ../result/RowInteractions.olean RowInteractions.lean > ../result/stdout.jsonl 2> ../result/stderr.txt
+          code=$?
+          set -e
+          echo "$code" > ../result/exit-status.txt
+          if test "$code" -ne 0; then cat ../result/stderr.txt ../result/stdout.jsonl; exit "$code"; fi
+          test -s ../result/RowInteractions.olean
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          source = pathlib.Path("RowInteractions.lean").read_text()
+          dest = pathlib.Path("../result")
+          expected = set(re.findall(r"^#print axioms (\S+)\s*$", source, re.M))
+          assert len(expected) == 28
+          assert "OrdinalRay.noninteracting_rows_of_large_cofinality" in expected
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          audits = {}
+          for line in (dest / "stdout.jsonl").read_text().splitlines():
+              message = json.loads(line)
+              assert message.get("severity") == "information", message
+              body = message.get("data", "").strip()
+              found = re.fullmatch(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", body)
+              if found:
+                  name, names = found.groups()
+                  axioms = [] if not names else [x.strip() for x in names.split(",")]
+                  assert set(axioms) <= allowed and name not in audits, (name, axioms)
+                  audits[name] = axioms
+          assert set(audits) == expected, sorted(expected - set(audits))
+          (dest / "axioms.json").write_text(json.dumps(audits, indent=2, sort_keys=True) + "\n")
+          print(f"Verified {len(audits)} named declarations on Lean 4.33.1.")
+          PY
+          cd ../result
+          sha256sum stdout.jsonl stderr.txt RowInteractions.olean > output-sha256.txt
+      - name: Preserve the compiler transcript and object
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w852-row-interactions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45
