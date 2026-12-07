@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeField81Chart.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeField81Transfer.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeRawArm.lean'
       - '.github/workflows/w50-three-prime-field-transfer.yml'
   workflow_dispatch:
 permissions:
@@ -58,13 +59,14 @@ jobs:
           set -euo pipefail
           lean --version | tee version.txt
           export LEAN_PATH="$PWD:$LEAN_PATH"
-          sha256sum ThreePrimeBalance.lean ThreePrimeField81Chart.lean ThreePrimeField81Transfer.lean > source-sha256.txt
-          for name in ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer; do
+          sha256sum ThreePrimeBalance.lean ThreePrimeField81Chart.lean ThreePrimeField81Transfer.lean ThreePrimeRawArm.lean > source-sha256.txt
+          for name in ThreePrimeBalance ThreePrimeField81Chart ThreePrimeField81Transfer ThreePrimeRawArm; do
             lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; exit 1; }
             cat "$name.log"
             if grep -E 'sorryAx|warning:|error:' "$name.log"; then exit 1; fi
           done
           grep -F 'Erdos132.ThreePrimeBalance.no_actual_three_contacts' ThreePrimeField81Transfer.log
+          grep -F 'Erdos132.ThreePrimeBalance.no_chart_triple' ThreePrimeRawArm.log
           sha256sum ThreePrime*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
