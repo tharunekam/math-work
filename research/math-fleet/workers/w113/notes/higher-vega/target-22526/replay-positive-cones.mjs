@@ -1,4 +1,4 @@
-import {negativeDirection} from './negative-direction.mjs';
+import {negativeDirectionByComponents} from './negative-direction.mjs';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 export function clipPoly(p, rows, extra, maxv=3800){
@@ -24,12 +24,11 @@ else if(q.kind==='physical'){if(q.endpoint.length!==V.length)throw Error('missin
 for(let i=0;i<V.length;i++){const y=Y[i];if(y.some((t,j)=>!Number.isSafeInteger(t)||t<0||t>2*V[i][j])||y.reduce((a,b)=>a+b)!==S[i])throw Error('physical half box or mass');}
 const D=Y.map(y=>B.nb.map(m=>sub(y,m)));policies.push({Y,D,z});nt++;}
 if(!total)throw Error('empty portfolio');const dd=rec.method==='diagonal-dominance';if(rec.method==='principal-copositivity'){
-  if(V.length>14)throw Error('principal-submatrix certificate exceeds supported size');
   const Q=V.map((_,i)=>V.map((_,j)=>{
     let energy=0n;for(const {Y,D,z} of policies)energy+=z*BigInt(subdot(Y[i],D[j]));
     return 4n*BigInt(S[i])*BigInt(S[j])*total-25n*energy;
   }));
-  if(negativeDirection(Q)!==null)throw Error('negative physical slack on this region');
+  if(negativeDirectionByComponents(Q)!==null)throw Error('negative physical slack on this region');
   const neg=Q.reduce((s,row,i)=>s+row.slice(0,i).filter(v=>v<0n).length,0);
   numNeg+=neg;numCop++;checks+=V.length*(V.length+1)/2;count++;tests+=V.length;sizes.push(V.length);continue;
 }

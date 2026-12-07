@@ -18,4 +18,10 @@ The production verifier performs fraction-free elimination with an integer right
 
 For numerical discovery with masses $S_i>0$, a negative minimum under $S^Tx=1$ instead satisfies $Q_Iy=-S_I$ after rescaling. Each positive solution yields the value $-1/(S_I^Ty)$. Comparing these exact values supplies a violated barycentric inequality for the next lottery search. The committed certificate uses only integers and the standard-simplex criterion above.
 
-Within its original `/56/6` component this packet has 25 complete terminal regions and 18 open pieces. The complete-subregion census is in `Central-price-region-coverage.md`.
+## Decomposing the negative entries
+
+Take the graph whose vertices are generators and whose edges are strictly negative off-diagonal entries of $Q$. All entries connecting different components are nonnegative. The full matrix is copositive precisely when its principal block on every component is copositive. This permits exact principal enumeration on a region with many generators whenever every negative component is small.
+
+The same decomposition applies when searching for a most-negative normalized witness. Write the total barycentric masses in the components as $a_k$. Dropping nonnegative cross terms bounds the objective below by $\sum_k m_k a_k^2$, where $m_k$ is the normalized minimum on component $k$. If $m=\min_k m_k<0$, this is at least $m\sum_k a_k^2\ge m$. A minimizing point on the component attaining $m$ achieves equality for the full matrix.
+
+Two further original price regions have 15 generators apiece. For `/56/6/54/40`, the 12-selector lottery leaves eight adverse pairs, all on one eight-vertex component. Exact rational elimination solved 93 principal systems after screening 162. For `/56/6/54/43`, the 14-selector lottery also leaves a single eight-vertex component with eight adverse pairs. Its 84 retained systems were nonsingular and 171 failed the all-nonnegative-row screen. The other seven generators are isolated in each example. Independent replay is available with `python verify_principal_example.py component-example-40.json` or `python verify_principal_example.py component-example-43.json`. The combined packet `frontier-2-56-6-copos.json` has 27 complete terminal regions and 16 open pieces.

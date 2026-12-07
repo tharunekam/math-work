@@ -2,6 +2,7 @@ from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 import json
+import sys
 
 def adjacent(i, j):
     if i > j:
@@ -35,7 +36,7 @@ def solve(a):
     return [row[-1] for row in system]
 
 def main():
-    data = json.loads(Path(__file__).with_name('principal-copositivity-example.json').read_text())
+    data = json.loads((Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name('principal-copositivity-example.json')).read_text())
     sites = data['sites']
     assert sites == [v for v in range(16) if (22526 >> v) & 1]
     rays = data['rays']

@@ -45,3 +45,22 @@ export function negativeDirection(Q) {
   }
   return null;
 }
+
+// Mixed entries between distinct components are nonnegative, so their contributions can be dropped.
+export function negativeDirectionByComponents(Q) {
+  const n=Q.length;
+  if(!n||Q.some((row,i)=>row.length!==n||row.some((x,j)=>typeof x!=='bigint'||x!==Q[j][i])))throw Error('expected a nonempty symmetric integer matrix');
+  const seen=new Set();
+  for(let start=0;start<n;start++){
+    if(seen.has(start))continue;
+    const vertices=[start];seen.add(start);
+    for(let k=0;k<vertices.length;k++)for(let j=0;j<n;j++){
+      if(!seen.has(j)&&Q[vertices[k]][j]<0n){vertices.push(j);seen.add(j);}
+    }
+    if(vertices.length===1 && Q[start][start]>=0n)continue;
+    if(vertices.length>14)throw Error('negative component exceeds exact enumeration limit');
+    const w=negativeDirection(vertices.map(i=>vertices.map(j=>Q[i][j])));
+    if(w){const out=Array(n).fill(0n);vertices.forEach((v,k)=>{out[v]=w[k];});return out;}
+  }
+  return null;
+}
