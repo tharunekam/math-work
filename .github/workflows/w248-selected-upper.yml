@@ -1,0 +1,48 @@
+name: W248 signed upper matrices and column matchings
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/enumeration/row-fiber/stream-selected-matrices.diff'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-symmetric-trace-regions.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-column-trace-matchings.py'
+      - '.github/workflows/w248-selected-upper.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/structure/congruence-counting
+            research/math-fleet/workers/w248/enumeration/row-fiber
+      - name: Reproduce all physical upper points and signed projective matchings
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/structure/congruence-counting
+          row=research/math-fleet/workers/w248/enumeration/row-fiber
+          mkdir -p receipt
+          cp "$row/row_fibers_stream.cpp" "$RUNNER_TEMP/upper.cpp"
+          patch "$RUNNER_TEMP/upper.cpp" < "$row/stream-selected-matrices.diff"
+          g++ -std=c++17 -O3 -march=native "$RUNNER_TEMP/upper.cpp" -o "$RUNNER_TEMP/upper"
+          for n in 1035 1105; do
+            "$RUNNER_TEMP/upper" --upper 6000 "$n" > "receipt/upper-$n.json"
+            python3 -c 'import base64,gzip,hashlib,json,sys; p=json.load(open(sys.argv[1])); raw=gzip.decompress(base64.b64decode(p["gzip_base64"])); assert hashlib.sha256(raw).hexdigest()==p["sha256"] and raw==open(sys.argv[2],"rb").read()' "$row/upper-$n.json" "receipt/upper-$n.json"
+          done
+          python3 "$src/verify-quotient-superlevels.py" receipt/upper-1035.json receipt/upper-1105.json > receipt/quotient.jsonl
+          python3 -c 'import json,sys; assert list(map(json.loads,open("receipt/quotient.jsonl")))==json.load(open(sys.argv[1]))' "$src/selected-congruence-comparisons.json"
+          python3 "$src/verify-column-trace-matchings.py" receipt/upper-1035.json receipt/upper-1105.json > receipt/matchings.jsonl
+          node "$src/verify-symmetric-trace-regions.cjs" > receipt/symmetric.json
+          python3 -c 'import json,sys; assert json.load(open("receipt/symmetric.json"))==json.load(open(sys.argv[1]))' "$src/symmetric-trace-regions.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-original-upper-matrices-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30

@@ -1,0 +1,113 @@
+--- a/row_fibers_stream.cpp
++++ b/row_fibers_stream.cpp
+@@ -260,7 +260,7 @@
+             segments[size_t(n+offset)*words+j]={back/64,back%64};
+         }
+     }
+-    bool run(bool streaming) const {
++    bool run(bool streaming, int upperCap=0) const {
+         auto started=std::chrono::steady_clock::now();
+         Ball ball(rows.size(),stride),next(streaming?0:rows.size(),stride);
+         StreamMemory memory;
+@@ -276,13 +276,29 @@
+         }
+         Word total=order(n)/2,ballSize=1;
+         std::vector<Word> projected{1};
++        struct LatePoint { Point pos; int depth; };
++        std::vector<LatePoint> late;
++        bool collecting=false;
+         for(int depth=0;;++depth) {
+             for(int k=0;k<n;++k) {
+                 if(pd[k]<0&&contains(ball,pure[k])) pd[k]=depth;
+                 if(rd[k]<0&&contains(ball,rotated[k])) rd[k]=depth;
+             }
++            if(upperCap && !collecting && total-ballSize<=Word(upperCap/2)){
++                collecting=true;
++                for(size_t i=0;i<rows.size();++i) if(ball.count[i]<n){
++                    for(int t=0;t<n;++t){
++                        Point pos{int(i),t,1};
++                        if(!contains(ball,pos)) late.push_back({pos,-1});
++                    }
++                }
++            } else if(collecting){
++                for(auto &p:late)
++                    if(p.depth<0 && contains(ball,p.pos)) p.depth=depth;
++            }
+             if(ballSize==total) break;
+             if(streaming&&finishesNext(ball)) {
++                if(collecting) for(auto &p:late) if(p.depth<0)p.depth=depth+1;
+                 projected.push_back(total-ballSize);
+                 for(int k=0;k<n;++k) {
+                     if(pd[k]<0) pd[k]=depth+1;
+@@ -306,6 +322,52 @@
+         if(std::accumulate(full.begin(),full.end(),Word(0))!=2*total)
+             throw std::logic_error("signed reconstruction");
+         int signedD=int(full.size())-1;
++        if(upperCap){
++            int start=signedD+1;
++            Word mass=0;
++            while(start>0 && mass+full[start-1]<=Word(upperCap))mass+=full[--start];
++            std::vector<std::array<int,5>> selected;
++            auto include=[&](int depth,const Matrix &v){
++                if(depth>=start)selected.push_back({depth,v[0],v[1],v[2],v[3]});
++            };
++            for(const auto &p:late){
++                if(p.depth<0)throw std::logic_error("missing late depth");
++                if(p.depth<start)continue;
++                Matrix v=decode(p.pos.row,p.pos.phase);
++                if(v[2]==0 && (v[0]==1||v[0]==n-1) && v[3]==v[0])continue;
++                for(int ref=0;ref<rows[p.pos.row].multiplicity;ref++){
++                    Matrix m=v;
++                    if(ref){m[1]=mod(-m[1],n);m[2]=mod(-m[2],n);}
++                    include(p.depth,m);
++                    for(int &u:m)u=mod(-u,n);
++                    include(p.depth,m);
++                }
++            }
++            for(int k=0;k<n;k++){
++                include(pd[k],{1,k,0,1});
++                include(rd[k]+1,{n-1,mod(-k,n),0,n-1});
++            }
++            std::sort(selected.begin(),selected.end());
++            if(selected.size()!=mass||std::adjacent_find(selected.begin(),selected.end())!=selected.end())
++                throw std::logic_error("wrong signed upper population");
++            std::vector<Word> audit(full.size());
++            for(const auto &m:selected){
++                if(mod(m[1]*m[4]-m[2]*m[3],n)!=1)throw std::logic_error("wrong upper determinant");
++                audit[m[0]]++;
++            }
++            for(int j=start;j<=signedD;j++)if(audit[j]!=full[j])throw std::logic_error("signed upper rank");
++            std::cout<<"{\"n\":"<<n<<",\"j\":"<<start<<",\"rank\":";
++            write_list(full);
++            std::cout<<",\"selected\":[";
++            for(size_t i=0;i<selected.size();i++){
++                if(i)std::cout<<',';
++                std::cout<<'[';
++                for(int j=0;j<5;j++){if(j)std::cout<<',';std::cout<<selected[i][j];}
++                std::cout<<']';
++            }
++            std::cout<<"]}"<<std::endl;
++            return false;
++        }
+         std::vector<Matrix> terminal;
+         const Ball &penultimate=streaming?ball:next;
+         if(full.size()==projected.size()) {
+@@ -352,11 +414,15 @@
+ };
+ int main(int argc,char** argv) {
+     if(argc<2) return 64;
+-    const bool streaming=std::string(argv[1])=="--stream";
++    const bool extract=std::string(argv[1])=="--upper";
++    if(extract && argc<4)return 64;
++    const int upperCap=extract?std::stoi(argv[2]):0;
++    if(extract && upperCap<=0)return 64;
++    const bool streaming=extract||std::string(argv[1])=="--stream";
+     if(streaming&&argc<3) return 64;
+-    for(int i=streaming?2:1;i<argc;++i) {
++    for(int i=extract?3:(streaming?2:1);i<argc;++i) {
+         int n=std::stoi(argv[i]);
+         if(n<3||n>6000) return 64;
+-        if(Quotient(n).run(streaming)) return 2;
++        if(Quotient(n).run(streaming,upperCap)) return 2;
+     }
+ }
