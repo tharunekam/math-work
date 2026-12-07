@@ -1,0 +1,9 @@
+# Small neighborhood unions and ordinal remainders
+
+Fix any infinite cardinal κ. Consider a graph for which the union of all neighborhoods of each set of fewer than κ vertices again has size less than κ. For regular κ this is equivalent to all degrees being less than κ. A uniform degree bound μ<κ also suffices at a singular κ. Every graph on a set of size less than κ satisfies the condition.
+
+For a well-order with type α, put δ=α mod ord(κ). The intended equivalence is that the ray/full-independent alternative for every graph satisfying the neighborhood condition at α holds precisely when the unrestricted relation holds at δ. It includes the full locally countable classification at κ=ℵ₁ and the finite-degree case at κ=ℵ₀. It makes no assertion that every graph is covered at an unknown unrestricted ordinal.
+
+For sufficiency, arrange the prefix in ord(κ)-sized rows. The graph of interacting rows has components of cardinal at most κ. Schedule κ selection requests per row across each component in an initial order of length κ. Each stage avoids the previously chosen vertices and their neighborhood union, which together have size below κ. Remove the union of neighborhoods of the short tail before assembling, and use unrestricted positivity on δ when the graph is rayless. For necessity, place any graph on δ in the tail and add isolated vertices to the prefix. Its graph satisfies the neighborhood condition and the type of a full independent subset forces its tail section to have type δ.
+
+The concrete ℵ₁ implementation, including both directions on every ordinal, was committed in e8417caa9daf06f350a9ff7d92e9d60008c66e92. The general proof requires a cardinal-sized selection lemma, a component-size bound, a lexicographic block theorem and the two ordinal transfers. This note is a proof plan; the general case has no verifier receipt yet.
