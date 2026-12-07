@@ -20,9 +20,7 @@ theorem quartic_exponent_collapse (a N u t : ℕ) (ha : a.Coprime N)
   rw [castPow, castPow, ← orderOf_dvd_iff_pow_eq_one, ← orderOf_dvd_iff_pow_eq_one, mul_pow]
   constructor
   · intro hdprod
-    first
-    | exact cop.dvd_of_dvd_mul_right hdprod
-    | exact cop.dvd_of_dvd_mul_left (by simpa only [Nat.mul_comm] using hdprod)
+    exact cop.dvd_of_dvd_mul_right hdprod
   · exact fun h => dvd_mul_of_dvd_left h _
 
 end MathFleet.W864
