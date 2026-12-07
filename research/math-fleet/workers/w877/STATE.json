@@ -5,18 +5,18 @@
   "problem_id": "Erdos159.erdos_159",
   "url": "https://lefttosolve.com/p/Erdos159.erdos_159",
   "generation_at_checkpoint": 8,
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINTED",
   "root_proved": false,
   "remaining_root_goals": 1,
   "official_checked": false,
   "ready_for_publish": false,
-  "updated_at": "2026-12-07 00:24:04 UTC",
+  "updated_at": "2026-12-07 00:29:36 UTC",
   "predecessor": {
     "worker": "w41",
     "worker_commit": "161cb79e71fd63fb864c3c93bf0600bb1512dfc4",
     "registry_checkpoint": "1f7bfb82a03dff3b7088fd9f03f7867f47ef61ff"
   },
-  "research_commit": "3545d5e3a43f876c3230f4a919f95641e5a2dae5",
+  "research_commit": "def2d55cacdb387859604cd72488395de04e1eba",
   "original_statement": "There are positive c and a constant C such that R(C4, K_n) ≤ C n^(2-c) for every n ≥ 1.",
   "hand_proofs": {
     "research/anticomplete-packing.md": "For independence number a and maximum anticomplete pentagon packing b, the order is at most 400b² + 4a(floor(sqrt(2a−1))+2).",
@@ -28,7 +28,7 @@
     "research/balanced-packing.md": "For every rational r>2 and fixed ε>0, the uniform order problem with exponent s is equivalent, up to its constant, to the same problem on 2-connected graphs with a=rb and Δ≤εa. The construction embeds the input as an induced subgraph. At r=4 one can take α(H)=12a, b(H)=3a, and |H|=|G|+25a−b.",
     "research/sqrt-minimum-degree.md": "A fixed subquadratic order bound at any rational ratio α/b>2, with 2-connectivity, minimum degree c√α and maximum degree εα, suffices for the original Ramsey bound. Individual low-degree peeling costs O(α^(3/2)/log(2α)).",
     "research/high-connectivity.md": "The transfer allows any fixed vertex connectivity at square-root minimum degree, or log₂ α connectivity at minimum degree c√α/log α, with a polylogarithmic loss in the independence parameter in the latter case.",
-    "research/pentagon-count.md": "At n≥65536α^(3/2), the number of unoriented pentagons is at least 2^(−59)(n/α)^5 log₂(n/α)^4 log₂(n²/α³). A polynomial deficit from n^(5/2) pentagons supplies a fixed subquadratic order exponent. When η≥5/6 and C₅≤Kn^(5/2−η), n≤max{2²⁵,(2⁶⁷K)^(3/10)}·a^(3/2)/log₂(2a) for every a≥1.",
+    "research/pentagon-count.md": "At n≥65536α^(3/2), the number of unoriented pentagons is at least 2^(−59)(n/α)^5 log₂(n/α)^4 log₂(n²/α³). A polynomial deficit from n^(5/2) pentagons supplies a fixed subquadratic order exponent. When η≥5/6 and C₅≤Kn^(5/2−η), n≤max{2²⁵,(2⁶⁷K)^(3/10)}·a^(3/2)/log₂(2a) for every a≥1. Excluding the induced graph F_{p,q} made from the length-three subdivision of K_{p,q} with one apex on its original vertices forces n=O_{p,q}((a/log₂(2a))^{2−1/(p+1)}). In particular the 13-vertex F_{2,2} gives exponent 5/3. A near-quadratic graph must contain induced copies at every root of one large core, even after up to half its minimum degree many vertex deletions.",
     "research/affine-pentagons.md": "q² affine pentagons with h abscissas have α=2q²+3hq; there are five extremizers for h<q and eleven for h=q."
   },
   "finite_verification": {
@@ -150,12 +150,21 @@
             "161cb79e71fd63fb864c3c93bf0600bb1512dfc4",
             "54443d642eea24be45899081172f18af89810cdb"
           ]
+        },
+        {
+          "source": "lean/AnticompletePower.lean",
+          "target": "Erdos159Research.order_power_of_anticomplete_packing_bound",
+          "compiled_input_sha256": "bd611db09e2a98e8846cc092b52c6e86efeccd50cdadbd4eb81b745aa86f8c1a",
+          "warnings": 0,
+          "errors": 0,
+          "scope": "Theorem-level closure: original W877 statement and proof, full W877 order closure and the original W41 arithmetic declaration/proof. The official full Mathlib and FormalConjectures build remains pending."
         }
       ]
     },
-    "run_status_observed_at": "2026-12-07T00:19:20Z"
+    "run_status_observed_at": "2026-12-07T00:19:20Z",
+    "selected_run_status_observed_at": "2026-12-07T00:28:59Z"
   },
-  "next_obligation": "On the triangle-free C4-free class with logarithmic connectivity, rational packing ratio (e.g. α=4b), large minimum degree, and near-maximal pentagon density, obtain a fixed exponent saving in order; the currently proved reductions and dense-core necessity do not supply that saving. Repair actual pinned Mathlib failures, if any, as their receipts arrive.",
+  "next_obligation": "Handle C4-free graphs whose high-minimum-degree core has robust rooted induced F_{p,q} for every fixed p,q. Obtain a uniform power saving in n versus alpha on this remaining class, or deduce it by combining the forced induced copies with the known exact packing-ratio reduction. Exact pinned Mathlib checker for the packing repair: 47720976280.",
   "prior_submission_cleanup": "Both December 6 upstream merges #179759 and #180582 were already reconciled in math-work main commit ef791dfd84f8dd144ca50fdada8c515cfacf2455.",
   "finite_replays": [
     {
@@ -211,7 +220,7 @@
     "latest": "verification/upstream-pr-audit-2335.json",
     "reconciled_intermediate": 23542
   },
-  "worker_activity": "Proved on the same 75-vertex graph that α=36, girth=5 and the maximum anticomplete pentagon packing is nine. Verified the general anticomplete packing order bound interactively on Mathlib 4.36.0. The exact upstream-pinned CI remains queued.",
+  "worker_activity": "Conditional 5/3 order bound for the induced-F₂,₂-free class, robust rooted forcing on the remaining class, exact weighted-layer identities, concrete 75-vertex invariants and the conditional packing power reduction.",
   "receipt_collection": {
     "workflow": ".github/workflows/w877-collect.yml",
     "collector": "tools/collect_receipts.py",
@@ -222,7 +231,7 @@
   "resume_commit": "c6a62086c9279dcb8001454adbf774316e463d0c",
   "native_core_verification": {
     "mode": "public Lean language server, project lean-v4.33.1, GUI diagnostics; separate from the official root checker",
-    "source_commit": "091abaf57deabe92193a1643b11cedcdb878f9a8",
+    "source_commit": "e541039dbad83ee65beb64abb014b37c92854559",
     "files": {
       "core/SpherePentagons.lean": {
         "named_axiom_reports": 3,
@@ -230,14 +239,15 @@
         "sha256": "22d3c70994cbd4d33667b57e5b1b5191c4efa910b39e1e61ec25317047664cd9"
       },
       "core/AffineIncidence.lean": {
-        "sha256": "117906ba7d1fb2a68573c5a18e9dbdaf46da2f4abb599b88e3825fde5e0d584c",
-        "named_axiom_reports": 7,
+        "sha256": "ae7cde2991ac2b290a6761d6a64011ef984a50e19daba2356be1685a7c3990e6",
+        "named_axiom_reports": 11,
         "axioms": [
           "propext",
           "Quot.sound"
         ],
         "theorem": "Erdos159Affine75.independence_number_36",
-        "statement": "The 75-vertex affine graph has an independent set of 36 vertices, and every independent set has at most 36 vertices."
+        "statement": "The 75-vertex affine graph has an independent set of 36 vertices, and every independent set has at most 36 vertices.",
+        "other_results": "Finite layer cardinality sum, edge-layer sum, weighted-edge bound and density bound for the branch-size argument."
       },
       "core/AffineShortCycles.lean": {
         "sha256": "49a64bfa2740defafd254398678e3a89f65a46ab6df98d4103aafa55661cc250",
@@ -252,8 +262,9 @@
     },
     "errors": 0,
     "warnings": 0,
-    "distinct_named_axiom_reports": 19,
-    "receipt": "verification/core/sphere-pentagons.json"
+    "distinct_named_axiom_reports": 23,
+    "receipt": "verification/core/sphere-pentagons.json",
+    "receipt_commit": "ce69fa58abcb38937268b305d36550fa5c27b464"
   },
   "cleanup_reconciliation": {
     "receipt": 23542,
@@ -263,5 +274,8 @@
     "upstream_commit": "fc5f8d9ec904f4a85e16518c69d23bfb4e7f24f2",
     "scope": "An intermediate statement from W01."
   },
-  "background_recovery": "W877 is included in the existing hourly Solve and publish verified Lean problems task after exclusive handoff. The scheduler has separately assigned higher-priority work."
+  "background_recovery": "W877 is included in the existing hourly Solve and publish verified Lean problems task after exclusive handoff. The scheduler has separately assigned higher-priority work.",
+  "last_active_generation": 8,
+  "lease_handling": "The central registry is authoritative. Resume by its exclusive claim protocol.",
+  "original_status_observed_at": "2026-12-07T00:28:59Z"
 }
