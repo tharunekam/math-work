@@ -1,0 +1,63 @@
+--- a/H11InsertionPacking.lean
++++ b/H11InsertionPacking.lean
+@@ -123,4 +123,26 @@
+     _ ≤ (D.image tag).card := Finset.card_le_card hsub
+     _ ≤ D.card := Finset.card_image_le
+ 
++/-- A 51st old-disjoint collision is checked with the same numeric labels as the first 50. -/
++theorem packing_sound_extra {x : ℕ} (hx : x ∉ Old) (ps : List ℕ) (hc : checked x ps = true)
++    (p : ℕ) (extra : RowOK x (lookup (build ps 0 .empty)) 50 p)
++    (D : Finset ℕ) (restored : IsSidon (insert x (Old \ (D : Set ℕ)))) : 51 ≤ D.card := by
++  let tag := lookup (build ps 0 .empty)
++  obtain ⟨hlen', hslots⟩ := both hc
++  have hlen : ps.length = 50 := of_decide_eq_true hlen'
++  have hsub : Finset.range 51 ⊆ D.image tag := by
++    intro k hk
++    have hk' := Finset.mem_range.mp hk
++    have row : ∃ q, RowOK x tag k q := by
++      by_cases h : k < 50
++      · have kk : k < ps.length := by omega
++        obtain ⟨q,hq⟩ := slot_sound ps 0 k hslots kk
++        exact ⟨q,by simpa using hq⟩
++      · have hk50 : k = 50 := by omega
++        exact ⟨p,hk50.symm ▸ extra⟩
++    obtain ⟨q, hq⟩ := row
++    obtain ⟨m, hm, hm'⟩ := row_forces_label hx hq D restored
++    exact Finset.mem_image.mpr ⟨m, hm, hm'⟩
++  simpa using (Finset.card_le_card hsub).trans Finset.card_image_le
++
+ end H11InsertionPacking
+--- a/H11InsertionLower.lean
++++ b/H11InsertionLower.lean
+@@ -9,7 +9,7 @@
+ set_option maxHeartbeats 8000000
+ 
+ /-- Entries encode (other,left,right) in base 2050. -/
+-private def table : ℕ → List ℕ
++def table : ℕ → List ℕ
+   | 2 => [121895077,75669614,4479900915,785916885,252221799,987690230,748153819,1992096171,550644462,638905192,1878647093,1370177270,1634936879,588532553,3139462992,2996596407,1000422760,2853729817,1702246590,1929232887,4690290405,4459173352,962710916,6968095149,2858053255,2000767633,4782884809,6863131024,2332847200,2585023925,2618654181,3122989145,5102383523,6926271036,1736215008,2891923311,4400629391,2795355969,2702931676,6590249280,7935066013,5707742496,3408980547,3383837262,3589796714,6123929486,3249430999,4085773847,6056787843,2959564997]
+   | 4 => [474892862,2521523149,176539890,226971952,630455097,5639840389,290060703,285862297,1760964765,676721556,4648093203,1471022944,5047375897,3782462043,710460440,3219378155,6270443082,1517443125,2055478030,6846335361,6026868168,3354132846,6682550562,2236365913,6627993894,8405664139,2824839055,5497648202,2543308347,3627586429,4510115774,3325190795,5863679812,5985578983,4569432414,6914499813,4750324372,6338929291,7356041194,7297257418,6103767520,7154407210,7919496095,6495018175,7377814026,7314862562,7726967966,8610924553,6824912872,689406948]
+   | 5 => [168108239,159705287,542151327,2349239058,7862969569,6719891348,365713929,3555424494,748155868,567462667,432988782,7463813972,1013024111,3189925795,8371615689,2332642237,1202177665,1828354423,878611720,7552228442,1866248668,3278311558,1093021234,4778688457,5409108719,5539416998,2786784969,8031571848,5753861365,3110512796,2627282554,2434014613,5766608255,2400415094,7426616678,7329979662,4522710983,6884541184,4489129904,4774969663,5380162628,3207553547,3669838917,4270831457,4535611564,7460579007,3787617573,8011211191,7944047003,4237471668]
+@@ -375,8 +375,7 @@
+   · exact ok28
+   · exact ok29
+ 
+-theorem lower_bound (x : ℕ) (hsmall : x < 298) (hx : x ∉ Old) (D : Finset ℕ)
+-    (restored : IsSidon (insert x (Old \ (D : Set ℕ)))) : 50 ≤ D.card := by
++theorem table_checked (x : ℕ) (hsmall : x < 298) (hx : x ∉ Old) : checked x (table x) = true := by
+   have hb : x/10 < 30 := by omega
+   have hall := block_ok (x/10) hb
+   have hmem : x%10 ∈ List.range 10 := List.mem_range.mpr (by omega)
+@@ -387,7 +386,10 @@
+   have hnot : ¬ oldLow x := by
+     rintro ⟨k, h⟩
+     exact hx ⟨k.val, by omega, h⟩
+-  have hchecked : checked x (table x) = true := by simpa [gate,hsmall,hnot] using hgate
+-  exact H11InsertionPacking.packing_sound hx (table x) hchecked D restored
++  simpa [gate,hsmall,hnot] using hgate
++
++theorem lower_bound (x : ℕ) (hsmall : x < 298) (hx : x ∉ Old) (D : Finset ℕ)
++    (restored : IsSidon (insert x (Old \ (D : Set ℕ)))) : 50 ≤ D.card := by
++  exact H11InsertionPacking.packing_sound hx (table x) (table_checked x hsmall hx) D restored
+ 
+ end H11InsertionLower
