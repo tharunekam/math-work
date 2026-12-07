@@ -7,8 +7,8 @@ open scoped Classical
 open OMA.S_erdos_132 (rareDistances)
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
-private noncomputable def lengths (A : Finset Plane) := A.offDiag.image (fun p => dist p.1 p.2)
-private noncomputable def peel (A : Finset Plane) :=
+noncomputable def lengths (A : Finset Plane) := A.offDiag.image (fun p => dist p.1 p.2)
+noncomputable def peel (A : Finset Plane) :=
   A.filter (fun p => p ∈ convexHull ℝ (↑(A.erase p) : Set Plane))
 
 private theorem lengths_mono {C A : Finset Plane} (sub : C ⊆ A) :
@@ -127,5 +127,68 @@ theorem rare_grows_of_sublinear (A : ℕ → Finset Plane)
   have id : 2*(2+C*(2*s+1)) = (4+2*C)+(4*C)*s := by ring
   rw [id] at hd
   omega
+
+/-- A distance with at most j larger realized lengths is supported on the first
+j+1 convex layers. Its multiplicity is bounded by the total number of lengths,
+uniformly in the number of points. -/
+theorem multiplicity_of_upper_rank (A : Finset Plane) {d : ℝ} {j : ℕ}
+    (hd : d ∈ lengths A) (hr : ((lengths A).filter (d < ·)).card ≤ j) :
+    OMA.S_erdos_132.pairMultiplicity A d ≤
+      (4*j+1)*((j+1)*(2*(lengths A).card+1)) := by
+  classical
+  let S := A \ peel^[j+1] A
+  have outside {x y : Plane} (hy : y ∈ A) (he : dist x y = d) :
+      x ∉ peel^[j+1] A := by
+    intro hx
+    have hg := OMA.R_erdos_132_R2.upper_rank_ge_of_mem_peel A (j+1) hx hy
+    rw [he] at hg
+    change j+1 ≤ ((lengths A).filter (d < ·)).card at hg
+    omega
+  have same : A.offDiag.filter (fun e => dist e.1 e.2 = d) =
+      S.offDiag.filter (fun e => dist e.1 e.2 = d) := by
+    ext ⟨x,y⟩
+    simp only [Finset.mem_filter, Finset.mem_offDiag, S, Finset.mem_sdiff]
+    constructor
+    · rintro ⟨⟨hx,hy,hne⟩,he⟩
+      exact ⟨⟨⟨hx,outside hy he⟩,⟨hy,outside hx ((dist_comm y x).trans he)⟩,hne⟩,he⟩
+    · rintro ⟨⟨⟨hx,_⟩,⟨hy,_⟩,hne⟩,he⟩
+      exact ⟨⟨hx,hy,hne⟩,he⟩
+  have eq : OMA.S_erdos_132.pairMultiplicity A d =
+      OMA.S_erdos_132.pairMultiplicity S d := by
+    unfold OMA.S_erdos_132.pairMultiplicity
+    rw [same]
+  have sub : S ⊆ A := Finset.sdiff_subset
+  have ranks : (lengths S).filter (d < ·) ⊆ (lengths A).filter (d < ·) := by
+    intro t ht
+    obtain ⟨hm, hlt⟩ := Finset.mem_filter.mp ht
+    exact Finset.mem_filter.mpr ⟨lengths_mono sub hm, hlt⟩
+  have hs := (Finset.card_le_card ranks).trans hr
+  rw [eq]
+  exact (OMA.R_erdos_132_R2.pairMultiplicity_le_of_upper_rank S
+    (OMA.R_erdos_132_R2.dist_pos_of_mem_image hd) hs).trans
+    (Nat.mul_le_mul_left _ (layer_budget A (j+1)))
+
+/-- For sublinear spectra, every fixed upper rank has sublinear multiplicity,
+uniformly over all realized distances of that rank or less. -/
+theorem upper_multiplicities_are_sublinear (A : ℕ → Finset Plane)
+    (sublinear : ∀ c : ℕ, ∃ N : ℕ, ∀ i ≥ N, c*(lengths (A i)).card ≤ (A i).card)
+    (j c : ℕ) : ∃ N : ℕ, ∀ i ≥ N, ∀ d ∈ lengths (A i),
+      ((lengths (A i)).filter (d < ·)).card ≤ j →
+      c*OMA.S_erdos_132.pairMultiplicity (A i) d ≤ (A i).card := by
+  classical
+  let B := (4*j+1)*(j+1)
+  obtain ⟨N, hN⟩ := sublinear (c*(B*3))
+  refine ⟨N, ?_⟩
+  intro i hi d hd hr
+  let s := (lengths (A i)).card
+  have spos : 0 < s := Finset.card_pos.mpr ⟨d,hd⟩
+  have hb : 2*s+1 ≤ 3*s := by omega
+  have hm : OMA.S_erdos_132.pairMultiplicity (A i) d ≤ B*(2*s+1) := by
+    simpa only [B, Nat.mul_assoc] using multiplicity_of_upper_rank (A i) hd hr
+  calc
+    c*OMA.S_erdos_132.pairMultiplicity (A i) d ≤ c*(B*(2*s+1)) := Nat.mul_le_mul_left c hm
+    _ ≤ c*(B*(3*s)) := Nat.mul_le_mul_left c (Nat.mul_le_mul_left B hb)
+    _ = (c*(B*3))*s := by ring
+    _ ≤ (A i).card := hN i hi
 
 end Erdos132.ConvexLayerSpectrum
