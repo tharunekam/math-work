@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {outerMasks} from '../bands.mjs';
+import {enumerateEnds} from './search.mjs';
+import {endForest} from './forest.mjs';
+import {encode,decode} from './codec.mjs';
+import {verifyForest} from './check-forest.mjs';
+const read = n => readFileSync(new URL(n,import.meta.url),'utf8');
+const tails=outerMasks(14), words=JSON.parse(read('equality.json'));
+assert.equal(outerMasks(15).length,0);
+assert.deepEqual(enumerateEnds(tails),words);
+const raw=Buffer.from(read('certificate.b64'),'base64'), rows=endForest(tails,words);
+const pages=tails.map((_,i)=>rows.slice(12*i,12*i+12));
+assert.deepEqual(Buffer.from(encode(pages,words)),raw);
+const checks=verifyForest(decode(raw,tails,words),words), result=JSON.parse(read('result.json'));
+for(const [k,v] of Object.entries(checks))assert.equal(v,result[k]);
+assert.equal(raw.length,result.certificateBytes);
+console.log(JSON.stringify(checks));
