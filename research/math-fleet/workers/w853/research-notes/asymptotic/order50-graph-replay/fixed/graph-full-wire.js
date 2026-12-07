@@ -1,0 +1,8 @@
+async function graphFull50(L,receipt,limit=15000,calculatedCuts=null){const I={tree,blob,write},name='L'+L+'.json';let row;if(receipt){const tree0=await I.tree(receipt);row=JSON.parse(await I.blob(tree0[name])).local;}else{const one=run50()(L);row=one.T.priced(L,true,true,one.p.gram);}
+ const one=run50()(L);const cuts=calculatedCuts||one.M.thresholds(L,row),C={n:50,L,local:row,cuts};const scalar=await write({['scalar-'+L+'.json']:JSON.stringify(C)});notify(['graph scalar',L,scalar,cuts.filter(x=>!x[6]).length]);if(!cuts.some(x=>!x[6]))return {L,scalar};
+ const A=A50(),O=load('oldG'),G=mod(load('graph50first')).factory(A,load('d50'),O,mod(load('engine'))),old=JSON.parse(O[Object.keys(O).find(k=>k.endsWith('order53-selections.json'))]),refs=load('plane50ref');
+ const axes=Array.from(new Map(Object.values(old).flatMap(w=>w.directions).map(a=>[a.join(','),a])).values());
+ if(!refs)throw Error('missing 11 regenerated baseline tangents');const x=G.run(L,row,cuts,refs,axes,limit),small={...x,leaves:x.leaves.map(f=>f.map((v,i)=>v===i?0:v))};
+ const graph=await write({['graph-'+L+'.json']:JSON.stringify(small)});notify(['graph n50',L,graph,x.control]);
+ const leaf=mod(load('leaf50')).cover(50,L,G.t,x.leaves),cover=await write({['closure-'+L+'.json']:JSON.stringify(leaf)});notify(['complete shell',L,scalar,graph,cover,leaf.leaves,leaf.planes.length,leaf.minimumBillionths]);return {L,scalar,graph,cover};
+}
