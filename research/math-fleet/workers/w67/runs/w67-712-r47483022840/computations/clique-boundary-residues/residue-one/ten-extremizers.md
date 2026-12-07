@@ -1,0 +1,7 @@
+# Ten-vertex extremizers in uniformity seven
+
+A maximum simplex-free family has 103 edges. Its 17 missing complementary triples cover every pair. For each pair subtract one from its covering multiplicity. The six remaining pair occurrences have total vertex degree twelve. Every one of the ten vertices has positive odd excess degree, so nine have degree one and the remaining vertex has degree three. A pair of multiplicity greater than two would put at least two excess occurrences at both endpoints, which is impossible. Thus the six doubled pairs form a three-leaf star and a disjoint matching on the other six vertices.
+
+Fix the star centre and its three leaves, and fix the three matched pairs. The program enumerates every decomposition of the resulting pair multigraph into seventeen distinct triples. At a chosen pair it branches on all ways to fill its remaining one or two occurrences at once. Completed decompositions make exactly one choice at each pivot. Reversing the pivot tie order reproduces exactly the same canonical roster.
+
+There are 12,384 decompositions for the fixed pattern. Its automorphism group permutes the three leaves, permutes the three matched pairs, and swaps their endpoints independently. The group of order 288 yields 58 isomorphism classes. The 12,600 distinct labelled excess graphs therefore yield 156,038,400 extremal families. A direct reconstruction of the physical seven-edges checks every representative: six eight-sets contain six edges and the other 39 contain seven. Nine vertices have degree 72 and one has degree 73.
