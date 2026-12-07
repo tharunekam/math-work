@@ -1,0 +1,53 @@
+name: Verify the 90-site reductions to balanced crossing progressions
+on:
+  push:
+    branches: ['research/math-fleet/w382']
+    paths:
+      - 'research/math-fleet/workers/w382/joins/BalancedCrossingCore.lean'
+      - 'research/math-fleet/workers/w382/joins/balanced-crossing/check.py'
+      - '.github/workflows/w382-balanced-crossing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reductions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          path: prior
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the native Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/$release" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release"
+          cd "$RUNNER_TEMP"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $release" | sha256sum --check
+          tar --zstd -xf "$release"
+          rm "$release"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile all four modules and audit the exact equivalences
+        run: |
+          export INTERVAL_SEARCH="$PWD/prior/research/math-fleet/workers/w128/IntervalSearch.lean"
+          test "$(git -C prior hash-object research/math-fleet/workers/w128/IntervalSearch.lean)" = 1bbbe429f44a6dda2b5e2012ffb5fef9845e069d
+          python3 current/research/math-fleet/workers/w382/joins/balanced-crossing/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: balanced-pair-reductions-${{ github.sha }}
+          path: |
+            current/research/math-fleet/workers/w382/joins/balanced-crossing/receipt/
+            ${{ runner.temp }}/balanced-crossings/*.olean
+          if-no-files-found: warn
