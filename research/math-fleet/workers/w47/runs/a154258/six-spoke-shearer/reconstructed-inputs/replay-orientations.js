@@ -75,7 +75,12 @@ function buildProblem(data,p,u,free,loss,j,exactComplement=false,multiPair=false
       if(--modes[m]<0)throw Error("duplicate or excessive list of known primes");
       pieces.push(shape);
     }
-    let shape=capPolygon((modes[0]+modes[1])*d,(modes[0]+modes[1])*d,(2*modes[0]+modes[1])*d);
+    const freeMask=U.reduce((mask,q,i)=>freeSet.has(q)?mask|(1<<i):mask,0);
+    const residualCaps=data.mode3ResidualFiberCaps?.[U.join(",")]?.[j];
+    const residualCap=residualCaps?.[freeMask]??d;
+    if(!Number.isSafeInteger(residualCap)||residualCap<1||residualCap>d)throw Error("invalid residual fiber bound");
+    const side=modes[0]*d+modes[1]*residualCap;
+    let shape=capPolygon(side,side,2*modes[0]*d+modes[1]*residualCap);
     for(const piece of pieces)shape=upperHull(shape.flatMap(a=>piece.map(b=>[a[0]+b[0],a[1]+b[1]])));
     points[s]=shape;
     if(U.length===2&&shape.length>2&&!multiPair)throw Error("multi-vertex pair funding requires additional endpoints");
