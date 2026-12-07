@@ -1,0 +1,47 @@
+name: Stock kernel for all 1,250 collinear singleton-anchor signatures
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - '.github/workflows/w50-twelve-anchor-kernels.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/anchor/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/anchor
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load stock Lean 4.33.1
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib for the unchanged upstream root and reduction
+        working-directory: formal
+        run: |
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Check all 1,250 real signature equations and the four-hue extension bound
+        working-directory: formal
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/anchor/grade-collinear.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: twelve-site-collinear-anchor-kernels
+          path: anchor-results/
