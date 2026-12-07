@@ -10,17 +10,15 @@ open H2Masks H2SegT ForwardRanks854.Wide
 private def smallPrimes : List ℕ := [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313,317,331,337,347,349,353,359,367,373,379,383,389,397,401,409,419,421,431,433,439,443,449,457,461,463,467,479,487,491,499,503,509,521,523,541,547,557,563,569,571,577,587,593,599,601,607,613,617,619,631,641,643,647,653,659,661,673,677,683,691,701,709,719,727,733,739,743,751,757,761,769,773,787,797,809,811,821,823,827,829]
 
 private theorem valid : PrimeList (839-1) smallPrimes := by
-  have enumerate : (List.range 839).filter (fun p => decide p.Prime) = smallPrimes := by decide +kernel
-  rw [← enumerate]
-  constructor
-  · exact List.nodup_range.filter _
+  have h := H2WheelF.filt_ok (k := 839) ForwardRanks854.Bands.ok1536
+    (by decide) (by decide)
+  have order : smallPrimes = (H2WheelF.filt 839 ForwardRanks854.Bands.p1536).reverse := by
+    decide +kernel
+  rw [order]
+  refine ⟨?_, ?_⟩
+  · simpa using h.nodup
   · intro p
-    simp only [List.mem_filter, List.mem_range, decide_eq_true_eq]
-    constructor
-    · rintro ⟨lt, hp⟩
-      exact ⟨hp, by omega⟩
-    · rintro ⟨hp, le⟩
-      exact ⟨by omega, hp⟩
+    simpa using h.mem p
 
 private abbrev Good (a : ℕ) (rs : List (ℕ × ℕ)) : Prop :=
   ∀ q ∈ rs, Fc 839 (a+q.1) = q.2
