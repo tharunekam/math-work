@@ -87,8 +87,20 @@ For each of the 290 missing naturals below 298, the complete [repair profile](fi
 
 The [hosted verification](https://github.com/tharunekam/math-work/actions/runs/47729321354) checks 70 named declarations, using independent kernel processes for the large finite arithmetic tables. The four pinned runs are recorded in the [diagnostics index](verification/diagnostics.json). Their results are pending.
 
-## Lower density of positive differences
+## Earlier finite difference bound
 
 If the counting function of a Sidon set is at least `c * sqrt(x/log x)` for every sufficiently large integer x, the lower asymptotic density of its positive differences is at least `c^2/(16 log 4)`. Thus the infinite conjecture holds for Sidon sets whose positive differences have lower asymptotic density zero. The explicit inequality for a finite Sidon set and its block counts was checked by Lean 4.36.0. The argument passing to the lower limit is given in the [mathematical note](DifferenceDensity.md). The positive-density case remains open.
 
 [Finite Sidon difference budget](FourfoldSidonBudget.lean) · [Block pair injection](SidonBlockCounting.lean) · [Energy estimate](DifferenceDensityBudget.lean)
+
+## The sparse-difference case of Erdős 1191(i)
+
+For a Sidon set A let D(W) be the number of represented positive differences strictly below W. If D(W)/W has lower limit zero, the exact extended-nonnegative-real lower limit in the registered problem equals zero. This is proved in [SparseDifferenceCase.lean](SparseDifferenceCase.lean) under the integer formulation `∀ C N, ∃ W ≥ N, C * D(W) < W`. It uses the original W69 [dyadic rank density lemma](dependencies/W69Density.lean), copied byte for byte from Git blob `34a34839b43c963a9bd5837c237a874d02e28e61` on the W69 branch.
+
+More explicitly, if an infinite increasing Sidon ruler obeys the rank cap with integer coefficient C, then for every sufficiently large W its represented differences satisfy `W ≤ 1536 * (C+1) * D(W)`. The combined proof of both the all-width inequality and the sparse-difference lower-limit theorem checked in Lean 4.36.0 with zero warnings and errors. The axiom audits listed only `propext`, `Classical.choice`, and `Quot.sound`.
+
+[Actual finite block count](ConcreteSidonBlocks.lean) · [All-width transfer](RankDensityTransfer.lean) · [Capped Sidon sequences](CappedSidonDifferences.lean)
+
+A [separate paper argument](localized-difference-density.md) shows that a hypothetical counterexample must have positive lower densities of differences with their representing pairs in every interior polynomial band of exponents between one and two. The [finite quadratic and logarithmic estimates](DifferenceDensityProfile.lean) were also checked in Lean. The earlier W69 paper estimate gives a stronger unrestricted density constant. No proof of the unrestricted conjecture follows from these estimates.
+
+For one-mark insertions, the [exact matching formula](finite/SidonRepairMatching.lean) and [equivalence between covering collisions and an actual Sidon repair](finite/SidonRepairEquivalence.lean) were checked in Lean 4.36.0 with the same axiom policy.
