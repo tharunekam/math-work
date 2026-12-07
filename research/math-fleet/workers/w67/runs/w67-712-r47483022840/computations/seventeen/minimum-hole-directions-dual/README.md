@@ -1,0 +1,15 @@
+# Seventeen-point maximal ordinary families and zero-hole extensions
+
+For each of the 2,028 ordinary 405-edge representatives on seventeen vertices we enumerate independent outgoing rows in its ordinary vertex links. An ordinary triple forbids any fork in that triple. Selecting one outgoing set per vertex and forbidding reversed pairs suffices for an orientation. In an orientation each unordered triple has at most one fork, so its hole count is 680 minus 405 minus the sum of choose(outdegree,2).
+
+No representative admits a seven-row. No representative admits twelve mutually compatible six-rows. At most eleven rows therefore contribute fifteen forks each, and each remaining row contributes at most ten, giving at most 225 forks and at least 50 holes. Equality forces eleven six-rows and six five-rows.
+
+In an extension with zero new holes, let x and y be old vertices blank to the new point. For each old ordinary neighbour z of xy, the triples containing the new point and xz or yz must include a fork to avoid an ordinary tetrahedron. The only possible fork source is z, pointing to x or y and to the new point. Thus all ordinary neighbours of xy must point to at least one of x,y. Also any three vertices blank to the new point must be an old nonordinary triple. We check this necessary pair relation for all three pairs of every such triple.
+
+The two implementations enumerate all 743,731 orientations. They independently agree by parent on the number of compatible eleven-row blocks, complete orientations, eligible pairs and eligible triples. Their counts are 54,350, 743,731, 13,382,809 and zero respectively. The second algorithm independently enumerates all five-, six- and seven-target masks, verifies no selected block of eleven six-rows admits a twelfth and evaluates the necessary pair relation against lists of ordinary neighbours.
+
+A 19-point E574/A124 contender has at most 50 holes by balancing the nineteen outdegrees at six or seven. An induced E405 seventeen-set would have exactly 50 holes, so both extra points introduce zero new holes. The seventeen-set has 96 arcs and 40 blank pairs, whereas the nineteen-set has 47 blanks. Each extra point can be blank to at most two old vertices; the two additional points can add at most five blanks in total. The required seven are impossible.
+
+This uses the published exhaustive ordinary 405-edge catalogue. Counts are on its labelled representatives without quotienting directed assignments by automorphisms. The included native replay is a finite computation; the reduction from templates to this census is stated in the proof above.
+
+Run `node replay.cjs` from this directory with Node 18 or later. The packed ordinary input has 2,028 consecutive 85-byte words in lexicographic triple order; bit 0 comes first in each byte. The verifier compares all ten recorded fields for every parent.
