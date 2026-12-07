@@ -1,0 +1,60 @@
+name: Check the fixed word fields for the A247824 population sums
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/shared-fields/SharedWordFields.lean
+      - research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/shared-fields/check.py
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Preserve the original source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/shared-fields/
+            /research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/verification/assembled/AssembledWordCount.lean
+      - name: Prepare result directory
+        shell: bash
+        run: mkdir -p results
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Check the original population lemmas and their fixed-field specialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -X utf8 research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/shared-fields/check.py lean research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/verification/assembled/AssembledWordCount.lean research/math-fleet/workers/w844/alternative/middle-slices/packed-count/broadword/shared-fields/SharedWordFields.lean results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w844-fixed-word-fields-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
