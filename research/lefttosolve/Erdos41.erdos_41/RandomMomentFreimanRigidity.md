@@ -1,0 +1,23 @@
+# Integral rigidity of random sparse moment subcharts
+
+Let ρ be an affine relation template with a unit role written as f(x)=Σ_(u∈U)c_u f(x+a u), with k=|U| and U⊂K* for K=F_q. Retain each site of K independently with probability θ. Put H=2k²+k. If qθ^H/log q→∞, with k fixed, then with probability tending to one the abelian group presented by all surviving template copies equals its full-field integral group. This includes densities tending to zero by a fixed power of q. For the large-field h-moment chart's presenting template take k=2h+1. For the all-size cubic chart over characteristic >3 one can use k≤6. Thus a typical random restriction of the cubic chart still has universal Freiman-four group ℤ⊕(K,+)^3 even with inclusion probability q^(−1/78+ε). Every Freiman-four integer assignment on such a random restriction is constant. The group claim is integral and applies to all abelian targets.
+
+## A simultaneous avoidance estimate for sparse samples
+
+Let g₁(t),…,g_b(t) be affine parameter maps on K all having nonzero slope, b≤H. For each t∈K* let W_t={g₁(t),…,g_b(t)}. Each W_t conflicts with at most b² other W_t' under nonempty intersection, counting any harmless repetitions. Indeed fixing the two roles and t leaves at most one t'. Greedy packing gives at least (q−1)/(H²+1) pairwise disjoint W_t. Each is retained with probability at least θ^H independently across the packing. Therefore the probability that no configuration W_t is retained is at most exp(−(q−1)θ^H/(H²+1)). This holds uniformly in the intercepts, nonzero slopes and possible coincidences of roles within one set.
+
+Apply it simultaneously to the following three types of requirements, numbering at most q+q³+q².
+
+1. For every x some direction d has x+dU retained.
+2. For every x,a,b there is a common d with x+dU, x+aU+dU and x+bU+dU retained. Here a,b range over nonzero directions; the requirements are imposed even if a,b themselves are unavailable.
+3. For every x,a one can retain ({x}∪(x+aU))+dU; equivalently every z+dU is retained simultaneously for z∈{x}∪(x+aU).
+
+In all tests every varying coefficient of d lies in U, and b≤k+2k². A union bound gives simultaneous success with probability 1−O(q³ exp(−(q−1)θ^H/(H²+1))). The commuting evaluation proof for [deterministic erasures](PuncturedMomentFreimanGroup.md) now applies without needing any cardinality hypothesis. It extends every partial solution uniquely, and identifies the integral presentation groups via the tautological generators.
+
+For the one chosen orbit, a different elementary bound shows it cannot present the full group with high probability in the opposite regime qθ^k→0 and qθ→∞. With s=k+1 distinct support sites, the expected number of fully retained template copies is at most q(q−1)θ^s=o(qθ). The number of retained sites is (1+o(1))qθ with high probability. Markov shows there are too few integral relations to leave rank one. This lower necessity refers to the restricted template orbit; additional moment relations can still matter there.
+
+## A better sparse real obstruction when h+1 divides q−1
+
+Suppose ℓ=h+1 divides q−1. The subgroup μ_ℓ⊂K* gives ℓγ(x)=Σ_(ζ∈μ_ℓ)γ(x+aζ); powers one through h have zero sum. If qθ^ℓ/log q→∞, then with high probability the retained subchart has no injective Freiman-ℓ assignment into any torsion-free abelian target. For every x its (q−1)/ℓ packets x+aμ_ℓ are disjoint and individually present with probability θ^ℓ. With probability at least 1−q exp(−(q−1)θ^ℓ/ℓ) every retained center has a fully retained packet. At a maximum of any real assignment all entries of such a packet must equal the central value. An injective assignment into a finitely generated torsion-free abelian group admits a real linear projection separating the finitely many labels, and hence is impossible by the same maximum argument.
+
+If qθ^(2ℓ−1)/log q→∞, then with high probability every real Freiman-ℓ assignment is constant. For prescribed distinct x,y choose a candidate z distinct from both. Directed propagation in two packets uses x+(z−x)μ_ℓ through z and z+(y−z)μ_ℓ through y. Outside fixed y their union consists of at most 2ℓ−1 affine functions of z with nonzero slopes. Restrict z to K\{x,y} so both directions are nonzero, and apply the same disjoint-set packing with H=2ℓ−1. Uniformly for all x,y there is such a fully retained intermediate configuration except with probability O(q² exp(−(q−2)θ^(2ℓ−1)/((2ℓ−1)²+1))). For any retained x attaining the maximum, that maximum propagates through z to each retained y. This proves the claimed constancy. It also applies coordinatewise to finitely generated torsion-free groups.
