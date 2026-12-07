@@ -67,3 +67,5 @@ On the disjoint cut, H=Jâˆ’2A for the integer adjacency block A. Hence rank(A)â‰
 ## Induced patterns in the same graphs
 
 The same all-field rank-separated Ramsey avoiders admit a distribution with each labeled $k$-vertex pattern of probability at most $(1+o(1))2^{-\binom k2}$. A single such graph has vanishing chi-square divergence from the independent fair-edge law on uniformly sampled ordered $\lfloor3k/4\rfloor$-tuples. The overlap proof and the finite character, XOR and collision-exponent checks are in [two-key-local-statistics.md](two-key-local-statistics.md) and [local-statistics-audit.json](local-statistics-audit.json).
+
+A sharper exposure gives a single graph with chi-square divergence tending to zero at the **full forbidden order $k$**. The prescribed graph can have both forbidden densities exactly zero, binary rank $k\omega(k)$ or less, and all other-characteristic fitting ranks $(1-o(1))n$. See [full-order-local-law.md](full-order-local-law.md) and the [conditional key-array checks](anchor-statistics-audit.json).

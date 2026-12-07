@@ -64,6 +64,8 @@ jobs:
           diff --strip-trailing-cr -u two-key-audit.json "$RUNNER_TEMP/keys.json"
           node local_statistics_audit.js > "$RUNNER_TEMP/local-patterns.json"
           diff --strip-trailing-cr -u local-statistics-audit.json "$RUNNER_TEMP/local-patterns.json"
+          node anchor_statistics_audit.js > "$RUNNER_TEMP/anchor-statistics.json"
+          diff --strip-trailing-cr -u anchor-statistics-audit.json "$RUNNER_TEMP/anchor-statistics.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
