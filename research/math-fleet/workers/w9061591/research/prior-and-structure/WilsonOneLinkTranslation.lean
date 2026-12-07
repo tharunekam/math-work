@@ -41,8 +41,11 @@ private theorem integral_comparison {X : Type*} [MeasurableSpace X] (μ : Measur
     (first : ∀ x, w x ≤ K * w (T x)) (second : ∀ x, w (T x) ≤ K * w x) :
     (∫⁻ x, f (T x) ∂μ.withDensity w) ≤ K * (∫⁻ x, f x ∂μ.withDensity w) ∧
     (∫⁻ x, f x ∂μ.withDensity w) ≤ K * (∫⁻ x, f (T x) ∂μ.withDensity w) := by
-  rw [lintegral_withDensity_eq_lintegral_mul μ hw (hf.comp hm.measurable),
-    lintegral_withDensity_eq_lintegral_mul μ hw hf]
+  have c1 : (∫⁻ x, f (T x) ∂μ.withDensity w) = ∫⁻ x, w x * f (T x) ∂μ :=
+    lintegral_withDensity_eq_lintegral_mul μ hw (g := fun x => f (T x)) (hf.comp hm.measurable)
+  have c2 : (∫⁻ x, f x ∂μ.withDensity w) = ∫⁻ x, w x * f x ∂μ :=
+    lintegral_withDensity_eq_lintegral_mul μ hw hf
+  rw [c1,c2]
   have transport := hm.lintegral_comp (hw.mul hf)
   change (∫⁻ x, w (T x) * f (T x) ∂μ) = ∫⁻ x, w x * f x ∂μ at transport
   change (∫⁻ x, w x * f (T x) ∂μ) ≤ K * (∫⁻ x, w x * f x ∂μ) ∧

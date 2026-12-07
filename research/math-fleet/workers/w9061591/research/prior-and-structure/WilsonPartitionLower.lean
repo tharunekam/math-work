@@ -21,19 +21,23 @@ noncomputable def action {g : GaugeGroup} (u : g.image) : ℝ :=
 
 theorem action_one (g : GaugeGroup) : action (1 : g.image) = 0 := by
   change 1 - (1 : Matrix (Fin (g.n+1)) (Fin (g.n+1)) ℂ).trace.re / _ = 0
-  simp
+  have ht : (1 : Matrix (Fin (g.n+1)) (Fin (g.n+1)) ℂ).trace.re = ((g.n+1:ℕ):ℝ) := by simp
+  rw [ht, div_self (by positivity), sub_self]
 
 theorem action_continuous (g : GaugeGroup) : Continuous (@action g) :=
   continuous_const.sub ((Complex.continuous_re.comp
     ((continuous_subtype_val.comp continuous_subtype_val).matrix_trace)).div_const _)
 
+set_option maxHeartbeats 1500000 in
 theorem identity_neighborhood (g : GaugeGroup) {ε : ℝ} (pos : 0 < ε) :
     ∃ B : Set g.image, IsOpen B ∧ 1 ∈ B ∧
       ∀ (a b c d : g.image), a ∈ B → b ∈ B → c ∈ B → d ∈ B →
         action (a*(b*(c⁻¹*d⁻¹))) < ε := by
   let F := fun z : (g.image × g.image) × (g.image × g.image) =>
     action (z.1.1 * (z.1.2 * (z.2.1⁻¹ * z.2.2⁻¹)))
-  have hf : Continuous F := (action_continuous g).comp (by dsimp; fun_prop)
+  have hf : Continuous F := (action_continuous g).comp
+    ((continuous_fst.comp continuous_fst).mul ((continuous_snd.comp continuous_fst).mul
+      ((continuous_fst.comp continuous_snd).inv.mul (continuous_snd.comp continuous_snd).inv)))
   have hs : F ⁻¹' Iio ε ∈ 𝓝 (((1,1),(1,1)) : (g.image × g.image) × (g.image × g.image)) := by
     apply (isOpen_Iio.preimage hf).mem_nhds
     simpa [F,action_one] using pos

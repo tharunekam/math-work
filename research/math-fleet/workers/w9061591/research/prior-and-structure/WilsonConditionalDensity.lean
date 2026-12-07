@@ -43,12 +43,7 @@ noncomputable def linkWeight {g : GaugeGroup} {l : ℕ+} (β : ℝ) (U : Configu
 private theorem update_continuous {g : GaugeGroup} {l : ℕ+}
     (U : Configuration g l) (e : Site l × Axis) :
     Continuous (fun u : g.image => Function.update U e u) := by
-  apply continuous_pi
-  intro k
-  by_cases h : k=e
-  · subst k
-    simpa only [Function.update_self] using (continuous_id : Continuous (fun u : g.image => u))
-  · simpa only [Function.update_of_ne h] using (continuous_const : Continuous (fun _ : g.image => U k))
+  exact continuous_const.update e continuous_id
 
 theorem linkWeight_continuous {g : GaugeGroup} {l : ℕ+} (β : ℝ) (U : Configuration g l)
     (e : Site l × Axis) : Continuous (linkWeight β U e) :=
