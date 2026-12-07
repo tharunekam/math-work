@@ -14,7 +14,7 @@ def git(*arguments):
 if git("rev-parse", "HEAD") != plan["canonical"]:
     raise ValueError("unexpected canonical revision")
 for item in plan["canonical_inputs"]:
-    if git("rev-parse", "HEAD:" + item["path"]) != item["sha"]:
+    if git("rev-parse", "HEAD:" + item["path"]) != item["blob"]:
         raise ValueError("prerequisite or checker changed")
 chosen = plan["files"]
 if [x["distance"] for x in chosen] != [2, 3, 4]:
