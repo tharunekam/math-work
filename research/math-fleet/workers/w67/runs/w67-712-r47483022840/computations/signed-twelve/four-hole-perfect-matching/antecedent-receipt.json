@@ -1,0 +1,142 @@
+{
+  "timestamp_utc": "2026-12-07T04:25:21.596507+00:00",
+  "source_hashes": {
+    "isolated96.cpp": "6a7792a02de7ea0a21c4345394e985972924a6056d1f50997b444966b72656c6",
+    "isolated96-independent.cpp": "ab867aa0c0adc2030bc594068b007d1be86c4252d2cfedfc47d1957d0b5831ce",
+    "isolated96-replay.cpp": "fb7c38eac5195033c5d00227e2d511e9d717d71ae0a7ca9ef105b138c49a06cb",
+    "verify-isolated96.py": "a7a6db8c16394132b2b4ec08e7ab8bc796125daa91db5214e7d38e4d9be4a844",
+    "run-isolated96.py": "609c75ec604370b769e81d0d7a7eb83b0c0439ffdce28853af2e53bdba6fd624",
+    "E72-H3.txt.gz": "8074237982e6778c09ad5d368b472b713ca222fbfd783cb86ca453ad88d0ab5c",
+    "ISOLATED96.md": "b105b92cebbd12d9a2298fe3f2ea215bd9f4e02f1afa07b21db310a73244c56a"
+  },
+  "prerequisite_blob": "c8c2f29af3e9104388d24b1cf1158f35def4653d",
+  "prerequisite_decompressed_sha256": "ee5600b9ab7631ccac7d97aeea7af234613c3fc11cde59b3485be72c3522a7a8",
+  "commands": [
+    {
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "5f6798e87440f1e8b88bf6822c33bebe434f83374640a7f8ba967902ee1ea098",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "isolated96.cpp",
+        "-o",
+        "isolated96"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "isolated96-independent.cpp",
+        "-o",
+        "isolated96-independent"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "isolated96-replay.cpp",
+        "-o",
+        "isolated96-replay"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./isolated96"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "939757a27a56d0d682ddc74b4fcc13807dbc0d68235b5f34fd3157aca86585ae",
+      "stdout": "",
+      "stderr": "parents=100 orientations=336 candidates=0\nparents=200 orientations=751 candidates=0\nparents=300 orientations=1049 candidates=0\nparents=400 orientations=1263 candidates=0\nparents=500 orientations=1455 candidates=0\nparents=600 orientations=1643 candidates=0\nparents=700 orientations=1861 candidates=0\nparents=800 orientations=2135 candidates=0\nparents=900 orientations=2464 candidates=0\nparents=1000 orientations=2741 candidates=0\nparents=1100 orientations=3027 candidates=0\nparents=1200 orientations=3243 candidates=0\nparents=1300 orientations=3452 candidates=0\nparents=1400 orientations=3820 candidates=0\nparents=1454 nodes=26461880 orientations=3989 incoming_choices=1846907 degree_choices=890 cover_choices=0\n"
+    },
+    {
+      "command": [
+        "./isolated96-independent",
+        "10",
+        "45",
+        "isolated96-rows.txt"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "746801c1aa1f2da2fcc78f3d2453acc7f3536f1a4e977adbe12260d5b3a9f557",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "isolated96-independent.tsv",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./isolated96-replay",
+        "isolated96-parents.txt",
+        "isolated96-rows.txt"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "57cae259a91493c47f52c9cc4f911c168a87e9fab3c7b59cebdcea428541bc77",
+      "stderr_sha256": "f79ab327065887f2c4efdf10ac7067f4865fe42768359ecede57080c0571ea34",
+      "stdout": "isolated96-attachments.txt",
+      "stderr": "orientations=3989 attachments=16015835 degree_candidates=890 valid=0\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify-isolated96.py"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "47bcd8d3dad68f21e6000c035c42d1a3fb9d7912a24457578eb9ca3b86fc0cd6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\n  \"ordinary_parents\": 1454,\n  \"independent_orientations\": 3989,\n  \"degree_candidates\": 890,\n  \"tetrahedron_free_candidates\": 0,\n  \"relaxed_positive_control\": 890,\n  \"bad_quadruple_histogram\": {\n    \"6\": 143,\n    \"5\": 120,\n    \"7\": 95,\n    \"4\": 164,\n    \"3\": 102,\n    \"2\": 35,\n    \"1\": 170,\n    \"9\": 3,\n    \"8\": 47,\n    \"10\": 11\n  },\n  \"signed_degree_profiles\": {\n    \"Counter({26: 7, 24: 3, 25: 1})\": 462,\n    \"Counter({26: 6, 25: 3, 24: 2})\": 428\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "direct_replay": {
+    "ordinary_parents": 1454,
+    "independent_orientations": 3989,
+    "degree_candidates": 890,
+    "tetrahedron_free_candidates": 0,
+    "relaxed_positive_control": 890,
+    "bad_quadruple_histogram": {
+      "6": 143,
+      "5": 120,
+      "7": 95,
+      "4": 164,
+      "3": 102,
+      "2": 35,
+      "1": 170,
+      "9": 3,
+      "8": 47,
+      "10": 11
+    },
+    "signed_degree_profiles": {
+      "Counter({26: 7, 24: 3, 25: 1})": 462,
+      "Counter({26: 6, 25: 3, 24: 2})": 428
+    }
+  },
+  "exit_status": 0
+}
