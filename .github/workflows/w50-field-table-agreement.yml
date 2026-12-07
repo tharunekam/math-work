@@ -4,6 +4,9 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCatalogue*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldExceptionalRechart.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/archive-eleven-field-shard.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldFivePhysical.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldMaximalCore.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCoreContext.lean
@@ -57,7 +60,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
@@ -169,6 +175,8 @@ jobs:
           cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
           cp "$root"/finite/{ExtensionAnchors,FieldSpokePlaneIdentify,FieldSpokePlaneWord,FieldSpokePlaneTrial,FieldSpokePlaneOld,FieldSpoke5434,FieldSpokePlaneCover,FieldSpokePlaneComplete,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldQuotaEnumerated,FieldQuotaPhysicalPairs,FieldQuotaOrient,FieldTablesReal,FieldTablesPalette,FieldTablesDiameter,FieldTablesPhysical,FieldTablesDecode,FieldTablesMeasured,FieldTablesLabels,FieldTablesCorePairs,FieldTablesPrefix,FieldTablesSplit,FieldRegisteredGeometry,FieldRegisteredActual,FieldFivePhysical,FieldCoreContext,FieldMaximalCore,FieldRootExcluded}.lean formal/
           cp "$root"/incidence/CollinearPopular*.lean formal/
+          cp "$root"/certificates/{CoverageCore,CoverageCatalogue}.lean formal/
+          cp "$root"/finite/{PatternRestriction,FieldCatalogueWords,FieldMaximumCore,FieldExceptionalRechart,FieldCatalogueEmbedding}.lean formal/
           for ((i=5*SHARD; i<5*SHARD+5; i++)); do
             page=$(printf '%02d' "$i")
             cp "$root/certificates/eleven-core/excluded-cores/FieldExcludedPage$page.lean" formal/
@@ -176,7 +184,8 @@ jobs:
           cd formal
           lake env lean -j1 -s 65536 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../receipt/canonical-statement.log
           terminal=(FieldExcludedPage*.lean)
-          lake env python3 "../$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine ExtensionAnchors FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredGeometry FieldRegisteredActual FieldFivePhysical FieldCoreContext FieldMaximalCore FieldRootExcluded "${terminal[@]%.lean}"
+          lake env python3 "../$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine ExtensionAnchors FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredGeometry FieldRegisteredActual FieldFivePhysical FieldCoreContext FieldMaximalCore FieldRootExcluded CoverageCore CoverageCatalogue PatternRestriction FieldCatalogueWords FieldMaximumCore FieldExceptionalRechart FieldCatalogueEmbedding "${terminal[@]%.lean}"
+          python3 "../$root/checks/archive-eleven-field-shard.py" . ../receipt "$SHARD"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
