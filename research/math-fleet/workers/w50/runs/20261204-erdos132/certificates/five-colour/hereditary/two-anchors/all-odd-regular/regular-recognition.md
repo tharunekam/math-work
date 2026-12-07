@@ -1,0 +1,7 @@
+# Recognition of a regular polygon from its chord multiplicities
+
+Let B be nonempty and lie on a circle of positive radius. Assume that every distance realized in B has precisely two neighbors at every site. The source gives the exact point-set equation B = polygon |B| c a, with c the complex coordinate of the prescribed center and a a nonzero complex scale and rotation.
+
+Center the circle at zero. At fixed site x≠0 each of the m distance fibers on the other |B|−1 sites is a pair {y,z}. The equal radii of x,y,z and the identity |x−y|=|x−z| yield (y−z)(yz−x²)·conj(x)=0. Thus yz=x² and the product of all sites is x^(2m+1)=x^|B|. Divide by any fixed site v to obtain (x/v)^|B|=1 for every x. This places B inside the rotated regular |B|-gon, and the two finite sets have the same cardinality. This argument needs only a circle and the two-neighbor rows and does not assume a diameter cycle or a classification table.
+
+The algebraic chord-product replay enumerates 6,627 integer-coordinate circles with squared radius at most 25,600. It checks all 98,268 pairs of different points at the same chord length, based at each of their 80,380 possible centers on these circles. It verifies both real and imaginary coordinates of yz=x² using integer arithmetic. The earlier cyclic-subset replay in all-odd-structure additionally tests the polygon classification on 4,194,281 finite subsets. These exact arithmetic tests and the stock Lean log are separate records.
