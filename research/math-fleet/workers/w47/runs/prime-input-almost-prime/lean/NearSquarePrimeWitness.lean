@@ -48,7 +48,7 @@ theorem bracket_all_targets (m H : ℕ) (hm : 96 ≤ m) (hH : 32 * H ≤ m) (ctl
   have he : (m - 1) ^ 2 + 2 * m = m ^ 2 + 1 := by
     cases m with
     | zero => omega
-    | succ b => simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]; ring
+    | succ b => simp only [Nat.succ_sub_one]; ring
   have prev : 3 ≤ (m - 1) ^ 2 := by
     have hb : 2 ≤ m - 1 := by omega
     have := Nat.pow_le_pow_left hb 2
