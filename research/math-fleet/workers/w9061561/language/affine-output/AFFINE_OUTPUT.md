@@ -2,8 +2,7 @@
 
 Fix integers \(a\ge1\) and \(b\). Let \(T_n=n(n+1)/2\), and let \(D(m)\) read the absolute differences of adjacent decimal digits of \(m\) as a natural number, discarding leading zero differences. Consider triangular \(m\) for which \(D(m)=T_{a10^k+b}\), with \(k\) varying and \(a10^k+b\ge0\).
 
-* For \(b<0\) there are only finitely many such \(m\) for every fixed \(a,b\).
-* For \(b\ge0\) the finite digit and discriminant test below decides whether there are infinitely many such \(m\). A positive test explicitly constructs a triangular preimage for every sufficiently large \(k\), using one fixed initial digit-run length. The test excluded all 24,004,000 pairs with \(1\le a\le4000\), \(0\le b\le6000\). Finiteness here is per fixed pair. Neither proof gives the largest exceptional \(k\).
+**For every fixed pair of integers \(a\ge1,b\), there are only finitely many triangular inputs \(m\) with \(D(m)=T_{a10^k+b}\) for any \(k\).** The proof gives no largest exceptional \(k\). In particular every possible infinite family witnessing the original conjecture must leave each fixed affine output-index progression after finitely many input values.
 
 The original infinitude conjecture permits arbitrary triangular output indices. It remains open. These are ordinary mathematical arguments. The executable checks finite identities and cases. No Lean acceptance is claimed. W125 studied rational affine input indices, inverse output polynomials with restricted input constructions, and one-parameter sparse-power obstructions. The argument here varies the triangular input without imposing an index model. [Prior research](../../../../../lefttosolve/oeis-a087597/continuations/math04-20261204/) · [Previously proved power-of-ten specialization](../POWER_OF_TEN_FINITENESS.md) · [Original sequence](https://oeis.org/A087597)
 
@@ -81,6 +80,22 @@ Here \(E\) is an integer since \(B_0\) is an integer. Given a path, the second i
 \]
 A rational square root of an integer is integral. It is divisible by 3 here; dividing by 3 gives the odd integer square root of \(8m+1\). The selected path and \(h\) therefore reconstruct a triangular \(m\) for every sufficiently large \(K\).
 
+## Terminal digits exclude every nonnegative offset
+
+The following elementary observation, identified by the independent W870 reviewer, excludes the remaining discriminant identity for every \(a,b\ge0\) with \(a>0\). Let \(N\) be the positive integer whose decimal word is \(c^h\) followed by the \(\ell(U)\) digits emitted by the high path, including emitted leading zeros. Then \(D(N)=U=50a^2>0\). Its last digit is \(p\) and
+\[
+ A10^h+B_2=8(9N+p).
+\]
+The putative degree-two square identity, with nonzero linear root coefficient, forces this integer to be a positive rational square and hence an integer square. It follows that \(9N+p=2z^2\) for a positive integer \(z\): if \(w^2=8(9N+p)\), then \(4\mid w\) and \(z=w/4\).
+
+Put \(S=9N+p\), and let \(t\ge1\) be the length of the exact trailing run of \(p\) in \(N\). There is a preceding digit \(v\ne p\), because \(D(N)>0\). Writing the prefix through \(v\) as \(r\) gives
+\[
+ N=r10^t+p(10^t-1)/9,\qquad S=10^t(9r+p).
+\]
+The units digit of \(9r+p\) is \(p-v\bmod10\). The output \(D(N)\) ends in the nonzero digit \(|p-v|\) followed by \(t-1\) zero digits. In particular \(10D(N)/10^t\equiv |p-v|\pmod{10}\). At least one of \(2,5\) does not divide \(p-v\), since \(0<|p-v|<10\). At such a prime \(\ell\) the valuations of \(S\) and \(10D(N)\) both equal \(t\).
+
+But \(S=2z^2\) has odd valuation at 2 and even valuation at 5. Meanwhile \(10D(N)=500a^2=2^2 5^3a^2\) has even valuation at 2 and odd valuation at 5. Agreement at either prime is impossible. This rules out the only remaining slope and proves the stated finiteness theorem. The historical finite discriminant grid below is retained as a reproducible computational cross-check.
+
 ## Exact replay
 
 Run the adjacent source with `node affine-output-blocks.mjs`. The small comparison independently enumerates all inverse paths through the complete literal output, then compares them as sets with the compressed block model. It also evaluates the ordinary digit-difference function and the square-radicand identity for every represented path using \(h=1,2,6\). [Standalone replay](affine-output-blocks.mjs)
@@ -90,6 +105,8 @@ Run the adjacent source with `node affine-output-blocks.mjs`. The small comparis
 | Signed configurations, \(1\le a\le12,\ -12\le b\le12\), two gap parities | 600 |
 | Nonnegative / negative inverse path models | 6,466 / 1,058 |
 | Direct decimal and radicand tests | 22,572 |
+| Positive-head valuation and nonsquare checks | 19,398 |
+| Non-repdigits checked for the general valuation lemma among 1 through 100,000 | 99,955 |
 | Models with \(W=0\) / zero-leading complemented middle block | 458 / 26 |
 | Nonnegative slopes / offsets in the larger grid | 4,000 / 6,001 |
 | Offsets passing the terminal-square test | 27 |
@@ -97,4 +114,4 @@ Run the adjacent source with `node affine-output-blocks.mjs`. The small comparis
 | Complete path tuples tested after terminal filtering | 276,544 |
 | Passing identities | 0 |
 
-The source was executed using exact integer arithmetic in V8. Independent review separately compared 38,736 scaled coefficient identities over 2,480 configurations. The output excludes an infinite family in the stated range; individual sporadic triangular preimages can still occur.
+The source was executed using exact integer arithmetic in V8. Independent review separately compared 38,736 scaled coefficient identities over 2,480 configurations. The universal conclusion follows from the analytic and terminal-digit arguments. Individual sporadic triangular preimages can still occur on any progression.
