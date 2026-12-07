@@ -34,12 +34,25 @@ function centralBoard(t,p){
  if(assign(edges)!==edges.length)throw Error('deficient central board '+[t,p]);
  return edges.length;
 }
-function bareUnion(p,l){
+function bareUnion(p,l,explain=false){
  const mod=x=>(x%p+p)%p,proj=v=>{const a=v.map(mod);return (a.find(x=>x)>p/2?a.map(x=>mod(-x)):a).join(',');};
  let E=new Map;
  for(let a=0;a<p;a++)for(let b=0;b<p;b++)for(let c of [0,l,p-l])for(let d=0;d<p;d++)if(mod(a*d-b*c)===1){
  let x=[a,b,c,d],k=proj(x),v=[x,[a,b+a,c,d+c],[a,b-a,c,d-c],[a+c,b+d,c,d],[a-c,b-d,c,d],[b,-a,d,-c],[-c,-d,a,b]].map(proj);E.set(k,v);}
- let arr=[...E.values()],M=new Map;function path(i,s){for(let v of arr[i>>1])if(!s.has(v)){s.add(v);if(!M.has(v)||path(M.get(v),s)){M.set(v,i);return true;}}return false;}let k=0;for(let i=0;i<2*arr.length;i++)if(path(i,new Set))k++;return {p,l,sources:arr.length,closed:new Set(arr.flat()).size,targets:k};
+ let arr=[...E.values()],M=new Map;function path(i,s){for(let v of arr[i>>1])if(!s.has(v)){s.add(v);if(!M.has(v)||path(M.get(v),s)){M.set(v,i);return true;}}return false;}let k=0;for(let i=0;i<2*arr.length;i++)if(path(i,new Set))k++;const result={p,l,sources:arr.length,closed:new Set(arr.flat()).size,targets:k};
+ if(explain&&k<2*arr.length){
+   const matched=new Set(M.values()),queue=[],seen=new Set();
+   for(let i=0;i<2*arr.length;i++)if(!matched.has(i)){seen.add(i);queue.push(i);}
+   for(let i=0;i<queue.length;i++)for(const target of arr[queue[i]>>1]){
+     if(!M.has(target))throw Error('augmenting path remains');
+     const j=M.get(target);if(!seen.has(j)){seen.add(j);queue.push(j);}
+   }
+   const indices=[...new Set(queue.map(i=>i>>1))].sort((a,b)=>a-b),keys=[...E.keys()];
+   const neighbors=new Set(indices.flatMap(i=>arr[i]));
+   if(neighbors.size>=2*indices.length)throw Error('nondeficient obstruction');
+   result.hall={sources:indices.map(i=>keys[i].split(',').map(Number)),neighbors:neighbors.size};
+ }
+ return result;
 }
 function ballObstruction(){
  const I=[1,0,0,1],marks=[[0,-1,1,0],[1,1,0,1],[1,-1,0,1]];
@@ -58,7 +71,10 @@ function ballObstruction(){
  return summary;
 }
 function physical(p,l){
- const mod=x=>(x%p+p)%p,inv=x=>{let y=1;for(let i=0;i<p-2;i++)y=mod(y*x);return y;};
+ const mod=x=>(x%p+p)%p;
+ const inverse=Array(p).fill(0);
+ for(let x=1;x<p;x++)for(let y=1;y<p;y++)if(mod(x*y)===1){inverse[x]=y;break;}
+ const inv=x=>inverse[mod(x)];if(!inv(l))throw Error('unit required');
  const small=x=>[0,1,p-1].includes(mod(x)),range=x=>Math.min(mod(x),p-mod(x))<=4;
  const key=v=>{v=v.map(mod);return (v.find(x=>x)>p/2?v.map(x=>mod(-x)):v).join(',');};
  const rs=([a,b,c,d])=>[b,-a,d,-c],ls=([a,b,c,d])=>[-c,-d,a,b];
@@ -66,7 +82,7 @@ function physical(p,l){
  const t=inv(l*l),grid=(x,y)=>[mod(l*x),mod(l*(x*y-t)),l,mod(l*y)];
  const targets=new Set(),sources=new Map();
  function take(v,w){const u=key(v),z=key(w);if(targets.has(z)||!near(v).includes(z))throw Error('physical collision '+[p,l,u,z]);targets.add(z);sources.set(u,(sources.get(u)||0)+1);}
- for(let d=1;d<=(p-1)/2;d++)for(let b=0;b<p;b++){
+ for(let d=1;d<=(p-1)/2;d++)if(inv(d))for(let b=0;b<p;b++){
    const x=[inv(d),b,0,d];take(x,x);
    take(x,small(d*inv(l))&&!small(b*inv(l))?ls(x):rs(x));
  }
@@ -89,7 +105,7 @@ function physical(p,l){
    for(let i=0;i<group.length;i++)if(!add(i,new Set()))throw Error('unmatched physical demand');
    for(const [j,i] of mate)take(group[i].v,grid(Math.floor(j/p),j%p));
  }
- if(sources.size!==(3*p*p-p)/2||[...sources.values()].some(x=>x!==2)||targets.size!==2*sources.size)throw Error('wrong physical totals');
+ if(sources.size!==p*p+p*inverse.filter(Boolean).length/2||[...sources.values()].some(x=>x!==2)||targets.size!==2*sources.size)throw Error('wrong physical totals');
  return targets.size;
 }
 function physicalCensus(){
@@ -113,5 +129,5 @@ function check(){
  return {ordinary:ordinaryColumn(),integer,finite,small,ball:ballObstruction(),physical:physicalCensus()};
 }
 if(require.main===module)console.log(JSON.stringify(check()));
-module.exports={check,centralBoard,ordinaryColumn};
+module.exports={check,centralBoard,ordinaryColumn,assign,bareUnion,physical};
 
