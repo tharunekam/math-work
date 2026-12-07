@@ -1,0 +1,5 @@
+# Direct all-order blank inequality on rank-nineteen candidates
+
+In any fixed n-point template let d be each vertex's outdegree. For 4≤k≤n the universal k-point blank-pair theorem 2e22bf388e486871bf48538a1845c91a5c817db2 gives C(n−3,k−3)E≤C(n,k)(C(k,3)+k−C(k−1,2)−2) minus the sum over all vertices and j of (C(j−1,2)+[j=k−1]) C(d,j) C(n−1−d,k−1−j). At j=0 the first coefficient is zero. The verifier checks all integer k and selects the strongest inequality.
+
+The pre-existing five n=19 parameter pairs come from 3af5f2334db22bdc698ee3563ecb1cbb816ea913. Write k'=Σ(d−6)(d−7)/2. The signed cap E−H≤536 and the fork count give k'≤969−E−285−6(A−114)−(E−536). No rows exceed nine in either E573 or E574; at 574 at most one nine-row follows from the published two-nine-row analysis. Enumerate all compatible sorted histograms. All six E573/A126 histograms give E≤572 or lower, so this parameter pair is now excluded. The receipt also identifies every histogram that remains in the four other branches. No additional directed catalogue assumption is required for the subset inequality itself.
