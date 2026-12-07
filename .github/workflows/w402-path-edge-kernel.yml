@@ -1,0 +1,67 @@
+name: Verify concrete graph maps, endpoints, cycle exclusions and the packed 19-order proof
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-path-edge-kernel.yml'
+      - 'research/math-fleet/workers/w402/longest-path/complete/direct/stage.py'
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      WORKER: evidence/research/math-fleet/workers/w402
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Regenerate and independently check the 132600 graph states
+        run: |
+          set -euo pipefail
+          node "$WORKER/longest-path/complete/direct/packed/replay.mjs" > complete-replay.jsonl
+          node "$WORKER/longest-path/complete/reject-invalid.mjs" > negative-replay.jsonl
+          python3 "$WORKER/longest-path/complete/direct/stage.py" stage
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Verify the exact Darwin Lean release and install the checker utilities
+        run: |
+          set -euo pipefail
+          brew install zstd coreutils bash
+          mkdir -p result
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee result/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix bash)/bin" "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check 23 original declarations and their compiler-produced axiom reports
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.Finset.Card Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Find > ../mathlib-cache.log
+          lake env python3 ../stage/local-balls/verify_modules.py "$(command -v lean)" ../graph-receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-path-edge-kernel-${{ github.sha }}
+          path: |
+            graph-receipts/
+            result/toolchain-archive.log
+            stage/local-balls/kernel-inputs.json
+            complete-replay.jsonl
+            negative-replay.jsonl
+            mathlib-cache.log
+          if-no-files-found: error
