@@ -1,0 +1,44 @@
+Iteration 1 Iteration.lean:24:6: error: Type mismatch: After simplification, term
+  density_nonneg ((Window.full N).colour χ) N
+ has type
+  @LE.le ℝ Real.instLE 0 (density ((Window.full N).colour χ) N)
+but is expected to have type
+  @LE.le ℝ Real.instLE 0 (density ((Window.full N).colour χ) (Window.full N).len)
+
+OrderTwo 1 OrderTwo.lean:636:2: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  𝔼 t ∈ @univ (Fin 0 → ZMod (P + 1)) Pi.instFintype, 𝔼 x, 𝔼 v, 𝔼 u, f x * f (x + v) * f (x + u) * f (x + v + u) =
+    (↑(P + 1) ^ (0 + 2 + 1))⁻¹ * ∑ x, ∑ h, ∏ w, f (x + ∑ j, if w j = true then h j else 0)
+but is expected to have type
+  𝔼 x ∈ @univ (ZMod (P + 1)) (ZMod.fintype (P + 1)), 𝔼 v, 𝔼 u, f x * f (x + v) * f (x + u) * f (x + v + u) =
+    (↑(P + 1) ^ 3)⁻¹ * ∑ x, ∑ h, ∏ J, f (x + ∑ j ∈ J, h j)
+
+TowerBudget 1 TowerBudget.lean:182:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  2 * 2 ^ (d + 9) ≤ 2 ^ (k + 7 + 1)
+but is expected to have type
+  2 ^ (d + 10) ≤ 2 * 2 ^ (k + 7)
+TowerBudget.lean:186:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  f ≥ 0
+  256*f - g ≥ 0
+  c ≥ 0
+  a ≥ 3
+  a - c ≥ 2
+  a - f ≤ -1
+  a + c + g ≤ -4
+  5*a - h ≤ -16
+where
+ a := ↑k
+ c := ↑d
+ f := ↑2 ^ k
+ g := ↑2 ^ (d + 10)
+ h := ↑2 ^ (k + 3)
+TowerBudget.lean:220:6: error: 'change' tactic failed, pattern
+  1 / 2 ^ lossExponent k ≤ ?m.695
+is not definitionally equal to target
+  stepGain k ≤ 1 / 2 ^ (2 + t * q)
+
