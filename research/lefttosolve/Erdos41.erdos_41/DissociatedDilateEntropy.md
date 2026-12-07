@@ -13,6 +13,8 @@ No assumption on the distribution of the omitted sources or destinations is need
 
 ## A dissociated-frequency entropy estimate
 
+The modular weighted B₃ version of the Riesz argument is in [ExponentialDigitalBias.md](ExponentialDigitalBias.md) and [DissociatedSpectrum.md](DissociatedSpectrum.md). Real jitter supplies the corresponding bound at an arbitrary nonintegral moving lattice scale here. The transport estimate then converts this frequency budget into a pointwise convergence rate for the matching.
+
 Write S as the sum of h independent copies of U. Independently add uniform noise of width 1/|λ| centered at zero and project the result to the circle. Before projection, the intervals assigned to different integer h-sums have disjoint interiors. Each integer h-sum has at most h! ordered representations, so the density in physical coordinates U is at most h!|λ|/N^h on an interval of length (hV+1)/|λ|. After wrapping, the circle density f is at most B. Necessarily B≥1. Its relative entropy from Haar satisfies ∫ f log f≤log B.
 
 If t_j=kd^j for j=0,…,J−1, these nonzero frequencies are dissociated: no nonempty signed sum with coefficients in {−1,0,1} vanishes because the largest power exceeds the sum of all smaller powers. Let u_j=∫ exp(2πit_jx) f(x)dx and let
