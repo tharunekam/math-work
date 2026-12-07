@@ -90,6 +90,11 @@ private theorem seed_known {s : Nat → Bool} {seed w : Nat}
   simp only [Nat.testBit_and,bit,Bool.true_and] at present
   exact held i present
 
+theorem monotone_seed {seed fuel id base : Nat} (safe : Safe seed)
+    (all : Covered (containsSeed seed) fuel id base) : All Safe fuel id base := by
+  intro x hit s free held
+  exact safe s free (seed_known (all x hit) held)
+
 theorem seed_leaf {cap : Nat → Nat} (oracle : GroupedMask.Oracle 23 cap)
     (foot : ∀ s, Free s 90 → 20 ≤ count s 45 45 → ∃ p, Reaches s p)
     {seed fuel id base : Nat} (all : Covered (containsSeed seed) fuel id base)

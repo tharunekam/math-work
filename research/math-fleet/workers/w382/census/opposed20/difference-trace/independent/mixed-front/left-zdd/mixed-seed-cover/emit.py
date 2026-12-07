@@ -145,10 +145,12 @@ def module(out, name, imports, lines):
     return name
 
 
-def emit(forest, out, start, block, page, numeric):
+def emit(forest, out, start, block, page, numeric, rows=False):
     capmod = "Numeric23Results" if numeric else "ExactWidth23"
     cap = "FourTermInterval.MaskCapacity.Width23." + ("numeric_upper" if numeric else "upper")
     emitted = []
+    sound = "row_plan_sound" if rows else "plan_sound"
+    core = "MixedRowPlan" if rows else "MixedPlan"
     def name(node):
         f, i, b, _ = node
         return f"physical_{f}_{i}_{b}"
@@ -166,7 +168,7 @@ def emit(forest, out, start, block, page, numeric):
             size = forest.count[i]
             if size <= block or forest.stop[p] == p+size:
                 expr = forest.subplan(n)
-                lines.append(f"theorem {term} : {part(n)} :=\n  plan_sound {cap} {expr} {f} {i} {b} (by decide +kernel)")
+                lines.append(f"theorem {term} : {part(n)} :=\n  {sound} {cap} {expr} {f} {i} {b} (by decide +kernel)")
             else:
                 a, c = forest.children(n)
                 x, y = body(a), body(c)
@@ -176,7 +178,7 @@ def emit(forest, out, start, block, page, numeric):
         module_name = "MixedRoute" + name(node)[8:]
         if forest.count[node[1]] <= page or forest.stop[node[3]] == node[3]+forest.count[node[1]]:
             body(node)
-            imports = ["MixedPlan", capmod]
+            imports = [core, capmod]
         else:
             imports = ["MixedPlan"]
             args = []
@@ -206,6 +208,7 @@ def main():
     p.add_argument("--size", type=int, default=8)
     p.add_argument("--full", action="store_true")
     p.add_argument("--numeric", action="store_true")
+    p.add_argument("--rows", action="store_true")
     p.add_argument("--block", type=int, default=8)
     p.add_argument("--page", type=int, default=4096)
     args = p.parse_args()
@@ -224,11 +227,15 @@ def main():
         fr.seed_override[a] = seed
     if args.full:
         assert fr.ranges == [(x, min(x+65536, total)) for x in range(0, total, 65536)]
-    for filename, where in (("MixedPlan.lean", HERE), ("MixedZddRoute.lean", ZDD)):
+    source_files = [("MixedPlan.lean", HERE), ("MixedZddRoute.lean", ZDD)]
+    if args.rows:
+        source_files.append(("MixedRowPlan.lean", HERE))
+    for filename, where in source_files:
         source = where / filename
         if source.resolve() != (args.out / filename).resolve():
             shutil.copyfile(source, args.out / filename)
-    for m in ["MixedZddRoute", "MixedPlan", *emit(fr, args.out, start, args.block, args.page, args.numeric)]:
+    prerequisites = ["MixedZddRoute", "MixedPlan"] + (["MixedRowPlan"] if args.rows else [])
+    for m in [*prerequisites, *emit(fr, args.out, start, args.block, args.page, args.numeric, args.rows)]:
         print(m)
 
 

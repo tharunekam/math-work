@@ -11,20 +11,23 @@ inductive Plan
   | cut (seed : Nat)
   | split (no yes : Plan)
 
-def checkPlan (cap : Nat → Nat) : Plan → Nat → Nat → Nat → Bool
+def checkWith (test : Nat → Bool) : Plan → Nat → Nat → Nat → Bool
   | .empty,_,id,_ => decide (id=0)
   | .bank,fuel,id,base => scan survivorMember fuel id base
-  | .cut seed,fuel,id,base => scan (containsSeed seed) fuel id base && excluded cap seed
+  | .cut seed,fuel,id,base => scan (containsSeed seed) fuel id base && test seed
   | .split _ _,0,_,_ => false
   | .split no yes,fuel+1,id,base =>
-    decide (2≤id) && checkPlan cap no fuel (((entry id)>>>21)%2^21) base &&
-      checkPlan cap yes fuel ((entry id)%2^21) (base+2^((entry id)>>>42))
+    decide (2≤id) && checkWith test no fuel (((entry id)>>>21)%2^21) base &&
+      checkWith test yes fuel ((entry id)%2^21) (base+2^((entry id)>>>42))
 
-def PhysicalClaim (fuel id base : Nat) : Prop := ∀ (_ : Bank survivorWords),
-  (∀ s, Free s 90 → 20 ≤ count s 45 45 → ∃ p, Reaches s p) → All Safe fuel id base
+abbrev Footprints := ∀ s, Free s 90 → 20 ≤ count s 45 45 → ∃ p, Reaches s p
 
-theorem plan_sound {cap : Nat → Nat} (oracle : GroupedMask.Oracle 23 cap)
-    (tree : Plan) (fuel id base : Nat) (verified : checkPlan cap tree fuel id base = true) :
+def PhysicalClaim (fuel id base : Nat) : Prop :=
+  ∀ (_ : Bank survivorWords), Footprints → All Safe fuel id base
+
+theorem plan_sound_with {test : Nat → Bool}
+    (safe : ∀ w, test w = true → Footprints → Safe w)
+    (tree : Plan) (fuel id base : Nat) (verified : checkWith test tree fuel id base = true) :
     PhysicalClaim fuel id base := by
   intro bank foot
   induction tree generalizing fuel id base with
@@ -35,13 +38,23 @@ theorem plan_sound {cap : Nat → Nat} (oracle : GroupedMask.Oracle 23 cap)
   | bank => exact bank_leaf bank (scan_sound _ fuel id base verified)
   | cut seed =>
     have both := Bool.and_eq_true_iff.mp verified
-    exact seed_leaf oracle foot (scan_sound _ fuel id base both.1) both.2
+    exact monotone_seed (safe seed both.2 foot) (scan_sound _ fuel id base both.1)
   | split no yes left right =>
     cases fuel with
-    | zero => simp [checkPlan] at verified
+    | zero => simp [checkWith] at verified
     | succ fuel =>
-      simp only [checkPlan,Bool.and_eq_true,decide_eq_true_eq] at verified
+      simp only [checkWith,Bool.and_eq_true,decide_eq_true_eq] at verified
       exact join_all verified.1.1 (left _ _ _ verified.1.2) (right _ _ _ verified.2)
+
+def checkPlan (cap : Nat → Nat) := checkWith (excluded cap)
+
+theorem plan_sound {cap : Nat → Nat} (oracle : GroupedMask.Oracle 23 cap)
+    (tree : Plan) (fuel id base : Nat) (verified : checkPlan cap tree fuel id base = true) :
+    PhysicalClaim fuel id base :=
+  plan_sound_with (test := excluded cap)
+    (fun _ cut foot s free held =>
+      Erdos142Interval90.MixedFront.excluded_sound oracle cut free held (foot s free))
+    tree fuel id base verified
 
 theorem claim_empty (fuel base : Nat) : PhysicalClaim fuel 0 base :=
   fun _ _ => reject_all Safe fuel base
