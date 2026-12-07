@@ -1,0 +1,15 @@
+import Init
+namespace W863Fixture
+theorem yes : True := True.intro
+axiom custom : False
+theorem viaCustom : False := custom
+theorem admitted : False := by sorry
+theorem rejected : False := by exact True.intro
+end W863Fixture
+
+#print axioms W863Fixture.yes
+#print axioms W863Fixture.viaCustom
+#print axioms W863Fixture.admitted
+#print axioms W863Fixture.rejected
+#print axioms W863Fixture.unknown
+#print axioms True.intro

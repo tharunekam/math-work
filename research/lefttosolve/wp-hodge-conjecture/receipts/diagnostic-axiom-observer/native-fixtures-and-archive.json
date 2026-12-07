@@ -1,0 +1,90 @@
+{
+  "worker": "be13810b6c1a5574c603e4eca54dc32ac4df98bf",
+  "tested_utc": "2026-12-07T00:54Z",
+  "host": "Linux x86_64",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "lean": "4.33.1 commit 819816b2",
+  "canonical_stock_workflow_original": "59dc91d888aac6956b9fa45ed5f35f0344fb817b",
+  "workflow_candidate": "18b55cae22339730b430443d191ccf0cf7f23484",
+  "unchanged_preceding_stock_and_receipt_step": true,
+  "observer_blob": "afc9d17cf8bc7d59339da6e9890bdf93bbc60d4d",
+  "test_blob": "21f5bd97b8b382989fcca2c95a1ff7bfe9518e84",
+  "native": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DautoImplicit=false",
+      "--json",
+      "ABS/Rejected.lean"
+    ],
+    "exit_code": 1,
+    "source_blob": "6f30c7c267387c732bdf96513e622b8213aacaf3",
+    "raw_jsonl_blob": "cb0533cd9077571fac4456f44b593186371237f8",
+    "stderr_bytes": 0,
+    "source_sha256": "0adacc1575a2509d6151b7fda1fc3e08b213760a29da5c2742c756e2a1f447f4",
+    "stdout_sha256": "e06cac8cc56a2792fa1f1c90f1c96736e79b22f98d6994e1537fa933a7338540",
+    "standard_names": [
+      "W863Fixture.yes"
+    ],
+    "unverified_names": [
+      "W863Fixture.viaCustom",
+      "W863Fixture.admitted",
+      "W863Fixture.rejected",
+      "W863Fixture.unknown"
+    ]
+  },
+  "native_fixture_replay": {
+    "command": "python3 -I check_diagnostic_axioms.py diagnostic_axioms.py --replay FIXTURE_DIRECTORY",
+    "exit_code": 0,
+    "output": "test_locations_and_identity (__main__.Observations.test_locations_and_identity) ... ok\ntest_manifest_and_prefix (__main__.Observations.test_manifest_and_prefix) ... ok\ntest_missing_duplicate_and_out_of_module_copy (__main__.Observations.test_missing_duplicate_and_out_of_module_copy) ... ok\ntest_native_list_grammar (__main__.Observations.test_native_list_grammar) ... ok\ntest_out_of_order_control_and_clean_exit (__main__.Observations.test_out_of_order_control_and_clean_exit) ... ok\ntest_process_and_file_integrity (__main__.Observations.test_process_and_file_integrity) ... ok\ntest_real_native_cases (__main__.Observations.test_real_native_cases) ... ok\ntest_redeclaration (__main__.Observations.test_redeclaration) ... ok\ntest_tail_control_and_bytes (__main__.Observations.test_tail_control_and_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.088s\n\nOK\n{\"tests\": 9, \"successful\": true, \"native_rows\": 8, \"source_sha256\": \"0adacc1575a2509d6151b7fda1fc3e08b213760a29da5c2742c756e2a1f447f4\", \"native_stdout_sha256\": \"e06cac8cc56a2792fa1f1c90f1c96736e79b22f98d6994e1537fa933a7338540\"}\n"
+  },
+  "historical_input_replay": {
+    "worker": "caf1f128884f757de5cfb2dbcd73fc46db67bd46",
+    "upstream": "0281fef4f7e05d7174d6a5e12872b1117cc1d402",
+    "prefix_sha256": "94a1d693fe2f4b1949d9025e8e477ee5857314579ba6cb6c0328bbabe8812c06",
+    "generated_sha256": "91a4486db04a01b798922bf04649db66bf417af7de2cca711fc08acb8b2429a1",
+    "prefix_git_blob": "76ebccb4901a60d36f7344ab203a4d66a9c9f667",
+    "modules": 81,
+    "manifest_declarations": 767,
+    "observed_native_prefix_diagnostics": {
+      "error": 71,
+      "warning": 34
+    },
+    "mapped_diagnostics": 105,
+    "unmapped": [],
+    "first_footer_line": 9581,
+    "control_line": 10348,
+    "source_lines_mapped": 8956
+  },
+  "historical_disposition": "Source mapping and footer construction only. No new compiler invocation on the historical 81-module aggregate.",
+  "integration": {
+    "command": "GIT_NO_LAZY_FETCH=1 python3 -I check_diagnostic_axioms.py diagnostic_axioms.py --stock-archive w863-ordinary-stock-47698757241-1.zip --worker-git WORKER --upstream-git UPSTREAM",
+    "exit_code": 0,
+    "output": {
+      "historical_archive_sha256": "e5d6197afc389ca770eedf4d31e9e3fe33be3cc299b468262aea5401a9e8f73e",
+      "source": "caf1f128884f757de5cfb2dbcd73fc46db67bd46",
+      "upstream": "0281fef4f7e05d7174d6a5e12872b1117cc1d402",
+      "prefix_sha256": "94a1d693fe2f4b1949d9025e8e477ee5857314579ba6cb6c0328bbabe8812c06",
+      "generated_sha256": "91a4486db04a01b798922bf04649db66bf417af7de2cca711fc08acb8b2429a1",
+      "module_count": 81,
+      "expected_names": 767,
+      "original_messages_mapped": 105,
+      "first_command_line": 9581,
+      "last_control_line": 10348,
+      "compiler": "controlled subprocess fixture",
+      "accepted_historical_binding": true,
+      "negative_binding_cases": 4
+    },
+    "assembler_blob": "f19279e5768e75dbff0122d9b7b117ef0237c155",
+    "stock_exit_code": 1,
+    "prefix_git_blob": "76ebccb4901a60d36f7344ab203a4d66a9c9f667",
+    "manifest_blob": "df807d8a59049e01af00a7112aa40bd1a82d7692",
+    "controlled_negative_bindings": [
+      "stock exit 0",
+      "stock exit true",
+      "changed SHA256",
+      "reversed R1 lemma list"
+    ],
+    "unchanged_original_receipts": true
+  }
+}

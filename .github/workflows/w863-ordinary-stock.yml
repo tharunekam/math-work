@@ -169,24 +169,8 @@ jobs:
         run: |
           set -euo pipefail
           if jq -e '.verdict == "rejected"' ../results/verdict.json >/dev/null; then
-            set +e
-            LEAN_NUM_THREADS=2 timeout 1800 lake env lean --json "../checker/$ITEM" > ../results/diagnostics.jsonl 2> ../results/diagnostics.stderr
-            status=$?
-            set -e
-            echo "$status" > ../results/diagnostics-exit.txt
-            python3 -I - <<'PY'
-          import hashlib, json
-          from pathlib import Path
-          path = Path("../results/diagnostics.jsonl")
-          print("DIAGNOSTICS_SHA256", hashlib.sha256(path.read_bytes()).hexdigest())
-          for line in path.read_text().splitlines():
-              try:
-                  record = json.loads(line)
-              except ValueError:
-                  continue
-              if record.get("severity") == "error":
-                  print("W863_DIAGNOSTIC", json.dumps(record, ensure_ascii=True, separators=(",", ":")), flush=True)
-          PY
+            python3 -I "../worker/$SOURCE/verification/diagnostic_axioms.py" \
+              ../worker "$GITHUB_SHA" ../checker "$BASE" ../results
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
