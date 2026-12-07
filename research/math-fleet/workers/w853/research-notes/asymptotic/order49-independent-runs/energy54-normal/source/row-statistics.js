@@ -1,0 +1,3 @@
+function rowStatistics(M,s,L,lo,hi){const ans=Array.from({length:25},(_,i)=>[M.capMoment(s,L,lo,hi,2,'lower',i).unitsMillionths,M.capMoment(s,L,lo,hi,2,'absolute',i).unitsMillionths]);const a=[...ans,...ans.slice(0,-1).reverse()];const Q=1000000n,N=49n;let meanNumer=0n;for(const [l,h]of a)meanNumer+=BigInt(h)**2n;const avg=Number((meanNumer+N*Q-1n)/(N*Q));let varNum=null,center=0;for(let c=250000;c<=350000;c+=1000){const v=a.reduce((x,[l,h])=>x+BigInt(Math.max(Math.abs(l-c),Math.abs(h-c)))**2n,0n);if(varNum===null||v<varNum){varNum=v;center=c;}}
+return {bounds:ans,avg2:avg,variance2:Number((varNum+N*Q-1n)/(N*Q)),center};}
+module.exports={rowStatistics};

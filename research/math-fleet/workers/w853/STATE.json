@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T14:44:33Z",
+  "updated_at": "2026-12-07T14:52:12Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -1523,7 +1523,7 @@
     "receipt": "arithmetic/column-block-capacity/order22/receipt.json",
     "strict": "51090942171709439999"
   },
-  "next_action": "Resolve the remaining order 30 and 31 prefixes, order 32 low-energy cases, and order 49 energy 46. Track native checks and verify the full registered theorem once the finite gap closes.",
+  "next_action": "Resolve orders 30 through 48, consolidate exact proofs, and verify the full registered Lean statement.",
   "signed_natural_minors": {
     "proof": "research-notes/asymptotic/natural-omitted-signed-quadratic.md",
     "calibration": "research-notes/asymptotic/natural-omitted-signed-200-219.json",
@@ -2677,10 +2677,10 @@
   "eventual_permanent_comparison": {
     "proof": "research/math-fleet/workers/w853/research-notes/asymptotic/bounded-displacement-uniform-comparison.md",
     "proof_blob": "3f8df46dfd3faf55eb51aedab0d1b191af3de3ab",
-    "scope": "Uniform comparison for n ≥ 50 and exact finite comparisons through n = 28",
+    "scope": "Uniform comparison for n ≥ 49 and exact finite comparisons through n = 29.",
     "stochastic_comparison": "O(q/n + sqrt(q)/n^(3/2)) uniformly at 0 < q <= 32",
-    "status": "Exact finite comparisons cover all n through 28. The paper argument covers every n from 50 onward. Orders 29–49 and a full Lean check remain.",
-    "explicit_join_index": 50,
+    "status": "Orders 30 through 48 and formal verification of the registered theorem remain.",
+    "explicit_join_index": 49,
     "original_root_verdict": null,
     "independent_review": "research/math-fleet/workers/w853/research-notes/asymptotic/bounded-displacement-independent-review.md",
     "sharp_submacroscopic_extension": "research/math-fleet/workers/w853/research-notes/asymptotic/submacroscopic-first-variation.md",
@@ -2690,8 +2690,8 @@
     "effective_100_399": "research/math-fleet/workers/w853/research-notes/asymptotic/effective-middle/100-onward.md",
     "effective_51_99": "research/math-fleet/workers/w853/research-notes/asymptotic/effective-lower/51-onward.md",
     "lower_unresolved": [
-      29,
-      49
+      30,
+      48
     ]
   },
   "partial_order50": {
@@ -2762,7 +2762,7 @@
   },
   "partial_order49": {
     "directory": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-start",
-    "status": "Every positive even energy through 38 and from 66 onward is covered. The 13 middle energies remain.",
+    "status": "Complete mathematical comparison for order 49.",
     "original_root_verdict": null,
     "production": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-production",
     "high_energy": {
@@ -2780,26 +2780,13 @@
     "shell32": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-graph/32",
     "certificates": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-comparison",
     "high_even_coverage_from": 66,
-    "remaining_positive_even_energies": [
-      40,
-      42,
-      44,
-      46,
-      48,
-      50,
-      52,
-      54,
-      56,
-      58,
-      60,
-      62,
-      64
-    ],
+    "remaining_positive_even_energies": [],
     "low36": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-graph/36",
     "scalar_66_98": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-scalar-66-98",
     "high100": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-comparison",
     "native_energy44": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-native-44",
-    "native_energy44_run": 47801318952
+    "native_energy44_run": 47801318952,
+    "finalFive": "research/math-fleet/workers/w853/research-notes/asymptotic/order49-scalar-final-five"
   },
   "order28": {
     "outer_energy": {
@@ -2994,9 +2981,7 @@
       62,
       64
     ],
-    "remainingEvenEnergies": [
-      46
-    ],
+    "remainingEvenEnergies": [],
     "originalEnergy44Run": "https://github.com/tharunekam/math-work/actions/runs/47801318952",
     "middleEnergyRun": "https://github.com/tharunekam/math-work/actions/runs/47821708077",
     "ordinaryEvidence": [
@@ -3004,7 +2989,7 @@
       "8f81f03b565eeb09967ec19e3ddaf6ffe4a39f8b",
       "f9ec1c56c617f4d4e4fea921eb94bb0495dc75db"
     ],
-    "remaining": "Open cases listed here are tasks in the mathematical proof. The original Lean theorem has no official verdict.",
+    "remaining": "All positive even energies at order 49 now have a strict mathematical comparison. Zero energy is the identity. The full registered Lean theorem remains open.",
     "energy44": {
       "complete": true,
       "evidence": "research-notes/asymptotic/order49-restricted-44/complete.json",
@@ -3018,6 +3003,7 @@
       "completeInputsCommit": "b4e15773945c67a436dc9b0a96979b327272e99d"
     },
     "energiesClosedByUniformScalarCertificates": [
+      46,
       48,
       50,
       52,
@@ -3025,8 +3011,16 @@
     ],
     "uniformCertificate": {
       "naturalUpperTrillionths": "1193333115437",
-      "tree": "a125ad2e95ad7b65a9bfe03662f28e11109492e8",
+      "tree": "57b404e95b7aa665dae8be77644169d919068a13",
       "energies": {
+        "46": {
+          "intervals": 16,
+          "conditionalBranches": 27,
+          "frontierNumerator": 668213,
+          "frontierDenominator": 1000000,
+          "lowerTenMillionths": 11933998,
+          "strictGapTrillionths": "66684563"
+        },
         "48": {
           "intervals": 16,
           "frontierNumerator": 668213,
@@ -3061,13 +3055,13 @@
   "order32": {
     "path": "arithmetic/column-block-capacity/order32/ordinary-first-9-through-31",
     "strictFirstDistances": [
-      9,
+      6,
       31
     ],
-    "firstDistanceSectors": 23,
+    "firstDistanceSectors": 26,
     "strict": "6100815775680394348635095040000000",
     "lowestOpenFirst": 1,
-    "highestOpenFirst": 8,
+    "highestOpenFirst": 5,
     "lowEnergyMaximum": 184,
     "lowEnergyProfiles": "1024748670143007842",
     "original_official_checked": false,
@@ -3083,11 +3077,13 @@
       "originalRootChecked": false
     },
     "firstDistanceCovered": [
-      7,
+      6,
       31
     ],
-    "unresolvedBelowReflectionCap": "944888395225668650",
     "certificate": "arithmetic/column-block-capacity/order32/full-and-inner-frontier/true-low-energy-cold-receipt.json",
-    "comparisonScope": "partial"
+    "comparisonScope": "partial",
+    "proofOfFirstSix": "arithmetic/column-block-capacity/order32/heavy-inner/first-six-one-stock.json",
+    "unresolvedBelowReflectionCapUpperBound": "933587870030171334",
+    "unresolvedBelowReflectionCapAtPreviousReceipt": "944888395225668650"
   }
 }
