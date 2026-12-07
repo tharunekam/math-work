@@ -39,12 +39,14 @@ def check(name):
     args=["lean","-j1","-DautoImplicit=false","-DrelaxedAutoImplicit=false","-o",str(p.with_suffix(".olean")),str(p)]
     proc=subprocess.run(args,cwd=source,env=env,capture_output=True,text=True)
     log=proc.stdout+proc.stderr;(out/(name+".log")).write_text(log)
-    audits=[l for l in log.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+    matches=re.findall(r"(?m)^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",log)
+    audits=[dict(theorem=t,axioms=[a.strip() for a in ax.split(",") if a.strip()]) for t,ax in matches]
+    allowed={"propext","Classical.choice","Quot.sound"}
     ok=proc.returncode==0 and obj.is_file() and not any(t in log for t in ["warning:","error:","sorryAx"])
-    ok=ok and all("does not depend" in l or set(l.split("[")[-1].rstrip("]").split(", "))<={"propext","Classical.choice","Quot.sound"} for l in audits)
+    ok=ok and len({r["theorem"] for r in audits})==len(audits) and all(len(r["axioms"])==len(set(r["axioms"])) and set(r["axioms"])<=allowed for r in audits)
     if name in {"BaseFifteen","BaseTen"}:ok=ok and len(audits)==2
     if name=="Degree30Lower":
-        ok=ok and "'MathFleet.W104.Degree30.canonical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]" in audits
+        ok=ok and len(audits)==1 and audits[0]["theorem"]=="MathFleet.W104.Degree30.canonical_lower" and set(audits[0]["axioms"])==allowed
     reports[name]=dict(accepted=ok,exit_code=proc.returncode,source_sha256=digest(file.read_bytes()),audits=audits)
     if ok:reports[name]["olean_sha256"]=digest(obj.read_bytes())
     print(name,reports[name],flush=True)
