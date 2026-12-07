@@ -12,8 +12,7 @@ theorem pack_lt (n : Nat) (f : Nat→Bool) : pack n f<2^n := by
   induction n with
   | zero => decide
   | succ n ih =>
-    cases hf : f n <;> simp only [pack,hf,Bool.false_eq_true,if_false,if_true,
-      Nat.zero_add,Nat.pow_succ] <;> omega
+    cases hf : f n <;> simp [pack,hf,Nat.pow_succ] <;> omega
 
 theorem pack_bit {n i : Nat} (f : Nat→Bool) (hi : i<n) :
     (pack n f).testBit i=f i := by

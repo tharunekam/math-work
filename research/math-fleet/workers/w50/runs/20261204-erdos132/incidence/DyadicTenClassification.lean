@@ -58,8 +58,7 @@ theorem classify (E : V→V→Bool) (C : Laws E) : Star E ∨ Four E := by
   · rintro i ii ⟨_,_,⟨L⟩⟩
     obtain ⟨hh,aa,bb,cc,ab,ac,bc,bh,ch,ra,rb,rc⟩ := terminal ⟨i,ii⟩
     exact bad.1 (terminal_star C L _ _ _ _ hh aa bb cc ab ac bc bh ch ra rb rc)
-  · have init := PhysicalSeedOccurrence.initial E C.sym C.ir
-      (by first | exact Or.inl path | exact Or.inr matching)
+  · have init := PhysicalSeedOccurrence.initial E C.sym C.ir initial
     rcases init with ⟨k,hk,h⟩|⟨k,hk,h⟩
     · exact Or.inl ⟨k,hk,by decide,by decide,h⟩
     · exact Or.inr ⟨k,hk,by decide,by decide,h⟩

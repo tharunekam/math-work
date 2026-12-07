@@ -9,6 +9,10 @@ def Pair (u v i j : Nat) := (i=u ∧ j=v) ∨ (i=v ∧ j=u)
 def Required (m : Bool) (i j : Nat) := Pair 0 1 i j ∨
   (if m then Pair 2 3 i j ∨ Pair 4 5 i j else Pair 1 2 i j ∨ Pair 3 4 i j)
 
+private instance (m : Bool) (i j : Nat) : Decidable (Required m i j) := by
+  unfold Required Pair
+  cases m <;> dsimp <;> infer_instance
+
 private theorem required (m : Bool) (i j : Nat) (ii : i<nSites m) (jj : j<nSites m)
     (h : forced m i j=true) : Required m i j := by
   let t := fun (a b : Fin (nSites m)) => forced m a.val b.val=true → Required m a.val b.val
