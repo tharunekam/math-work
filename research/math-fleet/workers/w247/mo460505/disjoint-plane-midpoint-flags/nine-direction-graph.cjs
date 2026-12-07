@@ -109,8 +109,7 @@ function signCharacter(a,s,h) {
   return value;
 }
 
-function checkSignedCorner(d,p) {
-  const table = signedTable(143*d,143*p);
+function signedEnergyCertificate(table) {
   const zeros = [];
   const energies = [];
   for (let a = 0; a <= 13; a++) {
@@ -128,31 +127,35 @@ function checkSignedCorner(d,p) {
   if (energies.length !== 105 || JSON.stringify(zeros) !== '[[0,1],[0,2],[1,0],[1,1],[2,0]]') {
     throw new Error('Unexpected signed harmonic decomposition');
   }
-  return {localDoubled:d,localIntersecting:p,nonnegativeEnergies:energies.length,
+  return {nonnegativeEnergies:energies.length,
     zeroLevels:zeros,exactFractionsSha256:require('node:crypto').createHash('sha256')
       .update(energies.join('\n')+'\n').digest('hex')};
 }
 
-for (let q = 0; q <= 26; q++) {
-  const counts = distribution(q);
-  for (const [j, want] of [1319, 3367, 3666, 2106 + 12*q].entries()) {
-    const actual = counts.slice(0,13).reduce((sum, a, s) => sum + a*choose(s,j), 0n);
-    if (actual !== BigInt(want)) throw new Error('Incorrect per-plane binomial moment');
+module.exports = {choose, signedEnergyCertificate};
+
+if (require.main === module) {
+  for (let q = 0; q <= 26; q++) {
+    const counts = distribution(q);
+    for (const [j, want] of [1319, 3367, 3666, 2106 + 12*q].entries()) {
+      const actual = counts.slice(0,13).reduce((sum, a, s) => sum + a*choose(s,j), 0n);
+      if (actual !== BigInt(want)) throw new Error('Incorrect per-plane binomial moment');
+    }
+    const energies = ordinaryEnergies(q);
+    if (energies.some(([num], j) => j === 1 || j === 2 ? num !== 0n : num <= 0n)) {
+      throw new Error('Johnson positivity failure');
+    }
   }
-  const energies = ordinaryEnergies(q);
-  if (energies.some(([num], j) => j === 1 || j === 2 ? num !== 0n : num <= 0n)) {
-    throw new Error('Johnson positivity failure');
-  }
+  const cornerKeys = new Set(localDoubles().flatMap(counts => Object.keys(counts)));
+  if (String([...cornerKeys].sort()) !== '4,3,4,4,6,4,6,6') throw new Error('Local corner set changed');
+  const endpointEnergies = Object.fromEntries([0,26].map(q =>
+    [q, ordinaryEnergies(q).map(([num,den]) => num.toString() + '/' + den.toString())]));
+  console.log(JSON.stringify({
+    testedIntegralSecondLiftCounts: 27,
+    supportMultiplicityUpperBound: 2,
+    nineNeighborDegreeUpperBound: 17,
+    localRootCountsByDoubledAndIntersectingDirectionTriples: localDoubles(),
+    endpointEnergies,
+    signedTwoPointCorners: [[6,6], [4,4], [4,3], [6,4]].map(([d,p]) => ({localDoubled:d,localIntersecting:p, ...signedEnergyCertificate(signedTable(143*d,143*p))}))
+  }, null, 2));
 }
-const cornerKeys = new Set(localDoubles().flatMap(counts => Object.keys(counts)));
-if (String([...cornerKeys].sort()) !== '4,3,4,4,6,4,6,6') throw new Error('Local corner set changed');
-const endpointEnergies = Object.fromEntries([0,26].map(q =>
-  [q, ordinaryEnergies(q).map(([num,den]) => num.toString() + '/' + den.toString())]));
-console.log(JSON.stringify({
-  testedIntegralSecondLiftCounts: 27,
-  supportMultiplicityUpperBound: 2,
-  nineNeighborDegreeUpperBound: 17,
-  localRootCountsByDoubledAndIntersectingDirectionTriples: localDoubles(),
-  endpointEnergies,
-  signedTwoPointCorners: [[6,6], [4,4], [4,3], [6,4]].map(([d,p]) => checkSignedCorner(d,p))
-}, null, 2));
