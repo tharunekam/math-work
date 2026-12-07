@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Uniform first-moment exclusion now covers every balanced pair of arbitrary lower/upper sets, with sharp dyadic joint threshold, plus every diagonal graph-only shape. Investigate unbalanced pairs and the intermediate bounded-cross-doubling graph-only regime; continue exceptional deterministic templates. No root solution.",
+  "next_work": "Random independent direction-template and balanced graph-only shape classification now complete at leading order (sharp along dyadic sizes). Focus on exceptional dependent old templates, deterministic dimension raising, or independent Ramsey upper bounds; no further independent shape classifications needed. Check two hosted Lean helper workflows and repair real failures.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -1079,7 +1079,7 @@
     "lean_candidate_commit": "fa423bfaac7f0705d372190f880699705529d630",
     "workflow_commit": "f2ddec858f3109224f65ce9cb3448f58586019ab",
     "hosted_run": 47694434991,
-    "hosted_status": "Initial candidate queued; guarded tactic repair pushed and replay observed as [{\"id\":47694594088,\"name\":\"W163 Bilinear features\",\"status\":\"queued\",\"conclusion\":null}]",
+    "hosted_status": "runs 47694434991 and 47694594088 completed success",
     "result": "Arbitrary distinct direction targets obey same Janson failure exp(-rho M/(8L²)) via replacing exclusive bits with independent literals, conditioning one line at a time. Uniform obstruction for g(x,y)=F(x+y,(B_i(x,y)))+u(x)+u(y), arbitrary nonlinear F and adaptive alternating forms, r binom(d,2)<(1-delta)m. Isotropic density >=2^(-r binom(d,2)-1). Union only over zero slice and forms, not unused F slices. Orthogonal shifts permit arbitrary adaptive edge edits at explicit budget; nondegenerate single form improves budget by removing rho0 factor. Some graphs in this class are >=1/8 from every globally switched Cayley graph. No unrestricted Ramsey theorem.",
     "audit": {
       "densityChecks": 112,
@@ -1151,8 +1151,8 @@
     "hosted_runs": [
       {
         "id": 47696983557,
-        "status": "queued",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "prior_method": "Gaussian incidence and first/second moments, previous exact old compatibility rank; internal deduction, no external novelty claim."
@@ -1218,6 +1218,33 @@
       "densePlaneChecks": 5764
     },
     "lean_status": "Eight candidate helpers including finite obstruction; pinned hosted run pending. Full theorem analytic only.",
-    "prior_art": "Green–Tao arXiv:math/0703668; elementary cube isoperimetry, earlier collision rank and affine thresholds. No external priority claim."
+    "prior_art": "Green–Tao arXiv:math/0703668; elementary cube isoperimetry, earlier collision rank and affine thresholds. No external priority claim.",
+    "proof_commit": "34d9eca9c905f4fd450462c2578c434bcf70a2a9",
+    "hosted_run": 47724753024,
+    "hosted_status": "queued"
+  },
+  "translation_entropy": {
+    "proof": "research/math-fleet/workers/w163/affine/translation-entropy/TRANSLATION_ENTROPY.md",
+    "audit": "research/math-fleet/workers/w163/affine/translation-entropy/audit.py",
+    "receipt": "research/math-fleet/workers/w163/affine/translation-entropy/audit-receipt.json",
+    "lean": "research/math-fleet/workers/w163/affine/translation-entropy/TranslationEntropy.lean",
+    "result": "For every n-set and t nonzero directions, compatibility dimension c<=u n(n-1)+t/(2u-u²), hence c<=2sqrt(t n(n-1)) and c/p=O(n^-1/2) uniformly. All random direction-template witnesses excluded below m=(1-epsilon)n²/(6 log2 n), sharp along dyadic sizes. Independent old+graph lift is exactly random full direction template, so unbalanced and unmixed witnesses covered. Every balanced graph-only possible pattern excluded below m=(1-epsilon)r²/(2 log2 r), sharp along dyadic r, resolving bounded cross doubling. Purely analytic theorem; five Lean parity/path helpers await pinned verification.",
+    "audit_counts": {
+      "exactExpectationChecks": 149,
+      "exactSamplingMasks": 11334,
+      "nontrivialExcess": 7,
+      "planeIncidences": 5337,
+      "rankInjections": 11970,
+      "shapes": 309,
+      "translationEquations": 286863
+    },
+    "local_receipt": {
+      "command": "python3 audit.py",
+      "version": "Python 3.13.5",
+      "exit": 0,
+      "source_sha256": "c1db6a893d250d95fe44edc24eb110639b16fd47bd8e19e3b070d603ae54abd9",
+      "stdout_sha256": "fa7e9c19ba908ff0116e58db124703e32b5f1b809d6f4b318ef3be995927e58b"
+    },
+    "prior_art": "Green–Tao finite-field Freiman theorem; related random Cayley graph arXiv:2412.21194 not used. No external novelty claim."
   }
 }
