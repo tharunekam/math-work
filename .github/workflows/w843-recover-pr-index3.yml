@@ -1,0 +1,34 @@
+name: W843 restore original PR index shard 3 and resolve missing file connections
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-recover-pr-index3.yml']
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  recover:
+    runs-on: windows-2025
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/global-pr-index
+      - name: Check the six file-connection regression cases
+        shell: pwsh
+        run: python -I research/math-fleet/workers/w843/research/global-pr-index/check-shard3.py
+      - name: Restore both hash-verified originals and complete the fourth shard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: 1
+        shell: pwsh
+        run: python -I research/math-fleet/workers/w843/research/global-pr-index/shard3.py recover3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-recovered-public-files-3
+          path: results/
+          retention-days: 30

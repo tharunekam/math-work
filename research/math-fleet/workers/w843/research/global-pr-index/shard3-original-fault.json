@@ -1,0 +1,17 @@
+{
+  "run": 47710950287,
+  "job": 146342609754,
+  "completion": "failure",
+  "original_population_zip": {
+    "id": 16022350253,
+    "bytes": 7110939,
+    "sha256": "26e321aab24fe9932c9d08744b7b08a251c1cecd6f62a82e0922df18846e0a62"
+  },
+  "original_partial_shard": {
+    "id": 16024382338,
+    "bytes": 3333,
+    "sha256": "0a53e6e635a43c00e1625dff0cda3bf68742eac70c1bd6c19b89a1a6a32976f7"
+  },
+  "original_diagnostic": "After HTTP 502 retries and splitting the GraphQL request, the files connection was null. The prior list comprehension raised TypeError: 'NoneType' object is not subscriptable at line 214.",
+  "corrected_scope": "Reuses the original population and all completed shard-3 rows. Missing GraphQL connections use a head-pinned REST read with revalidated before/after base, head and changed-file count. Truncated lists still require immutable-head path resolution. The three outstanding original shards are unchanged."
+}
