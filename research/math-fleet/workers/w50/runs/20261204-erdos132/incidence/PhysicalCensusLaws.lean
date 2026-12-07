@@ -28,13 +28,17 @@ structure Laws (E : V→V→Bool) : Prop where
   pendant : ∀a b c h,a≠b→a≠c→b≠c→b≠h→c≠h→
     (∀j,E a j=true↔j=h)→(∀j,E b j=true↔j=h)→(∀j,E c j=true↔j=h)→Star E
 
-/-- Every physical pair of planar placements with dyadic marked squared lengths
-satisfies each of the five geometric prune rules and the terminal-star rule. -/
-theorem of_models (X Y : V→Plane) (E : V→V→Bool) (exponent : V→V→ℕ)
+/-- The reflection obstructions apply to arbitrary pairs of actual placements.
+The two arithmetic inputs are an identically zero centered five-minor and
+the excluded monochromatic four-clique. -/
+theorem of_tests (X Y : V→Plane) (E : V→V→Bool)
     (inj : Function.Injective X) (sym : ∀a b,E a b=E b a) (ir : ∀a,E a a=false)
-    {x h : ℝ} (nx : x≠0) (positive : 0<h) (different : h≠1)
-    (palette : ∀i j,E i j=true→sqDist (X i) (X j)=x*(4:ℝ)^exponent i j)
-    (rule : ∀i j,sqDist (Y i) (Y j)=if E i j then h*sqDist (X i) (X j) else sqDist (X i) (X j)) :
+    {h : ℝ} (positive : 0<h) (different : h≠1)
+    (rule : ∀i j,sqDist (Y i) (Y j)=if E i j then h*sqDist (X i) (X j) else sqDist (X i) (X j))
+    (minorTest : ∀o : V,∀row col : Fin 5→V,∀tab : Nat→Nat→Int,
+      (∀i j : Fin 5,tab i.val j.val=indicator (E (row i) o)+
+        indicator (E (col j) o)-indicator (E (row i) (col j)))→det5 tab%3=0)
+    (cliqueTest : ∀a b c d,E a b=true→E a c=true→E a d=true→E b c=true→E b d=true→E c d=true→False) :
     Laws E := by
   classical
   have frozen (a b : V) (yes : E a b=false) : sqDist (Y a) (Y b)=sqDist (X a) (X b) := by
@@ -55,10 +59,7 @@ theorem of_models (X Y : V→Plane) (E : V→V→Bool) (exponent : V→V→ℕ)
       cases test : E a b with
       | false => exact (ne (frozen a b test)).elim
       | true => rfl
-  refine ⟨sym,ir,DyadicPhysicalMinors.test X Y E exponent nx different palette rule,?_,?_,?_,?_⟩
-  · intro a b c d ab ac ad bc bd cd
-    exact FourPhysicalMarks.dyadic (X a) (X b) (X c) (X d) nx _ _ _ _ _ _
-      (palette _ _ ab) (palette _ _ ac) (palette _ _ ad) (palette _ _ bc) (palette _ _ bd) (palette _ _ cd)
+  refine ⟨sym,ir,minorTest,cliqueTest,?_,?_,?_⟩
   · intro a b c p q ab ac bc pq fab fac fbc arms
     apply FrozenTripleLaws.two_centres X Y a b c p q h (inj.ne ab) (inj.ne ac) (inj.ne bc) (inj.ne pq)
       positive different (frozen _ _ fab) (frozen _ _ fac) (frozen _ _ fbc)
@@ -76,5 +77,21 @@ theorem of_models (X Y : V→Plane) (E : V→V→Bool) (exponent : V→V→ℕ)
     exact ⟨hub,FrozenTripleLaws.pendant X Y (fun i j => E i j=true) a b c hub h different
       (inj.ne ab) (inj.ne ac) (inj.ne bc) bh ch distinct rule sa sb sc⟩
 
+
+/-- Every physical pair of planar placements with dyadic marked squared lengths
+satisfies each of the five geometric prune rules and the terminal-star rule. -/
+theorem of_models (X Y : V→Plane) (E : V→V→Bool) (exponent : V→V→ℕ)
+    (inj : Function.Injective X) (sym : ∀a b,E a b=E b a) (ir : ∀a,E a a=false)
+    {x h : ℝ} (nx : x≠0) (positive : 0<h) (different : h≠1)
+    (palette : ∀i j,E i j=true→sqDist (X i) (X j)=x*(4:ℝ)^exponent i j)
+    (rule : ∀i j,sqDist (Y i) (Y j)=if E i j then h*sqDist (X i) (X j) else sqDist (X i) (X j)) :
+    Laws E := by
+  apply of_tests X Y E inj sym ir positive different rule
+    (DyadicPhysicalMinors.test X Y E exponent nx different palette rule)
+  intro a b c d ab ac ad bc bd cd
+  exact FourPhysicalMarks.dyadic (X a) (X b) (X c) (X d) nx _ _ _ _ _ _
+    (palette _ _ ab) (palette _ _ ac) (palette _ _ ad) (palette _ _ bc) (palette _ _ bd) (palette _ _ cd)
+
 end Erdos132.PhysicalCensusLaws
+#print axioms Erdos132.PhysicalCensusLaws.of_tests
 #print axioms Erdos132.PhysicalCensusLaws.of_models
