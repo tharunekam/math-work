@@ -1,0 +1,106 @@
+{
+  "registered_target": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+  "worker": "research/math-fleet/w406",
+  "source": {
+    "bytes": 434418,
+    "git_blob": "0581ae3bc39157722839bb2b7af5ce37d69b08bb",
+    "sha256": "2a57eb0c5b26560347482bc321e2d35e1c4c8f64ea88ac938354255ddcbbf061"
+  },
+  "canonical_base": "9b3bb3ce5f36e2700445555587a7e605b9609dbb",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_compiler": "Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 (linux_x86_64)",
+  "finite_groups": {
+    "rows": 2926,
+    "priced": 2214,
+    "terminal": 712,
+    "subsets": 345456,
+    "price_univ": 9974208,
+    "edge_univ": 8963616,
+    "special_univ": 690912,
+    "price_doublings": 296485,
+    "edge_doublings": 218679,
+    "live_prices": 71822,
+    "paid": 35269,
+    "price_composites": 36553,
+    "live_edges": 55392,
+    "edges": 2922,
+    "edge_composites": 52470,
+    "exceptional_window": 11349,
+    "exceptional_residue": 0,
+    "groups_compared": 690912
+  },
+  "kernel_checks": [
+    {
+      "argv": [
+        "native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+        "-j",
+        "2",
+        "-DwarningAsError=true",
+        "w406-native/intake-r3/outer61-table/DoublingCore.lean"
+      ],
+      "environment": "unset LEAN_PATH",
+      "source_sha256": "53459ae89114e1334e07fde63d01bf5e2abe7cebe9f0a2ee49baa45c504ae6d0",
+      "stdout": "'MathFleet.W406.Doubling.sound' depends on axioms: [propext, Quot.sound]\n'MathFleet.W406.Doubling.sound_from_one' depends on axioms: [propext, Quot.sound]\n",
+      "exit": 0,
+      "scope": "General bounded-doubling soundness and positive-index corollary."
+    },
+    {
+      "argv": [
+        "native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "w406-native/intake-r3/outer61-table/CoreStructural.lean"
+      ],
+      "environment": "unset LEAN_PATH",
+      "source_sha256": "ec7abce8ed46c56c64b6833a82adf7d5bdd4471fd18e5c6230e77e745ee97629",
+      "stdout": "'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.CoreStructural.0.readNat' does not depend on any axioms\n'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.CoreStructural.0.decode' does not depend on any axioms\n",
+      "exit": 0,
+      "scope": "Direct record and first-field reads, decoded level, positive level, cutoff, empty children, bounded membership and terminal arithmetic from a real original leaf."
+    },
+    {
+      "argv": [
+        "native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "w406-native/intake-r3/outer61-table/CoreOriginalLegacy.lean"
+      ],
+      "environment": "unset LEAN_PATH",
+      "source_sha256": "878d581c7b204ad08bf9220cd080f20bacba18def629587a864195c4ba590487",
+      "stdout": "'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.CoreOriginalLegacy.0.readNat' depends on axioms: [propext,\n Quot.sound]\n'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.CoreOriginalLegacy.0.decode' depends on axioms: [propext,\n Quot.sound]\n",
+      "exit": 0,
+      "scope": "Original decoder in stock-style legacy mode, same six literal terminal facts."
+    },
+    {
+      "argv": [
+        "native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+        "-j",
+        "2",
+        "-DwarningAsError=true",
+        "w406-native/intake-r3/outer61-table/PricePilotStructural.lean"
+      ],
+      "environment": "LEAN_PATH=$(cat native-lean/package-paths.txt)",
+      "source_sha256": "a42b42c41979e9d412ce63e21c8a75b3076fee37e5fb846ebdfb1a7751b679e1",
+      "stdout": "'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.PricePilotStructural.0.MathFleet.W406.Outer61Rows.allRows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.PricePilotStructural.0.MathFleet.W406.Outer61Rows.prices_ok' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.PricePilotStructural.0.MathFleet.W406.Outer61Rows.edges_ok' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0,
+      "scope": "Actual original priced row 0 and terminal row 6, full witness construction, both bounded-loop bridges and kernel axiom checks."
+    },
+    {
+      "argv": [
+        "native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "w406-native/intake-r3/outer61-table/PricePilotLegacy.lean"
+      ],
+      "environment": "LEAN_PATH=$(cat native-lean/package-paths.txt)",
+      "source_sha256": "bbffe65809656282662424627e5bf9138c67fa7a5eb52e053953cce149a5232b",
+      "stdout": "'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.PricePilotLegacy.0.MathFleet.W406.Outer61Rows.allRows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.PricePilotLegacy.0.MathFleet.W406.Outer61Rows.prices_ok' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.\u00abw406-native\u00bb.\u00abintake-r3\u00bb.\u00abouter61-table\u00bb.PricePilotLegacy.0.MathFleet.W406.Outer61Rows.edges_ok' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0,
+      "scope": "Same two real source rows under legacy imports and original loop decoder."
+    }
+  ],
+  "publication": "Private full candidate. The complete registered canonical file has not received an original stock verdict. Existing public sender and 50488 parent remain authoritative."
+}
