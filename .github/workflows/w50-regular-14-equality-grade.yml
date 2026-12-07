@@ -1,0 +1,87 @@
+name: Stock Lean the three eighteen-site equality cases on a regular fourteen-gon
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-14-equality-grade/**'
+      - '.github/workflows/w50-regular-14-equality-grade.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-regular-14-three-shapes-delta
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 320
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      GH_TOKEN: ${{ github.token }}
+      PKT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-14-equality-grade/
+      PYTHONUNBUFFERED: 1
+    steps:
+      - name: Read the immutable grader and provenance
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-14-equality-grade
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read pinned physical proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 96ae9c037f4697ce64f6a2ceb4fed27501865644
+          path: physical
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-fourteen-core-29-30
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Load all available accepted primary or prior-attempt modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          primary=47867174791
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$primary" > primary-status.json
+          if [ "$(jq -r .status primary-status.json)" = completed ]; then
+            attempt=$(jq -r .run_attempt primary-status.json)
+            gh run download "$primary" -R "$GITHUB_REPOSITORY" -n "regular-fourteen-sharp-stock-$attempt" -D primary || true
+          fi
+          if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then
+            prev=$((GITHUB_RUN_ATTEMPT - 1))
+            gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "regular-fourteen-equality-stock-$prev" -D previous || true
+          fi
+      - name: Check every dependency and audit the population theorem
+        run: python3 "evidence/${PKT}grade.py"
+      - name: Archive input sources and complete compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regular-fourteen-equality-stock-${{ github.run_attempt }}
+          path: equality-check
+          if-no-files-found: warn
+          retention-days: 60
