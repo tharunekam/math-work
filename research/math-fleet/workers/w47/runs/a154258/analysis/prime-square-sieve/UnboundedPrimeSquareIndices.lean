@@ -29,7 +29,7 @@ theorem unbounded_fibonacci_indices (K M a X : ℕ) (hM : 0 < M) (ha : a.Coprime
   have fi : 1 ≤ Nat.fib i := by simpa using (Nat.fib_mono (show 2 ≤ i by omega))
   have fj : 1 ≤ Nat.fib j := by simpa using (Nat.fib_mono (show 2 ≤ j by omega))
   let d := Nat.fib i + (Nat.fib j) ^ 2 - 2
-  have fsq : 1 ≤ (Nat.fib j) ^ 2 := by positivity
+  have fsq : 1 ≤ (Nat.fib j) ^ 2 := by simpa using Nat.pow_le_pow_left fj 2
   have offset : d + 2 = Nat.fib i + (Nat.fib j) ^ 2 := by dsimp [d]; omega
   have ep : p + d = m ^ 2 := by omega
   by_cases dz : d = 0
