@@ -7,6 +7,12 @@ const CORES = new Map(Object.entries({
   62: [13,23,31,49,53,59,61]
 }).map(([d, values]) => [Number(d), values.map(BigInt)]));
 
+if (process.argv.includes('--all-witnesses')) {
+  const {allWitnessRows}=await import('./all-witnesses.mjs');
+  CORES.clear();
+  for (const [d, rows] of allWitnessRows()) CORES.set(d,rows.map(([k])=>BigInt(k)));
+}
+
 function primesThrough(top) {
   const composite = new Uint8Array(top + 1);
   for (let p = 2; p*p <= top; p++) {
