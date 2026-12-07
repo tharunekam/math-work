@@ -32,7 +32,7 @@ def main():
     role = pin["role"]
     # The guarded newer base introduced an infrastructure-error classification.
     canonical_checker = (
-        "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e" if pin["base"] == "99d3adf6558807f4ff5585c817111bcd95b58764"
+        "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e" if pin["base"] in ("99d3adf6558807f4ff5585c817111bcd95b58764", "95c96a9a3710feb4fe097c569683dbd63032855b")
         else "6098833f653126b3398d5827a352e3c171291b22"
     )
     runner = pin.get("runner", "ubuntu-24.04")
