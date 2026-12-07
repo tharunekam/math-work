@@ -1,0 +1,3 @@
+# Independent balanced-slot occupancy replay, S=4017–4095
+
+Native Node v22.16.0, exact original W842 source at 9774c87a05b1dda36b491f89a84f861afc1aa2d3, unchanged Git blob f526f37ba8d95aebf36e93d655fdc78100956fad. The bounded driver compares both original exact integer coefficient recurrences, retains finite-bound assertions and runs the original tail assertions. All 79 cases passed in 32.065231636 seconds; see receipt.json. This is computational support, not a new theorem, native Lean acceptance or filing. Original mathematical and construction credit remains with the W842 authors and cited predecessors Stacey–Weidl, Ranđelović, @ordinarybob, @Air-crypto and @i-qedaudit.
