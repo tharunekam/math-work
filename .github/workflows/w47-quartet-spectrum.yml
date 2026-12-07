@@ -1,0 +1,57 @@
+name: W47 Fibonacci square spectrum and translated prime gaps
+on:
+  push:
+    branches: [verification/w47-proth-rectangles]
+    paths: ['.github/workflows/w47-quartet-spectrum.yml']
+permissions:
+  contents: read
+jobs:
+  quartets:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8520003a7708d8d594118eb29a67f2f1186cbb6f
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain and exact Mathlib imports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan
+          fi
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Fib.Basic
+      - name: Check the largest shift gap, common-prime spectra and infinite quartet theorem
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          src="$root/hard-rectangle-proth/height-quartets"
+          python3 "$src/verify.py"
+          out="$RUNNER_TEMP/rectangle_modules"
+          mkdir -p "$out"
+          cp "$src"/*.lean "$out/"
+          cp "$root/hard-rectangle-proth/lean/RectangleArithmetic.lean" "$out/"
+          cp "$root"/isolated-shifts/{IsolationCore,IsolatedPattern}.lean "$out/"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          export LEAN_PATH="$out:$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r x; do realpath -m "$x"; done | paste -sd: -)"
+          cd "$out"
+          echo 'source=8520003a7708d8d594118eb29a67f2f1186cbb6f'
+          for f in RectangleArithmetic QuartetCore QuartetIntrinsic QuartetSpectrum QuartetGap IsolationCore IsolatedPattern QuartetEdges QuartetTheorem TranslatedSpectrum; do
+            echo "BEGIN $f"
+            lean -j1 --root=. -DautoImplicit=false -o "$f.olean" "$f.lean" | tee "$f.log"
+            test -s "$f.olean"
+            if grep -E 'warning:|sorryAx|declaration uses .sorry.' "$f.log"; then exit 12; fi
+          done
+          echo 'checker_exit=0'
