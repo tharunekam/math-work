@@ -1,0 +1,135 @@
+{
+  "conditional_claim": "The sample 323 D112=1637 catalogue cannot realize a weight-12 short at projective axis 913 in any completed native host assignment satisfying the necessary cap and ordinary-incidence laws.",
+  "fresh_source_commit": "c9832f0e2496f3a562ae65948c3de2a8197e9a72",
+  "upstream_inputs": {
+    "cold_archive_commit": "9e40ac20ed4879addbcdfc26bc445d41a686658d",
+    "direct_witness_24": "b4f3f33c65a69af8e6de48c69b7ee7633e4b69f0",
+    "original_domain_sha256": "1d691ddb670f3b013c3b93e325521356618cb10dbd1d65590210df6b94514055",
+    "updated_native_domains_sha256": "2de00cff4503fb47fbcc708bb1cd8c2a2d62057cf439cc475522b860eb03eb3f",
+    "normalized_inputs_sha256": "e601aeeab327ad2c12988ae7a699e72311a620d5b104faa3e866894e538227af"
+  },
+  "native_groups": 37,
+  "distinct_marked_choices": 3350,
+  "marked_group_rows": 3351,
+  "compulsory_unique_geometry_groups": 5,
+  "compulsory_geometries": 4,
+  "exhaustive_compatible_base_assignments": 6,
+  "build_flags": [
+    "-O3",
+    "-std=c++17",
+    "-march=x86-64"
+  ],
+  "source_hashes": {
+    "exhaust-native-prefix.cpp": "686bd7626e800a982162efca3cc11aa85fef009ada9f3fbbb8ae3431c0f79b2e",
+    "check-native-cover.cpp": "8d5116441b2dea22f69eca5e9998dbed9024176b21688ade7fe80507c214b389",
+    "prepare-repair-search.py": "a82da60d65c56732d36d515579c6939772a89635bd6d1f9a8a7dbb22c1d97bcb"
+  },
+  "dynamic_forward_search": {
+    "cases": [
+      {
+        "base": 1,
+        "nodes": 519149,
+        "dead_leaves": 271522,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      },
+      {
+        "base": 2,
+        "nodes": 494521,
+        "dead_leaves": 259350,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      },
+      {
+        "base": 3,
+        "nodes": 391079,
+        "dead_leaves": 204912,
+        "largest_mandatory_prefix": 14,
+        "result": "all branches closed"
+      },
+      {
+        "base": 4,
+        "nodes": 745326,
+        "dead_leaves": 389180,
+        "largest_mandatory_prefix": 14,
+        "result": "all branches closed"
+      },
+      {
+        "base": 5,
+        "nodes": 650400,
+        "dead_leaves": 339328,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      },
+      {
+        "base": 6,
+        "nodes": 433405,
+        "dead_leaves": 226106,
+        "largest_mandatory_prefix": 14,
+        "result": "all branches closed"
+      }
+    ],
+    "nodes_total": 3233880,
+    "dead_leaves_total": 1690398
+  },
+  "independent_physical_search": {
+    "cases": [
+      {
+        "base": 1,
+        "nodes": 520888,
+        "dead_leaves": 272253,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      },
+      {
+        "base": 2,
+        "nodes": 487303,
+        "dead_leaves": 254720,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      },
+      {
+        "base": 3,
+        "nodes": 395665,
+        "dead_leaves": 206783,
+        "largest_mandatory_prefix": 14,
+        "result": "all branches closed"
+      },
+      {
+        "base": 4,
+        "nodes": 759461,
+        "dead_leaves": 395422,
+        "largest_mandatory_prefix": 14,
+        "result": "all branches closed"
+      },
+      {
+        "base": 5,
+        "nodes": 660538,
+        "dead_leaves": 343133,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      },
+      {
+        "base": 6,
+        "nodes": 443096,
+        "dead_leaves": 230086,
+        "largest_mandatory_prefix": 15,
+        "result": "all branches closed"
+      }
+    ],
+    "nodes_total": 3266951,
+    "dead_leaves_total": 1702397
+  },
+  "budget_per_base": {
+    "dynamic_forward_search": 4000000,
+    "independent_physical_search": 5000000
+  },
+  "commands": [
+    "python3 unpack-913-research.py replay --check",
+    "python3 prepare-repair-search.py replay instance.txt",
+    "g++ -O3 -std=c++17 -march=x86-64 exhaust-native-prefix.cpp -o forward",
+    "g++ -O3 -std=c++17 -march=x86-64 check-native-cover.cpp -o independent",
+    "for b in 1 2 3 4 5 6; do ./forward instance.txt \"$b\" 4000000 && ./independent instance.txt \"$b\" 5000000; done"
+  ],
+  "scope": "Partial 24-group positive witness remains valid. Other possible pivot locations and the whole D112=1637 branch remain open."
+}
