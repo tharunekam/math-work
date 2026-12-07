@@ -1176,4 +1176,56 @@ theorem all_members (predicate : Nat → Bool) (checked : all predicate = true)
 theorem above {p : Nat} (large : 2^22 ≤ p) : member p = false := by
   simp [member,Nat.not_lt.mpr large]
 
+/-- A guard may reject a selected near site and update its physical state. -/
+def Permitted (allowed : Nat → Nat → Bool) (take : Nat → Nat → Nat) :
+    Nat → Nat → Nat → Prop
+  | 0, _, _ => True
+  | n+1, state, low => if low < 2^n then Permitted allowed take n state low else
+      allowed state n = true ∧ Permitted allowed take n (take state n) (low-2^n)
+
+private def guardedScan (allowed : Nat → Nat → Bool) (take : Nat → Nat → Nat)
+    (predicate : Nat → Bool) : Nat → Nat → Nat → Nat → Bool
+  | 0, id, base, _ => if id = 1 then predicate base else true
+  | n+1, id, base, state => if id = 0 then true else
+    guardedScan allowed take predicate n (child id n false) base state &&
+    (!allowed state n ||
+      guardedScan allowed take predicate n (child id n true) (base+2^n) (take state n))
+
+private theorem guarded_sound (allowed : Nat → Nat → Bool) (take : Nat → Nat → Nat)
+    (predicate : Nat → Bool) (n id base state low : Nat)
+    (inside : low < 2^n) (accepted : eval low n id = true)
+    (route : Permitted allowed take n state low)
+    (checked : guardedScan allowed take predicate n id base state = true) :
+    predicate (base+low) = true := by
+  induction n generalizing id base state low with
+  | zero =>
+    have one : low < 1 := by simpa using inside
+    have z : low = 0 := by omega
+    have yes : id = 1 := of_decide_eq_true accepted
+    simpa [guardedScan,yes,z] using checked
+  | succ n ih =>
+    by_cases dead : id = 0
+    · simp [eval,dead] at accepted
+    · simp only [guardedScan,if_neg dead,Bool.and_eq_true] at checked
+      by_cases small : low < 2^n
+      · exact ih _ _ _ _ small (by simpa only [eval,if_neg dead,if_pos small] using accepted)
+          (by simpa only [Permitted,if_pos small] using route) checked.1
+      · simp only [Permitted,if_neg small] at route
+        have bounds : low-2^n < 2^n := by rw [Nat.pow_succ] at inside; omega
+        have sub := ih (child id n true) (base+2^n) (take state n) (low-2^n) bounds
+          (by simpa only [eval,if_neg dead,if_neg small] using accepted) route.2
+          (by simpa [route.1] using checked.2)
+        simpa only [show base+2^n+(low-2^n) = base+low by omega] using sub
+
+def allPermitted (allowed : Nat → Nat → Bool) (take : Nat → Nat → Nat)
+    (predicate : Nat → Bool) (state : Nat) : Bool :=
+  guardedScan allowed take predicate 22 17692 0 state
+
+theorem all_permitted_members (allowed : Nat → Nat → Bool) (take : Nat → Nat → Nat)
+    (predicate : Nat → Bool) (state : Nat) (checked : allPermitted allowed take predicate state = true)
+    {p : Nat} (listed : member p = true) (route : Permitted allowed take 22 state p) : predicate p = true := by
+  have h := Bool.and_eq_true_iff.mp listed
+  simpa only [Nat.zero_add] using guarded_sound allowed take predicate 22 17692 0 state p
+    (of_decide_eq_true h.1) h.2 route checked
+
 end FourTermInterval.Positive22
