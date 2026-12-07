@@ -1,0 +1,565 @@
+{
+  "problem_id": "Erdos101.erdos_101.R22.H2",
+  "worker": "w9061568",
+  "status": "IN_PROGRESS",
+  "evidence": "Interactive Lean language-server elaboration, with every listed theorem independently queried via #print axioms.",
+  "release": "Lean 4.36.0, Mathlib stable, live.lean-lang.org",
+  "worker_source_commit": "85c9a0bf8725ad30f9f3cdae3b95a525aa1a4b82",
+  "generator_commit": "a83643114f10150725bb08d71c21f58b2c5be885",
+  "comparison_generator": "prepare-face-and-strip-check.py",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "def3976f019e278b2142b7f9f83e6916f1589aff",
+    "sibling_h1": "proofs/Erdos101.erdos_101.R22.H1.lean",
+    "sibling_h1_git_blob": "a091f0fa6f8cee891bd01be507f56a1e3db36ea9"
+  },
+  "formal_conjectures": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "canonical_definitions": "FormalConjecturesForMathlib/Geometry/2d.lean",
+    "canonical_definitions_git_blob": "c419229856cef006020300d936296a86942bb9c9"
+  },
+  "worker_module_blobs": {
+    "ProjectiveFaceCount": "fc05ed88575ac6de0c7c0594c8e61ff72e189b56",
+    "ProjectiveVertexFaces": "9ef374e60d9c20190342f93f640b1944aaf76497",
+    "ProjectiveSeam": "809f1a9e7d61afcdebdb41b05d3ede2638a6b25c",
+    "ProjectiveLineEdges": "2199030fe0020431838fae9eb793211b25393146",
+    "ProjectiveEuler": "a95fc6c7db495bd9a3da46c402994305b2d8fad6",
+    "ProjectiveFaceDegrees": "9a215a9071f7083276b683a1cc146ee1cb5179e3",
+    "ProjectiveEdgeEnds": "6e4f468f7dbf1ae99d11dfe5f1ab10217691a248",
+    "ProjectiveFaceLowerBound": "bdaf4b4106716bcd44fb4c8dc99f3393937bc58b",
+    "ProjectiveFaceDeficit": "91d803825339f29f774f830d8ea6937dad8369e1",
+    "OriginalFaceData": "78cc806e2db725eb0c9babef85e5bb184389895e",
+    "ProjectiveCornerFlags": "0e87af58b8076f54c06983b46551f56f3dc61ba5",
+    "ProjectiveCornerCounts": "652aec9da4945c38997a55975ca206b5903d577c",
+    "ProjectiveCornerDegree": "a166729c558293dc1df35a37a62d698548e52ded",
+    "StripCuts": "d7278d34e39c7070ca0ae4b29d846778bef14890",
+    "RealStripCuts": "833fdf75163bac16f4f79af18cda08087b9e9ed1",
+    "FourSupportStrips": "fea0431b0999148495a39009f166951a8e62f2a7",
+    "FourLineStrips": "1c56fdf57070a91ff44352008908c9e27a65b39c"
+  },
+  "wall_cuts_dependency_blob": "06ce4d44cebcb7bf75b59a26a38d6a35d9a433ec",
+  "reproduction": [
+    "Check out the two support repositories at the immutable revisions above. Check out math-work at the generator commit. In a Mathlib v4.36.0 project, run the following commands, setting $worker to the absolute path of research/math-fleet/workers/w9061568 inside math-work. The browser comparison elaborated the exact byte streams identified below.",
+    "python3 \"$worker/prepare-face-and-strip-check.py\" geometry --upstream \"$upstream\" --formal-conjectures \"$formal_conjectures\" --output GeometryAudit.lean",
+    "python3 \"$worker/prepare-face-and-strip-check.py\" strips --formal-conjectures \"$formal_conjectures\" --output StripAudit.lean",
+    "git hash-object GeometryAudit.lean",
+    "git hash-object StripAudit.lean",
+    "lake env lean GeometryAudit.lean",
+    "lake env lean StripAudit.lean"
+  ],
+  "results": {
+    "geometry": {
+      "input_git_blob": "38bf577cd4833e9b2fc4bc293bb4c27b74fb8141",
+      "file_lines": 3806,
+      "errors": 0,
+      "warnings": [
+        {
+          "source": "upstream sibling",
+          "name": "if_pos",
+          "browser_line": 172,
+          "message": "Deprecated name; Lean 4.36 suggests ite_eq_left."
+        },
+        {
+          "source": "upstream sibling",
+          "name": "if_neg",
+          "browser_line": 173,
+          "message": "Deprecated name; Lean 4.36 suggests ite_eq_right."
+        }
+      ],
+      "audited": 46,
+      "output": {
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveCornerDegree.degree_eq_corners": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveCornerDegree.degree_le_corners": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveCornerCounts.corners_of_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveCornerCounts.weighted_corner_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveCornerFlags.edge_support_is_local_wall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.OriginalFaceData.original_face_identities": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDeficit.chamber_and_pair_identities": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDeficit.pair_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDeficit.exact_deficit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDeficit.sum_by_multiplicity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDeficit.deficit_plus_three_faces": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDeficit.five_marks_per_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceLowerBound.three_le_face_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceLowerBound.affine_wall_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEdgeEnds.two_distinct_vertex_endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEdgeEnds.two_endpoint_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDegrees.degree_eq_supporting_lines": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDegrees.shared_face_forces_same_edge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceDegrees.sum_face_degrees": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEuler.projective_euler": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEuler.sum_primitive_edges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEuler.sum_line_vertices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEuler.two_faces_per_primitive_edge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEuler.two_faces_of_regular_edge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveEuler.incident_faces_at_regular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveLineEdges.edge_count_eq_vertex_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveLineEdges.card_marks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveLineEdges.mem_primitiveEdges_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveLineEdges.card_primitiveEdges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveLineEdges.cut_classification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.edgePair_eq_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_eq_cases": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_tail_chambers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.opposite_tail_patterns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.exists_tail_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.card_projectiveAt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.projectiveAt_eq_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.selected_injective_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.opposite_not_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.selected_opposite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.selected_of_rep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveVertexFaces.selected_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.card_representatives": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.twice_removed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.asymp_iff_both_chambers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.opposite_asymp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "strips": {
+      "input_git_blob": "2477370d8be19bc678b7c6c48f5f252b65c73eee",
+      "file_lines": 965,
+      "errors": 0,
+      "warnings": [],
+      "audited": 48,
+      "output": {
+        "FourPointLines.StripCuts.canonical_density_strips": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.canonical_four_line_strips": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.stripFourLines_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.allSupports_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.allSupports_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.allSupports_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.lineSupport_injOn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.eq_fourLines_of_shared": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.fourLine_collinear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.canonical_fourLines_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.mem_fourLines": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.inter_ncard_lineSupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.mem_lineSupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.plane_four_support_strips": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.crossing_le_hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.supportsUnique_map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_injective_abscissa": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.four_support_strips": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.crossingSupports_map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.codedFamily_pairUnique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.codedFamily_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.encodeSupport_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.rank_mem_encodeSupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.onRanks_encodeSupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.realRank_strictMono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.real_family_cubic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.captured_eq_realFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.middle_strip_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_at_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.realRank_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_real_strips_cubic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.cutBox_iff_fourStrips": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.realizes_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_real_cut": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_ordered_cut_cubic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.linkedBox_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.linkedBox_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_ordered_cut_density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_ordered_cut_of_pair_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.short_gap_card_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.shortPair_spec": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_ordered_cut_of_min_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.exists_cut_of_gap_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.sum_captured_eq_gap_products": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.cutBox_strict_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.cutBox_subset_cube": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.cutBox_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FourPointLines.StripCuts.cutCube_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "axioms_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unapproved_axioms": [],
+    "source_holes": 0
+  },
+  "process_exit_status": null,
+  "process_note": "The observed checker was the interactive Lean server. It has no shell exit status or separate stdout stream. The per-declaration output above transcribes its axiom messages. The CLI commands are for reproduction.",
+  "native_required_release": "4.33.1",
+  "native_compilation_acceptance_for_these_94": false,
+  "registered_H2_proof": false
+}
