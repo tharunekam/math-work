@@ -1,0 +1,63 @@
+name: W853 order 30 final disjoint fixed prefixes
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-order30-final-prefixes.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 1, second: 2}
+          - {first: 2, second: 1}
+          - {first: 3, second: 1}
+          - {first: 3, second: 2}
+          - {first: 3, second: 4}
+          - {first: 3, second: 5}
+          - {first: 3, second: 6}
+          - {first: 3, second: 7}
+          - {first: 3, second: 8}
+          - {first: 3, second: 9}
+          - {first: 3, second: 10}
+          - {first: 3, second: 11}
+          - {first: 3, second: 12}
+          - {first: 3, second: 13}
+          - {first: 3, second: 14}
+          - {first: 3, second: 15}
+          - {first: 3, second: 16}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w853/arithmetic/column-block-capacity/*.js
+            /research/math-fleet/workers/w853/arithmetic/column-block-capacity/run-hybrid-sector.py
+            /research/math-fleet/workers/w853/arithmetic/natural-normalized-21-169.json
+            /research/math-fleet/workers/w853/arithmetic/natural-occupancy-21-36.json
+            /research/math-fleet/workers/w853/research-notes/asymptotic/reflection-scale-panel.json
+      - name: Generate and independently check the complete fixed prefix
+        env:
+          FIRST: ${{ matrix.first }}
+          SECOND: ${{ matrix.second }}
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/order30"
+          mkdir -p "$folder"
+          git rev-parse HEAD > "$folder/commit.txt"
+          node --version > "$folder/node-version.txt"
+          python3 --version > "$folder/python-version.txt"
+          python3 -I research/math-fleet/workers/w853/arithmetic/column-block-capacity/run-hybrid-sector.py 30 "$folder" "$FIRST" --second "$SECOND"
+      - name: Retain every completed packet and checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order30-first${{ matrix.first }}-second${{ matrix.second }}-${{ github.sha }}
+          path: ${{ runner.temp }}/order30/
+          if-no-files-found: warn
+          retention-days: 60

@@ -1,0 +1,5 @@
+"use strict";function open(read){
+ const mod=s=>{const m={exports:{}};new Function('module',s)(m);return m.exports;},base=mod(read('order49.js')).open(read),{A,eng}=base,n=49;
+ const d=JSON.parse(read('generated/derived49.json')),p=JSON.parse(read('generated/prices49.json')),low=JSON.parse(read('generated/low-variance49.json')),AA={...A,lowGrid:low},loc=mod(read('prior/local-tools.js')),fac=mod(read('prior/solver.js').replace('n===50?L>=44&&L<=80','n<=50?L>=40&&L<=84')),per=mod(read('prior/row-cap-specialization.js')),cal=mod(A.low['calibrate-scale.js']),geo=mod(read('prior/physical-overlap.js')).create(n,cal),row=mod(read('prior/sorted-row-bounds.js'));geo.rows=L=>row.exactRows(n,L,cal);AA.centralRescue=true;
+ function shell(L){if(!Number.isSafeInteger(L)||L<=0||L%2)throw Error('required positive even energy');return per.make(n,L,AA,d,p,eng,fac,loc,geo);}
+ return {n,d,p,A:AA,eng,shell};}module.exports={open};
