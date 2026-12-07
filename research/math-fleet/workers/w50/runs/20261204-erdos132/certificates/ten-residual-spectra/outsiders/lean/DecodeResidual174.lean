@@ -1,0 +1,56 @@
+import ScaleCarrier174b0
+import TenPrimaryCore
+
+namespace Erdos132.TenMeasuredCarriers
+open Erdos132.ReportedResidualSpectra
+open Erdos132.ResidualCarrierIdentities
+open Erdos132.TenUnivariate (horner)
+open Erdos132.TenPhysicalRow174 (packet)
+set_option maxHeartbeats 0
+set_option maxRecDepth 50000
+
+theorem decode174 : Decodes packet := by
+  intro t Y hr lengths
+  change horner t [1,-12,9]=0 at hr
+  have branch0 (h : series t [(1/9),(-4/3),1]=0) :
+      ∃ b∈templates,∃ β L : ℝ,0<L ∧ atRoot β b.coverage.relation=0 ∧
+        (∀ a : Fin packet.base.palette,atRoot β (atom b.coverage (b.geometry.old.getD a.val 0))=L*Y a) ∧
+        (∀ i j : Fin 10,i<j → b.carrier.hue i.val j.val=b.geometry.old.getD
+          (@Erdos132.ReflectedPattern.colour 10 packet.base.palette ⟨packet.palette_pos.ne'⟩ packet.base.word i j).val 0) := by
+    have mapping:=normalized174b0 t h
+    refine ⟨row174b0,by simp [templates],(9:ℝ)*t,27,by norm_num,mapping.1,?_,?_⟩
+    · intro a
+      rw [show atRoot ((9:ℝ)*t) (atom row174b0.coverage (row174b0.geometry.old.getD a.val 0))=
+        (27:ℝ)*series t (report174b0.hues.getD a.val []) from mapping.2 a]
+      congr 1
+      fin_cases a
+      · have e:=lengths ⟨0,by decide⟩
+        change (1:ℝ)*Y (0:Fin packet.base.palette)=horner t [1,0] at e
+        change series t [1,0]=Y (0:Fin packet.base.palette)
+        norm_num [horner,series] at e ⊢ <;> linear_combination (-1/1:ℝ)*e
+      · have e:=lengths ⟨1,by decide⟩
+        change (3:ℝ)*Y (1:Fin packet.base.palette)=horner t [4,0] at e
+        change series t [(4/3),0]=Y (1:Fin packet.base.palette)
+        norm_num [horner,series] at e ⊢ <;> linear_combination (-1/3:ℝ)*e
+      · have e:=lengths ⟨2,by decide⟩
+        change (3:ℝ)*Y (2:Fin packet.base.palette)=horner t [2,0] at e
+        change series t [(2/3),0]=Y (2:Fin packet.base.palette)
+        norm_num [horner,series] at e ⊢ <;> linear_combination (-1/3:ℝ)*e
+      · have e:=lengths ⟨3,by decide⟩
+        change (3:ℝ)*Y (3:Fin packet.base.palette)=horner t [4,-3] at e
+        change series t [(4/3),-1]=Y (3:Fin packet.base.palette)
+        norm_num [horner,series] at e ⊢ <;> linear_combination (-1/3:ℝ)*e
+      · have e:=lengths ⟨4,by decide⟩
+        change (1:ℝ)*Y (4:Fin packet.base.palette)=horner t [0,1] at e
+        change series t [0,1]=Y (4:Fin packet.base.palette)
+        norm_num [horner,series] at e ⊢ <;> linear_combination (-1/1:ℝ)*e
+      · have e:=lengths ⟨5,by decide⟩
+        change (3:ℝ)*Y (5:Fin packet.base.palette)=horner t [1,0] at e
+        change series t [(1/3),0]=Y (5:Fin packet.base.palette)
+        norm_num [horner,series] at e ⊢ <;> linear_combination (-1/3:ℝ)*e
+    · decide +kernel
+  apply branch0
+  norm_num [series,horner] at hr ⊢ <;> linear_combination (1/9:ℝ)*hr
+
+end Erdos132.TenMeasuredCarriers
+#print axioms Erdos132.TenMeasuredCarriers.decode174
