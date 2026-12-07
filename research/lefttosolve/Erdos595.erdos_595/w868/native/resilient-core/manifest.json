@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "description": "Canonical E595 resilient core theorem: countable cover, persistent countable vertex Ramsey arrow and exact residual chromatic number.",
+  "target_modules": [
+    "W868Draft.ResilientCoreHost"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canonical_base": "f3d9fe87a52ced8cdea062c2e1f9ffda7214fc4b",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_files": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "FormalConjectures/ErdosProblems/595.lean": "13814bad4208c5dc2b05da99f36a5ec59c088198bf0e280657d05f61407f7f8a",
+    "FormalConjecturesUtil.lean": "3a73749a2b247a1ad08820de102f0d32353bf6e519eb954de53e08553cdbc663"
+  },
+  "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "W868Draft.TracePrecolouring",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TracePrecolouring.lean",
+      "sha256": "eed7e7993cc27ae8afc8ee7c028fd99310b154ed3150fe3322718d17918ab591",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.TracePrecolouring.covered_of_layers",
+        "W868.TracePrecolouring.extend",
+        "W868.TracePrecolouring.universal_iff"
+      ]
+    },
+    {
+      "module": "W868Draft.CountableHKHost",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CountableHKHost.lean",
+      "sha256": "0043b27a2c030fed7b2ce14a2a85222bd441007b2996a790bf14194c0456570f",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.CountableHK.smallRamsey"
+      ]
+    },
+    {
+      "module": "W868Draft.InfinitePaletteCore",
+      "repository_path": "research/math-fleet/workers/w868/experiments/InfinitePaletteCore.lean",
+      "sha256": "396c4fd6c25c9ab39164757973acc7913db1a75811c096384ef9e5d5ffb0822e",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.InfinitePaletteCore.decompose",
+        "W868.InfinitePaletteCore.inherits_arrow"
+      ]
+    },
+    {
+      "module": "W868Draft.CanonicalPaletteCore",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CanonicalPaletteCore.lean",
+      "sha256": "e79d1a7b09f07d101e10771bdeda35a36c7870525dfae6aad1babe9d06f21cae",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.InfinitePaletteCore.core_stable",
+        "W868.InfinitePaletteCore.canonical_arrow",
+        "W868.InfinitePaletteCore.recolour",
+        "W868.InfinitePaletteCore.locally_finite_iff_empty_core"
+      ]
+    },
+    {
+      "module": "W868Draft.FullChromaticLayers",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FullChromaticLayers.lean",
+      "sha256": "e41fd0ab53d24be4bd0947002f104f87064c07847b2ca596459f1b2a35a7da50",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.FullChromaticLayers.official_cover",
+        "W868.FullChromaticLayers.resistant_of_ramsey",
+        "W868.FullChromaticLayers.infinitely_many_full",
+        "W868.FullChromaticLayers.refine_by_tags",
+        "W868.FullChromaticLayers.sharp_threshold"
+      ]
+    },
+    {
+      "module": "W868Draft.FiniteColourBlocks",
+      "repository_path": "research/lefttosolve/Erdos595.erdos_595/w868/finite-ramsey-layers/FiniteColourBlocks.lean",
+      "sha256": "6d02e3dd5caaf4f1e40dd892790acf2d6ca738f21d006d48e7606626712e490b",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.FullChromaticLayers.finite_resistant_block_of",
+        "W868.FullChromaticLayers.resistant_of_vertex_copies_of"
+      ]
+    },
+    {
+      "module": "W868Draft.FolkmanExact",
+      "repository_path": "research/lefttosolve/Erdos595.erdos_595/w868/finite-ramsey-layers/FolkmanExact.lean",
+      "sha256": "f1efd452c7bc0fe2b80908536dbd1dcfc2163e26c707debb9f27511b2fd97202",
+      "source_commit": "7e7398c5be29ba5a3b1128bc479c28b8922c601c",
+      "expected_declarations": [
+        "W868.folkman_finite_from_accepted"
+      ]
+    },
+    {
+      "module": "W868Draft.CountableHKSeed",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CountableHKSeed.lean",
+      "sha256": "a9e25711658ecf5159f373fdfb5f75c79e6679347fb47553ef645e651f762f1d",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.CountableHK.countable_resistant_seed",
+        "W868.CountableHK.unconditional_core_host"
+      ]
+    },
+    {
+      "module": "W868Draft.EarlierColouring",
+      "repository_path": "research/math-fleet/workers/w868/experiments/EarlierColouring.lean",
+      "sha256": "93cd16e07147b4b9102fe763cc5a6df50555ce3ff661a5c0027257b9bd05d23b",
+      "source_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+      "expected_declarations": [
+        "W868.EarlierColouring.greedy",
+        "W868.EarlierColouring.aleph_one_of_countable_earlier"
+      ]
+    },
+    {
+      "module": "W868Draft.ResilientCoreHost",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ResilientCoreHost.lean",
+      "sha256": "8edaa6d442ca267752460dfa7c0954c061b6a813f1fb3a2726cdf401248a605f",
+      "source_commit": "7e7398c5be29ba5a3b1128bc479c28b8922c601c",
+      "expected_declarations": [
+        "W868.CountableHK.countably_covered_resilient_core"
+      ]
+    }
+  ],
+  "canonical_catalog_git_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "frozen_evidence_commit": "7e7398c5be29ba5a3b1128bc479c28b8922c601c",
+  "verifier_sources": {
+    "canonical_modules.py": "4841f6fa2b9b159e478ca7565cf439eeb0afe784e96dee02b688179ebbf9a4db",
+    "hosted_modules.py": "7c3bf2c33fbcc9605a4796c8ed8bb4f33f2bd92ee132a2a1df81d3f0509e0df7"
+  },
+  "verification_status": "Prepared for official Lean 4.33.1. Consult the Actions receipts for the actual outcome.",
+  "local_replay": "Create job/{evidence,canonical,formal} at frozen_evidence_commit, canonical_base, formal_conjectures respectively; invoke python3 replay.py /absolute/path/to/job from the packet.",
+  "folkman_preflight": {
+    "auditor_sha256": "9a9c655ebe8220def310d3952e8a8907be34931f44b54800264e899b574b6f48",
+    "metadata_sha256": "2dadaac2524f74106c50836192b8aade671a14640fd35a537580a6069e288166",
+    "source_sha256": "f1efd452c7bc0fe2b80908536dbd1dcfc2163e26c707debb9f27511b2fd97202",
+    "computation": "exact accepted proof prefix plus official 595 bridge"
+  },
+  "supplemental_evidence": {
+    "source_commit": "33d8c68aadff1f23bb8d3dde1be160c5cba40d35",
+    "receipt_commit": "4dc720af7eb43f59d88e31bdf25b20a24c98c44a",
+    "toolchain": "Lean 4.37.0-rc2",
+    "audits": 24,
+    "note": "The frozen ordinary entrypoint exposes the helper finite_escape; the mathematical source is otherwise byte-identical to the supplemental entrypoint."
+  }
+}
