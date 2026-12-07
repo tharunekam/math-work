@@ -1,0 +1,32 @@
+name: Check the endpoint-independent 256-cell search for the original five-red pattern
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-pure-reflected-five.yml']
+permissions:
+  contents: read
+jobs:
+  pure-search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 195
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 034a48635c5d3e218d81a4665ea7ac38fae6ebe1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/pure-boundary/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/resume.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/audit.cpp
+      - name: Recover original pure prefix and validate every completed coloring or refutation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '034a48635c5d3e218d81a4665ea7ac38fae6ebe1'
+          python3 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/five-without261/pure-boundary/continue_pure.py' "$RUNNER_TEMP/pure"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-endpoint-independent-five
+          path: ${{ runner.temp }}/pure
+          if-no-files-found: error
