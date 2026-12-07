@@ -1,0 +1,5 @@
+# A lower bound on the denominator of a new column
+
+For the strip (2,15),(9,16),(33,34), the generator visited all 5542303 denominators in 100,000,000 < q ≤ 1,000,000,000 having four distinct split primes. It tested 31636013 possible XY differences and found zero positive XY pairs in this additional interval. The combined count through one billion is 5890510 denominators and 33586452 possible differences. The only positive pair through one billion is at q=3,323,341 and fails the remaining cube equation. An independent sieve on the XZ gap checked 68,767,115 possible differences and found zero positive XZ pairs with the required local type. These bounds require the previously verified four-pattern restriction. A new rational third column on this strip therefore has reduced denominator greater than one billion. Any integral realization containing this scaled strip has largest cube root greater than 34 billion.
+
+Run `node denominators.cjs extension` to reproduce the first extension. This is an exact conditional exclusion. The nine-cube problem remains open.
