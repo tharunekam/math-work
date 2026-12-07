@@ -37,12 +37,12 @@ theorem compact_unitary (n : ℕ) : CompactSpace (UnitaryRepresentation n) := by
   exact isCompact_iff_compactSpace.mp (kc.of_isClosed_subset closed sub)
 
 theorem compact_image (g : GaugeGroup) : CompactSpace g.image := by
-  letI := compact_unitary g.n
+  have := compact_unitary g.n
   exact isCompact_iff_compactSpace.mp g.imageClosed.isCompact
 
 theorem existsUnique_probability_haar (g : GaugeGroup) :
     ∃! μ : Measure g.image, IsProbabilityMeasure μ ∧ μ.IsHaarMeasure := by
-  letI := compact_image g
+  have := compact_image g
   let K : PositiveCompacts g.image := ⊤
   let μ := Measure.haarMeasure K
   have hK : (K : Set g.image) = univ := PositiveCompacts.coe_top
@@ -50,13 +50,13 @@ theorem existsUnique_probability_haar (g : GaugeGroup) :
     change Measure.haarMeasure K univ = 1
     rw [← hK]
     exact Measure.haarMeasure_self⟩
-  letI := hm
+  have := hm
   have hh : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure K
-  letI := hh
+  have := hh
   refine ⟨μ, ⟨hm,hh⟩, ?_⟩
   rintro ν ⟨pν,hν⟩
-  letI := pν
-  letI := hν
-  exact isHaarMeasure_eq_of_isProbabilityMeasure ν μ
+  have := pν
+  have := hν
+  exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure ν μ
 
 end W9061591.WilsonHaar

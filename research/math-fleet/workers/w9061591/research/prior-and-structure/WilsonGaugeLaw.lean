@@ -43,14 +43,23 @@ theorem probability_mul_right {G : Type*} [Group G] [MeasurableSpace G]
   simpa only [Function.comp_def, mul_inv_rev, inv_inv] using
     hi.comp ((measurePreserving_mul_left μ b⁻¹).comp hi)
 
+private theorem secondCountable_image (g : GaugeGroup) : SecondCountableTopology g.image := by
+  have : SecondCountableTopology (Matrix (Fin (g.n+1)) (Fin (g.n+1)) ℂ) := by
+    change SecondCountableTopology (Fin (g.n+1) → Fin (g.n+1) → ℂ)
+    infer_instance
+  have : SecondCountableTopology (UnitaryRepresentation g.n) := TopologicalSpace.Subtype.secondCountableTopology _
+  exact TopologicalSpace.Subtype.secondCountableTopology _
+
+set_option maxHeartbeats 1200000 in
 theorem prior_transform {g : GaugeGroup} {l : ℕ+} (haar : Measure g.image)
     [IsProbabilityMeasure haar] [Measure.IsMulLeftInvariant haar] (t : Site l → g.image) :
     MeasurePreserving (transform t)
       (Measure.pi (fun _ : Site l × Axis => haar)) (Measure.pi (fun _ : Site l × Axis => haar)) := by
-  apply measurePreserving_pi (fun _ => haar) (fun _ => haar)
-    (f := fun (e : Site l × Axis) u => t e.1 * u * (t (e.1 + Pi.single e.2 1))⁻¹)
-  intro e
-  exact (probability_mul_right haar _).comp (measurePreserving_mul_left haar _)
+  have := secondCountable_image g
+  let link (e : Site l × Axis) (u : g.image) := t e.1 * u * (t (e.1 + Pi.single e.2 1))⁻¹
+  have each (e : Site l × Axis) : MeasurePreserving (link e) haar haar :=
+    (probability_mul_right haar _).comp (measurePreserving_mul_left haar _)
+  exact measurePreserving_pi (fun _ : Site l × Axis => haar) (fun _ => haar) each
 
 private theorem preserve_invariant_density {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {f : X → X} (h : MeasurePreserving f μ μ)
@@ -69,19 +78,20 @@ normalized Wilson probability measure at any real coupling. -/
 theorem law_transform {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Measure g.image)
     [IsProbabilityMeasure haar] [Measure.IsMulLeftInvariant haar] (t : Site l → g.image) :
     MeasurePreserving (transform t) (wilsonLaw g l β haar) (wilsonLaw g l β haar) := by
+  have := secondCountable_image g
   unfold wilsonLaw
   apply preserve_invariant_density (prior_transform haar t)
   · apply ENNReal.measurable_ofReal.comp
     exact ((Real.continuous_exp.comp (continuous_const.mul WilsonNormalization.energy_continuous)).div_const _).measurable
   · intro U
-    rw [wilsonEnergy_transform]
+    simp only [wilsonEnergy_transform]
 
 theorem family_law_transform {g : GaugeGroup} (C : WilsonFamily g) (N p : ℕ)
     (t : Site (C.period p * C.denominator N) → g.image) :
     MeasurePreserving (transform t)
       (wilsonLaw g _ (C.beta N p) C.haar) (wilsonLaw g _ (C.beta N p) C.haar) := by
-  letI := C.probability
-  letI := C.invariantHaar
+  have := C.probability
+  have := C.invariantHaar
   exact law_transform (C.beta N p) C.haar t
 
 end W9061591.WilsonGauge
