@@ -1,0 +1,62 @@
+name: Check the all-integer two-row matching theorem
+on:
+  push:
+    branches: [research/math-fleet/w9061559]
+    paths:
+      - .github/workflows/w9061559-two-rows.yml
+      - research/math-fleet/workers/w9061559/erdos711/local-moments/singleton-pairs/IntegerPairMatching.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061559/erdos711/local-moments/singleton-pairs
+          persist-credentials: false
+      - name: Verify and use the pinned native Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=lean-4.33.1-linux_aarch64.tar.zst
+          curl -fLsS --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Check the exact failure residues and sharp worst-shift width
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w9061559/erdos711/local-moments/singleton-pairs
+          mkdir -p "$GITHUB_WORKSPACE/evidence"
+          ev="$GITHUB_WORKSPACE/evidence"
+          cp IntegerPairMatching.lean "$ev/"
+          sha256sum IntegerPairMatching.lean > "$ev/source.sha256"
+          lean --version | tee "$ev/toolchain.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$ev/toolchain.txt"
+          lean -j1 -o "$RUNNER_TEMP/IntegerPairMatching.olean" IntegerPairMatching.lean 2>&1 | tee "$ev/kernel.log"
+          python3 - "$ev/kernel.log" <<'PY'
+          import re, pathlib, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          expected = ["hit_exists", "sole_iff", "shared_sole_iff", "no_matching_iff", "failure_residues_iff", "uniform_pair_iff"]
+          if "warning:" in log or "error:" in log:
+              raise SystemExit(log)
+          for name in expected:
+              pattern = r"'IntegerPairMatching\." + name + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              matches = re.findall(pattern, log)
+              if len(matches) != 1:
+                  raise SystemExit("Missing axiom report for " + name)
+              axioms = {x.strip() for x in matches[0].split(",") if x.strip()}
+              if not axioms <= {"propext", "Quot.sound", "Classical.choice"}:
+                  raise SystemExit("Unexpected axioms: " + str(axioms))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: integer-pair-kernel-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
