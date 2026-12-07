@@ -22,7 +22,7 @@ def reindex {l : ℕ+} (a : Site l) (D : Type*) : Site l × D ≃ Site l × D wh
   left_inv := by rintro ⟨x,d⟩; simp
   right_inv := by rintro ⟨x,d⟩; simp
 
-def shift {g : GaugeGroup} {l : ℕ+} (a : Site l) : Configuration g l ≃ᵐ Configuration g l :=
+noncomputable def shift {g : GaugeGroup} {l : ℕ+} (a : Site l) : Configuration g l ≃ᵐ Configuration g l :=
   MeasurableEquiv.arrowCongr' (reindex a Axis) (MeasurableEquiv.refl g.image)
 
 theorem shift_apply {g : GaugeGroup} {l : ℕ+} (a : Site l) (U : Configuration g l) (k : Site l × Axis) :
@@ -57,7 +57,7 @@ theorem law_shift {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Measure g.image
   refine ⟨T.measurable,?_⟩
   ext s hs
   rw [Measure.map_apply T.measurable hs,withDensity_apply _ (T.measurable hs),withDensity_apply _ hs]
-  simpa only [same] using mp.setLIntegral_comp_preimage_emb T.measurableEmbedding s w
+  simpa only [same] using mp.setLIntegral_comp_preimage_emb T.measurableEmbedding w s
 
 theorem site_integral_eq {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Measure g.image)
     [IsProbabilityMeasure haar] (f : g.image → ℝ) (x y : Site l) (i j : Axis) :
