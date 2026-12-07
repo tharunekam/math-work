@@ -14,7 +14,7 @@ OWNER = 668
 def bits(mask, i):
     return (mask >> i) & 1
 
-def clipped_generators(p, numerator, denominator):
+def clipped_generators(p, numerator, denominator, extra=()):
     sites = p["sites"]
     vertices = [tuple(v) for v in p["extremeRays"]]
     n = len(sites)
@@ -33,6 +33,14 @@ def clipped_generators(p, numerator, denominator):
               (10*bits(OWNER,i)-3-5*bits(neighborhood[j] & OWNER,i)) for i in range(n)]
              for j in range(n) if not bits(OWNER,j)]
     rows += [[1-2*bits(OWNER|m,i) for i in range(n)] for m in maximal_allowed]
+    cut = [numerator - denominator*bits(OWNER,i) for i in range(n)]
+    for form in [cut,*extra]:
+        assert len(form)==n and all(type(x) is int for x in form)
+        vertices=clip_one(vertices,rows,form,n)
+        rows.append(form)
+    return vertices,neighborhood
+
+def clip_one(vertices,rows,cut,n):
     masks = [0]*len(vertices)
     incidence = [0]*len(rows)
     for j,row in enumerate(rows):
@@ -42,7 +50,6 @@ def clipped_generators(p, numerator, denominator):
             if not value:
                 masks[i] |= 1 << j
                 incidence[j] |= 1 << i
-    cut = [numerator - denominator*bits(OWNER,i) for i in range(n)]
     signed = [sum(a*b for a,b in zip(cut,v)) for v in vertices]
     pos = [i for i,v in enumerate(signed) if v>0]
     neg = [i for i,v in enumerate(signed) if v<0]
@@ -68,11 +75,11 @@ def clipped_generators(p, numerator, denominator):
             new = [signed[i]*b-signed[j]*a for a,b in zip(vertices[i],vertices[j])]
             factor = gcd(*new)
             accepted.add(tuple(x//factor for x in new))
-    return sorted(accepted),neighborhood
+    return sorted(accepted)
 
 def verify(p,packet):
     import numpy as np
-    vertices,nb = clipped_generators(p,packet['numerator'],packet['denominator'])
+    vertices,nb = clipped_generators(p,packet['numerator'],packet['denominator'],packet.get('extra',[]))
     assert len(vertices)==packet['rays'] and p['flag']==packet['flag']
     assert packet['numerator']*5<=2*packet['denominator']
     V = np.array(vertices,dtype=np.int64)
