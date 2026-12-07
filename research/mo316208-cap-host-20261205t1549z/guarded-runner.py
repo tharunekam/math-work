@@ -1,12 +1,12 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="daa3e91189fad865c2fc410f681096cc4e79d5a7"
+BASE="ae1ee3cac545ef168a2434212ec8e630c2c8b6f4"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t1535z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t1940z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261206t1940z-carry-serialization-repair"
+RUN="mo316208-cap-auto-20261207t0034z-unfixed-exact-carry"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,7 +77,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs):raise RuntimeError("Overlapping queued W09 continuation")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=13 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=14 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -167,28 +167,22 @@ with tempfile.TemporaryDirectory() as work:
                 for rec in records:
                     if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
-    # The previous job built eight validated models, then failed before Solve.
-    # Bind actual receipts and original binary models; this is the first solver
-    # execution on these domains, not a repeat of an exhausted experiment.
-    failed=root/"cap-search/successor-20261206t1535z"
+    # The previous run really solved all eight fixed-row residual models.
+    failed=root/"cap-search/successor-20261206t1940z"
     previous_results=json.loads((failed/"results.json").read_text())
     assert len(previous_results)==8
-    prior_build_by_mask={}
     for r in previous_results:
         m=r["mask"]
-        assert r["failure_stage"]=="build" and r["error"]=="TypeError: keys must be str, int, float, bool or None, not tuple"
-        assert "status" not in r and not r["exact_upper_verified"] and not r["cap_full_replay"]
+        assert m>0 and r["status"]=="INFEASIBLE" and r["model_sha256_matches_previous"]
         assert json.loads((failed/f"carry-mask{m}.receipt.json").read_text())==r
         assert sha((failed/f"carry-mask{m}.pb").read_bytes())==r["model_sha256"]
-        prior_build_by_mask[m]=r
-    assert len(prior_build_by_mask)==8
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261206t1940z"
+        out=root/"cap-search"/"successor-20261207t0034z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -210,15 +204,6 @@ with tempfile.TemporaryDirectory() as work:
         cp,engine_hashes=native.phys.load_engine()
         (out/"engine.json").write_text(json.dumps(engine_hashes,indent=2)+"\n")
         shutil.copyfile(__file__,out/"guarded-runner.py")
-        prior=root/"cap-search/successor-20261205t2334z"
-        oldhall=root/"cap-search/successor-20261206t1225z"
-        oldres=root/"cap-search/successor-20261206t0850z"
-        partial=json.loads((prior/"replay-seed316208.selected.json").read_text())
-        ids0=sorted(map(int,partial));assert len(ids0)==10
-        allfixed=[(sum(partial[str(i)][0]),tuple(sorted(map(tuple,partial[str(i)])))) for i in ids0]
-        C,s,z,core=106,20,30,5
-        comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
-        n=len(outs);assert n==87 and len(ins)==n and nc==n+5
         def replay(rows):
             parent=list(range(nc))
             def find(u):
@@ -235,7 +220,6 @@ with tempfile.TemporaryDirectory() as work:
                     flat.append((a,b))
             assert len({a for a,b in flat})==len(flat)==len({b for a,b in flat})
             return flat,{k:find(v) for k,v in comp.items()},[find(i) for i in range(nc)]
-        assert len(replay(allfixed)[0])==55
         base_digit=16
         def digits(w,k):
             return [(-1 if w<0 else 1)*((abs(w)//(base_digit**j))%base_digit) for j in range(k)]
@@ -271,39 +255,63 @@ with tempfile.TemporaryDirectory() as work:
                 assert got==want
                 controls+=1;neutral+=want
         (out/"controls.json").write_text(json.dumps(dict(assignments=controls,neutral=neutral,base=base_digit,seed=316208),indent=2)+"\n")
-        scan=json.loads((oldhall/"hall-scan.json").read_text())["scanned"]
-        tested={r["mask"] for r in json.loads((oldhall/"results.json").read_text())}
-        tested|={r["mask"] for r in json.loads((oldres/"results.json").read_text())}
-        assert len(tested)==17
-        domains=json.loads((oldhall/"hall-supported-arcs.json").read_text())
-        # Search *unattempted* Hall-supported masks, covering four density bands.
-        # No reuse of the 12 exhausted DLX configurations.
-        chosen=[]
-        for lo,hi in ((32,50),(50,64),(64,74),(74,86)):
-            candidates=[x for x in scan if x["status"]=="HALL_SUPPORTED" and lo<=x["fixed_slots"]<hi and x["mask"] not in tested]
-            candidates.sort(key=lambda x:(fractions.Fraction(x["supported_arcs"],x["remaining_per_shore"]),-x["fixed_slots"],x["mask"]))
-            chosen.extend(candidates[:2])
-        assert len(chosen)==8 and len({x["mask"] for x in chosen})==len(chosen)
-        assert chosen==json.loads((failed/"domains.json").read_text())["chosen"]
-        assert {x["mask"] for x in chosen}==set(prior_build_by_mask)
-        (out/"domains.json").write_text(json.dumps(dict(excluded_previously_tested=sorted(tested),chosen=chosen),indent=2)+"\n")
+        # Unlike the eight fixed-row residual domains, use every admissible
+        # physical high-high arc, no Hall-row catalogue and no imposed rows.
+        # Exact unique maximal p-adic span pruning is safe: multiply a pole
+        # equation by its LCM and reduce modulo p; at most one orientation
+        # of a span can occur in an acyclic path, so its unit cannot cancel.
+        def prune(arcs):
+            groups=collections.defaultdict(list)
+            for a,b in arcs: groups[a+b].append((a,b))
+            maxspan=max((abs(b-a) for a,b in arcs),default=1)
+            primes=[p for p in range(2,maxspan+1) if all(p%d for d in range(2,math.isqrt(p)+1))]
+            kept=[]; removed=[]
+            for S,es in sorted(groups.items()):
+                spans=set(abs(b-a) for a,b in es)
+                while spans:
+                    gone=False
+                    for p in primes:
+                        vals={}
+                        for d in spans:
+                            q=d;v=0
+                            while q%p==0:q//=p;v+=1
+                            vals[d]=v
+                        vmax=max(vals.values())
+                        top=[d for d,v in vals.items() if v==vmax]
+                        if vmax>0 and len(top)==1:
+                            d=top[0];L=math.lcm(*spans)
+                            assert (L//d)%p and all((L//e)%p==0 for e in spans if e!=d)
+                            removed.append(dict(S=S,span=d,prime=p,remaining=sorted(spans)))
+                            spans.remove(d);gone=True;break
+                    if not gone:break
+                kept.extend((a,b) for a,b in es if abs(b-a) in spans)
+            return sorted(kept),removed
+        chosen=[dict(C=106,shift=20,sink=30,core_id=k) for k in (5,4,0)]
+        chosen.append(dict(C=110,shift=20,sink=30,core_id=5))
+        assert all(r["mask"]>0 for r in previous_results)
+        (out/"domains.json").write_text(json.dumps(dict(excluded_prior_fixed_masks=[r["mask"] for r in previous_results],chosen=chosen,unfixed=True),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
             assert head(BRANCH)==BASE
-            if monotonic()-begin>600:break
-            mask=x["mask"];dest=out/f"carry-mask{mask}"
-            info=dict(C=C,shift=s,sink=z,core_id=core,mask=mask,solver="CP-SAT exact signed base-16 carry / five-path circuit",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            if monotonic()-begin>850:break
+            C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
+            mask=0;dest=out/f"unfixed-C{C}-core{core}"
+            info=dict(**x,mask=mask,solver="CP-SAT exact signed base-16 carry / five-path circuit / unfixed all-arcs",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
-                fixed=[r for j,r in enumerate(allfixed) if mask>>j&1]
+                comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
+                n=len(outs);assert len(ins)==n and nc==n+5
+                fixed=[]
                 flat,contracted,roots=replay(fixed)
-                rt=sorted(outs-{a for a,b in flat});rh=sorted(ins-{b for a,b in flat})
-                assert len(rt)==len(rh)==x["remaining_per_shore"] and 2*len(flat)==x["fixed_slots"]
-                arcs=sorted(map(tuple,domains[str(mask)]))
-                assert len(arcs)==len(set(arcs))==x["supported_arcs"]
-                assert all(a in rt and b in rh and a!=b and contracted[a]!=contracted[b] for a,b in arcs)
+                rt=sorted(outs);rh=sorted(ins)
+                raw_arcs=[(a,b) for a in rt for b in rh if a!=b and contracted[a]!=contracted[b]]
+                arcs,removed=prune(raw_arcs)
+                assert len(arcs)==len(set(arcs)) and set(arcs)<=set(raw_arcs)
+                pruning=dest.with_suffix(".pruning.json")
+                pruning.write_text(json.dumps(dict(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminations=removed),separators=(",",":"))+"\n")
+                info.update(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminated_spans=len(removed),pruning_sha256=sha(pruning.read_bytes()))
                 model=cp.CpModel()
                 vs=[model.new_bool_var(f"e{i}") for i in range(len(arcs))]
                 outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list);poles=collections.defaultdict(list)
@@ -347,19 +355,16 @@ with tempfile.TemporaryDirectory() as work:
                             circuit.append((a,b,v));closure.append((a,b,v))
                 for a in end:model.add(sum(v for u,b,v in closure if u==a)==1)
                 for b in start:model.add(sum(v for a,u,v in closure if u==b)==1)
-                assert {q for a,b,v in circuit for q in (a,b)}==set(range(len(unique)))
+                missing=set(range(len(unique)))-{q for a,b,v in circuit for q in (a,b)}
+                if missing:
+                    off=model.new_bool_var("off");model.add(off==0)
+                    for q in sorted(missing):circuit.append((q,(q+1)%len(unique),off))
                 model.add_circuit(circuit)
                 assert not model.validate(),model.validate()
                 pb=dest.with_suffix(".pb")
                 assert model.export_to_file(str(pb))
                 info.update(fixed_slots=2*len(flat),residual_arcs=len(arcs),residual_slots=2*len(rt),poles=len(pole_desc),carry_variables=carry_count,contracted_components=len(unique),model_sha256=sha(pb.read_bytes()),model_variables=len(model.proto.variables),model_constraints=len(model.proto.constraints))
-                # The frozen run exported the binary model but JSON rejected its
-                # tagged tuple keys. Keep typed labels as values, not keys.
                 stage="serialize_model"
-                old=prior_build_by_mask[mask]
-                info.update(prior_build_checkpoint=BASE,prior_build_model_sha256=old["model_sha256"],
-                            model_sha256_matches_previous=info["model_sha256"]==old["model_sha256"])
-                assert info["model_sha256_matches_previous"], "reconstructed model differs from previously exported binary"
                 assert all(type(k) in (int,tuple) and type(v) is int for k,v in contracted.items())
                 component_records=[[list(k) if type(k) is tuple else k,v] for k,v in sorted(contracted.items(),key=lambda kv:(type(kv[0]).__name__,repr(kv[0])))]
                 desc=dict(fixed=fixed,arcs=arcs,poles=pole_desc,residual_tails=rt,residual_heads=rh,components=component_records,starts=start,ends=end)
@@ -371,9 +376,9 @@ with tempfile.TemporaryDirectory() as work:
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
                 stage="solve"
                 solver=cp.CpSolver()
-                solver.parameters.max_time_in_seconds=65
+                solver.parameters.max_time_in_seconds=180
                 solver.parameters.num_search_workers=4
-                solver.parameters.random_seed=316208+mask
+                solver.parameters.random_seed=316208+C*10+core
                 solver.parameters.stop_after_first_solution=True
                 status=solver.solve(model)
                 info.update(status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
@@ -415,11 +420,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_exact_carry_results"]="cap-search/successor-20261206t1940z/results.json"
+        state["latest_exact_carry_results"]="cap-search/successor-20261207t0034z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Inspect actual solver receipts and raw selected edges. If a physical cap is verified, replay all 48 paths and Q orbits or obtain lower witnesses for its routing. If all eight models reached Solve without a candidate, do not repeat unchanged models; use a distinct construction. If a build or runtime failure prevented Solve, diagnose the exact stage before retrying. No canonical completion without official checking and matching upstream bytes."
+        state["next"]="Inspect exact unfixed-model results. A physical cap must pass independent 48-path replay and the unchanged official original checker. UNKNOWN is not an exclusion; scoped INFEASIBLE does not disprove the original. No publication without a complete proof."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Repaired exact signed-digit carry/circuit cap construction\n\nPinned input "+BASE+". Generation 13 validated and exported eight models but failed during tuple-key JSON serialization before any solver call. This successor writes component labels as typed JSON values, verifies lossless roundtrip and identical prior binary model SHA-256, and attempts the first actual solve on those eight domains. It avoids any finite neutral-row catalogue: every physical arc is a Boolean, each rational pole is an exact signed integer LCM equation split into base-16 digits, and a five-closure circuit excludes isolated cycles. Multiplying the digit equations by powers of 16 telescopes to the exact signed integer equality; integer carries bounded by the residual path-edge count suffice in the converse direction. All selected physical arcs are saved before independent Fraction and forest replay. A solver status alone is neither formal exclusion nor proof.\n\n"+json.dumps({"masks":[x["mask"] for x in chosen],"results":results},indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Unfixed exact signed-digit cap search\n\nPinned predecessor "+BASE+" actually solved all eight fixed-mask domains as INFEASIBLE. This successor removes every imposed neutral row and all Hall/catalogue filtering, varies core and width, admits every directed high-high arc compatible with the contracted fixed motif, and prunes only uniquely maximal positive p-adic spans using the exact modular LCM obstruction (opposite orientations cannot coexist in an acyclic forest). The exact signed carry equations enforce pole neutrality with no coefficient truncation. Solver results are scoped, not original proofs.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -441,7 +446,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search fresh C106 residual masks with exact signed carries")
+        git(research,"commit","-q","-m","Search unfixed all-arc caps with exact carries and p-adic pruning")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
