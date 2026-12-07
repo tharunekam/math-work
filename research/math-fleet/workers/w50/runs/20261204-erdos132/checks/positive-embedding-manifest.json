@@ -1,0 +1,112 @@
+{
+  "problem": "erdos-132",
+  "target": "Erdos132.PositiveDistanceEmbedding.heron_nonnegative, Erdos132.PositiveDistanceEmbedding.conjugate_realization",
+  "statement": "For a finite set of actual Euclidean points with a frequent length, every real embedding of its normalized squared-distance field that keeps nonzero squared lengths positive keeps every triangle Heron determinant nonnegative. Given a nonflat anchor it yields an explicit conjugate planar Euclidean chart up to positive scale.",
+  "scope": "Arbitrary finite real planar sites.",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "canonical": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+    "path": "statements/erdos-132.lean",
+    "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "local_path": "OMAStatements/S_erdos_132.lean"
+  },
+  "modules": [
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "module": "CollinearRare",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "module": "PlanarGram",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "TerminalAnnulus",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TerminalAnnulus.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "7ab1bcbd63ef25aeaeeb14f50b21acd462f3ac9a",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "HeronFrameAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameAlgebra.lean",
+      "commit": "13b0601409dce8a532aa31879fdf2f4339189294",
+      "blob": "e0a22be1f4c5337bbefb0958bb7a8d139b12d1d3",
+      "internal_prerequisites": [],
+      "checkout": "evidence"
+    },
+    {
+      "module": "LorentzOrder",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LorentzOrder.lean",
+      "commit": "13b0601409dce8a532aa31879fdf2f4339189294",
+      "blob": "ca98ae7138f48e91e54c21d90e99a91c898cdd6c",
+      "internal_prerequisites": [],
+      "checkout": "evidence"
+    },
+    {
+      "module": "TerminalDyadicChains",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TerminalDyadicChains.lean",
+      "commit": "13b0601409dce8a532aa31879fdf2f4339189294",
+      "blob": "30df480c3ef782fcdffeee82f2ef6727a06767f0",
+      "internal_prerequisites": [
+        "TerminalAnnulus"
+      ],
+      "checkout": "evidence"
+    },
+    {
+      "module": "LorentzRarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/LorentzRarity.lean",
+      "commit": "13b0601409dce8a532aa31879fdf2f4339189294",
+      "blob": "cd6b5bc611b5090b442c934c0c94add7b998824e",
+      "internal_prerequisites": [
+        "LorentzOrder",
+        "CollinearRare"
+      ],
+      "checkout": "evidence"
+    },
+    {
+      "module": "LorentzFromHeron",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/LorentzFromHeron.lean",
+      "commit": "13b0601409dce8a532aa31879fdf2f4339189294",
+      "blob": "6f692c542d6156a1c347ae5ebe9fe993fd3e6a1d",
+      "internal_prerequisites": [
+        "LorentzRarity"
+      ],
+      "checkout": "evidence"
+    },
+    {
+      "module": "HeronFrameTransport",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameTransport.lean",
+      "commit": "b9ad1234d678837ca8cce812c9eedc7b90286322",
+      "blob": "e9710196722ad0168f47e1b06ee4fd67c00a2420",
+      "internal_prerequisites": [
+        "HeronFrameAlgebra"
+      ],
+      "checkout": "evidence"
+    },
+    {
+      "module": "PositiveDistanceEmbedding",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PositiveDistanceEmbedding.lean",
+      "commit": "b9ad1234d678837ca8cce812c9eedc7b90286322",
+      "blob": "a673b7a8d8f2e0861374592de1ec6fdcf55f8a96",
+      "internal_prerequisites": [
+        "HeronFrameTransport",
+        "LorentzFromHeron",
+        "PlanarGram"
+      ],
+      "checkout": "evidence"
+    }
+  ],
+  "status": "The direct, conventional proof is complete. Exact stock verification of the formal implementation is pending."
+}
