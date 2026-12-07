@@ -101,7 +101,9 @@ theorem triangle_pattern {p L e d m : ℕ} (odd : L%2=1) (hd : d ≤ L)
     let k := (markersSeen hd (rightPart U)).card
     change i*j+k+1=m at hm
     have ip : i ≤ p := by simpa [i] using (leftPart U).card_le_univ
-    have jb : j ≤ 3*L+e := (rightPart U).card_le_univ.trans_eq (side_card L e)
+    have jb : j ≤ 3*L+e := calc
+      j ≤ Fintype.card (Side L e) := (rightPart U).card_le_univ
+      _ = 3*L+e := side_card L e
     have kd : k ≤ d := by simpa [k] using (markersSeen hd (rightPart U)).card_le_univ
     have two : 2 ≤ i := by
       by_contra hi
