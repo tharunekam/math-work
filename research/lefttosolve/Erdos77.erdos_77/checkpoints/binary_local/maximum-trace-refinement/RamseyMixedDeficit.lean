@@ -78,8 +78,12 @@ theorem graph_mixed_deficit (D : ℕ) (cap : ∀ u v, mixedCount G u v ≤ D) :
         simp only [Finset.sum_add_distrib,flipF,flipH]
         ac_rfl
       _ = ∑ u : V, (N-1)*(2*N*D) := by
-        simp_rw [pair,off_diagonal_const]
-        rfl
+        apply Finset.sum_congr rfl
+        intro u _
+        calc
+          _ = ∑ v : V, (if u=v then 0 else 2*N*D) :=
+            Finset.sum_congr rfl (fun v _ => pair u v)
+          _ = _ := off_diagonal_const u (2*N*D)
       _ = _ := by
         simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id]
         change N*((N-1)*(2*N*D))=_
