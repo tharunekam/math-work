@@ -1,0 +1,59 @@
+name: Stock Lean physical record reconstruction for the sparse matching reduction
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths: [.github/workflows/w50-sparse-physical-gluing.yml]
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SparseMatchingCharts.lean
+            cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          sparse-checkout-cone-mode: false
+      - name: Install the pinned stock Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Check all six declarations and audit their dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SparseMatchingCharts.lean .
+          lean --version | tee lean-version.txt
+          shasum -a 256 SparseMatchingCharts.lean | tee hash.txt
+          git -C evidence rev-parse HEAD | tee source.txt
+          echo 'lean -j1 -o SparseMatchingCharts.olean SparseMatchingCharts.lean' > command.txt
+          lean -j1 -o SparseMatchingCharts.olean SparseMatchingCharts.lean | tee stock.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          txt=Path("stock.log").read_text()
+          lines=[s for s in txt.splitlines() if "depend" in s and "axiom" in s]
+          assert len(lines)==6 and "sorryAx" not in txt
+          for line in lines:
+              for s in re.findall(r"\[([^\]]+)\]",line):
+                  assert set(v.strip() for v in s.split(",")) <= {"propext","Quot.sound","Classical.choice"}
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stock-sparse-physical-gluing
+          path: |
+            stock.log
+            lean-version.txt
+            hash.txt
+            source.txt
+            command.txt
