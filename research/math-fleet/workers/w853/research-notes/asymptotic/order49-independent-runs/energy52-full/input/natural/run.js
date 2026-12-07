@@ -1,0 +1,6 @@
+'use strict';const fs=require('node:fs'),path=require('node:path'),samples=JSON.parse(fs.readFileSync(path.join(__dirname,'samples.json'),'utf8')),two=require('./core'),spectrum=require('./all-eigenvalues').certifiedSpectrum,coef=require('./degree').coefficient;
+for(const ex of samples){const n=49,N=49n,c=ex.scale.map(BigInt),z=two.certify(n,ex.f,c,ex.u.map(BigInt),ex.w.map(BigInt));if(JSON.stringify(z)!==JSON.stringify(ex.z))throw Error('core mismatch');
+const axes=spectrum(ex);if(JSON.stringify(axes)!==JSON.stringify(ex.axes))throw Error('finite spectrum mismatch');
+const den=N*N*10n**24n,T=c.map((x,i)=>c.map((y,j)=>x*y*BigInt(ex.f[Math.abs(i-j)]))),r=T.map(row=>row.reduce((s,v)=>s+v,0n)),sum=r.reduce((s,v)=>s+v,0n),Q=T.map((row,i)=>row.map((v,j)=>-N*N*v+N*(r[i]+r[j])-sum));
+for(const d of ex.degrees){const got=coef(n,d.k,Q,N*N*den,2n,10n**11n);if(JSON.stringify(got)!==JSON.stringify(d))throw Error('full coefficient mismatch at k='+d.k);}
+console.log(JSON.stringify({n,first:ex.f[1],odd:z.odd,even:z.even,twoModeCore:z.twoModeCore,verifiedDegrees:ex.degrees.map(d=>d.k),eigenvalues:axes.axes.reduce((s,p)=>s+p.brackets.length,0)}));}

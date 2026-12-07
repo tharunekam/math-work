@@ -1,0 +1,1 @@
+Run node independent.js for 90 normalized coefficient checks, then node run.js for the two order-49 integer examples. Both include every signed expansion coefficient from degrees two through ten, the two-mode core in every degree up to 49, and every true eigenvalue interval in the even/odd spectra.

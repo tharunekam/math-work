@@ -1,0 +1,10 @@
+# Order 49, exact energies 52 and 54
+
+Run `node run.js --full-inputs 52 54` from this directory. The command verifies the pinned natural comparator, the geometry, the order-49 generated sources and data, both original assignment-price tables and the reflection lower ladder; it then regenerates the local moment inputs and the full variance partition. `node run.js 52 54` gives a shorter replay from the checked-in original input tables. Both commands compare the full five-field result on every leaf to the archived table, check each shared endpoint, and repeat the strict integer comparison. All dependencies are included and Node's built-in modules suffice. The physical labels are 1 through 48 and the original diagonal stays zero. Every labeling at either stated energy is covered.
+
+| Energy | Original coarse intervals | Final closed intervals | Unresolved | Smallest lower in units of 10⁻⁷ | Natural upper in units of 10⁻¹² | Strict margin in units of 10⁻¹² |
+|---|---:|---:|---:|---:|---:|---:|
+| 52 | 16 | 76 | 0 | 11933354 | 1193333115437 | 2284563 |
+| 54 | 16 | 46 | 0 | 11934799 | 1193333115437 | 146784563 |
+
+The variance domain for both rows is the entire interval [0,668213]/10⁶. At energy 52 the only coarse intervals requiring subdivision are numbers 7, 8, 9 and 10 (zero indexed), which together cover [280000,440000]/10⁶. At energy 54 they are numbers 8 and 9. Each split gives 16 adjacent closed intervals of equal width. The capacity/Frobenius tangent experiments do not enter either bound.
