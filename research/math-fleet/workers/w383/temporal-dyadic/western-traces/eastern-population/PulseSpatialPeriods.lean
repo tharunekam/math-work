@@ -1,5 +1,6 @@
 prelude
 import Init.Omega
+import Init.Data.Int.Pow
 import PulseOrbitDiagonals
 
 namespace Rule30PulsePeriods
@@ -52,6 +53,7 @@ theorem joint_upper (r i : Nat) (hi : i≤r) :
     have e : i=0 := by omega
     subst i
     intro j
+    change front (j+2) 0=front j 0
     rw [leading,leading]
   | succ r ih =>
     let p := 2^(r+1)

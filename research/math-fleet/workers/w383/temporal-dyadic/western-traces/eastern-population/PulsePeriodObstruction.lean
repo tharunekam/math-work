@@ -25,13 +25,15 @@ theorem backward (j i : Nat) :
     | zero =>
       simp only [beam,leading]
       have h := unxor _ _ _ (first_row j)
-      cases checker ((j+1:Nat):Int) <;> simp_all
+      have idf (v : Bool) : (if v then true else false)=v := by cases v <;> rfl
+      rw [idf]
+      exact h
     | succ i => exact unxor _ _ _ (recurrence j i)
 
 theorem bit_step (odd : Bool) (e c i : Nat) :
     (west odd e c).testBit i = beam odd e.testBit c.testBit i := by
   cases i with
-  | zero => cases odd <;> simp [west,beam,Nat.testBit_shiftLeft]
+  | zero => cases odd <;> simp [west,beam]
   | succ i =>
     cases i with
     | zero =>
@@ -81,6 +83,7 @@ theorem transport (P R : Nat) (heven : P%2=0)
     · intro i hi
       have p := periodic i hi 0
       change front (0+P) i=front 0 i at p
+      change (1:Nat).testBit i=front (P-0) i
       simpa only [Nat.sub_zero,Nat.zero_add] using (initial_c i).trans p.symm
   | succ k ih =>
     obtain ⟨e,c⟩ := ih (by omega)
@@ -90,9 +93,9 @@ theorem transport (P R : Nat) (heven : P%2=0)
     have same : decide (k%2=1)=checker ((j+1:Nat):Int) := by
       by_cases odd : k%2=1
       · have ht : ((j+1:Nat):Int)%2=1 := by dsimp [j]; omega
-        simp [checker,odd,ht]
+        simp only [checker,odd,ht]
       · have ht : ((j+1:Nat):Int)%2≠1 := by dsimp [j]; omega
-        simp [checker,odd,ht]
+        simp only [checker,odd,ht]
     constructor
     · intro i hi
       change (words k).2.testBit i=front (j+1) i
@@ -111,7 +114,7 @@ private theorem four_words (j : Nat) (even : j%2=0) : words (j+4)=four (words j)
   have a : (j+1)%2=1 := by omega
   have b : (j+2)%2=0 := by omega
   have c : (j+3)%2=1 := by omega
-  simp only [words,four,even,a,b,c,decide_true,decide_false]
+  simp only [words,four,even,a,b,c,decide_true,show decide ((0:Nat)=1)=false by decide]
 
 private theorem indexed_blocks (m : Nat) : words (16+4*m)=blocks m := by
   induction m with
@@ -138,6 +141,7 @@ theorem finite_obstruction (m : Nat) :
     (9+3*m) (Nat.le_refl _)
   rw [Nat.sub_self,center_word,highest] at identify
   simp only [show ¬9+3*m=0 by omega,decide_false] at identify
+  cases identify
 
 /-- No positive integer is a common spatial period for the complete light-front record
 of the one-defect checkerboard orbit. -/
