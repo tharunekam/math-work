@@ -41,7 +41,8 @@ theorem hits_iff (w initial : Nat → Bool) (h : Nat) (isolated : Isolated w) :
     Hits w initial h ↔ ∃ t,t<h ∧ w t=true ∧ simulate off initial t 0=false := by
   constructor
   · rintro ⟨t,ht,on,hit⟩
-    by_contra impossible
+    apply Classical.byContradiction
+    intro impossible
     have guard (i : Nat) (hi : i<h) (black : w i=true) : simulate off initial i 0=true := by
       cases e : simulate off initial i 0 with
       | false => exact False.elim (impossible ⟨i,hi,black,e⟩)
@@ -49,7 +50,8 @@ theorem hits_iff (w initial : Nat → Bool) (h : Nat) (isolated : Isolated w) :
     have same := masked w initial h (fun i hi black => Or.inr (guard i hi black)) t (by omega)
     rw [same,guard t ht on,isolated t on] at hit <;> contradiction
   · rintro ⟨t,ht,on,white⟩
-    by_contra impossible
+    apply Classical.byContradiction
+    intro impossible
     have guard (i : Nat) (hi : i<h) (black : w i=true) : simulate w initial i 0=true := by
       cases e : simulate w initial i 0 with
       | false => exact False.elim (impossible ⟨i,hi,black,e.trans (isolated i black).symm⟩)
