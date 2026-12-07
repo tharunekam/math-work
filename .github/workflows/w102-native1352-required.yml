@@ -1,0 +1,44 @@
+name: W102 native 1352 required host planes
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/requests/ordered-002-017.json'
+permissions:
+  contents: write
+concurrency:
+  group: w102-native1352-required-ordered-002-017
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, 'mo-460505 w102: run reserved native1352 third-host rows 002-017')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 68
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/screen-required-1352.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/check-translated-1352.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/check-first-physical.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/
+      - name: Authenticate mathematical source revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'W102 verified native search'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch -q --no-tags --filter=blob:none --depth=1 origin a6ee9d3fe929d630e71eb7b9293447805d47759f 29404cd6ed5e1e34980068ddb9c6af26f12ac82e fa5b33f83da7cd8250a84dfb9d9b076b8d3c960b 4ce5ffc4c6e7b5269cca275a7d357322a0951f54 c40f14dfc0a58461704dccf2946a32f274041a2a 25abd8ada7675dfb2a5eaaa7f30c52e95ba5efca 45e06efcb1b0071555410dacc85189a5444df106 82fab383bdcaab3436e4825b4af8b9c6728a1054 5b59b28491b639b8c7bf8ce6f4d3a82112b36728 10febda23fa283a2c0a35159d824baf06e4c76ab c59b45c1fa3734a7b5987970272282fc8a0fcbcf ccd4289129a6b03017589e80b8e5e055b6290a25 c0856cb9b5abdb74aa174f3b7cf59bfc60f70a5b 985a6c68adf26d8fc17694c676748293c2cf29e1 7e5f972db56ad41126676a06e701861caf742538 158f590e79cef3e8d645caad68b4bbd1f5c43803 986a380f1b7b939816af3a815968cfebd2f260e6 e1b2b2d9472802c558c725faf333fbc1e3af7370
+          test "$(git rev-parse 'c59b45c1fa3734a7b5987970272282fc8a0fcbcf:research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/advance.mjs')" = "$(git hash-object 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/advance.mjs')"
+          test "$(git rev-parse '986a380f1b7b939816af3a815968cfebd2f260e6:research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/cas.py')" = "$(git hash-object 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/cas.py')"
+      - name: Grade disjoint signed alternatives and retain each immutable proof block
+        shell: bash
+        run: |
+          set -euo pipefail
+          node 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-57-native/primary-1662/native1352-mandatory-search/hosted/advance.mjs'
