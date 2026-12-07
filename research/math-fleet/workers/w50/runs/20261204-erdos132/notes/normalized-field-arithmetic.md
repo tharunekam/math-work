@@ -1,0 +1,7 @@
+# Small integral coordinates for the finite eleven-point extensions
+
+Each of the 159 four-colour cases has an integer affine change of the primitive element and a common positive integral rescaling of its four squared lengths. The verifier checks the old monic equation and all four old palette entries coefficient by coefficient against the displayed new ones. For the nonagon (5522), the old primitive element is 3t+3, where t³−3t²+1=0. After dividing the palette by nine it becomes 3, 1+t, 3+2t−t² and 2−3t+t².
+
+On all 159 cases, exact convolution and reduction in these bases use absolute integer values at most 6,940,988,288,557,056. The maximum is on core 5402. The checker records the largest signed product and accumulator during each multiplication, every modulus reduction, as well as the reduced coefficients used in equality and distinct-colour tests. This finite calculation is much tighter than a uniform coefficient-height bound. The maximum fits in 53 unsigned magnitude bits, hence each signed value fits in a signed 64-bit integer. A second computation in the ring modulo 2⁶⁴ independently reproduces every labelled spoke, classification counter, and placement result.
+
+The two representations give the same 967 single-site signatures and 32 complete eleven-site tables, six with two rare distances and 26 with three. The explicit labelled joins and previous 288-bit replay remain available. This reduces the cost of an exact proof check in Lean; these execution bounds have been evaluated in arbitrary-precision arithmetic.
