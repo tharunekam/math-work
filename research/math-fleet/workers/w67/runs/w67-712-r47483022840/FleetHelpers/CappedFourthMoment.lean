@@ -6,7 +6,8 @@ open scoped BigOperators
 
 theorem sum_product {ι : Type*} [Fintype ι] (f g : ι → ℝ) :
     (∑ i, f i) * (∑ j, g j) = ∑ i, ∑ j, f i * g j := by
-  simp only [Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_mul]
+  simp only [Finset.mul_sum]
 
 theorem weighted_variance {ι : Type*} [Fintype ι] (w u : ι → ℝ) :
     (∑ i, ∑ j, w i * w j * (u i - u j) ^ 2) =
