@@ -105,10 +105,13 @@ theorem actual_shadow_counts {F : Finset (Finset L)} {S : Finset L} {K : Finset 
       exact Finset.mem_biUnion.mpr ⟨f,fin,Finset.mem_sdiff.mpr ⟨xf,notS⟩⟩
     have less := (Finset.card_le_card outside).trans Finset.card_biUnion_le
     have exactSum := group (fun f => (f \ S).card) 1 0
-      (fun f hf => by rw [Finset.card_sdiff,h.triangle f (withinA hf),aFaces f hf])
-      (fun f hf => by rw [Finset.card_sdiff,h.triangle f (Finset.mem_sdiff.mp hf).1,bFaces f hf])
-    rw [exactSum] at less
+      (fun f hf => by rw [Finset.card_sdiff,Finset.inter_comm S f,h.triangle f (withinA hf),aFaces f hf])
+      (fun f hf => by rw [Finset.card_sdiff,Finset.inter_comm S f,h.triangle f (Finset.mem_sdiff.mp hf).1,bFaces f hf])
+    change ((F.biUnion id) \ S).card ≤ ∑ f ∈ F, (f \ S).card at less
+    have bound := less.trans_eq exactSum
+    simp only [one_mul, zero_mul, add_zero] at bound
     have all := Finset.card_le_card_sdiff_add_card (s := F.biUnion id) (t := S)
+    change (F.biUnion id).card ≤ S.card + A.card
     omega
   · exact ky
   · have edgeCover : K ⊆ F.biUnion (fun f => (f ∩ S).powersetCard 2) := by
@@ -120,7 +123,8 @@ theorem actual_shadow_counts {F : Finset (Finset L)} {S : Finset L} {K : Finset 
     have exactSum := group (fun f => ((f ∩ S).powersetCard 2).card) 1 3
       (fun f hf => by simp only [Finset.card_powersetCard,aFaces f hf]; decide)
       (fun f hf => by simp only [Finset.card_powersetCard,bFaces f hf]; decide)
-    simpa [exactSum] using less
+    change K.card ≤ ∑ f ∈ F, ((f ∩ S).powersetCard 2).card at less
+    simpa only [one_mul] using less.trans_eq exactSum
 
 theorem actual_face_bound {F : Finset (Finset L)} {S : Finset L} {K : Finset (Finset L)}
     (h : TriangleShadow F S K) (ky : 5*S.card ≤ 3*K.card+2) :

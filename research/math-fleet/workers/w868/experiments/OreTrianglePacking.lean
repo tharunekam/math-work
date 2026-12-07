@@ -131,7 +131,7 @@ private theorem lift_left {A B : Type} {L : SimpleGraph (A ⊕ Bool)}
     exact adj.1
   · intro i j ij
     obtain ⟨x,hx⟩ := left i
-    rw [hx]
+    simp [hx,lp]
 
 private theorem lift_right {A B : Type} {L : SimpleGraph (A ⊕ Bool)}
     {R : SimpleGraph (Option B)} {piece : B → Bool} (t : Triangle (glue L R piece))
@@ -152,7 +152,7 @@ private theorem lift_right {A B : Type} {L : SimpleGraph (A ⊕ Bool)}
       a = .inr (piece b) := by
     have ki : k ≠ i := by
       rintro rfl
-      exact Sum.noConfusion (hk.symm.trans hi)
+      cases hk.symm.trans hi
     have adj := t.edge k i ki
     rw [hk,hi] at adj
     exact adj.1
@@ -258,7 +258,7 @@ theorem FourOre.bins {V : Type} {G : SimpleGraph V} {k : ℕ} (h : FourOre G k) 
 theorem FourOre.vertex_count {V : Type} {G : SimpleGraph V} {k : ℕ} (h : FourOre G k) :
     Nat.card V = 3*k+1 := by
   induction h with
-  | complete => decide
+  | complete => simp [Nat.card_eq_fintype_card]
   | rename e old ih => exact (Nat.card_congr e.toEquiv).symm.trans ih
   | compose piece edge both left right ihl ihr =>
     simp only [Place,Nat.card_eq_fintype_card,Fintype.card_sum,Fintype.card_option,
