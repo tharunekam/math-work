@@ -1,0 +1,13 @@
+# Budget 18: nine-defect dual continuation (2026-12-07)
+
+Continuation of cf07b4345514cbf477c42cee63e1a81ba09ed0da; disjoint from the foreground signed-thirteen and SCC work. The original 447865-class roster and previous exact certificates were recovered from the attached archive, with all prior SHA256SUMS entries matching. No native enumeration rerun.
+
+The original committed solver and verifier were executed unchanged (solver SHA256 e5959542aa31c00e677312645c24b8d415ccd521d8b7e0964292e3363c4b116c, verifier SHA256 78952b4b4c03ae2de2c39e8c3285baadaf282e6e381c98f1f9ec2928d7841e33). The LP only proposes nonnegative integer row weights. For each excluded defect representative D the verifier reconstructs uncovered old five-rows and noncollinear triple incidence, checks exact integer total W and maximal load B, and confirms W > 18B. Any cover of at most 18 extras has sum of loads at most 18B yet must count each row weight at least once; contradiction. No claim for the remaining masks.
+
+Five new disjoint 3000-class intervals [31000,34000), [34000,37000), [37000,40000), [40000,43000), [43000,46000) all exited zero; no LP solver failures. New exclusions 3044 classes, 16735212 labelled masks. The independent Python verifier rechecked the previous and new certificates together and exited zero. Adjacent stdout contains the exact output. Total 14971 exclusions representing 81618420 labels; remaining 432894 classes, 2394021292 labels. Uncertified and unprocessed cases remain in the conservative roster. The earlier interrupted slice remains partial; this run made no claim about its missing records.
+
+Original input SHA256 501a571a02596c2b5e0c019279c59453bf56e5bac4242a49f2af9dd8a5e57b64. Cumulative verifier stdout SHA256 b93b7c4536b1112f0102242496af7112a6eb704ea970ec68b3f2c5485fb01565. Filtered roster SHA256 2e198faa8cfae023b112eea4e30f16a0139f5a7001edea44beff37c412c660ce.
+
+Full raw outputs, certificates, sources, exits, input and updated roster are in attached w67-budget18-nine-dual-continuation-receipts.tar.gz, SHA256 fb34d219b508b4690c86a85806a2a173e400d68eaf4d1124c810b7f804dd3bc9; all 67 internal manifest entries independently matched after extraction. Large streams remain outside GitHub. The six existing source-pinned checker jobs 47718771072, 47725174796, 47725612544, 47739023841, 47745363005, 47752876656 all remain queued. No duplicate builds and no new kernel or axiom verdict.
+
+Next: unscreened intervals starting at 46000, or improve the joint cap bound before hereditary extension. Restricted finite native exclusions only; thirteen-defect exclusion, unrestricted extremal bounds, explicit limiting densities (including (4,3)), and root remain open.
