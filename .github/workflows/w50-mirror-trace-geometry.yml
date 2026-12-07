@@ -13,6 +13,8 @@ on:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/MirrorSectorBounds.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/WeightedTraceSound.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/TraceCharacters.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/CyclotomicTracePhysical.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/TraceCases.lean'
       - '.github/workflows/w50-mirror-trace-geometry.yml'
   workflow_dispatch:
 permissions:
@@ -67,13 +69,16 @@ jobs:
           export LEAN_PATH="$PWD:${LEAN_PATH:-}"
           node mirror-weighted-trace.mjs | tee replay.json
           lean --version | tee version.txt
-          sha256sum AbsoluteStar.lean MirrorSieve.lean MirrorSectors.lean WeightedTrace.lean ThirtyDirections.lean TriangleTrace.lean MirrorSplitTransfer.lean MirrorSectorBounds.lean WeightedTraceSound.lean TraceCharacters.lean | tee source-sha256.txt
+          sha256sum AbsoluteStar.lean MirrorSieve.lean MirrorSectors.lean WeightedTrace.lean ThirtyDirections.lean TriangleTrace.lean MirrorSplitTransfer.lean MirrorSectorBounds.lean WeightedTraceSound.lean TraceCharacters.lean CyclotomicTracePhysical.lean TraceCases.lean | tee source-sha256.txt
           : > kernel.log
-          for m in AbsoluteStar MirrorSieve MirrorSectors WeightedTrace ThirtyDirections TriangleTrace MirrorSplitTransfer MirrorSectorBounds WeightedTraceSound TraceCharacters; do
+          for m in AbsoluteStar MirrorSieve MirrorSectors WeightedTrace ThirtyDirections TriangleTrace MirrorSplitTransfer MirrorSectorBounds WeightedTraceSound TraceCharacters CyclotomicTracePhysical TraceCases; do
             lean -j1 -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { cat "$m.log" | tee -a kernel.log; exit 1; }
             cat "$m.log" | tee -a kernel.log
           done
           grep -F 'Erdos132.MirrorSieve.seven_of_equation' kernel.log
+          grep -F 'Erdos132.TraceCases.strict_star' kernel.log
+          grep -F 'Erdos132.TraceCases.mirror' kernel.log
+          grep -F 'Erdos132.TraceCases.first_triangle' kernel.log
           if grep -E 'sorryAx|warning:|error:' kernel.log; then exit 1; fi
           sha256sum *.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
