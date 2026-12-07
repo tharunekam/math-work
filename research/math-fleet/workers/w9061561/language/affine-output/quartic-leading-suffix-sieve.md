@@ -1,6 +1,6 @@
 # Fixed-leading quartic reconstruction by signed decimal suffixes
 
-No normalized quartic plateau with $s_3=32,48,52,68,92,112,132,148,152,168,188,192,208,212,288,292,332$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le347$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
+No normalized quartic plateau with $s_3=32,48,52,68,92,112,132,148,152,168,188,192,208,212,288,292,332,348,368$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le387$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
 
 ## Upper and middle groups
 
@@ -48,6 +48,8 @@ When the residue is zero both decimal digits zero and nine are tried. Otherwise 
 
 A final optional filter uses the leading digits of group four. Over a fixed finite progression, $B_4=5(s_2^2+2s_1s_3)$ is increasing with $s_1$. If its least and greatest values have different lengths, no prefix filter is applied. Otherwise use their longest common prefix. Decode that prefix downwards from $d_5$. If its signed value is $F$ and $t$ decimal positions remain, every completion is within $10^t-1$ of $F10^t$, since its unexamined signed digits have absolute value at most nine. Some signed prefix interval must meet the range $E_4=-2v^2-2\eta r_0$ with $0<6r_0<19 y_{\max}$. The implementation uses inclusive outer bounds at this preliminary step.
 
+The primitive method applies the known magnitude-eight restrictions before expanding group five. Its second coefficient is a unit at five. Its residue modulo four is two when eight divides the third coefficient, and zero otherwise, by the third-group parity above. Thus its middle-row count starts after these necessary filters. Its remaining steps are the full signed-seam and common-prefix checks. [Five-adic coefficient proof](./CUBIC_COEFFICIENT_VALUATIONS.md)
+
 ## Completed ranges
 
 | $s_3$ | Possible $r_2$ at $r_4=8$ | Middle rows | Nonempty linear progressions | Arithmetic candidates before sign | Signed candidates after the modular tests | Exact fourth groups and positive roots | Exact terminals |
@@ -69,7 +71,9 @@ A final optional filter uses the leading digits of group four. Over a fixed fini
 | 288 | −203,340, −196,660, −193,340 | 16,505,910 | 1,727,885 | 488,453,913,509 | 3,352,543 | 107 | 0 |
 | 292 | −207,140, −192,860 | 10,396,985 | 1,093,754 | 116,167,419,527 | 11,093,006 | 32 | 0 |
 | 332 | −225,540, −225,460 | 12,191,981 | 1,586,080 | 248,895,560,576 | 11,815,222 | 809 | 0 |
+| 348 | −297,740 | 4,600,633 | 770,737 | 149,849,972,915 | 12,587,917 | 0 | 0 |
+| 368 | −268,540, −268,460 | 6,991,055 | 1,523,544 | 221,645,404,386 | 2,774,729 | 58 | 0 |
 
 The four-place test retained zero candidates at 112, 11,746 at 132, 822 at 148 and 1,728 at 152. The signed seam modulo nine was used for 132, 148 and 152 before evaluating the finite linear progressions. The common-prefix test was additionally applied at 168, 188, 192, 208, 212, 288, 292, 332. The table reports each count at the stage actually used.
 
-After the full initial upper-group sweep of normalized $32\le s_3\le347$, the unit-at-five phase leaves precisely the upper rows at the 17 displayed values. Any additional rows in that range have $|r_4|=400$. Those rows are eliminated by the [independently verified bound for phase 400](./QUARTIC_PHASE_400_BOUNDS.md). The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 347` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
+After the full initial upper-group sweep of normalized $32\le s_3\le387$, the unit-at-five phase leaves precisely the upper rows at the 19 displayed values. Any additional rows in that range have $|r_4|=400$. Those rows are eliminated by the [independently verified bound for phase 400](./QUARTIC_PHASE_400_BOUNDS.md). The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 387` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
