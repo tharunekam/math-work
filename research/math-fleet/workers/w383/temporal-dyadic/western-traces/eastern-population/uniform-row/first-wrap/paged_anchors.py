@@ -67,6 +67,7 @@ for lo in range(0,B,a.page):
             lines+=[f'private theorem fail{i} : rejected {w} {k} 0 {v} = true ∧',
                     f'    rejected {w} {k} 4 {v} = true := by decide +kernel','']
         leaf='Or.inr fail'+str(i) if i else 'Or.inl rfl'
+        if B>128: lines+=['set_option maxRecDepth 12000 in']
         lines+=[f'private theorem row{i} : Rows {i} {i+1} := single {i} ⟨step{i}, {leaf}⟩','']
     lines += [f'theorem {page} : Rows {lo} {hi} :=', '  '+tree(leaves),'',f'end {ns}',f'#print axioms {ns}.{page}']
     modules.append(write(ns+f'Page{lo}',lines))
@@ -89,5 +90,8 @@ lines=['prelude','import CyclicAnchors']+['import '+name for name in modules[1:]
     '    rw [eq] at agree',f'    exact False.elim ((rejection x ux seed {w} {D} {B} {k} stored anchors q b a m',
     '      (by omega) (by decide) (by omega) (by omega) decomp bad) agree)','',
     f'end {ns}', f'#print axioms {ns}.anchors',f'#print axioms {ns}.only_two_classes']
+if B>128:
+    idx=next(i for i,s in enumerate(lines) if s.startswith('theorem anchors'))
+    lines.insert(idx,'set_option maxRecDepth 12000 in')
 modules.append(write(ns,lines))
 print('\n'.join(modules))
