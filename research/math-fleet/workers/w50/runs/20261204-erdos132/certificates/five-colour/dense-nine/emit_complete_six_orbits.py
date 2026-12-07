@@ -123,7 +123,7 @@ def main():
             "@[expose] def recognizes (x : Nat) : Bool :="]
     for i,(a,b) in enumerate(zip(t["factors"],t["adds"])):
         lines.append(f"  (stored (((x*{a}+{b})%{t['prime']})%{t['size']}) == x+1)"+(" ||" if i<2 else ""))
-    lines+=["@[expose] def checkRoot (code : Nat) : Bool :=",
+    lines+=["@[expose] noncomputable def checkRoot (code : Nat) : Bool :=",
             "  (charts 6 (List.range 6)).all fun p => recognizes (encoded (chartWord code p))",
             "theorem recognizes_every_labelling (code : Nat) (checked : checkRoot code=true)",
             "    (p : List Nat) (len : p.length=6) (unique : p.Nodup)",
