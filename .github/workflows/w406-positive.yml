@@ -76,7 +76,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[private-depth]') && !contains(github.event.head_commit.message, '[terminal-bridge]') && !contains(github.event.head_commit.message, '[read-61-verdict]') && !contains(github.event.head_commit.message, '[evaluator-stock]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && !contains(github.event.head_commit.message, '[lucas-primes]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[private-depth]') && !contains(github.event.head_commit.message, '[terminal-bridge]') && !contains(github.event.head_commit.message, '[read-61-verdict]') && !contains(github.event.head_commit.message, '[evaluator-stock]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && !contains(github.event.head_commit.message, '[lucas-primes]') && !contains(github.event.head_commit.message, '[predecessor-support]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -3212,3 +3212,107 @@ jobs:
             retained/
             results/
           if-no-files-found: warn
+  predecessor_support:
+    if: contains(github.event.head_commit.message, '[predecessor-support]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve original source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cc2720c6389bd84f26b925b08d6aca16a1021363
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/PredecessorSupport.lean
+            /research/math-fleet/workers/w406/positive/compact-release/isolated-ranked/complete-divisors/divisor-hints/wheel/SmallWheel.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          repository: leanprover-community/mathlib4
+          path: mathlib
+          persist-credentials: false
+      - name: Stage the original two immutable sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          cp work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/PredecessorSupport.lean results/
+          cp work/research/math-fleet/workers/w406/positive/compact-release/isolated-ranked/complete-divisors/divisor-hints/wheel/SmallWheel.lean results/
+          test "$(git hash-object results/PredecessorSupport.lean)" = dcf7d0d072c31753f72e001b42a11287fe58630a
+          test "$(git hash-object results/SmallWheel.lean)" = 40b8f10093e73649fcaba5db845de3fc10a8476d
+          sha256sum results/*.lean > results/sources.sha256
+      - name: Install the already verified native Windows Lean 4.33.1 compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Restore the four pinned Mathlib import closures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd mathlib
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib/Algebra/BigOperators/Associated.lean Mathlib/Data/Finset/SDiff.lean Mathlib/Data/Nat/PrimeFin.lean Mathlib/Data/Nat/Prime/Basic.lean > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+      - name: Check predecessor uniqueness, finite43 histories and the independent small-prime wheel
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          python -X utf8 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import json, re, subprocess, time
+          out = Path("../results").resolve()
+          records = []
+          for name in ("PredecessorSupport", "SmallWheel"):
+              source = out / (name + ".lean")
+              command = ["lake", "env", "lean", "--root=" + str(out), "-DwarningAsError=true", "-o", str(source.with_suffix(".olean")), str(source)]
+              started = time.monotonic()
+              result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+              log = result.stdout
+              (out / (name + ".log")).write_bytes(log)
+              lines = log.decode("utf-8", errors="replace").splitlines()
+              print("\n".join(lines))
+              wanted = re.findall(r"^#print axioms\s+(\S+)", source.read_text(encoding="utf-8"), re.M)
+              audit = {}
+              for theorem in wanted:
+                  found = [line for line in lines if re.search(r"'[^']*\." + re.escape(theorem) + r"' (?:depends on axioms|does not depend on any axioms)", line)]
+                  if len(found) != 1: continue
+                  names = re.findall(r"\[([^\]]*)\]", found[0])
+                  axioms = [] if not names else [item.strip() for item in names[0].split(",")]
+                  if set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}:
+                      audit[theorem] = axioms
+              verified = result.returncode == 0 and bool(wanted) and len(audit) == len(wanted)
+              records.append(dict(source=name, command=command, exit=result.returncode, checked=verified, seconds=time.monotonic()-started, sha256=sha256(source.read_bytes()).hexdigest(), axioms=audit))
+              (out / "receipt.json").write_text(json.dumps(records, indent=2)+"\n", encoding="utf-8")
+          if not all(row["checked"] for row in records): raise SystemExit(1)
+          PY
+      - name: Archive complete source, original kernel output and object files
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-predecessor-support-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
