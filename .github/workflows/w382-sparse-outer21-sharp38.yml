@@ -1,0 +1,77 @@
+name: Verify sharp population 38 when a 21-point half starts with at most three points
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-sparse-outer21-sharp38.yml'
+      - 'research/math-fleet/workers/w382/census/sparse-outer21-sharp38/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve the exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/census/sparse-outer21-sharp38
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: producer
+          ref: afaa22550b97ac63032f2a10f5b96afc83771980
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/near45
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/forest
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the archive of the original native Lean release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Worker source mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler download failed' }
+          $sha = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler SHA-256 mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'Missing compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Check every physical continuation and the sharp attaining set
+        shell: pwsh
+        run: |
+          python -I current/research/math-fleet/workers/w382/census/sparse-outer21-sharp38/check.py build producer/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" receipt
+          if ($LASTEXITCODE -ne 0) { throw 'Sparse 21-point verification failed' }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sparse-outer21-sharp38-${{ github.sha }}
+          path: |
+            receipt/
+            build/SparseOuter21*
+            build/AuditSparseOuter21*
+          retention-days: 30
+          if-no-files-found: warn
