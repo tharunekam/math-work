@@ -1,0 +1,9 @@
+# Exact order-32 prefix joins
+
+At order 32, every completion of the first two lag indices (3,1), (1,3), or (6,1) has permanent strictly greater than the natural path-distance permanent. Each prefix has 29! completions. The base partial-order checkpoint is Git tree `615b452f4a66d7c5911f35b3f33b34956b6afd2a` in `tharunekam/math-work`. Its natural equality is preserved in the aggregate.
+
+Run `node verify.cjs` in this directory for the source-bound permanent check. It reconstructs both fitted cofactor banks, replays the original column-block kernel, checks all 51 low-energy parcels of the two nested families, and verifies the extra complete (6,1) archive. For (1,3), one ordinary terminal is evaluated by the sparse inner permanent, and 21 remaining full words use a six-block lower bound with column group sizes (8,5,3,3,5,8). The (3,1) family needs no extra terminal. Prefixes left out by these checks are covered by the original order-32 reflection panel at minimum squared displacement 186 or more.
+
+Run `node low-frontier.cjs` to reproduce the separate low-energy ledger. A forward mask polynomial and a reverse mask-and-budget recurrence independently reconstruct each of the 93 even-energy coefficients up through 184. The three disjoint prefixes add 172411175919508184 strict low-energy words to the base. This yields 252271450836847375 strict, one equality, and 772477219306160466 still open below the reflection threshold. Including the previously certified high-energy sector gives 8222838654177922045248343573839533 strict permutations. The unresolved count is the remaining finite order-32 task at this checkpoint.
+
+The base includes the independent analytic, prefix and high-energy inputs. Those original stock inputs also appear in this directory. The source commitment for the portable Frank–Wolfe fitting and exact-pricing experiment is the separate tree `b046a2c93a556b92dec339ad4977876c86024851`.
