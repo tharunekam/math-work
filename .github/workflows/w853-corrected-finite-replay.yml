@@ -1,0 +1,57 @@
+name: W853 corrected finite-order numerical replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-corrected-finite-replay.yml'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/corrected-finite-replay.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        subject: ['51', '52', '58-60']
+    steps:
+      - name: Read the exact submitted research packets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w853/research-notes/asymptotic/corrected-finite-replay.py
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-51-corrected/
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-52-corrected/
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-58-60-corrected/
+      - name: Read the immutable original compiler inputs and earlier graph sources
+        if: matrix.subject != '51'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fe46ec41a2c19940ddaf91b613940c1a5ade758d
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w853/research-notes/asymptotic/*.js
+            /research/math-fleet/workers/w853/research-notes/asymptotic/*.json
+            /research/math-fleet/workers/w853/research-notes/asymptotic/natural-profile/
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-52/
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-54/
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-55-57/
+            /research/math-fleet/workers/w853/arithmetic/*.json
+            /research/math-fleet/workers/w853/arithmetic/column-block-capacity/*.js
+      - name: Recompute the exact finite-order proof and predecessor checks
+        run: python3 -I evidence/research/math-fleet/workers/w853/research-notes/asymptotic/corrected-finite-replay.py "${{ matrix.subject }}"
+      - name: Archive the numerical receipt and complete command output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: corrected-finite-${{ matrix.subject }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 60
