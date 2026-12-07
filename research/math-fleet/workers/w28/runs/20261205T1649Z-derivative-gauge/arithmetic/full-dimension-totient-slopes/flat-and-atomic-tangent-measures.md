@@ -35,3 +35,7 @@ Run the same argument for each rational a with rational test interval endpoints 
 Finally the set with a sequence of common symmetric slopes tending to zero is dense Gδ of full Lebesgue measure by singularity and continuity (see proof.md). Along such a sequence of radii u choose h=u/j for the jth term, choosing first μ((x−u,x+u))/u<1/j³ and u<1/j. Then for every fixed R, μ(x+h[-R,R])/h tends to zero. Intersecting with the preceding sets proves all three assertions. A dense Gδ in an interval has full packing dimension locally: packing dimension can be described by countable covers and upper box dimension, and Baire forces at least one of the closures in such a cover to contain a subinterval.
 
 All comparisons concern the ordinary limiting law, not a changed or reweighted measure. This proof does not determine whether a finite positive first derivative occurs elsewhere.
+
+## Earlier W28 result
+
+The W28 manuscript [Affine subsequential tangents](https://api.github.com/repos/tharunekam/math-work/git/blobs/c33108fae473d2adbbe175281f9006035230089f) already obtains some positive finite affine slope comparable to each prescribed positive scale on a dense Gδ. Diagonalizing its scales to infinity gives the flat tangent with diverging physical density in item 1. The present moving-center calculation gives a direct second proof of that item from the ordinary endpoint expansion. The translated point-mass limits in item 2 and their coexistence with the other limits are additional conclusions.
