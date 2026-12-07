@@ -28,7 +28,7 @@
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "official_run": "https://github.com/tharunekam/math-work/actions/runs/47723185768",
     "official_request_head": "858f151adb35ac7409663133d9415216dd9edd96",
-    "checkpoint": "The full submitted theorem passed a Lean 4.36.0 kernel replay. The pinned Lean 4.33.1 official checker passed source lint, then returned a prerequisite-build fault before it elaborated the candidate. The raw attempt is archived; the 16 GB recovery uses the same source and unmodified checker. Independent hosted verification remains queued.",
+    "checkpoint": "The exact source passed the unmodified upstream checker on the pinned original base. The second stock verification is running on a fresh canonical branch containing only the target proof.",
     "independent_replay": {
       "version": "Lean 4.36.0 with stable Mathlib, live.lean-lang.org",
       "scope": "Complete theorem OMA.solution, actual proof body, exact upstream H1 definition copied verbatim, independent import of Mathlib",
@@ -60,7 +60,16 @@
         "Quot.sound"
       ],
       "certificate": "https://github.com/tharunekam/math-work/blob/8c2ad04b0ca860c2d53d85163be6d5efae1da6ba/research/math-fleet/workers/w9061563/verification/lean436/SharpArithmeticReplay.json"
-    }
+    },
+    "first_accepted": {
+      "commit": "c89fc7cfedc08702bf730e1de3c6043150108254",
+      "checker_base": "a70c833f611dce032da1f20f5d94ffe4f0662726",
+      "exit_status": 0,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "receipt_directory": "research/math-fleet/workers/w9061563/runs/isolated-native/first-a70c833f611dce032da1f20f5d94ffe4f0662726"
+    },
+    "clean_checker_base": "a6baaf2e74404a76fb6753f69368bbe95a2924b8"
   },
   "argument": "Use Kneser's theorem for the stabilizer quotient at the least upper-half member. Small quotient indices can each occur at most once. Small stabilizer order gives an additive error, and when both are large the suffix is sparse. Attribute the interval method to Yi Yu and the Kneser formalization to Mantas Bakšys and Yaël Dillies.",
   "ownership_audit": "The exact target appeared only in this worker's claim and draft across 278 worker or prefixed refs in the post-claim audit.",
