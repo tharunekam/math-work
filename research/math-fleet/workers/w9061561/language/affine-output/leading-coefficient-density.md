@@ -1,0 +1,46 @@
+# A density-one set of leading coefficients for every degree
+
+Let $T(j)=j(j+1)/2$ and let $D$ send a nonnegative integer to the number whose digits are the absolute differences of its adjacent decimal digits. There is a single set $\mathcal G$ of positive integers with the following property. For each $a\in\mathcal G$, every polynomial $S\in\mathbb Z[X]$ of positive degree with leading coefficient $a$ has only finitely many pairs $(k,i)\in\mathbb N^2$ satisfying
+$$
+D(T(i))=T(S(10^k)).
+$$
+More strongly, for every such $S$ and all sufficiently large $k$, no nonnegative integer at all maps under $D$ to $T(S(10^k))$. The exceptional leading coefficients satisfy
+$$
+\#\{a\le H:a\notin\mathcal G\}=O(H^{\log_{10}(8.952455)})=O(H^{0.951943}).
+$$
+The implicit constant is absolute. The threshold on $k$ may depend on the whole polynomial. This theorem addresses fixed polynomial families within A087597. It does not decide whether the full sequence is infinite.
+
+## The two possible leading words
+
+Call a decimal word physical if it occurs as consecutive absolute differences along a path of digits in $\{0,\ldots,9\}$. The path can start at any of the ten digits. Every contiguous piece of a physical word is physical. In particular the ordinary decimal digits of a nonzero output of $D$ are physical, even if leading zero differences were suppressed.
+
+Take $\mathcal G$ to consist of the $a\ge1$ for which neither $5a^2$ nor $5a^2-1$ has a physical ordinary decimal spelling. This test is finite and independent of the degree. For $e=\deg S\ge1$ set $X=10^k$. Then
+$$
+T(S(X))=(5a^2)\,10^{2ek-1}+P(X),\qquad \deg P\le 2e-1,
+$$
+where $P(X)=T(S(X))-\frac12a^2X^{2e}$ is fixed. If $M$ is the sum of the absolute values of the coefficients of $P$, then $|P(X)|\le M X^{2e-1}$ for $X\ge1$. At every $k\ge1$ with $10^k>10M$ the integer quotient upon division by $10^{2ek-1}$ is either $5a^2$ or $5a^2-1$. The entire decimal spelling of that positive quotient is a prefix of the target. Either prefix is impossible for every $a\in\mathcal G$.
+
+An easily recognized sufficient condition for $a\in\mathcal G$ is an occurrence of $9d9$, $1\le d\le8$, in the digits of $5a^2$. A step of nine joins zero to nine. A subsequent step of size $d$ ends at one of the interior digits $d,9-d$, where a step of nine is impossible. Removing the trailing powers of ten from $a$ gives $b$ with $10\nmid b$. For odd $b$ the last digit of $5b^2$ is five. For even $b$ with $5\nmid b$ the last nonzero digit of $5b^2$ is the units digit of $b^2/2$, either two or eight. Hence the last nonzero digit of $5a^2$ never equals nine, and every occurrence of $9d9$ also survives in $5a^2-1$. For example $a=314$ gives $492980$ and $492979$, both containing $929$. The leading coefficient $372$ gives $691920$ and $691919$, both containing $919$.
+
+## Counting the exceptional coefficients
+
+W109 showed that there are $O(\lambda^m)$ physical words of length $m$, for the rational value $\lambda=8952455/1000000$. Its published argument uses leading words to count individual triangular output indices. We apply the same idea to the two leading-coefficient expressions that control every polynomial degree. The existing finite-state bound and its binding to decimal walks are available in [W109's output-index note](https://github.com/tharunekam/math-work/blob/10c6121f255eb1c9949a64e682ded03cddce6b77/research/math-fleet/workers/w109/runs/a087597/digit-language/OUTPUT_INDICES.md), [word-count theorem](https://github.com/tharunekam/math-work/blob/10c6121f255eb1c9949a64e682ded03cddce6b77/research/math-fleet/workers/w109/runs/a087597/digit-language/AllLengths.lean) and [physical-walk theorem](https://github.com/tharunekam/math-work/blob/10c6121f255eb1c9949a64e682ded03cddce6b77/research/math-fleet/workers/w109/runs/a087597/digit-language/Walk.lean).
+
+Fix a decade $10^j\le a<10^{j+1}$ and $\epsilon\in\{0,1\}$. The map
+$$
+a\longmapsto Q_\epsilon(a)=\left\lfloor(5a^2-\epsilon)/10^j\right\rfloor
+$$
+is injective since $5((a+1)^2-a^2)>10^j$. The quotient is a positive prefix with $j+1$, $j+2$ or $j+3$ digits. If $5a^2-\epsilon$ is physical, so is this prefix. Thus at most $O(\lambda^j)$ choices of $a$ per decade can pass either word test. Summing the geometric bound through $j=\lfloor\log_{10}H\rfloor$ gives $O(H^{\log_{10}\lambda})$ with $\log_{10}\lambda=0.9519421466\ldots$. Consequently $\mathcal G$ has natural density one.
+
+There is also a self-contained density proof requiring no automaton certificate. Each disjoint triple in a physical word avoids all eight words $9d9$, $1\le d\le8$. The number of physical words of length $m=3q+r$, $0\le r<3$, is at most $992^q10^r$. Applying the same injective prefix count gives the weaker exponent $\log_{10}(992)/3=0.9988372240\ldots$, which still proves density one.
+
+## Finiteness at a fixed output
+
+Fix any integer $L\ge0$. If $L>0$, write its decimal word with $\ell$ digits. Every positive $N$ with $D(N)=L$ has $h\ge1$ copies of a first digit $d\in\{1,\ldots,9\}$ followed by a suffix with $\ell$ digits. There are finitely many choices of that fixed-width suffix and its numerical value $b$. These are all possibilities because the leading zero differences arise precisely from the maximal first run. For $L=0$ set $\ell=b=0$ to obtain the repdigits. In either case
+$$
+9(8N+1)=A10^h+B,\qquad
+A=8d10^\ell,\quad B=72b+9-8d10^\ell\equiv1\pmod8.
+$$
+If $N=T(i)$ this is $Y^2=A10^h+B$ with $Y=3(2i+1)$. In each class $h=3m+r$, $0\le r<3$, put $C=A10^r$. The integers $u=C10^m$ and $v=CY$ satisfy $v^2=u^3+BC^2$. The constant $BC^2$ is fixed and nonzero. For each fixed nonzero integer constant this Mordell equation has finitely many integral solutions. This gives finitely many $m$ and $i$ for each suffix, and $N=0$ adds at most one further input. The classical integral-point result is stated in [Bennett and Ghadermarzi, Section 1](https://personal.math.ubc.ca/~bennett/BeGh-LMSJCM-2015.pdf).
+
+For a fixed polynomial only finitely many $k$ precede the explicit leading-prefix threshold. Applying the fixed-output result to each completes the finiteness statement.
