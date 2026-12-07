@@ -73,7 +73,12 @@ theorem center_mass (c : Cell) (wf : WellFormed c) : orbitMass (centerMass c)=4*
   have h₁ := wf.2 1
   have h₂ := wf.2 2
   have h₃ := wf.2 3
-  simp [orbitMass,centerMass,tabulate,atIndex,VegaC00Primitive.tabulateSum] at h₀ h₁ h₂ h₃ ⊢ <;> omega
+  have four (f : Nat → Nat) :
+      VegaC00Primitive.tabulateSum 4 f = f 0 + f 1 + f 2 + f 3 := by
+    change (((0 + f 0) + f 1) + f 2) + f 3 = _
+    rw [Nat.zero_add]
+  simp only [orbitMass, centerMass, tabulate, four, atIndex] at h₀ h₁ h₂ h₃ ⊢
+  omega
 
 private theorem one_distance (a b d : Nat) (pd : 0<d) :
     |(b:ℝ)/(4*(d:ℝ)) - (a:ℝ)/(d:ℝ)| =
