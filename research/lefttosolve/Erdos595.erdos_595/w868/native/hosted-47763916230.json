@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-07 06:36:06 UTC",
+  "run_id": 47763916230,
+  "job_id": 146444581877,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47763916230",
+  "git_head": "8c4ec85999618190a7750cf9fd77cd96601e270d",
+  "compiler_version": "Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_used": false,
+  "driver_sha256": "2a5e40a7de5e5d1d4d018eaffb736567adfb8dc61ca7e2d7bce24d2db82c5cb2",
+  "manifest_sha256": "57bfab17dffbc245796ead6a8361f6cb689ebd5f9c5e29560d8fb5495c28af92",
+  "overall_status": "PASSED",
+  "exit_code": 0,
+  "checked_module_count": 19,
+  "axiom_report_count": 41,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "complete_job_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-47763916230.log",
+  "complete_job_log_sha256": "97bc9dc5523c2694386b0351746f6732ae7ebe4a50e2d01d3e3f46318eea48de",
+  "stdout_representation": "Per-module stdout below is reconstructed by removing GitHub timestamp prefixes from the preserved complete job log. The uploaded artifact also contains the original per-module stdout and JSON receipts.",
+  "artifact": {
+    "id": 16035806090,
+    "bytes": 44390,
+    "sha256": "42e4a30ed5685adcc5b36d93f0157dd8e672ced405325c6c49d354a5fc385beb",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47763916230/artifacts/16035806090"
+  },
+  "scope": {
+    "catalogue_transitions": 4096,
+    "numerical_cores": [
+      8421893796,
+      8421893636,
+      8421893792
+    ],
+    "paired_core_module_verified": true,
+    "complete_nine_vertex_catalogue_verified": false,
+    "complete_numerical_corpus_verified": false,
+    "root_verified": false
+  },
+  "modules": [
+    {
+      "module": "W868Draft.SevenFamilyCert",
+      "repository_path": "research/math-fleet/workers/w868/experiments/SevenFamilyCert.lean",
+      "sha256": "07a6f47180acee6ebfc7f55bc68549ed65900748e7feb84a65adf7f44a31b585",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.SevenFamily.checked_family"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/SevenFamilyCert.olean W868Draft/SevenFamilyCert.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.SevenFamily.checked_family' depends on axioms: [propext]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.SevenFamily.checked_family",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.CoverSearchSound",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CoverSearchSound.lean",
+      "sha256": "cab48146e3230197d3a19301f00a30f5c9d621aa7c8a9a22f2810fdfa6b252b2",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.CoverSearch.pivot",
+        "W868.CoverSearch.terminal"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/CoverSearchSound.olean W868Draft/CoverSearchSound.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.CoverSearch.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.CoverSearch.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.CoverSearch.pivot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.CoverSearch.terminal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.SevenCatalogueStep",
+      "repository_path": "research/math-fleet/workers/w868/experiments/SevenCatalogueStep.lean",
+      "sha256": "fcd10ee1e717e14bc609bb0cf3a69fd65c24fa401779ee6fe6673dd8aff292e6",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.SevenFamily.advance",
+        "W868.SevenFamily.checked_step"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/SevenCatalogueStep.olean W868Draft/SevenCatalogueStep.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.SevenFamily.advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.SevenFamily.checked_step' depends on axioms: [propext]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.SevenFamily.advance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.SevenFamily.checked_step",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.CountedCoverSearch",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CountedCoverSearch.lean",
+      "sha256": "ff7a746603bff68c9160a0a2a28e6f51297f6806cedd88ec95784f6bba7305d6",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.CoverSearch.safe_of_counts",
+        "W868.CoverSearch.counted_pivot"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/CountedCoverSearch.olean W868Draft/CountedCoverSearch.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.CoverSearch.safe_of_counts' depends on axioms: [propext, Quot.sound]\n'W868.CoverSearch.counted_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.CoverSearch.safe_of_counts",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.CoverSearch.counted_pivot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogue",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogue.lean",
+      "sha256": "9fd83c4cdf7762fdba9aa366fc318a5a18c51ea2ea4d34f0259f5f390bad433e",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.NineCatalogue.filter_coverage",
+        "W868.NineCatalogue.advance_free",
+        "W868.NineCatalogue.advance_terminal",
+        "W868.NineCatalogue.checked_permutation"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineCatalogue.olean W868Draft/NineCatalogue.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineCatalogue.filter_coverage' depends on axioms: [propext]\n'W868.NineCatalogue.advance_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineCatalogue.advance_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineCatalogue.checked_permutation' depends on axioms: [propext]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineCatalogue.filter_coverage",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.advance_free",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.advance_terminal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.checked_permutation",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.WeightedCoverCore",
+      "repository_path": "research/math-fleet/workers/w868/experiments/WeightedCoverCore.lean",
+      "sha256": "ba256c2ee7780a651199e6db81ba574d3ceb10876b6cb4265cd2692d5680ee1a",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.PositiveCover.weighted_list"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/WeightedCoverCore.olean W868Draft/WeightedCoverCore.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.PositiveCover.weighted_list' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.PositiveCover.weighted_list",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogueRows",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogueRows.lean",
+      "sha256": "a22cf6692e251ad940a88ab6b43251315dd3dc0a653be16a5d83025c6cf9b02c",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.NineCatalogue.checked_free_row",
+        "W868.NineCatalogue.checked_terminal_row"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineCatalogueRows.olean W868Draft/NineCatalogueRows.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineCatalogue.checked_free_row' depends on axioms: [propext]\n'W868.NineCatalogue.checked_terminal_row' depends on axioms: [propext]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineCatalogue.checked_free_row",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.checked_terminal_row",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.CountedCoverLeaves",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CountedCoverLeaves.lean",
+      "sha256": "731afdc39b8ce0e433ad58c549cbbb7dae3b3281f374f0b7168dac777ce48e86",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.PositiveCover.member_budget",
+        "W868.PositiveCover.constant_leaf",
+        "W868.PositiveCover.weighted_leaf"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/CountedCoverLeaves.olean W868Draft/CountedCoverLeaves.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.PositiveCover.member_budget' depends on axioms: [propext, Quot.sound]\n'W868.PositiveCover.constant_leaf' depends on axioms: [propext, Quot.sound]\n'W868.PositiveCover.weighted_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.PositiveCover.member_budget",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.PositiveCover.constant_leaf",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.PositiveCover.weighted_leaf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogueCached",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogueCached.lean",
+      "sha256": "fa3e6f7331e13ff26d803a3f99daf0a998bff16828e1a8af10333f867192106c",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.NineCatalogue.terminal_result",
+        "W868.NineCatalogue.checked_fast_row"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineCatalogueCached.olean W868Draft/NineCatalogueCached.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineCatalogue.terminal_result' depends on axioms: [propext, Quot.sound]\n'W868.NineCatalogue.checked_fast_row' depends on axioms: [propext, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineCatalogue.terminal_result",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.checked_fast_row",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogueData",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogueData.lean",
+      "sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineCatalogueData.olean W868Draft/NineCatalogueData.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "",
+      "axiom_reports": []
+    },
+    {
+      "module": "W868Draft.NineMaskSemantics",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskSemantics.lean",
+      "sha256": "71568c56a2d0ffd61275068e47cacc0193f3000f205558d5d9f8b326d5ba786e",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.blocks_iff",
+        "W868.NineMasks.blocking_cost",
+        "W868.NineMasks.legal_fast",
+        "W868.NineMasks.finish"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineMaskSemantics.olean W868Draft/NineMaskSemantics.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.blocks_iff' depends on axioms: [propext, Quot.sound]\n'W868.NineMasks.blocking_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineMasks.legal_fast' depends on axioms: [propext, Quot.sound]\n'W868.NineMasks.finish' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.blocks_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.blocking_cost",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.legal_fast",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.finish",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogueBoolean",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogueBoolean.lean",
+      "sha256": "fc116ef5f61a0917746c94a7d3b91bcae5a5f9f9b5a4db61bc76b8b9a9cec40d",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.NineCatalogue.every_sound",
+        "W868.NineCatalogue.permutationCheck_sound",
+        "W868.NineCatalogue.terminalCheck_sound",
+        "W868.NineCatalogue.terminalFitsCheck_sound",
+        "W868.NineCatalogue.fastRowCheck_sound"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineCatalogueBoolean.olean W868Draft/NineCatalogueBoolean.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineCatalogue.every_sound' depends on axioms: [propext, Quot.sound]\n'W868.NineCatalogue.permutationCheck_sound' depends on axioms: [propext, Quot.sound]\n'W868.NineCatalogue.terminalCheck_sound' depends on axioms: [propext, Quot.sound]\n'W868.NineCatalogue.terminalFitsCheck_sound' depends on axioms: [propext, Quot.sound]\n'W868.NineCatalogue.fastRowCheck_sound' depends on axioms: [propext, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineCatalogue.every_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.permutationCheck_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.terminalCheck_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.terminalFitsCheck_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineCatalogue.fastRowCheck_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineMaskWords",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskWords.lean",
+      "sha256": "1e4e7e178cb68353c50e8b1286ea6585cfa14be9f81c495e9b3ba7e9f7c451c5",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.Words.coordinate_bit",
+        "W868.NineMasks.Words.fastCost_eq",
+        "W868.NineMasks.Words.blockWord_bit",
+        "W868.NineMasks.Words.legalWord_true"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineMaskWords.olean W868Draft/NineMaskWords.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.Words.coordinate_bit' depends on axioms: [propext]\n'W868.NineMasks.Words.fastCost_eq' depends on axioms: [propext]\n'W868.NineMasks.Words.blockWord_bit' depends on axioms: [propext, Quot.sound]\n'W868.NineMasks.Words.legalWord_true' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.Words.coordinate_bit",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.Words.fastCost_eq",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.Words.blockWord_bit",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.Words.legalWord_true",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogueStage9Batch0",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogueStage9Batch0.lean",
+      "sha256": "2b404c43db6efa5188cd136059203015adaa78a9b1d0467b3d1b62ef8a77a3dc",
+      "source_commit": "86fac9c4c1808268219c0ad079be04ef3d468a4f",
+      "expected_declarations": [
+        "W868.NineCatalogue.Stage9Batch0.complete"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineCatalogueStage9Batch0.olean W868Draft/NineCatalogueStage9Batch0.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineCatalogue.Stage9Batch0.complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineCatalogue.Stage9Batch0.complete",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineMaskWordLeaves",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskWordLeaves.lean",
+      "sha256": "bdee2df19a9452aebc83f74a0c176a8daa58004738e2938450f85a12e7712aad",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.WordLeaves.charge_eq",
+        "W868.NineMasks.WordLeaves.constant",
+        "W868.NineMasks.WordLeaves.weighted"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineMaskWordLeaves.olean W868Draft/NineMaskWordLeaves.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.WordLeaves.charge_eq' depends on axioms: [propext, Quot.sound]\n'W868.NineMasks.WordLeaves.constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineMasks.WordLeaves.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.WordLeaves.charge_eq",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.WordLeaves.constant",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.WordLeaves.weighted",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineMaskWordPilot",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskWordPilot.lean",
+      "sha256": "e3dbfbf892f09e1aed166eeba4e28c5f6dfecdb5815fcac7dc1388afc2232a8f",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.WordPilot.checked"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineMaskWordPilot.olean W868Draft/NineMaskWordPilot.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.WordPilot.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.WordPilot.checked",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineWordHeavyPilot",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineWordHeavyPilot.lean",
+      "sha256": "e974bb35c70ec0a88807cf1dd744da534df711c9728264c0974148fd8693bf6e",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.WordHeavyPilot.checked"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineWordHeavyPilot.olean W868Draft/NineWordHeavyPilot.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.WordHeavyPilot.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.WordHeavyPilot.checked",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineWordSecondPilot",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineWordSecondPilot.lean",
+      "sha256": "2d257aa907e4ee2155acf584d51a113270e16c21c6a19360d481f5068dd34adb",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.WordSecondPilot.checked"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineWordSecondPilot.olean W868Draft/NineWordSecondPilot.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.WordSecondPilot.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.WordSecondPilot.checked",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "W868Draft.NineWordBatch64to66",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineWordBatch64to66.lean",
+      "sha256": "e81dc56398e27008e2f7643cf8a256a227dc7a600a73892ab267a83e58ccc265",
+      "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7",
+      "expected_declarations": [
+        "W868.NineMasks.WordHeavyPilot.checked",
+        "W868.NineMasks.WordSecondPilot.checked"
+      ],
+      "command": "lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/NineWordBatch64to66.olean W868Draft/NineWordBatch64to66.lean",
+      "status": "PASSED",
+      "exit_code": 0,
+      "exit_code_evidence": "The audited checker emits PASSED only after exit_code is zero and all declared axiom audits match.",
+      "stdout_reconstructed_from_job_log": "'W868.NineMasks.WordHeavyPilot.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W868.NineMasks.WordSecondPilot.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axiom_reports": [
+        {
+          "declaration": "W868.NineMasks.WordHeavyPilot.checked",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.NineMasks.WordSecondPilot.checked",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}
