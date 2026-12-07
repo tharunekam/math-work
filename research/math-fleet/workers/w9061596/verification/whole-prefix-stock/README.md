@@ -1,0 +1,1 @@
+The direct 727-piece proof attempt timed out in the stock checker at 1800 seconds. Independent integer replay checked 882359 distinct recurrence nodes. The accepted alternative reduces the registered parent to two exact and mutually exclusive next-prime cases. The reduction alone leaves both child contradictions open.
