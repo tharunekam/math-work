@@ -10,11 +10,11 @@ open Erdos77PaleyBase
 
 private def cols : List Nat := [8,9,11,12,13,14,15,16]
 
-def row (omit : Fin 17) (i : Fin 8) : Fin 17 :=
-  ⟨(omit.val + 7 + i.val)%17, Nat.mod_lt _ (by decide)⟩
+def row (removed : Fin 17) (i : Fin 8) : Fin 17 :=
+  ⟨(removed.val + 7 + i.val)%17, Nat.mod_lt _ (by decide)⟩
 
-def col (omit : Fin 17) (i : Fin 8) : Fin 17 :=
-  ⟨(omit.val + 7 + cols.getD i.val 0)%17, Nat.mod_lt _ (by decide)⟩
+def col (removed : Fin 17) (i : Fin 8) : Fin 17 :=
+  ⟨(removed.val + 7 + cols.getD i.val 0)%17, Nat.mod_lt _ (by decide)⟩
 
 def entry (i j : Fin 8) : Int := if red i.val (cols.getD j.val 0) then 1 else 0
 

@@ -2,6 +2,7 @@ prelude
 import Init.Data.Fin.Lemmas
 import Init.Data.Nat.Lemmas
 import Init.Data.List.Lemmas
+import Init.Data.List.Pairwise
 import Init.Omega
 
 namespace Erdos77HashConditional
@@ -21,7 +22,7 @@ private theorem fiveSum_const_mul (a : Nat) (f : Symbol → Nat) :
 
 private theorem fiveSum_plus (f g : Symbol → Nat) :
     fiveSum (fun z => f z + g z) = fiveSum f + fiveSum g := by
-  unfold fiveSum
+  simp only [fiveSum]
   omega
 
 def factor (seen : Option Symbol) (wanted : Symbol) : Nat :=
