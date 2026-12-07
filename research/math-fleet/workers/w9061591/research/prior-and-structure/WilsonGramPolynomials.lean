@@ -6,7 +6,7 @@ open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
 open Maxwell
 open scoped BigOperators InnerProductSpace
 
-private abbrev bounded {g : GaugeGroup} (B : Coordinates g) (d : ℕ) :=
+private noncomputable abbrev bounded {g : GaugeGroup} (B : Coordinates g) (d : ℕ) :=
   MvPolynomial.restrictSupport ℂ {s : B.Key →₀ ℕ | Finsupp.weight (fun i : B.Key => i.1+2) s ≤ d}
 
 noncomputable def linearProbe {g : GaugeGroup} (B : Coordinates g) {j : ℕ}
@@ -61,8 +61,19 @@ theorem eval_gram {g : GaugeGroup} (B : Coordinates g) {j k : ℕ}
     (a b c d : Axis) (v : Fin j → Spacetime) (w : Fin k → Spacetime) (A : B.Tower) :
     B.eval A (gram B a b c d v w) =
       ((inner ℝ ((A j).val a b v) ((A k).val c d w) : ℝ) : ℂ) := by
-  simp only [gram,map_sum,map_mul,eval_linearProbe,readColor,LinearMap.coe_mk,AddHom.coe_mk,
-    PiLp.inner_apply,Real.inner_apply,Complex.ofReal_sum,Complex.ofReal_mul,mul_comm]
+  have ri (x y : Color B.m) : ((inner ℝ x y : ℝ) : ℂ) =
+      ∑ i, (x i : ℂ)*(y i : ℂ) := by
+    rw [PiLp.inner_apply,Complex.ofReal_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [Real.inner_apply,Complex.ofReal_mul]
+    ring
+  unfold gram
+  rw [map_sum,ri]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [map_mul,eval_linearProbe,eval_linearProbe]
+  rfl
 
 theorem gram_mem_sector {g : GaugeGroup} (B : Coordinates g) {j k : ℕ}
     (a b c d : Axis) (v : Fin j → Spacetime) (w : Fin k → Spacetime) :

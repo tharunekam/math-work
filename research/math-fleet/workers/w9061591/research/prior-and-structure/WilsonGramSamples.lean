@@ -26,23 +26,35 @@ def differences (r c : Label) : ℤ :=
     else if p.val.1=p.val.2 then (if c=none then -1 else 0)
     else if c=diag p.val.1 ∨ c=diag p.val.2 then -1 else if c=none then 1 else 0
 
+def design : Matrix Label Label ℤ := Matrix.of tests
+def inverseDesign : Matrix Label Label ℤ := Matrix.of differences
+
 theorem label_card : Fintype.card Label = 22 := by decide
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 4000000 in
-theorem interpolation :
-    (differences : Matrix Label Label ℤ) * (tests : Matrix Label Label ℤ) = 1 := by
-  have point : ∀ i j, ((differences : Matrix Label Label ℤ) * tests) i j = (1 : Matrix Label Label ℤ) i j := by
+theorem interpolation : inverseDesign * design = 1 := by
+  let lhs : Matrix Label Label ℤ := inverseDesign * design
+  let rhs : Matrix Label Label ℤ := 1
+  have checked : (Finset.univ : Finset Label).all (fun i =>
+      (Finset.univ : Finset Label).all fun j => decide (lhs i j = rhs i j)) = true := by
     decide +kernel
-  exact Matrix.ext fun i j => point i j
+  apply Matrix.ext
+  intro i j
+  exact of_decide_eq_true (Finset.all_eq_true.mp (Finset.all_eq_true.mp checked i (Finset.mem_univ i)) j (Finset.mem_univ j))
 
 theorem zero_of_samples {w : Label → ℂ}
     (hw : ∀ r, ∑ i, (tests r i : ℂ)*w i = 0) : w=0 := by
   let f : Matrix Label Label ℤ →+* Matrix Label Label ℂ := (Int.castRingHom ℂ).mapMatrix
-  have hm : f differences * f tests = 1 := by rw [← map_mul,interpolation,map_one]
-  have hz : (f tests).mulVec w = 0 := funext hw
+  have hm : f inverseDesign * f design = 1 := calc
+    _ = f (inverseDesign * design) := (f.map_mul _ _).symm
+    _ = f 1 := congrArg f interpolation
+    _ = 1 := f.map_one
+  have hz : (f design).mulVec w = 0 := by
+    funext r
+    exact hw r
   calc
     w = (1 : Matrix Label Label ℂ).mulVec w := (Matrix.one_mulVec w).symm
-    _ = (f differences * f tests).mulVec w := congrArg (fun M : Matrix Label Label ℂ => M.mulVec w) hm.symm
+    _ = (f inverseDesign * f design).mulVec w := congrArg (fun M : Matrix Label Label ℂ => M.mulVec w) hm.symm
     _ = 0 := by rw [← Matrix.mulVec_mulVec,hz,Matrix.mulVec_zero]
 end W9061591.MaxwellSamples
