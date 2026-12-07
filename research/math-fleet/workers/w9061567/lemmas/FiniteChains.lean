@@ -55,8 +55,8 @@ theorem chain_iff_mono {g : α → α → α → β} (hp : Packet g) (s : Finset
     have aux : ∀ n a b c, (interior s a c).card = n →
         a ∈ s → b ∈ s → c ∈ s → a < b → b < c → g a b c = t := by
       intro n
-      induction n using Nat.strong_induction_on with
-      | ind n ih =>
+      induction n using Nat.strong_induction_on
+      next n ih =>
         intro a b c hn ha hb hc ab bc
         by_cases alone : ∀ x ∈ s, a < x → x < c → x = b
         · exact h a ha b hb c hc ab bc alone
