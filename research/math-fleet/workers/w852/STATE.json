@@ -14,7 +14,7 @@
   "phase": "verify",
   "canonical_proof_verified": false,
   "upstream_pr": null,
-  "proof_progress": "All countable ordinals have been classified for the graph predicate. At any limit ordinal, deleting the countable remainder preserves the predicate in both directions. In addition, negative instances at an omega power propagate across all finite increments in its exponent. The new sources passed auxiliary Lean 4.36.0 tests with documented imported results. The official 4.33.1 audit of these new modules is pending. The general value at arbitrary uncountable multiples remains unresolved. A negative instance at any nonzero additively principal κ propagates throughout [κ,κ·ω^ω), including the explicit implication for the EHM boundary.",
+  "proof_progress": "All countable ordinals have been classified for the graph predicate. At any limit ordinal, deleting the countable remainder preserves the predicate in both directions. In addition, negative instances at an omega power propagate across all finite increments in its exponent. The new sources passed auxiliary Lean 4.36.0 tests with documented imported results. The official 4.33.1 audit of these new modules is pending. The general value at arbitrary uncountable multiples remains unresolved. A negative instance at any nonzero additively principal κ propagates throughout [κ,κ·ω^ω), including the explicit implication for the EHM boundary. If the EHM boundary λ=ω₁^(ω+2) is negative, positivity among limit β<ω₁^(ω+ω) is equivalent to β<λ. This follows from negative propagation throughout [κ,κ·ord(cof κ)^ω) for principal κ of infinite regular cofinality.",
   "operations_claim": {
     "sha": "889dcd654678f6266557ce2ffa05000e8e72422f",
     "tree": "a9e1c0f830f00d8f9e382d2b21c179d4de632e45",
@@ -79,7 +79,7 @@
       "previous_verified_checkpoint": "4174c86e2d4936b806e5c5c2ccd555aeebbd3c5a"
     },
     "countable_remainder_and_negative_intervals": {
-      "latest_source": "649b27b989158eca08de81e5beea939dee1f3403",
+      "latest_source": "17eb41c5704448d4ab05846ad4435b8a4af95812",
       "modules": [
         "ShortTailGraphReflection",
         "UncountablePartCriterion",
@@ -89,7 +89,14 @@
         "GraphRows",
         "NatLexSubsetType",
         "OmegaProductReflection",
-        "PrincipalIntervalReflection"
+        "PrincipalIntervalReflection",
+        "UniformLexRows",
+        "RestrictedLexRows",
+        "SmallIndexOrdinalProduct",
+        "CofinalityIntervalReflection",
+        "CofinalityEndpoint",
+        "RegularCofinalityPropagation",
+        "EHMBoundaryInterval"
       ],
       "receipt": "verification/ordinal-quotient-and-intervals/auxiliary.json",
       "exact_status": "PENDING",
@@ -98,8 +105,9 @@
         "repo": "tharunekam/math-work",
         "number": 406,
         "url": "https://github.com/tharunekam/math-work/pull/406",
-        "head": "66ac385555d3742a4afef0ca71da88de99badcc5",
-        "native_run": 47757508174,
+        "head": "35738e0d010c95165af4e294547706ece6617feb",
+        "native_run": 47759457051,
+        "native_job": 146430277120,
         "exact_status": "QUEUED"
       }
     }
@@ -447,6 +455,19 @@
       "head": "ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8",
       "accepted_stock_run": 47696805584,
       "documentation_cleanup_run": 47731475590
+    },
+    "earlier_erdos1052_submissions": {
+      "receipt": "cleanup/2026-12-07-0600-open-author-reconciliation.json",
+      "canonical": "19b52dac9c7a9075e061c57aae0fa105e1450563",
+      "canonical_paths": 2,
+      "earlier_author_prs": [
+        150826,
+        150919
+      ],
+      "merged_other_author_prs": [
+        214603,
+        214604
+      ]
     }
   },
   "finite_ordinal_sums_20261207": {
