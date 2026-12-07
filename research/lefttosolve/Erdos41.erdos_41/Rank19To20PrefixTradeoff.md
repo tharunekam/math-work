@@ -1,4 +1,4 @@
-# Two rank-19 prices and their rank-20 continuation costs
+# All three rank-19 rows through 15/16 and their rank-20 continuation costs
 
 For a growing row with first term zero, use $D_n=\max_{1\le j\le n} a_j/j^3$. A row is $B_3$ when unordered three-term sums, including repetitions, are unique. The following statements concern an exact seven-term prefix.
 
@@ -16,9 +16,9 @@ The two rows, in increasing price order, are
 Thus the first rank-19 optimizer extends with price at least $2531/2000$. The second rank-19 optimizer extends with price at least $8791/8000$, which it attains. For any extension of the prescribed seven terms to rank 20:
 
 1. If $D_{20}<2531/2000$, then $D_{19}\ge3813/4096$.
-2. If $D_{20}<8791/8000$, then $D_{19}\ge3142/3375$.
+2. If $D_{20}<8791/8000$, then $D_{19}>15/16$.
 
-The second bound uses the rank price grid. For $1\le j\le19$, the least price with denominator $j^3$ strictly above $3813/4096$ is $(1+\lfloor3813j^3/4096\rfloor)/j^3$. The smallest of these 19 numbers is $3142/3375$, attained at $j=15$. The price $3142/3375$ is attained. The exhaustive branch with eighth site 333 in the inclusive $15/16$ search returned the row below; its fifteenth site is 3142 and its first legal twentieth site is 9960. The price-grid bound and this witness together determine the third distinct price. Its multiplicity is still being checked. [Full branch receipt](receipts/depth19-seven210-frontier-fifteensixteenths.json)
+The strict bound in the second item follows from the complete inclusive census. The third distinct price also follows directly from the rank price grid. For $1\le j\le19$, the least price with denominator $j^3$ strictly above $3813/4096$ is $(1+\lfloor3813j^3/4096\rfloor)/j^3$. The smallest of these 19 numbers is $3142/3375$, attained at $j=15$. The price $3142/3375$ is attained. The exhaustive branch with eighth site 333 in the inclusive $15/16$ search returned the row below; its fifteenth site is 3142 and its first legal twentieth site is 9960. The price-grid bound and this witness together determine the third distinct price. The complete enumeration found it exactly once, with no further rows at this threshold. All 77 eighth-coordinate subtrees combined visited 165,149,830 native states. In the region $D_{19}\le15/16$, the first and second rows give the only undominated $(D_{19},D_{20})$ pairs; the second has both lower rank-19 price and lower available rank-20 price than the third. [Full branch receipt](receipts/depth19-seven210-frontier-fifteensixteenths.json)
 
 ```
 0, 3, 8, 26, 43, 107, 210, 333, 426, 778, 1109, 1481, 1802, 2312, 3142, 3760, 4159, 5384, 6328

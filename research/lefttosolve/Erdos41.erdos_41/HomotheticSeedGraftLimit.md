@@ -11,7 +11,7 @@ The construction for the upper limit can take $C=htT+O_{F,h,\epsilon}(1)$ at any
 
 ## From rounded images to a compact packing
 
-At a rational slope $p/q$ in lowest terms the exact residue blocks of [RoundedGraftResiduePacking.md](RoundedGraftResiduePacking.md) yield circle arcs of lengths $k-(k-1)/q$ ending at $a(t\bmod\lambda)+k(C\bmod\lambda)$. At irrational slopes these arcs have their full lengths $k$. This follows by assigning each integer residue in the discrete packing a half-open interval of length $1/q$ ending there.
+For $t\ge h$, distinct old sums in a fixed donor-count family are separated by at least $t$, and the translation guard separates different donor counts in the unscaled tag list. At a rational slope $p/q$ in lowest terms the exact residue blocks of [RoundedGraftResiduePacking.md](RoundedGraftResiduePacking.md) yield circle arcs of lengths $k-(k-1)/q$ ending at $a(t\bmod\lambda)+k(C\bmod\lambda)$. At irrational slopes these arcs have their full lengths $k$. This follows by assigning each integer residue in the discrete packing a half-open interval of length $1/q$ ending there.
 
 Along $t=n!$ each bounded universally safe rational slope must have denominator tending to infinity. Otherwise the numerator belongs to a finite set, and for all sufficiently large $n$ divides a nonzero difference of two old sites. The donor $\{0,z\}$ realizes this difference after scaling whenever its numerator divides it. Bounded real slopes together with the two circle phases have convergent subsequences after normalizing the circumference to one. Nonoverlap of interiors is closed in this limit for positive lengths, so every limit of safe slopes is at least $L(F)$.
 
