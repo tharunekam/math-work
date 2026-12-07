@@ -1,0 +1,116 @@
+{
+  "workerSnapshot": "334e5ff3baacd1d9f8f285d0add360d14a11fcec",
+  "workerDirectory": "research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve",
+  "leanVersion": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "inputPatch": "Remove three kernel-identified unused simp arguments on line 41.",
+  "sources": {
+    "CofactorSieve": {
+      "bytes": 3216,
+      "gitBlob": "b9456f165b2556b09d59aa280ecacd657f8027d8",
+      "sha256": "2208b4e32791fc77b363a22818489f32d57a494331db45ff587c264a85eb6c2b"
+    },
+    "SquareCofactorException": {
+      "bytes": 2401,
+      "gitBlob": "08bf42d0be28332310f0f4f3b9d9e12447eec47a",
+      "sha256": "f46d32e45759e5fdf6a1e93940a87c3299bb032d4a0b981ac80432167d95c8ac"
+    },
+    "AuditSquare": {
+      "bytes": 106,
+      "gitBlob": "9a12109be7caee5de863dab7cb4c237bfcadc12e",
+      "sha256": "8deccbf9b2cb5f2320bef94923adc0934c8d64ff1e6a1ef6eb29ad8ae93ff5b3"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+        "-M350",
+        "-j1",
+        "--root=.",
+        "-DautoImplicit=false",
+        "-o",
+        "SquareCofactorException.olean",
+        "SquareCofactorException.lean"
+      ],
+      "startUTC": "2026-12-07T09:30:51.795940+00:00",
+      "seconds": 22.213,
+      "exit": 0,
+      "stdoutAndStderr": "'A154258.CofactorSieve.square_exception' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "oleanSHA256": "a6f7ef82c122169d8bbfa1b1d1454c67f27ed984c733637db02837be3596c987"
+    },
+    {
+      "command": [
+        "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+        "-M350",
+        "-j1",
+        "--root=.",
+        "-DautoImplicit=false",
+        "-o",
+        "AuditSquare.olean",
+        "AuditSquare.lean"
+      ],
+      "startUTC": "2026-12-07T09:31:14.021349+00:00",
+      "seconds": 7.62,
+      "exit": 0,
+      "stdoutAndStderr": "'A154258.CofactorSieve.square_exception' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "oleanSHA256": "aa0460cd728538207490e83015f4e54069354e2dc8110170d178d97ed4904627"
+    }
+  ],
+  "importedCofactorSieveOleanSHA256": "8cda9e1100b9b7cb323ff54266fad708149b67c47fc6fbf913cdcab4b7088c7d",
+  "auditSource": "module\nprelude\npublic import SquareCofactorException\n#print axioms A154258.CofactorSieve.square_exception\n",
+  "completedUTC": "2026-12-07T09:31:21.641796+00:00",
+  "peakChildKiB": 148156,
+  "runtimeResources": "One active helper compiler; -j1 with a 350 MiB Lean allocation ceiling.",
+  "baselineVerification": {
+    "workerSnapshot": "334e5ff3baacd1d9f8f285d0add360d14a11fcec",
+    "workerDirectory": "research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve",
+    "sources": {
+      "CofactorSieve": {
+        "bytes": 3216,
+        "sha256": "2208b4e32791fc77b363a22818489f32d57a494331db45ff587c264a85eb6c2b",
+        "gitBlob": "b9456f165b2556b09d59aa280ecacd657f8027d8"
+      },
+      "SquareCofactorException": {
+        "bytes": 2438,
+        "sha256": "0dcb95b4039095fb318a6f736d3590243dadad7541fe7422110608675183af0b",
+        "gitBlob": "57f67216901a5dad2c0a8e04dc6f7a7f1d59cda9"
+      }
+    },
+    "leanVersion": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "commands": [
+      {
+        "command": [
+          "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "CofactorSieve.olean",
+          "CofactorSieve.lean"
+        ],
+        "exit": 0,
+        "seconds": 267.768,
+        "stdoutAndStderr": "'A154258.CofactorSieve.classified_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.CofactorSieve.prime_excludes_semiprime' depends on axioms: [propext, Quot.sound]\n",
+        "oleanSHA256": "8cda9e1100b9b7cb323ff54266fad708149b67c47fc6fbf913cdcab4b7088c7d"
+      },
+      {
+        "command": [
+          "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--root=.",
+          "-DautoImplicit=false",
+          "-o",
+          "SquareCofactorException.olean",
+          "SquareCofactorException.lean"
+        ],
+        "exit": 0,
+        "seconds": 8.813,
+        "stdoutAndStderr": "SquareCofactorException.lean:41:33: warning: This simp argument is unused:\n  Nat.mul_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_one, Nat.one_mul, Nat.mul_succ, Nat.mul_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nSquareCofactorException.lean:41:45: warning: This simp argument is unused:\n  Nat.mul_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_succ, Nat.mul_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nSquareCofactorException.lean:41:82: warning: This simp argument is unused:\n  Nat.mul_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul, Nat.mul_succ]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'A154258.CofactorSieve.square_exception' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "oleanSHA256": "84e52f3ebbe28cc307050292420a5c5f3efd6e7040c2ab9e76d51265e3fb2aad"
+      }
+    ],
+    "completedUTC": "2026-12-07T09:17:22.885054+00:00",
+    "peakChildKiB": 149064
+  },
+  "scope": "Standalone W47 working lemma PrimeByFactors; this is distinct from the submitted Mathlib reduction and its stock catalog check."
+}

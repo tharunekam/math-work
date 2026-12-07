@@ -3,6 +3,8 @@ prelude
 public import PrefixFibonacci
 import Init.ByCases
 import Init.RCases
+import Init.Data.Int.Pow
+import Init.Data.Nat.Dvd
 @[expose] public section
 namespace SunA154258.PrimeSquareSieve
 open SunA154258.HardRectangle SunA154258.QuartetCore SunA154258.ConsecutiveShifts.PrefixFibonacci

@@ -37,7 +37,7 @@ theorem critical_clear {p h n a b : Nat} (shape : p^2+h=n)
   have cross := congrArg (fun x : Nat => a*x) decomp
   have factor := congrArg (fun x : Nat => b^2*n*x) shape
   simp only [Nat.pow_two, Nat.two_mul, Nat.add_mul, Nat.mul_add] at expand cross factor ⊢
-  simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at expand cross factor ⊢
+  simp only [Nat.mul_comm, Nat.mul_left_comm] at expand cross factor ⊢
   omega
 
 #print axioms unit_gap

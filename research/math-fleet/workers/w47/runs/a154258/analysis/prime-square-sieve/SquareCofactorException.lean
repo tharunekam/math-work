@@ -38,7 +38,7 @@ theorem square_exception {m n r : Nat} (cap : n<(m+1)^2) (gap : r+2≤n)
         have z:=Nat.mul_le_mul_left m big
         have sq : (m+1)^2=m*(m+2)+1 := by
           rw [Nat.pow_two]
-          simp only [Nat.add_mul,Nat.mul_add,Nat.mul_one,Nat.one_mul,Nat.mul_succ,Nat.mul_zero]
+          simp only [Nat.add_mul,Nat.one_mul,Nat.mul_succ]
           omega
         omega
       have notone : q≠m+1 := by

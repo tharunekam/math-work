@@ -27,9 +27,9 @@ private theorem small_square (T : Nat) : ∃ b, 2 ≤ b ∧ b ≤ 6 ∧ fastFib 
     rw [Nat.pow_succ,Nat.pow_one,Nat.mul_mod]
     have h := Nat.mod_lt n (by decide : 0 < 2)
     by_cases z : n%2=0
-    · rw [z]; decide
+    · rw [z]
     · have e : n%2=1 := by omega
-      rw [e]; decide
+      rw [e]
   by_cases p : fastFib T%2=1
   · refine ⟨4,by decide,by decide,by rw [p]; decide,?_,6,2,by unfold good; decide,by decide,by decide,by decide⟩
     rw [sq,sq,p]; decide
