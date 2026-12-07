@@ -2,7 +2,10 @@ name: Check ten-site residue classification in stock Lean
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
-    paths: [.github/workflows/w50-ten-dyadic-residues.yml]
+    paths:
+      - .github/workflows/w50-ten-dyadic-residues.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/ten-dyadic-residue-manifest.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_ten_dyadic_kernel.py
 permissions:
   contents: read
 jobs:
@@ -42,10 +45,19 @@ jobs:
         if: matrix.sign == 'Plus'
         run: |
           $packet = Join-Path $env:GITHUB_WORKSPACE "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
-          $actual = python (Join-Path $packet "checks/check_ten_dyadic_residues.py")
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $expected = Get-Content (Join-Path $packet "checks/ten-dyadic-residue-search.json")
-          if (Compare-Object $actual $expected) { throw "ten-site search count changed" }
+          $env:TEN_DYADIC_PACKET = $packet
+          @'
+          import json, os, pathlib, subprocess, sys
+          root = pathlib.Path(os.environ["TEN_DYADIC_PACKET"]) / "checks"
+          result = subprocess.run([sys.executable, str(root / "check_ten_dyadic_residues.py")],
+                                  stdout=subprocess.PIPE, check=True, encoding="utf-8")
+          expected = json.loads((root / "ten-dyadic-residue-search.json").read_text(encoding="utf-8"))
+          actual = json.loads(result.stdout)
+          if actual != expected:
+              raise SystemExit("exact ten-site terminal census disagrees with independent Python")
+          print(json.dumps(actual, sort_keys=True))
+          '@ | python -
+          exit $LASTEXITCODE
       - name: Verify the original metric tables and all designated branches with Lean
         shell: pwsh
         run: |
