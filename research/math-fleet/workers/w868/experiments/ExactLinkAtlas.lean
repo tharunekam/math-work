@@ -150,15 +150,18 @@ theorem merge_ordered (p : Fin 3 → Entry I)
     exact ⟨i,h.1,h.2.1⟩
   · intro i
     by_contra no
-    push_neg at no
-    exact no_four (p i).property f (fun a b ne => within i (no a) (no b) (e a b ne))
+    have all (a : Fin 4) : M i a := Classical.byContradiction (fun miss => no ⟨a,miss⟩)
+    exact no_four (p i).property f (fun a b ne => within i (all a) (all b) (e a b ne))
   · intro i none a b c ab ac bc ma mb mc
     obtain ⟨G,hi⟩ := real i
     exact no_four_vertices (p i).property (inside_root hi ma (none a))
       (inside_root hi mb (none b)) (inside_root hi mc (none c))
       (within i ma mb (e a b ab)) (within i ma mc (e a c ac)) (within i mb mc (e b c bc))
   · intro i a hit
-    exact hit ▸ (p i).val.own
+    change root (p i) = f a at hit
+    change f a ∈ (p i).val.dom
+    rw [← hit]
+    exact (p i).val.own
   · intro a hit
     obtain ⟨G0,h0⟩ := real 0
     obtain ⟨G1,h1⟩ := real 1
@@ -166,11 +169,20 @@ theorem merge_ordered (p : Fin 3 → Entry I)
     · exact (o01.trans o12).not_ge (hit.le.trans (domain_le h0 m))
     · exact o12.not_ge (hit.le.trans (domain_le h1 m))
   · intro a hit
-    exact hit ▸ (sees (pairs 0 1 (by decide)) o01).1
+    change root (p 0) = f a at hit
+    change f a ∈ (p 1).val.dom
+    rw [← hit]
+    exact (sees (pairs 0 1 (by decide)) o01).1
   · intro a hit
-    exact hit ▸ (sees (pairs 0 2 (by decide)) (o01.trans o12)).1
+    change root (p 0) = f a at hit
+    change f a ∈ (p 2).val.dom
+    rw [← hit]
+    exact (sees (pairs 0 2 (by decide)) (o01.trans o12)).1
   · intro a hit
-    exact hit ▸ (sees (pairs 1 2 (by decide)) o12).1
+    change root (p 1) = f a at hit
+    change f a ∈ (p 2).val.dom
+    rw [← hit]
+    exact (sees (pairs 1 2 (by decide)) o12).1
   · intro a h0 h1
     exact o01.ne (h0.trans h1.symm)
 
