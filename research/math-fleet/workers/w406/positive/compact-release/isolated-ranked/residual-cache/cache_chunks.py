@@ -52,8 +52,8 @@ s=current.replace(f,cache+glue+tail).replace('simp only [isComp, Bool.or_eq_true
 assert s.count('cachedResidual_agrees, Bool.or_eq_true')==1
 (here/'CachedIsolated.lean').write_text(s)
 chunk=s[s.index('private def primList :'):s.index('private def eFor (')]
-pilot='module\nimport Init\npublic section\nnamespace MathFleet.W406.ResidualBlocksPilot\n'+chunk.replace('ℕ','Nat')+'\n#print axioms cachedResidual_agrees\nend MathFleet.W406.ResidualBlocksPilot\n'
-(here/'CachedResidualPilot.lean').write_text(pilot)
+pilot='import Init\nnamespace MathFleet.W406.ResidualBlocksPilot\n'+chunk.replace('ℕ','Nat')+'\n#print axioms cachedResidual_agrees\nend MathFleet.W406.ResidualBlocksPilot\n'
+(here/'CachedLegacyPilot.lean').write_text(pilot)
 bits=s.encode()
 summary={'source_bytes':len(bits),'source_blob':hashlib.sha1(f'blob {len(bits)}\0'.encode()+bits).hexdigest(),'source_sha256':h(s),'proof_chunks':pieces,'bucket_count':1279,'baseline':h(current),'source_table':h(cache),'pilot_sha256':h(pilot),'height_pruning_included':False,'source_limit':524288}
 assert len(bits)<=524288
