@@ -1,0 +1,112 @@
+{
+  "scope": "Every integer continuation after the indicated 12-site prefix, ending at rank 24. Strict rational price calculation with inclusive integer caps floor((3411*i^3-1)/2662).",
+  "prefix": [
+    0,
+    4,
+    7,
+    27,
+    32,
+    93,
+    137,
+    212,
+    355,
+    500,
+    667,
+    1121
+  ],
+  "price": [
+    3411,
+    2662
+  ],
+  "candidate13s": 429,
+  "perRankFrontier": {
+    "ranks": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "nodes": [
+      1,
+      429,
+      34109,
+      1150772,
+      16025090,
+      94845700,
+      212468885,
+      171058962,
+      44276704,
+      3653369,
+      83511,
+      526,
+      0
+    ]
+  },
+  "totalNodesIncludingRoot": 543598058,
+  "strictCompletions": 0,
+  "referenceWitness": [
+    0,
+    4,
+    7,
+    27,
+    32,
+    93,
+    137,
+    212,
+    355,
+    500,
+    667,
+    1121,
+    1810,
+    3284,
+    3856,
+    4892,
+    5891,
+    7234,
+    8742,
+    10034,
+    11394,
+    13644,
+    15017,
+    16551
+  ],
+  "distinctTripleSums": 2600,
+  "stripes": [
+    {
+      "file": "rank24-twelve-positive-stripe-0.json",
+      "children": 108,
+      "nodes": 146987382
+    },
+    {
+      "file": "rank24-twelve-positive-stripe-1.json",
+      "children": 107,
+      "nodes": 134148104
+    },
+    {
+      "file": "rank24-twelve-positive-stripe-2.json",
+      "children": 106,
+      "nodes": 120655762
+    },
+    {
+      "file": "rank24-twelve-positive-stripe-3.json",
+      "children": 107,
+      "nodes": 135580938
+    }
+  ],
+  "separate1810": {
+    "file": "rank24-3411-x1810-independent.json",
+    "nodes": 6225871
+  },
+  "command": "for i in 0 1 2 3; do node rank24_twelve_positive_replay.mjs \"$i\" 4; done; node rank23_positive_replay.mjs (see separate fixed-1810 receipt)",
+  "primaryStrict": "rank24-prescribed-twelve-complete.json",
+  "inclusiveUnique": "rank24-rooted-unique-summary.json"
+}
