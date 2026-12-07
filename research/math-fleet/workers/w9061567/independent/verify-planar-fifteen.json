@@ -1,0 +1,785 @@
+{
+  "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H3",
+  "canonical_repository": "lefttosolve2/open-math-agents",
+  "canonical_commit": "31f272b03df59875646f8eb1fcddcfc2e5a2ab4a",
+  "registered_file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+  "registered_file_blob": "b27d6c85ab828ad1375ba3eb675065ee0904f227",
+  "registered_definition": "def H3 : Prop :=\n  ∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = true) →\n  (g 5 6 7 = false ∧ g 8 9 10 = false ∧ g 2 3 4 = false ∧ g 11 12 13 = true) →\n  (g 7 8 10 = false ∧ g 4 5 6 = true) →\n  joined 4 4 ∨ joined 5 3",
+  "coordinate_commit": "5c8d3f894aec928c33d3e3d877024d599f79f00b",
+  "coordinate_blob": "74bf4936439b4ebb7bd7f26c82e13123507d01c4",
+  "command": "node research/math-fleet/workers/w9061567/independent/verify-planar-fifteen.mjs",
+  "scope": "Exact finite evaluation on all fifteen ordered Euclidean configurations. Configuration coordinates, general position, every packet disjunction, each monochromatic condition, the eight fixed Boolean values, and both joined-chain alternatives were evaluated independently using the registered definitions.",
+  "runtime": "The checker functions were executed in hosted JavaScript V8 with the immutable coordinate JSON, exact BigInt determinants and assertions. The Node command reproduces the calculations from the worker branch.",
+  "aggregate": {
+    "triples": 8400,
+    "packets": 27300,
+    "five": 65520,
+    "six": 120120,
+    "fixedPins": 120,
+    "endpointPairsPerJoinType": 1800
+  },
+  "stdout": {
+    "target": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H3",
+    "configurations": 15,
+    "subsetsPerConfiguration": {
+      "triples": 560,
+      "packets": 1820,
+      "five": 4368,
+      "six": 8008,
+      "fixedPins": 8,
+      "endpointPairsPerJoinType": 120
+    },
+    "results": [
+      {
+        "span": 5,
+        "mode": 44,
+        "positiveOrientations": 193,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "1632",
+        "patternCounts": {
+          "1000": 475,
+          "1100": 96,
+          "1110": 68,
+          "1111": 56,
+          "0111": 134,
+          "0001": 68,
+          "0011": 472,
+          "0000": 451
+        },
+        "trueFives": 0,
+        "falseFives": 170,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          10,
+          12
+        ],
+        "joined": [
+          {
+            "lo": 10,
+            "hi": 15,
+            "mode": 44,
+            "span": 5,
+            "falseChains": 1,
+            "trueChains": 1,
+            "orderedPairs": 1,
+            "firstFalseChain": [
+              10,
+              11,
+              14,
+              15
+            ],
+            "firstTrueChain": [
+              10,
+              12,
+              13,
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "span": 5,
+        "mode": 53,
+        "positiveOrientations": 190,
+        "minAbsDoubledArea": "1",
+        "maxAbsDoubledArea": "1960",
+        "patternCounts": {
+          "1000": 127,
+          "1100": 481,
+          "1110": 62,
+          "1111": 49,
+          "0000": 406,
+          "0111": 96,
+          "0011": 112,
+          "0001": 487
+        },
+        "trueFives": 0,
+        "falseFives": 97,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "joined": [
+          {
+            "lo": 0,
+            "hi": 5,
+            "mode": 53,
+            "span": 5,
+            "falseChains": 1,
+            "trueChains": 1,
+            "orderedPairs": 1,
+            "firstFalseChain": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ],
+            "firstTrueChain": [
+              0,
+              1,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "span": 6,
+        "mode": 44,
+        "positiveOrientations": 287,
+        "minAbsDoubledArea": "128",
+        "maxAbsDoubledArea": "17194464",
+        "patternCounts": {
+          "1000": 276,
+          "1100": 184,
+          "1110": 121,
+          "1111": 162,
+          "0111": 421,
+          "0001": 65,
+          "0000": 217,
+          "0011": 374
+        },
+        "trueFives": 0,
+        "falseFives": 65,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          7,
+          10
+        ],
+        "joined": [
+          {
+            "lo": 7,
+            "hi": 13,
+            "mode": 44,
+            "span": 6,
+            "falseChains": 1,
+            "trueChains": 1,
+            "orderedPairs": 1,
+            "firstFalseChain": [
+              7,
+              8,
+              11,
+              13
+            ],
+            "firstTrueChain": [
+              7,
+              10,
+              12,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "span": 6,
+        "mode": 53,
+        "positiveOrientations": 265,
+        "minAbsDoubledArea": "7",
+        "maxAbsDoubledArea": "2210066",
+        "patternCounts": {
+          "1000": 328,
+          "1100": 187,
+          "1110": 69,
+          "1111": 153,
+          "0111": 433,
+          "0011": 282,
+          "0001": 61,
+          "0000": 307
+        },
+        "trueFives": 0,
+        "falseFives": 105,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          7,
+          12
+        ],
+        "joined": [
+          {
+            "lo": 7,
+            "hi": 13,
+            "mode": 53,
+            "span": 6,
+            "falseChains": 1,
+            "trueChains": 1,
+            "orderedPairs": 1,
+            "firstFalseChain": [
+              7,
+              8,
+              10,
+              11,
+              13
+            ],
+            "firstTrueChain": [
+              7,
+              12,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "span": 7,
+        "mode": 44,
+        "positiveOrientations": 163,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "7416",
+        "patternCounts": {
+          "1000": 468,
+          "1100": 198,
+          "1110": 40,
+          "1111": 52,
+          "0111": 91,
+          "0001": 172,
+          "0011": 241,
+          "0000": 558
+        },
+        "trueFives": 0,
+        "falseFives": 243,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          6,
+          8,
+          10,
+          11
+        ],
+        "joined": [
+          {
+            "lo": 3,
+            "hi": 10,
+            "mode": 44,
+            "span": 7,
+            "falseChains": 5,
+            "trueChains": 1,
+            "orderedPairs": 5,
+            "firstFalseChain": [
+              3,
+              6,
+              8,
+              10
+            ],
+            "firstTrueChain": [
+              3,
+              4,
+              5,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "span": 7,
+        "mode": 53,
+        "positiveOrientations": 268,
+        "minAbsDoubledArea": "3",
+        "maxAbsDoubledArea": "56896",
+        "patternCounts": {
+          "1000": 282,
+          "1100": 362,
+          "1110": 121,
+          "1111": 142,
+          "0011": 248,
+          "0000": 198,
+          "0001": 175,
+          "0111": 292
+        },
+        "trueFives": 0,
+        "falseFives": 41,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          3,
+          5,
+          7
+        ],
+        "joined": [
+          {
+            "lo": 0,
+            "hi": 7,
+            "mode": 53,
+            "span": 7,
+            "falseChains": 4,
+            "trueChains": 1,
+            "orderedPairs": 4,
+            "firstFalseChain": [
+              0,
+              1,
+              3,
+              5,
+              7
+            ],
+            "firstTrueChain": [
+              0,
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "span": 8,
+        "mode": 44,
+        "positiveOrientations": 184,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "4608",
+        "patternCounts": {
+          "1000": 437,
+          "1100": 180,
+          "1110": 29,
+          "1111": 59,
+          "0111": 123,
+          "0001": 155,
+          "0000": 463,
+          "0011": 374
+        },
+        "trueFives": 0,
+        "falseFives": 156,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          10,
+          12
+        ],
+        "joined": [
+          {
+            "lo": 3,
+            "hi": 11,
+            "mode": 44,
+            "span": 8,
+            "falseChains": 6,
+            "trueChains": 1,
+            "orderedPairs": 6,
+            "firstFalseChain": [
+              3,
+              6,
+              7,
+              11
+            ],
+            "firstTrueChain": [
+              3,
+              4,
+              5,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "span": 8,
+        "mode": 53,
+        "positiveOrientations": 220,
+        "minAbsDoubledArea": "1",
+        "maxAbsDoubledArea": "71904",
+        "patternCounts": {
+          "1000": 395,
+          "1100": 281,
+          "1110": 88,
+          "1111": 67,
+          "0111": 169,
+          "0001": 226,
+          "0000": 275,
+          "0011": 319
+        },
+        "trueFives": 0,
+        "falseFives": 67,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          7,
+          10
+        ],
+        "joined": [
+          {
+            "lo": 7,
+            "hi": 15,
+            "mode": 53,
+            "span": 8,
+            "falseChains": 2,
+            "trueChains": 1,
+            "orderedPairs": 2,
+            "firstFalseChain": [
+              7,
+              8,
+              12,
+              13,
+              15
+            ],
+            "firstTrueChain": [
+              7,
+              10,
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "span": 9,
+        "mode": 44,
+        "positiveOrientations": 151,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "19152",
+        "patternCounts": {
+          "1000": 462,
+          "1100": 173,
+          "1110": 18,
+          "1111": 47,
+          "0111": 94,
+          "0001": 157,
+          "0011": 237,
+          "0000": 632
+        },
+        "trueFives": 0,
+        "falseFives": 350,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          3,
+          5,
+          10,
+          11
+        ],
+        "joined": [
+          {
+            "lo": 5,
+            "hi": 14,
+            "mode": 44,
+            "span": 9,
+            "falseChains": 5,
+            "trueChains": 1,
+            "orderedPairs": 5,
+            "firstFalseChain": [
+              5,
+              6,
+              8,
+              14
+            ],
+            "firstTrueChain": [
+              5,
+              10,
+              13,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "span": 9,
+        "mode": 53,
+        "positiveOrientations": 239,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "21286",
+        "patternCounts": {
+          "1000": 373,
+          "1100": 345,
+          "1110": 75,
+          "1111": 124,
+          "0000": 283,
+          "0001": 194,
+          "0111": 277,
+          "0011": 149
+        },
+        "trueFives": 0,
+        "falseFives": 76,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "joined": [
+          {
+            "lo": 1,
+            "hi": 10,
+            "mode": 53,
+            "span": 9,
+            "falseChains": 9,
+            "trueChains": 1,
+            "orderedPairs": 9,
+            "firstFalseChain": [
+              1,
+              2,
+              6,
+              7,
+              10
+            ],
+            "firstTrueChain": [
+              1,
+              5,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "span": 10,
+        "mode": 44,
+        "positiveOrientations": 193,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "14761482",
+        "patternCounts": {
+          "1000": 442,
+          "1100": 148,
+          "1110": 63,
+          "1111": 44,
+          "0111": 140,
+          "0011": 425,
+          "0001": 136,
+          "0000": 422
+        },
+        "trueFives": 0,
+        "falseFives": 135,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          10,
+          11
+        ],
+        "joined": [
+          {
+            "lo": 5,
+            "hi": 15,
+            "mode": 44,
+            "span": 10,
+            "falseChains": 6,
+            "trueChains": 1,
+            "orderedPairs": 6,
+            "firstFalseChain": [
+              5,
+              6,
+              7,
+              15
+            ],
+            "firstTrueChain": [
+              5,
+              13,
+              14,
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "span": 10,
+        "mode": 53,
+        "positiveOrientations": 246,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "74640",
+        "patternCounts": {
+          "1000": 291,
+          "1100": 274,
+          "1110": 150,
+          "1111": 88,
+          "0111": 156,
+          "0000": 190,
+          "0001": 253,
+          "0011": 418
+        },
+        "trueFives": 0,
+        "falseFives": 21,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          5,
+          10
+        ],
+        "joined": [
+          {
+            "lo": 5,
+            "hi": 15,
+            "mode": 53,
+            "span": 10,
+            "falseChains": 1,
+            "trueChains": 1,
+            "orderedPairs": 1,
+            "firstFalseChain": [
+              5,
+              12,
+              13,
+              14,
+              15
+            ],
+            "firstTrueChain": [
+              5,
+              10,
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "span": 11,
+        "mode": 44,
+        "positiveOrientations": 296,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "49570165",
+        "patternCounts": {
+          "1000": 261,
+          "1100": 201,
+          "1110": 162,
+          "1111": 186,
+          "0111": 348,
+          "0011": 428,
+          "0001": 55,
+          "0000": 179
+        },
+        "trueFives": 0,
+        "falseFives": 50,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          7,
+          12
+        ],
+        "joined": [
+          {
+            "lo": 2,
+            "hi": 13,
+            "mode": 44,
+            "span": 11,
+            "falseChains": 1,
+            "trueChains": 6,
+            "orderedPairs": 6,
+            "firstFalseChain": [
+              2,
+              4,
+              5,
+              13
+            ],
+            "firstTrueChain": [
+              2,
+              7,
+              8,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "span": 11,
+        "mode": 53,
+        "positiveOrientations": 169,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "4196",
+        "patternCounts": {
+          "1000": 328,
+          "1100": 287,
+          "1110": 45,
+          "1111": 73,
+          "0111": 63,
+          "0000": 430,
+          "0011": 85,
+          "0001": 509
+        },
+        "trueFives": 0,
+        "falseFives": 103,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          2,
+          3,
+          8,
+          9,
+          10
+        ],
+        "joined": [
+          {
+            "lo": 1,
+            "hi": 12,
+            "mode": 53,
+            "span": 11,
+            "falseChains": 3,
+            "trueChains": 1,
+            "orderedPairs": 3,
+            "firstFalseChain": [
+              1,
+              3,
+              10,
+              11,
+              12
+            ],
+            "firstTrueChain": [
+              1,
+              2,
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "span": 12,
+        "mode": 53,
+        "positiveOrientations": 251,
+        "minAbsDoubledArea": "2",
+        "maxAbsDoubledArea": "116510",
+        "patternCounts": {
+          "1000": 286,
+          "1100": 302,
+          "1110": 124,
+          "1111": 98,
+          "0111": 180,
+          "0000": 180,
+          "0001": 231,
+          "0011": 419
+        },
+        "trueFives": 0,
+        "falseFives": 24,
+        "falseSixes": 0,
+        "firstFalseFive": [
+          0,
+          1,
+          2,
+          5,
+          10
+        ],
+        "joined": [
+          {
+            "lo": 0,
+            "hi": 12,
+            "mode": 53,
+            "span": 12,
+            "falseChains": 1,
+            "trueChains": 1,
+            "orderedPairs": 1,
+            "firstFalseChain": [
+              0,
+              1,
+              2,
+              5,
+              12
+            ],
+            "firstTrueChain": [
+              0,
+              10,
+              12
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
