@@ -77,6 +77,30 @@ in each of X,Y. Add any chosen number of the D²-2D empty cells. This
 proves existence for every order in the stated interval. These examples
 impose no lower bound on the other original degrees.
 
+For positive odd endpoint degrees d and e, which may differ for a single
+private pair, the exact interval is
+    d+e <= N <= d*e+1.
+Indeed uv is an edge of G. Put X=N_G(u) minus {v} and Y=N_G(v) minus
+{u}. These disjoint sets have sizes d-1 and e-1; they prove the lower
+bound. There are no X--Y edges because any such edge would close a
+four-cycle with uv. In the full grid N_G(u) times N_G(v), the cell
+(v,u) is empty since uv itself is a leave edge. Each of the N-2 other
+vertices still occupies a different grid cell, so N-2 <= d*e-1.
+
+For the converse, start with uv, attach all of X to u and all of Y
+to v, and insert one perfect matching on X and one on Y. Either set
+can be empty. The edge uv is a bridge between two collections of
+triangles sharing their respective endpoints, so the graph is C4-free.
+It is a private pair: a vertex in X shares its X-mate with u and shares
+u with v; a vertex in Y obeys the same rule with u and v interchanged.
+All (d-1)(e-1) cells of X times Y have zero codegree. Fill any number
+with fresh degree-two vertices exactly as in the even construction.
+The first and last orders are d+e and d+e+(d-1)(e-1)=d*e+1. This
+includes d=1 or e=1, when the interval consists of one order.
+Together with the even classification and the impossibility of mixed
+parity, this characterizes every possible triple of endpoint degrees
+and order for a single private pair.
+
 More generally for every leave edge uv of a C4-free graph of order N,
 with original degrees g and leave degrees l, the same injection on the
 vertices covered by both endpoints gives the exact equality
@@ -89,6 +113,9 @@ In particular, a mutual pair of degree D cannot occur at N>D²+2.
 Optional census: python private_pair_quotients.py /path/to/nauty/geng
 Enumerates all connected simple C4-free graphs for n=2,...,10, without
 fixing a degree sequence, and checks the pair restrictions on every graph.
+The construction replays separately check all 425 odd degree-pair/order
+instances with d,e in {1,3,5,7,9}, every intervening order for the five
+positive even degrees from 4 through 12, and the disconnected D=0 case.
 """
 from collections import Counter
 from itertools import combinations
@@ -124,7 +151,13 @@ def check(rows):
     parities = set()
     for i, j in pairs:
         adjacency = (rows[i] >> j) & 1
-        assert rows[i].bit_count() % 2 == adjacency == rows[j].bit_count() % 2
+        d, e = rows[i].bit_count(), rows[j].bit_count()
+        assert d % 2 == adjacency == e % 2
+        if adjacency:
+            assert d+e <= n <= d*e+1
+        else:
+            assert d == e
+            assert (d == 0 and n == 2) or (d >= 4 and 2*d+2 <= n <= d*d+2)
         parities.add(adjacency)
     assert len(parities) <= 1
     if not pairs:
@@ -187,6 +220,45 @@ def check_order_interval(degree):
     assert orders == list(range(2*degree+2, degree**2+3))
     return [orders[0], orders[-1]]
 
+
+def check_odd_order_interval(d, e):
+    """Build every order in the stated interval and test all codegrees."""
+    assert d >= 1 and e >= 1 and d % 2 == e % 2 == 1
+    x_layer = range(2, d+1)
+    y_layer = range(d+1, d+e)
+    rows = [0]*(d+e)
+
+    def edge(i, j):
+        rows[i] |= 1 << j
+        rows[j] |= 1 << i
+
+    edge(0, 1)
+    for endpoint, layer in enumerate((x_layer, y_layer)):
+        for vertex in layer:
+            edge(endpoint, vertex)
+        for i in range(0, len(layer), 2):
+            edge(layer[i], layer[i+1])
+
+    cells = [(x, y) for x in x_layer for y in y_layer]
+    for step in range(len(cells)+1):
+        assert len(rows) == d+e+step
+        label, pairs, _ = check(rows)
+        assert label == "odd" and pairs >= 1
+        assert rows[0].bit_count() == d and rows[1].bit_count() == e
+        assert not rows[0] & rows[1]
+        assert all((rows[0] & row).bit_count() == (rows[1] & row).bit_count() == 1
+                   for row in rows[2:])
+        if step < len(cells):
+            x, y = cells[step]
+            assert not rows[x] & rows[y]
+            vertex = len(rows)
+            rows.append(0)
+            edge(x, vertex)
+            edge(y, vertex)
+    assert len(rows) == d*e+1
+    return len(cells)+1
+
+
 def census(geng):
     counts = Counter()
     examples = {}
@@ -200,8 +272,16 @@ def census(geng):
             if label == "even" and edges and 2*pairs < n:
                 examples.setdefault("partial_even_with_matching", code)
     assert counts["odd"] and counts["even"]
+    assert check([0, 0]) == ("even", 1, 0)
+    even_intervals = {d: check_order_interval(d) for d in (4, 6, 8, 10, 12)}
+    even_orders = sum(hi-lo+1 for lo, hi in even_intervals.values())
+    odd_degrees = [1, 3, 5, 7, 9]
+    odd_orders = sum(check_odd_order_interval(d, e) for d in odd_degrees for e in odd_degrees)
+    assert even_orders == 285 and odd_orders == 425
     return dict(counts=dict(counts), total=sum(counts.values()), examples=examples,
-                order_intervals={d: check_order_interval(d) for d in (4, 6, 8, 10)})
+                order_intervals=even_intervals, even_orders_checked=even_orders,
+                odd_degrees=odd_degrees, ordered_odd_degree_pairs=len(odd_degrees)**2,
+                odd_orders_checked=odd_orders, zero_degree_order=2)
 
 
 if __name__ == "__main__":
