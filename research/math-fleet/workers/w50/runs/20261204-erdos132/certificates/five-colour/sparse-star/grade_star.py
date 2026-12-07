@@ -35,7 +35,7 @@ def emit_root(archive, out, root, weights):
             return
         _,axis,*children=dag[i]
         for c,j in enumerate(children):collect(j,[(axis,c)]+p,depth-1)
-    collect(data["rootNode"],[],2)
+    collect(data["rootNode"],[],3 if root == 5514 else 2)
     leafNames={}
     for k,(i,p) in enumerate(leaves):
         module="StarPart"+str(root)+"P"+str(k)
