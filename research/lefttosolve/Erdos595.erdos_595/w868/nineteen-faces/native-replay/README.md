@@ -1,0 +1,5 @@
+# Direct native replay of the nineteen-face result
+
+Node v24.22.3 ran the two committed checker programs without modification. All four commands exited zero with empty stderr. The three existing outputs match their committed SHA-256 digests byte for byte. The fourth command used the complete published [order-13 archive](https://users.cecs.anu.edu.au/~bdm/data/crit/crit_13_5.g6.gz), previously unavailable to the in-memory replay. It verified all 8,311,809 original records against uncompressed SHA-256 `732a99352f1d654dc4852423fc98dac4a985d081427afb5ccb4f89ed1713726a`. None is K4-free with at most 30 edges. The combined search still has 55 candidate hosts, 51,999 visited subfamilies and no 18-face nonfolding system.
+
+The order-13 run therefore checks the remaining sparse critical census directly and agrees with the two independent attachment enumerations. Its full stdout and all command/source/result hashes are in this directory; the first three stdout files are in the parent directory. This updates the earlier paper's explicit execution scope without changing its proof or representing these external checks as Lean kernel results.
