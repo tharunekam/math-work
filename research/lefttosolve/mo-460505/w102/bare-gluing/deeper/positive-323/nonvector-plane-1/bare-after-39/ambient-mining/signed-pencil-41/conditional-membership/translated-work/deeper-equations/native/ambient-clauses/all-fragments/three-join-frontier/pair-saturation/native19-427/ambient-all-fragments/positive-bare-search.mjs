@@ -54,6 +54,9 @@ function makeHullSearch(row,base,absolute,known,cache){
  return {keys:[...index.keys()],receipt:{initial_sha256:sha256(row),candidate_count:candidates.size,excluded:index.size,old_exterior:exterior,at_least_28:excess,successful_joins:totalSteps,witness_encoding:'All numbers unsigned LEB128. Sorted family delta, terminal type 1 for an originally exterior point or 2 for 28 true labels, number of original positive seeds, seeds, number of positive joins, triples (positive x, positive y, deduced z), followed only for type 1 by the final exterior point.',proof_sha256:sha256(bytes),proof_data:b64out(bytes)}};
 }
 
+export {N, add, sub, rep, neg, original, makeHullSearch, sha256};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const [firstText,lastText,initialKeys,output,skipText='']=process.argv.slice(2);
 const first=Number(firstText),last=Number(lastText);
 if(!Number.isInteger(first)||!Number.isInteger(last)||first<0||last>=3481||first>last||!initialKeys||!output)
@@ -88,3 +91,4 @@ for(let f=first;f<=last;f++){
 }
 const result={scope:'specimen-323-bare-positive-hulls',first,last,earlier_count:provided.length,skip:[...skip],new_keys:newKeys.sort((a,b)=>a-b),packets};
 fs.writeFileSync(output,JSON.stringify(result)+'\n',{flag:'wx'});
+}
