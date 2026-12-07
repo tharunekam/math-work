@@ -12,7 +12,7 @@ def viewed (x : Orbit) (a : Nat) (z : Int) : RowTrace :=
   fun t j=>x (a+t) (z+1-(j:Int))
 
 private theorem xor_back (l b r : Bool) :
-    l=((l ^^ (b || r)) ^^ (b || r)) := by decide +revert
+    l=((l ^^ (b || r)) ^^ (b || r)) := by cases l <;> cases b <;> cases r <;> rfl
 
 theorem viewed_back {x : Orbit} (law : Law x) (a : Nat) (z : Int) :
     Back (viewed x a z) := by
@@ -24,14 +24,13 @@ theorem viewed_back {x : Orbit} (law : Law x) (a : Nat) (z : Int) :
   exact xor_back _ _ _
 
 theorem viewed_monotone {x : Orbit} {a N : Nat} {z : Int} (law : Law x)
-    (zero : ∀ t≤N, x (a+t) z=false) (t : Nat) (ht : t<N) :
+    (zero : ∀ t, t≤N → x (a+t) z=false) (t : Nat) (ht : t<N) :
     viewed x a z t 0=true → viewed x a z (t+1) 0=true := by
   intro seen
   change x (a+t) (z+1-0)=true at seen
   change x (a+(t+1)) (z+1-0)=true
   simp only [Int.sub_zero] at seen ⊢
-  rw [show a+(t+1)=a+t+1 by omega,law,show z+1-1=z by omega,zero t (by omega),seen]
-  rfl
+  rw [show a+(t+1)=a+t+1 by omega,law,show z+1-1=z by omega,zero t (by omega),seen] <;> rfl
 
 /-- Two black cells at the indicated odd-even western pair force a temporal
 flip at z during its next 2j+2 updates, in every Rule 30 orbit. -/

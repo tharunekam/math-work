@@ -23,7 +23,7 @@ private theorem next_even : ∀ b c d e : Bool, (c=true → d=true) → (d=true 
     (e ^^ (d || rise b c))=rise d e := by decide
 
 private theorem extend_odd {w : RowTrace} {N k t : Nat} (back : Back w)
-    (mon : ∀ s<N, w s 0=true → w (s+1) 0=true)
+    (mon : ∀ s, s<N → w s 0=true → w (s+1) 0=true)
     (near : WhitePair w k t) (later : WhitePair w k (t+1)) (lim : k+t+2≤N) :
     w t (k+4)=w (k+t+2) 0 := by
   have e:=back t (k+2)
@@ -34,8 +34,8 @@ private theorem extend_odd {w : RowTrace} {N k t : Nat} (back : Back w)
 /-- During a white center run the immediate eastern temporal word is monotone.
 Its shifted level and its successive rise reconstruct every western pair. -/
 theorem white_pairs {w : RowTrace} {N : Nat} (back : Back w)
-    (zero : ∀ t≤N, w t 1=false)
-    (mon : ∀ t<N, w t 0=true → w (t+1) 0=true)
+    (zero : ∀ t, t≤N → w t 1=false)
+    (mon : ∀ t, t<N → w t 0=true → w (t+1) 0=true)
     (j t : Nat) (lim : 2*j+t+2≤N) : WhitePair w (2*j) t := by
   induction j generalizing t with
   | zero =>
@@ -70,7 +70,7 @@ theorem white_pairs {w : RowTrace} {N : Nat} (back : Back w)
 
 /-- A black center run forces a stationary checkerboard in its western cone. -/
 theorem black_pairs {w : RowTrace} {N : Nat} (back : Back w)
-    (one : ∀ t≤N, w t 1=true) (j t : Nat) (lim : 2*j+t+2≤N) :
+    (one : ∀ t, t≤N → w t 1=true) (j t : Nat) (lim : 2*j+t+2≤N) :
     w t (2*j+2)=false ∧ w t (2*j+3)=true := by
   induction j generalizing t with
   | zero =>
