@@ -1,6 +1,7 @@
 import WilsonBareTraceMoments
 import WilsonTestQuadrature
-import WilsonActualMovingLimits
+import WilsonBareActionSmear
+import WilsonSuitableTests
 
 namespace W9061591.WilsonUV
 open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
