@@ -1,0 +1,5 @@
+import WilsonLoopCharacter
+#print axioms W9061591.WilsonOrdered.forward_continuous
+#print axioms W9061591.WilsonOrdered.rectangle_continuous
+#print axioms W9061591.WilsonOrdered.rectangle_character_moment
+#print axioms W9061591.WilsonOrdered.rectangle_character_vanishes
