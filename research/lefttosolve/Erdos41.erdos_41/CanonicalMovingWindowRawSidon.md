@@ -1,0 +1,29 @@
+# Moving-window normalization with a Sidon union of raw coordinates
+
+Let A be an infinite integer B₃ set. Write M(H) for the largest number of its sites in any interval of diameter H. Assume that M(H) ≥ c H^(1/3) for every sufficiently large integer H, with a fixed c>0. This assumption allows the dense windows to move arbitrarily far. The construction below produces a raw Sidon row with a uniform cubic bound at every rank, before any tags are assigned. The question whether tags can also enforce B₃ at bounded cubic cost remains open.
+
+## Choice of origins, bands and spacing
+
+Take a sufficiently large fixed integer R depending on c and H_i=R^i, starting at a sufficiently large i. In a width-H_i window meeting the assumed lower bound, exclude all previously chosen source sites and origins. For an interval of diameter h with m sites, the distinct sums of unordered triples give m³/6 ≤ binom(m+2,3) ≤ 3h+1. The total number of previously chosen sites, even if all were kept, is therefore O(H_i^(1/3)/(R^(1/3)−1)). Choose R large enough that at least cH_i^(1/3)/2 sites remain. Use their actual least site o_i as origin and measure d=a−o_i. Keep the origin reserved; it never serves as a live site, including at later stages.
+
+Choose δ>0 sufficiently small in terms of c. Removing d≤δH_i costs at most (18δH_i+6)^(1/3) sites. Split [δH_i,H_i] into a bounded number of intervals of multiplicative ratio ≤13/12. Some interval [l_i,13l_i/12] contains ≥c' H_i^(1/3) remaining sites, with δH_i≤l_i≤H_i. Choose R also so that 3/R<δ/2. This choice is compatible with all previous requirements because δ and the resulting number of intervals can be fixed from c prior to choosing R.
+
+For completeness, moving richness bounds the number G(S) of distinct positive native differences ≤S by O_c(S^(2/3)). Select m≥c S^(1/3) anchors x from a single interval of diameter S. For each d=b−a in (0,S] choose its unique ordered representation. At least m−1 anchors have x≠a. The values x+b−a lie in an interval with at most 2S+1 integer sites and each has multiplicity at most two: B₃ applied after cross addition recovers the negative entry a and the unordered positive pair {x,b}. Thus (m−1)G(S)≤2(2S+1). Across all sites within the chosen band, pairs closer than η√H_i have distinct old differences by Sidon. Delete one endpoint from each such pair. Choosing η small in terms of c' leaves ≥c' H_i^(1/3)/2 live sites in every band, with spacing ≥η√H_i.
+
+Write D_i for these final positive coordinates. Their origins and all corresponding old live sites are globally distinct. The D_i lie in strictly ordered intervals and their union D has d_n≤C n³ in increasing enumeration, with C depending on c and the finite startup. Indeed at the start of stage i, the previous stage alone supplies ≫_c H_(i−1)^(1/3) sites and the new values are ≤R H_(i−1).
+
+## Why the raw union is Sidon
+
+In any additive equality with at most three summands per side the multiplicity of the largest participating block index j agrees on both sides. A multiplicity change costs at least l_j; replacing entries by l_j perturbs the signed total of this block by at most 3l_j/12, while all smaller-block entries produce signed difference of magnitude at most 3H_j/R. The sum of these two error bounds is strictly less than l_j.
+
+Consider a two-sum equality in D, allowing repetitions. If both sides use the same multiset of block indices, restore the corresponding origins to reduce to B₂ in A. Global disjointness of source sets then identifies the original raw pair. Otherwise, after cancelling common block indices, exactly one occurrence is unmatched on each side, from different blocks u and v. Add a zero from the reserved origin of v on the left, and from u on the right. The resulting three-term representations have identical block-index multisets, so restoring their origins reduces to a triple equality in A. Its multisets cannot be equal: the reserved vertex o_v now occurs on precisely one side, and is distinct from every live vertex and from o_u. This excludes the remaining case. The argument requires the origins to be genuine source sites and uses no artificial translation markers.
+
+## Remaining constraints on arbitrary injective block tags
+
+Give block i any injective scalar tag t_i in an abelian group, and test equality both of ordinary integer raw sums and of the tag sums. In any nontrivial tagged triple equality, cancelling identical live sites is impossible by the raw Sidon result. Cancelling common *block indices* cannot leave no indices (restore the origins and apply B₃), or one index on each side (tag injectivity). It must leave exactly two indices on each side, and exactly one matched index j, the common largest block. In particular j occurs precisely once on each side, with two different live sites. Repetitions among the two lower indices of one side are allowed. Write k for the largest remaining index. Then
+
+    k < j ≤ 2k + 2 log_R(2/η).
+
+Indeed the upper difference in stage j is at least η R^(j/2), while the absolute difference of the two lower pair sums is at most 2R^k. For any fixed comparison of the two lower raw site multisets, its signed difference specifies at most one ordered pair of genuine old sites in the whole source A by B₂. As both top entries have origin o_j, this uniquely determines the top pair, and hence its block when present. The bound on j is the finite range from the separated-block construction, now valid with the same leading factor 2 for blocks centered at actual old origins.
+
+The row D itself may have nontrivial three-sum collisions. The proof controls the residual constraints after an injective tag is decodable; it does not bound the cost of such tags. The earlier arbitrary-placement singleton cliques use offsets which this construction avoids.
