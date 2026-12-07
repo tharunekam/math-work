@@ -8,7 +8,29 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
+  original-degree-69:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/verification/polynomial-47752557703
+      - name: Check all original source, object, command and axiom receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          evidence=research/math-fleet/workers/w843/verification/polynomial-47752557703
+          python3 "$evidence/recover.py" "$evidence/original.json" recovered
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-w843-degree69-${{ github.sha }}
+          path: recovered/
+          if-no-files-found: warn
+          retention-days: 30
   canonical:
     runs-on: windows-2025
     timeout-minutes: 120

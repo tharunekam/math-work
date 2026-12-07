@@ -1,0 +1,49 @@
+name: W843 exact integer residue obstructions at the prime cutoff 149
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-cutoff149.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 0, last: 87}
+          - {first: 87, last: 173}
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite139/plan-seven.mjs
+            /research/math-fleet/workers/w843/finite149/
+      - name: Regenerate both phase maps and verify the published lower witness
+        run: node research/math-fleet/workers/w843/finite149/replay.mjs
+      - name: Install the numerical proposal solver
+        run: |
+          python3 -m venv .solver
+          .solver/bin/python -m pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3
+      - name: Search the assigned phases and save completed certificates
+        working-directory: research/math-fleet/workers/w843/finite149
+        run: |
+          "$GITHUB_WORKSPACE/.solver/bin/python" solve.py plan-eleven.json "$GITHUB_WORKSPACE/results" --start ${{ matrix.first }} --stop ${{ matrix.last }} --seconds 4020
+      - name: Verify every completed tree with exact independent integer arithmetic
+        run: node research/math-fleet/workers/w843/finite149/replay.mjs results results/verified.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-cutoff149-${{ matrix.first }}-${{ matrix.last }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

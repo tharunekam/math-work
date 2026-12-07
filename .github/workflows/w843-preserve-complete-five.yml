@@ -1,0 +1,33 @@
+name: Preserve the five accepted stock proofs and their original archive
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-preserve-complete-five.yml'
+      - 'research/math-fleet/workers/w843/verification/preserve-complete-five/preserve.py'
+permissions:
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-slim
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/verification/preserve-complete-five
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: research/math-fleet/w843
+          sparse-checkout: research/math-fleet/workers/w843/verification/stock-five-47758375820
+      - name: Validate all five raw verdicts and preserve the complete original ZIP
+        run: python3 -I harness/research/math-fleet/workers/w843/verification/preserve-complete-five/preserve.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-five-accepted-original-${{ github.run_id }}
+          path: result/
+          if-no-files-found: warn
