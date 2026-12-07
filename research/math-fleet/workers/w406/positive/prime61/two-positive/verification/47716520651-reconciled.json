@@ -1,0 +1,104 @@
+{
+  "format": "historical-stock-rejection-reconciled-v1",
+  "observed_utc": "2026-12-07T06:34:11.989Z",
+  "workflow_run": 47716520651,
+  "job": 146293977951,
+  "started_at": "2026-12-07T06:10:34Z",
+  "completed_at": "2026-12-07T06:26:01Z",
+  "target": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+  "source_commit": "07b1c1e025d5598d96a429ea9c955fe6eb78fb32",
+  "source_blob": "5a75794528c7f4360d3334240f3cd6e61bbc1514",
+  "source_sha256": "c6d09293ee6787abb8338c87f718e028396f199c001b6031262176aa7e78a16d",
+  "source_bytes": 483929,
+  "stock_verdict": "rejected",
+  "stock_reason": "does not compile",
+  "command": {
+    "cwd": "/home/runner/work/math-work/math-work/canonical",
+    "argv": [
+      "bash",
+      "tools/batch_check.sh",
+      "commit",
+      "/home/runner/work/math-work/math-work/batch/target",
+      "w406-private-prime103-two",
+      "69cb33e55df38a924c5321fddaab96f1ddaa3b3e"
+    ],
+    "env": {
+      "WS": "/home/runner/work/math-work/math-work/canonical",
+      "BC": "/home/runner/work/math-work/math-work/batch",
+      "OMA_FC": "/home/runner/work/math-work/math-work/formal",
+      "ELAN_HOME": "/home/runner/work/math-work/math-work/elan",
+      "CHECK_MEM": "6G"
+    },
+    "scope": "Unchanged canonical commit-mode sandbox with its ordinary per-file check limits."
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "stock_timings": "check times: lintread=0.00 prepare=1.23 stage=0.56 build=77.59 lean=7.53 audit=0.06 total=86.96",
+  "raw_receipt": {
+    "path": "research/math-fleet/workers/w406/positive/bounded/verification/47716520651-1-prime103-two.json",
+    "blob": "bd1d4ac1f76a56e7591e190c425e0c71d9220c5b",
+    "sha256": "c457501b2fca8fe88c11b42f9bc323127d6fc724d29c8914070e890fa6439d6b"
+  },
+  "original_artifact": {
+    "id": 16035795852,
+    "node_id": "MDg6QXJ0aWZhY3QxNjAzNTc5NTg1Mg==",
+    "name": "w406-bounded-prime103-two-47716520651-1",
+    "size_in_bytes": 84062,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16035795852",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16035795852/zip",
+    "expired": false,
+    "digest": "sha256:efcc47d8ae5bbfb1bc2edccb268ae0fb37d523e56f075df98d2f02773ab5cfdd",
+    "created_at": "2026-12-07T06:25:58Z",
+    "updated_at": "2026-12-07T06:25:58Z",
+    "expires_at": "2027-03-06T23:29:41Z",
+    "workflow_run": {
+      "id": 47716520651,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w406",
+      "head_sha": "07b1c1e025d5598d96a429ea9c955fe6eb78fb32"
+    }
+  },
+  "original_workflow_log_sha256": "805b10dfc0546c26a4b2ff4b5df812600a5caeae772e1c3edae556035eea7652",
+  "diagnostic_limit": "The original stock verdict retains its last6000 diagnostic characters. Its first error line is outside the retained suffix.",
+  "concrete_source_defect": {
+    "line": 463,
+    "issue": "One unmatched opening parenthesis in the local finite-filter declaration.",
+    "delimiter_check": {
+      "old": {
+        "ok": false,
+        "unclosed": [
+          {
+            "ch": "(",
+            "line": 463
+          }
+        ],
+        "comment": 0,
+        "string": false
+      },
+      "current": {
+        "ok": true,
+        "unclosed": [],
+        "comment": 0,
+        "string": false
+      },
+      "template": {
+        "ok": true,
+        "unclosed": [],
+        "comment": 0,
+        "string": false
+      }
+    }
+  },
+  "existing_repair": {
+    "commit": "ccf8be230f3b75b6ee61488dcd73d154cbe59fa4",
+    "blob": "3330b15155aad57666b5d7bdf699cbbcc6086e59",
+    "sha256": "a0a8c0b463bce259ae3a9e5f31f08eafd0719fa660472246e40c1842857f2afe",
+    "bytes": 483928,
+    "change": "Remove exactly one leading parenthesis. The corrected template is already committed.",
+    "native_run": 47718301143,
+    "native_job": 146299709863,
+    "last_observed_status": "queued",
+    "independent_review": "kernel_results confirmed the balanced Finset.product/filter/card nesting and pointwise-decider projections against the exact corrected blob."
+  },
+  "followthrough": "The existing corrected native checker remains the next verification. Original rejection and source identities are retained."
+}
