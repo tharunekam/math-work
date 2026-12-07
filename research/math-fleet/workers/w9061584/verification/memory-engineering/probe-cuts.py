@@ -65,13 +65,10 @@ def main():
                 source = Path(tmp) / "CutProbe.lean"
                 timings = Path(tmp) / "time.txt"
                 source.write_text(probe(method, idx, table))
-                command = ["/usr/bin/time", "-o", str(timings), "-f", "%e %U %S %M", args.lean,
+                command = ["/usr/bin/time", "-o", str(timings), "-f", "%e %U %S %M",
+                           "timeout", "--kill-after=5s", str(args.timeout), args.lean,
                            "-j1", "-M", str(args.cap_mb), str(source)]
-                try:
-                    run = subprocess.run(command, cwd=directory, text=True, capture_output=True, timeout=args.timeout)
-                except subprocess.TimeoutExpired:
-                    print(json.dumps({"method": method, "stage": idx, "timeout_seconds": args.timeout}), flush=True)
-                    continue
+                run = subprocess.run(command, cwd=directory, text=True, capture_output=True)
                 timing = timings.read_text().splitlines()[-1].split()
                 elapsed, user, system = map(float, timing[:3])
                 print(json.dumps({"method": method, "stage": idx, "exit": run.returncode,
