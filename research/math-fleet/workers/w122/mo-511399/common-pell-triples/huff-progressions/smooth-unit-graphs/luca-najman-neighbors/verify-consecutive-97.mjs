@@ -309,7 +309,10 @@ function project(){
     assert.deepEqual(boundedCoefficientSearch(p.pools,100000000000000n,5,completeRoots,1000000000000n),receipt.aboveTrillion);
     console.log(JSON.stringify({pairs:p.pools.length,regular:receipt.regular.models.filter(m=>m.xs.length>=4),bounded:receipt.bounded.models}));
 }
+export {boundedCoefficientSearch, completeRoots, heightFactors, certifyInputFactors};
+if(process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1])===fileURLToPath(import.meta.url)) {
 const mode=process.argv[2]??'--all';
 if(mode==='--all'||mode==='--source')source();
 if(mode==='--all'||mode==='--projection')project();
 if(!['--all','--source','--projection'].includes(mode))throw Error('use --all, --source, or --projection');
+}
