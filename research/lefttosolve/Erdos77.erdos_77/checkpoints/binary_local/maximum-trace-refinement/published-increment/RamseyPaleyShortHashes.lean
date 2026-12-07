@@ -41,5 +41,23 @@ theorem small (n : Nat) (short : hashRows n < 5) :
       rw [data] at h
       exact Fin.ext (congrArg (fun v : Fin 5 => v.val) (cancel _ _ _ h))
 
+/-- Plugging the finite first-moment existence theorem into the small-row case
+supplies an injective four-list encoder at every natural word-pair length. -/
+theorem all_of_first_moment
+    (existence : ∀ m n : Nat, m^5*601^n<625^n →
+      ∃ H : Fin m → Fin n → Fin 5, FivePerfect H) (n : Nat) :
+    ∃ H : Fin (hashRows n) → Fin n → Fin 5,
+      FivePerfect H ∧ Function.Injective (encode H) := by
+  by_cases big : 5≤hashRows n
+  · have pos : n≠0 := by
+      intro hz
+      subst n
+      exact (by decide : ¬5≤hashRows 0) big
+    obtain ⟨H,hH⟩ := existence _ _ (sample_count_small pos)
+    exact ⟨H,hH,encode_injective big H hH⟩
+  · exact small n (by omega)
+
 end Erdos77PaleyShortHashes
 #print axioms Erdos77PaleyShortHashes.small
+
+#print axioms Erdos77PaleyShortHashes.all_of_first_moment
