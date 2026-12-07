@@ -1,0 +1,7 @@
+function scan(){
+const norm=([x,y])=>x*x+y*y, mul=([x,y],[u,v])=>[x*u-y*v,x*v+y*u];
+const make=(w,h,r,split)=>{let A=[],B=[];for(let x=0;x<w;x++)for(let y=0;y<h;y++)((split==="checker"?(x+y)%2:x>=w/2)?B:A).push([x,y]);let ds=new Map();for(let u of A)for(let v of B){let d=[u[0]-v[0],u[1]-v[1]];ds.set(d.join(","),d)}let labels=[];for(let d of ds.values())for(let t=1-r;t<r;t++)labels.push([d,t]);return {A,B,labels,n:A.length*r,r,w,h,split}};
+const coef=(a,b,D,d,t)=>{let [X,Y]=mul(a,d),[x,y]=mul(b,d);Y+=t;return [X*X+Y*Y+D*(x*x+y*y),2*(X*x+Y*y)]};
+let out=[],tests=0,totalLabels=0;for(let [w,h,r] of [[2,2,2],[4,2,3],[4,4,4],[6,4,6],[8,4,3]])for(let split of ["checker","vertical"]){let {A,B,labels,n}=make(w,h,r,split);let generic=new Set(labels.map(([d,t])=>[norm(d),t*d[0],t*d[1],t*t].join(","))).size,min=Infinity,nonparallel=Infinity,first=null,firstNonparallel=null,configs=0,improved=0;for(let D of [2,3,5])for(let ax=-2;ax<=2;ax++)for(let ay=-2;ay<=2;ay++)for(let bx=-2;bx<=2;bx++)for(let by=-2;by<=2;by++){if(!bx&&!by)continue;let a=[ax,ay],b=[bx,by],s=new Set(labels.map(([d,t])=>coef(a,b,D,d,t).join(",")));configs++;totalLabels+=labels.length;if(s.size<generic)improved++;if(s.size<min){min=s.size;first={D,a,b}}if(ax*by!==ay*bx&&s.size<nonparallel){nonparallel=s.size;firstNonparallel={D,a,b}}}tests+=configs;out.push({w,h,r,split,n,labels:labels.length,generic,min,first,nonparallel,firstNonparallel,configs,improved});}return {tests,totalLabels,scopes:out}
+}
+console.log(JSON.stringify(scan(),null,2));
