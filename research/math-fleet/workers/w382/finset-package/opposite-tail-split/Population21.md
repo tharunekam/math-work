@@ -1,0 +1,31 @@
+# An induced-capacity proof for a 21-point half
+
+A four-term-progression-free set on 90 consecutive sites with exactly 21 points among the first 45 has at most 19 among the final 45. Reflection gives the registered implication R2.H1. At the complete interval, the larger half has at most 24 points. The respective opposite bounds for larger-half populations 21, 22, 23 and 24 are 19, 18, 17 and 16. A larger half of at most 20 already bounds the total by 40.
+
+The W382 owner previously completed the native 21-point computation in eight independent ranges, checking 2,892,294 joint candidates, and preserved a separate audit. The original universal kernel catalogue and its existing replay work belong to that earlier proof line. This certificate gives a different decomposition with small final deletion trees and directly inspects every remaining physical board. [Earlier complete 21-point native record](https://github.com/tharunekam/math-work/blob/1b0ea7ae4099983e0e58055e548363080b1f5347/research/math-fleet/workers/w382/census/opposed20/shards/checker/total-0-4194304.json) · [Earlier independent audit](https://github.com/tharunekam/math-work/blob/1b0ea7ae4099983e0e58055e548363080b1f5347/research/math-fleet/workers/w382/census/opposed20/shards/checker/independent-complete-audit.json) · [Original universal kernel run](https://github.com/tharunekam/math-work/actions/runs/47705347330)
+
+Number the physical sites 0 through 89. First choose exactly 21 among 0 through 44. The even sites form a 23-site interval after rescaling, with capacity 14. The odd sites form a 22-site interval with capacity 13. The selected even population therefore runs from 8 through 14 inclusive. The two half-word algorithms compare their actual sorted output masks separately in each of 128 disjoint pieces. The pieces partition the shorter parity catalogue, ordered first by its lowest site. The independent generator checks the caps on both parities exhaustively and uses clique bounds instead of packed parity columns. [Half-word enumeration](Population22.md)
+
+For each generated half, split its opposite half at site 67. Before choosing near sites 45 through 66, delete each site which would already complete a progression with the fixed half. At a search state let U be the chosen near sites, Q the undecided near sites, and F the available far sites. If C denotes the exact induced capacity on 23 consecutive sites, every continuation has size at most |U|+C(Q)+C(F). Embed Q into the first 22 of those 23 sites. Discard the state whenever the upper bound is below 20. Evaluate C with two exact algorithms on all 8,388,608 masks. [Capacity recurrence and subset transform](OppositeWindow.md)
+
+Otherwise branch on the least site i in Q. Its exclusion child removes i from Q. Its inclusion child is rejected if U together with i already completes a near-only progression against the fixed left word. If a pair involving i and an undecided site suffices to complete such a progression, remove the partner from Q in this child. Every physical progression with exactly one far site becomes a prohibition on that far site as soon as its remaining near positions have been selected. Enforce those prohibitions on the inclusion child. Each operation follows from an explicit physical progression, so every free 20-point continuation remains represented. The packed selector tables accelerate this same rule: each row survives the intersection precisely when each required chunk of the fixed left mask or available near mask is present.
+
+At a surviving state with Q empty, a final free far subset needs at least 20−|U| points. If an active physical progression has two or three far sites in F, a free subset must miss at least one of them. Split by deleting each such site and bound the children by C. The independently implemented check lists every internally free far mask of exactly the needed size that is contained in F. For each resulting 90-site mask W it explicitly checks whether W, W shifted by d, by 2d and by 3d have a common bit, for some integer d=1,...,29. A larger free continuation would have a free subset of the checked size.
+
+The two catalogue generators agree word for word on all 8,281,508 halves. The independent graph search visits 55,054,396 nodes. The opposite search visits 299,913,536 near states. Its capacity bound leaves 25,927 terminal states on 16,358 different left halves. All close in 79,026 deletion-tree nodes of maximum depth 4. The separate physical checker reconstructs 50,644 full boards; each has a four-term progression.
+
+| Even sites | Odd sites | Left halves | Residual states | Physical boards |
+|---:|---:|---:|---:|---:|
+| 8 | 13 | 57,272 | 287 | 495 |
+| 9 | 12 | 713,163 | 2,724 | 5,183 |
+| 10 | 11 | 2,470,212 | 7,301 | 13,190 |
+| 11 | 10 | 3,209,141 | 9,227 | 18,595 |
+| 12 | 9 | 1,587,602 | 5,278 | 10,853 |
+| 13 | 8 | 238,544 | 1,041 | 2,218 |
+| 14 | 7 | 5,574 | 69 | 110 |
+
+All 4,096 counts of fixed low-12-bit prefixes also match the earlier original catalogue manifest. [Original 4,096-prefix source](https://github.com/tharunekam/math-work/blob/afaa22550b97ac63032f2a10f5b96afc83771980/research/math-fleet/workers/w382/census/population21-front12.tsv)
+
+The upper bound is attained. Taking site 1 as the least-significant bit, the decimal mask 791139472704641195504970989 has 40 points in [1,90]. It is the restriction of the earlier 41-point, 91-site witness 2029079511990021470404095213 to [1,90]. The verifier counts the selected sites and checks all 1,305 physical four-term progressions in the interval. Thus the extremal value on 90 sites is exactly 40. The W382 team's earlier 87-site 40-point construction also gives this lower bound. [Earlier 87-site construction and audit](https://github.com/tharunekam/math-work/commit/c3204a204d5960d83a1c55975f3466da73441c71)
+
+Run `node verify-21.cjs` in this directory. The verifier recomputes both left catalogues, their prefix counts, the full induced-capacity table, both residual checks, and all values in `capacity-21.json`. The other three numerical cases are documented in [Population22.md](Population22.md), [OppositeWindow.md](OppositeWindow.md) and [SharedExclusions.md](../coverage-r2-h3/SharedExclusions.md). This is an executable finite proof; the separately registered Lean submissions have their own checker verdicts.
