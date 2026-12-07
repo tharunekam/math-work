@@ -20,7 +20,7 @@ jobs:
       - name: Read the pinned sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a71402a5778e240ab0140a809d17aa826bdd4a87
+          ref: e4253c5686d2b242ba4480ba9deaeacc906c2775
           path: evidence
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
@@ -39,12 +39,12 @@ jobs:
           $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           & "$native\lean.exe" --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Elaborate the three pure Lean files and audit actual axiom reports
+      - name: Elaborate the four pure Lean files and audit actual axiom reports
         shell: pwsh
         working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite
         run: |
           $env:LEAN_PATH = (Get-Location).Path
-          foreach ($name in @("AffineGramCore","AffineGramPullback","AffineSpectralFrame")) {
+          foreach ($name in @("AffineGramCore","AffineGramPullback","AffineSpectralFrame","CircleComparisonDet")) {
             Write-Host "SOURCE $name $((Get-FileHash -Algorithm SHA256 "$name.lean").Hash.ToLower())"
             Write-Host "COMMAND lean.exe -j1 -o $name.olean $name.lean"
             $raw = & lean.exe -j1 -o "$name.olean" "$name.lean" 2>&1
