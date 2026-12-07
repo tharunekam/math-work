@@ -40,9 +40,6 @@ private abbrev edgeCase (l b c D : ℕ) (X : Finset ℕ) (z k j : ℕ) (U : Fins
   let y:=entry k j U
   1 ≤ k → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →
     family l y (c-j) (D*2^k) (insert y (X \\ U))
-private def protect (p : Prop) (d : Decidable p)
-    (h : PLift p := by constructor; exact @of_decide_eq_true p d (by decide +kernel)) :
-    PLift p := h
 """
 old=s[s.index('set_option maxRecDepth 32768 in'):s.index('theorem witness')]
 start='set_option maxRecDepth 32768 in\nset_option maxHeartbeats 10000000 in\nprivate noncomputable def checkedAt'
@@ -73,7 +70,7 @@ for ix,oldblock in enumerate(blocks):
             for j in range(domj):
                 idx=(f'{ix}_{kind}_{k}_{j}');args=(f'{fun} {j}' if kind=='special' else f'{fun} {k} {j}')
                 sig=f'slice {xs} ({args}) (fun _ => inferInstance)'
-                out.append(f'private noncomputable def cert{idx} := protect ({sig}) inferInstance\n')
+                out.append(f'private noncomputable def cert{idx} : PLift ({sig}) := ⟨by decide +kernel⟩\n')
                 cells.append(f'(ofSlice {xs} ({args}) (fun _ => inferInstance) cert{idx}.down)')
             matrix.append(allfin(cells))
         result=matrix[0] if kind=='special' else allfin(matrix)
