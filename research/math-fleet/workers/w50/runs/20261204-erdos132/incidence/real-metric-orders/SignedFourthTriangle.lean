@@ -6,7 +6,7 @@ open SignedCanonical SignedKrullLevel
 
 /-- A sixth-root equilateral ratio can reduce to a fourth root only as
 minus one, and then the residue has characteristic three. -/
-theorem local {k : Type*} [Field k] (x : k) (triangle : x^2-x+1=0) (fourth : x^4=1) :
+theorem phase_fourth {k : Type*} [Field k] (x : k) (triangle : x^2-x+1=0) (fourth : x^4=1) :
     x= -1 ∧ (3:k)=0 := by
   have cube : x^3= -1 := by linear_combination (x+1)*triangle
   have neg : x= -1 := by linear_combination x*cube-fourth
@@ -36,7 +36,7 @@ theorem actual {G : Type*} [LinearOrderedCommGroupWithZero G] (v : Valuation ℂ
     apply Subtype.ext
     change (u:ℂ)^2-(u:ℂ)+1=0
     exact SignedEquilateral.ratio_quadratic (u:ℂ) X Y nz link eq eq'
-  apply local _ _ fourth
+  apply phase_fourth _ _ fourth
   simpa only [map_pow,map_sub,map_add,map_one,map_zero] using congrArg (red v) integral
 
 theorem no_equilateral {G : Type*} [LinearOrderedCommGroupWithZero G] (v : Valuation ℂ G)
@@ -50,6 +50,6 @@ theorem no_equilateral {G : Type*} [LinearOrderedCommGroupWithZero G] (v : Valua
   exact other (actual v o a b sep oa ab u link root).2
 
 end Erdos132.FourthRootTriangle
-#print axioms Erdos132.FourthRootTriangle.local
+#print axioms Erdos132.FourthRootTriangle.phase_fourth
 #print axioms Erdos132.FourthRootTriangle.actual
 #print axioms Erdos132.FourthRootTriangle.no_equilateral
