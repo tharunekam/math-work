@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T20:44:00Z",
+  "updated_at": "2026-12-07T20:51:00Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -1562,7 +1562,7 @@
     "receipt": "arithmetic/column-block-capacity/order22/receipt.json",
     "strict": "51090942171709439999"
   },
-  "next_action": "Resolve the 30 remaining even energies 24 through 82 at order 46. Orders 30 through 46 remain open in the all-orders Lean problem.",
+  "next_action": "Resolve the 28 remaining even energies 26 through 80 at order 46. Orders 30 through 46 remain open in the registered all-orders Lean problem.",
   "signed_natural_minors": {
     "proof": "research-notes/asymptotic/natural-omitted-signed-quadratic.md",
     "calibration": "research-notes/asymptotic/natural-omitted-signed-200-219.json",
@@ -3725,7 +3725,16 @@
         "permutations": 243908,
         "strictPlanes": 2354
       },
-      "replayRun": 47906927324
+      "replayRun": 47906927324,
+      "independentFinalThree": {
+        "terminalWords": 46711,
+        "originalGibbsMatrices": 299,
+        "angularCells": 219,
+        "strictAngular": 87,
+        "disjointAngular": 10,
+        "graphRequired": 122,
+        "archive": "d1ebd7452b2710172d1336405eebf9904ca3cbbe"
+      }
     }
   },
   "energyPolynomial": {
@@ -3774,13 +3783,12 @@
       "verificationBoundary": "The order-specific variance maximum is 711643. Before using an even-order finite graph, extend the inherited 700000 price-grid endpoint to cover that value. High-energy certificate uses a separate complete range."
     },
     "finiteFrontier": {
-      "directory": "research-notes/asymptotic/order46-through22-from84",
+      "directory": "research-notes/asymptotic/order46-and-independent-order47/",
       "tree": "10addd427969aad694a2db9379b8fc8d892c0573",
       "correctedVarianceEndpoint": 711643,
-      "closedPositiveEvenThrough": 22,
-      "closedAllEvenFrom": 84,
+      "closedPositiveEvenThrough": 24,
+      "closedAllEvenFrom": 82,
       "openEven": [
-        24,
         26,
         28,
         30,
@@ -3808,8 +3816,7 @@
         74,
         76,
         78,
-        80,
-        82
+        80
       ],
       "highAnalyticFrom": 112,
       "positiveEnergy": "Squared band displacements",
@@ -3823,21 +3830,30 @@
       "n18OriginalTerminals": 3,
       "n18Minimum": 5462904,
       "previousDirectory": "research-notes/asymptotic/order46-through18-and-from90",
-      "archives": {
-        "inventory": {
-          "commit": "771ca002eae1973127561c300b967cb7584f1e92",
-          "tree": "cab3a88a1b75aad9dd9d2e12ccab68d4fc23feda"
+      "archives": [
+        {
+          "name": "Order-46 energies through 24 and from 82",
+          "tree": "23dc73b564b1bbdc17fbaea694a4953ebf892bae",
+          "commit": "4bc7cbf35c099edf81cfb454bb35dd375c64e7e1"
         },
-        "energy84": {
-          "commit": "cdab64e93208232bf6706c41245b6dd3ebd3a7cc",
-          "tree": "8a567d27e7af5da2b1e6190bdb626ff77200b7ba"
+        {
+          "name": "Order-47 original matrix, angular and terminal replay",
+          "tree": "85e5c78ef8c04cfe0b3fb8e1515185b7aa81c6c0",
+          "commit": "d1ebd7452b2710172d1336405eebf9904ca3cbbe"
         },
-        "fourSectors": {
-          "commit": "57408fa8008422466065f0841955a13a6ca8fd1f",
-          "tree": "3f3d8078e90d6b0a91a224d461a1e1f2665807c2"
+        {
+          "name": "Order-46 energy 36 upper variance tail",
+          "tree": "379072e46b9cb210e5e9c50d8d6891d9895fa061",
+          "commit": "2dffab9ee3c488ebd7f4aebb920cc5ddf5a28156"
+        },
+        {
+          "name": "Order-46 energy 36 middle variance slice with first label 5",
+          "tree": "22ee715105847a2d89d0adf7dfdce824eb7e9c60",
+          "commit": "3f80b0b23d2b892f9357eb70b41610a691e023e8"
         }
-      },
-      "energy84Minimum": 11957725
+      ],
+      "energy84Minimum": 11957725,
+      "openPermutations": "509354065864468761"
     },
     "L36": {
       "directory": "research-notes/asymptotic/order46-energy36-original-grid",
@@ -3876,6 +3892,21 @@
         ],
         "denominator": 1000000,
         "fullReplay": "node run.js --full-inputs"
+      },
+      "remainingPossibleInterval": {
+        "lowerInclusive": 206741,
+        "upperExclusive": 690000,
+        "denominator": 1000000,
+        "archive": "2dffab9ee3c488ebd7f4aebb920cc5ddf5a28156"
+      },
+      "extraStrictSlice": {
+        "firstLabel": 5,
+        "variance": [
+          460000,
+          462500
+        ],
+        "denominator": 1000000,
+        "archive": "3f80b0b23d2b892f9357eb70b41610a691e023e8"
       }
     },
     "additionalOriginalEnergyCases": {
