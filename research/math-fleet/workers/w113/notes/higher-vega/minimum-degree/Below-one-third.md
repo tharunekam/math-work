@@ -5,7 +5,7 @@
                 D(G)=\frac1{n^2}\sum_{v\in V(G)}
                               (n/3-\deg_G(v))_+ \ \le\ \kappa
 \]
-contains \(\lfloor n/2\rfloor\) vertices spanning at most \(n^2/50\) edges. In particular the conjectured constant holds throughout a fixed interval \(\delta(G)\ge(1/3-\kappa)n\), and it holds for all sufficiently large graphs with \(\delta(G)\ge\lfloor n/3\rfloor\). The first assertion permits vertices of degree zero and controls the integral of the *positive part* of the shortfall. The constant \(\kappa\) obtained below is existential.
+contains \(\lfloor n/2\rfloor\) vertices spanning at most \(n^2/50\) edges. In particular the conjectured constant holds throughout a fixed interval \(\delta(G)\ge(1/3-\kappa)n\), and it holds for all sufficiently large graphs with \(\delta(G)\ge\lfloor n/3\rfloor\). Equality under the mean-shortfall hypothesis itself holds precisely for balanced complete five-cycle blow-ups with even part sizes. Indeed the [degree-free sharp local-density theorem](Mean-shortfall-local-density.md) proves the stronger sharp profile, unique equality and quantitative stability for every \( |q-1/2|\le1/12500\), possibly decreasing the same absolute constant. An [independent disturbed-matching proof](Mean-deficiency-equality.md) also gives the equality statement at one half. The first assertion permits vertices of degree zero and controls the integral of the *positive part* of the shortfall. The constant \(\kappa\) obtained below is existential.
 
 There is also a uniform inverse statement. Write \(\beta\) for the minimum normalized unordered edge mass of a fractional half. For every \(0\le b<1/100000\) and \(\tau>0\) there is \(\eta(b,\tau)>0\) such that
 \[
