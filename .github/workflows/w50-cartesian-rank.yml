@@ -1,0 +1,137 @@
+name: Check rare-distance multiplicities in incomplete Cartesian products
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-cartesian-rank.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CartesianRank.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-cartesian-rank
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - name: Read the Cartesian product source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CartesianRank.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/check-cartesian-ranks.mjs
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/cartesian-upper-rank-replay.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Read the exact official statement and reduction chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 18dcc64c89eaed963cd5cda9ae411e51806e4fd5
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R2.lean
+          persist-credentials: false
+      - name: Reproduce the exact finite comparisons before compiling
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p formal/receipts
+          node evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/check-cartesian-ranks.mjs > formal/receipts/grid-replay.json
+          python3 - <<'PY'
+          import json, pathlib
+          expected = json.loads(pathlib.Path('evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/cartesian-upper-rank-replay.json').read_text())['results']
+          actual = json.loads(pathlib.Path('formal/receipts/grid-replay.json').read_text())
+          assert expected == actual
+          print('Exact Cartesian histograms and all rank comparisons reproduced.')
+          PY
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$RUNNER_TEMP/lean-version.txt"
+      - name: Restore the exact source import closures
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the published rank input and the Cartesian product theorems
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p OMAStatements OMAReductions receipts
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          cp ../upstream/reductions/erdos-132.R2.lean OMAReductions/R_erdos_132_R2.lean
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CartesianRank.lean .
+          git -C ../upstream rev-parse HEAD | tee receipts/upstream.txt
+          git -C ../evidence rev-parse HEAD | tee receipts/worker.txt
+          cp "$RUNNER_TEMP/lean-version.txt" receipts/
+          cat > check-cartesian.sh <<'BASH'
+          set -euo pipefail
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          for name in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 CartesianRank; do
+            sha256sum "$name.lean"
+            echo "lean -o $name.olean $name.lean"
+            lean -o "$name.olean" "$name.lean"
+            echo "PASS $name"
+          done
+          BASH
+          lake env bash check-cartesian.sh 2>&1 | tee receipts/check.log
+          cat > declarations.txt <<'DECLARATIONS'
+          #print axioms Erdos132.CartesianRank.farther_to_left
+          #print axioms Erdos132.CartesianRank.row_card_le_upper_rank
+          #print axioms Erdos132.CartesianRank.multiplicity_of_coordinate_cover
+          #print axioms Erdos132.CartesianRank.multiplicity_le_of_vacancies
+          #print axioms Erdos132.CartesianRank.k_rare_of_vacancies
+          #print axioms Erdos132.CartesianRank.bounded_vacancies_diverge
+          #print axioms Erdos132.CartesianRank.rank_budget_of_moves
+          #print axioms Erdos132.CartesianRank.Deficits.complete_product_rank
+          #print axioms Erdos132.CartesianRank.ambient_complete_product_rank
+          DECLARATIONS
+          { echo 'import CartesianRank'; cat declarations.txt; } > GridAxioms.lean
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean GridAxioms.lean' 2>&1 | tee receipts/axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          wanted = [x.split()[-1] for x in pathlib.Path('declarations.txt').read_text().splitlines()]
+          assert 'Erdos132.CartesianRank.bounded_vacancies_diverge' in wanted
+          log = pathlib.Path('receipts/axioms.txt').read_text()
+          for name in wanted:
+              result = re.search(re.escape("'" + name + "'") + r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log, re.S)
+              assert result is not None, (name, log)
+              used = {x.strip() for x in (result[1] or '').split(',') if x.strip()}
+              assert used <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, used)
+          print('Checked all public theorem dependencies:', *wanted)
+          PY
+          echo 'Exit status 0' | tee receipts/status.txt
+      - name: Save checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cartesian-rank-verification
+          path: formal/receipts/
+          if-no-files-found: warn
