@@ -1,5 +1,6 @@
 import TwelveTriangularMetric
 import TwelveTriangularTable
+import Mathlib.Tactic.NormNum
 
 namespace Erdos132.TwelveTriangular
 open Erdos132.PlanarGram (Plane sqDist)

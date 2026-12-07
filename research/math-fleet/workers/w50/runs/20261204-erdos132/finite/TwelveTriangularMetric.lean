@@ -1,4 +1,6 @@
 import PlanarGram
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 
 namespace Erdos132.TwelveTriangular.Metric
 open Erdos132.PlanarGram (Plane sqDist sqDist_coords)

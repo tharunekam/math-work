@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.Prod
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
 
 namespace Erdos132.TwelveTriangular
 abbrev Site := Fin 27
