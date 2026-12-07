@@ -29,7 +29,7 @@ private theorem gate (a b c : Bool) : ((a ^^ c)=(b ^^ c)) ↔ a=b := by
   cases a <;> cases b <;> cases c <;> decide
 
 private theorem stable (x : Orbit) (seed : Seed x) (law : Law x) (k t u : Nat)
-    (prefix : ∀ i,i<k → cell x i t=cell x i u) :
+    (lowerEq : ∀ i,i<k → cell x i t=cell x i u) :
     (cell x k (t+1)=cell x k (u+1)) ↔ cell x k t=cell x k u := by
   cases k with
   | zero => simp only [edge x seed law]
@@ -37,7 +37,7 @@ private theorem stable (x : Orbit) (seed : Seed x) (law : Law x) (k t u : Nat)
     cases k with
     | zero => rw [second x seed law,second x seed law]; simp
     | succ j =>
-      rw [step x law,step x law,prefix (j+1) (by omega),prefix j (by omega),gate]
+      rw [step x law,step x law,lowerEq (j+1) (by omega),lowerEq j (by omega),gate]
 
 private theorem minimal (P : Nat → Prop) (n : Nat) (h : ∃k,k≤n ∧ P k) :
     ∃j,j≤n ∧ P j ∧ ∀ i,i<j → ¬P i := by
@@ -52,7 +52,7 @@ private theorem minimal (P : Nat → Prop) (n : Nat) (h : ∃k,k≤n ∧ P k) :
     · obtain ⟨j,hj,hp,lo⟩:=ih earlier
       exact ⟨j,by omega,hp,lo⟩
     · obtain ⟨k,hk,hp⟩:=h
-      have e:k=n+1:=by by_contra bad; exact earlier ⟨k,by omega,hp⟩
+      have e:k=n+1:=by apply Classical.byContradiction; intro bad; exact earlier ⟨k,by omega,hp⟩
       exact ⟨n+1,by omega,e ▸ hp,fun i hi hh=>earlier ⟨i,by omega,hh⟩⟩
 
 /-- The least spatial discrepancy between two right-coordinate rows persists at every later tick. -/
@@ -82,11 +82,11 @@ theorem all_lags (x : Orbit) (seed : Seed x) (law : Law x) (p : Nat) (hp : 0<p) 
   let P (i : Nat):=cell x i p≠cell x i 0
   obtain ⟨j,hj,diff,lo⟩:=minimal P (2*p) ⟨2*p,Nat.le_refl _,by dsimp [P]; rw [yes,no]; decide⟩
   have low (i : Nat) (hi : i<j) : cell x i p=cell x i 0 := by
-    by_contra ne
+    apply Classical.byContradiction; intro ne
     exact lo i hi ne
   have pers:=persistence x seed law j p low
   have pos : 0<j := by
-    by_contra bad
+    apply Classical.byContradiction; intro bad
     have e:j=0:=by omega
     exact diff (by rw [e,edge x seed law,edge x seed law])
   refine ⟨j,pos,hj,?_,?_⟩

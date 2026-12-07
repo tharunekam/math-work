@@ -33,9 +33,10 @@ theorem signed (T h t k : Nat) :
     omega
 
 theorem bounded (T h t k : Nat) :
-    let tally := sum (fun i=>crossing (rowValue (T+16*i) h t) (pairs (T+16*i) h t)) k
+    let tally := sum (fun i=>crossing (rowValue (T+16*i) h t) (pairs (T+16*i) h t)) k;
     -1 ≤ tally ∧ tally ≤ 1 := by
-  change -1≤_ ∧ _≤1
+  dsimp only
+  
   rw [signed]
   cases rowValue (T+16*k) h t <;> cases rowValue T h t <;> decide
 

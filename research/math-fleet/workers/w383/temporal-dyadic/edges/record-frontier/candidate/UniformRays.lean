@@ -24,7 +24,7 @@ theorem increasing (x : Orbit) (seed : Seed x) (law : Law x) (r : Nat) :
     ray x seed law r < ray x seed law (r+1) := by
   let i:=ray x seed law r
   let j:=ray x seed law (r+1)
-  by_contra failure
+  apply Classical.byContradiction; intro failure
   have small : j≤i:=by dsimp [i,j]; omega
   have twice (t : Nat) : t+2^(r+1)=t+2^r+2^r := by rw [Nat.pow_succ]; omega
   have per (t : Nat) : cell x j (t+2^(r+1))=cell x j t := by

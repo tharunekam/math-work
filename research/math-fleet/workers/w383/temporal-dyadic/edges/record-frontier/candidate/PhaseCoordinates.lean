@@ -1,5 +1,6 @@
 prelude
 import Init.Omega
+import Init.Data.Int.Pow
 
 namespace Rule30PhaseCoordinates
 
@@ -85,7 +86,7 @@ theorem unique_phase (f : Nat → Nat → Bool) (anti : ∀i t,f i (t+2^i)= !f i
     have blocked : ¬(f r (origin+v)=pattern r ∧ f r (origin+(v+half))=pattern r) := by
       rw [switched]
       intro h
-      have impossible: !pattern r=pattern r := by simpa only [h.1] using h.2
+      have impossible: (!pattern r)=pattern r := by simpa only [h.1] using h.2
       cases p:pattern r <;> simp_all
     have tn:=ht.2 r (by omega)
     have nn:=hn.2 r (by omega)

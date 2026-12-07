@@ -31,7 +31,7 @@ theorem agreement (x : Orbit) (seed : Seed x) (law : Law x) (t n r k : Nat) :
     rw [expand,←Nat.add_assoc,a,multi _ _ twice]
   constructor
   · intro all
-    by_contra bad
+    apply Classical.byContradiction; intro bad
     have he:e<n:=by dsimp [e]; omega
     have same:=all e he
     rw [same] at d

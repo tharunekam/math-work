@@ -64,7 +64,8 @@ theorem enlarged (t : Nat) :
   have r4 : diag (physical 1) 4 = word 46260 :=
     funext fun s=>Rule30TrueRight.trace _ singleton (Rule30LeftSeed.physical_rule 1) s 4 (by decide)
   constructor
-  · change (total _ 53451 ^^ mask 53452 (pair (settled 53452) (settled 53453)) t)=_
+  · unfold left
+    rw [show 53452=53451+1 by decide, total.eq_2]
     rw [base.1,Bool.false_xor,funext left_inner,funext left_next_word,L]
   · change (total _ 3 ^^ mask 5 (pair (diag (physical 1) 3) (diag (physical 1) 4)) t)=_
     rw [base.2,Bool.false_xor,r3,r4,R]
