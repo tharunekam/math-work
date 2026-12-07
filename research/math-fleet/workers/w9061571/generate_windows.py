@@ -109,7 +109,7 @@ nums+=s[s.index('def clippedShift'):s.index('theorem clippedShift_sound')]
 nums+=s[s.index('def pairFold'):s.index('theorem pairFold_succ')]
 nums+=s[s.index('def EX'):s.index('/-! ### Soundness')]
 nums+=s[s.index('noncomputable def windowMask'):s.index('private theorem window_inv')]
-directory=D/'stock-local/packed-windows';directory.mkdir(exist_ok=True)
+directory=D/'stock-local/packed-windows';directory.mkdir(parents=True,exist_ok=True)
 basis=nums[:nums.index('def clippedShift')]+s[s.index('private theorem B_eq'):s.index('def clippedShift')]
 (directory/'basis.lean').write_text(basis.replace('ℕ','Nat'))
 for i in range(16):
