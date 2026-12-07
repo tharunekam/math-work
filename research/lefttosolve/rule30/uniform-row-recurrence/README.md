@@ -1,11 +1,21 @@
-# Rule 30 recurrence across a spatial row
+# Uniform spatial recurrence for Rule 30
 
-Start with arbitrary black and white cells on the integer line. Assume all cells strictly west of position zero are white and the cell at zero is black. The initial eastern half-line may be arbitrary. For every natural number s, let P = 2^s and H = 2s(P+1)+2. At every age h ≥ 4P(H+2), at least s of the H cells starting from the left-moving front −h are black. The statement, including its quantifiers and numerical constants, is proved in **LeadingCensus.lean**.
+Start with any nonempty finite black set on the integer line and evolve Rule 30. At time h let M count all black cells. Let F count those black cells whose own position was white at every earlier tick 0,…,h−1. For each integer s ≥ 90, put P = 2^s and H = 2s(P+1)+2. The checked result is
 
-**FrontExcision.lean** transfers the count to a black site preceded by a finite white gap. If only the first e frontier positions can see an earlier black site, the remaining census loses at most e black observations. **FirstArrival.lean** identifies the possible first black observations at time h inside an initially white gap. Each such site is h steps from an endpoint or is the midpoint, giving a bound of three per gap in **ArrivalTally.lean**.
+```
+h ≥ 4P(H+2)    ⇒    sF ≤ 60M.
+```
 
-**NearSum.lean** double counts explicit black observations forced by first arrivals. For each arrival which forces m+1 sites of specified parity, a black site receives at most two charges whenever 12m ≤ h. **FarGap.lean** bounds s times the number of arrivals in one sufficiently wide gap by twelve times the black population of the corresponding settled front.
+The threshold is at most 16(s+1)4^s. Consequently the fraction F/M is O(1/log h), uniformly over the size, shape and diameter of the initial black set. In the genuine singleton orbit, at age t look back h(t) ticks, with h(t) ≤ t. For every choice h(t) → ∞, the fraction of black cells in row t that were white throughout their preceding window tends to zero. The integer quantifiers of this limit are verified in **UniformHorizon.lean**. **UniformRowReturns.lean** proves the estimates for each individual finite row. The registered temporal frequency of the single center cell remains open.
 
-These results apply to the spatial population of complete terminal rows. The LeftToSolve single-seed center-frequency conjecture remains open. The worker continues the finite summation across gaps needed for the uniform recurrence estimate.
+**LocalRecurrence.lean** treats any infinite initial configuration. Across an interval of n sites it gives sF ≤ 60(M+4h+2), where both F and M count only those n sites. **PeriodicRecurrence.lean** removes the boundary term exactly when the starting row is spatially periodic. No temporal periodicity assumption enters that theorem.
 
-Run `python3 check.py` with the pinned Lean 4.33.1 binary on PATH. The script checks the exact sources, compiles the whole transitive project dependency closure in an empty object directory, and verifies each declaration's axiom output.
+## Proof
+
+For any initial row whose first black site is at position zero, at least s of the first H cells behind the left-moving front are black at age h. The eastern initial half is arbitrary. **LeadingPairs.lean** and **LeadingCensus.lean** prove this via finite prefix clocks and left-invertibility. **FrontExcision.lean** transfers the census to the right-hand endpoint of every sufficiently long initially white gap. Only the first few frontier cells can see an older site on the far side of that gap.
+
+The first arrivals in an initial white gap can lie at distance h from an endpoint or at the unique midpoint. **FirstArrival.lean** proves this directly from the two extreme light-cone propagation patterns, and **ArrivalTally.lean** bounds their number by three. In each short gap a persistent white cell latches its eastern neighbor black, forcing a row of black cells of one parity class. Each black cell can pay for at most two such arrivals. **NearSum.lean** checks the double count, **GapInduction.lean** sums the disjoint long-gap contributions, and **ExteriorReturns.lean** controls the two sites beyond the initial black endpoints.
+
+## Verification
+
+Run `python3 check.py` with the pinned Lean 4.33.1 binary on PATH. The checker includes all 41 project modules, compares their exact SHA-256 source digests, compiles in an empty object directory with warnings treated as errors, and verifies every axiom report. The 16 sources in this directory contribute 32 axiom audits.
