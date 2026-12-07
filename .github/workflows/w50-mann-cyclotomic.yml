@@ -3,7 +3,7 @@ on:
   push:
     branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
     paths:
-      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/MannBuckets.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/Mann*.lean'
       - '.github/workflows/w50-mann-cyclotomic.yml'
   workflow_dispatch:
 permissions:
@@ -56,18 +56,23 @@ jobs:
         run: |
           set -euo pipefail
           lean --version | tee version.txt
-          sha256sum MannBuckets.lean | tee source-sha256.txt
-          lean -j1 -o MannBuckets.olean MannBuckets.lean > kernel.log 2>&1 || { cat kernel.log; exit 1; }
-          cat kernel.log
-          grep -F "Erdos132.Mann.residues_equal" kernel.log
-          if grep -E "sorryAx|warning:|error:" kernel.log; then exit 1; fi
-          sha256sum MannBuckets.olean > object-sha256.txt
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          sha256sum Mann*.lean | tee source-sha256.txt
+          : > kernel.log
+          for M in MannBuckets MannDegree MannConductor MannShort; do
+            lean -j1 -o "$M.olean" "$M.lean" > "$M.log" 2>&1 || { cat "$M.log" | tee -a kernel.log; exit 1; }
+            cat "$M.log" | tee -a kernel.log
+          done
+          grep -F 'Erdos132.Mann.six' kernel.log
+          grep -F 'Erdos132.Mann.eight' kernel.log
+          if grep -E 'sorryAx|warning:|error:' kernel.log; then exit 1; fi
+          sha256sum Mann*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: mann-cyclotomic-kernel
           path: |
-            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/MannBuckets.*
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/Mann*
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/kernel.log
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/*-sha256.txt
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/version.txt
