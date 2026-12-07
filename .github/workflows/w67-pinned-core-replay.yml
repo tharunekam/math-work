@@ -14,14 +14,14 @@ jobs:
       run:
         shell: bash
     env:
-      SOURCE_REV: 9071479cec208abe2060900d277cd207823576c8
-      PINS_BLOB: 03159da877ea72ff0c31fb82bb7cfd24fe45e6d2
+      SOURCE_REV: d10f48de469749b8e03699e6a8e966d00fc6cab9
+      PINS_BLOB: 2ab0c83664484eb9fe7df92e1b74aed9846df009
       RUN_DIR: research/math-fleet/workers/w67/runs/w67-712-r47483022840
     steps:
       - name: Check out the immutable checker and source manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9071479cec208abe2060900d277cd207823576c8
+          ref: d10f48de469749b8e03699e6a8e966d00fc6cab9
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -53,13 +53,11 @@ jobs:
           test -x "$compiler"
           "$compiler" --version | tee receipts/lean-version.txt
           printf 'W67_COMPILER=%s\n' "$compiler" >> "$GITHUB_ENV"
-      - name: Compile the 958-word roster and marked-core envelope
+      - name: Compile all pinned modules and retain independent checker results
         run: |
           set -euo pipefail
           python3 -I "$RUN_DIR/verification/replay/check-core.py" \
-            --module AllFiveCodegrees \
-            --module MarkedCoreEnvelope \
-            --lean "$W67_COMPILER" --stream-modules --receipt "$PWD/receipts/pinned-core.json" |
+            --lean "$W67_COMPILER" --keep-going --stream-modules --receipt "$PWD/receipts/pinned-core.json" |
             tee receipts/module-stream.jsonl
       - name: Preserve complete and partial checker evidence
         if: always()
