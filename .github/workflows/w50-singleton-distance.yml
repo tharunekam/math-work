@@ -21,6 +21,7 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
             cleanup/issue84-divisor-density-proof-review/checker
@@ -30,6 +31,14 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 52a5bf97b57f004e2716fd7df4de65bde0ef7c5b
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
       - name: Check the geometry, rare-pair count and sharp family
         shell: bash
         run: |
@@ -42,10 +51,16 @@ jobs:
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/Singleton*.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean formal/
+          mkdir -p formal/OMAStatements
+          cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
+          git -C upstream rev-parse HEAD > receipt/upstream-commit.txt
+          shasum -a 256 upstream/statements/erdos-132.lean > receipt/upstream-statement.sha256
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          LEAN_PATH=. lake env lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean > ../receipt/upstream-statement.stdout 2>&1
           lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-singleton-field.py" ../receipt
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
