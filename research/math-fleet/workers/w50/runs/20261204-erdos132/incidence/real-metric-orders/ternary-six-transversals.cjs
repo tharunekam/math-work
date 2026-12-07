@@ -169,3 +169,5 @@ if(require.main===module){
  const fs=require("node:fs");const [a,b]=process.argv.slice(2);const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
  process.stdout.write(JSON.stringify(transversalCensus(read(a),read(b)),null,2)+"\n");
 }
+
+module.exports={replacementProfiles,allowedF9,f9Joint};

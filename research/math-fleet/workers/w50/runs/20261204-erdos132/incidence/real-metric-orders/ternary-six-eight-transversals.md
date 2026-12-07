@@ -1,0 +1,24 @@
+# Six exterior colors and eight occupied ternary children
+
+Continue the simultaneous F9 residue partition and squared-norm test from ternary-six-nine-transversals.md. Assume the chosen strict-surplus part has exactly eight children. Its size s is at least 14. Select one site in each child. The resulting eight-site transversal has at most six distances.
+
+Geometric uniqueness also applies when a replacement is specified by its distances to the other seven representatives. Were all seven collinear, they would have to be an arithmetic progression: after translating the smallest coordinate to zero, every positive difference must be one of the other six coordinates. Subtraction of the smallest positive coordinate from any larger one stays in the set, forcing consecutive multiples of that coordinate. A difference equal to three successive steps has larger v-value than one step in residue characteristic three. This contradicts the common grade of every pair of distinct representatives. Thus the seven fixed representatives span the plane, and their distance vector specifies at most one additional site.
+
+The complete eight-site list has 1,565 patterns. The simultaneous finite-field restrictions leave 181 rigid solution branches and eleven flexible patterns. For each of the 162 rigid six-color branches, the external palette is fully determined. Trilaterate replacements from its six radii using seven fixed representatives, discard impossible internal valuations, and impose both the global two-color internal palette and pairwise compatibility, exactly as for nine children. The search even allows one extra child. Only 34 branches attain a crude capacity of fourteen, and none yields a rich tile.
+
+Consequently every transversal in the putative eight-child tile belongs to one of 29 remaining patterns with a flexible realization or fewer than six colors. For each, match the seven unchanged representatives after a single replacement to all possible other transversal patterns. This enumerates every permitted vector of seven color labels, including permutations of as-yet-unseen labels in the global six-color alphabet. At child i let c_i be one plus the number of distinct alternative vectors, capped at four. Compute the maximum of sum_{i<j} s_i s_j − 6 sum_i s_i over 1≤s_i≤c_i. If nonpositive, the pattern cannot occur anywhere in a rich tile. Iterating on the smaller list removes thirteen patterns and leaves sixteen.
+
+For a rigid branch within these sixteen, known original squared radii can be used even if the sixth external hue is unknown. Let u,v be independent site differences based at an original origin and write X=xu+yv for a new site. Each difference of squared distances to fixed representatives yields a linear equation in x,y whenever both labels are known or the two distances carry the same unknown label. Exact row ranks reach two for all surviving alternative vectors in the eleven rigid solution branches. Solve the equations, check the distances to every representative and reject incompatible valuations on the internal edge. Four branches still have enough positions. Enumerating compatible subsets allows as many as six distinct external values (including previously unknown labels) and just two internal values with ratio three. The resulting maximum size is twelve in all four branches. Thus every surviving transversal must be flexible.
+
+Repeat the vector comparison using only the six remaining flexible patterns. Four remain. Each child now has exactly one possible alternative vector. Within each pattern all eight alternative vectors are restrictions of a *single* eight-entry color vector, with the entry for the replaced child omitted:
+ 
+|L8 index|Common vector in its standard labels|
+|---:|---|
+|368|24410510|
+|398|00021213|
+|858|00332211|
+|1081|31412200|
+
+If three distinct children contained additional sites, the three would have prescribed identical distances to the five other original representatives. Two distinct centers already admit at most two points at prescribed distances, by circle intersection. Three distinct added sites are impossible. Geometric uniqueness allows at most one addition per child, so this case has at most ten sites. This completes the eight-child case, with seven or fewer occupied children at k=6 still under investigation.
+
+The original patterns and solution branches are seven-distances/certificates/L8.json (blob 809cfc07fe0d00eb76d8014f479d848981466b1a) and seven-distances/fourteen/solutions8.json (blob b5fe35e99b15c041b1b843955c3cca9b3de252a2) from the same pinned classification repository. Run ternary-six-transversals.cjs on them first; ternary-six-eight-close.cjs reads both inputs plus the first-stage receipt. All finite computations use rational or finite-field arithmetic. The unrestricted target and its stock Lean verification remain open.
