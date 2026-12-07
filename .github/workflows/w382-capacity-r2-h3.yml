@@ -64,6 +64,20 @@ jobs:
           $env:CHERE_INVOKING = '1'
           & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the repaired imported catalogue reduction with the original checker
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc worker/research/math-fleet/workers/w382/finset-package/capacity-r2-h3/stock.sh catalogue
+          exit $LASTEXITCODE
+      - name: Preserve the catalogue verdict before grading the original H2
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-catalogue-r2-h3-${{ github.run_id }}
+          path: result/catalogue/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Check every 23-point catalogue extension
         run: |
           $env:MSYSTEM = 'MSYS'

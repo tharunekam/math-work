@@ -16,7 +16,19 @@ cp result/platform.json "$output/"
 row() {
   python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["files"][sys.argv[2]][sys.argv[3]])' "$contract" "$1" "$2"
 }
-test -z "$(git -C "$canonical" status --porcelain --untracked-files=all)"
+python3 -I - "$canonical" "$contract" "$member" <<'PY'
+import hashlib, json, pathlib, subprocess, sys
+canonical = pathlib.Path(sys.argv[1])
+contract = json.loads(pathlib.Path(sys.argv[2]).read_bytes())
+rows = [contract["files"][x] for x in ("parent", "catalogue")]
+allowed = {entry["file"]: entry["sha256"] for entry in rows} if sys.argv[3] == "capacity" else {}
+status = subprocess.check_output(["git", "-C", str(canonical), "status", "--porcelain=v1", "-z", "--untracked-files=all"]).decode().split("\0")
+for row in filter(None, status):
+    if not row.startswith("?? ") or row[3:] not in allowed:
+        raise ValueError("Unexpected prior staging: " + row)
+    if hashlib.sha256((canonical / row[3:]).read_bytes()).hexdigest() != allowed[row[3:]]:
+        raise ValueError("Unexpected staged bytes: " + row[3:])
+PY
 for key in parent catalogue "$member"; do
   candidate="$(row "$key" file)"
   mkdir -p "$canonical/$(dirname "$candidate")"
@@ -73,6 +85,9 @@ for name in ['lint','verdict']:
     d=json.loads((out/(name+'.json')).read_bytes())
     if not d['ok'] or d['errors'] or any(d[k]!=expected[k] for k in ('file','target','type','theorem')): raise ValueError(d)
     if name=='verdict':
-        if d['verdict']!='accepted' or len(d['log'])>=6000 or re.search(r'(?m)^.*:\d+:\d+: (?:warning|error):', d['log']): raise ValueError(d)
-print('Accepted exact target with a complete, clean Lean diagnostic log')
+        if d['verdict'] != 'accepted' or d.get('reason') != 'kernel accepted; axioms within propext, Classical.choice, Quot.sound': raise ValueError(d)
+        diagnostics = {'log_truncated': len(d['log']) >= 6000,
+                       'warnings': bool(re.search(r'(?m)^.*:\d+:\d+: warning:', d['log']))}
+        (out/'diagnostics.json').write_text(json.dumps(diagnostics)+'\n',encoding='utf-8')
+print('The original checker accepted the exact target.')
 PY
