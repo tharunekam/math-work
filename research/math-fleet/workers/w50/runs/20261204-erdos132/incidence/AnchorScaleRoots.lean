@@ -22,9 +22,9 @@ theorem norm_roots (h w a b c d : ℝ) (hp : 0<h) (wp : w≠0) (x y : ℝ) (ne :
       dsimp only [lead,lin]
       linear_combination hi-hj)).resolve_left (sub_ne_zero.mpr ij)
   have xy := diff x y ne hx hy
-  have xz := diff x z zx.symm hx hz
+  have xz := diff x z (Ne.symm zx) hx hz
   have van : lead=0 := (mul_eq_zero.mp (show (y-z)*lead=0 by
-    linear_combination xy-xz)).resolve_left (sub_ne_zero.mpr zy.symm)
+    linear_combination xy-xz)).resolve_left (sub_ne_zero.mpr (Ne.symm zy))
   have b0 : b=0 := by
     by_contra nb
     exact (ne_of_gt (add_pos_of_pos_of_nonneg (mul_pos hp (sq_pos_of_ne_zero nb))
