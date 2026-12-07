@@ -1,0 +1,7 @@
+# One elliptic curve for all affine flexes at the target 8782
+
+Writing N=24·8782, let an affine flex on a primitive slope have coordinates x,y. Set s=(u+v)x, c=y³−y+N and M=3y⁴−6y²+12Ny−1. Eliminating the slope coefficients from the cubic and its Hessian gives a quadratic in s. Its discriminant is (3y²−1)²[(y²+1)²−8Ny]. Thus k=(8ys+M)/(3y²−1) is rational and satisfies k²=(y²+1)²−8Ny. Set W=(k+y²+1)/2 and V=Wy−N. Then V²=W³−W²+N². Both Lean source files are included for compilation. This checkpoint records external PARI computations. Kernel acceptance is recorded separately when verified.
+
+The native PARI transcript reports Mordell–Weil rank exactly 1, trivial torsion, conductor 63200104483996848, root number −1, and P=(0,210768) of infinite order. The model is already minimal at 2; the Tamagawa number there is 4. The output of bounded saturation by itself does not certify an unrestricted generator. For a direct two-indivisibility check, a half would have an abscissa solving the monic polynomial X⁴−8N²X+4N²=0. The constant has 2-adic valuation 10. For integral valuation at most 2 the leading term has the unique lowest valuation. For integral valuation at least 3 the constant does. The case X=0 is immediate.
+
+Run `gp -fq curve.gp` and `gp -fq local-two.gp` for the exact rank and reduction data. The reduction at 29 in FlexSpread.lean gives an independent finite obstruction to halving. The rational projective-flex question and the original integer representation question have different conclusions.
