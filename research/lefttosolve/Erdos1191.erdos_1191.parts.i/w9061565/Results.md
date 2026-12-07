@@ -1,6 +1,8 @@
 # Erdős 1191(i) research results
 
-The upstream assertion is that the counting function of every infinite Sidon set of natural numbers has zero lower limit after multiplication by `sqrt(log x / x)`. It remains open on this branch.
+The universal zero-liminf assertion remains open. This branch proves the original counting conclusion when the positive differences **represented before their own squares** have lower density zero. For a gap d=b−a this means that the unique larger endpoint satisfies b<d². The result includes some perfect difference sets. It was kernel-checked in Lean 4.36.0 with the three standard axioms. See the [theorem](EarlyDifferenceCase.lean), its [proof of positive coverage under rank caps](EarlyDifferenceDensity.lean), and the [examples](EarlyDifferences.md).
+
+The finite constructions below bound the dyadic rank optimization problem. The [proof indices and reproduction notes](#the-sparse-difference-case-of-erdős-1191i) give the distinction between compatibility checks, pinned jobs and paper results.
 
 For an increasing finite Sidon ruler whose first mark has index zero, let `d(H)` be the minimum, over all rulers with at least `2^H + 1` marks, of the maximum of `a[2^k] / ((k+1) * 4^k)` for `0 ≤ k ≤ H`. W69 established the relation between unbounded growth of this finite optimum and the upstream problem. Each explicit ruler supplies an upper bound.
 
@@ -118,3 +120,9 @@ If an infinite Sidon set S represents every positive difference, any Sidon set T
 For a represented positive difference d, write a<b for its unique pair. The [early-representation theorem](EarlyDifferenceCase.lean) proves the registered zero lower limit whenever the differences with `b < d²` have lower density zero. This allows every positive integer to be represented. A [construction and proof](EarlyDifferences.md) give a perfect difference set satisfying the hypothesis. For any infinite Sidon sequence obeying the cap with integer coefficient C, the [quantitative bound](EarlyDifferenceDensity.lean) forces at least `W/(3072*(C+1))` such differences below every sufficiently large W. Both Lean theorems passed the 4.36.0 compatibility kernel with zero warnings and errors and only `propext`, `Classical.choice`, and `Quot.sound`. The unrestricted case allows a positive lower density of these representations.
 
 [Stock sparse-difference and finite-rigidity run](https://github.com/tharunekam/math-work/actions/runs/47731711103) · [Stock finite-insertion run](https://github.com/tharunekam/math-work/actions/runs/47729321354)
+
+## Scope of the square cutoff
+
+A complementary [perfect-difference-set construction](AllWidthEarlyCoverage.md) has positive lower density of differences represented before their own squares at **every sufficiently large width**, yet its critical counting function has lower limit zero. It has arbitrarily large empty polynomial bands for both endpoints. The proof fixes the growth rate between consecutive quadratic blocks and counts same-bin differences, with explicit constants.
+
+The [concrete polynomial-band theorem](ConcreteSidonBands.lean) bounds actual pair counts of truncated Sidon sets. The [hard insertion density theorem](finite/SidonRepairLiminf.lean) compares lower asymptotic densities for every fixed deletion budget. These complement the endpoint and perfect-difference results. The unrestricted problem still requires control of sequences with positive lower density of early differences and sustained critical counting growth.
