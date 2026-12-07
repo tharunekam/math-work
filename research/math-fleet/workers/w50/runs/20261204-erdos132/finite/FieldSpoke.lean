@@ -1,7 +1,6 @@
 module
 prelude
 public import FourCoefficient
-public import FieldQuota
 public section
 
 namespace Erdos132.FieldSpoke
@@ -28,7 +27,7 @@ structure Model where
     let a := min i j
     let b := max i j
     let k := a*(2*r.n-a-1)/2+(b-a-1)
-    r.palette.getD (Erdos132.FieldQuota.digit r.word k) zero
+    r.palette.getD ((r.word / 8^k) % 8) zero
 
 structure Frame where
   A : V
