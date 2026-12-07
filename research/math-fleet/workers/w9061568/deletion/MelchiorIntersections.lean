@@ -51,6 +51,6 @@ theorem transport_intersection [Field K] (q r a b e f j x y X Y : K)
     have h := congrArg (fun z : K => (q*r)*z) hp
     grind
   have det : (r*b)*(q*e) - (q*a)*(r*f) = b*e-a*f := by grind
-  exact intersection_unique _ _ _ _ _ _ _ _ _ (det ▸ transverse) h₁ h₂ hC hP
+  exact intersection_unique _ _ _ _ _ _ _ _ _ (by rw [det]; exact transverse) h₁ h₂ hC hP
 
 end MelchiorIntersections

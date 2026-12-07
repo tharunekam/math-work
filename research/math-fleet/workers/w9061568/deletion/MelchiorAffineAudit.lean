@@ -1,0 +1,5 @@
+import MelchiorIntersections
+import MelchiorAffineRow
+#print axioms MelchiorIntersections.intersection_unique
+#print axioms MelchiorIntersections.transport_intersection
+#print axioms MelchiorAffineRow.det_zero_of_line

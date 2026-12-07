@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-12-07T01:45:18.944289+00:00",
+  "upstream_snapshot": "def3976f019e278b2142b7f9f83e6916f1589aff",
+  "worker_commit_containing_MelchiorScaling": "df345e39f73ded1b59e5cf695d50ffaf0efa1253",
+  "working_directory": "/tmp",
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_PATH": "/tmp"
+  },
+  "version": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "dependency_MelchiorScaling_source_git_blob": "7be1bfdd40ac23ce5280ea2c854ee2e446cb6859",
+  "checks": [
+    {
+      "file": "MelchiorIntersections.lean",
+      "source_sha256": "d9883467300f402754a7905f47735df359302dc4a055a8eef6f414b89a6b3b6c",
+      "source_git_blob": "7eecef32309a3783d1888f00ca45b2c0e5495930",
+      "object_sha256": "a380671c47c31c21e903875319105d3d3f058345824541a0bbfb771d17e6f7f1",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/tmp/MelchiorIntersections.olean",
+        "MelchiorIntersections.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "MelchiorAffineRow.lean",
+      "source_sha256": "c0dfa5fd72a26a6e00e08c5cdcb160c19f8934914f9b1582eeff0c450851b21c",
+      "source_git_blob": "64b0bc3d6df48792a6a3ff1682db3769730487ca",
+      "object_sha256": "fdda3c1ca66840f0e5b86b50756bb82ef8fb33e61a253cae312726bfb5f643f8",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/tmp/MelchiorAffineRow.olean",
+        "MelchiorAffineRow.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "driver": "import MelchiorIntersections\nimport MelchiorAffineRow\n#print axioms MelchiorIntersections.intersection_unique\n#print axioms MelchiorIntersections.transport_intersection\n#print axioms MelchiorAffineRow.det_zero_of_line\n",
+  "axiom_audit": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "/tmp/MelchiorAffineAudit.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "'MelchiorIntersections.intersection_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MelchiorIntersections.transport_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MelchiorAffineRow.det_zero_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "scope": "Two transverse affine equations admit at most one common point, diagonal scaling transports that point, and an affine line equation implies a zero three-point determinant."
+}

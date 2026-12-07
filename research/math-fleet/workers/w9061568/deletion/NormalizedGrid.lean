@@ -1,4 +1,5 @@
 import GridCoordinates
+import MelchiorAffineRow
 import MelchiorIntersections
 import MelchiorScaling
 
@@ -105,6 +106,33 @@ theorem outer_marks_noncollinear [Field K]
   rw [hx₂, hy₂', hx₄', hy₄']
   exact MelchiorScaling.orbit_noncollinear q x₀ y₀ hq0 hsq hx hy
 
+/-- A proper fourth line through the three even outer marks contradicts the
+normalized column and diagonal incidences. The last four hypotheses give
+the line by its coefficients and its membership equations. -/
+theorem proper_outer_row_impossible [Field K]
+    (a₁ q a₃ a₄ b₁ r b₃ b₄ x₀ y₀ x₂ y₂ x₄ y₄ : K)
+    (ha₁ : a₁ ≠ 0) (hb₃ : b₃ ≠ 0) (hends : a₄ ≠ 1)
+    (hU₀A : (x₀,y₀) ≠ (1,0)) (hU₀B : (x₀,y₀) ≠ (0,1))
+    (h₁f : a₁*r = b₁) (h₁b : b₁*q = a₁)
+    (h₂f : q*b₃ = r*a₁) (h₂b : r*a₃ = q*b₁)
+    (h₃f : a₃*b₄ = b₃*q) (h₃b : b₃*a₄ = a₃*r)
+    (h₀C : onColumn 1 1 x₀ y₀)
+    (h₀P : onParallel q r a₁ x₀ y₀)
+    (h₂C : onColumn q r x₂ y₂)
+    (h₂P₄ : onParallel a₄ b₄ a₃ x₂ y₂)
+    (h₂P₀ : onParallel 1 1 a₁ x₂ y₂)
+    (h₄C : onColumn a₄ b₄ x₄ y₄)
+    (h₄P : onParallel q r a₃ x₄ y₄)
+    (u v w : K) (hproper : u ≠ 0 ∨ v ≠ 0)
+    (h₀row : u*x₀ + v*y₀ = w) (h₂row : u*x₂ + v*y₂ = w)
+    (h₄row : u*x₄ + v*y₄ = w) : False :=
+  outer_marks_noncollinear a₁ q a₃ a₄ b₁ r b₃ b₄ x₀ y₀ x₂ y₂ x₄ y₄
+    ha₁ hb₃ hends hU₀A hU₀B h₁f h₁b h₂f h₂b h₃f h₃b
+    h₀C h₀P h₂C h₂P₄ h₂P₀ h₄C h₄P
+    (MelchiorAffineRow.det_zero_of_line u v w x₀ y₀ x₂ y₂ x₄ y₄
+      hproper h₀row h₂row h₄row)
+
 #print axioms outer_marks_noncollinear
+#print axioms proper_outer_row_impossible
 
 end Erdos101.NormalizedGrid
