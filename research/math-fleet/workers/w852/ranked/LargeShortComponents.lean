@@ -6,22 +6,17 @@ namespace OrdinalRay
 open Cardinal Ordinal Erdos601 SimpleGraph Set
 open scoped Cardinal
 
-/-- In a principal counterexample, a full suborder splits into short
-connected components. Outside any prescribed finite family, the components
-of cardinality at least κ still carry the entire order type whenever κ is
-regular and the κ-remainder is positive. -/
-theorem short_components_of_large_cardinality_carry_full_type {V : Type} [LinearOrder V]
-    [WellFoundedLT V] (G : SimpleGraph V) (rayless : ¬ HasRay G)
-    {κ : Cardinal.{0}} (reg : κ.IsRegular) (η : Ordinal.{0}) (inf : ω ≤ ω ^ η)
-    (tail : HasPathOrIndepSetOfType ((ω ^ η) % κ.ord)) (size : typeLT V = ω ^ η)
-    (absent : ω ^ η ∉ independentSpectrum G) :
-    ∃ S : Set V, typeLT S = ω ^ η ∧ (∀ k : (G.induce S).ConnectedComponent, typeLT k.supp < ω ^ η) ∧
-      ∀ F : Finset (G.induce S).ConnectedComponent,
-        typeLT ({v : S | (G.induce S).connectedComponentMk v ∉ F ∧
-          κ ≤ #(((G.induce S).connectedComponentMk v).supp)} : Set S) = ω ^ η := by
+/-- On a fixed full suborder composed of short components, the regular
+degree estimate survives deletion of an arbitrary finite component family. -/
+theorem large_components_carry_full_on_fixed_suborder {V : Type} [LinearOrder V] [WellFoundedLT V]
+    (G : SimpleGraph V) (rayless : ¬ HasRay G) {κ : Cardinal.{0}} (reg : κ.IsRegular)
+    (η : Ordinal.{0}) (tail : HasPathOrIndepSetOfType ((ω ^ η) % κ.ord))
+    (absent : ω ^ η ∉ independentSpectrum G) (S : Set V) (full : typeLT S = ω ^ η)
+    (short : ∀ k : (G.induce S).ConnectedComponent, typeLT k.supp < ω ^ η)
+    (F : Finset (G.induce S).ConnectedComponent) :
+    typeLT ({v : S | (G.induce S).connectedComponentMk v ∉ F ∧
+      κ ≤ #(((G.induce S).connectedComponentMk v).supp)} : Set S) = ω ^ η := by
   classical
-  obtain ⟨S,full,short⟩ := full_suborder_with_short_components G rayless η inf size
-  refine ⟨S,full,short,fun F => ?_⟩
   let H := G.induce S
   let U : Set S := Set.univ \ (⋃ k ∈ F, k.supp)
   have huge : typeLT U = ω ^ η := OMA.Erdos601EHM.typeLT_sdiff_of_lt_omega0_opow
@@ -50,6 +45,25 @@ theorem short_components_of_large_cardinality_carry_full_type {V : Type} [Linear
   have lower := OMA.Erdos601EHM.typeLT_mono_subset sub
   rwa [OMA.Erdos601EHM.typeLT_image_strictMono (show StrictMono (Subtype.val : U → S) from fun _ _ h => h),fullHi] at lower
 
+/-- In a principal counterexample, a full suborder splits into short
+connected components. Outside any prescribed finite family, the components
+of cardinality at least κ still carry the entire order type whenever κ is
+regular and the κ-remainder is positive. -/
+theorem short_components_of_large_cardinality_carry_full_type {V : Type} [LinearOrder V]
+    [WellFoundedLT V] (G : SimpleGraph V) (rayless : ¬ HasRay G)
+    {κ : Cardinal.{0}} (reg : κ.IsRegular) (η : Ordinal.{0}) (inf : ω ≤ ω ^ η)
+    (tail : HasPathOrIndepSetOfType ((ω ^ η) % κ.ord)) (size : typeLT V = ω ^ η)
+    (absent : ω ^ η ∉ independentSpectrum G) :
+    ∃ S : Set V, typeLT S = ω ^ η ∧ (∀ k : (G.induce S).ConnectedComponent, typeLT k.supp < ω ^ η) ∧
+      ∀ F : Finset (G.induce S).ConnectedComponent,
+        typeLT ({v : S | (G.induce S).connectedComponentMk v ∉ F ∧
+          κ ≤ #(((G.induce S).connectedComponentMk v).supp)} : Set S) = ω ^ η := by
+  classical
+  obtain ⟨S,full,short⟩ := full_suborder_with_short_components G rayless η inf size
+  refine ⟨S,full,short,fun F => ?_⟩
+  exact large_components_carry_full_on_fixed_suborder G rayless reg η tail absent S full short F
+
 end OrdinalRay
 
+#print axioms OrdinalRay.large_components_carry_full_on_fixed_suborder
 #print axioms OrdinalRay.short_components_of_large_cardinality_carry_full_type
