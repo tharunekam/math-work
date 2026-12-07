@@ -80,14 +80,20 @@ theorem eight_signed_exclusions (D : Nat → Nat)
     c30 mark30_projection physical30
   have h31 := transfer D targets31 rows31 909792 1992357
     c31 mark31_projection physical31
-  exact ⟨h30 ⟨0, by decide⟩,
-    h30 ⟨1, by decide⟩,
-    h30 ⟨2, by decide⟩,
-    h30 ⟨3, by decide⟩,
-    h31 ⟨0, by decide⟩,
-    h31 ⟨1, by decide⟩,
-    h31 ⟨2, by decide⟩,
-    h31 ⟨3, by decide⟩⟩
+  have q30 (i : Fin targets30.length) (k : Nat) (value : targets30[i] = k) : ¬ Holds D k := by
+    rw [← value]
+    exact h30 i
+  have q31 (i : Fin targets31.length) (k : Nat) (value : targets31[i] = k) : ¬ Holds D k := by
+    rw [← value]
+    exact h31 i
+  exact ⟨by simpa [Holds] using (q30 ⟨0, by decide⟩ 79987 (by decide)),
+    by simpa [Holds] using (q30 ⟨1, by decide⟩ 80513 (by decide)),
+    by simpa [Holds] using (q30 ⟨2, by decide⟩ 899749 (by decide)),
+    by simpa [Holds] using (q30 ⟨3, by decide⟩ 900398 (by decide)),
+    by simpa [Holds] using (q31 ⟨0, by decide⟩ 312415 (by decide)),
+    by simpa [Holds] using (q31 ⟨1, by decide⟩ 683151 (by decide)),
+    by simpa [Holds] using (q31 ⟨2, by decide⟩ 1878997 (by decide)),
+    by simpa [Holds] using (q31 ⟨3, by decide⟩ 1879361 (by decide))⟩
 
 end NativeThirtyAndThirtyOne
 
