@@ -1,0 +1,43 @@
+# Three equally spaced white columns and the singleton first-wrap test
+
+Let b_j(t) be the bit at site t−j in the unwrapped singleton Rule 30 row at time t. Each nonnegative j has a dyadic temporal period, so b_j extends continuously to t in the dyadic integers. Let E be the closed set of phases α for which b_(2i+1)(α+i)=0 for every i≥0. A true first-wrap agreement at positive half-size m requires the first m of these conditions. The upper natural density of true agreements is consequently at most the Haar measure of E. For each fixed number of tests the allowed set is periodic and has natural density equal to its Haar measure. These periodic sets decrease to E. [Dyadic record and phase theorems](https://github.com/tharunekam/math-work/blob/24a00ddf68ac475e037c369161ea0eb4442706b8/research/lefttosolve/rule30/first-wrap/README.md)
+
+For a fixed positive lag d, consider the finite graph below. **If every recurrent strongly connected component is a simple directed cycle, the set of dyadic phases α with α, α+d and α+2d all in E is countable.** If there is no directed path from one cycle to a different cycle, the set is finite. This criterion uses the record sites at their actual positions and requires no bound on their growth.
+
+## Reconstructing the temporal word
+
+Use the moving-left coordinates u_j(t)=state(t,j−t), which satisfy u_j(t+1)=u_(j−2)(t) XOR (u_(j−1)(t) OR u_j(t)). For a large integer half-size m the easternmost test column has index D=2m+4d−1. Start the time observation at t₀=m+2d−1. Its western neighbor then reads
+
+v(i)=u_(D−1)(t₀+i)=b_(2i)(m+2d−1+i).
+
+At a dyadic phase α the same formula with m replaced by α defines the infinite word v. Define temporal words X₀=0, X₁=v, and for j≥0 use the exact reverse update
+
+X_(j+2)(i)=X_j(i+1) XOR (X_(j+1)(i) OR X_j(i)).
+
+If α,α+d,α+2d belong to E, then X_(2d)=X_(4d)=0. To check this for any finite window, choose an arbitrarily large positive m congruent to α through the periods of every column in the window and its reconstruction cone. The upper ray at D starts just outside the light cone at t₀ and is white thereafter on the window by the tests for α+2d. At D−2d and D−4d the tested odd right-front indices at t₀+i are respectively 2(d−1+i)+1 and 2(2d−1+i)+1. Their phases are exactly those supplied by α+d and α. The intervening physical columns satisfy the displayed recursion, so their finite values agree with X_j. This argument only calls on finitely many tests at a time and places no assumption on whether that representative m gives a complete first-wrap agreement.
+
+## The finite graph and its countable phase set
+
+Testing X_(2d)(0)=0 uses the first d bits of v. Testing X_(4d)(0)=0 uses the first 2d bits. Take vertices of length 2d−1. Join the overlapping prefix and suffix of a length-2d word when it meets both tests at its left endpoint. The infinite one-sided walks give precisely the allowed temporal words. Requiring the shorter test on all d+1 subwords before creating each edge gives the same infinite words.
+
+In a finite graph a one-sided infinite walk visits strongly connected components in topological order. If its recurrent components are simple cycles, the walk is specified by a finite list of components, entrance phases, exit edges, finite numbers of turns, and one terminal cycle. There are countably many choices. If no cycle can lead to another, the walk must reach its final cycle within the number of vertices and stay on it. Then the number of possible words is finite.
+
+Each word v identifies at most one candidate phase α. At an even dyadic record index e_j=2i read b_(2i)(α+2d−1+i) from v(i). At an odd record e_j=2i+1 read the zero b_(2i+1)(α+2d+i) from the easternmost white ray. Each of these delays is fixed independently of α. The accepted joint record theorem recovers a unique residue modulo 2^r from the first r sampled bits. Compatibility for all r recovers at most one dyadic integer. For a finite trace on r prescribed observation times, the same component argument bounds the number of patterns by C_d(r+1)^{K_d}. Partition the ordered observations into runs in components. The cycle phase fixes all samples in its group, even across arbitrarily large gaps. Both constants depend only on the finite graph. [Joint record reconstruction](https://github.com/tharunekam/math-work/blob/24a00ddf68ac475e037c369161ea0eb4442706b8/research/lefttosolve/rule30/first-wrap/README.md)
+
+## Uniform finite count on the true diagonal
+
+Under the simple-cycle graph condition there are constants C_d,K_d such that every length-N interval of positive half-sizes contains at most C_d(1+log(2N))^(K_d+1) actual triples. When no cycle leads to a different cycle the bound improves to C_d(1+log(2N)).
+
+For p=2^r the first r record sites are at most 2^r, since the singleton wave at lag 2^j reaches its opposite boundary at right-front coordinate 2·2^j. Thus the largest required even-track sampling offset I is at most p/2. For a true triple with m≥I+8d+8, take a temporal window of length max(I+1,2d)+2d starting at t₀. Its required white tests and their reconstruction cones all lie within the interval tested by the three genuine agreements. Its word therefore gives a finite graph path. With p≥16d+16 and m≥p the age condition holds. Each distinct sample pattern identifies at most one residue m modulo p. This proves a bound C_d(r+1)^K_d on a length-p block after age p. In a graph with no path between distinct cycles, any finite path visits at most one cycle. It consists of a bounded initial segment, a periodic segment, and a bounded terminal segment. For the fixed window length used here these give a bounded number of possible words and patterns independently of r.
+
+For an interval starting below N, sum the eligible dyadic bounds through 2N; finitely many smaller half-sizes can be included in C_d. For a starting point at least N take p to be the largest power of two at most N. Each residue has at most two representatives in that interval. This also yields zero upper Banach density for each fixed triple set satisfying the graph condition.
+
+## What suffices for zero correction density
+
+If there are lags d whose 2-adic valuations grow without bound and whose graphs satisfy the simple-cycle criterion, then E has Haar measure zero. Indeed the translations by d and 2d converge to the identity in measure. If E had positive measure, its intersection with its translates by −d and −2d would have positive measure for every sufficiently divisible such d. Countability gives measure zero for each one. This gives zero upper Banach density of the actual corrections under the stated graph hypothesis. For each fixed truncation the periodic upper bound applies uniformly to every interval, with only finitely many small half-sizes outside its range. There is an explicit single-scale bound. If 2^r divides d, each residue cylinder C modulo 2^r is invariant under translation by d. Within C, a point belongs to at most two of E, E−d, E−2d almost everywhere. Integrating their indicators gives 3 μ(E∩C)≤2 μ(C). At arbitrarily high such valuations this also forces μ(E)=0 by the dyadic density theorem. The signed balance of the raw ring diagonal is a further premise for the registered singleton center problem.
+
+## Finite classification
+
+The program `node triple-corridor.js` checks every lag from 1 through 22. Each recurrent component is a simple cycle. At d=4 the recurrent cycles have lengths 1,1,2,5 and there are eight additional edges on paths between cycles. At the other twenty-one lags the entire two-sided core is a disjoint union of cycles. At d=16 the cycle lengths are 1,1,2,4,5,8. At d=20 they are 1,1,2,4,5. At d=21 they are 1,1,2,4,4 and at d=22 they are 1,1,2,4. The JSON records every surviving word, the iterative edge counts and the SCC sizes. The same program independently enumerates all unpruned temporal windows cell by cell at d=1 through 7. A separate scalar two-track computation by the W388 reviewer enumerated all unpruned windows at d=4 and 8. It found 106 and 18,438 permitted edges before trimming, 17 and 9 after trimming, and identical cyclic component sizes 1,1,2,5.
+
+The finite census classifies temporal words under the three fixed white-ray restrictions, allowing arbitrary neighboring input. At these small lags the previously proved singleton congruence already excludes actual triples. The unrestricted high-valuation graph hypothesis is open. The classical background on Rule 30 diagonal reconstruction and periods is Eric Rowland's [Local Nested Structure in Rule 30](https://ericrowland.github.io/papers/Local_nested_structure_in_rule_30.pdf).
