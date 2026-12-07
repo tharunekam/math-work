@@ -1,0 +1,37 @@
+{
+  "lean": {
+    "version": "4.33.1",
+    "platform": "x86_64-unknown-linux-gnu",
+    "revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "scope": "Supporting arithmetic lemmas for A154258. The upstream unbounded reduction is checked separately.",
+  "checks": [
+    {
+      "file": "AveragedGeometry.lean",
+      "command": "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean -j1 -o AveragedGeometry.olean AveragedGeometry.lean",
+      "working_directory": "/workspace/scratch/619c7e5ce9e8/fleet_recovery/lean",
+      "source_commit": "5512e0979c5f86536e0b9ed9d913aefb26b6da4d",
+      "git_blob_verified_on_github": "47dc704cf48eb2cec967e29a100c48113548cb4a",
+      "exit_status": 0,
+      "stdout_stderr": "'SunA154258.AveragedSieve.semiprime_cap' depends on axioms: [propext]\n'SunA154258.AveragedSieve.higher_factors_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "PrimeGapWindows.lean",
+      "command": "/workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean -j1 -o PrimeGapWindows.olean PrimeGapWindows.lean",
+      "working_directory": "/workspace/scratch/619c7e5ce9e8/fleet_recovery/lean",
+      "source_commit": "a729a29b63ff0c6cb88cd45893a32fd0d13eb2a7",
+      "git_blob_verified_on_github": "d367f6be4d8e5f6fd464b399a08a36e978730813",
+      "exit_status": 0,
+      "stdout_stderr": "'SunA154258.PrimeGapWindows.pair_passes' depends on axioms: [propext, Quot.sound]\n'SunA154258.PrimeGapWindows.products_ordered' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "finite_replay": {
+    "commands": [
+      "node residue_counts.mjs > native-residue-counts.jsonl",
+      "diff -u residue_counts.jsonl native-residue-counts.jsonl",
+      "node verify_spf.mjs finite-averages.jsonl > native-spf-replay.jsonl"
+    ],
+    "exit_status": 0,
+    "sha256_stdout_files": "cf3ef42094d833ab5e051777d26330e403eea081517fb1712c012d57db697205  native-spf-replay.jsonl\nd5098229090b02cd8284b0bb9d541f878f9027b6315a12e060a61103332b0723  native-residue-counts.jsonl\n"
+  }
+}
