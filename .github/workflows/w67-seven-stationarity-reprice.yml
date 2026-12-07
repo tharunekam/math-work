@@ -1,0 +1,44 @@
+name: W67 published seven-vertex stationarity reprice
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-stationarity/request.json]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-stationarity/
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: taeyool/tetrahedron-turan
+          ref: 28b83b6f215cb886d2abdc89b33fdae3f17a7e3f
+          path: published
+          sparse-checkout: |
+            certificate
+            search
+          persist-credentials: false
+      - name: Independently reprice every column
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 2
+        run: |
+          set -euo pipefail
+          python3 -m venv venv
+          venv/bin/pip install numpy==2.0.2 scipy==1.13.1
+          mkdir -p receipts
+          set -o pipefail
+          venv/bin/python research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/published-seven-stationarity/reprice.py published receipts --threads 2 2>&1 | tee receipts/scan.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-stationarity-reprice
+          path: |
+            receipts/*.json
+            receipts/*.log
+            receipts/*/exact_result.txt*
