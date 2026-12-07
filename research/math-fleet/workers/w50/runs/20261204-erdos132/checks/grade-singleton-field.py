@@ -9,7 +9,7 @@ root = Path.cwd()
 receipt = Path(sys.argv[1]).resolve()
 receipt.mkdir(exist_ok=True)
 env = {**os.environ, 'LEAN_PATH': os.pathsep.join([str(root), os.environ.get('LEAN_PATH', '')])}
-modules = ["RamseySevenBase", *["RamseySevenPage%02d" % i for i in range(30)], "RamseySeven", "PlanarGram","SingletonDistanceField","SingletonCircleCubes","SingletonTwoHeights","SingletonCircumradius","SingletonFieldSharp","SingletonFieldChart","SingletonPairCount","SingletonActualAnchors","SingletonFrozenLine","SingletonParallelBisectors","SingletonTwoAlternatives","SingletonDiamond","SingletonCanonical","SingletonRamseyGeometry"]
+modules = ["RamseySevenBase", *["RamseySevenPage%02d" % i for i in range(30)], "RamseySeven", "PlanarGram", "ExtensionAnchors","SingletonDistanceField","SingletonCircleCubes","SingletonTwoHeights","SingletonCircumradius","SingletonFieldSharp","SingletonFieldChart","SingletonPairCount","SingletonActualAnchors","SingletonFrozenLine","SingletonParallelBisectors","SingletonTwoAlternatives","SingletonDiamond","SingletonCanonical","SingletonRamseyGeometry", "SingletonClassUniqueness", "SingletonSquareClass", "SingletonReflection"]
 version = subprocess.check_output(['lean', '--version'], text=True).strip()
 if '4.33.1' not in version or '819816b2' not in version:
     raise SystemExit('Unexpected Lean: ' + version)
@@ -20,7 +20,7 @@ for module in modules:
     source = root / (module + '.lean')
     content = source.read_text()
     needs = [line.split()[1] for line in content.splitlines()
-             if line.startswith('import Singleton')]
+             if line.startswith('import ') and line.split()[1] in modules]
     if any(name not in passed for name in needs):
         status[module] = 'blocked by failed dependency'
         continue

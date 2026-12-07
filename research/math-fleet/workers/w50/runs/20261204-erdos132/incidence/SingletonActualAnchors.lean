@@ -8,7 +8,7 @@ open Erdos132.CircleCubes (dSq dot normSq)
 
 def relative (a p : XY) : XY := (p.1-a.1,p.2-a.2)
 def det (p q : XY) : ℝ := p.1*q.2-p.2*q.1
-def anchor (a b p : XY) : XY :=
+noncomputable def anchor (a b p : XY) : XY :=
   let u := relative a b
   let v := relative a p
   (dot u v/dSq a b,det u v/dSq a b)

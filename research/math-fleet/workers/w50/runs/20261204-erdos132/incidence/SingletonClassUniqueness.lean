@@ -38,7 +38,8 @@ theorem forbidden_other_change {ι : Type*} (p q : ι → Plane) (a b c i j : ι
       sqDist (p v) (p b)=sqDist (q v) (q b) ∧ sqDist (p v) (p c)=sqDist (q v) (q c))
     (changed : sqDist (p i) (p j)≠sqDist (q i) (q j)) : False := by
   have eq := aligned_trilateration p q a b c fa fb fc noncol ranges
-  exact changed (eq ▸ rfl)
+  subst q
+  exact changed rfl
 
 end Erdos132.SingletonClassUniqueness
 

@@ -3,6 +3,8 @@ on:
   push:
     branches: [research/math-fleet/w50]
     paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionAnchors.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
       - .github/workflows/w50-singleton-distance.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/Singleton*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-singleton-field.py
@@ -52,7 +54,7 @@ jobs:
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/Singleton*.lean formal/
-          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{PlanarGram,ExtensionAnchors}.lean formal/
           mkdir -p formal/OMAStatements
           cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
           git -C upstream rev-parse HEAD > receipt/upstream-commit.txt
