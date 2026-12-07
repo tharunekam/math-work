@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from zipfile import ZipFile
@@ -85,6 +86,13 @@ else:
     exported = CONFIG["range_declaration"].format(i=i,lo=32768*i,hi=32768*(i+1))
 
 before = {p.stem for p in BUILD.glob("*.lean")}
+if STAGE == "core":
+    for path in (WORKER / "native/outer-tail/lean/OuterTail14.lean",
+                 WORKER / "native/portable21/high-near/NearHypergraph.lean",
+                 WORKER / "native/portable21/high-near/HighNearCore.lean",
+                 ROOT.parent / "capacity23/Width23Core.lean"):
+        assert not (BUILD / path.name).exists(), path.name
+        shutil.copyfile(path, BUILD / path.name)
 cmd = [sys.executable, str(ROOT / "stock-prefix.py"), str(BUILD), *args]
 proc = subprocess.run(cmd, capture_output=True, text=True)
 (OUT / "emitter.log").write_text(proc.stdout + proc.stderr, encoding="utf-8")
