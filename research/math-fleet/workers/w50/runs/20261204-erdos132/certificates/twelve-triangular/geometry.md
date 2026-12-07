@@ -1,0 +1,3 @@
+# Twelve sites with the triangular five-distance palette
+
+For labels a, b, c of the squared distances to an equilateral triangle with unit squared side, set u = 1+a−b and v = 1+a−c. The planar Gram equation is u²−uv+v²=3a. Two chart entries have squared distance ((u−u′)²−(u−u′)(v−v′)+(v−v′)²)/3. The search includes the three fixed triangle sites in each twelve-point set. Every admissible twelve-site chart has unordered-pair multiplicities [24,15,12,12,3] at squared distances [1,3,4,7,9]. The three rare squared distances are 4, 7, and 9. This result presently assumes the equilateral anchor and the specified palette, up to a common positive scale.
