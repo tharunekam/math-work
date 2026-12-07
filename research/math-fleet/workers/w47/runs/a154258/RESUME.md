@@ -573,3 +573,8 @@ Four complete Lucas quotient factorizations, with independent elliptic/Pocklingt
 ## 7 December — exact distinct triple cap and cutoff replay
 
 See [receipt](six-spoke-shearer/distinct-triple-24-25/receipt.json). 16 strict screened cap improvements and 1 additional cap improvement from filtering a composite already represented by its factors. Direct and segmented integer screens agree; no next-level incidence theorem claimed. Uniform 23/24 inherited; root OPEN.
+
+
+## December 7 — triple support bucket refinement
+
+See [receipt](six-spoke-shearer/triple-bucket-24-25/receipt.json) and [proof and replay](six-spoke-shearer/triple-bucket-24-25/README.md). 22 preceding local caps restored, 18 new strict caps, two exact screens; six triple-support prime histograms give 18 new conservative projection reductions (478506600 cells per implementation). No new complete tuple; uniform 23/24 inherited, local next 22/28 even and 19/28 odd. Full raw censuses checksum-pinned locally. Root OPEN. Generation-six lease renewed by guarded CAS 22f96d01; foreground checkpoint preserved. No new filing.
