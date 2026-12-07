@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w406]
     paths:
       - .github/workflows/w406-positive.yml
+      - research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/lucas-arithmetic/check_hosted.py
       - research/math-fleet/workers/w406/positive/check_bounded.py
       - research/math-fleet/workers/w406/positive/compact-release/isolated-ranked/complete-divisors/stock-base.json
       - research/math-fleet/workers/w406/positive/integration/final_native.py
@@ -2885,31 +2886,10 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
-      actions: write
     env:
       PYTHONUTF8: '1'
       W406_DRIVER_COMMIT: ${{ github.sha }}
     steps:
-      - name: Retire only the original completed Lucas run's unused queued legacy check
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $headers = @{Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json'}
-          $url = 'https://api.github.com/repos/tharunekam/math-work/actions/runs/47762294828'
-          $prior = Invoke-RestMethod -Uri $url -Headers $headers
-          if ($prior.head_sha -ne 'b65c3cefb07d1cdf1550c16ab3c00dee9c7d576a' -or $prior.head_branch -ne 'research/math-fleet/w406') { throw 'Unexpected previous workflow' }
-          if ($prior.status -eq 'completed') { exit 0 }
-          $jobs = (Invoke-RestMethod -Uri "$url/jobs?per_page=100" -Headers $headers).jobs
-          $proof = @($jobs | Where-Object { $_.id -eq 146439357475 -and $_.name -eq 'retained_primes' -and $_.conclusion -eq 'failure' })
-          $active = @($jobs | Where-Object { $_.status -ne 'completed' })
-          if ($proof.Count -eq 1 -and $active.Count -eq 1 -and $active[0].id -eq 146439357641 -and $active[0].status -eq 'queued' -and @($active[0].steps).Count -eq 0) {
-            $fresh = (Invoke-RestMethod -Uri "$url/jobs?per_page=100" -Headers $headers).jobs
-            $stillQueued = @($fresh | Where-Object { $_.id -eq 146439357641 -and $_.status -eq 'queued' -and @($_.steps).Count -eq 0 })
-            if ($stillQueued.Count -eq 1) { Invoke-RestMethod -Method Post -Uri "$url/cancel" -Headers $headers | Out-Null }
-          }
       - name: Preserve the exact previously checked source bytes
         shell: pwsh
         run: git config --global core.autocrlf false

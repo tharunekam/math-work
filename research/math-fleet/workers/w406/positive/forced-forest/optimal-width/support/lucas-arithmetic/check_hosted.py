@@ -42,6 +42,11 @@ def stage():
     if (core["module"] != "MathFleet.W406.LucasArithmetic.Core"
             or first["module"] != "MathFleet.W406.LucasArithmetic.Batch000"):
         raise ValueError("Unexpected arithmetic plan order")
+    # The pilot imports the same Mathlib primality module as the API. Its
+    # previous inherited 512 MiB scalar bound killed the interpreter before
+    # an elaboration result. Keep arithmetic-only modules at their original bound.
+    pilot["modules"][0]["memory_limit_mib"] = 1024
+    final["modules"][0]["memory_limit_mib"] = 2048
     modules = [core, *api["modules"], first, *pilot["modules"],
                *scalar["modules"][2:], *final["modules"]]
     if len(modules) != 71 or len({row["module"] for row in modules}) != 71:
