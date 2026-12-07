@@ -55,6 +55,9 @@ TWO_POSITIVE_SOURCES = {
 def selected_sources(workspace, mode):
     if mode == "ranked-cuts":
         return [(workspace / "work", "compact-release/deferred-checkpoints", "proofs/" + ROOT_ID + ".lean")]
+    if mode == "outer61-paged":
+        return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+                (workspace / "work", "fallback/separate-rows/paged", "proofs/" + FIRST + ".H2.lean")]
     if mode == "outer61-rows":
         return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
                 (workspace / "work", "fallback/separate-rows", "proofs/" + FIRST + ".H2.lean")]
@@ -108,7 +111,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "outer61-rows", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -146,7 +149,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "outer61-deferred", "outer61-rows"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "outer61-deferred", "outer61-rows", "outer61-paged"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -199,6 +202,9 @@ def stage(workspace):
         if mode == "outer61-deferred" and name.startswith("proofs/"):
             if (blob, len(data)) != ("f76ac681edb162f3fbe580484b9351ffe41dd475", 163282):
                 raise ValueError("The registered prime-61 witness differs from its corrected source")
+        if mode == "outer61-paged" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ("6092b16879326a6df120e2dbe0f62380671afe56", "85c064d918e326ef6c19f0a4c62282d086440267ad3896b87d65fb69ae8c43bd", 452838):
+                raise ValueError("The paged data or bounded-doubling prime61 proof differs")
         if mode == "outer61-rows" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ('c7ce4d029212f9cd7061ee53ef821992dcff780f', 'd3bcfb0820fb89acc1f6e491a080cf8fc150ae94988e4a9c659636d464f33a08', 429034):
                 raise ValueError("The direct prime61 witness differs from its independently checked 2,943-state source")
