@@ -1,0 +1,106 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+function graph(n,word){const G=Array.from({length:n},()=>Array(n).fill(-1));let z=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)G[i][j]=G[j][i]=word[z++];return G}
+function permutations(x){if(!x.length)return [[]];return x.flatMap((v,i)=>permutations(x.filter((_,j)=>i!==j)).map(s=>[v,...s]))}
+function subsets(n,r){const out=[];for(let m=1;m<1<<n;m++){const s=[];for(let i=0;i<n;i++)if(m>>i&1)s.push(i);if(s.length===r)out.push(s)}return out}
+function flav(G,t){const names=new Map();let s=0;for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){const x=G[t[i]][t[j]];if(!names.has(x))names.set(x,names.size);s=s*5+names.get(x)}return [s,names]}
+function baseBank(roots){
+ const atlas=new Map(),five=permutations([0,1,2,3,4]);for(let r=0;r<roots.length;r++){
+  const w=roots[r],q=Math.max(...w)+1;if(q>5)continue;const G=graph(7,w);
+  for(const b of subsets(7,5)){
+   const rest=[0,1,2,3,4,5,6].filter(i=>!b.includes(i)),s=five.map(p=>p.map(i=>b[i])),norm=s.map(t=>flav(G,t)),key=Math.min(...norm.map(x=>x[0]));
+   let bank=atlas.get(key);if(!bank)atlas.set(key,bank=new Map());
+   for(let z=0;z<s.length;z++){const [k,labels]=norm[z];if(k!==key)continue;
+    const unlab=Array.from({length:q},(_,x)=>x).filter(x=>!labels.has(x)),avail=Array.from({length:5-labels.size},(_,x)=>x+labels.size);
+    const seen=new Set();for(let colors of permutations(avail)){colors=colors.slice(0,unlab.length);const cs=colors.join('');if(seen.has(cs))continue;seen.add(cs);
+     const c=new Map(labels);unlab.forEach((v,i)=>c.set(v,colors[i]));
+     const [a,d]=rest.map(v=>s[z].reduce((acc,i)=>5*acc+c.get(G[v][i]),0));
+     const lo=Math.min(a,d),hi=Math.max(a,d),pair=lo*3125+hi,edge=c.get(G[rest[0]][rest[1]]);
+     const prior=bank.get(pair)||0;bank.set(pair,prior|(1<<edge));
+    }
+   }
+  }
+ }
+ return [...atlas].map(([key,b])=>[key,[...b]]);
+}
+function graphBank(rows){const adj=new Map();function put(a,b,c){if(!adj.has(a))adj.set(a,new Map());adj.get(a).set(b,c)}for(const [v,c] of rows){let a=Math.floor(v/3125),b=v%3125;put(a,b,c);put(b,a,c)}return adj}
+function sweep(bank,feed){let metrics={anchors:bank.length,unweighted:0n,weighted:0n,distinct:0n};for(const [k,rows] of bank){const a=graphBank(rows),v=[...a.keys()].sort((x,y)=>x-y);for(let i=0;i<v.length;i++)for(let j=i;j<v.length;j++){const x=v[i],z=v[j],p=a.get(x),q=a.get(z),common=[...p.keys()].filter(t=>q.has(t)).sort((x,y)=>x-y);for(let f=0;f<common.length;f++)for(let g=f;g<common.length;g++){const y=common[f],t=common[g];if(y<x||(y===x&&t<z))continue;const vs=[x,z,y,t];const e=[p.get(y),p.get(t),q.get(y),q.get(t)],weight=e.reduce((s,m)=>s*m.toString(2).replace(/0/g,'').length,1);metrics.unweighted++;metrics.weighted+=BigInt(weight);if(new Set(vs).size===4)metrics.distinct+=BigInt(weight);if(feed)feed(k,vs,e)}}}return Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,String(v)]))}
+function allFiveWords(words){const ar=permutations([0,1,2,3,4]),edges=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);const perms=ar.map(arr=>edges.map(([i,j])=>{let a=arr[i],b=arr[j];if(a>b)[a,b]=[b,a];return edges.findIndex(e=>e[0]===a&&e[1]===b)}));const m=new Map();for(let r=0;r<words.length;r++)for(const p of perms){let next=0,names=[-1,-1,-1,-1,-1,-1],code=0;for(const ti of p){const c=words[r][ti];if(names[c]===-1)names[c]=next++;code=6*code+names[c]}if(m.has(code)&&m.get(code)!==r)throw Error('equiv roots');m.set(code,r)}return m}
+function decode(k,l,base){const a=[];while(l--){a.unshift(k%base);k=Math.floor(k/base)}return a}
+function matrix(k,v,e){const G=Array.from({length:9},()=>Array(9).fill(-1));function set(i,j,x){G[i][j]=G[j][i]=x}const b=decode(k,10,5);let z=0;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)set(i,j,b[z++]);for(let a=0;a<4;a++)decode(v[a],5,5).forEach((c,i)=>set(i,5+a,c));set(5,6,5);set(7,8,5);for(let a=0;a<2;a++)for(let h=0;h<2;h++)set(5+a,7+h,e[2*a+h]);return G}
+function categories(p,vals,fn){if(!p.length){fn(vals);return}for(let c=0;c<5;c++)if(p[0]>>c&1)categories(p.slice(1),[...vals,c],fn)}
+function fiveObstruction(G,choices,bank){const buf=new Int8Array(6);for(const s of choices){buf.fill(-1);let code=0,next=0;for(let a=0;a<5;a++)for(let b=a+1;b<5;b++){const c=G[s[a]][s[b]];if(buf[c]===-1)buf[c]=next++;code=code*6+buf[c]}if(!bank.has(code))return code}return -1}
+function subword(G,s){const names=new Int8Array(6);names.fill(-1);let k=0,next=0;for(let a=0;a<s.length;a++)for(let b=a+1;b<s.length;b++){const c=G[s[a]][s[b]];if(names[c]===-1)names[c]=next++;k=k*6+names[c]}return k}
+function edgeperms(n){const q=Array.from({length:n},(_,i)=>i),P=[],e=Array.from({length:n},()=>Array(n).fill(-1));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){e[i][j]=e[j][i]=P.length;P.push([i,j])}return permutations(q).map(t=>P.map(([i,j])=>e[t[i]][t[j]]))}
+function permword(w,p,names){names.fill(-1);let k=0,next=0;for(let f=0;f<p.length;f++){const c=w[p[f]];if(names[c]===-1)names[c]=next++;k=k*6+names[c]}return k}
+function restrictionList(G,n){return subsets(9,n).filter(s=>(s.includes(5)&&s.includes(6))||(s.includes(7)&&s.includes(8))).map(s=>subword(G,s))}
+function classifyQuery(rows,n,query){const perms=edgeperms(n),hits=new Map(),names=new Int8Array(6);for(let r=0;r<rows.length;r++){const w=rows[r];for(const p of perms){const code=permword(w,p,names);if(query.has(code))hits.set(code,r)}}return hits}
+function canonWord(code,n,perms,names){const w=decode(code,n*(n-1)/2,6);let best=Infinity;for(const p of perms){const k=permword(w,p,names);if(k<best)best=k}return best}
+function singleBank(roots){
+ const n=7,order=permutations([0,1,2,3,4,5,6]),ep=edgeperms(n),buf=new Int8Array(6),groups=new Map();
+ for(let r=0;r<roots.length;r++){
+  const w=roots[r],q=Math.max(...w)+1;if(q>5)continue;const G=graph(8,w);
+  for(let ex=0;ex<8;ex++){
+   const S=[0,1,2,3,4,5,6,7].filter(i=>i!==ex),word=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)word.push(G[S[i]][S[j]]);
+   let best=Infinity,found=[];for(let pi=0;pi<ep.length;pi++){buf.fill(-1);let k=0,next=0;for(const h of ep[pi]){const c=word[h];if(buf[c]===-1)buf[c]=next++;k=k*5+buf[c]}if(k<best){best=k;found=[pi]}else if(k===best)found.push(pi)}
+   if(!groups.has(best))groups.set(best,new Set());const seen=groups.get(best);for(const pi of found){const cells=order[pi].map(j=>S[j]),[ignore,labels]=flav(G,cells);
+    const unlab=Array.from({length:q},(_,x)=>x).filter(x=>!labels.has(x)),avail=Array.from({length:5-labels.size},(_,x)=>x+labels.size);
+    for(const swap of permutations(avail)){const cs=new Map(labels);unlab.forEach((c,i)=>cs.set(c,swap[i]));seen.add(cells.reduce((v,i)=>5*v+cs.get(G[ex][i]),0))}
+   }
+  }
+ }
+ return [...groups].map(([k,v])=>[k,[...v].sort((a,b)=>a-b)])
+}
+function singleG(k,a,b){const G=Array.from({length:9},()=>Array(9).fill(-1));function set(i,j,c){G[i][j]=G[j][i]=c}let q=0,code=decode(k,21,5);for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)set(i,j,code[q++]);decode(a,7,5).forEach((c,i)=>set(i,7,c));decode(b,7,5).forEach((c,i)=>set(i,8,c));set(7,8,5);return G}
+function greedy(rows){const occ=new Map(),open=new Set();rows.forEach((v,i)=>{if(v.length)open.add(i);for(const k of new Set(v)){if(!occ.has(k))occ.set(k,new Set());occ.get(k).add(i)}});const cover=[];while(open.size){let a=null,c=0;for(let [k,z] of occ)if(z.size>c){c=z.size;a=k}if(c===0)throw Error('incomplete greedy');let got=[...occ.get(a)];cover.push([a,got.length]);for(const i of got){open.delete(i);for(const k of rows[i])occ.get(k).delete(i)}}return cover}
+function refinement(G) {
+ const n=G.length,k=1+Math.max(...G.flat()),edges=Array.from({length:k},()=>[]);
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)edges[G[i][j]].push([i,j]);
+ function classes(values) {const keys=[...new Set(values)].sort(),lookup=new Map(keys.map((key,i)=>[key,i]));return [values.map(key=>lookup.get(key)),keys];}
+ function histogram(values){const m={};for(const v of values)m[v]=(m[v]||0)+1;return Object.entries(m).sort().map(a=>a.join(':')).join(',');}
+ let V=Array(n).fill(0),C=classes(edges.map(es=>String(es.length)))[0],last,key;
+ for(let step=0;step<24;step++){
+  const vr=G.map((row,i)=>V[i]+'|'+histogram(row.flatMap((c,j)=>i===j?[]:[C[c]+'_'+V[j]])));
+  const cr=edges.map((es,c)=>C[c]+'|'+histogram(es.map(([a,b])=>[V[a],V[b]].sort((a,b)=>a-b).join('_'))));
+  const [vn,kv]=classes(vr),[cn,kc]=classes(cr);
+  key=JSON.stringify([kv,kc,histogram(vn),histogram(cn)]);V=vn;C=cn;
+  if(last===kv.length+kc.length)break;last=kv.length+kc.length;
+ }
+ return {V,C,key};
+}
+function isomorphism(A,wa,B,wb) {
+ const n=A.length,k=wa.C.length;if(k!==wb.C.length)return null;
+ const v=Array(n).fill(-1),used=Array(n).fill(false),c=Array(k).fill(-1),back=Array(k).fill(-1);
+ const order=Array.from({length:n},(_,i)=>i).sort((a,b)=>wa.V.filter(t=>t===wa.V[a]).length-wa.V.filter(t=>t===wa.V[b]).length);
+ function go(t){if(t===n)return true;const i=order[t];
+  for(let h=0;h<n;h++){if(used[h]||wa.V[i]!==wb.V[h])continue;let binds=[],ok=true;
+   for(let q=0;q<t;q++){const j=order[q],u=A[i][j],w=B[h][v[j]];if(wa.C[u]!==wb.C[w]||(c[u]>=0&&c[u]!==w)||(back[w]>=0&&back[w]!==u)){ok=false;break}if(c[u]<0){c[u]=w;back[w]=u;binds.push([u,w]);}}
+   if(ok){v[i]=h;used[h]=true;if(go(t+1))return true;used[h]=false;v[i]=-1;}
+   for(const [u,w] of binds){c[u]=-1;back[w]=-1;}}
+  return false;}
+ if(!go(0))return null;
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(c[A[i][j]]!==B[v[i]][v[j]])throw Error('isomorphism witness failed');
+ return v;
+}
+
+const makeMap=(roots,rows,mode)=>{const lookup=new Map();for(let r=0;r<roots.length;r++){const G=graph(9,roots[r]),w=refinement(G);if(!lookup.has(w.key))lookup.set(w.key,[]);lookup.get(w.key).push([r,G,w])}const hits=[],miss=[];for(let q=0;q<rows.length;q++){const G=mode===2?matrix(...rows[q]):singleG(...rows[q]),_compact=(()=>{const rename=new Map();for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){let c=G[i][j];if(!rename.has(c))rename.set(c,rename.size);G[i][j]=G[j][i]=rename.get(c)}})(),w=refinement(G);let hit=null;for(const [id,B,r] of (lookup.get(w.key)||[])){const v=isomorphism(G,w,B,r);if(v){hit=[q,id,v];break}}if(hit)hits.push(hit);else miss.push(rows[q])}return {hits,miss}};
+
+function neighbourBank(n,roots){
+ const pins=Array.from({length:n+1},(_,i)=>i),order=permutations(pins.slice(0,n)),ep=edgeperms(n),buf=new Int8Array(6),groups=new Map();
+ for(let r=0;r<roots.length;r++){
+  const w=roots[r],q=Math.max(...w)+1;if(q>5)continue;const G=graph(n+1,w);
+  for(let ex=0;ex<n+1;ex++){
+   const S=pins.filter(i=>i!==ex),word=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)word.push(G[S[i]][S[j]]);
+   let best=Infinity,found=[];for(let pi=0;pi<ep.length;pi++){buf.fill(-1);let k=0,next=0;for(const h of ep[pi]){const c=word[h];if(buf[c]===-1)buf[c]=next++;k=k*5+buf[c]}if(k<best){best=k;found=[pi]}else if(k===best)found.push(pi)}
+   if(!groups.has(best))groups.set(best,new Set());const seen=groups.get(best);for(const pi of found){const cells=order[pi].map(j=>S[j]),[ignore,labels]=flav(G,cells);
+    const unlab=Array.from({length:q},(_,x)=>x).filter(x=>!labels.has(x)),avail=Array.from({length:5-labels.size},(_,x)=>x+labels.size);
+    for(const swap of permutations(avail)){const cs=new Map(labels);unlab.forEach((c,i)=>cs.set(c,swap[i]));seen.add(cells.reduce((v,i)=>5*v+cs.get(G[ex][i]),0))}
+   }
+  }
+ }
+ return [...groups].map(([k,v])=>[k,[...v].sort((a,b)=>a-b)])
+}
+function joinStar(n,k,a,b,c){const G=Array.from({length:n+2},()=>Array(n+2).fill(-1));function edge(i,j,x){G[i][j]=G[j][i]=x}const q=decode(k,n*(n-1)/2,5);let t=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)edge(i,j,q[t++]);decode(a,n,5).forEach((x,i)=>edge(i,n,x));decode(b,n,5).forEach((x,i)=>edge(i,n+1,x));edge(n,n+1,c);return G}
+function dedupLength(rows,n){const out=new Map();for(let i=0;i<rows.length;i++){const G=graph(n,rows[i]),r=refinement(G);if(!out.has(r.key))out.set(r.key,[]);out.get(r.key).push([i,G,r])}return out}
+function glueEight(roots,targets,bank){const q=new Set(),cells=[];for(const [k,V] of bank)for(let a=0;a<V.length;a++)for(let b=a;b<V.length;b++)for(let c=0;c<5;c++){const G=joinStar(6,k,V[a],V[b],c),S=[];for(let d=0;d<6;d++){let B=[];for(let i=0;i<8;i++)if(i!==d)B.push(i);const code=subword(G,B);q.add(code);S.push(code)}cells.push([k,V[a],V[b],c,S])}const small=roots.filter(w=>Math.max(...w)<=4),hit=classifyQuery(small,7,q),candidates=cells.filter(v=>v[4].every(x=>hit.has(x))),ref=dedupLength(targets,8),scope=[];for(const [k,a,b,c] of candidates){const G=joinStar(6,k,a,b,c);const names=new Map();for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const x=G[i][j];if(!names.has(x))names.set(x,names.size);G[i][j]=G[j][i]=names.get(x)}const wf=refinement(G);let yes=null;for(const [id,F,wt] of ref.get(wf.key)||[]){const chart=isomorphism(G,wf,F,wt);if(chart){yes=[k,a,b,c,id,chart];break}}if(!yes)throw Error('surviving eight-site graph missing');scope.push(yes)}return {roots:small.length,base:bank.length,candidates:cells.length,checkedSevenWords:q.size,retainedSevenWords:hit.size,survivingRows:candidates.length,distinctEight:new Set(scope.map(r=>r[4])).size,scope}}
+const folder=process.argv[2];if(!folder)throw Error('supply seven-distances/certificates and optional output path');const read=n=>JSON.parse(readFileSync(join(folder,'L'+n+'.json'),'utf8')).patterns;const L7=read(7),L8=read(8),b=neighbourBank(6,L7),t=glueEight(L7,L8,b);const expected=L8.flatMap((w,i)=>Math.max(...w)<=4?[i]:[]),actual=[...new Set(t.scope.map(x=>x[4]))].sort((a,b)=>a-b);if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('failed full physical chart inventory');if(process.argv[3])writeFileSync(process.argv[3],JSON.stringify(t)+'\n');console.log(JSON.stringify({...t,scope:t.scope.length}));
