@@ -1,0 +1,39 @@
+name: Prove all 127 mixed routing ranges for physical 21-point left halves
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-mixed-left-complete.yml'
+      - '.github/workflows/w382-one-mixed-left.yml'
+  workflow_dispatch:
+    inputs:
+      block:
+        description: Physical words per kernel decision
+        type: choice
+        options: ['128', '256']
+        default: '128'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  basis:
+    uses: ./.github/workflows/w382-one-mixed-left.yml
+    with:
+      stage: core
+      block: ${{ inputs.block || '128' }}
+  regions:
+    needs: basis
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [range000, range001, range002, range003, range004, range005, range006, range007, range008, range009, range010, range011, range012, range013, range014, range015, range016, range017, range018, range019, range020, range021, range022, range023, range024, range025, range026, range027, range028, range029, range030, range031, range032, range033, range034, range035, range036, range037, range038, range039, range040, range041, range042, range043, range044, range045, range046, range047, range048, range049, range050, range051, range052, range053, range054, range055, range056, range057, range058, range059, range060, range061, range062, range063, range064, range065, range066, range067, range068, range069, range070, range071, range072, range073, range074, range075, range076, range077, range078, range079, range080, range081, range082, range083, range084, range085, range086, range087, range088, range089, range090, range091, range092, range093, range094, range095, range096, range097, range098, range099, range100, range101, range102, range103, range104, range105, range106, range107, range108, range109, range110, range111, range112, range113, range114, range115, range116, range117, range118, range119, range120, range121, range122, range123, range124, range125, range126]
+    uses: ./.github/workflows/w382-one-mixed-left.yml
+    with:
+      stage: ${{ matrix.stage }}
+      block: ${{ inputs.block || '128' }}
+  complete:
+    needs: regions
+    uses: ./.github/workflows/w382-one-mixed-left.yml
+    with:
+      stage: join
+      block: ${{ inputs.block || '128' }}
