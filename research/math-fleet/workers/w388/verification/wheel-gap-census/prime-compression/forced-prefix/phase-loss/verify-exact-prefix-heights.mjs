@@ -72,9 +72,21 @@ function report(){
     const paired=all.find(a=>a.u===row.u && a.x===23);
     if(row.phaseHeights.some((n,i)=>n!==paired.phaseHeights[i]))throw Error("phase mismatch at "+row.u);
   }
+  const envelope=[];
+  for(const x of [23,29,31])for(let j=0;j<cuts.length-1;j++){
+    const u=cuts[j],v=cuts[j+1],parent=all.find(a=>a.u===u&&a.x===x),child=all.find(a=>a.u===v&&a.x===x);
+    const best=Array(parent.period).fill(-1),ties=Array(parent.period).fill(0);
+    for(let b=0;b<child.period;b++){
+      const a=b%parent.period,h=child.phaseHeights[b];
+      if(h>parent.phaseHeights[a])throw Error("later optimum exceeds earlier optimum");
+      if(h>best[a]){best[a]=h;ties[a]=1;}else if(h===best[a])++ties[a];
+    }
+    for(let a=0;a<parent.period;a++)if(parent.phaseHeights[a]!==best[a])throw Error("unattained envelope");
+    envelope.push({u,v,x,parents:parent.period,children:child.period,minimumMaximizers:Math.min(...ties),maximumMaximizers:Math.max(...ties),uniquelyAttained:ties.filter(h=>h===1).length});
+  }
   const allDigest=all.map(r=>({u:r.u,x:r.x,sum:r.phaseHeights.reduce((a,v)=>a+v,0)}));
   for(const row of [...all,...segmented.rows])delete row.phaseHeights;
-  return {cases:all.reduce((a,row)=>a+row.phases,0),phaseByPhaseSegmentedComparisons:segmented.rows.reduce((a,row)=>a+row.mod,0),
+  return {envelope,cases:all.reduce((a,row)=>a+row.phases,0),phaseByPhaseSegmentedComparisons:segmented.rows.reduce((a,row)=>a+row.mod,0),
     maskedAssignmentRecursions:all.reduce((a,row)=>a+row.visits,0),completeWheel:segmented,allDigest,results:all};
 }
 console.log(JSON.stringify(report(),null,2));
