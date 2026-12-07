@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Tactic.Choose
 
 set_option autoImplicit false
 set_option warningAsError true
