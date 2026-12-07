@@ -104,3 +104,18 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null}={}) 
  }
  res=tryMaster();return res.proof||null;
 }
+export function certifyBoxLottery(V,nb,choices){
+  const n=nb.length,S=V.map(v=>v.reduce((a,b)=>a+b,0));
+  const pol=choices.map(({half})=>{
+    const Y=new Uint16Array(n*V.length),D=new Uint16Array(n*V.length);
+    half.forEach((v,i)=>{for(let j=0;j<n;j++){
+      Y[n*i+j]=v[j];if(Y[n*i+j]!==v[j])throw Error('endpoint overflow');
+      const d=v.reduce((s,x,k)=>s+x*((nb[j]>>k)&1),0);
+      D[n*i+j]=d;if(D[n*i+j]!==d)throw Error('neighbor overflow');
+    }});
+    return {physical:true,Y,D};
+  });
+  const raw=(i,j,k)=>{let v=0;for(let t=0;t<n;t++)v+=pol[k].Y[n*i+t]*pol[k].D[n*j+t];return v;};
+  const active=choices.map((v,k)=>[k,v.weight]);
+  return rationalGreedyPortfolio(V,S,pol,active,raw);
+}
