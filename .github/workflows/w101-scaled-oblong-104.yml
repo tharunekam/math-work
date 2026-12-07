@@ -1,0 +1,117 @@
+name: W101 scaled oblong squares and bounded catalogue
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-scaled-oblong-104.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 94b2dd2e918b7454738b0ccbe1eb726e4e046aba
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/paired-dominoes/PairedTemplateDilation.lean
+            /research/math-fleet/workers/w101/packing/paired-dominoes/ScaledDomino104.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b5e5328b95fd573da1ae6e0464c7d6c0395b071f
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-314229.lean
+            /tools/check.sh
+          persist-credentials: false
+      - name: Verify the scaled construction against the registered definition
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          source_dir="$top/work/research/math-fleet/workers/w101/packing/paired-dominoes"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          git -C upstream rev-parse HEAD | tee results/upstream.sha
+          git -C formal rev-parse HEAD | tee results/formal.sha
+          test "$(cat results/work.sha)" = 94b2dd2e918b7454738b0ccbe1eb726e4e046aba
+          test "$(cat results/upstream.sha)" = b5e5328b95fd573da1ae6e0464c7d6c0395b071f
+          test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git hash-object upstream/statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
+          test "$(git hash-object upstream/tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git hash-object "$source_dir/ScaledDomino104.lean")" = aba83f774308c0d9ab2dc761af81a82cd12778a6
+          test "$(git hash-object "$source_dir/PairedTemplateDilation.lean")" = 66f54252c4c13b9ce7afd31029550a333a32dda0
+          sha256sum "$source_dir"/*.lean upstream/statements/mo-314229.lean upstream/tools/check.sh | tee results/source.sha256
+          test "$(jq -r '.packages[] | select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          lean --root="$mods" -o "$mods/OMAStatements/S_mo_314229.olean" "$mods/OMAStatements/S_mo_314229.lean" > "$top/results/upstream-statement.log" 2>&1
+          for n in ScaledDomino104 PairedTemplateDilation; do
+            dest="$top/results/$n"
+            mkdir "$dest"
+            cp "$source_dir/$n.lean" "$mods/$n.lean"
+            cp "$mods/$n.lean" "$dest/input.lean"
+            printf 'lean -DwarningAsError=true --root=%q %q\n' "$mods" "$mods/$n.lean" | tee "$dest/command.txt"
+            rc=0
+            lean -DwarningAsError=true --root="$mods" "$mods/$n.lean" > "$dest/stdout" 2>&1 || rc=$?
+            cat "$dest/stdout"
+            echo "$rc" | tee "$dest/exit"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'results'
+          modules = {
+              'ScaledDomino104': ['W101.ScaledDomino104.' + n for n in ['mem_inventory', 'inventory_card', 'covers', 'tiles']],
+              'PairedTemplateDilation': ['MO314229.PairedTemplates.no_cover_by_dilations'],
+          }
+          for module, names in modules.items():
+              place = root / module
+              log = (place / 'stdout').read_text()
+              src = (place / 'input.lean').read_text()
+              assert (place / 'exit').read_text().strip() == '0', log
+              assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', src), module
+              assert not re.search(r'warning:|error:|sorryAx', log), log
+              axioms = {}
+              for name in names:
+                  match = re.search("'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
+                  assert match, (name, log)
+                  values = [x.strip() for x in (match.group(1) or '').split(',') if x.strip()]
+                  assert set(values) <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, values)
+                  axioms[name] = values
+              receipt = {k: (root / (k + '.sha')).read_text().strip() for k in ('work','formal','mathlib','upstream')}
+              receipt.update(axioms=axioms, lean=(root/'lean-version.txt').read_text().strip(), run=os.environ['GITHUB_RUN_ID'], workflow_commit=os.environ['GITHUB_SHA'], command=(place/'command.txt').read_text().strip(), exit=0)
+              (place/'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-scaled-oblong-104-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
