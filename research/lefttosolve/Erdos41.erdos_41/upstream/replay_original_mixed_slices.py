@@ -5,6 +5,7 @@ import sys
 import replay_modern_endpoints
 
 ROOTS = {
+    "OriginalSchurSpread.lean": ["budget","zero"],
     "PositivePrefixSchurCells.lean": ["translate","cell_card","original","prefix_count"],
     "OriginalFullSchurCellCounts.lean": ["actual"],
     "OriginalFullSchurCellPalette.lean": ["joint"],
