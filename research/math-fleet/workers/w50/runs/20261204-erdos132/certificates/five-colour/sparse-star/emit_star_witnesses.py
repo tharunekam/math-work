@@ -7,6 +7,43 @@ import sys
 def pack(digits, base):
     return sum(value*base**j for j,value in enumerate(digits))
 
+def split_large(root, source, out, count):
+    ns = "Erdos132.StarGenerated.R"+str(root)
+    data = "StarEvidence"+str(root)
+    (out/(data+".lean")).write_text("\n".join(source+["end "+ns,""]))
+    modules=[data]
+    groups=[]
+    for low in range(0,count,12):
+        width=min(12,count-low)
+        name=f"StarWitness{root}P{low//12}"
+        groups.append((low,width,name))
+        raw=["module","prelude","public import "+data,"public section","namespace "+ns,
+             "open Erdos132.StarCube","set_option maxRecDepth 120000","set_option maxHeartbeats 0",
+             f"theorem valid{low} : ∀ j : Fin {width}, Valid rootWord bank[{low}+j.val]! evidence[{low}+j.val]! := by decide +kernel",
+             "end "+ns,f"#print axioms {ns}.valid{low}",""]
+        (out/(name+".lean")).write_text("\n".join(raw))
+        modules.append(name)
+    raw=["module","prelude",*["public import "+name for _,_,name in groups],"public section",
+         "namespace "+ns,"open Erdos132.StarCube","set_option maxRecDepth 10000",
+         "theorem valid : ∀ i : Fin bank.size, Valid rootWord bank[i.val] evidence[i.val]! := by",
+         "  intro i",f"  have bound : i.val < {count} := i.isLt"]
+    for low,width,name in groups:
+        raw += [f"  by_cases cut{low} : i.val < {low+width}",
+                f"  · let j : Fin {width} := ⟨i.val - {low}, by omega⟩",
+                f"    have index : {low}+j.val=i.val := by dsimp [j]; omega",
+                f"    have checked := valid{low} j",
+                "    simp only [index, getElem!_pos bank i.val i.isLt] at checked",
+                "    exact checked"]
+    raw+=["  omega","end "+ns,f"#print axioms {ns}.valid",""]
+    target="StarWitness"+str(root)
+    (out/(target+".lean")).write_text("\n".join(raw))
+    return modules+[target]
+
+def witness_modules(root,count):
+    result="StarWitness"+str(root)
+    if count<=200:return [result]
+    return ["StarEvidence"+str(root)]+[result+"P"+str(i) for i in range((count+11)//12)]+[result]
+
 def make(bank_path, models_path, out):
     encoded = bank_path.read_bytes()
     assert sha256(encoded).hexdigest() == "c054241f7601a9091ece6b61e9cd00b500120da77e01ecccd76f0d14fe0459f9"
@@ -31,6 +68,9 @@ def make(bank_path, models_path, out):
                 n=catalogue[tag][1]
                 vals.append("  .obstruction "+str(known.index(tag))+" "+str(pack(witness[:n],16))+" "+str(pack(witness[n:],8)))
         source.append(",\n".join(vals)+"]")
+        if len(cubes)>200:
+            split_large(root, source, out, len(cubes))
+            continue
         source.extend(["theorem valid : ∀ i : Fin bank.size, Valid rootWord bank[i.val] evidence[i.val]! := by decide +kernel",
                        "end Erdos132.StarGenerated.R"+str(root),"#print axioms Erdos132.StarGenerated.R"+str(root)+".valid",""])
         (out/("StarWitness"+str(root)+".lean")).write_text("\n".join(source))

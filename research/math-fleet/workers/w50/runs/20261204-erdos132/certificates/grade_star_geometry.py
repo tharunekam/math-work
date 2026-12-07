@@ -77,7 +77,7 @@ def main():
     subprocess.run(["node",str(star/"replay_star_nine.mjs"),str(path/"models.tsv"),str(data)],check=True)
     sys.path.insert(0,str(star))
     from grade_star import emit_root, DIGESTS
-    from emit_star_witnesses import make
+    from emit_star_witnesses import make, witness_modules
     for name,expected in DIGESTS.items():assert hashlib.sha256((data/name).read_bytes()).hexdigest()==expected
     archive={"cubes":json.loads((data/"obstruction-cubes.json").read_text()),
              "dags":json.loads((data/"quota-dag.json").read_text())}
@@ -88,7 +88,8 @@ def main():
         if status!="K" or n!="8":continue
         weights=[w.count(str(c)) for c in range(5)]
         numerical=emit_root(archive,source,int(i),weights)
-        targets.extend(numerical+["StarWitness"+i])
+        count=next((len(r["selected"]) for r in archive["cubes"] if r["id"]==int(i)),0)
+        targets.extend(numerical+witness_modules(int(i),count))
     write_final(source)
     targets.append("StarPhysicalConclusion")
     full={name+".lean":hashlib.sha256((source/(name+".lean")).read_bytes()).hexdigest() for name in targets}
