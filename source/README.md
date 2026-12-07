@@ -1,1 +1,0 @@
-Run node run.js ENERGY to recompute the five measured order-46 global and reflected Taylor tables, complete stock primitive threshold and all 17 original angular comparisons for the selected energy. The optional next argument receives all generated physical data and the results. The output explicitly identifies open intervals.
