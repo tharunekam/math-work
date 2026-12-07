@@ -5,6 +5,7 @@ on:
     branches: [research/math-fleet/w9061571]
     paths:
       - research/math-fleet/workers/w9061571/ci/inspect-artifact.json
+      - .github/workflows/w9061571-verdict.yml
 
 permissions:
   contents: read
@@ -12,7 +13,7 @@ permissions:
 
 jobs:
   inspect:
-    runs-on: macos-15-intel
+    runs-on: ubuntu-slim
     timeout-minutes: 8
     steps:
       - name: Read exactly the bound original artifact request
