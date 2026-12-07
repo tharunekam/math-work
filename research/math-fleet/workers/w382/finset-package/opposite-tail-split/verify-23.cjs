@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {makeContext,totals,proveWord}=require('./opposite.cjs');
+const {independentTails}=require('./independent.cjs');
+const parent=path.join(__dirname,'..','reductions','Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.R1.lean');
+const body=fs.readFileSync(parent,'utf8');
+const literal=body.split('def catalogue : List Nat :=')[1].split('def H1 : Prop')[0];
+const words=Array.from(literal.matchAll(/\d+/g),m=>Number(m[0]));
+assert.equal(words.length,2892);assert.equal(new Set(words).size,2892);
+const ctx=makeContext(),proof=totals(),physical=independentTails(ctx);
+for(const w of words)proveWord(w,18,ctx,proof,physical.check);
+const report={proof,secondary:physical.result};
+assert.deepEqual(report,JSON.parse(fs.readFileSync(path.join(__dirname,'capacity-23.json'),'utf8')));
+console.log(JSON.stringify(report,null,2));
