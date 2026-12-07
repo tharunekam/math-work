@@ -22,7 +22,7 @@ theorem enough_at {c : Quartic} (hc : c∈candidates) {mask : Nat} {flag : Bool}
   obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp mem
   have tested := candidateChecked i
   unfold testCandidate at tested
-  have firstTwo := Bool.and_eq_true.mp (Bool.and_eq_true.mp tested).1
+  have firstTwo := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp tested).1
   rcases kind with ⟨rfl,h⟩|⟨rfl,h⟩
   · exact List.all_eq_true.mp firstTwo.1 mask h
   · exact List.all_eq_true.mp firstTwo.2 mask h
@@ -67,7 +67,7 @@ theorem contradiction {D : Finset ℂ} (cap : D.card≤14) {c : Quartic} (hc : c
     (center : flag=true → evalCode (constant 1)∈D ∧ evalCode (sq c)∈D) : False := by
   classical
   let p := palette c mask flag
-  have check := Bool.and_eq_true.mp (enough_at hc kind)
+  have check := Bool.and_eq_true_iff.mp (enough_at hc kind)
   have plen : 15≤p.length := of_decide_eq_true check.1
   let rows := old ++ traces.map (fun w => sub (add (constant 1) (sq c)) (mul c w)) ++
     (oldOffsets mask).map (mul (sq c)) ++ (if flag then [constant 1,sq c] else [])
@@ -86,7 +86,7 @@ theorem contradiction {D : Finset ℂ} (cap : D.card≤14) {c : Quartic} (hc : c
       | false => simp at cent
       | true =>
         have two := center rfl
-        simp only [ite_true,Bool.true_eq, List.mem_cons,List.not_mem_nil,or_false] at cent
+        simp at cent
         rcases cent with rfl|rfl
         · exact two.1
         · exact two.2

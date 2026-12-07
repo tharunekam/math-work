@@ -41,7 +41,7 @@ private theorem choose_mask {k : ℕ} (kinds : k=4 ∨ k=6) (l : List ℕ)
     have sz : as.length=k-1 := by simp only [List.length_cons] at card;omega
     have inComb := sublist_comb tail
     rw [sz] at inComb
-    have pair := Bool.and_eq_true.mp (shapesChecked ⟨a,first⟩)
+    have pair := Bool.and_eq_true_iff.mp (shapesChecked ⟨a,first⟩)
     have checked : shapesAt a k=true := by
       rcases kinds with rfl|rfl
       · exact pair.1

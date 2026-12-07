@@ -47,7 +47,7 @@ theorem two_hits_sound {u v l m : Quartic} {b : ℝ}
   have reversed : value theta z=value theta x*b⁻¹ := by
     rw [ratio,mul_assoc,mul_inv_cancel₀ nonzero,mul_one]
   change (decide (u=v ∨ l=m ∨ p.norm≠0 ∨ sq x=sq z) || (recorded x z && recorded z x))=true at check
-  rcases Bool.or_eq_true.mp check with bad|good
+  rcases Bool.or_eq_true_iff.mp check with bad|good
   · rcases of_decide_eq_true bad with eu|el|ep|es
     · exact False.elim (den (congrArg (value theta) eu))
     · have ex : value theta x=0 := by dsimp only [x];rw [value_sub,el,sub_self]
@@ -58,7 +58,7 @@ theorem two_hits_sound {u v l m : Quartic} {b : ℝ}
       have e := mul_left_cancel₀ (pow_ne_zero 2 zd)
         (show (value theta z)^2*b^2=(value theta z)^2*1 by simpa using eq)
       exact False.elim (nonunit e)
-  · obtain ⟨forward,backward⟩ := Bool.and_eq_true.mp good
+  · obtain ⟨forward,backward⟩ := Bool.and_eq_true_iff.mp good
     exact ⟨recorded_sound forward zd ratio,recorded_sound backward xd reversed⟩
 
 /-- An internal chord shared by both polygons and one old spoke determine
@@ -84,7 +84,7 @@ theorem ratio_hit_sound {x z w l : Quartic} {b : ℝ}
     rw [frac,ratio]
     ring
   change (decide (x=z ∨ p.norm≠0) || recorded a d)=true at check
-  rcases Bool.or_eq_true.mp check with bad|good
+  rcases Bool.or_eq_true_iff.mp check with bad|good
   · rcases of_decide_eq_true bad with xz|nonzero
     · rw [xz] at ratio
       have same := mul_left_cancel₀ z0
