@@ -116,7 +116,16 @@ theorem collisions (xs : List α) (key : α → Nat) (q : Nat) (inside : ∀x∈
   rw [List.length_range,mass,energy,←hits_length] at cs
   exact cs
 
+/-- Squared bin occupancies enumerate actual ordered equal-code pairs. -/
+theorem energy_count (xs : List α) (key : α → Nat) (q : Nat)
+    (inside : ∀x∈xs,key x<q) :
+    ((List.range q).map (fun j => (occupancy key xs j)^2)).sum =
+      (coincidences xs key).length := by
+  have h := grouped key xs q (occupancy key xs) inside
+  simpa only [←Nat.pow_two,←hits_length] using h
+
 end Erdos41.PaletteCollisionBins
 #print axioms Erdos41.PaletteCollisionBins.nat_cauchy
 #print axioms Erdos41.PaletteCollisionBins.grouped
 #print axioms Erdos41.PaletteCollisionBins.collisions
+#print axioms Erdos41.PaletteCollisionBins.energy_count
