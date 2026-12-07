@@ -1,5 +1,5 @@
 prelude
-import Init.Prelude
+import Init.Core
 
 namespace LinearJoinPattern
 
@@ -59,10 +59,11 @@ theorem no_transported_28 {A : Type u} {B : Type v} {Plane : Type w}
     (distinct : ∀ i j, family i = family j → i = j)
     (injective : ∀ x y, f x = f y → x = y)
     (member : Plane → B → Prop)
-    (cover : ∀ triangle : Fin 3 → B, ∃ p, ∀ i, member p (triangle i))
+    (cover : ∀ triangle : Fin 3 → B, Exists (fun p : Plane => ∀ i, member p (triangle i)))
     (closed : ∀ p, Closed target (member p)) (bound : ∀ p, Capacity (member p) 27) :
     False :=
-  (cover (fun i => f (seed i))).elim fun p hs =>
+  match cover (fun i => f (seed i)) with
+  | Exists.intro p hs =>
     finite_plane_obstruction f maps seed family trace
       (fun i j h => distinct i j (injective (family i) (family j) h))
       (member p) hs (closed p) (bound p)
