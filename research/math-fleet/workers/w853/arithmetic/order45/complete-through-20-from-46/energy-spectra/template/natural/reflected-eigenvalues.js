@@ -1,0 +1,10 @@
+'use strict';
+function jacobi(a){let n=a.length,b=a.map(r=>r.slice());for(let step=0;step<60;step++){let max=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){const v=b[p][q];max=Math.max(max,Math.abs(v));if(Math.abs(v)<1e-17)continue;const t=(b[q][q]-b[p][p])/(2*v),h=(t>=0?1:-1)/(Math.abs(t)+Math.sqrt(1+t*t)),c=1/Math.sqrt(1+h*h),s=h*c;b[p][p]-=h*v;b[q][q]+=h*v;b[p][q]=b[q][p]=0;for(let j=0;j<n;j++)if(j!==p&&j!==q){const x=b[j][p],y=b[j][q];b[j][p]=b[p][j]=c*x-s*y;b[j][q]=b[q][j]=s*x+c*y;}}if(max<3e-15)break;}return b.map((r,i)=>r[i]).sort((a,b)=>a-b);}
+function charpoly(M){const n=M.length;let C=M.map((r,i)=>r.map((_x,j)=>BigInt(i===j))),arr=[1n];for(let k=1;k<=n;k++){const B=Array.from({length:n},()=>Array(n).fill(0n));for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let t=0;t<n;t++)B[i][j]+=M[i][t]*C[t][j];const tr=B.reduce((s,r,i)=>s+r[i],0n);if(tr%BigInt(k))throw Error('Newton divisibility');const val=-tr/BigInt(k);arr.push(val);for(let i=0;i<n;i++)B[i][i]+=val;C=B;}if(C.some(r=>r.some(v=>v!==0n)))throw Error('Cayley Hamilton');return arr;}
+function certifiedSpectrum(ex){const n=ex.f.length,N=BigInt(n),U=10n**12n,u=ex.scale.map(BigInt),D=N*N*U**2n,T=u.map((x,i)=>u.map((y,j)=>x*y*BigInt(ex.f[Math.abs(i-j)]))),rs=T.map(r=>r.reduce((a,b)=>a+b,0n)),st=rs.reduce((a,b)=>a+b,0n),M=T.map((r,i)=>r.map((b,j)=>-N*N*b+N*(rs[i]+rs[j])-st)),den=N*N*D,m=Math.floor(n/2),parts=[];for(const s of [-1,1]){const size=m+(s===1?n%2:0),C=Array.from({length:size},(_,i)=>Array.from({length:size},(_,j)=>j===m?M[i][m]:M[i][j]+BigInt(s)*M[i][n-1-j])),real=C.map((r,i)=>r.map((v,j)=>Number(v)/Number(den)*(s===1&&j===m&&i<m?Math.SQRT2:s===1&&i===m&&j<m?1/Math.SQRT2:1)));const roots=jacobi(real),poly=charpoly(C);
+ let got=[],prev=null;for(const x of roots){const q=BigInt(Math.round(x*1e12)),l=q-4n,h=q+4n;
+ function evalAt(t){let p=1n,DW=1n;for(let i=1;i<poly.length;i++){DW*=U;p=p*t*den+poly[i]*DW;}return p;}
+ if(evalAt(l)*evalAt(h)>=0n||(prev!==null&&l<=prev))throw Error('nonseparating interval '+x);got.push([Number(l-20n),Number(h+20n)]);prev=h;}
+ parts.push({parity:s,brackets:got});
+ }return {units:'1e-12',axes:parts};}
+module.exports={certifiedSpectrum};
