@@ -93,3 +93,4 @@ function main() {
   return results;
 }
 if(typeof module!=='undefined' && require.main===module) console.log(JSON.stringify(main(),null,2));
+if(typeof module!=='undefined') module.exports={reflectionData,subsetPoints,witness,polynomial};

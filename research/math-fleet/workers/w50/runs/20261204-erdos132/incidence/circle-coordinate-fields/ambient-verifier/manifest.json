@@ -1,0 +1,358 @@
+{
+  "modules": [
+    {
+      "name": "RelativeDistanceBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeDistanceBudget.lean",
+      "imports": [],
+      "blob": "0db9b1a6be7561faaecea6d569fa700b94e168b5"
+    },
+    {
+      "name": "DiamondPhysical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
+      "imports": [],
+      "blob": "d3a51ba7bbf00127498e2d7122a7e98ce7830abd"
+    },
+    {
+      "name": "CircleFieldStep",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CircleFieldStep.lean",
+      "imports": [
+        "DiamondPhysical"
+      ],
+      "blob": "612d149c559854beee884a02b78f74c7017af32b"
+    },
+    {
+      "name": "CircleFieldTower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CircleFieldTower.lean",
+      "imports": [
+        "CircleFieldStep"
+      ],
+      "blob": "ed89c7f8422c3cebbf0dd84ffa4b97d5851a935a"
+    },
+    {
+      "name": "ArbitraryFieldSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ArbitraryFieldSpokes.lean",
+      "imports": [
+        "CircleFieldStep"
+      ],
+      "blob": "abc90c7de21d30aa25e18959bc0ff791716a99f6"
+    },
+    {
+      "name": "ArbitraryFieldRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ArbitraryFieldRows.lean",
+      "imports": [
+        "ArbitraryFieldSpokes"
+      ],
+      "blob": "e77d0ea04da0cacaa2f200faf616cb06e967c6b4"
+    },
+    {
+      "name": "ConstructibleRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ConstructibleRows.lean",
+      "imports": [
+        "ArbitraryFieldRows"
+      ],
+      "blob": "0ebc7542277dc18ca861fe90c921e935089e255f"
+    },
+    {
+      "name": "ConstructibleTower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ConstructibleTower.lean",
+      "imports": [
+        "ConstructibleRows",
+        "CircleFieldTower",
+        "RelativeDistanceBudget"
+      ],
+      "blob": "14f53fddcf77007d6cee13b1fb452c290fcb98be"
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "path": "statements/erdos-132.lean",
+      "checkout": "upstream",
+      "imports": [],
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57"
+    },
+    {
+      "name": "CollinearRare",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "checkout": "fleet",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ],
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c"
+    },
+    {
+      "name": "FrequencyBudget",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "checkout": "fleet",
+      "imports": [
+        "CollinearRare"
+      ],
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0"
+    },
+    {
+      "name": "ConstructibleRare",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ConstructibleRare.lean",
+      "checkout": "evidence",
+      "imports": [
+        "ConstructibleTower",
+        "FrequencyBudget"
+      ],
+      "blob": "42508e858dc1f5fe974f06d3ff043532ee642c72"
+    },
+    {
+      "name": "ReflectionFiberCount",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ReflectionFiberCount.lean",
+      "imports": [
+        "ArbitraryFieldRows"
+      ],
+      "blob": "f529b6a3e1eb432daa19cc6e321969c324ea0ec7"
+    },
+    {
+      "name": "DenseFieldMirror",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/DenseFieldMirror.lean",
+      "imports": [
+        "ReflectionFiberCount",
+        "ConstructibleTower"
+      ],
+      "blob": "7be89702183d06c696cf49f1810d1806a08fb1f9"
+    },
+    {
+      "name": "CanonicalDenseFieldMirror",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CanonicalDenseFieldMirror.lean",
+      "imports": [
+        "DenseFieldMirror",
+        "ConstructibleRare"
+      ],
+      "blob": "b488023467fe7da38f83ed956f401b5e418af239"
+    },
+    {
+      "name": "ReflectionPersistence",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ReflectionPersistence.lean",
+      "imports": [
+        "DenseFieldMirror"
+      ],
+      "blob": "2c0599bdcca1aa48766e9ab382f8fc5d32dab776"
+    },
+    {
+      "name": "RelativeMirrorBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeMirrorBudget.lean",
+      "imports": [
+        "ReflectionPersistence"
+      ],
+      "blob": "a3c9ba95b96b084106ffb916b9d2118a8800cf40"
+    },
+    {
+      "name": "RelativeMirrorRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeMirrorRare.lean",
+      "imports": [
+        "RelativeMirrorBudget",
+        "ConstructibleRare"
+      ],
+      "blob": "54b254a3587d9391a072175d89012ed6c0e85f3f"
+    },
+    {
+      "name": "BaseReflectionCapacity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/BaseReflectionCapacity.lean",
+      "imports": [
+        "ReflectionPersistence"
+      ],
+      "blob": "56776c91c35bde22168911c430268f818af563a9"
+    },
+    {
+      "name": "RelativeFieldGenerators",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeFieldGenerators.lean",
+      "imports": [
+        "RelativeMirrorBudget"
+      ],
+      "blob": "b7f338eb59d6effba7e93345df6806e4f258ac0d"
+    },
+    {
+      "name": "FixedBaseRelativeBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/FixedBaseRelativeBudget.lean",
+      "imports": [
+        "BaseReflectionCapacity",
+        "RelativeMirrorRare",
+        "RelativeFieldGenerators"
+      ],
+      "blob": "7182775cf313567d516e2c240e366cba8b05dc74"
+    },
+    {
+      "name": "RelativeCoordinateRank",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeCoordinateRank.lean",
+      "imports": [
+        "RelativeFieldGenerators"
+      ],
+      "blob": "848aeca9b98b8bdec4137a1ecc70d61b9a6f65cf"
+    },
+    {
+      "name": "RelativeSquaredDistanceField",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeSquaredDistanceField.lean",
+      "imports": [
+        "RelativeCoordinateRank",
+        "CircleFieldTower"
+      ],
+      "blob": "7fed7c4699bebaf15432a3a96c3a109df05ca614"
+    },
+    {
+      "name": "FrequentInsertion",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/FrequentInsertion.lean",
+      "imports": [
+        "ConstructibleRare"
+      ],
+      "blob": "fcda5d0abf99eb063a66fbfa3a85fc30660b4828"
+    },
+    {
+      "name": "RelativeRarePersistence",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeRarePersistence.lean",
+      "imports": [
+        "FrequentInsertion",
+        "FixedBaseRelativeBudget"
+      ],
+      "blob": "dc7324ac88dbbdeb38d89956b59f79cc92111422"
+    },
+    {
+      "name": "RelativeAmbientLoss",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeAmbientLoss.lean",
+      "imports": [],
+      "blob": "7b591fbe43c141bfa34bb6041c8d44be427cbc44"
+    },
+    {
+      "name": "AmbientPairCharge",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/AmbientPairCharge.lean",
+      "imports": [
+        "FrequentInsertion",
+        "RelativeMirrorBudget"
+      ],
+      "blob": "97b30a5f7ead50c4792cd98da450b52c555859dc"
+    },
+    {
+      "name": "AmbientNewLabels",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/AmbientNewLabels.lean",
+      "imports": [
+        "AmbientPairCharge",
+        "RelativeAmbientLoss"
+      ],
+      "blob": "a28fc5672b676b2d9811e6ae5852dc0987ddb4b4"
+    },
+    {
+      "name": "RelativeAmbientRarity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeAmbientRarity.lean",
+      "imports": [
+        "AmbientNewLabels",
+        "RelativeRarePersistence"
+      ],
+      "blob": "2296282b9abcf87b8d0c1c70d5bd766388acf479"
+    }
+  ],
+  "targets": [
+    "Erdos132.DiamondPhysical.square",
+    "Erdos132.DiamondPhysical.equality_iff",
+    "Erdos132.DiamondPhysical.ordered_bound",
+    "Erdos132.DiamondPhysical.old_trace",
+    "Erdos132.DiamondPhysical.shifted",
+    "Erdos132.CircleFieldStep.three",
+    "Erdos132.CircleFieldStep.repeated",
+    "Erdos132.CircleFieldStep.old_sites",
+    "Erdos132.CircleFieldStep.row_two",
+    "Erdos132.CircleFieldStep.cost",
+    "Erdos132.CircleFieldStep.one_generator",
+    "Erdos132.CircleFieldTower.weighted",
+    "Erdos132.CircleFieldTower.actual_card",
+    "Erdos132.ArbitraryFieldSpokes.two_old",
+    "Erdos132.ArbitraryFieldSpokes.bisector",
+    "Erdos132.ArbitraryFieldSpokes.old_and_repeated",
+    "Erdos132.RelativeDistanceBudget.square_budget",
+    "Erdos132.RelativeDistanceBudget.floor_budget",
+    "Erdos132.ArbitraryFieldRows.row_two",
+    "Erdos132.ArbitraryFieldRows.old_one",
+    "Erdos132.ArbitraryFieldRows.old_injective",
+    "Erdos132.ArbitraryFieldRows.old_generator",
+    "Erdos132.ConstructibleRows.cost",
+    "Erdos132.ConstructibleRows.one_generator",
+    "Erdos132.ConstructibleTower.relative",
+    "Erdos132.CollinearRare.line_coordinate",
+    "Erdos132.CollinearRare.ordered_edges_le_twice_pred",
+    "Erdos132.CollinearRare.multiplicity_le_pred",
+    "Erdos132.CollinearRare.rare_eq_realized",
+    "Erdos132.CollinearRare.pred_card_le_rare",
+    "Erdos132.FrequencyBudget.frequent_budget",
+    "Erdos132.FrequencyBudget.distinct_lt_rare_add_half",
+    "Erdos132.ConstructibleRare.from_budget",
+    "Erdos132.ConstructibleRare.relative",
+    "Erdos132.ReflectionFiberCount.count",
+    "Erdos132.DenseFieldMirror.alternative",
+    "Erdos132.DenseFieldMirror.forced_by_rare",
+    "Erdos132.ReflectionPersistence.involutive_of_swap",
+    "Erdos132.ReflectionPersistence.coefficients",
+    "Erdos132.ReflectionPersistence.insert_bound",
+    "Erdos132.ReflectionPersistence.explicit",
+    "Erdos132.ReflectionPersistence.tower",
+    "Erdos132.ReflectionPersistence.reflected_le",
+    "Erdos132.RelativeMirrorBudget.triangular_mono",
+    "Erdos132.RelativeMirrorBudget.row",
+    "Erdos132.RelativeMirrorBudget.weighted",
+    "Erdos132.RelativeMirrorBudget.even_rank",
+    "Erdos132.RelativeMirrorBudget.odd_rank",
+    "Erdos132.RelativeMirrorBudget.spectrum_inclusion",
+    "Erdos132.RelativeMirrorBudget.canonical",
+    "Erdos132.ArbitraryFieldRows.common_mirror",
+    "Erdos132.BaseReflectionCapacity.twice",
+    "Erdos132.BaseReflectionCapacity.swap",
+    "Erdos132.BaseReflectionCapacity.bound",
+    "Erdos132.BaseReflectionCapacity.upper",
+    "Erdos132.BaseReflectionCapacity.lower",
+    "Erdos132.RelativeFieldGenerators.card",
+    "Erdos132.RelativeFieldGenerators.span",
+    "Erdos132.FixedBaseRelativeBudget.distances",
+    "Erdos132.FixedBaseRelativeBudget.parity",
+    "Erdos132.RelativeCoordinateRank.rank_of_algebraic",
+    "Erdos132.RelativeCoordinateRank.algebraic",
+    "Erdos132.RelativeCoordinateRank.coordinate_rank",
+    "Erdos132.RelativeSquaredDistanceField.square",
+    "Erdos132.RelativeSquaredDistanceField.roots",
+    "Erdos132.RelativeSquaredDistanceField.both_quadratic",
+    "Erdos132.RelativeSquaredDistanceField.all_coordinates",
+    "Erdos132.RelativeSquaredDistanceField.all_lengths",
+    "Erdos132.FrequentInsertion.insert_le",
+    "Erdos132.FrequentInsertion.absent",
+    "Erdos132.FrequentInsertion.popular_subset",
+    "Erdos132.FrequentInsertion.partition",
+    "Erdos132.RelativeRarePersistence.popular_mono_insert",
+    "Erdos132.RelativeRarePersistence.tower",
+    "Erdos132.RelativeRarePersistence.weighted",
+    "Erdos132.RelativeAmbientLoss.popular_cap",
+    "Erdos132.RelativeAmbientLoss.charged_increment",
+    "Erdos132.AmbientPairCharge.row_sum",
+    "Erdos132.AmbientPairCharge.old_mass",
+    "Erdos132.AmbientPairCharge.single",
+    "Erdos132.AmbientPairCharge.birth_bound",
+    "Erdos132.AmbientPairCharge.append_bound",
+    "Erdos132.AmbientNewLabels.counted",
+    "Erdos132.RelativeAmbientRarity.old_palette",
+    "Erdos132.RelativeAmbientRarity.weighted"
+  ],
+  "upstream_statement_note": "Official byte-for-byte statement file includes its own open main conjecture. The verifier audits the new targets and their transitive kernel axioms; the open main is never invoked."
+}
