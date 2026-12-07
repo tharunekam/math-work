@@ -1,0 +1,61 @@
+{
+  "scope": "Actual JavaScript finite regression; not Lean or a proof of the limiting result.",
+  "source": "// Exact small-rank checks of splitting among the smallest type classes.\n// No Lean compiler is used by this script.\nfunction* choose(items,k,start=0,prefix=[]){\n  if(k===0){yield prefix;return}\n  for(let i=start;i<=items.length-k;i++)yield* choose(items,k-1,i+1,[...prefix,items[i]])\n}\nconst range=n=>Array.from({length:n},(_,i)=>i);\nfunction balanced(n,q){const h=Math.floor(n/q),r=n%q;return range(q).map(i=>h+(i<r?1:0))}\nfunction labels(n,q){return balanced(n,q).flatMap((c,i)=>Array(c).fill(i))}\nfunction elementary(x,p){const dp=Array(p+1).fill(0);dp[0]=1;for(const a of x)for(let j=p;j>0;j--)dp[j]+=a*dp[j-1];return dp[p]}\nfunction arithmetic(){\n  let cases=0, choices=0, strict=0;\n  for(let n=4;n<=14;n++)for(let q=2;q<=8;q++)for(let p=2;p<=Math.min(q,n-2);p++){\n    const unsplit=labels(n-2,q), sizes=balanced(n-2,q);\n    const min=Math.min(...sizes), types=range(q).filter(i=>sizes[i]===min);\n    let count=0;\n    for(const s of choose(range(n-1),p)){\n      choices++;\n      if(!s.includes(n-2)){\n        if(new Set(s.map(c=>unsplit[c])).size===p)count+=types.length;\n      }else{\n        const rest=s.filter(c=>c!==n-2).map(c=>unsplit[c]);\n        for(const t of types)if(new Set([...rest,t]).size===p)count++;\n      }\n    }\n    const expected=types.length*elementary(balanced(n-1,q),p);\n    if(count!==expected)throw Error(JSON.stringify({n,q,p,count,expected}));\n    cases++;if(types.length>=2&&(n-2)%q!==0)strict++;\n  }\n  return {cases,base_subsets:choices,nondivisible_with_two_minimum_types:strict};\n}\nfunction rank4(n){\n  const k=n,q=k-3,sizes=balanced(n-2,q),min=Math.min(...sizes),types=range(q).filter(i=>sizes[i]===min),t=types.length;\n  const N=n*t, verts=range(N),colour=v=>Math.floor(v/t),clone=v=>v%t;\n  const mate=i=>i%2===0?(i+1<n?i+1:-1):i-1;\n  const maps=range(n).map(i=>{\n    const j=mate(i), other=range(n).filter(c=>c!==i&&c!==j);\n    const unsplit=labels(other.length,q);\n    return v=>colour(v)===j?types[clone(v)]:unsplit[other.indexOf(colour(v))];\n  });\n  const forbidden='0,1,2,3';\n  const key=e=>e.join(',');\n  function accepted(e){\n    const groups=new Map();\n    for(const v of e){let c=colour(v);if(!groups.has(c))groups.set(c,[]);groups.get(c).push(v)}\n    if(groups.size===4)return key([...groups.keys()])!==forbidden;\n    if(groups.size===3){\n      const [i]=[...groups].find(([c,A])=>A.length===2);\n      const T=e.filter(v=>colour(v)!==i);\n      return new Set(T.map(maps[i])).size===2;\n    }\n    if(groups.size===2){\n      const [[i,A],[j,B]]=[...groups];\n      return A.length===2&&B.length===2&&mate(i)===j&&\n        new Set(A.map(maps[j])).size===2&&new Set(B.map(maps[i])).size===2;\n    }\n    return false;\n  }\n  const edges=new Set(),bySupport={2:0,3:0,4:0};\n  for(const e of choose(verts,4))if(accepted(e)){edges.add(key(e));bySupport[new Set(e.map(colour)).size]++}\n  let base=0;for(const _ of choose(range(n),4))base++;base--;\n  const P=elementary(balanced(n-1,q),2), choose2=z=>z*(z-1)/2;\n  const expected={2:Math.floor(n/2)*choose2(t)**2,3:n*choose2(t)*t*t*P,4:base*t**4};\n  if(JSON.stringify(bySupport)!==JSON.stringify(expected))throw Error(JSON.stringify({n,bySupport,expected}));\n  let ksets=0;for(const S of choose(verts,k)){\n    ksets++;let complete=true;\n    for(const e of choose(S,4))if(!edges.has(key(e))){complete=false;break}\n    if(complete)throw Error('clique '+key(S))\n  }\n  return {n,k,q,t,N,types,edges:edges.size,bySupport,expected,ksets};\n}\nreturn {arithmetic:arithmetic(),rank4:[rank4(6),rank4(7)]};",
+  "result": {
+    "arithmetic": {
+      "cases": 252,
+      "base_subsets": 48852,
+      "nondivisible_with_two_minimum_types": 151
+    },
+    "rank4": [
+      {
+        "n": 6,
+        "k": 6,
+        "q": 3,
+        "t": 2,
+        "N": 12,
+        "types": [
+          1,
+          2
+        ],
+        "edges": 419,
+        "bySupport": {
+          "2": 3,
+          "3": 192,
+          "4": 224
+        },
+        "expected": {
+          "2": 3,
+          "3": 192,
+          "4": 224
+        },
+        "ksets": 924
+      },
+      {
+        "n": 7,
+        "k": 7,
+        "q": 4,
+        "t": 3,
+        "N": 21,
+        "types": [
+          1,
+          2,
+          3
+        ],
+        "edges": 5238,
+        "bySupport": {
+          "2": 27,
+          "3": 2457,
+          "4": 2754
+        },
+        "expected": {
+          "2": 27,
+          "3": 2457,
+          "4": 2754
+        },
+        "ksets": 116280
+      }
+    ]
+  },
+  "execution_exit": 0
+}
