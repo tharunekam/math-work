@@ -26,16 +26,21 @@ The diagonal of \(F\) vanishes. Indeed, if \(F(p,p)=1\), inductively select real
 
 The injection \(p\mapsto F(p,-)\) embeds \(K\) homeomorphically into \(C_p(K)\), the real continuous functions with the pointwise topology: the map is continuous by separate continuity, point-separating as above, and \(K\) is compact. Its image is norm bounded by 1 and pointwise compact. Grothendieck's theorem makes it weakly compact in the Banach space \(C(K)\), with the same topology. Thus \(K\) is Eberlein compact. The Amir–Lindenstrauss representation theorem implies that \(K\) is homeomorphic to a compact subset of a product of real lines whose points each have at most countably many nonzero coordinates. Fix such coordinates \(\Gamma\), and henceforth identify \(K\) with that subset. Adding countably many unused zero coordinates does not change \(K\).
 
-Here is the projection argument, including the invariance required for the kernel. Choose a sufficiently large regular \(\theta\). Let \(M\prec H(\theta)\) be countable and contain \(\Gamma,K,F\) and the displayed coordinate structure. Put \(S=M\cap\Gamma\) and let \(r_S\) denote coordinatewise restriction to \(S\) with zero elsewhere. The points of \(K\cap M\) have support in \(S\), since their countable supports belong to \(M\) and every countable member of \(M\) is a subset of \(M\).
+Here is a direct countable closure argument for the kernel-compatible coordinate projections. It does not require elementary submodels. Every continuous map \(F(u,-):K\to\{0,1\}\) is determined by a finite set of coordinates: cover \(K\) by basic cylinders on which this map is constant, take a finite subcover, and take the union of its finite coordinate sets. Fix one such determining set \(D(u)\) for each \(u\in K\).
 
-For every \(z\in K\), the point \(r_S z\) belongs to \(\overline{K\cap M}\). For any finite \(A\subseteq S\), rational coordinate intervals about \(z|_A\) specify a basic cylinder meeting \(K\). All of its defining data lie in \(M\), so it meets \(K\cap M\) by elementarity. Points of \(K\cap M\) are already zero off \(S\), as is \(r_S z\); this also handles finitely many cylinder restrictions outside \(S\). Conversely every point in the closure vanishes off \(S\). Compactness of \(K\) makes it closed in the ambient product. Consequently
+For each \(x\in V\), start with \(T_0=\operatorname{supp}(p_x)\) together with a fixed countably infinite set of dummy coordinates. Given countable \(T_n\), consider every cylinder given by rational open intervals on a finite subset of \(T_n\) that meets \(K\). There are countably many such cylinders. For each choose one point \(u\in K\) in that cylinder; denote the set of the chosen points by \(A_n\). Put
 \[
-r_S[K]=\overline{K\cap M}=\{z\in K:\operatorname{supp} z\subseteq S\}=:K_S.
+T_{n+1}=T_n\ \cup\ \bigcup_{u\in A_n}\bigl(\operatorname{supp}(u)\cup D(u)\bigr),
+\qquad S_x=\bigcup_{n<\omega}T_n,\quad A=\bigcup_{n<\omega}A_n.
+\]
+The sets \(T_n,S_x,A\) are countable. Write \(S=S_x\) temporarily and let \(r_S z\) be \(z\) on \(S\) and zero elsewhere.
+
+For every \(z\in K\), the point \(r_Sz\) is in the **full product** closure of \(A\): given a basic neighbourhood, its finitely many coordinate restrictions on \(S\) all occur in some \(T_n\). Shrink these restrictions to suitable rational open intervals containing the corresponding values of \(z\). Their cylinder meets \(K\) at \(z\), so one of its witnesses belongs to \(A_n\). Every chosen witness is zero outside \(S\), just like \(r_S z\), so that same witness satisfies every original restriction outside \(S\) as well. Since \(K\) is compact and the ambient product is Hausdorff, this proves \(r_Sz\in K\). Conversely every point of \(\overline A\) vanishes outside \(S\), and \(r_S\) fixes every point supported on \(S\). Consequently
+\[
+r_S[K]=\overline A=\{z\in K:\operatorname{supp}z\subseteq S\}=:K_S.
 \]
 
-If \(u\in K\cap M\), the clopen-valued continuous slice \(F(u,-)\) is determined by finitely many coordinates: compactness gives finitely many basic cylinders on which it is constant covering \(K\), and one takes the union of their finite coordinate sets. By elementarity a determining finite set can be chosen inside \(S\). Thus \(F(u,z)=F(u,r_Sz)\) for every \(z\in K\). For fixed \(z\), both sides are continuous in \(u\), so this equality extends to **every \(u\in K_S\)**.
-
-Choose such a countable model \(M_x\) containing \(p_x\) for each vertex \(x\); put \(S_x=M_x\cap\Gamma\). In particular \(p_x\) is supported on \(S_x\). For two vertices \(x,y\), the preceding invariance and symmetry give
+For \(u\in A\) we have \(D(u)\subseteq S\), hence \(F(u,z)=F(u,r_Sz)\) for all \(z\in K\). For fixed \(z\) both sides are continuous in \(u\); the equality extends to **every \(u\in K_S\)**. Apply this construction at each vertex. In particular \(p_x\) is supported on \(S_x\). For two vertices \(x,y\), the preceding invariance and symmetry give
 \[
 E(x,y)=F(p_x,p_y)=F(p_x,r_{S_x}p_y)
 =F(r_{S_y}p_x,r_{S_x}p_y).
@@ -48,7 +53,7 @@ E(x,y)\quad\Longrightarrow\quad
 
 ## 3. The countable edge cover
 
-Well-order \(V\) and \(\Gamma\). Enumerate each \(S_x\) injectively as \(s_0(x),s_1(x),\ldots\), arranging that every \(S_x\) is countably infinite by including a fixed sequence of distinct dummy coordinates in the models. For each edge \(x<y\), choose a coordinate certificate \(\gamma=s_i(x)=s_j(y)\) and disjoint rational open intervals \(I,J\) containing \(p_x(\gamma),p_y(\gamma)\), respectively. Give the edge the countable tag \((i,j,I,J)\). A monochromatic triangle \(x<y<z\) would have a single witness coordinate on its three edges: the two leaving \(x\) use its same \(i\)-th slot and the two entering \(z\) use its same \(j\)-th slot. At \(y\) the value on that coordinate would belong to both \(I\) and \(J\), impossible.
+Well-order \(V\) and \(\Gamma\). Enumerate each \(S_x\) injectively as \(s_0(x),s_1(x),\ldots\), arranging that every \(S_x\) is countably infinite by including a fixed sequence of distinct dummy coordinates in the initial sets. For each edge \(x<y\), choose a coordinate certificate \(\gamma=s_i(x)=s_j(y)\) and disjoint rational open intervals \(I,J\) containing \(p_x(\gamma),p_y(\gamma)\), respectively. Give the edge the countable tag \((i,j,I,J)\). A monochromatic triangle \(x<y<z\) would have a single witness coordinate on its three edges: the two leaving \(x\) use its same \(i\)-th slot and the two entering \(z\) use its same \(j\)-th slot. At \(y\) the value on that coordinate would belong to both \(I\) and \(J\), impossible.
 
 For the stronger layer description, if \(i=j\), the two disjoint intervals directly give a cut. If \(i\ne j\), split the layer further by the two endpoint signs comparing \(s_j(v)\) with \(s_i(v)\) in the fixed well-order. Different signs give a bipartite layer. For equal signs send each incident \(v\) to the increasing rearrangement of \((s_j(v),s_i(v))\). Along every edge \(x<y\), the equality \(s_i(x)=s_j(y)\) identifies the second coordinate of one of these increasing pairs with the first of the other. The map is a homomorphism to the ordinary shift graph on ordered pairs. The cover has countably many layers.
 
