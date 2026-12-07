@@ -1,0 +1,108 @@
+# Order type of the two sections of a subset
+
+Every subset of a disjoint ordinal sum has order type equal to the ordered sum of its two sections, including when either section is empty. The complete new proof and all five supporting donor proof bodies compiled together in auxiliary mathlib-stable Lean 4.36.0. All eight warnings refer to uses of dif_pos or dif_neg in the independently published 4.33.1 donor. The new proof produced only the standard-three axiom diagnostic. The exact-pin workflow fetches that unaltered donor using its recorded SHA-256.
+
+```text
+
+  - generic "mathlib-stable.lean:126:0   ":
+    - text: mathlib-stable.lean:126:0
+    - generic "Updating ...": 
+    - generic "Pin state to top": 
+    - generic "Pause state": 
+  - generic: 
+  - text:  No info found.
+  - generic "All Messages (  8  1)  " [active]:
+    - text: All Messages (
+    - generic: 
+    - text: "8"
+    - generic: 
+    - text: 1)
+    - generic "Sort by message location": 
+    - generic "Pause 'All Messages'": 
+  - generic "mathlib-stable.lean:125:0 ":
+    - text: mathlib-stable.lean:125:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.lex_sum_subset_type' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:78:50 ":
+    - text: mathlib-stable.lean:78:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:78:38 ":
+    - text: mathlib-stable.lean:78:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:74:50 ":
+    - text: mathlib-stable.lean:74:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:38 ":
+    - text: mathlib-stable.lean:74:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:69:50 ":
+    - text: mathlib-stable.lean:69:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:69:38 ":
+    - text: mathlib-stable.lean:69:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:63:50 ":
+    - text: mathlib-stable.lean:63:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:63:38 ":
+    - text: mathlib-stable.lean:63:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - button "Restart File":
+    - generic: Restart File
+- alert
+- alert
+```
