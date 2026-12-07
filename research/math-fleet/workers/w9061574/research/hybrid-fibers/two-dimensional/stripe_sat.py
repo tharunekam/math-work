@@ -9,7 +9,7 @@ import json
 HERE=Path(__file__).resolve().parent
 
 def prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
-def get_data():
+def get_data(free_old):
     d=json.loads((HERE/"stripe-1680-base.json").read_text())
     base,step,n=d["base_period"],d["vertical_step"],d["lift"]
     assert (base,step,n)==(5040,1680,15)
@@ -24,6 +24,13 @@ def get_data():
     holes=[[k,l] for l in range(0,base,step) for k in range(base)
            if not any((a*k+b*l-c)%e==0 for p,e,a,b,c,g in d["old"])]
     assert holes==d["holes"] and len(holes)==45
+    if free_old:
+        selected=[r for r in d["old"] if r[0] in free_old]
+        assert {r[0] for r in selected}==free_old,"unknown old prime"
+        d["old"]=[r for r in d["old"] if r[0] not in free_old]
+        d["fresh"] += [[p,e,a,b,g] for p,e,a,b,c,g in selected]
+        holes=[[k,l] for l in range(0,base,step) for k in range(base)
+               if not any((a*k+b*l-c)%e==0 for p,e,a,b,c,g in d["old"])]
     pts=[(k+base*u,l+base*v) for k,l in holes for u in range(n) for v in range(n)]
     return d,pts
 
@@ -68,8 +75,10 @@ def main():
     arg.add_argument("mode",choices=["write","replay"])
     arg.add_argument("path",type=Path)
     arg.add_argument("--no-symmetry",action="store_true")
+    arg.add_argument("--free-old",default="",help="comma-separated prior primes to refit jointly")
     args=arg.parse_args()
-    d,pts=get_data();top,dom,clauses,pc=encode(d,pts,not args.no_symmetry)
+    freed={int(p) for p in args.free_old.split(",") if p}
+    d,pts=get_data(freed);top,dom,clauses,pc=encode(d,pts,not args.no_symmetry)
     if args.mode=="write":
         with args.path.open("w") as out:
             out.write(f"p cnf {top} {len(clauses)}\n")
