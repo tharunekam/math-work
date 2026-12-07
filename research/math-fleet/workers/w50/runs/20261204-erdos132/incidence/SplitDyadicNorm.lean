@@ -110,7 +110,17 @@ theorem rare_split_residue {R : Type*} [CommRing R] (A : Finset Plane)
   have model (x : Plane) (hx : x ∈ A) (y : Plane) (hy : y ∈ A) :
       grade (dist x y) = 0 ↔ (a x == b x) = (a y == b y) ∧ a x ≠ a y := by
     rw [iff_grade, scores x hx y hy, ← both_flip]
-    exact mul_ne_zero_iff.trans (and_congr (residue_diff _ _) (residue_diff _ _))
+    constructor
+    · intro h
+      have h₁ : rho (z x) - rho (z y) ≠ 0 := by
+        intro e
+        exact h (by rw [e,zero_mul])
+      have h₂ : rho' (z x) - rho' (z y) ≠ 0 := by
+        intro e
+        exact h (by rw [e,mul_zero])
+      exact ⟨(residue_diff _ _).mp h₁,(residue_diff _ _).mp h₂⟩
+    · rintro ⟨h₁,h₂⟩
+      exact mul_ne_zero ((residue_diff _ _).mpr h₁) ((residue_diff _ _).mpr h₂)
   obtain ⟨x,hx,y,hy,h₁,h₂⟩ := realized
   have hne : x ≠ y := fun e => h₁ (congrArg (fun t => rho (z t)) e)
   have hgrade := (iff_grade (dist x y)).mpr (by
@@ -132,8 +142,54 @@ theorem rare_split_conjugate {R : Type*} [CommRing R] (A : Finset Plane)
     ∃ d ∈ rareDistances A, rho (score d) ≠ 0 := by
   apply rare_split_residue A rho (rho.comp sigma) z score _ realized
   intro x hx y hy
-  rw [scores x hx y hy, map_mul, map_sub, map_sub]
-  simp only [RingHom.comp_apply, map_sub]
+  simp only [scores x hx y hy, RingHom.comp_apply, map_mul, map_sub]
+
+/-- Nonconstancy at both exchanged dyadic places suffices; one
+does not need to supply a pair witnessing both variations. -/
+theorem rare_split_conjugate_of_nonconstant {R : Type*} [CommRing R]
+    (A : Finset Plane) (rho : R →+* ZMod 2) (sigma : R →+* R)
+    (z : Plane → R) (score : ℝ → R)
+    (scores : ∀ x ∈ A, ∀ y ∈ A,
+      score (dist x y) = (z x - z y) * sigma (z x - z y))
+    (ha : ∃ x ∈ A, ∃ y ∈ A, rho (z x) ≠ rho (z y))
+    (hb : ∃ x ∈ A, ∃ y ∈ A, rho (sigma (z x)) ≠ rho (sigma (z y))) :
+    ∃ d ∈ rareDistances A, rho (score d) ≠ 0 := by
+  let a (x : Plane) := decide (rho (z x) = 0)
+  let b (x : Plane) := decide (rho (sigma (z x)) = 0)
+  have h₁ : ∃ x ∈ A, ∃ y ∈ A, a x ≠ a y := by
+    obtain ⟨x,hx,y,hy,ne⟩ := ha
+    exact ⟨x,hx,y,hy,(residue_diff _ _).mp (sub_ne_zero.mpr ne)⟩
+  have h₂ : ∃ x ∈ A, ∃ y ∈ A, b x ≠ b y := by
+    obtain ⟨x,hx,y,hy,ne⟩ := hb
+    exact ⟨x,hx,y,hy,(residue_diff _ _).mp (sub_ne_zero.mpr ne)⟩
+  obtain ⟨x,hx,y,hy,hxya,hxyb⟩ := simultaneous_flip A a b h₁ h₂
+  apply rare_split_conjugate A rho sigma z score scores
+  exact ⟨x,hx,y,hy,sub_ne_zero.mp ((residue_diff _ _).mpr hxya),
+    sub_ne_zero.mp ((residue_diff _ _).mpr hxyb)⟩
+
+/-- In the normalized split-dyadic case, a nonunit geometric diameter
+forces two rare distances. This is the opposite necessary condition
+from the maximal valuation obstruction at stable primes. -/
+theorem two_rare_of_nonunit_diameter {R : Type*} [CommRing R]
+    (A : Finset Plane) (rho : R →+* ZMod 2) (sigma : R →+* R)
+    (z : Plane → R) (score : ℝ → R)
+    (scores : ∀ x ∈ A, ∀ y ∈ A,
+      score (dist x y) = (z x - z y) * sigma (z x - z y))
+    (ha : ∃ x ∈ A, ∃ y ∈ A, rho (z x) ≠ rho (z y))
+    (hb : ∃ x ∈ A, ∃ y ∈ A, rho (sigma (z x)) ≠ rho (sigma (z y)))
+    (D : ℝ) (hd : D ∈ A.offDiag.image (fun p => dist p.1 p.2))
+    (upper : ∀ x ∈ A, ∀ y ∈ A, dist x y ≤ D)
+    (nonunit : rho (score D) = 0) : 2 ≤ (rareDistances A).card := by
+  classical
+  obtain ⟨d,hr,hu⟩ := rare_split_conjugate_of_nonconstant A rho sigma z score scores ha hb
+  have diff : d ≠ D := by
+    intro e
+    rw [e] at hu
+    exact hu nonunit
+  have hD := Erdos132.StableDVRDiameter.diameter_rare A D hd upper
+  have hcard : 1 < (rareDistances A).card :=
+    Finset.one_lt_card.mpr ⟨d,hr,D,hD,diff⟩
+  omega
 
 end Erdos132.SplitDyadicNorm
 
@@ -145,3 +201,5 @@ end Erdos132.SplitDyadicNorm
 #print axioms Erdos132.SplitDyadicNorm.residue_diff
 #print axioms Erdos132.SplitDyadicNorm.rare_split_residue
 #print axioms Erdos132.SplitDyadicNorm.rare_split_conjugate
+#print axioms Erdos132.SplitDyadicNorm.rare_split_conjugate_of_nonconstant
+#print axioms Erdos132.SplitDyadicNorm.two_rare_of_nonunit_diameter

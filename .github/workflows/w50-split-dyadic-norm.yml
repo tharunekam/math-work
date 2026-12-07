@@ -68,8 +68,8 @@ jobs:
             lean -j1 -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
             python "$packet/checks/audit_lean_log.py" "$name.lean" "../results/$name.log"
           done
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitDyadicNorm.log)" = 8
-          printf '%s\n' 'import SplitDyadicNorm' '#check @Erdos132.SplitDyadicNorm.rare_split_conjugate' '#print axioms Erdos132.SplitDyadicNorm.rare_split_conjugate' > SplitDyadicNormReimport.lean
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitDyadicNorm.log)" = 10
+          printf '%s\n' 'import SplitDyadicNorm' '#check @Erdos132.SplitDyadicNorm.two_rare_of_nonunit_diameter' '#print axioms Erdos132.SplitDyadicNorm.two_rare_of_nonunit_diameter' > SplitDyadicNormReimport.lean
           lean -j1 SplitDyadicNormReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitDyadicNormReimport.lean ../results/reimport.log
       - if: always()
