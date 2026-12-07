@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "description": "Pinned Johnson seven/eight threshold and mutual-ultrafilter base lower bound.",
+  "verification_status": "PREPARED; the supplemental checker passed all eleven named declarations, while this pinned replay requires successful native receipts.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib": {
+    "repository_url": "https://github.com/leanprover-community/mathlib4",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+    "lake_manifest_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+    "packages": [
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "cache_roots": [
+      "Mathlib"
+    ]
+  },
+  "target_modules": [
+    "W868Draft.JohnsonEightLocal",
+    "W868Draft.JohnsonEight",
+    "W868Draft.MutualBaseLower"
+  ],
+  "provenance": {
+    "johnson_ordinary_source": "127d890771d90fd69c7c7399b811900bd65b1bcb",
+    "mutual_source_and_supplemental": "fa7fc17dd47eb1d36f97450d8a396b04aa2e13e9",
+    "compiler_baseline": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "theorem_scope": "Exact seven/eight finite realisability threshold and four-colour lower bound for a mutual-ultrafilter underlying graph, together with its induced matching trace bound. This does not assert the Erdős 595 root statement.",
+  "modules": [
+    {
+      "module": "W868Draft.JohnsonEightLocal",
+      "repository_path": "research/lefttosolve/Erdos595.erdos_595/w868/johnson-templates/JohnsonEightLocal.lean",
+      "sha256": "d66656dae6aad771fd790c278bc2f4c7b53a28a6cd82e999a080b44970dedd75",
+      "source_commit": "127d890771d90fd69c7c7399b811900bd65b1bcb",
+      "expected_declarations": [
+        "W868.JohnsonEight.star_collapse"
+      ]
+    },
+    {
+      "module": "W868Draft.JohnsonEight",
+      "repository_path": "research/lefttosolve/Erdos595.erdos_595/w868/johnson-templates/JohnsonEight.lean",
+      "sha256": "e695117d9f69ca72b411846bd5ec76a903465911a1f6d8d58ccd03a66951e93f",
+      "source_commit": "127d890771d90fd69c7c7399b811900bd65b1bcb",
+      "expected_declarations": [
+        "W868.JohnsonEight.impossible_eight",
+        "W868.JohnsonEight.realises_seven",
+        "W868.JohnsonEight.sharp"
+      ]
+    },
+    {
+      "module": "W868Draft.MutualBaseLower",
+      "repository_path": "research/math-fleet/workers/w868/experiments/MutualBaseLower.lean",
+      "sha256": "545ac66141486f79de49877a4adbe682ac0d3819a3fd6c369e83f2dfb091847e",
+      "source_commit": "fa7fc17dd47eb1d36f97450d8a396b04aa2e13e9",
+      "expected_declarations": [
+        "W868.MutualBaseLower.no_common_triangle_trace",
+        "W868.MutualBaseLower.injection_of_demands",
+        "W868.MutualBaseLower.matching_trace_injection",
+        "W868.MutualBaseLower.probe_free",
+        "W868.MutualBaseLower.probe_four_colourable",
+        "W868.MutualBaseLower.probe_not_three_colourable",
+        "W868.MutualBaseLower.full_base_of_representation"
+      ]
+    }
+  ]
+}
