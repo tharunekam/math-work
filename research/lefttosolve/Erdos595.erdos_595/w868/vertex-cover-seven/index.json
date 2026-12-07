@@ -1,0 +1,460 @@
+{
+  "target": "Exact vertex-cover threshold for nonfolding triangle realizations",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_formal_base": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "module_count": 23,
+  "dependencies": "Lean standard library and the listed local modules",
+  "modules": [
+    {
+      "module": "W868Draft.FoldRefutation",
+      "source": "W868Draft/FoldRefutation.lean",
+      "sha256": "973ed36321288dfa8d983c9bb2d8dcad6f8d0c4ea47544dfa41851e0c268f2b1",
+      "imports": [],
+      "receipt": "receipts/FoldRefutation.json",
+      "stdout": "receipts/FoldRefutation.stdout",
+      "stdout_sha256": "86ea3e0303835364c7003cc8064e6c89f22d4762f6964e419f0dece6e5138f0a",
+      "elapsed_seconds": 5.69,
+      "claims": {
+        "W868.FoldCertificate.sound": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.NonfoldData",
+      "source": "W868Draft/NonfoldData.lean",
+      "sha256": "7fb846cc1f4040f9564c7b1f5460941f1683f9cd1aa4667189cbcd34aae55182",
+      "imports": [
+        "W868Draft.FoldRefutation"
+      ],
+      "receipt": "receipts/NonfoldData.json",
+      "stdout": "receipts/NonfoldData.stdout",
+      "stdout_sha256": "47d92666e616525e02a8cbd559ec36acbffd407c301b5146ce2201ed2b115c40",
+      "elapsed_seconds": 31.42,
+      "claims": {
+        "W868.SmallestNonfold.Data.adjacency_symm": [
+          "propext"
+        ],
+        "W868.SmallestNonfold.Data.adjacency_diag": [
+          "propext"
+        ],
+        "W868.SmallestNonfold.Data.noFour": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W868.SmallestNonfold.Data.listedEdges": [
+          "propext"
+        ],
+        "W868.SmallestNonfold.Data.triangleIncidences": [
+          "propext"
+        ],
+        "W868.SmallestNonfold.Data.noThreeColoring": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.UnitPropagation",
+      "source": "W868Draft/UnitPropagation.lean",
+      "sha256": "b11768356a19a02bbf56b0db2203cf6e824fd2b362aa0fb1c97577c405138418",
+      "imports": [],
+      "receipt": "receipts/UnitPropagation.json",
+      "stdout": "receipts/UnitPropagation.stdout",
+      "stdout_sha256": "142052f5e2f1a31be843378c1fdaf19bf3c44f64214ad9c08597df3b96693ee2",
+      "elapsed_seconds": 5.34,
+      "claims": {
+        "W868.UnitPropagation.rup_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W868.UnitPropagation.unsat_of_verify": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.NonfoldCoverSeven",
+      "source": "W868Draft/NonfoldCoverSeven.lean",
+      "sha256": "71652b595464067dac7d86232182191f8f7c9f271cef68e4b8ecb1b251bf8af7",
+      "imports": [
+        "W868Draft.NonfoldData"
+      ],
+      "receipt": "receipts/NonfoldCoverSeven.json",
+      "stdout": "receipts/NonfoldCoverSeven.stdout",
+      "stdout_sha256": "f9a040e16b8e7657a650771d68ddd5f8122f71f2ae614ca6071c887471bfece2",
+      "elapsed_seconds": 12.96,
+      "claims": {
+        "W868.SmallestNonfold.Data.sevenCover_unique": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W868.SmallestNonfold.Data.sevenCover_covers": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixWheelExtension",
+      "source": "W868Draft/SixWheelExtension.lean",
+      "sha256": "376f1485dd7b0a266280b08324a52cb3dd23a254aad9d0166f8b0909050dc2bd",
+      "imports": [],
+      "receipt": "receipts/SixWheelExtension.json",
+      "stdout": "receipts/SixWheelExtension.stdout",
+      "stdout_sha256": "5c1b26420190abf862ad7d24eb7ba429a350d99180abed4cd62bd443bd155255",
+      "elapsed_seconds": 24.28,
+      "claims": {
+        "W868.SixWheel.precolour": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPData",
+      "source": "W868Draft/SixRUPData.lean",
+      "sha256": "bdc1f0ff4a2f1ba8f2464607659abc7464c7761c8025a7fcce0789b7c89eb4c9",
+      "imports": [
+        "W868Draft.UnitPropagation"
+      ],
+      "receipt": "receipts/SixRUPData.json",
+      "stdout": "receipts/SixRUPData.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 52.76,
+      "claims": {}
+    },
+    {
+      "module": "W868Draft.SixRUPBlock00",
+      "source": "W868Draft/SixRUPBlock00.lean",
+      "sha256": "64ca0d947c46352a86ce6aff1d92d499395b79e04dc939b26dc5bac30e79b46d",
+      "imports": [
+        "W868Draft.SixRUPData"
+      ],
+      "receipt": "receipts/SixRUPBlock00.json",
+      "stdout": "receipts/SixRUPBlock00.stdout",
+      "stdout_sha256": "4a3589802b7d8123b59a738ea443d67452f984b49d7b7260608b8414f7978391",
+      "elapsed_seconds": 16.27,
+      "claims": {
+        "W868.SixRUP.step200": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock01",
+      "source": "W868Draft/SixRUPBlock01.lean",
+      "sha256": "5d6088faacb43562a6f268e7012e934aca57c57c474dbaed3a949c2fb1d486aa",
+      "imports": [
+        "W868Draft.SixRUPBlock00"
+      ],
+      "receipt": "receipts/SixRUPBlock01.json",
+      "stdout": "receipts/SixRUPBlock01.stdout",
+      "stdout_sha256": "92ae6c878f4c8506883c3757f652f391216be683d49a45e6767cf7bc3fb600e7",
+      "elapsed_seconds": 63.6,
+      "claims": {
+        "W868.SixRUP.step224": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock02",
+      "source": "W868Draft/SixRUPBlock02.lean",
+      "sha256": "2327d997cb6f45300f711339fe63b57f5815ace503a26f763491678ae484cef9",
+      "imports": [
+        "W868Draft.SixRUPBlock01"
+      ],
+      "receipt": "receipts/SixRUPBlock02.json",
+      "stdout": "receipts/SixRUPBlock02.stdout",
+      "stdout_sha256": "4700e4cfdce2be65af408e3c952820730c389545b036ff2e05f19343350d4f17",
+      "elapsed_seconds": 30.86,
+      "claims": {
+        "W868.SixRUP.step248": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock03",
+      "source": "W868Draft/SixRUPBlock03.lean",
+      "sha256": "e0b36a656707726aaa21597275128a9835aa9d18e44060d54c7a94b123707449",
+      "imports": [
+        "W868Draft.SixRUPBlock02"
+      ],
+      "receipt": "receipts/SixRUPBlock03.json",
+      "stdout": "receipts/SixRUPBlock03.stdout",
+      "stdout_sha256": "e36b6e513fcdfe2a794a10d48bb8a91312446747dd088f91cb4449d6ae927924",
+      "elapsed_seconds": 28.7,
+      "claims": {
+        "W868.SixRUP.step272": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock04",
+      "source": "W868Draft/SixRUPBlock04.lean",
+      "sha256": "f0503007eb96d10a5ea88ba04fb63b872c99eba5aef75e7ef528eb353f697bb6",
+      "imports": [
+        "W868Draft.SixRUPBlock03"
+      ],
+      "receipt": "receipts/SixRUPBlock04.json",
+      "stdout": "receipts/SixRUPBlock04.stdout",
+      "stdout_sha256": "0c01fe6a0f5bfd6a21f4ed0f54970c1d2b462acc8cc6d221e39bb0f4946e96f6",
+      "elapsed_seconds": 25.24,
+      "claims": {
+        "W868.SixRUP.step296": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock05",
+      "source": "W868Draft/SixRUPBlock05.lean",
+      "sha256": "9724e9c7496b8e3f9aa71d037e63ad726ef2d397448a95157b2c0eff8654bed6",
+      "imports": [
+        "W868Draft.SixRUPBlock04"
+      ],
+      "receipt": "receipts/SixRUPBlock05.json",
+      "stdout": "receipts/SixRUPBlock05.stdout",
+      "stdout_sha256": "18c13807a75b2e54bbc2a4a429fb65f02cd1aaa7905a838294e765d55aef152c",
+      "elapsed_seconds": 26.78,
+      "claims": {
+        "W868.SixRUP.step320": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock06",
+      "source": "W868Draft/SixRUPBlock06.lean",
+      "sha256": "2a974ebcd0510fd2207dc43d0586777bf61d82d2a060977df7c46c8138bf34c7",
+      "imports": [
+        "W868Draft.SixRUPBlock05"
+      ],
+      "receipt": "receipts/SixRUPBlock06.json",
+      "stdout": "receipts/SixRUPBlock06.stdout",
+      "stdout_sha256": "c3d8b7758c3df51f28d93b614ad8f5897d80191bd6f0b44e80581e08c611c6db",
+      "elapsed_seconds": 25.24,
+      "claims": {
+        "W868.SixRUP.step344": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock07",
+      "source": "W868Draft/SixRUPBlock07.lean",
+      "sha256": "ce20a942e657c683361adc800d8f347f6d8eb5be0e063dac0be094b31427ce27",
+      "imports": [
+        "W868Draft.SixRUPBlock06"
+      ],
+      "receipt": "receipts/SixRUPBlock07.json",
+      "stdout": "receipts/SixRUPBlock07.stdout",
+      "stdout_sha256": "06bd86c8a7efcd55368b1abe88cfc55655228bc966c2095ad8144aae1a1dc0ac",
+      "elapsed_seconds": 28.36,
+      "claims": {
+        "W868.SixRUP.step368": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock08",
+      "source": "W868Draft/SixRUPBlock08.lean",
+      "sha256": "a9a30c40cb0aee4fd8a5459390309b418ff1a9e692e3872d2066e931c644b2d0",
+      "imports": [
+        "W868Draft.SixRUPBlock07"
+      ],
+      "receipt": "receipts/SixRUPBlock08.json",
+      "stdout": "receipts/SixRUPBlock08.stdout",
+      "stdout_sha256": "88bb29e12e990235b130eb791eafb9d86a0310afaa098dfacb0be6ee34974762",
+      "elapsed_seconds": 22.33,
+      "claims": {
+        "W868.SixRUP.step392": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock09",
+      "source": "W868Draft/SixRUPBlock09.lean",
+      "sha256": "dd46e2cd8a6fef954a8eb765917b9b6842458d1df8ba5e437dc1d85f4d2ca0e5",
+      "imports": [
+        "W868Draft.SixRUPBlock08"
+      ],
+      "receipt": "receipts/SixRUPBlock09.json",
+      "stdout": "receipts/SixRUPBlock09.stdout",
+      "stdout_sha256": "2fcea80f4182dc300331c792ee0241b4b1d479a2e87e6363ed682abe1f6b691b",
+      "elapsed_seconds": 18.87,
+      "claims": {
+        "W868.SixRUP.step416": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixRUPBlock10",
+      "source": "W868Draft/SixRUPBlock10.lean",
+      "sha256": "873389fd5280d29414cb878a28ca4cdefafebe0ccb7d72fcba1e9e42a2d6898a",
+      "imports": [
+        "W868Draft.SixRUPBlock09"
+      ],
+      "receipt": "receipts/SixRUPBlock10.json",
+      "stdout": "receipts/SixRUPBlock10.stdout",
+      "stdout_sha256": "6f3682897f14fddcb37c2eefd1af8485596e40b47b1bcf03e05019fb09cfc0bc",
+      "elapsed_seconds": 14.83,
+      "claims": {
+        "W868.SixRUP.step434": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixPatternsRUP",
+      "source": "W868Draft/SixPatternsRUP.lean",
+      "sha256": "24bdd6ffb2220b80e70ad06b170215a11c730cf9d03f07986ee00a3fa70389b4",
+      "imports": [
+        "W868Draft.SixRUPBlock10"
+      ],
+      "receipt": "receipts/SixPatternsRUP.json",
+      "stdout": "receipts/SixPatternsRUP.stdout",
+      "stdout_sha256": "80822aeea4bb31413977e3bfc236ef247e6688477da8b1f0def2226b4236d9c2",
+      "elapsed_seconds": 14.09,
+      "claims": {
+        "W868.SixPatternsRUP.no_assignment": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixStructure",
+      "source": "W868Draft/SixStructure.lean",
+      "sha256": "2c597229aace022f203929b88701ef29f94da7ea944d9f4ab8a63458473d53d5",
+      "imports": [
+        "W868Draft.SixPatternsRUP"
+      ],
+      "receipt": "receipts/SixStructure.json",
+      "stdout": "receipts/SixStructure.stdout",
+      "stdout_sha256": "38022fb4d04979f3f4167f89262d421c8ecec8b6f0e0a27be94355e45397aa91",
+      "elapsed_seconds": 127.12,
+      "claims": {
+        "W868.SixStructure.classify": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.SixCover",
+      "source": "W868Draft/SixCover.lean",
+      "sha256": "c47faa7ae9beafcad284d984a8dc164042eead72b2240f476ec04cfbbc430d62",
+      "imports": [
+        "W868Draft.SixStructure",
+        "W868Draft.SixWheelExtension"
+      ],
+      "receipt": "receipts/SixCover.json",
+      "stdout": "receipts/SixCover.stdout",
+      "stdout_sha256": "8dd957fc3721941d96cff1a0c81323f16eb2b1fc7b6bacf9243d6cc484b59618",
+      "elapsed_seconds": 58.4,
+      "claims": {
+        "W868.SixCover.precolour": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W868.SixCover.colour_of_indexed_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.CoverThresholdHost",
+      "source": "W868Draft/CoverThresholdHost.lean",
+      "sha256": "e6a2bb9e021af83387e96274c5f785787fa1ec2a5bd7aa15263bf4a8c9865ab6",
+      "imports": [],
+      "receipt": "receipts/CoverThresholdHost.json",
+      "stdout": "receipts/CoverThresholdHost.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 6.38,
+      "claims": {}
+    },
+    {
+      "module": "W868Draft.CoverThresholdLower",
+      "source": "W868Draft/CoverThresholdLower.lean",
+      "sha256": "bb4f9699b5b224a347b757c065267b7683c3a6a60ae90b4010a3cfb15d2831f2",
+      "imports": [
+        "W868Draft.CoverThresholdHost",
+        "W868Draft.SixCover"
+      ],
+      "receipt": "receipts/CoverThresholdLower.json",
+      "stdout": "receipts/CoverThresholdLower.stdout",
+      "stdout_sha256": "2cf0456bb947b5a2b8a4e932e60e7ca61e2f235f129b84fc85e3abf153a1b3b6",
+      "elapsed_seconds": 30.84,
+      "claims": {
+        "W868.CoverThreshold.fold_of_six": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "W868Draft.CoverThresholdUpper",
+      "source": "W868Draft/CoverThresholdUpper.lean",
+      "sha256": "0d3ec61d9760ccf0d33d54db03c763267040135bf2386291e4e6875fcf7d7cfe",
+      "imports": [
+        "W868Draft.NonfoldCoverSeven",
+        "W868Draft.CoverThresholdHost"
+      ],
+      "receipt": "receipts/CoverThresholdUpper.json",
+      "stdout": "receipts/CoverThresholdUpper.stdout",
+      "stdout_sha256": "4e5813e26d114fedaba5752d438e9f894c4e5e35d2855317ecde9148a3175693",
+      "elapsed_seconds": 17.36,
+      "claims": {
+        "W868.CoverThreshold.nonfolding_with_seven": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "threshold_theorems": {
+    "W868.CoverThreshold.fold_of_six": {
+      "module": "W868Draft.CoverThresholdLower",
+      "sha256": "bb4f9699b5b224a347b757c065267b7683c3a6a60ae90b4010a3cfb15d2831f2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "W868.CoverThreshold.nonfolding_with_seven": {
+      "module": "W868Draft.CoverThresholdUpper",
+      "sha256": "0d3ec61d9760ccf0d33d54db03c763267040135bf2386291e4e6875fcf7d7cfe",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  }
+}
