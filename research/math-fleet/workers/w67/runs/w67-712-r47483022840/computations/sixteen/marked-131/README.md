@@ -1,0 +1,13 @@
+# Sharp marked link bounds at orders twelve and thirteen
+
+Write F(n,p) for the largest ordinary tetrahedron-free triple family with some centre c and p destinations independent in its link. The rational weighted-induction packet supplies F(11,6)≤99, F(11,7)≤97 and F(12,8)≤128. The ordinary maxima at orders ten, eleven and twelve are respectively 75, 102 and 136. The separate four-example packet supplies labelled F(12,7)≥130 and F(13,8)≥168 constructions.
+
+Suppose H has twelve vertices, 131 edges and independent destinations O of size seven at c. There are four other vertices R. Put K=H−c and q=|K|. The sum of all single deletion sizes is 9·131. Deleting a member of O leaves at most 99 edges, and deleting a member of R leaves at most 97, hence q≥98. Each marked vertex has degree at least 32 in H and loses at most four ordinary triples when c is removed. Its degree in K is at least 28.
+
+For q=100,101,102 the complete eleven-point ordinary catalogue suffices. There are 34 possible pairs for the link of c because every pair in O is forbidden. A tetrahedron-free link must omit a pair from each old triangle using allowable pairs. For 2,965 marked flags meeting the necessary degree bounds, the verifier exhibits at least q−96 pair-disjoint old triangles. To reach 131 edges at most q−97 pairs could be omitted. All 54,231,870 possible flags are accounted for. The additional outside-vertex degree check uses full degree at least 34, losing at most ten on removing c.
+
+For q=98 or 99, the total K-degree over R is at most 3q−196. Some r in R has degree at most 24 or 25 respectively, so K−r has 74 or 75 edges on ten vertices. In H the centre has degree at least 32, and removing r loses at most ten. The centre link on K−r must therefore select at least 22 of the 24 available pairs. Over all 140,880 marked ten-point flags, the three pairs of the remaining outside triple can be assigned distinct colours from O, each yielding an old ordinary triple. The three old triangles use disjoint pairs. Their presence forces at least three omissions, a contradiction. Larger examples could be reduced to exactly 131 edges without changing marked independence.
+
+Consequently F(12,7)=130. At order thirteen, suppose there were 169 edges with eight destinations. The eight inside deletions leave at most 130 each, the four outside at most 128 each, and the centre at most 136. This totals 1688, below 10·169. Thus F(13,8)=168.
+
+Run `python verify.py /path/to/zip10.json.gz /path/to/seeds11_133.gz` and compare its stdout with `receipt.json`. The eleven-point roster contains the unconditional E100, E101 and E102 classes used in the E133-generation packet. Both input digests are checked.
