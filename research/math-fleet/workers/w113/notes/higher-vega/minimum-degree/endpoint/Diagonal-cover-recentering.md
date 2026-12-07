@@ -1,0 +1,29 @@
+# A joint cover bound for the three outer diagonals
+
+Use the positive six-cycle landmark classes $A_i,B_i,X_i$, where $|A_i|=|B_i|=t_i$, $s=\sum t_i$, $h=1/3-s$ and $|X_i|=x_i=t_i+h$. The graph is finite, maximal triangle-free and has weighted minimum degree at least one third. Let $m_i$ be the smallest total vertex weight of a vertex cover of the actual bipartite graph between $A_i$ and $B_i$. Allow any sign for $h$.
+
+**Theorem.** Either $\sum m_i\le\min x_i$, or a different six-landmark choice makes all three outer diagonals empty. In the latter alternative exactly one old diagonal, numbered 2, can be active; $t_0=t_1<t_2$, and the old internal graph consists of all edges from $X_2$ to $X_0\cup X_1$ with no edges between $X_0$ and $X_1$.
+
+For any $z\in X_i$, the vertices in $A_i\cup B_i$ disjoint from its neighborhood cover the $i$th diagonal. The vertex therefore misses at least $m_i$ vertical mass. The core degree order and purity are supplied by the [original threshold proof](https://github.com/tharunekam/math-work/tree/b987a02bb5e45b0f3dc52bd36c66ebfd2ecad571/research/math-fleet/workers/w113/notes/higher-vega/minimum-degree).
+
+If there are no active diagonals, the inequality holds immediately. When any diagonal is active, its entire phase has positive width. A common threshold level containing vertices of two different phases contains neither an active phase nor all three phases. At a level with two inactive phases, every cross pair is an edge. Indeed an absent pair would have a common neighbor in the third phase by maximality and disjoint labels. The threshold inequalities in the directed two-edge path pin this common neighbor to the same level, which is impossible. Within such a level, sort its two phases in the order that realizes the complete cross pair as a strict oriented drop. Thus the entire core has a finite phase order with precisely the forward cross edges on strict drops. Tied vertices within a single phase may be placed in either order.
+
+As a vertex of phase $i$ is encountered, let $c_j$ be the mass of phase $j$ previously encountered. Its internal neighborhood has mass $c_{i+1}+x_{i-1}-c_{i-1}$. Its vertical neighborhood has mass at most $2t_i-m_i$. Therefore
+$$
+ c_{i+1}-c_{i-1}\ge m_i+t_{i+1}-t_i.
+$$
+Choose a minimum phase 0, taking an active minimum if possible. At its first step there is an earlier phase 1 whenever $m_0+t_1-t_0>0$. At that earlier step $c_0=0$ so $c_2\ge m_1+t_2-t_1$. At the first phase 0 we consequently have $c_1\ge m_0+m_1+t_2-t_0$. Some phase 2 still follows whenever $m_0+t_2-t_0>0$, since $c_2=x_2$ then would give $c_1>x_1$. At that later phase-2 step $c_1\le c_0+t_2-t_0-m_2\le t_2+h-m_2$. This proves $\sum m_i\le t_0+h$. Both strict hypotheses hold if phase 0 is active or the unique minimum. With at least two active phases, these alternatives exhaust the possible minima.
+
+Suppose the cover inequality fails. The remaining possibility has only phase 2 active and $t_0=t_1<t_2$. Apply the preceding first-step argument to phase 0. Phase 2 must occur later since $t_2>t_0$. Therefore no phase 1 preceded its first step, or the argument would give the cover inequality. Applying it with minimum phase 1 instead, an earlier phase 2 is guaranteed, and no phase 0 may follow the first 1. Hence every phase 0 precedes every phase 1. At a phase-0 step the inequality $c_1-c_2\ge0$ now forces $c_2=0$. At the first phase-1 step, $c_2\ge x_0+t_2-t_1=x_2$. This is the full three-block order $X_0,X_2,X_1$.
+
+Put $a=t_0=t_1$, $b=t_2$. Every vertex of $X_0$ or $X_1$ can see at most $x_2+2a=1/3$, so it sees its two entire vertical classes and all $X_2$. Off-diagonal outer pairs are complete by maximality. One representative in each of
+$$ A_0, B_1, X_1, A_1, B_0, X_0 $$
+gives an induced six-cycle in this order. The six named classes meet it in precisely their two adjacent sites. Vertices of $A_2$, $B_2$ and $X_2$ meet respectively the opposite pairs $(B_1,B_0)$, $(A_0,A_1)$ and $(X_1,X_0)$. Thus every vertex sees exactly two new landmarks. All three new outer diagonals are empty.
+
+If $d_i$ denotes the physical density in the $i$th diagonal, its edge mass is $t_i^2d_i$. A cover of mass $m_i$ has total incident edge mass at most $t_i m_i$. In the first alternative this gives $\sum_i t_i d_i\le\min_i x_i$. The exceptional graph can have more than two internal columns. An [explicit integral example](three-column-exception.json) has an induced three-column graph with no homomorphism to the two-column graph or Vega13.
+
+## A regular exceptional example with three full internal columns
+
+Take $a=1/16$, $b=1/4$ and $h=-1/24$. The original outer mass is $3/8$, and the re-centered outer mass is $7/24$. In the central three phases put three full balanced columns with vertices the 18 residues modulo 18, with allowed differences $\pm3,\pm4,\pm5$. Give each such residue mass $5/144$. Its phase is $\lfloor j/3\rfloor\bmod3$. Add one special vertex of mass $1/24$ in each of the first two phases; link each of these special vertices to all middle vertices of phase 2 and to none in phases 0 and 1. Attach the three central phases to their opposite pairs of the re-centered outer cycle as above.
+
+The [integer checker](verify_three_column_exception.py) verifies all 26 type degrees, all pairs for maximal triangle-freeness, the old landmark cycle, a matching of mass $5/24$ in its active diagonal, and the claimed opposite-pair attachments. Blowing the 26 types up by integer masses gives 144 vertices of degree 48. The 18 balanced sites induce the three-column graph. Exhaustive homomorphism checks use arc consistency and complete branching on remaining colors; the backtracking trees have 181 states against the two-column graph and 186 against the 28-edge Vega13. Neither homomorphism exists. The checker also supplies an explicit strict half for this particular graph with 72 vertices and 407 edges.
