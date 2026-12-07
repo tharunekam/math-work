@@ -29,7 +29,9 @@ theorem strips (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (p n : N
   let R := s^3
   have rPos : 0<R := Nat.pow_pos sPos
   obtain ⟨a,site,lo,upper,dip⟩ := ForwardMovingDip.dip A B p n floor M s late sPos
-  have hi : a≤L*R := by simpa only [Nat.mul_pow] using upper
+  change a ≤ (b^k*s)^3 at upper
+  rw [Nat.mul_pow (b^k) s 3] at upper
+  have hi : a≤L*R := upper
   have aLate : n≤a := late.trans lo.le
   have pA : p<a := pLate.trans_lt lo
   have pairs := FewSiteGaps.pairs A B a
@@ -39,7 +41,10 @@ theorem strips (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (p n : N
     intro few
     exact (Nat.not_lt_of_ge (floor a aLate)) (FewGapCubicSeparation.small _ _ a p pA pairs few)
   have C1 : C≤(C+1)^3 := (Nat.le_succ _).trans (Nat.le_self_pow (by decide : 3 ≠ 0) _)
-  have scale : 8^3*C≤M^3 := by simpa only [M,Nat.mul_pow] using Nat.mul_le_mul_left (8^3) C1
+  have scale : 8^3*C≤M^3 := by
+    change 8^3*C ≤ (8*(C+1))^3
+    rw [Nat.mul_pow 8 (C+1) 3]
+    exact Nat.mul_le_mul_left _ C1
   have slope := RelativeForwardScalar.relative a R (cumulative A a)
     (cumulative A (a+R)-cumulative A a) C 8 M (rPos.trans lo) lb scale dip
   have gp : 0<cumulative A a := by
