@@ -1,0 +1,5 @@
+# Independent order-48 energy reconciliation
+
+This program reads 68 immutable original ledgers, scopes and controls, verifies their Git blob identities, then independently reconstructs all even-energy ranges. It tests each spectral interval endpoint and normalized lower bound, the finite-graph plane multiplicities and their strict integer thresholds, the scalar audit minima and the high-energy cutoff. The spectrum derived from indecomposable permutations supplies an independent count of labelings at each residual energy. It is not used to infer their permanent values.
+
+All positive even energies through 116 except 40 have a complete certificate here. Capacity and reflection cover energies at least 118. Energy zero gives the identity. Exactly 14,278,356,656,620 of the 47! labelings have energy 40. This is an upper bound on unresolved labelings: parts of this energy may already pass separate estimates. Run `node verify.cjs` for the original-ledger join or add `--full` to recompute every component using the original arithmetic programs before joining. The registered all-orders theorem has no official verdict from this calculation.
