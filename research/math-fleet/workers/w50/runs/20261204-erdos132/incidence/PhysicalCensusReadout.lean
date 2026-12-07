@@ -42,7 +42,7 @@ theorem no_minor {E : V→V→Bool} {n : Nat} {g : Graph} (C : Laws E) (L : Labe
         have ui : i.val<u.length := by rw [lu]; exact i.isLt
         have vj : j.val<v.length := by rw [lv]; exact j.isLt
         have bi : i.val<mat.size := by simpa [mat] using ui
-        simp [tab,mat,row,col,getElem!_pos _ _ bi,getElem!_pos,ui,vj]
+        simp [tab,mat,row,col,getElem!_pos mat i.val bi,getElem!_pos,ui,vj]
       have zero := C.minor_zero (L.point 0) (fun i => L.point (row i)) (fun j => L.point (col j)) tab
         (by
           intro i j

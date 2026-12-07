@@ -55,7 +55,7 @@ theorem accepted {E : V→V→Bool} {n : Nat} {g : Graph} (C : Laws E) (L : Labe
     have len : ds.length=6 := by simp [ds,digits]
     have bound (k : Nat) (small : k<6) : ds[k]!<g.size := by
       have h : k<ds.length := by omega
-      have mem : ds[k]!∈ds := by rw [getElem!_pos _ _ h]; exact List.getElem_mem _
+      have mem : ds[k]!∈ds := by rw [getElem!_pos ds k h]; exact List.getElem_mem _
       exact of_decide_eq_true (List.all_eq_true.mp all _ mem)
     apply False.elim (no_rectangle C L i j a b c d (bound 0 (by decide)) (bound 1 (by decide))
       (bound 2 (by decide)) (bound 3 (by decide)) (bound 4 (by decide)) (bound 5 (by decide))

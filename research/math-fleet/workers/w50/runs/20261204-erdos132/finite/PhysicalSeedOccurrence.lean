@@ -1,6 +1,6 @@
 import PhysicalGraphSeeds
 import PhysicalGraphOccurrence
-import MarkedSeedTemplates
+import MarkedSeedCore
 
 namespace Erdos132.PhysicalSeedOccurrence
 open Erdos132.PhysicalMinorCertificate Erdos132.PhysicalGraphOccurrence Erdos132.PhysicalGraphSeeds Erdos132.PhysicalGraphBits
@@ -16,7 +16,7 @@ private instance (m : Bool) (i j : Nat) : Decidable (Required m i j) := by
 private theorem required (m : Bool) (i j : Nat) (ii : i<nSites m) (jj : j<nSites m)
     (h : forced m i j=true) : Required m i j := by
   let t := fun (a b : Fin (nSites m)) => forced m a.val b.val=true → Required m a.val b.val
-  have finite : ∀a b,t a b := by cases m <;> decide
+  have finite : ∀a b,t a b := by cases m <;> decide +kernel
   exact finite ⟨i,ii⟩ ⟨j,jj⟩ h
 
 theorem encode (m : Bool) (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a)
@@ -33,26 +33,24 @@ theorem encode (m : Bool) (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a
     have ii : i<v.length := by omega
     have jj : j<v.length := by omega
     change v[i]! = v[j]! at eq
-    rw [getElem!_pos _ _ ii,getElem!_pos _ _ jj] at eq
-    have e : (⟨i,ii⟩ : Fin v.length) = ⟨j,jj⟩ := List.nodup_iff_injective_get.mp unique eq
-    exact congrArg Fin.val e
+    exact (List.getElem!_inj ii jj unique).mp eq
   · intro i hi j hj
     rw [semantic i hi j hj]
     by_cases same : i=j
     · subst j
-      simp [expected,ir]
+      simp [expected,Erdos132.PhysicalSeedParameters.expected,ir]
     cases h : forced m i j with
-    | true => simpa [expected,same,h,q] using (edges i hi j hj (required m i j hi hj h)).symm
+    | true => simpa [expected,Erdos132.PhysicalSeedParameters.expected,same,h,q] using (edges i hi j hj (required m i j hi hj h)).symm
     | false =>
       obtain ⟨inBits,input⟩ := optional_correct m i j hi hj same h
-      simp only [expected,if_neg same,h,Bool.false_eq_true,if_false]
+      simp only [expected,Erdos132.PhysicalSeedParameters.expected,if_neg same,h,Bool.false_eq_true,if_false]
       rw [pack_bit bit inBits]
       change E (q (optional m)[position m i j]!.1) (q (optional m)[position m i j]!.2)=E (q i) (q j)
       rw [input]
       by_cases le : i≤j
-      · simp [min_eq_left le,max_eq_right le]
+      · simp [Nat.min_eq_left le,Nat.max_eq_right le]
       · have ji : j≤i := by omega
-        simp [min_eq_right ji,max_eq_left ji,sym (q j) (q i)]
+        simp [Nat.min_eq_right ji,Nat.max_eq_left ji,sym (q j) (q i)]
 
 theorem initial (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a) (ir : ∀a,E a a=false)
     (source : MarkedSeedTemplates.PathSeed (fun a b => E a b=true) ∨
