@@ -40,7 +40,7 @@ theorem contained_in_regular_polygon (B : Finset Angle) (o a : ℂ) (nonzero : a
     change chart (o+scale*point (x-anchor))=chart (o+a*point x)
     apply congrArg chart
     change o+(a*point anchor)*(point x/point anchor) = o+a*point x
-    field_simp [show point anchor≠0 from Circle.coe_ne_zero _]
+    field_simp [show point anchor≠0 from Circle.coe_ne_zero _] <;> ring
   refine ⟨h,positive,scale,scaleNe,rfl,cover,?_⟩
   rw [card_sdiff_of_subset cover,RegularRingCoordinates.polygon_card,card_map]
 
