@@ -1,23 +1,23 @@
 {
   "branch": "research/math-fleet/w9061571",
-  "next_step": "Use the first genuinely accepted clean-fork checker, bind its exact source and receipt, finish the pending source-path audit, and submit the exact registered step.",
+  "next_step": "Read the original stock failure artifact, repair its actual diagnostics, verify a fresh clean-fork source and submit only an accepted original verdict.",
   "run_id": "w9061571-oeis262982-million-20261207t0218z",
   "status": "IN_PROGRESS",
   "target_path": "proofs/oeis-a262982.R2.H1.lean",
   "task": "oeis-a262982.R2.H1",
-  "timestamp": "2026-12-07T06:45:02Z",
+  "timestamp": "2026-12-07T07:41:57Z",
   "upstream_base": "52a5bf97b57f004e2716fd7df4de65bde0ef7c5b",
   "verified_proof": false,
   "worker": "w9061571",
   "worker_base": "583c787583fc268de9dfbcfd6a79ae7226d3137d",
-  "source_complete": true,
+  "source_complete": false,
   "source_git": "d0b864c5c151f98f47c9157d6e9629d2f0e6b6c8",
   "source_sha256": "6fabe5e3da35ec3b96fb4319008e141110b29b1317ee40448bf03a454aa6842f",
   "source_bytes": 279748,
   "closed_kernel_identities_passed": 17,
   "totient_kernel_blocks_passed": 32,
   "positive_rows_kernel_passed": true,
-  "original_checker_status": "QUEUED",
+  "original_checker_status": "MACOS_EXIT_1_DIAGNOSTIC_READ_PENDING_FOUR_LINUX_CHECKS_QUEUED",
   "checks": [
     {
       "role": "initial_v1",
@@ -61,11 +61,11 @@
       "2026-12-07T05:40:00Z"
     ],
     "versions": 857,
-    "status": "METADATA_CAPTURED_SOURCE_READS_PENDING",
+    "status": "SOURCE_READS_COMPLETE_FOR_THIS_WINDOW",
     "manifest": "clearance/metadata-0540/manifest.json",
     "manifest_git": "33b41182d948ab2f2070e0950664df5713f00037",
     "in_memory_replay": true,
-    "source_files_read": false
+    "source_files_read": true
   },
   "latest_source_audit_progress": {
     "range": [
@@ -73,12 +73,12 @@
       "2026-12-07T05:40:00Z"
     ],
     "captured_versions": 857,
-    "checked_versions": 101,
-    "remaining_versions": 756,
-    "filenames": 630,
-    "complete_interval_clearance": false,
-    "manifest": "clearance/metadata-0540/priority-manifest.json",
-    "manifest_git": "f136de8c2132d4c287ad3a8f46872de784165fe7",
+    "checked_versions": 857,
+    "remaining_versions": 0,
+    "filenames": 1402,
+    "complete_interval_clearance": true,
+    "manifest": "clearance/changed-files-0540/manifest.json",
+    "manifest_git": "f21d117610c3ca7b9f8171acfb990097479fbe00",
     "family_matches": [
       "proofs/oeis-a262982.R1.H1.lean"
     ],
@@ -88,16 +88,18 @@
       "finite_bound": 100000
     },
     "latest_canonical_read": {
-      "commit": "19b52dac9c7a9075e061c57aae0fa105e1450563",
+      "commit": "827c0a69d23ba94db5d2bcce7064464090853ebc",
       "target_absent": true,
       "root_absent": true,
-      "alternative_R1_H2_absent": true
-    }
+      "alternative_R1_H2_absent": true,
+      "canonical_R1_H1": "220e6b6cddfddbe4efc9b4adf8e86a829079467c"
+    },
+    "continuity_note": "A separate 409-version 04:18–04:50 UTC source read awaits its native final join. The latest continuous archived cutoff remains 04:18 UTC."
   },
   "additional_checker": {
     "role": "fork_macos",
     "runner": "macos-15-intel",
-    "stage": "PREPARED",
+    "stage": "COMPLETED_EXIT_1",
     "workflow": ".github/workflows/w9061571-macos.yml",
     "manifest": "certificate/macos-check.json",
     "source_git": "d0b864c5c151f98f47c9157d6e9629d2f0e6b6c8",
@@ -107,6 +109,29 @@
       "lean": 1800
     },
     "execution_mode": "native macOS invocation of the unmodified original checker",
-    "hard_memory_limit_bytes": null
+    "hard_memory_limit_bytes": null,
+    "run": 47766255839,
+    "job": 146452004749,
+    "worker": "5d39ba43051e9042e99055c779e634ce2aea6a31",
+    "wall_seconds": 386.972478735,
+    "exit_status": 1,
+    "outer_timeout_reached": false,
+    "artifact_id": 16037567776,
+    "artifact_sha256": "2712f4b7aead4fefe8a93c2ad8593830095c3799cee44974144db95a102ea9c6",
+    "artifact_bytes": 8762,
+    "diagnostic_run": 47772573801,
+    "diagnostic_job": 146472208681
+  },
+  "complete_ordinary_census": {
+    "source": "certificate/full-counts/full_representation_census.cjs",
+    "receipt_git": "4fef032eae6188e09f2d24b0f091b8ef4d6ab5c1",
+    "full_triples": 39057703,
+    "compared_coefficients": 1000001,
+    "exact_singletons": 15,
+    "distinct_z_at_least_three_range": [
+      90286,
+      1000000
+    ],
+    "full_theorem_kernel_accepted": false
   }
 }

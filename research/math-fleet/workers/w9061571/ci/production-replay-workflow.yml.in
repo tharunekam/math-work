@@ -1,0 +1,75 @@
+name: w9061571 production intake replay
+
+on:
+  push:
+    branches: [research/math-fleet/w9061571]
+    paths:
+      - research/math-fleet/workers/w9061571/publication/intake-request.json
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - name: Read immutable intake request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061571/publication/intake-request.json
+            /research/math-fleet/workers/w9061571/ci/hosted_production.py
+      - name: Validate exact production and accepted-worker commit names
+        id: pins
+        env:
+          REQUEST: control/research/math-fleet/workers/w9061571/publication/intake-request.json
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          data = json.loads(Path(os.environ["REQUEST"]).read_bytes())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              for k in ("main", "receipt_worker"):
+                  value = data[k]
+                  assert re.fullmatch("[0-9a-f]{40}", value)
+                  print(k + "=" + value, file=output)
+          PY
+      - name: Read genuine accepted worker data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.pins.outputs.receipt_worker }}
+          path: accepted
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061571/production_intake.py
+            /research/math-fleet/workers/w9061571/prepare_intake.py
+            /research/math-fleet/workers/w9061571/official-checks.json
+            /research/math-fleet/workers/w9061571/original/
+            /research/math-fleet/workers/w9061571/certificate/proofs/
+            /research/math-fleet/workers/w9061571/certificate/fork-check.json
+            /research/math-fleet/workers/w9061571/certificate/macos-check.json
+            /research/math-fleet/workers/w9061571/stock/
+      - name: Read actual production ready manifest and publisher
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.pins.outputs.main }}
+          path: production
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma_publish.py
+            /verification/oma-publication/ready.json
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Run real archive_candidate and validate the three-file Git tree
+        run: |
+          root=control/research/math-fleet/workers/w9061571
+          python "$root/ci/hosted_production.py" "$root/publication/intake-request.json" accepted production
