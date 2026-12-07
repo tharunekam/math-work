@@ -101,6 +101,7 @@ theorem mass (B J M G j D E : Nat) (bp : 0<B)
     (fun d => Y*S d) (fun d => K*F d) (fun d hd => each d (by have t := List.mem_range.mp hd; omega))
   rw [range_mul,range_mul] at all
   have actual : total S (M+1)=diagonalSum A B J M G (shift B) (coeff B j D) := by
+    change total S (M+1)=((List.range (M+1)).map S).sum
     have h := range_mul S 1 (M+1)
     simpa only [Nat.one_mul] using h.symm
   rw [actual] at all
