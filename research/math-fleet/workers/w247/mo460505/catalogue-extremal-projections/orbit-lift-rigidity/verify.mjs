@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 const read = name => fs.readFileSync(new URL(name, import.meta.url),'utf8');
 const input = read('../small-trade-distance/catalogues.txt').trim().split(/\r?\n/).map(s=>s.trim().split(/\s+/).map(x=>Number(x)-1));
 const gens = JSON.parse(read('../small-trade-distance/generators.json'));
@@ -19,6 +20,7 @@ if(freedom){let ns=[];for(let i=0;i<n;i++)if(!base.has(i)){let v=1n<<BigInt(i);f
 function applySw(D,g,S,mask){const o=a=>a.slice().sort((x,y)=>x-y),old=new Set(S.slots.flatMap(r=>[o(r).join(','),o(r.map(x=>g[x])).join(',')])),rows=S.slots.map(r=>r.slice());S.variables.forEach(([j,d,x],i)=>{if(mask>>BigInt(i)&1n)rows[j][rows[j].indexOf(x)]=g[x];});const all=[...D.filter(r=>!old.has(o(r).join(','))),...rows.flatMap(r=>[o(r),o(r.map(x=>g[x]))])];const P=new Set;for(const q of all)for(let i=0;i<6;i++)for(let j=0;j<i;j++){const p=o([q[i],q[j]]).join(',');if(P.has(p))throw Error('pair');P.add(p);}if(P.size!==2145)throw Error('bad');return all;}
 const cert=JSON.parse(read('phase-isomorphisms.json')),canonical=r=>r.slice().sort((a,b)=>a-b).join(',');
 function verify(D,E,p){assert.equal(p.length,66);assert.equal(new Set(p).size,66);const e=new Set(E.map(canonical));assert(D.every(r=>e.has(canonical(r.map(x=>p[x])))));}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 for(let i=0;i<3;i++){
  const g=G[i].find(r=>r.some((x,j)=>x!==j)&&r.every((x,j)=>r[r[x]]===j));
  const r=phase3(D[i],g),s=reduced(r);
@@ -34,3 +36,6 @@ for(const i of [5,10,15]){
  console.log(JSON.stringify({design:4,involution:i,variables:r.n,rank:r.rank,
   quotientDimension:r.freedom,lifts:2**r.freedom,isomorphic:2**r.freedom}));
 }
+
+}
+export {D,G,B,phase3,reduced,develop3};

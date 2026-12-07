@@ -2,6 +2,8 @@
 
 Let G=C10 × C2 act regularly on each of three twenty-point sets A,B,C, by its quotient C5 on a five-point set D, and trivially on the remaining point ∞. A complete 2-(66,6,1) design with this action has just two possible arrangements of the blocks through ∞. **In the arrangement where D is split across those blocks, the fourth published design of Banakh–Hetman–Ravsky is the unique design up to isomorphism.** This uniqueness allows all six ordinary block orbits to change simultaneously. The alternative where D∪{∞} is a block reduces to a further five-row search.
 
+The [complete uniqueness theorem](UNIQUENESS.md) eliminates the second arrangement and shows that the prescribed action follows from a single fixed point of C5.
+
 ## The forced short orbits
 
 Removing ∞ from its thirteen incident blocks gives a G-invariant partition of the other 65 directions into five-sets. Write K for the unique subgroup of order four and L for the unique subgroup of order five. A part consisting only of regular-orbit points has stabilizer of order dividing five. Its orbit must fit among thirteen parts, so its stabilizer has order five, and the part is an L-coset in one regular orbit.
@@ -42,4 +44,4 @@ In the five full rows the remaining within-orbit counts are 6,6,6, each regular 
     2 3 0 1
     3 0 2 1
 
-The classification of the split arrangement alone excludes it from occurring as a root-direction design in the requested 133-point geometry: the adjoining four-design census already excludes BHR itself. The together arrangement is still a constructive candidate at this checkpoint.
+The classification of the split arrangement alone excludes it from occurring as a root-direction design in the requested 133-point geometry: the adjoining four-design census already excludes BHR itself. The [Klein-four parity argument](UNIQUENESS.md) eliminates the together arrangement.
