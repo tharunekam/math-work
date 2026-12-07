@@ -4,13 +4,13 @@
   "scope": "Portable generation and ordinary-Lake verification of complete graph catalogue coverage through order nine",
   "driver": {
     "path": "research/math-fleet/workers/w868/experiments/catalogue_lake.py",
-    "sha256": "09992ddf63de8c87975644a65b372f8e944c4cea22ea10ad1106c530f4338281",
-    "bytes": 27932
+    "sha256": "7051e3cbffd2afc6da356bd592630f52e7d909a4b0eb0cf2c892f42572e0d0eb",
+    "bytes": 28074
   },
   "toolchain": "leanprover/lean4:v4.33.1",
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
   "shared_verifier": "research/math-fleet/workers/w868/ci/hosted_modules.py",
-  "shared_verifier_contract_commit": "0d40b447e3ff4269e58ccf59d31e3ed97f6ba613",
+  "shared_verifier_contract_commit": "bc7be2a212fca9212f41173772a444521f6be14a",
   "default_generation": {
     "batch_size": 32,
     "last_order": 9,
@@ -116,7 +116,9 @@
     "--evidence",
     "<checkout>",
     "--out-dir",
-    "<artifacts/catalogue>"
+    "<artifacts/catalogue>",
+    "--jobs",
+    "4"
   ],
   "bootstrap_command": [
     "python3",
@@ -126,7 +128,9 @@
     "--out-dir",
     "<artifacts/catalogue-seven>",
     "--last-order",
-    "7"
+    "7",
+    "--jobs",
+    "4"
   ],
   "provenance_contract": "Each generated source row records exact source bytes, source evidence commit, expected axiom declarations and a path below generated_root. Every parent batch additionally records the full parent-table hash, exact parent-slice hash, target-table hash and frozen input file hashes.",
   "receipt_contract": "The shared verifier checks each ordinary module and records source/compiler/object/stdout hashes. The controller accepts full coverage only when the verifier succeeds and the final source-bound coverage receipt passes.",
@@ -147,5 +151,17 @@
     "errors": 0,
     "warnings": 0,
     "exact_native_status": "PENDING"
+  },
+  "verification_parallelism": {
+    "default_jobs": 1,
+    "supported_jobs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "planned_workflow_jobs": 4,
+    "per_compiler_threads": 1,
+    "scheduling": "The shared verifier starts a module after every imported custom module has passed, prioritizing the original manifest order."
   }
 }

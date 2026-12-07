@@ -541,6 +541,7 @@ def generate_campaign(args):
         "generation_commands": commands,
         "parent_ranges": parent_ranges,
         "batch_size": args.batch_size,
+        "verification_jobs": args.jobs,
         "last_order": args.last_order,
         "target_modules": [final_module],
         "expected_final_declarations": [final_declaration],
@@ -564,7 +565,7 @@ def verify_campaign(args, manifest_path, manifest):
     command = [
         sys.executable, str(verifier), "--evidence", str(evidence),
         "--workdir", str(workdir), "--receipts", str(receipts),
-        "--manifest", str(manifest_path),
+        "--manifest", str(manifest_path), "--jobs", str(args.jobs),
     ]
     result = subprocess.run(command, check=False)
     failures = []
@@ -614,6 +615,7 @@ def main():
     parser.add_argument("--packet", type=Path)
     parser.add_argument("--evidence-commit")
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--last-order", type=int, choices=[7, 8, 9], default=9)
     parser.add_argument("--verifier", type=Path)
     parser.add_argument("--workdir", type=Path)
