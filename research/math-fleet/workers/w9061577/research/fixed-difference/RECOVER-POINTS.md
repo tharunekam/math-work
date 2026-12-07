@@ -1,0 +1,13 @@
+# Recovering rational points from a Jacobian class
+
+With $E:y^2=x^3+a x+b$ and $K=(u,v)$ with $v\ne0$, the linear system $|2O+K|$ embeds $E$ in projective coordinates $[x:(y+v)/(x-u):1]$. Its plane equation in coordinates $[x:t:w]$ is
+$$(x-uw)t^2-2vtw^2-x^2w-uxw^2-(u^2+a)w^3=0.$$
+Its flexes are the nine points $R$ with $3R=K$. Their $x$-coordinates are the roots of the degree-nine polynomial $D=(X-u)\psi_3^2-8(X^3+aX+b)(X^6+5aX^4+20bX^3-5a^2X^2-4abX-8b^2-a^3)$. For such a root the $y$ coordinate is $3v\psi_3(X)^2/D'(X)$, since the multiplication-by-three map pulls its invariant differential back to three times that differential. The code checks both the curve equation and exact tripling before using a point.
+
+For the input fixed-difference cubic the degree-nine slope field gives each flex as $t,\ z=-6Nt/B(t),\ j=-zt^2/2$. When each flex polynomial is irreducible, enumerate all number-field isomorphisms with PARI. For each resulting pair of flexes, looking for a rational $3\times3$ projective transformation is a linear calculation with 18 rational equations in 9 coordinates. Every possible transformation must occur in one such kernel. Check its determinant and the exact transformation of homogeneous cubics (using the dense affine chart). A successful transformation converts Mordell--Weil points to actual rational points on the given plane. The current code skips reducible flex schemes. It never treats skipped cases as exclusions.
+
+For a known rational seed the inverse quartic map bypasses degree-nine number-field computations. At a short-model point $(U,V)$ let $X=4U-c/3$, $W=8V$. Compute
+$$u=\frac{2qW+dX+2q^2 b}{X^2-4q^2a},\quad t=t_0+u,\quad y=(Xu^2-du)/(2q)-q.$$
+Then $h=(y-6j_0-3z_0t^2)/(2(2+t^3))$, $j=j_0+h$, and $z=z_0+th$. All six supplied controls have quartic leading coefficient $4-3z_0^2<0$, guaranteeing that the first denominator is nonzero over the rationals. The second denominator never vanishes rationally. The elliptic origin corresponds to the given seed. Each recovered point is checked in the original cubic and every reported integer witness in the original sum.
+
+Read `search/fibers.gp` followed by `research/fixed-difference/seed-points.gp`. Rational 8782 seeds are $(r,j_0,z_0)=(84,12,-67),(102,-534/5,1052/5),(154,-1721/11,3423/11),(1274,1024,-2297)$. Run `w77SeedSearch(n,r,j,z,effort,lim)` to search the integer coefficient ball for discovered generators and the full torsion group. For class-field recovery read `research/fixed-difference/field-isom.gp` and call `w77FlexIso(n,r,K,lim)` on a proposed non-torsion short-model class. The executable audit `node research/fixed-difference/seed-audit.mjs` checks the inverse on 66 signed tangent multiples, including the two known integer controls for $n=4$ and $8$.

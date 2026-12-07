@@ -1,0 +1,15 @@
+# The fixed orientation of the 3-divisor class
+
+For a smooth cubic $2j^3+z^3+Aj-z=N$ in characteristic greater than three, use the short global Jacobian
+$$E: V^2=U^3+6AU-2A^3-27N^2+4$$
+and the differential $dj/(3z^2-1)$ on the plane cubic. This removes the freedom to interchange the two signs separately at each reduction prime.
+
+The explicit quartic map is derived in TANGENT-CLASS.md. In its notation the secant equation is $a_0h^2+b_0h+c_0=0$, $h=j-j_0$, and $y=2a_0h+b_0$. Differentiating gives $y\,dh+(3z^2-1)\,dt=0$. Thus $dt/y=-dj/(3z^2-1)$. The quartic with origin $(0,q)$ maps to
+$$W^2=X^3+cX^2+BX+C.$$
+Here $B-c^2/3=16(6A)$ and $C-Bc/3+2c^3/27=64(-2A^3-27N^2+4)$. The map to the indicated short model is $U=(X+c/3)/4,\ V=W/8$. The pullback of $dX/(2W)$ at the origin is $-dt/(2y)$: its leading terms are $X=4q^2/u^2+\cdots$, $W=8q^3/u^3+\cdots$, $y=q+\cdots$ with $u=t-t_0$. Both differentials are regular, so the same equality holds everywhere. The final short model consequently satisfies $dU/(2V)=dj/(3z^2-1)$, independent of the chosen origin. Elliptic curve isomorphisms preserving this differential and the identity are unique in characteristic greater than three. At every good prime the resulting class modulo $3E$ is therefore the reduction of a single global class if a rational point exists. For the tangent residual at the origin use $X=d^2/(4q^2)-c$, $W=(-dX-2q^2b)/(2q)$.
+
+The accelerated PARI implementation checks the actual oriented class even for cyclic 3-quotients. To test tripling membership, let the group have invariant factors $d_2\mid d_1$. A nontrivial 3-quotient first requires $[d_1/3]Q=O$. This is sufficient when $3\nmid d_2$ or $v_3(d_1)=v_3(d_2)$. Otherwise also test $e_{d_1}(P,Q)^{d_2/3}=1$ for a point $P$ of full order $d_1$. The Weil pairing induces an order-$d_2$ character on the quotient by $P$. For unequal positive 3-adic lengths the first scalar test detects divisibility along the long cyclic factor and the pairing detects divisibility in the complementary cyclic quotient. Both checks hold for all triples and cut the two-dimensional quotient down to zero. The audit enumerates every actual group point for small curves and compares with the triple set.
+
+Read the files in order: `search/fibers.gp`, `research/fixed-difference/three-sieve.gp`, `research/fixed-difference/three-fast.gp`, `research/fixed-difference/oriented.gp`. Run `w77DiffFastAudit(8782,0,40,137)` for agreement with explicit finite enumeration, and `w77DiffOriented(n,r,pmax,effort)` for a rank-certified global necessary condition. A nonzero survivor count supplies no rational point by itself.
+
+An independently implemented exact audit is `node research/fixed-difference/oriented-audit.mjs`. With identity scaling it checks 1,242 pairs of finite projective origins (337 cyclic and 35 two-dimensional nontrivial classes). It also compares known rational tangent classes at 369 good reductions up to $p=499$, including two 8782 fibers with mixed-parity seeds. There are 114 nontrivial control reductions.
