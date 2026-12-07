@@ -1,11 +1,10 @@
-name: Erdős 13 upper-half proof verification
+name: Verify Erdős 13 upper-half estimate
 on:
   push:
     branches: [research/math-fleet/w9061563]
     paths:
       - '.github/workflows/w9061563-verify.yml'
       - 'research/math-fleet/workers/w9061563/lean/**'
-      - 'research/math-fleet/workers/w9061563/proofs/**'
 permissions:
   contents: read
 concurrency:
@@ -14,15 +13,36 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 95
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check out the candidate at the triggering SHA
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
           persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061563
+      - name: Check out the exact official verifier and prerequisite reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            research/math-fleet/workers/w9061563
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+            /tools/
+            /data/
+            /reductions/Erdos13.erdos_13.variants.general.R2.lean
+            /reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean
+      - name: Run the official source lint
+        working-directory: checker
+        run: |
+          mkdir -p proofs "$GITHUB_WORKSPACE/results"
+          cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w9061563/lean/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean" proofs/
+          sha256sum proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean | tee "$GITHUB_WORKSPACE/results/sha256.txt"
+          python3 -I tools/lint.py proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean data/catalog.json | tee "$GITHUB_WORKSPACE/results/lint.json"
+      - name: Check out the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -33,26 +53,25 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/lean" --version
-      - name: Fetch dependencies and compiled Mathlib
+          "$HOME/.elan/bin/lean" --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+      - name: Download compiled dependencies
         working-directory: formal
-        run: |
-          lake exe cache get
-      - name: Check available research modules
-        working-directory: formal
+        run: lake exe cache get
+      - name: Run the unchanged official checker and axiom audit
         shell: bash
+        working-directory: checker
         run: |
           set -euo pipefail
-          mkdir -p "$GITHUB_WORKSPACE/results"
-          shopt -s nullglob
-          for file in "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w9061563/lean/"*.lean; do
-            name=$(basename "$file")
-            lake env lean "$file" 2>&1 | tee "$GITHUB_WORKSPACE/results/$name.log"
-          done
-      - name: Save checker logs
+          mkdir -p statements
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf '%s\n' "tools/check.sh proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean verdict.json" > "$GITHUB_WORKSPACE/results/command.txt"
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/results/checker-head.txt"
+          git -C "$OMA_FC" rev-parse HEAD > "$GITHUB_WORKSPACE/results/formal-head.txt"
+          bash tools/check.sh proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee "$GITHUB_WORKSPACE/results/stdout.log"
+      - name: Preserve verification output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: erdos13-lean-${{ github.sha }}
+          name: erdos13-check-${{ github.sha }}
           path: results/
           if-no-files-found: ignore
