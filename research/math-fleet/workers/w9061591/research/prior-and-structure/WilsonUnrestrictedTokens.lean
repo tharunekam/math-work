@@ -45,8 +45,7 @@ theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
       C.finiteMoment N p (fun _ => originProbe g) x =
         if x 0 = 0 then (N : ℂ)*((scale N).val : ℂ)^4 else 0 := by
     have := WilsonNormalization.law_probability (l := latticeSize N p) (C.beta N p) μ
-    unfold WilsonFamily.finiteMoment
-    rw [Fin.prod_univ_one]
+    simp only [WilsonFamily.finiteMoment,Fin.prod_univ_one]
     change (∫ _U : Configuration g (latticeSize N p),
       (if x 0=0 then (N : ℂ)*((scale N).val : ℂ)^4 else 0) ∂wilsonLaw g _ (C.beta N p) μ) = _
     simp
@@ -61,10 +60,11 @@ theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
   unfold WilsonFamily.smear
   rw [Finset.sum_eq_single o]
   · rw [hm,pts0,ht,one_mul,if_pos (by rfl)]
-    have nz : ((scale N).val : ℂ) ≠ 0 := by exact_mod_cast (scale N).property.ne'
-    change (((((scale N).val : ℝ)⁻¹ : ℝ) : ℂ) ^ (4*1) *
-      ((N : ℂ)*((scale N).val : ℂ)^4) = N
-    push_cast
+    let z : ℂ := (scale N).val
+    have nz : z ≠ 0 := by exact_mod_cast (scale N).property.ne'
+    have hmesh : (C.mesh N : ℂ) = z⁻¹ := by simp [WilsonFamily.mesh,C,family,z]
+    rw [hmesh]
+    change (z⁻¹)^4 * ((N : ℂ)*z^4) = N
     field_simp
   · intro y _ h
     have ny : y 0 ≠ 0 := by

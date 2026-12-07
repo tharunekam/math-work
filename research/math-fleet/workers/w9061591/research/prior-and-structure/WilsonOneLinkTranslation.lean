@@ -54,9 +54,9 @@ private theorem integral_comparison {X : Type*} [MeasurableSpace X] (μ : Measur
   have m2 : Measurable (fun x => w x * f (T x)) := hw.mul (hf.comp hm.measurable)
   constructor
   · rw [← transport, ← lintegral_const_mul K m1]
-    exact lintegral_mono fun x => (mul_le_mul_right' (first x) _).trans_eq (mul_assoc _ _ _)
+    exact lintegral_mono fun x => (mul_le_mul_left (first x) _).trans_eq (mul_assoc _ _ _)
   · rw [← transport, ← lintegral_const_mul K m2]
-    exact lintegral_mono fun x => (mul_le_mul_right' (second x) _).trans_eq (mul_assoc _ _ _)
+    exact lintegral_mono fun x => (mul_le_mul_left (second x) _).trans_eq (mul_assoc _ _ _)
 
 theorem law_translate_comparison {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Measure g.image)
     [IsProbabilityMeasure haar] [Measure.IsMulLeftInvariant haar] (e : Site l × Axis)
