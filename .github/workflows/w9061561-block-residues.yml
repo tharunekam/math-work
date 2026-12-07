@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w9061561/language/affine-output/TerminalSquare.lean
       - research/math-fleet/workers/w9061561/language/affine-output/SignedDecimal.lean
       - research/math-fleet/workers/w9061561/language/affine-output/ForbiddenDecimal.lean
+      - research/math-fleet/workers/w9061561/language/affine-output/TerminalDecoder.lean
       - .github/workflows/w9061561-block-residues.yml
 
 permissions:
@@ -95,14 +96,24 @@ jobs:
               ("PowerTenBlockResidues.lean", "A087597.PowerTenBlockResidues.necessary_residues"),
               ("affine-output/TerminalSquare.lean", "A087597.TerminalSquare.no_simultaneous_squares"),
               ("affine-output/SignedDecimal.lean", "A087597.SignedDecimal.decimal_strip_and_transfer"),
-              ("affine-output/ForbiddenDecimal.lean", "A087597.ForbiddenDecimal.decimal_no_nine_gap_nine"),
+              ("affine-output/ForbiddenDecimal.lean", (
+                  "A087597.ForbiddenDecimal.decimal_no_nine_gap_nine",
+                  "A087597.ForbiddenDecimal.decimal_no_eight_four_large",
+              )),
+              ("affine-output/TerminalDecoder.lean", (
+                  "A087597.TerminalDecoder.unique_unsigned_suffix",
+                  "A087597.TerminalDecoder.terminal_root_bound",
+              )),
           ]
           failures = []
-          for relative_file, theorem in targets:
+          for relative_file, declarations in targets:
+              theorems = (declarations,) if isinstance(declarations, str) else declarations
               source = packet / relative_file
               proof = source.read_bytes()
               target = Path("formal") / source.name
-              audit = b"" if b"#print axioms " in proof else f"\n#print axioms {theorem}\n".encode()
+              audit = b"" if b"#print axioms " in proof else "".join(
+                  f"\n#print axioms {theorem}\n" for theorem in theorems
+              ).encode()
               target.write_bytes(proof + audit)
               output = Path("results") / source.stem
               output.mkdir()
@@ -114,16 +125,17 @@ jobs:
               print(check.stdout.decode(errors="replace"), flush=True)
               (output / "exit-status.txt").write_text(f"{check.returncode}\n")
               if check.returncode:
-                  failures.append(f"{theorem}: Lean exited {check.returncode}")
+                  failures.append(f"{relative_file}: Lean exited {check.returncode}")
                   continue
               stdout = check.stdout.decode()
-              match = re.search(re.escape(f"'{theorem}' depends on axioms: [") + r"([^\]]*)\]", stdout)
-              if match:
-                  actual = {axiom.strip() for axiom in match[1].split(",")}
-                  if not actual <= allowed:
-                      failures.append(f"{theorem}: unexpected axioms {actual - allowed}")
-              elif f"'{theorem}' does not depend on any axioms" not in stdout:
-                  failures.append(f"{theorem}: missing axiom audit")
+              for theorem in theorems:
+                  match = re.search(re.escape(f"'{theorem}' depends on axioms: [") + r"([^\]]*)\]", stdout)
+                  if match:
+                      actual = {axiom.strip() for axiom in match[1].split(",")}
+                      if not actual <= allowed:
+                          failures.append(f"{theorem}: unexpected axioms {actual - allowed}")
+                  elif f"'{theorem}' does not depend on any axioms" not in stdout:
+                      failures.append(f"{theorem}: missing axiom audit")
           if failures:
               raise SystemExit("\n".join(failures))
           PY
