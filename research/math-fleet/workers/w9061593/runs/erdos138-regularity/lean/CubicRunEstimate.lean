@@ -38,7 +38,6 @@ theorem bounded_quadratic_run {M N : ℕ} (χ : ℕ → Fin 2) {θ X ε : ℝ}
     have nonzero : d' ≠ 0 := mul_ne_zero (by exact_mod_cast hr.ne') hd
     have eval (j : ℕ) : x'+(j:ℤ)*d'=x+((b+j*r:ℕ):ℤ)*d := by
       dsimp [x',d']
-      push_cast
       ring
     have e := signed_run_cap χ hθ half hX reserve noWindow nonzero hm
       (fun j hj => (eval j).symm ▸ fit _ (inRange j hj)) (long.trans length)
