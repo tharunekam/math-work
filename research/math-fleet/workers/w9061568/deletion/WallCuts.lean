@@ -104,5 +104,146 @@ theorem changes_at_vertex {A : Finset Line} {l : Line} {a b v : ℝ}
   simp only [mul_eq_zero,transverse h hh,or_false,sub_eq_zero]
   exact eq_comm
 
+
+/-- A direction at a vertex assigns signs by value on nonincident lines
+and by the directional linear part on incident lines. -/
+def sectorPattern (A : Finset Line) (x v : ℝ × ℝ) : Finset Line :=
+  A.filter (fun h => 0 < evalL h x ∨ (evalL h x = 0 ∧ 0 < evalLin h v))
+
+def regularDirection (A : Finset Line) (x v : ℝ × ℝ) : Prop :=
+  ∀ h ∈ A, evalL h x = 0 → evalLin h v ≠ 0
+
+private theorem signed_positive {C : Finset Line} {h : Line} {z : ℝ}
+    (nonzero : z ≠ 0) (spec : h ∈ C ↔ 0 < z) : 0 < sgnC C h * z := by
+  by_cases mem : h ∈ C
+  · simpa [sgnC,mem] using spec.mp mem
+  · have neg : z < 0 := lt_of_le_of_ne (le_of_not_gt (fun hp => mem (spec.mpr hp))) nonzero
+    simpa [sgnC,mem] using neg
+
+theorem sector_realized {A : Finset Line} {x v : ℝ × ℝ}
+    (reg : regularDirection A x v) : sectorPattern A x v ∈ chambers A := by
+  let C := sectorPattern A x v
+  let I := A.filter (fun h => evalL h x ≠ 0)
+  have off (h : Line) (hh : h ∈ I) : 0 < sgnC C h * evalL h x := by
+    obtain ⟨mem,hn⟩ := Finset.mem_filter.mp hh
+    apply signed_positive hn
+    simp [C,sectorPattern,mem,hn]
+  obtain ⟨e,he,perturb⟩ := exists_pos_perturb I (fun h => sgnC C h * evalL h x)
+    (fun h => sgnC C h * evalLin h v) off
+  refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.filter_subset _ _),
+    (x.1+e*v.1,x.2+e*v.2),?_⟩
+  intro h hh
+  change 0 < sgnC C h * evalL h (x.1+e*v.1,x.2+e*v.2)
+  rw [evalL_add_smul]
+  by_cases active : evalL h x=0
+  · have hd : 0 < sgnC C h * evalLin h v := by
+      apply signed_positive (reg h hh active)
+      simp [C,sectorPattern,hh,active]
+    rw [active,zero_add]
+    nlinarith [mul_pos he hd]
+  · have hp := perturb h (Finset.mem_filter.mpr ⟨hh,active⟩)
+    linarith only [hp]
+
+/-- For a realized chamber, the weak inequalities at x are equivalent
+to the sign pattern of an actual regular direction from x. -/
+theorem weak_iff_sector {A C : Finset Line} {x : ℝ × ℝ} (hc : C ∈ chambers A) :
+    (∀ h ∈ A, 0 ≤ sgnC C h * evalL h x) ↔
+      ∃ v, regularDirection A x v ∧ C = sectorPattern A x v := by
+  obtain ⟨sub,y,hy⟩ := Finset.mem_filter.mp hc
+  have subset := Finset.mem_powerset.mp sub
+  constructor
+  · intro weak
+    let v : ℝ × ℝ := (y.1-x.1,y.2-x.2)
+    have difference (h : Line) : evalLin h v = evalL h y - evalL h x := by
+      simp only [evalLin,evalL,v]
+      ring
+    have nonzero (h : Line) (hh : h ∈ A) : evalL h y ≠ 0 := by
+      intro hz
+      have hpos := hy h hh
+      rw [hz,mul_zero] at hpos
+      exact (lt_irrefl _ hpos)
+    have reg : regularDirection A x v := by
+      intro h hh hz
+      simpa [difference,hz] using nonzero h hh
+    refine ⟨v,reg,?_⟩
+    ext h
+    by_cases mem : h ∈ A
+    · have hweak := weak h mem
+      have hstrict := hy h mem
+      simp only [sectorPattern,Finset.mem_filter,mem,true_and,difference]
+      by_cases hp : h ∈ C
+      · rw [sgnC_mem hp,one_mul] at hweak hstrict
+        constructor
+        · intro _
+          rcases lt_or_eq_of_le hweak with pos | zero
+          · exact Or.inl pos
+          · exact Or.inr ⟨zero.symm,by linarith⟩
+        · exact fun _ => hp
+      · rw [sgnC_notMem hp,neg_one_mul] at hweak hstrict
+        constructor
+        · exact fun hmem => (hp hmem).elim
+        · rintro (pos | ⟨zero,pos⟩) <;> exfalso <;> linarith
+    · have out : h ∉ C := fun hm => mem (subset hm)
+      simp [sectorPattern,mem,out]
+  · rintro ⟨v,_,rfl⟩ h hh
+    by_cases hz : evalL h x = 0
+    · simp [hz]
+    · exact le_of_lt (signed_positive hz (by simp [sectorPattern,hh,hz]))
+
+/-- Opposite directions reverse precisely the labels of incident lines. -/
+theorem antipodal_flip {A : Finset Line} {x v : ℝ × ℝ} (reg : regularDirection A x v)
+    (h : Line) (hh : h ∈ A) :
+    (h ∈ sectorPattern A x v ↔ h ∉ sectorPattern A x (-v.1,-v.2)) ↔ evalL h x = 0 := by
+  have opposite : evalLin h (-v.1,-v.2) = -evalLin h v := by
+    simp only [evalLin]
+    ring
+  by_cases hz : evalL h x=0
+  · have hn := reg h hh hz
+    simp only [sectorPattern,Finset.mem_filter,hh,true_and,hz,lt_irrefl,false_or,opposite]
+    rcases lt_or_gt_of_ne hn with neg | pos <;> grind
+  · simp [sectorPattern,hh,hz]
+    grind
+
+
+/-- The closure of a nonempty chamber consists exactly of its weak
+half-plane inequalities, including vertices with several incident lines. -/
+theorem closure_iff_weak {A C : Finset Line} {x : ℝ × ℝ} (hc : C ∈ chambers A) :
+    x ∈ closure {p | inReg A C p} ↔ ∀ h ∈ A, 0 ≤ sgnC C h * evalL h x := by
+  constructor
+  · intro hx h hh
+    have closed : IsClosed {p : ℝ × ℝ | 0 ≤ sgnC C h * evalL h p} := by
+      apply isClosed_le continuous_const
+      unfold evalL
+      fun_prop
+    exact (closure_minimal (fun p hp => (hp h hh).le) closed) hx
+  · intro weak
+    obtain ⟨_,y,hy⟩ := Finset.mem_filter.mp hc
+    let f : ℝ → ℝ × ℝ := fun t => ((1-t)*x.1+t*y.1,(1-t)*x.2+t*y.2)
+    have cont : Continuous f := by dsimp [f]; fun_prop
+    have subset : Set.Ioc (0:ℝ) 1 ⊆ f ⁻¹' closure {p | inReg A C p} := by
+      intro t ht
+      apply subset_closure
+      intro h hh
+      have mix : sgnC C h * evalL h (f t) =
+          (1-t)*(sgnC C h * evalL h x)+t*(sgnC C h * evalL h y) := by
+        dsimp [f,evalL]
+        ring
+      rw [mix]
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht.2) (weak h hh))
+        (mul_pos ht.1 (hy h hh))
+    have hzero : (0:ℝ) ∈ closure (Set.Ioc (0:ℝ) 1) := by
+      rw [closure_Ioc (by norm_num : (0:ℝ) ≠ 1)]
+      exact ⟨le_rfl,zero_le_one⟩
+    have atZero := (closure_minimal subset (isClosed_closure.preimage cont)) hzero
+    change f 0 ∈ closure {p | inReg A C p} at atZero
+    simpa [f] using atZero
+
+/-- Every chamber at a vertex, in the usual topological sense, comes from
+a regular direction of the incident line pencil. -/
+theorem closure_iff_sector {A C : Finset Line} {x : ℝ × ℝ} (hc : C ∈ chambers A) :
+    x ∈ closure {p | inReg A C p} ↔
+      ∃ v, regularDirection A x v ∧ C = sectorPattern A x v :=
+  (closure_iff_weak hc).trans (weak_iff_sector hc)
+
 end
 end OMA.P_Erdos101_erdos_101_R22_H1.WallCuts
