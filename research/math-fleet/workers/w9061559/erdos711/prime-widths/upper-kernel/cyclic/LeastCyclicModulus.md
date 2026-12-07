@@ -19,3 +19,7 @@ Run `node cyclic_hall.js 1 75` and compare its output byte for byte with `least-
 The second verifier normalizes the least selected prime's row to start at zero. It considers every superset with exactly \(k-1\) sites. Any smaller deficient union can be padded to this size in the 75-element group. For every seed that could be smallest, the deficit between its size and \(k-1\) is at most four. For each label it precomputes the missing sites of every translate relative to the seed, then tests all subsets of each possible completion. No connectedness or reflection reduction enters this proof.
 
 Run `node independent75.js least-modulus.json` and compare stdout with `independent75.json`. This verifier checks the 74 smaller counterexamples by direct modular arithmetic and tests 4,135,843 completed sets at 75. Both searches independently return the same least modulus.
+
+## Lifting distinct residues in Lean
+
+The pinned Lean 4.33.1 kernel accepted `Erdos711.QuotientMatching.liftRepresentatives`. Given an injective choice of representatives in a quotient, and a point of each original row mapping to its chosen representative, the theorem produces distinct representatives of all the original rows and preserves their quotient values. Its only axiom is `Classical.choice`. The [source](lean/QuotientMatching.lean) and [kernel receipt](lean/quotient-lift-kernel.json) concern this general transfer. The mod-75 Hall hypothesis has separate exhaustive computational certificates.
