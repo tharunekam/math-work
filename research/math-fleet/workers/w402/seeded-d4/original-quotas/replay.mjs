@@ -1,7 +1,7 @@
 import {verifiedBoards} from '../forbidden/independent.mjs';
 import {readFileSync} from 'node:fs';
 
-function verifyOldQuotas(boards) {
+export function verifyOldQuotas(boards, observeCompletion) {
   function population(mask) {
     let size = 0;
     while (mask) {
@@ -61,21 +61,28 @@ function verifyOldQuotas(boards) {
           initialTargets = targets;
         }
       }
-      if (pivot < 0) return true;
+      if (pivot < 0) {
+        if (observeCompletion) observeCompletion(graph.slice());
+        return true;
+      }
       function completePivot(board, lower, missing) {
         if (!missing) return search(board);
         const targets = eligibleOld(board,pivot) & initialTargets;
         const choices = [];
         for (let j = lower; j < board.length; j++) if (targets & (1 << j)) choices.push(j);
         if (board.length < 21) choices.push(board.length);
+        let possible = false;
         for (const neighbor of choices) {
           const next = board.slice();
           if (neighbor === next.length) next.push(0);
           next[pivot] |= 1 << neighbor;
           next[neighbor] |= 1 << pivot;
-          if (completePivot(next, neighbor + 1, missing - 1)) return true;
+          if (completePivot(next, neighbor + 1, missing - 1)) {
+            possible = true;
+            if (!observeCompletion) return true;
+          }
         }
-        return false;
+        return possible;
       }
       return completePivot(graph, 2, 3 - degrees[pivot]);
     }
