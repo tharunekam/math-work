@@ -93,6 +93,20 @@ theorem no_two_center_factors {m s a b : ℕ} (hm : m.Prime) (pos : 0<a) (lt : a
   exact at_most_one_return hm pos lt height
     ⟨return_of_divisibility firstCap ra,return_of_divisibility cap rb⟩
 
+/-- Every prime larger than the Fibonacci span divides at most two residuals along one
+progression, regardless of the input's residue. A putative triple would return twice
+to the first Fibonacci value. -/
+theorem no_triple_class {p s a b c : ℕ} (hp : p.Prime) (ab : a<b) (bc : b<c)
+    (height : Nat.fib (4*(c-a))<p) :
+    ¬ (Nat.fib (s+4*b) ≡ Nat.fib (s+4*a) [MOD p] ∧
+       Nat.fib (s+4*c) ≡ Nat.fib (s+4*a) [MOD p]) := by
+  have nb : 0<b-a := by omega
+  have nc : b-a<c-a := by omega
+  have h := at_most_one_return (s:=s+4*a) hp nb nc height
+  simpa only [show s+4*a+4*(b-a)=s+4*b by omega,
+    show s+4*a+4*(c-a)=s+4*c by omega] using h
+
+#print axioms no_triple_class
 #print axioms no_two_center_factors
 #print axioms at_most_one_return
 end SunA154258.CenterFactor
