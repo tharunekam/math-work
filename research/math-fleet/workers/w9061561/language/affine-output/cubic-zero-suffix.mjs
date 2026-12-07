@@ -3,13 +3,13 @@ import { lift, terminalSuffix } from "./cubic-zero-terminal.mjs";
 
 const limit = 100000;
 const divisor = Number(process.argv[2] ?? 2000);
-if (![2000, 20000].includes(divisor)) throw new RangeError("expected 2000 or 20000");
+if (![200, 2000, 20000].includes(divisor)) throw new RangeError("expected 200, 2000, or 20000");
 const classes = [];
 const rootsBySuffix = new Map();
 for (let s = 0; s < limit; s++) {
   if (s * (s + 1) % divisor) continue;
   const suffix = 5 * s * (s + 1) % limit;
-  classes.push({y:(2*s+1)%limit, suffix});
+  classes.push({s, y:(2*s+1)%limit, suffix});
   if (!rootsBySuffix.has(suffix)) rootsBySuffix.set(suffix, new Set());
 }
 
@@ -53,5 +53,16 @@ for (let width = 1; width <= 5; width++) {
   counts.push({width, projectedPairs:projections.size, tuples:count, terminalProfiles:next.size});
   last = next;
 }
-if (last.size) throw new Error("a local tuple survived");
-console.log(JSON.stringify({divisor, terminalIndexResidues:classes.length, terminalPairLifts:pairs.length, counts}, null, 2));
+if (divisor !== 200 && last.size) throw new Error("a local tuple survived");
+const receipt={divisor, terminalIndexResidues:classes.length, terminalPairLifts:pairs.length, counts};
+if (divisor === 200) {
+  const possibleY=new Set(Array.from(last.keys(), key => Number(key.split(",")[0])));
+  const surviving=new Set(classes.filter(row => possibleY.has(row.y)).map(row => row.s));
+  const excluded=classes.filter(row => !surviving.has(row.s)).map(row => row.s);
+  const excludedResidues=new Set(excluded.map(s => s % 2000));
+  for (const s of surviving) excludedResidues.delete(s % 2000);
+  receipt.survivingIndices=Array.from(surviving);
+  receipt.excludedCount=excluded.length;
+  receipt.fullyExcludedResiduesModulo2000=Array.from(excludedResidues).sort((a,b) => a-b);
+}
+console.log(JSON.stringify(receipt, null, 2));
