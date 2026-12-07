@@ -5,7 +5,7 @@ from pathlib import Path
 source=Path(__file__).resolve().parent
 out=Path(sys.argv[1]).resolve()
 out.mkdir(exist_ok=True,parents=True)
-versions={"HeptagonAxisArithmetic.lean":"550b8652b85a06a3f875c24a90f46c12731ff575e74aa7e8570e61cd443dd571","HeptagonAxis.lean":"25f6997f009342587033196fa4b892c7d1dd1b50d04c36b1fb71be0fe28c7249","HexagonDiameterArithmetic.lean":"61226c998cac8928c210dc45490765eabb2ff96894edc0057fb52ee97ecae4d6","HexagonDiameter.lean":"7c861a354d5e4120bef9f3ab29dbe6666f293ce1a453a9f161cfd7dfef3a651c","HeptagonOnePoint.lean":"d4681073accde9b8d55abd5f610c5c4c498cb88ec5ca93e22dafb4b2ffcaa6a7","HeptagonEuclidean.lean":"4bce14ffd651c4998fb977a2a61281c338bd61cf85f5b252ac0e2dd23a72944e"}
+versions={"HeptagonAxisArithmetic.lean":"550b8652b85a06a3f875c24a90f46c12731ff575e74aa7e8570e61cd443dd571","HeptagonAxis.lean":"25f6997f009342587033196fa4b892c7d1dd1b50d04c36b1fb71be0fe28c7249","HexagonDiameterArithmetic.lean":"61226c998cac8928c210dc45490765eabb2ff96894edc0057fb52ee97ecae4d6","HexagonDiameter.lean":"7c861a354d5e4120bef9f3ab29dbe6666f293ce1a453a9f161cfd7dfef3a651c","HeptagonOnePoint.lean":"d4681073accde9b8d55abd5f610c5c4c498cb88ec5ca93e22dafb4b2ffcaa6a7","HeptagonEuclidean.lean":"375dfca720e643d01ee0013b608ddc7f2205db340e16e3d1fa6ec8db285baab6","HeptagonCycle.lean":"081b83cedbdebe5bd1ebe56d1c9d2b31cda403c48ee0372de197ec30a05ecd07","Heptagon5483.lean":"ca7c0b67687b1e465fa7079db7b5b85c1699ff5f71f6f6baef1d36ff5a59eb3c"}
 lean=shutil.which('lean')
 version=subprocess.check_output([lean,'--version'],text=True).strip()
 assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
