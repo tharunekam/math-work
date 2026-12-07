@@ -16,6 +16,23 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/GeometricShiftSignal.lean
       - research/lefttosolve/Erdos41.erdos_41/PreviousGeometricShift.lean
       - research/lefttosolve/Erdos41.erdos_41/RmsFirstCell.lean
+      - research/lefttosolve/Erdos41.erdos_41/FirstOffsetComparison.lean
+      - research/lefttosolve/Erdos41.erdos_41/SignedCellSequence.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricCellSequence.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricCellEndpoint.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricOffsetPowers.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricOffsetSignal.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricNormalizedSeparation.lean
+      - research/lefttosolve/Erdos41.erdos_41/FirstCellNormalizedScalar.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricCellOrientation.lean
+      - research/lefttosolve/Erdos41.erdos_41/RecurrentPairPatterns.lean
+      - research/lefttosolve/Erdos41.erdos_41/PairTranslateLimits.lean
+      - research/lefttosolve/Erdos41.erdos_41/HigherSumsetAnchors.lean
+      - research/lefttosolve/Erdos41.erdos_41/FirstEllipticDiagonal.lean
+      - research/lefttosolve/Erdos41.erdos_41/FirstEllipticCubicPrice.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/ParameterizedPairGrid.lean
+      - research/lefttosolve/Erdos41.erdos_41/verify_full_first_offset_grid.mjs
+      - research/lefttosolve/Erdos41.erdos_41/verify_recurrent_pair_patterns.mjs
 permissions:
   contents: write
 concurrency:
@@ -43,13 +60,20 @@ jobs:
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check radial coefficients, offsets and squared signals
+      - name: Replay the exact small grids and recurring pair-pattern enumerations
+        run: |
+          node --version
+          node research/lefttosolve/Erdos41.erdos_41/verify_full_first_offset_grid.mjs
+          node research/lefttosolve/Erdos41.erdos_41/verify_recurrent_pair_patterns.mjs
+      - name: Check angular and recurrence facts plus the complete price certificate
         env:
           PYTHONPATH: research/lefttosolve/Erdos41.erdos_41
         run: |
           python - <<'PY'
           from check_quartic_closure import main
           main(('GeometricRadialCoefficients', 'PreviousGeometricShift', 'SquaredSignalLedger',
-                'FirstCellTelescope', 'GeometricShiftSignal'),
+                'FirstCellTelescope', 'GeometricShiftSignal', 'GeometricCellOrientation',
+                'GeometricNormalizedSeparation', 'FirstCellNormalizedScalar',
+                'PairTranslateLimits', 'HigherSumsetAnchors', 'FirstEllipticCubicPrice'),
                receipt_prefix='elliptic-coefficient-algebra', title='elliptic coefficient algebra')
           PY
