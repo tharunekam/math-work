@@ -141,6 +141,8 @@ struct Search{
     std::vector<Roots> smallRoots;
     static constexpr std::array<u64,16> sieveP{5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61};
     std::array<std::vector<unsigned char>,16> squareMask;
+    static constexpr std::size_t wheelPrimes=6;
+    std::array<std::array<std::vector<u64>,wheelPrimes>,4> wheel;
     Search(u64 n_,u64 jHi,u64 zLo,u64 zHi,bool height):n(n_),N(24*n),lowZ(zLo),highZ(zHi),heightMode(height){
         auto cubic=[](i64 x){return static_cast<i128>(x)*x*x-x;};
         while(cubic(positiveEnd+1)<=N)positiveEnd++;
@@ -158,6 +160,23 @@ struct Search{
             for(u64 j=0;j<p;j++)for(u64 z=0;z<p;z++){
                 const i128 A=static_cast<i128>(N)-2*static_cast<i128>(j)*(static_cast<i128>(j)*j-1);
                 mask[j*p+z]=j==0||sq[modulo((A-static_cast<i128>(z)*z*z+z)*6*j,p)];
+            }
+            if(i<wheelPrimes){
+                for(unsigned type=0;type<4;type++){
+                    auto& bits=wheel[type][i];bits.resize(p*p);
+                    const i64 factor=(type&1?-1:1)*(type&2?2:1);
+                    for(u64 j=0;j<p;j++){
+                        const u64 step=modulo(static_cast<i128>(factor)*j,p);
+                        for(u64 z=0;z<p;z++){
+                            u64 pattern=0,res=z;
+                            for(unsigned bit=0;bit<64;bit++){
+                                if(mask[j*p+res])pattern|=static_cast<u64>(1)<<bit;
+                                res+=step;if(res>=p)res-=p;
+                            }
+                            bits[j*p+z]=pattern;
+                        }
+                    }
+                }
             }
         }
     }
@@ -190,6 +209,22 @@ struct Search{
         masks[I]=squareMask[I].data()+(k<0?k+p:k)*p;
         if constexpr(I+1<sieveP.size())bindMasks<I+1>(j,masks);
     }
+    using WheelPointers=std::array<const u64*,wheelPrimes>;
+    template<std::size_t I=0>
+    inline void bindWheel(i64 j,unsigned type,WheelPointers& pointers)const{
+        constexpr i64 p=sieveP[I];
+        const i64 k=j%p;
+        pointers[I]=wheel[type][I].data()+(k<0?k+p:k)*p;
+        if constexpr(I+1<wheelPrimes)bindWheel<I+1>(j,type,pointers);
+    }
+    template<std::size_t I=0>
+    static inline u64 wheelBits(i64 z,const WheelPointers& pointers){
+        constexpr i64 p=sieveP[I];
+        const i64 k=z%p;
+        const u64 mask=pointers[I][k<0?k+p:k];
+        if constexpr(I+1<wheelPrimes)return mask&wheelBits<I+1>(z,pointers);
+        return mask;
+    }
     template<std::size_t I=0>
     static inline bool passes(i64 z,const MaskPointers& masks){
         constexpr i64 p=sieveP[I];
@@ -205,6 +240,8 @@ struct Search{
             const i64 j=sign*static_cast<i64>(s);
             MaskPointers masks;
             bindMasks(j,masks);
+            WheelPointers wheelRows;
+            bool wheelBound=false;
             std::array<std::pair<i64,i64>,2> windows{};
             unsigned nWindows=0;
             if(heightMode){
@@ -236,27 +273,43 @@ struct Search{
                     const i64 step=static_cast<i64>((s&1)?2*s:s);
                     i64 z=lo+static_cast<i64>(modulo(static_cast<i128>(zroot)-lo,s));
                     if(z%2==0)z+=static_cast<i64>(s);
-                    for(;z<=hi;z+=step){
-                        counts.oddZ++;
-                        if(!passes(z,masks))continue;
+                    auto exactCheck=[&](i64 z){
                         counts.exact++;
                         const i128 Z=z,J=j,T=static_cast<i128>(N)-Z*Z*Z+Z;
                         const i128 num=T-2*J*(J*J-1),den=6*J;
-                        if(num%den)continue;
+                        if(num%den)return;
                         const i128 q=num/den;
-                        if(q<0||q%4!=((s&1)?0:1))continue;
+                        if(q<0||q%4!=((s&1)?0:1))return;
                         counts.square++;
-                        const u128 r=isqrt(q);if(r*r!=static_cast<u128>(q))continue;
+                        const u128 r=isqrt(q);if(r*r!=static_cast<u128>(q))return;
                         const i128 R=r;
                         if(heightMode){
                             const i128 X=Z<0?-Z:Z,maxHeight=R+s;
-                            if(R<static_cast<i128>(s)+X||maxHeight<lowZ||maxHeight>highZ)continue;
+                            if(R<static_cast<i128>(s)+X||maxHeight<lowZ||maxHeight>highZ)return;
                         }
                         const i64 a=static_cast<i64>((J+R-1)/2),b=static_cast<i64>((J-R-1)/2),c=(z-1)/2;
                         auto P=[](i64 v){mpz_class x(std::to_string(v));return mpz_class(x*(x+1)*(2*x+1)/6);};
                         if(P(a)+P(b)+P(c)!=mpz_class(std::to_string(n)))throw std::runtime_error("incorrect recovered triple");
                         std::array<i64,3> tuple{a,b,c};std::sort(tuple.begin(),tuple.end());
-                        std::cout<<"witness "<<tuple[0]<<" "<<tuple[1]<<" "<<tuple[2]<<" j="<<j<<" z="<<z<<"\n";counts.witnesses++;
+                        std::cout<<"witness "<<tuple[0]<<" "<<tuple[1]<<" "<<tuple[2]<<" j="<<j<<" z="<<z<<"\n"<<std::flush;counts.witnesses++;
+                    };
+                    if(!wheelBound&&z<=hi-63*step){
+                        bindWheel(j,(sign<0?1U:0U)+(s%2?2U:0U),wheelRows);
+                        wheelBound=true;
+                    }
+                    for(;z<=hi-63*step;z+=64*step){
+                        counts.oddZ+=64;
+                        u64 keep=wheelBits(z,wheelRows);
+                        while(keep){
+                            const unsigned bit=__builtin_ctzll(keep);
+                            const i64 v=z+static_cast<i64>(bit)*step;
+                            if(passes<wheelPrimes>(v,masks))exactCheck(v);
+                            keep&=keep-1;
+                        }
+                    }
+                    for(;z<=hi;z+=step){
+                        counts.oddZ++;
+                        if(passes(z,masks))exactCheck(z);
                     }
                 }
             }
