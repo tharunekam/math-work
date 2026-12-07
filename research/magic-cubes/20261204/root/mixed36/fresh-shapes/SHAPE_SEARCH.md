@@ -1,0 +1,14 @@
+# Searching for a third column on new rational shapes
+
+For a positive ordered triple (a,b,c), its shape is (c³−a³)/(b³−a³)=E/D in lowest terms. All its projective representatives lie on (E−D)x³−E y³+D z³=0. Any three positive rational points on this cubic with the same rational cube class of y³−x³ admit positive rational scalings making both cube differences equal across the three rows. These produce an additive three-by-three cube grid. The verifier requires nine distinct roots and checks all six equal line sums on the resulting semi-magic square after clearing denominators.
+
+The search begins with integer gaps n having at least two positive integral representations v³−u³=n with v≤375. Tangents and chords on the corresponding projective cubic generate more rational pairs of the same gap. Three pairs with six distinct roots give two rational seed columns on a shape cubic; the exact rational scaling makes them the same gap class. The program retains E>60000³ in the reduced fraction E/D. Any six-root strip of height at most 60,000 has its reduced E bounded above by 60000³ before or after simultaneous scaling. The retained shapes therefore lie outside the entire checkpoint-35 finite atlas. This criterion does not establish priority relative to other research.
+
+On each retained shape, the next tangent/chord search starts from (1:1:1) and the two known columns. For two points P,Q the third intersection is B·P−A·Q, where A and B are obtained from the two mixed cubic coefficients. The tangent uses a direction in the projective tangent line. Every generated point is checked against the exact cubic before insertion. All positive, strictly ordered points are considered. A valuation and cubic-character signature at six primes filters pairs. The comparisons within a signature use integer cube roots of both reduced factors of the gap ratio. This method does not require factoring the large gaps. Every three-way exact match would be converted into an integer candidate and tested. Two built-in controls check that a repeated column and a corrupted column are rejected. The two known columns must be recovered for every shape.
+
+With the default options the search examined 2,500 distinct fresh shapes arising from 167 integral-gap fibers. It generated 122,996 projective points, including 30,049 positive ordered points. There were 239,267 unordered positive-point comparisons before the modular filter and 3,279 exact cube-ratio tests after the filter. All 2,500 inserted seed pairs were recovered. No additional pair or triple shared a cube class in this run. The height, point-count, and chord-depth bounds are part of the stored options. The full nine-cube problem is open.
+
+Reproduce the recorded result with Node.js from this directory.
+
+    node search.cjs > replay.json
+    cmp replay.json result.json
