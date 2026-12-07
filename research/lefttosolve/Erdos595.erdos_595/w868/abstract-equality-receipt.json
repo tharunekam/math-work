@@ -1,0 +1,25 @@
+{
+  "sources_sha256": {
+    "AbstractEqualityTypes.md": "7232a298e5738ef24f8aa1ce8c51ca7489d51a06925f8c87ba98d806f04e1613",
+    "canonical_face_systems.cpp": "983d67fbb53506d8ee5cf45ee6670c4995221f96c253d5a9f0313dc606e66ec2",
+    "verify_equality_types.py": "a7fcd8f8a1f450d8f4eeb68ea819a1b9dc42173a2bcea2fa25d3604349c0298e",
+    "abstract-equality-types.txt.gz": "fb649b3bcde68b4514b637646507ce94992a3764d7545208e48860d1f3a6eeab",
+    "equality-hosts-receipt.json": "37a376984fe225a2b7dff05681c3f612ad796c7fb20a293597fff5d530277fc9",
+    "critical_shadow.py": "48395a79e519330e7b722cf7e7d4525b0721e46b830a3317dc26f47093a09e81"
+  },
+  "canonical_data_sha256": "e3f6e6d2077e8792cdc1d52124e3f7d839f4e71c529cc31222e4db7a464dffcb",
+  "runs": [
+    {
+      "compile": "g++ -O3 -std=c++20 -Wall -Wextra -pedantic w868/r2/canonical_face_systems.cpp -o \"$base/canonical-face-systems\"",
+      "command": "\"$base/canonical-face-systems\" \"$base/minimal-nonfolding-faces.log\" \"$base/abstract-nonfolding-types.txt\"",
+      "input": "full face_deletions stdout in equality-hosts-receipt.json",
+      "stdout": "labelled minimal families 937, abstract types 329\ntypes having 1 distinct ambient hosts 329\n",
+      "exit": 0
+    },
+    {
+      "command": "python3 w868/r2/verify_equality_types.py w868/r2/equality-hosts-receipt.json",
+      "stdout": "J?`DQnrNvx_ automorphisms 4 minimal cuts 710 abstract types 175\nJ?`c]iv^fq_ automorphisms 2 minimal cuts 740 abstract types 10\nJ?`eKyv^Vs_ automorphisms 2 minimal cuts 741 abstract types 9\nJ?bNCt{ljv? automorphisms 2 minimal cuts 744 abstract types 9\nJ?q`qjyZvj? automorphisms 4 minimal cuts 745 abstract types 5\nJ?q`qjyrvj? automorphisms 2 minimal cuts 748 abstract types 7\nJ?q`qziNvj? automorphisms 1 minimal cuts 739 abstract types 14\nJ?q`qzi\\\\}? automorphisms 2 minimal cuts 736 abstract types 9\nJCOfeXyxtz? automorphisms 2 minimal cuts 725 abstract types 77\nJCQbfP]{tz? automorphisms 1 minimal cuts 738 abstract types 14\nabstract extremizers 329\ntypes with 0 faces left after elementary collapses 329\n",
+      "exit": 0
+    }
+  ]
+}

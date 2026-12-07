@@ -115,54 +115,74 @@ end W868.SmallestNonfold.Nineteen
 print("chosen indices", basis)
 print("parity certificates", dependencies)
 
-# For each possible omitted basis face, certify a proper folding on all the others.
+# Keep the finite table computation in a public, standalone core module.
 from folding_hyperplanes import linear_fold
+def vector(items):
+    return "⟨#[" + ", ".join(items) + "], rfl⟩"
+
 deletions = []
 for deleted in basis:
     colours = linear_fold([rows[i] for i in basis if i != deleted], 29)
     for i in basis:
         if i != deleted:
             assert sorted(colours[v] for v in faces[i]) == [1, 2, 3]
-    deletions.append(sum((colour-1) << (2*i) for i, colour in enumerate(colours)))
+    deletions.append(vector(str(c-1) for c in colours))
+face_table = vector("(" + ",".join(map(str,faces[i])) + ")" for i in basis)
+certificate = '''module
+prelude
+public import Init.Data.Vector.Basic
+public import Init.Data.Fin.Basic
+
+@[expose] public section
+namespace W868.SmallestNonfold.DeletionData
+
+def face (i : Fin 19) : Fin 29 × Fin 29 × Fin 29 :=
+  (FACE_TABLE : Vector (Fin 29 × Fin 29 × Fin 29) 19).get i
+
+def afterDeletion (k : Fin 19) (i : Fin 29) : Fin 3 :=
+  ((WORD_TABLE : Vector (Vector (Fin 3) 29) 19).get k).get i
+
+theorem checked : ∀ k i : Fin 19, i ≠ k →
+    afterDeletion k (face i).1 ≠ afterDeletion k (face i).2.1 ∧
+    afterDeletion k (face i).2.1 ≠ afterDeletion k (face i).2.2 ∧
+    afterDeletion k (face i).2.2 ≠ afterDeletion k (face i).1 := by decide
+
+end W868.SmallestNonfold.DeletionData
+
+#print axioms W868.SmallestNonfold.DeletionData.checked
+'''
+(ROOT/'NineteenDeletionData.lean').write_text(certificate.replace('FACE_TABLE',face_table).replace('WORD_TABLE',vector(deletions)))
 minimal = '''prelude
-import Init.Data.Nat.Bitwise.Basic
-import Init.Data.Vector.Basic
-import Init.RCases
 import W868Draft.NineteenFaceWitness
+import W868Draft.NineteenDeletionData
 
 namespace W868.SmallestNonfold.Nineteen
 
 open W868.SmallestNonfold.Data (face)
+open W868.SmallestNonfold.DeletionData (afterDeletion)
 
-private def words : Vector Nat 19 := ⟨#[WORDS], rfl⟩
+private theorem face_agreement : ∀ i : Fin 19, face (chosen i) = DeletionData.face i := by decide
 
-/-- A proper folding after deleting face k. Two bits encode each edge colour. -/
-def afterDeletion (k : Fin 19) (i : Fin 29) : Fin 3 :=
-  ⟨((words.get k >>> (2 * i.val)) % 4) % 3, Nat.mod_lt _ (by decide)⟩
-
-private def rainbowAt (f : Fin 29 → Fin 3) (i : Fin 19) : Prop :=
-  let t := face (chosen i)
-  f t.1 ≠ f t.2.1 ∧ f t.2.1 ≠ f t.2.2 ∧ f t.2.2 ≠ f t.1
-
-private instance (f : Fin 29 → Fin 3) (i : Fin 19) : Decidable (rainbowAt f i) := by
-  unfold rainbowAt
-  infer_instance
-
-theorem all_deletions_fold : ∀ k i : Fin 19, i ≠ k → rainbowAt (afterDeletion k) i := by decide
+theorem all_deletions_fold (k i : Fin 19) (h : i ≠ k) :
+    afterDeletion k (face (chosen i)).1 ≠ afterDeletion k (face (chosen i)).2.1 ∧
+    afterDeletion k (face (chosen i)).2.1 ≠ afterDeletion k (face (chosen i)).2.2 ∧
+    afterDeletion k (face (chosen i)).2.2 ≠ afterDeletion k (face (chosen i)).1 := by
+  rw [face_agreement]
+  exact DeletionData.checked k i h
 
 /-- Every proper subfamily folds, with the explicit witness for any omitted face. -/
-theorem folds_if_omits (keep : Fin 19 → Prop) {k : Fin 19} (omit : ¬ keep k) :
+theorem folds_if_omits (keep : Fin 19 → Prop) {k : Fin 19} (missing : ¬ keep k) :
     ∃ f : Fin 29 → Fin 3, ∀ i : Fin 19, keep i →
       f (face (chosen i)).1 ≠ f (face (chosen i)).2.1 ∧
       f (face (chosen i)).2.1 ≠ f (face (chosen i)).2.2 ∧
       f (face (chosen i)).2.2 ≠ f (face (chosen i)).1 := by
   refine ⟨afterDeletion k,?_⟩
   intro i included
-  exact all_deletions_fold k i (fun eq => omit (eq ▸ included))
+  exact all_deletions_fold k i (fun eq => missing (eq ▸ included))
 
 end W868.SmallestNonfold.Nineteen
 
 #print axioms W868.SmallestNonfold.Nineteen.all_deletions_fold
 #print axioms W868.SmallestNonfold.Nineteen.folds_if_omits
 '''
-(ROOT/'NineteenMinimal.lean').write_text(minimal.replace('WORDS', ', '.join(map(str, deletions))))
+(ROOT/'NineteenMinimal.lean').write_text(minimal)
