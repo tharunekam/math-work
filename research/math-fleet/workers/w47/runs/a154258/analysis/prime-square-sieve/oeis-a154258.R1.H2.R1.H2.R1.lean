@@ -23,7 +23,7 @@ def H2 : Prop :=
       (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧
       ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d
 
-private theorem row_gap {n r s t : ℕ} (hs : 1<s) (ht : 1<t)
+theorem row_gap {n r s t : ℕ} (hs : 1<s) (ht : 1<t)
     (eqn : r+Nat.fib s+Nat.fib t^2=n) : r+2≤n := by
   have a:=Nat.fib_pos.mpr (show 0<s by omega)
   have b:=Nat.fib_pos.mpr (show 0<t by omega)
