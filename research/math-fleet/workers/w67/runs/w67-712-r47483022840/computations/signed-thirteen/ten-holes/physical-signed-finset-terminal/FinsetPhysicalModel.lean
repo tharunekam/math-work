@@ -1,5 +1,6 @@
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
-import FleetHelpers.ArbitraryPairCoverTen
+import FleetHelpers.OrdinaryPairCoverTen
+import FleetHelpers.RelabelFiniteFamily
 import FleetHelpers.SignedDegreeSaturation
 
 namespace FleetHelpers.FinsetPhysicalModel
@@ -7,7 +8,8 @@ open FleetHelpers.MarkedCore
 open FleetHelpers.MarkedDeletion
 open FleetHelpers.RootRestriction
 open FleetHelpers.ActualTenRestriction
-open FleetHelpers.ArbitraryPairCoverTen
+open FleetHelpers.OrdinaryPairCoverTen
+open FleetHelpers.RelabelFiniteFamily
 open FleetHelpers.SignedPairRestriction
 open Finset
 
@@ -96,19 +98,37 @@ set_option maxRecDepth 80000
 
 theorem coding10 : Coding 10 := fromDiagram (by decide +kernel)
 
-def readsPair (n : Nat) : Bool := every (fun t => decide (∀ i j : Fin n,
-  (t &&& marks i.val j.val)=marks i.val j.val → i∈decode n t ∧ j∈decode n t)) (masks n 3)
-theorem pairs10 : readsPair 10=true := by decide +kernel
+def readsFirstPair : Bool := every (fun t => !onPair t ||
+    decide ((0 : Fin 10)∈decode 10 t ∧ (1 : Fin 10)∈decode 10 t)) (masks 10 3)
+
+theorem fixedMembership : readsFirstPair=true := by decide +kernel
+
+theorem fixedPairCover (F : Finset (Finset (Fin 10))) (uniform : F.IsUniform 3)
+    (safe : ¬F.ContainsCompleteHypergraph 3 4) (large : 73≤F.card) :
+    ∃ T∈F, (0 : Fin 10)∈T ∧ (1 : Fin 10)∈T := by
+  have count := uniformCount coding10 F uniform
+  obtain ⟨t,ht,pair,chosen⟩ := markedPairCovered (mark F) (ordinaryFamily coding10 F safe) (by omega)
+  have has : (0 : Fin 10)∈decode 10 t ∧ (1 : Fin 10)∈decode 10 t := by
+    simpa [pair] using everyMem fixedMembership ht
+  exact ⟨decode 10 t,of_decide_eq_true chosen,has⟩
 
 theorem tenPointPairCover (F : Finset (Finset (Fin 10))) (uniform : F.IsUniform 3)
     (safe : ¬F.ContainsCompleteHypergraph 3 4) (large : 73≤F.card) (a b : Fin 10) (ab : a≠b) :
     ∃ e∈F, a∈e ∧ b∈e := by
-  have count := uniformCount coding10 F uniform
-  obtain ⟨t,ht,pair,selected⟩ := everyPairCovered (mark F) (ordinaryFamily coding10 F safe) (by omega) a b ab
-  have has : ∀ i j : Fin 10,(t &&& marks i.val j.val)=marks i.val j.val → i∈decode 10 t ∧ j∈decode 10 t :=
-    of_decide_eq_true (everyMem pairs10 ht)
-  exact ⟨decode 10 t,of_decide_eq_true selected,has a b pair⟩
+  obtain ⟨e,ea,eb⟩ := orderPair a b ab
+  let f := e.toEmbedding
+  have range (v : Fin 10) : v∈(univ : Finset (Fin 10)) ↔ ∃ i,f i=v :=
+    ⟨fun _ => ⟨e.symm v,e.apply_symm_apply v⟩,fun _ => mem_univ _⟩
+  have same := mapped f F univ uniform range
+  have exactImage : (liftFamily f F).image (fun T => T.map f)=F := by simpa using same
+  have cards := congrArg Finset.card exactImage
+  rw [card_image_of_injective _ (mapInjective f)] at cards
+  have u : (liftFamily f F).IsUniform 3 := fun T hT => (mem_powersetCard.mp (mem_filter.mp hT).1).2
+  obtain ⟨T,hT,h0,h1⟩ := fixedPairCover _ u (safePull f F safe) (by omega)
+  exact ⟨T.map f,(mem_filter.mp hT).2,mem_map.mpr ⟨0,h0,ea⟩,mem_map.mpr ⟨1,h1,eb⟩⟩
 
+#print axioms fixedMembership
+#print axioms fixedPairCover
 #print axioms fromDiagram
 #print axioms uniformCount
 #print axioms ordinaryFamily
