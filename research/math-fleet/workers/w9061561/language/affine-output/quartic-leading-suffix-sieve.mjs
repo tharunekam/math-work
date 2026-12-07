@@ -93,8 +93,8 @@ function joinFullWords(row,s3,eta,s0,s1,stats,solutions) {
 }
 
 function census(s3,topIndex) {
-  if (!Number.isSafeInteger(s3) || s3<4 || s3>68 || s3%4!==0 || s3%5===0) {
-    throw Error("expected a 5-unit multiple of four between 4 and 68");
+  if (!Number.isSafeInteger(s3) || s3<4 || s3>92 || s3%4!==0 || s3%5===0) {
+    throw Error("expected a 5-unit multiple of four between 4 and 92");
   }
   const tops=downward(5*s3*s3,8).filter(([,e])=>e%40===0 && e%80!==0)
     .map(([lower,e])=>({lower,e,r2:-e/2}));
