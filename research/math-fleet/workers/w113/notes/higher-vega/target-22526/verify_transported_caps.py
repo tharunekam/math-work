@@ -26,11 +26,20 @@ def verify(packet,work,binary):
         return np.maximum(0,np.minimum(c,rem))[:,np.argsort(order)]
     ys=[];zs=[];lottery=old['lottery'];T=sum(r[0]for r in lottery)
     assert len(packet['old_price_choices_bits'])==len(lottery)
-    for (w,o,b,_),encoded in zip(lottery,packet['old_price_choices_bits']):
+    policy_changes={}
+    for i,k,code in packet.get('custom_half_codes',[]):
+        assert type(i) is type(k) is type(code) is int and 0<=i<N and 0<=k<len(lottery) and 0<=code<13*4096 and (i,k) not in policy_changes
+        policy_changes[(i,k)]=code
+    for k,((w,o,b,_),encoded) in enumerate(zip(lottery,packet['old_price_choices_bits'])):
         assert type(w) is int and w>0
         bits=unpack(encoded,'u1');assert len(bits)==(N+7)//8
         bit=np.unpackbits(bits,bitorder='little');assert not bit[N:].any()
         y=np.where(bit[:N,None],fill(b),fill(o))
+        for (i,l),code in policy_changes.items():
+            if l!=k:continue
+            mask,pivot=divmod(code,13);assert not (mask>>pivot)&1
+            y[i]=2*V[i]*((mask>>np.arange(12))&1)
+            if pivot<12:y[i,pivot]=S[i]-y[i].sum()
         assert np.array_equal(y.sum(axis=1),S) and np.all((y>=0)&(y<=2*V))
         ys.append(y);zs.append(w*(y@A))
     f=np.column_stack([unpack(s,'i1')[old_ids].astype(np.int64)*1000 for w,s in old['signed_squares']])
@@ -62,7 +71,8 @@ def verify(packet,work,binary):
     return {'flag':flag,'cap':str(cap),'original_source_sha256':PINS[flag],'geometric_generators':N,
       'physical_half_assignments':N*len(lottery),'exact_mixed_tests':N*(N+1)//2,
       'original_signed_squares':len(c),'changed_field_rows':len(used),'absorbed_pairs_after_fixed_margin':len(negative),
-      'minimum_diagonal_residual':str(min(residual)),'unordered_energy_upper':str((1-margin)/50)}
+      'minimum_diagonal_residual':str(min(residual)),'unordered_energy_upper':str((1-margin)/50),
+      **({'custom_half_codes':len(policy_changes)} if policy_changes else {})}
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
