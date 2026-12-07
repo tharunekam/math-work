@@ -1,10 +1,10 @@
 # Exact threshold for complete signed bases inside B_h sets
 
-Let 2≤r≤h. If h<2r, every finite B_h seed F⊂ℕ extends to an infinite B_h set A satisfying
+Let h≥3 and 2≤r≤h. If h<2r, every finite B_h seed F⊂ℕ extends to an infinite B_h set A satisfying
 
     rA−(r−1)A = ℤ.
 
-In particular A is globally maximal B_r: for any missing nonnegative x an equality x+u₁+⋯+u_(r−1)=v₁+⋯+vᵣ with all old u_i,v_j would fail B_r uniqueness on adjoining x. A can have arbitrarily slowly growing counting function, and one can simultaneously impose the disjoint, infinite-witness gap saturation and its deletion-rigidity conclusions from SaturatedPrimitiveGapPartition.md. Conversely, if h≥2r, no infinite B_h set has this complete signed basis property. This threshold is for complete single-new-site representations; multiple occurrences of an adjoined x give other possible maximality obstructions.
+In particular A is globally maximal B_r: for any missing nonnegative x an equality x+u₁+⋯+u_(r−1)=v₁+⋯+vᵣ with all old u_i,v_j would fail B_r uniqueness on adjoining x. The same signed-basis construction also applies to h=r=2 on its own. For h≥3, A can have arbitrarily slowly growing counting function, and one can simultaneously impose the disjoint, infinite-witness gap saturation and its deletion-rigidity conclusions from SaturatedPrimitiveGapPartition.md. Conversely, if h≥2r, no infinite B_h set has this complete signed basis property. This threshold is for complete single-new-site representations; multiple occurrences of an adjoined x give other possible maximality obstructions.
 
 ## Building the complete basis
 
