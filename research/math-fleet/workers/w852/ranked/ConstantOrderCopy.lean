@@ -10,8 +10,8 @@ universe u v w
 /-- Each coloring into C has a monochromatic image of an injective map that
 preserves and reflects the indicated relation. -/
 def HasConstantOrderCopy (C : Type w) {X : Type u} (r : X → X → Prop) : Prop :=
-  ∀ col : X → C, ∃ c : C, ∃ f : X → X, (∀ a b, f a = f b → a = b) ∧
-    (∀ a b, r (f a) (f b) ↔ r a b) ∧ ∀ a, col (f a) = c
+  ∀ col : X → C, Exists (fun c : C => Exists (fun f : X → X => (∀ a b, f a = f b → a = b) ∧
+    (∀ a b, r (f a) (f b) ↔ r a b) ∧ ∀ a, col (f a) = c))
 
 /-- If point colorings of each factor have full monochromatic copies, the same
 is true of their lexicographic product with the same fixed palette. -/
