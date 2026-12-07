@@ -1,0 +1,7 @@
+# Excluding E573/A125 with zero outgoing-degree deviation
+
+The only zero-deviation sequence has eight outdegrees six and eleven outdegrees seven. There are 45 holes. Every eighteen-deletion has ordinary size ≤484, hence p≥89 (computations/nineteen/deletion-tangents). If b≤2 the identity p+h=66+6b+I₆≤86 contradicts p≥89. Thus every point has b≥3, strengthening the unrestricted rank19 table for this histogram. Every seventeen-deletion of two points has ordinary size ≤404 by computations/nineteen/exclude-405-descendants.
+
+Every listed integer plane is replayed on all qualifying outdegree histograms. For a fixed deleted point with d∈{6,7}, let t=I₆ and s=I₇. Its eighteen-deletion has t rows of size five, 8−[d=6]−t+s of size six, and 11−[d=7]−s of size seven. Its remaining number of arcs is 107+b. On this induced family apply the hereditary bounds and all the transferred certificate inequalities. Every possible root then satisfies 5p≥445+16(b−5)+4t. Since there are 46 blank pairs and 48 incidences from sources of outdegree six, summation gives 5Σp≥19·445+16(92−95)+4·48=8599>8595=5·3·573.
+
+The checker is independent of the simplex search and checks the final inequality on every integer t,s. Run `node verify.js`. The nonzero-deviation strata of this same case have complementary certificates.

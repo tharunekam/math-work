@@ -1,28 +1,78 @@
 {
   "mode": "helpers",
-  "upstream": "c7d5d217d848696320e0b95815a2505311b98cee",
+  "upstream": "5f302851fdad06232e043f894cce5cc07b09bb80",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
     "Mathlib"
   ],
   "expected_environment": {
-    "upstream": "c7d5d217d848696320e0b95815a2505311b98cee",
+    "upstream": "5f302851fdad06232e043f894cce5cc07b09bb80",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Check the explicit 402-edge tetrahedron-free family on Fin 17, designated pair codegree 13, all four-sets and its lower bound on the actual extremalNumber, by kernel reduction on the official 4.33.1 environment.",
+  "purpose": "Pin the actual formal-conjectures finite hypergraph API, three marked constructions by kernel reduction, and exact terminal root and weight inequalities. Audit 19 named declarations.",
   "helpers": [
     {
-      "module": "FleetHelpers.OrderSeventeenWitness",
-      "git_blob": "24723dfa59fd83df99590516403645ace14f8a47",
+      "module": "FleetHelpers.CertifiedTriples",
+      "git_blob": "420a5d45f59f22b300314c7a5004403ae9f4753d",
       "exports": [
-        "FleetHelpers.OrderSeventeenWitness.uniform",
-        "FleetHelpers.OrderSeventeenWitness.edgeCount",
-        "FleetHelpers.OrderSeventeenWitness.pairCount",
-        "FleetHelpers.OrderSeventeenWitness.safe",
-        "FleetHelpers.OrderSeventeenWitness.lower"
+        "FleetHelpers.CertifiedTriples.uniform",
+        "FleetHelpers.CertifiedTriples.safe",
+        "FleetHelpers.CertifiedTriples.lower"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CodegreeTwelveSixteen",
+      "git_blob": "303afacf51b489acff0946480317dc49ba4a08e0",
+      "exports": [
+        "FleetHelpers.CodegreeTwelveSixteen.witness"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CodegreeTwelveSeventeen",
+      "git_blob": "5cc2a5496b9268120b960cbe2b63a72e9c101990",
+      "exports": [
+        "FleetHelpers.CodegreeTwelveSeventeen.witness"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CodegreeFourteenEighteen",
+      "git_blob": "5a40d44d434494eae01d556eede345d5c47580b5",
+      "exports": [
+        "FleetHelpers.CodegreeFourteenEighteen.witness"
+      ]
+    },
+    {
+      "module": "FleetHelpers.RootPairTwelve",
+      "git_blob": "fde02215d51a0845e7a78664ae48c05c3009bb85",
+      "exports": [
+        "FleetHelpers.RootPairTwelve.eleven_lower",
+        "FleetHelpers.RootPairTwelve.ten_lower",
+        "FleetHelpers.RootPairTwelve.degree_lower",
+        "FleetHelpers.RootPairTwelve.blue_lower",
+        "FleetHelpers.RootPairTwelve.defect_budget",
+        "FleetHelpers.RootPairTwelve.rr_impossible",
+        "FleetHelpers.RootPairTwelve.minority_eighteen"
+      ]
+    },
+    {
+      "module": "FleetHelpers.ExcessPairHinge",
+      "git_blob": "22b27aa0494cfb343f081e9b159de6b59b2c5bec",
+      "exports": [
+        "FleetHelpers.ExcessPairHinge.normalized_hinge",
+        "FleetHelpers.ExcessPairHinge.product_bridge",
+        "FleetHelpers.ExcessPairHinge.weighted_pair_bridge"
+      ]
+    },
+    {
+      "module": "FleetHelpers.ThreeMarkDiagonal",
+      "git_blob": "6be01cb893050b93e60893972a429b9ffa52b556",
+      "exports": [
+        "FleetHelpers.ThreeMarkDiagonal.seven_weight_identity",
+        "FleetHelpers.ThreeMarkDiagonal.seven_weight_lower",
+        "FleetHelpers.ThreeMarkDiagonal.positive_part_lower"
       ]
     }
   ]

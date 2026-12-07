@@ -1,0 +1,3 @@
+# Nonzero-deviation residuals at E573/A125
+
+The universal subset blank-pair inequality excludes 81 of the 93 sorted outgoing histograms (75957b26b780eb3ac66e22d6ea9c4bf9cb3e6808). This packet exhausts all eleven remaining nonzero-deviation histograms. The closest is below 572.96 ordinary triples. The hypotheses on the upper ordinary sizes of 17- and 18-point restrictions were previously verified in computations/nineteen/exclude-405-descendants and computations/nineteen/deletion-tangents. The latter also gives the minimum blank degree two. The full rank inputs are also recorded in 4afb01d4e069ea2ae20a0744445503db08ee92ed. Run `node verify.js` to replay the integral supporting planes. The final zero-deviation class is a separate deletion certificate.
