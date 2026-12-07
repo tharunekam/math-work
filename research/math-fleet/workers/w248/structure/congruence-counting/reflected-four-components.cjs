@@ -6,10 +6,10 @@ function invariantShapes(q,n){
  const boxes=(q%2?reflected:evenReflected)(q,n,{shapes:true}).shapes.filter(x=>x.size===n);
  return [...new Map(boxes.map(x=>[chartKey(x.A),x.A])).values()];
 }
-function hexagons(q,n,b){
+function hexagons(q,n,b,cross=false){
  const shapes=invariantShapes(q,n),six=invariantShapes(6,12);
  if(six.length!==1||q<=12+b||n+b>=2*q)throw Error('wrong margin');
- const {R,H,NH,put,nb,ref,translate,sig,places,syms,fits,marks,possSubset,countGcd}=chart(six[0],b);
+ const {R,matrix,H,NH,put,nb,ref,translate,sig,places,syms,fits,marks,possSubset,countGcd}=chart(six[0],b);
  const disjoint=(a,v)=>!a.some(t=>v.includes(t));
  const pairs=places(H,H).filter(p=>disjoint(NH,p.N)),sym=syms(H),smallTriples=[],dedup=new Set();
  const stats={q,n,b,R,smallPairs:pairs.length,fixedPair:0,smallTriples:0,embedsPair:0,embedsTriple:0,nearLarge:0,nearFixed:0,reflectedPairs:0,largeBoth:0,fourth:0,fourBoth:0,maxTrace:0,maxImage:0};
@@ -22,10 +22,18 @@ function hexagons(q,n,b){
  function markTest(A,X,Y){const v={disjoint:0,rotation:0,both:0,maxTrace:0,maxCandidateProduct:0};marks(A,X,Y,v);
   stats.maxTrace=Math.max(stats.maxTrace,v.maxTrace);stats.maxImage=Math.max(stats.maxImage,v.maxCandidateProduct);return v.both;
  }
+ const remote={both:0,translations:0,possible:0};
  for(const a of shapes){
   const A=a.map(x=>put(...x)),NA=nb(A),as=syms(A),used=new Set();
   for(const p of pairs)if(fits(A,[...NH,...p.N],b))stats.embedsPair++;
-  for(const triple of smallTriples)if(fits(A,nb(triple),b))stats.embedsTriple++;
+  for(const triple of smallTriples)if(fits(A,nb(triple),b)){
+    stats.embedsTriple++;
+    if(cross){
+     const Y=triple.map(i=>matrix[i]),{selfMarks,crossPair}=require('./reflected-cross-embeddings.cjs'),{crossTranslations}=require('./reflected-cross-translations.cjs');
+     const own=selfMarks(a,b),u=own.rot||own.trans||crossPair(a,Y,b).compatible,v=own.trans||crossTranslations(a,Y,b).twos;
+     if(u)remote.both++;if(v)remote.translations++;if(u&&v)remote.possible++;
+    }
+  }
   const close=places(A,H).filter(p=>disjoint(NA,p.N));stats.nearLarge+=close.length;
   for(const p of close)for(const h of as){
    const X=translate(h,p.X.map(ref));if(possSubset(X,p.X))stats.nearFixed++;
@@ -40,8 +48,8 @@ function hexagons(q,n,b){
    }
   }
  }
- if(stats.fixedPair||stats.embedsPair||stats.embedsTriple||stats.nearFixed||stats.largeBoth||stats.fourBoth)throw Error('unresolved quadruple');
- return {...stats,gcdTests:countGcd()};
+ if(stats.fixedPair||stats.embedsPair||(cross?remote.possible:stats.embedsTriple)||stats.nearFixed||stats.largeBoth||stats.fourBoth)throw Error('unresolved quadruple');
+ return {...stats,gcdTests:countGcd(),...(cross?{remote}:{})};
 }
 if(require.main===module)console.log(JSON.stringify([[16,30,1],[16,31,0],[17,32,1]].map(args=>hexagons(...args))));
 module.exports={invariantShapes,hexagons};
