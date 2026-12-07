@@ -1,0 +1,95 @@
+name: Check the squared spectra, circumcenters and diameter bounds for nine-site cores
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-nine-root-geometry.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_physical_eleven.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/BalancedDiameter.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineCoreSpokes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineCoreSpectra.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineRhombus.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterSpokes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/StarRuleGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalStarRules.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-nine-root-geometry
+  cancel-in-progress: false
+jobs:
+  lean:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the theorem sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the immutable triangular-lattice embedding source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f3acb80091a33f066e2d5a6c50def25cf5cea686
+          path: peer
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the native kernel and exact Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check each declaration against the original problem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results OMAStatements
+          test "$(git hash-object ../upstream/statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          git -C ../evidence rev-parse HEAD > ../results/research-commit.txt
+          git -C ../upstream rev-parse HEAD > ../results/upstream-commit.txt
+          git rev-parse HEAD > ../results/formal-library-commit.txt
+          lean --version | tee ../results/kernel.txt
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lake env lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_physical_eleven.py ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/ ../peer/research/math-fleet/workers/w50/runs/20261204-erdos132/ ../results NineCoreSpokes StarRuleGeometry CircumcenterSpokes NineCoreSpectra BalancedDiameter PhysicalStarRules
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nine-root-geometry-kernel
+          path: results/
+          if-no-files-found: error

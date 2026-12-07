@@ -36,7 +36,7 @@ def visit(name):
     active.remove(name)
     seen.add(name)
     ordered.append(name)
-for target in ('ElevenSharpExamples', 'OddPolygonGapGeometry'):
+for target in (sys.argv[4:] or ('ElevenSharpExamples', 'OddPolygonGapGeometry')):
     visit(target)
 for name in ordered:
     src = paths[name]
