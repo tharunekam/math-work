@@ -1,23 +1,23 @@
 {
   "branch": "research/math-fleet/w9061571",
-  "next_step": "Read the original stock failure artifact, repair its actual diagnostics, verify a fresh clean-fork source and submit only an accepted original verdict.",
+  "next_step": "Monitor the two corrected original stock executions and the independent canonical-layer proof; publish the first genuinely accepted clean fork after original artifact validation and live deconfliction.",
   "run_id": "w9061571-oeis262982-million-20261207t0218z",
   "status": "IN_PROGRESS",
   "target_path": "proofs/oeis-a262982.R2.H1.lean",
   "task": "oeis-a262982.R2.H1",
-  "timestamp": "2026-12-07T07:41:57Z",
-  "upstream_base": "52a5bf97b57f004e2716fd7df4de65bde0ef7c5b",
+  "timestamp": "2026-12-07 09:37:17 UTC",
+  "upstream_base": "95c96a9a3710feb4fe097c569683dbd63032855b",
   "verified_proof": false,
   "worker": "w9061571",
   "worker_base": "583c787583fc268de9dfbcfd6a79ae7226d3137d",
   "source_complete": false,
-  "source_git": "d0b864c5c151f98f47c9157d6e9629d2f0e6b6c8",
-  "source_sha256": "6fabe5e3da35ec3b96fb4319008e141110b29b1317ee40448bf03a454aa6842f",
-  "source_bytes": 279748,
+  "source_git": "59d63585ecfe816824d707f33327647bb5a3e7c6",
+  "source_sha256": "79467dbb53873ae3f49f8c35a86cfa61786e22b502bb0a180bb2acc4914378f8",
+  "source_bytes": 303292,
   "closed_kernel_identities_passed": 17,
   "totient_kernel_blocks_passed": 32,
   "positive_rows_kernel_passed": true,
-  "original_checker_status": "MACOS_EXIT_1_DIAGNOSTIC_READ_PENDING_FOUR_LINUX_CHECKS_QUEUED",
+  "original_checker_status": "PACKED_V2_REJECTED_SINGLE_SHIFTS_EQ_HEARTBEAT; V4_EXPLICIT_APPEND_LINUX_AND_MACOS_QUEUED; CANONICAL_LAYER_MACOS_QUEUED",
   "checks": [
     {
       "role": "initial_v1",
@@ -48,8 +48,8 @@
       "base": "52a5bf97b57f004e2716fd7df4de65bde0ef7c5b"
     }
   ],
-  "fork_branch": "oma/oeis-a262982-r2-h1-million-w9061571-v2",
-  "fork_commit": "d10a77f3fbeaa500a7eaf869dcba38ea6b889d86",
+  "fork_branch": "oma/oeis-a262982-r2-h1-million-w9061571-v4",
+  "fork_commit": "ad06b83daba3bbc7dfc1fa5358a322c9191146aa",
   "latest_clearance_complete_through": "2026-12-07T04:18:00Z",
   "latest_clearance_versions": 380,
   "latest_clearance_uncovered": 0,
@@ -133,5 +133,64 @@
       1000000
     ],
     "full_theorem_kernel_accepted": false
-  }
+  },
+  "original_rejection": {
+    "run": 47766255839,
+    "job": 146452004749,
+    "verdict": "rejected",
+    "archive": "62db7ed68997d1522d8001790a5f0cb1c0837f2c",
+    "archived_verdict": "43634c6c845ea9cc485620c0ae72c5029bf30a2f",
+    "report": "stock/47766255839/original-archive-replay.json",
+    "diagnosis": "One compiler error at line 220:70. SHIFTS_eq whnf exceeded 200000 heartbeats.",
+    "repair": "31 structurally explicit applications of List.map_append and the 32 checked component equalities."
+  },
+  "independent_canonical_layer": {
+    "role": "fork",
+    "worker": "fa63025645e2663d9327352afad08fd790d5d1f9",
+    "base": "99d3adf6558807f4ff5585c817111bcd95b58764",
+    "run": 47786537601,
+    "job": 146518030281,
+    "manifest": "canonical-layer/fork-check.json",
+    "source": "canonical-layer/proofs/oeis-a262982.R2.H1.lean",
+    "publication_source": "canonical-layer/proofs/oeis-a262982.R2.H1.lean",
+    "checker": "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e",
+    "runner": "macos-15-intel",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "runner_script_blob": "59ba6ac12031071111043100fd7db5d59c5ae48f",
+    "source_git": "87a7bebf7bcd30ddc8b2aa95197aa499ca725b41",
+    "clean_fork": "7e6be562451c64b42bffbc9f86c0aee28d6c3ab1",
+    "ordinary_verified_inputs": 999999,
+    "registered_stock_accepted": false
+  },
+  "corrected_original_roles": [
+    {
+      "role": "initial",
+      "worker": "6f6cb255a38f90752e41fa9c59b9b506385768e2",
+      "base": "95c96a9a3710feb4fe097c569683dbd63032855b",
+      "run": 47791721774,
+      "job": 146535336758,
+      "manifest": "shift-join/fork-check.json",
+      "source": "shift-join/proofs/oeis-a262982.R2.H1.lean",
+      "publication_source": "shift-join/proofs/oeis-a262982.R2.H1.lean",
+      "checker": "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e"
+    },
+    {
+      "role": "fork",
+      "worker": "6f6cb255a38f90752e41fa9c59b9b506385768e2",
+      "base": "95c96a9a3710feb4fe097c569683dbd63032855b",
+      "run": 47791721841,
+      "job": 146535336805,
+      "manifest": "shift-join/fork-check.json",
+      "source": "shift-join/proofs/oeis-a262982.R2.H1.lean",
+      "publication_source": "shift-join/proofs/oeis-a262982.R2.H1.lean",
+      "checker": "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e",
+      "runner": "macos-15-intel",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "runner_script_blob": "12708eab7cc8c4f5e95f4c5d0a59a5e44ce31d46"
+    }
+  ]
 }
