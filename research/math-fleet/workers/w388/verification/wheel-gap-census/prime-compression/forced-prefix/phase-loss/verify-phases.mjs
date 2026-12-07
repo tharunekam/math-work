@@ -81,7 +81,27 @@ function independent(censusRows) {
       if(total!==layer.totalLoss||maxLoss!==layer.maxLoss||
         results[0]!==layer.zeroPhaseOptimum||
         JSON.stringify(counts)!==JSON.stringify(layer.counts))throw Error("profile mismatch");
-      gates.push({u:layer.u,distinctStarts:m,fullUnits:residues.length});
+      function coprime(a,b) {
+        while(b>0) [a,b]=[b,a%b];
+        return a===1;
+      }
+      function age(c) {
+        let d=0;
+        while(!coprime((c-d+m)%m,m))++d;
+        return d;
+      }
+      let ageSum=0,maxAge=0,lowerSum=0,units=0;
+      for(let c=0;c<m;++c) {
+        const oldAge=age(c);
+        const sharper=oldAge+age((c+expected.maximum+1-oldAge+m)%m);
+        ageSum+=oldAge;lowerSum+=sharper;
+        maxAge=Math.max(maxAge,oldAge);
+        if(coprime(c,m))++units;
+        if(expected.maximum-results[c]<sharper)throw Error("two endpoint deficit");
+        if(!coprime(c+results[c]+1,m))throw Error("terminal old unit");
+      }
+      if(maxLoss<maxAge||2*ageSum*units<m*(m-units))throw Error("forced deficit");
+      gates.push({u:layer.u,distinctStarts:m,fullUnits:residues.length,earlyUnits:units,minimumMeanLossNumerator:ageSum,sharperMeanLossNumerator:lowerSum,attainedWorstOldAge:maxAge});
     }
     results.push({x:p,gates});
   }

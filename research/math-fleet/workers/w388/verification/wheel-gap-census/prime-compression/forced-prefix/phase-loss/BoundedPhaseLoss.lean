@@ -79,7 +79,55 @@ theorem bounded_prefix_loss (u x : ℕ) (b : ℕ → ℕ) :
   have fits : Erdos687.Y x-d ≤ pinnedY u x b := le_csSup fixedFinite newCover
   exact ⟨le_csSup allFinite (plain bestFixed),by omega⟩
 
+/-- A forced early vector which covers the d preceding sites may append its
+entire optimal old-prefix completion after these sites. -/
+theorem extend_left {u x H d : ℕ} {b : ℕ → ℕ} (ux : u≤x)
+    (actual : PhaseCover u x H b)
+    (left : ∀ n ∈ Finset.Icc 1 d, ∃ p ≤ u, p.Prime ∧ n ≡ b p+d [MOD p]) :
+    Green46.IsCoveredByResidues x (H+d) := by
+  obtain ⟨a,fixed,cover⟩ := actual
+  refine ⟨fun p => a p+d,?_⟩
+  intro n hn
+  have bounds := Finset.mem_Icc.mp hn
+  by_cases small : n≤d
+  · obtain ⟨p,pu,prime,hit⟩ := left n (Finset.mem_Icc.mpr ⟨bounds.1,small⟩)
+    exact ⟨p,pu.trans ux,prime,hit.trans ((fixed p pu prime).symm.add_right d)⟩
+  · obtain ⟨p,px,prime,hit⟩ := cover (n-d) (Finset.mem_Icc.mpr ⟨by omega,by omega⟩)
+    exact ⟨p,px,prime,by simpa only [Nat.sub_add_cancel (by omega : d≤n)] using hit.add_right d⟩
+
+/-- Some admissible early prime vector loses at least the entire smaller
+primorial maximum in absolute height, at every larger cutoff. -/
+theorem exists_phase_losing_old_maximum {u x : ℕ} (ux : u≤x) :
+    ∃ b : ℕ → ℕ, pinnedY u x b + Erdos687.Y u ≤ Erdos687.Y x := by
+  have bounded (y : ℕ) : BddAbove {H : ℕ | Green46.IsCoveredByResidues y H} :=
+    ⟨primorial y,fun _ h => (Erdos687.lt_primorial_of_isCoveredByResidues h).le⟩
+  have empty (y : ℕ) : Green46.IsCoveredByResidues y 0 := by
+    refine ⟨fun _ => 0,?_⟩
+    intro n hn
+    have bounds := Finset.mem_Icc.mp hn
+    omega
+  obtain ⟨a,ha⟩ := Nat.sSup_mem (s := {H : ℕ | Green46.IsCoveredByResidues u H})
+    ⟨0,empty u⟩ (bounded u)
+  let d := Erdos687.Y u
+  let b : ℕ → ℕ := fun p => a p+(p-d%p)
+  have early : ∀ n ∈ Finset.Icc 1 d, ∃ p ≤ u, p.Prime ∧ n ≡ b p+d [MOD p] := by
+    intro n hn
+    obtain ⟨p,pu,prime,hit⟩ := ha n hn
+    exact ⟨p,pu,prime,hit.trans (undo_shift (a p) d p prime.pos).symm⟩
+  have nonempty : PhaseCover u x 0 b := by
+    refine ⟨b,fun _ _ _ => Nat.ModEq.rfl,?_⟩
+    intro n hn
+    have bounds := Finset.mem_Icc.mp hn
+    omega
+  have finite : BddAbove {H : ℕ | PhaseCover u x H b} :=
+    ⟨primorial x,fun _ h => (Erdos687.lt_primorial_of_isCoveredByResidues (plain h)).le⟩
+  have optimum : PhaseCover u x (pinnedY u x b) b :=
+    Nat.sSup_mem (s := {H : ℕ | PhaseCover u x H b}) ⟨0,nonempty⟩ finite
+  exact ⟨b,le_csSup (bounded x) (extend_left ux optimum early)⟩
+
 #print axioms match_prefix
 #print axioms translate_cover
 #print axioms bounded_prefix_loss
+#print axioms extend_left
+#print axioms exists_phase_losing_old_maximum
 end WheelPrefix
