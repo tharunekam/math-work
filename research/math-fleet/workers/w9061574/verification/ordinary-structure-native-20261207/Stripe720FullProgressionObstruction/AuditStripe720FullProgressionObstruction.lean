@@ -1,0 +1,3 @@
+import Stripe720FullProgressionObstruction
+#print axioms Erdos203Work.FullProgressionObstruction.arbitrarily_large_prime_parameters
+#print axioms Erdos203Work.FullProgressionObstruction.roster_obstruction
