@@ -1,0 +1,144 @@
+{
+  "scope": "Core Lean checks for Erdős 39 research on W871. The infinite conjecture and the full 123-block selection proof remain open in Lean.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "canonical_reference": "7db811feded46a07f5b9ae20e9fb5433d883d937",
+  "runs": [
+    {
+      "file": "Arc122Arithmetic.lean",
+      "source_commit": "8803934aebca10bcecd02c831b741cd7ba4422b5",
+      "source_git_blob": "e6d8a2d3af8ed92fd3fd02424ef73585b3d6b080",
+      "working_directory": "/workspace/scratch/38f12148bf8b",
+      "argv": [
+        "fleet-audit/new-kernel/minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "fleet-audit/new-kernel/Arc122Arithmetic.olean",
+        "fleet-audit/Arc122Arithmetic.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "checked": [
+        "quota_spec",
+        "cyclic_rows",
+        "cyclic_order",
+        "square_intervals",
+        "starter_spans",
+        "short_rows",
+        "full_rows",
+        "totals"
+      ]
+    },
+    {
+      "file": "SparseAnchor.lean",
+      "source_commit": "0b6b1249446b5f1b73ae4f6d453c541a440b288b",
+      "source_sha256": "e31374c3bc7ed801d616b63ff9388474fda31c70c4cfaea775d1039d6d5282e6",
+      "working_directory": "/workspace/scratch/38f12148bf8b",
+      "argv": [
+        "fleet-audit/new-kernel/minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "fleet-audit/sparse-oleans/SparseAnchor.olean",
+        "fleet-audit/SparseAnchor.lean"
+      ],
+      "exit_status": 0,
+      "axiom_reports": {
+        "Erdos39.SparseAnchor.triple_on_window": [
+          "propext"
+        ],
+        "Erdos39.SparseAnchor.far_index": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "file": "SparseAnchorRatio.lean",
+      "source_sha256": "7a0b03b2646162e84b1e7feb53c086fc6052261f1b1b4090ec836dee5fd54a2e",
+      "working_directory": "/workspace/scratch/38f12148bf8b",
+      "environment": {
+        "LEAN_PATH": "fleet-audit/sparse-oleans"
+      },
+      "argv": [
+        "fleet-audit/new-kernel/minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "fleet-audit/sparse-oleans/SparseAnchorRatio.olean",
+        "fleet-audit/SparseAnchorRatio.lean"
+      ],
+      "exit_status": 0,
+      "axiom_reports": {
+        "Erdos39.SparseAnchor.eventual_relative_step": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Erdos39.SparseAnchor.schedule_for_budget": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Erdos39.SparseAnchor.exists_anchors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "SignedDyadicTags.lean",
+      "source_git_blob": "91e324d642a99fcaeaa71735f9836c665f375f45",
+      "source_sha256": "35cc85fba00533ee53ad7ca166a018fa380da364092281b5a0cb498b386293cd",
+      "working_directory": "/workspace/scratch/38f12148bf8b/fleet-audit/new-kernel",
+      "environment": {
+        "LEAN_PATH": "."
+      },
+      "argv": [
+        "minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "SignedDyadicTags.olean",
+        "SignedDyadicTags.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "BoundedDyadicCodec.lean",
+      "source_git_blob": "8cc3717c85f95165242c28ffdb8803051c1c3faa",
+      "source_sha256": "0143975acf9526e05e1782903c06f209a38b2eee57c253df07f4852f9f0537ef",
+      "working_directory": "/workspace/scratch/38f12148bf8b/fleet-audit/new-kernel",
+      "environment": {
+        "LEAN_PATH": "."
+      },
+      "argv": [
+        "minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "BoundedDyadicCodec.olean",
+        "BoundedDyadicCodec.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "BinaryResidues.lean",
+      "source_git_blob": "5213d6bb83aee1d46c28578b085d1c98b9794c3a",
+      "working_directory": "/workspace/scratch/38f12148bf8b/fleet-audit",
+      "environment": {
+        "LEAN_PATH": "."
+      },
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "BinaryResidues.olean",
+        "BinaryResidues.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "valuation_capacity_receipt": "valuation-kernel.json",
+  "partial_replay": "The host disconnected during the combined reimport and axiom audit. Only runs with observed exit status are recorded here."
+}
