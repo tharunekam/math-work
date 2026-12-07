@@ -1,3 +1,3 @@
-# Order 46, energy 28
+# Order 46, energy 42
 
-`node run.js` checks the original terminal algebra and the complete 2341-word exhausted graph inventory. `node run.js --full-inputs` first regenerates the original supporting planes and inventory.
+The source is the original 17-interval certificate produced by the independent arithmetic reviewer. This adapter runs its original program and takes the minimum over its checked exhaustive partition. `node run.js --full-inputs` also regenerates all stock finite primitives preceding that checker.
