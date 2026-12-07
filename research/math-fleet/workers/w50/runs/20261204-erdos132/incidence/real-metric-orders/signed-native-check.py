@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -36,6 +37,27 @@ def main():
     commit = command("git", "rev-parse", "HEAD")
     version = command("lean", "--version")
     print(version, commit, flush=True)
+    upstream = Path(os.environ.get("GITHUB_WORKSPACE", ROOT)) / "upstream"
+    official = upstream / "statements" / "erdos-132.lean"
+    canonical_name = "OMAStatements.S_erdos_132"
+    expected_base = "c65b9385b8be7e1ca05afadda6b70613c6066057"
+    canonical = {"module": canonical_name, "base": expected_base, "path": "statements/erdos-132.lean",
+                 "status": "failed"}
+    if official.is_file() and command("git", "-C", str(upstream), "rev-parse", "HEAD") == expected_base:
+        dest = ROOT / "OMAStatements" / "S_erdos_132.lean"
+        dest.parent.mkdir(exist_ok=True)
+        shutil.copyfile(official, dest)
+        if sha(dest) != sha(official):
+            raise RuntimeError("canonical import was altered")
+        args = ["lean", "-j1", "-o", "OMAStatements/S_erdos_132.olean", "OMAStatements/S_erdos_132.lean"]
+        proc = subprocess.run(args, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True)
+        (ROOT / "canonical-input.log").write_text(proc.stdout, encoding="utf-8")
+        print(proc.stdout, flush=True)
+        canonical.update(status="accepted prerequisite" if proc.returncode == 0 else "failed",
+                         source_sha256=sha(official), command=args, exit=proc.returncode)
+    else:
+        print("Canonical dependency missing or checkout is at a different immutable base.", flush=True)
     while todo:
         ready = sorted(name for name in todo if not (set(imports[name]) & todo))
         if not ready:
@@ -49,6 +71,8 @@ def main():
                       "expected_audits": expected}
             records[name] = record
             blockers = [dep for dep in imports[name] if records[dep]["status"] != "accepted"]
+            if canonical_name in IMPORT.findall(sources[name]) and canonical["status"] != "accepted prerequisite":
+                blockers.append(canonical_name)
             if blockers:
                 record.update(status="blocked", blocked_by=blockers)
                 print(f"{name} blocked by {', '.join(blockers)}", flush=True)
@@ -72,7 +96,7 @@ def main():
                           status="accepted" if accepted else "failed")
             if accepted:
                 record["olean_sha256"] = sha(obj)
-    result = {"commit": commit, "lean_version": version, "modules": records,
+    result = {"commit": commit, "lean_version": version, "canonical_prerequisite": canonical, "modules": records,
               "accepted": sorted(n for n,r in records.items() if r["status"] == "accepted"),
               "failed": sorted(n for n,r in records.items() if r["status"] == "failed"),
               "blocked": sorted(n for n,r in records.items() if r["status"] == "blocked")}

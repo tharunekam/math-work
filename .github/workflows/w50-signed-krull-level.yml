@@ -31,6 +31,15 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/
             cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the unmodified upstream Erdős 132 problem
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: statements/erdos-132.lean
       - name: Read the required formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -68,5 +77,6 @@ jobs:
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.lean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.olean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.log
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/canonical-input.log
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/signed-native-receipt.json
           retention-days: 90
