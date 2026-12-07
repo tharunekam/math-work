@@ -50,7 +50,7 @@ theorem supporting_lens (A : Finset Plane) (o : Plane) (ho : o∈A)
     rw [←ob] at full
     simpa only [dist_comm b o] using (sq_le_sq₀ dist_nonneg dist_nonneg).mp full
 
-private theorem strict_coordinates (A : Finset Plane) (o : Plane) (size : 3≤A.card)
+theorem strict_coordinates (A : Finset Plane) (o : Plane) (size : 3≤A.card)
     (exposed : IsExposed ℝ (A : Set Plane) {o}) :
     o∈A ∧ ∃wx wy : ℝ, 0<wx^2+wy^2 ∧ ∀z∈A,z≠o→0<wx*(z 0-o 0)+wy*(z 1-o 1) := by
   classical

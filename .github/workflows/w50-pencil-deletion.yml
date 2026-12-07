@@ -1,0 +1,83 @@
+name: Check disk boundaries, colour samples and exceptional-centre counts
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-pencil-deletion.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/**
+permissions:
+  contents: read
+concurrency:
+  group: w50-pencil-deletion
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - name: Read the exact metric and algebraic sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$RUNNER_TEMP/lean-version.txt"
+      - name: Restore the exact source import closures
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Grade each independent stock module and exact integer regression
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion
+          git -C ../evidence rev-parse HEAD
+          python3 "$src/disk-regression.py"
+          cp "$src"/*.lean .
+          cat > check-deletion.sh <<'BASH'
+          set -uo pipefail
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          failed=0
+          for name in RobustPencilIncidence RobustPencilEdges DiskBoundaryOrder DiskBoundaryWitnesses FiniteVisibility FiniteVisibilityLabels ExposedPeelVertex; do
+            sha256sum "$name.lean"
+            echo "lean -o $name.olean $name.lean"
+            if lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"; then
+              if grep -Eq 'sorryAx|Lean.ofReduceBool|warning:|error:' "$name.log"; then
+                failed=1
+              else
+                echo "PASS $name"
+              fi
+            else
+              failed=1
+            fi
+          done
+          exit "$failed"
+          BASH
+          lake env bash check-deletion.sh
