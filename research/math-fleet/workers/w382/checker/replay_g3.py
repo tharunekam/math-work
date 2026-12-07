@@ -9,7 +9,7 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 root = Path(__file__).resolve().parent
-files = ["g3-reacquire.json", "g3-kernel-checkpoint.json", "g3-four-site-checkpoint.json"]
+files = ["g3-reacquire.json", "g3-kernel-checkpoint.json", "g3-four-site-checkpoint.json", "g3-complete-catalogues-checkpoint.json"]
 reports = []
 for name in files:
     receipt = json.loads((root / name).read_bytes())
