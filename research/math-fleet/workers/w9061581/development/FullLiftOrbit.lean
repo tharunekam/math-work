@@ -44,7 +44,8 @@ theorem full_lift_orbit_impossible (R m c x : ℕ) (hR : 2 < R) (hRo : Odd R)
   let v := f u
   have hv : (v : ZMod R) = 2 := by
     change (ZMod.castHom (dvd_mul_left R (2*k+1)) (ZMod R)) (u : ZMod ((2*k+1)*R)) = 2
-    simp [hu]
+    rw [hu]
+    exact map_ofNat (ZMod.castHom (dvd_mul_left R (2*k+1)) (ZMod R)) 2
   let H := Subgroup.zpowers u⁻¹
   have him : H.map f = Subgroup.zpowers v⁻¹ := by
     change (Subgroup.zpowers u⁻¹).map f = Subgroup.zpowers (f u)⁻¹
