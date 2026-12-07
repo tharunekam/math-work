@@ -1,0 +1,78 @@
+name: Continue thirteen previous W117 original signed certificates for the four-red reduction
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-chunks-four-red-retained.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b61792295bff305d6df9a4ed79a577a4277e08d1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/continuations/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/resume.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/audit.cpp
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1229/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1229/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1245/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1245/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1246/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1246/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1247/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1247/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1248/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1248/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1250/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1250/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1251/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1251/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1252/prefix250000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1252/prefix250000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1255/prefix300000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1255/prefix300000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1256/prefix300000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1256/prefix300000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.005
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1931/prefix1850000/original.u16.006
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.003
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.004
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.005
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/prefix1850000/original.u16.006
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/red261/179/prefix1000000/source.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/red261/179/prefix1000000/original.u16.000
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/red261/179/prefix1000000/original.u16.001
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/red261/179/prefix1000000/original.u16.002
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/native/1934/red261/179/prefix1000000/original.u16.003
+      - name: Audit the previous frontier and extend only its unresolved signed children
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'b61792295bff305d6df9a4ed79a577a4277e08d1'
+          python3 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/four-common-cofactor/continuations/continue_original.py' 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/' "$RUNNER_TEMP/source/checked" '${{ matrix.lane }}'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-four-common-original-${{ matrix.lane }}
+          path: ${{ runner.temp }}/source/checked
+          compression-level: 0
+          if-no-files-found: warn
