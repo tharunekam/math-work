@@ -1,0 +1,17 @@
+# A sixteen-cell boundary margin in the 134-square
+
+Suppose a 134 by 134 integer square is tiled by exactly the 25 oblongs of short sides in `case.json`. Four short sides are 1, 4, 5 and 8. Every other short side is at least 16. Every cell of each of the four small oblongs has each coordinate at least 16 and less than 118. In particular their origins satisfy both lower bounds, and their exclusive upper edges are at most 118.
+
+Fix any side and measure tangent and normal distance from it. Every boundary tile occupies a positive contiguous interval of that side, and these intervals partition the side. Consider consecutive boundary tiles of combined tangent width W. If both immediate flanks extend to normal depth T, they contain every row from 0 through T−1. A board wall supplies a flank at an end of the side. Any tile meeting the W by T strip in one of these rows has tangent width at most W. Its entire tangent interval there must lie between the two flanks. The combined area of those eligible original tiles is therefore at least WT.
+
+A boundary 1-oblong would have normal length 1 or 2. Its boundary neighbors have normal length at least 4. Its first inward refill would have to fit in its tangent interval of width at most 2. The other labels all have short side at least 4. So label 1 is interior.
+
+Now take a maximal consecutive nonempty run of boundary labels from {4,5,8}. Its outside flanks are walls or tiles of normal length at least 16. A singleton 4 or 5 has W between 4 and 6. Only labels 1,4,5 can enter the strip, of total area 52, while 16W is at least 64. A singleton 8 or any two-label run has W between 8 and 15. All eligible oblongs together have area at most 124, while 16W is at least 128. Thus any nonempty run must contain all three labels.
+
+In such a run, if the 4-oblong has normal length 4, both of its immediate flanks persist at row 4. Its five tangent cells there can be filled only by the oblong of label 5 using tangent length 5. Its other orientation is too wide, and label 1 alone is too narrow. The 5-oblong is already in another interval of this same boundary, so its tangent interval cannot fill these five cells.
+
+The 4-oblong must therefore have normal length 5 and tangent length 4. Unless the neighboring 5-oblong is immediately adjacent and also has normal length 5, both immediate flanks persist at row 5. The four-cell first refill would then accept only label 1, too narrow. So the boundary intervals for labels 4 and 5 are adjacent and both have normal length 5. Their combined tangent span is 4+6=10. At row 5 the flanks outside that span are walls or tiles of label 8 or larger, and both still persist. The 8-oblong is elsewhere on this same boundary. Of the unused tiles, only label 1 fits in the ten-cell interval, and its tangent extent is at most 2. This contradiction excludes every nonempty small run.
+
+All boundary tiles consequently have normal length at least 16. Every one of the first sixteen rows from each board side is covered by its boundary tiles. This establishes the margin simultaneously on all four sides, including the corners.
+
+The auxiliary checker directly fills the sixteen-row open-ended corridors for all six orders and eight orientation choices of the putative run. It allows an added tile to extend past the inward side of the tested strip, and it uses every original label at most once. All 48 cases exhaust in 144 search nodes. This worker result leaves the original unrestricted solver unchanged.
