@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w9061570-encoding-kernel.yml'
       - 'research/math-fleet/workers/w9061570/research/drafts/*.lean'
+      - 'research/math-fleet/workers/w9061570/research/structure/FixedArityBounds.lean'
 concurrency:
   group: w9061570-encoding-kernel
   cancel-in-progress: true
@@ -53,14 +54,17 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in FactorWitness ConcatenationBound SquareWidthObstruction FactorListBound FactorRatioBounds FactorEndBounds FactorEncoding PerfectPowerBudget; do
+          for mod in FactorWitness ConcatenationBound SquareWidthObstruction FactorListBound FactorRatioBounds FactorEndBounds FactorEncoding PerfectPowerBudget FixedArityBounds RegisteredMultiplicity; do
             source="$dir/$mod.lean"
             case "$mod" in
-              FactorRatioBounds|FactorEndBounds|FactorEncoding) source="$dir/drafts/$mod.lean" ;;
+              FixedArityBounds) source="$dir/structure/$mod.lean" ;;
+              FactorRatioBounds|FactorEndBounds|FactorEncoding|RegisteredMultiplicity) source="$dir/drafts/$mod.lean" ;;
             esac
             cp "$source" "$mod.lean"
             git hash-object "$mod.lean" > "../result/$mod.source-git"
             case "$mod" in
+              FixedArityBounds) decls='arity_exponent_threshold arity_exponential_tail repeated_prime_cost' ;;
+              RegisteredMultiplicity) decls='blockExcess multiplicity_width multiplicity_budget registered_total_multiplicity' ;;
               FactorWitness) decls='factorList_from_certificate exists_of_factor_certificate' ;;
               ConcatenationBound) decls='fold_code_lt_width_product factor_block_lt_width repeated_exponent_width exponent_le_twice_power factor_exponent_replacement' ;;
               SquareWidthObstruction) decls='exponent_width_after_six terminal_exponent_at_most_five square_ne_odd_tens_four cube_full_maximum_prime_bound powerful_exponent_at_most_thirty_three even_powerful_exponent_at_most_twenty_four odd_powerful_exponent_at_most_fourteen' ;;
