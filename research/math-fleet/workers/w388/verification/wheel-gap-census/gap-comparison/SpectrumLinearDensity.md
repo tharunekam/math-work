@@ -61,3 +61,19 @@ Integrating the cardinality inequality over t gives
 The fine difference classes are disjoint. Multiplying by N gives ≫Jδ actual gap lengths for the specified even class mod Q₀. Summing the global-scale version over Q₀/2 even classes gives the claimed lower bound for K(x). This use of the large minimum prime factor in M removes the generic loglog loss from the cyclic unit-set theorem. The interpolation proof in FourierDifferenceRestriction.md supplies a separate, weaker comparison using Green–Tao.
 
 The numerical companion replays the finite weighted class step on moduli 15,35,77,105,143,385 and 1001. It evaluates the maximum in every class independently from all nine integer layers, then tests the precise rational prime-product lower bound. This is a finite check of the class calculation, not a Lean verification of the analytic inputs.
+
+## A vanishing reserve and a comparison at the same cutoff
+
+For the global K bound one may replace ⌊x/2⌋ by u=⌊x(1−L^{−5/2})⌋ for every sufficiently large x. Use A=0 and c=1/2 above, with a window of length comparable to H=Y(u). The PNT with its classical fixed-log-power error gives ≍x/L^{7/2} prime labels in (u,x]. In FullHeightGapWindows.md the mean mark charge from p≤H^{3/4} is O(H/(z L² L₂)) with z≈√(H/Q₀)L/4; H≪x²/L² and Q₀=L^{1/2+o(1)} show that this is at most x L^{−15/4+o(1)}/L₂=o(x/L^{7/2}). The higher-prime contribution is O(H^{1/4}L^{O(1)}+L^{O(1)}), also o(x/L^{7/2}). The per-repair exclusion of new primes dividing a difference with either endpoint is bounded by a constant. Thus all selected cross-arm pairs are still affordable. All subsequent Fourier and finite group bounds are unchanged. In particular
+
+    K(x) ≫ Y(⌊x(1−L^{−5/2})⌋) L₂/L.
+
+For any fixed 0<η<3/2, there is a set of x of finite logarithmic measure outside which Y(u)≥(1−O(L^{−η}))Y(x). To see this set F(t)=log(1+Y(⌊exp t⌋)); it is nondecreasing and O(t). The log increment in question is at most F(t)−F(t−2t^{−5/2}) for large t. By Tonelli on its positive Stieltjes measure,
+
+    ∫_T^∞ t^η [F(t)−F(t−2t^{−5/2})]dt ≪ ∫_{T−1}^∞ s^{η−5/2} dF(s) < ∞.
+
+Indeed each increment at s enters a t-interval of length O(s^{−5/2}), and partial summation applies since F(s)=O(s) and η<3/2. Markov gives the finite-measure exceptional set in t, equivalently finite logarithmic measure in x. This proves K(x)≫Y(x)L₂/L at the same cutoff outside that exceptional set, with no regular-variation hypothesis on Y.
+
+## How far one must inspect the wheel to find these lengths
+
+Fix 0<α<1 and instead put u=⌊αx⌋, H=Y(u). The original proof with constant slack applies. For each of the ≫H L₂/L certified distinct lengths choose its two marked sites and one repaired cover. All old prime rows through u and o(x/L) assigned repair labels suffice to cover the entire interval except the two marks. Let Q* be the product of these fixed prime labels. Then log Q*≤(α+o(1))x uniformly over the chosen pairs. CRT gives one base a mod Q*. In starts a+jQ*, the interior of the desired gap is already covered. At a remaining prime p>u at most two j classes can hit an endpoint. In any J₀ consecutive j, the union of forbidden indices has size at most 2J₀ Σ_{u<p≤x}1/p+2π(x). The coefficient of J₀ is o(1); J₀=4π(x)+4 suffices for large x. Thus every block of exp((α+o(1))x) starting positions contains an occurrence of **each** of the certified lengths. The same assertion holds for the local length windows and residue classes at fixed α. Unlike a global count of lengths in the full period P(x)=exp((1+o(1))x), this is uniform in the physical observation block. To include the second endpoint in that block too, lengthen it by H=O(x²).
