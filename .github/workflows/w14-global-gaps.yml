@@ -1,0 +1,39 @@
+name: W14 exhaustive integral axis gaps
+on:
+  push:
+    branches: [research/math-fleet/w14]
+    paths:
+      - research/magic-cubes/20261204/root/mixed36/global-gaps/search-wide.cjs
+      - .github/workflows/w14-global-gaps.yml
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/magic-cubes/20261204/root/mixed36/global-gaps/search-wide.cjs
+      - name: Enumerate all pairs and solve both perpendicular equations exactly
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          sha256sum 'research/magic-cubes/20261204/root/mixed36/global-gaps/search-wide.cjs' | tee results/source.txt
+          git rev-parse HEAD | tee results/commit.txt
+          node --version | tee results/node.txt
+          for (( j=0; j<100; j++ )); do
+            a=$((j*10000000000000))
+            b=$(((j+1)*10000000000000))
+            node 'research/magic-cubes/20261204/root/mixed36/global-gaps/search-wide.cjs' "$a" "$b" 100000000000 100000 > "results/band-$j.json"
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["start_exclusive"],d["stop_inclusive"],d["strip_count"],d["xy"]["nonold_positive"],d["xz"]["nonold_positive"],flush=True); assert not d["xy"]["missing_old"] and not d["xz"]["missing_old"]' "results/band-$j.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w14-global-gaps-${{ github.sha }}
+          path: results/
