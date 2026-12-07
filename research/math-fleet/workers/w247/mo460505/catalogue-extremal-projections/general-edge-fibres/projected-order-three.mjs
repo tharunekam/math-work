@@ -67,4 +67,7 @@ assert.deepEqual([supergroups.length,small.sort((a,b)=>a-b),nodesS,nodesC],[23,[
 const model=skeleton(published().blocks);const order=p=>{let q=V.slice(),n=0;do{q=q.map(i=>p[i]);n++;}while(q.some((v,i)=>v!==i));return n;};const g=model.perms.find(h=>order(h.v)===6).v,H=[V];while(H.length<6)H.push(H.at(-1).map(v=>g[v]));
 const lookup=new Map(S.map((p,i)=>[p.join(''),i]));const O=supportOrbits(E,H.map(h=>lookup.get(h.join(''))),S),q=model.rows.filter(r=>r.f>=0).map(r=>({f:r.f-60,e:r.edges}));const control=completeH6(O,q),tag=rows=>rows.map(r=>r.slice().sort((a,b)=>a-b).join(',')).sort().join(';');
 assert(control.complete);assert.equal(control.solutions.length,52);assert(control.solutions.some(R=>tag(R)===tag(model.rows.filter(r=>r.f<0).map(r=>r.edges))));
-console.log(JSON.stringify({supergroups:23,cyclicCompatible:132,eligibleLargerGroups:small,symmetricSearchNodes:nodesS,cyclicSearchNodes:nodesC,controlSkeletons:control.solutions.length}));
+console.log(JSON.stringify({supergroups:23,cyclicCompatible:132,eligibleLargerGroups:small,symmetricSearchNodes:nodesS,cyclicSearchNodes:nodesC,controlSkeletons:control.solutions.length}));export {sectionParity,frameAlgebra,superGroups,centralPartitions,supportOrbits,completeH6};
+if(import.meta.url===new URL(process.argv[1],'file:').href){
+
+}
