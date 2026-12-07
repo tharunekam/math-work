@@ -1,0 +1,63 @@
+name: Physical eleven-site exceptional root bridges
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths: [.github/workflows/w50-eleven-exceptional-physical.yml]
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: macos-15
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/exceptional-lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: mainworker
+          ref: 620da1444474b4dfeb6d4d5a6b38b6a901f15333
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: oma
+          repository: lefttosolve2/open-math-agents
+          ref: f3926bbf3a4bad7761ca6d4936e9ce6864039705
+          persist-credentials: false
+          sparse-checkout: statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install the stock toolchain and the required Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-exceptional-physical.py" cache
+      - name: Verify the actual geometric transfer
+        working-directory: formal
+        shell: bash
+        run: lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-exceptional-physical.py check
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exceptional-eleven-physical
+          path: eleven-physical/
