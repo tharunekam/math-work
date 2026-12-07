@@ -16,15 +16,17 @@ def common : Nat → List Nat → Nat
 private theorem bound_anchor (u : Nat) (vs : List Nat) : common u vs≤u := by
   induction vs with
   | nil => exact Nat.le_refl _
-  | cons v vs ih => exact Nat.le_trans (Nat.min_le_right _ _) ih
+  | cons v vs ih => change min v (common u vs)≤u; omega
 
 private theorem bound_entry {u v : Nat} {vs : List Nat} (hv : v∈vs) : common u vs≤v := by
   induction vs with
   | nil => simp at hv
   | cons a vs ih =>
     rcases List.mem_cons.mp hv with rfl|inside
-    · exact Nat.min_le_left _ _
-    · exact Nat.le_trans (Nat.min_le_right _ _) (ih inside)
+    · change min _ _≤_; omega
+    · have keep := ih inside
+      change min a (common u vs)≤v
+      omega
 
 private theorem greatest {x u : Nat} {vs : List Nat} (anchor : x≤u)
     (all : ∀v∈vs,x≤v) : x≤common u vs := by
@@ -56,7 +58,7 @@ theorem coordinate (w w' : Nat) (u : List Nat)
   have vb := bound_entry (u:=w) hv
   change i≤v at vb
   have keep := valid v hv
-  exact ⟨keep,by dsimp only [j]; omega⟩
+  exact ⟨keep,by omega⟩
 
 /-- Conversely every common-intersection replacement gives the same
 signed coordinate translation simultaneously for all representations. -/
@@ -64,10 +66,10 @@ theorem replace (w j : Nat) (u : List Nat) :
     let i := common w u
     let w' := w-i+j
     ∀v∈u, (v-i+j)+w=v+w' := by
+  dsimp only
   intro v hv
   have va := bound_entry (u:=w) hv
   have wa := bound_anchor w u
-  dsimp only
   omega
 
 end Erdos41.CommonMultisetTransport
