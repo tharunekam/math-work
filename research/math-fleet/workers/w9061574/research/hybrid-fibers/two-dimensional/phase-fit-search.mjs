@@ -1,4 +1,5 @@
-const PERIOD=13967553600;
+const PERIOD=Number(new URL(import.meta.url).searchParams.get("period") ?? 13967553600);
+if(!Number.isSafeInteger(PERIOD)||PERIOD<=0||PERIOD%2)throw Error("invalid exponent period");
 const HALF=PERIOD/2;
 const INITIAL_PHASES=new Map([[5,0],[7,0],[13,1],[17,0],[97,2]]);
 const numGcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
@@ -34,4 +35,4 @@ return {period:PERIOD,half:HALF,primeLimit:limit,primeCount:R.length,log,holdout
 if(process.argv[1]===new URL(import.meta.url).pathname) {
   console.log(JSON.stringify(run(200000,8,110,60,10)));
 }
-export {primes, value, children, inspect, candidateTraining, tryset, fit, run};
+export {primes, value, children, inspect, candidateTraining, tryset, fit, run, pow, rng, PERIOD, HALF};
