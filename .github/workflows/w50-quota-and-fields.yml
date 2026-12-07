@@ -1,0 +1,97 @@
+name: Verify the diameter quota, the six-site colour obstruction and all 39 field moduli
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-quota-and-fields.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFields.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFieldList.lean
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Load pinned Lean
+        run: |
+          set -euo pipefail
+          f=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $f" | sha256sum -c
+          bash "$f" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the finite quota cover and the Ramsey conclusion
+        run: |
+          set -euo pipefail
+          mkdir work receipt
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          cp "$root"/finite/FieldQuota.lean "$root"/incidence/SixTerminalColours.lean "$root"/certificates/eleven-core/quota-lean/*.lean work/
+          git rev-parse HEAD > receipt/research-commit.txt
+          cd work
+          export LEAN_PATH=.
+          lean --version | tee ../receipt/lean-version.txt
+          for f in SixTerminalColours FieldQuota FieldQuotaPage{0..7}; do
+            lean -j1 -s 65536 -o "$f.olean" "$f.lean" 2>&1 | tee "../receipt/$f.log"
+          done
+          sha256sum *.lean *.olean > ../receipt/sha256.txt
+          if grep -E 'sorryAx|warning:|error:' ../receipt/*.log; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-quota-Ramsey-kernel
+          path: receipt/
+  fields:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check rational irreducibility in the pinned mathematical library
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $f" | shasum -a 256 -c
+          bash "$f" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir receipt
+          git -C evidence rev-parse HEAD > receipt/source.txt
+          git -C formal rev-parse HEAD > receipt/formal-project.txt
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList}.lean formal/
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lean --version | tee ../receipt/lean-version.txt
+          for f in SpectrumIrreducibility SpectrumFields SpectrumFieldList; do
+            lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -j1 -s 65536 -o "$1.olean" "$1.lean"' _ "$f" 2>&1 | tee "../receipt/$f.log"
+          done
+          shasum -a 256 Spectrum*.lean Spectrum*.olean > ../receipt/sha256.txt
+          if grep -E 'sorryAx|warning:|error:' ../receipt/*.log; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-rational-field-kernel
+          path: receipt/
