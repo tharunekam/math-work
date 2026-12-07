@@ -1,0 +1,26 @@
+name: Apply W402's protected checkpoint using the official repository planner
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - 'research/math-fleet/workers/w402/protected/checkpoint-plan.json'
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: Preserve the original planner bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/agent_claims.py
+            research/math-fleet/workers/w402/protected
+          sparse-checkout-cone-mode: false
+      - name: Validate both registry snapshots and publish the guarded heartbeat
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python research/math-fleet/workers/w402/protected/checkpoint.py
