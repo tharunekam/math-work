@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ import platform
 import re
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 
@@ -24,6 +26,9 @@ except ImportError:
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+OUTPUT_LOCK = threading.Lock()
+MAX_STDOUT_CHARS = 16000
+MAX_RECORD_CHARS = 24000
 NAME = r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
 PRINT_AXIOMS = re.compile(r"^[ \t]*#print[ \t]+axioms[ \t]+(" + NAME + r")[ \t]*$", re.M)
 AXIOM_REPORT = re.compile(
@@ -153,6 +158,29 @@ def audit_stdout(stdout: str, expected: list[str]) -> tuple[dict, list[str]]:
     return axioms, failures
 
 
+def emit_text(text: str) -> None:
+    with OUTPUT_LOCK:
+        print(text, flush=True)
+
+
+def emit_record(marker: str, payload: dict) -> None:
+    encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    if len(encoded) <= MAX_RECORD_CHARS:
+        emit_text("\n" + marker + " " + encoded)
+        return
+    chunks = [
+        encoded[start:start + MAX_RECORD_CHARS]
+        for start in range(0, len(encoded), MAX_RECORD_CHARS)
+    ]
+    checksum = sha256(encoded.encode("utf-8"))
+    for index, chunk in enumerate(chunks):
+        part = {
+            "part": index, "parts": len(chunks),
+            "payload_sha256": checksum, "payload": chunk,
+        }
+        emit_text("\n" + marker + "_PART " + json.dumps(part, ensure_ascii=False, separators=(",", ":")))
+
+
 def child_usage():
     if resource is None:
         return None
@@ -163,7 +191,8 @@ def run_command(command: list[str], cwd: Path, env: dict, stdout_path: Path) -> 
     started = utc_now()
     before = child_usage()
     monotonic_start = time.monotonic()
-    print("+ " + " ".join(command), flush=True)
+    emit_text("+ " + " ".join(command))
+    usage = None
     with stdout_path.open("wb") as output:
         process = subprocess.Popen(
             command, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
@@ -172,10 +201,15 @@ def run_command(command: list[str], cwd: Path, env: dict, stdout_path: Path) -> 
         for chunk in iter(lambda: process.stdout.read1(65536), b""):
             output.write(chunk)
             output.flush()
-            sys.stdout.buffer.write(chunk)
-            sys.stdout.buffer.flush()
-        exit_code = process.wait()
-    after = child_usage()
+            with OUTPUT_LOCK:
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+        if hasattr(os, "wait4"):
+            _, status, usage = os.wait4(process.pid, 0)
+            exit_code = os.waitstatus_to_exitcode(status)
+            process.returncode = exit_code
+        else:
+            exit_code = process.wait()
     result = {
         "command": command,
         "cwd": str(cwd),
@@ -186,12 +220,22 @@ def run_command(command: list[str], cwd: Path, env: dict, stdout_path: Path) -> 
         "stdout_sha256": sha256(stdout_path.read_bytes()),
         "exit_code": exit_code,
     }
-    if before is not None and after is not None:
-        result["child_user_seconds"] = after.ru_utime - before.ru_utime
-        result["child_system_seconds"] = after.ru_stime - before.ru_stime
-        result["children_peak_rss_after"] = after.ru_maxrss
-        result["children_peak_rss_unit"] = "bytes" if sys.platform == "darwin" else "KiB"
-        result["children_peak_rss_scope"] = "Cumulative maximum across this driver invocation"
+    if usage is not None:
+        result["child_user_seconds"] = usage.ru_utime
+        result["child_system_seconds"] = usage.ru_stime
+        result["child_peak_rss"] = usage.ru_maxrss
+        result["child_peak_rss_unit"] = "bytes" if sys.platform == "darwin" else "KiB"
+        result["resource_usage_scope"] = "Per-command child usage returned by os.wait4"
+    else:
+        after = child_usage()
+        if before is not None and after is not None:
+            result["children_user_seconds_delta"] = after.ru_utime - before.ru_utime
+            result["children_system_seconds_delta"] = after.ru_stime - before.ru_stime
+            result["children_peak_rss_after"] = after.ru_maxrss
+            result["children_peak_rss_unit"] = "bytes" if sys.platform == "darwin" else "KiB"
+            result["resource_usage_scope"] = (
+                "Process-wide child snapshots include overlapping launches"
+            )
     return result
 
 
@@ -257,12 +301,98 @@ def load_sources(manifest: dict, manifest_path: Path, evidence: Path) -> list[di
     return ordered
 
 
+def check_module(source: dict, workdir: Path, receipts: Path, environment: dict,
+                 run_info: dict, blocked: list[str]) -> dict:
+    module = source["module"]
+    stem = module.replace(".", "-")
+    receipt_path = receipts / f"{stem}.json"
+    object_root = workdir / ".lake/build/lib/lean"
+    object_path = object_root / Path(*module.split(".")).with_suffix(".olean")
+    object_path.parent.mkdir(parents=True, exist_ok=True)
+    command = [
+        "lake", "env", "lean", *LEAN_FLAGS,
+        "-o", str(object_path.relative_to(workdir)), source["staged_relative_path"],
+    ]
+    stdout_path = receipts / f"{stem}.stdout"
+    result = {
+        "schema_version": 1,
+        "module": module,
+        "source": {
+            key: source[key] for key in ("repository_path", "source_path", "sha256", "source_commit")
+            if key in source
+        },
+        "staged_source": source["staged_relative_path"],
+        "git_head": run_info["git_head"],
+        "compiler": run_info["compiler"],
+        "platform": run_info["platform"],
+        "dependencies": source["dependencies"],
+        "expected_declarations": source["expected_declarations"],
+        "allowed_axioms": sorted(ALLOWED_AXIOMS),
+        "axioms": {},
+        "passed": False,
+        "source_identical": False,
+        "status": "BLOCKED" if blocked else "RUNNING",
+        "failures": [f"Dependency did not pass: {dependency}" for dependency in blocked],
+        "exit_code": None,
+        "command": [],
+        "planned_command": command,
+        "cwd": str(workdir),
+        "stdout_path": None,
+    }
+    write_json(receipt_path, result)
+    if blocked:
+        return result
+    try:
+        result["command"] = command
+        result["stdout_path"] = str(stdout_path)
+        write_json(receipt_path, result)
+        execution = run_command(command, workdir, environment, stdout_path)
+        result.update(execution)
+        stdout = stdout_path.read_text(encoding="utf-8", errors="replace")
+        axioms, failures = audit_stdout(stdout, source["expected_declarations"])
+        result["axioms"] = axioms
+        result["failures"].extend(failures)
+        if result["exit_code"] != 0:
+            result["failures"].append(f"Compiler exited with status {result['exit_code']}")
+        source_identical = (
+            sha256(source["staged_path"].read_bytes()) == source["sha256"]
+            and sha256(source["resolved_source_path"].read_bytes()) == source["sha256"]
+        )
+        result["source_identical"] = source_identical
+        if not source_identical:
+            result["failures"].append("Source bytes changed during checking")
+        result["compiled_artifacts"] = []
+        for suffix in (".olean", ".olean.private", ".olean.server", ".ir"):
+            artifact = object_path.with_suffix(suffix)
+            if artifact.exists():
+                result["compiled_artifacts"].append({
+                    "path": str(artifact), "sha256": sha256(artifact.read_bytes()),
+                    "bytes": artifact.stat().st_size,
+                })
+        if not object_path.is_file():
+            result["failures"].append("Compiler produced no public module object")
+    except Exception as error:
+        result["failures"].append(f"Checker exception {type(error).__name__}: {error}")
+    if stdout_path.exists():
+        data = stdout_path.read_bytes()
+        text = data.decode("utf-8", errors="replace")
+        result["stdout_sha256"] = sha256(data)
+        result["stdout_text"] = text[:MAX_STDOUT_CHARS]
+        result["stdout_text_complete"] = len(text) <= MAX_STDOUT_CHARS
+        result["stdout_bytes"] = len(data)
+    result["passed"] = not result["failures"]
+    result["status"] = "PASSED" if result["passed"] else "FAILED"
+    write_json(receipt_path, result)
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, required=True)
     parser.add_argument("--receipts", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     args = parser.parse_args()
     evidence = args.evidence.resolve()
     workdir = args.workdir.resolve()
@@ -329,6 +459,7 @@ def main() -> int:
             "machine": platform.machine(), "python": platform.python_version(),
         },
         "mathlib_used": False,
+        "parallel_jobs": args.jobs,
         "environment_overrides": {"LEAN_PATH": str(object_root), "ELAN_TOOLCHAIN": TOOLCHAIN},
         "preflight_commands": [git_result, version_result, hash_result],
         "lakefile_sha256": sha256((workdir / "lakefile.lean").read_bytes()),
@@ -352,73 +483,11 @@ def main() -> int:
     }
     write_json(receipts / "staged-manifest.json", staged_manifest)
     results = {}
-    for source in sources:
-        module = source["module"]
-        stem = module.replace(".", "-")
-        receipt_path = receipts / f"{stem}.json"
-        object_path = object_root / Path(*module.split(".")).with_suffix(".olean")
-        object_path.parent.mkdir(parents=True, exist_ok=True)
-        command = [
-            "lake", "env", "lean", *LEAN_FLAGS,
-            "-o", str(object_path.relative_to(workdir)), source["staged_relative_path"],
-        ]
-        blocked = [dependency for dependency in source["dependencies"] if not results[dependency]["passed"]]
-        result = {
-            "schema_version": 1,
-            "module": module,
-            "source": {
-                key: source[key] for key in ("repository_path", "source_path", "sha256", "source_commit")
-                if key in source
-            },
-            "staged_source": source["staged_relative_path"],
-            "git_head": git_head,
-            "compiler": compiler,
-            "platform": run_info["platform"],
-            "dependencies": source["dependencies"],
-            "expected_declarations": source["expected_declarations"],
-            "allowed_axioms": sorted(ALLOWED_AXIOMS),
-            "axioms": {},
-            "passed": False,
-            "source_identical": False,
-            "status": "BLOCKED" if blocked else "RUNNING",
-            "failures": [f"Dependency did not pass: {dependency}" for dependency in blocked],
-            "exit_code": None,
-            "command": [],
-            "planned_command": command,
-            "cwd": str(workdir),
-            "stdout_path": None,
-        }
-        write_json(receipt_path, result)
-        if not blocked:
-            execution = run_command(command, workdir, environment, receipts / f"{stem}.stdout")
-            result.update(execution)
-            stdout = Path(result["stdout_path"]).read_text(encoding="utf-8", errors="replace")
-            axioms, failures = audit_stdout(stdout, source["expected_declarations"])
-            result["axioms"] = axioms
-            result["failures"].extend(failures)
-            if result["exit_code"] != 0:
-                result["failures"].append(f"Compiler exited with status {result['exit_code']}")
-            source_identical = (
-                sha256(source["staged_path"].read_bytes()) == source["sha256"]
-                and sha256(source["resolved_source_path"].read_bytes()) == source["sha256"]
-            )
-            result["source_identical"] = source_identical
-            if not source_identical:
-                result["failures"].append("Source bytes changed during checking")
-            result["compiled_artifacts"] = []
-            for suffix in (".olean", ".olean.private", ".olean.server", ".ir"):
-                artifact = object_path.with_suffix(suffix)
-                if artifact.exists():
-                    result["compiled_artifacts"].append({
-                        "path": str(artifact), "sha256": sha256(artifact.read_bytes()),
-                        "bytes": artifact.stat().st_size,
-                    })
-            if not object_path.is_file():
-                result["failures"].append("Compiler produced no public module object")
-            result["passed"] = not result["failures"]
-            result["status"] = "PASSED" if result["passed"] else "FAILED"
-        results[module] = result
-        write_json(receipt_path, result)
+    priority = {row["module"]: index for index, row in enumerate(manifest["modules"])}
+    pending = sorted(sources, key=lambda source: priority[source["module"]])
+    running = {}
+
+    def update_summary() -> dict:
         summary = {
             **run_info,
             "passed": len(results) == len(sources) and all(item["passed"] for item in results.values()),
@@ -426,13 +495,61 @@ def main() -> int:
             "completed_modules": len(results),
             "passed_modules": sum(item["passed"] for item in results.values()),
             "expected_axiom_reports": sum(len(item["expected_declarations"]) for item in sources),
+            "running_modules": [source["module"] for source in running.values()],
             "modules": [{
-                "module": name, "status": value["status"], "passed": value["passed"],
-                "receipt": str(receipts / f"{name.replace('.', '-')}.json"),
-            } for name, value in results.items()],
+                "module": source["module"],
+                "status": results[source["module"]]["status"],
+                "passed": results[source["module"]]["passed"],
+                "receipt": str(receipts / (source["module"].replace(".", "-") + ".json")),
+            } for source in sources if source["module"] in results],
         }
         write_json(receipts / "summary.json", summary)
-        print(f"{module}: {result['status']}", flush=True)
+        return summary
+
+    def record_result(result: dict) -> None:
+        module = result["module"]
+        results[module] = result
+        receipt_path = receipts / (module.replace(".", "-") + ".json")
+        emit_text(f"{module}: {result['status']}")
+        emit_record("W868_MODULE_RECEIPT", {
+            "module": module, "receipt_sha256": sha256(receipt_path.read_bytes()),
+            "receipt_json": receipt_path.read_text(encoding="utf-8"),
+        })
+        update_summary()
+
+    update_summary()
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        while pending or running:
+            progressed = False
+            for source in list(pending):
+                dependencies = source["dependencies"]
+                if not all(dependency in results for dependency in dependencies):
+                    continue
+                blocked = [dependency for dependency in dependencies if not results[dependency]["passed"]]
+                if blocked:
+                    record_result(check_module(source, workdir, receipts, environment, run_info, blocked))
+                    pending.remove(source)
+                    progressed = True
+                elif len(running) < args.jobs:
+                    future = pool.submit(
+                        check_module, source, workdir, receipts, environment, run_info, []
+                    )
+                    running[future] = source
+                    pending.remove(source)
+                    progressed = True
+            if not running:
+                if pending and not progressed:
+                    raise RuntimeError("No runnable module remains in the validated dependency graph")
+                continue
+            completed, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in sorted(completed, key=lambda item: priority[running[item]["module"]]):
+                running.pop(future)
+                record_result(future.result())
+    summary = update_summary()
+    emit_record("W868_FINAL_SUMMARY", {
+        "summary_sha256": sha256((receipts / "summary.json").read_bytes()),
+        "summary_json": (receipts / "summary.json").read_text(encoding="utf-8"),
+    })
     return 0 if summary["passed"] else 1
 
 
