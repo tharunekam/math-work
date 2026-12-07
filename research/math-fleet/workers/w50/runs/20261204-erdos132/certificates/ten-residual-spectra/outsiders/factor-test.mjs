@@ -1,0 +1,6 @@
+export function irreduciblePin(arr,max=2000){
+const prime=p=>{for(let z=2;z*z<=p;z++)if(p%z===0)return false;return true};
+for(let p=2;p<=max;p++)if(prime(p)){const M=a=>((a%p)+p)%p;const pow=(x,n)=>{let r=1;for(;n;n>>=1,x=x*x%p)if(n&1)r=r*x%p;return r};const inv=x=>pow(x,p-2);const f=[];let bad=false;for(const q of arr){const [a,b="1"]=q.split("/");if(M(+b)===0){bad=true;break}f.push(M(+a*inv(M(+b))))}if(bad||!f.at(-1))continue;
+const tidy=a=>{a=[...a];while(a.length&&a.at(-1)===0)a.pop();return a};const rem=(a,b)=>{a=tidy(a);b=tidy(b);while(a.length>=b.length){const o=a.length-b.length,c=M(a.at(-1)*inv(b.at(-1)));for(let i=0;i<b.length;i++)a[o+i]=M(a[o+i]-c*b[i]);a=tidy(a)}return a};const mul=(a,b)=>{const v=Array(a.length+b.length||1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)v[i+j]=M(v[i+j]+a[i]*b[j]);return rem(v,f)};const exp=(x,n)=>{let r=[1];for(;n;n>>=1,x=mul(x,x))if(n&1)r=mul(r,x);return r};const gcd=(a,b)=>{while(b.length){let c=rem(a,b);a=b;b=c}return a};let u=[0,1],degree=f.length-1,ok=true;for(let i=1;i<=degree;i++){u=exp(u,p);const v=[...u];v[1]=M((v[1]||0)-1);if(v[0]===undefined)v[0]=0;let w=tidy(v);if(i===degree){if(w.length)ok=false;}else if(degree%i===0&&prime(degree/i)&&gcd(f,w).length!==1){ok=false;break}}
+if(ok)return {p,coefficients:f};
+}return null}
