@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.ref == 'refs/heads/research/math-fleet/w9061565' && 'w9061565-sidon-windows' || 'a354457-independent-verification' }}
+  group: ${{ github.ref == 'refs/heads/research/math-fleet/w9061565' && 'w9061565-h11-obstruction' || 'a354457-independent-verification' }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -73,29 +73,22 @@ jobs:
           name: a354457-independent-checker-results
           path: results/
           if-no-files-found: warn
-  sidon-windows:
-    name: Compile SidonWindows and check its axioms
+  h11-obstruction:
+    name: Verify the horizon-eleven shortening obstruction
     if: github.ref == 'refs/heads/research/math-fleet/w9061565'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       SOURCE: research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/Research.md
-      LEAN_SHA256: e300e96a6237f7ceed53df2c54ac18628d9908113d6d5da9710f43b9119ddc56
+      LEAN_SHA256: 908f3d215228d27c7a17de50e65a02de7a11f649d145df5934f8a375dfcd9ad7
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       DECLARATIONS: >-
-        SidonWindows.mem_forbidden_iff
-        SidonWindows.card_forbidden_le
-        SidonWindows.shorten_difference
-        SidonWindows.shorten_unique_iff
-        SidonWindows.strictlyIncreasing_shorten
-        SidonWindows.shorten_le
-        SidonWindows.rank_caps
-        SidonWindows.range_isSidon_iff_unique
-        SidonWindows.shorten_isSidon_iff
-        SidonWindows.exists_safe_shift
-        SidonWindows.below_cross_of_below_gap
-        SidonWindows.exists_feasible_shortening
+        H11Obstruction.all_shifts_have_collision
+        H11Obstruction.binding_rank
+        H11Obstruction.bounds_at_all_scales
+        H11Obstruction.unique_binding_scale
+        H11Obstruction.ordered_improvement_has_collision
     steps:
       - name: Check out the research module
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -118,18 +111,18 @@ jobs:
           from pathlib import Path
           import os
           lines = (Path('evidence') / os.environ['SOURCE']).read_bytes().splitlines(keepends=True)
-          marker = b'<!-- sidon-windows-lean -->\n'
+          marker = b'<!-- h11-obstruction-lean -->\n'
           if lines.count(marker) != 1:
-              raise SystemExit('Expected exactly one Sidon module marker')
+              raise SystemExit('Expected exactly one H11 obstruction marker')
           start = lines.index(marker) + 1
           if lines[start:start + 1] != [b'```lean\n']:
               raise SystemExit('Expected Lean fence immediately after marker')
           end = next((i for i in range(start + 1, len(lines)) if lines[i].removesuffix(b'\n') == b'```'), None)
           if end is None:
               raise SystemExit('Unterminated Lean fence')
-          Path('results/SidonWindows.lean').write_bytes(b''.join(lines[start + 1:end]))
+          Path('results/H11Obstruction.lean').write_bytes(b''.join(lines[start + 1:end]))
           PY
-          (cd results && printf '%s  SidonWindows.lean\n' "$LEAN_SHA256" | tee proof.sha256 | sha256sum --check)
+          (cd results && printf '%s  H11Obstruction.lean\n' "$LEAN_SHA256" | tee proof.sha256 | sha256sum --check)
       - name: Check out Formal Conjectures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -169,14 +162,13 @@ jobs:
           exec > >(tee ../results/check.log) 2>&1
           trap 'echo "$?" > ../results/check.exit' EXIT
           test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
-          cp ../results/SidonWindows.lean SidonWindows.lean
-          printf '%s  SidonWindows.lean\n' "$LEAN_SHA256" | sha256sum --check
+          cp ../results/H11Obstruction.lean H11Obstruction.lean
+          printf '%s  H11Obstruction.lean\n' "$LEAN_SHA256" | sha256sum --check
           printf 'Source %s\nFormal Conjectures %s\nMathlib %s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB"
           set -x
-          lake build FormalConjecturesForMathlib.Combinatorics.Basic
-          lake env lean -DwarningAsError=true -o SidonWindows.olean SidonWindows.lean
+          lake env lean -DwarningAsError=true -o H11Obstruction.olean H11Obstruction.lean
           set +x
-          printf '%s\n' 'import SidonWindows' 'set_option pp.width 10000' > Audit.lean
+          printf '%s\n' 'import H11Obstruction' 'set_option pp.width 10000' > Audit.lean
           for decl in $DECLARATIONS; do
             printf '#print axioms %s\n' "$decl" >> Audit.lean
           done
@@ -198,6 +190,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: sidon-windows-${{ github.sha }}-${{ github.run_attempt }}
+          name: h11-obstruction-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
