@@ -28,13 +28,17 @@ const rules = [
   {phase: 400, exponent: 1, boundary: 2, modulus: 8, target: 4},
   {phase: 8000, exponent: 2, boundary: 8, modulus: 16, target: 8}
 ];
+// In the last phase the signed and unsigned integers differ by 8 modulo 16.
+function requiredResidue(unit, rule) {
+  return rule.phase === 8000 && BigInt(unit) % 2n === 1n ? 0 : rule.target;
+}
 // Choose any common sign for the unseen higher terms. Every alteration there
 // is twice a multiple of 1000; this vanishes modulo 8 and 16.
 function passesSuffix(unit, rule) {
   const value = 8 * unit ** 2;
   const digits = digitsLowFirst(value, 3).reverse();
   const prefixResidue = Math.floor(value / 1000) % rule.modulus;
-  return walkAccepts(digits, rule.modulus, rule.target, allDigits, prefixResidue);
+  return walkAccepts(digits, rule.modulus, requiredResidue(unit, rule), allDigits, prefixResidue);
 }
 // Independent implementation: enumerate three unsigned jump signs, then check
 // that their cumulative heights fit in the ten possible input digit levels.
@@ -53,7 +57,7 @@ function signedSuffix(unit, rule) {
       max = Math.max(digit, max);
       signedValue += jump * 10 ** i;
     }
-    if (max - min <= 9 && (signedValue - rule.target) % rule.modulus === 0) return true;
+    if (max - min <= 9 && (signedValue - requiredResidue(unit, rule)) % rule.modulus === 0) return true;
   }
   return false;
 }
@@ -65,18 +69,17 @@ function normalizedLeading(input) {
   if (atTwo - atFive < 2) return null;
   const rule = rules[atFive % 3];
   const unit = input / (4n * 10n ** BigInt(atFive));
-  if (rule.phase === 8000 && unit % 2n) return null;
   return {rule, unit};
 }
 function acceptsFullWord(unit, rule) {
   const digits = (8n * unit * unit).toString().split("").map(Number);
-  return walkAccepts(digits, rule.modulus, rule.target, [rule.boundary]);
+  return walkAccepts(digits, rule.modulus, requiredResidue(unit, rule), [rule.boundary]);
 }
-function literalFull(digits, rule, position = 0, before = rule.boundary, signed = 0n) {
-  if (position === digits.length) return (signed - BigInt(rule.target)) % BigInt(rule.modulus) === 0n;
+function literalFull(digits, rule, target, position = 0, before = rule.boundary, signed = 0n) {
+  if (position === digits.length) return (signed - BigInt(target)) % BigInt(rule.modulus) === 0n;
   const magnitude = digits[position];
   for (const after of new Set([before - magnitude, before + magnitude])) {
-    if (after >= 0 && after <= 9 && literalFull(digits, rule, position+1, after, 10n*signed+BigInt(before-after))) return true;
+    if (after >= 0 && after <= 9 && literalFull(digits, rule, target, position + 1, after, 10n * signed + BigInt(before - after))) return true;
   }
   return false;
 }
@@ -86,26 +89,24 @@ for (const rule of rules) {
   const accepted = [];
   let suffixComparisons = 0, fullComparisons = 0;
   for (let unit = 1; unit < 1000; unit++) {
-    if (unit % 5 === 0 || (rule.phase === 8000 && unit % 2 !== 0)) continue;
+    if (unit % 5 === 0) continue;
     const literal = signedSuffix(unit, rule);
     const status = passesSuffix(unit, rule);
     check(literal === status);
-    // Use an even representative in the phase where the primitive value is even.
-    const representative = rule.phase === 8000 && (unit % 125) % 2 ? unit % 125 + 125 : unit % 125;
+    const representative = unit % 125;
     check(status === passesSuffix(representative, rule));
     suffixComparisons++;
     if (unit <= 500) {
       const full = acceptsFullWord(BigInt(unit), rule);
       const digits = String(8*unit*unit).split("").map(Number);
-      check(full === literalFull(digits, rule));
+      check(full === literalFull(digits, rule, requiredResidue(unit, rule)));
       if (digits.length >= 3) check(!full || status);
       fullComparisons++;
     }
   }
   for (let residue = 1; residue < 125; residue++) {
     if (residue % 5 === 0) continue;
-    const unit = rule.phase === 8000 && residue % 2 ? residue + 125 : residue;
-    if (passesSuffix(unit, rule)) accepted.push(residue);
+    if (passesSuffix(residue, rule)) accepted.push(residue);
   }
   results.push({phase:rule.phase, accepted, suffixComparisons, fullComparisons});
 }
