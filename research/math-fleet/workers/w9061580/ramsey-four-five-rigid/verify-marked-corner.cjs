@@ -1,34 +1,35 @@
 'use strict';
 const {inputs,count,vertices,variance}=require('./verify-minimum-deficit.cjs');
-function cornerIndex(graphs) {
+function cornerIndex(graphs,allRoles=false) {
   const output=new Map;
   function perm(xs) {
     return xs.length?xs.flatMap((x,i)=>perm(xs.filter((_,j)=>j!==i)).map(p=>[x,...p])):[[]];
   }
   for(const g of graphs) for(let v=0;v<10;v++) for(const u of vertices(g[v])) {
     const I=vertices(g[v]&~(1<<u)),J=vertices(g[u]&~(1<<v)),H=vertices(1023&~(g[v]|g[u]));
-    if(I.length!==3 || (J.length!==2&&J.length!==3))continue;
+    if(!allRoles && (I.length!==3 || (J.length!==2&&J.length!==3)))continue;
     for(const is of perm(I)) for(const js of perm(J)) for(const hs of perm(H)) {
       let fixed=0,offset=0;
       for(let i=1;i<hs.length;i++)for(let j=0;j<i;j++)fixed|=((g[hs[i]]>>hs[j])&1)<<offset++;
       for(const list of [is,js])for(const x of list)for(const w of hs)fixed|=((g[x]>>w)&1)<<offset++;
       let pattern=0;
       for(let i=0;i<is.length;i++)for(let j=0;j<js.length;j++)pattern|=((g[is[i]]>>js[j])&1)<<(i*js.length+j);
-      const key=J.length+':'+fixed;
+      const key=(allRoles?I.length+','+J.length:J.length)+':'+fixed;
       if(!output.has(key))output.set(key,new Set);
       output.get(key).add(pattern);
     }
   }
-  return output;
+  return allRoles?{byRole:output}:output;
 }
 function cornerLookup(P,F,index) {
   const {A,B}=P,{u,z,S,W,xz,rowW}=F,I=vertices(A[z]&~(1<<u)),J=vertices(xz&S),H=vertices(xz&W);
-  if(I.length!==3 || (J.length!==2&&J.length!==3))return null;
+  if(!index.byRole && (I.length!==3 || (J.length!==2&&J.length!==3)))return null;
   let key=0,offset=0;
   for(let i=1;i<H.length;i++)for(let j=0;j<i;j++)key|=((B[H[i]]>>H[j])&1)<<offset++;
   for(const x of I)for(const w of H)key|=((rowW[x]>>w)&1)<<offset++;
   for(const x of J)for(const w of H)key|=((B[x]>>w)&1)<<offset++;
-  return index.get(J.length+':'+key)||false;
+  const roles=index.byRole?(I.length+','+J.length):J.length;
+  return (index.byRole||index).get(roles+':'+key)||false;
 }
 function cornerPropagate(P,F,rows,cols,index,visit) {
   const choices=cornerLookup(P,F,index);
