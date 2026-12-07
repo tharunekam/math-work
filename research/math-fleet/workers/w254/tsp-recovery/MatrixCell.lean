@@ -42,7 +42,7 @@ private theorem cell_0_0_xx_xx (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -329,7 +329,7 @@ private theorem cell_1_0_xx_xx (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -359,7 +359,7 @@ private theorem cell_1_1_lt_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -388,7 +388,7 @@ private theorem cell_1_1_lt_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -418,7 +418,7 @@ private theorem cell_1_1_lt_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -447,7 +447,7 @@ private theorem cell_1_1_eq_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -475,7 +475,7 @@ private theorem cell_1_1_eq_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -504,7 +504,7 @@ private theorem cell_1_1_eq_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -534,7 +534,7 @@ private theorem cell_1_1_gt_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -563,7 +563,7 @@ private theorem cell_1_1_gt_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -593,7 +593,7 @@ private theorem cell_1_1_gt_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective, *]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
