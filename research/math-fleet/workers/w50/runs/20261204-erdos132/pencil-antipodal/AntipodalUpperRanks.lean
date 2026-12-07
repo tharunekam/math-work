@@ -11,7 +11,7 @@ theorem involution (o x : Plane) : opposite o (opposite o x)=x := by
   unfold opposite
   abel
 
-private theorem square_pair (o v x : Plane) :
+theorem square_pair (o v x : Plane) :
     (dist x v)^2+(dist (opposite o x) v)^2=2*(dist x o)^2+2*(dist v o)^2 := by
   change sqDist x v+sqDist (opposite o x) v=2*sqDist x o+2*sqDist v o
   simp only [sqDist_coords,opposite,PiLp.sub_apply,PiLp.add_apply]

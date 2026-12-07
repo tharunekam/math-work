@@ -1,4 +1,4 @@
-name: Check the optimal Euclidean upper-rank threshold on an antipodal shell
+name: Check the sharp shell threshold and angular restrictions for distinct upper-rank centres
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w50-antipodal-upper-ranks
+  group: w50-antipodal-angular-ranks
   cancel-in-progress: true
 jobs:
   lean:
@@ -70,5 +70,6 @@ jobs:
           $prefix = "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
           Copy-Item "$prefix/finite/PlanarGram.lean" "PlanarGram.lean"
           Copy-Item "$prefix/pencil-antipodal/AntipodalUpperRanks.lean" "AntipodalUpperRanks.lean"
+          Copy-Item "$prefix/pencil-antipodal/AntipodalRankDirections.lean" "AntipodalRankDirections.lean"
           lake.exe env python "$prefix/pencil-antipodal/check.py"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

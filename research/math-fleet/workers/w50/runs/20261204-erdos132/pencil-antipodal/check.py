@@ -6,7 +6,7 @@ import sys
 
 env = os.environ.copy()
 env["LEAN_PATH"] = str(Path.cwd()) + os.pathsep + env.get("LEAN_PATH", "")
-for module in ("PlanarGram", "AntipodalUpperRanks"):
+for module in ("PlanarGram", "AntipodalUpperRanks", "AntipodalRankDirections"):
     source = Path(module + ".lean")
     print("SOURCE", source, hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
     command = ["lean.exe", "-j1", "-o", module + ".olean", str(source)]
