@@ -71,4 +71,36 @@ theorem card_pencil {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     Fintype.card_option, Fintype.card_prod]
   simp [hn, Nat.add_comm]
 
+
+theorem mem_pencil_iff {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    (S : Finset (Option K)) (center z : K × K) :
+    z ∈ pencil S center ↔
+      z = center ∨ ∃ d ∈ S, ∃ u : K, u ≠ 0 ∧ z = center + rayPoint d u := by
+  classical
+  unfold pencil
+  constructor
+  · intro h
+    obtain ⟨x, _, hx⟩ := Finset.mem_image.mp h
+    cases x with
+    | none =>
+      left
+      simpa [pencilPoint] using hx.symm
+    | some x =>
+      obtain ⟨d, u⟩ := x
+      exact Or.inr ⟨d.val, d.property, u.val, u.property, hx.symm⟩
+  · rintro (rfl | ⟨d, hd, u, hu, rfl⟩)
+    · exact Finset.mem_image.mpr ⟨none, Finset.mem_univ _, by simp [pencilPoint]⟩
+    · exact Finset.mem_image.mpr ⟨some (⟨d, hd⟩, ⟨u, hu⟩), Finset.mem_univ _, rfl⟩
+
+/-- Every noncentral point of an omitted direction escapes all selected lines. -/
+theorem omitted_ray_escapes {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    (S : Finset (Option K)) (center : K × K) {d : Option K} (hd : d ∉ S)
+    {u : K} (hu : u ≠ 0) : center + rayPoint d u ∉ pencil S center := by
+  intro h
+  rcases (mem_pencil_iff S center _).mp h with hc | ⟨e, he, v, hv, hp⟩
+  · have hc' : center + rayPoint d u = center + 0 := by simpa using hc
+    exact ray_ne_origin d hu (add_left_cancel hc')
+  · obtain ⟨hd', _⟩ := direction_parameter_unique d e hu hv (add_left_cancel hp)
+    exact hd (hd'.symm ▸ he)
+
 end Erdos203Work.PencilCount
