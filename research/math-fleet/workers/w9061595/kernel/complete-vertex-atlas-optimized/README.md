@@ -1,0 +1,1 @@
+This is a research checkpoint. All 1,681 upper parents pass the Lean executable on the 3,473 chart atlas. The pinned kernel verified the registration implication on the exact finite judgments. The full stock verdict is pending.
