@@ -1,5 +1,6 @@
 """Check the 42 disjoint native-19 partners reserved for hosted saturation of native 33#870."""
-import base64,hashlib,importlib.util,json,os,struct,subprocess,sys,zlib
+import base64,hashlib,importlib.util,json,os,struct,subprocess,sys,time,zlib
+from urllib.error import HTTPError,URLError
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 SPECTRUM=HERE.parent.parent
@@ -30,6 +31,23 @@ def prepare(w):
     assert eligible==read(HERE/'first-two-conditional-exclusions.json')['eligible_support19_rows'] and len(eligible)==62
     run('c++','-std=c++17','-O2',HERE/'native-pair-translates.cpp','-o',w/'pair')
     return eligible
+def publish(api,target,content,row):
+    permitted=HERE.relative_to(REPO)/'results'/'native33-870'/f'native19-{row:04d}.json'
+    assert target==permitted
+    for i in range(12):
+        current=api.remote(target)
+        if current is not None:
+            assert current==content;return
+        try:
+            api.api(target,{'branch':api.BRANCH,'message':f'mo-460505: check native 19#{row} with 33#870 through conditional plane closure, 0 sorry','content':base64.b64encode(content).decode()})
+        except HTTPError as e:
+            if e.code not in (409,422,429,500,502,503,504):raise
+        except (TimeoutError,URLError):pass
+        current=api.remote(target)
+        if current is not None:
+            assert current==content;return
+        time.sleep(min(8,i+1))
+    raise RuntimeError('could not verify the per-pair research checkpoint')
 def main():
     assert os.environ['GITHUB_REPOSITORY']=='tharunekam/math-work' and os.environ['GITHUB_REF']=='refs/heads/research/math-fleet/w102'
     path=Path(sys.argv[1]).resolve();lane=int(sys.argv[2]);w=Path(sys.argv[3]).resolve()
@@ -41,7 +59,6 @@ def main():
         assert (REPO/filepath).resolve().is_relative_to(REPO)
         assert subprocess.check_output(['git','hash-object','--',filepath],text=True).strip()==blob
     api=imported('w102_pair_api',RUN/'advance.py')
-    coordinator=imported('w102_pair_put',SPECTRUM/'complete-selections/advance-physical-native.py')
     ready=False
     for row in all_ids[20:][lane::3]:
         target=HERE.relative_to(REPO)/'results'/'native33-870'/f'native19-{row:04d}.json'
@@ -66,5 +83,5 @@ def main():
             matches=[x for x in read(verified)['verified_exclusions'] if x['native_rows']==record['native_rows']]
             assert len(matches)==1 and matches[0]['reason']==status
             record['independent_physical_certificate']=matches[0]
-        coordinator.put(api,target,dump(record))
+        publish(api,target,dump(record),row)
 if __name__=='__main__':main()
