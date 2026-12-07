@@ -60,8 +60,47 @@ theorem one_sided_rectangle_at_countable_cofinality {X Y : Type}
   obtain ⟨tag, full⟩ := label_with_full_fibers (Y := Y) (Classical.arbitrary J) right.le few
   exact full_rectangle_of_countably_bounded_left nbr tag full left reg bounds below cofinal
 
+/-- In a countable cover of an uncountable set, the sizes of the pieces
+meet or exceed every cardinal strictly below the ambient size. -/
+theorem cofinal_sizes_of_countable_cover {X : Type} (large : ℵ₀ < #X)
+    (S : ℕ → Set X) (cover : ∀ x, ∃ n, x ∈ S n) :
+    ∀ c < #X, ∃ n, c ≤ #(S n) := by
+  classical
+  intro c hc
+  by_contra h
+  have small (n : ℕ) : #(S n) ≤ c := (lt_of_not_ge (fun hn => h ⟨n, hn⟩)).le
+  have all : (Set.univ : Set X) ⊆ ⋃ n, S n := fun x _ => Set.mem_iUnion.mpr (cover x)
+  have bound : #(⋃ n, S n) ≤ max ℵ₀ c := (Cardinal.mk_iUnion_le _).trans
+    (Cardinal.mul_le_of_le (le_max_left _ _) (by simpa using (le_max_left ℵ₀ c))
+      (ciSup_le' fun n => (small n).trans (le_max_right _ _)))
+  have total : #X ≤ max ℵ₀ c := by
+    simpa only [Cardinal.mk_univ] using (Cardinal.mk_le_mk_of_subset all).trans bound
+  exact (max_lt large hc).not_ge total
+
+/-- Any finite-valued one-sided map between uncountable sets has a
+full-cardinality empty rectangle, with no cofinality or relative size premise. -/
+theorem one_sided_rectangle_between_uncountable_sets {X Y : Type}
+    (nbr : X → Finset Y) (left : ℵ₀ < #X) (right : ℵ₀ < #Y) :
+    ∃ A : Set X, ∃ B : Set Y, #X ≤ #A ∧ #Y ≤ #B ∧
+      ∀ x ∈ A, ∀ y ∈ B, y ∉ nbr x := by
+  classical
+  obtain ⟨tag, full⟩ := label_with_full_fibers (Y := Y) (J := ℕ) 0 right.le
+    (by simpa using right.le)
+  let S (n : ℕ) : Set X := {x | ∀ y ∈ nbr x, tag y ≠ n}
+  by_cases big : ∃ n, #X ≤ #(S n)
+  · obtain ⟨n, size⟩ := big
+    exact ⟨S n, tag ⁻¹' {n}, size, full n, fun _ hx _ hy hit => hx _ hit hy⟩
+  · have below (n : ℕ) : #(S n) < #X := lt_of_not_ge (fun hn => big ⟨n, hn⟩)
+    have cover (x : X) : ∃ n, x ∈ S n := finite_neighbors_miss_label nbr tag
+      (Function.Embedding.refl ℕ) x
+    exact one_sided_rectangle_at_countable_cofinality nbr left right
+      (fun n => #(S n)) below (cofinal_sizes_of_countable_cover left S cover)
+
 end OrdinalRay
 
 #print axioms OrdinalRay.label_with_full_fibers
 #print axioms OrdinalRay.one_sided_rectangle_at_uncountable_cofinality
 #print axioms OrdinalRay.one_sided_rectangle_at_countable_cofinality
+
+#print axioms OrdinalRay.cofinal_sizes_of_countable_cover
+#print axioms OrdinalRay.one_sided_rectangle_between_uncountable_sets
