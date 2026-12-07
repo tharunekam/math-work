@@ -1,0 +1,56 @@
+name: Exact kernel identities for the sparse nine-site physical chart reduction
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths: [.github/workflows/w50-sparse-nine-obstructions.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w50-sparse-nine-obstructions
+  cancel-in-progress: true
+jobs:
+  identities:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/sparse-nine-glue.json
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          path: public
+          persist-credentials: false
+          sparse-checkout: seven-distances/certificates
+      - name: Reconstruct the complete gluing and all 434 public identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p sparse-results/generated
+          C=public/seven-distances/certificates
+          R=evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/
+          node "${R}checks/sparse-nine-glue.mjs" "$C" sparse-results/replayed-gluing.json
+          curl -fsSL --retry 3 https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level6.jsonl.gz -o level6.jsonl.gz
+          python3 "${R}checks/extract-sparse-glue.py" "${R}receipts/sparse-nine-glue.json" "$C/level5.jsonl" level6.jsonl.gz sparse-results/generated
+      - name: Install pinned stock Lean and grade all selected identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-sparse-glue.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sparse-nine-434-identities
+          path: sparse-results/
