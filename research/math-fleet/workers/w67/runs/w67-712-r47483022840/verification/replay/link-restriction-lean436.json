@@ -1,0 +1,23 @@
+{
+  "required_toolchain": "Lean 4.33.1",
+  "comparison_toolchain": "Lean 4.36.0",
+  "modules": [
+    {
+      "name": "LinkRestriction",
+      "source": "import FleetHelpers.ApexTransversal\n\nnamespace FleetHelpers.LinkRestriction\nopen Finset FleetHelpers.ApexTransversal\nvariable {V : Type*} [DecidableEq V]\n\ndef kept (L : Finset (Finset V)) (Y : Finset V) (r : Nat) :=\n  L \\ Y.powersetCard r\n\ndef lost (L : Finset (Finset V)) (Y : Finset V) (r : Nat) :=\n  (L ∩ Y.powersetCard r).card\n\ntheorem exactLoss (L : Finset (Finset V)) (Y : Finset V) (r : Nat) :\n    (kept L Y r).card + lost L Y r = L.card := by\n  exact card_sdiff_add_card_inter _ _\n\ntheorem independent (L : Finset (Finset V)) (Y : Finset V) (r : Nat)\n    (unif : L.IsUniform r) : (kept L Y r).IsHypergraphIndependent Y := by\n  intro Q h sub\n  obtain ⟨mem,missing⟩ := mem_sdiff.mp h\n  exact missing (mem_powersetCard.mpr ⟨sub,unif Q mem⟩)\n\ntheorem keptUniform (L : Finset (Finset V)) (Y : Finset V) (r : Nat) (u : L.IsUniform r) :\n    (kept L Y r).IsUniform r :=\n  fun Q h => u Q (mem_sdiff.mp h).1\n\ntheorem rebuildLoss (F L : Finset (Finset V)) (Y : Finset V) (r : Nat) :\n    (attachLink F (kept L Y r)).card + lost L Y r = (attachLink F L).card := by\n  rw [cardAttach,cardAttach,Nat.add_assoc,exactLoss]\n\ntheorem preservesSafety (F L : Finset (Finset V)) (Y : Finset V) (r k : Nat)\n    (safe : ¬(attachLink F L).ContainsCompleteHypergraph (r+1) (k+1)) :\n    ¬(attachLink F (kept L Y r)).ContainsCompleteHypergraph (r+1) (k+1) := by\n  obtain ⟨oldSafe,newSafe⟩ := (safeIff F L r k).mp safe\n  apply (safeIff F _ r k).mpr\n  refine ⟨oldSafe,?_⟩\n  intro Q hk hF inc\n  exact newSafe Q hk hF (fun E hE => (mem_sdiff.mp (inc hE)).1)\n\ntheorem transfer (F L : Finset (Finset V)) (Y : Finset V) (r k h M : Nat)\n    (u : L.IsUniform r) (s : ¬(attachLink F L).ContainsCompleteHypergraph (r+1) (k+1))\n    (budget : lost L Y r ≤ h)\n    (cap : ∀ J : Finset (Finset V), J.IsUniform r → J.IsHypergraphIndependent Y →\n      ¬(attachLink F J).ContainsCompleteHypergraph (r+1) (k+1) →\n      (attachLink F J).card ≤ M) :\n    (attachLink F L).card ≤ M+h := by\n  have q := cap (kept L Y r) (keptUniform L Y r u) (independent L Y r u) (preservesSafety F L Y r k s)\n  have z := rebuildLoss F L Y r\n  omega\n\ntheorem equalityDegree (F L : Finset (Finset V)) (Y : Finset V) (r h M D : Nat)\n    (budget : lost L Y r ≤ h) (cap : (attachLink F (kept L Y r)).card ≤ M)\n    (eqn : (attachLink F L).card = M+h)\n    (extremalDegree : (attachLink F (kept L Y r)).card=M → (kept L Y r).card≤D) :\n    lost L Y r=h ∧ (attachLink F (kept L Y r)).card=M ∧ L.card≤D+h := by\n  have count := rebuildLoss F L Y r\n  have rank := exactLoss L Y r\n  have extremal : (attachLink F (kept L Y r)).card=M := by omega\n  have bound := extremalDegree extremal\n  exact ⟨by omega,extremal,by omega⟩\n\nend FleetHelpers.LinkRestriction\n",
+      "exports": [
+        "FleetHelpers.LinkRestriction.exactLoss",
+        "FleetHelpers.LinkRestriction.independent",
+        "FleetHelpers.LinkRestriction.keptUniform",
+        "FleetHelpers.LinkRestriction.rebuildLoss",
+        "FleetHelpers.LinkRestriction.preservesSafety",
+        "FleetHelpers.LinkRestriction.transfer",
+        "FleetHelpers.LinkRestriction.equalityDegree"
+      ]
+    }
+  ],
+  "transcript": "  - generic: \"'FleetHelpers.LinkRestriction.equalityDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"'FleetHelpers.LinkRestriction.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"'FleetHelpers.LinkRestriction.preservesSafety' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"'FleetHelpers.LinkRestriction.rebuildLoss' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"'FleetHelpers.LinkRestriction.keptUniform' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"'FleetHelpers.LinkRestriction.independent' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"'FleetHelpers.LinkRestriction.exactLoss' depends on axioms: [propext, Classical.choice, Quot.sound]\"\n  - generic: \"\\\"4.36.0\\\"\"",
+  "errors": 0,
+  "warnings": 0,
+  "scope": "Public editor comparison. All seven messages and compiler version survived the connection closing."
+}

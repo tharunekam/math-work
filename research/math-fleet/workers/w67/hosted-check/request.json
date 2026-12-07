@@ -12,7 +12,7 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Check the exact labelled one-vertex recurrence for Hypergraph.cliqueExtremalNumber at every rank, plus four new matching and weighted inequalities. New results have 48 public exports, with five more in the named prerequisite. No root theorem or limiting value is claimed.",
+  "purpose": "Compile the all-rank clique-transversal load and dual bounds and induced-link restriction, and six marked or weighted helpers, on the pinned upstream toolchain. Nine new modules have 35 public exports. Four prerequisites bring the closure to 13 modules and 70 exports. The limiting-density theorem remains open.",
   "helpers": [
     {
       "module": "FleetHelpers.CliqueSections",
@@ -57,68 +57,109 @@
       ]
     },
     {
-      "module": "FleetHelpers.LabelledApexRecurrence",
-      "git_blob": "3d2e7fbfc6314f0edabe95e868a8897c76321d4d",
+      "module": "FleetHelpers.PairStarRestoration",
+      "git_blob": "cb131131b85baa2a013966b261594562a7baf97c",
       "exports": [
-        "FleetHelpers.LabelledApexRecurrence.cliqueIff",
-        "FleetHelpers.LabelledApexRecurrence.uniformRename",
-        "FleetHelpers.LabelledApexRecurrence.transportLe",
-        "FleetHelpers.LabelledApexRecurrence.equivMaximum",
-        "FleetHelpers.LabelledApexRecurrence.upstream"
+        "FleetHelpers.PairStarRestoration.stripCard",
+        "FleetHelpers.PairStarRestoration.stripMissing",
+        "FleetHelpers.PairStarRestoration.stripSafe",
+        "FleetHelpers.PairStarRestoration.stripUniform",
+        "FleetHelpers.PairStarRestoration.capPlusCodegree",
+        "FleetHelpers.PairStarRestoration.restoreCard",
+        "FleetHelpers.PairStarRestoration.restoreUniform",
+        "FleetHelpers.PairStarRestoration.restoreSafe",
+        "FleetHelpers.PairStarRestoration.independentOfSafe",
+        "FleetHelpers.PairStarRestoration.restoreCriterion",
+        "FleetHelpers.PairStarRestoration.singletonSafe"
       ]
     },
     {
-      "module": "FleetHelpers.ReturnPathPrice",
-      "git_blob": "0fbb03d492a87923ef6243d398811747827fb4e7",
+      "module": "FleetHelpers.CliqueTransversalLoad",
+      "git_blob": "879af64b883d99e8cacf459f84dbee82abbc9f1a",
       "exports": [
-        "FleetHelpers.ReturnPathPrice.either_charge",
-        "FleetHelpers.ReturnPathPrice.selected_return_cost",
-        "FleetHelpers.ReturnPathPrice.charge_injective",
-        "FleetHelpers.ReturnPathPrice.directional_double",
-        "FleetHelpers.ReturnPathPrice.stationary_replacement"
+        "FleetHelpers.CliqueTransversalLoad.memCliques",
+        "FleetHelpers.CliqueTransversalLoad.coverCount",
+        "FleetHelpers.CliqueTransversalLoad.throughBound",
+        "FleetHelpers.CliqueTransversalLoad.capacity"
       ]
     },
     {
-      "module": "FleetHelpers.ReturnPathMatching",
-      "git_blob": "70aa8e7032513ba5a0ea6fd56794ddbfb22300d5",
+      "module": "FleetHelpers.CliqueTransversalDual",
+      "git_blob": "cde182279428a4c1e4e3990a7ffb768136b279ab",
       "exports": [
-        "FleetHelpers.ReturnPathMatching.remaining_face",
-        "FleetHelpers.ReturnPathMatching.directional_price"
+        "FleetHelpers.CliqueTransversalDual.weightedCover",
+        "FleetHelpers.CliqueTransversalDual.dualBound",
+        "FleetHelpers.CliqueTransversalDual.oldCliqueCount",
+        "FleetHelpers.CliqueTransversalDual.incidenceTradeoff"
       ]
     },
     {
-      "module": "FleetHelpers.TerminalHeavyMask",
-      "git_blob": "de31e2c6c9e96f5087d80b63041d052919aac9a1",
+      "module": "FleetHelpers.LinkRestriction",
+      "git_blob": "835b068e600ad86d39b7a5ec2856a7e516cf29ea",
       "exports": [
-        "FleetHelpers.TerminalHeavyMask.residual_slack",
-        "FleetHelpers.TerminalHeavyMask.receiver_budget",
-        "FleetHelpers.TerminalHeavyMask.payer_budget",
-        "FleetHelpers.TerminalHeavyMask.unseen_charge",
-        "FleetHelpers.TerminalHeavyMask.minimum_gap",
-        "FleetHelpers.TerminalHeavyMask.impossible"
+        "FleetHelpers.LinkRestriction.exactLoss",
+        "FleetHelpers.LinkRestriction.independent",
+        "FleetHelpers.LinkRestriction.keptUniform",
+        "FleetHelpers.LinkRestriction.rebuildLoss",
+        "FleetHelpers.LinkRestriction.preservesSafety",
+        "FleetHelpers.LinkRestriction.transfer",
+        "FleetHelpers.LinkRestriction.equalityDegree"
       ]
     },
     {
-      "module": "FleetHelpers.UnmarkedOwnerSpending",
-      "git_blob": "12e297d86846c86d750bab42ba3f5f850b1b9558",
+      "module": "FleetHelpers.HeavyPairCover",
+      "git_blob": "e0d3459c9f6d99dee917756053672555b55e89eb",
       "exports": [
-        "FleetHelpers.UnmarkedOwnerSpending.remaining",
-        "FleetHelpers.UnmarkedOwnerSpending.under_sixth",
-        "FleetHelpers.UnmarkedOwnerSpending.shared_mark",
-        "FleetHelpers.UnmarkedOwnerSpending.hidden_targets",
-        "FleetHelpers.UnmarkedOwnerSpending.outside_mass"
+        "FleetHelpers.HeavyPairCover.threshold_covers",
+        "FleetHelpers.HeavyPairCover.threshold_inside_cover",
+        "FleetHelpers.HeavyPairCover.threshold_price_le",
+        "FleetHelpers.HeavyPairCover.rectangle_cover"
       ]
     },
     {
-      "module": "FleetHelpers.HeavySquareDirections",
-      "git_blob": "13a7fb65b27250db59b4d78b32f508254a4b3f7a",
+      "module": "FleetHelpers.SoftPairBudget",
+      "git_blob": "8cbd26f3dacc0c6eed19ffe4c163cf21ca42b352",
       "exports": [
-        "FleetHelpers.HeavySquareDirections.heavy_product",
-        "FleetHelpers.HeavySquareDirections.forbidden_square",
-        "FleetHelpers.HeavySquareDirections.exists_other",
-        "FleetHelpers.HeavySquareDirections.uniform_on_pair",
-        "FleetHelpers.HeavySquareDirections.marked_receives",
-        "FleetHelpers.HeavySquareDirections.cannot_both"
+        "FleetHelpers.SoftPairBudget.residual_product",
+        "FleetHelpers.SoftPairBudget.soft_pair",
+        "FleetHelpers.SoftPairBudget.lower_price",
+        "FleetHelpers.SoftPairBudget.hessian_elimination",
+        "FleetHelpers.SoftPairBudget.forced_residual"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DeletionCompletion",
+      "git_blob": "56640ea8284e021ecb8001808d0dea63c248b04b",
+      "exports": [
+        "FleetHelpers.DeletionCompletion.local_budget",
+        "FleetHelpers.DeletionCompletion.incident_marginal",
+        "FleetHelpers.DeletionCompletion.completing_face"
+      ]
+    },
+    {
+      "module": "FleetHelpers.StrictOwner",
+      "git_blob": "8e54d47a60a5288e1ff3270c695b96029f5436ca",
+      "exports": [
+        "FleetHelpers.StrictOwner.bump_equal",
+        "FleetHelpers.StrictOwner.strict_incoming",
+        "FleetHelpers.StrictOwner.actual_owner"
+      ]
+    },
+    {
+      "module": "FleetHelpers.RowDispersion",
+      "git_blob": "36fad6d9a10bbd6b0c3d72944d64f4cb9acb4124",
+      "exports": [
+        "FleetHelpers.RowDispersion.factored",
+        "FleetHelpers.RowDispersion.difference_bound",
+        "FleetHelpers.RowDispersion.variance_root"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DoubledTriangle",
+      "git_blob": "d108731e7f29e4e81ba2003b7582a9ceeadaf9c8",
+      "exports": [
+        "FleetHelpers.DoubledTriangle.opposedSpokes",
+        "FleetHelpers.DoubledTriangle.blankSpoke"
       ]
     }
   ]
