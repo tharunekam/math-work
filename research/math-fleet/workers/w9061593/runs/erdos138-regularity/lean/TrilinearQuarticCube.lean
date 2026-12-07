@@ -24,6 +24,34 @@ private theorem real_three_cube {p : ℕ} [Fact p.Prime] (f : ZMod p → ℝ) (u
   simp [complexMixedDerivative,Finset.prod_range_succ,quarticCornerShift,map_mul,
     Complex.conj_ofReal,add_assoc,add_comm,add_left_comm,mul_assoc,mul_comm,mul_left_comm]
 
+/-- Before averaging, any pair of physical locations supplies precisely
+the sixteen fixed quartic vertex factors. This is the pointwise identity
+needed when the physical average is restricted to a short translated interval. -/
+set_option maxHeartbeats 2000000 in
+theorem quartic_location_pair {p : ℕ} [Fact p.Prime]
+    (good : (24:ZMod p)≠0) (c : ℕ → ZMod p) (f : ZMod p → ℝ) (u v w x y : ZMod p) :
+    let σ := trilinearFrequency c u v w
+    let g := fun t => (multiDerivative f ![u,v,w] t:ℂ)
+    conj (AddChar.zmodAddEquiv σ y)*(conj (g x)*g (x+y)) =
+      ∏ j∈range 16,quarticTwistedVertex f c j (x+quarticCornerShift u v w y j) := by
+  classical
+  intro σ g
+  have products (x y : ZMod p) : conj (g x)*g (x+y) =
+      ∏ j∈range 16, (f (x+quarticCornerShift u v w y j):ℂ) := by
+    simp [g,real_three_cube,Finset.prod_range_succ,quarticCornerShift,map_mul,
+      Complex.conj_ofReal,add_assoc,add_comm,add_left_comm,mul_assoc,mul_comm,mul_left_comm]
+  have phase (x y : ZMod p) :
+      conj (AddChar.zmodAddEquiv σ y) =
+        ∏ j∈range 16, conj (ZMod.stdAddChar
+          (quarticCornerNumerator c (x+quarticCornerShift u v w y j) j/24)) := by
+    rw [zmod_character_eq_standard,mul_comm σ y]
+    have identity := congrArg (fun t : ZMod p => conj (ZMod.stdAddChar t))
+      (quartic_frequency_corner_phases good c x u v w y)
+    simpa only [char_range_sum,map_prod] using identity
+  rw [products,phase]
+  simp only [quarticTwistedVertex,Finset.prod_mul_distrib]
+  exact mul_comm _ _
+
 /-- The exact registered Fourier energy at a trilinear frequency is a
 four-cube average with sixteen fixed quartic twists. Each vertex factor
 depends only on the physical coordinate at that vertex. The equality
@@ -39,18 +67,6 @@ theorem trilinear_energy_as_quartic_vertices {p : ℕ} [Fact p.Prime]
   classical
   let σ := trilinearFrequency c u v w
   let g := fun t => (multiDerivative f ![u,v,w] t:ℂ)
-  have products (x y : ZMod p) : conj (g x)*g (x+y) =
-      ∏ j∈range 16, (f (x+quarticCornerShift u v w y j):ℂ) := by
-    simp [g,real_three_cube,Finset.prod_range_succ,quarticCornerShift,map_mul,
-      Complex.conj_ofReal,add_assoc,add_comm,add_left_comm,mul_assoc,mul_comm,mul_left_comm]
-  have phase (x y : ZMod p) :
-      conj (AddChar.zmodAddEquiv σ y) =
-        ∏ j∈range 16, conj (ZMod.stdAddChar
-          (quarticCornerNumerator c (x+quarticCornerShift u v w y j) j/24)) := by
-    rw [zmod_character_eq_standard,mul_comm σ y]
-    have v := congrArg (fun t : ZMod p => conj (ZMod.stdAddChar t))
-      (quartic_frequency_corner_phases good c x u v w y)
-    simpa only [char_range_sum,map_prod] using v
   change (Complex.normSq (fourierCoeff g (AddChar.zmodAddEquiv σ)):ℂ)=_
   rw [← fourierCoeff_correlation_normSq]
   unfold fourierCoeff complexCorrelation
@@ -59,8 +75,6 @@ theorem trilinear_energy_as_quartic_vertices {p : ℕ} [Fact p.Prime]
   intro y _
   apply Finset.expect_congr rfl
   intro x _
-  rw [products,phase]
-  simp only [quarticTwistedVertex,Finset.prod_mul_distrib]
-  exact mul_comm _ _
+  exact quartic_location_pair good c f u v w x y
 
 end E138Regularity.Higher
