@@ -104,7 +104,7 @@ for name in ordered:
     obj = lean.with_suffix(".olean")
     (stage / lean.parent).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, stage / lean)
-    command = [compiler, "-j1", "-Dexponentiation.threshold=262144",
+    command = [compiler, "-j1", "-DwarningAsError=true", "-Dexponentiation.threshold=262144",
                "-o", str(obj), str(lean)]
     entry = {"sourcePath": str(src.relative_to(registry if name == r2 else work)),
              "sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
@@ -136,9 +136,9 @@ for name in ordered:
             check.write_text("import " + name +
                              "\n\n/-! Exact statement audit for the imported theorem objects. -/\n" +
                              "\n".join("#check @" + decl for decl in targets[name]) + "\n")
-            signature = subprocess.run([compiler, "-j1", check.name], cwd=stage, env=env,
+            signature = subprocess.run([compiler, "-j1", "-DwarningAsError=true", check.name], cwd=stage, env=env,
                                        text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            entry["signatureCommand"] = [compiler, "-j1", check.name]
+            entry["signatureCommand"] = [compiler, "-j1", "-DwarningAsError=true", check.name]
             entry["signatureExit"] = signature.returncode
             entry["elaboratedTypes"] = signature.stdout
             passed = signature.returncode == 0 and all(

@@ -49,10 +49,10 @@ theorem strict (t : Nat) (positive : 0<t) :
   change (lowSignal:Int)≤signal J K W G selection at lower
   have scaled := Int.mul_le_mul_of_nonneg_left lower (Int.sq_nonneg (a:Int))
   have upper := Int.mul_le_mul_of_nonneg_left scaled
-    (Int.mul_nonneg (Int.ofNat_zero_le b) (Int.ofNat_zero_le H))
+    (Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg H))
   have final := Int.lt_of_lt_of_le lift (square_mono _ _
-    (Int.mul_nonneg (Int.mul_nonneg (Int.ofNat_zero_le b) (Int.ofNat_zero_le H))
-      (Int.mul_nonneg (Int.sq_nonneg (a:Int)) (Int.ofNat_zero_le lowSignal))) upper)
+    (Int.mul_nonneg (Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg H))
+      (Int.mul_nonneg (Int.sq_nonneg (a:Int)) (Int.natCast_nonneg lowSignal))) upper)
   rw [GeometricDilation.quartic,qeq,GeometricDilation.norm,neq,GeometricDilation.signal]
   rw [GeometricDilation.cast_noise] at final
   simpa only [cast_mul] using final

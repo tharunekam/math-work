@@ -47,7 +47,7 @@ theorem bounded_wait (a : Nat → Nat) (inj : ∀i j,a i=a j → i=j)
     rw [Nat.mul_add,Nat.mul_one]
   have before : n<lowerRank*t := by omega
   have after : lowerRank*t≤2*n := by omega
-  obtain ⟨i,lo,hi,price⟩ := every_shell a inj B3 t (by unfold t; omega)
+  obtain ⟨i,lo,hi,price⟩ := every_shell a inj B3 t (Nat.zero_lt_succ _)
   have iw := Nat.mul_le_mul_left lowerRank hi
   have uw := Nat.mul_le_mul_right upperRank after
   have perm : lowerRank*(upperRank*t)=(lowerRank*t)*upperRank := by ac_rfl
