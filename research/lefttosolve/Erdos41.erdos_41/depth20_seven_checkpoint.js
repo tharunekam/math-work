@@ -52,8 +52,10 @@ if (typeof module !== 'undefined' && require.main === module) {
     throw Error('expected checkpoint JSON path and optional positive seconds');
   }
   const state = JSON.parse(fs.readFileSync(path, 'utf8'));
+  const initialEighth = state.current_eighth;
+  const wasComplete = state.complete;
   const work = advanceRankTwenty(state, engine, Number(seconds) * 1000);
-  if (work > 0 || state.complete) {
+  if (work > 0 || initialEighth !== state.current_eighth || wasComplete !== state.complete) {
     const temporary = join(dirname(path), '.rank20-checkpoint-' + process.pid);
     fs.writeFileSync(temporary, JSON.stringify(state, null, 2) + '\n', {flag:'wx'});
     fs.renameSync(temporary, path);
