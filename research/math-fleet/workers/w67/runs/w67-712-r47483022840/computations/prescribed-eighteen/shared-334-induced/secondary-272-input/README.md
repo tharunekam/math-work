@@ -1,0 +1,5 @@
+# Additional 272-edge fifteen-vertex parents of a minimum-degree-62 334-edge family
+
+Concatenate the six immutable 70-byte word files in inputs.json order to obtain 34,556 tetrahedron-free sixteen-vertex families. Retain minimum degree at least 62, and delete each degree-62 vertex. This gives 33,051 labelled 272-edge restrictions. Subtract the 1,983 classes previously tested from the 335-edge deletion roster and identify isomorphic restrictions. The first occurrences of the 10,828 remaining isomorphism types are in parents.json as [272, zero-based index into the concatenation, deleted vertex]. The source also checks the incidence of every triple when establishing an isomorphism. All 4,213 retained sixteen-vertex families have minimum degree exactly 62.
+
+Run `node replay.cjs` to verify the parent list. For a half-open range of type indices pass start and stop as positional arguments. The script prints exact labelled saturated children and row counters for the range. A later receipt will record completed child enumerations. This checkpoint certifies parent selection only.
