@@ -219,11 +219,11 @@ theorem projective_grid_of_joins {F : Type u} {K : Type v} [Field K]
   have rowSide (i j : Fin 4) (b : Bool) : l.row (cell i j) b = L (endpoint j b) :=
     (constant4 (fun k => l.row (cell k j) b)
       (fun k => (g.eastLines _ _ (joins.eastEdge k j)).1 b) i).trans
-        (boundary_at _ (fun k => (g.northLines _ _ (joins.northEdge 0 k)).2) j b).symm
+        (boundary_at (fun j side => l.row (cell 0 j) side) (fun k => (g.northLines _ _ (joins.northEdge 0 k)).2) j b).symm
   have colSide (i j : Fin 4) (b : Bool) : l.col (cell i j) b = C (endpoint i b) :=
     (constant4 (fun k => l.col (cell i k) b)
       (fun k => (g.northLines _ _ (joins.northEdge i k)).1 b) j).trans
-        (boundary_at _ (fun k => (g.eastLines _ _ (joins.eastEdge k 0)).2) i b).symm
+        (boundary_at (fun i side => l.col (cell i 0) side) (fun k => (g.eastLines _ _ (joins.eastEdge k 0)).2) i b).symm
   have label (i j : Fin 4) (x y : Bool) :
       corner l (cell i j) x y = mark L C (endpoint j y) (endpoint i x) := by
     unfold corner mark
@@ -249,7 +249,8 @@ theorem projective_grid_of_joins {F : Type u} {K : Type v} [Field K]
         (corner l e false true) (corner l n false true) (g.fallingLine e).1
         ((g.fallingLine e).2 true) ((g.fallingLine e).2 false)
         (by rw [opp.2]; exact (g.fallingLine n).2 false)
-      simpa only [e,n,label,endpoint,lo,mid,hi,low,high] using collinear
+      have shared : ∀ k : Fin 3, k.succ.castSucc = k.castSucc.succ := by decide
+      simpa only [e,n,label,endpoint,lo,mid,hi,low,high,shared] using collinear
   refine ⟨L,C,⟨?_,?_,?_⟩,fun j => ⟨cell 0 (cellAt j),farSide j,rfl⟩⟩
   · intro i k j hik
     have trace := g.northTrace (fun t => cell (cellAt j) t)
