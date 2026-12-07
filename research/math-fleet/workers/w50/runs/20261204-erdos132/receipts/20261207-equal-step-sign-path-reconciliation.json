@@ -1,0 +1,183 @@
+{
+  "scope": "Independent evidence only; no writes to foreground, shared control, submission fork, publisher or canonical upstream.",
+  "source": [
+    {
+      "commit": "1c1fc967852825a3a430b2a3fd62aa18813273e7",
+      "blob": "a7fadef8b94b8171cd882f48125678c8246958dc",
+      "gate": 47938552385,
+      "status": "queued",
+      "scope": "11 modular candidates; superseded by repaired source"
+    },
+    {
+      "commit": "b617fb2107ec264bf4e6668705578ecfcfc801e8",
+      "blob": "3e15aaa3ec1dafcda0bccd47d0ce6a2e652ac2ca",
+      "gate": 47938736775,
+      "status": "queued",
+      "scope": "14 modular/field/residue-cardinality declarations; corrected sign after source review"
+    },
+    {
+      "commit": "dcf98963c4faac88c63130b37e9a43ea359c6e1a",
+      "blob": "db2460c237c2fbbb1c00252c62096e9d47b2ee13",
+      "gate": 47939346349,
+      "status": "queued",
+      "scope": "combined 14+6 declarations, all-slack sign-class path theorem ordinary proof, two exact arithmetic replays"
+    }
+  ],
+  "mathematics": [
+    "At any fixed split of an equal physical squared-distance label, the chord between distinct neighbors has grade k+2 ord_2(u-u'), an even positive increment. This gives degree <=2^floor((K-k)/2).",
+    "In unramified normalized binary split charts, for slack 2 or 3 every fixed-split equal-length graph is a union of paths on at most four vertices, hence 4m_split<=3n.",
+    "For any slack >=2 let M=2^(floor((K-k)/2)+1), q=M/4. Partition a fixed-split equal-length graph by odd first-coordinate residue modulo M up to sign. Each class is a path forest of component size <=M, because opposite adjacent residues or M distinct path steps force an overly deep chord, while closing a cycle of M steps forces M^2 | 2M D for unit product D, impossible. Thus m(d)<=S*q*(n-ceil(n/M)) and 4m(d)<=(M-1)*S*n for S realized splits."
+  ],
+  "arithmetic": {
+    "equal_step": {
+      "configurations": 13289,
+      "normChecks": 1574956,
+      "splitGraphs": 1400891,
+      "degreeChecks": 29189539,
+      "wedgeParityChecks": 25263,
+      "shortGraphs": 115812,
+      "shortComponents": 1595472,
+      "shortEdges": 140750,
+      "pathFourVertices": 272,
+      "positiveSingleSplitShortLabels": 54190,
+      "configurationsWithPositiveShortSingleSplit": 12513,
+      "newBeyondPriorTwoRankLabelCriterion": 120,
+      "mod16UnitPairs": 512,
+      "mod16FourCycleCandidates": 4096,
+      "failures": 0
+    },
+    "sign_paths": {
+      "configurations": 13289,
+      "normChecks": 1574956,
+      "slackGraphs": 1359181,
+      "signClasses": 1422145,
+      "nonisolatedComponents": 1514421,
+      "orientedPathSteps": 1526395,
+      "integerBudgetChecks": 1359181,
+      "positiveLabelsCertified": 35488,
+      "configurationsCertified": 10790,
+      "newBeyondShortAndNearTerminal": 0,
+      "maxClassPathVertices": 5,
+      "maxResidueOrder": 128,
+      "failures": 0
+    },
+    "scope": "Both replays use the same deterministic sample; do not add their configuration counts or claim 120 improvements over every earlier criterion. The first comparator excludes the later gap/cut criteria. The all-slack proof is a mathematical strengthening despite zero additional certificates over the short/near-terminal comparator on this sample."
+  },
+  "ownership": {
+    "guides": "main AGENTS.md and ORCHESTRATION.md read",
+    "ops_blob": "6d529908e8f9f3d842fe3c341f3c031f32ae68ec",
+    "ops_revision": 4513,
+    "legacy_blob": "dc5aaa2767f7e41ea322520ac005380ab502a030",
+    "legacy_revision": 1782,
+    "state_blob": "f52870d77c61c5b3cac19395ac38b43f1da01882",
+    "state_updated": "2026-12-07T22:37:16Z",
+    "owner": "w50-erdos132-20261204",
+    "generation": 2,
+    "expires_at": "2026-12-07T23:22:16Z",
+    "checkpoint": "709728e8b2c8938f026a7356819d25eaa4fda427",
+    "latest_observed_foreground_head": "d03010f74d25a82d84815fd37c2013ef881aa773",
+    "foreground_note": "Read live dyadic-four-residues.md; independent split-prime equal-product sign-class proof is distinct from foreground conjugation-stable dyadic F4 orbit work."
+  },
+  "native_prior": {
+    "47927737359": "queued",
+    "47928681817": "queued",
+    "47915206057": "queued",
+    "47915748140": "queued",
+    "47882407132": "queued",
+    "47883072532": "queued",
+    "47883492026": "queued",
+    "47892425670": "one in_progress, one queued",
+    "47891982601": "failed, actual log fetched",
+    "47831764649": "no jobs returned",
+    "47831183305": "queued",
+    "47724009013": "queued"
+  },
+  "actual_diagnostics": {
+    "job": 146884396128,
+    "run": 47891982601,
+    "errors": [
+      "AmbientTrace.lean:59:44: Application type mismatch: eq has type lift p = lift q, expected p = q in application congrArg Subtype.val eq; arbitrary_spokes axiom report includes sorryAx.",
+      "CyclotomicPowerWitness.lean:53:70: unexpected token 'set_option'; expected 'lemma'."
+    ],
+    "action": "Recorded for foreground owner; no foreground source changes, no success claim.",
+    "queued_logs": "Jobs 147007513421, 147010860223, 146965014999 returned HTTP 404 BlobNotFound."
+  },
+  "canonical": {
+    "main": "be4ef374f6da275865b4a2be6a02c1842e18fad8",
+    "submission_fork_main": "990a6301e936ea3faec431ba9808c1a16bf50635",
+    "delta_base": "b15b1233f627aeeb24d5ddc6ccc79e3327936b83",
+    "delta_commits": 207,
+    "delta_paths": 119,
+    "erdos132_delta_paths": [],
+    "fork_lag_commits": 1,
+    "fork_lag_paths": 1,
+    "fork_lag_erdos132_paths": [],
+    "seven_blob": "0b8b00f0c0427e5c8a8489ec5b4ffcf3a5322cf4",
+    "root_path": "404",
+    "open_title_body_search_count": 28,
+    "fork_open_title_body_search_count": 0,
+    "signed": "Root and receipts 36282/53233 and pending/queue endpoints inaccessible; exhaustive signed all-author clearance not established; no new filing.",
+    "second_distance_pr": 198111,
+    "second_distance_state": "open",
+    "circle_pr": 216568,
+    "circle_state": "merged",
+    "circle_merge": "356d11fae3983f4166db96321aeaac9b5995b2a9",
+    "circle_credit": "daniel-dona; @DPS0340 and @i-qedaudit per source",
+    "asymptotic_credit": "Dwij Mehta and acknowledged sources"
+  },
+  "w116": {
+    "hold": true,
+    "reservation_generation": 5,
+    "reservation_checkpoint": "443ece5cebf71c44cf18b80aad9317b06db39d1a",
+    "publisher_blob": "b9b3c4fea5ab30b160318c661d7a5d431657ccaf",
+    "publisher_enrolled": false,
+    "competing_pr": 206831,
+    "competing_state": "open",
+    "fork_blobs_match": [
+      "c5cb63611a578fe00f97e37df8aedde35a94e67b",
+      "8a5dbefec373d2737c1ac7ff9d176ea7b791f45d",
+      "ddc4b2a6a089a004c7b2d3cadfdfb1b80f363dbc",
+      "52264fb816aaf8802e9b1446166920da2af53c86",
+      "d927e9461b3713332b78ff68ab8f863d9a1d8298"
+    ],
+    "canonical_five_paths": "all five 404 at pinned canonical main",
+    "archive_commit": "1074b0c6b9ea482bbe1457b8018622466fedaae0",
+    "archive_scope": "Decoded full base64 archive blobs, computed SHA-256 independently in JS with abc self-test, and checked ZIP signature PK0304; did not re-execute archived Lean or inspect the ZIP internal member files. All five digests exactly match manifest.",
+    "archive_rehash": [
+      [
+        "reduction",
+        4963,
+        "5ad41139151477432cdf71ce3c8d710363bb2cd0",
+        "819eb7e5b96ed386ce0a2913db1262ecf40fc37f3405886beeb604b2aed33d38"
+      ],
+      [
+        "H1",
+        106222,
+        "7635137b8076385de3985629785eb209b8267e65",
+        "4054c01cf619fe74a565a4000a26005a842bd0bc55d887916d5451287b7d72c3"
+      ],
+      [
+        "H2",
+        104281,
+        "c0ecd30f9eb2fd8d489a69a03549b9402a1b99b2",
+        "e7a7218ce24ff29a7d99a7a4b5301ead5ba935f122f8e196059e09af3d7a52f7"
+      ],
+      [
+        "H3",
+        103569,
+        "f28934ad0403df24114a0b25c28a9986038c3b2d",
+        "ce109fb61993441fe40dbd8e89f4ef0babc461bc5ad2a36e4fc6cffec49021f7"
+      ],
+      [
+        "H4",
+        114580,
+        "2afdd7ab33a9113e81c87e0de7ba71569a70bac2",
+        "e54ffe48573e4ce49fd5258fa69b0b17ad4e58d1805b7574b008ff9b9d68aa38"
+      ]
+    ]
+  },
+  "limits": [
+    "All new gates queued; no native kernel acceptance claimed. General physical graph partition and actual unramified split DVR normalization/transfer not yet formalized. Unrestricted first conjunct remains open; no READY_FOR_PUBLISH or duplicate PR.",
+    "The final extra exact canonical statement retrieval encountered transient HTTP 429; current canonical root absence and comparison were independently read before that limit. No claim of exhaustive signed or all batch path scan."
+  ]
+}
