@@ -641,8 +641,13 @@ theorem marked_card (s : Nat → Bool) (p start n : Nat) :
       intro bad
       obtain ⟨j,lo,_,eq,_⟩ := marked_mem (start+1) n bad
       omega
-    cases on : s (2*start+p) <;>
-      simp [marked,count,part,on,fresh,ih,Nat.add_comm]
+    change (if s (2*start+p) then insert (2*start+p) (marked s p (start+1) n)
+      else marked s p (start+1) n).card =
+      (if s (2*start+p) then 1 else 0) + count (part s p) (start+1) n
+    by_cases on : s (2*start+p) = true
+    · simp only [if_pos on, Finset.card_insert_of_notMem fresh]
+      exact (congrArg (fun k : Nat => k+1) (ih (start+1))).trans (Nat.add_comm _ 1)
+    · simpa only [if_neg on, Nat.zero_add] using ih (start+1)
 
 structure Profile where
   word : Nat
@@ -660,7 +665,7 @@ theorem profile_bound {s : Nat → Bool} (free : Free s 45) {p bound : Nat} (par
     obtain ⟨lane, bit⟩ := h.2
     have j : x/2 < 23-p := by omega
     have eq := mask_testBit (part s p) 0 (23-p) (x/2) j
-    rw [actual] at eq
+    rw [actual, Nat.zero_add] at eq
     change r.word.testBit (x/2) = s (2*(x/2)+p) at eq
     rw [show 2*(x/2)+p = x by omega] at eq
     exact eq.symm.trans bit

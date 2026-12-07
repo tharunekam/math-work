@@ -66,6 +66,16 @@ fi
 rc="$(cat "$output/checker.exit")"
 cat "$output/checker.stdout"
 cat "$output/checker.stderr" >&2
+python3 -I - "$output" <<'PY'
+import base64,hashlib,json,pathlib,sys
+p=pathlib.Path(sys.argv[1])
+for name in ('verdict.json','lint.json','command.txt','checker.stdout','checker.stderr','checker.exit','platform.json'):
+    f=p/name
+    if not f.is_file(): continue
+    b=f.read_bytes()
+    print('W382_CLEAN_FILE '+json.dumps(dict(member=p.name,name=name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),
+                                           base64=base64.b64encode(b).decode('ascii'))),flush=True)
+PY
 test "$rc" = 0
 python3 -I - "$output" "$contract" "$member" <<'PY'
 import json,pathlib,re,sys

@@ -547,16 +547,11 @@ def validGroup (n w code : Nat) : Bool :=
 
 private theorem drop_one {s : Nat → Bool} {i : Nat} (xs : List Nat)
     (member : i ∈ xs) (off : s i = false) : xs.countP s < xs.length := by
-  induction xs with
-  | nil => simp at member
-  | cons x xs ih =>
-    have bound := List.countP_le_length (p := s) (l := xs)
-    rw [List.countP_cons,List.length_cons]
-    rcases List.mem_cons.mp member with eq | tail
-    · subst x
-      simp [off] <;> omega
-    · have less := ih tail
-      cases s x <;> simp <;> omega
+  have upper : xs.countP s ≤ xs.length := List.countP_le_length
+  by_contra h
+  have equal : xs.countP s = xs.length := by omega
+  have selected : s i = true := List.countP_eq_length.mp equal i member
+  exact Bool.noConfusion (off.symm.trans selected)
 
 theorem group_capacity {n w : Nat} {s : Nat → Bool} (free : Free s n)
     (fixed : Known s n w) {c : Nat} (valid : validGroup n w c = true) :

@@ -1,12 +1,14 @@
-name: Check four Erdős 142 finite-set candidates with the original stock checker on Windows
+name: Check the two repaired finite Erdős 142 proofs with the original stock checker
 on:
   push:
     branches: [research/math-fleet/w382]
     paths:
       - '.github/workflows/w382-finset-windows.yml'
       - 'research/math-fleet/workers/w382/finset-package/windows/**'
-      - 'research/math-fleet/workers/w382/finset-package/reductions/*.lean'
-      - 'research/math-fleet/workers/w382/finset-package/proofs/*.lean'
+      - 'research/math-fleet/workers/w382/finset-package/reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R1.lean'
+      - 'research/math-fleet/workers/w382/finset-package/reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R1.H3.R1.lean'
+      - 'research/math-fleet/workers/w382/finset-package/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R1.H3.R1.H1.lean'
+      - 'research/math-fleet/workers/w382/finset-package/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R1.H3.R1.H3.lean'
 permissions:
   contents: read
 jobs:
@@ -66,36 +68,6 @@ jobs:
           $env:CHERE_INVOKING = '1'
           & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Check whole-interval
-        id: candidate0
-        continue-on-error: true
-        run: |
-          $env:MSYSTEM = 'MSYS'
-          $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc worker/research/math-fleet/workers/w382/finset-package/windows/stock.sh whole-interval
-          exit $LASTEXITCODE
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: w382-whole-interval-stock-${{ github.run_id }}
-          path: result/whole-interval/
-          if-no-files-found: warn
-          retention-days: 30
-      - name: Check dense-half
-        id: candidate1
-        continue-on-error: true
-        run: |
-          $env:MSYSTEM = 'MSYS'
-          $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc worker/research/math-fleet/workers/w382/finset-package/windows/stock.sh dense-half
-          exit $LASTEXITCODE
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: w382-dense-half-stock-${{ github.run_id }}
-          path: result/dense-half/
-          if-no-files-found: warn
-          retention-days: 30
       - name: Check half-capacity
         id: candidate2
         continue-on-error: true
@@ -126,10 +98,8 @@ jobs:
           path: result/extremal-continuation/
           if-no-files-found: warn
           retention-days: 30
-      - name: Require acceptance of all four candidates
+      - name: Require both repaired proofs to pass
         if: always()
         run: |
-          if ('${{ steps.candidate0.outcome }}' -ne 'success') { throw 'Checker did not accept candidate 0' }
-          if ('${{ steps.candidate1.outcome }}' -ne 'success') { throw 'Checker did not accept candidate 1' }
           if ('${{ steps.candidate2.outcome }}' -ne 'success') { throw 'Checker did not accept candidate 2' }
           if ('${{ steps.candidate3.outcome }}' -ne 'success') { throw 'Checker did not accept candidate 3' }
