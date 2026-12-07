@@ -21,8 +21,7 @@ private theorem rejects_divisor {q r : ℕ} (hq : 1 < q) (hr : q < r) (hd : q �
     rw [Nat.mod_mod_of_dvd _ hd, modzero, Nat.mod_eq_of_lt hq] at both
     contradiction
   unfold TernaryCheck.fermat
-  rw [TernaryCheck.beq_false (by omega : r ≠ q), TernaryCheck.beq_false hp]
-  rfl
+  rw [TernaryCheck.beq_false (by omega : r ≠ q), TernaryCheck.beq_false hp] <;> rfl
 
 noncomputable section
 
