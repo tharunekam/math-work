@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--receipt", required=True, type=Path)
     parser.add_argument("--module", action="append", default=[])
     parser.add_argument("--stream-modules", action="store_true", help="Emit complete line-delimited module receipts")
+    parser.add_argument("--keep-going", action="store_true", help="Audit independent modules after a failure")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     packets = json.loads(Path(__file__).with_name("core-module-pins.json").read_text())
@@ -64,6 +65,7 @@ def main():
         (build / "FleetHelpers").mkdir()
         environment["LEAN_PATH"] = str(build)
         record["LEAN_PATH"] = str(build)
+        unavailable = set()
         for item in packets["modules"]:
             name = item["name"]
             if name not in wanted:
@@ -77,6 +79,14 @@ def main():
                 raise SystemExit("Source pin mismatch at " + relative)
             module = {"name": name, "source": relative, "blob": oid, "started": now()}
             record["modules"].append(module)
+            blocked = [dep for dep in item["imports_in_run"] if dep in unavailable]
+            if blocked:
+                unavailable.add(name)
+                module.update(status="BLOCKED", blocked_by=blocked, finished=now())
+                write_record(receipt, record)
+                if args.stream_modules:
+                    print("W67_BLOCKED " + json.dumps(module, separators=(",", ":")), flush=True)
+                continue
             module["compile"] = command([args.lean, "-j1", "-DElab.async=false", "-o",
                 str(build / ("FleetHelpers/" + name + ".olean")), relative], root, environment)
             if module["compile"]["exit"] == 0:
@@ -100,8 +110,14 @@ def main():
                 "declaration uses 'sorry'" in module["compile"]["stdout"]):
                 record["status"] = "FAILED"
                 write_record(receipt, record)
-                raise SystemExit("Compiler or axiom audit failed for " + name)
+                unavailable.add(name)
+                if not args.keep_going:
+                    raise SystemExit("Compiler or axiom audit failed for " + name)
             write_record(receipt, record)
+    if unavailable:
+        record.update(status="FAILED", unavailable_modules=sorted(unavailable), finished=now())
+        write_record(receipt, record)
+        raise SystemExit("Compiler or axiom checks incomplete for: " + ", ".join(sorted(unavailable)))
     record.update(status="VERIFIED", finished=now())
     write_record(receipt, record)
 

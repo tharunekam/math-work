@@ -52,6 +52,5 @@ theorem two_fails : 3*variance+2*markedMass < 96^3 := by
 theorem normalized_ratio : (3*variance+2*markedMass)*8192 = 8133*96^3 := by
   have h := weighted_totals
   rw [h.2.2.1,h.2.2.2.1]
-  decide
 
 end FleetHelpers.OneTypeSix
