@@ -24,7 +24,7 @@ inductive History {n : Nat} : Nat → Graph n → Prop
   | step {k G} (old : History k G) (a b : Fin n) (ne : a≠b) (free : G a b=false) :
       History (k+1) (add G a b)
 
-def Relabel {n} (G H : Graph n) : Prop :=
+@[expose] def Relabel {n} (G H : Graph n) : Prop :=
   ∃ p : Fin n → Fin n, (∀ i j, p i=p j → i=j) ∧ ∀ i j, G i j = H (p i) (p j)
 
 theorem relabel_refl {n} (G : Graph n) : Relabel G G :=
@@ -50,7 +50,7 @@ theorem relabel_add {n} {G H : Graph n} {p : Fin n → Fin n}
   · have no : ¬samePair (p i) (p j) (p a) (p b) := fun h => same (iff.mp h)
     simp [add,same,no,edge]
 
-def Closed {n : Nat} (max : Nat) (level : Nat → List Nat) : Prop :=
+@[expose] def Closed {n : Nat} (max : Nat) (level : Nat → List Nat) : Prop :=
   ∀ k, k<max → ∀ w∈level k, ∀ a b : Fin n, a≠b → unpack w a b=false →
     ∃ next∈level (k+1), Relabel (add (unpack w) a b) (unpack next)
 
