@@ -29,7 +29,7 @@ theorem scaledSignal (a J : Nat) (K G : Nat → Nat) (V : Nat → Nat → Nat)
   apply FiniteRankWeightTest.total_congr
   intro p _
   rw [GeometricDilation.bin,GeometricDilation.bin]
-  simp only [Int.pow_succ,Int.pow_one]
+  simp only [Int.pow_succ]
   ac_rfl
 
 structure Grid where
@@ -67,8 +67,7 @@ private theorem square_mono (x y : Int) (pos : 0≤x) (le : x≤y) : x^2≤y^2 :
   have b : 0≤y := by omega
   have first := Int.mul_le_mul_of_nonneg_right le pos
   have second := Int.mul_le_mul_of_nonneg_left le b
-  simp only [Int.pow_succ,Int.pow_one]
-  exact Int.le_trans first second
+  simpa only [Int.pow_succ,Int.pow_zero,Int.one_mul] using (Int.le_trans first second)
 
 theorem strict (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
     (qpos : 0<q) (qp : q≤p) (scale : q*b≤p*a^3) (sep : g.Separates p q) :
@@ -85,10 +84,10 @@ theorem strict (g : Grid) (p q a b : Nat) (apos : 0<a) (bpos : 0<b)
     simpa only [cast_pow,cast_mul] using h
   have scaled := Int.mul_le_mul_of_nonneg_left g.lower (Int.sq_nonneg (a:Int))
   have upper := Int.mul_le_mul_of_nonneg_left scaled
-    (Int.mul_nonneg (Int.ofNat_zero_le b) (Int.ofNat_zero_le g.H))
+    (Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg g.H))
   have final := Int.lt_of_lt_of_le lift (square_mono _ _
-    (Int.mul_nonneg (Int.mul_nonneg (Int.ofNat_zero_le b) (Int.ofNat_zero_le g.H))
-      (Int.mul_nonneg (Int.sq_nonneg (a:Int)) (Int.ofNat_zero_le g.lowSignal))) upper)
+    (Int.mul_nonneg (Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg g.H))
+      (Int.mul_nonneg (Int.sq_nonneg (a:Int)) (Int.natCast_nonneg g.lowSignal))) upper)
   rw [scaledCharge,g.charge,GeometricDilation.norm,g.norm,scaledSignal]
   rw [GeometricDilation.cast_noise] at final
   simpa only [cast_mul] using final

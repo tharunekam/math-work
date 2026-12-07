@@ -53,7 +53,7 @@ theorem necessary (H J top M : Nat) (K C cap T G : Nat → Nat) (V : Nat → Nat
       have sh := test_lower T G H J u uj increasing t (by omega) (by omega)
       change (entry G which j k:Int)≤(level cs t:Int)
       rw [entry,h]
-      omega
+      exact Int.ofNat_le.mpr sh
   have siteCap (i : Nat) (hi : i∈ranks K J) : image i≤cap (label K J i) := by
     obtain ⟨j,hj,has⟩ := List.mem_flatMap.mp hi
     rw [label_correct K J decreasing j hj i has]
@@ -61,19 +61,19 @@ theorem necessary (H J top M : Nat) (K C cap T G : Nat → Nat) (V : Nat → Nat
   have h := PairChargeRankTest.necessary (List.range J) (members K) (label K J)
     (label_correct K J decreasing) (rank_distinct K J decreasing) image inj unique
     (fun j => 4*(C j:Int)) (fun j k => (V j k:Int)) (4*(M:Int)) (by omega)
-    (fun j => Int.mul_nonneg (by decide) (Int.ofNat_zero_le _))
+    (fun j => Int.mul_nonneg (by decide) (Int.natCast_nonneg _))
     (by
       intro j hj
       have bound := maximum j (List.mem_range.mp hj)
       omega)
-    (fun j k => Int.ofNat_zero_le _)
+    (fun j k => Int.natCast_nonneg _)
     (by
       intro j hj k hk
       have paid := budget j (List.mem_range.mp hj) k (List.mem_range.mp hk)
       omega)
     cap siteCap H top
     (fun j hj k hk => fits j (List.mem_range.mp hj) k (List.mem_range.mp hk)) g
-    (fun j k => (entry G which j k:Int)) (fun _ _ _ _ => Int.ofNat_zero_le _)
+    (fun j k => (entry G which j k:Int)) (fun _ _ _ _ => Int.natCast_nonneg _)
     (fun j hj k hk => low j k (List.mem_range.mp hj) (List.mem_range.mp hk))
   simp only [RankIntervals.length] at h
   have four : total (fun j => binWidth K j*(4*(C j:Int))) (List.range J) =
@@ -95,12 +95,12 @@ theorem necessary (H J top M : Nat) (K C cap T G : Nat → Nat) (V : Nat → Nat
   have posQ : 0≤chargeMass J K C := by
     apply nonnegative
     intro j _
-    exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.ofNat_zero_le _)
+    exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   have posNoise (n : Nat) : 0≤noise H n (chargeMass J K C) M := by
     apply Int.add_nonneg
-    · exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.mul_nonneg (by decide) posQ)
-    · exact Int.mul_nonneg (Int.mul_nonneg (Int.ofNat_zero_le _)
-        (Int.mul_nonneg (by decide) (Int.ofNat_zero_le _))) (Int.ofNat_zero_le _)
+    · exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.mul_nonneg (by decide) posQ)
+    · exact Int.mul_nonneg (Int.mul_nonneg (Int.natCast_nonneg _)
+        (Int.mul_nonneg (by decide) (Int.natCast_nonneg _))) (Int.natCast_nonneg _)
   have size := size_le K J decreasing
   have cubes : (ranks K J).length^3≤(K 0)^3 := by
     simpa only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul] using
@@ -108,14 +108,14 @@ theorem necessary (H J top M : Nat) (K C cap T G : Nat → Nat) (V : Nat → Nat
   have coef : ((4*(ranks K J).length^3:Nat):Int)≤((4*(K 0)^3:Nat):Int) := by omega
   have mono : noise H (ranks K J).length (chargeMass J K C) M≤noise H (K 0) (chargeMass J K C) M := by
     have a := Int.mul_le_mul_of_nonneg_right coef
-      (Int.mul_nonneg (by decide : (0:Int)≤4) (Int.ofNat_zero_le M))
-    have b := Int.mul_le_mul_of_nonneg_right a (Int.ofNat_zero_le H)
+      (Int.mul_nonneg (by decide : (0:Int)≤4) (Int.natCast_nonneg M))
+    have b := Int.mul_le_mul_of_nonneg_right a (Int.natCast_nonneg H)
     unfold noise
     omega
   have posNorm : 0≤testNorm H J T G := by
     apply nonnegative
     intro c _
-    exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.sq_nonneg _)
+    exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.sq_nonneg _)
   exact Int.le_trans h (Int.le_trans
     (Int.mul_le_mul_of_nonneg_left norm (posNoise _))
     (Int.mul_le_mul_of_nonneg_right mono posNorm))
