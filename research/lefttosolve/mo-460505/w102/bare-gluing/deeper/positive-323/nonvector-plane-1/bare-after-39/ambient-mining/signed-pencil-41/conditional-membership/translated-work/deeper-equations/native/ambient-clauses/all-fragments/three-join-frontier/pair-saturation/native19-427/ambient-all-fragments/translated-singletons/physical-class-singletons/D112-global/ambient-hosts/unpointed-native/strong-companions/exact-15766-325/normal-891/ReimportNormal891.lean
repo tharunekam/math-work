@@ -1,0 +1,12 @@
+import NativeNormal891
+
+#print axioms NativeNormal891.filter_verified
+#print axioms NativeNormal891.any_surviving_mark
+#print axioms NativeNormal891.all_host_directions_inside
+#print axioms NativeNormal891.any_host_direction_inside
+#print axioms NativeNormal891.all_possible_hole_values_inside
+#print axioms NativeNormal891.any_possible_hole_inside
+#print axioms NativeNormal891.surviving_cardinalities
+#print axioms NativeNormal891.outside_impossible
+#print axioms NativeNormal891.transverse_counts
+
