@@ -173,7 +173,7 @@ function nestedCandidates(old,pool,state,i,qsub,anchor,order) {
       const [p,h,A,B,d]=row,s=(h%qsub===0?h/qsub:h);
       if(H%s===0)cand.push([p,s,A%s,B%s,row]);
     }
-    const ls=greedy(cand,T,H,5931+i+H+anchor[0]*37+anchor[1],3);
+    const ls=greedy(cand,T,5931+i+H+anchor[0]*37+anchor[1],3);
     if(!ls)continue;
     const phases=[];
     for(const [p,k,a,b,row,c]of ls){const [_,h,A,B,dir]=row;let phase=c;
