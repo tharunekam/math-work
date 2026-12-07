@@ -196,7 +196,7 @@ jobs:
             if [[ $rc != 0 ]]; then exit "$rc"; fi
           done
           set +x
-          printf '%s\n' 'import FourfoldSidonBudget' 'import DifferenceDensityTruncation' 'import CappedSidonDifferences' 'import SidonFiniteRepairCriterion' 'import SparseDifferenceCase' 'set_option pp.width 10000' > Audit.lean
+          printf '%s\n' 'import FourfoldSidonBudget' 'import DifferenceDensityTruncation' 'import CappedSidonDifferences' 'import SidonFiniteRepairCriterion' 'import SparseDifferenceCase' > Audit.lean
           for decl in $DECLARATIONS; do
             printf '#print axioms %s\n' "$decl" >> Audit.lean
           done
