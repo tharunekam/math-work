@@ -3,6 +3,7 @@ prelude
 public import Init.Classical
 public import Init.Grind
 public import Init.GrindInstances.Ring.Int
+public import Init.Data.Nat.MinMax
 public import Init.Data.Int.Pow
 public import Init.Data.Int.DivMod.Lemmas
 public import Init.Data.List.TakeDrop
@@ -65,7 +66,7 @@ private theorem pair (L p : Int) (xs ys : List Int) :
         have nn := Int.sq_nonneg (L*x+L*y-p)
         have e : 2*L^2*(x*y)+(L*x-p)^2+(L*y-p)^2=p^2+(L*x+L*y-p)^2 := by grind
         rw [e]; omega
-      simp only [List.length_cons,Nat.succ_min_succ,Int.natCast_add,Int.natCast_one,dot,error,Int.add_mul,Int.one_mul,Int.mul_add]
+      simp only [List.length_cons,Nat.succ_min_succ,Int.natCast_succ,dot,error,Int.add_mul,Int.one_mul,Int.mul_add]
       omega
 
 /-- Within a single coarse bin, pair only entries exactly s fine bins
