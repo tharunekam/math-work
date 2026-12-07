@@ -98,6 +98,18 @@ theorem cardinal (ds : List Nat) (H : Nat) (hd : ds.Nodup)
     simp only [List.length_append,rev,List.length_map,List.length_range,ds] at size
     omega
 
+/-- The finite support cap, with each label connected to its actual oriented B₃ edge. -/
+theorem actual {P : Nat → Prop} {side : Nat → Bool} {M H : Nat} (old : Unique P)
+    (ds : List Nat) (hd : ds.Nodup) (bound : ∀ d∈ds,d≤H)
+    (labels : ∀ d∈ds,Nonempty (Edge P side M d)) : 2*ds.length≤H+1 := by
+  apply cardinal ds H hd bound
+  intro x hx y hy z hz
+  obtain ⟨a⟩ := labels x hx
+  obtain ⟨b⟩ := labels y hy
+  obtain ⟨c⟩ := labels z hz
+  exact sum_free old a b c
+
 end Erdos41.CutGapSpectrum
+#print axioms Erdos41.CutGapSpectrum.actual
 #print axioms Erdos41.CutGapSpectrum.sum_free
 #print axioms Erdos41.CutGapSpectrum.cardinal
