@@ -25,3 +25,5 @@ The [exhaustive cyclic search](LeastCyclicModulus.md) checks all orders from 1 t
 Run `node cyclic_hall.js 1 297` and compare its output byte for byte with `moduli-1-297.json`. The second verifier `node independent75.js least-modulus.json` checks all 74 smaller counterexamples and independently tests order 75 by completing a single row to a potential deficient set. At most four sites are missing from the initial row in this calculation. It tests 4,135,843 candidate completions without assuming the candidate's points are connected.
 
 This classification is an exhaustive finite computation together with a mathematical large-order bound. It supplies an independent way to check the unrestricted integer result at scale 111 and to specialize it to actual translates of 111-slot intervals.
+
+The [independent row-by-row verifier](RowCover.md) reproduced every classification through order 297 and confirmed each of orders 298 through 424. Together with the elementary 424 step-length bound, it yields a second proof of the entire classification. Pinned Lean separately checked the general theorem lifting a matching of residues to a matching of original points.
