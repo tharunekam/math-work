@@ -1,0 +1,7 @@
+# Fourth-power odd core for Erdős 1052
+
+The registered goal bounds the number of Mersenne-prime leaves under the exact balance equation for a core containing 3⁴ and odd a ≥ 5. AaronChapman registered this branch in #219757. Its prerequisite is reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean, blob 41334283a3e485d60c671c02c7909e3c937828c6. The sibling for 3⁶ has an active independent author.
+
+The argument under formalization removes the forced donor chain 41 → 7. In the residual balance the product of the (p+1)/p has to equal (27/16)·2ᵃ/(2ᵃ+1). Of the three remaining factors of 3, one already divides 2ᵃ+1; this leaves at most two terminals with 3 dividing p+1. Graham's chain bound is formalized by @julianibarz in upstream #176524. Its arbitrary terminal weights permit a sharper bound of 4/3 at 5 and 8/7 at 11, with the other eligible terminals no larger than 8/7. The Mersenne terminal 31 can be treated individually and the remaining eligible Mersenne primes start at 127. These estimates would bound the whole product by 16384/9765. The required value already exceeds that bound when a≥9. For a=5 the forced 11, and for a=7 the forced chain 43→11, consume too many factors of 2. If all cases are verified, 0 is a permissible constant in the registered theorem.
+
+Related prior computation by Tom Maciejewski (arXiv:2605.20475v2) considers this kernel over bounded ranges. Graham's original theorem assumes squarefree odd part. The finite enumeration and the unrestricted single-prime chain lemmas receive separate attribution.
