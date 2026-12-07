@@ -84,7 +84,8 @@ theorem prime_of_reduced_points (n q a b : ℕ) (hn : 1 < n) (hq : q.Prime)
   letI : Fact p.Prime := ⟨hp⟩
   letI : Fact q.Prime := ⟨hq⟩
   let W := shortCurve (a : ZMod p) (b : ZMod p)
-  have small : p^2 ≤ n := Nat.minFac_sq_le_self (by omega) composite
+  have small : p^2 ≤ n := by
+    simpa only [pow_two] using (Nat.minFac_sq_le_self (by omega : 0 < n) composite)
   obtain ⟨Q, nonzero, killed⟩ := points p hp (Nat.minFac_dvd n) small
   letI : Fintype W.Point := Fintype.ofEquiv _ W.nonsingularPointEquiv.symm
   have order : addOrderOf Q = q := addOrderOf_eq_prime killed nonzero
