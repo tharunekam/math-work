@@ -3319,10 +3319,10 @@ jobs:
   trace_ratio:
     if: contains(github.event.head_commit.message, '[trace-ratio]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     permissions:
-      actions: read
+      actions: write
       contents: read
-    runs-on: ubuntu-slim
-    timeout-minutes: 14
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -3333,6 +3333,12 @@ jobs:
             /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/TraceRatio.lean
             /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/RegisteredTrace.lean
             /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/OddEulerProduct.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/PredecessorSupport.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/PredecessorCoordinates.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/RegisteredEndpoint.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/FastEndpoint.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/TokenConservation.lean
+            /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/RecipeFeasibility.lean
             /research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/check_trace.py
       - name: Read W854's original stock ZIP for its current publisher intake
         continue-on-error: true
@@ -3355,6 +3361,17 @@ jobs:
           echo "8b0f8cac8dda9fad763ad4cfb55ef2aa08f5de779ecf686d5521e0ce1d0c216e  $archive" | sha256sum -c
           cp "$archive" results/w854-original.zip
           echo "W854_ORIGINAL_ZIP=$(base64 -w0 "$archive")"
+      - name: Retire the earlier exact three-module run only if still queued
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          original="repos/$GITHUB_REPOSITORY/actions/runs/47820570731"
+          for check in 1 2; do
+            gh api "$original" | jq -e '.status == "queued" and .head_sha == "2352e94a80b9adf0a97bec0d9778f0dd0b19a81b" and .head_branch == "research/math-fleet/w406"' >/dev/null || exit 0
+          done
+          gh api --method POST "$original/cancel" --silent
       - name: Install and authenticate pinned Lean 4.33.1
         run: |
           set -euo pipefail
@@ -3377,15 +3394,17 @@ jobs:
           ref: 0df444a360eaa60ab8c11dca51a86af692955474
           path: mathlib
           persist-credentials: false
-      - name: Restore only the two required Mathlib imports
+      - name: Restore the six directly imported Mathlib modules
         run: |
           set -euo pipefail
           cd mathlib
           test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Nat/Prime/Basic.lean > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Nat/Prime/Basic.lean Mathlib/Algebra/BigOperators/Associated.lean Mathlib/Data/Finset/SDiff.lean Mathlib/Data/Nat/PrimeFin.lean Mathlib/Data/Nat/Factorization/Defs.lean > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
       - name: Compile the exact registered edge and the odd Euler-product injectivity theorem
         run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/check_trace.py mathlib
+      - name: Compile the complete registered arithmetic history characterization
+        run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/check_trace.py history
       - name: Archive original sources, kernel logs, objects, and per-theorem receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
