@@ -68,10 +68,9 @@ private theorem half_eval : ∀n,halfTrace n=H true*value generator (normalizedE
   | 0 => by simp [halfTrace,H,normalizedEdge]
   | n+1 => by
     have e := half_rec n
-    rw [normalizedEdge,value_sub,cheb_value,←sub_mul] <;> try assumption
-    all_goals
-      have prev := half_eval n
-      linear_combination e-prev
+    rw [half_eval n] at e
+    rw [normalizedEdge,value_sub,cheb_value]
+    linear_combination e
 
 theorem trace_code (v : Bool) (i : Index v) :
     trc (direction v i.val)=((H v*value generator (vAt v i.val):ℝ):ℂ) := by
@@ -135,11 +134,11 @@ theorem old_in {A : Finset ℂ} (core : grid 14⊆A) : O⊆(palette A).image Com
   apply projected_mem (core zg) (core one) nz
   rw [(grid_squared (by decide : 0<14) zg one).1,div_one]
   change 2-trc (omega28^(2*(i.val+1)))=((value generator (old i.val):ℝ):ℂ)
+  have e : (((2*(i.val+1):ℕ):ℝ)*angle)/2=((i.val+1:ℕ):ℝ)*angle := by push_cast;ring
   rw [half_trace,old_cos i]
   unfold cosTrace
-  push_cast
-  have e : ((2*(i.val:ℝ)+2)*angle)/2=((i.val:ℝ)+1)*angle := by ring
-  congr 2 <;> ring
+  rw [e]
+  push_cast <;> ring
 
 theorem angular_in {A : Finset ℂ} (core : grid 14⊆A) (v : Bool) (k : ℕ) (b : ℝ)
     (site : direction v k*(b:ℂ)∈A) (out : direction v k*(b:ℂ)∉grid 14) :
