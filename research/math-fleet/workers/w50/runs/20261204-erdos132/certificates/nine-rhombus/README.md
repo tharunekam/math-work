@@ -1,0 +1,9 @@
+# Sparse nine-site squared spectra
+
+The public input is `certificates/L9.json` in the seven-distances package at commit `2291ca086a40cbe91af37edcaaa608d5d0b4cab1` of alonamit1729/planar-distance-sets. Its 635 nine-site labelled upper triangles include exactly 470 in which some colour occurs on a one- or two-edge matching. This is the selection in the thirteen-site nine-core proof.
+
+For each monochromatic cross graph on diagonals ab and cd, the four sites form a rhombus. The two diagonals have the same midpoint. For any pin p the expression d²(a,p)+d²(b,p)−d²(c,p)−d²(d,p) therefore takes the same value as at p=a. Reading squared lengths as variables gives one integer linear relation per pin. Gaussian elimination modulo 65521 only selects independent relations. Every final identity in this packet is checked by an exact integer/rational linear combination.
+
+These relations have rank k−1 on 258 distinct selected patterns using k labels. All their squared lengths are fixed up to one common positive scale, independently of any prior algebraic solution list. For 257 rows the resulting primitive ratios are strictly positive. L9 index 24 has ratios [1,−1,4,5,−4,−5], which rules out physical realization. The other 212 sparse rows have nullities two (130 rows), three (40), four (2), five (1) and six (39). The 130 nullity-two rows are candidates for univariate Gram elimination.
+
+The generated Lean modules instantiate four-site midpoint polarization at the listed integers, then prove each coordinate identity over the reals by `linear_combination`. The first index in every word is L9 index zero, as in the original JSON. The measured input is an actual embedding of nine distinct Euclidean sites and its exact squared length on each edge, including the identified zero diagonal. The 258 conclusions concern all such measurements, with no positivity, rank or algebraic-classification hypotheses added to the premises.
