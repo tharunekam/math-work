@@ -1,0 +1,77 @@
+name: Check the 803-node graph by composing bounded ordinary-kernel proofs
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-memo-segments.yml'
+      - 'research/math-fleet/workers/w402/seeded-d4/segments/Seed2139.lean'
+      - 'research/math-fleet/workers/w402/seeded-d4/segments/MemoSegments.lean'
+      - 'research/math-fleet/workers/w402/seeded-d4/segments/reproduce.mjs'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/local-balls
+            research/math-fleet/workers/w402/physical-replay
+            research/math-fleet/workers/w402/unseeded-pair
+            research/math-fleet/workers/w402/seeded-d4
+            research/math-fleet/workers/w402/uniform-minimal
+            research/math-fleet/workers/w402/ranked-advice
+      - name: Verify the pinned x86_64 Linux Lean release
+        run: |
+          set -eu
+          test "$(uname -m)" = x86_64
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get -qq update && apt-get -qq install -y zstd; else sudo apt-get -qq update && sudo apt-get -qq install -y zstd; fi
+          fi
+          archive="$RUNNER_TEMP/ball-lean.tar.zst"
+          curl --fail --location --retry 2 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst" -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Reproduce the complete submitted file and check the segmented ground equation
+        run: |
+          set -eu
+          worker=research/math-fleet/workers/w402
+          node "$worker/seeded-d4/segments/check-intervals.mjs"
+          node "$worker/seeded-d4/segments/reproduce.mjs"
+          python3 "$worker/seeded-d4/forbidden-ground/stage.py" stage
+          node "$worker/seeded-d4/segments/reproduce.mjs" --stage stage
+          python3 stage/local-balls/verify_modules.py "$(command -v lean)" ground-receipts
+      - name: Preserve original measured exits and compiler diagnostics in the job log
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          out = Path("ground-receipts")
+          for path in sorted(out.glob("*")):
+              if path.suffix not in {".json", ".stdout", ".stderr"}:
+                  continue
+              raw = path.read_bytes()
+              if len(raw) > 131072:
+                  continue
+              print("W402_MEMO_GROUND_RECORD " + json.dumps({
+                  "file": path.name, "bytes": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "base64": base64.b64encode(raw).decode("ascii")
+              }), flush=True)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-segmented-d4-ground-${{ github.sha }}
+          path: |
+            ground-receipts/
+            stage/reproduction.json
+            stage/local-balls/kernel-inputs.json
+            stage/segments/
+          if-no-files-found: warn

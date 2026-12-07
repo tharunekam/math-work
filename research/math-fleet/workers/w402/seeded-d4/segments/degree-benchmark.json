@@ -1,0 +1,72 @@
+{
+  "source": "publication/packed-degree/manifest.json",
+  "interval": {
+    "start": 4,
+    "end": 27,
+    "begin_offset": 12,
+    "end_offset": 84,
+    "states": 23,
+    "fuel": 6
+  },
+  "source_modules": [
+    {
+      "name": "PrunedBundles",
+      "path": "unseeded-pair/memo/degree/PrunedBundles.lean",
+      "bytes": 9770,
+      "sha256": "2ccd2293b629d0f227d6f70e33ccb00ab40728055b0a64a187adcda379816cbe"
+    },
+    {
+      "name": "ConcreteMemo",
+      "path": "unseeded-pair/memo/degree/ConcreteMemo.lean",
+      "bytes": 9059,
+      "sha256": "5da6054da5cafc276b4c2ce211399f0564ba5fcb06f7935c450a06eb8ceedbb4"
+    },
+    {
+      "name": "GuardedBundles",
+      "path": "unseeded-pair/memo/masked/GuardedBundles.lean",
+      "bytes": 8041,
+      "sha256": "c533b117f1c08ae829ecec38e33a94fb888d19ce513349c8905a8e1ba6d596ab"
+    },
+    {
+      "name": "OrientedMemo",
+      "path": "unseeded-pair/memo/masked/OrientedMemo.lean",
+      "bytes": 9123,
+      "sha256": "cd9f078049610f2514527fb5694be3746c288ce49f4c8ab60e0c380594dd977d"
+    }
+  ],
+  "generated": [
+    {
+      "name": "DegreeSampleProgram",
+      "imports": [
+        "SegmentData",
+        "CheckFastBoardDegrees"
+      ],
+      "exports": [],
+      "sha256": "29ae4474e62a2160e4d91677f6584092d5a68fbc173444cc4335effc1d2dce1f",
+      "bytes": 4161
+    },
+    {
+      "name": "DegreeSampleDirect",
+      "imports": [
+        "DegreeSampleProgram"
+      ],
+      "exports": [
+        "W402.PackedDegreeSample.checkedDirect"
+      ],
+      "sha256": "767770d619b24a113ff831c3afb758dc98630dc79f4f437fd0f55174a83dc7ed",
+      "bytes": 415
+    },
+    {
+      "name": "DegreeSamplePacked",
+      "imports": [
+        "DegreeSampleProgram"
+      ],
+      "exports": [
+        "W402.PackedDegreeSample.checkedPacked"
+      ],
+      "sha256": "b11aedda8b2c1df9e597e9881a56afcd31537ff029896e0fc828fb44beb4f1dc",
+      "bytes": 399
+    }
+  ],
+  "status": "Both separate stock kernel samples are pending. They use the same marked board, position, cursor, fuel, 23 completed states and output boundary, with the same shared imported files."
+}
