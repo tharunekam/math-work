@@ -35,6 +35,7 @@ LEAN_FLAGS = [
     "-DwarningAsError=true",
     "-DmaxRecDepth=8192",
     "-DmaxHeartbeats=4000000",
+    "-Dexponentiation.threshold=1024",
 ]
 
 
