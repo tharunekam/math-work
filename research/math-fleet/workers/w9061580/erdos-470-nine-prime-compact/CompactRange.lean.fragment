@@ -1,0 +1,45 @@
+private abbrev CaseBound : ℕ := 10^21
+private abbrev CaseRange := RangeClosed CaseBound
+private abbrev CaseNode := NodeClosed CaseBound
+private abbrev Block := ℕ × Coordinates × ℕ × ℕ
+private abbrev BlockMeaning (b : Block) := CaseRange b.2.1 b.2.2.1 b.2.2.2 b.1
+
+private def blockAt : List Block → ℕ → Block
+  | [], _ => (0, [], 0, 0)
+  | b :: _, 0 => b
+  | _ :: bs, i+1 => blockAt bs i
+
+private theorem emptyBlock : CaseRange [] 0 0 0 := by
+  intro q e ys h
+  exact (Nat.not_lt_zero q h).elim
+
+private theorem getRange : ∀ (bs : List Block) (i : ℕ),
+    BlocksClosed CaseBound bs → BlockMeaning (blockAt bs i)
+  | [], _, _ => emptyBlock
+  | (r,fs,p,z) :: _, 0, h => blocksClosed_head h
+  | _ :: bs, i+1, h => getRange bs i (blocksClosed_tail h)
+
+private theorem useBlock {bs : List Block} (h : BlocksClosed CaseBound bs) (i : ℕ) :
+    BlockMeaning (blockAt bs i) := getRange bs i h
+
+private theorem joinRanges {fs : Coordinates} {p stop r : ℕ} (mid : ℕ)
+    (left : CaseRange fs p mid r) (right : CaseRange fs mid stop r) :
+    CaseRange fs p stop r := rangeClosed_append left right
+
+private theorem primeRange {fs : Coordinates} {q r : ℕ}
+    (odd : Odd q)
+    (cases : ∀ e, 1 ≤ e → CaseNode (fs ++ [(q,e)]) (q+2) r) :
+    CaseRange fs q (q+2) (r+1) :=
+  rangeClosed_single (fs := fs) (q := q) (r := r) odd cases
+
+private theorem countExponent {fs : Coordinates} {q E P r : ℕ}
+    (here : CaseRange (fs ++ [(q,E)]) P (10^21) (r+1))
+    (tail : ∀ e, E+1 ≤ e → CaseNode (fs ++ [(q,e)]) P (r+1)) :
+    ∀ e, E ≤ e → CaseNode (fs ++ [(q,e)]) P (r+1) :=
+  nodeClosed_exp_cons (fs := fs) (q := q) (E := E) (P := P) (r := r+1)
+    (nodeClosed_of_block (r := r) here) tail
+
+private theorem endExponents {fs : Coordinates} {q E P r : ℕ}
+    (positive : 0 < q) (large : 10^21 ≤ number fs * q^E * tailMinimum P r) :
+    ∀ e, E ≤ e → CaseNode (fs ++ [(q,e)]) P r :=
+  nodeClosed_exp_of_size (fs := fs) (q := q) (E := E) (P := P) (r := r) positive large
