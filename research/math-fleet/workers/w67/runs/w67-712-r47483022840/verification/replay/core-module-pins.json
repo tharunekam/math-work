@@ -1,0 +1,209 @@
+{
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "modules": [
+    {
+      "name": "WordSampling",
+      "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.WordSampling.total_add",
+        "FleetHelpers.WordSampling.total_scale"
+      ]
+    },
+    {
+      "name": "WordCloning",
+      "blob": "962f9bb98d70ab5e556289b7c0aea676b7e519b6",
+      "imports_in_run": [
+        "WordSampling"
+      ],
+      "audit": [
+        "FleetHelpers.WordSampling.clone_identity",
+        "FleetHelpers.WordSampling.clone_maximal",
+        "FleetHelpers.WordSampling.clone_addition",
+        "FleetHelpers.WordSampling.thirteen_extension",
+        "FleetHelpers.WordSampling.thirteen_replacement",
+        "FleetHelpers.WordSampling.clone_orientation_cut"
+      ]
+    },
+    {
+      "name": "HoleSensitiveCloning",
+      "blob": "a6f3749fd27adf928b887c732020f86105d9164b",
+      "imports_in_run": [
+        "WordCloning"
+      ],
+      "audit": [
+        "FleetHelpers.WordSampling.subscore_linear",
+        "FleetHelpers.WordSampling.subscore_hole_adjusted",
+        "FleetHelpers.WordSampling.hole_adjusted_upper",
+        "FleetHelpers.WordSampling.hole_adjusted_attainment",
+        "FleetHelpers.WordSampling.hole_adjusted_replacement",
+        "FleetHelpers.WordSampling.hole_adjusted_orientation_cut"
+      ]
+    },
+    {
+      "name": "LexicographicCloning",
+      "blob": "337e577fd944a141aab864da2b9759298bd837ad",
+      "imports_in_run": [
+        "HoleSensitiveCloning"
+      ],
+      "audit": [
+        "FleetHelpers.LexicographicCloning.bounded_maximum",
+        "FleetHelpers.LexicographicCloning.pair_clone_difference",
+        "FleetHelpers.LexicographicCloning.arc_difference_bound",
+        "FleetHelpers.LexicographicCloning.maximal_arc_clone",
+        "FleetHelpers.LexicographicCloning.orientation_cut"
+      ]
+    },
+    {
+      "name": "MixedSquareArithmetic",
+      "blob": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.MixedSquareArithmetic.selected_nonnegative",
+        "FleetHelpers.MixedSquareArithmetic.three_face_charge",
+        "FleetHelpers.MixedSquareArithmetic.square_charge",
+        "FleetHelpers.MixedSquareArithmetic.stationary_charge",
+        "FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight"
+      ]
+    },
+    {
+      "name": "IntegerBoxCertificate",
+      "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+      "imports_in_run": [
+        "WordSampling"
+      ],
+      "audit": [
+        "FleetHelpers.IntegerBoxCertificate.weighted_sum",
+        "FleetHelpers.IntegerBoxCertificate.excludes"
+      ]
+    },
+    {
+      "name": "TwelveRowHistograms",
+      "blob": "d24e1ba9508a061fadd72e9288b0995e29acb6b7",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.TwelveRowHistograms.six_large_rows",
+        "FleetHelpers.TwelveRowHistograms.low_degree_facet",
+        "FleetHelpers.TwelveRowHistograms.total_arc_bounds",
+        "FleetHelpers.TwelveRowHistograms.few_low_rows",
+        "FleetHelpers.TwelveRowHistograms.low_rows_not_two"
+      ]
+    },
+    {
+      "name": "TwelveRowIndegree",
+      "blob": "104de1a301ec42b3ce3c5b8b302d87e0394ef257",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.TwelveRowIndegree.minimumIndegree",
+        "FleetHelpers.TwelveRowIndegree.weightedZeroThree",
+        "FleetHelpers.TwelveRowIndegree.weightedOneThree",
+        "FleetHelpers.TwelveRowIndegree.weightedIsolateThree",
+        "FleetHelpers.TwelveRowIndegree.weightedTwoRow",
+        "FleetHelpers.TwelveRowIndegree.fourSupported",
+        "FleetHelpers.TwelveRowIndegree.noFourRowArcBudget"
+      ]
+    },
+    {
+      "name": "TwelveRowPrices",
+      "blob": "03dd26042107052ab31e438bf13bf9933b2d8619",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.TwelveRowPrices.localPrice",
+        "FleetHelpers.TwelveRowPrices.totalPrice",
+        "FleetHelpers.TwelveRowPrices.noHistogramB"
+      ]
+    },
+    {
+      "name": "SixHoleDeletion",
+      "blob": "288d354caed00fc173417b4c9024295e62cb2b5e",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.SixHoleDeletion.orderElevenTilt",
+        "FleetHelpers.SixHoleDeletion.orderTwelveTilt",
+        "FleetHelpers.SixHoleDeletion.tightPair",
+        "FleetHelpers.SixHoleDeletion.tightTriple",
+        "FleetHelpers.SixHoleDeletion.tightCounts",
+        "FleetHelpers.SixHoleDeletion.atMostOneShared",
+        "FleetHelpers.SixHoleDeletion.projectedDegrees",
+        "FleetHelpers.SixHoleDeletion.projectedPair",
+        "FleetHelpers.SixHoleDeletion.outsiderTen",
+        "FleetHelpers.SixHoleDeletion.outsiderDegree"
+      ]
+    },
+    {
+      "name": "SignedTenSixtySix",
+      "blob": "d1aaa31ead7269c546ced42fa2e4a3845df0cc62",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.SignedTenSixtySix.tenPointScore",
+        "FleetHelpers.SignedTenSixtySix.ninePointRootOfFortySeven",
+        "FleetHelpers.SignedTenSixtySix.oneHoleRootAlternative",
+        "FleetHelpers.SignedTenSixtySix.oneHoleTwoLargeRoots",
+        "FleetHelpers.SignedTenSixtySix.elevenPointScore",
+        "FleetHelpers.SignedTenSixtySix.twelvePointScore",
+        "FleetHelpers.SignedTenSixtySix.thirteenPointScore",
+        "FleetHelpers.SignedTenSixtySix.fourteenPointScore",
+        "FleetHelpers.SignedTenSixtySix.fifteenPointScore",
+        "FleetHelpers.SignedTenSixtySix.sixteenPointScore",
+        "FleetHelpers.SignedTenSixtySix.seventeenPointScore",
+        "FleetHelpers.SignedTenSixtySix.eighteenPointScore",
+        "FleetHelpers.SignedTenSixtySix.lowHoleEleven",
+        "FleetHelpers.SignedTenSixtySix.lowHoleTwelve"
+      ]
+    },
+    {
+      "name": "MarkedNinetyFour",
+      "blob": "b6d7b4570c100c64981b67a92fec4b3cbaa6d641",
+      "imports_in_run": [],
+      "audit": [
+        "FleetHelpers.MarkedNinetyFour.linkIdentity",
+        "FleetHelpers.MarkedNinetyFour.unmarkedForkDegree",
+        "FleetHelpers.MarkedNinetyFour.markedForkDegree",
+        "FleetHelpers.MarkedNinetyFour.disjointDegreeRanges",
+        "FleetHelpers.MarkedNinetyFour.uniqueMarkedBit",
+        "FleetHelpers.MarkedNinetyFour.rootOfSixtyFour",
+        "FleetHelpers.MarkedNinetyFour.rootOfSixtyFive",
+        "FleetHelpers.MarkedNinetyFour.ninePointRoot",
+        "FleetHelpers.MarkedNinetyFour.newForks"
+      ]
+    },
+    {
+      "name": "TerminalFiveHoleMatrix",
+      "blob": "61d8953db58e5d1609cd5c2551071ad6b087e304",
+      "imports_in_run": [
+        "IntegerBoxCertificate"
+      ],
+      "audit": [
+        "FleetHelpers.TerminalFiveHoleMatrix.checkedLower",
+        "FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment"
+      ]
+    },
+    {
+      "name": "TerminalFiveHole7758",
+      "blob": "39e96536fbcf94609784d5cf7b4ad5f6d4493340",
+      "imports_in_run": [
+        "TerminalFiveHoleMatrix"
+      ],
+      "audit": [
+        "FleetHelpers.TerminalFiveHole7758.strictCertificate",
+        "FleetHelpers.TerminalFiveHole7758.impossible"
+      ]
+    },
+    {
+      "name": "TerminalFiveHole8952",
+      "blob": "815517af9ae3f12f83e860f7370310432f6df0c8",
+      "imports_in_run": [
+        "TerminalFiveHoleMatrix"
+      ],
+      "audit": [
+        "FleetHelpers.TerminalFiveHole8952.strictCertificate",
+        "FleetHelpers.TerminalFiveHole8952.impossible"
+      ]
+    }
+  ]
+}
