@@ -23,8 +23,8 @@ theorem local_counting {k M P : ℕ} (hk : 3 ≤ k) (hp : (P + 1).Prime)
       (1 ≤ b + j*d ∧ b+j*d ≤ M) ∧ χ (b+j*d) = χ b := by
   classical
   let N := P+1
-  haveI : NeZero N := ⟨by dsimp [N]; omega⟩
-  haveI : Fact N.Prime := ⟨hp⟩
+  have : NeZero N := ⟨by dsimp [N]; omega⟩
+  have : Fact N.Prime := ⟨hp⟩
   let u : ZMod N → ℝ := localField P M χ δ
   let s := uniformityOrder k
   let A := M/4
