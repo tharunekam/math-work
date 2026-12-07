@@ -1,0 +1,10 @@
+# Secants between two positive grids with a repeated column
+
+Each six-root strip consists of two distinct positive three-entry columns on a common additive grid. The exact seeds here come from all heights up to 9,500 and from global-gaps/high-strips.tsv. After dividing each seed by its gcd, the union has 1,707 distinct six-tuples. This computation targets rational points on the full four-equation cubic variety by combining two different grids, without a denominator or coordinate bound on the output.
+
+Take grids P=(A,A,B), Q=(U,V,V), where A,B,U,V denote columns of positive cube roots. Both P and Q solve all four homogeneous cubics for an additive grid. Search for a third point sP+tQ on the joining projective line. This gives three columns (sA+tU, sA+tV, sB+tV). Equality of the adjacent cube shifts across rows is linear in (s,t) after cancellation of the common factor 3st. Up to row-wise constants, the first shift uses the two coefficient columns A²(V−U) and A(V²−U²), the second uses (B²−A²)V and (B−A)V². Every expression is taken entry by entry. Subtract row zero from each of the other rows in each pair, giving a 4×2 system. A nontrivial (s,t) exists only if all its two-row determinants vanish. The program tests every minor modulo 1009 and then computes the exact integer rank on every survivor. Rank one gives its unique projective ratio; if rank zero, all ratios work and at most 36 positive integer choices can create accidental equalities of nine distinct linear forms. All surviving constructions are subject to the exact cube, positivity, distinctness and line-sum checks.
+
+All four column orientation choices and all six relative row permutations were examined for every ordered seed pair. The 69,932,376 geometric presentations left 24 modulo the test prime. All 24 failed the exact rank test, so none of these lines supplies a new rational grid. Other positive or signed seeds and other rational curves on the variety remain possible.
+
+    node search.cjs seeds.tsv > replay.json
+    cmp result.json replay.json
