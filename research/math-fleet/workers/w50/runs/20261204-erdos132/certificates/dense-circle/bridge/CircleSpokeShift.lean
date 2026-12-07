@@ -42,10 +42,10 @@ theorem shifted_power {t : ℕ} (ht : 0<t) {g : K} (hg : IsPrimitiveRoot g t)
   rw [shift,norm,pow_add,Erdos132.CyclotomicExceptionalResidues.inverse_offset ht hg a,
     div_eq_mul_inv]
 
-def positiveHits (s : Row) (q : ZMod s.prime × ZMod s.prime) : Finset ℕ :=
+def positiveHits (s : Row) [Fact s.prime.Prime] (q : ZMod s.prime × ZMod s.prime) : Finset ℕ :=
   (List.range s.order).toFinset.filter fun j => (oldCodes s).contains (square q (root s j)).val
 
-theorem hits_card (s : Row) (q : ZMod s.prime × ZMod s.prime) :
+theorem hits_card (s : Row) [Fact s.prime.Prime] (q : ZMod s.prime × ZMod s.prime) :
     (positiveHits s q).card = fieldHits s q.1 q.2 := by
   simpa [positiveHits,fieldHits,square] using
     ((List.nodup_range (n:=s.order)).card_eq_countP
