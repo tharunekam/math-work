@@ -1,0 +1,47 @@
+name: Count physical crossing progressions for every residual pair of 21-point halves
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/math-fleet/w382']
+    paths:
+      - 'research/math-fleet/workers/w382/boundary/mutual21/*.lean'
+      - 'research/math-fleet/workers/w382/boundary/mutual21/check.py'
+      - 'research/math-fleet/workers/w382/boundary/mutual21/replay.mjs'
+      - '.github/workflows/w382-mutual21-multiplicity.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary/mutual21
+            research/math-fleet/workers/w382/boundary/matrix/central-compatibility
+            research/math-fleet/workers/w382/census/sparse-midpoint
+      - name: Replay all 4,433 physical pairs
+        run: node research/math-fleet/workers/w382/boundary/mutual21/replay.mjs
+      - name: Verify the native Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/$release" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release"
+          cd "$RUNNER_TEMP"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $release" | sha256sum --check
+          tar --zstd -xf "$release"
+          rm "$release"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit every range
+        run: python3 research/math-fleet/workers/w382/boundary/mutual21/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mutual21-original-${{ github.sha }}
+          path: |
+            research/math-fleet/workers/w382/boundary/mutual21/receipt/
+            ${{ runner.temp }}/mutual21-multiplicity/*.olean
+          if-no-files-found: warn
