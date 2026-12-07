@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 namespace W9061591.WilsonQuadrature
 open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
+noncomputable section
 open MeasureTheory Set Filter
 open scoped Topology Pointwise BigOperators
 
@@ -43,8 +44,9 @@ theorem flat_norm {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ)
   have prod : ((↑(C.period p*C.denominator N) : ℕ) : ℤ) =
       ((C.period p).val : ℤ)*(C.denominator N).val := by norm_cast
   rw [prod] at hh
-  have lo : -((C.period p).val : ℤ)*(C.denominator N).val ≤ (x ij.1 ij.2).valMinAbs := by nlinarith [Int.natCast_nonneg ((C.period p).val*(C.denominator N).val)]
-  have hi : (x ij.1 ij.2).valMinAbs ≤ ((C.period p).val : ℤ)*(C.denominator N).val := by nlinarith [Int.natCast_nonneg ((C.period p).val*(C.denominator N).val)]
+  have hn : (0 : ℤ) ≤ ((C.period p).val : ℤ)*(C.denominator N).val := by positivity
+  have lo : -((C.period p).val : ℤ)*(C.denominator N).val ≤ (x ij.1 ij.2).valMinAbs := by nlinarith [hh.1,hh.2]
+  have hi : (x ij.1 ij.2).valMinAbs ≤ ((C.period p).val : ℤ)*(C.denominator N).val := by nlinarith [hh.1,hh.2]
   change |((C.denominator N).val : ℝ)⁻¹ * ((x ij.1 ij.2).valMinAbs : ℝ)| ≤ _
   rw [abs_mul,abs_of_pos (inv_pos.mpr hd),← div_eq_inv_mul,div_le_iff₀ hd]
   apply abs_le.mpr
@@ -89,7 +91,7 @@ theorem torus_sum_le {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ) (F : (F
     ∑ x : Fin n → Site (C.period p*C.denominator N), F (flat C N p x) ≤
       ∑' x : ↑(ballBox (C.period p) n ∩ scaledGrid (Flat n) (C.denominator N).val), F x := by
   classical
-  let T := ↑(ballBox (C.period p) n ∩ scaledGrid (Flat n) (C.denominator N).val)
+  let T := ↥(ballBox (C.period p) n ∩ scaledGrid (Flat n) (C.denominator N).val)
   letI : Fintype T := (grid_finite Metric.isBounded_closedBall (C.denominator N).val).fintype
   let e : (Fin n → Site (C.period p*C.denominator N)) ↪ T :=
     ⟨fun x => ⟨flat C N p x,flat_mem C N p n x⟩,fun _ _ eq => flat_injective C N p n (congrArg Subtype.val eq)⟩
@@ -98,4 +100,5 @@ theorem torus_sum_le {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ) (F : (F
     _ = (Finset.univ.map e).sum (fun x => F x.val) := by rw [Finset.sum_map]; rfl
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun x _ _ => positive _)
 
+end
 end W9061591.WilsonQuadrature
