@@ -31,11 +31,11 @@ theorem fastContains (p : Nat → Bool) (xs : List Nat) :
     cases h : p x with
     | false =>
       have nk : ¬ xs.length+1 < pickCount p xs := by omega
-      simp only [pickMask, pickCount, h, Bool.false_eq_true, if_false, Nat.zero_add, fastChoices, nk]
+      simp only [pickMask, pickCount, h, Bool.false_eq_true, ite_false, Nat.zero_add, fastChoices, nk]
       exact List.mem_append.mpr (Or.inl ih)
     | true =>
       have nk : ¬ xs.length+1 < (pickCount p xs).succ := by omega
-      simp only [pickMask, pickCount, h, if_true, Nat.one_add, fastChoices, nk, if_false]
+      simp only [pickMask, pickCount, h, ite_true, Nat.one_add, fastChoices, nk, ite_false]
       apply List.mem_append.mpr
       exact Or.inr (List.mem_map.mpr ⟨_, ih, rfl⟩)
 
@@ -76,8 +76,12 @@ theorem sevenLinkCap {g k e m : Nat} (edges : e ≤ 7) (omissions : m ≤ 10)
   exfalso
   have casesOf : m=0 ∨ m=1 ∨ m=2 := by omega
   have mm : m ∈ [0,1,2] := by simpa using casesOf
-  have cg := everyMem (everyMem sevenEnvelopes mm) selected
+  have env : checkEnvelope five 10 7 2 m true = true :=
+    everyMem (p := fun j => checkEnvelope five 10 7 2 j true) sevenEnvelopes mm
+  unfold checkEnvelope at env
+  have cg := everyMem env selected
   have ck := everyMem cg (sizesMember edges (by omega : 2+2*m≤e))
+  unfold testSize at ck
   have no := everyMem ck core
   simp [safe] at no
 
@@ -95,8 +99,10 @@ theorem eightThreshold {g k e m : Nat} (edges : e ≤ 14) (omissions : m ≤ 15)
     · exact eight3
     · exact eight4
     · exact eight5
+  unfold checkEnvelope at allCases
   have cg := everyMem allCases selected
   have ck := everyMem cg (sizesMember edges (by omega : 4+2*m≤e))
+  unfold testSize at ck
   have yes := everyMem ck core
   have shape : ((m=3 ∧ e=10) ∨ (m=4 ∧ e=12)) ∧ recognized g k = true := by
     simpa [passes, safe] using yes
