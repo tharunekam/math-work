@@ -1,0 +1,113 @@
+{
+  "status": "Original numerical forest replay completed; official single-file verdict pending",
+  "source_commit": "2f7b7a076433d5a244ae27724fb5fac7c16fa85b",
+  "weighted_input_commit": "97f26890e8abcf5a453bae7830067e26d2073ad3",
+  "mixed": {
+    "nodes": 369516,
+    "priced": 278368,
+    "positive": 3267,
+    "terminal": 91148,
+    "edges": 369515,
+    "calls": 76251816,
+    "congruences": 4450526,
+    "price_inequalities": 17596647,
+    "subsets_visited": 15007124,
+    "tally": [
+      [
+        58239288,
+        2849268,
+        8910190,
+        5,
+        6253065,
+        8535377
+      ],
+      [
+        58239288,
+        3424645,
+        11683851,
+        5,
+        2904027,
+        4020031
+      ]
+    ]
+  },
+  "original_end": [
+    727682,
+    46351,
+    278368,
+    -1
+  ],
+  "outer": {
+    "zero_groups": 171,
+    "zero_nodes": 3063,
+    "zero_priced": 2351,
+    "zero_terminal": 712,
+    "zero_edges": 3059,
+    "cut_links": 167,
+    "max_group": 24,
+    "small_rows": 29,
+    "small_edges": 33,
+    "calls": 267861,
+    "congruences": 38936,
+    "price_inequalities": 136853,
+    "subsets_visited": 115593,
+    "tally": [
+      207519,
+      6627,
+      29398,
+      0,
+      24317,
+      33773
+    ]
+  },
+  "columns": [
+    "small factor",
+    "exact retained input",
+    "checked divisor",
+    "previous retained exceptions",
+    "gcd fallback",
+    "evaluated fallback gcds"
+  ],
+  "gcd_calls": {
+    "preceding_parent": 26031217,
+    "hinted_parent": 8569150,
+    "hinted_prime47": 4020031
+  },
+  "answers_differing_from_original": 0,
+  "all_parent_classifier_calls": 76519677,
+  "sample": {
+    "scope": "JavaScript V8 only, weighted reconstruction after small-prime checks",
+    "size": 160000,
+    "seed": 149005,
+    "true": 124644,
+    "times_ms": [
+      {
+        "prior": 584,
+        "parent": 208,
+        "child": 111
+      },
+      {
+        "parent": 206,
+        "child": 111,
+        "prior": 559
+      },
+      {
+        "child": 111,
+        "prior": 557,
+        "parent": 212
+      }
+    ]
+  },
+  "review": "The let-bound hint reduces under simp only. Bool.and_eq_true and Bool.or_eq_true expose the same q in both branches. A positive fast answer supplies 1 < d, d < q and q % d = 0 directly to the established compositeDivisor. The fallback is the original general proper-gcd proof. Numerical retention proves no primality assertion.",
+  "signed_parent_reduction": {
+    "sequence": 50488,
+    "git_blob": "a85f570615805b4f734d39b1c2969d3d8f81d114"
+  },
+  "credits": [
+    "TheBarLab registered recurrence",
+    "Julian Ibarz original zero-three checker",
+    "W43/W36 search",
+    "W114 original price and successor streams",
+    "W406 typed certificate and divisor hints"
+  ]
+}
