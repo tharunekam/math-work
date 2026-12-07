@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-07T22:54:53Z",
+  "updated_at": "2026-12-07T23:00:57Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -3189,6 +3189,14 @@
         "horizon": "prime cutoff tY at any fixed t>1",
         "TVandKLLimit": "H^2 times either cost tends to 0.5*log(t)^2 for 1<t<=2 and pi^2/12 - Li_2(1/t) for t>=2",
         "finiteChecks": 7
+      },
+      "thirdOrderFullKL": {
+        "directory": "research-notes/attained-cusp-optimal-full-product/third-order-kl/",
+        "tree": "d177aa4066177e0528030bf07085691ec64da343",
+        "coefficientOfInverseLogCubed": "-7*zeta(3)/3",
+        "marginalProjectionGain": "zeta(3)/H^3",
+        "exactMasks": 61440,
+        "rootVerdict": null
       }
     }
   },
@@ -3292,7 +3300,20 @@
       "uniformComparison": "d_product(K) <= d_atomic(K) <= 2 d_product(K) + o(1)",
       "productEventChecks": 63155,
       "maskChecks": 32768,
-      "originalVerdict": null
+      "originalVerdict": null,
+      "kernelRequest": {
+        "request": {
+          "mode": "lemma",
+          "target": "Erdos50.erdos_50",
+          "source": "IndependentMaskMass.lean",
+          "sha256": "98abe96dbdd7df536c71c4082241eb52c75eda3f18f628359f702936df6ef5ea",
+          "goal": "IndependentMaskMassExpected.lean",
+          "goal_sha256": "3196c2afed4e841c8d30cc2c3cc978c94fa61e93173da17ba18bf2a66b3f2413",
+          "declaration": "MathFleet.W28.IndependentMasks.independent_set_modal_mass",
+          "universe_count": 0
+        },
+        "status": "auxiliary submitted for kernel verification"
+      }
     },
     "spatialHistogram": {
       "directory": "research-notes/spatial-euler-histogram-and-fixed-block-upper/",
