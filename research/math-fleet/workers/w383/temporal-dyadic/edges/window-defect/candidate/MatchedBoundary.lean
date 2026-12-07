@@ -36,7 +36,7 @@ private theorem captured (j w : Nat) (hj : j<53562)
   funext s
   change col (j+1) (rel s)=word w s
   rw [sample_eq _ _ (by omega),show ((j+1:Nat):Int)-1=(j:Int) by omega]
-  have readn (r : Nat) : read r (j:Int)=r.testBit j := by simp [read]
+  have readn (r : Nat) : read r (j:Int)=r.testBit j := by simp [Rule30Packed.read]
   rw [readn]
   have z:=table ⟨rel s,Nat.mod_lt _ (by decide)⟩
   have phase : (71609+rel s)%16=s%16 := by unfold rel; omega
@@ -53,7 +53,7 @@ private theorem outer : settled 0=word 0 := by
   funext s
   change col 0 (rel s)=word 0 s
   rw [sample_eq _ _ (by decide)]
-  simp [read,word]
+  simp [Rule30Packed.read,word]
 
 private theorem boundary_table : ∀ t : Fin 16,
     ((mask 1 (word 0) t.val ^^ (mask 1 (word 65535) t.val ^^ mask 2 (word 65535) t.val)) ^^
