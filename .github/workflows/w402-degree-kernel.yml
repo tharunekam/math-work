@@ -1,0 +1,67 @@
+name: Check capacity and parallel row populations in the bounded graph proof
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-degree-kernel.yml'
+      - 'research/math-fleet/workers/w402/checker/degree-kernel/**'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/checker/degree-kernel/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: bd048dda487a460673ef25d2c512f5e4cc3df43f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/unseeded-pair/memo/degree/PackedDegrees.lean
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/row-population/RowPopulation.lean
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/parallel-degrees/ParallelDegrees.lean
+            /research/math-fleet/workers/w402/protected/replay-heartbeat.py
+            /research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1333.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: planner
+          ref: 3e5e7994927b4c56a7d32c753ab4933b69900d0c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+      - name: Replay the current lease through the original Python planner
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py evidence/research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1333.json planner/tools/agent_claims.py result/heartbeat
+      - name: Verify and unpack stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          curl -fsSL --retry 2 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o lean.tar.zst
+          printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' lean.tar.zst | sha256sum --check
+          test "$(wc -c < lean.tar.zst)" -eq 570405234
+          tar --zstd --exclude='*.a' --exclude='*.ilean' --exclude='*/src/*' -xf lean.tar.zst
+          "$PWD/lean-4.33.1-linux/bin/lean" --version | tee result/lean-version.txt
+          echo "W402_LEAN=$PWD/lean-4.33.1-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Compile the generic lemmas and compare the four 510-board kernel checks
+        run: python3 -I harness/research/math-fleet/workers/w402/checker/degree-kernel/kernel.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-row-degree-original-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30

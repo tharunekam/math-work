@@ -1,0 +1,109 @@
+{
+  "source": "bd048dda487a460673ef25d2c512f5e4cc3df43f",
+  "main": "3e5e7994927b4c56a7d32c753ab4933b69900d0c",
+  "official_planner": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+  "registered_source_sha256": "c2643478ed6a323ff78062a718563802882a4ae20701a5f741f8515b50395f16",
+  "release": {
+    "name": "lean-4.33.1-linux.tar.zst",
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "digest": "sha256:890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "size": 570405234
+  },
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "sample_graphs": 510,
+  "sample_total": 2857541,
+  "rows": [
+    {
+      "module": "PackedDegrees",
+      "path": "unseeded-pair/memo/degree/PackedDegrees.lean",
+      "from": "evidence",
+      "sha256": "ebc4fcf9faf102415be635fe8c61cf6880fab471ed3d7640b947bca0e4b5e6fe",
+      "deps": [],
+      "exports": [
+        "W402.PackedDegrees.low24_correct",
+        "W402.PackedDegrees.low24_cut",
+        "W402.PackedDegrees.countBelow_correct"
+      ]
+    },
+    {
+      "module": "RowPopulation",
+      "path": "unseeded-pair/memo/positive-subgraphs/row-population/RowPopulation.lean",
+      "from": "evidence",
+      "sha256": "91421cf948b66d3663dbcee844fdf74e210b31b8da87aee9791c0aab496db23e",
+      "deps": [],
+      "exports": [
+        "W402.RowPopulation.bounded_eq"
+      ]
+    },
+    {
+      "module": "ParallelDegrees",
+      "path": "unseeded-pair/memo/positive-subgraphs/parallel-degrees/ParallelDegrees.lean",
+      "from": "evidence",
+      "sha256": "095b514a59fee059e08f529366e02fcdceb45e3835e73e28e128a234c3884e1d",
+      "deps": [],
+      "exports": [
+        "W402.ParallelDegrees.counts_slot"
+      ]
+    },
+    {
+      "module": "DegreeBoards",
+      "path": "checker/degree-kernel/DegreeBoards.lean",
+      "from": "harness",
+      "sha256": "403f08f60fe07dde1ce0f2df61950c69a5db1c2bbbd0678e129fb5c8e672baab",
+      "deps": [],
+      "exports": []
+    },
+    {
+      "module": "Direct",
+      "path": "checker/degree-kernel/Direct.lean",
+      "from": "harness",
+      "sha256": "d978e53b221121a7a7c2185034b467766b8e4f7b313e3df58f2d79b3c847283f",
+      "deps": [
+        "DegreeBoards",
+        "PackedDegrees"
+      ],
+      "exports": [
+        "W402.BoardSample.Direct.measured"
+      ]
+    },
+    {
+      "module": "Bytes",
+      "path": "checker/degree-kernel/Bytes.lean",
+      "from": "harness",
+      "sha256": "cdb9dbb0f750284d53ebce5f1b649a92b556f2e02b5f90ec80dbc131b23475df",
+      "deps": [
+        "DegreeBoards",
+        "PackedDegrees"
+      ],
+      "exports": [
+        "W402.BoardSample.Bytes.measured"
+      ]
+    },
+    {
+      "module": "Six",
+      "path": "checker/degree-kernel/Six.lean",
+      "from": "harness",
+      "sha256": "580689006ba52fec38c6c89c4f72208d353640b97c5cf233b173572fff618d0b",
+      "deps": [
+        "DegreeBoards",
+        "RowPopulation"
+      ],
+      "exports": [
+        "W402.BoardSample.Six.measured"
+      ]
+    },
+    {
+      "module": "Columns",
+      "path": "checker/degree-kernel/Columns.lean",
+      "from": "harness",
+      "sha256": "f90fee84798c311c26197172f97a9915627af5b483e20b01169461eef5c21bec",
+      "deps": [
+        "DegreeBoards",
+        "ParallelDegrees"
+      ],
+      "exports": [
+        "W402.BoardSample.Columns.measured"
+      ]
+    }
+  ]
+}
