@@ -9,12 +9,13 @@ def liftedBlock (b : Fin 45) : ℕ :=
       (List.range 253).countP (fun t => baseHit k (16*b.val+j) || extraHit t)).sum).sum
 
 private theorem weighted_count {α : Type*} (xs : List α) (hit : α → Bool) :
-    (xs.map (fun k => if hit k then 253 else 33)).sum =
+    (xs.map (fun k => (List.range 253).countP (fun t => hit k || extraHit t))).sum =
       220 * xs.countP hit + 33 * xs.length := by
   induction xs with
   | nil => simp
   | cons k xs ih =>
-    cases h : hit k <;> simp [List.countP_cons, h, ih] <;> omega
+    rw [List.map_cons, List.sum_cons, ih, lift_multiplicity]
+    cases h : hit k <;> simp [List.countP_cons, h] <;> omega
 
 private theorem sum_linear {α : Type*} (xs : List α) (f : α → ℕ) (a c : ℕ) :
     (xs.map (fun x => a * f x + c)).sum = a * (xs.map f).sum + c * xs.length := by
@@ -30,18 +31,28 @@ private theorem fold_map_sum {α : Type*} (xs : List α) (f : α → ℕ) (z : �
   | nil => simp
   | cons x xs ih => simp [ih, Nat.add_assoc]
 
+private theorem lift_generic {α β : Type*} (js : List α) (ks : List β) (good : α → β → Bool) :
+    (js.map (fun j => (ks.map (fun k => (List.range 253).countP
+      (fun t => good j k || extraHit t))).sum)).sum =
+    220 * js.foldl (fun n j => n + ks.countP (good j)) 0 + 33 * ks.length * js.length := by
+  have he : js.map (fun j => (ks.map (fun k => (List.range 253).countP
+      (fun t => good j k || extraHit t))).sum) =
+      js.map (fun j => 220 * ks.countP (good j) + 33 * ks.length) :=
+    List.map_congr_left (fun j _ => weighted_count ks (good j))
+  rw [he, sum_linear, fold_map_sum, Nat.zero_add]
+
 theorem liftedBlock_eval (b : Fin 45) :
     liftedBlock b = 220 * blockCount b + 33 * 720 * 16 := by
-  unfold liftedBlock blockCount
-  simp_rw [lift_multiplicity, weighted_count]
-  rw [fold_map_sum]
-  simp only [List.length_range, Nat.zero_add]
-  rw [sum_linear, List.length_range]
+  simpa only [List.length_range] using
+    lift_generic (List.range 16) (List.range 720) (fun j k => baseHit k (16*b.val+j))
 
 /-- An exact count of covered coordinates before the disjoint horizontal CRT lift. -/
 theorem disjoint_lift_count : (∑ b : Fin 45, liftedBlock b) = 87721920 := by
-  simp_rw [liftedBlock_eval]
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, base_count_exact]
-  norm_num
+  calc
+    (∑ b : Fin 45, liftedBlock b) = ∑ b : Fin 45, (220 * blockCount b + 33 * 720 * 16) :=
+      Finset.sum_congr rfl (fun b _ => liftedBlock_eval b)
+    _ = 87721920 := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, base_count_exact]
+      norm_num
 
 end Erdos203Work.PeriodicDiagonal
