@@ -1,20 +1,26 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
-function verifyExcludedCore(raw, proof) {
-  const fixed = new Set(proof.fixed_columns_present);
-  const target = proof.minimum_additional_columns, seen = new Set();
-  if(fixed.size!==proof.fixed_columns_present.length || proof.target_total!==fixed.size+target) {
-    throw Error('invalid declared bound');
-  }
+import {pathToFileURL} from 'node:url';
+
+export function physicalIncidence(raw) {
   const pairs = raw.trim().split('\n').map(line=>line.split(/\s+/).slice(0,2).map(BigInt));
   const cols = [];
   for(let d=1;3*d<90;d++)for(let a=0;a+3*d<90;a++)if(a+d<45&&45<=a+2*d)
     cols.push([(1n<<BigInt(a))|(1n<<BigInt(a+d)),(1n<<BigInt(89-a-2*d))|(1n<<BigInt(89-a-3*d))]);
-  if(cols.length!==337 || pairs.length!==4433 || [...fixed].some(c=>!Number.isInteger(c)||c<0||c>=337)) {
+  if(cols.length!==337 || pairs.length!==4433) {
     throw Error('invalid matrix size or index');
   }
-  const incidence=pairs.map(([l,r])=>cols.flatMap(([a,b],c)=>(l&a)===a&&(r&b)===b?[c]:[]));
+  return pairs.map(([l,r])=>cols.flatMap(([a,b],c)=>(l&a)===a&&(r&b)===b?[c]:[]));
+}
+
+export function verifyWithIncidence(incidence, proof) {
+  const fixed = new Set(proof.fixed_columns_present);
+  if([...fixed].some(c=>!Number.isInteger(c)||c<0||c>=337))throw Error('fixed index');
+  const target = proof.minimum_additional_columns, seen = new Set();
+  if(fixed.size!==proof.fixed_columns_present.length || proof.target_total!==fixed.size+target) {
+    throw Error('invalid declared bound');
+  }
   let leaves=0, least=null;
   function walk(path) {
     const key = path.map(([c,v])=>c+':'+v).join(','), node=proof.tree[key];
@@ -48,6 +54,8 @@ function verifyExcludedCore(raw, proof) {
     conditional_on_all_fixed_columns:true,nodes:seen.size,leaves,least_integer_excess:String(least)};
 }
 
-const raw=readFileSync(process.argv[2]), proof=JSON.parse(readFileSync(process.argv[3],'utf8'));
-if(createHash('sha256').update(raw).digest('hex')!==proof.physical_data_sha256)throw Error('domain digest');
-console.log(JSON.stringify(verifyExcludedCore(raw.toString('utf8'),proof)));
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const raw=readFileSync(process.argv[2]), proof=JSON.parse(readFileSync(process.argv[3],'utf8'));
+  if(createHash('sha256').update(raw).digest('hex')!==proof.physical_data_sha256)throw Error('domain digest');
+  console.log(JSON.stringify(verifyWithIncidence(physicalIncidence(raw.toString('utf8')),proof)));
+}
