@@ -1,0 +1,1 @@
+E=ellinit([-2304,-59231305728]);P=[35878224,214904943360];A=factor(234110052222659001103391);print(["division",A]);for(i=1,matsize(A)[1],q=A[i,1];F=ellinit([E.a4,E.a6]*Mod(1,q));S=[Mod(P[1],q),Mod(P[2],q)];print([q,isprime(q),ellisoncurve(F,S),ellorder(F,S),ellcard(F),factor(ellcard(F))]))

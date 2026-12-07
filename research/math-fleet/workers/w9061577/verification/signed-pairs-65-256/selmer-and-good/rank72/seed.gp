@@ -1,0 +1,1 @@
+E=ellinit([-186624,-43179621875712]);P=[322904016,5802433470720];print(["on-curve",ellisoncurve(E,P),"order",ellorder(E,P)]);R=ellrank(E,0,[P]);print(["rank",R]);if(#R[4],print(["saturation",ellsaturation(E,R[4],100)]))

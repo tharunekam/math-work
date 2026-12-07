@@ -1,0 +1,1 @@
+E=ellinit([-9,-14460768]);P=[2242389,3357889740];R=ellmul(E,P,54);print(["54P",valuation(R[1],3),valuation(R[2],3)]);for(k=1,53,if(k%3,R=ellmul(E,P,k);if(if(k%2,valuation(R[2],3)!=2,valuation(R[1],3)!=0),error(k));print([k,valuation(R[1],3),valuation(R[2],3)])));q=15973289;print(["good",isprime(q),ellorder(ellinit([Mod(-9,q),Mod(-14460768,q)]),P*Mod(1,q)),elltors(E)])
