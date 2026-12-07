@@ -2,6 +2,7 @@ module
 prelude
 public import Init.Data.List.Lemmas
 public import Init.Data.List.Perm
+public import Init.Data.List.Pairwise
 public import Init.ByCases
 import Lean.Elab.Tactic.Omega
 
