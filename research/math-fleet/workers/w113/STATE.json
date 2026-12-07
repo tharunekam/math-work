@@ -1033,10 +1033,12 @@
       "observed_signed_receipts": [
         36119,
         36120,
-        36123
+        36123,
+        59222,
+        59223
       ],
-      "lefttosolve_status": "queued",
-      "last_browser_check_utc": "2026-12-05T20:06Z"
+      "lefttosolve_status": "Reduction and H1/H2 landed. H3/H4 queued under exact original source hashes.",
+      "last_browser_check_utc": "2026-12-07 10:38:12 UTC"
     },
     "prior_literature": {
       "attributed_statement_comparison": "03593873f26509d37539e1f4ceae80a96ec43010",
@@ -1113,8 +1115,8 @@
   },
   "research_and_delivery_checkpoint": {
     "last_canonical_observation": {
-      "upstream_main": "ee4fe34fb15c40d7b8463989c4b7790999a4e109",
-      "checked_at_utc": "2026-12-07T08:29:03Z",
+      "upstream_main": "e347c55bf77b299044ea0b5e6ca3f6ac4544ba02",
+      "checked_at_utc": "2026-12-07 10:38:12 UTC",
       "signed_lefttosolve_receipts": [
         36119,
         36120,
@@ -1122,25 +1124,64 @@
         36122,
         36123,
         36124,
-        38154
+        38154,
+        59222,
+        59223
       ],
       "next_part": "002",
-      "candidate_blob": "ff7880f0e8bb40f0382e01675fa9de77b3ecf2b9",
-      "required_main_path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean",
-      "required_blob": "8b27b5f96aae0c683950b138ec82bb9fb7c55cd7",
-      "last_result": "Direct canonical Git tree lists the original common parent blob 053241fe29e533a5514c7462bfdb8b9093c7a82e; both signed child-reduction paths are absent. Part 002 is awaiting its exact canonical prerequisite.",
-      "latest_git_tree_readback": {
-        "observed_at": "2026-12-07T09:41:36Z",
-        "canonical_main": "18c6ee5d3d13ea468f5d79e68a5a36081dfb6c4a",
-        "direct_parent": "053241fe29e533a5514c7462bfdb8b9093c7a82e",
-        "target_child_present": false,
-        "light_root_child_present": false
-      },
-      "signed_receipt_readback": {
-        "seq": 38154,
-        "observed_at": "2026-12-07T09:41:36Z",
-        "state": "queued",
-        "url": "https://lefttosolve.com/r/38154"
+      "registration_commit": "ff7880f0e8bb40f0382e01675fa9de77b3ecf2b9",
+      "required_main_path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean",
+      "required_blob": "5faaf8931f07309f938fdb2b4502770e2bfb41fe",
+      "last_result": "Six original signed files landed. All five heavy-case sources now have signed filings. The separate light part 001 is still queued. Its light reduction is the actual part 002 prerequisite specified by the registered index.",
+      "canonical_and_signed_readback": {
+        "observed_utc": "2026-12-07 10:38:12 UTC",
+        "upstream_main": "e347c55bf77b299044ea0b5e6ca3f6ac4544ba02",
+        "landed_commit": "14aa6c8578db4df935597e2ab40ffd789c559cdc",
+        "landed_signed_intake": [
+          36119,
+          36120,
+          36121,
+          36122,
+          36123,
+          36124
+        ],
+        "heavy_reduction_blob": "8b27b5f96aae0c683950b138ec82bb9fb7c55cd7",
+        "heavy_receipts": [
+          {
+            "entryHash": "c625d26532d5b7b4a516ca7e5a213244035a155cb26bfd977e2a7cf807f86961",
+            "git": "399a87a7ac10fe11f5ef56341f7634fda8808ccb",
+            "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean",
+            "seq": 59222,
+            "sha256": "bbe928747c57fe3cf5b59e784559a4e7f093f56230a7de39684a2b0b67a76693",
+            "state": "queued"
+          },
+          {
+            "entryHash": "86185880823b60a10cb7e717093c2fd61ce1bd90ff04bcfcc8247f1c7e30517d",
+            "git": "e8ed89dd10b74c1bbed840a75b3b5f5674d58ad4",
+            "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean",
+            "seq": 59223,
+            "sha256": "01022def8c9b2fd94dd94e7982d1789b13b5c47939714845567e216007031b2c",
+            "state": "queued"
+          }
+        ],
+        "heavy_submit_id": "a2aee2913b5be12bf795bedf",
+        "heavy_received_utc": "2026-12-07T10:23:58.604Z",
+        "readback": "Connected Brave displayed the six landed states and the two new unfiltered earliest entries. The new manifest matches the Git blobs and SHA-256 digests of the registered original H3 and H4 sources. Both heavy children were still absent on the pinned upstream main.",
+        "light_part_001": {
+          "receipt": 38154,
+          "state": "queued",
+          "source_blob": "5faaf8931f07309f938fdb2b4502770e2bfb41fe",
+          "source_main_path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean",
+          "present_on_pinned_main": false
+        },
+        "light_part_002": {
+          "registration_commit": "ff7880f0e8bb40f0382e01675fa9de77b3ecf2b9",
+          "requires": [
+            "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean"
+          ],
+          "published": false,
+          "authority": "release/early-dependency/part-002-index.json"
+        }
       }
     },
     "finite_degree": {
@@ -1393,27 +1434,64 @@
         "controls": 1928341
       },
       "hard_24542_complete_price_coverage": {
-        "commit": "29e00771eaed5c30591ba42388d4c0ae51f2ab1b",
-        "representatives": 88,
+        "commit": "4cd307968db6e2a21c84b29eebfa5ac658c85c52",
+        "representatives": 89,
         "total": 94,
-        "physical": 170,
+        "physical": 172,
         "physical_total": 179,
         "whole_owners": 15,
-        "controls": 22513395,
+        "controls": 25256611,
         "unresolved_indices": [
           7,
           45,
           47,
           85,
-          87,
-          90
+          87
         ]
       },
       "distinguished_weights_complete": "c5fd5e8e0dc0cfb2947a9d0f4bd452d95a12fa68",
       "pole_296_strict": "30a60530feb32d1cad394d416a7618088f3a749d",
       "pole_physical_subregions": "0e911a114df2363208356a7d59d994fb89d1d780",
       "pole_297_cell_22": "7f265f5183b172c8961c94a2f01fe1cf69e1b1e7",
-      "regular_vega_ambient_population": "c6ddb2353d30895e26f66ed27ea90d899fa18739"
+      "regular_vega_ambient_population": "c6ddb2353d30895e26f66ed27ea90d899fa18739",
+      "two_positive_capacities_all_supports": {
+        "commit": "c4ab6fac075b0885dd570397eb5a604dc8658514",
+        "templates": [
+          "Vega index three",
+          "disjointness graph on maximal Grötzsch signatures"
+        ],
+        "support_masks_each": 65536,
+        "total_intervals": 3457181,
+        "bound": "1/50",
+        "three_free_sites_bound": "19/1000",
+        "four_free_sites_bound": "39/2000"
+      },
+      "degree_free_homomorphism_faces": {
+        "commit": "8a149f4766c286590eb7e1a67a7246832feb976f",
+        "labelled_vega16_faces": 65420,
+        "outside_both_homomorphism_arguments": 116
+      },
+      "hard_22526_sharp_generator_hulls": {
+        "commit": "5d0529081ab9045d0afb0752b439e18b57b8ca38",
+        "canonical_rays": [
+          1087,
+          1348
+        ],
+        "whole_joins": 2435,
+        "affine_eleven_dimensional_hulls": 34,
+        "controls": 854122
+      },
+      "hard_24543_complete_owners": {
+        "commit": "b98fc609a750eab8bef621bd7ba7aa8be4faa496",
+        "owners": [
+          540,
+          526,
+          1248,
+          2311,
+          2688,
+          1176
+        ]
+      }
     },
     "original_release_progress": {
       "run": 47513623053,
