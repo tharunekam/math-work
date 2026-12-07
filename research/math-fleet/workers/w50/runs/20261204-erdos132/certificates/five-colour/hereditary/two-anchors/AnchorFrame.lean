@@ -2,7 +2,7 @@ module
 prelude
 public import Init.Data.Nat.Basic
 public import Init.Data.List.Lemmas
-public section
+@[expose] public section
 
 namespace Erdos132.FiveColourAnchor
 
