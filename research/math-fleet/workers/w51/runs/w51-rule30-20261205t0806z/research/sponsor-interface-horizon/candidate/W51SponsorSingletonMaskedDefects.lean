@@ -4,7 +4,9 @@ import W51SponsorMaskedPopulation
 single-seed orbit. Under a proposed center period, each geometric time window
 contains an eastern disagreement at a white center tick. The input is the
 checked finite-population deadline, following the masked reconstruction of
-@Hee-San's reduction R2 and Erica Jen's moving-edge argument. -/
+@Hee-San's reduction R2 and Erica Jen's moving-edge argument. The one-window
+bound is also exactly R2's maskedDefect with a=T and b=T+p. This module
+states its geometric-window and ordered-count consequences explicitly. -/
 namespace W51.SponsorSingletonMaskedDefects
 
 open Ruliology.CellularAutomata.Rule30Jen (cell)
