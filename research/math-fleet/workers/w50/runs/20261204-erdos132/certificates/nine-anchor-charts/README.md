@@ -1,0 +1,12 @@
+# Integral coordinates for the nine-site anchored extension search
+
+These 470 rows use the signed projective fields and edge words at `60402208c081ac69d71ceb486335ebe46d3e2677`. The sites and advertised extension profiles are the exact ones at `169337a0250ef4998fe90fb58dfc6676fdadf091`. The model of a quadratic field uses the integral generator β = Sα with β² = Tβ + C. Rational inputs may use β² = 2 with vanishing second coefficient throughout. The images of the two quadratic generators can have either sign. The integer coefficient calculations hold for both.
+
+Every chart coordinate is a pair of elements of ℤ[β], in units of `1/pointDen`. The Gram matrix entries XX, XY, YY use `1/metricDen`. Its integer squared norm is (XX·x² + 2·XY·xy + YY·y²)·distanceMultiplier, with exact output units `1/distDen`. The relation among the three denominators and multiplier is
+`distanceMultiplier⋅pointDen²⋅metricDen=distDen`.
+
+There is one recorded center for each affinely independent triple of old sites. For a selected triple (i,j,h), with center O and arrays U,V, the chart of prospective squared radii a,b,c has the form O+U[a]−U[b]+V[a]−V[c]. Its two squared distance differences from the pins are exactly length[a]−length[b] and length[a]−length[c]. The independent checker verifies the center equalities, each polarized column, every entry of the old distance matrix, and coverage of each sufficiently large subset of old labels by a selected independent triple.
+
+The exact enumeration includes 36,520 circumcentres and 228,306 ordered old-radius trials. The 264,826 raw trials have 165,846 distinct positions outside the core, of which 4,947 realize at most seven combined old and new squared lengths. The input records their precise coordinates, counts at each old length and locations of all singleton missing lengths. These counts and point coordinates agree with the prior exact search. The new checker uses signed integer coefficients exclusively. It needs no division, residue prime, square-root approximation, factorization, or height bound in this enumeration.
+
+Run `node verify_integral_charts.mjs` in this directory. `IntegralAnchor.lean` defines the ordinary Lean predicate for arithmetic soundness of the candidate list and proves how individual circumcentres and old-radius charts inherit its conclusion. The 470 cases and the bridge from the chart to the physical rare-distance conclusion are tracked separately.
