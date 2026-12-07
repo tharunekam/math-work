@@ -14,14 +14,14 @@ Height zero is precisely the pair 01 in spatial order. With b=1, both successors
 
 A permanently black boundary therefore forces its checkerboard to advance eastward at least two sites per nine rows by induction. A permanently white boundary has a stationary eastern white half if that half is empty; otherwise its nearest eastern black advances one site west per row until z+1 is black there permanently. The black-boundary result then applies from z+1. Condrey's Theorems 2 and 3 classify the required western completion for every such prescribed right half and prove that initial nearest-black motion for the white boundary. See https://arxiv.org/html/2609.09431v1 . This note makes no claim of literature priority for the nine-step bound.
 
-## Exact finite-window population constraints
+## Earlier W383 population constraints and independent replay
 
 Let B_z and W_z count black and white times in the same n rows. For all genuine orbits and all windows,
 
 - B_(z+2) ≤ 6 B_z + 6.
 - W_(z+2) ≤ 6 W_z + 7.
 
-The black inequality uses the next six eastern bits; the white inequality uses the next five. In either case let p(s) be its table below, c(s) indicate the requested color at z+2, and c(b) indicate it at the center. Every one-step input has c(s)+p(f(s,b,e)) ≤ 6 c(b)+p(s). Summation telescopes, with endpoint cost at most the table maximum.
+These two unconditional population inequalities are already proved in the worker’s weighted/TwoStepTransfer.lean and weighted/TwoStepBlack.lean. The white slope and offset were also established in weighted/TwoStepSharp.lean, using the prior 155-site cycle family recorded at https://wolframcollatzmahler.com/trove.html. The tables below are independent rechecks. The black driven-run witness gives its additive error with the specified right seed. The black inequality uses the next six eastern bits; the white inequality uses the next five. In either case let p(s) be its table below, c(s) indicate the requested color at z+2, and c(b) indicate it at the center. Every one-step input has c(s)+p(f(s,b,e)) ≤ 6 c(b)+p(s). Summation telescopes, with endpoint cost at most the table maximum.
 
 Black potential, by the same nearest-bit convention (64 states):
 
@@ -43,4 +43,4 @@ The elementary potentials also give a measure-theoretic restriction. Under a tem
 
 ## Verification
 
-`check-eastern-boundary.mjs` enumerates true finite cones (with sufficient right bits), both potential tables for both boundary inputs and both far inputs, and the 155-by-10 temporal-word witness. `EasternBoundary.lean` supplies the all-orbit descent and telescoping statements. Native status is controlled by the separate checker receipt.
+`check-eastern-boundary.mjs` enumerates true finite cones (with sufficient right bits), both potential tables for both boundary inputs and both far inputs, and the 155-by-10 temporal-word witness. `EasternBoundary.lean` supplies the all-orbit descent and the arbitrary-distance eastern checkerboard, while the earlier weighted modules supply the population bounds. Native status is controlled by the separate checker receipt.

@@ -14,3 +14,7 @@ Two genuine periodic configurations determine the leading factors. A space-25, t
 The endpoint terms are attained on the actual distinguished singleton. On [76,79) the center is white on all three rows and the site two west is black on all three. On [0,2) the center is black on both rows and the site two west is white on both. On [42,46) the black counts at z=0 and z−2 are one and three, with zero central rises. These three intervals establish all four endpoint claims, including sharpness of the time-zero endpoint with zero central rises.
 
 Consequently every subsequential pair of empirical black frequencies (p,c), where p is central and c is two west, obeys c/4 ≤ p ≤ (1+c)/2. For the singleton this is a quantitative transfer of color population independent of flip-density measurements. It leaves the value and existence of the central natural density open. The standalone finite checker is separate from the native Lean receipts.
+
+## Earlier same-parity inequalities
+
+The two raw population inequalities in this note were already independently kernel-verified in the worker’s `weighted/TwoStepBlack.lean` and `weighted/TwoStepReverse.lean`. The direct results specific to the present module are the two signed population constraints involving the number of center rises. The older `weighted/TwoStepSharp.lean` also proves the reverse white coefficient and offset optimal.

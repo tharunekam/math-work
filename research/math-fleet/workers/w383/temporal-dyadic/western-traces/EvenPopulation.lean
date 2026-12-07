@@ -53,13 +53,13 @@ theorem black_white_forces_fall (x : Orbit) (law : Law x) (a j : Nat) (z : Int)
   have step (t : Nat) (lt : t<2*j+2) (p : x (a+t) z=true) : x (a+(t+1)) z=true := by
     cases h : x (a+t+1) z with
     | false => exact False.elim (no ⟨t,lt,p,h⟩)
-    | true => simpa only [Nat.add_assoc] using h
+    | true => exact h
   have stayed:=same_without (b:=fun t=>x (a+t) z) (2*j+2) black step
-  have rec (t : Nat) (ht : t≤2*j+2) : viewed x a z t 1=true := by
+  have held (t : Nat) (ht : t≤2*j+2) : viewed x a z t 1=true := by
     change x (a+t) (z+1-1)=true
     rw [show z+1-1=z by omega]
     exact stayed t ht
-  have q:=black_pairs (viewed_back law a z) rec j 0 (by omega)
+  have q:=black_pairs (viewed_back law a z) held j 0 (by omega)
   have opp:=q.2
   change x a (z+1-((2*j+3:Nat):Int))=true at opp
   rw [show z+1-((2*j+3:Nat):Int)=z-((2*j+2:Nat):Int) by omega,white] at opp
@@ -78,16 +78,6 @@ theorem lost_even_black (x : Orbit) (law : Law x) (a n j : Nat) (z : Int) :
   simp only [down,←Nat.add_assoc,one,zero]
   rfl
 
-private theorem forward_mono (P Q : Nat → Bool) (n : Nat)
-    (h : ∀ t, t<n → P t=true → Q t=true) : count P n≤count Q n := by
-  induction n with
-  | zero => exact Nat.le_refl _
-  | succ n ih =>
-    have prev:=ih (fun i hi=>h i (by omega))
-    have next:=h n (by omega)
-    change count P n + (if P n then 1 else 0) ≤ count Q n + (if Q n then 1 else 0)
-    cases p : P n <;> cases q : Q n <;> simp_all
-
 private theorem remainder (P Q : Nat → Bool) (n : Nat) :
     count P n≤count (fun t=>P t && !(Q t)) n+count Q n := by
   induction n with
@@ -96,7 +86,7 @@ private theorem remainder (P Q : Nat → Bool) (n : Nat) :
     change count P n + (if P n then 1 else 0) ≤
       (count (fun t=>P t && !(Q t)) n + (if P n && !(Q n) then 1 else 0))+
       (count Q n + (if Q n then 1 else 0))
-    cases p : P n <;> cases q : Q n <;> simp only [p,q,Bool.not_false,Bool.not_true,
+    cases p : P n <;> cases q : Q n <;> simp only [Bool.not_false,Bool.not_true,
       Bool.false_and,Bool.true_and,↓reduceIte] <;> omega
 
 private theorem extend_count (f : Nat → Bool) (a n : Nat) :
@@ -127,14 +117,14 @@ theorem white_black_alternative (x : Orbit) (law : Law x) (a j : Nat) (z : Int)
   have no:=yes
   have step (t : Nat) (lt : t<2*j+2) (p : x (a+t) z=false) : x (a+(t+1)) z=false := by
     cases h : x (a+t+1) z with
-    | false => simpa only [Nat.add_assoc] using h
+    | false => exact h
     | true => exact False.elim (no ⟨t,lt,p,h⟩)
   have stayed:=same_without (b:=fun t=>x (a+t) z) (2*j+2) white step
-  have rec (t : Nat) (ht : t≤2*j+2) : viewed x a z t 1=false := by
+  have held (t : Nat) (ht : t≤2*j+2) : viewed x a z t 1=false := by
     change x (a+t) (z+1-1)=false
     rw [show z+1-1=z by omega]
     exact stayed t ht
-  have q:=white_pairs (viewed_back law a z) rec (viewed_monotone law stayed) j 0 (by omega)
+  have q:=white_pairs (viewed_back law a z) held (viewed_monotone law stayed) j 0 (by omega)
   have h:=q.2
   change x a (z+1-((2*j+3:Nat):Int))=rise (x (a+2*j) (z+1)) (x (a+(2*j+1)) (z+1)) at h
   rw [show z+1-((2*j+3:Nat):Int)=z-((2*j+2:Nat):Int) by omega,black] at h
@@ -167,10 +157,13 @@ theorem gained_even_black (x : Orbit) (law : Law x) (a n j : Nat) (z : Int) :
           !(x ((a+2*j)+t) (z+1)) && x ((a+2*j)+(t+1)) (z+1))=true
         rw [show (a+2*j)+t=(a+t)+2*j by omega,show (a+2*j)+(t+1)=(a+t)+2*j+1 by omega,w,w1,e,e1]
         rfl
-      contradiction
+      rw [q] at good
+      exact Bool.noConfusion good
   have h:=Rule30WindowSum.forward (fun t=>P t && !(Q t)) (up c) n width (2*j+2) first
   change count (fun t=>P t && !(Q t)) n≤(2*j+2)*count (up c) width at h
   have eastLaw (t : Nat) (cw : c' t=false) (eb : e' t=true) : e' (t+1)=true := by
+    dsimp only [c'] at cw
+    dsimp only [e'] at eb
     change x ((a+2*j)+(t+1)) (z+1)=true
     rw [show a+2*j+(t+1)=a+2*j+t+1 by omega,law,show z+1-1=z by omega,cw,eb]
     rfl
