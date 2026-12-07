@@ -24,6 +24,13 @@ For a true parent, the exact product budget and upper-half Schur inequality impl
 
 for every s,k. Use PositivePrefixSchurCells for the translation T−1 between the actual positive cells and homogeneous Schur indices. Since 3E²−E≥2E² for integer E≥0, the maximum threshold deficit across *all* s is bounded by the summand in the first display. At each finite step the same site-deletion bound holds. The discarded positive-site sets are increasing and their cardinalities are uniformly bounded, so their infinite union is a finite site deletion with the stated simultaneous property. This argument also gives the exact value Σ_k sup_s E_s(k) for the infinite weighted optimization. The estimate ζ(3/2)<3 follows by comparing its tail to the integral from 1 to infinity of t^(−3/2).
 
+
+## What follows already from a single interval
+
+There is a shorter independent proof of the square-root order. Write m=|A∩[1,2rT]|. All unordered triples with repetition give distinct sums in [3,6rT]. Hence m³≤36rT. If more than r cells are occupied then r<6sqrt(T). Delete all sites up to the last violating endpoint; its prefix count is at most 6sqrt(T). Every subsequent prefix already meets its capacity. This argument even gives a somewhat smaller absolute upper constant than summing the preceding pointwise estimates.
+
+The same local packing recovers the threshold decay order. If r+d cells carry ≥k sites, then k³(r+d)³≤36rT. Since 4(r+d)³−27rd²=(r−d/2)²(4r+16d)≥0, we get d²k³≤16T/3. Sharper single-interval B₃ diameter bounds improve this constant. Thus the square-root order and its k^(−3/2) threshold exponent are not new consequences uniquely requiring the Schur argument. The exact whole-profile deletion minimum, the simultaneous threshold-optimal algorithm, and the matching genuine-donor lower construction are the independent finite conclusions here. The earlier all-threshold *joint sum over many separated scales* in ExactUpperHalfSchurCells is a different restriction which the one-interval estimate does not supply.
+
 ## Matching true B₃ examples
 
 Fix any prime q≥17. In base B=3q, take the q sites
