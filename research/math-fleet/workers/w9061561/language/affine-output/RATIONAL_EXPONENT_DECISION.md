@@ -39,6 +39,22 @@ The power identity has a finite exhaustive certificate. Pack the five rows of a 
 
 Six is the least possible universal integer multiplier of \(L\). For \(Q(X)=(740X+52)/9\), the output word is \(8\,2^k\,8\) with \(k\) copies of the digit two. It is accepted exactly for even \(k\), including zero, and \(L=1\). For \(Q(X)=(290780X+5857)/3333\), the leading numerator coefficient is prime to 3333 and \(Q(1)\) is integral. Hence \(Q(10^k)\) is integral exactly when \(4\mid k\), with \(L=4\). At \(k=4j\) its word is \(8(7242)^j9\), accepted precisely when \(j\equiv0,1\pmod3\). Its least period is twelve. The required integer multiplier is divisible by both two and three. The exact verdicts in both examples follow by direct word evaluation through the transient and one full cycle using the proved power identity. The universal index eleven for word relations is also necessary, as \(8(566262)^j9\) fails at \(j=10\) and succeeds at \(j=16\).
 
+## Sharper bounds at index denominators three, eleven and thirty-three
+
+For fixed \(m\), the length-\(L\) quotient cycles after the terminating part are precisely among the repetends of \(h/m\), for \(0\le h\le m\). Use all zeros at \(h=0\) and all nines at \(h=m\). For zero padding this follows by writing the remaining fraction \(r/M=h/m\). For nine padding use \((r+1)/M=h/m\), and the repeating-nine convention at the upper endpoint. At an interior fraction, \(10h/m\) is never integral unless \(m\mid h\), so the ordinary long-division digit coincides with the digit emitted by nine padding. Varying \(h\) includes every rotation. Compute the largest power index \(I\) and the least common multiple \(J\) of the matrix periods for just these \(m+1\) words. The same proof gives period \(JL\) for all \(k\ge w+a+IL\).
+
+For a rational output index \(S\) with coefficient denominators dividing \(q\), use \(Q=T(S)\) with denominator \(M=2q^2\). The following figures hold uniformly in the degree and all coefficients. The width \(w\) is computed from the chosen integer numerator \(2q^2Q\).
+
+| \(q\) | \(m\) | \(L\) | \(I\) | \(J\) | Acceptance period | Valid from |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 9 | 1 | 8 | 2 | 2 | \(w+9\) |
+| 11 | 121 | 22 | 1 | 1 | 22 | \(w+23\) |
+| 33 | 1089 | 22 | 2 | 2 | 44 | \(w+45\) |
+
+For \(m=121\), the identity occurs once and the remaining 121 matrices are idempotent. For \(m=1089\), the counts by \((\mathrm{index},\mathrm{period})\) are \((0,1):2\), \((1,1):975\), \((2,1):89\), \((0,2):2\), and \((1,2):22\). These counts include multiple occurrences of a relation at different numerators. The enumerator accepts arguments **--denominator 9 121 1089** to return the three full histograms.
+
+The denominator-three triangular-output period two occurs for \(S(X)=(X-7)/3\). Its target is \(Q(X)=(X^2-11X+28)/18\), with \(w=2\). Direct evaluation through \(k=12\) followed by the table's periodicity proves that, for nonnegative index, exactly \(k=1\) and the even \(k\ge2\) admit an arbitrary integer preimage. If only \(Q(10^k)\) is tested, \(k=0\) also succeeds because \(S(1)=-2\) and \(T(-2)=1\). The denominator-eleven example below attains period 22.
+
 ## Complete denominator-eleven example
 
 For $S(X)=(2X-2)/11$ an unrestricted integer input with $D(m)=T(S(10^k))$ exists exactly when
