@@ -1,0 +1,84 @@
+{
+  "problem": "Erdos13.erdos_13.variants.general.R2.H4.R1.H1",
+  "url": "https://www.lefttosolve.com/p/Erdos13.erdos_13.variants.general.R2.H4.R1.H1",
+  "worker": "w9061563",
+  "branch": "research/math-fleet/w9061563",
+  "status": "READY_FOR_PUBLISH",
+  "timestamp": "2026-12-06 23:48:00 UTC",
+  "upstream": "a70c833f611dce032da1f20f5d94ffe4f0662726",
+  "prerequisite": "reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean",
+  "exact_target": "OMA.R_Erdos13_erdos_13_variants_general_R2_H4_R1.H1",
+  "candidate": {
+    "source_commit": "858f151adb35ac7409663133d9415216dd9edd96",
+    "path": "research/math-fleet/workers/w9061563/lean/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean",
+    "upstream_path": "proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean",
+    "git_blob": "16eb9dd84839502d9d9544ad5945d8023bd00ba7",
+    "sha256": "686bf044c545b4c559d332542bf38b834c887bcad71a709ec3361a1d0c8a418f",
+    "bytes": 64049
+  },
+  "verification": {
+    "lint": {
+      "ok": true,
+      "errors": [],
+      "type": "step",
+      "declaration": "OMA.solution",
+      "command": "python3 -I tools/lint.py proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean data/catalog.json"
+    },
+    "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "official_run": "https://github.com/tharunekam/math-work/actions/runs/47723185768",
+    "official_request_head": "858f151adb35ac7409663133d9415216dd9edd96",
+    "checkpoint": "The exact source passed the unmodified upstream checker on the pinned original base. The second stock verification is running on a fresh canonical branch containing only the target proof.",
+    "independent_replay": {
+      "version": "Lean 4.36.0 with stable Mathlib, live.lean-lang.org",
+      "scope": "Complete theorem OMA.solution, actual proof body, exact upstream H1 definition copied verbatim, independent import of Mathlib",
+      "replay_sha256": "6057be49cd8482f30a703fe78cd4a2091fe45e5c6345951be0fd3b911b8f5eea",
+      "replay_bytes": 64503,
+      "command": "#print axioms OMA.solution",
+      "errors": 0,
+      "warnings": 10,
+      "output": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "official_verdict": "pending"
+    },
+    "corrected_source_review": "Index quotient instance and residue coercions made explicit; both induction steps no longer depend on a generated case name; weighted descent unfolds moduli; Kneser type synonym bound transported through a typed intermediate. Raw Git bytes independently checked against git-blob hash and SHA-256.",
+    "native_cold_run": {
+      "commit": "96ea85ebba98890677c364b6af3af516ef9dd4be",
+      "base": "a70c833f611dce032da1f20f5d94ffe4f0662726",
+      "lean": "4.33.1",
+      "exit_status": 2,
+      "verdict": "fault",
+      "phase": "building the imported reduction",
+      "receipt": "https://github.com/tharunekam/math-work/tree/96ea85ebba98890677c364b6af3af516ef9dd4be/research/math-fleet/workers/w9061563/runs/isolated-native/first-a70c833f611dce032da1f20f5d94ffe4f0662726"
+    },
+    "sharp_companion": {
+      "source_commit": "8c2ad04b0ca860c2d53d85163be6d5efae1da6ba",
+      "lean": "4.36.0",
+      "errors": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "certificate": "https://github.com/tharunekam/math-work/blob/8c2ad04b0ca860c2d53d85163be6d5efae1da6ba/research/math-fleet/workers/w9061563/verification/lean436/SharpArithmeticReplay.json"
+    },
+    "first_accepted": {
+      "commit": "c89fc7cfedc08702bf730e1de3c6043150108254",
+      "checker_base": "a70c833f611dce032da1f20f5d94ffe4f0662726",
+      "exit_status": 0,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "receipt_directory": "research/math-fleet/workers/w9061563/runs/isolated-native/first-a70c833f611dce032da1f20f5d94ffe4f0662726"
+    },
+    "clean_checker_base": "a6baaf2e74404a76fb6753f69368bbe95a2924b8"
+  },
+  "argument": "Use Kneser's theorem for the stabilizer quotient at the least upper-half member. Small quotient indices can each occur at most once. Small stabilizer order gives an additive error, and when both are large the suffix is sparse. Attribute the interval method to Yi Yu and the Kneser formalization to Mantas Bakšys and Yaël Dillies.",
+  "ownership_audit": "The exact target appeared only in this worker's claim and draft across 278 worker or prefixed refs in the post-claim audit.",
+  "publication": "No upstream submission. Require a clean full official checker verdict and filing-order reconciliation before sending.",
+  "mathematical_note": {
+    "commit": "656ab67352bda7857ca9f6d9c734200e93aa77c5",
+    "path": "research/math-fleet/workers/w9061563/UpperHalf.md"
+  },
+  "packet": "research/math-fleet/workers/w9061563/runs/isolated-native/packet-a6baaf2e74404a76fb6753f69368bbe95a2924b8",
+  "proof_sha256": "686bf044c545b4c559d332542bf38b834c887bcad71a709ec3361a1d0c8a418f",
+  "upstream_pr": null
+}
