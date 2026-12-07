@@ -1,0 +1,19 @@
+# Prefix-sharp thinning when only constant h-sums can collide
+
+Fix h≥2. Suppose every nonconstant unordered multiset of h members of an integer row A has a unique sum among the nonconstant multisets of that size. Repetitions are allowed. Then A has an ordinary B_h subset B satisfying, in every nonempty initial rank prefix of size n,
+
+    |B ∩ {a₁,…,a_n}| ≥ floor(n/2)+1.
+
+The constant and prefix requirement are jointly sharp. The statement applies unchanged to every finite initial row.
+
+**Construction.** For an old site a, at most one nonconstant h-multiset M_a has sum h a, by hypothesis. If it exists, its maximum f(a) is strictly greater than a: otherwise every entry is at most a and at least one is smaller, which contradicts the sum. Scan the original sites in increasing order. Keep a site unless it was blocked earlier. Whenever a is kept and M_a exists, block the one later site f(a). The first site has no nonconstant comparison, so it is kept and blocks nothing. Each other kept site can cause at most one deletion in the entire future. Consequently deletions in any prefix number at most the kept sites minus one. This gives the stated integer bound without assumptions on how many obligations point to one site.
+
+Two nonconstant multisets on the kept row still have distinct sums, and two distinct constants have different sums in the integers. An equality between h copies of a kept a and a nonconstant multiset would require exactly M_a. Its maximum was blocked when a was kept. Therefore the retained row is B_h.
+
+For h=3 the hypothesis is exactly the Sidon four-translate-intersection property in [OldGapTripleIntersections.md](OldGapTripleIntersections.md). Nonconstant uniqueness itself implies Sidonicity for h≥3: given a nontrivial equality between two two-multisets, pad by h−2 copies of a site chosen to make both padded multisets nonconstant. If one pair is constant choose a different site; the other pair is nonconstant, because different constants cannot sum equally in the integers. If both pairs are nonconstant any padding site works. The resulting contradiction proves B₂.
+
+In particular the original Erdős 41 assertion is equivalent to the same assertion made for every row in the four-translate class. One implication uses inclusion. For the other, a counterexample with positive lower cubic counting density retains at least half its counting function, up to the beneficial first-rank correction, and yields an ordinary B₃ counterexample. In the rank-price convention a_i≤Di³, the k-th kept site is no later than original rank 2k, so its price is at most 8D. The exact prefix estimate often gives a smaller finite rank. The original zero-liminf statement remains undecided by this reduction.
+
+**Sharpness and the forced first rank.** Choose B>h², and take the row consisting of zero and the ordered pairs B^j,h B^j for j=1,2,…. Ordinary h-sums have no carry. In any equality, compare each radix coefficient k_j+h l_j, where k_j and l_j count the small and large members of that pair. Distinct representations at a coefficient force the difference of the k_j counts to be a nonzero multiple of h. Since each multiset contains only h terms, one side must then be exactly h copies of B^j. Thus no two nonconstant multisets collide. Every ordinary B_h subset required to meet the first prefix contains zero, and cannot keep both B^j and hB^j, because h copies of B^j equal hB^j together with h−1 zeros. At prefix 2m+1 it retains at most m+1, establishing sharpness.
+
+The [finite replay](verify_nonconstant_sum_thinning.js) enumerates every eligible row in the stated ranges at h=2,3,4,5, constructs its actual forward blocking rule, verifies every prefix size and checks all sums of the retained row. The [receipt](receipts/nonconstant-sum-thinning.json) distinguishes ordinary rows from those acquiring the property through thinning.
