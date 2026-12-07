@@ -24,6 +24,7 @@ export function replayFast(b,n,meta,hooks={}){
     const part2=getField(b.last,30*Number(row>>20n),30);
     const mask=part0|(part1<<50n)|(part2<<75n);
     const im=small.map((_,i)=>i^Number((mask>>BigInt(5*i))&31n));
+    if (hooks.embedding) hooks.embedding(small,g,im,Number(id));
     assert(im.every(i=>i>=0&&i<g.length)&&new Set(im).size===im.length,'bounded injection');
     assert((im[0]===0&&im[1]===1)||(im[0]===1&&im[1]===0),'marked orientation');
     for(let i=0;i<small.length;i++)for(let j=0;j<small.length;j++)if(small[i]&(1<<j)){
