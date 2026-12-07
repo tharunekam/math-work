@@ -59,13 +59,14 @@ jobs:
           export LEAN_PATH="$PWD:$LEAN_PATH"
           sha256sum Mann*.lean | tee source-sha256.txt
           : > kernel.log
-          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks; do
+          for M in MannBuckets MannDegree MannConductor MannShort MannBlocks MannMirror; do
             lean -j1 -o "$M.olean" "$M.lean" > "$M.log" 2>&1 || { cat "$M.log" | tee -a kernel.log; exit 1; }
             cat "$M.log" | tee -a kernel.log
           done
           grep -F 'Erdos132.Mann.six' kernel.log
           grep -F 'Erdos132.Mann.eight' kernel.log
           grep -F 'Erdos132.Mann.vanishing_fibers' kernel.log
+          grep -F 'Erdos132.MannMirror.cubic_bound' kernel.log
           if grep -E 'sorryAx|warning:|error:' kernel.log; then exit 1; fi
           sha256sum Mann*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
