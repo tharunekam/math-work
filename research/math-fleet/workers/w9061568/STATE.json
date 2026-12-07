@@ -23,7 +23,9 @@
     "polygon_count": "For n≥14, POLYGON-SECTORS.md gives the paper bound 1110 t4 + 846 ≤ 79 n(n−1). Its leading coefficient is 1/14−1/3885; its proof builds on the five-by-five rigidity theorem and the square count.",
     "weighted_polygon_count": "For n≥14, the paper argument in POLYGON-SECTORS.md gives 900 t4 + 756 ≤ 64 n(n−1), equivalently a quadratic leading coefficient 16/225 = 1/14−1/3150. This proves the registered epsilon inequality for every 16/225 ≤ epsilon < 1/14. The source deletion/WeightedPolygonSectors.lean verifies the discrete numerical implication under explicit chamber hypotheses.",
     "maximum_multiplicity": "If no line has more than M points and n≥M(M−1)+2, the number L of lines with ≥4 points satisfies (504M+1)L+216M ≤ 36M n(n−1). The proof in BOUNDED-MULTIPLICITY.md uses M-by-4 square rectangles and overlapping windows. Consequently a sequence of densities tending to 1/14 must have unbounded maximum multiplicity. BoundedMultiplicity.lean contains the algebra; the geometric extraction is a manuscript input.",
-    "affine_chambers": "AFFINE-CHAMBERS.md uses the accepted sibling H1 wall and chamber identities to derive the same limiting coefficient with an O(n) affine-boundary term. It identifies the remaining boundary-edge and local-order correspondence."
+    "affine_chambers": "AFFINE-CHAMBERS.md uses the accepted sibling H1 wall and chamber identities to derive the same limiting coefficient with an O(n) affine-boundary term. It identifies the remaining boundary-edge and local-order correspondence.",
+    "positive_density_extraction": "DENSE-RECTANGLES.md proves that δn² fourfolds force five rows with no three concurrent and at least (n(12δ)^5−50)/11 distinct columns after collision removal. Each of the 5m marks is fourfold. The growing-row version gives logarithmically many rows at fixed density; diagonal collinearities across them remain unproved.",
+    "separated_pseudolines": "PSEUDOLINE-EXAMPLE.md gives t4=(N²+4N+24)/56 with no adjacent fourfolds or triangular chamber of type (2,4,4). For every fixed graph distance R a positive-density variant separates all fourfolds by more than R."
   },
   "remaining_goal": "Prove the bound at arbitrarily small fixed positive density. A uniform strict saving below 1/14 handles an interval of tolerances, not the complete registered quantifier. A density-forced inverse theorem or another geometric argument valid away from saturation is still needed.",
   "continuation": "A promising concentration statement would force positive-density collinear triples onto a bounded-degree real curve, as in Ben Green's Problem 69. Another route is to control many affine ratios simultaneously. Either route needs an argument valid for arbitrary sets, including the mixed lines lost when extracting a structured subset. The known fixed-midpoint construction rules out a universal polynomial improvement in the repeated-ratio case.",
@@ -34,5 +36,11 @@
     "AffineChambers.lean",
     "deletion/SquarePatch.lean",
     "deletion/GeometricChamberBound.lean"
-  ]
+  ],
+  "verification_replay": {
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47736114413",
+    "verified_source_snapshot": "f7b2432e1ef93e211911c2f59ca43a2d93694b67",
+    "workflow_commit": "cf2d045df36f33d9049cf346896a9ceda1154417",
+    "scope": "31 indexed sources and three candidates; acceptance is recorded only on receipt of a passing native checker and axiom audit."
+  }
 }
