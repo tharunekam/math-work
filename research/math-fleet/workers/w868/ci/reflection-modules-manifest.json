@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "description": "Verify the ordered link, finite compatibility and ultrafilter descent theorems and the exact minimum on the distinguished nineteen-face host.",
+  "target_modules": [
+    "W868Draft.OrderedLinks",
+    "W868Draft.LinkedEnvelopes",
+    "W868Draft.UltrafilterCoverGluing",
+    "W868Draft.NineteenHostMinimum"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canonical_base": "2460ad8d6aeac4c3352859eacc85985c9132515b",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_files": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "FormalConjectures/ErdosProblems/595.lean": "13814bad4208c5dc2b05da99f36a5ec59c088198bf0e280657d05f61407f7f8a",
+    "FormalConjecturesUtil.lean": "3a73749a2b247a1ad08820de102f0d32353bf6e519eb954de53e08553cdbc663"
+  },
+  "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "W868Draft.EdgeDetectingLifts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/EdgeDetectingLifts.lean",
+      "sha256": "9e93caae567865246ba74cd4f47d8f75db0c2a295666855b245af32f30f9c61f",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.EdgeDetectingLifts.pullback_cover"
+      ]
+    },
+    {
+      "module": "W868Draft.OrderedLinks",
+      "repository_path": "research/math-fleet/workers/w868/experiments/OrderedLinks.lean",
+      "sha256": "9a735e8cbf625590db0cbca8044df16dc1ffe57a4c29d97174ca0ab32155f846",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.OrderedLinks.cliqueFree_of_links",
+        "W868.OrderedLinks.graph_cliqueFree",
+        "W868.OrderedLinks.rows_detect",
+        "W868.OrderedLinks.chart_graph_witness"
+      ]
+    },
+    {
+      "module": "W868Draft.FinitePatchLift",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FinitePatchLift.lean",
+      "sha256": "1e2f5245c7d5fe2d0e647df9bb62ac33f1f813e22d74d96668a11f08637479c5",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.FinitePatchLift.glue_clique",
+        "W868.FinitePatchLift.lift_cliqueFree",
+        "W868.FinitePatchLift.detects_actual_edges"
+      ]
+    },
+    {
+      "module": "W868Draft.VertexSupports",
+      "repository_path": "research/math-fleet/workers/w868/experiments/VertexSupports.lean",
+      "sha256": "271749a3485015e11ef1df60c70f83b6fc84378f97d2752f9dac8ba473012938",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.VertexSupports.countable_exhaustion",
+        "W868.VertexSupports.vertex_support_exhaustions"
+      ]
+    },
+    {
+      "module": "W868Draft.ActualPatchCover",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ActualPatchCover.lean",
+      "sha256": "8f7b66ccdbd26b2936b056617d26e68ee9b978bde4d26d672b41a9c6f63a5baf",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.FinitePatchLift.pullback_of_actual_supports",
+        "W868.FinitePatchLift.patch_graph_witness"
+      ]
+    },
+    {
+      "module": "W868Draft.ConditionedPatchCover",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ConditionedPatchCover.lean",
+      "sha256": "5c4fec162801eb3fa757efd3f61d8f0c4e447c565b3297c6ea0d32a1b6d269b8",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.FinitePatchLift.selected_condition",
+        "W868.FinitePatchLift.conditioned_lift_cliqueFree",
+        "W868.FinitePatchLift.lift_adj_of_capture",
+        "W868.FinitePatchLift.pullback_cover_family",
+        "W868.FinitePatchLift.exists_conditioned_witness"
+      ]
+    },
+    {
+      "module": "W868Draft.LinkedEnvelopes",
+      "repository_path": "research/math-fleet/workers/w868/experiments/LinkedEnvelopes.lean",
+      "sha256": "5f84ff9aef60d4422bd7f18ef7196d194dd87fb2568a51403b05a6fd154786b9",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.LinkedEnvelopes.mem_envelope",
+        "W868.LinkedEnvelopes.envelope_cliqueFree",
+        "W868.LinkedEnvelopes.witness_of_active_classes",
+        "W868.LinkedEnvelopes.cover_of_pure_decisions"
+      ]
+    },
+    {
+      "module": "W868Draft.UltrafilterCoverGluing",
+      "repository_path": "research/math-fleet/workers/w868/experiments/UltrafilterCoverGluing.lean",
+      "sha256": "608668c3f0685575b4dc88313efb5efd68ef3fe2ee47b50be4b4039997b64614",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.UltrafilterGluing.eventual_nat_witness",
+        "W868.UltrafilterGluing.cover_of_eventual_layers",
+        "W868.UltrafilterGluing.cover_of_fine_family",
+        "W868.UltrafilterGluing.eventually_noncoverable"
+      ]
+    },
+    {
+      "module": "W868Draft.NineteenCoverData",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineteenCoverData.lean",
+      "sha256": "40f890190211d03a71734646b2f1c8952525d7a3a85bd3232e805119e63e1d2c",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": []
+    },
+    {
+      "module": "W868Draft.FoldRefutation",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FoldRefutation.lean",
+      "sha256": "973ed36321288dfa8d983c9bb2d8dcad6f8d0c4ea47544dfa41851e0c268f2b1",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.FoldCertificate.sound"
+      ]
+    },
+    {
+      "module": "W868Draft.NonfoldData",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NonfoldData.lean",
+      "sha256": "7fb846cc1f4040f9564c7b1f5460941f1683f9cd1aa4667189cbcd34aae55182",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.SmallestNonfold.Data.adjacency_symm",
+        "W868.SmallestNonfold.Data.adjacency_diag",
+        "W868.SmallestNonfold.Data.noFour",
+        "W868.SmallestNonfold.Data.listedEdges",
+        "W868.SmallestNonfold.Data.triangleIncidences",
+        "W868.SmallestNonfold.Data.noThreeColoring"
+      ]
+    },
+    {
+      "module": "W868Draft.NineteenCover",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineteenCover.lean",
+      "sha256": "126d65da2701a3d6ac0bbb44037b4c309838f78f15cd17cdfb8e04c3b3dd37f8",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.NineteenCover.all_rows",
+        "W868.NineteenCover.all_columns",
+        "W868.NineteenCover.four_deletions_fold"
+      ]
+    },
+    {
+      "module": "W868Draft.NineteenFaceWitness",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineteenFaceWitness.lean",
+      "sha256": "065ce394e5d2dd640cf6c432ae81a82f40e2bf263826f25b8f03926a19d1b291",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.SmallestNonfold.Nineteen.noThreeColoring",
+        "W868.SmallestNonfold.Nineteen.triangle_subset"
+      ]
+    },
+    {
+      "module": "W868Draft.NineteenHostMinimum",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineteenHostMinimum.lean",
+      "sha256": "3e7c8f6d9dc741c7d01eb48cafc0f03058bc4459805857667b5c47c3a5bcbdd7",
+      "source_commit": "abccf89b8df6ccf2803602eccffc18c7a978f6e9",
+      "expected_declarations": [
+        "W868.NineteenCover.all_eighteen_fold",
+        "W868.NineteenCover.least_host_faces"
+      ]
+    }
+  ]
+}
