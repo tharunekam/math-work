@@ -33,7 +33,7 @@ theorem trace_change {g : GaugeGroup} (u v a b : g.image) {δ : ℝ}
       intro j _
       rw [norm_mul]
       exact (mul_le_mul_of_nonneg_right (entry_norm_bound_of_unitary (v*u).val.property i j) (norm_nonneg _)).trans
-        (by simpa only [one_mul] using h j i)
+        (by simpa only [one_mul, X, Matrix.sub_apply] using h j i)
     _ = _ := by simp [pow_two]; ring
 
 theorem common_cell_action {g : GaugeGroup} {M : ℕ} (hM : 0 < M)
@@ -44,9 +44,9 @@ theorem common_cell_action {g : GaugeGroup} {M : ℕ} (hM : 0 < M)
   let X := a*(b*(c⁻¹*d⁻¹))
   let Y := a*d⁻¹
   have h1 : ‖tr X-tr Y‖ ≤ D^2*(2/(M:ℝ)) := by
-    simpa [X,Y,mul_assoc] using trace_change a (c⁻¹*d⁻¹) b c (entries_close hM bc)
+    simpa [X,Y,D,mul_assoc] using trace_change a (c⁻¹*d⁻¹) b c (entries_close hM bc)
   have h2 : ‖tr Y-tr (1 : g.image)‖ ≤ D^2*(2/(M:ℝ)) := by
-    simpa [Y] using trace_change 1 d⁻¹ a d (entries_close hM ad)
+    simpa [Y,D] using trace_change 1 d⁻¹ a d (entries_close hM ad)
   have whole : ‖tr X-tr (1:g.image)‖ ≤ 2*(D^2*(2/(M:ℝ))) := by
     calc
       _ = ‖(tr X-tr Y)+(tr Y-tr (1:g.image))‖ := by congr 1; abel
