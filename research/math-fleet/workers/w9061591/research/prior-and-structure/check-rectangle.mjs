@@ -86,4 +86,43 @@ function verify() {
   return {groupOrder:elements.length, fields, rectangles, nontrivial, noncentral, wrongOrderDetected};
 }
 
-console.log(JSON.stringify(verify(), null, 2));
+function translatedContours() {
+  let seed = 931507, fields = 0, translatedRectangles = 0;
+  const random = () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed >>> 12; };
+  const boundary = (field, l, w, h) => {
+    const edge = (x,y,i) => field[2*((y%l)*l+(x%l))+i];
+    let bottom=0, right=0, top=0, left=0;
+    for (let i=0; i<w; ++i) {
+      bottom=mul[bottom][edge(i,0,0)]; top=mul[top][edge(i,h,0)];
+    }
+    for (let j=0; j<h; ++j) {
+      right=mul[right][edge(w,j,1)]; left=mul[left][edge(0,j,1)];
+    }
+    return contour(bottom,right,top,left);
+  };
+  for (let l=2; l<=7; ++l) for (let n=0; n<48; ++n) {
+    const field=Array.from({length:2*l*l}, () => random()%24);
+    const first=field[0];
+    for (let w=1; w<=l; ++w) for (let h=1; h<l; ++h) {
+      const base=boundary(field,l,w,h);
+      for (let a=0; a<24; ++a) {
+        field[0]=mul[a][first];
+        if (boundary(field,l,w,h)!==mul[a][base]) throw Error("Single-link translation failed");
+        ++translatedRectangles;
+      }
+      field[0]=first;
+    }
+    ++fields;
+  }
+  const failures = [];
+  for (const [w,h] of [[3,1],[1,2]]) {
+    const field=Array(8).fill(0);
+    field[0]=2;
+    const actual=boundary(field,2,w,h);
+    if (actual===2) throw Error("Wrapped counterexample failed");
+    failures.push({l:2,w,h,expected:2,actual});
+  }
+  return {groupOrder:elements.length,fields,translatedRectangles,wrappedCounterexamples:failures};
+}
+
+console.log(JSON.stringify(process.argv.includes("--single-link") ? translatedContours() : verify(), null, 2));
