@@ -1,0 +1,137 @@
+name: Erdős 107 finite kernel replay and stock proof check
+on:
+  push:
+    branches: [research/math-fleet/w9061580]
+    paths:
+      - .github/workflows/w9061580-107-stock-macos.yml
+      - research/math-fleet/workers/w9061580/ci/**
+      - research/math-fleet/workers/w9061580/lean/**
+      - research/math-fleet/workers/w9061580/sat/encode.py
+      - research/math-fleet/workers/w9061580/sat/h1-15-fixed-small.res.b64
+      - research/math-fleet/workers/w9061580/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.lean
+  workflow_dispatch: {}
+permissions:
+  contents: read
+env:
+  WORKER_DIR: worker/research/math-fleet/workers/w9061580
+  TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+jobs:
+  inputs:
+    name: Identify the exact worker input
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    outputs:
+      final: ${{ steps.inputs.outputs.final }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          filter: blob:none
+          sparse-checkout: research/math-fleet/workers/w9061580
+          persist-credentials: false
+      - id: inputs
+        run: |
+          if test -f "$WORKER_DIR/proofs/$TARGET.lean"; then
+            echo "final=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "final=false" >> "$GITHUB_OUTPUT"
+          fi
+  replay:
+    name: Check the numerical certificate in stock Lean
+    needs: inputs
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          filter: blob:none
+          sparse-checkout: research/math-fleet/workers/w9061580
+          persist-credentials: false
+      - name: Install the verified upstream Lean release
+        run: bash "$WORKER_DIR/ci/install-stock-lean.sh"
+      - name: Rebuild the exact normalized DIMACS input
+        run: python3 "$WORKER_DIR/ci/stock.py" prepare-replay
+      - name: Evaluate the complete packed replay
+        run: python3 "$WORKER_DIR/ci/stock.py" eval
+      - name: Preserve the executable replay diagnostic
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-eval-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Check the complete replay by kernel reduction
+        run: python3 "$WORKER_DIR/ci/stock.py" kernel
+      - name: Preserve replay inputs, output and resource measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 30
+  stock:
+    name: Audit the final canonical proof with the upstream checker
+    needs: inputs
+    if: needs.inputs.outputs.final == 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          filter: blob:none
+          sparse-checkout: research/math-fleet/workers/w9061580
+          persist-credentials: false
+      - name: Read the original checker and all six exact reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: checker
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.lean
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Check the source, upstream pins and original lint
+        run: python3 "$WORKER_DIR/ci/stock.py" prepare-stock
+      - name: Install the verified upstream Lean release
+        run: bash "$WORKER_DIR/ci/install-stock-lean.sh"
+      - name: Populate official dependency caches
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the original upstream proof and axiom checks
+        run: python3 "$WORKER_DIR/ci/stock.py" stock
+      - name: Preserve stock inputs, output and resource measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 30
