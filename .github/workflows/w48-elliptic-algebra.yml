@@ -11,6 +11,11 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/RmsEllipticScalar.lean
       - research/lefttosolve/Erdos41.erdos_41/MinimalGeometricShift.lean
       - research/lefttosolve/Erdos41.erdos_41/SquaredSignalLedger.lean
+      - research/lefttosolve/Erdos41.erdos_41/FirstCellNumerator.lean
+      - research/lefttosolve/Erdos41.erdos_41/FirstCellTelescope.lean
+      - research/lefttosolve/Erdos41.erdos_41/GeometricShiftSignal.lean
+      - research/lefttosolve/Erdos41.erdos_41/PreviousGeometricShift.lean
+      - research/lefttosolve/Erdos41.erdos_41/RmsFirstCell.lean
 permissions:
   contents: write
 concurrency:
@@ -44,6 +49,7 @@ jobs:
         run: |
           python - <<'PY'
           from check_quartic_closure import main
-          main(('GeometricRadialCoefficients', 'MinimalGeometricShift', 'SquaredSignalLedger'),
+          main(('GeometricRadialCoefficients', 'PreviousGeometricShift', 'SquaredSignalLedger',
+                'FirstCellTelescope', 'GeometricShiftSignal'),
                receipt_prefix='elliptic-coefficient-algebra', title='elliptic coefficient algebra')
           PY
