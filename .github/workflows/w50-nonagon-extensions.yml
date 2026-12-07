@@ -1,0 +1,54 @@
+name: Verify every exact integral nonagon chart, pair and triangle obstruction
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions/**'
+      - .github/workflows/w50-nonagon-extensions.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-nonagon-extensions
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: windows-2022
+    timeout-minutes: 220
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: paper
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions
+      - name: Install stock Lean 4.33.1
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-native-4.33.1.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') {throw 'incorrect Lean zip'}
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 5
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          (Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows\bin') | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Check all normalized charts, candidate pairs, and triangle-free graph
+        shell: pwsh
+        working-directory: paper/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions/
+        run: |
+          if ((Get-FileHash -Algorithm SHA256 'NonagonCandidateGraph.lean').Hash.ToLower() -ne '60d81f5dbecb84d92edc86d85897adbd6380d4bc9b296f105f5cee99ab7c1bd3') { throw 'source digest mismatch' }
+          lean.exe --version | Tee-Object -FilePath kernel.txt
+          lean.exe -j1 -o NonagonCandidateGraph.olean NonagonCandidateGraph.lean 2>&1 | Tee-Object -FilePath kernel.txt -Append
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          python audit.py
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nonagon-candidate-graph-kernel
+          path: paper/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/nonagon-extensions/kernel.txt
+          retention-days: 90
