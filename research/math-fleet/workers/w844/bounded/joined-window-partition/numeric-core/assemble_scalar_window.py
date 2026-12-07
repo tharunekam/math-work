@@ -13,7 +13,14 @@ def authored(name,ns):
  s=(p/(name+'.lean')).read_text();a=s.index('namespace '+ns+'\n');end='end '+ns+'\n';z=s.index(end,a)+len(end)
  return s[a:z].strip()+'\n\n'
 scns='W844MiddleSlice4_1.ScalarBlockChain';rns='W844MiddleSlice4_1.ScalarRows'
-s=pre+authored('ScalarBlockChain',scns)+authored('ScalarRows',rns)+authored(prefixname,rns)
+body=authored(prefixname,rns)
+for j,row in enumerate(data['rows']):
+ S,A=row['S'],row['A'];v=row['values'];marker=f'theorem s{A} : raw {S} {A} = ({row["sum"]} : Int) :='
+ ind=body.index(marker)+len(marker);stop=body.index('trivial⟩',ind)+len('trivial⟩')
+ assert 'collect 30110134441897' in body[ind:stop]
+ rhs=' '.join(f'({q})' for q in v);proofs=' '.join(f'c{j}_{i}.down' for i in range(len(v)))
+ body=body[:ind]+f'\n  rowTotals {S} {A} {rhs} {proofs}'+body[stop:]
+s=pre+authored('ScalarBlockChain',scns)+authored('ScalarRows',rns)+authored('SymbolicScalarRouting',rns)+body
 footer='section\n'+fixed.split('section\nnamespace W844Interval4_1\n',1)[1]
 footer=footer.replace('section\n','section\nnamespace W844Interval4_1\n',1)
 for c in data['checkpoints']:
@@ -22,7 +29,7 @@ for c in data['checkpoints']:
  for j in reversed(range(n)):
   expr=f'({rns}.raw {S} {A+S*j} + {expr})'
  rewrites=', '.join(f'{rns}.s{A+S*j}' for j in range(n))
- replacement=f'  rw [← W844MiddleSlice4_1.Joined.run_eq {S} {n} {A}]\n  change {expr} = ({v} : ℤ)\n  rw [{rewrites}]\n  decide'
+ replacement=f'  rw [← W844MiddleSlice4_1.Joined.run_eq {S} {n} {A}]\n  change {expr} = ({v} : ℤ)\n  rw [{rewrites}] <;> decide'
  footer=footer[:k]+replacement+footer[z:]
 out=s+footer;out=out.replace('The signed-prefix calculation combines the two ordered cutoff lists and keeps the periodic sieve data for all segments of each width.','Each signed segment is verified in consecutive prime groups; their scalar totals and boundary states compose to the original signed-prefix calculation.')
 b=out.encode();dst=p/'scalar-bounded'/target;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(b)
