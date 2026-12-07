@@ -21,7 +21,7 @@ theorem sound {data : ℕ → ℕ} {x j : ℕ} (hx : x < Machine.xBound) (hj : j
   have hy := lt_of_le_of_lt (Nat.div_le_self x (cutoff (j+1))) hx
   cases he : Machine.fixedTerminal ShortPi.inclusive j (x/cutoff (j+1)) with
   | some u =>
-    simpa only [FoldRank.child,number,he,Option.getD_some] using
+    simpa [FoldRank.child,number,he] using
       (Machine.fixedTerminal_spec shortFacts hj hy he)
   | none =>
     have ht : FoldRank.eval ShortPi.inclusive 3 j (x/cutoff (j+1)) = some (data j) := by
