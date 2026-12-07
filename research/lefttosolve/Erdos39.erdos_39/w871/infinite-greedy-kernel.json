@@ -1,0 +1,34 @@
+{
+  "scope": "An explicitly defined strictly increasing positive infinite Sidon sequence. Its zero-based nth term is at most 1+n+n²+n³ and the first k terms lie in [1,k³]. This gives lower counting exponent at least 1/3. The requested near-square-root bound remains open.",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source": "InfiniteGreedy.lean",
+  "source_sha256": "c407a2a190507f420a8fcd53f042b5333d0990e9e261c354defb3fbb43cce83a",
+  "compiled_olean_sha256": "f32cb3001ef624ada53bd83e761b37fc103c0f8e0069d3463573025ca025a603",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "compile": {
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-DwarningAsError=true",
+      "-o",
+      "InfiniteGreedy.olean",
+      "InfiniteGreedy.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "audit": {
+    "input": "prelude\nimport InfiniteGreedy\n\n#print axioms Erdos39.InfiniteGreedy.forbidden_length\n#print axioms Erdos39.InfiniteGreedy.extend_sidon\n#print axioms Erdos39.InfiniteGreedy.mark_increasing\n#print axioms Erdos39.InfiniteGreedy.infinite_sidon_cubic\n#print axioms Erdos39.InfiniteGreedy.cubic_cutoff\n#eval (List.range 12).map Erdos39.InfiniteGreedy.mark\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-DwarningAsError=true",
+      "InfiniteGreedyAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.InfiniteGreedy.forbidden_length' depends on axioms: [propext]\n'Erdos39.InfiniteGreedy.extend_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.InfiniteGreedy.mark_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.InfiniteGreedy.infinite_sidon_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.InfiniteGreedy.cubic_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n[1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, 123]\n",
+    "stderr": ""
+  }
+}
