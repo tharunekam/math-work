@@ -187,3 +187,7 @@ Contracting any collection of pairwise disjoint connected vertex sets in a rayle
 ## Packing connected finite sets
 
 Let κ be any infinite cardinal. In a rayless graph, a family of nonempty finite connected vertex sets has a transversal of size less than κ or contains κ pairwise disjoint members with no edge between different members. The sizes of the members can be unbounded. `ConnectedFinitePatternPacking.lean` also proves the equivalence between the packing condition and the failure of every smaller transversal.
+
+## Infinite chromatic number
+
+A rayless graph has infinite chromatic number exactly when it contains pairwise disjoint finite connected induced subgraphs F₀, F₁, … with no edge between different members, where Fₙ requires more than n colors. Deleting any finite vertex set still leaves a connected finite obstruction to each palette. The proof uses de Bruijn–Erdős compactness, takes a connected component of each finite obstruction, and applies the connected-set packing theorem. See `SeparatedChromaticObstructions.lean`.
