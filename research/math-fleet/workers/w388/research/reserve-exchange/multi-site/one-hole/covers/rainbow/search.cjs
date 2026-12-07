@@ -103,7 +103,8 @@ function freeRows(v, primes, seed, fractions) {
   for (let i = 0; i < primes.length; i++) {
     const p = primes[i], c = privateCounts[i];
     if (p*p <= v.gap + 1) continue;
-    if (c <= 1 || (c === 2 && random() < fractions[0]) || (c === 3 && random() < fractions[1])) {
+    if (c <= 1 || (c === 2 && random() < fractions[0]) || (c === 3 && random() < fractions[1]) ||
+        (c === 4 && fractions.length > 2 && random() < fractions[2])) {
       selected.push(i);
       for (let x = v.residues[i]; x <= v.gap; x += p) counts[x]--;
     }
@@ -252,7 +253,8 @@ function roundStep(v, iteration) {
   const seed = (0x402e23 + iteration*6321 + v.last_prime) | 0;
   const d2 = iteration < 95 ? [.92,.80,.97,.72,.85,.99][iteration%6] : 1;
   const d3 = iteration < 95 ? [.045,.09,.12,.02,.065,.03][iteration%6] : [.88,1,.95,1,.82,1][iteration%6];
-  const phase = freeRows(v, primes, seed, [d2,d3]);
+  const fractions = iteration < 136 ? [d2,d3] : [1,1,[1,.90,1,.95,1,1][iteration%6]];
+  const phase = freeRows(v, primes, seed, fractions);
   const graph = pairGraph(phase, primes, v.gap);
   const first = initialMatching(graph, seed ^ 2479991);
   const matched = improve(graph,first,seed ^ 111513);
