@@ -124,18 +124,41 @@ function floorSquareRoot(value) {
   return root;
 }
 
-function audit(target, bound, lower) {
+function audit(target, bound, lower, useSignBound=false) {
   // The bounds keep every sieve coefficient exactly representable in Number,
   // and segment storage uses arbitrary-precision integers.
   if (!Number.isSafeInteger(target) || Math.abs(target) > 10_000_000 ||
-      !Number.isSafeInteger(bound) || bound < 1 || bound > 65_000_001 || bound%2 !== 1) {
-    throw Error('expected an odd bound between 1 and 65000001');
+      !Number.isSafeInteger(bound) || bound < 1 || bound > 105_000_001 || bound%2 !== 1) {
+    throw Error('expected an odd bound between 1 and 105000001');
   }
   const n = BigInt(target);
   const productAt = s => (s*s*s-s-24n*n)/24n;
   const maxProduct = [BigInt(bound),-BigInt(bound)]
     .map(s => absolute(productAt(s))).reduce((a,b) => a>b?a:b);
-  const maxSmallDivisor = floorCubeRoot(maxProduct);
+  // A normalized triple has two factors of sign opposite to s. Their ordered
+  // magnitudes d <= b satisfy d*b*(|s|+d+b) = |C|.
+  let alpha = 0.18;
+  for (let k=0; k<8; ++k) alpha -= (alpha*alpha*(1+2*alpha)-1/24)/(2*alpha+6*alpha*alpha);
+  function smallFactorLimit(total, product) {
+    let d=Math.floor(alpha*Number(total));
+    const value=k => BigInt(k)**2n*(total+2n*BigInt(k));
+    while(value(d+1)<=product) ++d;
+    while(value(d)>product) --d;
+    return d;
+  }
+  const least = BigInt(lower+2);
+  const normalized = useSignBound && lower>0 && least**3n>9n*least+216n*absolute(n);
+  let maxSmallDivisor = floorCubeRoot(maxProduct);
+  if(normalized) {
+    const candidate=smallFactorLimit(BigInt(bound),maxProduct);
+    const next=BigInt(candidate+1);
+    // For fixed d, (t³-t+24|n|)/24-d²(t+2d) is convex on [0,bound].
+    if(2n*next**3n<=absolute(n) ||
+        24n*next**2n*(BigInt(bound)+2n*next)<=BigInt(bound)**3n-BigInt(bound)+24n*absolute(n)) {
+      throw Error('global small-factor bound was not established');
+    }
+    maxSmallDivisor=candidate;
+  }
   const composite = new Uint8Array(maxSmallDivisor+1), progressions = [];
   let primes = 0, rootClasses = 0;
   for (let p = 2; p <= maxSmallDivisor; ++p) {
@@ -203,7 +226,7 @@ function audit(target, bound, lower) {
         zeroProductTotals.push(Number(total));
         continue;
       }
-      const limit = floorCubeRoot(absolute(product));
+      const limit = normalized ? smallFactorLimit(absolute(total),absolute(product)) : floorCubeRoot(absolute(product));
       if (remaining[i] !== 1n && remaining[i] <= BigInt(limit)) {
         throw Error('unrecorded small factor');
       }
@@ -221,7 +244,7 @@ function audit(target, bound, lower) {
       smallPositiveDivisors += divisors.length;
       for (const divisor of divisors) {
         const d = BigInt(divisor), cofactor = product/d;
-        for (const sign of [1n,-1n]) {
+        for (const sign of (normalized ? [total<0n?1n:-1n] : [1n,-1n])) {
           const x = sign*d, sum = total-x, disc = sum*sum-4n*sign*cofactor;
           if (disc < 0n || !squares64[Number(disc&63n)]) continue;
           const root = floorSquareRoot(disc);
@@ -239,8 +262,8 @@ function audit(target, bound, lower) {
       }
     }
   }
-  return {target, bound, oddTotals, maxSmallDivisor, primes,
-    rootClasses, primeDivisions, smallPositiveDivisors, discriminants:2*smallPositiveDivisors,
+  return {target, bound, lower, normalized, oddTotals, maxSmallDivisor, primes,
+    rootClasses, primeDivisions, smallPositiveDivisors, discriminants:(normalized?1:2)*smallPositiveDivisors,
     squareDiscriminants, zeroProductTotals, solutions:[...solutions].sort()};
 }
 
@@ -248,15 +271,17 @@ const expect = (ok, message) => { if (!ok) throw Error(message); };
 for (const [p,expected] of [[97,[58,68]],[227,[59,109]],[13618069,[632304,13301917]]]) {
   expect(cubicRoots(p,210768).sort((a,b)=>a-b).join()===expected.join(),'ramified cubic root regression');
 }
-const small=audit(8782,32767,0);
+const small = audit(8782,32767,0);
 expect(small.smallPositiveDivisors===161593 && small.solutions.length===0,'direct-enumeration control');
-const positive=audit(15,31,0);
+const positive = audit(15,31,0);
 expect(positive.solutions.length===6 && positive.solutions.includes('0,1,3'),'positive original-equation control');
-const bounds=[0,5000001,15000001,35000001,65000001];
-const counts={oddTotals:0,smallPositiveDivisors:0,discriminants:0,squareDiscriminants:0};
-for(let i=1;i<bounds.length;i++){
-  const r=audit(8782,bounds[i],bounds[i-1]);console.log(JSON.stringify(r));
-  expect(r.solutions.length===0 && r.zeroProductTotals.length===0,'original integer witness found');
-  for(const name of Object.keys(counts))counts[name]+=r[name];
+const bands = [[0,5000001,false],[5000001,15000001,false],[15000001,35000001,false],
+  [35000001,65000001,false],[65000001,105000001,true]];
+const totals = {oddTotals:0,smallPositiveDivisors:0,discriminants:0,squareDiscriminants:0};
+for (const [lo,hi,useSignBound] of bands) {
+  const result = audit(8782,hi,lo,useSignBound);
+  console.log(JSON.stringify(result));
+  expect(result.solutions.length===0 && result.zeroProductTotals.length===0,'original integer witness found');
+  for (const name of Object.keys(totals)) totals[name] += result[name];
 }
-console.log(JSON.stringify(counts));
+console.log(JSON.stringify(totals));
