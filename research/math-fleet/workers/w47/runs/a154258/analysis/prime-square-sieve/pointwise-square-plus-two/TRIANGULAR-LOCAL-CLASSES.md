@@ -1,0 +1,11 @@
+# Which triangular Fibonacci pairs can supply a prime?
+
+Fix indices 4 ≤ i ≤ j. Write x = F_i, y = F_j, s = x + y², and d = s − 2. A representation of m²+2 using this pair at a prime root m requires the residual r = m² − d.
+
+For every sufficiently large prime m, odd primality of r and the original parity condition together require x and y both odd. If 3 divides s, then r ≡ 0 modulo 3 for every prime m > 3. Thus outside the classes below this fixed pair cannot yield any sufficiently large prime witness.
+
+Conversely, suppose x and y are both odd and 3 does not divide s. Then d is even and d is not 1 modulo 3. Also y² < d < (y+1)², since 3 ≤ x ≤ y. Hence the monic quadratic X²−d is irreducible. For every prime l, a nonzero residue a with a² different from d modulo l exists. If d is not 1 modulo l, take a=1. Otherwise l≥5 and a=2 works. Kao's Theorem 1 and Table 1 therefore give, for this fixed pair, at least c(i,j)X/log²X prime m in every sufficiently large (X,2X] whose residual has at most four prime factors with multiplicity. For m>d+2 these odd residuals lie strictly between the preceding squares and obey r + x + y² = m²+2. This positive conclusion uses the published prime-input quadratic sieve. [Kao, Theorem 1 and Table 1](https://arxiv.org/pdf/1606.03505)
+
+The Fibonacci sequence modulo 6 has period 24, as follows from the addition formula and (F_23,F_24) ≡ (1,0) modulo 6. Among 24 index classes, 16 have odd Fibonacci values. Their residue counts modulo 3 are 4, 6, and 6 for residues 0, 1, and 2. Among the 16² parity-eligible pairs, 4·4 + 6·12 = 88 have s divisible by 3. The remaining 168 out of all 576 ordered residue pairs satisfy the local conditions. Hence the locally possible fraction is 7/24 overall, or 21/32 among parity-eligible pairs. Within the expanding triangular region 4 ≤ i ≤ j ≤ K the same limiting fractions hold, since the complete 24-by-24 blocks determine the leading quadratic term. Counting pairs here does not count distinct shifts.
+
+For the other 17/24 of all residue pairs, eventual failure as an original genuine prime witness is unconditional. For the surviving pairs, infinitude of genuinely prime residuals remains a quadratic prime-values question.
