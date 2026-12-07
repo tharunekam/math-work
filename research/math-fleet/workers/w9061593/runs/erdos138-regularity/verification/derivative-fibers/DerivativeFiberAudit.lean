@@ -1,0 +1,7 @@
+import DerivativeFamilies
+
+#print axioms E138Regularity.Higher.derivative_dense_fiber_count
+#print axioms E138Regularity.Higher.derivative_nonzero_fiber_count
+#print axioms E138Regularity.Higher.gain_denominator_pays_fibers
+#print axioms E138Regularity.Higher.rich_derivative_families
+#print axioms E138Regularity.Higher.registered_derivative_families
