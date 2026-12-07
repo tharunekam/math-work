@@ -1,0 +1,165 @@
+export const skylineFactory = () => {
+  function start(labels, side, hints = [], symmetry = false) {
+    const ordered = [...labels].sort((a, b) => a - b);
+    if (!ordered.length || ordered.length > 32 || new Set(ordered).size !== ordered.length ||
+        ordered.some(label => !Number.isInteger(label) || label <= 0) ||
+        ordered.reduce((sum, label) => sum + label * (label + 1), 0) !== side * side) {
+      throw Error("Invalid square inventory");
+    }
+    return { side, labels: ordered, hints, symmetry, nodes: 0,
+      metrics: { subsetLength: 0, capacity: 0, emptyChoices: 0 },
+      frames: [{ skyline: Array(side).fill(0),
+        remaining: ordered.length === 32 ? 0xffffffff : 2 ** ordered.length - 1,
+        entered: false, placed: null }],
+      status: "running" };
+  }
+
+  function resume(state, budget) {
+    if (state.status !== "running") return state;
+    const side = state.side;
+    const allLabels = state.labels;
+    const hints = new Map(state.hints.map(tile => [tile[0], tile]));
+    const reachableCache = new Map();
+    const cutoff = (1n << BigInt(side + 1)) - 1n;
+    const stop = state.nodes + budget;
+
+    function members(mask) {
+      const result = [];
+      for (let index = 0; index < allLabels.length; index++) {
+        if ((mask >>> index) & 1) result.push(index);
+      }
+      return result;
+    }
+
+    function admissible(skyline, mask, indices) {
+      let reachable = reachableCache.get(mask);
+      if (reachable === undefined) {
+        reachable = 1n;
+        for (const index of indices) {
+          const label = BigInt(allLabels[index]);
+          reachable = (reachable | (reachable << label) | (reachable << (label + 1n))) & cutoff;
+        }
+        if (reachableCache.size > 8192) reachableCache.clear();
+        reachableCache.set(mask, reachable);
+      }
+      const possible = length => ((reachable >> BigInt(length)) & 1n) !== 0n;
+      const levels = [...new Set([...skyline, side])].sort((a, b) => a - b);
+      for (const level of levels) {
+        if (!possible(side - level)) return "subsetLength";
+      }
+      const horizontal = new Uint32Array(side + 1);
+      const vertical = new Uint32Array(side + 1);
+      for (const height of skyline) vertical[side - height] += side - height;
+      for (let levelIndex = 0; levelIndex + 1 < levels.length; levelIndex++) {
+        const bottom = levels[levelIndex];
+        const thickness = levels[levelIndex + 1] - bottom;
+        let run = 0;
+        for (let column = 0; column <= side; column++) {
+          if (column < side && skyline[column] <= bottom) {
+            run++;
+          } else if (run) {
+            if (!possible(run)) return "subsetLength";
+            horizontal[run] += run * thickness;
+            run = 0;
+          }
+        }
+      }
+      for (let length = side - 1; length >= 0; length--) {
+        horizontal[length] += horizontal[length + 1];
+        vertical[length] += vertical[length + 1];
+      }
+      let required = 0;
+      for (let position = indices.length - 1; position >= 0; position--) {
+        const label = allLabels[indices[position]];
+        required += label * (label + 1);
+        if (required > horizontal[label] || required > vertical[label]) return "capacity";
+      }
+      return null;
+    }
+
+    function choices(frame, indices) {
+      let bottom = side;
+      for (const value of frame.skyline) bottom = Math.min(bottom, value);
+      const left = frame.skyline.indexOf(bottom);
+      let gap = 0;
+      while (left + gap < side && frame.skyline[left + gap] === bottom) gap++;
+      const result = [];
+      for (let position = indices.length - 1; position >= 0; position--) {
+        const index = indices[position], label = allLabels[index];
+        for (const rotated of [0, 1]) {
+          const width = label + rotated, height = label + 1 - rotated;
+          if (width > gap || bottom + height > side) continue;
+          if (state.symmetry && index === allLabels.length - 1 &&
+              (rotated || 2 * left + width > side || 2 * bottom + height > side)) continue;
+          const hint = hints.get(label);
+          const cost = hint ? Math.abs(left - hint[1]) + Math.abs(bottom - hint[2]) +
+            Math.abs(width - hint[3]) : side;
+          result.push({ index, tile: [label, left, bottom, width, height], cost });
+        }
+      }
+      result.sort((a, b) => a.cost - b.cost || b.index - a.index || a.tile[3] - b.tile[3]);
+      return result;
+    }
+
+    while (state.frames.length && state.nodes < stop) {
+      const frame = state.frames[state.frames.length - 1];
+      if (!frame.entered) {
+        state.nodes++;
+        frame.entered = true;
+        if (frame.remaining === 0) {
+          if (frame.skyline.some(height => height !== side)) throw Error("Area conservation failed");
+          state.status = "packing";
+          state.tiles = state.frames.slice(1).map(entry => entry.placed);
+          return state;
+        }
+        const indices = members(frame.remaining);
+        const obstruction = admissible(frame.skyline, frame.remaining, indices);
+        if (obstruction) {
+          state.metrics[obstruction]++;
+          state.frames.pop();
+          continue;
+        }
+        frame.choices = choices(frame, indices);
+        frame.cursor = 0;
+        if (!frame.choices.length) {
+          state.metrics.emptyChoices++;
+          state.frames.pop();
+          continue;
+        }
+      }
+      if (frame.cursor >= frame.choices.length) {
+        state.frames.pop();
+        continue;
+      }
+      const choice = frame.choices[frame.cursor++];
+      const [, left, bottom, width, height] = choice.tile;
+      const skyline = frame.skyline.slice();
+      for (let column = left; column < left + width; column++) {
+        if (skyline[column] !== bottom) throw Error("Skyline overlap");
+        skyline[column] = bottom + height;
+      }
+      state.frames.push({ skyline, remaining: (frame.remaining ^ (2 ** choice.index)) >>> 0,
+        placed: choice.tile, entered: false });
+    }
+    if (!state.frames.length) state.status = "exhausted";
+    return state;
+  }
+
+  function normalize(tiles, side) {
+    let result = tiles.map(tile => [...tile]);
+    let largest = result.reduce((left, right) => left[0] > right[0] ? left : right);
+    if (largest[3] === largest[0] + 1) {
+      result = result.map(([label, x, y, width, height]) => [label, y, x, height, width]);
+    }
+    largest = result.reduce((left, right) => left[0] > right[0] ? left : right);
+    if (2 * largest[1] + largest[3] > side) {
+      result = result.map(([label, x, y, width, height]) => [label, side - x - width, y, width, height]);
+    }
+    largest = result.reduce((left, right) => left[0] > right[0] ? left : right);
+    if (2 * largest[2] + largest[4] > side) {
+      result = result.map(([label, x, y, width, height]) => [label, x, side - y - height, width, height]);
+    }
+    return result;
+  }
+  return { start, resume, normalize };
+};
