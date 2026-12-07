@@ -1,0 +1,17 @@
+name: Restore the 20-site proof and regenerate the exact 53/59 source partition
+description: Match the toolchain, upstream certificate archive, 512 prefix records and all generated source hashes.
+runs:
+  using: composite
+  steps:
+    - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" \
+          https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15983683182/zip -o capacity.zip
+        printf '%s  %s\n' df0c9f95a6e67895cd7bda0d81755b322f7c250efec124a1700cd8024cd25370 capacity.zip | sha256sum -c -
+        unzip -q capacity.zip -d build
+        test -s build/MaskCapacity20Complete.olean
+        node current/research/math-fleet/workers/w382/wide/width84/physical-53-59/write-sources.mjs generated
