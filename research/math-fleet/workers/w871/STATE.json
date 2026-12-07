@@ -45,30 +45,25 @@
   },
   "pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47712070291",
   "finite_existence": {
-    "last_index": 122,
-    "block_count": 123,
-    "last_block_size": 149963775313066,
-    "total_marks": 533499700275615,
-    "papers": [
-      "arc-horizon.md",
-      "flexible-horizon.md"
-    ],
+    "last_index": 123,
+    "block_count": 124,
+    "last_block_size": 208701085205325,
+    "total_marks": 742200785480940,
+    "proof": "lifted-horizon.md",
     "replays": [
-      "arc_horizon.py",
-      "flexible_horizon.py"
+      "lifted_horizon.py",
+      "review_lifted_horizon.py"
     ],
-    "verification": "Both integer replays pass; two written constructions use a shared small prefix and different terminal primes. The all-scale target is open.",
-    "kernel_arithmetic": {
-      "source": "Arc122Arithmetic.lean",
-      "scope": "Exact quotas and numerical rank, span, and supply inequalities for the shifted-arc certificate; the finite combinatorial selection proof is on paper."
-    }
+    "kernel_arithmetic": "Arc123Arithmetic.lean",
+    "verification": "Paper construction and two independent integer calculations. The conditional assembly and numeric bounds are kernel-checked; the full block-selection theorem has not been verified in Lean."
   },
   "finite_coded_existence": {
-    "cardinality": 533499700275615,
-    "last_scale": 122,
-    "multiplier": 487,
-    "proof": "arc-horizon.md",
-    "kernel_verified": false
+    "cardinality": 742200785480940,
+    "last_scale": 123,
+    "multiplier": 491,
+    "offset": 123,
+    "proof": "lifted-horizon.md",
+    "full_existence_kernel_verified": false
   },
   "formal_status": {
     "finite_assembly_through": 113,
@@ -81,7 +76,8 @@
     "anchor_equivalence": "sparse-anchor-criterion.md",
     "weighted_difference_law": "critical-block-law.md",
     "valuation_limit": "valuation-capacity.md",
-    "status": "Mathematical proofs; all-scale construction remains open."
+    "status": "Mathematical proofs; all-scale construction remains open.",
+    "single_cyclic_template": "cyclic-concentration.md"
   },
   "core_kernel": {
     "lean": "4.33.1",
@@ -90,8 +86,26 @@
       "SparseAnchor.lean",
       "SignedDyadicTags.lean",
       "ValuationCapacity.lean",
-      "Arc122Arithmetic.lean"
+      "Arc122Arithmetic.lean",
+      "BoundedDyadicCodec.lean",
+      "BoundedSidonAssembly.lean",
+      "SparseAnchorRatio.lean",
+      "BinaryResidues.lean",
+      "ShiftedArcGeometry.lean",
+      "Arc123Arithmetic.lean",
+      "ArcEdgeBudget.lean",
+      "TwoLiftGap.lean",
+      "Horizon123Encoding.lean",
+      "InfiniteGreedy.lean",
+      "TwoLiftEndpoints.lean",
+      "TwoLiftAllocation.lean"
     ],
-    "scope": "Standalone core helpers; full Mathlib assembly and original theorem remain unverified."
+    "scope": "Standalone core lemmas including all 124 quotas, terminal arithmetic, conditional encoded Sidon assembly, sparse schedules, and an unconditional infinite cubic example. The general near-square-root lower bound remains open.",
+    "replay": "check_core.py"
+  },
+  "infinite_example": {
+    "source": "InfiniteGreedy.lean",
+    "bound": "A(X) >= floor(X^(1/3)) for positive integers X",
+    "verification": "infinite-greedy-kernel.json"
   }
 }
