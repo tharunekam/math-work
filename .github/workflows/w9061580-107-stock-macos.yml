@@ -57,6 +57,13 @@ jobs:
           persist-credentials: false
       - name: Install the verified upstream Lean release
         run: bash "$WORKER_DIR/ci/install-stock-lean.sh"
+      - name: Check the persistent proof tree with stock Lean
+        id: treesmoke
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cat "$WORKER_DIR/lean/Resolution.lean" "$WORKER_DIR/lean/Numeric.lean.inc" "$WORKER_DIR/lean/Tree.lean.inc" "$WORKER_DIR/ci/tree-smoke.lean.inc" > "$RUNNER_TEMP/TreeSmoke.lean"
+          /usr/bin/time -l lean -j1 "$RUNNER_TEMP/TreeSmoke.lean" 2>&1 | tee evidence/tree-smoke.log
       - name: Elaborate the exact finite target and clause bridge
         id: bridge
         continue-on-error: true
@@ -83,8 +90,8 @@ jobs:
           path: evidence
           if-no-files-found: warn
           retention-days: 30
-      - name: Require the project-free semantic bridge
-        if: always() && steps.bridge.outcome == 'failure'
+      - name: Require the project-free tree and semantic bridge
+        if: always() && (steps.bridge.outcome == 'failure' || steps.treesmoke.outcome == 'failure')
         run: exit 1
   stock:
     name: Audit the final canonical proof with the upstream checker
