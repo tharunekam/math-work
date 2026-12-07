@@ -42,3 +42,17 @@ To prove it, write $F/q$ with $F\in\mathbb Z[X]$ and $\gcd(q,\text{all coefficie
 In the case $n^h\ge2h!R^h$ the same capacity bound gives $q^{1/d}\ll_h D d^{h\omega(q)}$, hence $q\ll D^{d+\epsilon}$. In the other case, $n\ll_h d^{\omega(q)}\ll_{\eta,h,d}q^\eta$. Using $q\mid\Delta$ and $\Delta\le D^m n^{hm}$ then gives $n\ll_{\eta,h,d}D^{m\eta/(1-hm\eta)}$. Taking $\eta$ small excludes this case under the stated length assumption. Scaling a long row by $t$ allows the observable $x^d/t^d$, explaining the leading exponent $d$.
 
 All statements are finite and concern actual integer sites. They use the $B_h$ property only through its local counting bound in arbitrary residue classes.
+
+## A bounded-size, deletion-stable witness for the lattice index
+
+A bounded number of full-size determinants already suffices. For every fixed $h,d,D$ and every integer $t>h$, there exist constants $c,C>0$ such that every sufficiently long row as above has at least $cn$ pairwise vertex-disjoint collections of $t(d+1)$ sites. Each collection gives $t$ Vandermonde determinants, each of size at least $c n^{hm}$, whose common gcd is at most $C$. For $B_3$ rows, four separated moment simplices suffice in each collection, for every fixed degree $d$. No single determinant of bounded size is needed.
+
+Choose $d+1$ separated rank intervals, each with $\gg_d n$ sites and with gaps of $\gg_d n$ intervening ranks. Sample one vertex from each interval for each of $t$ simplices, without replacement. We can also exclude previously used sites as long as at most a sufficiently small fixed proportion of all sites has been removed. The local $B_h$ bound on the intervening original sites forces every sampled simplex determinant to be $\gg_{h,d} n^{hm}$. For any modulus $2\le q\le N$, a single residue occupies at most $O_h((N/q)^{1/h})$ sites globally. A conditional sample in a specified rank interval therefore hits a prescribed residue with probability at most $C_{h,d}D^{1/h}q^{-1/h}$, uniformly in the prior choices and deletions.
+
+For each $p^e$, if a sampled determinant is divisible by $p^e$ some edge of its simplex has both endpoints congruent modulo $p^{\lceil e/m\rceil}$. Moduli greater than $N$ are impossible for distinct vertices. Take a union over its $m$ edges, then sample each simplex in succession. For $G$ the gcd of the $t$ determinants this gives
+$$
+ \Pr(p^e\mid G)\le
+ \bigl(m C_{h,d}D^{1/h}\bigr)^t\,
+ p^{-\lceil e/m\rceil t/h}.
+$$
+Consequently $\mathbb E\log G=\sum_{p,e}(\log p)\Pr(p^e\mid G)$ is uniformly bounded: each integer ceiling occurs $m$ times and $t/h>1$. At least half the samples have $\log G$ below twice this uniform bound. Choose such a collection, delete its sites and repeat while a small fixed fraction has been removed. This proves the stated linear disjoint packing. More generally Minkowski's inequality gives bounded $L^r$ norm of $\log G$ for $1\le r<t/h$ under the same experiment.
