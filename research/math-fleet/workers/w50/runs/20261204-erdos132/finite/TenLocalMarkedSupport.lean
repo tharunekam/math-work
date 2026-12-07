@@ -83,8 +83,13 @@ theorem lift_ten (A : Finset α) (G : Finset (Finset α)) (enough : 10≤A.card)
   by_cases done : ∀e∈G,e⊆U
   · refine ⟨U,?_,done⟩
     exact (Finset.card_le_card (Finset.subset_union_left : U⊆U∪g)).trans (cu g hg)
-  · push_neg at done
-    obtain ⟨i,hi,extra⟩ := done
+  · have ex : ∃i∈G, ¬i⊆U := by
+      by_contra bad
+      apply done
+      intro j hj
+      by_contra ns
+      exact bad ⟨j,hj,ns⟩
+    obtain ⟨i,hi,extra⟩ := ex
     have bigger : U.card<(U∪i).card := by
       by_contra! small
       have eq : U=U∪i := Finset.eq_of_subset_of_card_le Finset.subset_union_left small
