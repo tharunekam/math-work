@@ -20,10 +20,11 @@ def lean_clause(row):
 
 def generate(data,module,name):
     shape=re.fullmatch(r'n(\d+)-((?:\d+x\d+-){3}\d+x\d+)',data['case'])
-    if not shape:
+    partial=re.fullmatch(r'n10-partial-([1-6]{4})',data['case'])
+    if not shape and not partial:
         raise ValueError('a structured four-class profile is required')
-    n=int(shape[1])
-    groups=[tuple(map(int,word.split('x'))) for word in shape[2].split('-')]
+    n=10 if partial else int(shape[1])
+    groups=[(int(c),1) for c in partial[1]] if partial else [tuple(map(int,word.split('x'))) for word in shape[2].split('-')]
     cls=data['classes']
     marked=set(data['representatives'])
     if [len(c) for c in cls] != [s for s,_ in groups]:
@@ -43,7 +44,9 @@ def generate(data,module,name):
     def edge(x,y):
         lo,hi=sorted((x,y))
         return lo*(2*n-lo-1)//2+hi-lo
-    source=['import W868Draft.'+('DirectBudgetLeaves' if use_budget else 'DirectDegreeLeaf'),f'import {module}',
+    has_independent=any('not_independent' in row for row in data['leaves'])
+    source=['import W868Draft.'+('DirectBudgetLeaves' if use_budget else 'DirectDegreeLeaf'),
+            *(['import W868Draft.WeightedGraphLeaf'] if has_independent else []),f'import {module}',
             'import Mathlib.Data.Fin.VecNotation','',f'namespace {name}','',
             'open W868.DimacsPairs W868.CriticalBlocks W868.SatProfiles W868.GraphLeaves Std.Sat','',
             f'def profile : Profile := (({vector(s for s,_ in groups)}),({vector(b for _,b in groups)}))','',
@@ -76,8 +79,8 @@ def generate(data,module,name):
             source.append(f'  · exact colour_leaf support G profile numbering hard a agrees {clause} ![{vector(r["four_coloring"])}] (by decide)')
         elif 'not_independent' in r:
             S='{'+vector(r['not_independent'])+'}'
-            source += [f'  · exact independence_leaf support G profile numbering a agrees free cap',
-                       f'      (fun x => Nat.le_trans (by decide : 4 ≤ {d}) (degree x)) hard {clause} {S} (by decide) (by decide)']
+            source += [f'  · exact weighted_independence_leaf support G profile numbering free cap hard {d} degree',
+                       f'      {clause} {S} (by decide) (by decide)']
         elif 'independent_complement_budget' in r:
             S='{'+vector(r['independent_complement_budget'])+'}' if r['independent_complement_budget'] else '∅'
             pairs='{'+','.join(f'({x},{y})' for x,y in r['residual_edges'])+'}'
@@ -85,7 +88,17 @@ def generate(data,module,name):
                        f'      {clause} {S} {pairs} (by decide) (by decide) (by decide)']
         else:
             raise ValueError(f'unsupported original row {index}')
-    return '\n'.join(source+['',f'end {name}','',f'#print axioms {name}.colorable',''])
+    result='\n'.join(source+['',f'end {name}','',f'#print axioms {name}.colorable',''])
+    if partial:
+        if use_degree:
+            raise ValueError('partial case requires unsupplied vertex degree hypotheses')
+        result=result.replace('import W868Draft.DirectDegreeLeaf',
+                              'import W868Draft.GraphMaskLeaves\nimport W868Draft.TenWeakProfiles')
+        result=result.replace('W868.GraphLeaves Std.Sat','W868.GraphMaskLeaves Std.Sat')
+        result=result.replace('prescribed profile x y','weakMask profile.1 x y')
+        result=result.replace('clique_leaf support G profile','clique_mask_leaf support G (fun x y => weakMask profile.1 x y)')
+        result=result.replace('colour_leaf support G profile','colour_mask_leaf support G (fun x y => weakMask profile.1 x y)')
+    return result
 
 
 if __name__=='__main__':
