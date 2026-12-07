@@ -62,8 +62,8 @@ theorem signal_lower (A B J M E : Nat) (s : Nat → Nat) (c : Coefficients) (bud
     ((pair M W c p.1 p.2:Int)*(entry G levelAt p.1 p.2:Int))
   have positive (p : Nat × Nat) : 0≤F p := by
     apply Int.mul_nonneg
-    · exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.ofNat_zero_le _)
-    · exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.ofNat_zero_le _)
+    · exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    · exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   have value (d j : Nat) (dm : d≤M) (left : s d≤j) (right : j+d<J) :
       F (j,j+d)=((unit*part d:Nat):Int) ∧ F (j+d,j)=((unit*part d:Nat):Int) := by
     have fw : entry G levelAt j (j+d)=G (j-s d) := by
@@ -86,7 +86,7 @@ theorem signal_lower (A B J M E : Nat) (s : Nat → Nat) (c : Coefficients) (bud
         ((pair M W c j (j+d):Int)*(entry G levelAt j (j+d):Int))=_
       rw [fw,forward M W c j d dm]
       unfold binWidth
-      simpa only [cast_pow,cast_add,cast_mul] using congrArg Int.ofNat natural
+      simpa only [cast_pow,cast_add,cast_mul] using congrArg (fun z : Nat => (z : Int)) natural
     refine ⟨common,?_⟩
     rw [←common]
     change binWidth K (j+d)*binWidth K j*
