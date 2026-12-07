@@ -1,0 +1,10 @@
+# Terminal singleton prefixes of multiplicative order 101 through 130
+
+For a fixed point with last prime having exponent one, write F for the product of all earlier prime powers and C for their decimal factorization code. The necessary congruence uses d = F − 10. The full argument and the bound through order 100 are in [complete-inverse-period-bound.md](complete-inverse-period-bound.md). For a nontrivial earlier prefix with d ≥ 100 coprime to 10, the order of 10 modulo d must now exceed 119. Among orders 121 through 130, only 126 remains unchecked. The scans documented here cover 28 orders, 2,914,213 exact-order denominators and 14,786,417 eligible widths, with zero compatible factorization encodings. Orders 120 and 126 retain complete prime factorizations for further enumeration. Nothing here supplies a full fixed point.
+
+The factorizations of 10^k − 1 at all 30 orders were reconstructed from the public repunit table and checked by multiplying their prime powers. Its raw SHA-256 was 7c8e84ccb44fdcdf465e4e550910edff1bb833a8b8305822a79100620bdd0664. [Repunit table, second page](https://stdkmd.net/nrr/repunit/tm.cgi?p=2)
+
+The 347 listed prime occurrences were certified by full factorizations of p−1 with Lucas witnesses, or by nine elliptic chains totaling 70 steps. PARI/GP generated and validated the nine chains. The replay below independently checks them by affine and Jacobian arithmetic, including discriminants, unit denominators, the order equation and the exact Hasse inequality. The terminal primes have recursive Lucas certificates. [PARI/GP primecert](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html#primecert)
+
+Run `node inverse_period_new_runner.mjs` in this directory. The optional `--independent` flag uses recursively visited divisors, actual modular powers of the inverse of 10, and an independent decimal parser. A list of order numbers after the script limits the replay. The JSON file binds both positive input evidence and the expected search counts. These are finite arithmetic certificates.
+
