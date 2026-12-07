@@ -1,6 +1,7 @@
 import PrimeIndex
 import Eval
-import Data
+import WheelData
+import RankCutoffs
 
 namespace A257926Finite.Legendre
 
