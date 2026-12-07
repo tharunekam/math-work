@@ -5,21 +5,20 @@ namespace OrdinalRay
 
 open SimpleGraph Set
 
-/-- Each vertex in a later row may be a leaf of one earlier row's star.
-Only the distinguished center in a row has any outward edges. -/
-def earlierRowStars {I A : Type} [LinearOrder I] (owner : I → A → I) :
+/-- Every leaf has at most one possible center. The guard chooses which branches to keep. -/
+def guardedRowStars {I A : Type} (owner : I → A → I) (guard : I → I → Prop) :
     SimpleGraph (I ×ₗ Option A) where
   Adj p q :=
-    ((ofLex p).2 = none ∧ ∃ t, (ofLex q).2 = some t ∧ owner (ofLex q).1 t = (ofLex p).1 ∧ (ofLex p).1 < (ofLex q).1) ∨
-    ((ofLex q).2 = none ∧ ∃ t, (ofLex p).2 = some t ∧ owner (ofLex p).1 t = (ofLex q).1 ∧ (ofLex q).1 < (ofLex p).1)
+    ((ofLex p).2 = none ∧ ∃ t, (ofLex q).2 = some t ∧ owner (ofLex q).1 t = (ofLex p).1 ∧ guard (ofLex p).1 (ofLex q).1) ∨
+    ((ofLex q).2 = none ∧ ∃ t, (ofLex p).2 = some t ∧ owner (ofLex p).1 t = (ofLex q).1 ∧ guard (ofLex q).1 (ofLex p).1)
   symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨by
     intro p h
-    rcases h with ⟨_,t,_,_,lt⟩ | ⟨_,t,_,_,lt⟩ <;> exact (lt_irrefl _) lt⟩
+    rcases h with ⟨noneAt,t,someAt,_,_⟩ | ⟨noneAt,t,someAt,_,_⟩ <;> cases noneAt.symm.trans someAt⟩
 
-theorem earlierRowStars_rayless {I A : Type} [LinearOrder I] (owner : I → A → I) :
-    ¬ HasRay (earlierRowStars owner) := by
-  let G := earlierRowStars owner
+theorem guardedRowStars_rayless {I A : Type} (owner : I → A → I) (guard : I → I → Prop) :
+    ¬ HasRay (guardedRowStars owner guard) := by
+  let G := guardedRowStars owner guard
   have leaf {i : I} {n : A} {p : I ×ₗ Option A} (h : G.Adj (toLex (i,some n)) p) :
       p = toLex (owner i n,none) := by
     rcases h with ⟨bad,_⟩ | ⟨center,t,eq,tag,_⟩
@@ -45,6 +44,13 @@ theorem earlierRowStars_rayless {I A : Type} [LinearOrder I] (owner : I → A �
     cases no
   · have no := (center 0).symm.trans h
     cases no
+
+/-- Each owned address in a later row is eligible for its earlier row's star. -/
+def earlierRowStars {I A : Type} [LinearOrder I] (owner : I → A → I) :
+    SimpleGraph (I ×ₗ Option A) := guardedRowStars owner (· < ·)
+
+theorem earlierRowStars_rayless {I A : Type} [LinearOrder I] (owner : I → A → I) :
+    ¬ HasRay (earlierRowStars owner) := guardedRowStars_rayless owner (· < ·)
 
 /-- A separate address for every predecessor suffices to realize all crossings. -/
 theorem complete_interactions_of_predecessor_embeddings {I A : Type} [LinearOrder I]
@@ -82,6 +88,8 @@ theorem countable_row_complete_interactions {I : Type} [LinearOrder I]
 
 end OrdinalRay
 
+#print axioms OrdinalRay.guardedRowStars
+#print axioms OrdinalRay.guardedRowStars_rayless
 #print axioms OrdinalRay.earlierRowStars
 #print axioms OrdinalRay.earlierRowStars_rayless
 #print axioms OrdinalRay.complete_interactions_of_predecessor_embeddings
