@@ -1,0 +1,158 @@
+name: W101 registered 140-square complement and parity lemmas
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-raw140-parity.yml'
+permissions:
+  contents: write
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8fd4ae6a35393c3dd1355cf9c8b7f192e20bcac4
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/paired-dominoes/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/verify-coordinates.mjs
+            /research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 285e7c93eab5aa149971ea6954ed012d9f9c56dc
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+      - name: Search the registered 27-piece complement and validate both squares
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/packing"
+          "$RUNNER_TEMP/packing/bin/pip" install -q ortools==9.14.6206
+          "$RUNNER_TEMP/packing/bin/python" work/research/math-fleet/workers/w101/packing/paired-dominoes/pack-signed-140.py
+          if test -f results/native/oblong-boards.json; then
+            node --input-type=module - <<'JS'
+          import {readFileSync, writeFileSync} from 'node:fs';
+          import {exportTwoSquares} from './work/research/math-fleet/workers/w101/packing/paired-dominoes/emit-two-squares.mjs';
+          import {checkBoard} from './work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/verify-coordinates.mjs';
+          const original=JSON.parse(readFileSync('results/native/oblong-boards.json','utf8'));
+          const source=exportTwoSquares(original,[140,140],checkBoard);
+          writeFileSync('results/native/mo-314229.R1.H2.lean',source);
+          JS
+          fi
+      - name: Compile the parity lemmas and any complete registered witness
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          mkdir -p results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = 8fd4ae6a35393c3dd1355cf9c8b7f192e20bcac4
+          test "$(git hash-object upstream/statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
+          test "$(git hash-object upstream/reductions/mo-314229.R1.lean)" = b07d4e2eddfa1a7713bb196003e7c4c083f3cd43
+          sha256sum "$top/work/research/math-fleet/workers/w101/packing/paired-dominoes/PairCoalescence.lean" "$top/work/research/math-fleet/workers/w101/packing/paired-dominoes/OddPrefix.lean" "$top/work/research/math-fleet/workers/w101/packing/paired-dominoes/OddOrientationCardinality.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 285e7c93eab5aa149971ea6954ed012d9f9c56dc
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements" "$mods/OMAReductions"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/upstream/reductions/mo-314229.R1.lean" "$mods/OMAReductions/R_mo_314229_R1.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1; do
+            lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
+          done
+          modules=(PairCoalescence OddPrefix OddOrientationCardinality)
+          for name in "${modules[@]}"; do
+            cp "$top/work/research/math-fleet/workers/w101/packing/paired-dominoes/$name.lean" "$mods/$name.lean"
+          done
+          if test -f "$top/results/native/mo-314229.R1.H2.lean"; then
+            cp "$top/results/native/mo-314229.R1.H2.lean" "$mods/CompleteTwoSquares.lean"
+            modules+=(CompleteTwoSquares)
+          fi
+          for name in "${modules[@]}"; do
+            dest="$top/results/$name"
+            mkdir -p "$dest"
+            cp "$mods/$name.lean" "$dest/input.lean"
+            printf 'lean --root=%q %q\n' "$mods" "$mods/$name.lean" | tee "$dest/command.txt"
+            rc=0
+            lean --root="$mods" "$mods/$name.lean" > "$dest/stdout" 2>&1 || rc=$?
+            cat "$dest/stdout"
+            echo "$rc" > "$dest/exit"
+            test "$rc" = 0
+          done
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          results = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          modules=["PairCoalescence","OddPrefix","OddOrientationCardinality"] + (["CompleteTwoSquares"] if (results/"CompleteTwoSquares").exists() else [])
+          for module in modules:
+              dest = results / module
+              source = (dest / "input.lean").read_text()
+              log = (dest / "stdout").read_text()
+              assert not re.search(r"\b(?:sorry|admit|axiom)\b", source)
+              assert not re.search(r"warning:|error:|sorryAx", log), log
+              names = re.findall(r"^#print axioms ([\w.]+)$", source, re.M)
+              assert len(names) == (1 if module=='CompleteTwoSquares' else 2) and len(set(names)) == len(names)
+              namespaces = re.findall(r'^namespace ([\w.]+)$',source,re.M)
+              records = {}
+              for name in names:
+                  full = (namespaces[0]+"."+name) if namespaces and "." not in name else name
+                  line = re.search("'" + re.escape(full) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
+                  assert line, (full, log)
+                  values = [v.strip() for v in (line.group(1) or "").split(",") if v.strip()]
+                  assert set(values) <= allowed, (full, values)
+                  records[full] = values
+              receipt = {"upstream":"285e7c93eab5aa149971ea6954ed012d9f9c56dc", "source":"8fd4ae6a35393c3dd1355cf9c8b7f192e20bcac4", "workflowCommit":os.environ["GITHUB_SHA"], "run":os.environ["GITHUB_RUN_ID"], "lean":(results/"lean-version.txt").read_text().strip(), "command":(dest/"command.txt").read_text().strip(), "exit":int((dest/"exit").read_text()), "axioms":records}
+              (dest / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - name: Preserve the original solver and Lean outputs on W101
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import importlib.util, os
+          from pathlib import Path
+          src="work/research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py"
+          spec=importlib.util.spec_from_file_location("preserve",src)
+          module=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          root=Path("results")
+          dest="research/math-fleet/workers/w101/packing/paired-dominoes/verification/"+os.environ["GITHUB_RUN_ID"]
+          files={dest+"/"+p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+          if files:
+              module.publish(files,"mo-314229: preserve registered 140-square search and original parity-lemma checker outputs (0 sorry in sources)")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-raw140-parity-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
