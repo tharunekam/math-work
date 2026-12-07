@@ -1,0 +1,9 @@
+# Independent signed-surface union replay
+
+Run `node union.cjs` with Node.js 18 or later. Optional integer arguments set the starting anchor, exclusive end anchor and output interval. The anchors follow the primary-field partition. Each unordered pair of distinct primitive rows is visited with all six permutations through an exact necessary modular index.
+
+The four-coordinate signed seeds have bounded absolute coordinates, gcd one, no zero coordinate and no opposite pair. Quotient by global negation and permutations. Chords use the third point on the line, with both endpoints drawn from the bound-200 seed set. Tangents use bound-100 seeds, one omitted coordinate, one pivot, two primitive two-coordinate tangent directions, and coprime slopes with denominator 1 through 11, numerator -11 through 11, also the vertical slope. The resulting primitive rows have three positive distinct roots. Tangents have unrestricted output denominators. The combined row file would contain lines a,b,c,d sorted numerically by d,a,b,c with a terminal LF.
+
+For a field of characteristic p, each row has three normalized cubes. Compatible rows require 1-u-v to be a cube in each seat. If a denominator is divisible by p, the row uses a wildcard at that prime. The primary-prime partition has a bitset intersection across six further primes. Final prime conditions are checked one at a time. Permutations act on the first row; the second row remains in canonical orientation. Since a common column permutation fixes either row, this covers all arrangements. For surviving pairs the algorithm multiplies each root by the other row's denominator before checking all three integer cube roots of the positive complements. It does not require membership of the resulting row in the generated collection.
+
+The old independent B40 direct and B100 capped tangent files in this directory predate the unrestricted union search.
