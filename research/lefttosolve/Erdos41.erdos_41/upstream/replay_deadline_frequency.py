@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
 
 work, registry, stage, output = (Path(x).resolve() for x in sys.argv[1:5])
@@ -33,6 +34,12 @@ targets = {
         "Erdos41.PrefixSearch.no_unit_prefix_88",
         "Erdos41.PrefixSearch.unit_deadline_false_88"),
 }
+manifest = source / "upstream/physical-count-targets.json"
+additional = json.loads(manifest.read_text())
+for name, declarations in additional.items():
+    if name in targets and tuple(declarations) != targets[name]:
+        raise ValueError("inconsistent declaration set for " + name)
+    targets[name] = tuple(declarations)
 imports = re.compile(r"^[ \t]*(?:(?:public|private|meta)\s+)*import[ \t]+([^\s/]+)", re.M)
 external = {"Init", "Lean", "Std", "Mathlib", "FormalConjectures", "Batteries"}
 edges, ordered = {}, []
@@ -48,6 +55,38 @@ def visit(name):
 for name in targets:
     visit(name)
 
+@cache
+def closure(root):
+    result = {root}
+    for dep in edges[root]:
+        result.update(closure(dep))
+    return result
+
+changed = set()
+event_file = os.environ.get("GITHUB_EVENT_PATH")
+if event_file:
+    event = json.loads(Path(event_file).read_text())
+    for old in (event.get("before"), "HEAD^"):
+        if not old:
+            continue
+        diff = subprocess.run(["git", "-C", str(work), "diff", "--name-only", old, "HEAD"],
+                              capture_output=True, text=True)
+        if diff.returncode == 0:
+            changed.update(diff.stdout.splitlines())
+            break
+    for revision in event.get("commits", []):
+        changed.update(revision.get("modified", ()))
+        changed.update(revision.get("added", ()))
+selected = set(additional) if str(manifest.relative_to(work)) in changed else set()
+for root in targets:
+    if any(str(modules[dep].relative_to(work)) in changed for dep in closure(root) if dep != r2):
+        selected.add(root)
+if not selected:
+    selected = set(targets)
+needed = set().union(*(closure(root) for root in selected))
+ordered = [name for name in ordered if name in needed]
+print("Checking roots:", ", ".join(sorted(selected)), flush=True)
+
 def commit(folder):
     return subprocess.check_output(["git", "-C", str(folder), "rev-parse", "HEAD"], text=True).strip()
 version = subprocess.check_output([compiler, "--version"], text=True).strip()
@@ -57,7 +96,7 @@ env = dict(os.environ, LEAN_PATH=str(stage) + os.pathsep + os.environ["LEAN_PATH
 report = {"source": commit(work), "reduction": commit(registry),
           "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
           "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-          "lean": version, "targets": targets, "modules": {}}
+          "lean": version, "targets": {k: targets[k] for k in sorted(selected)}, "modules": {}}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name in ordered:
     src = modules[name]
@@ -90,8 +129,23 @@ for name in ordered:
         passed = (proc.returncode == 0 and size > 0 and "sorryAx" not in stdout
                   and all(a["printed"] and set(a["axioms"]) <= allowed for a in audit.values()))
         entry.update({"pass": passed, "exit": proc.returncode, "bytes": size,
-                      "stdout": stdout, "axiomAudit": audit})
+                      "stdout": stdout, "axiomAudit": audit,
+                      "warnings": re.findall(r"(?m)^.*?warning:.*$", stdout)})
+        if passed and name in targets:
+            check = stage / ("Signature" + name + ".lean")
+            check.write_text("import " + name +
+                             "\n\n/-! Exact statement audit for the imported theorem objects. -/\n" +
+                             "\n".join("#check @" + decl for decl in targets[name]) + "\n")
+            signature = subprocess.run([compiler, "-j1", check.name], cwd=stage, env=env,
+                                       text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            entry["signatureCommand"] = [compiler, "-j1", check.name]
+            entry["signatureExit"] = signature.returncode
+            entry["elaboratedTypes"] = signature.stdout
+            passed = signature.returncode == 0 and all(
+                decl in signature.stdout for decl in targets[name])
+            entry["pass"] = passed
+            print(signature.stdout, end="", flush=True)
         print(name, "PASS" if passed else "FAIL", flush=True)
         print(stdout, end="", flush=True)
     output.write_text(json.dumps(report, indent=2) + "\n")
-sys.exit(0 if all(report["modules"][name]["pass"] for name in targets) else 1)
+sys.exit(0 if all(report["modules"][name]["pass"] for name in selected) else 1)

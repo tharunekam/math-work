@@ -9,6 +9,17 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/UnitDeadlineUpstream.lean
       - research/lefttosolve/Erdos41.erdos_41/upstream/UnitDeadline88Upstream.lean
       - research/lefttosolve/Erdos41.erdos_41/upstream/replay_deadline_frequency.py
+      - research/lefttosolve/Erdos41.erdos_41/upstream/physical-count-targets.json
+      - research/lefttosolve/Erdos41.erdos_41/upstream/LabelledUnit88Upstream.lean
+      - research/lefttosolve/Erdos41.erdos_41/upstream/UnitDeadline45Upstream.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/AdditiveUnit45Window.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/FiniteIndexedViolation.lean
+      - research/lefttosolve/Erdos41.erdos_41/**/CrossPairWindowPrice.lean
+      - research/lefttosolve/Erdos41.erdos_41/CrossPairWindowPrice.lean
+      - research/lefttosolve/Erdos41.erdos_41/CrossPairCountingDirect.lean
+      - research/lefttosolve/Erdos41.erdos_41/CubicThresholdUpstream.lean
+      - research/lefttosolve/Erdos41.erdos_41/CubicThresholdLiminf.lean
+      - research/lefttosolve/Erdos41.erdos_41/CountingPriceBridge.lean
 permissions:
   contents: read
 concurrency:
@@ -23,6 +34,7 @@ jobs:
         with:
           persist-credentials: false
           path: work
+          fetch-depth: 2
           sparse-checkout: |
             research/lefttosolve/Erdos41.erdos_41
             cleanup/issue84-divisor-density-proof-review/checker

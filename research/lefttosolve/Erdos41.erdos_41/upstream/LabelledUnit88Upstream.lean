@@ -10,22 +10,27 @@ public import RoundedUnitGrid
 namespace Erdos41.PrefixSearch
 open Set
 
+/-- The list triple condition for every range contained in an upstream
+multiset B₃ set. The index type and the labelling can be arbitrary. -/
+theorem indexed_unique {ι : Type} (A : Set ℕ) (B : NtupleCondition A 3)
+    (v : ι → ℕ) (sites : ∀i,v i∈A) :
+    ListTripleBridge.Unique (fun x => ∃i,v i=x) := by
+  have whole : ListTripleBridge.Unique (fun x => x∈A) :=
+    (list_B3_iff_upstream (fun x => x∈A)).mpr B
+  have included (x : ℕ) (hx : ∃i,v i=x) : x∈A := by
+    obtain ⟨i,rfl⟩ := hx
+    exact sites i
+  intro l r hl hr
+  exact whole l r (fun x hx => included x (hl x hx)) (fun x hx => included x (hr x hx))
+
 /-- Every injective labelling of 2^88 sites in a B₃ set has a cubic
 violation strictly past one-based index 2^69. No ordering hypothesis
 on the labels is needed. -/
 theorem labelled_unit_violation_88 (A : Set ℕ) (B : NtupleCondition A 3)
     (v : Fin (2^88) → ℕ) (inj : Function.Injective v) (sites : ∀i,v i∈A) :
     ∃i : Fin (2^88), 2^69<i.val+1 ∧ (i.val+1)^3<v i := by
-  have whole : ListTripleBridge.Unique (fun x => x∈A) :=
-    (list_B3_iff_upstream (fun x => x∈A)).mpr B
-  have included (x : ℕ) (hx : ∃i,v i=x) : x∈A := by
-    obtain ⟨i,rfl⟩ := hx
-    exact sites i
-  have unique : ListTripleBridge.Unique (fun x => ∃i,v i=x) := by
-    intro l r hl hr
-    exact whole l r (fun x hx => included x (hl x hx)) (fun x hx => included x (hr x hx))
   exact FiniteIndexedDeadline.locate (2^69) (2^88) (fun i => i^3) RoundedUnitGrid.explicit
-    v (fun _ _ e => inj e) unique
+    v (fun _ _ e => inj e) (indexed_unique A B v sites)
 
 /-- A strict gap below the zero-based enumeration bounds the original
 positive counting function by its zero-based index. -/
@@ -59,6 +64,7 @@ theorem counting_cube_window_88 (A : Set ℕ) (B : NtupleCondition A 3) (inf : A
   exact ⟨i.val+1,low,i.isLt,Nat.lt_succ_of_le card⟩
 
 end Erdos41.PrefixSearch
+#print axioms Erdos41.PrefixSearch.indexed_unique
 #print axioms Erdos41.PrefixSearch.labelled_unit_violation_88
 #print axioms Erdos41.PrefixSearch.count_le_index
 #print axioms Erdos41.PrefixSearch.counting_cube_window_88
