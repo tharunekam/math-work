@@ -5,7 +5,7 @@ Let \(G\) be a finite simple graph with probability measure uniform on its \(n\)
  \limsup_{\substack{D+T\to0\\ T>0}}
        \frac{\beta-1/50}{T}=\frac{15}{8}.
 \]
-Consequently, for every \(C>15/8\) there is an absolute \(\kappa(C)>0\) such that \(D,T\le\kappa(C)\) imply \(\beta\le1/50+CT\). The same sharp statement holds for integer floor halves. With the usual labelled graphon triangle density \(t(K_3,G)=6T\), the sharp multiplier is \(5/16\). The lower examples have minimum degree at least \(n/3\). The constant here is first-order; the exact inequality with \(C=15/8\) at positive errors is a separate question.
+Consequently, for every \(C>15/8\) there is an absolute \(\kappa(C)>0\) such that \(D,T\le\kappa(C)\) imply \(\beta\le1/50+CT\). The same sharp statement holds for integer floor halves. With the usual labelled graphon triangle density \(t(K_3,G)=6T\), the sharp multiplier is \(5/16\). The lower examples have minimum degree at least \(n/3\). The last section gives examples violating the fixed positive-error inequality with \(C=15/8\).
 
 ## Five classes and vertices with many outside neighbours
 
@@ -62,3 +62,21 @@ Its minimum occurs at \(h=e\), giving \(1/50+3e/50-7e^2/25\). All triangles have
 There is a deterministic finite realization of the same sharp limit. Take \(s\) divisible by five, with \(s\) equal-coordinate types in each original class. The exceptional types are all five-tuples of subsets selecting exactly \(2s/5\) of the \(s\) types in each class, with the uniform distribution on tuples. Join each exceptional type to its prescribed neighbours. For rational \(e\), blow up the given rational weights equally into physical vertices. Original vertices have normalized degree \(2/5\), exceptional ones \(2(1-e)/5\), so \(D=0\) throughout. The unordered triangle density is exactly the ideal value.
 
 For any choice of physical low fractions in \([0,1]\), the exceptional neighbour sum is the sum of five independent samples without replacement with coordinate weights \((1-e)/(5s)\). Its variance is at most \(1/(20s)\) because distinct sample indicators have nonpositive covariance and each has variance at most \(1/4\). Uniformly over all exceptional selectors in \([0,1]\), Cauchy–Schwarz bounds their change in cross energy from the ideal value by \(e/\sqrt{20s}\). Hence the true finite minima differ from the displayed ideal ones by at most \(e/\sqrt{20s}\). Take \(s\to\infty\), \(e\downarrow0\), and multiply all clone counts by two to ensure an even order. Mass-transfer rounding to an endpoint then makes the fractional and actual half minima agree.
+
+
+## The endpoint multiplier fails for every positive error allowance
+
+Take the same balanced five-cycle base, with exceptional internal edge value \(s=2/3\) and exceptional-to-base edge value \(p=(6-16e)/(15(1-2e))\). For \(0<e\le1/10\), all degrees exceed \(1/3\) and \(s/2<p\). At captured exceptional mass \(h\) the ideal minimum equals
+\[
+ 1/50+3e/50-2e^2/25+(p/2-1/5+e/5)h+(s/2-p)h^2 .
+\]
+The choice of \(p\) gives equal minima at the endpoints \(h=0,e\). Classifying triangles by their number of exceptional vertices gives
+\[
+ T=(1-e)^2e p^2/5+(1-e)e^2p^2s/2+e^3s^3/6.
+\]
+Direct substitution yields the strict gap
+\[
+ \beta-1/50-(15/8)T
+ =\frac{e^2(27-35e-28e^2-116e^3)}{1350(1-2e)^2}>0 .
+\]
+For each fixed rational \(e\) in that range, split the six blocks equitably up to rounding and choose independent edges on each fractional-density pair with the indicated probabilities. As their sizes tend to infinity, the cut discrepancy tends to zero (Hoeffding and a union bound over all cuts) and every normalized degree tends uniformly to its block value (the same inequality with a union bound over vertices). Continuity of the half functional and triangle density preserves the strict displayed gap for some finite simple graph with \(D=0\). The order may be chosen even. Sending \(e\) to zero disproves the exact endpoint multiplier in every neighbourhood, while preserving the sharp limiting constant.
