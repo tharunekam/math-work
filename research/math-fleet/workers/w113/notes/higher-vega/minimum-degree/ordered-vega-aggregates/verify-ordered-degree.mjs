@@ -99,7 +99,8 @@ export function verify(which,proof,denominator=60,index=0) {
   return {pair:pairs[which],rays:V.length,terms:policies.length,controls,tight};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const packet=JSON.parse(readFileSync(new URL('ordered-degree-policies.json',import.meta.url)));
+  const filename=process.argv.includes('--index-five')?'five-index-policies.json':'ordered-degree-policies.json';
+  const packet=JSON.parse(readFileSync(new URL(filename,import.meta.url)));
   console.log(JSON.stringify(packet.cases.map((c,k)=>verify(k,c,packet.denominator,packet.index||0)),null,2));
 }
 
