@@ -75,7 +75,9 @@ theorem Model.parameters {m : Model} {old : List Poly} {w : List (Nat × Int)}
     let u := fun i : Fin m.lengths.length => ((m.lengths.getD i.val default).1:ℝ)
     let v := fun i : Fin m.lengths.length => ((m.lengths.getD i.val default).2:ℝ)
     let x := fun i : Fin m.lengths.length => eval X (coord i.val)
-    have nz' : v ix≠0 := by exact_mod_cast nz
+    have nz' : v ix≠0 := by
+      change ((m.lengths.getD j default).2 : ℝ) ≠ 0
+      exact_mod_cast nz
     have lines (i : Fin m.lengths.length) :
         v ix*((m.D:ℝ)*x i-u i*eval X (coord 0)) =
         v i*((m.D:ℝ)*x ix-u ix*eval X (coord 0)) := by
