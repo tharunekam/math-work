@@ -1,0 +1,139 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "bce73074544f58269f625bfb617f49dd93f6d8b7",
+  "source_commit": "d3b796ad01f892d48247e438b826707046d5e9dc",
+  "run_id": "47700104015",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyFanDeletionProfile",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/FanDeletionProfile.lean",
+      "sha256": "26980da152ff9afbc02eb0d484ee3588cacbcb27ff6d905383b539477fd80194",
+      "bytes": 10960,
+      "axiom_audit": {
+        "Erdos165.FanDeletionProfile.puncture_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.FanDeletionProfile.puncture_near_equality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.FanDeletionProfile.endpoint_matching_loss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.FanDeletionProfile.matching_losses": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.FanDeletionProfile.fan_puncture_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.FanDeletionProfile.whole_slot_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.FanDeletionProfile.endpoint_avoiding_optimum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseyPortCompression",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PortCompression.lean",
+      "sha256": "19070c3bc3b91978143b8915fb8e516c3cdfab81bbbf657e516dc37db891952b",
+      "bytes": 4742,
+      "axiom_audit": {
+        "Erdos165.PortCompression.graft_triangleFree": [],
+        "Erdos165.PortCompression.compatible_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortCompression.exact_port_cap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortCompression.overshoot_caps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortCompression.path_pair_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortCompression.recovered_port_budget": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseyCriticalWitnessFans",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/CriticalWitnessFans.lean",
+      "sha256": "11a35cc42cf6efb76dcfc0204b6c3bc6adad913c5de61935f4e882c7c7d4bf70",
+      "bytes": 13476
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyFanDeletionProfile.olean",
+        "RamseyFanDeletionProfile.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyPortCompression.olean",
+        "RamseyPortCompression.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyCriticalWitnessFans.olean",
+        "RamseyCriticalWitnessFans.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "ce06b3c55c856f57dc94f588f3c18456233d09396166483efaf318b4060437c0"
+}
