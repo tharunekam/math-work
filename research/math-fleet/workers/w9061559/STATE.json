@@ -79,8 +79,8 @@
     "pattern_thinning": "erdos711/kakeya/PatternThinning.md"
   },
   "remote_heads_observed": {
-    "upstream_main": "48c5992be735452fcab45422b845126fee0f85f5",
-    "observed_utc": "2026-12-07T01:38Z",
+    "upstream_main": "35e5240b6404787b3e16f57ee787b1e6af9df073",
+    "observed_utc": "2026-12-07T05:54Z",
     "prior_submission_fork_main": {
       "sha": "7e6b05fc53cddc6821ff9ee689262533ae72e518",
       "observed_utc": "2026-12-07T00:41Z"
@@ -178,7 +178,7 @@
       "whole_cardinality": "PENDING"
     }
   },
-  "latest_stock_observation_utc": "2026-12-07T02:26Z",
+  "latest_stock_observation_utc": "2026-12-07T05:54Z",
   "prime_rows_97": {
     "universal_slots": 201,
     "strict_interval_length": 202,
@@ -225,8 +225,8 @@
     }
   },
   "latest_publication_recheck": {
-    "canonical_main": "8c15c620afdd224d0fa0bc31a920f775a54c30e6",
-    "canonical_candidate_paths": "both absent (404)",
+    "canonical_main": "35e5240b6404787b3e16f57ee787b1e6af9df073",
+    "canonical_candidate_paths": "reduction, H1 and MO489584 absent at exact canonical commit (404)",
     "stock_jobs": [
       {
         "run": 47730461658,
@@ -248,9 +248,12 @@
     "reduction_git_blob": "0a637cc3ddc6cbcbec3bee2b0c1ee1640ffd1738",
     "h1_git_blob": "357703e196a185a4d45df1e4e04fdaa563b89f91",
     "exact_base64_source_bytes_equal_to_pin": true,
-    "mo489584_pr": "193210 open unmerged; canonical proof absent",
-    "w116_pr": "206831 open unmerged; retain priority hold",
-    "lease_observation": "No matching root/worker record in inspected agent-operations and math-fleet-control registry snapshots; no other ownership records modified. Existing worker CLAIM.json preserved."
+    "mo489584_pr": "193210 open, mergeable, no rejection comment; prior second acceptance unchanged",
+    "w116_pr": "206831 open, unmerged, not mergeable; other contributor owns branch; preserve priority",
+    "lease_observation": "Operations registry blob 0e73d6fb1253bfd401795f0424710041f5e8d5d8 contains a W116 reconciliation but no Erdős 711 task; legacy control 887ebfc47230a7cc9e13553f37fab0c9b8b5ecaa contains neither. Public root open with 0 agents. Existing local claim preserved; no server lease renewed.",
+    "ordinary_exact_title_search": "no matches",
+    "signed_priority": "not verified; site pending/board inaccessible",
+    "logs": "All three jobs return BlobNotFound 404; no accepted verdict"
   },
   "pattern_thinning": {
     "commit": "1cad5a6ae658dc8db557808393f3bf1114bff42c",
@@ -259,6 +262,23 @@
     "audit": {
       "packingCases": 457,
       "productCapacityCases": 4339879,
+      "failures": 0
+    },
+    "root_proved": false
+  },
+  "interval_localization": {
+    "source": "erdos711/kakeya/IntervalLocalization.md",
+    "source_commit": "2a3367e14baa23554ff31bdcd8f20f1c29a60627",
+    "replay": "erdos711/kakeya/check_interval_localization.js",
+    "replay_commit": "b47742ae877db5903b9946cee257f6772ce31e94",
+    "status": "WRITTEN_PROOF_EXTERNAL_SUMS_DIFFERENCES_NOT_LEAN",
+    "full_direction_bound": "K_k(n) >> k n^(4/7) for k>=7; general fixed exponent a gives >>_a k n^(1/a)",
+    "arbitrary_direction_bound": "|A| >> k (m/log(2n))^(4/7)",
+    "audit": {
+      "configs": 20160,
+      "copies": 91008,
+      "blockChecks": 57708,
+      "integerBoundChecks": 20160,
       "failures": 0
     },
     "root_proved": false
