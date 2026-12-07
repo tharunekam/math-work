@@ -1,5 +1,5 @@
 {
-  "basis": "6043ffea28e95f24234b3f61f28b88125abe2365",
+  "basis": "00483860c8ce550cdff0bae27e1de1d80298ae63",
   "worker": "research/math-fleet/workers/w9061584",
   "generator": "python3 search/build-accelerated.py formal /tmp/w84-accelerated",
   "checked_integer_replay": "node search/build-shards.mjs --self-test 400 --all-witnesses --stride",
@@ -25,12 +25,19 @@
     "W9061584.PrimeTableData",
     "W9061584.StrideSound",
     "W9061584.SmallSound",
+    "SortedBounds",
+    "W9061584.FloorSound",
     "W9061584.MultiSound",
+    "W9061584.PowerLink",
+    "W9061584.CaseBridge",
+    "W9061584.Witness",
+    "W9061584.CRTSound",
+    "W9061584.VerifySound",
+    "W9061584.RootCase",
+    "W9061584.Loops",
     "W9061584.PrimeTableBlocks",
     "W9061584.PrimeTable",
-    "W9061584.Loops",
-    "W9061584.CRTSound",
-    "W9061584.Witness",
+    "W9061584.BranchSound",
     "W9061584.Shard",
     "W9061584.ShardData",
     "W9061584.ShardNumerics"
@@ -47,7 +54,14 @@
     "W9061584.TailSound": "d8f7eb36be5ca46c780be8c772b2ca745987b246",
     "Sorted": "4b98f5e0c1560b52f632719f289bc8bc83f0455e",
     "Cofactor": "9270551f7e3f745bc242001dbe3c787a5c3ba4eb",
-    "Tail": "bc888a25f2af2ed4345ee9620ffda2e0fa3a35f7"
+    "Tail": "bc888a25f2af2ed4345ee9620ffda2e0fa3a35f7",
+    "W9061584.VerifySound": "615c3601da28a36782ccb77f15a8116dd84f40db",
+    "W9061584.RootCase": "3e2cab26f20a47c81f958aa6c349c9053bbc60b4",
+    "W9061584.BranchSound": "992cde8bc886cb391a6eb0a3e8658de1232a1eaa",
+    "W9061584.CaseBridge": "a3427cf04fc7efce0152ad6e9ec0fa47972948a1",
+    "W9061584.PowerLink": "ab5851dcadf387d79f2967865881fb7034e183dc",
+    "W9061584.FloorSound": "26d27749f8979748719a23f0496f38b166510223",
+    "SortedBounds": "505a887541d84998b4e2ce72da3825d7cff59ec5"
   },
   "integer_replay": {
     "threshold": 400,
@@ -73,5 +87,12 @@
     }
   },
   "numerical_theorem": "W9061584.Search.Cuts.exhaustion",
-  "tail_soundness": "W9061584.Search.tailReject_sound"
+  "tail_soundness": "W9061584.Search.tailReject_sound",
+  "semantic_endpoint": "W9061584.Search.canonical_case",
+  "branch_evidence": "W9061584.Search.branch_hit",
+  "full_inputs": [
+    "W9061584.RootCase",
+    "W9061584.BranchSound",
+    "W9061584.ShardNumerics"
+  ]
 }
