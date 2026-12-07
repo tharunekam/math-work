@@ -1,0 +1,9 @@
+# Six-wing census on the original thirty-six signed marks
+
+For each protected signed orbit, test signed values on its projective hole. In each candidate span, the last signed orbit has only six possible signed values. The short complement of each completion is determined before any further hosts are selected.
+
+The direct wing test and the independent full local construction agreed on all 62,062 eligible rooted signs and all 372,372 oriented completions. Two known nonshort wing pairs rule out 17,740 cases. The frozen unconditional sign bitmap already excludes every one of those cases. Exactly 4,709 unmasked roots have one forced unsigned wing pair. They give 18,836 distinct positive signed implications prescribing four short axes per root. None of those literal edges was already in the transitive closure of the older 353-antecedent signed Horn graph. The matching complete native-host ledger has 7,042 local row witnesses across these roots. Its row assignments agree on all four predicted shorts.
+
+The underlying short criterion follows from the local three-cycle and does not assume a simultaneous extension of the native catalogue. Each new root licenses its own four positive short assignments. The other roots remain separate hypotheses.
+
+The ordered records are in [wing-horn-4709.json](https://github.com/tharunekam/math-work/blob/ff97fd79d65c41a0f71c4197101239feec7bc91b/research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-246581/wing-horn-4709.json). Their 108,307 raw bytes have SHA-256 `f1c3d31b0d7805e7e63822441ecde24705fbe3825a4eb7deaffd8aca050d9387`. The [geometric proof](https://github.com/tharunekam/math-work/commit/30a6073419860857fc92c297d3a6257ff1af7e33) and [independent cold-input verifier](https://github.com/tharunekam/math-work/commit/dfcae3416098aad270f2743298df4f6d4531782b) describe the exact assumptions and checks.
