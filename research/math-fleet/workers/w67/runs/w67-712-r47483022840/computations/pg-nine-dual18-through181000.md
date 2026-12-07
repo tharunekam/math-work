@@ -1,0 +1,11 @@
+# Budget 18 nine-defect exact dual screen through index 181000
+
+Continuation of 1d458bd9b71a0f06975de1df78eb03df11ca6993. Eight new 5000-class half-open intervals partition [141000,181000). All eight batch exits 0, no LP solver failures. The independent integer verifier exited 0 and checked all cumulative records, including the prior interrupted interval's complete records only. All unrecorded cases remain eligible. Exact arithmetic criterion is unchanged: W > 18B for the reconstructed old-row incidence.
+
+New 12988 certificates, representing 71967636 labels. Cumulative 54508 certificates, 300971424 labels excluded, leaving 393357 classes and 2174668288 labels. Over this continuation's 135000 newly tested representatives [46000,181000), 39537 certified exclusions representing 219353004 labelled masks. All 29 new native batch exits and all four cumulative verifier exits are 0. No excluded count is based on floating-point alone.
+
+Original roster and solver/verifier source hashes are in pg-nine-dual18-through61000.md. Final cumulative verifier stdout SHA256 7b5b897898c533a4df0095ca16315920a93f7b0d19676ae7b9890388bbec3f1a. Filtered roster SHA256 ba53b19b8478870ab291eb35d5d68415262de3ac3d3eeb5fe9c256173607e003. Exact stdout in adjacent files. Complete raw sources, outputs, exits, certificates and filtered roster retained in attached w67-budget18-nine-dual-through181000-receipts.tar.gz (SHA256 56d7adb219bd6f83690696614660481de29a3cd8840ef732cc624519d084988b); all 201 manifest entries matched after extraction. Large raw streams remain outside GitHub.
+
+The exact slack-column pruning lemma source FleetHelpers/FiveCoverPGSlackDual.lean is committed at 37aea25a1ce4a913521470da78cb2e391327355a, blob 63abca72a02ae9984c177047ebb60ab6d0b66d56. New narrow pinned checker request f4eb6cd67d817b999a31b35b994a459c011592f4, run 47775123778 queued as of 07:51 UTC. No new kernel or axiom verdict. Pilot 3000 cases exited 0 with zero new exclusions; no dependence on pilot.
+
+Next unscreened index 181000. This is still a partial old-row screen and a restricted finite conditional result. No complete thirteen-defect exclusion, unrestricted extremal bound, explicit limiting density or root; no upstream submission or census rerun.
