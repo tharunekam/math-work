@@ -1,0 +1,52 @@
+name: Verify fixed-source intervals and dyadic cuts in stock Lean
+on:
+  push:
+    branches: [research/math-fleet/w9061598]
+    paths:
+      - '.github/workflows/w9061598-fixed-source-core-lean.yml'
+      - 'research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/FixedSourceCore.lean'
+permissions:
+  contents: read
+jobs:
+  fixed-source:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/FixedSourceCore.lean
+      - name: Verify the pinned Lean 4.33.1 distribution
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git rev-parse HEAD | tee results/commit.txt
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl --fail --location --show-error --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst --output "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Compile the actual seven fixed-source theorems
+        run: |
+          set -euo pipefail
+          file='research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/FixedSourceCore.lean'
+          sha256sum "$file" | tee results/source.sha256
+          printf 'lean -j1 -o results/FixedSourceCore.olean %s\n' "$file" | tee results/command.txt
+          rc=0
+          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" -j1 -o results/FixedSourceCore.olean "$file" >results/lean.log 2>&1 || rc=$?
+          cat results/lean.log
+          printf '%s\n' "$rc" | tee results/exit.txt
+          test "$rc" = 0
+          if grep -F -e sorryAx -e Lean.ofReduceBool results/lean.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061598-fixed-source-kernel-${{ github.sha }}
+          path: |
+            results/*.txt
+            results/*.log
+            results/*.sha256
+          retention-days: 30
