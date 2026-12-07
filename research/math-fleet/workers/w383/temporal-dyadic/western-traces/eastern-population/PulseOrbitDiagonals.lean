@@ -44,7 +44,7 @@ theorem leading (j : Nat) : front j 0=true := by
   cases checker (j:Int) <;> rfl
 
 theorem center_word (r : Nat) : front 0 r = decide (r=0) := by
-  unfold front
+  change (orbit [-2,0] (0+r) 0 ^^ checker 0) = decide (r=0)
   rw [Nat.zero_add,unique_center_pulse]
   cases decide (r=0) <;> rfl
 
@@ -54,17 +54,17 @@ theorem east_word (r : Nat) : front 1 r = decide (r<2) := by
     rcases cases2 with rfl | rfl <;> decide +kernel
   · have stable := west_stable (r-2) 1 (by decide)
     rw [show 3+(r-2)=1+r by omega] at stable
-    unfold front
+    change (orbit [-2,0] (1+r) 1 ^^ checker 1) = decide (r<2)
     rw [stable]
     simp [small]
 
 /-- Direct expansion around an odd or even checker site. -/
 private theorem perturb_rule : ∀ o l c r : Bool,
-    (tick ((!o) ^^ l) (o ^^ c) ((!o) ^^ r) ^^ o) ^^ l =
+    ((tick ((!o) ^^ l) (o ^^ c) ((!o) ^^ r) ^^ o) ^^ l) =
     (if o then c && !r else !c && r) := by decide
 
 private theorem observed (j r : Nat) :
-    orbit [-2,0] (j+r) (j:Int)=checker (j:Int) ^^ front j r := by
+    orbit [-2,0] (j+r) (j:Int)=(checker (j:Int) ^^ front j r) := by
   unfold front
   cases orbit [-2,0] (j+r) (j:Int) <;> cases checker (j:Int) <;> rfl
 
@@ -72,26 +72,26 @@ private theorem alternating (j : Nat) : checker ((j+1:Nat):Int) = !(checker (j:I
   unfold checker
   by_cases odd : (j:Int)%2=1
   · have even : (((j+1:Nat):Int)%2)≠1 := by omega
-    simp [odd,even]
+    simp only [odd,even,decide_true,decide_false] <;> rfl
   · have newodd : (((j+1:Nat):Int)%2)=1 := by omega
-    simp [odd,newodd]
+    simp only [odd,newodd,decide_true,decide_false] <;> rfl
 
 /-- Each later diagonal is the spatial XOR integral of an explicit function
 of the previous two diagonals. This uses the complete autonomous orbit. -/
 theorem recurrence (j r : Nat) :
-    front (j+1) (r+2) ^^ front j (r+2) =
+    (front (j+1) (r+2) ^^ front j (r+2)) =
     (if checker ((j+1:Nat):Int) then front (j+1) (r+1) && !(front (j+2) r)
      else !(front (j+1) (r+1)) && front (j+2) r) := by
   let o := checker ((j+1:Nat):Int)
   have left : checker (j:Int) = !o := by
-    dsimp [o]
+    change checker (j:Int) = !(checker ((j+1:Nat):Int))
     rw [alternating]
     cases checker (j:Int) <;> rfl
   have right : checker ((j+2:Nat):Int) = !o := alternating (j+1)
   have eq := perturb_rule o (front j (r+2)) (front (j+1) (r+1)) (front (j+2) r)
-  change (orbit [-2,0] ((j+1)+(r+2)) ((j+1:Nat):Int) ^^ o) ^^ front j (r+2) = _
+  change ((orbit [-2,0] ((j+1)+(r+2)) ((j+1:Nat):Int) ^^ o) ^^ front j (r+2)) = _
   rw [show (j+1)+(r+2)=(j+(r+2))+1 by omega]
-  change (update (orbit [-2,0] (j+(r+2))) ((j+1:Nat):Int) ^^ o) ^^ front j (r+2)=_
+  change ((update (orbit [-2,0] (j+(r+2))) ((j+1:Nat):Int) ^^ o) ^^ front j (r+2))=_
   rw [update,show ((j+1:Nat):Int)-1=(j:Int) by omega,
     show ((j+1:Nat):Int)+1=((j+2:Nat):Int) by omega]
   rw [observed j (r+2)]
@@ -104,18 +104,18 @@ theorem recurrence (j r : Nat) :
 
 /-- The first integral has no right input, since that cell is ahead of its front. -/
 theorem first_row (j : Nat) :
-    front (j+1) 1 ^^ front j 1 = checker ((j+1:Nat):Int) := by
+    (front (j+1) 1 ^^ front j 1) = checker ((j+1:Nat):Int) := by
   let o := checker ((j+1:Nat):Int)
   have left : checker (j:Int) = !o := by
-    dsimp [o]
+    change checker (j:Int) = !(checker ((j+1:Nat):Int))
     rw [alternating]
     cases checker (j:Int) <;> rfl
   have right : checker ((j+2:Nat):Int) = !o := alternating (j+1)
-  change (update (orbit [-2,0] (j+1)) ((j+1:Nat):Int) ^^ o) ^^ front j 1 = o
+  change ((update (orbit [-2,0] (j+1)) ((j+1:Nat):Int) ^^ o) ^^ front j 1) = o
   rw [update,show ((j+1:Nat):Int)-1=(j:Int) by omega,
     show ((j+1:Nat):Int)+1=((j+2:Nat):Int) by omega,
     observed j 1,earliest (j+1),untouched (j+1) _ (by omega),left,right]
-  change (tick ((!o) ^^ front j 1) (!o) (!o) ^^ o) ^^ front j 1=o
+  change ((tick ((!o) ^^ front j 1) (!o) (!o) ^^ o) ^^ front j 1)=o
   cases o <;> cases front j 1 <;> rfl
 
 end Rule30PulseDiagonals

@@ -33,14 +33,17 @@ theorem recent (last : Nat) (b : Nat → Bool) (i r : Nat) (hr : r ≤ last) :
           simp [clock,nextAge,hb]
       | false =>
         have toPrev : clock last b (i+1) < r+1 ↔ clock last b i < r := by
-          simp only [clock,nextAge,hb]
+          simp only [clock,nextAge,hb,Bool.false_eq_true,if_false]
           omega
         rw [toPrev,ih r (by omega)]
         constructor
         · rintro ⟨t,ht,hd,bt⟩
           exact ⟨t,by omega,by omega,bt⟩
         · rintro ⟨t,ht,hd,bt⟩
-          have ne : t ≠ i := fun h => by simpa [h,hb] using bt
+          have ne : t ≠ i := by
+            intro h
+            subst t
+            simp [hb] at bt
           exact ⟨t,by omega,by omega,bt⟩
 
 theorem charge_iff (last : Nat) (b : Nat → Bool) (i : Nat) :
