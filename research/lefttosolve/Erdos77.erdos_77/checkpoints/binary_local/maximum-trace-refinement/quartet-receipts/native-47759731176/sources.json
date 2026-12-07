@@ -1,0 +1,49 @@
+{
+  "modules": {
+    "RamseyTemplatePower": {
+      "sha256": "1fb4c40dc97dd51a22ae05fd1c063ca72a0c95934690fb2d450bd13d0a4e5a06",
+      "audits": [
+        "Erdos77PascalModel.pairwise_power_budget",
+        "Erdos77PascalModel.weighted_template_budget",
+        "Erdos77PascalModel.two_value_power"
+      ],
+      "imports": [],
+      "source_blob": "47a791bd55e2319688b670f0aa933c65e9c2a02d"
+    },
+    "RamseyBipartiteBudget": {
+      "sha256": "5abf8704073136f7f8cd13c5144c744dbf40f1e7edb67fe561b0db8e96a42c8d",
+      "audits": [
+        "Erdos77Template.bipartite_area_budget",
+        "Erdos77Template.four_point_bipartition",
+        "Erdos77Template.four_point_graph",
+        "Erdos77Template.four_vertex_area"
+      ],
+      "imports": [],
+      "source_blob": "c1d144faf7e32d1ce205515207cb997041409531"
+    },
+    "RamseyQuartetBudget": {
+      "sha256": "2c035739987cd08e11e85ca44a1928483e20fdb701b7c2fcc988d4cf3282a2eb",
+      "audits": [
+        "Erdos77PascalModel.four_value_mixed",
+        "Erdos77PascalModel.top_four_budget",
+        "Erdos77PascalModel.quartet_power_budget"
+      ],
+      "imports": [
+        "RamseyTemplatePower"
+      ],
+      "source_blob": "1563f385aee6ee80702240edd339c36e965abbe0"
+    },
+    "RamseyGraphTemplate": {
+      "sha256": "9559f1f217af29b8643a81134e4cbf6c8361cd31a8b21e243d801962817a6f18",
+      "audits": [
+        "Erdos77Template.four_area_of_distinct",
+        "Erdos77Template.graph_template_power"
+      ],
+      "imports": [
+        "RamseyBipartiteBudget",
+        "RamseyQuartetBudget"
+      ],
+      "source_blob": "10fd5d7e266a763ccae3558bbdcdf8f9a2d3e8f1"
+    }
+  }
+}

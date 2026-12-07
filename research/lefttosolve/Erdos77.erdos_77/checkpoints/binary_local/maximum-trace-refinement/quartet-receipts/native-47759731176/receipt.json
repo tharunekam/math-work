@@ -1,0 +1,88 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "workflow": "f5891e77a06b10c9b5ae2f4c981c3834c980a88c",
+  "modules": {
+    "RamseyTemplatePower": {
+      "accepted": true,
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "--root=/home/runner/work/math-work/math-work/stage",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/olean/RamseyTemplatePower.olean",
+        "/home/runner/work/math-work/math-work/stage/RamseyTemplatePower.lean"
+      ],
+      "exit": 0,
+      "audits": {
+        "Erdos77PascalModel.pairwise_power_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77PascalModel.weighted_template_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77PascalModel.two_value_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": [],
+      "source_sha256": "1fb4c40dc97dd51a22ae05fd1c063ca72a0c95934690fb2d450bd13d0a4e5a06",
+      "stdout_sha256": "6fc1df9b951da8702039fbfd86eead55dad6a99fafa3dd43f958291c0dad5f21",
+      "olean_sha256": "710960e56ddc957ba8c1178bc5b60afce52e6891d50394dfd3467b8a35df1e2e"
+    },
+    "RamseyBipartiteBudget": {
+      "accepted": false,
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "--root=/home/runner/work/math-work/math-work/stage",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/olean/RamseyBipartiteBudget.olean",
+        "/home/runner/work/math-work/math-work/stage/RamseyBipartiteBudget.lean"
+      ],
+      "exit": 1,
+      "audits": {
+        "Erdos77Template.bipartite_area_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77Template.four_point_bipartition": [
+          "sorryAx"
+        ],
+        "Erdos77Template.four_point_graph": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77Template.four_vertex_area": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": [
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [card]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "failed to synthesize\n  Decidable\n    (\u2200 (u v w x y z : Bool),\n      \u2203 c p q r s,\n        (u = c \u2192 p \u2260 q) \u2227 (v = c \u2192 p \u2260 r) \u2227 (w = c \u2192 p \u2260 s) \u2227 (x = c \u2192 q \u2260 r) \u2227 (y = c \u2192 q \u2260 s) \u2227 (z = c \u2192 r \u2260 s))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+        "unsolved goals\ncase \u00ab0\u00bb.\u00ab1\u00bb\nG : SimpleGraph (Fin 4)\nc p q r s : Bool\nside : Fin 4 \u2192 Bool := ![p, q, r, s]\nh01 : decide (G.Adj 0 1) = c \u2192 \u00acp = q\nh02 : decide (G.Adj 0 2) = c \u2192 \u00acp = r\nh03 : decide (G.Adj 0 3) = c \u2192 \u00acp = s\nh12 : decide (G.Adj 1 2) = c \u2192 \u00acq = r\nh13 : decide (G.Adj 1 3) = c \u2192 \u00acq = s\nh23 : decide (G.Adj 2 3) = c \u2192 \u00acr = s\n\u22a2 decide (G.Adj 1 0) = c \u2192 \u00acp = q\n\ncase \u00ab1\u00bb.\u00ab0\u00bb\nG : SimpleGraph (Fin 4)\nc p q r s : Bool\nside : Fin 4 \u2192 Bool := ![p, q, r, s]\nh01 : decide (G.Adj 0 1) = c \u2192 \u00acp = q\nh02 : decide (G.Adj 0 2) = c \u2192 \u00acp = r\nh03 : decide (G.Adj 0 3) = c \u2192 \u00acp = s\nh12 : decide (G.Adj 1 2) = c \u2192 \u00acq = r\nh13 : decide (G.Adj 1 3) = c \u2192 \u00acq = s\nh23 : decide (G.Adj 2 3) = c \u2192 \u00acr = s\n\u22a2 decide (G.Adj 1 0) = c \u2192 \u00acp = q"
+      ],
+      "source_sha256": "5abf8704073136f7f8cd13c5144c744dbf40f1e7edb67fe561b0db8e96a42c8d",
+      "stdout_sha256": "354211f7869e8ac49b379f2bfaefc337599c35155f191c3316e9438f2cb25d02",
+      "olean_sha256": null
+    }
+  },
+  "all_accepted": false
+}
