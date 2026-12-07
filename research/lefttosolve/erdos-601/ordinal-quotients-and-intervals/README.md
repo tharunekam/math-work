@@ -115,3 +115,7 @@ For a specified subfamily J of an arbitrary ambient index set, the same sharp eq
 For individually prescribed rows `V i`, a graph H on their indices occurs as the graph of inter-row crossings of a rayless graph exactly when each index i can list at most `#(V i)` indices and every edge occurs on at least one endpoint’s list. The construction gives a graph contained in a star forest.
 
 Every H can be realized precisely when each cardinal μ occurs as the size of at most μ⁺ rows. To see sufficiency, a row of size κ lists the smaller-width rows together with its predecessors in its own width class. There are at most κ smaller-width rows altogether, even when κ is singular. This proof permits arbitrarily many distinct widths. `DependentRowInteractions.lean` gives the representation and `RowWidthClasses.lean` proves the cardinal criterion.
+
+## Positive finite row sizes
+
+For rows of sizes `a i + 1`, every graph on the index set can be realized as the crossing graph of a graph without a ray if and only if each finite size occurs just finitely often. The finite-port theorem proves necessity by restricting a complete crossing graph to countably many rows of one fixed size. For sufficiency, give each row one vertex at each level from zero through `a i`. An edge between rows i and j is realized at the lesser of their two top levels. Every ray would remain on one level and would have to visit infinitely many distinct rows whose top is that level. See `FiniteWidthUniversality.lean`.
