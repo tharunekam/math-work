@@ -51,12 +51,23 @@ private theorem position_small (t : Triple) (a : Nat) : position t a<3 := by
   unfold position
   split <;> first | decide | split <;> decide
 
+private def coordinate (t : Triple) (k : Nat) : Nat :=
+  if k=0 then t.1 else if k=1 then t.2.1 else t.2.2
+
+private theorem decode_position {t : Triple} {a : Nat}
+    (ha : a=t.1 ∨ a=t.2.1 ∨ a=t.2.2) : coordinate t (position t a)=a := by
+  unfold position
+  split
+  next h => exact h.symm
+  next h =>
+    split
+    next k => exact k.symm
+    next k => exact ((ha.resolve_left h).resolve_left k).symm
+
 private theorem position_inj {t : Triple} {a b : Nat}
     (ha : a=t.1 ∨ a=t.2.1 ∨ a=t.2.2) (hb : b=t.1 ∨ b=t.2.1 ∨ b=t.2.2)
     (eq : position t a=position t b) : a=b := by
-  rcases Classical.em (a=t.1) with a1|a1 <;> rcases Classical.em (a=t.2.1) with a2|a2 <;>
-    rcases Classical.em (b=t.1) with b1|b1 <;> rcases Classical.em (b=t.2.1) with b2|b2 <;>
-    simp [position,a1,a2,b1,b2] at eq <;> omega
+  exact (decode_position ha).symm.trans ((congrArg (coordinate t) eq).trans (decode_position hb))
 
 private theorem count_codes (n m : Nat) (code : Nat → Nat)
     (bounded : ∀i,i<n → code i<m)
@@ -177,7 +188,7 @@ theorem cubic {P : Nat → Prop} (B : Unique P) (D : Nat) (f : Nat → Nat)
   have last := Nat.mul_le_mul_left D (Nat.pow_le_pow_left rankHi 3)
   have all : V*m^3≤V*(343*D*V^2) := calc
     V*m^3 ≤ D*n^3*m^3 := first
-    _ = D*(n*m)^3 := by rw [Nat.mul_pow]; simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+    _ = D*(n*m)^3 := by rw [Nat.mul_pow]; simp only [Nat.mul_comm,Nat.mul_left_comm]
     _ ≤ D*(7*V)^3 := last
     _ = V*(343*D*V^2) := by
       rw [Nat.mul_pow]
