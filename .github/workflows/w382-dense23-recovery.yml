@@ -1,0 +1,89 @@
+name: Recover the complete 23-point half bound from accepted page proofs
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-dense23-recovery.yml'
+      - 'research/math-fleet/workers/w382/census/dense23-recovery/**'
+concurrency:
+  group: w382-dense23-recovery
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    timeout-minutes: 120
+    runs-on: windows-2025
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/census/dense23-recovery
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          ref: 922c7e82745ff2a7959c7a40b758ab6438bed3fd
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/halves
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the original inputs and pinned Lean archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'recovery head mismatch' }
+          if ((git -C original rev-parse HEAD).Trim() -ne '922c7e82745ff2a7959c7a40b758ab6438bed3fd') { throw 'original head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Compose complete coverage and continuation safety and audit all 259 exports
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/census/dense23-recovery/recover.py build original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN"
+          if ($LASTEXITCODE -ne 0) { throw '23-point upper bound recovery failed' }
+      - name: Preserve the original archive and exact recovery evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dense23-upper-recovery-${{ github.sha }}
+          path: |
+            build/original-dense23.zip
+            build/original-artifact-metadata.json
+            build/DensePhysical23Upper.*
+            build/AuditDensePhysical23Upper.*
+            build/dense23-upper-receipt.json
+            build/*.command
+            build/*.execution.json
+            build/*.log
+          retention-days: 30
