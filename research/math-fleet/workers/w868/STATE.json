@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-07 03:41:02 UTC",
+    "updated_at": "2026-12-07 04:08:35 UTC",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -45,7 +45,14 @@
       "lean": "4.33.1",
       "upstream": "be5b6d61e14682a40aa8e21c5b95d52ea36823a4",
       "url": "https://github.com/tharunekam/math-work/actions/workflows/w868-erdos595.yml",
-      "native_replay": "All 23 modules of the sharp seven-vertex-cover theorem passed Lean 4.33.1. The finite tetrahedron and coordinate-core components of the five-coordinate graph also passed. Full graph, ultrafilter and product replay continues in the exact pinned toolchain."
+      "native_replay": "All 23 modules of the sharp seven-vertex-cover theorem passed Lean 4.33.1. The finite tetrahedron and coordinate-core components of the five-coordinate graph also passed. Full graph, ultrafilter and product replay continues in the exact pinned toolchain.",
+      "latest_main_replay": {
+        "status": "MODULE_REPLAY_IN_PROGRESS",
+        "previous_monolithic_exit": -9,
+        "previous_monolithic_elapsed_seconds": 727.57,
+        "previous_monolithic_peak_rss_kb": 800872,
+        "proof_verified": false
+      }
     },
     "research_frontier": "Determine whether a K4-free graph can require uncountably many triangle-free graphs to cover its edges. The finite-colour theorem and finite test classification do not answer this.",
     "structure": {
@@ -255,6 +262,42 @@
         "theorem": "W868.NineMasks.Pilot.checked",
         "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/nine-mask-pilot-browser.json",
         "full_catalogue_kernel_verified": false
+      },
+      "abstract_positive_rules_native": {
+        "commit": "24859a96c077e42d9e4e25ba9b58285c6f09321a",
+        "compiler": "Lean 4.33.1",
+        "passed": true,
+        "scope": "Counted search, weighted-list arithmetic, constant and weighted leaf rules."
+      },
+      "mask_semantics_native": {
+        "compiler": "Lean 4.33.1",
+        "source_sha256": "71568c56a2d0ffd61275068e47cacc0193f3000f205558d5d9f8b326d5ba786e",
+        "passed": true,
+        "axiom_audits": 4,
+        "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/native-NineMaskSemantics.json"
+      },
+      "constructor_pilots": {
+        "compiler": "Lean 4.37.0-rc2",
+        "passed": true,
+        "axiom_audits": 4,
+        "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/constructor-pilots-receipt.json",
+        "pinned_4_33_1_verified": false,
+        "scope": "General pivot rule and complete constant, signed-weight and six-branch pivot example cores."
+      },
+      "catalogue_pilot": {
+        "compiler": "Lean 4.37.0-rc2",
+        "passed": true,
+        "transitions": 256,
+        "axiom_audits": 20,
+        "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/local-catalogue-pilot-receipt.json",
+        "pinned_4_33_1_verified": false
+      },
+      "graph_bridge": {
+        "commit": "3627a793dcbf9149e10ce0b1f4d9d32674a5f949",
+        "compiler": "Lean 4.37.0-rc2",
+        "passed": true,
+        "theorem": "W868.NineMasks.positive_nine_of_catalogue",
+        "remaining_hypotheses": "The complete coverage table and all numerical representative certificates still require kernel replay."
       }
     },
     "local_home_conflicts": {
