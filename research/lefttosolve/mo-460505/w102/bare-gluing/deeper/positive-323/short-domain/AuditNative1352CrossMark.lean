@@ -1,0 +1,3 @@
+import Native1352CrossMark
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.Native1352CrossMark.certificate_checked
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.Native1352CrossMark.sum32_ne_1880

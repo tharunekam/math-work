@@ -1,0 +1,5 @@
+import BareCrossMark393
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.BareCrossMark393.sum453_1228_checked
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.BareCrossMark393.sum453_1228_excluded
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.BareCrossMark393.sum105_916_checked
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.BareCrossMark393.sum105_916_excluded

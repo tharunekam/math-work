@@ -1,0 +1,3 @@
+import BareCrossMarkShort928
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.BareCrossMarkShort928.sum431_1762_checked
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.BareCrossMarkShort928.sum431_1762_excluded
