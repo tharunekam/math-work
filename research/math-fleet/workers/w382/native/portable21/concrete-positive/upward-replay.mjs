@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {decodeFootprint} from '../footprint20/codec.mjs';
+import {positiveSupermasks} from './all-supermasks.mjs';
+import {implicationPairs} from './upward-pairs.mjs';
+const read=n=>readFileSync(new URL(n,import.meta.url),'utf8');
+const fp=decodeFootprint(Buffer.from(read('../footprint20/decision.b64'),'base64'));
+const expected=JSON.parse(read('upward-receipt.json'));
+const p=implicationPairs(fp.levels);
+assert.deepEqual({pairs:p.pairs.length,trivial:p.local.filter(i=>!i).length,roots:p.local.length},expected.upwardPairs);
+assert.deepEqual(positiveSupermasks(fp),expected.positiveSupersets);
+console.log(JSON.stringify(expected,null,2));
