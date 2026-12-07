@@ -18,6 +18,18 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+LEAF_ROLES = {'H1', 'H2', 'H3', 'H4'}
+
+
+def roles_for_release(release):
+    if release == 'all':
+        return LEAF_ROLES | {'reduction'}
+    if release == 'leaves':
+        return LEAF_ROLES
+    require(release in LEAF_ROLES | {'reduction'}, 'unknown source role')
+    return {release}
+
+
 def audit(root, archives, release):
     runs = read(root / "publication/hosted-jobs.json")
     bindings = read(root / "partition/verification.json")
@@ -35,9 +47,7 @@ def audit(root, archives, release):
         for file, metadata in sorted(files.items()):
             path = Path(file)
             kind = "reduction" if path.parent.as_posix() == "reductions" else path.stem.rsplit(".", 1)[1]
-            if release == "reduction" and kind != "reduction":
-                continue
-            if release == "leaves" and kind == "reduction":
+            if kind not in roles_for_release(release):
                 continue
             job = jobs[run["jobs"][kind]]
             require(job["name"] == "Stock checker for " + kind, "unexpected job name")
@@ -75,13 +85,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--release", choices=["reduction", "leaves", "all"], default="all")
+    parser.add_argument("--release", choices=["reduction", "leaves", "all", *sorted(LEAF_ROLES)], default="all")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     completed = list(audit(root, args.archives, args.release))
-    required_roles = {"reduction"} if args.release == "reduction" else {"H1", "H2", "H3", "H4"}
-    if args.release == "all":
-        required_roles.add("reduction")
+    required_roles = roles_for_release(args.release)
     require({(phase, role) for phase, role, _, _ in completed} ==
             {(phase, role) for phase in ("initial", "fork") for role in required_roles},
             "every selected source must pass both original hosted checks")

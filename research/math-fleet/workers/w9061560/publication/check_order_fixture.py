@@ -56,7 +56,16 @@ def main():
     leaves = paths_for_phase(repo, ready_tree, binding, "leaves")
     require(len(leaves) == 4 and all(p == reduction and b == checked for _, p, b in leaves),
             "identical landed parent did not unlock exactly four leaves")
-    print(json.dumps(dict(actual_base=base, actual_fork=fork, actual_parent=PARENT,
+    for role, item in zip(("H1", "H2", "H3", "H4"), leaves, strict=True):
+        require(paths_for_phase(repo, ready_tree, binding, role) == [item], "single verified leaf unavailable")
+        require(not paths_for_phase(repo, fork, binding, role), "already canonical individual leaf")
+        try:
+            paths_for_phase(repo, base, binding, role)
+        except ValueError as error:
+            require(str(error).startswith("required checked reduction"), "wrong single-leaf guard")
+        else:
+            raise AssertionError("single leaf bypassed landed parent")
+    print(json.dumps(dict(single_leaf_releases=4, actual_base=base, actual_fork=fork, actual_parent=PARENT,
                           checked_child_parent=checked, parent_only_test_tree=ready_tree,
                           rejected_missing_parent=True, rejected_wrong_parent=True,
                           excludes_existing_leaves=4, selects_after_exact_parent=[p for p, _, _ in leaves]),

@@ -66,6 +66,9 @@ def paths_for_phase(repo, rev, binding, phase):
         return [(reduction, parent, PARENT)]
     require(blobs.get(reduction) == files[reduction]["git_blob"],
             "required checked reduction has not landed verbatim on upstream main")
+    if phase != "leaves":
+        require(phase in {"H1", "H2", "H3", "H4"}, "unknown leaf source role")
+        leaves = [leaf for leaf in leaves if leaf.endswith("." + phase + ".lean")]
     return [(p, reduction, blobs[reduction]) for p in leaves if p not in blobs]
 
 
@@ -90,7 +93,7 @@ def checked_receipts(accepted, jobs, binding, role, file, spec):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=["reduction", "leaves"])
+    p.add_argument("phase", choices=["reduction", "leaves", "H1", "H2", "H3", "H4"])
     p.add_argument("manifest", type=Path)
     p.add_argument("upstream_repo", type=Path)
     p.add_argument("accepted", type=Path)
