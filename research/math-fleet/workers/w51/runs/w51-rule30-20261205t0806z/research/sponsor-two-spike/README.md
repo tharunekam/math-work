@@ -1,0 +1,9 @@
+# Two extra black sites beyond the seven-spaced white-wall cut
+
+The published one-extra-particle analysis proves sharp excess values 23 at unrestricted horizons and 22 at even horizons. The proof is Rule30SevenSpacedSpike.lean at WolframInstitute/Rule30PrizeKit commit `46066f978db53af2857705061b9e08fad91203bb`, blob `b75d79a47e051c7e2c634ab4f4da6df7a40148d9`. The `GWord` definition is blob `5b8c330b427ffa7e91246b43f84fc310b6f88872`. The reference row and arbitrary-suffix recurrence are credited to the sponsors' Rule30MassCounterexamples module, blob `0e280ae49ea009573a6035864f8240c64ab96ae3`.
+
+Here the initial state is `Suffix.row n (2^k + 2^l)` with distinct offsets k,l. In the largest verified example n=7782043, the two sites are at offsets 9 and 27. All original G tests strictly below 54,474,360 pass, including the two-even-readings condition. The test at the endpoint fails. Its 7,782,047 black sites fit inside this even horizon, giving excess 31 and the preceding odd horizon excess 30. The n=3587739 row with the same offsets has first failure at the odd horizon 25,114,231 and excess 30. The recorded finite witnesses include their actual 16-cell-plus-moving-strip samples.
+
+Running `node audit.mjs` independently checks every listed witness twice. One implementation uses a scalar integer strip and the exact published 28-tick feed. The other runs two 32-bit words against the direct eight-phase ether and evolves the final physical triangle. A residue-lifting temporal bit-vector search found the candidates. A Lean certificate for the exact physical G word and the unbounded-horizon consequence is in preparation. The original arbitrary-suffix recurrence lifts a checked base word to infinitely many larger valid seeds with the same excess.
+
+The open existence of a slope-seven mass floor and the single-seed center problem are separate from this finite obstruction.
