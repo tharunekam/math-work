@@ -1,0 +1,61 @@
+name: W102 signed world 172 fourth-host continuation
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/fourth/pair19-24/next-required/hosted-fourth-172/requests/*.json']
+permissions:
+  contents: read
+concurrency:
+  group: w102-signed-33-fourth-world172
+  cancel-in-progress: false
+jobs:
+  advance:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'mo-460505 w102: request fourth-host world172 ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/fourth/pair19-24/next-required/hosted-fourth-172/requests
+      - name: Read the one new request
+        id: request
+        env:
+          REQUESTS: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/fourth/pair19-24/next-required/hosted-fourth-172/requests
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          paths=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","--diff-filter=A","-r","HEAD","--",os.environ["REQUESTS"]],text=True).splitlines()
+          assert len(paths)==1 and re.fullmatch(r"[0-9a-z-]+\.json",pathlib.Path(paths[0]).name)
+          data=json.loads(pathlib.Path(paths[0]).read_bytes())
+          assert data["world"]==172 and data["plan_sha256"]=="3cd24e68af5a154384562e4d0cafe1818bc83b56114aa3c804206488a2f2c27b"
+          assert re.fullmatch(r"[0-9a-f]{40}",data["source_commit"])
+          previous=data["previous_blob"]
+          assert previous is None or re.fullmatch(r"[0-9a-f]{40}",previous)
+          assert pathlib.Path(paths[0]).name==("initial" if previous is None else previous)+".json"
+          verified_request=pathlib.Path(os.environ["RUNNER_TEMP"])/"world172-request.json"
+          verified_request.write_bytes(pathlib.Path(paths[0]).read_bytes())
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f: print("source="+data["source_commit"],file=f)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.source }}
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102
+      - name: Verify the fixed search sources and retain each new mathematical batch
+        working-directory: frozen
+        env:
+          W102_CHECKPOINT_TOKEN: ${{ github.token }}
+          AREA: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/fourth/pair19-24/next-required/
+        run: |
+          set -euo pipefail
+          node --check "${AREA}advance-hosted-world172.mjs"
+          node --check "${AREA}enumerate-required-native.mjs"
+          python3 -m py_compile "${AREA}hosted-fourth-172/advance.py"
+          python3 "${AREA}hosted-fourth-172/advance.py" "$RUNNER_TEMP/world172-request.json"
