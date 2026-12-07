@@ -25,13 +25,22 @@ private theorem integer_checks :
     (∑ i : Fin 13, left i.val)=20 ∧ (∑ i : Fin 13, right i.val)=20 ∧
     bilinear left left=68 ∧ bilinear left right=58 ∧ bilinear right right=46 := by decide +kernel
 
-private theorem symmetric : Symmetric FlatVega.graph := by decide +kernel
+private theorem symmetric : Symmetric FlatVega.graph := by
+  change ∀ i j : Fin 13, FlatVega.graph i j → FlatVega.graph j i
+  decide +kernel
+
+private def selected3417 (i : Nat) : Bool :=
+  decide (i = 0 ∨ i = 3 ∨ i = 4 ∨ i = 6 ∨ i = 8 ∨ i = 10 ∨ i = 11)
+
+private theorem mask3417 : ∀ i : Fin 13,
+    (3417 : Nat).testBit i.val = selected3417 i.val := by decide +kernel
 
 /-- The original full-set and pivot, including the limiting zero residual. -/
 theorem competitor_coordinates (t : ℝ) (i : Fin 13) :
     competitor t i = if i.val=1 then (1-4*t)/20 else
       if (3417 : Nat).testBit i.val then capacity (t/10) ((1-t)/10) (1/10) (1/8) i else 0 := by
-  fin_cases i <;> norm_num [competitor,VegaTube.mix,normalized,left,right,capacity,Nat.testBit] <;> ring
+  rw [mask3417 i]
+  fin_cases i <;> norm_num [competitor,VegaTube.mix,normalized,left,right,capacity,selected3417] <;> ring
 
 private theorem normalized_half {x : Nat → Nat} (h : (∑ i : Fin 13, x i.val)=20) :
     (∑ i : Fin 13, normalized x 40 i) = 1/2 := by
@@ -43,8 +52,8 @@ theorem competitor_feasible (t : ℝ) (lo : 0≤t) (hi : t≤1/4) :
     Feasible (lineCapacity t) (onOriginal (competitor t)) := by
   have fit (i : Fin 13) : 0≤competitor t i ∧
       competitor t i≤capacity (t/10) ((1-t)/10) (1/10) (1/8) i := by
-    rw [competitor_coordinates]
-    constructor <;> fin_cases i <;> norm_num [capacity,Nat.testBit] <;> linarith only [lo,hi]
+    constructor <;> fin_cases i <;>
+      norm_num [competitor,VegaTube.mix,normalized,left,right,capacity] <;> linarith only [lo,hi]
   have mass := VegaTube.mix_mass (4*t) (1/2) (normalized left 40) (normalized right 40)
     (normalized_half integer_checks.1) (normalized_half integer_checks.2.1)
   exact ⟨fun v => fit (FlatVega.flatten v), (FlatVega.flatten.sum_comp (competitor t)).trans mass⟩
@@ -57,8 +66,7 @@ theorem competitor_feasible_iff (t : ℝ) :
       simpa only [onOriginal,Equiv.apply_symm_apply] using (h.1 (FlatVega.flatten.symm i)).1
     have z := pos (0 : Fin 13)
     have r := pos (1 : Fin 13)
-    rw [competitor_coordinates] at z r
-    norm_num [capacity,Nat.testBit] at z r
+    norm_num [competitor,VegaTube.mix,normalized,left,right] at z r
     constructor <;> linarith only [z,r]
   · rintro ⟨lo,hi⟩
     exact competitor_feasible t lo hi

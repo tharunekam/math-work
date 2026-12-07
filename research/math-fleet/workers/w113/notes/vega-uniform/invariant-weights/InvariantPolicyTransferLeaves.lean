@@ -10,7 +10,9 @@ noncomputable section
 set_option maxRecDepth 32000
 set_option maxHeartbeats 0
 
-private theorem original_symmetric : Symmetric FlatVega.graph := by decide +kernel
+private theorem original_symmetric : Symmetric FlatVega.graph := by
+  change ∀ i j : Fin 13, FlatVega.graph i j → FlatVega.graph j i
+  decide +kernel
 
 /-- A literal policy leaf yields a feasible original selector with the full
 one-unit margin in the registered triangular table of mixed energies. -/
@@ -29,7 +31,7 @@ theorem policy_original (c : Cell) (m k : Nat) (wf : WellFormed c)
     exact normalized_fit wf.1 coord (every_value fittings i.val i.isLt)
   have dp : 0<(c.den:ℝ) := by exact_mod_cast wf.1
   let K : ℝ := 3/160-1/(160*(c.den:ℝ)*(c.den:ℝ))
-  have ordered (i j : Fin 4) (ij : j.val≤i.val) :
+  have ordered (i j : Fin 4) (ij : j.val ≤ i.val) :
       VegaTransport.form FlatVega.graph (x i) (x j)/2 ≤ K := by
     have ht := every_value (every_value tests i.val i.isLt) j.val (by omega)
     have natBound := Nat.le_of_ble_eq_true ht
@@ -77,7 +79,7 @@ theorem transfer_original (c : Cell) (m k : Nat) (wf : WellFormed c)
   have zR : 0<(z:ℝ) := by exact_mod_cast zp
   have dR : 0<(c.den:ℝ) := by exact_mod_cast dp
   have scale : (z:ℝ)=8*(c.den:ℝ) := by dsimp [z,d]; push_cast; ring
-  have fit : (∑ v : V,s v)=1/2 ∧ ∀ v : V, 0≤s v ∧ s v≤ctr v :=
+  have fit : (∑ v : V,s v)=1/2 ∧ ∀ v : V, 0 ≤ s v ∧ s v ≤ ctr v :=
     normalized_fit dpos coord fitted
   have centerOne : (∑ v : V,ctr v)=1 := cap_mass W d dpos (center_mass c wf)
   have cornerOne (i : Fin 4) : (∑ v : V,cornerCap c i v)=1 :=
