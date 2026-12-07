@@ -22,21 +22,23 @@ theorem coefficient_gap
     {q t₂ t₃ t₄ defect f c : Nat}
     (pairs : q = 2*t₂ + 6*t₃ + 12*t₄)
     (melchior : t₂ = t₄ + 3 + defect)
-    (floorFaces : 3*t₄ ≤ f) (cover : f ≤ c * (defect+t₃)) :
+    (floorFaces : 3*t₄ ≤ f) (cover : f ≤ c * (defect+3*t₃)) :
     (14*c + 6)*t₄ + 6*c ≤ c*q := by
   have h := Nat.le_trans floorFaces cover
-  rw [Nat.mul_add] at h
-  have he : q = 14*t₄ + 6 + 2*defect + 6*t₃ := by omega
-  rw [he]
-  simp only [Nat.add_mul, Nat.mul_add, ← Nat.mul_assoc]
-  have hd : c * 2 * defect = 2 * (c * defect) := by
-    rw [Nat.mul_comm c 2, Nat.mul_assoc]
-  have ht : c * 6 * t₃ = 6 * (c * t₃) := by
-    rw [Nat.mul_comm c 6, Nat.mul_assoc]
-  have hc : c * 14 * t₄ = 14 * c * t₄ := by rw [Nat.mul_comm c 14]
-  rw [hd, ht, hc, Nat.mul_comm c 6]
+  have he : q = 14*t₄ + 6 + 2*(defect+3*t₃) := by omega
+  rw [he, Nat.mul_add, Nat.mul_add, Nat.add_mul]
+  rw [Nat.mul_left_comm c 14, Nat.mul_comm c 6, Nat.mul_left_comm c 2,
+    Nat.mul_assoc 14 c t₄]
   omega
+
+/-- Arithmetic in the explicit chamber-area estimate. The input q is the
+doubled number of pairs, n(n-1). The ratio 1499999/21000000 equals
+1/14 - 1/21000000. -/
+theorem explicit_coefficient {q t₄ : Nat}
+    (h : (14*624403 + 6)*t₄ + 6*624403 ≤ 624403*q) :
+    21000000*t₄ ≤ 1499999*q := by omega
 
 #print axioms triangles_without_double
 #print axioms coefficient_gap
+#print axioms explicit_coefficient
 end FourPointLines.Chambers
