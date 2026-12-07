@@ -1,0 +1,60 @@
+name: Check the sparse embeddings, 22-stride graph representation and all 19 finite decisions
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-fixed-packed-orders.yml'
+      - 'research/math-fleet/workers/w402/longest-path/complete/stream/numeric/cache/fixed/kernel-inputs.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 340
+    permissions:
+      contents: read
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - name: Read immutable worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - name: Read the upstream Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reproduce all 904920 edge choices and the exact complete source
+        run: python3 evidence/research/math-fleet/workers/w402/longest-path/complete/stream/numeric/cache/fixed/stage.py evidence/research/math-fleet/workers/w402 stage
+      - name: Compile each soundness lemma, all 19 finite decisions and their common theorem
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Tactic Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected Mathlib.Order.Minimal Mathlib.Data.Set.Card Mathlib.Data.Nat.Find > ../mathlib-cache.log
+          lake env python3 ../stage/local-balls/verify_modules.py "$(elan which lean)" ../packed-receipts
+      - name: Preserve every original measured compiler result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-fixed-packed-orders-${{ github.run_id }}
+          path: |
+            ground-receipts/
+            stage/local-balls/kernel-inputs.json
+            stage/*.json
+            mathlib-cache.log
+          retention-days: 30
