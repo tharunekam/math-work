@@ -1,6 +1,7 @@
 'use strict';
 const {embeddings,crossPair,selfMarks}=require('./reflected-cross-embeddings.cjs');
 const {crossTranslations}=require('./reflected-cross-translations.cjs');
+const {simultaneousMarks}=require('./simultaneous-integral-marks.cjs');
 function chart(H0,b){
  const R=4+2*b,N0=1025;
  const matrix=[],ids=new Map(),height=[],invs=[],refs=[],stars=[];
@@ -37,7 +38,11 @@ function chart(H0,b){
      let ex=0;for(let x of X){let z=mul(g,x);stats.maxCandidateProduct=Math.max(stats.maxCandidateProduct,height[z]);if(!possible(z,Y,Nset,hi)&&++ex>b)break;}
      if(ex<=b){canS=canS||rot;canT=canT||trans;}
    }
-   stats.disjoint++;if(canS)stats.rotation++;if(canS&&canT)stats.both++;
+   stats.disjoint++;if(canS)stats.rotation++;if(canS&&canT){stats.looseBoth=(stats.looseBoth||0)+1;
+     const c=simultaneousMarks(A.map(i=>matrix[i]),X.map(i=>matrix[i]),Y.map(i=>matrix[i]),b);
+     stats.jointPairs=(stats.jointPairs||0)+c.stats.candidatePairs;stats.jointModuli=(stats.jointModuli||0)+c.stats.modulusTests;
+     if(c.survivors.length){stats.both++;(stats.jointExamples??=[]).push(c.survivors.slice(0,2));}
+   }
  }
 
 
