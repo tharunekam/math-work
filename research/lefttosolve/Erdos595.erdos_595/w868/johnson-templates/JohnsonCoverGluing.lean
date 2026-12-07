@@ -153,7 +153,7 @@ theorem covered_iff_slices {V : Type u} {I : Type v} {J : Type w} (G : SimpleGra
         obtain ⟨i, hi⟩ := (hh (p x y) x y).1 ⟨xy, rfl⟩
         obtain ⟨j, hj⟩ := (kh (q x y) x y).1 ⟨xy, rfl⟩
         refine ⟨Nat.pair i j, ?_⟩
-        rw [Nat.unpair_pair]
+        simp only [Nat.unpair_pair]
         exact ⟨xy, hi, hj⟩
       · rintro ⟨_, h⟩
         exact h.1
