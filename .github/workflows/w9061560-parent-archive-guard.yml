@@ -1,0 +1,31 @@
+name: Verify the Green parent archives and read the signed intake guard
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths: ['research/math-fleet/workers/w9061560/publication/parent-archive-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w9061560/publication
+            research/math-fleet/workers/w9061560/partition/verification.json
+            research/math-fleet/workers/w9061560/stock/47722837116/worker/reduction
+            research/math-fleet/workers/w9061560/stock/47772349878/clean-fork/reduction
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read current signed and cross-author pending paths
+        run: |
+          python3 research/math-fleet/workers/w9061560/publication/live_guard.py live-parent-scope.json
+          python3 -c 'import json; print("ORIGINAL_GREEN_LIVE_GUARD", json.dumps(json.load(open("live-parent-scope.json")),separators=(",",":")))'
+      - name: Verify both original accepted ZIPs and exact checker verdict files
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w9061560/publication/compare-parent-zips.py research/math-fleet/workers/w9061560/publication/parent-archive-request.json
