@@ -148,10 +148,10 @@ function davidData(field){
   check(z>0n&&y*y===n*(n-p*z*z)*(n-q*z*z),'generator on model');
   check(abs(n)<10n**1237n&&z*z<10n**1237n,'generator height envelope');}
 }
-export function prove(field,e){
+export function prove(field,e,originSieve=allOrigins){
  davidData(field);
  const gram=heightBox(field),base=allTargets(field,gram,e,torsionReps(field,e));
- return {...base,gram,pairs:pairReport(base),origins:allOrigins(base)};
+ return {...base,gram,pairs:pairReport(base),origins:originSieve(base)};
 }
 export function positiveControl(){
  return prove({roots:['0','53','104'],gs:[['2','102','1'],['4','140','1'],['26','234','1']]},2);

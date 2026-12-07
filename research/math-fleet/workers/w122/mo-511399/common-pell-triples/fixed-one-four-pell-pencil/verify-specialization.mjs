@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {selmer} from '../five-mark-1-2-53/split-descent.mjs';
+const cfg={p:377751,q:389424,primes:[2,3,7,11,19,61,1297,11447]};
+assert.equal(selmer(cfg).rankBound,4);
+console.log('Verified rank at most four at t=3.');
+const ramified={p:263347058,q:350139296,primes:[2,3,13,19,31,167,1429,2221,10128733]};
+assert.equal(selmer(ramified).rankBound,0);
+let count=1;
+for(let x=0;x<5;x++)for(let y=0;y<5;y++)if((y*y-x*(x-ramified.p%5)*(x-ramified.q%5))%5===0)count++;
+assert.equal(count,4);
+console.log('Verified rank zero and torsion order four for the residual twist at t=-1/4.');
