@@ -1,0 +1,95 @@
+name: W878 partial-layer Hall helper
+on:
+  push:
+    branches: [research/math-fleet/w878-partial-hall-support-20261207]
+    paths:
+      - '.github/workflows/w878-partial-hall-support.yml'
+      - 'research/math-fleet/workers/w878/search/partial-hall/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  helper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w878
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Pinned source and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          w=evidence/research/math-fleet/workers/w878
+          git -C evidence rev-parse HEAD > results/worker-head
+          git -C formal rev-parse HEAD > results/formal-head
+          test "$(git hash-object "$w/normal/Normal35.lean")" = d1f0678389a643e07e81ba0f2de607896eb35a03
+          sha256sum "$w/normal/Normal35.lean" "$w/search/partial-hall/"{PartialHall.lean,replay.py,README.md} > results/sources.sha256
+          python3 -I "$w/search/partial-hall/replay.py" | tee results/native-replay.stdout
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version
+          cd formal
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib-head
+          test "$(cat ../results/mathlib-head)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile exact helper and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          w="$PWD/evidence/research/math-fleet/workers/w878"
+          out="$PWD/results"
+          cd formal
+          mkdir -p HallObjects
+          cp "$w/normal/Normal35.lean" "$w/search/partial-hall/PartialHall.lean" HallObjects/
+          run_lean() {
+            lake env bash -c 'export LEAN_PATH="$PWD/HallObjects${LEAN_PATH:+:$LEAN_PATH}"; exec lean "$@"' check "$@"
+          }
+          for m in Normal35 PartialHall; do
+            rc=0
+            run_lean -j1 -DwarningAsError=true --root="$PWD/HallObjects" -o "HallObjects/$m.olean" "HallObjects/$m.lean" > "$out/$m.stdout" 2>&1 || rc=$?
+            cat "$out/$m.stdout"
+            printf '%s\n' "$rc" > "$out/$m.exit"
+            test "$rc" -eq 0
+          done
+          printf '%s\n' 'import PartialHall' '/-! Axiom audit for the two Hall lemmas. -/' '#print axioms Cage70.PartialHall.second_card' '#print axioms Cage70.PartialHall.partial_hall' > HallObjects/Review.lean
+          cp HallObjects/Review.lean "$out/"
+          rc=0
+          run_lean -j1 -DwarningAsError=true --root="$PWD/HallObjects" HallObjects/Review.lean > "$out/axioms.txt" 2>&1 || rc=$?
+          cat "$out/axioms.txt"
+          printf '%s\n' "$rc" > "$out/audit.exit"
+          test "$rc" -eq 0
+          python3 - "$out/axioms.txt" <<'PY'
+          import re, sys
+          from pathlib import Path
+          reports = {}
+          for line in Path(sys.argv[1]).read_text().splitlines():
+              m = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
+              if m:
+                  reports[m[1]] = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+          assert set(reports) == {'Cage70.PartialHall.second_card','Cage70.PartialHall.partial_hall'}, reports
+          assert all(a <= {'propext','Classical.choice','Quot.sound'} for a in reports.values()), reports
+          PY
+          sha256sum HallObjects/*.olean > "$out/objects.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w878-partial-hall-helper
+          path: results/
+          if-no-files-found: error
