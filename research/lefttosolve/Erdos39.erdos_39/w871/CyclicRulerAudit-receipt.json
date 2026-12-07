@@ -1,0 +1,68 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:39:02.432929+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "CyclicPrimitive.lean": "b902d0dfe13c8df41b6fc6346bf0bb7d9f4b802f26c1fdb46a17f1f6a07bcabd",
+    "CyclicRuler.lean": "e932d640f8af3c515068774f06b0ff65b7e5da7ce984988e47773dd44f2fa661",
+    "CyclicUnwrap.lean": "b9637308d9a10736a6d21b4676ace0e355bcca4a456246b8b67ed8245fd97f1c",
+    "CyclicRulerAudit.lean": "043b594a3efaa68961c3bb65eb287181b3c43fb3077e1ce84d70cb738898f083"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "CyclicPrimitive.olean",
+        "CyclicPrimitive.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "157388864ee1fd296149b58a7805cee7cb631a0260eb4fcce7ef3e57dcfbb1a1"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "CyclicRuler.olean",
+        "CyclicRuler.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "9a3b8f0d3be63d756f3805fe45437339b3ed8ae60fbe947afa4596a06d80f94e"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "CyclicUnwrap.olean",
+        "CyclicUnwrap.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "83f38c13ae8af5ccc979e29a8297816744dc8569f7aaa6358b93e1f95898deaf"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "CyclicRulerAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.CyclicPrimitive.full_period' depends on axioms: [propext, Quot.sound]\n'Erdos39.CyclicPrimitive.powers_injective' depends on axioms: [propext, Quot.sound]\n'Erdos39.CyclicRuler.point_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.CyclicRuler.oriented_difference' depends on axioms: [propext, Quot.sound]\n'Erdos39.CyclicRuler.offset_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.CyclicRuler.offset_gap_unique' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

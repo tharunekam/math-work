@@ -1,0 +1,54 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:42:54.754068+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "OrdinaryRulerGap.lean": "1629b80946bce45c04daf7c1a21d044a7208243f7adb7abb3a32f80cf02f93b5",
+    "OrdinaryFamily.lean": "538041d1d3795008d42cf945ba45e53973703a81d5b02ca081128b2734bac0f1",
+    "OrdinaryFamilyAudit.lean": "ecc5dc97671353bcb590f374defffe21db7099fe9cba6bc6feda724840c4757b"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "OrdinaryRulerGap.olean",
+        "OrdinaryRulerGap.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "ac3e86485a780845c82e0a46fe487c9357bf5f5a871fca2f3e1ad01039f76808"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "OrdinaryFamily.olean",
+        "OrdinaryFamily.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "18ba76b515612008d631c68de782fe9fe5a15969a53622410a95acb492ca2efe"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "OrdinaryFamilyAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.OrdinaryRulerGap.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.OrdinaryFamily.row_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.OrdinaryFamily.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.OrdinaryFamily.clears_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.OrdinaryFamily.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.OrdinaryFamily.gap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

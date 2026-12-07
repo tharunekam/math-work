@@ -1,0 +1,79 @@
+{
+  "scope": "Actual finite seed on scales 0 through 22 inclusive. The lists have the registered quota, lie in their dyadic intervals, and have unique positive differences across all within-block pairs.",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source": "SeedFinite.lean",
+  "source_sha256": "61a9a1101ffb06b95d26749c11d0384a2c199ef22654ea8c336f458b2859997b",
+  "compiled_olean_sha256": "f09ffdfb92be94f433172a96129a2b534b338f35f23ea5eee323f1e4c68d1585",
+  "environment": {
+    "LEAN_PATH": ".:new-kernel"
+  },
+  "dependencies": [
+    {
+      "source": "new-kernel/Arc123Arithmetic.lean",
+      "source_sha256": "00b35197fda7731b26a8e366fd2b6facf7c79b20b05cc79781eb475e6b67dc20"
+    },
+    {
+      "source": "Arc122Arithmetic.lean",
+      "source_sha256": "8db05d1d879a6041d10dd516fb384a5fe545a579fed81f2fe305f1764373dece"
+    },
+    {
+      "source": "new-kernel/StationaryDigit.lean",
+      "source_sha256": "00a810083a0d7e43382c9d1479148ac29af15b2868ac95a8c2a3e2264f8e65a6"
+    }
+  ],
+  "compile": {
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "SeedFinite.olean",
+      "SeedFinite.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "audit": {
+    "input": "prelude\nimport SeedFinite\n\n#print axioms Erdos39.SeedFinite.row_spec\n#print axioms Erdos39.SeedFinite.exact_quota\n#print axioms Erdos39.SeedFinite.gap_le_29\n#print axioms Erdos39.SeedFinite.gap_unique\n#print axioms Erdos39.SeedFinite.row_sidon\n#print axioms Erdos39.SeedFinite.seed_totals\n#eval (List.range 23).map Erdos39.SeedFinite.offsets\n#eval Erdos39.SeedFinite.allPairs.map Erdos39.SeedFinite.gap\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "SeedFiniteAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.SeedFinite.row_spec' depends on axioms: [propext, Quot.sound]\n'Erdos39.SeedFinite.exact_quota' depends on axioms: [propext, Quot.sound]\n'Erdos39.SeedFinite.gap_le_29' depends on axioms: [propext, Quot.sound]\n'Erdos39.SeedFinite.gap_unique' depends on axioms: [propext, Quot.sound]\n'Erdos39.SeedFinite.row_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.SeedFinite.seed_totals' does not depend on any axioms\n[[0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0],\n [0, 1],\n [0, 2],\n [0, 3],\n [0, 4, 9],\n [0, 6, 13],\n [0, 8, 18, 29]]\n[8, 18, 29, 10, 21, 11, 6, 13, 7, 4, 9, 5, 3, 2, 1]\n",
+    "stderr": ""
+  },
+  "crosscheck": {
+    "seed_definition": {
+      "file": "SeedBlocks.lean",
+      "sha256": "3451b4d1b6ef84288e05d6b8f3aa450133eeacf9f2e539e5f8d8e22579bc2f84"
+    },
+    "independent_replay": {
+      "file": "review_bands.py",
+      "sha256": "55e74bfd31993295b3747383e0f86373546e841adadb83c2806bcc4ef14b30c4"
+    },
+    "all_23_offset_lists_identical": true,
+    "point_count": 33,
+    "distinct_positive_gaps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      18,
+      21,
+      29
+    ]
+  }
+}
