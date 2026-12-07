@@ -1,0 +1,41 @@
+name: W102 signed polynomial degree 272
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/signed-polynomial-degree/degree-272-hosted/requests/power-309-2186.json'
+permissions:
+  contents: write
+jobs:
+  verify-six-field-ranges:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      startsWith(github.event.head_commit.message, 'MO-460505 W102 launch degree-272 power continuation')
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5]
+    concurrency:
+      group: w102-degree272-power-309-2186-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      PYTHONUNBUFFERED: '1'
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      W102_LANE: ${{ matrix.lane }}
+      W102_EVENT_SHA: ${{ github.sha }}
+    steps:
+      - name: Verify pinned runner and domain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/tharunekam/math-work/d47f367b0a86930976356f094e186bd217f69259/research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/signed-polynomial-degree/degree-272-hosted/run.py' -o degree272.py
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/tharunekam/math-work/$W102_EVENT_SHA/research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/signed-polynomial-degree/degree-272-hosted/requests/power-309-2186.json" -o manifest.json
+          echo 'ce5e4bce5b8bd42c698ce3dfd087d444807f01182f81d0dbe24a42c5874f25bf  degree272.py' | sha256sum --check
+          echo 'f9111fbe309f398bfb37d5e79b9857df8cb53ba15386b46a33a877c89c9925e6  manifest.json' | sha256sum --check
+          python3 degree272.py --self-test
+      - name: Screen each reserved range and atomically save scientific results
+        shell: bash
+        run: python3 degree272.py manifest.json "$W102_LANE" 'f9111fbe309f398bfb37d5e79b9857df8cb53ba15386b46a33a877c89c9925e6'
