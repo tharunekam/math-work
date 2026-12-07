@@ -1,0 +1,546 @@
+import Mathlib
+namespace OrdinalRay
+
+universe u
+
+def HasRay {V : Type u} (G : SimpleGraph V) : Prop :=
+  ∃ f : ℕ → V, Function.Injective f ∧ ∀ n, G.Adj (f n) (f (n + 1))
+
+end OrdinalRay
+
+#print axioms OrdinalRay.HasRay
+
+
+
+
+namespace OrdinalRay
+
+open SimpleGraph Set
+
+/-- A coloring of the induced subgraph, written on the ambient vertex
+type so that disjoint components can be colored with the same palette. -/
+def NatColorableOn {V : Type} (G : SimpleGraph V) (S : Set V) : Prop :=
+  ∃ c : V → ℕ, ∀ x ∈ S, ∀ y ∈ S, G.Adj x y → c x ≠ c y
+
+/-- A set with an edge across each nontrivial cut. -/
+def ConnectedCutsOn {V : Type} (G : SimpleGraph V) (S : Set V) : Prop :=
+  ∀ A : Set V, A ⊆ S → A.Nonempty → (S \ A).Nonempty →
+    ∃ u ∈ A, ∃ v ∈ S \ A, G.Adj u v
+
+/-- A walk between opposite sides of a cut crosses the cut. -/
+theorem reachable_crosses_cut {V W : Type} (G : SimpleGraph V) (f : V → W) (A : Set W)
+    {u v : V} (path : G.Reachable u v) (inside : f u ∈ A) (outside : f v ∉ A) :
+    ∃ x y : V, f x ∈ A ∧ f y ∉ A ∧ G.Adj x y := by
+  classical
+  by_contra! closed
+  have reach := (G.reachable_iff_reflTransGen u v).mp path
+  apply outside
+  clear path outside
+  induction reach with
+  | refl => exact inside
+  | tail h adj ih =>
+    by_contra no
+    exact closed _ _ ih no adj
+
+/-- A failure of countable colorability occurs in one connected
+component of the induced graph, closed under taking neighbors inside S. -/
+theorem bad_component_of_not_natColorable {V : Type} (G : SimpleGraph V) (S : Set V)
+    (bad : ¬ NatColorableOn G S) :
+    ∃ T : Set V, T ⊆ S ∧ T.Nonempty ∧ ConnectedCutsOn G T ∧ ¬ NatColorableOn G T ∧
+      ∀ x ∈ T, ∀ y ∈ S, G.Adj x y → y ∈ T := by
+  classical
+  let H := G.induce S
+  let part (k : H.ConnectedComponent) : Set V := (Subtype.val : S → V) '' k.supp
+  have someBad : ∃ k : H.ConnectedComponent, ¬ NatColorableOn G (part k) := by
+    by_contra! good
+    choose col proper using good
+    let color (x : V) := if hx : x ∈ S then col (H.connectedComponentMk ⟨x,hx⟩) x else 0
+    apply bad
+    refine ⟨color,?_⟩
+    intro x hx y hy edge
+    let a : S := ⟨x,hx⟩
+    let b : S := ⟨y,hy⟩
+    have e : H.Adj a b := edge
+    have same : H.connectedComponentMk a = H.connectedComponentMk b :=
+      SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj e
+    have ax : x ∈ part (H.connectedComponentMk a) := ⟨a,rfl,rfl⟩
+    have by' : y ∈ part (H.connectedComponentMk a) := ⟨b,same.symm,rfl⟩
+    simpa [color,hx,hy,← same,a,b] using
+      (proper (H.connectedComponentMk a) x ax y by' edge)
+  obtain ⟨k,hk⟩ := someBad
+  have sub : part k ⊆ S := fun _ h => by
+    obtain ⟨a,_,rfl⟩ := h
+    exact a.property
+  obtain ⟨a,ha⟩ := k.nonempty_supp
+  refine ⟨part k,sub,⟨a.val,a,ha,rfl⟩,?_,hk,?_⟩
+  · intro A incl ⟨x,hx⟩ ⟨y,hy,ny⟩
+    obtain ⟨xx,hxx,ex⟩ := incl hx
+    obtain ⟨yy,hyy,ey⟩ := hy
+    let f (z : k) : V := z.val.val
+    let u : k := ⟨xx,hxx⟩
+    let v : k := ⟨yy,hyy⟩
+    have hu : f u ∈ A := by change xx.val ∈ A; rwa [ex]
+    have hv : f v ∉ A := by change yy.val ∉ A; rwa [ey]
+    obtain ⟨p,q,hp,hq,edge⟩ := reachable_crosses_cut k.toSimpleGraph f A
+      ((SimpleGraph.ConnectedComponent.connected_toSimpleGraph k).preconnected u v) hu hv
+    exact ⟨f p,hp,f q,⟨⟨q.val,q.property,rfl⟩,hq⟩,edge⟩
+  · rintro x ⟨v,hv,rfl⟩ y hy adj
+    let w : S := ⟨y,hy⟩
+    have e : H.Adj v w := adj
+    exact ⟨w,k.mem_supp_of_adj_mem_supp hv e,rfl⟩
+
+/-- Giving a deleted vertex the new color zero extends an existing
+natural-number coloring of its complement. -/
+theorem natColorableOn_of_delete {V : Type} (G : SimpleGraph V) (S : Set V) (r : V)
+    (good : NatColorableOn G (S \ {r})) : NatColorableOn G S := by
+  classical
+  obtain ⟨c,proper⟩ := good
+  refine ⟨fun x => if x = r then 0 else c x + 1,?_⟩
+  intro x hx y hy edge
+  by_cases a : x = r <;> by_cases b : y = r
+  · exact (edge.ne (a.trans b.symm)).elim
+  · simp [a,b]
+  · simp [a,b]
+  · simpa [a,b] using proper x ⟨hx,a⟩ y ⟨hy,b⟩ edge
+
+end OrdinalRay
+
+#print axioms OrdinalRay.reachable_crosses_cut
+#print axioms OrdinalRay.bad_component_of_not_natColorable
+#print axioms OrdinalRay.natColorableOn_of_delete
+
+
+namespace OrdinalRay
+
+open Set SimpleGraph
+
+/-- The vertices of an induced connected component, as an ambient set. -/
+def inducedComponentSet {V : Type} (G : SimpleGraph V) (S : Set V)
+    (k : (G.induce S).ConnectedComponent) : Set V := (Subtype.val : S → V) '' k.supp
+
+/-- Induced components are closed under neighbors in the original region
+and have an edge across each of their nontrivial cuts. -/
+theorem inducedComponentSet_properties {V : Type} (G : SimpleGraph V) (S : Set V)
+    (k : (G.induce S).ConnectedComponent) :
+    inducedComponentSet G S k ⊆ S ∧ (inducedComponentSet G S k).Nonempty ∧
+    ConnectedCutsOn G (inducedComponentSet G S k) ∧
+    ∀ x ∈ inducedComponentSet G S k, ∀ y ∈ S, G.Adj x y → y ∈ inducedComponentSet G S k := by
+  classical
+  let H := G.induce S
+  let part := inducedComponentSet G S
+  have sub : part k ⊆ S := fun _ h => by
+    obtain ⟨a,_,rfl⟩ := h
+    exact a.property
+  obtain ⟨a,ha⟩ := k.nonempty_supp
+  refine ⟨sub,⟨a.val,a,ha,rfl⟩,?_,?_⟩
+  · intro A incl ⟨x,hx⟩ ⟨y,hy,ny⟩
+    obtain ⟨xx,hxx,ex⟩ := incl hx
+    obtain ⟨yy,hyy,ey⟩ := hy
+    let f (z : k) : V := z.val.val
+    let u : k := ⟨xx,hxx⟩
+    let v : k := ⟨yy,hyy⟩
+    have hu : f u ∈ A := by change xx.val ∈ A; rwa [ex]
+    have hv : f v ∉ A := by change yy.val ∉ A; rwa [ey]
+    obtain ⟨p,q,hp,hq,edge⟩ := reachable_crosses_cut k.toSimpleGraph f A
+      ((SimpleGraph.ConnectedComponent.connected_toSimpleGraph k).preconnected u v) hu hv
+    exact ⟨f p,hp,f q,⟨⟨q.val,q.property,rfl⟩,hq⟩,edge⟩
+  · rintro x ⟨v,hv,rfl⟩ y hy adj
+    let w : S := ⟨y,hy⟩
+    have e : H.Adj v w := adj
+    exact ⟨w,k.mem_supp_of_adj_mem_supp hv e,rfl⟩
+
+/-- A property can be assembled independently on the components of a set. -/
+def ClosedUnderComponents {V : Type} (G : SimpleGraph V) (P : Set V → Prop) : Prop :=
+  ∀ S : Set V, (∀ k : (G.induce S).ConnectedComponent, P (inducedComponentSet G S k)) → P S
+
+private theorem component_failure {V : Type} (G : SimpleGraph V) (P : Set V → Prop)
+    (components : ClosedUnderComponents G P) (S : Set V) (bad : ¬ P S) :
+    ∃ T : Set V, T ⊆ S ∧ T.Nonempty ∧ ConnectedCutsOn G T ∧ ¬ P T ∧
+      ∀ x ∈ T, ∀ y ∈ S, G.Adj x y → y ∈ T := by
+  classical
+  obtain ⟨k,hk⟩ := not_forall.mp (fun all => bad (components S all))
+  obtain ⟨hs,hn,hc,he⟩ := inducedComponentSet_properties G S k
+  exact ⟨_,hs,hn,hc,hk,he⟩
+
+private structure InductionRegion {V : Type} (G : SimpleGraph V) (P : Set V → Prop) where
+  carrier : Set V
+  root : V
+  mem : root ∈ carrier
+  cuts : ConnectedCutsOn G carrier
+  bad : ¬ P carrier
+
+private theorem nextInductionRegion {V : Type} (G : SimpleGraph V) (P : Set V → Prop)
+    (components : ClosedUnderComponents G P) (restore : ∀ (S : Set V) (v : V), P (S \ {v}) → P S)
+    (s : InductionRegion G P) :
+    ∃ t : InductionRegion G P, t.carrier ⊆ s.carrier ∧ s.root ∉ t.carrier ∧ G.Adj s.root t.root := by
+  classical
+  let U := s.carrier \ {s.root}
+  have bad : ¬ P U := fun good => s.bad (restore _ _ good)
+  obtain ⟨T,sub,nonempty,connected,stillBad,closed⟩ := component_failure G P components U bad
+  have subS : T ⊆ s.carrier := fun x hx => (sub hx).1
+  have outside : s.root ∉ T := fun h => (sub h).2 rfl
+  obtain ⟨y,hy,z,⟨hz,zo⟩,edge⟩ := s.cuts T subS nonempty ⟨s.root,s.mem,outside⟩
+  have eq : z = s.root := by
+    by_contra ne
+    exact zo (closed y hy z ⟨hz,ne⟩ edge)
+  exact ⟨⟨T,y,hy,connected,stillBad⟩,subS,outside,eq ▸ edge.symm⟩
+
+/-- Every failure of a property closed under component assembly and restoration of one vertex gives an infinite ray in the ambient graph. -/
+theorem hasRay_of_component_induction_failure {V : Type} (G : SimpleGraph V) (P : Set V → Prop)
+    (components : ClosedUnderComponents G P) (restore : ∀ (S : Set V) (v : V), P (S \ {v}) → P S)
+    (U : Set V) (bad : ¬ P U) : HasRay G := by
+  classical
+  obtain ⟨S,_,⟨r,hr⟩,connected,regionBad,_⟩ := component_failure G P components U bad
+  let initial : InductionRegion G P := ⟨S,r,hr,connected,regionBad⟩
+  let next (s : InductionRegion G P) := (nextInductionRegion G P components restore s).choose
+  let seq : ℕ → InductionRegion G P := fun n => next^[n] initial
+  have succ (n : ℕ) : seq (n+1) = next (seq n) := Function.iterate_succ_apply' _ _ _
+  have step (n : ℕ) : (seq (n+1)).carrier ⊆ (seq n).carrier ∧
+      (seq n).root ∉ (seq (n+1)).carrier ∧ G.Adj (seq n).root (seq (n+1)).root := by
+    rw [succ]
+    exact (nextInductionRegion G P components restore (seq n)).choose_spec
+  have nested : Antitone (fun n => (seq n).carrier) := antitone_nat_of_succ_le (fun n => (step n).1)
+  have distinct (m n : ℕ) (lt : m < n) : (seq m).root ≠ (seq n).root := by
+    intro eq
+    apply (step m).2.1
+    rw [eq]
+    exact nested (show m+1 ≤ n from lt) (seq n).mem
+  refine ⟨fun n => (seq n).root,?_,fun n => (step n).2.2⟩
+  intro m n eq
+  exact le_antisymm (le_of_not_gt (fun gt => distinct n m gt eq.symm))
+    (le_of_not_gt (fun lt => distinct m n lt eq))
+
+/-- Structural induction on every subset of an arbitrary rayless graph.
+The cases are a single restored vertex and the union of connected components. -/
+theorem rayless_component_induction {V : Type} (G : SimpleGraph V) (rayless : ¬ HasRay G)
+    (P : Set V → Prop) (components : ClosedUnderComponents G P)
+    (restore : ∀ (S : Set V) (v : V), P (S \ {v}) → P S) (S : Set V) : P S := by
+  by_contra bad
+  exact rayless (hasRay_of_component_induction_failure G P components restore S bad)
+
+end OrdinalRay
+
+#print axioms OrdinalRay.inducedComponentSet_properties
+#print axioms OrdinalRay.hasRay_of_component_induction_failure
+#print axioms OrdinalRay.rayless_component_induction
+
+
+namespace OrdinalRay
+
+open Set Cardinal SimpleGraph
+open scoped Cardinal
+
+/-- An edge of a rayless graph belongs to a finite list at one of its endpoints.
+This proof pastes finite lists over components. Restoring a vertex adds one name
+to each previously constructed list. -/
+theorem finite_edge_lists_of_rayless {V : Type} (G : SimpleGraph V) (rayless : ¬ HasRay G) :
+    ∃ F : V → Finset V, ∀ x y, G.Adj x y → y ∈ F x ∨ x ∈ F y := by
+  classical
+  let P (S : Set V) := ∃ F : V → Finset V,
+    ∀ x ∈ S, ∀ y ∈ S, G.Adj x y → y ∈ F x ∨ x ∈ F y
+  have components : ClosedUnderComponents G P := by
+    intro S good
+    choose F cover using good
+    let H := G.induce S
+    let f (x : V) := if hx : x ∈ S then F (H.connectedComponentMk ⟨x,hx⟩) x else ∅
+    refine ⟨f,?_⟩
+    intro x hx y hy edge
+    let a : S := ⟨x,hx⟩
+    let b : S := ⟨y,hy⟩
+    have same := SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj (show H.Adj a b from edge)
+    have ax : x ∈ inducedComponentSet G S (H.connectedComponentMk a) := ⟨a,rfl,rfl⟩
+    have by' : y ∈ inducedComponentSet G S (H.connectedComponentMk a) := ⟨b,same.symm,rfl⟩
+    have fx : f x = F (H.connectedComponentMk a) x := by simp [f,hx,a]
+    have fy : f y = F (H.connectedComponentMk b) y := by simp [f,hy,b]
+    rw [fx,fy,← same]
+    exact cover (H.connectedComponentMk a) x ax y by' edge
+  have restore (S : Set V) (v : V) (ih : P (S \ {v})) : P S := by
+    obtain ⟨F,cover⟩ := ih
+    refine ⟨fun x => insert v (F x),?_⟩
+    intro x hx y hy edge
+    by_cases xv : x = v
+    · exact Or.inr (by simp [xv])
+    by_cases yv : y = v
+    · exact Or.inl (by simp [yv])
+    exact (cover x ⟨hx,xv⟩ y ⟨hy,yv⟩ edge).imp Finset.mem_insert_of_mem Finset.mem_insert_of_mem
+  obtain ⟨F,cover⟩ := rayless_component_induction G rayless P components restore Set.univ
+  exact ⟨F,fun x y => cover x trivial y trivial⟩
+
+end OrdinalRay
+#print axioms OrdinalRay.finite_edge_lists_of_rayless
+
+
+namespace OrdinalRay
+
+open Set Ordinal SimpleGraph
+
+/-- Two distinct rows interact when an edge of the original graph runs
+between them. The vertices witnessing different interactions may differ. -/
+def rowInteraction {I V : Type} (G : SimpleGraph (I ×ₗ V)) : SimpleGraph I where
+  Adj i j := i ≠ j ∧ ∃ x y : V, G.Adj (toLex (i,x)) (toLex (j,y))
+  symm := ⟨fun _ _ ⟨ne, x, y, edge⟩ => ⟨ne.symm, y, x, edge.symm⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
+
+end OrdinalRay
+
+namespace OrdinalRay
+open Cardinal Set
+open scoped Cardinal
+
+theorem mk_iUnion_le_infinite_cardinal {I X : Type} {κ : Cardinal.{0}} (infinite : ℵ₀ ≤ κ) (bound : #I ≤ κ) (S : I → Set X)
+    (pieces : ∀ i, #(S i) ≤ κ) : #(⋃ i, S i) ≤ κ := by
+  have upper : (⨆ i, #(S i)) ≤ κ := ciSup_le' pieces
+  exact (Cardinal.mk_iUnion_le S).trans (calc
+    #I * (⨆ i, #(S i)) ≤ κ * κ := by gcongr
+    _ = κ := Cardinal.mul_eq_self infinite)
+
+
+end OrdinalRay
+
+
+namespace OrdinalRay
+
+open Cardinal Set
+open scoped Cardinal
+
+/-- If lists of size at most κ cover every pair in one direction, the whole
+set has size at most κ⁺.  No regularity assumption on κ is needed. -/
+theorem small_pair_lists_cardinal_bound {I : Type} {κ : Cardinal.{0}}
+    (infinite : ℵ₀ ≤ κ) (S : I → Set I) (small : ∀ i, #(S i) ≤ κ)
+    (covers : ∀ i j, i ≠ j → j ∈ S i ∨ i ∈ S j) : #I ≤ Order.succ κ := by
+  classical
+  by_contra! large
+  let K := (Order.succ κ).ord.ToType
+  have size : #K = Order.succ κ := by simp [K]
+  have gap : κ < Order.succ κ := Order.lt_succ κ
+  obtain ⟨e⟩ := (Cardinal.le_def _ _).1 (size.le.trans large.le)
+  let U : Set I := Set.range e ∪ ⋃ k : K, S (e k)
+  have urange : #(Set.range e) = Order.succ κ := (Cardinal.mk_range_eq _ e.injective).trans size
+  have usize : #U ≤ Order.succ κ := (Cardinal.mk_union_le _ _).trans (calc
+    #(Set.range e) + #(⋃ k : K, S (e k)) ≤ Order.succ κ + Order.succ κ :=
+      add_le_add urange.le (mk_iUnion_le_infinite_cardinal (infinite.trans gap.le)
+        size.le _ (fun k => (small (e k)).trans gap.le))
+    _ = _ := Cardinal.add_eq_self (infinite.trans gap.le))
+  obtain ⟨x,hx⟩ : ∃ x : I, x ∉ U := by
+    by_contra! full
+    have eq : U = Set.univ := Set.eq_univ_of_forall full
+    rw [eq, Cardinal.mk_univ] at usize
+    exact large.not_ge usize
+  have incl : Set.range e ⊆ S x := by
+    rintro _ ⟨k,rfl⟩
+    have ne : e k ≠ x := fun eq => hx (Or.inl ⟨k,eq⟩)
+    exact (covers (e k) x ne).resolve_left (fun h => hx (Or.inr (Set.mem_iUnion.mpr ⟨k,h⟩)))
+  exact gap.not_ge (urange.symm.le.trans ((Cardinal.mk_le_mk_of_subset incl).trans (small x)))
+
+end OrdinalRay
+
+#print axioms OrdinalRay.small_pair_lists_cardinal_bound
+
+
+namespace OrdinalRay
+
+open Cardinal Set SimpleGraph
+open scoped Cardinal
+
+/-- Bound the size of every clique of interacting rows, allowing arbitrary
+degrees in the original rayless graph and singular row widths. -/
+theorem interacting_clique_cardinal_bound {I V : Type} {κ : Cardinal.{0}}
+    (infinite : ℵ₀ ≤ κ) (width : #V ≤ κ) (G : SimpleGraph (I ×ₗ V))
+    (rayless : ¬ HasRay G) (J : Set I) (clique : (rowInteraction G).IsClique J) :
+    #J ≤ Order.succ κ := by
+  classical
+  obtain ⟨F,cover⟩ := finite_edge_lists_of_rayless G rayless
+  let part (i : I) (v : V) : Set I :=
+    (fun z : I ×ₗ V => (ofLex z).1) '' (F (toLex (i,v)) : Set (I ×ₗ V))
+  let T (i : I) := ⋃ v : V, part i v
+  have tsmall (i : I) : #(T i) ≤ κ := by
+    apply mk_iUnion_le_infinite_cardinal infinite width
+    intro v
+    exact Cardinal.mk_image_le.trans
+      ((Cardinal.lt_aleph0_iff_set_finite.mpr (F (toLex (i,v))).finite_toSet).le.trans infinite)
+  let S (i : J) : Set J := Subtype.val ⁻¹' T i.val
+  have small (i : J) : #(S i) ≤ κ := by
+    let e : S i ↪ T i.val := ⟨fun z => ⟨z.val.val,z.property⟩,
+      fun x y eq => Subtype.ext (Subtype.ext (congrArg (fun z : T i.val => z.val) eq))⟩
+    exact ((Cardinal.le_def _ _).2 ⟨e⟩).trans (tsmall i)
+  apply small_pair_lists_cardinal_bound infinite S small
+  intro i j ne
+  obtain ⟨_,v,w,adj⟩ := clique i.property j.property (fun eq => ne (Subtype.ext eq))
+  rcases cover _ _ adj with h | h
+  · exact Or.inl (Set.mem_iUnion.mpr ⟨v,toLex (j.val,w),h,rfl⟩)
+  · exact Or.inr (Set.mem_iUnion.mpr ⟨w,toLex (i.val,v),h,rfl⟩)
+
+end OrdinalRay
+
+#print axioms OrdinalRay.interacting_clique_cardinal_bound
+
+
+namespace OrdinalRay
+
+open SimpleGraph Set
+
+/-- Each vertex in a later row may be a leaf of one earlier row's star.
+Only the distinguished center in a row has any outward edges. -/
+def earlierRowStars {I A : Type} [LinearOrder I] (owner : I → A → I) :
+    SimpleGraph (I ×ₗ Option A) where
+  Adj p q :=
+    ((ofLex p).2 = none ∧ ∃ t, (ofLex q).2 = some t ∧ owner (ofLex q).1 t = (ofLex p).1 ∧ (ofLex p).1 < (ofLex q).1) ∨
+    ((ofLex q).2 = none ∧ ∃ t, (ofLex p).2 = some t ∧ owner (ofLex p).1 t = (ofLex q).1 ∧ (ofLex q).1 < (ofLex p).1)
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨by
+    intro p h
+    rcases h with ⟨_,t,_,_,lt⟩ | ⟨_,t,_,_,lt⟩ <;> exact (lt_irrefl _) lt⟩
+
+theorem earlierRowStars_rayless {I A : Type} [LinearOrder I] (owner : I → A → I) :
+    ¬ HasRay (earlierRowStars owner) := by
+  let G := earlierRowStars owner
+  have leaf {i : I} {n : A} {p : I ×ₗ Option A} (h : G.Adj (toLex (i,some n)) p) :
+      p = toLex (owner i n,none) := by
+    rcases h with ⟨bad,_⟩ | ⟨center,t,eq,tag,_⟩
+    · cases bad
+    · have ht : n = t := Option.some.inj eq
+      subst t
+      apply ofLex.injective
+      exact Prod.ext tag.symm center
+  rintro ⟨f,inj,edge⟩
+  have center (k : ℕ) : (ofLex (f (k+1))).2 = none := by
+    cases h : (ofLex (f (k+1))).2 with
+    | none => rfl
+    | some n =>
+      have eq : f (k+1) = toLex ((ofLex (f (k+1))).1,some n) := by
+        apply ofLex.injective
+        exact Prod.ext rfl h
+      have before := leaf (eq ▸ (edge k).symm)
+      have after := leaf (eq ▸ edge (k+1))
+      exact False.elim ((by omega : k ≠ k+2) (inj (before.trans after.symm)))
+  have both := edge 1
+  rcases both with ⟨_,t,h,_,_⟩ | ⟨_,t,h,_,_⟩
+  · have no := (center 1).symm.trans h
+    cases no
+  · have no := (center 0).symm.trans h
+    cases no
+
+/-- A separate address for every predecessor suffices to realize all crossings. -/
+theorem complete_interactions_of_predecessor_embeddings {I A : Type} [LinearOrder I]
+    (encode : ∀ j : I, ∃ e : Set.Iio j → A, Function.Injective e) :
+    ∃ G : SimpleGraph (I ×ₗ Option A), ¬ HasRay G ∧
+      ∀ i j : I, i ≠ j → ∃ x y : Option A, G.Adj (toLex (i,x)) (toLex (j,y)) := by
+  classical
+  choose e injective using encode
+  let owner (j : I) (n : A) := if h : ∃ a : Set.Iio j, e j a = n then h.choose.val else j
+  have hit {i j : I} (lt : i < j) : ∃ n : A, owner j n = i := by
+    let a : Set.Iio j := ⟨i,lt⟩
+    have h : ∃ b : Set.Iio j, e j b = e j a := ⟨a,rfl⟩
+    refine ⟨e j a,?_⟩
+    unfold owner
+    split
+    next h' => exact congrArg Subtype.val (injective j h'.choose_spec)
+    next no => exact (no h).elim
+  let G := earlierRowStars owner
+  have joined (i j : I) (lt : i < j) : ∃ x y : Option A, G.Adj (toLex (i,x)) (toLex (j,y)) := by
+    obtain ⟨n,hn⟩ := hit lt
+    exact ⟨none,some n,Or.inl ⟨rfl,n,rfl,hn,lt⟩⟩
+  refine ⟨G,earlierRowStars_rayless owner,?_⟩
+  intro i j ne
+  rcases lt_or_gt_of_ne ne with lt | gt
+  · exact joined i j lt
+  · obtain ⟨x,y,h⟩ := joined j i gt
+    exact ⟨y,x,h.symm⟩
+
+/-- Countable predecessor sets suffice to build a rayless graph on countable rows. -/
+theorem countable_row_complete_interactions {I : Type} [LinearOrder I]
+    (small : ∀ i : I, Countable (Set.Iio i)) :
+    ∃ G : SimpleGraph (I ×ₗ Option ℕ), ¬ HasRay G ∧
+      ∀ i j : I, i ≠ j → ∃ x y : Option ℕ, G.Adj (toLex (i,x)) (toLex (j,y)) :=
+  complete_interactions_of_predecessor_embeddings (fun j => (small j).exists_injective_nat)
+
+end OrdinalRay
+
+#print axioms OrdinalRay.earlierRowStars
+#print axioms OrdinalRay.earlierRowStars_rayless
+#print axioms OrdinalRay.complete_interactions_of_predecessor_embeddings
+#print axioms OrdinalRay.countable_row_complete_interactions
+
+
+namespace OrdinalRay
+
+open Cardinal Ordinal Set
+open scoped Cardinal
+
+/-- The successor bound for pairwise interacting rows is attained by a star forest.
+The address type has cardinal κ and each row consists of those addresses and a center. -/
+theorem successor_rows_complete_interactions (κ : Cardinal.{0}) :
+    ∃ G : SimpleGraph ((Order.succ κ).ord.ToType ×ₗ Option κ.ord.ToType), ¬ HasRay G ∧
+      ∀ i j : (Order.succ κ).ord.ToType, i ≠ j → ∃ x y : Option κ.ord.ToType,
+        G.Adj (toLex (i,x)) (toLex (j,y)) := by
+  apply complete_interactions_of_predecessor_embeddings
+  intro i
+  have size : #((Order.succ κ).ord.ToType) = Order.succ κ := by simp
+  have lt : #(Set.Iio i) < Order.succ κ :=
+    (Cardinal.mk_Iio_lt i (by change (#((Order.succ κ).ord.ToType)).ord =
+      typeLT (Order.succ κ).ord.ToType; simp)).trans_eq size
+  have le : #(Set.Iio i) ≤ #(κ.ord.ToType) := by
+    simpa only [Cardinal.mk_toType,Cardinal.card_ord] using (Order.lt_succ_iff.mp lt)
+  obtain ⟨e⟩ := (Cardinal.le_def _ _).1 le
+  exact ⟨e,e.injective⟩
+
+theorem infinite_cardinal_star_row_width {κ : Cardinal.{0}} (infinite : ℵ₀ ≤ κ) :
+    #(Option κ.ord.ToType) = κ := by
+  rw [Cardinal.mk_option]
+  simpa using Cardinal.add_one_eq infinite
+
+end OrdinalRay
+
+#print axioms OrdinalRay.successor_rows_complete_interactions
+#print axioms OrdinalRay.infinite_cardinal_star_row_width
+
+
+
+namespace OrdinalRay
+
+open Cardinal SimpleGraph Set
+open scoped Cardinal
+
+/-- Exact criterion for realizing all crossings on rows of a prescribed
+infinite cardinal size, with arbitrary fixed index and vertex types. -/
+theorem rayless_complete_rows_iff {I V : Type} (infinite : ℵ₀ ≤ #V) :
+    (∃ G : SimpleGraph (I ×ₗ V), ¬ HasRay G ∧
+      ∀ i j : I, i ≠ j → ∃ x y : V, G.Adj (toLex (i,x)) (toLex (j,y))) ↔
+      #I ≤ Order.succ (#V) := by
+  classical
+  constructor
+  · rintro ⟨G,rayless,cross⟩
+    have clique : (rowInteraction G).IsClique Set.univ := by
+      intro i _ j _ ne
+      exact ⟨ne,cross i j ne⟩
+    simpa only [Cardinal.mk_univ] using
+      interacting_clique_cardinal_bound infinite le_rfl G rayless Set.univ clique
+  · intro bound
+    let κ := #V
+    let U := (Order.succ κ).ord.ToType
+    let A := Option κ.ord.ToType
+    have ucard : #U = Order.succ κ := by simp [U]
+    obtain ⟨e⟩ := (Cardinal.le_def _ _).1 (bound.trans ucard.ge)
+    obtain ⟨d⟩ : Nonempty (V ≃ A) := Cardinal.eq.mp
+      (infinite_cardinal_star_row_width infinite).symm
+    obtain ⟨H,rayless,cross⟩ := successor_rows_complete_interactions κ
+    let f (z : I ×ₗ V) : U ×ₗ A := toLex (e (ofLex z).1,d (ofLex z).2)
+    have inj : Function.Injective f := by
+      intro x y eq
+      apply ofLex.injective
+      exact Prod.ext (e.injective (congrArg (fun z : U ×ₗ A => (ofLex z).1) eq))
+        (d.injective (congrArg (fun z : U ×ₗ A => (ofLex z).2) eq))
+    refine ⟨H.comap f,?_,?_⟩
+    · rintro ⟨p,distinct,edges⟩
+      exact rayless ⟨f ∘ p,inj.comp distinct,edges⟩
+    · intro i j ne
+      obtain ⟨x,y,edge⟩ := cross (e i) (e j) (fun eq => ne (e.injective eq))
+      refine ⟨d.symm x,d.symm y,?_⟩
+      change H.Adj (toLex (e i,d (d.symm x))) (toLex (e j,d (d.symm y)))
+      simpa only [Equiv.apply_symm_apply] using edge
+
+end OrdinalRay
+
+#print axioms OrdinalRay.rayless_complete_rows_iff
+
+#eval Lean.versionString
