@@ -1,5 +1,5 @@
 'use strict';
-function adjacentTransfer(shape,j,cap){
+function adjacentTransfer(shape,j,cap,samples=false){
  const can=A=>A.find(v=>v)<0?A.map(v=>-v):A,mul=([a,b,c,d],[e,f,g,h])=>can([a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h]);
  const I=[1,0,0,1],S=[0,-1,1,0],T=[1,1,0,1],V=[1,-1,0,1],marks=[I,S,T,V],ring=[[I]],seen=new Set([I.join()]);
  for(let r=1;r<=3;r++){const nxt=[];for(const a of ring[r-1])for(const m of marks.slice(1)){const x=mul(a,m),k=x.join();if(!seen.has(k)){seen.add(k);nxt.push(x);}}ring.push(nxt);}
@@ -26,7 +26,7 @@ function adjacentTransfer(shape,j,cap){
    sum.distance++;const ns=[x,y,z];let score=pop(x)+pop(y)+pop(z)+pop(x|both[0])+pop(y|both[1])+pop(z|both[2]);
    for(const t of extra)if(!((ns[t>>>5]>>>(t&31))&1))score++;
    sum.min=sum.min===null?score:Math.min(sum.min,score);if(score>cap)return;sum.affordable++;
-   const shadow=new Set(A.flatMap(i=>spheres[i].slice(0,3).flat()));if(A.every(i=>spheres[i][3].some(v=>!shadow.has(v))))sum.exposed++;
+   const shadow=new Set(A.flatMap(i=>spheres[i].slice(0,3).flat()));if(A.every(i=>spheres[i][3].some(v=>!shadow.has(v)))){sum.exposed++;if(samples)(sum.samples??=[]).push({u,v,e,A:A.map(i=>U[i]),score});}
   }visit(0,0,0,0);
  }return sum;
 }
