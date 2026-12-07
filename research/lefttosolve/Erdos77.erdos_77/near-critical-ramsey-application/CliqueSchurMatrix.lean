@@ -1,6 +1,6 @@
 import CliqueComponents
 import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Algebra.BigOperators.Group.Finset.Sum
+import Mathlib.Data.Fintype.BigOperators
 
 namespace CliqueSchurMatrix
 
