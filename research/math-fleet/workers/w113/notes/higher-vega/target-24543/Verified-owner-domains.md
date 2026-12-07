@@ -15,12 +15,13 @@ The vertex labels in the table are the original Vega16 labels. The owner mask us
 | [2371](owners/owner-2371.json) | 0, 1, 7, 9, 12 | 71–84 | 14 | 3,629,316 |
 | [2401](owners/owner-2401.json) | 0, 6, 7, 9, 12 | 85–100 | 16 | 2,936,616 |
 | [2688](certified-price-cores.json) | 8, 10, 12 | 113–115 | 28 | 1,928,341 |
+| [4359](owners/owner-4359.json) | 0, 1, 2, 9, 14 | 150–170 | 125 | 10,593,784 |
 | [4419](owners/owner-4419.json) | 0, 1, 7, 9, 14 | 171–185 | 15 | 3,567,426 |
 | [4449](owners/owner-4449.json) | 0, 6, 7, 9, 14 | 186–196 | 11 | 4,486,238 |
 | [5144](owners/owner-5144.json) | 3, 4, 11, 14 | 197–207 | 161 | 10,743,644 |
 | [5168](owners/owner-5168.json) | 4, 6, 11, 14 | 208–220 | 13 | 2,465,948 |
 
-The 13 complete ownership domains account for 129 of the 238 exceptional roots. Their 411 charts have 153,571 corner occurrences and 49,642,498 distinct within-chart corner-pair checks counted with multiplicity across charts.
+The 14 complete ownership domains account for 150 of the 238 exceptional roots. Their 536 charts have 197,187 corner occurrences and 60,236,282 distinct within-chart corner-pair checks counted with multiplicity across charts.
 
 For maximum independent mass below 2/5, the original price forest covers each signed comparison except its listed exceptional roots. Each indicated root is certified on its full closed cone. In the forest’s strict generic part, a row outside the exceptional signs already gives a sparse half. For maximum independent mass at least 2/5 the independent-set bound applies. Any tied maximum can be approximated by uniquely favoring the listed maximal independent set with a small positive perturbation supported on its sites, followed by a smaller generic perturbation. The normalized weights converge to the original weights, and compactness gives a limiting feasible half.
 
@@ -39,6 +40,7 @@ node verify-w113-owner.mjs 1248
 node verify-w113-owner.mjs 2311
 node verify-w113-owner.mjs 2371
 node verify-w113-owner.mjs 2401
+node verify-w113-owner.mjs 4359
 node verify-w113-owner.mjs 4419
 node verify-w113-owner.mjs 4449
 node verify-w113-owner.mjs 5144
