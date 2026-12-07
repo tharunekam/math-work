@@ -1,0 +1,9 @@
+# Covering all horizontal exponents for every vertical multiple of 2,520
+
+Let m and M be given in [stripe-2520.json](stripe-2520.json). For every integer z≥m with z≡m (mod M), every k,t≥0 gives a composite integer **1 + z · 2^k · 3^(2520t)**. Also gcd(z,6)=1. This is a separate multiplier progression from the four-fifths constructions.
+
+The original 31 primes from the earlier 5,040-period horizontal search were assigned residues z≡−2⁻ʳ mod p. Direct modular exponentiation leaves exactly 20 of the 10,080 coarse pairs with k mod 5040 and ℓ mod 5040 in {0,2520} unprotected. The earlier [common-shear packages](../../common-shear/README.md) describe the prior fully proved step of 5,040. The present certificate preserves the 31 phases supplied for the near-cover at step 2,520.
+
+For an exceptional coarse point (k₀,ℓ₀), write (k,ℓ)=(k₀+5040u,ℓ₀+5040v). Each new affine row (p,e,a,b,c,g) has gᵉ=1, gᵃ=2, gᵇ=3 and m gᶜ=−1 mod p. Its hit condition is ak+bℓ≡c mod e. Each e divides 75,600=5040·15. The 26 additional primes cover all 4,500 tests from 20 exceptions and (u,v) mod15. In particular the complete infinite stripe is covered, including both vertical residue classes mod 5040. Properness follows from every selected prime being smaller than m. The final multiplier modulus is the product of 6 and all 57 distinct primes.
+
+The certificate was found by assigning phases over a joint 3×5 refinement, optimizing the full set of 4,500 residual fine cells. The search reached zero in its 53rd pass and three redundant candidate rows were removed. Run `python3 stripe_2520.py` for an independent standard-library replay. The verifier checks primality, direct modular powers, the reconstructed CRT, the exact coarse exceptions and all fine children; it also verifies that deleting any single retained repair row leaves at least one fine child uncovered by this particular table.
