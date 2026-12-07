@@ -385,7 +385,7 @@ for (const row of outside) digest.update(row.join(" ")+"\n");
 assert.equal(digest.digest("hex"),certificate.pencil_rows_sha256);
 const conditional=conditionalExterior(least,outside,file("stripe-720-conditional-pencils.json"));
 assert.equal(conditional.length,11055);
-export { certificate, outside, conditional, selectExtra, checkOrdinary, linePairs, inverse, ceilProduct, primary, scale, weightScale, least };
+export { certificate, outside, conditional, selectExtra, checkOrdinary, linePairs, inverse, ceilProduct, primary, scale, weightScale, least, oldPeriod, pow, primeLog };
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const arg=process.argv.slice(2).find(v=>v!=="--baseline");
   const gate=arg===undefined ? null : Number(arg);

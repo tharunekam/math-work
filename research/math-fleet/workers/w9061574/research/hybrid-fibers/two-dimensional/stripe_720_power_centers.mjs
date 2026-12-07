@@ -1,5 +1,6 @@
 /** Whole-plane affine and perfect-power coverage after recentering the exterior primes. */
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { certificate, outside, conditional, selectExtra, checkOrdinary, linePairs,
@@ -102,7 +103,7 @@ function prescribedRoots(ordinary,exterior) {
   for(const [q,pp,d,h,A,B,c]of exterior) {
     const p=BigInt(pp),H=BigInt(h),Q=BigInt(q),a=modPow(2n,Q,p),b=modPow(3n,Q,p);
     let g=b;
-    const f=[2n,3n,5n].filter(r=>H%r===0n);
+    const f=[2n,3n,5n,7n].filter(r=>H%r===0n);
     for(let i=0;i<h&&f.some(t=>modPow(g,H/t,p)===1n);i++)g=g*a%p;
     if(modPow(g,BigInt(A),p)!==a||modPow(g,BigInt(B),p)!==b)throw Error("incorrect low generator");
     const component=modPow(g,BigInt(c),p);
@@ -179,30 +180,33 @@ function analyze(T,all,ordinary,usePowerGrids) {
 
 const fact=JSON.parse(readFileSync(new URL("stripe-720-power-centers.json",import.meta.url),"utf8"));
 checkOrdinary(fact.ordinary_rows,least,true);
-const args=process.argv.slice(2);
-if (args[0]==="--roots") {
-  assert.equal(args.length,2);
-  const rows=JSON.parse(readFileSync(args[1],"utf8"));
-  assert.equal(rows.length,fact.root_receipt.ordinary);
-  const r=prescribedRoots(rows,outside.concat(conditional));
-  assert.equal(r.degrees.length,fact.root_receipt.prime_degrees);
-  assert.equal(r.exponent.length,fact.root_receipt.exponent_digits);
-  assert.equal(createHash("sha256").update(r.exponent).digest("hex"),fact.root_receipt.exponent_sha256);
-  const hash=createHash("sha256");
-  for (const row of r.records) hash.update(row.join(" ")+"\n");
-  assert.equal(r.records.length,fact.root_receipt.count);
-  assert.equal(hash.digest("hex"),fact.root_receipt.records_sha256);
-  console.log("Verified root, multiplier and local character at",r.records.length,"distinct primes.");
-} else {
-  const usePowerGrids=!args.includes("--ordinary");
-  const raw=args.find(v=>v!=="--ordinary"),T=raw===undefined?null:Number(raw);
-  const receipts=usePowerGrids?fact.covered:fact.original_progression;
-  if (T!==null) assert(receipts.some(r=>r.T===T));
-  for (const saved of receipts) {
-    if (T!==null && saved.T!==T) continue;
-    const all=outside.concat(selectExtra(conditional,saved.T));
-    const result=analyze(saved.T,all,fact.ordinary_rows,usePowerGrids);
-    assert.deepEqual(result,saved);
-    console.log("T =",saved.T,"whole-plane lower bound",saved.covered_lower);
+export { liftedOrdinary, prescribedRoots };
+if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
+  const args=process.argv.slice(2);
+  if (args[0]==="--roots") {
+    assert.equal(args.length,2);
+    const rows=JSON.parse(readFileSync(args[1],"utf8"));
+    assert.equal(rows.length,fact.root_receipt.ordinary);
+    const r=prescribedRoots(rows,outside.concat(conditional));
+    assert.equal(r.degrees.length,fact.root_receipt.prime_degrees);
+    assert.equal(r.exponent.length,fact.root_receipt.exponent_digits);
+    assert.equal(createHash("sha256").update(r.exponent).digest("hex"),fact.root_receipt.exponent_sha256);
+    const hash=createHash("sha256");
+    for (const row of r.records) hash.update(row.join(" ")+"\n");
+    assert.equal(r.records.length,fact.root_receipt.count);
+    assert.equal(hash.digest("hex"),fact.root_receipt.records_sha256);
+    console.log("Verified root, multiplier and local character at",r.records.length,"distinct primes.");
+  } else {
+    const usePowerGrids=!args.includes("--ordinary");
+    const raw=args.find(v=>v!=="--ordinary"),T=raw===undefined?null:Number(raw);
+    const receipts=usePowerGrids?fact.covered:fact.original_progression;
+    if (T!==null) assert(receipts.some(r=>r.T===T));
+    for (const saved of receipts) {
+      if (T!==null && saved.T!==T) continue;
+      const all=outside.concat(selectExtra(conditional,saved.T));
+      const result=analyze(saved.T,all,fact.ordinary_rows,usePowerGrids);
+      assert.deepEqual(result,saved);
+      console.log("T =",saved.T,"whole-plane lower bound",saved.covered_lower);
+    }
   }
 }
