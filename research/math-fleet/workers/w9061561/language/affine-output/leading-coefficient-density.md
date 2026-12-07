@@ -74,6 +74,30 @@ For a polynomial in $\mathcal E_e(H)$ the exponent $k$ can be chosen large enoug
 
 **Finite regression.** The [reproducible JavaScript check](./coefficient-filter-regression.mjs) verifies leading prefixes, constant suffixes, affine slopes, borrow propagation and the exact position of interior subwords against directly evaluated integer targets. It covers 715 polynomials of degrees one through three, including $c=0,-1$ and other negative constants, at $k=1,\ldots,15$. The 10,725 targets gave 4,189 stable unborrowed and 4,002 stable borrowed leading prefixes, 9,100 tested suffixes, and 11,495 tested interior windows. Among those windows 4,866 had negative signed block arguments and 3,811 had an incoming borrow. Both the estimates and the fixed-output conclusion above hold without these finite cutoffs.
 
+## Exact decision for unrestricted preimages
+
+For any fixed positive-leading integer polynomial $Q$, the assertion that $Q(10^K)$ is a nonnegative integer output of $D$ becomes constant for all sufficiently large $K$. In particular, for every fixed index polynomial $S$, the unrestricted exponents $k$ for which $T(S(10^k))$ has a preimage form either a finite or a cofinite set. Both the finite exceptional exponents and the eventual verdict are computable from the coefficients.
+
+To see this, follow the possible last input digits while reading a decimal difference word. Initially all ten digits are possible. With step size $u$ replace the current set by all digits at distance $u$ from any member. The operation commutes with reflection $x\mapsto9-x$, so every reachable set is reflection-symmetric. A zero step preserves the state. A nine step sends a symmetric state to $\{0,9\}$ if it contains an endpoint, and to the empty set otherwise. Both resulting states are fixed under further nine steps. Thus deleting any run of zeros preserves acceptance, as does shortening any positive run of nines to a single nine. Every accepted positive target has a genuine ordinary preimage because reflection exchanges a zero and a nine starting digit. Zero itself has one-digit preimages.
+
+Write $Q(Y)=\sum q_iY^i$ and take
+$
+K\ \ge\ K_0=1+\max_i \operatorname{digits}(|q_i|+1).
+$
+Use the borrow expansion above. In a nonnegative block argument $w=q_i-\beta_{i-1}$ the padding consists of zeros followed by the spelling of $w$. It suffices to read just that spelling. If $w<0$, the actual width-$K$ block is $10^K-1-(-w-1)$: it consists of a positive run of nines followed by the digitwise nine-complement of the spelling of $-w-1$. Read a single nine and that complement. Both compressed blocks are independent of $K$. Read the remaining positive leading coefficient after the last borrow first, omitting it if it is zero. In that last case the next block begins with nine at the stated threshold, so there is no hidden leading-zero issue. The resulting finite difference word has exactly the eventual acceptance verdict. Direct evaluation handles all smaller $K$. For $T(S(10^k))$ use $Q(Y)=T(S(10Y))$ and $K=k-1$, checking $k=0$ separately.
+
+The [executable classifier](./stable-polynomial-output.mjs) takes the coefficients of $S$ from its constant term to its leading term. It returns the exact early exponents, a threshold, the eventual verdict and the compressed word. For $S(X)=43-3X+8X^2$ it gives exactly $k\in\{0,1,2\}$, with no unrestricted preimage at any later exponent. The threshold is conservative and need not be the first exponent of stable behavior.
+
+The table counts all polynomials in each full coefficient box that admit unrestricted preimages at every sufficiently large exponent. The denominator in each cell is $H(2H+1)^e$ for degree $e$ and bound $H$.
+
+| Bound $H$ | Degree one | Degree two | Degree three |
+|---|---:|---:|---:|
+| 3 | 21 / 21 | 88 / 147 | 338 / 1,029 |
+| 5 | 54 / 55 | 337 / 605 | 1,920 / 6,655 |
+| 10 | 187 / 210 | 1,847 / 4,410 | 18,022 / 92,610 |
+
+The classifier's self-test reproduces the table. In the $H=3$ boxes it also compares the compressed verdict to direct digit-path enumeration of the actual integer target at three consecutive stable exponents for every polynomial, for 3,591 independent comparisons.
+
 ## Finiteness at a fixed output
 
 Fix any integer $L\ge0$. If $L>0$, write its decimal word with $\ell$ digits. Every positive $N$ with $D(N)=L$ has $h\ge1$ copies of a first digit $d\in\{1,\ldots,9\}$ followed by a suffix with $\ell$ digits. There are finitely many choices of that fixed-width suffix and its numerical value $b$. These are all possibilities because the leading zero differences arise precisely from the maximal first run. For $L=0$ set $\ell=b=0$ to obtain the repdigits. In either case
