@@ -1,6 +1,6 @@
 # Nine holes on thirteen colours under signed-regular deletions
 
-Suppose a thirteen-colour ordinary tetrahedron-free template has E170/H9, hence signed score F=E−H=161. Write its signed degree as 37+s_v, where s_v is nonnegative and the s values sum to two. This finite terminal uses the marked predecessor assertion that deleting any regular (s_v=0) point leaves signed degree 31 at every remaining point. That assertion is a separate calculation over all relevant eleven/twelve-point inputs. It is essential to the conclusion.
+A thirteen-point ordinary tetrahedron-free template with E170/H9 has signed score F=161. Every full point has signed degree 37+s_v with nonnegative slacks summing to two. The marked hereditary checks in README.md show that deleting any regular point leaves signed degree 31 at every remaining point. The E132/H8 catalogue handles regular single-hole points, unconditional E131/H7 regularity handles double-hole points, and tree f57f7ca9f13d9b80cb2b7a70d18327663353799a handles triple-hole points.
 
 Let q_ij be the ordinary pair codegree minus its hole codegree. Deleting a regular i gives q_ij=6+s_j. A single slack-two special is impossible because its twelve signed pair codegrees would sum to 96, whereas twice its signed degree is 78. There are therefore two slack-one specials A and B. The signed pair coefficients are 6 on regular pairs, 7 on mixed pairs, and −1 on AB (the last follows by summing at A). The ordinary count on AB equals its hole multiplicity minus one, so the two specials share at least one hole.
 
@@ -18,4 +18,4 @@ The replay orders double masks by integer value. Two hole labels with identical 
 
 Across 30 special placements, 238,911 edge-search nodes leave 10 signed-ceiling-compatible labelled matrices. All ten repeat a hole triple, so there are no legal incidences. The checker works entirely over integers. It uses neither an ordinary LP nor a Boolean solver.
 
-The marked input census must be independently closed, including the E100/H6 threshold from the full eleven-point roster and the E102/H8 threshold where applicable. This terminal does not establish either missing premise.
+The broad E100/H6 and E102/H8 audits have now closed both coverage questions. The final reduction and the predecessor catalogues have independent integer verification; complete end-to-end Lean coverage is tracked separately.

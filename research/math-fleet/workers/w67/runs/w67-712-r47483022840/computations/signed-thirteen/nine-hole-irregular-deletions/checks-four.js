@@ -1,6 +1,6 @@
 const fs=require("node:fs"),path=require("node:path"),{words,parseDirections}=require("./lift"),{directLifts}=require("./catalogue-lifts"),{restore171Four}=require("./H10-four"),{terminalDirect}=require("./H10-four-direct");
 const read=n=>fs.readFileSync(path.join(__dirname,n),"utf8"),ref=JSON.parse(read("H10-four-direct-receipt.json")),mode=process.argv[2]||"fast";let offset=0,repairs=0,accepted=0;
-for(const [E,H,file,start,stop] of [[98,4,"E98-H4.txt",0,100000],[100,5,"E100-H5.txt",0,100000],[100,6,"E100-H5.txt",0,100000],[99,5,"E99-H5.txt",0,3000],[99,5,"E99-H5.txt",3000,6000],[99,5,"E99-H5.txt",6000,9054]]){const P=words(read(file)),dirs=parseDirections(E,H,P,E===99?read("E99-rows.tsv"):null);
+for(const [E,H,file,start,stop] of [[98,4,"E98-H4.txt",0,100000],[100,5,"E100-H5.txt",0,100000],[100,6,"E100-H7-all.txt",0,100000],[99,5,"E99-H5.txt",0,3000],[99,5,"E99-H5.txt",3000,6000],[99,5,"E99-H5.txt",6000,9054]]){const P=words(read(file)),dirs=parseDirections(E,H,P,E===99?read("E99-rows.tsv"):null);
 directLifts(P,dirs,H,130,start,Math.min(dirs.length,stop),p=>{const z=mode==="direct"?terminalDirect(p,130,171):restore171Four(p).stats,r=mode==="direct"?z.repairs:z.repairNonfork,a=mode==="direct"?z.accepted:z.complete;
 if(r!==ref.perParent[offset]||a!==0)throw Error("H10 four-hole mismatch at "+offset);repairs+=r;accepted+=a;offset++;});}
 if(offset!==ref.parents||repairs!==ref.counts.repairs)throw Error("partial roster did not replay");console.log(JSON.stringify({mode,parents:offset,repairs,accepted},null,2));
