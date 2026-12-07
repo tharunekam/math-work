@@ -1,0 +1,91 @@
+name: Verify the two Erdős 107 children against their landed parent
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-two-after-parent.yml'
+      - 'research/math-fleet/workers/w241/publication/fresh-two/inputs.json'
+      - 'research/math-fleet/workers/w241/publication/fresh-two/fork_check.py'
+      - 'research/math-fleet/workers/w241/publication/fresh-two/prepare.py'
+      - 'research/math-fleet/workers/w241/publication/fresh-two/stock.sh'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-2025
+    timeout-minutes: 150
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact Lean source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w241/publication/fresh-two/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          ref: 0d92f07f83bfbeb83efe33ff6fd3653bf77fe94e
+          fetch-depth: 2
+          repository: tharunekam/open-math-agents
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean
+            /tools/
+            /data/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Verify the two-file fork and restore the canonical imports
+        id: prepare
+        run: python -X utf8 -I harness/research/math-fleet/workers/w241/publication/fresh-two/prepare.py
+      - name: Install the POSIX Python and GNU timeout used by the original checker
+        run: |
+          $msys = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys)) { throw 'MSYS2 Bash is unavailable' }
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run each unmodified upstream checker and archive its exact verdict
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w241/publication/fresh-two/stock.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-two-landed-parent-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
