@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),path=require("node:path"),fs=require("node:fs"),f=require("./primary.js");
+const read=(name)=>fs.readFileSync(path.join(__dirname,name),"utf8");
+const roster=JSON.parse(read("marked-E99-H6.json")),scope=JSON.parse(read("receipt.json")),tag=x=>x.rows.join(",")+"|"+x.holes.join(",");
+const co=new Set(),ordHist={};
+for(const row of roster){const r=row.rows,h=row.holes,old=f.ordinaryFromRows(r,h),d=Array(11).fill(0);assert.equal(r.length,11);assert.equal(old.length,99);assert.equal(h.length,6);assert.equal(new Set(h).size,6);for(let i=0;i<11;i++){assert.equal(r[i]&(1<<i),0);for(const j of f.vertices(r[i]))assert.equal(r[j]&(1<<i),0);}
+for(const t of old)for(const i of f.vertices(t))d[i]++;for(const t of h){assert.equal(f.vertices(t).length,3);for(const i of f.vertices(t)){assert.notEqual(r[i]&(t^(1<<i)),t^(1<<i));d[i]--;}}assert(d.some((_,j)=>f.signedMark(null,d.filter((_,i)=>i!==j).concat(d[j]))));
+const w=new Set(old);for(let s=0;s<2048;s++){const v=f.vertices(s);if(v.length===4)assert(v.some(j=>!w.has(s^(1<<j))));}const canon=f.canonicalDirectedH(r,h);assert.equal(tag(row),tag(canon));assert(!co.has(tag(row)));co.add(tag(row));let min=11;for(let j=0;j<11;j++)for(let i=0;i<j;i++){const p=1<<i|1<<j;min=Math.min(min,old.filter(t=>(t&p)===p).length);}ordHist[min]=(ordHist[min]||0)+1;}
+assert.equal(co.size,scope.union);assert.deepEqual(ordHist,scope.minimumPairDegree);
+if(process.argv.includes("--enumerate")||process.argv.includes("--alternate")){const go=process.argv.includes("--alternate")?require("./alternate.js").marked99:f.marked99,seen=new Set();for(const [e,h] of [[72,3],[73,4],[74,4],[75,6]]){const base=read(e===75?"E75.txt":"E"+e+"-H"+h+".txt").trim().split(/\s+/);const run=go(base,e,h);assert.equal(run.stats.legal,scope.strata[e].legal);assert.equal(run.roster.length,scope.strata[e].types);for(const z of run.roster)seen.add(tag(z));}assert.deepEqual([...seen].sort(),[...co].sort());} console.log(JSON.stringify({types:co.size,minimumPairDegree:ordHist}));
