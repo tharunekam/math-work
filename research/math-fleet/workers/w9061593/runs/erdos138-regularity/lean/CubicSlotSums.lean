@@ -7,7 +7,7 @@ open scoped BigOperators
 
 abbrev SlotLabel := ℕ × ℕ × ℤ
 
-def labels (L r W : ℕ) : Finset SlotLabel :=
+noncomputable def labels (L r W : ℕ) : Finset SlotLabel :=
   range ((L-1)/(r*W)+1) ×ˢ (range r ×ˢ Icc (-1:ℤ) 1)
 
 def slotCoords (l : SlotLabel) (u : ℕ) : ℕ × ℕ × ℕ := (l.1,l.2.1,u)
@@ -34,8 +34,14 @@ theorem slot_interval (a c p d M : ℤ) (L r W : ℕ) (l : SlotLabel) :
       (range W).filter (fun u : ℕ => l.2.1+r*(u+W*l.1)<L ∧
         l.2.2*p+1 ≤ x+(u:ℤ)*d ∧ x+(u:ℤ)*d ≤ l.2.2*p+M) := by
     ext u
-    simp only [slotPositions, slotCoords, gridPosition, liftedValue, blockStart, x, mem_filter]
-    omega
+    change (u ∈ (range W).filter (fun j : ℕ => l.2.1+r*(j+W*l.1)<L ∧
+      1 ≤ x+(j:ℤ)*d-l.2.2*p ∧ x+(j:ℤ)*d-l.2.2*p ≤ M)) ↔ _
+    simp only [mem_filter]
+    constructor
+    · rintro ⟨hw,hj,hlo,hhi⟩
+      exact ⟨hw,hj,by linarith,by linarith⟩
+    · rintro ⟨hw,hj,hlo,hhi⟩
+      exact ⟨hw,hj,by linarith,by linarith⟩
   rw [eq]
   exact supported_piece L r W l.1 l.2.1 x d l.2.2 p M
 
@@ -63,9 +69,24 @@ theorem sum_slots {V : Type*} [AddCommMonoid V] (f : ℕ → V)
   have mem (s : Σ _ : SlotLabel, ℕ) (j : ℕ) :
       (s ∈ C.sigma F ∧ original s = j) ↔ j<L ∧ ok j (encoded s) := by
     rcases s with ⟨⟨b,v,n⟩,u⟩
-    simp only [C,F,labels,slotPositions,Finset.mem_sigma,mem_product,mem_range,mem_Icc,
-      mem_filter,original,encoded,slotCoords,gridRange,ok]
-    aesop
+    let z : ℕ×ℕ×ℕ := (b,v,u)
+    let l : SlotLabel := (b,v,n)
+    have rangeMem : l ∈ C ↔ b < (L-1)/(r*W)+1 ∧ v < r ∧ -1≤n ∧ n≤1 := by
+      simp only [C,l,labels,mem_product,mem_range,mem_Icc]
+    have posMem : u ∈ F l ↔ u < W ∧ gridPosition r W z < L ∧
+        1 ≤ liftedValue a c p d r W z n ∧ liftedValue a c p d r W z n ≤ M := by
+      change (u ∈ (range W).filter _) ↔ _
+      rw [mem_filter,mem_range]
+      rfl
+    change (((⟨l,u⟩ : Σ _ : SlotLabel, ℕ) ∈ C.sigma F) ∧ gridPosition r W z = j) ↔
+      j<L ∧ ((b < (L-1)/(r*W)+1 ∧ v<r ∧ u<W) ∧ j=gridPosition r W z) ∧
+      -1≤n ∧ n≤1 ∧ 1≤liftedValue a c p d r W z n ∧ liftedValue a c p d r W z n≤M
+    rw [mem_sigma,rangeMem,posMem]
+    constructor
+    · rintro ⟨⟨⟨hb,hv,hn0,hn1⟩,hu,hL,lo,hi⟩,rfl⟩
+      exact ⟨hL,⟨⟨hb,hv,hu⟩,rfl⟩,hn0,hn1,lo,hi⟩
+    · rintro ⟨hL,⟨⟨hb,hv,hu⟩,rfl⟩,hn0,hn1,lo,hi⟩
+      exact ⟨⟨⟨hb,hv,hn0,hn1⟩,hu,hL,lo,hi⟩,rfl⟩
   have hits (s : Σ _ : SlotLabel, ℕ) (hs : s ∈ C.sigma F) : original s ∈ J := by
     obtain ⟨hL,⟨_,hn0,hn1,hl,hh⟩⟩ := (mem s _).mp ⟨hs,rfl⟩
     let z := encoded s

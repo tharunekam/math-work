@@ -11,7 +11,8 @@ private theorem cube_gain_pos (k : ℕ) : 0 < stepGain k := by
 
 private theorem cube_gain_le_one {k : ℕ} (hk : 4 ≤ k) : stepGain k ≤ 1 := by
   apply (gain_le_cubic_length_exponent hk).trans
-  exact (one_div_le_one (by positivity)).mpr (one_le_pow₀ (by norm_num) _)
+  apply (div_le_iff₀ (pow_pos (by norm_num : (0:ℝ)<2) 346)).mpr
+  simpa only [one_mul] using (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) 346)
 
 /-- The registered one-step reserve already supplies the size hypothesis of
 the cubic inverse and its phase-freezing window, before any iteration. -/
@@ -28,13 +29,13 @@ theorem admissible_cubic_scales {k : ℕ} (hk : 4 ≤ k) {M p : ℝ}
   have inv : 64*Real.exp B ≤ 1/θ := (le_div_iff₀ θpos).mpr (by
     calc (64*Real.exp B)*θ = (64*θ)*Real.exp B := by ring
          _ ≤ 1 := prod)
-  have public : 64*Real.exp B ≤ M^θ :=
-    inv.trans ((by simpa only [one_div] using reserve).trans
+  have scaleBound : 64*Real.exp B ≤ M^θ :=
+    inv.trans ((show 1/θ ≤ θ*M^θ by simpa only [one_div] using reserve).trans
       (mul_le_of_le_one_left (Real.rpow_nonneg (zero_le_one.trans hM) _) θsmall))
-  refine ⟨?_,public⟩
+  refine ⟨?_,scaleBound⟩
   have exp_le : Real.exp B ≤ p := calc
     _ ≤ 64*Real.exp B := by linarith [Real.exp_pos B]
-    _ ≤ M^θ := public
+    _ ≤ M^θ := scaleBound
     _ ≤ M^((1:ℝ)) := Real.rpow_le_rpow_of_exponent_le hM θsmall
     _ ≤ p := by simpa only [Real.rpow_one] using hp
   calc inverseCost ≤ B := inverseCost_bounds.2

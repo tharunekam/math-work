@@ -30,7 +30,7 @@ theorem structured_orbit {k P M : ℕ} (hk : k=4 ∨ k=5) (hp : (P+1).Prime)
           ((balanced χ M ((a+j • q).val) : ℝ):ℂ) *
             OMA.AP4Counting.quadraticPhase (A a) (B a) j‖ := by
   classical
-  letI : Fact ((P+1).Prime) := ⟨hp⟩
+  let : Fact ((P+1).Prime) := ⟨hp⟩
   let f : ZMod (P+1) → ℝ := fun x => balanced χ M x.val
   have db := delta_bounds hk
   have cube : ((P+1:ℕ):ℝ)^4 * (tolerance k)^8 ≤ cyclicMass 3 P M χ := by

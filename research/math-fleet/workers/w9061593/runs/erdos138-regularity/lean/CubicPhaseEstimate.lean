@@ -35,11 +35,11 @@ theorem phase_cell {ι : Type*} (S : Finset ι) (f : ι → ℝ) (z : ι → ℂ
   · rw [abs_of_neg (lt_of_not_ge pos)] at modulated
     linarith
 
-private theorem sum_partition {ι V : Type*} [Fintype ι] [AddCommMonoid V]
+private theorem sum_frozen_partition {ι V : Type*} [Fintype ι] [AddCommMonoid V]
     (f : ℕ → V) (N : ℕ) (b r m : ι → ℕ)
     (bound : ∀ i j, j < m i → b i + j*r i < N)
     (cover : ∀ j, j < N → ∃ i u, u < m i ∧ b i+u*r i=j)
-    (unique : ∀ i i' u v, u<m i → v<m i' → b i+u*r i=b i'+v*r i' → i=i' ∧ u=v) :
+    (unique : ∀ (i i' : ι) (u v : ℕ), u < m i → v < m i' → b i+u*r i=b i'+v*r i' → i=i' ∧ u=v) :
     (∑ i, ∑ j ∈ range (m i), f (b i+j*r i)) = ∑ j ∈ range N, f j := by
   classical
   rw [sum_sigma']
@@ -66,7 +66,7 @@ theorem bound_frozen_piece (f : ℕ → ℝ) (z : ℕ → ℂ) (N : ℕ) (floor 
     ‖∑ i ∈ range N, (f i:ℂ)*z i‖ + ∑ i ∈ range N, f i ≤ (2*g+ε)*(N:ℝ) := by
   classical
   obtain ⟨ι,hι,b,r,m,properties,bound,cover,unique⟩ := frozen
-  letI : Fintype ι := hι
+  let : Fintype ι := hι
   let D (i : ι) : ℝ := ∑ j ∈ range (m i), f (b i+j*r i)
   let Z (i : ι) : ℂ := ∑ j ∈ range (m i), (f (b i+j*r i):ℂ)*z (b i+j*r i)
   have estimate (i : ι) : ‖Z i‖+D i ≤ (2*g+ε)*(m i:ℝ) := by
@@ -78,10 +78,10 @@ theorem bound_frozen_piece (f : ℕ → ℝ) (z : ℕ → ℂ) (N : ℕ) (floor 
       (fun j hj => near j (mem_range.mp hj)) (by simpa only [card_range] using small)
     simpa only [card_range] using cell
   have cardinal : (∑ i, (m i:ℝ)) = (N:ℝ) := by
-    simpa using sum_partition (fun _ => (1:ℝ)) N b r m bound cover unique
-  have dsum : (∑ i, D i) = ∑ j ∈ range N, f j := sum_partition f N b r m bound cover unique
+    simpa using sum_frozen_partition (fun _ => (1:ℝ)) N b r m bound cover unique
+  have dsum : (∑ i, D i) = ∑ j ∈ range N, f j := sum_frozen_partition f N b r m bound cover unique
   have zsum : (∑ i, Z i) = ∑ j ∈ range N, (f j:ℂ)*z j :=
-    sum_partition (fun j => (f j:ℂ)*z j) N b r m bound cover unique
+    sum_frozen_partition (fun j => (f j:ℂ)*z j) N b r m bound cover unique
   rw [← dsum,← zsum]
   calc
     _ ≤ (∑ i, ‖Z i‖) + ∑ i, D i := add_le_add (norm_sum_le _ _) le_rfl
