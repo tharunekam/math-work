@@ -216,7 +216,7 @@ theorem four_stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k)
   have hn : k+1 ≤ 2^k := Nat.lt_two_pow_self
   have hden : 8192*(k+1)^3*2^k*(8*(d+2)) ≤ 2^t := by
     calc
-      _ ≤ 8192*(2^k)^3*2^k*(8*(2^k)) := by gcongr <;> omega
+      _ ≤ 8192*(2^k)^3*2^k*(8*(2^k)) := by gcongr; omega
       _ = 2^t := by
         change 2^13*(2^k)^3*2^k*(2^3*2^k) = 2^(16+5*k)
         rw [show 16+5*k = 13 + (k*3) + k + (3+k) by omega]
@@ -237,7 +237,7 @@ theorem four_stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k)
       rw [show 4+t*q = 2+(2+t*q) by omega, pow_add]
       have hn : (2:ℝ)^(2+t*q) ≠ 0 := by positivity
       field_simp
-      <;> ring
+      ring
     _ = (1/4) * (1/(2:ℝ)^t)^q := by
       rw [pow_add, pow_mul]
       simp only [one_div, inv_pow, mul_inv_rev]
