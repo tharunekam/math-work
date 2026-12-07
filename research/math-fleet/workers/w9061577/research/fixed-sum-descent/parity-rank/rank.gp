@@ -1,0 +1,1 @@
+w77ParityRank(j,r,z,effort=0)={my(k=valuation(6*j,2),a=2^(k\2),s=6*j/a^2,c=210768-2*j^3+2*j,E=ellinit([0,0,0,-s^2,s^3*c]),P=[-s*z,a*s^2*r]);if(!ellisoncurve(E,P),error("seed"));print([j,E.a4,E.a6,P,elllocalred(E,2),elltors(E),ellrank(E,effort,[P])]);};
