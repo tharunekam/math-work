@@ -106,7 +106,7 @@ theorem countable_iff_closed [DecidableEq E] (face : F → Finset E)
   apply finiteOK s
   intro u sub even
   by_contra hn
-  exact absent u sub ⟨Finset.nonempty_iff_ne_empty.mpr hn, even⟩
+  exact absent u sub ⟨u.eq_empty_or_nonempty.resolve_left hn, even⟩
 
 end W868.TriangleCycle
 
