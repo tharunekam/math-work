@@ -163,7 +163,7 @@ deriving DecidableEq
 
 /-- Every jump is authenticated against the complete state after constant-time lookup. -/
 def count : ℕ := ${n}
-def jump (a : ℕ) : ℕ := (0x${index.toString(16)} >>> (${w} * (a % ${div}))) % ${2**w}
+def jump (a : ℕ) : ℕ :=\n  if ${rows.length ? rows.at(-1).a : 0} < a then 0 else\n  (0x${index.toString(16)} >>> (${w} * (a % ${div}))) % ${2**w}
 def row (j : ℕ) : Job :=
   let z := 0x${data.toString(16)} >>> (140*j)
   ⟨(z >>> 72)%16, z%4294967296, (z >>> 32)%4294967296,
