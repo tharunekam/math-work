@@ -1,0 +1,124 @@
+name: W50 rotation heights and rank-one tower charts
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: ['.github/workflows/w50-rank-one-heights-and-towers.yml', 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/uniform-conductor/HeightGap.lean']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  height:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/uniform-conductor
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Compile the height inequalities and audit their axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD
+          git rev-parse HEAD
+          lean --version
+          cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/uniform-conductor/HeightGap.lean" HeightGap.lean
+          sha256sum HeightGap.lean
+          lake env lean -DwarningAsError=true -o HeightGap.olean HeightGap.lean
+          echo 'import HeightGap' > HeightAudit.lean
+          echo '#print axioms Erdos132.RotationHeight.weighted_gap' >> HeightAudit.lean
+          echo '#print axioms Erdos132.RotationHeight.span_of_gaps' >> HeightAudit.lean
+          LEAN_PATH="$PWD:$LEAN_PATH" lean HeightAudit.lean | tee height-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path('height-axioms.txt').read_text().splitlines()
+          assert len(lines) == 2, lines
+          for line in lines:
+              if 'does not depend on any axioms' in line:
+                  continue
+              match = re.fullmatch(r".*depends on axioms: \[([^\]]*)\]", line)
+              assert match and set(match[1].split(', ')) <= {'propext','Quot.sound','Classical.choice'}, line
+          PY
+  tower:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [180, 270, 300, 450, 540]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/integral-diameter/triangle-census
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/uniform-conductor
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations
+      - name: Recompute the support, relative norms, physical sites and clique test
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations
+        env:
+          ORDER: ${{ matrix.order }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          node compare-directions.mjs > /tmp/directions.json
+          diff -u compare-directions.json /tmp/directions.json
+          node "../../certificates/rotation-divisibility/uniform-conductor/rank-one-height-examples.mjs" >/tmp/heights.json
+          diff -u "../../certificates/rotation-divisibility/uniform-conductor/rank-one-height-examples.json" /tmp/heights.json
+          node --max-old-space-size=5500 --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {cyclotomic} from '../../certificates/rotation-divisibility/integral-diameter/triangle-census/cyclotomic.mjs';
+          import {splitField} from './split-field.mjs';
+          import {fastStars} from './split-core.mjs';
+          import {dyadicSupport} from './dyadic-direction.mjs';
+          import {towerPhaseSieve} from './rank-one-towers/phase-sieve.mjs';
+          import {runTower} from './rank-one-towers/chart.mjs';
+          const m=Number(process.env.ORDER), record=(label,x)=>writeFileSync(label+'-'+m+'.json',JSON.stringify(x)+'\n');
+          const model=JSON.parse(readFileSync('./rank-one-towers/cutoffs.json')).models.find(x=>x.m===m);
+          const support=fastStars(m,10,splitField,dyadicSupport);
+          record('support',support);
+          if(support.unresolved.length) throw Error('open support branch');
+          const phase=towerPhaseSieve(m,model.feasible,cyclotomic);
+          record('phases',phase);
+          const res=runTower(model,phase,cyclotomic,(stage,n)=>console.log(m,stage,n));
+          record('chart',res);console.log(JSON.stringify(res.summary));
+          if(res.summary.cliques.winners.length)throw Error('remaining one-rare subset');
+          JS
+          sha256sum ./*-"$ORDER".json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rank-one-chart-${{ matrix.order }}-${{ github.run_attempt }}
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/*-${{ matrix.order }}.json
+          retention-days: 30
