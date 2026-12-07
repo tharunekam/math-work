@@ -1,5 +1,8 @@
 module
+prelude
 public import StarDecision
+public import Init.Omega
+public import Init.ByCases
 public section
 
 namespace Erdos132.StarQuota
@@ -40,11 +43,11 @@ abbrev Mass := Fin 5 → Nat
 
 /-- The marked colour uses one to three edges and is least frequent. Every
 ordinary colour except the second rare one must occur on at least ten edges. -/
-def Candidate (base : Mass) (r : Row) : Prop :=
+@[expose] def Candidate (base : Mass) (r : Row) : Prop :=
   ∃ m ∈ marks, ∃ l ∈ lows, base 4 + freq r 4 = m ∧
     ∀ c, target m l c ≤ base c + freq r c
 
-private theorem lookup_agrees {p : List Cell} {r : Row} (fits : Matches p r)
+theorem lookup_agrees {p : List Cell} {r : Row} (fits : Matches p r)
     {x : Fin 8} {c : Fin 5} (h : lookup p x=some c) : r x=c := by
   induction p with
   | nil => simp [lookup] at h
@@ -65,10 +68,10 @@ private theorem split_count (xs : List (Fin 8)) {p : List Cell} {r : Row}
   | cons x xs ih =>
     cases eq : lookup p x with
     | none =>
-      by_cases h : r x=c <;> simp [count,eq,h,ih,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+      by_cases h : r x=c <;> simp [count,eq,h] <;> omega
     | some d =>
       have hr := lookup_agrees fits eq
-      by_cases h : d=c <;> simp [count,eq,hr,h,ih,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+      by_cases h : d=c <;> simp [count,eq,hr,h] <;> omega
 
 private theorem five : ∀ c : Fin 5, c=0 ∨ c=1 ∨ c=2 ∨ c=3 ∨ c=4 := by decide
 
@@ -82,7 +85,7 @@ private theorem split_free (p : List Cell) (r : Row) :
     cases eq : lookup p x with
     | none =>
       rcases five (r x) with h|h|h|h|h <;>
-        simp [count,eq,h,ih,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+        simp [count,eq,h] <;> omega
     | some c => simp [count,eq,ih]
 
 theorem possible_of_candidate {base : Mass} {r : Row} (real : Candidate base r)
@@ -111,7 +114,7 @@ theorem possible_of_candidate {base : Mass} {r : Row} (real : Candidate base r)
 
 theorem covered {base : Mass} {r : Row} (candidate : Candidate base r)
     (bank : Array (List Cell)) (tree : Tree) (h : check bank (possible base) [] tree=true) :
-    ∃ id cells, bank[id]? = some cells ∧ Matches cells r :=
+    ∃ (id : Nat) (cells : List Cell), bank[id]? = some cells ∧ Matches cells r :=
   root bank (possible base) tree h r (possible_of_candidate candidate)
 
 end Erdos132.StarQuota

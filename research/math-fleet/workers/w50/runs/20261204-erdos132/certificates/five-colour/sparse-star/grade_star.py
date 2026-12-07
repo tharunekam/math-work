@@ -26,7 +26,7 @@ def emit_root(archive, out, root, weights):
     dag = data["table"]
     prefix = "StarBank"+str(root)
     base = "fun c => #["+ ",".join(map(str,weights)) + "][c.val]!"
-    (out/(prefix+".lean")).write_text("module\npublic import StarQuota\npublic section\nnamespace Erdos132.StarGenerated.R"+str(root)+"\nopen Erdos132.StarDecision Erdos132.StarQuota\n@[expose] def base : Mass := "+base+"\n@[expose] def bank : Array (List Cell) := #["+",\n".join(fmt_cells(cells(c["mask"],c["values"])) for c in cubes)+"]\nend Erdos132.StarGenerated.R"+str(root)+"\n")
+    (out/(prefix+".lean")).write_text("module\nprelude\npublic import StarQuota\npublic section\nnamespace Erdos132.StarGenerated.R"+str(root)+"\nopen Erdos132.StarDecision Erdos132.StarQuota\n@[expose] def base : Mass := "+base+"\n@[expose] def bank : Array (List Cell) := #["+",\n".join(fmt_cells(cells(c["mask"],c["values"])) for c in cubes)+"]\nend Erdos132.StarGenerated.R"+str(root)+"\n")
     modules=[prefix]
     leaves=[]
     def collect(i, p, depth):
@@ -40,7 +40,7 @@ def emit_root(archive, out, root, weights):
     for k,(i,p) in enumerate(leaves):
         module="StarPart"+str(root)+"P"+str(k)
         space="Erdos132.StarGenerated.R"+str(root)+".P"+str(k)
-        body=["module","public import "+prefix,"public section","namespace "+space,
+        body=["module","prelude","public import "+prefix,"public section","namespace "+space,
               "open Erdos132.StarDecision Erdos132.StarQuota","set_option maxRecDepth 150000",
               "set_option maxHeartbeats 0"]
         visited=set()
@@ -54,7 +54,7 @@ def emit_root(archive, out, root, weights):
             else:
                 for child in instr[2:]:emit(child)
                 val=".split "+str(instr[1])+" "+" ".join(name(v) for v in instr[2:])
-            body.append("@[expose] private def "+name(j)+" : Tree := "+val)
+            body.append("@[expose] def "+name(j)+" : Tree := "+val)
         emit(i)
         body.extend(["@[expose] def tree : Tree := "+name(i),
              "theorem checked : check bank (possible base) "+fmt_cells(p)+" tree = true := by decide +kernel",
@@ -63,7 +63,7 @@ def emit_root(archive, out, root, weights):
         modules.append(module);leafNames[tuple(p)]=(space+".tree",space+".checked")
     module="StarFull"+str(root)
     space="Erdos132.StarGenerated.R"+str(root)
-    body=["module",*["public import "+n for n in modules[1:]],"public section","namespace "+space,
+    body=["module","prelude",*["public import "+n for n in modules[1:]],"public section","namespace "+space,
           "open Erdos132.StarDecision Erdos132.StarQuota","set_option maxRecDepth 10000","set_option maxHeartbeats 0"]
     num=0
     def combine(j,p):
@@ -75,12 +75,15 @@ def emit_root(archive, out, root, weights):
         nm="join"+str(num);num+=1
         body.append("@[expose] def "+nm+" : Tree := .split "+str(axis)+" "+" ".join(x for x,_ in items))
         body.append("theorem "+nm+"_checked : check bank (possible base) "+fmt_cells(p)+" "+nm+"=true := by")
-        body.append("  change ("+" && ".join("check bank (possible base) "+fmt_cells([(axis,c)]+p)+" "+x for c,(x,_) in enumerate(items))+")=true")
+        terms=["check bank (possible base) "+fmt_cells([(axis,c)]+p)+" "+x for c,(x,_) in enumerate(items)]
+        combined=terms[0]
+        for t in terms[1:]:combined="("+combined+" && "+t+")"
+        body.append("  change "+combined+"=true")
         body.append("  rw ["+",".join(y for _,y in items)+"]")
         return nm,nm+"_checked"
     tree,th=combine(data["rootNode"],[])
     body.extend(["theorem covered (r : Row) (h : Candidate base r) :",
-                 "    ∃ id c, bank[id]?=some c ∧ Matches c r :=",
+                 "    ∃ (id : Nat) (c : List Cell), bank[id]?=some c ∧ Matches c r :=",
                  "  Erdos132.StarQuota.covered h bank "+tree+" "+th,
                  "end "+space,"#print axioms "+space+".covered",""])
     (out/(module+".lean")).write_text("\n".join(body))

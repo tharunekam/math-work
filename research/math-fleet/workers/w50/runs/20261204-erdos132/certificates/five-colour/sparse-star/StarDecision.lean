@@ -1,5 +1,11 @@
 module
-public import Init
+prelude
+public import Init.Data.Array.Lemmas
+public import Init.Data.List.Lemmas
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Bool
+public import Init.Data.Prod
+public import Init.RCases
 public section
 
 namespace Erdos132.StarDecision
@@ -7,7 +13,7 @@ namespace Erdos132.StarDecision
 abbrev Cell := Fin 8 × Fin 5
 abbrev Row := Fin 8 → Fin 5
 
-def Matches (cells : List Cell) (r : Row) : Prop :=
+@[expose] def Matches (cells : List Cell) (r : Row) : Prop :=
   ∀ e, e ∈ cells → r e.1=e.2
 
 inductive Tree where
@@ -26,11 +32,11 @@ when a certificate queries the same site twice. -/
     | none => false
     | some c => subset c p
   | .split site a b c d e =>
-    check bank viable ((site,0)::p) a &&
-    check bank viable ((site,1)::p) b &&
-    check bank viable ((site,2)::p) c &&
-    check bank viable ((site,3)::p) d &&
-    check bank viable ((site,4)::p) e
+    (((check bank viable ((site,0)::p) a &&
+       check bank viable ((site,1)::p) b) &&
+       check bank viable ((site,2)::p) c) &&
+       check bank viable ((site,3)::p) d) &&
+       check bank viable ((site,4)::p) e
 
 private theorem subset_sound {c p : List Cell} (h : subset c p=true)
     {r : Row} (agrees : Matches p r) : Matches c r := by
@@ -53,7 +59,7 @@ of a retained row pass its frequency test. All enumeration is checked in Lean. -
 theorem sound (bank : Array (List Cell)) (viable : List Cell → Bool) (r : Row)
     (admissible : ∀ q, Matches q r → viable q=true) (tree : Tree) (p : List Cell)
     (h : check bank viable p tree=true) (agrees : Matches p r) :
-    ∃ id c, bank[id]? = some c ∧ Matches c r := by
+    ∃ (id : Nat) (c : List Cell), bank[id]? = some c ∧ Matches c r := by
   induction tree generalizing p with
   | quota =>
     have impossible := admissible p agrees
@@ -77,7 +83,7 @@ theorem sound (bank : Array (List Cell)) (viable : List Cell → Bool) (r : Row)
 theorem root (bank : Array (List Cell)) (viable : List Cell → Bool) (tree : Tree)
     (certified : check bank viable [] tree=true) (r : Row)
     (admissible : ∀ q, Matches q r → viable q=true) :
-    ∃ id c, bank[id]? = some c ∧ Matches c r :=
+    ∃ (id : Nat) (c : List Cell), bank[id]? = some c ∧ Matches c r :=
   sound bank viable r admissible tree [] certified (by intro e h; cases h)
 
 end Erdos132.StarDecision
