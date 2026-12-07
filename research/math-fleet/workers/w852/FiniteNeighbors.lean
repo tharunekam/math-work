@@ -1,6 +1,5 @@
 import Ray
 import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Tactic
 
 namespace OrdinalRay
 
