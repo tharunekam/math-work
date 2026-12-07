@@ -1,0 +1,45 @@
+name: Stock arithmetic and independent GMP residue histograms
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - '.github/workflows/w47-mixed-budget-gmp.yml'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/SevenCubicBudget.lean'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/MixedElevenSharp.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+          persist-credentials: false
+      - name: Check independent field histograms
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+        run: |
+          set -euo pipefail
+          if ! brew list --versions gmp >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install gmp; fi
+          cc -O2 -std=c11 -I"$(brew --prefix gmp)/include" -L"$(brew --prefix gmp)/lib" residue-hash.c -lgmp -o "$RUNNER_TEMP/field-residues"
+          python3 check-residue-hash.py "$RUNNER_TEMP/field-residues" | tee "$RUNNER_TEMP/GMP-replay.log"
+      - name: Check all eight arithmetic declarations in pinned stock Lean
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+        run: |
+          set -euo pipefail
+          if [ "$(uname -m)" != arm64 ]; then echo "Expected the standard arm64 macos-15 runner"; exit 1; fi
+          archive=lean-4.33.1-darwin_aarch64.tar.zst
+          curl --fail --location --retry 4 --output "$RUNNER_TEMP/$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $RUNNER_TEMP/$archive" | shasum -a 256 -c
+          tar --use-compress-program=unzstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean"
+          "$lean" --version | tee "$RUNNER_TEMP/version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$RUNNER_TEMP/version.txt"
+          for module in SevenCubicBudget MixedElevenSharp; do
+            git hash-object "$module.lean"
+            "$lean" -j1 --root=. -DautoImplicit=false -o "$RUNNER_TEMP/$module.olean" "$module.lean" | tee "$RUNNER_TEMP/$module.log"
+            test "$(grep -Fc 'does not depend on any axioms' "$RUNNER_TEMP/$module.log")" -eq 4
+            shasum -a 256 "$module.lean" "$RUNNER_TEMP/$module.olean"
+          done
