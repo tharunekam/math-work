@@ -1,0 +1,83 @@
+To https://github.com/tharunekam/math-work.git
+   850d8a4..f20d7d2  f20d7d21b161bc98934f164b0a6111a65fad8340 -> research/math-fleet/w9061590
+PUSHED f20d7d21b161bc98934f164b0a6111a65fad8340 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/research/Cube.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/Modulated.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/Telescope.lean']
+
+Modulated 1 Modulated.lean:351:52: error: unsolved goals
+p : ℕ
+inst✝ : NeZero p
+f : ZMod p → ZMod p → ℂ
+⊢ (↑p ^ 2).re / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).re - -(↑p ^ 2).im / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).im =
+    (↑p ^ 2)⁻¹ * ∑ x, ∑ i, (f x i).re
+Modulated.lean:355:52: error: unsolved goals
+p : ℕ
+inst✝ : NeZero p
+f : ZMod p → ZMod p → ℂ
+⊢ (↑p ^ 2).re / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).im + -(↑p ^ 2).im / (↑p * ↑p) ^ 2 * ∑ x, ∑ i, (f x i).re =
+    (↑p ^ 2)⁻¹ * ∑ x, ∑ i, (f x i).im
+Modulated.lean:386:63: error: unsolved goals
+p : ℕ
+inst✝ : NeZero p
+s : ℕ
+c : Fin s → ZMod p
+u : ZMod p → ℝ
+g : Fin s → ZMod p → ℝ
+hg : ∀ (i : Fin s) (z : ZMod p), |g i z| ≤ 1
+i j : Fin s
+v w : ZMod p → ℝ
+hv : ∀ (z : ZMod p), |v z| ≤ 1
+hw : ∀ (z : ZMod p), |w z| ≤ 1
+ε : ℝ
+test : ∀ (h : Fin s → ZMod p → ℝ), (∀ (t : Fin s) (z : ZMod p), |h t z| ≤ 1) → |meanR (profile c u h)| ≤ ε
+h : Fin s → ZMod p → ℝ := fun t z => (g t z * if t = i then v z else 1) * if t = j then w z else 1
+hh : ∀ (t : Fin s) (z : ZMod p), |h t z| ≤ 1
+y r : ZMod p
+⊢ (∏ x,
+        if x = j then
+          if x = i then g x (y + c x * r) * (v (y + c x * r) * w (y + c x * r)) else g x (y + c x * r) * w (y + c x * r)
+        else if x = i then g x (y + c x * r) * v (y + c x * r) else g x (y + c x * r)) =
+      (∏ i, g i (y + c i * r)) * (v (y + c i * r) * w (y + c j * r)) ∨
+    u y = 0
+Modulated.lean:388:22: error: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [profile, h, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+Telescope 1 Telescope.lean:58:14: error(lean.unknownIdentifier): Unknown identifier `j`
+Telescope.lean:58:36: error(lean.unknownIdentifier): Unknown identifier `j`
+Telescope.lean:70:2: error: linarith failed to find a contradiction
+case h1
+k : ℕ
+δ : ℝ
+F : Fin k → ℝ
+hr : ∏ j, (δ + F j) - δ ^ k = ∑ x, F x * ∏ j ∈ univ.erase x, if j < x then δ + F j else δ
+hb : ∏ j, (1 - δ - F j) - (1 - δ) ^ k = ∑ x, -F x * ∏ j ∈ univ.erase x, if j < x then 1 - δ - F j else 1 - δ
+a✝ :
+  sorry δ F - (δ ^ k + (1 - δ) ^ k) <
+    (∑ i, F i * ∏ j ∈ univ.erase i, if j < i then δ + F j else δ) +
+      ∑ i, -F i * ∏ j ∈ univ.erase i, if j < i then 1 - δ - F j else 1 - δ
+⊢ False
+failed
+Telescope.lean:78:47: error(lean.unknownIdentifier): Unknown identifier `j`
+Telescope.lean:77:48: error: unsolved goals
+k : ℕ
+hk : Odd k
+δ : ℝ
+F : Fin k → ℝ
+⊢ colourCount δ F = ∑ m, ∏ j, hole δ F m j
+Telescope.lean:119:72: error: unsolved goals
+k : ℕ
+hk : Odd k
+δ : ℝ
+F : Fin k → ℝ
+⊢ (sorry δ fun x => 0) = δ ^ k + (1 - δ) ^ k
+Telescope.lean:120:10: error: declaration uses `sorry`
+
+Cube 0 
+To https://github.com/tharunekam/math-work.git
+   430f5ed..7ff925e  7ff925ecb4be6d360ba9c47883f52c5882f8f818 -> research/math-fleet/w9061590
+PUSHED 7ff925ecb4be6d360ba9c47883f52c5882f8f818 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/Cube-b4602a6d946c.json']
+
+7ff925ecb4be6d360ba9c47883f52c5882f8f818
