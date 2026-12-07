@@ -50,4 +50,4 @@ This theorem provides no first-moment control below a moving exponent tending to
 
 ## Relation to earlier W28 work
 
-The first W28 proof of conditional Poisson convergence above 30/43 is `conditional-poisson-marks.md` (`e342fdcc071b376ce7fb7de46fe0d52f93bb8415`). The argument here gives a separate derivation and replay. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).
+The first W28 proof of conditional Poisson convergence above 30/43 is `conditional-poisson-marks.md` (`e342fdcc071b376ce7fb7de46fe0d52f93bb8415`). The argument here gives a separate derivation and replay. [Full source comparison](https://github.com/tharunekam/math-work/blob/c00e2856beda5d6ebe7f5583553e138840dec122/PRIORITY.md).

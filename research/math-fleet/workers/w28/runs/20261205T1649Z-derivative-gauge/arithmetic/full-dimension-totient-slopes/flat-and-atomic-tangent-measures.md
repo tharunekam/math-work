@@ -42,4 +42,4 @@ The W28 manuscript [Affine subsequential tangents](https://api.github.com/repos/
 
 ## Relation to earlier W28 work
 
-`attained-microscopic-profile.md` (`a05019f162de5b9e91974e08f2e6277a91431586`) already covers the moving cusp regime used here. Diagonalization in `affine-subsequential-tangents.md` (`c33108fae473d2adbbe175281f9006035230089f`) also gives the diverging-density Lebesgue tangent. The additional simultaneous requirement is the translated Dirac family at the same centres. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).
+`attained-microscopic-profile.md` (`a05019f162de5b9e91974e08f2e6277a91431586`) already covers the moving cusp regime used here. Diagonalization in `affine-subsequential-tangents.md` (`c33108fae473d2adbbe175281f9006035230089f`) also gives the diverging-density Lebesgue tangent. The additional simultaneous requirement is the translated Dirac family at the same centres. [Full source comparison](https://github.com/tharunekam/math-work/blob/c00e2856beda5d6ebe7f5583553e138840dec122/PRIORITY.md).

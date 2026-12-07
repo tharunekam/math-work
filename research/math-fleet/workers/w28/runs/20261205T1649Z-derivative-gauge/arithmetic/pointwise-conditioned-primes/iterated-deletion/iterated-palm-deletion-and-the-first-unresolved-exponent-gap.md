@@ -45,4 +45,4 @@ The separate low-height countermodel attached to this tree describes what these 
 
 ## Relation to earlier W28 work
 
-The connected factorial chambers and stopped geometric length already appear in `stopped-prime-group.md` (`2628d7f12ff0ee07c1179dbec0914cc843fc11be`). This note gives a second derivation. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).
+The connected factorial chambers and stopped geometric length already appear in `stopped-prime-group.md` (`2628d7f12ff0ee07c1179dbec0914cc843fc11be`). This note gives a second derivation. [Full source comparison](https://github.com/tharunekam/math-work/blob/c00e2856beda5d6ebe7f5583553e138840dec122/PRIORITY.md).

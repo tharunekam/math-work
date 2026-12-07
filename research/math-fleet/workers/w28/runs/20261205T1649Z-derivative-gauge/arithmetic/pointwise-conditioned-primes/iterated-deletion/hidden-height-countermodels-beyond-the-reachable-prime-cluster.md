@@ -25,4 +25,4 @@ In particular even hypothetical Poisson convergence on every fixed compact of (0
 
 ## Relation to earlier W28 work
 
-`marked-process-countermodel.md` (`f8b43f62dffdddc29909988a7a091eefec564fd6`) and `denominator-mass-at-zero.md` (`d5f5ca346afa741b3100351462bc3690f0d0baf9`) already exhibit hidden low-exponent height. The forced-event example here supplies a separate construction. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).
+`marked-process-countermodel.md` (`f8b43f62dffdddc29909988a7a091eefec564fd6`) and `denominator-mass-at-zero.md` (`d5f5ca346afa741b3100351462bc3690f0d0baf9`) already exhibit hidden low-exponent height. The forced-event example here supplies a separate construction. [Full source comparison](https://github.com/tharunekam/math-work/blob/c00e2856beda5d6ebe7f5583553e138840dec122/PRIORITY.md).

@@ -53,4 +53,4 @@ At a=0.6, (3) forces on a quantified positive-probability event the entire requi
 
 ## Relation to earlier W28 work
 
-The scalar void lower bound and the numerical threshold near 0.56398515 follow from `smaller-cutoff-sieve.md` (`ad62a39e4f10652a537abfebeaa8cd34c1b4e52f`). The additional measure inequality here applies to tests on the full high and low configurations. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).
+The scalar void lower bound and the numerical threshold near 0.56398515 follow from `smaller-cutoff-sieve.md` (`ad62a39e4f10652a537abfebeaa8cd34c1b4e52f`). The additional measure inequality here applies to tests on the full high and low configurations. [Full source comparison](https://github.com/tharunekam/math-work/blob/c00e2856beda5d6ebe7f5583553e138840dec122/PRIORITY.md).
