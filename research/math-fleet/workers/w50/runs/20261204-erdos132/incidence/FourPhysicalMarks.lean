@@ -1,4 +1,5 @@
 import OneResidueGram
+import Mathlib.Tactic.LinearCombination
 import PlanarGram
 import Mathlib.Data.ZMod.Basic
 
