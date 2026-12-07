@@ -1,0 +1,76 @@
+To https://github.com/tharunekam/math-work.git
+   7d2e9c6..90925d0  90925d0286dbb1763f07a3ac2f74fc976c5557fd -> research/math-fleet/w9061590
+PUSHED 90925d0286dbb1763f07a3ac2f74fc976c5557fd research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/research/CountingBudget.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/LocalColour.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/RectangleSetup.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/research/RectangleSpectrum.lean']
+
+CountingBudget 0 
+To https://github.com/tharunekam/math-work.git
+   fcf8709..24d7332  24d733211fb8c6756f67e7b53531edfc5ad03c3d -> research/math-fleet/w9061590
+PUSHED 24d733211fb8c6756f67e7b53531edfc5ad03c3d research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/CountingBudget-6f9c1908dc00.json']
+
+24d733211fb8c6756f67e7b53531edfc5ad03c3d
+LocalColour 0 
+To https://github.com/tharunekam/math-work.git
+   3adc3dc..9ea193f  9ea193f8185e8415b3b7978df9efdd9528fdcd69 -> research/math-fleet/w9061590
+PUSHED 9ea193f8185e8415b3b7978df9efdd9528fdcd69 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/LocalColour-bff4ad2145bf.json']
+
+9ea193f8185e8415b3b7978df9efdd9528fdcd69
+RectangleSpectrum 1 RectangleSpectrum.lean:24:8: error: automatically included section variable(s) unused in theorem `Erdos138Rectangle.interval_card`:
+  [NeZero P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RectangleSpectrum.lean:27:0: error: automatically included section variable(s) unused in theorem `Erdos138Rectangle.difference_eq_pairs`:
+  [NeZero P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RectangleSpectrum.lean:58:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (ZMod P) ℕ ?m.22
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RectangleSpectrum.lean:63:72: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (ZMod P) ℕ ?m.79
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RectangleSpectrum.lean:63:87: error: unsolved goals
+P : ℕ
+inst✝ : NeZero P
+⊢ (n : ℕ) → n ≤ P → 0 < n → ZMod P → ZMod P → ℕ
+
+P : ℕ
+inst✝ : NeZero P
+⊢ ∀ (n : ℕ) (hn : n ≤ P) (npos : 0 < n) (x ξ : ZMod P), NeZero (?m.33 n hn npos x ξ)
+RectangleSpectrum.lean:103:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (ZMod P) ℕ ?m.101
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RectangleSpectrum.lean:103:65: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (ZMod P) ℕ ?m.108
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RectangleSpectrum.lean:96:106: error: unsolved goals
+P : ℕ
+inst✝ : NeZero P
+L H : ℕ
+hL : L ≤ P
+hH : H ≤ P
+lpos : 0 < L
+hpos : 0 < H
+x r ξ : ZMod P
+a✝¹ : ξ ∈ univ
+η : ZMod P
+a✝ : η ∈ univ
+⊢ ↑(windowEnergy L hL η) * ZMod.stdAddChar sorry * (↑(windowEnergy H hH ξ) * ZMod.stdAddChar sorry) =
+    rectangleCoefficient L H hL hH ξ η * ZMod.stdAddChar (ξ * x + η * r)
+'Erdos138Rectangle.rectangle_synthesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos138Rectangle.rectangleCoefficient_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RectangleSetup 0 'Erdos138Rectangle.certified_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+To https://github.com/tharunekam/math-work.git
+   9ea193f..db5a70e  db5a70e4c2cd5e9c6e56efb9d4acfc375cc84ce5 -> research/math-fleet/w9061590
+PUSHED db5a70e4c2cd5e9c6e56efb9d4acfc375cc84ce5 research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/RectangleSetup-04b30b368c24.json']
+
+db5a70e4c2cd5e9c6e56efb9d4acfc375cc84ce5
