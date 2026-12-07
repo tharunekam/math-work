@@ -78,3 +78,5 @@ The previously published `replay.py` was run end to end again. Its source audit 
 Run `python3 replay-pools.py` for this continuation. It reconstructs the full source pools, repeats the radius-two table, performs the three group-preserving follow-ups and compares all recorded row bytes. The source curves and arithmetic programs remain those pinned in the preceding packet.
 
 Run `node verify-fixed-fibers.mjs` to repeat the four complete fixed-model classifications through the production entrypoint.
+
+The complete standalone continuation has now passed. It reproduced every row of the 86,373-curve baseline and all three deeper point-pool searches, then replayed all four complete fixed-model lists.
