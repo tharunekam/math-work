@@ -37,6 +37,8 @@ function audit(q){
   record.curve_hits++;
  }
  for(let d=1;d<v;d++){let m=1;while(m<=12&&bad[m*d%v])m++;if(m<=12)record.largest_initial_bad_multiple=Math.max(record.largest_initial_bad_multiple,m-1)}
- return record;
+ const period=q*q+1, fibres=new Map();for(let i=0;i<L.length;i++)for(let j=i;j<L.length;j++){const s=(L[i]+L[j])%period;if(!fibres.has(s))fibres.set(s,[]);fibres.get(s).push([i,j])}
+ const multiple=[...fibres].filter(([,a])=>a.length>1);if(multiple.length!==1)throw Error('expected unique nontrivial fibre');const [residue,edges]=multiple[0],covered=new Set();let loops=0;for(const [i,j] of edges){if(covered.has(i)||covered.has(j))throw Error('matching failure');covered.add(i);covered.add(j);if(i===j)loops++}if(covered.size!==q+1||![0,2].includes(loops))throw Error('incomplete matching');
+ record.quadratic_projection={period,residue,pairs:edges.length,loops,maximum_sidon_subset:1+(q+1-loops)/2,matching:edges};return record;
 }
 if(typeof module!=='undefined'){module.exports={audit};if(require.main===module)console.log(JSON.stringify([5,7,11,13].map(audit),null,2))}
