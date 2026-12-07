@@ -1,0 +1,8 @@
+import fs from 'node:fs';import readline from 'node:readline';import assert from 'node:assert/strict';
+const seq=path=>readline.createInterface({input:fs.createReadStream(path),crlfDelay:Infinity})[Symbol.asyncIterator]();
+const domain=process.argv[2];assert(['pure','mixed3500','all-kernels'].includes(domain));const masks=seq(domain+'.candidates'),seeds=seq(domain+'.txt'),out={sources:0,positions:0,survived:0,newMarks:0,hist:{},rich:[]};const root=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const v=(x+n/x)/2n;if(v>=x)return x;x=v;}};
+for(;;){const m=await masks.next(),s=await seeds.next();assert.equal(m.done,s.done);if(m.done)break;const [id,...flags]=m.value.split(' ').map(BigInt),[aa,bb,...marks]=s.value.split(' '),a=BigInt(aa),b=BigInt(bb);assert.equal(Number(id),out.sources+1);const c=a+b,known=new Map(marks.map(z=>z.split(':')));let found=new Map;
+ for(const [x,y]of known){const k=BigInt(x);assert(BigInt(y)**2n===(1n+a*k)*(1n+b*k)*(1n+c*k));}for(const x of flags){const z=(1n+a*x)*(1n+b*x)*(1n+c*x),y=root(z);if(y*y===z){found.set(String(x),String(y));if(!known.has(String(x)))out.newMarks++;}}
+ for(const [x,y]of known){if(BigInt(x)<=65536n)assert.equal(found.get(x),y);found.set(x,y);}
+ out.sources++;out.positions+=65536;out.survived+=flags.length;out.hist[found.size]=(out.hist[found.size]||0)+1;if(found.size>=2)out.rich.push({abc:[a,b,c].map(String),marks:[...found]});}
+const value=domain==='pure'?{count:out.sources,surv:out.survived,extra:out.newMarks,hist:out.hist,rich:out.rich}:out;fs.writeFileSync(domain==='pure'?'self-mixed.json':domain+'-verdict.json',JSON.stringify(value)+'\n');console.log(JSON.stringify({...out,rich:out.rich.filter(s=>s.marks.length>=3).slice(0,25)}));
