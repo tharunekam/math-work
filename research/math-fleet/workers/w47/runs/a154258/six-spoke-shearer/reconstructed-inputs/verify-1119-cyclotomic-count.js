@@ -1,0 +1,15 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path");
+const {auditExtension}=require("./verify-cyclotomic-degree.js");
+const {auditOrders,mobiusLucas}=require("./verify-1119-partial-orders.js");
+const {explicitCensus,meetInMiddle}=require("./cyclotomic-crt.js");
+const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),"utf8"));
+const b=read("1119-partial-orders.json"),n=BigInt(b.cofactor);
+if(mobiusLucas(b.support)!==BigInt(b.known_factor)*n)throw Error("cofactor");
+auditOrders(n,b.orders);
+const receipt=read("1119-cyclotomic-count-20.json");
+const ex=receipt.explicit.degrees.map(d=>read("1119-cyclotomic-degree-"+d+".json"));
+for(const item of ex)auditExtension(n,item);
+const a=explicitCensus(n,b.orders,ex),c=meetInMiddle(n,b.orders,ex,a.nontrivial_representatives_checked);
+if(JSON.stringify(a)!==JSON.stringify(receipt.explicit)||JSON.stringify(c)!==JSON.stringify(receipt.independent)||a.first_unchecked!==c.first_unchecked)throw Error("CRT census");
+console.log(a);
