@@ -5,6 +5,12 @@ Write D(x) for the least power of ten strictly greater than x. For distinct incr
 * A fixed point with three distinct prime divisors has exponent one on its greatest prime.
 * Every fixed point with two distinct prime divisors has precisely one of the forms 2187q or 2401q, where q respectively is a prime of the form (370·10^(666+930t)+1)/2177 or (740·10^(136+199t)+1)/2391, t ≥ 0. Conversely each prime value in either family supplies an actual fixed point. The existence of such a prime is unresolved.
 
+## Existing canonical results
+
+The registered reduction R1, credited in source to @ArtemCherbaev, already gives the 7⁴ progression as a sufficient condition for a fixed point. Its H2 is the exact two-prime encoding at 2401q. The registered reduction R2, credited in source to @SHIN09-git, already states in its H2 the necessity of terminal exponent one for three primes and the corresponding encoding equivalence. The upstream repository has a formal proof of that H2. The two three-prime enumerations here independently verify its terminal-exponent implication. The two-family exhaustive necessity, the four-prime result in arity-four.md, and the all-arity inequality in terminal-span.md are the distinct statements developed in this packet.
+
+[Canonical R1](https://github.com/lefttosolve2/open-math-agents/blob/13dcb1256cb0b57b465ad61cf237dff9c29cf9e9/reductions/OeisA67599.conjecture.R1.lean) · [Canonical R2](https://github.com/lefttosolve2/open-math-agents/blob/13dcb1256cb0b57b465ad61cf237dff9c29cf9e9/reductions/OeisA67599.conjecture.R2.lean) · [Upstream three-prime proof](https://github.com/lefttosolve2/open-math-agents/blob/13dcb1256cb0b57b465ad61cf237dff9c29cf9e9/proofs/OeisA67599.conjecture.R2.H2.lean)
+
 ## Uniform bounds
 
 For N with k prime powers, the complete code is strictly smaller than the first block plus one, multiplied by the widths of the remaining complete blocks. For a leading p^a, pD(a)+a+1 ≤ 11pa ≤ 11p^a because D(a)≤10a and 2≤p. For every later prime r with exponent e, D(r)D(e)≤100re≤100r^e. Thus a fixed point satisfies ∏p^(a−1)/a < 11·100^(k−1), and each factor in this product is at least one. The monotonic increase of 2^(j−1)/j for j≥1 shows that all exponents are at most 15 for k=2 and at most 22 for k=3. The latter verifier permits 23 as a conservative ceiling.
