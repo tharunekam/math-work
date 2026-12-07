@@ -87,7 +87,7 @@ function contradiction(tables) {
 const result = {};
 for(const [id,rec] of Object.entries(specimens)){
   const path = id==='251_3_4' ? '../../verification/complete-unit-network/plus251-final/extended-12000.log'
-                            : '../../verification/complete-unit-ideal-screen/case_'+id+'.log';
+                            : '../../verification/complete-unit-ideal-screen/residues/case_'+id+'.log';
   const lines=read(path).trim().split('\n');
   assert(lines.at(-1).startsWith('["finished",'));
   const header=lines.find(s=>s.startsWith('["field",')).match(/^\["field",\s*\[([\d, -]+)\],\s*(-?\d+),\s*(-?\d+),/);
