@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "bdf574529899a9883ba1871107fa9120abc6409e700268249d63d076f6c51b8b",
+  "gitBlob": "59f61b3102e1d75ba29524f06642839cb1e346eb",
+  "oleanSHA256": "c6ff42193cc0abd2b5e15a9d43491ed7b13611b38ac7a817a6fe8c6a00440c1e",
+  "objectBytes": 18600,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "NativeGapGram.olean",
+      "NativeGapGram.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 5.93
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "NativeGapGramAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.NativeGapGram.native_iff : \u2200 {P : Nat \u2192 Prop} {k a b : Nat},\n  Erdos41.NativeGapGram.UniqueAt P (k + 1) \u2192\n    P a \u2192\n      P b \u2192\n        a \u2260 b \u2192\n          \u2200 {xs ys : List Nat},\n            Erdos41.NativeGapGram.Supported P xs \u2192\n              Erdos41.NativeGapGram.Supported P ys \u2192\n                xs.length = k \u2192\n                  ys.length = k \u2192 (a + xs.sum = b + ys.sum \u2194 \u2203 rest, xs.Perm (b :: rest) \u2227 ys.Perm (a :: rest))\n@Erdos41.NativeGapGram.residual_unique : \u2200 {a : Nat} {xs p q : List Nat}, xs.Perm (a :: p) \u2192 xs.Perm (a :: q) \u2192 p.Perm q\n@Erdos41.NativeGapGram.unique_iff_lower_faces : \u2200 {P : Nat \u2192 Prop} {k c : Nat},\n  P c \u2192\n    (Erdos41.NativeGapGram.UniqueAt P (k + 1) \u2194 Erdos41.NativeGapGram.UniqueAt P k \u2227 Erdos41.NativeGapGram.Faces P k)\n@Erdos41.NativeGapGram.triple_faces : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192 Erdos41.NativeGapGram.Faces P 2\n'Erdos41.NativeGapGram.native_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.NativeGapGram.residual_unique' depends on axioms: [propext]\n'Erdos41.NativeGapGram.unique_iff_lower_faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.NativeGapGram.triple_faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 7.33
+  }
+}
