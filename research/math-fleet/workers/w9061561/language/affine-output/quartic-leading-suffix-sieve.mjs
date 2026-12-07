@@ -155,8 +155,8 @@ function joinFullWords(row,s3,eta,s0,s1,stats,solutions) {
 function census(s3,topIndex,method) {
   if (!["three","four","seams","prefix"].includes(method)) throw Error("unknown sieve method");
   const useFour=method!=="three", useSeams=method==="seams"||method==="prefix";
-  if (!Number.isSafeInteger(s3) || s3<4 || s3>212 || s3%4!==0 || s3%5===0) {
-    throw Error("expected a 5-unit multiple of four between 4 and 212");
+  if (!Number.isSafeInteger(s3) || s3<4 || s3>288 || s3%4!==0 || s3%5===0) {
+    throw Error("expected a 5-unit multiple of four between 4 and 288");
   }
   const tops=downward(5*s3*s3,8).filter(([,e])=>e%40===0 && e%80!==0)
     .map(([lower,e])=>({lower,e,r2:-e/2}));
@@ -167,7 +167,7 @@ function census(s3,topIndex,method) {
   const stats={highRows:0,maxY:0,modNineSeamRows:0,prefixSignedRows:0,localRows:0,arithmeticCandidates:0,residueIterations:0,
     modularSurvivors:0,fourDigitSurvivors:0,upperSeamMatches:0,squareTerminal:0,firstMatches:0,complete:0};
   forEachMiddleRow(s3,chosen,row=>{
-    const {s2,u,v,d4,B3,ymax}=row;
+    const {s2,u,v,d4,ymax}=row;
     stats.highRows++;
     stats.maxY=Math.max(stats.maxY,ymax);
     // E3=-4uv has v2=2 and is divisible by 100; hence v2(B3)=2.
@@ -184,7 +184,7 @@ function census(s3,topIndex,method) {
       row.firstStarts=firstDigit ? [firstDigit] : [0,9];
       row.secondStarts=secondDigit ? [secondDigit] : [0,9];
     }
-    const sum=(B3/5-s3)/2, common=gcd(s2,s3);
+    const sum=(row.B3Fifth-s3)/2, common=gcd(s2,s3);
     if (!Number.isInteger(sum) || sum%common!==0) return;
     const basicStep=s3/common, step=basicStep%2===0 ? basicStep : 2*basicStep;
     let first=1;
