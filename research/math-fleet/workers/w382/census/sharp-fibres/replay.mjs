@@ -25,7 +25,7 @@ function writeDimacs(formula){
   return "p cnf "+formula.variables+" "+formula.rows.length+"\n"+
     formula.rows.map(row=>row.join(" ")+" 0\n").join("");
 }
-for (const id of ["r32588899680539","r23779921756443","e32588899680539","e23779921756443"]) {
+for (const id of ["r32588899680539","r23779921756443","e32588899680539","e23779921756443","d32584605761851","d32588899680571"]) {
   const record=JSON.parse(readFileSync(new URL("./data/"+id+".json",import.meta.url)));
   const edges=crossingEdges(BigInt(record.core));
   if (JSON.stringify(edges)!==JSON.stringify(record.edges)) throw Error("Geometric origin mismatch");
