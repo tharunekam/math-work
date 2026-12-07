@@ -54,7 +54,7 @@ theorem terminal_spec {small : ℕ → ℕ} (fs : Facts small) {a x v : ℕ}
   by_cases hc : x < 200000 ∧ x ≤ cutoff a * cutoff a
   · have hv : small x + 1 - (a+5) = v := by simpa [terminal, h0, hx0, hl, hc] using h
     have hh := terminal_count fs (a := a) (x := x) ha
-      (Nat.pos_of_ne_zero hx0) (by change cutoff a ≤ x; omega) hc.1 hc.2
+      (Nat.pos_of_ne_zero hx0) (by omega) hc.1 hc.2
     exact hh.symm.trans hv
   · simp [terminal, h0, hx0, hl, hc] at h
 
