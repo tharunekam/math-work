@@ -1,0 +1,25 @@
+from pathlib import Path
+from itertools import combinations
+import argparse
+p=argparse.ArgumentParser()
+p.add_argument('source',type=Path)
+p.add_argument('output',type=Path)
+a=p.parse_args()
+source=a.source.read_text()
+def table(n):
+    rows=list(combinations(range(15),n))
+    return hex(sum(sum(v << (4*i) for i,v in enumerate(row)) << (4*n*j) for j,row in enumerate(rows)))
+base="private def pointDigit (word shift : Nat) : Point :=\n  ⟨((word >>> shift) % 16) % 15, Nat.mod_lt _ (by decide)⟩\n\nprivate def rowPick : List Clause → Nat → Clause\n  | [], _ => taut\n  | c :: _, 0 => c\n  | _ :: cs, k + 1 => rowPick cs k\n\nprivate theorem rowPick_holds {v : Nat → Bool} (cs : List Clause)\n    (hv : ∀ c ∈ cs, c.Holds v) (k : Nat) : (rowPick cs k).Holds v := by\n  induction cs generalizing k with\n  | nil => exact holds_taut v\n  | cons c cs ih =>\n    cases k with\n    | zero => exact hv c (List.Mem.head _)\n    | succ k => exact ih (fun x hx => hv x (List.Mem.tail _ hx)) k\n\nprivate def safeQuad (w row : Nat) : Clause :=\n  let a := pointDigit w 0\n  let b := pointDigit w 4\n  let c := pointDigit w 8\n  let d := pointDigit w 12\n  if a < b ∧ b < c ∧ c < d then rowPick (quadRows a b c d) row else taut\n\nprivate def safeQuint (w row : Nat) : Clause :=\n  let a := pointDigit w 0\n  let b := pointDigit w 4\n  let c := pointDigit w 8\n  let d := pointDigit w 12\n  let e := pointDigit w 16\n  if a < b ∧ b < c ∧ c < d ∧ d < e then rowPick (quintRows a b c d e) row else taut\n\nprivate theorem safeQuad_holds {h : Coloring} {u : Flags} (H : Constraints h u) (w k : Nat) :\n    (safeQuad w k).Holds (assignment h u) := by\n  simp only [safeQuad]\n  split\n  next hs => exact rowPick_holds _ (fun _ hc => quad_rows_hold H hs.1 hs.2.1 hs.2.2 hc) k\n  next => exact holds_taut _\n\nprivate theorem safeQuint_holds {h : Coloring} {u : Flags} (H : Constraints h u) (w k : Nat) :\n    (safeQuint w k).Holds (assignment h u) := by\n  simp only [safeQuint]\n  split\n  next hs => exact rowPick_holds _ (fun _ hc => quint_rows_hold H hs.1 hs.2.1 hs.2.2.1 hs.2.2.2 hc) k\n  next => exact holds_taut _\n\nTABLES\n\ndef indexClause (i : Nat) : Clause :=\n  if i = 0 then taut\n  else if i ≤ 13650 then safeQuad (quadWords >>> (16*((i-1)/10))) ((i-1)%10)\n  else if i ≤ 19656 then safeQuint (quintWords >>> (20*((i-13651)/2))) ((i-13651)%2)\n  else if i = 19657 then literal 1 true else taut\n\ntheorem indexClause_holds {h : Coloring} {u : Flags} (H : Constraints h u)\n    (firstColor : h 0 1 2 = true) (i : Nat) : (indexClause i).Holds (assignment h u) := by\n  unfold indexClause\n  split\n  next => exact holds_taut _\n  next =>\n    split\n    next => exact safeQuad_holds H _ _\n    next =>\n      split\n      next => exact safeQuint_holds H _ _\n      next =>\n        split\n        next =>\n          apply literal_holds\n          calc assignment h u 1 = h 0 1 2 := read_turn h u (a := 0) (b := 1) (c := 2) (by decide) (by decide)\n               _ = true := firstColor\n        next => exact holds_taut _\n\nend Fleet107\n".replace('TABLES', 'private def quadWords : Nat := '+table(4)+'\n\nprivate def quintWords : Nat := '+table(5))
+tree="def indexBuild : Nat → Nat → ClauseTree\n  | 0, i => .leaf (indexClause i)\n  | n+1, i => .fork (1 <<< n) (indexBuild n i) (indexBuild n (i + (1 <<< n)))\n\ntheorem indexBuild_valid {v : Nat → Bool} (H : ∀ i, (indexClause i).Holds v) (n i : Nat) :\n    TreeValid v (indexBuild n i) := by\n  induction n generalizing i with\n  | zero => exact H i\n  | succ n ih => exact ⟨ih i, ih _⟩\n\ndef indexResult (dict : Array Nat) (blocks : List (List Nat)) : Clause :=\n  treeRead (treeBlocks dict blocks (indexBuild 15 0, 19658)).1 25141\n\ntheorem target_of_index_result (dict : Array Nat) (blocks : List (List Nat))\n    (hempty : indexResult dict blocks = empty) :\n    OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H1 := by\n  apply OMA.E107FiniteBridge.target_of_normalized_unsat\n  intro h u H hf\n  have hvalid := indexBuild_valid (indexClause_holds H hf) 15 0\n  have hdone := treeBlocks_valid dict blocks (indexBuild 15 0, 19658) hvalid\n  have he : (indexResult dict blocks).Holds _ := treeRead_holds _ hdone 25141\n  rw [hempty] at he\n  exact no_empty he\n\nend Fleet107\n"
+s=source[:source.index('private def points :=')]+base+'\n'+source[source.index('namespace Fleet107\n\n/-- The table stores'):source.index('def treeBuild :')]+source[source.index('def TreeValid '):source.index('def ClausesHold ')]+source[source.index('theorem treeRead_holds '):source.index('def treeResult ')]+tree+'\n'+source[source.index('namespace Fleet107\n\ndef parentDictionary'):source.index('set_option maxRecDepth 131072 in\nset_option maxHeartbeats 0 in\nprivate theorem frontier_empty')]
+s+='''set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem frontier_empty :
+    Fleet107.indexResult Fleet107.parentDictionary Fleet107.proofBlocks = Fleet107.empty := by
+  decide +kernel
+
+theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H1 :=
+  Fleet107.target_of_index_result _ _ frontier_empty
+'''
+a.output.write_text(s)
+print(len(s.encode()), a.output)
