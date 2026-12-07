@@ -28,3 +28,7 @@ Use rank zero in the outer block. For indices 1 through 9, use rank four except 
 The modulus satisfies D ≤ 2x B^r, with 384r respectively 1543, 1159 and 871. The common fractional tail is Σ_{j≥10} 2⌊(j−1)/2⌋ / 2^j = 7/384. Combining the three endpoint conditions with B ≤ (2x)² gives D^3840 ≤ (2x)^20813, D^768 ≤ (2x)^4245, or D^384 ≤ (2x)^2126. In each pair (r,e), 3e ≤ 17r and 2^e·108^(r/3) < 2^(9r). The already formulated cubic density estimate 1 ≤ 108x q³ thus gives D < (2^18 x^6)q/512. The existing block covering theorem then yields Y(x) ≤ 2^18 x^6 above the cutoff. Below it, the degree-seven large and uniform estimates give the displayed constant 2^65554.
 
 The near-linear canonical Erdős 687 goal remains open. The most recent archived unconditional kernel estimate is the degree-69 theorem in the original 47752557703 run.
+
+## Complete Lean source
+
+`SixthComposition.lean` derives the sixth-power bound above the cutoff `2^65536` and uses the seventh-power estimate below it. The 67 source identities and all 194 expected axiom reports are recorded in `contract.json`. Kernel verification is pending.

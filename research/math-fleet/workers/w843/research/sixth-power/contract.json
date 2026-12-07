@@ -1,0 +1,719 @@
+{
+  "formal_status": "Complete candidate source, original kernel replay pending",
+  "unconditional_statement_in_lean": true,
+  "target": "Fleet687.Bonferroni.Y_polynomial_6",
+  "statement": "∀ x : ℕ, 2 ≤ x → Erdos687.Y x ≤ 2^65554*x^6",
+  "numerical_reproduction": "research/sixth-power/check-sixth.mjs",
+  "canonical": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "original_tenth_run": 47800931517,
+  "tenth_source": "89e092b92076e85041e86f71e84b1ccb04e220a3",
+  "modules": {
+    "ChebyshevStep": {
+      "source": "research/sixth-power/ChebyshevStep.lean",
+      "expected_reports": 6,
+      "exports": [
+        "Fleet687.ChebyshevStep.staircase_period",
+        "Fleet687.ChebyshevStep.staircase_mod",
+        "Fleet687.ChebyshevStep.staircase_zero_or_one",
+        "Fleet687.ChebyshevStep.staircase_first_five",
+        "Fleet687.ChebyshevStep.recurrence_arithmetic",
+        "Fleet687.ChebyshevStep.factorial_log_constant"
+      ],
+      "sha256": "4074002e2a1b654993598241602ed281e2ad899f9201b521a3d672f81e6c1f28",
+      "git_blob": "190c4d3fed7238362c4989057c0ffca9cff7332a"
+    },
+    "ChebyshevRatio": {
+      "source": "research/sixth-power/ChebyshevRatio.lean",
+      "expected_reports": 4,
+      "exports": [
+        "Fleet687.ChebyshevStep.choose_weight",
+        "Fleet687.ChebyshevStep.power_le_choose",
+        "Fleet687.ChebyshevStep.ratio_bound",
+        "Fleet687.ChebyshevStep.recurrence_bound"
+      ],
+      "sha256": "68b16b66d2455433aad9e47485435a4260101294ba0d8670103eabf98199dc22",
+      "git_blob": "19cb4cc8d4505c5475ac2dfeee66e965272ec014"
+    },
+    "ChebyshevConvolution": {
+      "source": "research/sixth-power/ChebyshevConvolution.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.ChebyshevStep.factorial_log_sum",
+        "Fleet687.ChebyshevStep.staircase_sum",
+        "Fleet687.ChebyshevStep.psi_shell"
+      ],
+      "sha256": "0291df0a93c7eaa8baf5e308dbbdfc2c9dcd3378e97663634b95eabc50bd1a44",
+      "git_blob": "0cb10018006afcdc87ae9e5eb2885c6fcf1954d1"
+    },
+    "ChebyshevTheta": {
+      "source": "research/sixth-power/ChebyshevTheta.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.ChebyshevStep.logarithmic_step",
+        "Fleet687.ChebyshevStep.theta_linear",
+        "Fleet687.ChebyshevStep.theta_large"
+      ],
+      "sha256": "6bc41f9c1b3b22c671ebcff2c8dbf6d59ac18b707fe28d2bbd7c26cb6bdf87cf",
+      "git_blob": "fbec1d6e237ccc6884feb91e81372a63a1862082"
+    },
+    "QuadraticResidual": {
+      "source": "quadratic/QuadraticResidual.lean",
+      "git_blob": "8eefcfec8f8faebb64e6dc23d6744f98a92271a1",
+      "expected_reports": 2,
+      "sha256": "7f883923d15557313491814c229cc4831ef73d4fec1e05968bfe400463a0c331"
+    },
+    "AffineCapacity": {
+      "source": "quadratic/AffineCapacity.lean",
+      "git_blob": "16440de8b0ee57a03e2c510641dce2b648db7019",
+      "expected_reports": 6,
+      "sha256": "9f32b83089b09cb555c0b331ac21e1986594c72d2b6464685570c8f92f963638"
+    },
+    "DyadicWheel": {
+      "source": "quadratic/DyadicWheel.lean",
+      "git_blob": "62871f2b1153717ed0095184afb39c2db82ed2d1",
+      "expected_reports": 7,
+      "sha256": "58cc2951ac7b96e60ffd0f691a5b99f5331ee21b589ffe3cba2b0edb4138c35b"
+    },
+    "BlockThreeHalves": {
+      "source": "quadratic/BlockThreeHalves.lean",
+      "git_blob": "6b7287bbc652661cd38605d91dc2c076aeefa90d",
+      "expected_reports": 2,
+      "sha256": "94c386f033bafe531724e8dc43d4a0c67a556a96725ff8075b3d6b3c7f46bd11"
+    },
+    "Bonferroni": {
+      "source": "quadratic/Bonferroni.lean",
+      "git_blob": "e4a0827fc1df77ef3a888bf2467e27efc52e7027",
+      "expected_reports": 3,
+      "sha256": "df62f59ba63af0d980db4b7316806ffee641423fc0cac22518ce40e84289ab6a"
+    },
+    "IntersectionCounts": {
+      "source": "quadratic/IntersectionCounts.lean",
+      "git_blob": "c4c1ff0dc54d8ef565dc8eb5ea60eebda8971b1c",
+      "expected_reports": 6,
+      "sha256": "7be098d44021501c25683916ae0fca59c9558a8b2f1ba34fa0364078dd20d242"
+    },
+    "EulerBounds": {
+      "source": "quadratic/EulerBounds.lean",
+      "git_blob": "5c2ce6ebe31c375e90de6023a241ae77831b82c3",
+      "expected_reports": 5,
+      "sha256": "8bb5dc6693201a8a1fe5345876fba14364421dc8a26732b1c9020451518bf421"
+    },
+    "Quasipolynomial": {
+      "source": "quadratic/Quasipolynomial.lean",
+      "git_blob": "f3903b78406e61c73ffa33ce2e6efbc263caa4fd",
+      "expected_reports": 4,
+      "sha256": "a940d176b5587c1f7b183975b71bc1f239e3ac71d94524be3dfb22d025d042ad"
+    },
+    "BlockProduct": {
+      "source": "quadratic/BlockProduct.lean",
+      "git_blob": "b58dae40455c705bd5fe6bebada923f70121e87f",
+      "expected_reports": 1,
+      "sha256": "4de1ef405b41859f6deedcd8c4d3f4da719d6b163b40a191be2f3e2c21d41e38"
+    },
+    "BlockMoments": {
+      "source": "quadratic/BlockMoments.lean",
+      "git_blob": "6d4e488fc96e30f11427a941b8f2417843afde75",
+      "expected_reports": 3,
+      "sha256": "771ad918942c714755b5c86ca5822def9c43bd042f2a57d8b5327d28d454fd9a"
+    },
+    "BlockShell": {
+      "source": "quadratic/BlockShell.lean",
+      "git_blob": "b7aeeaef14d1dddfc87f29b9f88adea7f9c8b3c2",
+      "expected_reports": 1,
+      "sha256": "ce3c30a95188029d6546975c4bfb7c6ed10eb80f322be124660b352d55ed0271"
+    },
+    "BlockPartition": {
+      "source": "quadratic/BlockPartition.lean",
+      "git_blob": "f43dee83b52f2eee86633b9d704491ac41240d5b",
+      "expected_reports": 4,
+      "sha256": "ce1868694412f389add19a718c9aa49971ac89270cd82de33fd1e886bfac7320"
+    },
+    "BlockSupport": {
+      "source": "quadratic/BlockSupport.lean",
+      "git_blob": "f2743c04eb743c75053f63677b9688a59e259115",
+      "expected_reports": 4,
+      "sha256": "e433d133496a126a8fb4b604bfb5717eed82da2f6671a784980a8136894aea84"
+    },
+    "BlockRounding": {
+      "source": "quadratic/BlockRounding.lean",
+      "git_blob": "41084cf3152fcbe30c2a27666f9a60be05ae00bb",
+      "expected_reports": 3,
+      "sha256": "e95d03af884166218f44aa651ec67877fcbfa031733320542c7a5fb2f4fdff46"
+    },
+    "BlockEnvelope": {
+      "source": "quadratic/BlockEnvelope.lean",
+      "git_blob": "daf13707d48efbb57f33a0be8ab9d86e178a3f73",
+      "expected_reports": 2,
+      "sha256": "2b691af28636518e9c4968e9b12c458a0894972f65a7ec46306b79164299bd7e"
+    },
+    "BlockConvolution": {
+      "source": "quadratic/BlockConvolution.lean",
+      "git_blob": "ceaec596fdd2abdbb27b7a482d57c368a2f759bd",
+      "expected_reports": 3,
+      "sha256": "5a72f8cada9ce7c90dc6a5339d1fb63b3a93ae7f5e43ae50a81994e62ce56aef"
+    },
+    "BlockExtension": {
+      "source": "quadratic/BlockExtension.lean",
+      "git_blob": "f55016162ceb3abe23926e44011e91e01bf51b62",
+      "expected_reports": 2,
+      "sha256": "b1cafa9f96c13e2171600fe9f04b47521a0038b978ed9bb4c5f37f39b332e6cb"
+    },
+    "BlockState": {
+      "source": "quadratic/BlockState.lean",
+      "git_blob": "902cde33c6a625b7999429b9330fd345d09dd167",
+      "expected_reports": 6,
+      "sha256": "ae3d68cb176e623c92e9a7c6ad2745e569caa9e8c6519dd569db27e477b4f30c"
+    },
+    "BlockIteration": {
+      "source": "quadratic/BlockIteration.lean",
+      "git_blob": "260192f6ece0670b9910a1b75a82ff2c016d1fcb",
+      "expected_reports": 5,
+      "sha256": "2e3f8d3e7f5ceb893c24f42476bc9770328101199555acef49fdce5a0c3a1ec3"
+    },
+    "BlockModulus": {
+      "source": "quadratic/BlockModulus.lean",
+      "git_blob": "ad250e1fb501436c4c35dd03cfd18837596cdf17",
+      "expected_reports": 2,
+      "sha256": "1ebe6ae4e02b3c35c3548916b0fbf1ae4a76204d3a97bec27827cc1698ee65e8"
+    },
+    "BlockCanonical": {
+      "source": "quadratic/BlockCanonical.lean",
+      "git_blob": "c1fbf36e6bbe16fe62ba0bc4f3f1278c370f5c3d",
+      "expected_reports": 2,
+      "sha256": "a654c2c47aef23ba28280bcf055aaa0ade206b6ec05b092fe7a3960139e4c5fd"
+    },
+    "BlockOrders": {
+      "source": "quadratic/BlockOrders.lean",
+      "git_blob": "17d9fb54a35ed09cb9de4a5d784828c1047fa5b2",
+      "expected_reports": 3,
+      "sha256": "53f76a3c01f32db0398e9e27ab299101515ab96523bc29d2a1b89c96897cfad4"
+    },
+    "BlockWindow": {
+      "source": "quadratic/BlockWindow.lean",
+      "git_blob": "ee8e6bab0e9713dbe1c65a4b796e9d140328f2d3",
+      "expected_reports": 2,
+      "sha256": "81637eb4ed5fac3e5236d3b3c6a3019e7587622141d815bef94271f73ba612a0"
+    },
+    "BlockPolynomial": {
+      "source": "quadratic/BlockPolynomial.lean",
+      "git_blob": "28f7c4cfbc1054f7625f90c4f31854f954ca45da",
+      "expected_reports": 1,
+      "sha256": "0044942c2d7b65bb0ed74156b387a2f19086683c5509c19734170b949c84f1cc"
+    },
+    "BlockImproved": {
+      "source": "quadratic/BlockImproved.lean",
+      "git_blob": "5e430246e06d80b335dbf59b5eb00e170990b84d",
+      "expected_reports": 2
+    },
+    "BlockCapped": {
+      "source": "quadratic/BlockCapped.lean",
+      "git_blob": "8f651c6efffdb15b1cdaa8d7d7f8c1720eee73c1",
+      "expected_reports": 2,
+      "sha256": "1174f78478ea8f161ce5a8396fae0ccc11f802424e50342e3bf14a962bd10d16"
+    },
+    "BlockFactorial": {
+      "source": "quadratic/BlockFactorial.lean",
+      "git_blob": "d0bb0509721f0532e4c7c6b3c1af4d8008ec2251",
+      "expected_reports": 4,
+      "sha256": "3280a6e2c11b07266ead46daf1e3b689ef05403f20068acab00f5fc48401c036"
+    },
+    "BlockThirty": {
+      "source": "quadratic/BlockThirty.lean",
+      "git_blob": "8379e4fbf062cf9d168dfb8fb8df06c77b1dcfea",
+      "expected_reports": 1,
+      "sha256": "34f5e74b16a0658ea900e55c3e007baeef742d08e49fe9efb24acf39eca785d3"
+    },
+    "BlockSeventh": {
+      "source": "quadratic/BlockSeventh.lean",
+      "git_blob": "ff575d5d8fa6c5e872e08f66846a7de951468c29",
+      "expected_reports": 3,
+      "sha256": "e6df6151d9dce0e8b91aca24b61d07e000945726c760db752a053664b5e11d01"
+    },
+    "BlockPaired": {
+      "source": "quadratic/BlockPaired.lean",
+      "git_blob": "f86d6ec9ea9890523c5700fd90f0664aa1fbb802",
+      "expected_reports": 3,
+      "sha256": "634d100eaf66870276e6c2644e22592011ad32dab32c0cd2a23c6c373ba855b4"
+    },
+    "BlockNineteen": {
+      "source": "quadratic/BlockNineteen.lean",
+      "git_blob": "3108d4dd6f9affa3a3d8854fbdd84227d519cbd4",
+      "expected_reports": 4,
+      "sha256": "aeae26b3ce6d41394cfd14597c1d6c8ac322ada8a62748dff86e02d459cdb91b"
+    },
+    "SquareWheel": {
+      "source": "quadratic/SquareWheel.lean",
+      "git_blob": "5e1c4557316e3e0a021d1e751f1a8bade056a15f",
+      "expected_reports": 2,
+      "sha256": "ecacf1d72f3c345d2423f1d814653d79c89670f04b8ead4b26463897de8620e4"
+    },
+    "BlockFifth": {
+      "source": "quadratic/BlockFifth.lean",
+      "git_blob": "7db8d0d1e31c241c3f9141c9065b3ee872f50373",
+      "expected_reports": 2,
+      "sha256": "e84c79b9dfbcf143bfe6024120d1cd82b36717b24d3a2c8627c59bd37b095d99"
+    },
+    "BlockShifted": {
+      "source": "quadratic/BlockShifted.lean",
+      "git_blob": "2da7335e8eaebd6e2edb0cc09da50e8f35202f12",
+      "expected_reports": 2,
+      "sha256": "ef3a4520a1a4a3f05bc0bbde4a9b3632eb668e4143d7a11087f3e4b53e52c96a"
+    },
+    "BlockShiftedRanks": {
+      "source": "quadratic/BlockShiftedRanks.lean",
+      "git_blob": "a5e6d5411a232804441c099d44e583177fdbf89b",
+      "expected_reports": 2,
+      "sha256": "6b267d6592a8f4b3d64e80a7bf615a8a74aada191acb21bc1710f3dd4af5c39b"
+    },
+    "BlockSingleExtra": {
+      "source": "quadratic/BlockSingleExtra.lean",
+      "git_blob": "4ffb75923b456422fd2ab933391c606279acc531",
+      "expected_reports": 1,
+      "sha256": "f95c34b338c768345bc85045d51d6b43464fafa2881cf4ff4bb8258613cf5918"
+    },
+    "BlockActualDensity": {
+      "source": "quadratic/BlockActualDensity.lean",
+      "git_blob": "4774e511a9d733714e97fc62e6e13379566afd4b",
+      "expected_reports": 1,
+      "sha256": "f244564fd4523116e27d1a292e1f49cd76e8fdd3a08b897127813a77c4c4f98f"
+    },
+    "BlockCubeModulus": {
+      "source": "quadratic/BlockCubeModulus.lean",
+      "git_blob": "4ec4a92fe98d177a13b817972a250159eaa842bd",
+      "expected_reports": 1,
+      "sha256": "90105c67fe5df719a9cc88931b51defc380c47f99f611dc1e048e94eef72694d"
+    },
+    "BlockWindowMargins": {
+      "source": "quadratic/BlockWindowMargins.lean",
+      "git_blob": "fa60a3181ba3640586abd1e49acdfbe64c310579",
+      "expected_reports": 1,
+      "sha256": "d0af0a0006a8d1452a4ae6b38b00e7abb8544e3ac8f23b58a0984f1f7489dcb9"
+    },
+    "BlockFifteen": {
+      "source": "quadratic/BlockFifteen.lean",
+      "git_blob": "9a9af0c6047dd8000d6de094becd2fd19c4bee35",
+      "expected_reports": 1,
+      "sha256": "6d719714658611a2dc46e9f9aef13c39a05161b6b92b1a83c0fe82dd0a59743e"
+    },
+    "TenthArithmetic": {
+      "source": "research/tenth-power/TenthArithmetic.lean",
+      "git_blob": "03458bc13880773804d1ca068e03ac7d9d0c87a8",
+      "sha256": "eb1a5aac516d0185b0b5660eea7cce818e9a092be4308df371fe87cc2141aa99",
+      "exports": [
+        "large_shell_constant",
+        "large_shell_upper_two",
+        "large_shell_rank_two_error",
+        "tenth_power_error_budget",
+        "tenth_power_window_margin"
+      ],
+      "expected_reports": 5
+    },
+    "AbelShell": {
+      "source": "research/sixth-power/AbelShell.lean",
+      "expected_reports": 4,
+      "exports": [
+        "reciprocal_shell_of_majorant",
+        "reciprocal_truncated_shell",
+        "reciprocal_square_shell",
+        "reciprocal_large_dyadic_shell"
+      ],
+      "sha256": "a49a59091a6886dc1f2ee3b4f07266be3e278d4b767bb3e01cf8f71674bcc51e",
+      "git_blob": "b68c1c9cbf3efcd80d78a141784bccec0e7494da"
+    },
+    "TenthMoments": {
+      "source": "research/tenth-power/TenthMoments.lean",
+      "git_blob": "9acc4a7edb43bc27c90e1fe3cc4a1f54108a4001",
+      "sha256": "f8e08377555bd0aa3238aa4791ee40927335424b17cedb91a0dcf6b6df463582",
+      "exports": [
+        "Fleet687.Bonferroni.trunc_one_two_exact",
+        "Fleet687.Bonferroni.trunc_two_lower_of_mass",
+        "Fleet687.Bonferroni.scale_block_small_mass",
+        "Fleet687.Bonferroni.large_block_cubic_loss"
+      ],
+      "expected_reports": 4
+    },
+    "TenthModulus": {
+      "source": "research/tenth-power/TenthModulus.lean",
+      "git_blob": "31ef624713d1c8f4d9a89afd21c7583d4b2e2b1b",
+      "sha256": "a28bf663a2ed9d0c122f34b04a6c38cd4ff40d07b5ab00a0f4f62d651a050805",
+      "exports": [
+        "Fleet687.Bonferroni.tenth_tail_exponents",
+        "Fleet687.Bonferroni.tenth_sixth_modulus"
+      ],
+      "expected_reports": 2
+    },
+    "TenthBudget": {
+      "source": "research/tenth-power/TenthBudget.lean",
+      "git_blob": "8799389579fede1a8dd27a81227806fb44db93b5",
+      "sha256": "0e2be828ffc72437651312ba14a733544e4347c39790cc1e0fba31054571c14e",
+      "exports": [
+        "Fleet687.Bonferroni.tenth_block_moments"
+      ],
+      "expected_reports": 1
+    },
+    "BlockTenth": {
+      "source": "research/tenth-power/BlockTenth.lean",
+      "git_blob": "18c4a95fc2d34ccf607dbc696b3eb6029f5cc247",
+      "sha256": "38551bdb2cce778f602e513b59124eb2228391590da0297a14879ee5689b640b",
+      "exports": [
+        "Fleet687.Bonferroni.Y_tenth_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_10"
+      ],
+      "expected_reports": 2
+    },
+    "NinthArithmetic": {
+      "source": "research/ninth-power/NinthArithmetic.lean",
+      "expected_reports": 5,
+      "exports": [
+        "Fleet687.Bonferroni.ninth_quartic_lower",
+        "Fleet687.Bonferroni.ninth_quartic_loss",
+        "Fleet687.Bonferroni.ninth_relative_budget",
+        "Fleet687.Bonferroni.sixth_wheel_pair",
+        "Fleet687.Bonferroni.ninth_window_margin"
+      ],
+      "sha256": "1ce0d69411e9596bf96de5c17e10647c8e04c5cabfb0fdd3660cda62236c0e27",
+      "git_blob": "746ef30583718b81ec2c6516968f738e20d141bd"
+    },
+    "NinthMoments": {
+      "source": "research/ninth-power/NinthMoments.lean",
+      "expected_reports": 1,
+      "exports": [
+        "Fleet687.Bonferroni.large_block_quintic_loss"
+      ],
+      "sha256": "c0df052db863e14ed0a73b3eb3f2c3fe313c37eaef7a0629feca3a8dd99cb72e",
+      "git_blob": "163415e360a854a00373735f8a3faecf5b9d0ffc"
+    },
+    "NinthModulus": {
+      "source": "research/ninth-power/NinthModulus.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.ninth_tail_exponents",
+        "Fleet687.Bonferroni.ninth_modulus"
+      ],
+      "sha256": "a00439b6ab5eb1ab0d9266d556696b131e15168f27fe59aaaab7aa02c92caf08",
+      "git_blob": "8f09098b40f8586584395db2f962706ba0d978ef"
+    },
+    "SixthWheel": {
+      "source": "research/ninth-power/SixthWheel.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_pairs_cube",
+        "Fleet687.Bonferroni.sixth_pairs_le_odd_weights",
+        "Fleet687.Bonferroni.full_density_cube"
+      ],
+      "sha256": "f7d697f73deae32b8c4f6f3d542b84f37386f42b96d1ce48a9fd541f350e6342",
+      "git_blob": "f7801eec79d210616d509650404f3653abca7e32"
+    },
+    "NinthBudget": {
+      "source": "research/terminal-blocks/NinthBudget.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.Bonferroni.ninthError_sum",
+        "Fleet687.Bonferroni.ninth_per_block",
+        "Fleet687.Bonferroni.ninth_block_moments"
+      ],
+      "sha256": "41745cb02216d1b4411b7262477ab051bd0fc83c9b61b64d1c20ede6ac2f9d51",
+      "git_blob": "bea028eaf0b6da724eaf3f6acf78609473ab74bf"
+    },
+    "TerminalMass": {
+      "source": "research/terminal-blocks/TerminalMass.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.last_block_mass_high",
+        "Fleet687.Bonferroni.last_block_mass_middle"
+      ],
+      "sha256": "2fb69ec5a75fe30742795eec7b8d9b8e8f3806a5d041013371888d089e9e5b71",
+      "git_blob": "71553cad45f26cae089063243e58daccbda3b80e"
+    },
+    "EighthArithmetic": {
+      "source": "research/terminal-blocks/EighthArithmetic.lean",
+      "expected_reports": 4,
+      "exports": [
+        "Fleet687.Bonferroni.eighth_small_modulus",
+        "Fleet687.Bonferroni.eighth_large_modulus",
+        "Fleet687.Bonferroni.eighth_window_margin",
+        "Fleet687.Bonferroni.tiny_outer_error"
+      ],
+      "sha256": "dd95c4d6b2feef49738404a5c6573519a51af9c6b4b88e4c96f8f2b07084bbcc",
+      "git_blob": "7fa83a3f3d2a652b1381c5541925036aeaf2de1c"
+    },
+    "TerminalRanks": {
+      "source": "research/terminal-blocks/TerminalRanks.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.terminal_allowance_sum",
+        "Fleet687.Bonferroni.terminal_block_moments"
+      ],
+      "sha256": "01e6600c59c020c9fc7ab2573c576e59097a704b2e6b362cc35a180bf67074b1",
+      "git_blob": "a4c7ce1b8565cc4320430d0a549f526c7eb751bc"
+    },
+    "TerminalModulus": {
+      "source": "research/terminal-blocks/TerminalModulus.lean",
+      "expected_reports": 1,
+      "exports": [
+        "Fleet687.Bonferroni.terminal_moduli"
+      ],
+      "sha256": "698f4ed95bfe729d8af30458613770fca9d04e37dcb8ec761847a85920b14034",
+      "git_blob": "50cf03165403beb5b48ebeb3da4f4cdcddcf7c30"
+    },
+    "SeventhArithmetic": {
+      "source": "research/terminal-blocks/SeventhArithmetic.lean",
+      "expected_reports": 5,
+      "exports": [
+        "Fleet687.Bonferroni.seventh_small_modulus",
+        "Fleet687.Bonferroni.seventh_middle_modulus",
+        "Fleet687.Bonferroni.seventh_small_margin",
+        "Fleet687.Bonferroni.seventh_middle_margin",
+        "Fleet687.Bonferroni.seventh_high_margin"
+      ],
+      "sha256": "ae62ec4767a6e5c5fc353084bc3b4d55232895b2629070ed1583c793549dd103",
+      "git_blob": "f2b89a44de0a4de0c7442feebcf6ecc402e35913"
+    },
+    "SeventhComposition": {
+      "source": "research/terminal-blocks/SeventhComposition.lean",
+      "expected_reports": 4,
+      "exports": [
+        "Fleet687.Bonferroni.Y_seventh_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_7",
+        "Fleet687.Bonferroni.Y_eighth_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_8"
+      ],
+      "sha256": "80d2aec44023599582d16cf4667f2aab5ec881647512e802c05ee89e969f701c",
+      "git_blob": "3131467276893ebc0c3e40b0e74acf7f0b683b9b"
+    },
+    "SixthShell": {
+      "source": "research/sixth-power/SixthShell.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_square_mass",
+        "Fleet687.Bonferroni.sixth_outer_middle",
+        "Fleet687.Bonferroni.sixth_outer_large"
+      ],
+      "sha256": "1c40cf344cb03acbe84a7255e71e2bef08e5aa201d13cc88f86b09e9d6cc97a6",
+      "git_blob": "134a21760f8f4b2f0beb763269b066091250325b"
+    },
+    "SixthMoments": {
+      "source": "research/sixth-power/SixthMoments.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_scale_mass",
+        "Fleet687.Bonferroni.sixth_low_moments"
+      ],
+      "sha256": "97b9abcd7a5a201960982102958a7440fe246c89249a934c02715083054c590d",
+      "git_blob": "17293898cf82d74841ea45c1aee1dc971fb0f736"
+    },
+    "SixthOrders": {
+      "source": "research/sixth-power/SixthOrders.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_exponents",
+        "Fleet687.Bonferroni.sixth_modulus"
+      ],
+      "sha256": "fd60142b02de9b1410afc7fdb35c954806fc1d9c93eb7d7e72523483a74bae59",
+      "git_blob": "4c44d8a2b10a21ce8a9c539d527b494d123b6111"
+    },
+    "SixthBudget": {
+      "source": "research/sixth-power/SixthBudget.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_budget",
+        "Fleet687.Bonferroni.sixth_moments"
+      ],
+      "sha256": "90984327036f27e73ab08fef3b6f66abc7ef3877cc3c124d0e71837f53d56ba8",
+      "git_blob": "24e715615899c8468cf9c85e1249b3c673d3cbe8"
+    },
+    "SixthArithmetic": {
+      "source": "research/sixth-power/SixthArithmetic.lean",
+      "expected_reports": 6,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_small_modulus",
+        "Fleet687.Bonferroni.sixth_middle_modulus",
+        "Fleet687.Bonferroni.sixth_high_modulus",
+        "Fleet687.Bonferroni.sixth_small_margin",
+        "Fleet687.Bonferroni.sixth_middle_margin",
+        "Fleet687.Bonferroni.sixth_high_margin"
+      ],
+      "sha256": "4647afb861b3e3b85db75c92ddbebb853e95f655aa17ffd155a1a41b4fd0e1ce",
+      "git_blob": "7d75f663b5a36e78310a4f70712aed16b9807d4e"
+    },
+    "SixthComposition": {
+      "source": "research/sixth-power/SixthComposition.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.Y_sixth_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_6"
+      ],
+      "sha256": "80cec965b6a717081691fb686ddf837f361d14048aa845fe311372230ced3965",
+      "git_blob": "357022b57e911260e38dae509b4637bd8bfb03a8"
+    }
+  },
+  "total_modules": 67,
+  "total_expected_exports": 194,
+  "local_sources": {
+    "AbelShell": {
+      "source": "research/sixth-power/AbelShell.lean",
+      "expected_reports": 4,
+      "exports": [
+        "reciprocal_shell_of_majorant",
+        "reciprocal_truncated_shell",
+        "reciprocal_square_shell",
+        "reciprocal_large_dyadic_shell"
+      ],
+      "sha256": "a49a59091a6886dc1f2ee3b4f07266be3e278d4b767bb3e01cf8f71674bcc51e",
+      "git_blob": "b68c1c9cbf3efcd80d78a141784bccec0e7494da"
+    },
+    "NinthBudget": {
+      "source": "research/terminal-blocks/NinthBudget.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.Bonferroni.ninthError_sum",
+        "Fleet687.Bonferroni.ninth_per_block",
+        "Fleet687.Bonferroni.ninth_block_moments"
+      ],
+      "sha256": "41745cb02216d1b4411b7262477ab051bd0fc83c9b61b64d1c20ede6ac2f9d51",
+      "git_blob": "bea028eaf0b6da724eaf3f6acf78609473ab74bf"
+    },
+    "TerminalMass": {
+      "source": "research/terminal-blocks/TerminalMass.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.last_block_mass_high",
+        "Fleet687.Bonferroni.last_block_mass_middle"
+      ],
+      "sha256": "2fb69ec5a75fe30742795eec7b8d9b8e8f3806a5d041013371888d089e9e5b71",
+      "git_blob": "71553cad45f26cae089063243e58daccbda3b80e"
+    },
+    "EighthArithmetic": {
+      "source": "research/terminal-blocks/EighthArithmetic.lean",
+      "expected_reports": 4,
+      "exports": [
+        "Fleet687.Bonferroni.eighth_small_modulus",
+        "Fleet687.Bonferroni.eighth_large_modulus",
+        "Fleet687.Bonferroni.eighth_window_margin",
+        "Fleet687.Bonferroni.tiny_outer_error"
+      ],
+      "sha256": "dd95c4d6b2feef49738404a5c6573519a51af9c6b4b88e4c96f8f2b07084bbcc",
+      "git_blob": "7fa83a3f3d2a652b1381c5541925036aeaf2de1c"
+    },
+    "TerminalRanks": {
+      "source": "research/terminal-blocks/TerminalRanks.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.terminal_allowance_sum",
+        "Fleet687.Bonferroni.terminal_block_moments"
+      ],
+      "sha256": "01e6600c59c020c9fc7ab2573c576e59097a704b2e6b362cc35a180bf67074b1",
+      "git_blob": "a4c7ce1b8565cc4320430d0a549f526c7eb751bc"
+    },
+    "TerminalModulus": {
+      "source": "research/terminal-blocks/TerminalModulus.lean",
+      "expected_reports": 1,
+      "exports": [
+        "Fleet687.Bonferroni.terminal_moduli"
+      ],
+      "sha256": "698f4ed95bfe729d8af30458613770fca9d04e37dcb8ec761847a85920b14034",
+      "git_blob": "50cf03165403beb5b48ebeb3da4f4cdcddcf7c30"
+    },
+    "SeventhArithmetic": {
+      "source": "research/terminal-blocks/SeventhArithmetic.lean",
+      "expected_reports": 5,
+      "exports": [
+        "Fleet687.Bonferroni.seventh_small_modulus",
+        "Fleet687.Bonferroni.seventh_middle_modulus",
+        "Fleet687.Bonferroni.seventh_small_margin",
+        "Fleet687.Bonferroni.seventh_middle_margin",
+        "Fleet687.Bonferroni.seventh_high_margin"
+      ],
+      "sha256": "ae62ec4767a6e5c5fc353084bc3b4d55232895b2629070ed1583c793549dd103",
+      "git_blob": "f2b89a44de0a4de0c7442feebcf6ecc402e35913"
+    },
+    "SeventhComposition": {
+      "source": "research/terminal-blocks/SeventhComposition.lean",
+      "expected_reports": 4,
+      "exports": [
+        "Fleet687.Bonferroni.Y_seventh_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_7",
+        "Fleet687.Bonferroni.Y_eighth_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_8"
+      ],
+      "sha256": "80d2aec44023599582d16cf4667f2aab5ec881647512e802c05ee89e969f701c",
+      "git_blob": "3131467276893ebc0c3e40b0e74acf7f0b683b9b"
+    },
+    "SixthShell": {
+      "source": "research/sixth-power/SixthShell.lean",
+      "expected_reports": 3,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_square_mass",
+        "Fleet687.Bonferroni.sixth_outer_middle",
+        "Fleet687.Bonferroni.sixth_outer_large"
+      ],
+      "sha256": "1c40cf344cb03acbe84a7255e71e2bef08e5aa201d13cc88f86b09e9d6cc97a6",
+      "git_blob": "134a21760f8f4b2f0beb763269b066091250325b"
+    },
+    "SixthMoments": {
+      "source": "research/sixth-power/SixthMoments.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_scale_mass",
+        "Fleet687.Bonferroni.sixth_low_moments"
+      ],
+      "sha256": "97b9abcd7a5a201960982102958a7440fe246c89249a934c02715083054c590d",
+      "git_blob": "17293898cf82d74841ea45c1aee1dc971fb0f736"
+    },
+    "SixthOrders": {
+      "source": "research/sixth-power/SixthOrders.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_exponents",
+        "Fleet687.Bonferroni.sixth_modulus"
+      ],
+      "sha256": "fd60142b02de9b1410afc7fdb35c954806fc1d9c93eb7d7e72523483a74bae59",
+      "git_blob": "4c44d8a2b10a21ce8a9c539d527b494d123b6111"
+    },
+    "SixthBudget": {
+      "source": "research/sixth-power/SixthBudget.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_budget",
+        "Fleet687.Bonferroni.sixth_moments"
+      ],
+      "sha256": "90984327036f27e73ab08fef3b6f66abc7ef3877cc3c124d0e71837f53d56ba8",
+      "git_blob": "24e715615899c8468cf9c85e1249b3c673d3cbe8"
+    },
+    "SixthArithmetic": {
+      "source": "research/sixth-power/SixthArithmetic.lean",
+      "expected_reports": 6,
+      "exports": [
+        "Fleet687.Bonferroni.sixth_small_modulus",
+        "Fleet687.Bonferroni.sixth_middle_modulus",
+        "Fleet687.Bonferroni.sixth_high_modulus",
+        "Fleet687.Bonferroni.sixth_small_margin",
+        "Fleet687.Bonferroni.sixth_middle_margin",
+        "Fleet687.Bonferroni.sixth_high_margin"
+      ],
+      "sha256": "4647afb861b3e3b85db75c92ddbebb853e95f655aa17ffd155a1a41b4fd0e1ce",
+      "git_blob": "7d75f663b5a36e78310a4f70712aed16b9807d4e"
+    },
+    "SixthComposition": {
+      "source": "research/sixth-power/SixthComposition.lean",
+      "expected_reports": 2,
+      "exports": [
+        "Fleet687.Bonferroni.Y_sixth_of_large",
+        "Fleet687.Bonferroni.Y_polynomial_6"
+      ],
+      "sha256": "80cec965b6a717081691fb686ddf837f361d14048aa845fe311372230ced3965",
+      "git_blob": "357022b57e911260e38dae509b4637bd8bfb03a8"
+    }
+  },
+  "proof_inputs": "Chebyshev’s elementary 30-wheel factorial estimate bounds the prime reciprocal mass in dyadic blocks. Three endpoint regimes control the Bonferroni error and the CRT modulus for each residue assignment. The seventh-power bound supplies the finite initial range.",
+  "secondary_target": "Fleet687.Bonferroni.Y_sixth_of_large",
+  "secondary_statement": "∀ x : ℕ, 2^65536 < x → Erdos687.Y x ≤ 2^18*x^6",
+  "prior_ninth_run": 47803347101,
+  "ninth_source": "3c12820d5071c8a086826359ea1318c8168565f3",
+  "primary_modules": 67,
+  "primary_expected_exports": 194,
+  "prior_seventh_run": 47811112007,
+  "seventh_source": "4691c9b09288ef12c9e35288b17874c64f9f01c3"
+}
