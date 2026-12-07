@@ -7,6 +7,9 @@ on:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/FourPinResidues.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/FourPinCircleGeometry.lean'
   workflow_dispatch:
+concurrency:
+  group: w50-four-pin-closure-stock
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

@@ -133,8 +133,8 @@ private theorem no_second_axis {a b c : Point} (ay : a.2=0) (by_ : b.2=0)
 private theorem first_boundary {a b c : Point}
     (ea : eligible a) (eb : eligible b) (ec : eligible c)
     (ab : sqd a b=3) (ac : sqd a c=3) (bc : sqd b c=3) : boundary a := by
-  rcases ea with done|⟨ay,lo,hi⟩
-  · exact done
+  rcases ea with existing|⟨ay,lo,hi⟩
+  · exact existing
   have bb : boundary b := by
     rcases eb with good|⟨by_,_,_⟩
     · exact good
