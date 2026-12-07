@@ -54,6 +54,48 @@ function audit(){
    c.windowGroups++;c.scaledRows+=rs.length;
   }
  }
+ // Dense, deliberately overlapping prime-power examples. All six moduli lie in [64,128).
+ c.primePowerFamilies=0;c.primePowerTupleChecks=0;c.positiveMomentsByOrder={2:0,3:0,4:0,5:0};
+ for(let rep=0;rep<24;rep++){
+  const Q=[64,81,121,125,67,71],X=512,L=8,H=X*L;
+  const origin=-(10n**85n)+BigInt(rep*1234);
+  const occ=new Map,seenD=new Set;
+  for(let i=0;i<Q.length;i++){const q=Q[i],d=q*Math.floor(X/q);assert(d>X/2&&d<=X&&!seenD.has(d),"distinct power direction");seenD.add(d);
+   const a=mod(origin,BigInt(q)),key=q+":"+a;
+   for(let j=0;j<L;j++){let u=origin+BigInt(j*d);assert(u-origin<BigInt(H),"power span");if(!occ.has(u))occ.set(u,new Set);occ.get(u).add(key)}
+  }
+  c.primePowerFamilies++;
+  for(let t=2;t<=5;t++){const seen=new Set;let moment=0n;
+   for(const ss of occ.values()){moment+=choose(ss.size,t);subsets([...ss].sort(),t,arr=>{let product=arr.reduce((v,k)=>v*BigInt(k.split(":")[0]),1n);assert(product>BigInt(H-1),"power product");let key=arr.join("|");assert(!seen.has(key),"power CRT uniqueness");seen.add(key);c.primePowerTupleChecks++})}
+   assert(moment===BigInt(seen.size)&&moment===choose(Q.length,t),"nonvacuous power moment");c.positiveMomentsByOrder[t]+=Number(moment);
+  }
+ }
+ // Exact group-size dyadic selection and exponent-free inequalities, including phase labels.
+ c.groupSizeBinChecks=0;c.groupBalanceChecks=0;c.residualChecks=0;c.residualCovered=0;c.residualUncovered=0;c.uncoveredLargePrimeCounts={0:0,1:0,2:0};
+ for(let rep=0;rep<3000;rep++){
+   const counts=Array.from({length:1+rnd(30)},()=>1+rnd(500)),total=counts.reduce((a,b)=>a+b,0),bins=new Map;
+   for(const x of counts){let R=1;while(2*R<=x)R*=2;if(!bins.has(R))bins.set(R,[]);bins.get(R).push(x)}
+   let best=[0,[]];for(const b of bins)if(b[1].reduce((a,b)=>a+b,0)>best[1].reduce((a,b)=>a+b,0))best=b;
+   const [R,g]=best,m=g.reduce((a,b)=>a+b,0),G=g.length;
+   assert(m*bins.size>=total,"dyadic density selection");c.groupSizeBinChecks++;
+   assert(g.every(x=>x>=R&&x<2*R)&&R*G<=m&&m<2*R*G,"dyadic groups");
+   assert(BigInt(R)*BigInt(G)**3n<=BigInt(m)*BigInt(G)**2n,"weighted group bound");c.groupBalanceChecks++;
+ }
+ // Exact factorization residual: medium divisor exponent [1/14,163/500],
+ // or prime power in [163/500,37/100]; only residual j<=2.
+ function factor(n){let z=n,f=[];for(let p=2;p*p<=z;p++)while(z%p===0){f.push(p);z/=p}if(z>1)f.push(z);return f}
+ const ns=Array.from({length:5000},(_,i)=>i+2);for(let i=0;i<1500;i++)ns.push(2+rnd(10000000));
+ ns.push(101*103*107,101*101*103,1009*1013*1019,97*1009*1013,1009*1013);
+ for(const n of ns){
+   const N=BigInt(n),N163=N**163n,N37=N**37n,fs=factor(n),divs=new Set([1]),powers=[];
+   for(let i=0;i<fs.length;){let p=fs[i],j=i;while(j<fs.length&&fs[j]===p)j++;let old=[...divs],q=1;for(let k=i;k<j;k++){q*=p;powers.push(q);for(const v of old)divs.add(v*q)}i=j}
+   const medium=[...divs].some(v=>BigInt(v)**14n>=N&&BigInt(v)**500n<=N163);
+   const large=powers.some(v=>BigInt(v)**500n>=N163&&BigInt(v)**100n<=N37);
+   c.residualChecks++;if(medium||large){c.residualCovered++;continue}
+   c.residualUncovered++;let r=1,j=0;for(const p of fs){if(BigInt(p)**14n<N)r*=p;else{assert(BigInt(p)**100n>N37,"remaining prime exceeds upper exponent");j++}}
+   assert(BigInt(r)**14n<N&&j<=2,"two-prime residual");c.uncoveredLargePrimeCounts[j]++;
+ }
+
  // Strict product condition cannot be replaced by <=; noncoprime labels cannot use product.
  assert([0n,6n].every(u=>u%2n===0n&&u%3n===0n),"strictness control");c.negativeControls++;
  assert([0n,12n].every(u=>u%4n===0n&&u%6n===0n),"coprime control");c.negativeControls++;
