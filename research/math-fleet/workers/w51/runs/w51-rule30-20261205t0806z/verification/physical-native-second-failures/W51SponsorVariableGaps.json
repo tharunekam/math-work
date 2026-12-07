@@ -1,0 +1,93 @@
+{
+  "name": "W51SponsorVariableGaps",
+  "command": [
+    "/workspace/scratch/2f6b73a5d39c/w51-sponsor-435/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "--json",
+    "-o",
+    "W51SponsorVariableGaps.olean",
+    "W51SponsorVariableGaps.lean"
+  ],
+  "workdir": "/workspace/scratch/2f6b73a5d39c/w51-sponsor-435/local-435",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_path": "draft/W51SponsorVariableGaps.lean",
+  "source_blob": null,
+  "source_sha256": "0bf1ff035da989c0111e89e6d9300b5db0ca2773bb393ce626504e85742b5b6b",
+  "worker": "58459718e1481d0e04f9b0a9dbb849136ea119f7",
+  "sponsor": "86e18fa1a764f0b208cb6de174422dfcc345dfdd",
+  "deps": {},
+  "elapsed_s": 41.121,
+  "exit": 1,
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+      "endPos": {
+        "column": 73,
+        "line": 39
+      },
+      "fileName": "W51SponsorVariableGaps.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 68,
+        "line": 39
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "failed to synthesize\n  Decidable\n    (\u2200 (i : Fin 5),\n      whiteCheck (fimageW 10 (List.replicate 1 true) (basin i)) (pad i 0) (basin (next i)) 10 \u2227\n        whiteCheck (fimageW 10 (List.replicate 2 true) (basin i)) (pad i 1) (basin (next i)) 8 \u2227\n          whiteCheck (fimageW 10 (List.replicate 4 true) (basin i)) (pad i 2) (basin (next i)) 9 \u2227\n            whiteCheck black (pad i 3) (basin (next i)) 9 \u2227\n              fsub (fimageW 10 (List.replicate 9 true) (basin i)) black = true)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+      "endPos": {
+        "column": 16,
+        "line": 52
+      },
+      "fileName": "W51SponsorVariableGaps.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 2,
+        "line": 52
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Type mismatch: After simplification, term\n  chain\n has type\n  BlockMaps 10 (fullSet 10) (basin (next 3))\n    ((List.map word tiles).flatten ++\n      ((List.map word tiles).flatten ++ ((List.map word tiles).flatten ++ (List.map word tiles).flatten)))\nbut is expected to have type\n  BlockMaps 10 (fullSet 10) (basin 4)\n    ((List.map word tiles).flatten ++\n      ((List.map word tiles).flatten ++ ((List.map word tiles).flatten ++ (List.map word tiles).flatten)))",
+      "endPos": {
+        "column": 51,
+        "line": 144
+      },
+      "fileName": "W51SponsorVariableGaps.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 143
+      },
+      "severity": "error"
+    }
+  ],
+  "reports": {
+    "W51.SponsorVariableGaps.excluded_left_finite": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W51.SponsorVariableGaps.excluded_singleton": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "olean_bytes": 0,
+  "olean_sha256": null,
+  "stdout_sha256": "61bbcf68b1677f9aff9a51da5e31c0fe7cd7cfc03b10d9dd26966b7139992876",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": false
+}

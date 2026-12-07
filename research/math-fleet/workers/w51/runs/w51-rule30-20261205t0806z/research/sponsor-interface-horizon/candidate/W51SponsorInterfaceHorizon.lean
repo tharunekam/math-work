@@ -40,7 +40,10 @@ theorem finite_edges (c : Bool) (y : Nat) : FinConfig (edge (row c y)) := by
       (Nat.pow_le_pow_of_le (by decide) large))
   refine ⟨y+1,fun p far => ?_⟩
   cases p with
-  | ofNat k => rw [east_edge]; exact off _ (by change y+1<k at far; omega)
+  | ofNat k =>
+    change edge (row c y) (k:Int)=false
+    rw [east_edge]
+    exact off _ (by change y+1<k at far; omega)
   | negSucc k => rw [west_edge]; exact off _ (by change y+1<k+1 at far; omega)
 
 private def bitAt (x : Int → Bool) (i : Nat) :=
@@ -93,7 +96,9 @@ theorem local_pass (b : Nat → Bool) : Local (Pass b) := by
   refine (W51.SponsorTwoSidedPopulation.cone _ _ t 0 ?_).symm.trans (pass t inside)
   intro p lo hi
   cases p with
-  | ofNat k => exact agreement 1 (by decide) k (by omega)
+  | ofNat k =>
+    change (k:Int)≤0+(t:Int) at hi
+    exact agreement 1 (by decide) k (by omega)
   | negSucc k => exact agreement 0 (by decide) (k+1) (by omega)
 
 theorem cq01_iff_horizon :

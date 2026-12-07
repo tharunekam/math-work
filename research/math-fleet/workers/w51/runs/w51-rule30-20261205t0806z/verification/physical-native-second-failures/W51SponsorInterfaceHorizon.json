@@ -1,0 +1,94 @@
+{
+  "name": "W51SponsorInterfaceHorizon",
+  "command": [
+    "/workspace/scratch/2f6b73a5d39c/w51-sponsor-435/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "--json",
+    "-o",
+    "W51SponsorInterfaceHorizon.olean",
+    "W51SponsorInterfaceHorizon.lean"
+  ],
+  "workdir": "/workspace/scratch/2f6b73a5d39c/w51-sponsor-435/local-435",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_path": "draft/W51SponsorInterfaceHorizon.lean",
+  "source_blob": null,
+  "source_sha256": "e9ec5ce35fcd58dda108807d8d653dbd35dfc2984e71c5b64ee916dd12fc1a02",
+  "worker": "58459718e1481d0e04f9b0a9dbb849136ea119f7",
+  "sponsor": "86e18fa1a764f0b208cb6de174422dfcc345dfdd",
+  "deps": {
+    "W51SponsorFiniteInterfaces": "cd8cecea19c7cd6417779007e8d03b1af74e08a4d7cdfabb25051b88f4fe3dbf",
+    "W51SponsorTwoSidedPopulation": "e14bca1e320939c29adac0d3d8043c69601d1e43c5e3213d434dcbb4473ec98f"
+  },
+  "elapsed_s": 1295.12,
+  "exit": 1,
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  edge (row ?c ?y) \u2191?k\nin the target expression\n  edge (row c y) (Int.ofNat k) = false\n\ncase ofNat\nc : Bool\ny : Nat\noff : \u2200 (i : Nat), y \u2264 i \u2192 y.testBit i = false\nk : Nat\nfar : y + 1 < (Int.ofNat k).natAbs\n\u22a2 edge (row c y) (Int.ofNat k) = false",
+      "endPos": {
+        "column": 28,
+        "line": 43
+      },
+      "fileName": "W51SponsorInterfaceHorizon.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 19,
+        "line": 43
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  c \u2265 0\n  c - d \u2265 0\n  c + d \u2265 0\n  a \u2265 0\n  a - c \u2265 0\n  a - e \u2264 -1\nwhere\n a := \u2191m\n c := \u2191t\n d := Int.ofNat k\n e := \u2191k",
+      "endPos": {
+        "column": 56,
+        "line": 96
+      },
+      "fileName": "W51SponsorInterfaceHorizon.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 51,
+        "line": 96
+      },
+      "severity": "error"
+    }
+  ],
+  "reports": {
+    "W51.SponsorInterfaceHorizon.west_edge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W51.SponsorInterfaceHorizon.east_edge": [
+      "propext"
+    ],
+    "W51.SponsorInterfaceHorizon.finite_edges": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+    ],
+    "W51.SponsorInterfaceHorizon.represent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W51.SponsorInterfaceHorizon.local_pass": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+    ],
+    "W51.SponsorInterfaceHorizon.cq01_iff_horizon": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "olean_bytes": 0,
+  "olean_sha256": null,
+  "stdout_sha256": "f35e31f3084080360b0f67b47ae922ba1505f8eb6f2dce0bb384884b0b9ef0cf",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": false
+}
