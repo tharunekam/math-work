@@ -34,3 +34,9 @@ The independent replay of those exact source bytes produced the following values
 ```
 
 The worker's upstream theorem statement is the H3 reduction. This sharper finite corollary and its witness enumeration are a computational audit in the research repository.
+
+## Lean verification of necessity
+
+The independent modules `SharpSpanCertificates.lean` and `SharpSpanFixtures.lean` establish `SharpSpanCertificates.all_fifteen_necessary`. Each model's bit masks record starts of monochromatic chains ending at a fixed ordered pair. The proved propagation lemma validates all starts for each of the 560 ordered triple transitions per model. The fixtures also give explicit positive chains, so the unique surviving type occurs in each coloring.
+
+The official Lean 4.36.0 mathlib-stable playground accepted the generic and fixture modules together with zero warnings and zero errors. The final theorem uses only `propext`, `Classical.choice`, and `Quot.sound`. Both individual checks sampled with `#print axioms`, for the first and last fixture, use only `propext`. `SharpSpanFixtures.receipt.json` records the immutable source hashes and the diagnostic commands. The upper-bound semantic implication from the geometric rules is in `TypedSpanSemantics.lean`; `TypedEndpointSpans.lean` instantiates the full numeric database from the worker’s H3 target.
