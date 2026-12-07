@@ -47,3 +47,8 @@ There are ≫L full disjoint rank octaves n<i≤2n in the window (start at M and
     ∫ w k_B |F|⁶ ≥ c_D T/L² ≥ c_(D,C)>0.
 
 Uniform W₆ Gaussianity over the interval centers would make sixth endpoint powers uniformly integrable under their mixtures. This contradicts (3). The necessity uses a sum of contributions from all rank octaves, which is one full factor L larger than the one-octave lower estimate. In particular the pointwise O(1/L²) discrepancy bound has the correct average order on this genuine integer range in every hypothetical cubic-capped row: averaging over d and removing d=0 (whose entire weighted mass is at most 6) gives a nonzero d with mass ≫_D 1/L², since B/L²→∞. Shared-site nonzero contributions are o(1/L²) per d when L=o(M); thus this sharpness also concerns the primitive six-site estimate, allowing repeats within one side.
+
+
+## Exact finite checks
+
+[PrimitiveSignedCompletion.lean](PrimitiveSignedCompletion.lean) proves the all-order fixed-slot statement, allowing repetitions within a sign. The conclusion is literal equality for sorted positive and negative lists. [The native verifier](verify_primitive_completion_angles.py) tests every choice of fixed slots in three finite rows, checks translated Fourier projections at four exact angular centers, and checks both endpoints of the signed frequency range in the positive kernel estimate. The exact counts and rational lower bound appear in [the native receipt](receipts/primitive-completion-angle.json). The analytic conditional convergence claims above use the written proofs.

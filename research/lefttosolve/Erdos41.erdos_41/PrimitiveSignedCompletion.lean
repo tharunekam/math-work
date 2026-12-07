@@ -72,6 +72,22 @@ theorem after_fixing {h : Nat} {S : Nat → Prop} (bh : BH h S)
   simp only [List.sum_append, Int.natCast_add] at eq
   omega
 
+theorem canonical {h : Nat} {S : Nat → Prop} (bh : BH h S)
+    (fixedPos fixedNeg p n u v : List Nat)
+    (hp : Proper p n) (hu : Proper u v)
+    (sp : On S p) (sn : On S n) (su : On S u) (sv : On S v)
+    (arity : p.length + n.length = h) (pos : p.length = u.length)
+    (neg : n.length = v.length)
+    (eq : ((fixedPos ++ p).sum : Int) - (fixedNeg ++ n).sum =
+          ((fixedPos ++ u).sum : Int) - (fixedNeg ++ v).sum)
+    (op : p.Pairwise (· ≤ ·)) (onu : n.Pairwise (· ≤ ·))
+    (ou : u.Pairwise (· ≤ ·)) (ov : v.Pairwise (· ≤ ·)) :
+    p = u ∧ n = v := by
+  obtain ⟨pp, nn⟩ := after_fixing bh fixedPos fixedNeg p n u v hp hu sp sn su sv arity pos neg eq
+  exact ⟨List.Perm.eq_of_pairwise (fun _ _ _ _ => Nat.le_antisymm) op ou pp,
+    List.Perm.eq_of_pairwise (fun _ _ _ _ => Nat.le_antisymm) onu ov nn⟩
+
+#print axioms canonical
 #print axioms split
 #print axioms unique
 #print axioms after_fixing
