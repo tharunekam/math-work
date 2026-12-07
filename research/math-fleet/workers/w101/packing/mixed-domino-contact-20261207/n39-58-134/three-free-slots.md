@@ -1,0 +1,7 @@
+# Three freely moving oblongs in the N=39 complement
+
+Retain the explicit 58-square at prefix 39 and its complementary 25 labels. In the 135-square reference placement, choose any three labels. Fix the relative order of the other 22 in both coordinate orders. Allow all positions of the three selected labels in both orders. Every label can rotate and the distances between all rectangles are free.
+
+None of the 2,300 selections permits the 134-square. Exactly 340 of the 22-rectangle restrictions fit. Inserting the largest selected label at all 529 pairs of positions for each surviving restriction gives 390 feasible 23-rectangle states. Inserting the next label in each of 576 pairs of slots yields 224,640 tests, all infeasible. Deleting rectangles from a feasible packing preserves the relative orders and its bounding box, so the remaining insertion has no feasible branch.
+
+For each partially assigned orientation the checker computes the longest horizontal and vertical precedence paths. When a rotated path exceeds 134, at least one undecided orientation on that path must change. The recursion tests disjoint cases for which such orientation changes first. An initial combined bound gives every rectangle its shorter side in both directions, which can discard only infeasible branches. Six positive controls delete and reinsert three tiles in known 58-squares and recheck each cell of the recovered square. Run `node check-three-free-slots.mjs` to reproduce the counts. The arbitrary-order complement remains open.
