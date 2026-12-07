@@ -1,0 +1,44 @@
+name: Kernel-check the complete cutoff-149 phase 0-0-2
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-kernel149-002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite149/
+            /research/math-fleet/workers/w843/finite-next/WeightedCover.lean
+            /research/math-fleet/workers/w843/finite-next/Transport.lean
+            /research/math-fleet/workers/w843/finite-next/check.py
+            /research/math-fleet/workers/w843/finite139/plan-seven.mjs
+      - name: Restore the pinned original Linux Lean binary
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Recompute the integer proofs and check all ordinary Lean modules
+        run: |
+          node research/math-fleet/workers/w843/finite149/replay.mjs
+          node research/math-fleet/workers/w843/finite149/affine-six/plan-thirteen.mjs research/math-fleet/workers/w843/finite149/plan-eleven.json "$RUNNER_TEMP/plan-thirteen.json"
+          echo "ef7116c4294239277f6dfaff56ce78a52288eb164c489e4d87245c838d71c4fe  $RUNNER_TEMP/plan-thirteen.json" | sha256sum --check
+          python3 -I research/math-fleet/workers/w843/finite149/kernel/run.py result input-002.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-cutoff149-002-${{ github.sha }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30

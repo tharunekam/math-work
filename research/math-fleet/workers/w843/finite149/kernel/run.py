@@ -1,4 +1,4 @@
-"""Regenerate and verify the exact 149-cutoff first phase with the original kernel checker."""
+"""Regenerate and verify one pinned 149-cutoff phase with the original kernel checker."""
 from hashlib import sha1, sha256
 import json
 from pathlib import Path
@@ -15,10 +15,12 @@ def main():
     here = Path(__file__).resolve().parent
     targets = here.parent.parent
     out = Path(sys.argv[1]).resolve()
-    model = json.loads((here / "input.json").read_bytes())
+    contract = sys.argv[2] if len(sys.argv) == 3 else "input.json"
+    model = json.loads((here / contract).read_bytes())
     out.mkdir(parents=True, exist_ok=True)
     src = out / "sources"
-    subprocess.run(["node", str(here / "export-phase.mjs"), str(src)], check=True)
+    subprocess.run(["node", str(here / "export-phase.mjs"), str(src),
+                    ",".join(map(str,model["phase"]))], check=True)
     audit = json.loads((src / "audit.json").read_bytes())
     for name, record in model["files"].items():
         raw = (src / (name + ".lean")).read_bytes()
