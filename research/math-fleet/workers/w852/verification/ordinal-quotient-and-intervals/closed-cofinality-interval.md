@@ -1,0 +1,128 @@
+# Reflection at the cofinality endpoint
+
+If κ is additively principal and has infinite cofinality, the entire closed interval from κ to κ·ord(cof κ) reflects positivity to κ. At the endpoint there can be no single bound on all row sections, but every prefix of the indexing initial ordinal, including its last index, still has cardinality below the cofinality. The predecessor bounds force the independent set to have total type at most κ if every row is short. A full independent set in the repeated graph contradicts this bound. All three new declarations and their new dependencies passed the auxiliary checker. The eight stable-toolchain deprecations in the output belong to the pre-existing donor source. The exact native workflow is configured independently.
+
+```text
+
+  - generic "mathlib-stable.lean:1024:0   ":
+    - text: mathlib-stable.lean:1024:0
+    - generic "Updating ...": 
+    - generic "Pin state to top": 
+    - generic "Pause state": 
+  - generic: 
+  - text:  No info found.
+  - generic "All Messages (  8  3)  " [active]:
+    - text: All Messages (
+    - generic: 
+    - text: "8"
+    - generic: 
+    - text: 3)
+    - generic "Sort by message location": 
+    - generic "Pause 'All Messages'": 
+  - generic "mathlib-stable.lean:1023:0 ":
+    - text: mathlib-stable.lean:1023:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.at_principal_of_at_cofinality_closed_interval' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:1022:0 ":
+    - text: mathlib-stable.lean:1022:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.at_principal_of_at_cofinality_product' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:1021:0 ":
+    - text: mathlib-stable.lean:1021:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.mk_Iic_initial_lt' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:89:50 ":
+    - text: mathlib-stable.lean:89:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:89:38 ":
+    - text: mathlib-stable.lean:89:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:85:50 ":
+    - text: mathlib-stable.lean:85:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:85:38 ":
+    - text: mathlib-stable.lean:85:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:80:50 ":
+    - text: mathlib-stable.lean:80:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:80:38 ":
+    - text: mathlib-stable.lean:80:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:50 ":
+    - text: mathlib-stable.lean:74:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:38 ":
+    - text: mathlib-stable.lean:74:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - button "Restart File":
+    - generic: Restart File
+- alert
+- alert
+```
