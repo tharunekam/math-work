@@ -4,6 +4,8 @@ import Fibre21Scores
 
 namespace Erdos142Interval90.FourteenPrefixes
 open FourTermInterval FourTermInterval.Extrema FourTermInterval.AvailabilityCatalogue
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
 
 def prefixes : List Nat := [6003255,6003259,7033703,7220461,7452855,7461431,
   7562603,7576119,7744743,7744749,7744967,7769799]
@@ -25,13 +27,13 @@ private theorem evens_free {s : Nat → Bool} (free : Free s 90) : Free (evens s
     exact h₃
 
 private theorem catalogue :
-    classify Fibre21.Checked.shortScore prefixes.contains Fibre21.Checked.Front.rows
+    FourTermInterval.AvailabilityCatalogue.classify Fibre21.Checked.shortScore prefixes.contains Fibre21.Checked.Front.rows
       23 0 0 0 0 14 = true := by decide +kernel
 
 theorem covered {s : Nat → Bool} (free : Free s 90) (size : count (evens s) 0 23 = 14) :
     prefix s ∈ prefixes := by
   have valid := evens_free free
-  have result := complete Fibre21.Checked.Front.rows valid (Fibre21.Checked.short_valid _ valid)
+  have result := FourTermInterval.AvailabilityCatalogue.complete Fibre21.Checked.Front.rows valid (Fibre21.Checked.short_valid _ valid)
     23 0 0 0 0 14 (by decide) (by simp) (by simp) size.symm catalogue
   exact List.contains_iff_mem.mp (by simpa only [prefix,Nat.pow_zero,Nat.one_mul,Nat.zero_add] using result)
 
@@ -67,8 +69,9 @@ theorem exact_prefixes (key : Nat) : key ∈ prefixes ↔
     ∃ s : Nat → Bool, Free s 90 ∧ count (evens s) 0 23 = 14 ∧ prefix s = key := by
   constructor
   · intro member
-    have facts := Bool.and_eq_true_iff.mp (List.all_eq_true.mp valid_list key member)
-    exact ⟨(spread key 23).testBit, PackedFree.sound 90 _ facts.1, of_decide_eq_true facts.2⟩
+    have facts := List.all_eq_true.mp valid_list key member
+    simp only [good, Bool.and_eq_true, decide_eq_true_eq] at facts
+    exact ⟨(spread key 23).testBit, PackedFree.sound 90 _ facts.1, facts.2⟩
   · rintro ⟨s,free,size,rfl⟩
     exact covered free size
 
