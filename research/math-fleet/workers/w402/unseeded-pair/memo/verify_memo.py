@@ -1,7 +1,8 @@
 """Verify a finite graph certificate with explicit postorder references to earlier boards."""
 from pathlib import Path
 import hashlib,json,sys,time
-from physical_replay import Replay
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'sixteen-at-leaves'))
+from replay import Replay
 
 def unpack(data):
     it=iter(data)

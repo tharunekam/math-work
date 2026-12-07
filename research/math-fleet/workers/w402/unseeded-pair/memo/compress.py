@@ -3,7 +3,10 @@
 The original physical replay still visits every input node. Only subtrees with
 an explicit two-mark-preserving permutation can be omitted from the output.
 """
-from physical_replay import Replay,indices
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'sixteen-at-leaves'))
+from replay import Replay,indices
 import hashlib,json
 
 MASK=(1<<32)-1
