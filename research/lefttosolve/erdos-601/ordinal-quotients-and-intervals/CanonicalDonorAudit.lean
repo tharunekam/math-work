@@ -12,3 +12,4 @@ import CanonicalEHM
 #print axioms OMA.Erdos601EHM.exists_orderIso_toType
 #print axioms OMA.Erdos601EHM.countable_toType_of_lt_omega1
 #print axioms OMA.Erdos601EHM.typeLT_sdiff_of_lt_omega0_opow
+#print axioms OMA.Erdos601EHM.omega0_opow_biUnion_finset_lt
