@@ -1,0 +1,9 @@
+# Budget-seventeen eight-defect hereditary screen
+
+The exact native orbit extension from the recovered 23,967 seven-defect representatives completed. For each extension the code requires every seven-subset to be in the predecessor orbit union. Every potentially feasible eight-defect mask is covered by this enumeration up to the projective action. Branching, dominance, top-gain and disjoint-support packing are inherited from eight-budget16.cpp. Resource-limited cases are retained, never treated as exclusions.
+
+The screen enumerated 116,215 eight-defect orbits, 634,013,406 labels. It excluded 25 orbits (113,958 labels), and retained 47 feasible relaxation cases and 116,143 unknown cases, for 116,190 classes and 633,899,448 labels. This is only a necessary condition at budget seventeen, not a twelve-defect exclusion.
+
+Compiler g++ (Debian 14.2.0-19) 14.2.0, command g++ -O3 -march=native -std=c++17 eight-budget17.cpp -o eight-budget17; actual compile exit 0. Completed command timeout 300 ./eight-budget17 17 100 seven17-low.stdout; actual execution exit 0. Compile stdout and stderr and execution stderr are empty (SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855). The preceding 70-second attempt was interrupted and is not evidence. The completed source blob e4dd015b2d7e582cd05333070708a8b815d1a1cd was read back from commit 495191aed57988d1a02277ae5154fabced32962c; source SHA256 8574dbba2a9c738d2dcc2f19ffae5630f783ecd356fd93117ad7abfd98d7f317. Full completed stdout: 116,191 lines, 6,300,645 bytes, Git blob 7e9936c3c65b1065e4e15d1065dff9b5b9945c47, SHA256 20a5f564ba910722fcf07a6afec7c733bed8d2a429c727d92263d8a6f751a07a. Full streams remain in the local execution archive; final stdout line is committed verbatim.
+
+The new FiveCoverPGHereditary module proves the underlying residual-row and budget-transfer implications for arbitrary finite families. It is not yet kernel-checked and does not certify the native roster itself.
