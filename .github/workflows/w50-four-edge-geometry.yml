@@ -1,0 +1,55 @@
+name: Twelve-site four-edge obstructions and circle algebra
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-four-edge-geometry.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/four-edges/lean/*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CircleOutlier.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-four-edges.py'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/four-edges/lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load the upstream Lean and Mathlib revisions
+        working-directory: formal
+        run: |
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the exact source and axiom reports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../receipts
+          lake env python3 -u "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-four-edges.py" ../evidence ../four-build | tee ../receipts/four-edges.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: four-edge-stock-receipt
+          path: receipts/
