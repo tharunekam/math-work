@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w48-collision-prefixes.yml
       - research/lefttosolve/Erdos41.erdos_41/LinearCollisionPruning.lean
+      - research/lefttosolve/Erdos41.erdos_41/AperiodicBasisTags.lean
+      - research/lefttosolve/Erdos41.erdos_41/verify_aperiodic_basis_tags.js
       - research/lefttosolve/Erdos41.erdos_41/LinearCollisionQuota.lean
       - research/lefttosolve/Erdos41.erdos_41/ConditionalCollisionSelection.lean
       - research/lefttosolve/Erdos41.erdos_41/derandomize_collision_prefixes.js
@@ -26,6 +28,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/lefttosolve/Erdos41.erdos_41/LinearCollisionPruning.lean
+            /research/lefttosolve/Erdos41.erdos_41/AperiodicBasisTags.lean
+            /research/lefttosolve/Erdos41.erdos_41/verify_aperiodic_basis_tags.js
             /research/lefttosolve/Erdos41.erdos_41/LinearCollisionQuota.lean
             /research/lefttosolve/Erdos41.erdos_41/ConditionalCollisionSelection.lean
             /research/lefttosolve/Erdos41.erdos_41/derandomize_collision_prefixes.js
@@ -37,6 +41,7 @@ jobs:
         working-directory: research/lefttosolve/Erdos41.erdos_41
         run: |
           set -euo pipefail
+          node verify_aperiodic_basis_tags.js
           node verify_linear_collision_density.js
           node verify_conditional_collision_selection.js
       - name: Check the deterministic Lean deductions
@@ -49,7 +54,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
           checker=$("$HOME/.elan/bin/elan" which lean)
           cd research/lefttosolve/Erdos41.erdos_41
-          python3 check_frontier_modules.py LinearCollisionQuota ConditionalCollisionSelection \
+          python3 check_frontier_modules.py LinearCollisionQuota ConditionalCollisionSelection AperiodicBasisTags \
             --lean "$checker" --memory 1600 --build-dir "$RUNNER_TEMP/collision-prefixes" \
             | tee "$RUNNER_TEMP/collision-prefixes.jsonl"
       - name: Keep source hashes, compiler output and exit codes
