@@ -1,0 +1,108 @@
+name: W101 standalone N39 mixed 58 and 134 packing
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: [.github/workflows/w101-n39-mixed58.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w101-n39-mixed58-original
+  cancel-in-progress: false
+jobs:
+  search_and_verify:
+    if: startsWith(github.event.head_commit.message, '[w101-n39-mixed58]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    env:
+      BASE: a2a5bd1fa593a85c3db98541335c82088ba99a1c
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE_COMMIT: f29ea69423ad4f6ade9c59f0d7d0d875317f5d4b
+      ELAN_HOME: ${{ github.workspace }}/elan
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      OMA_FC: ${{ github.workspace }}/formal
+      CHECK_MEM: 6G
+    steps:
+      - name: Read the coordinate witness, solver, and certificate generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/
+            /research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/mixed-anchors-16.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/sequence-pair/fit38.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/verify-coordinates.mjs
+            /research/math-fleet/workers/w101/packing/paired-dominoes/emit-two-squares.mjs
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Verify pinned inputs and solve the unrestricted square
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C work rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/case.json)" = 3637b75a5ad446fcd0412d942d9ddaa542aaf585
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/search.py)" = 000a7e4af50b7341d8f76b6a244e3a362bc9c1c8
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/Anchor58.lean)" = 1b707afc8e75a48165a92e8aac1a62b49429bbf5
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/render.mjs)" = 90af1bea91ed5f09ae5faf3d7c23be1868c61518
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/verify-native.sh)" = fdeb7d943c82725108017001eab762c334dbf940
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/mixed-anchors-16.json)" = a9705d030191e3ce723e3d8c353cb5dac20792cd
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/sequence-pair/fit38.py)" = 76ce5276ccabd8db6f28be27d07f73b1232d31bb
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/paired-dominoes/emit-two-squares.mjs)" = 6d29357175069c7215f48cfd7b722e1b6285971c
+          test "$(git hash-object work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/verify-coordinates.mjs)" = 065159b49f5bb7509b9dc95441682e4f05698d17
+          python3 -m venv "$RUNNER_TEMP/packing"
+          "$RUNNER_TEMP/packing/bin/pip" install --disable-pip-version-check ortools==9.14.6206
+          "$RUNNER_TEMP/packing/bin/python" work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/search.py work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/sequence-pair/fit38.py work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/mixed-anchors-16.json results | tee results/cp-sat.log
+      - name: Preserve original solver outcome before native verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-n39-mixed58-cpsat-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+      - name: Read the pinned canonical statement and original stock checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: canonical
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+      - name: Read the original Formal Conjectures toolchain lock
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: ${{ env.FCPIN }}
+          persist-credentials: false
+      - name: Install signed Lean and exact source cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd formal
+          test "$(git rev-parse HEAD)" = "$FCPIN"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+      - name: Check the fixed anchor and original H2 if witnessed
+        run: bash work/research/math-fleet/workers/w101/packing/mixed-domino-contact-20261207/n39-58-134/verify-native.sh
+      - name: Preserve independent Lean and canonical results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-n39-mixed58-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
