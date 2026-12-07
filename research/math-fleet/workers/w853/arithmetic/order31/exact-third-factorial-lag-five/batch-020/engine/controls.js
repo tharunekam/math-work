@@ -1,0 +1,1 @@
+'use strict';const B='./base/stock',f=require(B+'/loader')(require(B+'/stock-inputs.json')).get('sparse-inner-minors').minorWithOmissions;console.log(JSON.stringify(require('./checks')(require('./triple'),require('./configs'),f)));

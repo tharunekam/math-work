@@ -1,0 +1,5 @@
+# Third factorial mark at lag five and the 4↔5 comparison
+
+The 340 orbit representatives of all ordered pairs of lag-five directed edges are split into seventeen batches. The original rank-two transfer deletes the two fixed edges and contracts each possible third lag-five edge. The pair numerator recovers the independently known second moment. The exact triple numerator is in exact.json.
+
+For the adjacent transposition let i,j denote the lag-four and lag-five occupancies. The likelihood is (5/4)^(i−j). With (u)_m the falling factorial, an integer polynomial underneath 3000 times this likelihood on every one of the 528 pairs i+j≤31 has coefficients 3000,750,−600,75,−150,60,−4 on 1,i,j,(i)₂,ij,(j)₂,(j)₃. The verifier checks each rational inequality by cross multiplication and evaluates the resulting expectation using the original moments, including the new triple. The permanent gain is at least 761794410/10^12 relative to natural. Run `node run.js` to recheck the original receipts, partition, and exact comparison. Run `node run.js --full-inputs` to reconstruct all 340 three-deletion families and the 1,420 small-order controls.
