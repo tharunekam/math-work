@@ -1,0 +1,134 @@
+name: W9061570 228 original R2 finite compositeness certificates
+on:
+  push:
+    branches: [research/math-fleet/w9061570]
+    paths:
+      - '.github/workflows/w9061570-r2-finite.yml'
+      - 'research/math-fleet/workers/w9061570/research/r2/finite/**'
+concurrency:
+  group: w9061570-r2-finite
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061570/research
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02c9709418dd6314a22d80e08bb408ea7f0e197a
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/OeisA67599.conjecture.R2.lean
+      - name: Check the original 228 quotient factors independently
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          src="$GITHUB_WORKSPACE/worker/research/math-fleet/workers/w9061570/research/r2/finite"
+          python3 "$src/verify.py" "$src/rows.json" | tee result/original-factors.stdout
+      - name: Install exact Lean and pinned Mathlib artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          src=worker/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $src" | sha256sum -c
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C formal rev-parse HEAD:FormalConjectures/OEIS/67599.lean)" = 580394f0b1dfc5765a4eb2a1d4fa0bae9acdb5a9
+          bash "$src" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/OEIS/67599.lean > ../result/dependency.log 2>&1
+      - name: Compile both unchanged canonical prerequisite reductions
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git -C ../upstream rev-parse HEAD)" = 02c9709418dd6314a22d80e08bb408ea7f0e197a
+          mkdir -p OMAReductions .lake/build/lib/lean/OMAReductions
+          for r in R2; do
+            source="../upstream/reductions/OeisA67599.conjecture.$r.lean"
+            module="OMAReductions/R_OeisA67599_conjecture_$r"
+            case "$r" in
+              R1) expected=f80bee2613ed317ab488834e21e801543d10519a ;;
+              R2) expected=285e2249c67b7535ff83280069fc2bfc28549ebb ;;
+            esac
+            test "$(git hash-object "$source")" = "$expected"
+            cp "$source" "$module.lean"
+            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" > "../result/canonical-$r.log" 2>&1
+          done
+      - name: Compile exact helper source and audit axiom closures
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          dir=../worker/research/math-fleet/workers/w9061570/research
+          for mod in NumeralDivisor FinitePrimeRestriction; do
+            src="$dir/r2/finite/$mod.lean"
+            case "$mod" in
+              NumeralDivisor)
+                decls='residue_correct sound' ;;
+              FinitePrimeRestriction)
+                decls='all_checked finite_cover prime_index registered_restriction' ;;
+            esac
+            cp "$src" "$mod.lean"
+            git hash-object "$mod.lean" > "../result/$mod.source-git"
+            for decl in $decls; do
+              printf '\n#print axioms W9061570.FiniteR2.%s\n' "$decl" >> "$mod.lean"
+            done
+            echo "lake env lean -DautoImplicit=false -o $mod.olean $mod.lean" > "../result/$mod.command"
+            set +e
+            lake env lean -DautoImplicit=false -o "$mod.olean" "$mod.lean" > "../result/$mod.stdout" 2>&1
+            status=$?
+            set -e
+            echo "$status" > "../result/$mod.exit"
+            cat "../result/$mod.stdout"
+            test "$status" -eq 0
+            mkdir -p .lake/build/lib/lean
+            cp "$mod.olean" .lake/build/lib/lean/
+            if grep -E 'sorryAx|: (error|warning):' "../result/$mod.stdout"; then exit 1; fi
+            python3 - "$mod" $decls <<'PY'
+          import pathlib, re, sys
+          name, *names = sys.argv[1:]
+          raw = pathlib.Path(f"../result/{name}.stdout").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for decl in names:
+              fullname = "W9061570.FiniteR2." + decl
+              s = re.search(r"'" + re.escape(fullname) + r"' depends on axioms: \[([^\]]*)\]", raw)
+              if s is None:
+                  assert f"'{fullname}' does not depend on any axioms" in raw
+              else:
+                  assert {v.strip() for v in s.group(1).split(",")} <= allowed
+          PY
+          done
+          echo "$GITHUB_SHA" > ../result/worker-commit
+      - name: Archive checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061570-r2-finite-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
