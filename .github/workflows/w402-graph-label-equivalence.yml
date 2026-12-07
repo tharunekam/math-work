@@ -1,0 +1,82 @@
+name: Check the seven packed graph label equivalences and three concrete boundary calculations
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-graph-label-equivalence.yml'
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 1252c0cc257766f02041c445ec7cf5336853a6d1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/parallel-labels/semantic/
+            /research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/parallel-labels/candidate.lean
+            /research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1634.json
+            /research/math-fleet/workers/w402/protected/replay-heartbeat.py
+            /research/math-fleet/workers/w402/publication/signature-replay/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: planner
+          ref: 23b4d279e3bf5c775627edbe2d9a8d38392e9ae3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: packets
+          ref: c4a15b77dfdc77ed4e3078a04c11c80855c7edde
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/publication/recovery-47759615804/w402.raw
+            /research/math-fleet/workers/w843/publication/recovery-47759615804/w241-w141.raw
+      - name: Check the two original signed manifest bodies independently with OpenSSH and RSA
+        env:
+          EXPECTED_KEY: 04f679b52843a8c5bd2ef2d6cf4216f39d4a6f4a2fde339d53c24587912df8c7
+        run: |
+          set -euo pipefail
+          mkdir -p result/signatures
+          for packet in w402 w241-w141; do
+            raw="packets/research/math-fleet/workers/w843/publication/recovery-47759615804/$packet.raw"
+            sha256sum "$raw" > "result/signatures/$packet.sha256"
+            python3 -I evidence/research/math-fleet/workers/w402/publication/signature-replay/verify-signed-packet.py "$raw" "$EXPECTED_KEY" > "result/signatures/$packet.openssh.json"
+            node evidence/research/math-fleet/workers/w402/publication/signature-replay/verify-wire.mjs "$EXPECTED_KEY" "$raw" > "result/signatures/$packet.rsa.json"
+          done
+      - name: Compare the guarded heartbeat to the original fleet planner bytes
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py evidence/research/math-fleet/workers/w402/protected/guarded-heartbeat-20261207T1634.json planner/tools/agent_claims.py result/heartbeat
+      - name: Verify and unpack stock Lean 4.33.1
+        if: ${{ !cancelled() }}
+        id: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          curl -fsSL --retry 2 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o lean.tar.zst
+          printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' lean.tar.zst | sha256sum --check
+          test "$(wc -c < lean.tar.zst)" -eq 570405234
+          tar --zstd --exclude='*.a' --exclude='*.ilean' --exclude='*/src/*' -xf lean.tar.zst
+          "$PWD/lean-4.33.1-linux/bin/lean" --version | tee result/lean-version.txt
+          echo "W402_LEAN=$PWD/lean-4.33.1-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Reconstruct the exact computational declarations and run the pinned Lean kernel
+        if: ${{ !cancelled() && steps.lean.outcome == 'success' }}
+        run: python3 -I evidence/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/parallel-labels/semantic/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-label-equivalence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
