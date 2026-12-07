@@ -8,6 +8,8 @@ satisfies $\Delta\ll_{h,d,\epsilon} D^{m+\epsilon}$ for every $\epsilon>0$. In p
 
 The integer $\Delta$ is the index in $\mathbb Z^d$ of the affine difference lattice of $(x,x^2,\ldots,x^d)$ on $A$. The standard determinant-divisor description of the index of a full-rank integer matrix gives this: subtract the row of one chart point from all the others and apply the Vandermonde determinant formula. The gcd over determinants using a fixed base equals the gcd over all $(d+1)$-site determinants by multilinearity.
 
+The [sharp density bound](SharpPhysicalMomentLatticeIndex.md) removes the loss in the exponent and gives a stronger bound on long primitive rows.
+
 ## Simultaneous prime powers
 
 For each $p^e\parallel\Delta$, set $t_p=\lceil e/m\rceil$. The set $A$ occupies at most $d$ residues modulo $p^{t_p}$. Otherwise choose $d+1$ sites distinct modulo that prime power. Every pair difference has valuation at most $t_p-1$, so the Vandermonde product has valuation at most $m(t_p-1)<e$. Consequently, modulo $Q=\prod_{p\mid\Delta}p^{t_p}\ge\Delta^{1/m}$, at most $R=d^{\omega(\Delta)}$ residue classes are occupied.
