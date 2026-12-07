@@ -129,7 +129,7 @@ function transportLocalMatrices(I) {
   })
 }
 // Intersect domains using the 55 group-pair parities and all eleven physical local tables.
-function countPhysicalPalettes(P, G, start, limit, I, S, U) {
+function countPhysicalPalettes(P, G, start, limit, I, S, U, direct) {
   const { B, T } = P,
     K = 85,
     all = [-1, -1, (1 << 21) - 1],
@@ -166,6 +166,13 @@ function countPhysicalPalettes(P, G, start, limit, I, S, U) {
         map = h[b].t
       for (let i = 0; i < K; i++) if (map[i] < root[1]) d[3 * b + (i >>> 5)] &= ~(1 << i % 32)
     }
+  const rawMatrices = direct ? Array.from({ length: 11 }, (_, i) =>
+    B.flatMap((row, b) => {
+      const k = row.indexOf(i)
+      if (k < 0) return []
+      return [{ b, words: T.map(t => row.reduce((mask, j, h) =>
+        t[k] === t[h] ? mask : mask | (1 << j), 0)) }]
+    })) : []
   const hit = []
   let nodes = 0,
     complete = 0,
@@ -226,9 +233,24 @@ function countPhysicalPalettes(P, G, start, limit, I, S, U) {
         min = N
       }
     }
-    var changed = false
+    let changed = false
     for (let j = 0; j < 11; j++) {
       if ((checked >> j) & 1) continue
+      if (direct) {
+        const rows = rawMatrices[j]
+        if (rows.some(row => values[row.b] < 0)) continue
+        const span = [0]
+        for (const row of rows) {
+          const mask = row.words[values[row.b]], length = span.length
+          for (let i = 0; i < length; i++) {
+            const word = span[i] ^ mask
+            if (word && !(word & (word - 1))) return
+            span.push(word)
+          }
+        }
+        checked |= 1 << j
+        continue
+      }
       let selected = 0,
         state = 0
       for (const t of I[j])
@@ -398,13 +420,14 @@ function ternaryDifferenceObstruction(model) {
   }
   return { d: n - rank, possible: true }
 }
+const direct = process.argv.includes('--direct')
 const P = problem(),
   aut = biplaneAut(P),
   G = paletteActions(P, aut),
-  { codes, sites } = admissibleLocalMatrices(P, aut),
+  { codes, sites } = direct ? { codes: [], sites: [] } : admissibleLocalMatrices(P, aut),
   I = transportLocalMatrices(sites),
   allowed = new Set(codes),
-  U = partialMatrixTables(codes),
+  U = direct ? [] : partialMatrixTables(codes),
   roots = []
 const stab = G.filter((h) => h[0].b === 0),
   orbitSeen = new Set(),
@@ -417,7 +440,7 @@ for (let x = 0; x < 85; x++)
 assert.deepEqual(representatives, [0, 1, 5, 14, 19])
 const classes = new Map()
 for (const v of representatives) {
-  const z = countPhysicalPalettes(P, G, [[0, v]], 50000000, I, allowed, U)
+  const z = countPhysicalPalettes(P, G, [[0, v]], 50000000, I, allowed, U, direct)
   assert(!z.stop)
   roots.push({ v, nodes: z.nodes, passing: z.complete })
   for (const t of z.hit) {
@@ -471,3 +494,4 @@ assert.equal(
   5632,
 )
 console.log(JSON.stringify({ unlabelled: classes.size, roots, tested }, null, 2))
+
