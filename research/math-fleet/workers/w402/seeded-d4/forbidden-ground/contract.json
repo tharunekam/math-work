@@ -1,0 +1,377 @@
+{
+  "source_modules": [
+    {
+      "name": "EndpointCapacity",
+      "path": "physical-replay/EndpointCapacity.lean",
+      "sha256": "87a7ee01bf947b1b3757e5fcf72c0720e809257c9f69d30b41be5eba72ec9c0b",
+      "bytes": 9191
+    },
+    {
+      "name": "EndpointRows",
+      "path": "physical-replay/EndpointRows.lean",
+      "sha256": "0c90ca6fd9cd5e2a61214fe7da86bac8c40390df19371f1a26c12593401a3abb",
+      "bytes": 4541
+    },
+    {
+      "name": "EndpointSaturation",
+      "path": "physical-replay/EndpointSaturation.lean",
+      "sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
+      "bytes": 4281
+    },
+    {
+      "name": "EndpointInstantiation",
+      "path": "physical-replay/EndpointInstantiation.lean",
+      "sha256": "965e5e15f4100076f676d9ec504ba409f93d817e096a0d4e216c87855a2ebafd",
+      "bytes": 8799
+    },
+    {
+      "name": "PrunedBundles",
+      "path": "unseeded-pair/memo/masked/PrunedBundles.lean",
+      "sha256": "70f36f0e0a7c103f72ffea25d2dd1db3d1f51a15b1895460653a282c00ce0209",
+      "bytes": 9554
+    },
+    {
+      "name": "GuardedBundles",
+      "path": "unseeded-pair/memo/masked/GuardedBundles.lean",
+      "sha256": "c533b117f1c08ae829ecec38e33a94fb888d19ce513349c8905a8e1ba6d596ab",
+      "bytes": 8041
+    },
+    {
+      "name": "ConcreteMemo",
+      "path": "unseeded-pair/memo/masked/ConcreteMemo.lean",
+      "sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "bytes": 9006
+    },
+    {
+      "name": "OrientedMemo",
+      "path": "unseeded-pair/memo/masked/OrientedMemo.lean",
+      "sha256": "cd9f078049610f2514527fb5694be3746c288ce49f4c8ab60e0c380594dd977d",
+      "bytes": 9123
+    },
+    {
+      "name": "Seed2139",
+      "path": "seeded-d4/forbidden/Seed2139.lean",
+      "bytes": 1885,
+      "sha256": "684772af5346bbf7b90d79fe0dbce14f3df9142816f5e077be0eed66d7172e92"
+    }
+  ],
+  "groups": [
+    {
+      "namespace": "W402.EndpointCapacity",
+      "opens": [],
+      "defs": [
+        [
+          "EndpointCapacity",
+          "flagCount"
+        ],
+        [
+          "EndpointRows",
+          "namedNeighbors"
+        ],
+        [
+          "EndpointSaturation",
+          "visibleDegree"
+        ],
+        [
+          "EndpointSaturation",
+          "highOrMarked"
+        ],
+        [
+          "EndpointSaturation",
+          "saturatedAt"
+        ]
+      ]
+    },
+    {
+      "namespace": "W402.GrowthProgram",
+      "opens": [
+        "NeighborBundles W402.EndpointCapacity W402.EndpointMasks"
+      ],
+      "defs": [
+        [
+          "EndpointInstantiation",
+          "matrixRow"
+        ],
+        [
+          "PrunedBundles",
+          "initialLabels"
+        ],
+        [
+          "PrunedBundles",
+          "initialMask"
+        ],
+        [
+          "PrunedBundles",
+          "namedRowBits"
+        ],
+        [
+          "PrunedBundles",
+          "prunedLabels"
+        ],
+        [
+          "GuardedBundles",
+          "pastRows"
+        ],
+        [
+          "GuardedBundles",
+          "guardNamed"
+        ],
+        [
+          "GuardedBundles",
+          "guardedChildren"
+        ],
+        [
+          "GuardedBundles",
+          "marksReady"
+        ]
+      ]
+    },
+    {
+      "namespace": "W402.ConcreteMemo",
+      "opens": [
+        "W402.GrowthProgram W402.MemoProof W402.PackedMemo"
+      ],
+      "defs": [
+        [
+          "ConcreteMemo",
+          "highPair"
+        ],
+        [
+          "ConcreteMemo",
+          "deficient"
+        ],
+        [
+          "ConcreteMemo",
+          "splitAt"
+        ],
+        [
+          "ConcreteMemo",
+          "branch"
+        ],
+        [
+          "ConcreteMemo",
+          "decode"
+        ],
+        [
+          "ConcreteMemo",
+          "program"
+        ]
+      ]
+    },
+    {
+      "namespace": "W402.OrientedMemo",
+      "opens": [
+        "W402.GrowthProgram W402.MemoProof W402.PackedMemo",
+        "W402.ConcreteMemo (branch)"
+      ],
+      "defs": [
+        [
+          "OrientedMemo",
+          "readReference"
+        ],
+        [
+          "OrientedMemo",
+          "orientedDecode"
+        ],
+        [
+          "OrientedMemo",
+          "orientedProgram"
+        ]
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "module": "EndpointCapacity",
+      "name": "flagCount",
+      "namespace": "W402.EndpointCapacity",
+      "source_sha256": "87a7ee01bf947b1b3757e5fcf72c0720e809257c9f69d30b41be5eba72ec9c0b",
+      "definition_sha256": "339f7e64273339a69c50fc8b361df46ec204b9c271611c0a272723e52df86759",
+      "bytes": 124
+    },
+    {
+      "module": "EndpointRows",
+      "name": "namedNeighbors",
+      "namespace": "W402.EndpointCapacity",
+      "source_sha256": "0c90ca6fd9cd5e2a61214fe7da86bac8c40390df19371f1a26c12593401a3abb",
+      "definition_sha256": "2fad9a91aaf0c5ac46eb6763a59ceeee3f9b7968332c8519f73e5597b52b79fc",
+      "bytes": 161
+    },
+    {
+      "module": "EndpointSaturation",
+      "name": "visibleDegree",
+      "namespace": "W402.EndpointCapacity",
+      "source_sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
+      "definition_sha256": "0f642574fec8abe974edc7d051c556d93e38c48d0a560244588a46463025a5ab",
+      "bytes": 114
+    },
+    {
+      "module": "EndpointSaturation",
+      "name": "highOrMarked",
+      "namespace": "W402.EndpointCapacity",
+      "source_sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
+      "definition_sha256": "8b75e95363ffd296e34d6f593b037b1944ab781acf021f383ddf23c63b7fccf4",
+      "bytes": 158
+    },
+    {
+      "module": "EndpointSaturation",
+      "name": "saturatedAt",
+      "namespace": "W402.EndpointCapacity",
+      "source_sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
+      "definition_sha256": "070ef66af08d112542cab189da2cd078781f0d776ffc8c3ce462e9f8beb0416f",
+      "bytes": 287
+    },
+    {
+      "module": "EndpointInstantiation",
+      "name": "matrixRow",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "965e5e15f4100076f676d9ec504ba409f93d817e096a0d4e216c87855a2ebafd",
+      "definition_sha256": "cda1cf5c0ba27210dc1eec7b2993c07b2a2176c0e4acd77def9337776bea1c4a",
+      "bytes": 63
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "initialLabels",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "70f36f0e0a7c103f72ffea25d2dd1db3d1f51a15b1895460653a282c00ce0209",
+      "definition_sha256": "1e9061cb830c9ffd6d37c99b53e2854bb07cbbfaffcada043309cc9f0931ed38",
+      "bytes": 271
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "initialMask",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "70f36f0e0a7c103f72ffea25d2dd1db3d1f51a15b1895460653a282c00ce0209",
+      "definition_sha256": "96ed70520468acd5e1813913e9da7de9605cdd908d6742eb13cc71f901f533e3",
+      "bytes": 150
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "namedRowBits",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "70f36f0e0a7c103f72ffea25d2dd1db3d1f51a15b1895460653a282c00ce0209",
+      "definition_sha256": "93b1a97bb011907c4020602174d040f2449512864d30fa034cdb750edcb11f7a",
+      "bytes": 125
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "prunedLabels",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "70f36f0e0a7c103f72ffea25d2dd1db3d1f51a15b1895460653a282c00ce0209",
+      "definition_sha256": "31a944bc134f25a17ecc961eb2237abb88a8001f2bf2d09d3be0368160e4bb9a",
+      "bytes": 288
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "pastRows",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "c533b117f1c08ae829ecec38e33a94fb888d19ce513349c8905a8e1ba6d596ab",
+      "definition_sha256": "ecf20b2ad238ce388f1132d5c7407c0c429927dba3190b5f0159c1bec7409ff5",
+      "bytes": 186
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "guardNamed",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "c533b117f1c08ae829ecec38e33a94fb888d19ce513349c8905a8e1ba6d596ab",
+      "definition_sha256": "5aefdcbf7f3b2f045ed9aaac1cc04819697e98143ff25b8b5f2a84b3377afea9",
+      "bytes": 336
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "guardedChildren",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "c533b117f1c08ae829ecec38e33a94fb888d19ce513349c8905a8e1ba6d596ab",
+      "definition_sha256": "e22bd1439444505e3656cb2f2f0a6329d651f939af2ca6ca5da4eb013ca4f541",
+      "bytes": 431
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "marksReady",
+      "namespace": "W402.GrowthProgram",
+      "source_sha256": "c533b117f1c08ae829ecec38e33a94fb888d19ce513349c8905a8e1ba6d596ab",
+      "definition_sha256": "4105271db322bbfeec12029f4683c0eb25fbd7e5530816f65254f4fe11931a8b",
+      "bytes": 140
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "highPair",
+      "namespace": "W402.ConcreteMemo",
+      "source_sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "definition_sha256": "365ca2535f7bbce2ca450055fb6745fd43d484c265388cff35878ba395ded2c6",
+      "bytes": 233
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "deficient",
+      "namespace": "W402.ConcreteMemo",
+      "source_sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "definition_sha256": "ce8ed48259d600b427a3463c8c5cd0df6993a79166cece4bb6a152b624166ade",
+      "bytes": 163
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "splitAt",
+      "namespace": "W402.ConcreteMemo",
+      "source_sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "definition_sha256": "446a00f4e4ef833f9ec80e893f2ba01e4ccab97c5b33569287edde5bd9b14fa4",
+      "bytes": 272
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "branch",
+      "namespace": "W402.ConcreteMemo",
+      "source_sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "definition_sha256": "c367ae3711d988824481088d30f9d025ec0f0fe2c9b9bb309c9c49a4dc54125e",
+      "bytes": 445
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "decode",
+      "namespace": "W402.ConcreteMemo",
+      "source_sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "definition_sha256": "8bc5b1dce91783016aa6a7b0e4e41f2464215588e8e5a14d68ef6230d47ff2fc",
+      "bytes": 607
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "program",
+      "namespace": "W402.ConcreteMemo",
+      "source_sha256": "1acbd938779c046817be4b915248f1789c73b3da103039923921d79432013eca",
+      "definition_sha256": "16fbb93b5d615220c3bf2a201d5919f11258c3677d39d3beb0e4aef75cd55de0",
+      "bytes": 175
+    },
+    {
+      "module": "OrientedMemo",
+      "name": "readReference",
+      "namespace": "W402.OrientedMemo",
+      "source_sha256": "cd9f078049610f2514527fb5694be3746c288ce49f4c8ab60e0c380594dd977d",
+      "definition_sha256": "8a674ebef58466dd0c4903bd4f227a853bbec881133fd9e5dbe3d270ad4c56d6",
+      "bytes": 439
+    },
+    {
+      "module": "OrientedMemo",
+      "name": "orientedDecode",
+      "namespace": "W402.OrientedMemo",
+      "source_sha256": "cd9f078049610f2514527fb5694be3746c288ce49f4c8ab60e0c380594dd977d",
+      "definition_sha256": "9b53ebff12d2ccedcc00300bcf66d9c7ce67983b606e847a3e82af3c86741cf5",
+      "bytes": 682
+    },
+    {
+      "module": "OrientedMemo",
+      "name": "orientedProgram",
+      "namespace": "W402.OrientedMemo",
+      "source_sha256": "cd9f078049610f2514527fb5694be3746c288ce49f4c8ab60e0c380594dd977d",
+      "definition_sha256": "e373d22c8fd793ef5f9beb8e2d0ae53077587db6fe3ab24345f5b1c81f37b6e0",
+      "bytes": 218
+    }
+  ],
+  "generated": {
+    "ComputeMemo": "2efcfa1b55e012cdf702e4011b151e314e008a2fb6f46a279c49fc617ec67625",
+    "ComputeSeed2139": "29aba7131d1eae05305f46d2447b6f24840861291b0e3717ce7a2ae4602e543c"
+  },
+  "checker_sha256": "88d3e71ec351cef420638aebb523fdd809e7e796f9ef06a3bc383c781bb7ee94",
+  "theorem": "W402.Seeded.Diagram2139.checked",
+  "equation": "(base.closeWhen W402.Seeded.Negative2467.contains).check 10 root 803 2381 = true",
+  "mathematical_soundness": "All computational declarations are selected by identity from the exact registered candidate. The full registered theorem and its 13-edge negative placement bridge have their own clean stock run."
+}

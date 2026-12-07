@@ -1,0 +1,252 @@
+{
+  "EndpointProgram": {
+    "sha256": "7ad115b5657dca71de72146e454075ac72baf50b17da6f56efd2382959eee577",
+    "exports": [
+      "W402.GrowthProgram.check_sound"
+    ],
+    "imports": [
+      "Init"
+    ],
+    "path": "physical-replay/EndpointProgram.lean"
+  },
+  "EndpointPlacement": {
+    "sha256": "87f352b7a0b9743d19a3fa3f7bd94f44a0a56839b69dd8482b84e78ff20697a8",
+    "exports": [
+      "W402.GrowthProgram.adjacent_add",
+      "W402.GrowthProgram.Placement.named",
+      "W402.GrowthProgram.Placement.fresh"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ],
+    "path": "physical-replay/EndpointPlacement.lean"
+  },
+  "MarkedCopy": {
+    "path": "physical-replay/MarkedCopy.lean",
+    "sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofCopy",
+      "W402.GrowthProgram.impossible_of_copy"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "NeighborBundles": {
+    "path": "physical-replay/NeighborBundles.lean",
+    "sha256": "9d79266b0fffe915cf2ab3012975d73bd2843b804e0beb2757d9020f82139695",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.Choice.mem",
+      "W402.GrowthProgram.NeighborBundles.covers",
+      "W402.GrowthProgram.NeighborBundles.place_named"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "PlacedBundle": {
+    "path": "physical-replay/PlacedBundle.lean",
+    "sha256": "89e5758ed1faa8f2601cdb6078d322aadedfdd9a7cfff6614e4da68ac0159d41",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.addNamed_size",
+      "W402.GrowthProgram.NeighborBundles.place_fresh_list",
+      "W402.GrowthProgram.NeighborBundles.place_bundle"
+    ],
+    "imports": [
+      "NeighborBundles"
+    ]
+  },
+  "RowClasses": {
+    "path": "unseeded-pair/RowClasses.lean",
+    "sha256": "a4c10587952cc33e0f5a6805a983f4db5777cb57d3dd12c6aaecc4379e64829f",
+    "exports": [
+      "W402.RowClasses.cluster_perm",
+      "W402.RowClasses.cluster_keys",
+      "W402.RowClasses.rowKey_bit",
+      "W402.RowClasses.groups_nodup",
+      "W402.RowClasses.groups_rows"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ]
+  },
+  "EndpointMasks": {
+    "path": "physical-replay/EndpointMasks.lean",
+    "sha256": "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34",
+    "exports": [
+      "W402.EndpointMasks.member_unionMasks",
+      "W402.EndpointMasks.endpoints_iff"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "TargetPruning": {
+    "path": "unseeded-pair/memo/TargetPruning.lean",
+    "sha256": "bd061564979f9c76e5fbfce54ad9b45d5983a21497299c682529f95e79f0e98e",
+    "imports": [
+      "EndpointMasks"
+    ],
+    "exports": [
+      "W402.EndpointMasks.eraseTarget_bit",
+      "W402.EndpointMasks.prune_keeps",
+      "W402.EndpointMasks.prune_removed",
+      "W402.EndpointMasks.pruneCycles_keeps",
+      "W402.EndpointMasks.pruneCycles_removed"
+    ]
+  },
+  "MemoProof": {
+    "path": "unseeded-pair/memo/MemoProof.lean",
+    "sha256": "933cb93901c2335f3b85e2f7e8464c0803fd1b49911910b429fd6182439b3be8",
+    "exports": [
+      "W402.MemoProof.Cache.get_safe",
+      "W402.MemoProof.Cache.put_safe",
+      "W402.MemoProof.Program.visit_sound"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "MemoInvariant": {
+    "path": "unseeded-pair/memo/MemoInvariant.lean",
+    "sha256": "dda1496247ef749ff99d0ff00d73150e24b332f0959d5ac0aa69247b696ddfbd",
+    "imports": [
+      "MemoProof"
+    ],
+    "exports": [
+      "W402.MemoProof.Program.visit_sound_on"
+    ]
+  },
+  "MemoResult": {
+    "path": "unseeded-pair/memo/MemoResult.lean",
+    "sha256": "b71d0109c339e2f1218cd899467127ebac0a6bf3c199c22ca019a11c5020434d",
+    "imports": [
+      "MemoInvariant"
+    ],
+    "exports": [
+      "W402.MemoProof.Program.check_sound_on"
+    ]
+  },
+  "PackedMemo": {
+    "path": "unseeded-pair/memo/data/PackedMemo.lean",
+    "sha256": "11e9e50cc2a169ffc3a26ce8411e303c202f53e46369b402947f30c9ce86c4f4",
+    "imports": [
+      "Init"
+    ],
+    "exports": [
+      "W402.PackedMemo.varint_example",
+      "W402.PackedMemo.permutation_example",
+      "W402.PackedMemo.cursor_example"
+    ]
+  },
+  "MaskPaths": {
+    "path": "unseeded-pair/memo/masked/MaskPaths.lean",
+    "sha256": "19eca5288082413c4790d26da6d4b840e9cac3edce76a6696d9efc822bd4d620",
+    "exports": [
+      "W402.EndpointMasks.withoutBits_bit",
+      "W402.EndpointMasks.scanRow_removed",
+      "W402.EndpointMasks.pruneRows_removed",
+      "W402.EndpointMasks.pruneRowCycles_removed"
+    ],
+    "imports": [
+      "TargetPruning"
+    ]
+  },
+  "OrientedCopy": {
+    "path": "unseeded-pair/memo/interchange/OrientedCopy.lean",
+    "sha256": "8d982e316535b7e60922c453842fa1fdb452a1d2dcd471481c1d885b76bb3b28",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofShape",
+      "W402.GrowthProgram.Placement.eitherCopy"
+    ],
+    "imports": [
+      "MarkedCopy"
+    ]
+  },
+  "SparsePositive": {
+    "path": "unseeded-pair/memo/interchange/sparse/SparsePositive.lean",
+    "sha256": "1e0bda044a0f2874a65ecfe24991ea706fdc91c47c17b60ae9b593f7292f6fcc",
+    "exports": [
+      "W402.GrowthProgram.allSetBits_sound",
+      "W402.GrowthProgram.sparseEdges_sound"
+    ],
+    "imports": [
+      "OrientedCopy",
+      "RowClasses",
+      "TargetPruning"
+    ]
+  },
+  "SparseShape": {
+    "path": "unseeded-pair/memo/adaptive/positive/SparseShape.lean",
+    "sha256": "d153fd46d579ebe84428f7b19a54780c168c2047e1e2946b41168d843f7a555b",
+    "exports": [
+      "W402.GrowthProgram.imageBits_sound",
+      "W402.GrowthProgram.sparseEither_sound"
+    ],
+    "imports": [
+      "SparsePositive"
+    ]
+  },
+  "CloseWhen": {
+    "name": "CloseWhen",
+    "path": "seeded-d4/forbidden/CloseWhen.lean",
+    "bytes": 2451,
+    "sha256": "902590dc703c87ba7b53f16e2802965e1859262998a88a5742bc498c3a4a5a2a",
+    "imports": [
+      "MemoResult"
+    ],
+    "exports": [
+      "W402.MemoProof.Program.check_closeWhen"
+    ]
+  },
+  "NegativeCheck": {
+    "name": "NegativeCheck",
+    "path": "seeded-d4/forbidden/NegativeCheck.lean",
+    "bytes": 448,
+    "sha256": "c6bb4eaabfab7054952de099c31a0e06fbb3929fdff8bc8e6b9932819843882f",
+    "imports": [
+      "EndpointProgram"
+    ],
+    "exports": []
+  },
+  "PackedDegrees": {
+    "path": "unseeded-pair/memo/degree/PackedDegrees.lean",
+    "sha256": "ebc4fcf9faf102415be635fe8c61cf6880fab471ed3d7640b947bca0e4b5e6fe",
+    "imports": [
+      "Init"
+    ],
+    "exports": [
+      "W402.PackedDegrees.low24_correct",
+      "W402.PackedDegrees.low24_cut",
+      "W402.PackedDegrees.countBelow_correct"
+    ]
+  },
+  "ComputeMemo": {
+    "path": "seeded-d4/forbidden-ground/ComputeMemo.lean",
+    "sha256": "2efcfa1b55e012cdf702e4011b151e314e008a2fb6f46a279c49fc617ec67625",
+    "imports": [
+      "PlacedBundle",
+      "RowClasses",
+      "TargetPruning",
+      "MarkedCopy",
+      "MemoResult",
+      "PackedMemo",
+      "MaskPaths",
+      "SparseShape"
+    ],
+    "exports": []
+  },
+  "ComputeSeed2139": {
+    "path": "seeded-d4/forbidden-ground/ComputeSeed2139.lean",
+    "sha256": "29aba7131d1eae05305f46d2447b6f24840861291b0e3717ce7a2ae4602e543c",
+    "imports": [
+      "ComputeMemo",
+      "CloseWhen",
+      "NegativeCheck"
+    ],
+    "exports": [
+      "W402.Seeded.Diagram2139.checked"
+    ],
+    "timeout_seconds": 1800
+  }
+}
