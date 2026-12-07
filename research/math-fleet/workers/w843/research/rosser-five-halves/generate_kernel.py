@@ -59,6 +59,9 @@ theorem staged_eq_original (stop : Nat) : staged stop 128 = run 1229 stop 511 3 
   rw [staged_as_fold,fold_blocks,block_order,fold_offsets] <;> rfl
 
 end Fleet687.Rosser.Integer
+
+#print axioms Fleet687.Rosser.Integer.block_order
+#print axioms Fleet687.Rosser.Integer.staged_eq_original
 '''
 
 
@@ -78,7 +81,9 @@ def generate(out, expected):
         records.append(dict(name=name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),
                             declarations=declarations))
 
-    put('RosserBlocks',CORE,[])
+    core_source=Path(__file__).with_name('IntegerRecurrence.lean').read_text(encoding='utf-8')
+    put('IntegerRecurrence',core_source,['Fleet687.Rosser.Integer.six_small_bands'])
+    put('RosserBlocks',CORE,['Fleet687.Rosser.Integer.block_order','Fleet687.Rosser.Integer.staged_eq_original'])
     for stop in (0,1):
         states = []
         def record(j, table, inv, err, transitions, cuts):

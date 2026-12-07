@@ -1,0 +1,155 @@
+name: Ordinary kernel proof of both 509-band Rosser error bounds
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-rosser-integer.yml']
+permissions:
+  contents: read
+env:
+  FAMILY: research/math-fleet/workers/w843/research/rosser-five-halves
+jobs:
+  generate:
+    runs-on: ubuntu-slim
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/rosser-five-halves
+      - name: Generate and hash each boundary and ordinary proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "$FAMILY/generate_kernel.py" generated
+          mkdir prepared
+          cp generated/manifest.json prepared/
+          tar -czf prepared/sources.tgz -C generated .
+          (cd prepared && sha256sum sources.tgz > sources.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frozen-rosser-sources
+          path: prepared/
+          if-no-files-found: error
+          retention-days: 30
+  pilot:
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/rosser-five-halves
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: frozen-rosser-sources
+          path: prepared
+      - name: Verify the complete generated source and exact Linux kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd prepared && sha256sum -c sources.sha256)
+          mkdir generated
+          tar -xzf prepared/sources.tgz -C generated
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum -c -
+          tar --zstd -xf "$asset"
+          rm "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check initial, interior and terminal transition equalities
+        run: python3 -I "$FAMILY/check_blocks.py" pilot
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pilot
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
+  transitions:
+    needs: [generate,pilot]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        index: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/rosser-five-halves
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: frozen-rosser-sources
+          path: prepared
+      - name: Verify the complete generated source and exact Linux kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd prepared && sha256sum -c sources.sha256)
+          mkdir generated
+          tar -xzf prepared/sources.tgz -C generated
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum -c -
+          tar --zstd -xf "$asset"
+          rm "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile all independent four-band transition equalities in this shard
+        run: python3 -I "$FAMILY/check_blocks.py" shard "${{ matrix.index }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: part-${{ matrix.index }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
+  join:
+    needs: [generate,transitions]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/rosser-five-halves
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: frozen-rosser-sources
+          path: prepared
+      - name: Verify the complete generated source and exact Linux kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd prepared && sha256sum -c sources.sha256)
+          mkdir generated
+          tar -xzf prepared/sources.tgz -C generated
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum -c -
+          tar --zstd -xf "$asset"
+          rm "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: part-*
+          path: shards
+      - name: Verify all original objects and prove the exact two full-size outputs
+        run: python3 -I "$FAMILY/check_blocks.py" join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: two-full-kernel-equalities
+          path: |
+            results/records.json
+            results/result.json
+            results/logs/
+            results/objects/RosserComplete*.olean*
+          if-no-files-found: warn
+          retention-days: 30
