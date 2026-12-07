@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"),zip=require("node:zlib"),assert=require("node:assert/strict"),packet=require("./complete-v8.json"),runtime=require("./cell-core51").runtime,n=51,id=Array.from({length:n},(_,i)=>i);
+const sources={};for(const x of ["tangent","four-block-certificate","transposition-panels"])sources[x+".js"]=fs.readFileSync("./arithmetic/column-block-capacity/"+x+".js","utf8");
+const nat=require("./arithmetic/natural-occupancy-37-54.json").find(v=>v.n===n),P=BigInt(nat.naturalPermanent),mass=[0n,...nat.occupancyNumerators.map(BigInt)];assert.equal(mass.reduce((s,x)=>s+x),51n*P);
+const old="return {lower,scale:U*U};";assert.equal(sources["tangent.js"].split(old).length,2);const S={...sources,"tangent.js":sources["tangent.js"].replace(old,"return {lower,scale:U*U,slopes,logs};")};
+const E=runtime({sources:S,data:{}}),G=E.get("transposition-panels").groups(51),Q=E.get("tangent"),F=E.get("four-block-certificate"),W=1000000000n,H=1n<<70n,floor=(a,b)=>a>=0n?a/b:-((-a+b-1n)/b);
+const natural={base:0,cost:id.map(i=>id.map(j=>!i||!j?0:Number(floor(W*mass[i]*Q.logBounds(BigInt(j),BigInt(i))[0],P*H))))};
+const plane=(f,scale)=>{const t=Q.makeTangent(f,G,P,F.columnWeights(f.map(x=>x/scale)));assert(t);return {base:Number(floor(W*t.lower(id),t.scale)),cost:t.slopes.map((v,i)=>t.logs.map(l=>Number(floor(W*v*(l-t.logs[i]),t.scale))))};};
+const ids=require("./ref51-centers.json").seeds,initial=[natural,...ids.map(f=>plane(f,1))],train=require("./training-54.json").map(x=>plane(x,1000));assert.equal(initial.length,95);assert.equal(train.length,98);
+const write=(f,x)=>fs.writeFileSync("saved/"+f,zip.gzipSync(JSON.stringify(x)));
+write("v8-initial-planes51.json.gz",{fixed:initial.slice(0,11),rest:initial.slice(11)});write("all-trained.json.gz",train);
+const anchor=require("./fixed-law52").anchor52({sources,natural:nat},runtime,ids[12],G);
+fs.writeFileSync("saved/fixed-law-seed-12.json",JSON.stringify(anchor));console.log(JSON.stringify({initial:initial.length,trained:train.length,anchor:12}));

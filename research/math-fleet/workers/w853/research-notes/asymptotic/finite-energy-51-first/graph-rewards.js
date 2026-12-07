@@ -1,0 +1,2 @@
+"use strict";
+const n=51,L=Number(process.argv[2]),p=require('./research-notes/asymptotic/exact-energy-path'),G=require('./gram-full.json'),pg=require('./research-notes/asymptotic/past-gram').context(n,L,G);p.visit(n,L,(i,keys,next)=>{let v=[];for(const key of next){const e=key%(L+1),m=(key-e)/(L+1),a=pg.primitive(i,m),raw=i===n-1?0:G.diagTwice[i]*a*a+L*G.off[i]*a-pg.correct(i,key,a),x=Math.ceil(5*raw/(6*n*n));if(!Number.isSafeInteger(5*raw)||BigInt(x)*BigInt(6*n*n)<BigInt(5*raw))throw Error("prefix reward");v.push(key+' '+x);}console.log(v.join('\n'));});
