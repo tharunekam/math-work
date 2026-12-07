@@ -88,6 +88,9 @@ def authored(name):
     targets = re.findall(r"^#print axioms (\S+)\s*$", data.decode(), flags=re.M)
     return check(name, data, targets)
 generic = authored("Basin")
+symbolic = generic and (OUT / "LeastCrossing.olean").is_file() and authored("RankThresholdInverse")
+receipt["symbolic_inverse_complete"] = symbolic
+save()
 donor = check("W854Original19", original_module, ["W854.VerifiedBasinInput.original_slope19"])
 if donor:
     blocks = [authored(name) for name in names]
@@ -98,5 +101,5 @@ if joined:
     joined = authored("AllPositiveStarts")
 receipt["complete"] = joined
 save()
-if not joined:
+if not joined or not symbolic:
     raise SystemExit(1)
