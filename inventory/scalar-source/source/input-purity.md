@@ -1,1 +1,0 @@
-Each graph session owns a deep copy of its order inputs. The original threshold solver stores its selected physical medium shape in the model. Isolating the input per energy permits successive calls of instantiate on the same archived object. The threshold assignments, input prices, and single-energy normal results use the same code and values.\n
