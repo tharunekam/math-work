@@ -53,9 +53,10 @@ theorem sound (ceiling : Nat) (d : Nat → Nat) (k depth : Nat) (row : List Nat)
       dsimp only [test] at paid
       rw [Nat.zero_add]
       cases coll : two.testBit (2*i) with
-      | true => simp [coll]
+      | true => simp
       | false =>
-        rw [coll,Bool.false_or] at paid ⊢
+        rw [coll,Bool.false_or] at paid
+        simp only [Bool.false_or]
         by_cases ic : i≤ceiling
         · rw [if_pos ic] at paid ⊢; exact ih _ _ _ paid
         · rwa [if_neg ic] at paid ⊢

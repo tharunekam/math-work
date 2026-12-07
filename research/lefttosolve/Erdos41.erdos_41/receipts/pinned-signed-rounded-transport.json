@@ -1,0 +1,36 @@
+{
+  "sourceRevision": "b09a529e5103dd9520e1fa2853abb87d7255a99c",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "561a5173277b08c9860ff31f09ceeea9309503f81d8ba342fb3a31a787d2e99b",
+  "gitBlob": "781835970ceb96269a7d5adcaecc663e18e27122",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "SignedRoundedTransport.olean",
+      "SignedRoundedTransport.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.SignedRoundedTransport.distance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 27.6
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "SignedRoundedAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "Erdos41.SignedRoundedTransport.distance : \u2200 (p q c : Int) (xs ys : List Int),\n  0 < q \u2192\n    0 \u2264 c \u2192\n      c < q \u2192\n        have k := \u2191xs.length + \u2191ys.length;\n        have diff :=\n          (List.map (Erdos41.SignedRoundedTransport.round p q c) xs).sum -\n              (List.map (Erdos41.SignedRoundedTransport.round p q c) ys).sum -\n            Erdos41.SignedRoundedTransport.round p q c (xs.sum - ys.sum);\n        -k \u2264 diff \u2227 diff \u2264 k\n'Erdos41.SignedRoundedTransport.distance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 15.49
+  },
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel",
+  "objectBytes": 15832
+}
