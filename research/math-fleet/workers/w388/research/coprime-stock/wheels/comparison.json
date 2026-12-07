@@ -1,0 +1,48 @@
+{
+  "cutoffs": [
+    2,
+    28
+  ],
+  "rows": 27,
+  "definitions": "r=pi(2x)-pi(x)+1; D=max (a_(i+r)-a_i) over cyclic units mod primorial x; occurrences count starting units, first is minimal residue.",
+  "cpp": "c++ -std=c++17 -O2 rank_census.cpp -o rank_census && ./rank_census",
+  "javascript": "node rank_census.js",
+  "methods": [
+    "Lift and filter units from the preceding primorial; keep past rank endpoints in a ring.",
+    "Segment sieve integers for all primes of the wheel and stream each cyclic rank."
+  ],
+  "check": "All 27 complete CSV rows are byte-identical.",
+  "csv_sha256": "3a40f606ca3d24d35924ff4ec68d97113d9362dbb0e3284ed82715d62a30084d",
+  "source_sha256": {
+    "cpp": "2f4917cfd0a0b843956018841348a7ab3ff74643526c0b1f9c9a7d4b414e94ae",
+    "javascript": "777ba355839b9a2eb5e0092c56cc039b8bdf5e76f5e1a84d150cc7fd9a46635e"
+  },
+  "at_23": {
+    "Q": 223092870,
+    "phi": 36495360,
+    "r": [
+      1,
+      6,
+      7,
+      8
+    ],
+    "maximum": [
+      40,
+      78,
+      90,
+      94
+    ],
+    "occurrences": [
+      12,
+      6,
+      4,
+      4
+    ],
+    "first": [
+      20332471,
+      11366323,
+      11366323,
+      11366323
+    ]
+  }
+}
