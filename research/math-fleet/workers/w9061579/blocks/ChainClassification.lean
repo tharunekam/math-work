@@ -64,7 +64,7 @@ private theorem mem_table {v : Nat} (hv : v < 13700) (tr : triangular v) :
     · omega
   exact List.mem_map.mpr ⟨k, List.mem_range.mpr bound, hk⟩
 
-private theorem forty_two : ¬ triangular 42 := by
+theorem forty_two_not_triangular : ¬ triangular 42 := by
   intro tr
   obtain ⟨k, hk⟩ := tr
   by_cases h : k ≤ 8
@@ -76,10 +76,10 @@ private theorem forty_two : ¬ triangular 42 := by
     have direct : T 9 = 45 := by decide
     omega
 
-/-- The terminal digit-difference condition alone discards the third triangular chain. -/
-theorem terminal_classification {z : Nat} (hpos : 0 < z / 100)
-    (tr₁ : triangular (z / 100)) (tr₂ : triangular (z / 10)) (tr₃ : triangular z)
-    (hdiff : triangular (adjacent z)) : z = 105 ∨ z = 666 := by
+/-- Complete list before any constraint on adjacent differences. -/
+theorem triangular_chain_candidates {z : Nat} (hpos : 0 < z / 100)
+    (tr₁ : triangular (z / 100)) (tr₂ : triangular (z / 10)) (tr₃ : triangular z) :
+    z = 105 ∨ z = 153 ∨ z = 666 := by
   obtain ⟨n, hn⟩ := tr₁
   obtain ⟨k, hk⟩ := tr₃
   have hi := first_index_bound hn hk
@@ -96,12 +96,18 @@ theorem terminal_classification {z : Nat} (hpos : 0 < z / 100)
     simp [hlo, hlt, mem₁, mem₂]
   rw [table_exact] at ends
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ends
-  rcases ends with hz | hz | hz
+  exact ends
+
+/-- The terminal digit-difference condition alone discards the third triangular chain. -/
+theorem terminal_classification {z : Nat} (hpos : 0 < z / 100)
+    (tr₁ : triangular (z / 100)) (tr₂ : triangular (z / 10)) (tr₃ : triangular z)
+    (hdiff : triangular (adjacent z)) : z = 105 ∨ z = 666 := by
+  rcases triangular_chain_candidates hpos tr₁ tr₂ tr₃ with hz | hz | hz
   · exact Or.inl hz
   · subst z
     have dirty : adjacent 153 = 42 := by decide
     rw [dirty] at hdiff
-    exact False.elim (forty_two hdiff)
+    exact False.elim (forty_two_not_triangular hdiff)
   · exact Or.inr hz
 
 /-- Exact characterization, including the two sequences 1,10,105 and 6,66,666. -/
@@ -119,6 +125,7 @@ theorem chain_iff (z : Nat) : chain z ↔ z = 105 ∨ z = 666 := by
       exact ⟨by decide, ⟨⟨3, by decide⟩, ⟨0, by decide⟩⟩,
         ⟨⟨11, by decide⟩, ⟨0, by decide⟩⟩, ⟨⟨36, by decide⟩, ⟨0, by decide⟩⟩⟩
 
+#print axioms triangular_chain_candidates
 #print axioms terminal_classification
 #print axioms chain_iff
 end A087597.ChainClassification
