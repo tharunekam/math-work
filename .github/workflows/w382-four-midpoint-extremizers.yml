@@ -1,0 +1,44 @@
+name: Classify every 40-point extremizer in the three-site midpoint case
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/math-fleet/w382']
+    paths:
+      - 'research/math-fleet/workers/w382/census/midpoint-three/sharp/*.lean'
+      - 'research/math-fleet/workers/w382/census/midpoint-three/sharp/check.py'
+      - '.github/workflows/w382-four-midpoint-extremizers.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/sparse-midpoint
+            research/math-fleet/workers/w382/census/midpoint-three/sharp
+            research/math-fleet/workers/w382/census/midpoint-three/lean
+      - name: Replay every reconstructed geometric leaf
+        run: python3 research/math-fleet/workers/w382/census/midpoint-three/sharp/replay.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          cd "$RUNNER_TEMP"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum --check
+          tar --zstd -xf "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: python3 research/math-fleet/workers/w382/census/midpoint-three/sharp/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: four-midpoint-extremizers
+          path: |
+            research/math-fleet/workers/w382/census/midpoint-three/sharp/receipt/
+            ${{ runner.temp }}/sharp-case-modules/*.olean
