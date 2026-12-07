@@ -82,7 +82,7 @@ theorem registered_square_clause (n i j : ℕ) (_large : 450<n) (_mp : Nat.Prime
   have supply : Every Nat.Prime primes := {tupleterm(['prime_'+str(x) for x in menu]+['True.intro'])}
   have bound : Nat.fib i+(Nat.fib j)^2 ≤ 2*{m} := by omega
   obtain ⟨r,s,t,hp,hodd,hs,ht,par,hr,lt⟩ := all_shifts Nat.fib (by rfl) (by rfl)
-    (fun k => by rw [Nat.fib_add_two] <;> omega) Nat.Prime (fun p hp => of_mem supply hp)
+    (fun _ => Nat.fib_add_two) Nat.Prime (fun p hp => of_mem supply hp)
     i j hi hj (eligible.imp Nat.odd_iff.mp Nat.odd_iff.mp) bound
   refine ⟨r,s,t,by omega,by have h:=hp.two_le; omega,Nat.odd_iff.mpr hodd,hs,ht,
     par.imp Nat.odd_iff.mpr Nat.odd_iff.mpr,by omega,?_⟩

@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.Data.Nat.Fib.Basic
 import PrimeSquareIndexEscape
+import PrimeSquareResidue
 
 namespace SunA154258.PrimeSquareGap
 
@@ -26,9 +27,23 @@ theorem arbitrarily_large_prime_square_index_escape (S T H L : ℕ) :
   apply escape h hh p s t (Nat.prime_def.mp hp)
   have fib (k : ℕ) : Nat.fib k = SunA154258.FiniteUpper.value k :=
     SunA154258.FiniteUpper.agrees Nat.fib (by rfl) (by rfl)
-       (fun k => by rw [Nat.fib_add_two] <;> omega) k
+       (fun _ => Nat.fib_add_two) k
   simpa only [fib, pow_two] using sum
 
+theorem prime_square_gaps_in_reduced_classes (B M r : ℕ) (hM : 0<M) (hr : r.Coprime M) :
+    ∃ Q a, 0<Q ∧ M∣Q ∧ a.Coprime Q ∧ a ≡ r [MOD M] ∧
+      ∀ m>a, m ≡ a [MOD Q] → m ≡ r [MOD M] ∧
+        ∀ n, m^2-B≤n → n≤m^2+B → ¬n.Prime := by
+  obtain ⟨Q,a,pos,dvd,co,res,all⟩ := residue_gap arithmetic_progressions B M r hM hr
+  refine ⟨Q,a,pos,dvd,co,res,?_⟩
+  intro m hm eq
+  obtain ⟨original,gap⟩ := all m hm eq
+  refine ⟨original,?_⟩
+  intro n low high hp
+  rw [pow_two] at low high
+  exact gap n low high (Nat.prime_def.mp hp)
+
+#print axioms prime_square_gaps_in_reduced_classes
 #print axioms arbitrarily_large_prime_square_gaps
 #print axioms arbitrarily_large_prime_square_index_escape
 end SunA154258.PrimeSquareGap

@@ -31,3 +31,5 @@ It follows that for any Fibonacci index limits S,T, any block length H, and any 
 ## Shared prime witnesses
 
 Across all 18,587 roots, 1,010,891 prime witnesses counted by root cover all 8,007,072 distinct inputs. Every root uses at most 99 primes. Independent Lucas certification replayed 2,588,578 nodes across 37 batches and checked the exact coverage of each shift. At the first root, 1,732,051, 42 primes suffice for 423 distinct offsets. The native Lean kernel checked all 33 index rows and their arbitrary-index coverage theorem with the primality predicate supplied as input. See coordinate-menu-verification.json and pilot-menu-native.json for the numerical and formal scopes.
+
+An earlier worker theorem in UnboundedPrimeSquareIndices.lean excludes bounded Fibonacci indices at the single offset h=2 in a prescribed reduced progression. The two-sided obstruction above extends to all 0≤h≤H simultaneously. PrimeSquareResidue.lean gives a single reduced subprogression inside each prescribed reduced progression in which the whole square neighborhood is prime-free for every sufficiently large root. Its native kernel receipt is prime-square-residue-native.json.
