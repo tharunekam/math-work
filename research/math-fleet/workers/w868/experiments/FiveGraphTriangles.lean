@@ -31,9 +31,9 @@ theorem fold_of_nine_sides [Fintype V] (R : Finset (Finset (Sym2 V)))
   let H := SimpleGraph.fromEdgeSet (U : Set (Sym2 V))
   have sub : H.edgeSet ⊆ (U : Set (Sym2 V)) := by
     rw [show H.edgeSet = (U : Set (Sym2 V)) \ Sym2.diagSet from edgeSet_fromEdgeSet _]
-    exact Set.diff_subset
+    exact fun _ h => h.1
   let into (e : H.edgeSet) : ↥U := ⟨e.val,sub e.property⟩
-  have inj : Function.Injective into := fun _ _ h => Subtype.ext (congrArg Subtype.val h)
+  have inj : Function.Injective into := fun _ _ h => Subtype.ext (congrArg (fun q : ↥U => q.val) h)
   have lim := Nat.card_le_card_of_injective into inj
   have bounds : Nat.card H.edgeSet ≤ U.card := by
     simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using lim

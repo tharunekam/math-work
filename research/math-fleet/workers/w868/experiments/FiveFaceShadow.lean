@@ -55,7 +55,7 @@ theorem five_faces_of_nine_labels [Fintype X] (F : Finset (Finset X)) (few : F.c
       exact Finset.mem_erase.mpr ⟨ne.symm, Finset.mem_inter.mpr ⟨vt, v.property⟩⟩
     have inj : Function.Injective toLabel := by
       intro a b eq
-      exact Subtype.ext (Subtype.ext (congrArg Subtype.val eq))
+      exact Subtype.ext (Subtype.ext (congrArg (fun q : ↥(near s R x) => q.val) eq))
     have lim := Nat.card_le_card_of_injective toLabel inj
     have bound : Nat.card (H.neighborSet u) ≤ (near s R x).card := by
       simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using lim
