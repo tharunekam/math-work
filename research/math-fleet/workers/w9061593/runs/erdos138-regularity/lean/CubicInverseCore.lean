@@ -798,8 +798,14 @@ lemma cubicEnergy_eq_standardCubic (f : K → ℝ) : cubicEnergy f = standardCub
         rintro ⟨⟨⟨x, x'⟩, ⟨y, y'⟩⟩, ⟨z, z'⟩⟩
         apply Prod.ext
         · apply Prod.ext
-          · apply Prod.ext <;> (dsimp; ring)
-          · apply Prod.ext <;> (dsimp; ring)
+          · apply Prod.ext
+            · rfl
+            · dsimp
+              ring
+          · apply Prod.ext
+            · rfl
+            · dsimp
+              ring
         · apply Prod.ext <;> dsimp <;> ring
       right_inv := by
         rintro ⟨⟨x, y⟩, ⟨q, h₁, h₂, h₃⟩⟩
@@ -1330,6 +1336,7 @@ lemma rowDensity_nonneg (R : I → J → Prop) (i : I) : 0 ≤ rowDensity R i :=
   intro j _
   split_ifs <;> norm_num
 
+omit [Nonempty I] [Nonempty J] in
 lemma relationDensity_nonneg (R : I → J → Prop) : 0 ≤ relationDensity R := by
   exact Finset.expect_nonneg (fun i _ => rowDensity_nonneg R i)
 
@@ -2231,6 +2238,7 @@ lemma mem_finiteGraph (A : Finset G) (φ : G → H) (x : G) (y : H) :
   · rintro ⟨hx, hy⟩
     exact ⟨x, hx, rfl, hy⟩
 
+omit [AddCommGroup G] [AddCommGroup H] in
 lemma finiteGraph_fst_inj (A : Finset G) (φ : G → H) :
     Set.InjOn Prod.fst (finiteGraph A φ : Set (G × H)) := by
   rintro ⟨x, y⟩ hp ⟨z, w⟩ hq he
@@ -2380,6 +2388,7 @@ lemma sum_translated_slices (B : Finset (G × H)) (Q : Finset H) :
   rw [sum_comm]
   simp only [hcount, sum_const, smul_eq_mul]
 
+omit [AddCommGroup G] [Fintype G] in
 theorem exists_large_translated_slice (B : Finset (G × H)) (Q : Finset H) :
     ∃ a : H, B.card * Q.card ≤
       Fintype.card H * (B.filter (fun p => p.2 - a ∈ Q)).card := by
@@ -2753,6 +2762,7 @@ lemma image_sub_card_addEquiv (e : G ≃+ H) (A B : Finset G) :
   exact card_image_of_injective _ e.injective
 
 omit [DecidableEq H] in
+omit [AddCommGroup G] [AddCommGroup H] in
 lemma graph_subset_eq_finiteGraph (A : Finset G) (φ : G → H) (B : Finset (G × H))
     (hB : B ⊆ finiteGraph A φ) : B = finiteGraph (B.image Prod.fst) φ := by
   ext ⟨x, y⟩
@@ -2769,6 +2779,7 @@ lemma graph_subset_eq_finiteGraph (A : Finset G) (φ : G → H) (B : Finset (G �
     have heq : b = y := hb.symm.trans hφ
     simpa only [heq] using hab
 
+omit [DecidableEq H] in
 lemma graph_subset_projection_card (A : Finset G) (φ : G → H) (B : Finset (G × H))
     (hB : B ⊆ finiteGraph A φ) : B.card = (B.image Prod.fst).card := by
   have h := congrArg Finset.card (graph_subset_eq_finiteGraph A φ B hB)
@@ -3033,6 +3044,7 @@ lemma sampleTotal_centered (g : I → ℝ) (m : ℕ) (s : Fin m → I) :
 noncomputable def sampleMean (g : I → ℝ) (m : ℕ) (s : Fin m → I) : ℝ :=
   𝔼 i : Fin m, g (s i)
 
+omit [Nonempty I] in
 lemma sampleMean_centered (g : I → ℝ) (m : ℕ) (hm : 0 < m) (s : Fin m → I) :
     sampleMean g m s - (𝔼 b : I, g b) =
       sampleTotal (fun a => g a - (𝔼 b : I, g b)) m s / (m : ℝ) := by
@@ -4311,6 +4323,7 @@ lemma lopezRossDifference_zero_of_not_mem (A : Finset K) (x : K)
   simp only [lopezRossDifference, lopezRossAverage, complexTranslateAverage,
     indicator, if_neg (hn _ _), Complex.ofReal_zero, expect_const_zero]
 
+omit [Fintype K] in
 lemma indicator_difference_complex_norm_le_one (A : Finset K) (x : K) :
     ‖(indicator (A - A) x : ℂ)‖ ≤ 1 := by
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (indicator_bounds _ _).1]
@@ -4534,6 +4547,7 @@ lemma lopezRoss_close_of_periods (A : Finset K) (hA : A.Nonempty)
         _ = ε := Fintype.expect_const _
     _ = ε := Fintype.expect_const _
 
+omit [Fintype K] in
 lemma fourierSmooth_uniform_close (A : Finset K) (hA : A.Nonempty)
     (f : K → ℂ) (ε : ℝ)
     (hperiod : ∀ d ∈ A - A, ∀ x, ‖f (x + d) - f x‖ ≤ ε) (k : ℕ) :
@@ -6364,6 +6378,7 @@ lemma short_cyclic_square_sum {n : ℕ} [NeZero n] (L : ℕ) (hL : L ≤ n)
 
 variable {G : Type*} [AddCommGroup G] [Fintype G]
 
+omit [Fintype G] in
 lemma exists_window_fourier_coefficient (F Gf : G → ℂ) (w : ℕ → ℂ)
     (q a : G) (L : ℕ) [NeZero (2 * L)] (hL : 0 < L)
     (hG : ∀ x, ‖Gf x‖ ≤ 1) (hw : ∀ j, ‖w j‖ ≤ 1) :
