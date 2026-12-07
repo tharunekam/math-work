@@ -1,0 +1,17 @@
+# Whole rational primitive-ratio fibers
+
+For positive primitive odd $u\le v$, put $A=u^3+v^3$, $B=u+v$, and $N=210768$. The Jacobian input is the homogenized plane cubic
+$$F=A X^3-Y^3-BXZ^2+YZ^2-N Z^3.$$
+A witness with the opposite sign is put in this equation by changing the signs of $X,Y$. The Hessian determinant of $F$ is $24H$ with
+$$H=3AXY(BX-Y+3NZ)-AXZ^2+B^2YZ^2.$$
+A flex of a smooth plane cubic in characteristic different from two and three satisfies $F=H=0$. A rational projective flex gives primitive integer coordinates, which reduce to a nonzero common null vector modulo every prime. The chart verifier tests $[x:y:1]$, $[1:y:0]$ and $[0:1:0]$ exhaustively. For the initial two rank-zero cases the source equations have no rational flex, certified by 133 projective classes at $(u,v,p)=(1,5,11)$ and 381 at $(5,11,19)$. Exactly 6 and 27 classes respectively lie on the cubic.
+
+Let $D$ be a hyperplane divisor and $E=\operatorname{Pic}^0(C)$ its Jacobian. A point $P\in C(\mathbf Q)$ identifies $C$ with $E$ and defines $[D-3P]\in E(\mathbf Q)$. If multiplication by three is surjective on $E(\mathbf Q)$, write this class as $3R$. Then $P+R$ represents a rational divisor of degree one and $3(P+R)\sim D$. The complete linear system cut out by lines on a smooth plane cubic is $|D|$. The line producing this divisor has triple contact at $P+R$, so that point is a rational flex. In particular, a proven rank upper bound zero and rational torsion of order coprime to three, together with a flex obstruction, exclude the entire rational fiber. [Plane cubics, flexes, divisor classes and Jacobians](https://www.ma.imperial.ac.uk/~anskor/AG.PDF).
+
+The same argument works with positive rank if a good prime $p\ge5$ has a flex obstruction and the image of $E(\mathbf Q)$ lies in $3E(\mathbf F_p)$. Indeed reduction of $[D-3P]$ would be three-divisible, giving a flex over $\mathbf F_p$. The GP procedure requires as many independent infinite-order returned points as the proven upper rank. It applies saturation with bound 5 and includes all generators for rational torsion. Their reductions span the rational image modulo three. At a prime with $3\mid m=\#E(\mathbf F_p)$ and $9\nmid m$, a point belongs to the triple subgroup precisely when its multiple by $m/3$ vanishes. The program tests this condition for each reduced generator. A failure to produce a full basis or a certificate leaves the fiber unresolved. [PARI/GP elliptic-curve functions, including Jacobian from a plane equation, rank bounds, torsion and saturation](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html).
+
+The good-reduction check also excludes plane-curve singularities over the algebraic closure. At infinity the two partials force $X=Y=0$ whenever $3A$ is a unit. In the affine chart, a singularity would satisfy $3A X^2=B$, $3Y^2=1$, and $Y=BX+3N/2$. Substitution forces
+$$(4A-4B^3-27AN^2)^2=432 AB^3N^2.$$
+The sieve skips primes dividing $ABN$, the elliptic discriminant or this difference. All accepted primes support reduction of both the hyperplane class and the Abel–Jacobi identification. The numeral 210768 is fixed for the recorded projective census.
+
+Run `node projective.mjs --audit` for all 1,054 primitive odd ratios through $v=101$. Within PARI/GP, `read("rank-sieve.gp"); w77RatioSieve(1,5,199)` runs the arithmetic descent. For an independent exact count at a reported prime run `node projective.mjs u v p`. The closed Lean chart examples and generic projective normalization are in `RatioFlex.lean`.
