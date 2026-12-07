@@ -20,7 +20,7 @@ private theorem when_sum {α : Type} (rows : List α) (p : α → Bool) (f : α 
     total (fun r => if p r then f r else 0) rows=total f (rows.filter p) := by
   induction rows with
   | nil => rfl
-  | cons r rs ih => cases h : p r <;> simp [total,List.filter_cons,h,ih]
+  | cons r rs ih => cases h : p r <;> simp [total,h,ih]
 
 /-- The ordered pair weights may vary independently. Their two endpoint
 charges control the primitive discrepancy and their maximum vertex charge
@@ -54,8 +54,8 @@ theorem energy (sites : List Nat) (nd : sites.Nodup)
   have primitiveBudget (d : Int) :
       total (fun r : Record => if value r.1-value r.2=d then wr r else 0) pr ≤
         2*total charge sites := by
-    let matches (r : Record) := decide (value r.1-value r.2=d)
-    let sub := pr.filter matches
+    let sameOffset (r : Record) := decide (value r.1-value r.2=d)
+    let sub := pr.filter sameOffset
     have nsub : sub.Nodup := List.Nodup.sublist List.filter_sublist npr
     have in_sub {q : Quad} (hq : q∈sub.map asQuad) :
         q.a∈sites ∧ q.b∈sites ∧ q.c∈sites ∧ q.e∈sites ∧
@@ -83,9 +83,9 @@ theorem energy (sites : List Nat) (nd : sites.Nodup)
         obtain ⟨a,b,c,e,_,_⟩ := in_sub hq
         exact ⟨a,b,c,e⟩) d (fun q hq => (in_sub hq).2.2.2.2.2) charge nonneg pair admissible
     rw [WindowEnergyExpansion.total_map] at bound
-    have exactSum := when_sum pr matches wr
+    have exactSum := when_sum pr sameOffset wr
     have original : total (fun r : Record => if value r.1-value r.2=d then wr r else 0) pr =
-        total wr sub := by simpa [matches,sub] using exactSum
+        total wr sub := by simpa [sameOffset,sub] using exactSum
     rw [original]
     exact bound
   have exceptional : total wr sh ≤ ((4*sites.length^3:Nat):Int)*M := by
