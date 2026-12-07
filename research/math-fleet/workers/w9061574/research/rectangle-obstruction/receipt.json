@@ -1,0 +1,83 @@
+{
+  "scope": "Necessary lower bounds on the numbers of primes in the two registered rectangular H1 hypotheses. No root witness or disproof.",
+  "canonical_commit": "9143b0bc56b783967b8a31463458be6adfdb35cb",
+  "python_source_sha256": "f74610417ea6d4292c1e9a3b1ef4f5244a10bed4919e5f8c5c2a5ce0953253fc",
+  "verification_environment": "Independent JavaScript implementations in a hosted V8 engine. The supplied Python replay implements the same integer bounds. This receipt records the runs actually executed in V8.",
+  "full": {
+    "order_product_threshold": 4000000,
+    "small_prime_cutoff": 100000,
+    "scale": 100000000000,
+    "small_primes_above_three": 9590,
+    "small_weight_units": 23812658435,
+    "aggregate_product_iterations": 34271195,
+    "nontrivial_aggregate_gcds": 181,
+    "exceptional_groups": 198,
+    "exceptional_weight_units": 14913144,
+    "combined_weight_upper_units": 23827571579,
+    "minimum_large_primes_R1": 3046898,
+    "minimum_large_primes_R2_using_45_over_64": 1859398
+  },
+  "smaller": {
+    "order_product_threshold": 100000,
+    "small_prime_cutoff": 10000,
+    "scale": 100000000000,
+    "small_primes_above_three": 1227,
+    "small_weight_units": 23761114916,
+    "aggregate_product_iterations": 512451,
+    "nontrivial_aggregate_gcds": 12,
+    "exceptional_groups": 13,
+    "exceptional_weight_units": 34220582,
+    "combined_weight_upper_units": 23795335498,
+    "minimum_large_primes_R1": 76206,
+    "minimum_large_primes_R2_using_45_over_64": 46518
+  },
+  "smaller_independent": {
+    "bound": 100000,
+    "cutoff": 10000,
+    "direct_gcd_checks": 503628,
+    "exception_primes_and_orders": [
+      [
+        12853,
+        1428,
+        51,
+        72828
+      ],
+      [
+        15121,
+        270,
+        216,
+        58320
+      ],
+      [
+        28537,
+        2378,
+        29,
+        68962
+      ],
+      [
+        34511,
+        595,
+        17,
+        10115
+      ]
+    ],
+    "method": "Individual gcds for both base directions after stripping all small primes and the four listed primes. Trial division checked primality of all four. Repeated multiplication computed their exact orders."
+  },
+  "small_prime_mass_independent": {
+    "prime_count": 9590,
+    "scale": 100000000000,
+    "units": 23812658435,
+    "method": "For every prime from 5 through 100000, repeated multiplication to the first return to 1 for both bases, followed by integer ceiling for the reciprocal product."
+  },
+  "ceiling_checks": {
+    "expression": "T=(s_num*Q-s_den*W)*(B+1), D=s_den*Q. The lower and upper slacks are T-(N-1)D and ND-T.",
+    "R1": [
+      "89856428421",
+      "10143571579"
+    ],
+    "R2": [
+      "3850811418944",
+      "2549188581056"
+    ]
+  }
+}
