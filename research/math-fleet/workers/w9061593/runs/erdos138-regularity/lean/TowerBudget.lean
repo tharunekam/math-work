@@ -9,7 +9,7 @@ with room for a multiplicative loss in each progression length. -/
 namespace OMA.E138Regularity
 
 def lossExponent (k : ℕ) : ℕ := 2 ^ (3 * 2 ^ (k + 7))
-def stepGain (k : ℕ) : ℝ := ((2 : ℝ) ^ lossExponent k)⁻¹
+noncomputable def stepGain (k : ℕ) : ℝ := ((2 : ℝ) ^ lossExponent k)⁻¹
 def initialLevel (k : ℕ) : ℕ := 2 ^ (2 ^ (2 ^ (k + 9)))
 def stageLevel (k i : ℕ) : ℕ := initialLevel k - (1 + i * (lossExponent k + 1))
 def lengthAt (j : ℕ) : ℕ := 2 ^ (2 ^ j)
@@ -99,6 +99,7 @@ theorem stage_prime_size {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     _ = 2 ^ (2*k+10) := by rw [← pow_add, ← pow_add]; congr 1; omega
     _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
 
+set_option exponentiation.threshold 800 in
 theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     max (2^500) (1024*k*2^k) ≤ lengthAt (stageLevel k i) := by
   refine max_le ?_ (stage_prime_size hk hi)
@@ -163,10 +164,10 @@ theorem tower_schedule {k : ℕ} (hk : 3 ≤ k) :
     fun _ hi _ _ hM hL => stage_step hk hi hM hL⟩
 
 /-- Half of the norm tolerance appearing in the registered local counting step. -/
-def intervalTolerance (k : ℕ) : ℝ := 1 / (8192 * ((k+1 : ℕ) : ℝ)^3 * (2:ℝ)^k)
+noncomputable def intervalTolerance (k : ℕ) : ℝ := 1 / (8192 * ((k+1 : ℕ) : ℝ)^3 * (2:ℝ)^k)
 
 /-- The parameter in equation (3.4) of Chapman–Prendiville. -/
-def chapmanGain (k d : ℕ) : ℝ :=
+noncomputable def chapmanGain (k d : ℕ) : ℝ :=
   (1/4) * (intervalTolerance k / (8*((d+2:ℕ):ℝ))) ^ (2^(d+1+2^(d+10)) : ℕ)
 
 private theorem gain_exp_bound {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :

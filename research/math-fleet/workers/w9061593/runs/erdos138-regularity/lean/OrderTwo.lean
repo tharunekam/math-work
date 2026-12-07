@@ -628,7 +628,7 @@ private lemma normalized_cube_sum (P n : ℕ) [NeZero P]
 /-- The order-two cube on the registered subset indexing is the four-point average. -/
 theorem cube_two (P : ℕ) (f : ZMod (P+1) → ℝ) :
     (𝔼 x : ZMod (P+1), 𝔼 v, 𝔼 u, f x * f (x+v) * f (x+u) * f (x+v+u)) =
-      ((((P+1 : ℕ) : ℝ)^3)⁻¹ *
+      (((P+1 : ℕ) : ℝ)^3)⁻¹ *
         ∑ x : Fin (P+1), ∑ h : Fin 2 → Fin (P+1),
           ∏ J : Finset (Fin 2), f (x + ∑ j ∈ J, h j) := by
   have h := cube_as_parallelograms (G := ZMod (P+1)) 0 f (fun _ x => f x)
@@ -673,7 +673,9 @@ theorem at_three (M P : ℕ) (χ : ℕ → Fin 2) (hM : 0 < M) (hP : 2*M < P+1)
   have hcube : (1 / 2^21 : ℝ)^4 ≤
       𝔼 x : ZMod (P+1), 𝔼 v, 𝔼 u, f x * f (x+v) * f (x+u) * f (x+v+u) := by
     rw [cube_two P f]
-    exact (le_inv_mul_iff₀ hPos).mpr (le_of_not_gt h)
+    rw [inv_mul_eq_div]
+    apply (le_div_iff₀ hPos).mpr
+    simpa only [mul_comm] using (le_of_not_gt h)
   obtain ⟨ξ,hξ⟩ := E138Regularity.fourier_inverse (P+1) f hf _ hcube
   have ξnorm : 4 * (1 / 2^45 : ℝ) ≤ ‖ZMod.dft (fun x => (f x : ℂ)) ξ / ((P+1 : ℕ) : ℂ)‖ := by
     apply le_of_sq_le_sq _ (norm_nonneg _)
