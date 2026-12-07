@@ -57,6 +57,8 @@ jobs:
           diff --strip-trailing-cr -u trace-bounds.jsonl "$RUNNER_TEMP/trace-bounds.jsonl"
           node binary_equality_cutoff.js > "$RUNNER_TEMP/binary-equality-cutoff.json"
           diff --strip-trailing-cr -u binary-equality-cutoff.json "$RUNNER_TEMP/binary-equality-cutoff.json"
+          node cograph_audit.js > "$RUNNER_TEMP/cograph-audit.json"
+          diff --strip-trailing-cr -u cograph-audit.json "$RUNNER_TEMP/cograph-audit.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
@@ -81,7 +83,7 @@ jobs:
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey > ../results/ramsey-import.log 2>&1 || { tail -100 ../results/ramsey-import.log; exit 1; }
-      - name: Check the critical graph specialization and all 16 named axiom audits
+      - name: Check the critical graph specialization and all 20 named axiom audits
         working-directory: formal
         run: |
           set -euo pipefail
@@ -92,6 +94,7 @@ jobs:
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/RamseySaturatedTrace.lean > ../staged/RamseySaturatedTrace.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/RamseyCriticalTrace.lean > ../staged/RamseyCriticalTrace.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/RamseyCographLeaves.lean > ../staged/RamseyCographLeaves.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/exceptional-characteristic-rank/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
