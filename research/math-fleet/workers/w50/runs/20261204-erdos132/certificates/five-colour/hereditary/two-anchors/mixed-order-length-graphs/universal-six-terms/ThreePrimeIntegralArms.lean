@@ -24,7 +24,7 @@ def integralArm (emb : R →+* ℂ) (red : R →+* K) (n : ℕ) (b c : Rˣ) : Pr
     (strictPure emb n b q ∨ 1-red (q:R)=red (b:R)) ∧
     (strictPure emb n c q ∨ 1-red (q:R)=red (c:R))
 
-private theorem integral_to_raw
+theorem integral_to_raw
     (emb : R →+* ℂ) (inj : Function.Injective emb) (red : R →+* K)
     (three : (3:K)=0) (w b c : Rˣ) (std : emb (w:R)=standard)
     {n : ℕ} (hn : 0<n) (even : Even n) {z : ℂ} (hz : IsPrimitiveRoot z n)
