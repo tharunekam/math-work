@@ -9,6 +9,7 @@ here=Path(__file__).resolve().parent
 build,prior,lean=(Path(path).resolve() for path in sys.argv[1:4])
 stock,compiler,restore=configure(build,prior,lean)
 restore('Extrema')
+restore('WindowBound90')
 origin=restore_capacities(build,compiler)
 assert len(origin['capacities'])==46
 raw=(here/'compact-dense.tsv').read_bytes()
