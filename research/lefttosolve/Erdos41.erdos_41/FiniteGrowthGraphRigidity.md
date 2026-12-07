@@ -44,11 +44,11 @@ For $h=3$ this is a constraint on the possible rank labels of physically equal q
 
 ## A single finite diameter bound does not suffice for rank labels
 
-For a prime $p>h$ let $B=h(p-1)+1$. Encode $t=0,\ldots,p-1$ by the $h$ base-$B$ digits
+Fix any integer $k\ge h+1$. For a prime $p>h$ take $B=k(p-1)+1$. Encode $t=0,\ldots,p-1$ by the $h$ base-$B$ digits
 $$(t,\ t^2\bmod p,\ \ldots,\ t^h\bmod p)$$
-in descending place order, with residues in $[0,p-1]$. These integers form a $B_h$ set. Addition of $h$ rows creates no carries, so equality implies equality of the first $h$ power sums in $\mathbb F_p$. Newton's identities recover the unordered $h$ summands with repeats. The row has diameter $O_h(p^h)$. Its physical order agrees with $t$, and its value $a(t)$ satisfies
-$$0\le a(t)/B^{h-1}-t<1/h.$$
-The geometric tail bound is $(p-1)\sum_{r=1}^{h-1}B^{-r}< (p-1)/(B-1)=1/h$. Hence at any fixed physical $(h+1)$-sum the integer total of the zero-based ranks lies in an interval of length $(h+1)/h<2$. There are at most two possible rank totals. These finite blocks show why the preceding divergence uses a uniform bound through the prefix ranks.
+in descending place order, with residues in $[0,p-1]$. These integers form a $B_h$ set. Addition of $h$ rows creates no carries, so equality implies equality of the first $h$ power sums in $\mathbb F_p$. Newton's identities recover the unordered $h$ summands with repeats. The row has diameter $O_{h,k}(p^h)$. Its physical order agrees with $t$.
+
+Addition of as many as $k$ sites still creates no carries. Thus over each fixed physical sum of any given order $s\le k$ there is exactly one possible sum of the zero-based ranks, read from the leading digit. Equivalently $0\le a(t)/B^{h-1}-t<1/k$ by summing the geometric tail. These critical-diameter blocks have exact preservation at every prescribed fixed order. The divergence result above uses a uniform bound through the prefix ranks.
 
 ## Variable residue tests
 
