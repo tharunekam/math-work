@@ -1,5 +1,6 @@
 // Render the independently computed Legendre child lookup records to Lean.
 import {readFileSync} from "node:fs";
+import {divisorCover, solutionTail} from "./divisor-cover.mjs";
 
 function renderCells(rows, cells, smallTemplate, budget=4096){
  const byPrime=new Map(cells.map(v=>[v.x,v]));
@@ -32,15 +33,17 @@ function renderCells(rows, cells, smallTemplate, budget=4096){
  out.push(tail);return {source:out.join('\n'),blocks};
 }
 const read=n=>readFileSync(new URL(n,import.meta.url),"utf8");
-const rows=JSON.parse(read("../search/witnesses.json"));
+const originalRows=JSON.parse(read("../search/witnesses.json"));
 const args=process.argv.slice(2);
-if(args.length>1 || (args.length===1 && !["--fixed","--short"].includes(args[0])))
-  throw Error("usage: node generate-cells.mjs [--fixed|--short]");
-const short=args[0]==="--short";
+if(args.length>1 || (args.length===1 && !["--fixed","--short","--cover"].includes(args[0])))
+  throw Error("usage: node generate-cells.mjs [--fixed|--short|--cover]");
+const cover=args[0]==="--cover";
+const short=cover || args[0]==="--short";
+const rows=cover ? divisorCover(originalRows) : originalRows;
 const fixed=short || args[0]==="--fixed";
 const dataPath=fixed?"../verification/fixed-child-counts.json":"../verification/fused-child-counts.json";
 const cells=JSON.parse(read(dataPath)).map(r=>({...r,data:r.cells.map(([j,value,n])=>({j,value,steps:2*n+1}))}));
-let proof=renderCells(rows,cells,read("Solution.lean")).source;
+let proof=renderCells(rows,cells,cover?solutionTail(rows):read("Solution.lean")).source;
 if(fixed)proof=proof.replace("import CellRank","import FixedRank")
   .replaceAll("Machine.checkedChild cellPi","Machine.checkedFixedChild fixedCellPi")
   .replaceAll("rank_from_cells","rank_from_fixed_cells");
