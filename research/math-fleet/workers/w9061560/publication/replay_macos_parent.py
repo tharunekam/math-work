@@ -22,9 +22,11 @@ def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("request", type=Path)
     args.add_argument("custody", choices=sorted(MAC_ROLES))
+    args.add_argument("--one-role", action="store_true", help="Replay one completed original role while its independent peer is running")
     cfg = args.parse_args()
     rows = json.loads(cfg.request.read_bytes())
-    require(set(rows) == set(MAC_ROLES), "Both independent archive bindings are required")
+    expected_roles = {cfg.custody} if cfg.one_role else set(MAC_ROLES)
+    require(set(rows) == expected_roles, "Input role bindings differ from the selected replay")
     row = rows[cfg.custody]
     require(set(row) == {"id", "sha256", "attempt"}, "Unexpected archive input")
     require(type(row["id"]) is int and row["id"] > 0 and row["attempt"] == 1, "Invalid archive coordinates")
@@ -39,7 +41,8 @@ def main():
     job = matched[0]
     artifact = api(f"actions/artifacts/{row['id']}")
     require((run["id"], run["head_sha"], run["run_attempt"]) == (MAC_RUN, MAC_WORKER, 1), "Original run")
-    require(run["status"] == "completed" and run["conclusion"] == "success", "Both original roles must pass")
+    if not cfg.one_role:
+        require(run["status"] == "completed" and run["conclusion"] == "success", "Both original roles must pass")
     require((job["id"], job["run_id"], job["head_sha"], job.get("run_attempt", 1)) ==
             (job_id, MAC_RUN, MAC_WORKER, 1), "Original job")
     require(job["status"] == "completed" and job["conclusion"] == "success", "Original job result")

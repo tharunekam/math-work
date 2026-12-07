@@ -1,0 +1,38 @@
+name: Recover the accepted original W9061560 clean-fork parent ZIP
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/publication/macos-parent-clean-retrieval.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    name: Replay the original clean-fork stock verdict and ZIP
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Preserve source bytes on checkout
+        shell: bash
+        run: git config --global core.autocrlf false
+      - name: Read the exact verifier and source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/publication/macos-parent-clean-retrieval.json
+            /research/math-fleet/workers/w9061560/publication/replay_macos_parent.py
+            /research/math-fleet/workers/w9061560/publication/verify_receipt.py
+            /research/math-fleet/workers/w9061560/partition/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.lean
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify and return the unmodified digest-bound stock archive
+        working-directory: research/math-fleet/workers/w9061560/publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python replay_macos_parent.py macos-parent-clean-retrieval.json clean-fork --one-role
