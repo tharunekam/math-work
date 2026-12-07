@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
 
-function verify(witness, prefixLength, fixedPrefix) {
+export function verify(witness, prefixLength, fixedPrefix) {
   const n=witness.length;
   function gcd(a,b) { while(b) [a,b]=[b,a%b]; return a; }
   let numerator=0,denominator=1,tight=[];
@@ -66,40 +67,42 @@ function verify(witness, prefixLength, fixedPrefix) {
 
 // Recompute a stripe of strict suffix trees with positive sum bitsets.
 // The separate winning-fiber receipt covers twelfth entry 1325.
-const source = new URL('rank23-eleven-exact.json', import.meta.url);
-const report = JSON.parse(readFileSync(source, 'utf8'));
-const shard = Number(process.argv[2] ?? 0);
-const total = Number(process.argv[3] ?? 4);
-if (!Number.isInteger(total) || !Number.isInteger(shard) || total < 1 || shard < 0 || shard >= total) {
-  throw Error('Usage: node rank23_positive_replay.mjs STRIPE NUMBER_OF_STRIPES');
-}
-function noCollision(row) {
-  const sums = new Set();
-  for (let i = 0; i < row.length; i++) {
-    for (let j = i; j < row.length; j++) {
-      for (let k = j; k < row.length; k++) {
-        const sum = row[i]+row[j]+row[k];
-        if (sums.has(sum)) return false;
-        sums.add(sum);
+if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
+  const source = new URL('rank23-eleven-exact.json', import.meta.url);
+  const report = JSON.parse(readFileSync(source, 'utf8'));
+  const shard = Number(process.argv[2] ?? 0);
+  const total = Number(process.argv[3] ?? 4);
+  if (!Number.isInteger(total) || !Number.isInteger(shard) || total < 1 || shard < 0 || shard >= total) {
+    throw Error('Usage: node rank23_positive_replay.mjs STRIPE NUMBER_OF_STRIPES');
+  }
+  function noCollision(row) {
+    const sums = new Set();
+    for (let i = 0; i < row.length; i++) {
+      for (let j = i; j < row.length; j++) {
+        for (let k = j; k < row.length; k++) {
+          const sum = row[i]+row[j]+row[k];
+          if (sums.has(sum)) return false;
+          sums.add(sum);
+        }
       }
     }
+    return true;
   }
-  return true;
+  const eligible = [];
+  const [p,q] = report.price;
+  for (let x = report.root.at(-1)+1; q*x < p*12**3; x++) {
+    if (noCollision([...report.root,x])) eligible.push(x);
+  }
+  if (JSON.stringify(eligible) !== JSON.stringify(report.closedTwelfths.map(r => r.x))) {
+    throw Error('The saved eligible set differs from direct triple enumeration');
+  }
+  const inputs = eligible.filter((x,i) => x !== 1325 && i%total===shard);
+  const roots = [];
+  for (const x of [...inputs].reverse()) {
+    const result = verify(report.witness, 12, [...report.root,x]);
+    if (result.strictCompletions !== 0 || !result.nodes) throw Error('invalid suffix traversal');
+    roots.push({x,nodes:result.nodes,strictFrontier:result.strictFrontier});
+  }
+  console.log(JSON.stringify({target:23, price:report.price, initial11:report.root,
+    witness:report.witness, shard, total, inputs, roots},null,2));
 }
-const eligible = [];
-const [p,q] = report.price;
-for (let x = report.root.at(-1)+1; q*x < p*12**3; x++) {
-  if (noCollision([...report.root,x])) eligible.push(x);
-}
-if (JSON.stringify(eligible) !== JSON.stringify(report.closedTwelfths.map(r => r.x))) {
-  throw Error('The saved eligible set differs from direct triple enumeration');
-}
-const inputs = eligible.filter((x,i) => x !== 1325 && i%total===shard);
-const roots = [];
-for (const x of [...inputs].reverse()) {
-  const result = verify(report.witness, 12, [...report.root,x]);
-  if (result.strictCompletions !== 0 || !result.nodes) throw Error('invalid suffix traversal');
-  roots.push({x,nodes:result.nodes,strictFrontier:result.strictFrontier});
-}
-console.log(JSON.stringify({target:23, price:report.price, initial11:report.root,
-  witness:report.witness, shard, total, inputs, roots},null,2));
