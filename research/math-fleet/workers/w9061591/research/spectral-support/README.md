@@ -1,0 +1,5 @@
+The canonical positive finite mass gap has two independent requirements. The first is a genuinely empty open interval immediately above zero energy. The second requires a state with spectral support at positive energy. Countable additivity of the canonical projection-valued measure implies that any nonzero positive-energy projection already occurs below a finite cutoff. This argument needs no regularity hypothesis on a theory beyond the projection-valued measure in its type. It applies to the exact types in the upstream statement.
+
+For the forward implication, intersect the positive-energy half-space with bounded positive-energy bands and use the projection intersection law. For the converse, disjointify the countable increasing cover by bands with positive integer upper bounds. If every bounded-band projection vanishes, countable additivity gives zero for the whole half-space. The proof is in SpectralSupport.lean.
+
+The root still requires a Wilson hierarchy with reconstruction, curvature and stress-tensor properties, an actual nonzero positive-energy projection, and a strictly positive empty spectral interval.

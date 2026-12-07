@@ -1,0 +1,4 @@
+import WilsonGaugeCovariance
+#print axioms W9061591.WilsonGauge.plaquette_transform
+#print axioms W9061591.WilsonGauge.wilsonEnergy_transform
+#print axioms W9061591.WilsonGauge.weightedInsertion_transform
