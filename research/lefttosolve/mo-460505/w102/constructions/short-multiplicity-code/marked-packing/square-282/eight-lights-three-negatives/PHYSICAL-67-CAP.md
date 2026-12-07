@@ -1,0 +1,9 @@
+# A 67-point short cap with 31 marked vector planes
+
+In the surviving rank-seven, three-intersection pattern at the (8,3,22,4) endpoint, there is an actual 67-point projective cap containing the signed core numbered 0 and pivot 16. Its 22 marked nonpivot rays and the pivot account for 23 positive-weight rays. The other 44 are explicit zero-weight short rays, two on each of the 22 pivot planes.
+
+All 22 pivot quadrangles and nine nonpivot quadrangles lie in actual 13-ray ternary projective planes. Their union contains 346 different rays. Each of the 31 planes contains exactly four of the 67 short rays. Distinct planes meet only at a shared marked ray or are disjoint, and the other 78 ordinary rays required by the still-uncompleted maximum-to-mark secants avoid the chosen planes and the cap. The seven-coordinate signed covariance and all 2,211 pairs of short rays were verified directly by verify-coordinate-cap-and-stars.py.
+
+The 22-pivot solution selected its planes jointly. There were 489 physically possible pivot planes and 4,905 marked-quadrangle options on the retained positive set. The resulting Boolean instance was satisfiable. The explicit ray and plane lists in all-shorts-prefix-22.positive.json are sufficient to verify the construction without a SAT solver. The positive-coordinate verifier receives just the JSON file. This configuration supplies 22 of the required 37 positive nonpivot marks, 22 of 37 pivot planes, and nine of 72 nonpivot planes of the regular endpoint.
+
+A complementary configuration in verified-cap-66.json contains 33 marked nonpivot rays and an explicit 66-point cap. It realizes 14 fully marked nonpivot quadrangles, 16 complete pivot quadrangles, and 17 further pivot-plane geometries lacking their two zero-weight marks. It has a different distribution of completed incidences. Neither configuration supplies a full regular model.
