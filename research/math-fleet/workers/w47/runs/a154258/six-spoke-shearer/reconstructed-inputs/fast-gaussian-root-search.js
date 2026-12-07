@@ -1,5 +1,5 @@
 "use strict";
-const {gaussianPolynomial,algebra}=require("./verify-cyclotomic-extension.js");
+const {gaussianPolynomial,algebra}=require("./verify-cyclotomic-degree.js");
 function periodAutomorphism(n,d,s,root){
  const mod=v=>(v%n+n)%n;
  const powers=[1];for(let i=1;i<s-1;i++)powers.push(powers[i-1]*root%s);
