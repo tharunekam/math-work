@@ -3,13 +3,16 @@ import json
 from pathlib import Path
 from fractions import Fraction as F
 from math import lcm
+from itertools import islice
 import numpy as np
 from verify_deficient_cover import read,PINS
 from verify_strict_joins import adjacent
 D=Path(__file__).resolve().parent
-def audit():
-    packet=json.loads((D/'u2-all-common-tables-dual.json').read_bytes());flag=packet['flag']
-    src=read(f'sharp-joins-{flag}.json',PINS[flag]);sharp=src['sharp'];V=np.array(src['extremeRays'],np.int64);S=V.sum(axis=1);sites=src['sites']
+def audit(packet=None, max_patterns=None):
+    if packet is None:
+        packet=json.loads((D/'u2-all-common-tables-dual.json').read_bytes())
+    flag=packet['flag']
+    src=read(f'sharp-joins-{flag}.json',PINS[flag]);sharp=packet.get('sharp_generators',src['sharp']);assert sorted(set(sharp))==list(sharp) and set(sharp)<=set(src['sharp']);V=np.array(src['extremeRays'],np.int64);S=V.sum(axis=1);sites=src['sites']
     A=np.array([[int(adjacent(i,j))for i in sites]for j in sites]);masks=np.arange(1<<len(sites));nbits=(masks[:,None]>>np.arange(len(sites)))&1
     def endpoints(i):
         v=V[i];z=2*nbits*v;rem=S[i]-z.sum(axis=1);points=[]
@@ -38,7 +41,10 @@ def audit():
         while mask:
             b=mask&-mask;x=b.bit_length()-1;mask^=b;sub={j:c&conn[l,j][x]for j,c in dom.items()}
             if all(sub.values()):yield from visit(sub,{**chosen,l:x})
-    patterns=list(visit({i:(1<<len(v))-1 for i,v in enumerate(choices)},{}))
+    stream=visit({i:(1<<len(v))-1 for i,v in enumerate(choices)},{})
+    patterns=list(stream if max_patterns is None else islice(stream,max_patterns+1))
+    if max_patterns is not None and len(patterns)>max_patterns:
+        raise AssertionError('enumeration exceeds discovery limit')
     ay=np.array([np.array([choices[a][q]@A for a,q in enumerate(p)])for p in patterns]);W=sum(r['weight']for r in packet['rows'])
     scores=[F(0)for _ in patterns];n=0
     direct=0;tested=set()
@@ -55,7 +61,9 @@ def audit():
         assert 25*s*den*sum(mu)<2**63 and int(ay.max())*sum(map(int,fac))<2**63
         # One scalarized linear term in the half and a positive multiple of its self energy.
         # Holding all other coordinates fixed, a mass exchange is concave, guaranteeing an endpoint minimum.
-        vals=(25*((ay*fac[None,:,None]).sum(axis=1)@y.T+int(mu[-1])*(den//s)*e)).min(axis=1)
+        linear=(ay*fac[None,:,None]).sum(axis=1)
+        self_term=int(mu[-1])*(den//s)*e
+        vals=np.concatenate([(25*(linear[k:k+64]@y.T+self_term)).min(axis=1) for k in range(0,len(linear),64)])
         for k,v in enumerate(vals):scores[k]+=F(row['weight']*int(v),W*4*s*den*sum(mu))
         if i not in tested:n+=len(y);tested.add(i)
     assert min(scores)>1
@@ -91,7 +99,7 @@ def audit():
     sample=[cap(i,i,F(0))for i in sorted(self_samples)]+[cap(a,b,F(1,2))for a,b in sorted(midpoints)]+[cap(a,b,t)for a,b in sorted(crossings)]
     indiv=[]
     for vc in sorted(set(sample)):
-        v=np.array(vc,np.int64);s=int(v.sum());z=2*nbits*v;rem=s-z.sum(axis=1)
+        v=np.array(vc,np.int64);s=int(v.sum());assert 25*s*s < 2**63;z=2*nbits*v;rem=s-z.sum(axis=1)
         best=None;code=None
         for j in range(len(v)):
             keep=(nbits[:,j]==0)&(rem>=0)&(rem<=2*v[j]);hh=z[keep].copy();hh[:,j]+=rem[keep]
