@@ -1,0 +1,22 @@
+# Multiblock determinant-product bound for actual direction fibers
+
+Research only, root open. This strengthens DIRECTION-PAIR-LIFTS.md by removing the individual good-prime size requirement. It allows arbitrary original integer masks, arbitrary split-prime powers, pair-dependent covering choices, and arbitrarily large nonsingular integral M. Its height parameter is the determinant bound of the ORIGINAL masks, not the physical coordinates after M.
+
+Let A,B disjoint finite subsets of Z², D=B-A, M nonsingular integer, actual squared norm palette S={||Md||²:d in D} with gcd(S)=1. Put C=max(1,max_{v,w in D}|det(v,w)|). Fix any actual norm N in S and m distinct rational directions represented among its difference vectors. Choose one original vector v_i per direction in this fiber. For each chosen distinct split prime power p^e|N, lift a square root i_p of -1 modulo p^e (Hensel). The two linear forms L±(v)=(Mv)_1 ± i_p(Mv)_2 satisfy L+L-≡N≡0 modulo p^e. Each form has a unit coefficient modulo p: if both coefficients were zero modulo p, that factor would vanish for every d in D and p would divide the entire actual spectrum, contradicting gcd one.
+
+For every v_i choose a sign for which p^ceil(e/2) divides L±(v_i). Such a sign exists because the product is zero mod p^e. This includes vectors zero mod p and ambiguous signs; no residue-injectivity assumption is made. If v_i,v_j choose the same form, elimination with its unit coefficient gives p^ceil(e/2)|det(v_i,v_j). At least Q=binom(floor(m/2),2)+binom(ceil(m/2),2) unordered pairs have the same sign, by balancing the two class sizes. Since determinants of different real directions are nonzero, and chosen primes are distinct, we have the exact integer divisibility and bound
+
+    d_eff^Q | product_{i<j}|det(v_i,v_j)| <= C^binom(m,2),
+    d_eff = product p^ceil(e/2).
+
+For m=3, Q=1, so d_eff>C³ precludes a triple of distinct directions in the actual norm fiber. If m≥2, Q/binom(m,2)≥(m-2)/(2(m-1)); when C>1 and d_eff>C², taking logarithms gives
+
+    m <= 2(log d_eff-log C)/(log d_eff-2 log C).
+
+In particular d_eff>C^(2+δ) yields m<2+2/δ for δ>0. When C=1 every d_eff>1 excludes m>=3. When all actual D vectors are parallel the palette is already at least |D/{±1}|.
+
+Now suppose disjoint prime-power blocks cover every mixed pair, meaning each actual N is divisible by some p^e from each block, with choices depending on N. Let d_min be the product over blocks of min p^ceil(e/2). Every norm permits a choice with d_eff>=d_min. Within one rational direction equal positive norms give only one difference class up to sign, so if d_min>C³ we get the ACTUAL palette bound K>=ceil(|D/{±1}|/2)>=ceil(n/2) in the balanced case. For d_min>C^(2+δ), K>=n/(2+2/δ). This covers moderate and small selected primes, even when original differences reduce to zero, and does not require a full CRT period, individual direction injectivity or an upper-envelope count. It does not exclude growing original determinant heights, common nonprimitive spectra without normalization, or arbitrary non-affine point sets. The proof is an ordinary mathematical argument, not a Lean-verified root.
+
+Review: at prime powers the nonzero mod-p coefficient is essential; without gcd-one palette a split form can be identically zero. Only half exponent (rounded up) is used, not the entire exponent, because both factors may have positive valuations. The assignment can be arbitrary when both meet the threshold; same-sign determinant divisibility still holds. The m=3 conclusion uses an actual subset of three directions rather than replacing the sharp binomial factor by its coarse ratio. All multiplicative inequalities concern actual scalar norm fibers, not a residue envelope.
+
+Exact independent audit: compact even parity grids s=4,6,...,24, each under four nonsingular primitive matrices, plus all 23 complete-cover coordinate masks from the two lift experiments. 67 scopes; 993037 mixed pairs; 6759 actual palette entries over scopes; 1014 nontrivial direction fibers with a split divisor; 1348 prime-power slots including 190 exponents >=2 and 599 primes no larger than a coordinate; 4609 same-orientation determinant checks. All determinant product tests passed. Largest actual fiber contained 12 distinct directions. Compact control grids are not claimed to satisfy complete block cover. The complete-cover lifts have at most two directions as separately checked. No compact-grid saving or exact-root submission.
