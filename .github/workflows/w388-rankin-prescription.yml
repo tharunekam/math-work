@@ -1,4 +1,4 @@
-name: W388 finite smooth support compression
+name: W388 smooth-support compression and omitted-row pullback
 on:
   push:
     branches: [verification/w388-rankin-prescription-20261207]
@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Install pinned ARM release and kernel-check the four declarations
+      - name: Install pinned ARM release and kernel-check the four modules
         shell: bash
         run: |
           set -euo pipefail
@@ -25,18 +25,26 @@ jobs:
           cp "$GITHUB_WORKSPACE/research/math-fleet/workers/w388/research/primorial-words/prescribed-rankin/SmoothAlphabet.lean" .
           lean="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean"
           "$lean" --version | tee results/version.txt
-          "$lean" -j1 -DwarningAsError=true -DElab.async=false -o results/SmoothAlphabet.olean SmoothAlphabet.lean 2>&1 | tee results/lean.log
-          test -s results/SmoothAlphabet.olean
+          cp "$GITHUB_WORKSPACE/research/math-fleet/workers/w388/research/"Wheel{Translation,Multiplier}.lean .
+          cp "$GITHUB_WORKSPACE/research/math-fleet/workers/w388/research/primorial-words/prescribed-rankin/PrescribedPullback.lean" .
+          export LEAN_PATH="$RUNNER_TEMP/results"
+          for mod in SmoothAlphabet WheelTranslation WheelMultiplier PrescribedPullback; do
+            "$lean" -j1 -DwarningAsError=true -DElab.async=false -o "results/$mod.olean" "$mod.lean" 2>&1 | tee "results/$mod.log"
+            test -s "results/$mod.olean"
+          done
+          cat results/*.log > results/combined.txt
           python3 - <<'PY'
           from pathlib import Path
-          p=Path("results/lean.log").read_text()
+          p=Path("results/combined.txt").read_text()
           names=("encode_monotone","encoded_word_stays_below","rank_compression_count","add_exceptional_survivors")
           assert all("W388SmoothAlphabet."+name in p for name in names)
+          pull=("representative","pulled_row","divisor_row_spares_progression","exact_survivors_without_divisors")
+          assert all("W388PrescribedPullback."+name in p for name in pull)
           assert "sorryAx" not in p and "Lean.ofReduceBool" not in p
           PY
-          sha256sum SmoothAlphabet.lean results/SmoothAlphabet.olean results/lean.log > results/sha256.txt
+          sha256sum *.lean results/*.olean results/*.log > results/sha256.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: w388-smooth-alphabet
+          name: w388-smooth-alphabet-and-pullback
           path: ${{ runner.temp }}/results
