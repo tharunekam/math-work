@@ -1,4 +1,8 @@
-import Init
+prelude
+import Init.Data.List.Lemmas
+import Init.Data.Nat.Lemmas
+import Init.Data.Nat.Power2
+import Init.Omega
 
 namespace Erdos711Period
 
