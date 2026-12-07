@@ -1,0 +1,152 @@
+private def pointBit (x : Nat) : Nat := Nat.shiftLeft (low 1) x
+
+private theorem pointBit_at {z x : Nat} : Bit (pointBit x) z ↔ z = x := by
+  rw [pointBit, bit_up, bit_low]
+  omega
+
+private def scatterBits (f : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | x :: xs => Nat.lor (pointBit (f x)) (scatterBits f xs)
+
+private theorem scatterBits_at (f : Nat → Nat) (xs : List Nat) {i : Nat}
+    (hi : Bit (scatterBits f xs) i) : ∃ x ∈ xs, i = f x := by
+  induction xs with
+  | nil => simp [scatterBits, Bit] at hi
+  | cons x xs ih =>
+    rcases bit_or.mp hi with h | h
+    · exact ⟨x, by simp, pointBit_at.mp h⟩
+    · obtain ⟨y, hy, he⟩ := ih h
+      exact ⟨y, by simp [hy], he⟩
+
+private def omitPoint (x m : Nat) : Nat :=
+  Nat.lor (Nat.land m (low x)) (Nat.shiftLeft (Nat.shiftRight m (x+1)) (x+1))
+
+private theorem omitPoint_at {x m z : Nat} (h : Bit (omitPoint x m) z) :
+    Bit m z ∧ z ≠ x := by
+  rcases bit_or.mp h with h | h
+  · obtain ⟨hb, hl⟩ := bit_and.mp h
+    have hlt := bit_low.mp hl
+    exact ⟨hb, by omega⟩
+  · obtain ⟨hz, hb⟩ := bit_up.mp h
+    have ht := bit_down.mp hb
+    rw [Nat.sub_add_cancel hz] at ht
+    exact ⟨ht, by omega⟩
+
+private theorem noRedMidpoint {c : Nat → Bool} (hn : ¬ Goal 218 c)
+    (a b d : Nat) (ha : a < 218) (hd : d < 218) (hne : a ≠ d)
+    (hm : a + d = 2*b) (ca : c a = true) (cb : c b = true) (cd : c d = true) : False := by
+  have inc (x y z : Nat) (hxy : x < y) (hz : z < 218) (h : x+z=2*y)
+      (cx : c x = true) (cy : c y = true) (cz : c z = true) : False := by
+    have hy : x + (y-x) = y := by omega
+    have he : x + 2*(y-x) = z := by omega
+    apply hn
+    refine ⟨true, x, y-x, by omega, ?_, ?_⟩
+    · change x + 2*(y-x) < 218
+      omega
+    · intro t ht
+      change t.val ≤ 2 at ht
+      rcases (show t.val = 0 ∨ t.val = 1 ∨ t.val = 2 by omega) with h0 | h1 | h2
+      · simpa [h0] using cx
+      · simpa [h1, hy] using cy
+      · simpa [h2, he] using cz
+  by_cases hlt : a < d
+  · exact inc a b d (by omega) hd hm ca cb cd
+  · exact inc d b a (by omega) ha (by omega) cd cb ca
+
+private def redImage (x rev dil even odd : Nat) : Nat :=
+  let reflect := if 2*x < 217 then Nat.shiftRight rev (217-2*x) else Nat.shiftLeft rev (2*x-217)
+  let mid := if x%2 = 0 then Nat.shiftLeft even (x/2) else Nat.shiftLeft odd (x/2+1)
+  omitPoint x (Nat.lor reflect (Nat.lor (Nat.shiftRight dil x) mid))
+
+private def blueFromReds (xs : List Nat) (b : Nat) : Nat :=
+  let rev := scatterBits (fun y => 217-y) xs
+  let dil := scatterBits (fun y => 2*y) xs
+  let even := scatterBits (fun y => y/2) (xs.filter fun y => y%2 == 0)
+  let odd := scatterBits (fun y => y/2) (xs.filter fun y => y%2 == 1)
+  xs.foldl (fun acc x => Nat.lor acc (redImage x rev dil even odd)) b
+
+private theorem blueFromReds_ok {c : Nat → Bool} (hn : ¬ Goal 218 c) (xs : List Nat)
+    (hxs : ∀ i ∈ xs, i < 218 ∧ c i = true) {b : Nat} (fb : Fact 218 c false 0 b) :
+    Fact 218 c false 0 (blueFromReds xs b) := by
+  let rv := scatterBits (fun y => 217-y) xs
+  let dl := scatterBits (fun y => 2*y) xs
+  let ev := scatterBits (fun y => y/2) (xs.filter fun y => y%2 == 0)
+  let od := scatterBits (fun y => y/2) (xs.filter fun y => y%2 == 1)
+  have image (x : Nat) (hx : x ∈ xs) : Fact 218 c false 0 (redImage x rv dl ev od) := by
+    intro z hz h
+    have hbit : Bit (redImage x rv dl ev od) z := by
+      simpa only [AtBit, Nat.mul_zero, Nat.zero_add] using h
+    obtain ⟨hi, hne⟩ := omitPoint_at hbit
+    change Bit (Nat.lor (if 2*x < 217 then Nat.shiftRight rv (217-2*x) else Nat.shiftLeft rv (2*x-217))
+      (Nat.lor (Nat.shiftRight dl x) (if x%2 = 0 then Nat.shiftLeft ev (x/2) else Nat.shiftLeft od (x/2+1)))) z at hi
+    obtain ⟨hxN, cx⟩ := hxs x hx
+    cases cz : c z with
+    | false => rfl
+    | true =>
+      exfalso
+      rcases bit_or.mp hi with left | other
+      · by_cases how : 2*x < 217
+        · rw [if_pos how] at left
+          obtain ⟨y, hy, he⟩ := scatterBits_at (fun y => 217-y) xs (bit_down.mp left)
+          obtain ⟨hyN, cy⟩ := hxs y hy
+          exact noRedMidpoint hn z x y hz hyN (by omega) (by omega) cz cx cy
+        · rw [if_neg how] at left
+          obtain ⟨hlo, hr⟩ := bit_up.mp left
+          obtain ⟨y, hy, he⟩ := scatterBits_at (fun y => 217-y) xs hr
+          obtain ⟨hyN, cy⟩ := hxs y hy
+          exact noRedMidpoint hn z x y hz hyN (by omega) (by omega) cz cx cy
+      · rcases bit_or.mp other with right | mid
+        · obtain ⟨y, hy, he⟩ := scatterBits_at (fun y => 2*y) xs (bit_down.mp right)
+          obtain ⟨hyN, cy⟩ := hxs y hy
+          exact noRedMidpoint hn x y z hxN hz (by omega) (by omega) cx cy cz
+        · by_cases hpar : x%2 = 0
+          · rw [if_pos hpar] at mid
+            obtain ⟨hlo, hb⟩ := bit_up.mp mid
+            obtain ⟨y, hy, he⟩ := scatterBits_at (fun y => y/2) (xs.filter fun y => y%2 == 0) hb
+            obtain ⟨ym, yh⟩ := List.mem_filter.mp hy
+            have parity : y%2=0 := by simpa using yh
+            obtain ⟨hyN, cy⟩ := hxs y ym
+            exact noRedMidpoint hn x z y hxN hyN (by omega) (by omega) cx cz cy
+          · rw [if_neg hpar] at mid
+            obtain ⟨hlo, hb⟩ := bit_up.mp mid
+            obtain ⟨y, hy, he⟩ := scatterBits_at (fun y => y/2) (xs.filter fun y => y%2 == 1) hb
+            obtain ⟨ym, yh⟩ := List.mem_filter.mp hy
+            have parity : y%2=1 := by simpa using yh
+            obtain ⟨hyN, cy⟩ := hxs y ym
+            exact noRedMidpoint hn x z y hxN hyN (by omega) (by omega) cx cz cy
+  have fold (remaining : List Nat) (hsub : ∀ i ∈ remaining, i ∈ xs) (acc : Nat)
+      (fa : Fact 218 c false 0 acc) :
+      Fact 218 c false 0 (remaining.foldl (fun t x => Nat.lor t (redImage x rv dl ev od)) acc) := by
+    induction remaining generalizing acc with
+    | nil => exact fa
+    | cons x tail ih =>
+      exact ih (fun i hi => hsub i (by simp [hi])) _ (fact_or fa (image x (hsub x (by simp))))
+  exact fold xs (fun _ h => h) b fb
+
+private def redCoordinates (r : Nat) : List Nat :=
+  (redSites 218 r).filter fun x => decide (x < 218) && r.testBit x
+
+private def sparseStep (s : Nat × Nat) : Nat × Nat :=
+  let m := low 218
+  let b := Nat.land (blueFromReds (redCoordinates s.1) s.2) m
+  let r := Nat.land (gatherAcc (fun d => force15 m d b) 15 s.1) m
+  (r,b)
+
+private theorem sparseStep_ok {c : Nat → Bool} (hn : ¬ Goal 218 c)
+    {s : Nat × Nat} (hs : StateOk 218 0 0 c s) : StateOk 218 0 0 c (sparseStep s) := by
+  obtain ⟨fr,fb,_,_,_,_⟩ := hs
+  let m := low 218
+  let b := Nat.land (blueFromReds (redCoordinates s.1) s.2) m
+  have color (x : Nat) (hx : x ∈ redCoordinates s.1) : x < 218 ∧ c x = true := by
+    obtain ⟨_, h⟩ := List.mem_filter.mp hx
+    obtain ⟨hlt, hb⟩ := Bool.and_eq_true_iff.mp h
+    have hxN : x < 218 := of_decide_eq_true hlt
+    exact ⟨hxN, fr x hxN (by simpa only [AtBit, Nat.mul_zero, Nat.zero_add] using hb)⟩
+  have fb' : Fact 218 c false 0 b := fact_and_left (blueFromReds_ok hn _ color fb)
+  have hmb : Masked 218 0 b := masked_and_M (by decide)
+  have fr' : Fact 218 c true 0 (Nat.land (gatherAcc (fun d => force15 m d b) 15 s.1) m) :=
+    fact_and_left <| gatherAcc_fact 15 s.1
+      (fun d h1 h2 => force15_sound (g := 0) (by decide) (by decide) hn h1 h2 hmb fb') fr
+  have hMlt : m < 2 ^ (512 * 2 ^ 0) := low_lt_512 (by decide)
+  exact ⟨fr', fb', masked_and_M (by decide), hmb, land_lt_of_lt hMlt, land_lt_of_lt hMlt⟩
+

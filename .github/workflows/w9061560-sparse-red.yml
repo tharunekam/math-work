@@ -1,0 +1,57 @@
+name: W9061560 sparse red propagation and three complete Green guards
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/diagnostics/sparse-red/release.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Prove sparse red propagation and compare the exact three original guards
+    runs-on: macos-15
+    timeout-minutes: 100
+    steps:
+      - name: Read the original full proof, alternative propagation and exact sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/diagnostics/sparse-red/
+            /research/math-fleet/workers/w9061560/diagnostics/direct-whole/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean
+            /research/math-fleet/workers/w9061560/native-kernel/compact-terminal-profiles/GreenTerminalProfiles.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Select Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          python3 -c 'import hashlib,pathlib,sys; assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$installer"
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+      - name: Compile exact arithmetic certificates with the original pinned Lean kernel
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          dir=research/math-fleet/workers/w9061560/diagnostics/sparse-red
+          python3 "$dir/check.py"
+      - name: Retain every actual compiler result and the joint verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-sparse-red-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            guard-receipts/*.json
+            guard-work/*.lean
+          if-no-files-found: warn
+          retention-days: 30
