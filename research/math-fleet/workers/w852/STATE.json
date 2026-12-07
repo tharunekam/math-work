@@ -14,7 +14,7 @@
   "phase": "verify",
   "canonical_proof_verified": false,
   "upstream_pr": null,
-  "proof_progress": "Research PRs 366 and 370 merged. Nine native modules prove arbitrary indexed graph colorings and the singular row diagonal and its transport under the stated splitting and boundedness assumptions. The new methods have 28 audited declarations. The cardinal-sized reservoirs and the full ordinal classification require further verification. The separately signed 1970 theorem covers limit ordinals below omega-one to the power omega plus two.",
+  "proof_progress": "Research PRs 366 and 370 merged. PR 382 contains nine clean-rebuilt Lean modules and 28 axiom audits for arbitrary indexed maps and singular diagonal selection. A new cardinal development assembles cofinal reservoir rows for directed maps of any infinite local degree bound μ and derives products κ·β for κ>μ⁺ and |β|≤μ. The cardinal development awaits its native checker.",
   "operations_claim": {
     "sha": "889dcd654678f6266557ce2ffa05000e8e72422f",
     "tree": "a9e1c0f830f00d8f9e382d2b21c179d4de632e45",
@@ -280,53 +280,38 @@
     "status": "SUBMITTED",
     "research_repository": "tharunekam/math-work",
     "base": "6b376fcff5cfd9d87c552b553dfc367e25d5bf65",
-    "head": "6ff7cdc8ef771593f30e51750f247d38c80fc86b",
-    "primary": "cbdd11f4b3c531c0f45eddaad3c7cb9e4766f8f6",
-    "native_worker_receipt": "f6d5bea1288c07e10615daf9017e0441fadcb066",
-    "clean_replay": "All six source files and fourteen declarations passed a separate strict native build after fetching the submitted bytes at the immutable PR head.",
-    "declarations": 14,
+    "head": "3b4a64513ea78b57e765980235e4302aae36bb6e",
+    "primary": "80363cccb26ee4f4025f1ac158709aef6faedaa8",
+    "native_worker_receipt": "ed07340a6744242b9c0141d4bb66c9111a91dd0e",
+    "clean_replay": "All nine source files were read back from the immutable PR head and rebuilt with warnings as errors. All 28 axiom audits passed; five were axiom-free.",
+    "declarations": 28,
     "clean_native_exit": 0,
-    "hosted_run": 47716539936,
     "structure": "Proper colorings for every countably enumerated directed set mapping on a well-order, independent color classes under an explicit pigeonhole hypothesis, and product selections.",
     "upstream_problem": "Erdos601.erdos_601",
     "upstream_root_status": "IN_PROGRESS",
     "broader_candidate": {
+      "source_commit": "7c35db62f0e995afa6e9292f1a35b2cdfb4a7bc1",
       "registered_predicate": "Erdos601.HasPathOrIndepSetOfType (κ.ord * β)",
-      "hypotheses": "ℵ₁ < κ.ord.cof and β.card ≤ ℵ₀",
-      "status": "full Mathlib native verification pending",
+      "hypotheses": "ℵ₀ ≤ μ, Order.succ μ < κ, β.card ≤ μ",
+      "status": "Candidate with full-cardinal native verification pending",
       "jobs": [
-        [
-          47716431348,
-          "Check the Erdős 601 cardinal-selection and cofinal-power lemmas",
-          "queued"
-        ],
-        [
-          47716431364,
-          "Verify Erdős 601 independent sets at omega squared, cardinals and arbitrary local graphs",
-          "pending"
-        ],
-        [
-          47716431323,
-          "Verify the full Erdős 601 ordinal families on native Windows",
-          "queued"
-        ]
+        47724578857,
+        47724578841
       ]
     },
     "initial_head": "557e7ecb00147bce9e937b71f2b27f201cb92f23",
     "new_result": "diagonal_free_rows chooses full injective subrows with no directed edges across them under explicit boundedness, thinning, and forward-freedom hypotheses.",
     "hosted_checks": [
-      [
-        146297034365,
-        "https://github.com/tharunekam/math-work/actions/runs/47717470185/job/146297034365",
-        "queued",
-        null
-      ],
-      [
-        146297020063,
-        "https://github.com/tharunekam/math-work/actions/runs/47717466102/job/146297020063",
-        "queued",
-        null
-      ]
-    ]
+      47722919443,
+      47722925612
+    ],
+    "modules": 9,
+    "verified_head": "3b4a64513ea78b57e765980235e4302aae36bb6e"
+  },
+  "upstream_proof_step_reconciliation": {
+    "commit": "ebf656eb8d31ac184ff8b7a62c5d321875b510c7",
+    "path": "verification/upstream/2026-12-07-site-intakes.json",
+    "historical_deliveries": 5,
+    "current_exact_files": 4
   }
 }
