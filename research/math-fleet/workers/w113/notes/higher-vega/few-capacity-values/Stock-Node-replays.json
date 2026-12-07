@@ -1,0 +1,52 @@
+{
+  "node": "v24.22.3",
+  "source_commits": [
+    "c4ab6fac075b0885dd570397eb5a604dc8658514",
+    "a6df632aa3b48e63a4260f766723879bd545a193",
+    "b21c59712fa084d360d84a537000598322f0dc5f"
+  ],
+  "runs": [
+    {
+      "command": "node verify-all-two-size.mjs",
+      "exit": 0,
+      "expected": "all-two-size-replay.json",
+      "parsed_output_matches": true,
+      "stdout_sha256": "6108833cb1a79d583a42c25c9fcb6985a77e13b8f0c0fe712a40923ef0dc5869"
+    },
+    {
+      "command": "node verify-one-distinguished-three-size.mjs",
+      "exit": 0,
+      "expected": "one-distinguished-three-size-replay.json",
+      "parsed_output_matches": true,
+      "stdout_sha256": "a6c895a5708dd5064e7f245b197e49aaa5604ed70ba22ec45828c327d1d086e9"
+    },
+    {
+      "command": "node verify-capacity-profiles.mjs three-exceptional-capacities.json",
+      "exit": 0,
+      "expected": "three-and-four-replay.json#three",
+      "parsed_output_matches": true,
+      "stdout_sha256": "4656b87f302877c0a4d8866672ea85293cf723ceee4589959a56086bff737813"
+    },
+    {
+      "command": "node verify-capacity-profiles.mjs four-exceptional-capacities.json",
+      "exit": 0,
+      "expected": "three-and-four-replay.json#four",
+      "parsed_output_matches": true,
+      "stdout_sha256": "4cd6af4458323c9a907b45b9cb2d9715567396b8d9fb6a58558bc9f72d5385ef"
+    },
+    {
+      "command": "node verify-capacity-profiles.mjs two-level-portfolios.json",
+      "exit": 0,
+      "expected": "two-level-portfolios-replay.json",
+      "parsed_output_matches": true,
+      "stdout_sha256": "b1d4b1201c82a0ec3a14d5f2688d48c48a6e3ddde7ef10bca5adf3dc4e47dd71"
+    },
+    {
+      "command": "node verify-occupied-exceptions.mjs",
+      "exit": 0,
+      "expected": "occupied-exceptions-replay.json",
+      "parsed_output_matches": true,
+      "stdout_sha256": "17e21f9c2dada37312e803b41dd5150cfadfcd8be6deec0b759f3b36c6d393b3"
+    }
+  ]
+}
