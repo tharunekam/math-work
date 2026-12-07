@@ -1,0 +1,76 @@
+{
+  "input_sha256": "2128f6e06a3f0af4a3610124637ce08de835000aad525f55e1a4c307c1fb7968",
+  "phase_sha256": "b03260849bdf5d96adc93365f5652503e65673084cd99d9d6c10edf7dfe5aec1",
+  "coordinates_sha256": "9ea970324c4c42d6ece688d2ea78855b5f460ebc7ed93c1d9e1a50fc42b29bce",
+  "rulers": 930,
+  "orders": [
+    100,
+    1029
+  ],
+  "five_excluded_orders": [
+    115,
+    116,
+    141,
+    201,
+    213
+  ],
+  "uninterrupted_five": [
+    43681,
+    1050624
+  ],
+  "windows": {
+    "4": {
+      "first": 9216,
+      "last": 1052675,
+      "certified": 1043460,
+      "exactCoordinates": 1043460
+    },
+    "5": {
+      "first": 9025,
+      "last": 1050624,
+      "certified": 1040073,
+      "exactCoordinates": 1040355
+    }
+  },
+  "sums": 181954345,
+  "differences": 181429360,
+  "outcome": "passed",
+  "worker_source": "b4979605da4bdb2a8e83e476ce8b26bbc1fe5620",
+  "stage": "fresh independent regeneration with existing mathematical input orders",
+  "commands": [
+    [
+      "python3",
+      "regenerate_profile.py",
+      "<W91>/fifth-phases-65536.txt",
+      "../gain-three/search.cpp",
+      "rebuilt.csv"
+    ],
+    [
+      "cmp",
+      "rebuilt.csv",
+      "rulers.csv"
+    ],
+    [
+      "node",
+      "verify_profile.mjs",
+      "<W91>/fifth-phases-65536.txt",
+      "profile-cubics.csv",
+      "rebuilt.csv"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "byte_equal": true,
+  "sha256": {
+    "rulers.csv": "2128f6e06a3f0af4a3610124637ce08de835000aad525f55e1a4c307c1fb7968",
+    "regenerated-profile.csv": "2128f6e06a3f0af4a3610124637ce08de835000aad525f55e1a4c307c1fb7968",
+    "profile-cubics.csv": "649c2b64bf7f7b466ed45dfe8403bfc1fa3bd2f35dc74252922a00aa2cca7573",
+    "modular-bases.json": "75bcacab4b0adae19b8867a12c270c684bc5e709d21488a889e28c5bfe67408f",
+    "regenerate_profile.py": "321035fe89d5117f8fd9290a24c9d9e4743544ffd1b80ab7951f1549568f865f"
+  },
+  "kernel_run": 47716951976,
+  "kernel_state_at_checkpoint": "queued"
+}
