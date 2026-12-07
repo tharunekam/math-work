@@ -1,0 +1,65 @@
+name: Check contiguous and parity projections of the opposite 42 sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - "research/math-fleet/workers/w382/wide/width84/OppositeCapacity84.lean"
+      - "research/math-fleet/workers/w382/wide/width84/opposite-capacity.mjs"
+      - "research/math-fleet/workers/w382/wide/width84/opposite-capacity.json"
+      - "research/math-fleet/workers/w382/wide/width84/check-opposite-capacity.py"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sharp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/wide/width84/
+            research/math-fleet/workers/w382/census/catalogue_search.mjs
+          sparse-checkout-cone-mode: false
+      - name: Verify both physical projections on all left halves of population at least 20
+        run: node research/math-fleet/workers/w382/wide/width84/opposite-capacity.mjs
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/wide
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/span
+            research/lefttosolve/oeis-a271648/checker
+      - &compiler
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Verify the two bounds on the unshifted physical interval
+        run: |
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+          python3 current/research/math-fleet/workers/w382/wide/width84/check-opposite-capacity.py build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: width84-opposite-capacity-projections-${{ github.sha }}
+          path: |
+            build/OppositeCapacity84.*
+            build/AuditOppositeCapacity84.*
+            build/opposite-capacity-proof.json
+          if-no-files-found: warn
