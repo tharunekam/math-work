@@ -17,7 +17,7 @@ theorem three_coefficients {L : Type*} [Field L] (F : Subfield L) (X Y : Fin 3�
     apply (div_eq_iff (sub_ne_zero.mpr (fun eq => ij (distinct eq)))).mpr
     rw [row i,row j]
     field_simp [nz i,nz j]
-    <;> ring
+    ring
   have C₁ := expression 0 1 (by decide)
   have C₂ := expression 0 2 (by decide)
   have ueq : (slope 0 1-slope 0 2)/(X 1-X 2)=u := by
@@ -30,7 +30,7 @@ theorem three_coefficients {L : Type*} [Field L] (F : Subfield L) (X Y : Fin 3�
   have veq : (Y 0-c-u*X 0)*X 0=v := by
     rw [row 0]
     field_simp [nz 0]
-    <;> ring
+    ring
   exact ⟨cF,uF,veq ▸ F.mul_mem (F.sub_mem (F.sub_mem (yF 0) cF) (F.mul_mem uF (xF 0))) (xF 0)⟩
 
 /-- Four-site, coefficient-field version of the old-chord bound. The
@@ -43,14 +43,17 @@ theorem quartic_sites_general {m : ℕ} [NeZero m] {K : Type*} [Field K] [Number
   let P : K[X] := monomial 4 (u^2-σ u)+monomial 3 (2*c*u)+
     monomial 2 (c^2+2*u*v-2-σ c)+monomial 1 (2*c*v)+monomial 0 (v^2-σ v)
   have cubic : P.coeff 3=2*c*u := by
-    simp [P,coeff_monomial]
+    simp only [P,coeff_add,coeff_monomial]
+    norm_num
   have nonzero : P≠0 := by
     intro zero
     rcases essential with first|⟨zc,second⟩
     · rw [zero,coeff_zero] at cubic
       have h : (2 : K)*(c*u)=0 := by rw [←mul_assoc];exact cubic.symm
       exact first ((mul_eq_zero.mp h).resolve_left (by norm_num))
-    · have middle : P.coeff 2=c^2+2*u*v-2-σ c := by simp [P,coeff_monomial]
+    · have middle : P.coeff 2=c^2+2*u*v-2-σ c := by
+        simp only [P,coeff_add,coeff_monomial]
+        norm_num
       rw [zero,coeff_zero,zc,map_zero] at middle
       apply second
       linear_combination -(1/2 : K)*middle
@@ -62,7 +65,8 @@ theorem quartic_sites_general {m : ℕ} [NeZero m] {K : Type*} [Field K] [Number
     have h₂ : d≠2 := by omega
     have h₃ : d≠3 := by omega
     have h₄ : d≠4 := by omega
-    simp [P,coeff_monomial,h₀,h₁,h₂,h₃,h₄,Ne.symm h₀,Ne.symm h₁,Ne.symm h₂,Ne.symm h₃,Ne.symm h₄]
+    simp only [P,coeff_add,coeff_monomial,if_neg (Ne.symm h₀),if_neg (Ne.symm h₁),
+      if_neg (Ne.symm h₂),if_neg (Ne.symm h₃),if_neg (Ne.symm h₄),zero_add]
   have vanishes (x : K) (hx : x∈S) : eval x P=0 := by
     obtain ⟨xr,y,yr,eq⟩ := hits x hx
     have nx : x≠0 := by
