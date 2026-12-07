@@ -173,7 +173,32 @@ function hybridTarget(cells,h,v,w,outer) {
   const total=cells.length*offsets.size;
   return Number(BigInt(total-bad)*BigInt(SCALE-tail)/BigInt(total));
 }
-function audit(limit, n, coreIds=CORE, hybrid=false, rows=census(limit)) {
+// For D=3,7,35 the algebraic grid is one point modulo each odd prime
+// divisor of D. There is no Sophie Germain case. The index-7 projection
+// is independent of the conditioned set whenever its period is coprime to 7.
+function oddDegreeTarget(cells, h, v, w, outer, degree) {
+  if (![3, 7, 35].includes(degree)) throw Error("unsupported odd degree");
+  if (h*w % 7 === 0 || outer.has(7)) throw Error("7-grid is not independent");
+  const scale = BigInt(SCALE);
+  if (degree === 7) return Number(scale * 48n / 49n);
+  const q = degree === 3 ? 3 : 5;
+  if (outer.has(q)) throw Error("small grid intersects an outer condition");
+  const offsets = new Set();
+  for (let i = 0; i < q; i++) for (let j = 0; j < q; j++)
+    offsets.add(mod(h*i+v*j,q)*q+mod(w*j,q));
+  const count = new Int32Array(q*q);
+  for (const cell of cells) {
+    const k = Math.floor(cell/w), l = cell%w;
+    for (const t of offsets)
+      count[mod(k+Math.floor(t/q),q)*q+mod(l+t%q,q)]++;
+  }
+  const total = BigInt(cells.length * offsets.size);
+  const left = total - BigInt(Math.max(...count));
+  return degree === 35 ? Number(scale*left*48n/(total*49n))
+    : Number(scale*left/total);
+}
+
+function audit(limit, n, coreIds=CORE, hybrid=false, rows=census(limit), degree=null) {
   const core = coreIds.map(p=>rows.find(r=>r.p===p));
   if (core.some(r=>!r)) throw Error("missing core prime");
   let H=[1,0,1], periods=[], orbits=1;
@@ -229,7 +254,8 @@ function audit(limit, n, coreIds=CORE, hybrid=false, rows=census(limit)) {
       units:ceilUnits(BigInt(maxCount[f.key])*f.num,BigInt(count)*f.den)
     })).sort((a,b)=>b.units-a.units);
     const unknown=ceilUnits(BigInt(I)*outerDen,BigInt(count*(limit+1))*outerNum);
-    const target=hybrid?hybridTarget(cells,h,v,w,outerOrders):SCALE;
+    const target=degree===null ? (hybrid?hybridTarget(cells,h,v,w,outerOrders):SCALE)
+      : oddDegreeTarget(cells,h,v,w,outerOrders,degree);
     minTarget=Math.min(minTarget,target);
     const result=capacityAtSize(cap,unknown,n,target,hybrid);
     maxMargin=Math.max(maxMargin,result.top-target);
@@ -237,7 +263,7 @@ function audit(limit, n, coreIds=CORE, hybrid=false, rows=census(limit)) {
     if (result.top>maxTop) {maxTop=result.top; worstPhase=phases;}
   }
   return {
-    limit, hybrid, smallestTargetUnits:minTarget, largestDifferenceFromTarget:maxMargin, censusPrimeCount:rows.length, maximumCensusPrime:Math.max(...rows.map(r=>r.p)),
+    limit, hybrid:hybrid || degree!==null, ...(degree===null ? {} : {fixedDegree:degree}), smallestTargetUnits:minTarget, largestDifferenceFromTarget:maxMargin, censusPrimeCount:rows.length, maximumCensusPrime:Math.max(...rows.map(r=>r.p)),
     core:coreIds, extensionPrimes:ext.map(r=>r.p), lattice:H, orbitRadices:periods,
     orbitCount:orbits,minCoreSurvivors:minSurvivors,maxCoreSurvivors:maxSurvivors,
     excludedOrbits:successes,cardinalityTested:n,denominator:SCALE,
@@ -304,10 +330,12 @@ function crossChecks(rows, limit) {
 }
 const limit=4000;
 const censusRows=census(limit);
-const result={
+const result=process.argv.includes('--odd-degrees') ?
+  Object.fromEntries([[3,90],[7,135],[35,120]].map(([degree,n])=>
+    [degree, audit(limit,n,CORE,false,censusRows,degree)])) : {
   pure:audit(limit,144,CORE,false,censusRows),
   hybrid:audit(limit,45,CORE,true,censusRows),
   crossChecks:crossChecks(censusRows,limit)
 };
 console.log(JSON.stringify(result,null,2));
-if ([result.pure,result.hybrid].some(r=>r.verdict!=="EXCLUDED")) process.exitCode=1;
+if (Object.values(result).some(r=>r.verdict && r.verdict!=="EXCLUDED")) process.exitCode=1;
