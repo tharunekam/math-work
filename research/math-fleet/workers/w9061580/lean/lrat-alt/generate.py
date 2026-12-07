@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -100,10 +101,20 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--tiny", action="store_true")
     p.add_argument("--probe", action="store_true", help="Print the two-unit theorem with production declarations in scope")
-    p.add_argument("--context-name", default="fleet107Lrat.ctx_1")
-    p.add_argument("--proof-name", default="fleet107Lrat.proof_1")
+    p.add_argument("--probe-log", type=Path, help="Read the exact generated auxiliary names from the corresponding probe's output")
+    p.add_argument("--context-name")
+    p.add_argument("--proof-name")
     args = p.parse_args()
-    args.output.write_text(create(args.tiny, args.probe, args.context_name, args.proof_name))
+    context, proof = args.context_name, args.proof_name
+    if args.probe_log:
+        source = args.probe_log.read_text()
+        found = re.search(r"Sat\.Fmla\.refute\s+(fleet107Lrat\.ctx_[0-9_]+)\s+(fleet107Lrat\.proof_[0-9_]+)", source)
+        if not found:
+            p.error("the probe output does not contain the generated Sat.Fmla.refute application")
+        context, proof = found.groups()
+    if not args.probe and not (context and proof):
+        p.error("supply --probe-log or both names from the matching compiled probe")
+    args.output.write_text(create(args.tiny, args.probe, context, proof))
 
 
 if __name__ == "__main__":
