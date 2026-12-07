@@ -1,4 +1,4 @@
-name: Bind eight direct Boolean proofs to the original Green17 input
+name: Bind eight strengthened exclusions to the original Green17 input
 on:
   push:
     branches: [research/math-fleet/w117-chunks]
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b8f874d62164ffd2204ba722e2dc6cbd6b7b5e57
+          ref: 944a6b54d5156a331b0b86e114bf156a79eec3f8
           path: input
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -33,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git -C input rev-parse HEAD)" = 'b8f874d62164ffd2204ba722e2dc6cbd6b7b5e57'
+          test "$(git -C input rev-parse HEAD)" = '944a6b54d5156a331b0b86e114bf156a79eec3f8'
           test "$(git -C formal rev-parse HEAD)" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
           curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
@@ -45,7 +45,7 @@ jobs:
           elan toolchain install "$ELAN_TOOLCHAIN"
           lean --version
           lake exe cache get Mathlib.Tactic
-      - name: Check the eight original case declarations and the relative root
+      - name: Check all eight stronger exclusions, their historical cases, and the relative root
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 input/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/direct-original-eight/check.py
