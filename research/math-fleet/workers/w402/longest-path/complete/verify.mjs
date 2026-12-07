@@ -2,7 +2,7 @@
 // it receives no proposed graph, pivot domain, recursion counters, or hash table.
 import { canonical } from './reference-index.mjs';
 import { explorePaths, checkOrder } from './physical.mjs';
-export function verify(order,wire) {
+export function verify(order,wire,observer={}) {
   const closed=[],active=new Set(),hash={nodes:0,embeddings:0,paths:0,cycle_queries:0};
   let off=0,next=0;
   const bit=(row,v)=>Boolean(row&(1<<v));
@@ -61,20 +61,28 @@ export function verify(order,wire) {
         if(bit(old.marks,i) && !bit(marks,v))throw Error('lost degree mark');
         for(let j=0;j<i;j++)if(bit(old.g[i],j) && !bit(g[v],image[j]))throw Error('lost edge');
       }
+      observer.reuse?.(id,j,image,g,old.g);
       hash.embeddings++;seal();return;
     }
     const high=g.map(row=>degree(row)>=4),near=(u,pred)=>g.some((_,v)=>bit(g[u],v)&&pred(v));
     const badHigh=g.some((_,u)=>high[u] && near(u,v=>high[v] || bit(marks,v)));
     let ends=0,extendable=false;
+    const observed=observer.pivot?Array(order).fill(null):null;
     if(!badHigh)explorePaths(g,order,512,p=>{
-      checkOrder(g,p,order);hash.paths++;ends|=(1<<p[0])|(1<<p[order-1]);return false;
+      checkOrder(g,p,order);hash.paths++;ends|=(1<<p[0])|(1<<p[order-1]);
+      if(observed) {
+        observed[p[0]]??=p;
+        observed[p[order-1]]??=p;
+      }
+      return false;
     });
     for(let u=0;u<order;u++)if(bit(ends,u) && (g[u]>>order))extendable=true;
-    if(badHigh || extendable) {if(op!==1)throw Error('expected geometric close');seal();return;}
+    if(badHigh || extendable) {if(op!==1)throw Error('expected geometric close');observer.close?.(id);seal();return;}
     if(op===1)throw Error('false geometric close');
     const u=op-2;
     if(u<0 || u>=g.length || bit(marks,u) || degree(g[u])>=3)throw Error('ineligible pivot');
     const addMark=degree(g[u])===2 && degree(marks)<2 && !near(u,v=>high[v] || bit(marks,v));
+    observer.pivot?.(id,u,g,marks,observed);
     if(addMark)step(g,marks|(1<<u));
     for(let v=0;v<g.length;v++) {
       if(v===u || bit(g[u],v) || bit(marks,v))continue;
