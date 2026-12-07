@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--output", type=Path, help="Directory to retain fresh kernel receipts")
+    parser.add_argument("--local-defects", action="store_true",
+                        help="Also verify the five local Green-response and physical pulse modules")
     args = parser.parse_args()
     source = Path(__file__).resolve().parent
     reference = json.loads((source / "receipt.json").read_text())
@@ -35,6 +37,11 @@ def main():
                    *names, "ActualSilentLeft", "DyadicAnd", "EdgeForcing", "InteriorCenter",
                    "NewtonFrontier", "NewtonMasks", "NewtonOrbit", "NewtonPhysical",
                    "ActualSilentRight", "SettledPhysical", "ActualSingletonStrips"]
+        extension = source.parent / "local-defects"
+        if args.local_defects:
+            extra = json.loads((extension / "receipt.json").read_text())["modules"]
+            modules.extend(Path(item["source"]).stem for item in extra)
+            expected.update({item["source"]: item["source_sha256"] for item in extra})
         env = dict(os.environ, LEAN_PATH=str(work))
         for name in modules:
             filename = name + ".lean"
@@ -43,6 +50,8 @@ def main():
                 location = source / filename
                 if not location.is_file():
                     location = source.parent / filename
+                if args.local_defects and not location.is_file():
+                    location = extension / filename
                 shutil.copyfile(location, target)
             digest = hashlib.sha256(target.read_bytes()).hexdigest()
             if digest != expected[filename]:
