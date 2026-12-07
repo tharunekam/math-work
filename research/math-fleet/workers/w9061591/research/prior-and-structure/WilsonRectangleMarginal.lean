@@ -24,10 +24,11 @@ theorem rectangle_marginal_bounds {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar :
   refine equivariant_marginal_bounds β haar (x,d.val.1) (rectangle x d w h) ?_
     (rectangle_translate x d w h wp wle hp hlt) f hf
   have c (z : Site l) (i : Axis) (k : ℕ) : Continuous (@forward g l z i k) :=
-    prefix_continuous _ (fun _ => continuous_apply _) _
+    prefix_continuous (fun (U : Configuration g l) (j : ℕ) => U (stripSite z i j,i)) (fun j => continuous_apply (stripSite z i j,i)) k
   apply Continuous.measurable
+  change Continuous (fun U : Configuration g l => rectangle x d w h U)
   simp_rw [rectangle_sides]
-  exact (((c x d.val.1 w).mul (c _ d.val.2 h)).mul (c _ d.val.1 w).inv).mul (c x d.val.2 h).inv
+  simpa only [Pi.mul_def,Pi.inv_def] using (((c x d.val.1 w).mul (c _ d.val.2 h)).mul (c _ d.val.1 w).inv).mul (c x d.val.2 h).inv
 
 end W9061591.WilsonOrdered
 end
