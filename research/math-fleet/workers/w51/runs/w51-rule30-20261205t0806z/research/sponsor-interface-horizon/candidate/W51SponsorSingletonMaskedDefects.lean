@@ -50,6 +50,7 @@ private theorem cut_grows (T p n : Nat) (positive : 0<p) :
 private theorem cut_mono (T p : Nat) (positive : 0<p) {i j : Nat} (le : i≤j) :
     cut T p i≤cut T p j := by
   obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le le
+  clear le
   induction d with
   | zero => exact Nat.le_refl _
   | succ d ih =>

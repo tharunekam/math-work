@@ -1,8 +1,8 @@
 {
-  "status": "KERNEL_CHECK_REQUESTED",
+  "status": "REPAIRED_KERNEL_RECHECK_PENDING",
   "root": "OPEN",
-  "source_git_blob": "46c8a370924d35940c491ea4bda1af69cec1b4f1",
-  "source_sha256": "d65284d846d472d578ea70413414ef180f33259de8877f7007f03c64f282f00b",
+  "source_git_blob": "80c802c419701a38013e0c4ce85fc9322e5c7b4e",
+  "source_sha256": "94e218219e49a65ac65c243a3202781025c7eb76f7376d220e75ffce6eac3029",
   "scope": "Assuming a center periodp fromT, an eastern-site disagreement at a white center tick occurs in every interval[cut(n),cut(n+1)), wherecut(0)=T andcut(n+1)=2*cut(n)+p. Consequentlyn distinct disagreements occur before2^n*(T+p)-p.",
   "dependency": {
     "commit": "1e92a841dbba0ee7cebfeba61e4795d989e6eab9",
@@ -23,5 +23,10 @@
     "reviewer": "/root/graph_kernel",
     "scope": "Static mathematical review of the exact new source fae93a7c",
     "result": "Half-open intervals and Fin inequalities are correct, including n=0. Kernel verification remains pending."
+  },
+  "original_check": {
+    "status": "FAILED_WITH_DIAGNOSTIC",
+    "scope": "Private cut_mono retained a dependent inequality before induction. The new source clears that already-used hypothesis before induction.",
+    "directory": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/interface-horizon/geometric-first-check"
   }
 }
