@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T17:53:00Z",
+  "updated_at": "2026-12-07 18:00:22 UTC",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Apply the prime-order restrictions beyond 700 and continue the unrestricted witness search.",
@@ -756,5 +756,23 @@
     ],
     "preexistingControl": 4,
     "originalChecked": false
+  },
+  "eightFactorSquareExclusion": {
+    "request": {
+      "mode": "lemma",
+      "target": "mse-3336724",
+      "source": "EightChernickSquare.lean",
+      "sha256": "70164502dbd07a6acd0c53ee37d7d636e796bc85fe5e2e60fd112b96263ee160",
+      "goal": "EightChernickSquareExpected.lean",
+      "goal_sha256": "a21971e82a4a05ad44edcce6b88bc5bb3142899f79e64d8e421787768030feda",
+      "declaration": "MathFleet.W864.eight_chernick_square_exclusion",
+      "universe_count": 0
+    },
+    "positiveParameterMinimum": 1,
+    "finiteStrictThrough": 125,
+    "tailFrom": 126,
+    "proof": "Polynomial square-root bounds leave a positive gap smaller than 2599, whereas 524288 k - R(t) is 2599 modulo 8192.",
+    "status": "native verification requested",
+    "originalOfficialChecked": false
   }
 }
