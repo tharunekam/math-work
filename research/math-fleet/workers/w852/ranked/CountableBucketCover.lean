@@ -20,7 +20,7 @@ theorem unbounded_sizes_of_countable_cover {X : Type} (large : ℵ₀ < #X)
   have small (n : ℕ) : #(S n) ≤ c := le_of_not_gt (fun h => none ⟨n, h⟩)
   have all : (Set.univ : Set X) ⊆ ⋃ n, S n := fun x _ => Set.mem_iUnion.mpr (cover x)
   have bound : #(⋃ n, S n) ≤ max ℵ₀ c := (Cardinal.mk_iUnion_le _).trans
-    (Cardinal.mul_le_of_le (le_max_left _ _) (by simpa using (le_max_left ℵ₀ c))
+    (Cardinal.mul_le_of_le (le_max_left _ _) (by simp)
       (ciSup_le' fun n => (small n).trans (le_max_right _ _)))
   have total : #X ≤ max ℵ₀ c := by
     simpa only [Cardinal.mk_univ] using (Cardinal.mk_le_mk_of_subset all).trans bound
@@ -48,7 +48,7 @@ theorem full_piece_or_increasing_cover {X : Type} (large : ℵ₀ < #X)
       (fun a => lt_irrefl a) (fun n => #(S n)) joint
   refine ⟨⟨pick, fun {_ _} h => inj _ _ h⟩, ?_, strict, ?_⟩
   · intro n
-    have positive : 0 < #(S (pick n)) := lt_of_le_of_lt (zero_le _) (dominates n n le_rfl)
+    have positive : 0 < #(S (pick n)) := lt_of_le_of_lt (show (0 : Cardinal) ≤ #(S n) from bot_le) (dominates n n le_rfl)
     obtain ⟨x⟩ := Cardinal.mk_ne_zero_iff.mp positive.ne'
     exact ⟨x.val, x.property⟩
   · intro c hc

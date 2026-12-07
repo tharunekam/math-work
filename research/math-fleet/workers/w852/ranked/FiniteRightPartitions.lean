@@ -1,4 +1,5 @@
 import LabeledFiniteRectangles
+import CountableBucketCover
 import Mathlib.SetTheory.Cardinal.Regular
 
 /-! Full-size fibers for an arbitrary index set no larger than the right vertex set. -/
@@ -52,7 +53,7 @@ theorem one_sided_rectangle_at_countable_cofinality {X Y : Type}
   let J := (ℵ₁ : Cardinal.{0}).ord.ToType
   have size : #J = ℵ₁ := by simp [J]
   have infJ : ℵ₀ ≤ #J := by rw [size]; exact Cardinal.aleph0_lt_aleph_one.le
-  letI : Infinite J := Cardinal.aleph0_le_mk_iff.mp infJ
+  let : Infinite J := Cardinal.aleph0_le_mk_iff.mp infJ
   have few : #J ≤ #Y := by rw [size]; exact Cardinal.aleph_one_le_iff.mpr right
   have reg : ℵ₀ < (#J).ord.cof := by
     rw [size, Cardinal.isRegular_aleph_one.cof_ord]
@@ -65,17 +66,9 @@ meet or exceed every cardinal strictly below the ambient size. -/
 theorem cofinal_sizes_of_countable_cover {X : Type} (large : ℵ₀ < #X)
     (S : ℕ → Set X) (cover : ∀ x, ∃ n, x ∈ S n) :
     ∀ c < #X, ∃ n, c ≤ #(S n) := by
-  classical
   intro c hc
-  by_contra h
-  have small (n : ℕ) : #(S n) ≤ c := (lt_of_not_ge (fun hn => h ⟨n, hn⟩)).le
-  have all : (Set.univ : Set X) ⊆ ⋃ n, S n := fun x _ => Set.mem_iUnion.mpr (cover x)
-  have bound : #(⋃ n, S n) ≤ max ℵ₀ c := (Cardinal.mk_iUnion_le _).trans
-    (Cardinal.mul_le_of_le (le_max_left _ _) (by simpa using (le_max_left ℵ₀ c))
-      (ciSup_le' fun n => (small n).trans (le_max_right _ _)))
-  have total : #X ≤ max ℵ₀ c := by
-    simpa only [Cardinal.mk_univ] using (Cardinal.mk_le_mk_of_subset all).trans bound
-  exact (max_lt large hc).not_ge total
+  obtain ⟨n, h⟩ := unbounded_sizes_of_countable_cover large S cover c hc
+  exact ⟨n, h.le⟩
 
 /-- Any finite-valued one-sided map between uncountable sets has a
 full-cardinality empty rectangle, with no cofinality or relative size premise. -/

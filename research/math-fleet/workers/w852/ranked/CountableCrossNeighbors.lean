@@ -25,7 +25,7 @@ theorem rectangle_from_countable_neighborhood_types {X : Type}
   have cover (x : X) : ∃ n, x ∈ S n := ⟨tag x, rfl⟩
   rcases full_piece_or_increasing_cover large S cover with full | sequence
   · obtain ⟨i, big⟩ := full
-    have pos : 0 < #(S i) := lt_of_le_of_lt (zero_le ℵ₀) (large.trans_le big)
+    have pos : 0 < #(S i) := lt_of_le_of_lt (show (0 : Cardinal) ≤ ℵ₀ from bot_le) (large.trans_le big)
     obtain ⟨z⟩ := Cardinal.mk_ne_zero_iff.mp pos.ne'
     let B := {y : ℕ | G.Adj (Sum.inl z.val) (Sum.inr y)}ᶜ
     exact ⟨S i, B, big, (finite z.val).infinite_compl, fun x hx y hy h =>
