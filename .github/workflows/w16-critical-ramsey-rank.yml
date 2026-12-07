@@ -1,0 +1,87 @@
+name: Verify canonical Ramsey critical field rank
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/critical-field-rank/**'
+      - '.github/workflows/w16-critical-ramsey-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w16-critical-rank-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: work
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/critical-field-rank/
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c63fb803e807198249ab48048e5fce43facf9e83
+          path: prior
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/RamseyBounds.Checkpoint3.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentFinite.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/port_first_moment.py
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: classical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /ProbMethodCombinatorics/Ramsey.lean
+          persist-credentials: false
+      - name: Install signed release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Compile the canonical Ramsey definition
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
+      - name: Rebuild certified sources and compare their named axiom audits
+        run: |
+          set -euo pipefail
+          python -I work/research/lefttosolve/Erdos77.erdos_77/critical-field-rank/replay.py --formal formal --external classical --prior prior --work critical-check --lean "$NATIVE_LEAN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: critical-ramsey-field-rank-${{ env.SOURCE_SHA }}
+          path: |
+            critical-check/verdict.json
+            critical-check/logs/
+          if-no-files-found: warn
