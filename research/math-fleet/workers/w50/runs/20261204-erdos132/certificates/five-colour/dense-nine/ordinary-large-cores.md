@@ -1,0 +1,9 @@
+# Large ordinary cores in the nine-site search
+
+Call the three distances occurring at least ten times ordinary. In a putative five-distance counterexample, a maximum set joined entirely by ordinary edges has size at most seven. Every site outside that set has an exceptional edge to it. An unknown set of (s) exterior sites consequently reserves at least (s) exceptional edges. These are distinct edges.
+
+For a seven-site ordinary core there are two possible models. Their ordinary multiplicities are (12,3,6) and (7,7,7). Check all 78,125 possible spoke words from a further site to the seven old sites. A word must respect the two-circle common-neighbour bound. Every six-site restriction using four or fewer colours must be isomorphic, with possible relabelling of colours, to one of the 111 established six-site models. The two models leave 48 and zero words. For the first model, no pair of the 48 words, even allowing identical words, can achieve all three ten-edge quotas with the remaining single edge.
+
+For a six-site ordinary core the same procedure checks all 15,625 single spoke words and then joins two exterior sites with every possible hue on their connecting edge. There are seven models and 602 viable unordered spoke pairs in total (including coincident word indices). None of the seven admits a compatible triple satisfying all the remaining quotas. The search reuses only the established four-colour six-site bank.
+
+The 107 nonempty exceptional graph shapes split into 6, 32, 51, 17 and 1 with maximum ordinary core sizes 8, 7, 6, 5, 4 respectively. These two numeric tables cover the 89 shapes of sizes six and above. Their full rows and pair tables reproduce with `node ordinary_cores_6_7.mjs ../../models.tsv output`. The kernel-backed atlas and six-site colour-normalization bridge are independent prerequisites. A complete kernel proof of this joined search is in progress.
