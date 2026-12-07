@@ -11,7 +11,7 @@ import time
 
 worker, result = map(Path, sys.argv[1:])
 family = os.environ.get("W843_BRUN_FAMILY", "fractional-brun")
-source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths", "rosser-five-halves": "rosser-five-halves", "rosser-band-model": "rosser-band-model", "prime-count-quadratic": "prime-count-quadratic"}
+source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths", "rosser-five-halves": "rosser-five-halves", "rosser-band-model": "rosser-band-model", "prime-count-quadratic": "prime-count-quadratic", "rosser-rational": "rosser-band-model/logarithmic"}
 root = worker / "research" / source_directories[family]
 out = result / family
 src, objects, logs = (out/name for name in ("sources", "objects", "logs"))
@@ -106,6 +106,8 @@ def retrieve_archive(run, family, source, fixed=None):
     if fixed is None:
         rows=json.loads(api(f"actions/runs/{run}/artifacts?per_page=50"))["artifacts"]
         expected={"w843-full-"+family+"-"+source, "w843-"+family+"-"+source}
+        expected.update(item["name"] for item in pin.get("additional_originals", [])
+                        if item["run"] == run and item["family"] == family and item["source"] == source)
         rows=[v for v in rows if v["name"] in expected]
         if not rows: return None
         if len(rows)!=1: raise ValueError("ambiguous original hosted artifact")
@@ -180,7 +182,9 @@ def get_original(name,data,deps,declared,receipts,original):
 originals=[]
 fractional_predecessor = ([(pin["prior_fractional_run"], "fractional-brun",
                            pin["prior_fractional_source"], None)] if "prior_fractional_run" in pin else [])
-for run,source_family,source,meta in fractional_predecessor + [
+additional_originals = [(item["run"],item["family"],item["source"],None)
+                        for item in pin.get("additional_originals", [])]
+for run,source_family,source,meta in additional_originals + fractional_predecessor + [
     (47820894695,"fifth-power","f9e6af8de51189ac1e5babb7e01b7aa2cf823fc2",None),
     (47814181886,"sixth-power",pin["sixth_source"],None),
     (47811112007,"terminal-blocks",pin["seventh_source"],None),
