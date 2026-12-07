@@ -23,12 +23,28 @@ jobs:
             research/math-fleet/workers/w402/ranked-advice
             research/math-fleet/workers/w402/physical-replay
             research/math-fleet/workers/w402/uniform-minimal
+            research/math-fleet/workers/w402/edge-minimal
+            research/math-fleet/workers/w402/protected
+            research/math-fleet/workers/w402/claims
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: leanprover-community/mathlib4
           ref: 0df444a360eaa60ab8c11dca51a86af692955474
           path: mathlib
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original-planner
+          ref: e110b39f6ea3a5dd62582a7e0c8703d8f27ed409
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+      - name: Replay the recorded heartbeat through the immutable original Python planner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py evidence/research/math-fleet/workers/w402/claims/20261207T055257Z.json original-planner/tools/agent_claims.py heartbeat-receipt
       - name: Install the pinned ordinary Lean kernel
         run: |
           set -euo pipefail
@@ -43,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake exe cache get Mathlib.Combinatorics.SimpleGraph.Metric Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.Fintype.Card > ../mathlib-cache.log
+          lake exe cache get Mathlib.Combinatorics.SimpleGraph.Metric Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.Fintype.Card Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Data.Set.Card Mathlib.Order.Minimal Mathlib.Tactic > ../mathlib-cache.log
           worker=../evidence/research/math-fleet/workers/w402
           lake env python3 "$worker/local-balls/verify_modules.py" "$(command -v lean)" ../graph-receipts
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -53,4 +69,5 @@ jobs:
           path: |
             graph-receipts/
             mathlib-cache.log
+            heartbeat-receipt/
           if-no-files-found: error
