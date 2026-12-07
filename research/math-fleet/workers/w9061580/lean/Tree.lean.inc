@@ -37,7 +37,7 @@ theorem treeBuild_valid {v : Nat → Bool} (n : Nat) (cs : List Clause) (hc : Cl
     cases cs with
     | nil => exact ⟨holds_taut v, hc⟩
     | cons c cs =>
-      exact ⟨hc c (List.Mem.head _), fun x hx => hc x (List.Mem.tail _ hx)⟩
+      exact ⟨hc c (List.Mem.head _), fun x hx => hc x (List.Mem.tail _ (show x ∈ cs from hx))⟩
   | succ n ih =>
     have hl := ih cs hc
     have hr := ih (treeBuild n cs).2 hl.2
