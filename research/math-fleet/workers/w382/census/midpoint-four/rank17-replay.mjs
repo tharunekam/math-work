@@ -1,4 +1,4 @@
-function enumerateRank(n,k){
+export function enumerateRank(n,k){
  const bit=Array.from({length:n},(_,i)=>1n<<BigInt(i)),full=(1n<<BigInt(n))-1n;
  const table=new Uint8Array(1<<16);for(let j=1;j<table.length;j++)table[j]=table[j>>1]+(j&1);
  function pop(w){return table[Number(w&65535n)]+table[Number((w>>16n)&65535n)]+table[Number(w>>32n)]}
@@ -12,17 +12,20 @@ function enumerateRank(n,k){
 }
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-const expected = JSON.parse(readFileSync(new URL("./rank-17.json",import.meta.url),"utf8"));
-const result = enumerateRank(33,17);
-assert.equal(result.nodes,expected.search_nodes);
-assert.deepEqual(result.words,expected.words);
-const previous = JSON.parse(readFileSync(new URL("../midpoint-three/lean/catalogues.json",import.meta.url),"utf8"));
-const faces = new Set();
-for(const word of previous.suffix18) {
-  const w=BigInt(word);
-  for(let bits=w;bits;bits&=bits-1n) faces.add(Number(w^(bits&-bits)));
+import {fileURLToPath} from "node:url";
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const expected = JSON.parse(readFileSync(new URL("./rank-17.json",import.meta.url),"utf8"));
+  const result = enumerateRank(33,17);
+  assert.equal(result.nodes,expected.search_nodes);
+  assert.deepEqual(result.words,expected.words);
+  const previous = JSON.parse(readFileSync(new URL("../midpoint-three/lean/catalogues.json",import.meta.url),"utf8"));
+  const faces = new Set();
+  for(const word of previous.suffix18) {
+    const w=BigInt(word);
+    for(let bits=w;bits;bits&=bits-1n) faces.add(Number(w^(bits&-bits)));
+  }
+  const rank17 = new Set(result.words);
+  assert.ok([...faces].every(w=>rank17.has(w)));
+  assert.equal(faces.size,expected.extends_to_eighteen);
+  console.log(JSON.stringify({rank17:rank17.size,extends:faces.size,maximal:rank17.size-faces.size,nodes:result.nodes}));
 }
-const rank17 = new Set(result.words);
-assert.ok([...faces].every(w=>rank17.has(w)));
-assert.equal(faces.size,expected.extends_to_eighteen);
-console.log(JSON.stringify({rank17:rank17.size,extends:faces.size,maximal:rank17.size-faces.size,nodes:result.nodes}));
