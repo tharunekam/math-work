@@ -1,0 +1,114 @@
+import PlacedBundle
+import RowClasses
+import TargetPruning
+import MarkedCopy
+import MemoResult
+import PackedMemo
+
+/-! The exact computational declarations used by the complete graph-certificate equation. -/
+
+namespace W402.EndpointCapacity
+
+def flagCount (allowed : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n+1 => flagCount allowed n + if allowed n then 1 else 0
+
+def namedNeighbors (size : Nat) (known : Nat → Nat) (u : Nat) : List Nat :=
+  if u < size then (List.range size).filter (fun v => (known u).testBit v) else []
+
+def visibleDegree (n : Nat) (known : Nat → Nat) (v : Nat) : Nat :=
+  flagCount (fun u => (known v).testBit u) n
+
+def highOrMarked (n : Nat) (known : Nat → Nat) (minimal : Bool) (u : Nat) : Bool :=
+  decide (u < 2) || (minimal && decide (4 ≤ visibleDegree n known u))
+
+def saturatedAt (n : Nat) (known : Nat → Nat) (minimal : Bool) (v : Nat) : Bool :=
+  (decide (v < 2) && decide (2 ≤ visibleDegree n known v)) ||
+    (decide (3 ≤ visibleDegree n known v) && (List.range n).any (fun u =>
+      (known v).testBit u && highOrMarked n known minimal u))
+
+end W402.EndpointCapacity
+
+namespace W402.GrowthProgram
+
+open NeighborBundles W402.EndpointCapacity W402.EndpointMasks
+
+def matrixRow (g : Board) (i : Nat) : Nat := g.bits >>> (22*i)
+
+def initialLabels (minimal : Bool) (board : Board) (pivot : Nat) : List Nat :=
+  (List.range board.size).filter fun target =>
+    decide (2 ≤ target ∧ target ≠ pivot) && !adjacent board pivot target &&
+      !saturatedAt board.size (matrixRow board) minimal target
+
+def initialMask (minimal : Bool) (board : Board) (pivot : Nat) : Nat :=
+  unionMasks ((initialLabels minimal board pivot).map fun target => 2^target)
+
+def prunedLabels (minimal : Bool) (board : Board) (pivot : Nat) : List Nat :=
+  let remaining := pruneCycles (namedNeighbors board.size (matrixRow board))
+    pivot (initialMask minimal board pivot)
+  (initialLabels minimal board pivot).filter fun target => remaining.testBit target
+
+def guardNamed : Board → Nat → List Nat → Bool
+  | _, _, [] => true
+  | board, pivot, target :: rest =>
+      (pruneCycles (namedNeighbors board.size (matrixRow board)) pivot (2^target)).testBit target &&
+        guardNamed (addEdge board pivot target) pivot rest
+
+def guardedChildren (minimal : Bool) (board : Board) (pivot : Nat) : List Board :=
+  let groups := RowClasses.groups board (prunedLabels minimal board pivot)
+  let choices := bundles groups (21-board.size) (required pivot-count (adjacent board pivot) board.size)
+  (choices.filter fun pair => guardNamed board pivot pair.1).map fun pair =>
+    addFresh (addNamed board pivot pair.1) pivot pair.2
+
+def marksReady (board : Board) : Bool :=
+  decide (2 ≤ count (adjacent board 0) board.size ∧ 2 ≤ count (adjacent board 1) board.size)
+
+end W402.GrowthProgram
+
+namespace W402.ConcreteMemo
+
+open W402.GrowthProgram W402.MemoProof W402.PackedMemo
+
+def highPair (board : Board) : Bool :=
+  let high := (List.range board.size).filter fun vertex =>
+    decide (4 ≤ count (adjacent board vertex) board.size)
+  high.any fun first => high.any fun second => adjacent board first second
+
+def deficient (board : Board) : List Nat :=
+  (List.range board.size).filter fun vertex =>
+    decide (count (adjacent board vertex) board.size < required vertex)
+
+def splitAt (board : Board) (pivot after : Nat) :
+    Option (Action Board (Nat → Nat) × Nat) :=
+  if pivot < board.size ∧ (pivot < 2 ∨ marksReady board = true) then
+    some (.split (guardedChildren true board pivot), after)
+  else none
+
+def branch (word : Nat → Nat) (board : Board) (cursor : Cursor) :
+    Option (Action Board (Nat → Nat) × Nat) :=
+  if highPair board then some (.split [], cursor.encode)
+  else
+    let choices := deficient board
+    let ranked := pivotRank word cursor.pivotBit choices.length
+    match choices[ranked.1]? with
+    | none => none
+    | some pivot => splitAt board pivot ({cursor with pivotBit := ranked.2}.encode)
+
+def decode (pivotWord referenceWord : Nat → Nat) (board : Board) (position offset : Nat) :
+    Option (Action Board (Nat → Nat) × Nat) :=
+  let cursor := Cursor.decode offset
+  match varint referenceWord 10 (cursor.referenceByte + 2) with
+  | none => none
+  | some (delta, afterDelta) =>
+      if position = cursor.previousReference + delta then
+        (reference referenceWord position afterDelta).map fun earlier =>
+          (.reuse earlier.source (image earlier.permutation),
+            {cursor with referenceByte := earlier.nextByte - 2,
+              previousReference := position}.encode)
+      else branch pivotWord board cursor
+
+def program (retain : Nat → Bool) (pivotWord referenceWord : Nat → Nat) :
+    Program Board (Nat → Nat) :=
+  ⟨18, retain, decode pivotWord referenceWord, validCopy⟩
+
+end W402.ConcreteMemo
