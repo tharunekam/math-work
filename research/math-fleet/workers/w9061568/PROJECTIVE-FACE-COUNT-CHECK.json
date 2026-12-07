@@ -1,0 +1,94 @@
+{
+  "scope": "Independent comparison replay of the exact worker proof and the upstream chamber-count dependencies. Registry target R22.H2 remains incomplete.",
+  "checker": {
+    "service": "https://live.lean-lang.org/",
+    "reported_version": "Lean 4.36.0 (stable), Mathlib",
+    "kind": "Web editor diagnostics and #print axioms",
+    "errors": 0,
+    "warnings": 2,
+    "new_source_warnings": 0,
+    "infos": 4,
+    "process_exit_code": null,
+    "note": "The web editor exposes diagnostics, not a process exit code. This is a comparison receipt; the project pin is Lean 4.33.1."
+  },
+  "observed_utc": "2026-12-07 08:00:04 UTC",
+  "resume_role": "Projective representative count and opposite-sign characterization for finite real arrangements",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "ref": "def3976f019e278b2142b7f9f83e6916f1589aff",
+    "path": "proofs/Erdos101.erdos_101.R22.H1.lean",
+    "sha256": "f8a31c96368bc5f0d3c9634665c74ab40fd5a174455cbe2f35e71be46d51b255",
+    "line_ranges_inclusive": [
+      [
+        16,
+        46
+      ],
+      [
+        167,
+        608
+      ],
+      [
+        675,
+        1172
+      ]
+    ],
+    "header": "import Mathlib\n\nnamespace OMA.P_Erdos101_erdos_101_R22_H1\nnoncomputable section\nopen scoped Classical Finset BigOperators\n",
+    "footer": "\nend\nend OMA.P_Erdos101_erdos_101_R22_H1\n"
+  },
+  "source_chain": [
+    {
+      "path": "deletion/ProjectiveFaceCount.lean",
+      "ref": "d1143741f84564ff19af5be3813eafaaa59d574b",
+      "sha256": "07c2d45be744c12106524123d3aafdfbed32b87ea4c4342253fbc73c0ac407a5",
+      "remove_prefix": "import UpstreamMelchiorR22H1\n"
+    }
+  ],
+  "checker_input_utf8_bytes": 61945,
+  "checker_input_sha256": "0aea50af44883da1c3b3e53e12829ea5e7fa5a505fdf18dd94914a9db7c0e2f6",
+  "warnings": [
+    {
+      "line": 40,
+      "column": 74,
+      "symbol": "if_pos",
+      "affects": "unchanged upstream source",
+      "kind": "deprecation"
+    },
+    {
+      "line": 41,
+      "column": 78,
+      "symbol": "if_neg",
+      "affects": "unchanged upstream source",
+      "kind": "deprecation"
+    }
+  ],
+  "axiom_queries": [
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.opposite_asymp",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.asymp_iff_both_chambers",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.twice_removed",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.card_representatives"
+  ],
+  "axiom_reports": {
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.opposite_asymp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.asymp_iff_both_chambers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.twice_removed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveFaceCount.card_representatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "reproduce": "python3 prepare-projective-face-check.py path/to/Erdos101.erdos_101.R22.H1.lean PROJECTIVE-FACE-COUNT-CHECK.json > /tmp/ProjectiveFaceComparison.lean ; open this output in the Lean 4.36.0 + Mathlib editor",
+  "upstream_checker_verdict": null
+}
