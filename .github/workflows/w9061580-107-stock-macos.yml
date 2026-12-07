@@ -10,6 +10,9 @@ on:
       - research/math-fleet/workers/w9061580/sat/h1-15-fixed-small.res.b64
       - research/math-fleet/workers/w9061580/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.lean
   workflow_dispatch: {}
+concurrency:
+  group: w9061580-107-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 env:
