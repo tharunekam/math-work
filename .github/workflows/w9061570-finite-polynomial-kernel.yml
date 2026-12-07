@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w9061570-finite-polynomial-kernel.yml'
       - 'research/math-fleet/workers/w9061570/research/cubic/*.lean'
+      - 'research/math-fleet/workers/w9061570/research/structure/TerminalRank.lean'
       - 'research/math-fleet/workers/w9061570/research/parametric/*.lean'
 concurrency:
   group: w9061570-finite-polynomial-kernel
@@ -53,7 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in ConcatenationBound FactorListBound CubeExceptionalTable IntegralSingletonPolynomials RationalSingletonHeight; do
+          failed=0
+          for mod in ConcatenationBound FactorListBound TerminalRank IntegralSingletonPolynomials RationalSingletonHeight CubeExceptionalTable; do
             case "$mod" in
               ConcatenationBound)
                 source="$dir/$mod.lean"
@@ -61,6 +63,9 @@ jobs:
               FactorListBound)
                 source="$dir/$mod.lean"
                 decls='factor_list_square_bound factor_tail_bound large_repeated_block_width' ;;
+              TerminalRank)
+                source="$dir/structure/$mod.lean"
+                decls='leading_block_eleven middle_singleton_division middle_singleton_divides terminal_power_gap terminal_rank_tail terminal_rank_thirtyone terminal_rank_large_prime' ;;
               CubeExceptionalTable)
                 source="$dir/cubic/$mod.lean"
                 decls='cubic_exception_table' ;;
@@ -83,11 +88,11 @@ jobs:
             set -e
             echo "$status" > "../result/$mod.exit"
             cat "../result/$mod.stdout"
-            test "$status" -eq 0
+            if [ "$status" -ne 0 ]; then failed=1; continue; fi
             mkdir -p .lake/build/lib/lean
             cp "$mod.olean" .lake/build/lib/lean/
-            if grep -E 'sorryAx|: (error|warning):' "../result/$mod.stdout"; then exit 1; fi
-            python3 - "$mod" $decls <<'PY'
+            if grep -E 'sorryAx|: (error|warning):' "../result/$mod.stdout"; then failed=1; continue; fi
+            python3 - "$mod" $decls <<'PY' || failed=1
           import pathlib, re, sys
           name, *names = sys.argv[1:]
           raw = pathlib.Path(f"../result/{name}.stdout").read_text()
@@ -102,6 +107,7 @@ jobs:
           PY
           done
           echo "$GITHUB_SHA" > ../result/worker-commit
+          test "$failed" -eq 0
       - name: Archive checker receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
