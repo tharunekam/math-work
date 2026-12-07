@@ -1,0 +1,14 @@
+# Western temporal activity in Rule 30
+
+Let F_z(a,n) count flips at site z in updates a through a+n−1. Let D_z(a,n) count rows in that interval with black cells at z−1 and z. The following finite results apply to every Rule 30 orbit on the integers.
+
+* F_(z−3)(a,n) ≤ 3 F_z(a,n) + 4 and F_(z−6)(a,n) ≤ 5 F_z(a,n) + 8.
+* D_(z−3)(a,n) ≤ 3 D_z(a,n) + 3 and D_(z−6)(a,n) ≤ 5 D_z(a,n) + 6.
+* At every odd distance k≥1, F_(z−k)(a,n) ≤ (k+1) F_z(a,n+k) + 1.
+* With b_z(t) the black indicator, F_z(a,n)+b_z(a) = 2 D_z(a,n)+b_z(a+n).
+
+The fixed-distance proofs verify finite potential tables on all local updates and telescope the resulting inequalities. For the general odd-distance result, a pair of black cells at z−k−1 and z−k forces a flip at z during the next k+1 updates. A falling site cannot fall on consecutive updates, so at most (k+1)/2 falls can be assigned to one center flip. The reconstruction used in this argument is related to David Condrey's earlier description of constant center traces. [Condrey, arXiv:2609.09431](https://arxiv.org/abs/2609.09431)
+
+On the actual singleton orbit, the two endpoint constants at distance three are attained. The six updates starting at time 666 have four flips at site −3 and zero at the center. The seven rows starting at time 68 have three black pairs ending at −3 and zero at the center. The Lean kernel computes the packed singleton rows from the distinguished one-cell seed and checks both counts.
+
+Run `python3 check.py` with Lean 4.33.1 on PATH. The checker uses the standard library, verifies every source hash, invokes the kernel in dependency order, and compares every axiom audit against the recorded output. The singleton center density remains open.
