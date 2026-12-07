@@ -1,8 +1,8 @@
 {
   "problem": "Erdos28.erdos_28.R1.H1.R3.H1.R1.H4",
   "worker": "research/math-fleet/w9061583",
-  "status": "IN_PROGRESS",
-  "updated_utc": "2026-12-07T09:42:25Z",
+  "status": "SUBMITTED",
+  "updated_utc": "2026-12-07T10:40:00Z",
   "statement": "Every eligible basis S covering [0,657] whose lower-half size is 54 to 63 has an ordered sum count of at least 8 by 657.",
   "mathematics": {
     "proof": "FiniteH4.md",
@@ -12,24 +12,32 @@
     "domain": "Both direct certificates give the contradiction for the complete H4 band. The unrestricted parent is still open."
   },
   "canonical": {
-    "upstream_checker_sha": "ee6634b1a0aa018f4f6d8cad4660462c5ce18e40",
-    "lean_version": "v4.33.1",
-    "candidate_commit": "2d0c1f97adaf1f9c6a3531d508f4cfc1d7a2ce8f",
-    "candidate_git_blob": "8e7b40de2001acecd9d24673134b0c33bb7d5d0c",
-    "full_run": "https://github.com/tharunekam/math-work/actions/runs/47787191981",
-    "status": "Queued at the last recorded inspection, with no kernel verdict or new upstream submission.",
-    "verified_official_static_lint": "00383c2543e47354e289c343e6ea9631d591d5b4",
-    "refined_candidate": {
-      "commit": "b17a7a936bec5d99f70f299cb20b3134f90b5c64",
-      "git_blob": "c61491e77af3ad13ebbca20a76df99fcae12d21f",
-      "path": "research/math-fleet/workers/w9061583/refined/proofs/Erdos28.erdos_28.R1.H1.R3.H1.R1.H4.lean",
-      "validation": "Exact official static lint and independent table replay passed. Full-file kernel check outstanding."
-    }
+    "status": "Stock kernel checker accepted; filed in the upstream batch queue.",
+    "upstream_base": "ee31f6fd336afcf8217adbcfca4810caa68abd72",
+    "checked_local_commit": "1d19e1b2440448770cf9f73c0150d9739044b141",
+    "submitted_head": "0adf1dcb49f4448a3fa3e4dabceabd09f2320d23",
+    "proof_git_blob": "e60131a037c5bbbb8972682729a4c3226c01a6d1",
+    "proof_sha256": "49a5280747eafa06b4229d622b91ba08bbb42b0110be4192a5f7451a31108022",
+    "receipt_commit": "c52e4e03dc17fd8f1c675cad7f8c2fc87a9e43b0",
+    "receipt_path": "research/math-fleet/workers/w9061583/runs/accepted-five-coordinate/verdict.json",
+    "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/220832",
+    "upstream_status": "Open at filing. Awaiting upstream batch processing.",
+    "remaining_prize_scope": "Unrestricted Erdős–Turán conjecture is open."
   },
   "kernel": {
     "list_energy_and_quadratic_contradiction": "337166bccf0eab25c8315c66ed653fc5c7249b01",
     "longest_packed_column_row": "743277395e56997819b65d928ac1919226d0a9e2",
-    "nearest_integer_and_row_correspondence": "0641dda367ce4fda0107b61469fb96cd9a1fab83"
+    "nearest_integer_and_row_correspondence": "0641dda367ce4fda0107b61469fb96cd9a1fab83",
+    "complete_canonical": {
+      "exit_code": 0,
+      "checked_utc": "2026-12-07T10:35:02Z",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elapsed_seconds": 71.55
+    }
   },
-  "next": "Complete kernel verification of the five-coordinate packed inequalities, link the canonical accounting, and run the full checker on the exact registered target. Recheck the live step, duplicate filings, and ownership before posting."
+  "next": "Monitor upstream batch verdict and merge for PR #220832 and record the result."
 }
