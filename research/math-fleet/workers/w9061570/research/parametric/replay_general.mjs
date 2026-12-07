@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { boundedGeneralPrefixes } from "./affine_prefix.mjs";
+import { cubicCover } from "./cubic_covers.mjs";
+import { checkTerminalCubeFibers } from "./independent_fibers.mjs";
+import { powerfulSeedPrefixes } from "./powerful_seeds.mjs";
+import { densePrefixRows, normExponentGcd } from "./dense_prefixes.mjs";
+const r=JSON.parse(fs.readFileSync(new URL("./general-census.json",import.meta.url)));
+const inputs=densePrefixRows(100000000);
+assert.deepEqual(inputs,r.rows);
+assert.deepEqual(powerfulSeedPrefixes(100000000),inputs);
+assert.deepEqual(boundedGeneralPrefixes(100000000),r.primary);
+assert.deepEqual(inputs.map(([P,C])=>({P,C:Number(C),gcd:normExponentGcd(C)})).filter(x=>x.gcd!==1),[r.norm_exception]);
+const c=cubicCover(r.norm_exception.P,r.norm_exception.C,42,6000);
+assert.deepEqual(c,r.finite_field_cover);
+assert.equal(c.remaining.length,0);
+assert.deepEqual(checkTerminalCubeFibers([c]),r.independent_root_witnesses);
+console.log(JSON.stringify({cofactors:inputs.length,gaps:r.primary.digit_offsets,cube_checks:14}));

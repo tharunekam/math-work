@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { allSinglePowerPrefixes } from "./affine_prefix.mjs";
+import { independentPurePrefixAudit } from "./independent_pure_prefix.mjs";
+import { cubicCover } from "./cubic_covers.mjs";
+import { checkTerminalCubeFibers } from "./independent_fibers.mjs";
+
+const receipt=JSON.parse(fs.readFileSync(new URL("./census.json",import.meta.url)));
+assert.deepEqual(allSinglePowerPrefixes(),receipt.primary);
+assert.deepEqual(independentPurePrefixAudit(),receipt.independent);
+assert.equal(receipt.primary.admissible_prefixes,9499);
+assert.equal(receipt.primary.digit_offsets,293653);
+assert.equal(receipt.primary.routes.length,0);
+assert.equal(receipt.independent.rational_squares.length,0);
+for(const row of receipt.independent.nonprimitive_norms)assert.equal(row.g,3);
+const covers=receipt.independent.nonprimitive_norms.map(v=>cubicCover(v.P,v.C,21,5000));
+assert.deepEqual(covers,receipt.finite_field_covers);
+assert.ok(covers.every(v=>v.remaining.length===0));
+assert.deepEqual(checkTerminalCubeFibers(covers),receipt.independent_root_witnesses);
+console.log(JSON.stringify({pure_prefixes:9499,gaps:293653,norm_exceptions:covers.length,field_checks:14}));
