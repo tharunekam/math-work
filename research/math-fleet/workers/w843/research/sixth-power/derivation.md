@@ -1,6 +1,6 @@
 # An elementary sixth-power bound for the canonical Jacobsthal function
 
-The proposed conclusion is `Erdos687.Y x ≤ 2^65554*x^6` for every natural x ≥ 2. The four Lean files implement the prime-counting input. The full sixth-power sieve composition still awaits Lean assembly and kernel checking. The separate degree-seven and degree-eight candidates contain complete Lean statements and proofs.
+The proposed conclusion is `Erdos687.Y x ≤ 2^65554*x^6` for every natural x ≥ 2. The four Chebyshev modules supply the prime-counting input. The complete sixth-power source is pinned in the 67-module contract and awaits its original kernel verdict.
 
 ## Elementary Chebyshev constant
 
