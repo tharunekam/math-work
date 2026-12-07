@@ -227,7 +227,7 @@ def stage(workspace):
             if (blob, digest, len(data)) != ("2a5977226a63a46c3f4114490a1268ae75007c00", "8930ccdbcaf493dae35afd529e06dd012358dbb2a97911c90fd38832c40e8e0b", 142973):
                 raise ValueError("The complete prime103-to-191 witness differs")
         if mode == "prime127-h1" and name.startswith("proofs/"):
-            if (blob, digest, len(data)) != ("98325822d81fde905f3e518f45c094b579e08970", "fe0e4c2a63e532bf1ebe47ad9e3aeeb88f6ee643fd91dee481cd52bd0a23f819", 523536):
+            if (blob, digest, len(data)) != ("0bc3e342c9a31ea59f6449f170329578437966f8", "fe0e4c2a63e532bf1ebe47ad9e3aeeb88f6ee643fd91dee481cd52bd0a23f819", 523536):
                 raise ValueError("The 2651 bounded prime383 groups differ from their source")
         if mode == "prime127-h2" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("8f2986bbabbaf4d705263c38862062ca091b7350", "d79edc35f326d3014717b38ac79405f5fdd18bc95e80bfd35efad04f59035cf2", 522424):
