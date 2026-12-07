@@ -1,0 +1,54 @@
+name: W843 three complete cutoff-149 residue phases
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-cutoff149-three-phases.yml']
+permissions:
+  contents: read
+jobs:
+  ordinary-kernel:
+    runs-on: macos-15
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: ['001', '005', '110']
+    env:
+      FAMILY: research/math-fleet/workers/w843/finite149
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite149/
+            /research/math-fleet/workers/w843/finite-next/WeightedCover.lean
+            /research/math-fleet/workers/w843/finite-next/Transport.lean
+            /research/math-fleet/workers/w843/finite-next/check.py
+      - name: Restore the exact Apple silicon Lean 4.33.1 toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test "$(uname -m)" = arm64
+          asset=lean-4.33.1-darwin_aarch64.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $asset" | shasum -a 256 -c -
+          zstd --quiet --decompress --stdout "$asset" | tar -xf -
+          rm "$asset"
+          "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" --version | tee lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' lean-version.txt
+          echo "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Check the twelve original graph exports
+        if: matrix.phase == '110'
+        continue-on-error: true
+        run: python3 -I "$FAMILY/kernel/shared-graph/check.py" result/graph
+      - name: Replay every integer source and check this complete phase
+        run: python3 -I "$FAMILY/kernel/run.py" result/phase "input-${{ matrix.phase }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-cutoff149-mac-${{ matrix.phase }}-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
