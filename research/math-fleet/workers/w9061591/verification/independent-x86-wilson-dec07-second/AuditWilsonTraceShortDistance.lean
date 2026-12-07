@@ -1,0 +1,2 @@
+import WilsonTraceShortDistance
+#print axioms W9061591.WilsonShortDistance.trace_norm_diverges

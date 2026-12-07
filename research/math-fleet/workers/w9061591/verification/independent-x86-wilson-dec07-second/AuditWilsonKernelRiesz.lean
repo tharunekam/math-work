@@ -1,0 +1,2 @@
+import WilsonKernelRiesz
+#print axioms W9061591.WilsonKernel.riesz_on_test_image
