@@ -1,0 +1,21 @@
+# Density-zero restriction on primitive ratios, pair sums and denominators
+
+For the 8782 equation put $N=210768$, $f(t)=t^3-t$, and $P(t)=f(t)-N$. Every odd integral witness gives signed $x,y,z$ with $f(x)+f(y)+f(z)=N$. The exact identity
+$$ f(x)+f(y)=(x+y)(x^2-xy+y^2-1) $$
+shows that $x+y$ divides $f(z)-N$. Every prime divisor of a pair sum, of $\gcd(x,y)$, of the like-sign primitive sum $u+v=(|x|+|y|)/\gcd(x,y)$, or of the reduced denominator $B=\gcd(x,y)/\gcd(x,y,z)$ must therefore see a root of $P$ modulo that prime. This holds for each of the three choices of pair. The existing signed pair-sum exclusions ensure the relevant pair sums are nonzero.
+
+Define a prime to be bad if $P$ has no root over $\mathbf F_p$. The values of $P$ modulo 7 are $2,2,1,5,6,3,2$, proving irreducibility over $\mathbf Q$. Its discriminant $4-27N^2=-1199425045244$ is negative, so the splitting field has group $S_3$. For unramified primes without repeated reduction, $P$ lacks a root exactly when Frobenius acts as one of the two 3-cycles. Chebotarev gives prime density $2/6=1/3$. Finitely many exceptional primes do not affect this density. [Lenstra and Stevenhagen, Chebotarëv and his density theorem](https://websites.math.leidenuniv.nl/algebra/chebotarev.pdf).
+
+Consequently the positive integers free of bad prime divisors form a set of natural density zero. Indeed the reciprocal sum over bad primes diverges by partial summation. The Chinese remainder theorem gives density $\prod_{p\in S}(1-1/p)$ for avoiding any finite subset $S$ of bad primes, which tends to zero as $S$ grows. More precisely, let $\rho$ be the completely multiplicative indicator of freedom from bad prime factors. Its prime class function has mean $2/3$. Lemma 2.8 of Loughran and Matthiesen gives
+$$ \sum_{n\le X}\rho(n)=c X(\log X)^{-1/3}+O(X(\log X)^{-4/3}) $$
+with $c>0$. This asymptotic counts the local support, hence supplies an upper bound for actual solutions. [Frobenian multiplicative functions and rational points in fibrations, Section 2](https://ems.press/content/serial-article-files/48228).
+
+For each fixed odd $u$, the number of allowable $v\le X$ is $O_u(X(\log X)^{-1/3})$, because the translate $u+v$ must be supported. Among all $1\le u\le v\le X$, each value $u+v\le2X$ comes from at most $X$ pairs. Hence at most $O(X^2(\log X)^{-1/3})$ ratios survive. The odd coprime pairs have positive density in that triangle, so the proportion of primitive odd ratios that can support a witness tends to zero as well. The same one-dimensional upper bound applies to the possible reduced denominators $B$ and positive magnitudes of signed pair sums.
+
+This particular prime test exactly decides whether $P$ has a root modulo a given positive integer. For $p\ge5$, if $P$ has an $\mathbf F_p$-root, it has a simple one: three coincident roots are impossible by the coefficients of $t^3-t-N$, and a repeated rational root leaves a distinct rational root. At $p=3$ its derivative is a unit. At $p=2$, zero is a simple root, since $N$ is even. Hensel lifting and the Chinese remainder theorem give the assertion. One may even insist on odd $z$ at 2 for this target: $f(1+4t)/8=t+6t^2+8t^3$ has odd derivative and is the identity modulo 2, so all $N\in8\mathbf Z_2$ occur. This local equivalence concerns only $P(z)\equiv0\pmod m$.
+
+The enumerator computes $r=T^p-T\bmod P$ in the three-dimensional quotient ring. Multiplication by $r=c+bT+aT^2$ in the basis $1,T,T^2$ has matrix
+$$\begin{pmatrix}c&aN&bN\\b&c+a&aN+b\\a&b&c+a\end{pmatrix}.$$
+Its determinant is nonzero precisely when $P$ is coprime to $T^p-T$. This implements the no-root test with $O(\log p)$ field operations per prime. Multiples of each bad prime are marked. Integer products are exact within the checker’s stated input range. [Finite-field polynomial factorization via Frobenius](https://math.mit.edu/classes/18.783/2022/LectureNotes3.pdf).
+
+For the $u=1$, $1\le v\le1,980,985$ calculation, checking all prime divisors leaves 251,449 of the 990,493 odd $v$. The earlier bounded-modulus table left 333,398. The 81,949 additional exclusions hold at every denominator. The exact earlier coefficient calculations remain an independent confirmation of the bounded search. The support theorem holds at every height and does not decide whether any 8782 witness exists.
