@@ -25,3 +25,12 @@ Choose t in [D+1,D+K] with a+t divisible by K. Since u is odd, there is a j in t
 For an explicit choice let B=D+2^r, choose the least n for which s=max(9,B+n) is less than Tₙ, and use that s. It is at least r, and 2s+7−n≥2B. Because Tₙ−n grows at least as fast as a fixed tower of twos, this gives s=B+O(log* B) for B→∞. In the range 12≤B≤267 one can simply take s=B−3. For example, when r=8 and D=0 the resulting index period is at most 2^245, compared with 2^503 from the general prefix-period estimate. For offsets of bounded diameter this bound avoids iterating one separate refinement for each offset. The earlier number-of-offsets bound still applies when the offsets themselves are very far apart.
 
 The presence of these disagreement intervals leaves open the limiting density of agreements. The source and checked statements on which this deduction depends are linked above. The script `node record-intervals.js` checks the finite arithmetic and independently evolves the first right-front bits at dyadic times.
+
+## Native proof sources
+
+`RecordWindows.lean` states the equality of the two record definitions, the integer lower bound on returned-prefix length, the consecutive-disagreement window and the common class for any bounded span of offsets. The separate [native Lean 4.33.1 replay](https://github.com/tharunekam/math-work/actions/runs/47916391851) rebuilds both source families from immutable revision pins and records each axiom audit. To reproduce it, run the following from the repository root with that toolchain on PATH.
+
+```sh
+git worktree add --detach ../w383-frontier-proof ddce95df08755d61d751c30e130c0ab7dc3692a5
+python3 research/lefttosolve/rule30/progression-gaps/check-record-windows.py . ../w383-frontier-proof record-windows-receipt.json
+```
