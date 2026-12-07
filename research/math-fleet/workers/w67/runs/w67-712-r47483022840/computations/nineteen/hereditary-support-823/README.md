@@ -1,0 +1,7 @@
+# E+2A≤823 at nineteen points
+
+The previous cutoff is E+2A≤824 (de6905cbfbe514b86ea96776fe450b5f12f86165). At equality, E≤574 and E+3A≤952 give 125≤A≤128. E574/A125 has already been excluded by 4afb01d4e069ea2ae20a0744445503db08ee92ed. For the three other cases E568/A128, E570/A127 and E572/A126, respectively 1, 6 and 20 sorted degree histograms obey the global E−H≤536 tangent. The low deviation budgets imply no degree above nine, independently of the ordinary marked-row bound at E573–574. The universal blank-pair inequality summed over all k-subsets eliminates every histogram except the balanced E572/A126 one.
+
+At E572/A126 with seven degree-six and twelve degree-seven rows there are forty holes. Each point has p≥572−486=86 and p+h=66+6b+I₆≤73+6b, so b≥3. Every 18-deletion retains 108+b>108 arcs, excluding E485/E486. An E405 restriction on 17 vertices would have all rows ≤6, at most96 arcs and at least47 holes: its row deficits l=6−d′ are 0..2 (two removals) and sum to ≥6, hence their extra hole cost over20 is at least 3(10−1)=27. That is impossible at H19=40. The final independent integer plane certificate actually terminates at rank eleven: 38610E≤22066884<38610·572. Details of other hereditary inputs are in 4afb01d4e069ea2ae20a0744445503db08ee92ed.
+
+Hence E+2A≤823, and every n≥19 satisfies 5814E+684(n−2)A≤823n(n−1)(n−2). The earlier E+A≤698 can attain equality only at E574/A124: the previously allowed E571/A127, E572/A126 and E573/A125 have all been excluded. Run `node verify.js`.
