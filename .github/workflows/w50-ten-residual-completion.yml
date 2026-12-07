@@ -1,0 +1,89 @@
+name: Complete stock kernel for the 21 residual fields and actual plane configurations of size eleven and above
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-completion-grade/**'
+      - '.github/workflows/w50-ten-residual-completion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-ten-residual-completion
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 360
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      GH_TOKEN: ${{ github.token }}
+      PKT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-completion-grade/
+      PYTHONUNBUFFERED: 1
+    steps:
+      - name: Read the immutable grader and provenance
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/weighted-old-chords-grade
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-completion-grade
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out complete immutable number-field and word-certificate sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 78bab9062fdc8957d10fee694ae2d83270e00e6c
+          path: signed
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Reuse only previously accepted, source-identical dependency closures
+        shell: bash
+        run: |
+          mkdir -p precomputed
+          for spec in '47916533762 ten-carrier-five-rare-stock-1' '47918450179 ten-branch-field-stock-1' '47919032848 ten-residual-screen-stock' '47913903993 ten-collinear-pins-stock-1' '47904620585 ten-univariate-stock' '47903145613 twenty-ten-gram-stock'
+          do
+            read -r id artifact <<< "$spec"
+            if [[ "$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json status -q .status)" == completed ]]
+            then
+              gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "precomputed/$id" || true
+            fi
+          done
+      - name: Check every sharpened field, exact matrix, excluded descriptor and canonical conclusion
+        run: python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-completion-grade/grade.py
+      - name: Archive input sources and complete compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ten-residual-completion-stock-${{ github.run_attempt }}
+          path: weighted-old-check
+          if-no-files-found: warn
+          retention-days: 60

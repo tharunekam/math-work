@@ -1,0 +1,3300 @@
+[
+  {
+    "name": "TenCarrierCore",
+    "commit": "aec4f6da81204130501b5bc61ec6b74c6bc4547d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenCarrierCore.lean",
+    "sha256": "fe57d2a0ec255c1b1d5f5f7dcf5778d17574bb434bf8b99a52d4ee98a6071d43",
+    "stage": "new",
+    "imports": [
+      "Init.Data.List.Lemmas",
+      "Init.Data.Array.Lemmas"
+    ],
+    "audit": [
+      "bounded"
+    ]
+  },
+  {
+    "name": "ResidualScreenCore",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualScreenCore.lean",
+    "imports": [
+      "TenCarrierCore"
+    ],
+    "audit": [
+      "alternatives"
+    ],
+    "sha256": "50aa74a50a8e9131597ee34b99370d052b82db5a6cb397519e8a2259d3bedccf",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCarrierIdentities",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCarrierIdentities.lean",
+    "imports": [
+      "ResidualScreenCore"
+    ],
+    "audit": [],
+    "sha256": "698ae9be12f89881e9f2f496296520c8a9fe5fc77b3a04683e1f3850579fce7b",
+    "stage": "new"
+  },
+  {
+    "name": "TenCarrierCounts",
+    "commit": "aec4f6da81204130501b5bc61ec6b74c6bc4547d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenCarrierCounts.lean",
+    "sha256": "7aab313c552c8ea33078a90c777c6d1326cb904776b61411cc074b55dbd39a9d",
+    "stage": "new",
+    "imports": [
+      "TenCarrierCore"
+    ],
+    "audit": [
+      "all_models",
+      "five_rare"
+    ]
+  },
+  {
+    "name": "ResidualGeometries",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualGeometries.lean",
+    "imports": [
+      "ResidualScreenCore",
+      "TenCarrierCounts"
+    ],
+    "audit": [],
+    "sha256": "c7ecc404474427b53dc848be8a520e73d1f1c9cd2f856c2876b54701c5aad03a",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier004b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier004b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact004b0_verified"
+    ],
+    "sha256": "38074e23f7c3f30acdd92ae3004b07591549e75c2df9cfc659e8718f9e9be53a",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCarrierRealization",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCarrierRealization.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "Mathlib"
+    ],
+    "audit": [
+      "has_root",
+      "flat_area",
+      "extra_equation"
+    ],
+    "sha256": "902a113f692ec336dbc1fd94558fa2cf0a67fe7acdc4a6da32762e6bde8393ea",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualReportedSeries",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualReportedSeries.lean",
+    "imports": [
+      "ResidualCarrierRealization"
+    ],
+    "audit": [],
+    "sha256": "f97d0c6c7a2c9e358f7b803cfc4025ac05d0b98042b8f8be7993a15d96c49eb8",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier004b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier004b0.lean",
+    "imports": [
+      "ExactCarrier004b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized004b0"
+    ],
+    "sha256": "46eb1db5e045fc369fc7e35ffbfeb2e633f2a386f0733fccc35aec049e9c2a34",
+    "stage": "new"
+  },
+  {
+    "name": "ReflectedSparseCore",
+    "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean",
+    "sha256": "d7d2fb0e34b1c43da0d2f97da4f55da7225e96dd4313935e28ed6c6ac0274932",
+    "imports": [
+      "Init"
+    ],
+    "audit": [],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "ReflectedGramCore",
+    "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean",
+    "sha256": "246c2e7ec351edbc96a752f7fb75e84287c70702e1eb23c7ba3fe14915ea1fc4",
+    "imports": [
+      "ReflectedSparseCore"
+    ],
+    "audit": [],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "NineSpectrumCore",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective/NineSpectrumCore.lean",
+    "sha256": "bb107f68149485021f53b94e3971130e21e01d8772a7c0e09e38a9c48d53a64b",
+    "stage": "prerequisite",
+    "imports": [
+      "ReflectedGramCore"
+    ],
+    "audit": []
+  },
+  {
+    "name": "SpectrumDimensions",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective/SpectrumDimensions.lean",
+    "sha256": "575799e2413c033e00c5199cdfb652967cb9dab4d1aeb580a9f3a2ba8f84e4fc",
+    "stage": "prerequisite",
+    "imports": [
+      "NineSpectrumCore"
+    ],
+    "audit": []
+  },
+  {
+    "name": "TenUnivariateCore",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenUnivariateCore.lean",
+    "sha256": "fbb6beac9b8130d90bf49fe2f1dc54a8231856a825be761a78991dd89484377d",
+    "stage": "prerequisite",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": []
+  },
+  {
+    "name": "ReflectedSparseSoundness",
+    "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean",
+    "sha256": "7315df1b4759f4be7dfa02a1f148350c20d51a2cfb2b17393bc80b9298e26d08",
+    "imports": [
+      "ReflectedSparseCore",
+      "Mathlib.Data.Nat.Factors",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Tactic.Ring"
+    ],
+    "audit": [
+      "equal_of_checked"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "PlanarGram",
+    "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+    "sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+    "imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Tactic.Ring"
+    ],
+    "audit": [
+      "sqDist_pos",
+      "sqDist_coords",
+      "gram_eq_zero"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "MixedGram",
+    "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean",
+    "sha256": "ab62ca8e9994443282811556106ede8b8a6b37b421d9a8b49dd5ff90f0686834",
+    "imports": [
+      "PlanarGram",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+    ],
+    "audit": [
+      "entry_coords",
+      "minor_zero",
+      "excludes_nonzero_identity"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "PatternSoundness",
+    "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean",
+    "sha256": "4e2adb7737d1a8a0df474051ae51f709969bd06dcfae267028ade80e40e1c1d6",
+    "imports": [
+      "MixedGram"
+    ],
+    "audit": [
+      "realizes_table",
+      "colour_ne_zero",
+      "tableMinor_zero",
+      "minorSum_zero",
+      "excludes_pattern"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "ReflectedGramSoundness",
+    "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramSoundness.lean",
+    "sha256": "aeef57da241cdf51aa736e35709ff53a829b93d345283392c19d4c3f9d462e5c",
+    "imports": [
+      "ReflectedSparseSoundness",
+      "ReflectedGramCore",
+      "PatternSoundness"
+    ],
+    "audit": [
+      "excludes_realization"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "SpectrumGeometry",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective/SpectrumGeometry.lean",
+    "sha256": "423aa7701c87fce781671c4197bd490692e5dc5d8955290196fb40623ac6da21",
+    "stage": "prerequisite",
+    "imports": [
+      "SpectrumDimensions",
+      "ReflectedGramSoundness"
+    ],
+    "audit": [
+      "forced",
+      "chain_forces",
+      "consequencesFrom",
+      "realizationAt",
+      "realizationFrom"
+    ]
+  },
+  {
+    "name": "TenUnivariatePhysical",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenUnivariatePhysical.lean",
+    "sha256": "06b413faf1ffa5d5b1078994c3837a1e70fda8501ebbd4283ebeb3da1cb17317",
+    "stage": "new",
+    "imports": [
+      "TenUnivariateCore",
+      "SpectrumGeometry",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.LinearCombination"
+    ],
+    "audit": [
+      "root_value",
+      "length_value",
+      "physical_bank"
+    ]
+  },
+  {
+    "name": "TenUnivariatePacket",
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenUnivariatePacket.lean",
+    "imports": [
+      "TenUnivariatePhysical"
+    ],
+    "audit": [
+      "physical"
+    ],
+    "sha256": "6aba34b0b2dce8a141c712a067389c186d8eaee5f4b741b9e6f8dba1219362c4",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow004",
+    "sha256": "177127dba5f1a086a76d66f33d9034ae2366988301c93c37e47cd511b53c33c3",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow004.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow004",
+    "sha256": "7a9a2f62858ca3fcd9f9322114e9e33e790febb80e9e726b342fc1be803b351b",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow004.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow004",
+    "sha256": "e0f5d1e1c69c5e11cf0538e07b449ce5c51aac26d0b2e57f63307d2703ed66d7",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow004",
+      "TenHornerRow004"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow004.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow008",
+    "sha256": "b1d292cdf3e3492a18d891c1649920705bc9202d63cde373aaae01685612409d",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow008.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow008",
+    "sha256": "3d84398971608b25d67d1b2ceb899d24591ef2ec3a6d3fa8d9142fe19a55c3d5",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow008.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow008",
+    "sha256": "db644d86ba6b7d5cc4c9fe8f4eef71d12155d9737f6dc783f3be030813c3c2d0",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow008",
+      "TenHornerRow008"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow008.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow014",
+    "sha256": "8bf911aa124c1abcb022de23d03695236a053bdffe0230fa1393e98ceb6a6004",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow014.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow014",
+    "sha256": "52d2692c63e3733678e480d65786746c1e0169e689a2534dcdf1826720a65e45",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow014.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow014",
+    "sha256": "7db2571a85bddec108a43668b7f9c29d71ded04cf6d3e6eafa1875cf1d2c2156",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow014",
+      "TenHornerRow014"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow014.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow019",
+    "sha256": "bba1ee64d1650bf002507fc10d43155922e2e74a5d2c4e3fbc8350f35370ddb4",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow019.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow019",
+    "sha256": "25ba73c77f095ad76824fd2312a3fd0e9e59af16f7394d3be935d90c1cbe7b72",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow019.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow019",
+    "sha256": "03d6706f493cbe5b560f0e53b36260f3de42e8f0e8140800ce1707ee5b4fd57f",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow019",
+      "TenHornerRow019"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow019.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow020",
+    "sha256": "e084fb864f30d18c768a560a31dc1a1fe9667b9d84a1033e9fb65592fa859a63",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow020.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow020",
+    "sha256": "896bbbdeac8bb583d4aae65407892aaa8df896c71c5a667b68f5cfd0abe50995",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow020.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow020",
+    "sha256": "3a14cc65d2d10414454e7b4005eaa60229f6395b76c6c0b7dee4a5f2ca66899c",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow020",
+      "TenHornerRow020"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow020.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow025",
+    "sha256": "86ee8d38051c2eed9462d22e445ba0acf0843afe08ab96169fab489945cfdc17",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow025.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow025",
+    "sha256": "d5f6af894be64899ab4f3c2fb9c6abd71c98bb184b1392fc270f7df2a46cd4e8",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow025.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow025",
+    "sha256": "f0f34f1b051cd2f48c6051aace2de2e559398a23bf700fed0bfc4805a5ec62b0",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow025",
+      "TenHornerRow025"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow025.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow037",
+    "sha256": "0a1a5b417e9af70f045455b91f452d26a5c2c5b8dddf5a13556ba422d57db591",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow037.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow037",
+    "sha256": "8b07159568c3577c8ae84048ae4a96e1058fd910f23a432e486760db27d17076",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow037.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow037",
+    "sha256": "2b8df1e5bd008c137b94fd0ba51c7171f3ce314960f63f866ffb9baa2f9870e7",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow037",
+      "TenHornerRow037"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow037.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow060",
+    "sha256": "ea0c19ec18dadc0478f3bf520dd57f520e66c79dfb3b57c601391298418ee9cc",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow060.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow060",
+    "sha256": "315888d3725a2a3841a3e1df46c27199a6b7e81b5336f156c55c4a1ec2901f3d",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow060.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow060",
+    "sha256": "fe9cdeadf16a93b3d4de956c369a8a2166e6c37141780ee9bf91487784ab6995",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow060",
+      "TenHornerRow060"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow060.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow062",
+    "sha256": "d49eb2a7c9d976f2c5e7f545e5913c33afffd59c3501303f38b7a35ac5f99def",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow062.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow062",
+    "sha256": "bc9d1083f2ac25d25215cf96fcaa00a4c812a9754fbb627efc464cd374742f8c",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow062.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow062",
+    "sha256": "b512956925ff67ee899451a0011264bf6ef93634dc3e7775c3cf5c8cd02ba60f",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow062",
+      "TenHornerRow062"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow062.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow063",
+    "sha256": "e0ffc91df75964faca4a82755227c9999e204a2c748d97b103d8c19f660a87ce",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow063.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow063",
+    "sha256": "f936a2a504c6d26b31a24ed0d24bd6602af5ca4b95cba56df310473261ebe693",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow063.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow063",
+    "sha256": "d516c74de2de0cc999cb3a624df410a14c10f1e94283430392868055dcdb293d",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow063",
+      "TenHornerRow063"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow063.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow066",
+    "sha256": "f147648d8703c3124d89656414f1a728827ee2e0a523e3dcf2effec2837b188b",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow066.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow066",
+    "sha256": "ca3ec027036f21e9d05691ebe451f78801479d28c93aab6f2136ad3657386b7a",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow066.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow066",
+    "sha256": "f3385df746a07a486a8121f2fd0804da5c71f81baa43725e0e55c80af0534172",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow066",
+      "TenHornerRow066"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow066.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow068",
+    "sha256": "37f98b4241b540503caf12081d5af81be6c0be1cf8d18c60ff25bbde88f0e62a",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow068.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow068",
+    "sha256": "5bd2682b6cf2f2618d0618f8a126c16291cc794bb6b6aacf2d97c38170f6195b",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow068.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow068",
+    "sha256": "159cd214db124f65a0a585a671035faa6cc808a7680a89f1e781fe3438daa706",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow068",
+      "TenHornerRow068"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow068.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow076",
+    "sha256": "f12f5a953640c57f2f49b5c1a146766d577c92e002aca5d513a2a1e900085029",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow076.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow076",
+    "sha256": "e0bc24fae4d06640d0611a18265b8f6a4bcd9568a9938b57f8021f5f9d9c31dc",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow076.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow076",
+    "sha256": "4fe27296364c8b27444f75bedbe4fe96f0dea342ff21ce4e76725998b1e87d37",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow076",
+      "TenHornerRow076"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow076.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow095",
+    "sha256": "d3fadc7577c71927f6ce5508d274f9aafe767dbf04005f42368c018ebe61ef93",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow095.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow095",
+    "sha256": "91a28a5b6f552c0cac81d87b7c1207f316b68a2092543e4182ca779a3109e806",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow095.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow095",
+    "sha256": "f08d86c73f48dc59a966174c4c4de23be12d0faa18a6c56b3a427233c5e495ff",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow095",
+      "TenHornerRow095"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow095.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow123",
+    "sha256": "7c83ac56c13e3d1c2b0c43f14ab461d96182a16b012d72c040671422c0035ca9",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow123.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow123",
+    "sha256": "4b7bba543d1bf606493bb081efe609ffb3877cc8d47dd40da0febb7424c7b962",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow123.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow123",
+    "sha256": "705bf4b21d0818b76913bc05366f7c1b66402918c252fc731503218766ead635",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow123",
+      "TenHornerRow123"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow123.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow139",
+    "sha256": "3b503a78fc3149e6e56bde0818c002aa2005e6eca08c0eca450338e9174de895",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow139.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow139",
+    "sha256": "580ea455d537d951e18bd7e4052d0b733ac07af67d2aab3aa95f46a56603089f",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow139.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow139",
+    "sha256": "01f76709cff387d88ba92b127232597abfd178a3a69d5fb9047585fe7b9bba76",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow139",
+      "TenHornerRow139"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow139.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow153",
+    "sha256": "700c3ed6fa23d2333aa530436b0430c76b67e3d792e9c1ff8b3d1e29f85719b5",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow153.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow153",
+    "sha256": "9ee65fc848c3d1c3d64615423025a55344fa3bb33143888e8222718e660da3b7",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow153.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow153",
+    "sha256": "a59a706f0e07f42f4afef04f2cadf730989995d60de4b50f13858699818c89f1",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow153",
+      "TenHornerRow153"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow153.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow174",
+    "sha256": "814ce93753480c001a9ff4f2a496f78214a9b673756def3ee331d89471dd80ca",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow174.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow174",
+    "sha256": "44eecae62b4e73325358fc829e0e5cae8c89e858c7cc32f68032c9697461327a",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow174.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow174",
+    "sha256": "ee87f2b243a245b0e64941acd267ef00c13602e2aeddffae908fdd63b9bda266",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow174",
+      "TenHornerRow174"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow174.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow219",
+    "sha256": "9e4986a5d256f02752795715227ccaf49b8d6423ae60e544f3c025773067eda7",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow219.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow219",
+    "sha256": "b778c459e8d9170d7f7a970fcf319dc5fed424e9ee7bfbb33f5a8ac7589e7a17",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow219.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow219",
+    "sha256": "54b6061a60803f7541cf27e3738e439ad55121f33609f18dd4edaa82498eb11e",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow219",
+      "TenHornerRow219"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow219.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenGramRow226",
+    "sha256": "ba6ac1e569156b6875fc8a4d93d6d80e0ff60f0fb48f5585c0db0ace9843420a",
+    "imports": [
+      "SpectrumDimensions"
+    ],
+    "audit": [
+      "checked"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenGramRow226.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenHornerRow226",
+    "sha256": "46bc98060025980049c7f2d37da07953466bfacdd25f1ce0f42dc40b7a642df2",
+    "imports": [
+      "TenUnivariateCore"
+    ],
+    "audit": [
+      "checked",
+      "decoded"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenHornerRow226.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalRow226",
+    "sha256": "f0c1a64447a3c10da31ee99c069b328a599814394b8c0c9e6a6533aa1574f085",
+    "imports": [
+      "TenUnivariatePacket",
+      "TenGramRow226",
+      "TenHornerRow226"
+    ],
+    "audit": [
+      "packet"
+    ],
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalRow226.lean",
+    "stage": "new"
+  },
+  {
+    "name": "TenPhysicalSpectra",
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenPhysicalSpectra.lean",
+    "imports": [
+      "TenPhysicalRow004",
+      "TenPhysicalRow008",
+      "TenPhysicalRow014",
+      "TenPhysicalRow019",
+      "TenPhysicalRow020",
+      "TenPhysicalRow025",
+      "TenPhysicalRow037",
+      "TenPhysicalRow060",
+      "TenPhysicalRow062",
+      "TenPhysicalRow063",
+      "TenPhysicalRow066",
+      "TenPhysicalRow068",
+      "TenPhysicalRow076",
+      "TenPhysicalRow095",
+      "TenPhysicalRow123",
+      "TenPhysicalRow139",
+      "TenPhysicalRow153",
+      "TenPhysicalRow174",
+      "TenPhysicalRow219",
+      "TenPhysicalRow226"
+    ],
+    "audit": [
+      "exactly_twenty"
+    ],
+    "sha256": "5729d24d3fefa5f94d2759824846be77f767cbabfdb45c36dffe660d21116ae0",
+    "stage": "new"
+  },
+  {
+    "name": "PatternRestriction",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean",
+    "sha256": "a0ae1f42ba5fc58791e5c37863cc2e45f352590901ded9358c8c54d2f491bf20",
+    "stage": "prerequisite",
+    "imports": [
+      "PatternSoundness"
+    ],
+    "audit": [
+      "restrict_realization",
+      "forbidden_subpattern",
+      "comp",
+      "multiplicity_eq_of_relabelling"
+    ]
+  },
+  {
+    "name": "OMAStatements.S_erdos_132",
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "fd56bd4e7fe6894aac9b412cd5ccce3ece352e42",
+    "path": "statements/erdos-132.lean",
+    "original_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+    "sha256": "5e1d418f1ae8bb7d965320dbabcf386d72b0a67a93e68ead22095fcb5109dc70",
+    "stage": "prerequisite",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": []
+  },
+  {
+    "name": "PatternMultiplicity",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternMultiplicity.lean",
+    "sha256": "4f0a44060f324d3fe98c451d3ca3b9f9acdea08d91f99e8048a70ebe11cfc95b",
+    "stage": "prerequisite",
+    "imports": [
+      "PatternRestriction",
+      "OMAStatements.S_erdos_132"
+    ],
+    "audit": [
+      "same_colour_iff",
+      "pair_count",
+      "row_count"
+    ]
+  },
+  {
+    "name": "PaletteEncoding",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteEncoding.lean",
+    "sha256": "9dd8e37966bae040d6f3d4a76a889db41183963f25f7f6d1bf81b56f82ae8176",
+    "stage": "prerequisite",
+    "imports": [
+      "PatternMultiplicity",
+      "Mathlib.Data.Fintype.EquivFin"
+    ],
+    "audit": [
+      "exists_encoding"
+    ]
+  },
+  {
+    "name": "PhysicalPrimaryCatalogue",
+    "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/PhysicalPrimaryCatalogue.lean",
+    "sha256": "d4c5e069b5fa084b623a3f215c6ab75c97622ac5fd2f3cfa8b54efedba23bee7",
+    "stage": "new",
+    "imports": [
+      "PaletteEncoding",
+      "ReflectedGramSoundness"
+    ],
+    "audit": [
+      "locate"
+    ]
+  },
+  {
+    "name": "PrimaryObservedValues",
+    "commit": "e55c8610884b3bb580a1817223561159d571a7c4",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/PrimaryObservedValues.lean",
+    "sha256": "55a46e9897c551f9888c3159da8fc9cb735e86caddc0940bf9558d358b9fd05f",
+    "stage": "new",
+    "imports": [
+      "PhysicalPrimaryCatalogue"
+    ],
+    "audit": [
+      "parameters",
+      "embedding_of_equalities"
+    ]
+  },
+  {
+    "name": "TenMeasuredSpectra",
+    "commit": "5d50c08b8ea1aa8c6eabc15e9f0dfdfc24508226",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/lean/TenMeasuredSpectra.lean",
+    "imports": [
+      "TenPhysicalSpectra",
+      "PrimaryObservedValues"
+    ],
+    "audit": [
+      "residual_observed",
+      "normalize_measured"
+    ],
+    "sha256": "2a34881a723e05cb8742ebc4a7a022792dfcfe43ab7c4563db3769ea37f5c94e",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualSpecialization",
+    "commit": "1e67a33e0ffe438bbc4315bc0e53c5b9ddecbcfa",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualSpecialization.lean",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "rational_irreducible",
+      "reduce_zero",
+      "distinguish_ratios"
+    ],
+    "sha256": "6a23dc9b397d2c5ed04baeddb14ff0c5f0c39f7ac266d024ada57aee63b56a86",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualWidthTransfer",
+    "commit": "a1f8b6d64990e6677390e66cc439d7e63e3fd80d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualWidthTransfer.lean",
+    "imports": [
+      "ResidualSpecialization",
+      "ResidualCarrierRealization"
+    ],
+    "audit": [
+      "lift_equal",
+      "spectrum_map",
+      "bound_image"
+    ],
+    "sha256": "c138961bfc02f6e0283808f258fb2605bc3a3d5b9ac8aa5882835f1898f76546",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualFactorCheck",
+    "commit": "53e941339169ff6feb99736cf8216dfcf6754de3",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualFactorCheck.lean",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "excluded_factors"
+    ],
+    "sha256": "595f852463d836c13ec95c62a2b188ea42115f5ad1d983ff9c89966bbfdd1ccc",
+    "stage": "new"
+  },
+  {
+    "name": "SyntheticCarrierGeometry",
+    "commit": "a1f8b6d64990e6677390e66cc439d7e63e3fd80d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/SyntheticCarrierGeometry.lean",
+    "imports": [
+      "PlanarGram",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.LinearCombination"
+    ],
+    "audit": [
+      "point_measure",
+      "exact_matrix"
+    ],
+    "sha256": "f733ac649a4a12ac1a7d3432be70e50d194bac482844d7d31350ddb0289cea5f",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualMeasuredCarrier",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualMeasuredCarrier.lean",
+    "imports": [
+      "ResidualCarrierRealization",
+      "SyntheticCarrierGeometry"
+    ],
+    "audit": [
+      "actual_measurements"
+    ],
+    "sha256": "90e7e9d8fba86d64dd4cb757bbaee7dfefec39670863da73aa3d1abec27b4601",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualModelData",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualModelData.lean",
+    "imports": [
+      "ResidualWidthTransfer",
+      "ResidualFactorCheck",
+      "ResidualMeasuredCarrier"
+    ],
+    "audit": [
+      "specialized",
+      "atom_checked",
+      "distinct_atoms",
+      "area_nonzero"
+    ],
+    "sha256": "4f8da513a2af7791e49122be22d0bb303c4aad3d5d0776bb797e263c59bb022f",
+    "stage": "new"
+  },
+  {
+    "name": "TenMeasuredTemplate",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenMeasuredTemplate.lean",
+    "imports": [
+      "ResidualModelData"
+    ],
+    "audit": [],
+    "sha256": "9c5c23137dee41f95e1e6ddf520ffd533404e1fe5adec004f59fcb830ea80c77",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase004b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase004b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case004b0_screen"
+    ],
+    "sha256": "37a34789bee8a4337a9ba6a2e85fe5a5b2d1481b618784b7f47e93df909884c8",
+    "stage": "new"
+  },
+  {
+    "name": "TenBranchFields",
+    "commit": "53e941339169ff6feb99736cf8216dfcf6754de3",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenBranchFields.lean",
+    "imports": [
+      "ResidualFactorCheck",
+      "ResidualSpecialization"
+    ],
+    "audit": [
+      "w4_0_irreducible",
+      "w4_0_split",
+      "w8_0_irreducible",
+      "w8_0_split",
+      "w14_0_irreducible",
+      "w14_0_split",
+      "w19_0_irreducible",
+      "w19_0_split",
+      "w20_0_irreducible",
+      "w20_0_split",
+      "w20_1_irreducible",
+      "w20_1_split",
+      "w25_0_irreducible",
+      "w25_0_split",
+      "w37_0_irreducible",
+      "w37_0_split",
+      "w60_0_irreducible",
+      "w60_0_split",
+      "w62_0_irreducible",
+      "w62_0_split",
+      "w63_0_irreducible",
+      "w63_0_split",
+      "w66_0_irreducible",
+      "w66_0_split",
+      "w68_0_irreducible",
+      "w68_0_split",
+      "w76_0_irreducible",
+      "w76_0_split",
+      "w95_0_irreducible",
+      "w95_0_split",
+      "w123_0_irreducible",
+      "w123_0_split",
+      "w139_0_irreducible",
+      "w139_0_split",
+      "w153_0_irreducible",
+      "w153_0_split",
+      "w174_0_irreducible",
+      "w174_0_split",
+      "w219_0_irreducible",
+      "w219_0_split",
+      "w226_0_irreducible",
+      "w226_0_split"
+    ],
+    "sha256": "f106f6920d06cf01abdc0eddee4cd968cc6be121c08d6836434050baa7130571",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier004b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier004b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier004b0",
+      "ResidualCase004b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row004b0_valid"
+    ],
+    "sha256": "4a4e8e6627258a6d577c20f6fd3e011464dcd4a2b62257fd9ca9bdfadcdfd979",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier008b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier008b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact008b0_verified"
+    ],
+    "sha256": "fb6c7ff2451c298de0a3c0ee0212d5cf6daa97f399d2f1d2229f3199ed0ff026",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase008b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase008b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case008b0_screen"
+    ],
+    "sha256": "b18c45354bfadc316df74fe25a7b54a0d8221d4dce591e1a01a90a6041b78c6d",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier008b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier008b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier008b0",
+      "ResidualCase008b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row008b0_valid"
+    ],
+    "sha256": "2079397199775db194cefd6d1837fdf3070c3e625ef91fd820c968d230bdc9b5",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier014b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier014b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact014b0_verified"
+    ],
+    "sha256": "0bd18d501de3d951205973eee4ec55a11a720b01d74a241c78abf89a5181b6ed",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase014b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase014b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case014b0_screen"
+    ],
+    "sha256": "acf7f5f1f0e4fd29f7325d8912284cfcbe5c93810668e4141fb05cf9dc486648",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier014b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier014b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier014b0",
+      "ResidualCase014b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row014b0_valid"
+    ],
+    "sha256": "6a447b27840c81234f312b227bfffd7c5af8a7f3fa0f6d600e35781ba2f4697e",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier019b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier019b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact019b0_verified"
+    ],
+    "sha256": "ec41ab4ade37b9a78a912d9f68ba57d221e92f4ade7ac0fb0b0688ac14e5ac0c",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase019b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase019b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case019b0_screen"
+    ],
+    "sha256": "fc634790ef36e33831d74c262cf1bdf8b619644a0528516cd7f2254b72b473a6",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier019b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier019b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier019b0",
+      "ResidualCase019b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row019b0_valid"
+    ],
+    "sha256": "dcf844cef1b2e7bde041943001c0df81daf7828aa5f2063731cd2919b8d95c81",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier020b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier020b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact020b0_verified"
+    ],
+    "sha256": "e4e7359ebfd76a8c33c6560228a710d05afe603bffbc25dc3fb4a100addbe940",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase020b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase020b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case020b0_screen"
+    ],
+    "sha256": "e5d95e2495f9764f74b8e8f68e5347c99c1a900c16e1dbf09123b1dcd6524ea0",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier020b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier020b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier020b0",
+      "ResidualCase020b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row020b0_valid"
+    ],
+    "sha256": "b34c6a771c7612a6b3eeeda0b48ba7633afe3a42585f981c50dc1e3a2924ffd7",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier020b1",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier020b1.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact020b1_verified"
+    ],
+    "sha256": "01103cd7ed1ea3885827a77b4c2e0628c6c841b80251317d88c4cc4b9f60ed09",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase020b1",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase020b1.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case020b1_screen"
+    ],
+    "sha256": "3afbca2521cf1da115d0a1a8a8dee71d983fb36bec597453067cdeb19d577c51",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier020b1",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier020b1.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier020b1",
+      "ResidualCase020b1",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row020b1_valid"
+    ],
+    "sha256": "8ab0755fa07cbd707841649d1b7178b99a829797746d2f431e98cdbc90e88856",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier025b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier025b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact025b0_verified"
+    ],
+    "sha256": "8553ccd0dbb9c4340334968f4843ad700d9aa44b4c84ecda9ece84297e499cd9",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase025b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase025b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case025b0_screen"
+    ],
+    "sha256": "990e2f7308ea094eacfd7bfbd5c13e163e7fd6e79679cab0bc688e9a2e36e2db",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier025b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier025b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier025b0",
+      "ResidualCase025b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row025b0_valid"
+    ],
+    "sha256": "ea6bb5ee85dad11e4776881ccab5e2782f3346aa6ad59f479542adb84e377e62",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier037b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier037b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact037b0_verified"
+    ],
+    "sha256": "a4e9c6690fcb518b19140e349739f9e6ea3d4127d803b3f10ade896d1517567d",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase037b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase037b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case037b0_screen"
+    ],
+    "sha256": "4b1ce0ca98c84ad8985af874c757d62612c22be0696f19975649683ef767503f",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier037b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier037b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier037b0",
+      "ResidualCase037b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row037b0_valid"
+    ],
+    "sha256": "92bb75ce8ec536c6bbfc72261ebf745fa25b3ab590fba5ee3f8a28cb36d62e18",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier060b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier060b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact060b0_verified"
+    ],
+    "sha256": "b78dff76b81c8330f500c205074849bc290cb6dde29e5063e9bf717acd43941c",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase060b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase060b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case060b0_screen"
+    ],
+    "sha256": "57d01ed5e1ab12b41beb4cf34d4b9399ebfc1a234119a7fc918f716b0bbacf9e",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier060b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier060b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier060b0",
+      "ResidualCase060b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row060b0_valid"
+    ],
+    "sha256": "a3489c655d5575bc8fc52afc14c6639f1fbb38d2afacf0d570c433b56c86609d",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier062b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier062b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact062b0_verified"
+    ],
+    "sha256": "a39bde7036e39164066d8640df7d7f032a1a3892076831832f102fbbcd32772e",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase062b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase062b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case062b0_screen"
+    ],
+    "sha256": "7ff40510ef7ab6b57fbfecc561bc5fa3cffb5c0dd134edbc78326be814122ea7",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier062b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier062b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier062b0",
+      "ResidualCase062b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row062b0_valid"
+    ],
+    "sha256": "6a721604a9b6e39284d7d293f187fe98e87501ab79f70ab410d21c05dab10faf",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier063b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier063b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact063b0_verified"
+    ],
+    "sha256": "fdc3ccd7488bce3c31742eccc35540558eaa31a682e930fce2587bbd06824189",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase063b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase063b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case063b0_screen"
+    ],
+    "sha256": "757b85667265e8daca13b2708b56a52107e1349c51bd43fb156b2396b29f3237",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier063b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier063b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier063b0",
+      "ResidualCase063b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row063b0_valid"
+    ],
+    "sha256": "3a87cd5aef1ab144b553ec24dd659315f6c714f648db1568a8e923657efecac8",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier066b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier066b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact066b0_verified"
+    ],
+    "sha256": "aa6e87ece89db36afd1f056da43c60711233e03642d497e55214b7a99cdf9b17",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase066b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase066b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case066b0_screen"
+    ],
+    "sha256": "d6877446e2310e9c4bc8b8f67b551568b43d2d4c54288832f17a5ecbdf19c97a",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier066b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier066b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier066b0",
+      "ResidualCase066b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row066b0_valid"
+    ],
+    "sha256": "22e3484c52e37a5a9cd3d72bfd3ae478bcda1fd21c101fb0ea6274cab11c6803",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier068b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier068b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact068b0_verified"
+    ],
+    "sha256": "d61a54dc000550329cd624c02da22bcaaa8046aa798c5832b0309445e9d0a84d",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase068b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase068b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case068b0_screen"
+    ],
+    "sha256": "3ebdac58921e8307c39cf510a41218e9c4f052e392f7795001d507cb930e7cd2",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier068b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier068b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier068b0",
+      "ResidualCase068b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row068b0_valid"
+    ],
+    "sha256": "85da91592ea4ba640502f2c6bd9db4932bb1a1d5f6c9da4f266b8ea187eee701",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier076b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier076b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact076b0_verified"
+    ],
+    "sha256": "41f17b544a322e0c68babf74a6471c757c31daca6cdf433d00646d1aa22f866c",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase076b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase076b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case076b0_screen"
+    ],
+    "sha256": "e68273bc67e3b102986a6a748e18858bc8f047f0e5d70fdeb7264bcaf24b11e4",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier076b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier076b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier076b0",
+      "ResidualCase076b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row076b0_valid"
+    ],
+    "sha256": "d2bb16a0914216e1664936b5a28eb567cdda3c888ac649de934c0cade8f1a8a6",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier095b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier095b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact095b0_verified"
+    ],
+    "sha256": "4bd6512dd4b916a2f39a15bc6b26bfac778bae509f72edc92a2af301f7db8505",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase095b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase095b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case095b0_screen"
+    ],
+    "sha256": "a2ece1dc74dbc11c24afd1938c5ed287d772221b6d5bfa013b979b196d15b74f",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier095b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier095b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier095b0",
+      "ResidualCase095b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row095b0_valid"
+    ],
+    "sha256": "9349342be2817e3a09c22281a2afb98b760969bf5f3bcc247526363cfe82d963",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier123b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier123b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact123b0_verified"
+    ],
+    "sha256": "1a4fd54c96abc335af3857fa3545697c618371a134f68c7fd81df04e97f036b4",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase123b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase123b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case123b0_screen"
+    ],
+    "sha256": "58a99ba014004087a0866a658fcdb48b70855e1abc1e34574dfffa71a722b6ba",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier123b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier123b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier123b0",
+      "ResidualCase123b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row123b0_valid"
+    ],
+    "sha256": "534a829235d1f75632e0e10485e9fe62e69bc56ac7e71a2c4d6706c42d27bd12",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier139b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier139b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact139b0_verified"
+    ],
+    "sha256": "db332ebec6bccef81d3780231b6bb05cc2df983462b65a33e53ce9636c8557e2",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase139b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase139b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case139b0_screen"
+    ],
+    "sha256": "d22f87fc12b8a97949478df53705fe275c1c3cafe3d0245c190e6627792e9ccf",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier139b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier139b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier139b0",
+      "ResidualCase139b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row139b0_valid"
+    ],
+    "sha256": "796b30b575901caffd5b0f0f2ebaa35ff49058a163da0ded5fd2583e3a5761c7",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier153b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier153b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact153b0_verified"
+    ],
+    "sha256": "e6ccb2a0c949b108495b333890bedd13131b64d5054aae4d276b5cc1cd666247",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase153b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase153b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case153b0_screen"
+    ],
+    "sha256": "525426647a0fcfe98701d300c78fcd9b2c71d64f5acb76b866601cb3ee5ca1e8",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier153b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier153b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier153b0",
+      "ResidualCase153b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row153b0_valid"
+    ],
+    "sha256": "8875950d4e54d428e8e35b2d48358e1f2ab41e5ec13c9ce55aa1b8edf78315ad",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier174b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier174b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact174b0_verified"
+    ],
+    "sha256": "a5c211ef571c2e36a44e6bd741cbb81768fcc8d28e72e046cbdaa19148339c6e",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase174b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase174b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case174b0_screen"
+    ],
+    "sha256": "05537dedd381426046cdb67a1747669f131e44d0ddecef08e2d0be6346ee78f7",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier174b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier174b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier174b0",
+      "ResidualCase174b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row174b0_valid"
+    ],
+    "sha256": "89b467e6ba70cca2fafbe9e80955c1ea1cdded5156346c25abcb5ea1f34730e9",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier219b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier219b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact219b0_verified"
+    ],
+    "sha256": "627c0fb6eb95a3a38279ec675b91e198629b707c157f8c92ae31f67d055d653f",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase219b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase219b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case219b0_screen"
+    ],
+    "sha256": "e9c4fd68abd08e3591322d051658cda58018b2e35bdd7198ce7dafecd3974059",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier219b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier219b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier219b0",
+      "ResidualCase219b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row219b0_valid"
+    ],
+    "sha256": "6578d81280b52236e2979d7dd97f55e55eaf1e069d70ebfb8da868150f8e9f91",
+    "stage": "new"
+  },
+  {
+    "name": "ExactCarrier226b0",
+    "commit": "1df0d6d3189ce989ed8d4bfb9639a268e6cba65b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ExactCarrier226b0.lean",
+    "imports": [
+      "ResidualCarrierIdentities",
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "exact226b0_verified"
+    ],
+    "sha256": "d7bc0db37ca28bb2b727c5971b5789d262e6ac6a2f43f55d5b4190d6d1873553",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualCase226b0",
+    "commit": "bbc9b1d8b8e2f1d2bcbb1ccd83782df5f00dad83",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualCase226b0.lean",
+    "imports": [
+      "ResidualGeometries"
+    ],
+    "audit": [
+      "case226b0_screen"
+    ],
+    "sha256": "240b8c4c5ed8e4c0ad653f611ad7e81b13938077a971885d80c48fbd53884473",
+    "stage": "new"
+  },
+  {
+    "name": "ValidCarrier226b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ValidCarrier226b0.lean",
+    "imports": [
+      "TenMeasuredTemplate",
+      "ExactCarrier226b0",
+      "ResidualCase226b0",
+      "TenBranchFields"
+    ],
+    "audit": [
+      "row226b0_valid"
+    ],
+    "sha256": "2212f3330680a8c917b4844198884549eb79633e2655b5676c5e3d94fb90ffb5",
+    "stage": "new"
+  },
+  {
+    "name": "CollinearPaletteTriple",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/CollinearPaletteTriple.lean",
+    "sha256": "6e3fce2973af106abcdb016262b4adece86adeedfcb6a8bda4a44cf5171186cc",
+    "imports": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "audit": [
+      "separated_triple",
+      "three_spokes"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "ExtensionAnchors",
+    "commit": "63772460eb1bbc5240a95b36d0c83a7b42a5e5a4",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionAnchors.lean",
+    "sha256": "b3e89d62aead1fa5ff3918022dd42321346bf3bc266d00944eb8c2ec56f0aa52",
+    "imports": [
+      "PlanarGram",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "audit": [
+      "heron_eq",
+      "reconstruct_actual",
+      "equal_radii",
+      "select_radii",
+      "enumerate_selected",
+      "enumerate"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "CollinearPaletteGeometry",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/CollinearPaletteGeometry.lean",
+    "sha256": "5d1be112a58f03dd34484b691777d6ea42fc322d8c2471ad9f36c5362d8c0e1d",
+    "imports": [
+      "CollinearPaletteTriple",
+      "ExtensionAnchors"
+    ],
+    "audit": [
+      "lineChart",
+      "card_le"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "CollinearPaletteOutsider",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/CollinearPaletteOutsider.lean",
+    "sha256": "8c168861f88969db297b9df0d389eb9e38c58a6547d88a1c299421970a2fe3eb",
+    "imports": [
+      "CollinearPaletteGeometry"
+    ],
+    "audit": [
+      "find_triangle",
+      "outsider",
+      "ten_seven"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "PhysicalTenSevenAnchors",
+    "commit": "1078130e1fc952c642bae8dd2c193ed75ef9240b",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/PhysicalTenSevenAnchors.lean",
+    "sha256": "c8a5b2d375a7edcc94779f0cd828ead9aa985c9198b619a0b925d1af9fd483d6",
+    "imports": [
+      "CollinearPaletteOutsider"
+    ],
+    "audit": [
+      "squared_card",
+      "physical_ten_seven"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "BarycentricExtensions",
+    "commit": "aec4f6da81204130501b5bc61ec6b74c6bc4547d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/BarycentricExtensions.lean",
+    "sha256": "8f34d94ab9d92508070826349a98964e68de94e9d8fcd5ec7be820f91dd2eb10",
+    "stage": "new",
+    "imports": [
+      "ExtensionAnchors",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.LinearCombination"
+    ],
+    "audit": [
+      "forced",
+      "to_core",
+      "two_new"
+    ]
+  },
+  {
+    "name": "PhysicalSpokeDescriptors",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/palette-collinear-anchors/PhysicalSpokeDescriptors.lean",
+    "imports": [
+      "PhysicalTenSevenAnchors",
+      "BarycentricExtensions"
+    ],
+    "audit": [
+      "descriptor",
+      "physical_contacts"
+    ],
+    "sha256": "5f4f07971cefaeeff1f66aa4d278d950180153f916bf7dc3b7fd64287cc2b0ac",
+    "stage": "new"
+  },
+  {
+    "name": "ScaledTrilateration",
+    "commit": "54fc2d0dafcd93abf7208fd6fbe30892f8122f5e",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean",
+    "imports": [
+      "PlanarGram"
+    ],
+    "audit": [
+      "three_measured",
+      "scaled_spoke",
+      "map_spoke"
+    ],
+    "sha256": "ea4beb345a53d3a77fc717241d619e724d4e3f826064b5b5159990f11a5e57c2",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualRawResidues",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualRawResidues.lean",
+    "imports": [
+      "ResidualScreenCore",
+      "ScaledTrilateration",
+      "ResidualWidthTransfer"
+    ],
+    "audit": [
+      "map_terms",
+      "raw_area",
+      "raw_first",
+      "raw_spoke",
+      "raw_width_list"
+    ],
+    "sha256": "99abae59cae156c7c6e3f64e367a24648ca25bef6fcb49fed411881009d4b20c",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualAdmission",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualAdmission.lean",
+    "imports": [
+      "ResidualRawResidues"
+    ],
+    "audit": [
+      "finite_width",
+      "finite_pin",
+      "admitted"
+    ],
+    "sha256": "fc95022c5cf3d481101934f45c8ae7c4b90b45533d510e9569155a4c1717d97d",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPhysicalInputs",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualPhysicalInputs.lean",
+    "imports": [
+      "ResidualAdmission"
+    ],
+    "audit": [
+      "observed_deltas",
+      "physical_inputs"
+    ],
+    "sha256": "7cd0ef69b64748f918357dce1a55035264e0b43733898118689a12ce4c86a209",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualOrderedContacts",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualOrderedContacts.lean",
+    "imports": [
+      "PhysicalSpokeDescriptors",
+      "ResidualPhysicalInputs"
+    ],
+    "audit": [
+      "ordered",
+      "ordered_physical"
+    ],
+    "sha256": "44f1025cdd4da17632e792ffa098569e9b7c1b4ee2cddfe5b54d35024e4107d9",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualLocatedSite",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualLocatedSite.lean",
+    "imports": [
+      "ResidualPhysicalInputs",
+      "BarycentricExtensions"
+    ],
+    "audit": [
+      "unique_contacts",
+      "matching_observer",
+      "actual_site"
+    ],
+    "sha256": "a7bd05d5fb35a556706957f9dcd92ef322de0997af0897e7df2d746c75c8b011",
+    "stage": "new"
+  },
+  {
+    "name": "TenCarrierPhysical",
+    "commit": "aec4f6da81204130501b5bc61ec6b74c6bc4547d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenCarrierPhysical.lean",
+    "sha256": "2980d672fef89b8403f19070156b91979f750241b25adf21be0e7d7ce1777f51",
+    "stage": "new",
+    "imports": [
+      "TenCarrierCounts",
+      "PatternMultiplicity"
+    ],
+    "audit": [
+      "transfer"
+    ]
+  },
+  {
+    "name": "TenCarrierFiveRare",
+    "commit": "aec4f6da81204130501b5bc61ec6b74c6bc4547d",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenCarrierFiveRare.lean",
+    "sha256": "6124595c0d61238fa023b86361c0ddc156087f04ef15014d5121dc73b362b31c",
+    "stage": "new",
+    "imports": [
+      "TenCarrierPhysical"
+    ],
+    "audit": [
+      "direct_bound",
+      "physical_five_rare"
+    ]
+  },
+  {
+    "name": "ResidualAmbient",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualAmbient.lean",
+    "imports": [
+      "TenCarrierFiveRare",
+      "Batteries.Data.Nat.Lemmas",
+      "Mathlib.Data.List.Nodup"
+    ],
+    "audit": [
+      "mask_of_finite_subset",
+      "ambient_five_rare"
+    ],
+    "sha256": "9cfed5198e5c1185441f7ecbded5edd024285263b1b2b9dc8bb285b5896d1c57",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPalettePadding",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualPalettePadding.lean",
+    "imports": [
+      "ResidualAmbient",
+      "ResidualModelData"
+    ],
+    "audit": [
+      "complete_palette",
+      "pad_actual",
+      "distinct_sites"
+    ],
+    "sha256": "5d3f9be6114aeb34adff513de6ff071c984891e1cd1f03be65c7b582e4b35258",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPhysicalCore",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualPhysicalCore.lean",
+    "imports": [
+      "ResidualOrderedContacts",
+      "ResidualLocatedSite",
+      "ResidualPalettePadding"
+    ],
+    "audit": [
+      "nonflat_real",
+      "five_from_measured_core"
+    ],
+    "sha256": "e69c11f69edfca62e21e02eaf7d6b7404f0f5d40bebaf068b63ec96b8662d8d2",
+    "stage": "new"
+  },
+  {
+    "name": "TenMeasuredCatalogues",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenMeasuredCatalogues.lean",
+    "imports": [
+      "ValidCarrier004b0",
+      "ValidCarrier008b0",
+      "ValidCarrier014b0",
+      "ValidCarrier019b0",
+      "ValidCarrier020b0",
+      "ValidCarrier020b1",
+      "ValidCarrier025b0",
+      "ValidCarrier037b0",
+      "ValidCarrier060b0",
+      "ValidCarrier062b0",
+      "ValidCarrier063b0",
+      "ValidCarrier066b0",
+      "ValidCarrier068b0",
+      "ValidCarrier076b0",
+      "ValidCarrier095b0",
+      "ValidCarrier123b0",
+      "ValidCarrier139b0",
+      "ValidCarrier153b0",
+      "ValidCarrier174b0",
+      "ValidCarrier219b0",
+      "ValidCarrier226b0",
+      "ResidualPhysicalCore"
+    ],
+    "audit": [
+      "validated",
+      "size_and_rarity"
+    ],
+    "sha256": "5b23c25e74907b8259efa2dfbcd852d38edb22b4346c1a47a1462d9e235647d7",
+    "stage": "new"
+  },
+  {
+    "name": "TenPrimaryCore",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenPrimaryCore.lean",
+    "imports": [
+      "TenMeasuredSpectra",
+      "TenMeasuredCatalogues"
+    ],
+    "audit": [
+      "actual_width",
+      "from_word"
+    ],
+    "sha256": "99271f320fccb9b1a435562d4657ef3fab1593e0ad9423e9f5c72ba98d3e0286",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual004",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual004.lean",
+    "imports": [
+      "ScaleCarrier004b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode004"
+    ],
+    "sha256": "81ec8e1b7038e600d18a79adf7afed9ca55ada8fdade2f537c6b0268c74b8e0f",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier008b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier008b0.lean",
+    "imports": [
+      "ExactCarrier008b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized008b0"
+    ],
+    "sha256": "4b635118bab17705eb3092a68797fa92315b4093f5141b16b8c6e0d4ee672fce",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual008",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual008.lean",
+    "imports": [
+      "ScaleCarrier008b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode008"
+    ],
+    "sha256": "b4124954f5d5acc9d2286f7003f7075b207c2cd0ef53cad79244134a13ff60e6",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier014b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier014b0.lean",
+    "imports": [
+      "ExactCarrier014b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized014b0"
+    ],
+    "sha256": "b97c7ab3bd2d36c71915ec697af450329d69104fd8c541a13e0b522c075f0d64",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual014",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual014.lean",
+    "imports": [
+      "ScaleCarrier014b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode014"
+    ],
+    "sha256": "b5a766869c77caaea6ae5e927f676bdcff559439172ecde08a48a733e83ec704",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier019b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier019b0.lean",
+    "imports": [
+      "ExactCarrier019b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized019b0"
+    ],
+    "sha256": "7543ac49aec6459228f6ed62edc86203ee6b10e13040101ee2b9ce7892756713",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual019",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual019.lean",
+    "imports": [
+      "ScaleCarrier019b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode019"
+    ],
+    "sha256": "cc05c12bc5debb9a984ff64aa91617c2ffbaf2acad28593d6858cba38a1bc072",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier020b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier020b0.lean",
+    "imports": [
+      "ExactCarrier020b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized020b0"
+    ],
+    "sha256": "f4e14ef6757f31de6b14da93d75f41757df1f8810ddd93e30bc0a4a522d4c2a5",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier020b1",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier020b1.lean",
+    "imports": [
+      "ExactCarrier020b1",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized020b1"
+    ],
+    "sha256": "a5a481f6c8e331a4192ee5708c0531d3193dd17e76cb8a216d833d0adb6808b4",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual020",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual020.lean",
+    "imports": [
+      "ScaleCarrier020b0",
+      "ScaleCarrier020b1",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode020"
+    ],
+    "sha256": "e9965951739b54c61fa7c0baafdae5e33b7076909c20944cfcfbc2164ce406a8",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier025b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier025b0.lean",
+    "imports": [
+      "ExactCarrier025b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized025b0"
+    ],
+    "sha256": "be045ebcb3ffb47dce857d475b3a6e39dcf31748cfc60cf72f75b04da29dc744",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual025",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual025.lean",
+    "imports": [
+      "ScaleCarrier025b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode025"
+    ],
+    "sha256": "636661ee1dbb58cc0084d90cecca36fc35c2f6d457732a5fce5959e6139bff79",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier037b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier037b0.lean",
+    "imports": [
+      "ExactCarrier037b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized037b0"
+    ],
+    "sha256": "8ce6107cc7622f4b69fde2a8d4223e27c18a7ce93267e9655fe3931379fd85ed",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual037",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual037.lean",
+    "imports": [
+      "ScaleCarrier037b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode037"
+    ],
+    "sha256": "e6498ca35fddeadc29b1fe4dd2ff6be800aa9bb11d7cce19d409d70bb64339db",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier060b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier060b0.lean",
+    "imports": [
+      "ExactCarrier060b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized060b0"
+    ],
+    "sha256": "0f6f956945721f53091c224d177c7da26d98c4a4e132088f3a7e1ff1f938e383",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual060",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual060.lean",
+    "imports": [
+      "ScaleCarrier060b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode060"
+    ],
+    "sha256": "fdf4e77318dc125f3ec779a23559d3a826cba3e653e186a4e3c8a2fd386abd80",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier062b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier062b0.lean",
+    "imports": [
+      "ExactCarrier062b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized062b0"
+    ],
+    "sha256": "b2891b2634e8143b7918476fe7a820a85b9f2d69914f90aeae4c9fc1444c3113",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual062",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual062.lean",
+    "imports": [
+      "ScaleCarrier062b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode062"
+    ],
+    "sha256": "8c9102d6c473f74d8577451ae284f9f6a50145fc1602f3137870ab532e36f985",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier063b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier063b0.lean",
+    "imports": [
+      "ExactCarrier063b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized063b0"
+    ],
+    "sha256": "357249a6f0fc5397ebaef93ae56d6a19c36b0f1ec1802f19191dc89c08b511c1",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual063",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual063.lean",
+    "imports": [
+      "ScaleCarrier063b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode063"
+    ],
+    "sha256": "81ba5c491b1c985dc2c75a073f52c4e5fc1cf5b8a92e0e7fe5e1345e6c1b0021",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier066b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier066b0.lean",
+    "imports": [
+      "ExactCarrier066b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized066b0"
+    ],
+    "sha256": "5dd2b1907658e118c5bc51909d7302ce291787299dbd33f620fcfd77e525e12a",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual066",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual066.lean",
+    "imports": [
+      "ScaleCarrier066b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode066"
+    ],
+    "sha256": "e6f7ea577e931b42e953f713b9f709d8679bb7a53c5274532a4820ded26845a1",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier068b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier068b0.lean",
+    "imports": [
+      "ExactCarrier068b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized068b0"
+    ],
+    "sha256": "31ea1cdcbbadd4dfc460c16789acaecb4b7e526cdc145e408b94443c9888b41b",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual068",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual068.lean",
+    "imports": [
+      "ScaleCarrier068b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode068"
+    ],
+    "sha256": "e46aa23210cc40651612803035644fbabe45607668c165ee166bdf38183c96ec",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier076b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier076b0.lean",
+    "imports": [
+      "ExactCarrier076b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized076b0"
+    ],
+    "sha256": "490ec8a2fcbce96251643704fb0a0d1d88d8f05571bcb0981f2f5d9aec6c6fcd",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual076",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual076.lean",
+    "imports": [
+      "ScaleCarrier076b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode076"
+    ],
+    "sha256": "51d32eb0fa51a288233ff860723412b9ae89404816f2e2f7d499004592dba7ff",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier095b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier095b0.lean",
+    "imports": [
+      "ExactCarrier095b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized095b0"
+    ],
+    "sha256": "eefccfacdc1652643477bda9638553dd95b26331044fc0408ffe1ce33fd22d78",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual095",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual095.lean",
+    "imports": [
+      "ScaleCarrier095b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode095"
+    ],
+    "sha256": "dd5b10f560092de0a4ecaa27e6337f8c34c3b94f1652bdf5f0b0feeee53461f6",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier123b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier123b0.lean",
+    "imports": [
+      "ExactCarrier123b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized123b0"
+    ],
+    "sha256": "ef0c9e3cbff3157a8f791aa1622d7f06e5bc111ff141cd6cc4924d168d5dc403",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual123",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual123.lean",
+    "imports": [
+      "ScaleCarrier123b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode123"
+    ],
+    "sha256": "c218f1246405fe7dd1989e198ca7f91f253892dae8dec29d82668faf9114f78b",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier139b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier139b0.lean",
+    "imports": [
+      "ExactCarrier139b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized139b0"
+    ],
+    "sha256": "4f0269b5136a88412325584178e55323bdb07f969d5c65a3615d72aad493d16a",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual139",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual139.lean",
+    "imports": [
+      "ScaleCarrier139b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode139"
+    ],
+    "sha256": "9d68602f18283342400bd9f045782311b81d68df2c3709aa3d401b42adcf5790",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier153b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier153b0.lean",
+    "imports": [
+      "ExactCarrier153b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized153b0"
+    ],
+    "sha256": "5c7c5f76da8e10739b2f20507e033c3bc4e7d197c4be7ea8a2758710659903da",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual153",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual153.lean",
+    "imports": [
+      "ScaleCarrier153b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode153"
+    ],
+    "sha256": "9c8e66770c72f96f0a3c3fe34522405746ac76fbd7368800a1c97155569fcb2d",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier174b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier174b0.lean",
+    "imports": [
+      "ExactCarrier174b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized174b0"
+    ],
+    "sha256": "a8e0ce375c31bab6c2f02c9dc655111b18a3846b47a1a75609e58eb78c2a7d83",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual174",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual174.lean",
+    "imports": [
+      "ScaleCarrier174b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode174"
+    ],
+    "sha256": "5f40404cc28456b4e009a20f826065810f3cd5fadcb1b03cd3add286ae1e95b5",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier219b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier219b0.lean",
+    "imports": [
+      "ExactCarrier219b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized219b0"
+    ],
+    "sha256": "6c01e0e08c1050dcc312785e5a20cd008192b59b4d3aa288aad10a953d8774e7",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual219",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual219.lean",
+    "imports": [
+      "ScaleCarrier219b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode219"
+    ],
+    "sha256": "8e545b9d228cdd2fdab62b489b08a24ba78171524393952150d2499f10c89203",
+    "stage": "new"
+  },
+  {
+    "name": "ScaleCarrier226b0",
+    "commit": "6df3959dc3a9aa50ec6d26f6c6c5dca6b12ce9f9",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaleCarrier226b0.lean",
+    "imports": [
+      "ExactCarrier226b0",
+      "ResidualReportedSeries"
+    ],
+    "audit": [
+      "normalized226b0"
+    ],
+    "sha256": "bdfdab52ab53b960dea04a90d41b2362b8a068d573b0fa5a93c1e8e21097a56b",
+    "stage": "new"
+  },
+  {
+    "name": "DecodeResidual226",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/DecodeResidual226.lean",
+    "imports": [
+      "ScaleCarrier226b0",
+      "TenPrimaryCore"
+    ],
+    "audit": [
+      "decode226"
+    ],
+    "sha256": "da591a3e1c920a48dc12f4eca5771dc652de33a9e284ba4e34777b668c494f84",
+    "stage": "new"
+  },
+  {
+    "name": "CollinearRare",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+    "imports": [
+      "OMAStatements.S_erdos_132"
+    ],
+    "audit": [
+      "line_coordinate",
+      "ordered_edges_le_twice_pred",
+      "multiplicity_le_pred",
+      "rare_eq_realized",
+      "pred_card_le_rare"
+    ],
+    "sha256": "94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971",
+    "stage": "new"
+  },
+  {
+    "name": "FrequencyBudget",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+    "imports": [
+      "CollinearRare"
+    ],
+    "audit": [
+      "frequent_budget",
+      "distinct_lt_rare_add_half"
+    ],
+    "sha256": "18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b",
+    "stage": "new"
+  },
+  {
+    "name": "OddRareMass",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OddRareMass.lean",
+    "imports": [
+      "FrequencyBudget"
+    ],
+    "audit": [
+      "weighted_rare_budget",
+      "odd_rare_mass",
+      "odd_sparse_distance"
+    ],
+    "sha256": "b6c0de2e9732c3957bb99886859371b15deb8aa1d97244272c1b26d8abc3c9f9",
+    "stage": "new"
+  },
+  {
+    "name": "TenResidualPhysical",
+    "commit": "78bab9062fdc8957d10fee694ae2d83270e00e6c",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenResidualPhysical.lean",
+    "imports": [
+      "DecodeResidual004",
+      "DecodeResidual008",
+      "DecodeResidual014",
+      "DecodeResidual019",
+      "DecodeResidual020",
+      "DecodeResidual025",
+      "DecodeResidual037",
+      "DecodeResidual060",
+      "DecodeResidual062",
+      "DecodeResidual063",
+      "DecodeResidual066",
+      "DecodeResidual068",
+      "DecodeResidual076",
+      "DecodeResidual095",
+      "DecodeResidual123",
+      "DecodeResidual139",
+      "DecodeResidual153",
+      "DecodeResidual174",
+      "DecodeResidual219",
+      "DecodeResidual226",
+      "OddRareMass"
+    ],
+    "audit": [
+      "all_word_decoders",
+      "physical_word",
+      "no_palette_limit"
+    ],
+    "sha256": "4d2ab6bf4ac3de9eb3439357414b62cd46e9d30414cfef2b77aae7aa80b82f8f",
+    "stage": "new"
+  }
+]
