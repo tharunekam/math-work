@@ -1,0 +1,133 @@
+{
+  "canonical_commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+  "fleet_commit": "8ca6993a9a006f69b544e6b4b966c69638c7241c",
+  "evidence_commit": "Source Git blobs below are verified at the triggering evidence commit.",
+  "targets": [
+    "Erdos132.CircleOutlierBudget.palette_mass",
+    "Erdos132.CircleOutlierBudget.union_multiplicity",
+    "Erdos132.CircleOutlierBudget.shared_spoke_budget",
+    "Erdos132.CircleOutlierBudget.palette_budget",
+    "Erdos132.CircleOutlierBudget.frequent_budget",
+    "Erdos132.CircleOutlierBudget.actual_single_observer",
+    "Erdos132.CircleOutlierBudget.selected_palettes",
+    "Erdos132.CircleOutlierBudget.actual_many_observers",
+    "Erdos132.CircleOutlierBudget.single_charge",
+    "Erdos132.CircleOutlierBudget.few_popular"
+  ],
+  "modules": [
+    {
+      "name": "IncidenceBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "imports": []
+    },
+    {
+      "name": "CircleIncidence",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "imports": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "checkout": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "SeparatedCircles",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "TwoRingGeometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "name": "PinnedIncidences",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "name": "CircleOutlierBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleOutlierBudget.lean",
+      "blob": "ebce1ff881e12a56d3deabc0fdfef39cf5b5024e",
+      "imports": [
+        "PinnedIncidences"
+      ]
+    },
+    {
+      "name": "CircleSharedSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleSharedSpokes.lean",
+      "blob": "6877fd1439e3950dc4ee6f7a439e1f5dc44c628f",
+      "imports": [
+        "CircleOutlierBudget"
+      ]
+    },
+    {
+      "name": "CircleOldNewBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleOldNewBudget.lean",
+      "blob": "e94d3c6bf01ea3f7aad36b22b81a492e7a363c7d",
+      "imports": [
+        "CircleSharedSpokes"
+      ]
+    },
+    {
+      "name": "CircleSingleObserver",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleSingleObserver.lean",
+      "blob": "ddf6f1dcd7a0b7936363350e3c9044961e957e47",
+      "imports": [
+        "CircleOldNewBudget"
+      ]
+    },
+    {
+      "name": "CircleMultipleObservers",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleMultipleObservers.lean",
+      "blob": "c8753be43572444abdd0c94ef9d533228c8a543b",
+      "imports": [
+        "CircleSingleObserver"
+      ]
+    },
+    {
+      "name": "CircleGlobalPopular",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleGlobalPopular.lean",
+      "blob": "1a73a7c70bf5c96c344a143a44702b8a2eaba0cf",
+      "imports": [
+        "CircleSingleObserver"
+      ]
+    }
+  ]
+}
