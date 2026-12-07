@@ -1,5 +1,5 @@
 prelude
-import Init.Prelude
+import Init.Core
 
 /-! The Petersen graph as the disjointness graph on the ten 2-subsets of
 a five-element set. Every finite check below is closed kernel reduction.
@@ -52,7 +52,7 @@ theorem same_color_parameters :
       (commonRed u v == (if red u v then 0 else 1))) 10) 10 = true := rfl
 
 theorem biased_density_equality :
-    (10*3)*(10*6) = 10*10*9*2 ∧ 4*2 < 9 := ⟨rfl, Nat.le_refl 9⟩
+    (10*3)*(10*6) = 10*10*9*2 ∧ 4*2 < 9 := ⟨rfl, Nat.le.refl⟩
 
 end Erdos77Petersen
 
