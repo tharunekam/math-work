@@ -1,21 +1,25 @@
-# Black-site spacing under a finite wall clock
+# Initial black-site spacing under a finite Rule 30 clock
 
-Let $L$j$$ be the initial color at western depth $j$, with $L(1)$ black. Suppose its zero-boundary Rule 30 wall column has period $P>0$ from time $T$ through the times tested below. Each block of $2(T+P)$ consecutive western cells contains a black cell. This statement allows arbitrary colors on both sides of the block.
+Let $L(j)$ be the initial color at western depth $j$ in the sponsor’s zero-boundary dynamics. Assume $L(1)$ is black. For any $d,T\geq 0$ and $P>0$, suppose the wall readings at $t$ and $t+P$ agree whenever $T\leq t$ and $t+P<d+2(T+P)$. Then some western depth in $(d,d+2(T+P)]$ is initially black.
 
-## Finite-window argument
+## Finite wall clock
 
-Fix a proposed all-white block at depths $d+1$ through $d+2(T+P)$. The case $d=0$ contradicts the initial black wall cell. Otherwise truncate the initial row at depth $d$. Its last black cell has depth $m$ with $1≤m≤d$. The sponsor's `zero_run_local` gives equality of the original and truncated wall columns at every time strictly below $d+2(T+P)$.
+Suppose the indicated block is white. If $d=0$, it contains depth one. Otherwise truncate $L$ at depth $d$. Its last black cell has depth $m$ with $1\leq m\leq d$. The sponsor’s `zero_run_local` gives equality of the original and truncated wall columns at all times strictly below $d+2(T+P)$.
 
-Set ℓ = T+d+2P−1. Assume the wall readings at times $t$ and $t+P$ agree whenever $T≤t$ and $t+P<d+2(T+P)$. This transfers the period test throughout the truncated window ending at $T+ℓ$. The sponsor's `jen_clock`, the finite-window form of Jen's argument credited to David Condrey, yields ℓ+2 ≤ T+m+2P. The left side is T+d+2P+1, which exceeds T+m+2P.
+Set $\ell=T+d+2P-1$. The assumed period transfers to the truncated wall throughout the window ending at $T+\ell$. The sponsor’s `jen_clock`, the finite-window form of Jen’s argument credited to David Condrey, gives $\ell+2\leq T+m+2P$. But $\ell+2=T+d+2P+1>T+m+2P$.
 
 ## Alternating center
 
-For a black-start alternating center, the reconstructed western wall is black at even times, and at odd time $2s+1$ it is the complement of the driven eastern gate $u(s)$. A period-$p$ gate after $T$ gate samples therefore gives a period-$2p$ wall after $2T$ physical ticks. Apply the previous argument to disjoint blocks of width $4(T+p)$ terminating inside the observed radius $h$. If $u(s+p)=u(s)$ whenever $s≥T$ and $2(s+p)+1<h$, the western initial population through depth $h$ is at least floor(h / $4(T+p)$). The sponsor's sideways uniqueness fixes exactly these depths for every alternating realization through $h$.
+For a black-start alternating center the reconstructed western wall is black at even times. At odd time $2s+1$ it is the complement of the driven eastern gate $u(s)$. A period-$p$ gate after $T$ gate samples therefore gives a period-$2p$ western wall after $2T$ physical ticks. Every eligible block of $4(T+p)$ initial western cells contains a black site.
 
-Consequently, an alternating window with at most $M$ western black cells and $h≥4(T+p)(M+1)$ has a physical eastern gate disagreement at some $s≥T$ before the deadline $2(s+p)+1<h$. The positions of the occupied western sites are unrestricted.
+For an alternating realization through horizon $h$, group the first $h$ western sites into disjoint blocks of that width. The comparisons $u(s+p)=u(s)$ are needed only for $s\geq T$ with $2(s+p)+1<h$. Each complete block contains a black site. The western population is at least $\lfloor h/(4(T+p))\rfloor$.
 
-## Evidence and scope
+In particular, if the western population is at most $M$ and $h\geq 4(T+p)(M+1)$, the physical east neighbor at $+1$ must have different colors at some odd times $2s+1$ and $2(s+p)+1<h$ with $s\geq T$. The bound permits arbitrary initial locations of the occupied sites.
 
-The direct checker reconstructs the western row from temporal columns and independently evolves the whole physical row. It verifies 2,064 physical time samples, checks 266,240 proposed finite windows, and confirms every contained-block inequality on the 89,834 windows that satisfy their clocks. Of these, 28,158 give a positive population floor. The sample contains zero instances satisfying the numerical deadline premise. Stock Lean 4.35.0 checked the universal finite-window gap theorem in `W51SponsorFiniteGap.lean` with a clean axiom audit. The physical population and gate deadline consequences have separate pending compiler checks.
+## Evidence
 
-Source attribution: `WolframInstitute/Rule30PrizeKit@86e18fa1a764f0b208cb6de174422dfcc345dfdd`, `Rule30ZeroBoundary.zero_run_local`, `Rule30ZeroBoundary.jen_clock`, `Rule30PeriodTwoSideways.Psi_inX` and `Rule30PeriodTwoSideways.Psi_free`. The unrestricted coupled period-two conjecture and the listed singleton problem remain open.
+The independent checker reconstructed western rows from temporal columns and separately evolved their whole physical configurations. It checked 2,064 physical time samples and 266,240 proposed clock windows. Of the 89,834 windows satisfying the tested clock, 28,158 give a positive population lower bound. All complete-block tests passed. None of these samples satisfies the deadline’s sparse-population premise.
+
+Stock Lean 4.35.0 verified the general finite wall-clock theorem and the all-depth right-gate block theorem with zero diagnostics and standard axiom audits. The finite physical population and actual right-neighbor deadline passed the stock compiler in the same eight-declaration module. The complete original output, exact source and axiom reports are in the finite-physical-clock receipt.
+
+The sponsor prerequisites are `Rule30ZeroBoundary.zero_run_local`, `Rule30ZeroBoundary.jen_clock`, `Rule30PeriodTwoSideways.Psi_inX` and `Rule30PeriodTwoSideways.Psi_free` at `WolframInstitute/Rule30PrizeKit@86e18fa1a764f0b208cb6de174422dfcc345dfdd`. The unrestricted coupled period-two conjecture and the listed singleton problem remain open.
