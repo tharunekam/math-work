@@ -49,22 +49,35 @@ theorem count_le_index (A : Set ℕ) (inf : A.Infinite) (i N : ℕ)
   rw [Set.ncard_image_of_injective _ up.injective] at small
   simpa using small
 
-/-- In the original positive counting convention, some cube in this
-finite universal window contains fewer sites than its cube root. -/
-theorem counting_cube_window_88 (A : Set ℕ) (B : NtupleCondition A 3) (inf : A.Infinite) :
-    ∃m : ℕ, 2^69<m ∧ m≤2^88 ∧ (A∩Set.Icc 1 (m^3)).ncard<m := by
+/-- A local violating rank produces a shortfall for the original
+positive counting function at the specified integer threshold. -/
+theorem counting_of_window (lo top : ℕ) (bound : ℕ → ℕ)
+    (violation : ∀a : ℕ → ℕ,
+      (∀i j,lo<i → i≤top → lo<j → j≤top → a i=a j → i=j) →
+      ListTripleBridge.Unique (fun x => ∃i,lo<i ∧ i≤top ∧ a i=x) →
+      ∃i,lo<i ∧ i≤top ∧ bound i<a i)
+    (A : Set ℕ) (B : NtupleCondition A 3) (inf : A.Infinite) :
+    ∃m : ℕ, lo<m ∧ m≤top ∧ (A∩Set.Icc 1 (bound m)).ncard<m := by
   classical
   let f := Nat.nth (·∈A)
   have up : StrictMono f := Nat.nth_strictMono inf
-  let v (i : Fin (2^88)) := f i.val
+  let v (i : Fin top) := f i.val
   have inj : Function.Injective v := fun i j h => Fin.ext (up.injective h)
-  have sites (i : Fin (2^88)) : v i∈A := Nat.nth_mem_of_infinite inf i.val
-  obtain ⟨i,low,high⟩ := labelled_unit_violation_88 A B v inj sites
-  have card := count_le_index A inf i.val ((i.val+1)^3) high
+  have sites (i : Fin top) : v i∈A := Nat.nth_mem_of_infinite inf i.val
+  obtain ⟨i,low,high⟩ := FiniteIndexedDeadline.locate lo top bound violation v
+    (fun _ _ e => inj e) (indexed_unique A B v sites)
+  have card := count_le_index A inf i.val (bound (i.val+1)) high
   exact ⟨i.val+1,low,i.isLt,Nat.lt_succ_of_le card⟩
+
+/-- In the original positive counting convention, some cube in this
+finite universal window contains fewer sites than its cube root. -/
+theorem counting_cube_window_88 (A : Set ℕ) (B : NtupleCondition A 3) (inf : A.Infinite) :
+    ∃m : ℕ, 2^69<m ∧ m≤2^88 ∧ (A∩Set.Icc 1 (m^3)).ncard<m :=
+  counting_of_window (2^69) (2^88) (fun m => m^3) RoundedUnitGrid.explicit A B inf
 
 end Erdos41.PrefixSearch
 #print axioms Erdos41.PrefixSearch.indexed_unique
 #print axioms Erdos41.PrefixSearch.labelled_unit_violation_88
 #print axioms Erdos41.PrefixSearch.count_le_index
+#print axioms Erdos41.PrefixSearch.counting_of_window
 #print axioms Erdos41.PrefixSearch.counting_cube_window_88

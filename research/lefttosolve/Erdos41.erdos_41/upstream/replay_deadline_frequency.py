@@ -77,12 +77,12 @@ if event_file:
     for revision in event.get("commits", []):
         changed.update(revision.get("modified", ()))
         changed.update(revision.get("added", ()))
-selected = set(additional) if str(manifest.relative_to(work)) in changed else set()
+# A concurrency group may replace its pending run. Keep the entire added
+# counting suite in each successor until it has produced an actual receipt.
+selected = set(additional) if changed else set(targets)
 for root in targets:
     if any(str(modules[dep].relative_to(work)) in changed for dep in closure(root) if dep != r2):
         selected.add(root)
-if not selected:
-    selected = set(targets)
 needed = set().union(*(closure(root) for root in selected))
 ordered = [name for name in ordered if name in needed]
 print("Checking roots:", ", ".join(sorted(selected)), flush=True)

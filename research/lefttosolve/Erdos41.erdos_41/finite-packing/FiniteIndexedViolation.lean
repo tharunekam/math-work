@@ -27,12 +27,11 @@ theorem locate (lo top : Nat) (bound : Nat → Nat)
     obtain ⟨i,loi,topi,over⟩ := violation a inj uniq
     exact ⟨i,loi,topi,by simpa only [cutoff,if_pos loi] using over⟩
   · intro i
-    by_cases hi : lo<i.val+1
+    rcases Nat.lt_or_ge lo (i.val+1) with hi | hi
     · simp only [cutoff,if_pos hi]
-      by_cases yes : values i≤bound (i.val+1)
-      · exact yes
-      · exact False.elim (none ⟨i,hi,by omega⟩)
-    · exact Nat.le_of_eq (by simp [cutoff,hi,lift])
+      have no : ¬ bound (i.val+1)<values i := fun h => none ⟨i,hi,h⟩
+      omega
+    · exact Nat.le_of_eq (by simp [cutoff,Nat.not_lt_of_ge hi,lift])
 
 end Erdos41.FiniteIndexedDeadline
 #print axioms Erdos41.FiniteIndexedDeadline.locate

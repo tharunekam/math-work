@@ -19,17 +19,8 @@ theorem unit_deadline_false_45 : prefixExists (fun i => (i+1)^3) (2^45)=false :=
 
 /-- Some shifted cube contains fewer positive sites than the unshifted index. -/
 theorem counting_shifted_cube_45 (A : Set ℕ) (B : NtupleCondition A 3) (inf : A.Infinite) :
-    ∃m : ℕ, 0<m ∧ m≤2^45 ∧ (A∩Set.Icc 1 ((m+17769884893)^3)).ncard<m := by
-  classical
-  let f := Nat.nth (·∈A)
-  have up : StrictMono f := Nat.nth_strictMono inf
-  let v (i : Fin (2^45)) := f i.val
-  have inj : Function.Injective v := fun i j h => Fin.ext (up.injective h)
-  have sites (i : Fin (2^45)) : v i∈A := Nat.nth_mem_of_infinite inf i.val
-  obtain ⟨i,low,high⟩ := FiniteIndexedDeadline.locate 0 (2^45) (fun i => (i+17769884893)^3)
-    AdditiveUnit45Window.shifted v (fun _ _ e => inj e) (indexed_unique A B v sites)
-  have card := count_le_index A inf i.val ((i.val+1+17769884893)^3) high
-  exact ⟨i.val+1,low,i.isLt,Nat.lt_succ_of_le card⟩
+    ∃m : ℕ, 0<m ∧ m≤2^45 ∧ (A∩Set.Icc 1 ((m+17769884893)^3)).ncard<m :=
+  counting_of_window 0 (2^45) (fun m => (m+17769884893)^3) AdditiveUnit45Window.shifted A B inf
 
 end Erdos41.PrefixSearch
 #print axioms Erdos41.PrefixSearch.no_unit_prefix_45
