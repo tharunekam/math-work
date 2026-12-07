@@ -17,18 +17,20 @@ private theorem level_of_square {L : ℝ} (pos : 0<L) {p r : Plane} {i j : Site}
   have e' := mul_left_cancel₀ pos.ne' e
   exact_mod_cast e'
 
-/-- The original multiplicities on an arbitrary twelve-site set with the
-scaled five-distance palette, an equilateral short triangle and a long pair. -/
-theorem unordered_histogram (A : Finset Plane) (size : A.card=12)
+/-- A common finite chart for every frame with a realised long pair.
+The map transfers each original unordered-pair fibre to the chart. -/
+theorem chart_with_long_pair (A : Finset Plane)
     {o b c : Plane} (ho : o∈A) (hb : b∈A) (hc : c∈A) {L : ℝ} (pos : 0<L)
     (ob : sqDist o b=L) (oc : sqDist o c=L) (bc : sqDist b c=L)
     (pal : HasPalette A L) (long : ∃ p∈A,∃ r∈A,sqDist p r=L*9) :
-    ([3,9,12,21,27] : List ℤ).map (fun d => pairMultiplicity A (radius L d))=expected := by
+    ∃ S : Finset Site, S.card=A.card ∧ fits S ∧
+      (∀ d : ℤ, 0≤d → pairMultiplicity A (radius L d)=multiplicity S d) ∧
+      ∃ i j : Site,i<j ∧ level i j=27 ∧ required i j⊆S := by
   classical
   obtain ⟨f,f0,f1,f2,measured⟩ := encoding A ho hb hc pos ob oc bc pal
   let S := univ.map f
   have mem (p : ↥A) : f p∈S := mem_map.mpr ⟨p,mem_univ _,rfl⟩
-  have sizeS : S.card=12 := by simp [S,size]
+  have sizeS : S.card=A.card := by simp [S]
   have fitS : fits S := by
     intro i hi j hj
     obtain ⟨p,_,rfl⟩ := mem_map.mp hi
@@ -48,16 +50,25 @@ theorem unordered_histogram (A : Finset Plane) (size : A.card=12)
   have anchor0 : (0 : Site)∈S := f0 ▸ mem ⟨o,ho⟩
   have anchor1 : (1 : Site)∈S := f1 ▸ mem ⟨b,hb⟩
   have anchor2 : (2 : Site)∈S := f2 ▸ mem ⟨c,hc⟩
-  have usePair (a b : Site) (ha : a∈S) (hb : b∈S) (lt : a<b) (distance : level a b=27) :
-      histogram S=expected := by
-    apply profile_of_diameter sizeS fitS a b lt distance
+  refine ⟨S,sizeS,fitS,original_multiplicity f pos measured,?_⟩
+  have present (a b : Site) (ha : a∈S) (hb : b∈S) : required a b ⊆ S := by
     simpa only [required,insert_subset_iff,singleton_subset_iff] using
       And.intro anchor0 ⟨anchor1,anchor2,ha,hb⟩
-  have profile : histogram S=expected := by
-    rcases lt_or_gt_of_ne ne with lt|gt
-    · exact usePair i j (mem _) (mem _) lt d
-    · exact usePair j i (mem _) (mem _) gt ((level_comm j i).trans d)
-  have transfer (d : ℤ) (hd : 0≤d) := original_multiplicity f pos measured d hd
+  rcases lt_or_gt_of_ne ne with lt|gt
+  · exact ⟨i,j,lt,d,present i j (mem _) (mem _)⟩
+  · exact ⟨j,i,gt,(level_comm j i).trans d,present j i (mem _) (mem _)⟩
+
+/-- The original multiplicities on an arbitrary twelve-site set with the
+scaled five-distance palette, an equilateral short triangle and a long pair. -/
+theorem unordered_histogram (A : Finset Plane) (size : A.card=12)
+    {o b c : Plane} (ho : o∈A) (hb : b∈A) (hc : c∈A) {L : ℝ} (pos : 0<L)
+    (ob : sqDist o b=L) (oc : sqDist o c=L) (bc : sqDist b c=L)
+    (pal : HasPalette A L) (long : ∃ p∈A,∃ r∈A,sqDist p r=L*9) :
+    ([3,9,12,21,27] : List ℤ).map (fun d => pairMultiplicity A (radius L d))=expected := by
+  classical
+  obtain ⟨S,sz,good,transfer,i,j,lt,diam,sub⟩ :=
+    chart_with_long_pair A ho hb hc pos ob oc bc pal long
+  have profile := profile_of_diameter (sz.trans size) good i j lt diam sub
   simpa only [histogram,List.map_cons,List.map_nil,
     transfer 3 (by decide),transfer 9 (by decide),transfer 12 (by decide),
     transfer 21 (by decide),transfer 27 (by decide)] using profile
@@ -108,5 +119,6 @@ theorem three_rare (A : Finset Plane) (size : A.card=12)
 
 end
 end Erdos132.TwelveTriangular
+#print axioms Erdos132.TwelveTriangular.chart_with_long_pair
 #print axioms Erdos132.TwelveTriangular.unordered_histogram
 #print axioms Erdos132.TwelveTriangular.three_rare
