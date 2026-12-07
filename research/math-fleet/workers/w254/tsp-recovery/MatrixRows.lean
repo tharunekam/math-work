@@ -8,7 +8,7 @@ structure RowInv (start : Registers) (w : Nat → Nat → ℝ) (s : Registers) :
   pc : s.pc=44
   frame : MatrixFrame start s
   count : s.natReg 7≤start.natReg 6
-  previous : ∀ a b, a<s.natReg 7 → b<start.natReg 6 → s.query (a,b)=matrixValue start w a b
+  previous : ∀ a b, a < s.natReg 7 → b<start.natReg 6 → s.query (a,b)=matrixValue start w a b
 
 theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (start s : Registers) (large : 32≤start.natReg 4) (unit : start.natReg 2=1)
@@ -66,11 +66,11 @@ theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limi
   · omega
 
 theorem complete_matrix (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=44) (large : 32≤s.natReg 4) (one : s.natReg 2=1)
+    (s : Registers) (pc : s.pc=44) (large : 32 ≤ s.natReg 4) (one : s.natReg 2=1)
     (zero : s.natReg 7=0) :
-    ∃ k t, W254.Exec (program tour) w o limit k s t ∧ k≤s.natReg 6*(7+33*s.natReg 6)+1 ∧
+    ∃ k t, W254.Exec (program tour) w o limit k s t ∧ k ≤ s.natReg 6*(7+33*s.natReg 6)+1 ∧
       MatrixFrame s t ∧ t.pc=83 ∧
-      ∀ i j, i<s.natReg 6 → j<s.natReg 6 → t.query (i,j)=matrixValue s w i j := by
+      ∀ i j, i < s.natReg 6 → j < s.natReg 6 → t.query (i,j)=matrixValue s w i j := by
   have initial : RowInv s w s := ⟨pc,MatrixFrame.refl s,by omega,fun a b h _ => by omega⟩
   obtain ⟨k,v,trace,cost,good,done⟩ := fill_rows tour w o limit s s large one initial
   have v6 := good.frame.nat 6 (by decide) (by decide) (by decide) (by decide) (by decide)

@@ -9,7 +9,7 @@ structure InitPrefix (start : Registers) (base m i : Nat) (s : Registers) : Prop
   counter : s.natReg 7=i
   realCount : s.realReg 3=(i : ℝ)
   controls : ∀ a, a<base → a≠7 → a≠9 → s.natReg a=start.natReg a
-  labels : ∀ k, k<i → s.natReg (base+k)=k
+  labels : ∀ k, k < i → s.natReg (base+k)=k
   output : ∀ a, base+m≤a → s.natReg a=start.natReg a
   realControls : ∀ a, a≠3 → s.realReg a=start.realReg a
   query : s.query=start.query
@@ -27,18 +27,18 @@ private theorem init_one (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   let pcs : List Nat := [20,21,22,23,24,25]
   let t := follow tour w o limit pcs s
   refine ⟨t,follow_sound tour w o limit pcs s (by decide) (by
-    simp (disch := omega) [pcs,aligned,advance,Function.update,old.pc,hb,hm,hu,old.counter] <;> omega),?_⟩
+    simp (disch := omega) [pcs,aligned,advance,Function.update,old.pc,hb,hm,hu,old.counter] ; omega),?_⟩
   constructor
   · simp (disch := omega) [t,pcs,follow,advance]
-  · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,hu] <;> omega
+  · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,hu] ; omega
   · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.realCount,hr]
   · intro a ha h7 h9
     have h := old.controls a ha h7 h9
-    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,h7,h9,h] <;> omega
+    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,h7,h9,h] ; omega
   · intro k hk
     by_cases eq : k=i
     · subst k
-      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb] <;> omega
+      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb] ; omega
     · have prior := old.labels k (by omega)
       have n7 : base+k ≠ 7 := by omega
       have n9 : base+k ≠ 9 := by omega

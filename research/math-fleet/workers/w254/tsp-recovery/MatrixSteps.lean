@@ -39,8 +39,6 @@ theorem matrix_start (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (l
     (by simp_all [pcs])
   have done : follow tour w o limit pcs s = {s with pc:=44, natReg:=Function.update s.natReg 7 0, realReg :=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)} := by
     simp_all [pcs]
-    funext r
-    by_cases eq : r=6 <;> simp [Function.update,eq]
   exact done ▸ h
 
 theorem matrix_rows_done (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)

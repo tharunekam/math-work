@@ -29,7 +29,7 @@ theorem extend_pinned {w : Nat → Nat → ℝ} {a b c : Nat} {U V s t : List Na
   intro q hq lastq
   apply le_trans _ (prior.2.2 q hq lastq)
   change w a c + pathCost w (c :: t) ≤ w a c + pathCost w (c :: s)
-  exact add_le_add_left (next.2.2 s live.symm last) _
+  exact add_le_add (le_refl (w a c)) (next.2.2 s live.symm last)
 
 /-- The first unrestricted oracle call supplies both endpoints; the remaining calls
 may return any tied optimum with that terminal vertex. -/

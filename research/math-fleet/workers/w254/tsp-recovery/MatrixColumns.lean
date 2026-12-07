@@ -25,7 +25,7 @@ def matrixValue (s : Registers) (w : Nat → Nat → ℝ) (i j : Nat) : ℝ :=
   let x := s.natReg (s.natReg 4+i)
   let y := s.natReg (s.natReg 4+j)
   let e := machineEffective s w
-  if s.natReg 19≤s.natReg 1 then
+  if s.natReg 19 ≤ s.natReg 1 then
     let v := e x y - e (s.natReg 16) x - e (s.natReg 16) y
     (v+(if x=s.natReg 15 then s.realReg 6 else 0))+(if y=s.natReg 15 then s.realReg 6 else 0)
   else e x y
@@ -42,7 +42,7 @@ theorem cell_value_eq {start s : Registers} (w : Nat → Nat → ℝ) (frame : M
     ctrl 1 (by decide),ctrl 3 (by decide),ctrl 15 (by decide),ctrl 16 (by decide),
     ctrl 19 (by decide),ctrl 20 (by decide),frame.real 6 (by decide)]
 
-def GridBefore (i j a b : Nat) : Prop := a<i ∨ a=i ∧ b<j
+def GridBefore (i j a b : Nat) : Prop := a < i ∨ a=i ∧ b<j
 
 structure ColInv (start : Registers) (w : Nat → Nat → ℝ) (row : Nat) (s : Registers) : Prop where
   pc : s.pc=48

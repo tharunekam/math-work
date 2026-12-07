@@ -7,7 +7,7 @@ open OMA.S_mo_515627
 def codeAt (tour : Bool) (pc : Nat) : Instruction :=
   (program tour)[pc]?.getD (.nset 1 0)
 
-def follow (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat) :
+noncomputable def follow (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat) :
     List Nat → Registers → Registers
   | [],s => s
   | pc::pcs,s => follow tour w o limit pcs (advance (codeAt tour pc) s w o limit)
