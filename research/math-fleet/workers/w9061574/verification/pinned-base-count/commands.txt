@@ -1,0 +1,6 @@
+Use the pinned Lean/Mathlib/formal-conjectures environment listed in ../pinned-four-diagonal-check and the compiled local dependencies from the periodic-diagonal research modules. Include their containing directory in LEAN_PATH, and the pinned lean in PATH. Each job checks 16 rows and every row checks 720 columns.
+python3 split-base-count.py ../../research/periodic-diagonal/FiniteBaseCount.lean /absolute/path/to/basecount
+cp BaseAudit.lean /absolute/path/to/basecount/
+cd /absolute/path/to/basecount
+LEAN_PATH=".:$LEAN_PATH" lean BaseAudit.lean
+sha256sum -c /absolute/path/to/source-sha256.txt
