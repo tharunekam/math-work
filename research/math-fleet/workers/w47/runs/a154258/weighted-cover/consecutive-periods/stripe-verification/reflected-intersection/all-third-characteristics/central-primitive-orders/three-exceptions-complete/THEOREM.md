@@ -1,0 +1,55 @@
+# Three unrestricted exceptional characteristics cannot complete a regular Fibonacci cover
+
+Let T(p) be the least positive period of the Fibonacci state (F_n,F_(n+1)) modulo an odd prime p. Set d(p)=T(p)/gcd(T(p),6). Call an odd characteristic regular when d(p) is 1, a power of 2, an odd prime power or twice an odd prime power. For either input parity, any finite set of regular characteristics together with **any three further odd prime characteristics**, with arbitrary prescribed forbidden residues at all of them, leaves an admissible pair (s,t) whose shift F_s+F_t² avoids every prescribed residue. Periodic repetition supplies infinitely many such pairs.
+
+This rules out every finite congruence-cover explanation involving at most three exceptions. For a given integer input the escaping residual can still be composite. The original assertion of A154258, requiring an actual prime residual for every input, remains open.
+
+## The finite obligation
+
+The central-primitive-orders theorem and its two follow-ups, culminating in 9f0f30fa023e6ae79f2199a604a6b50fee30ad97, reduce any hypothetical cover to the presence of an expensive prime p>2^36 with
+```
+d(p) in {1800,1920,2160,2400,2880,3600,4320,5760,7200}.
+```
+An expensive row has conditioned cost strictly greater than 1/8 under the single product law avoiding the regular rows. This includes the full binary, ternary and quinary regular families with their actual congruence assignments. We show that every prime at each of the nine orders has cost at most 1/8. The former density estimates are therefore superseded by a conclusion for every residue vector. The estimates and their data are retained as independently checkable intermediate results.
+
+All nine orders have 6|d, hence T=6d. For even indices set X=5 F_s and Y=5 F_t²+2. In the splitting field of x²−x−1 over F_p choose alpha with the other root minus its inverse and choose sqrt(5)=alpha−beta. Then
+```
+X = z + (−5)/z, z = sqrt(5) alpha^s,
+Y = w + 1/w, w = alpha^(2t).
+```
+The condition for one forbidden shift is X+Y=C for a specified C. The bounds below hold simultaneously for all C. At the periods considered, each eigenvalue has full order T, as shown in above-2pow36/THEOREM.md.
+
+The product law decomposes the phase index pair into coordinates at prime-power divisors of the period. Fixing all other coordinate values leaves a uniform raw pair on a complete primary coset. For an upper bound on a single row, conditioning this primary pair to avoid its regular rows costs at most division by that primary family's certified survival. The numerator can only decrease under regular avoidance. This uses a bound on **every** complementary coordinate and phase. On each eligible phase S3>2/9 and S5>1/5. For the pooled dyadic coordinate and eligible phases, the independently verified survival lower bound is beta>0.149 for every parity and low binary signature. The latter weighting can vary by phase after the odd requirements; the published common law samples the binary phase and digits first, then uses the normalized odd product distribution conditional on that phase. For the dyadic bounds we use the additional uniformity argument below.
+
+## Six large odd-primary layers
+
+For d=1800,2400,3600,7200 use N=25 on the quinary coordinate. For d=2160,4320 use N=27 on the ternary coordinate. After every other coordinate is fixed, each of z and w ranges over a coset of the Nth roots of unity. The two normalized coordinates range over multisets of N traces. Define D_0(x,a)=2, D_1(x,a)=x and D_(j+2)=x D_(j+1)−a D_j. The identity D_N(u+a/u,a)=u^N+(a/u)^N follows by induction. The ordinary coordinates are exactly the multiset of roots of D_N(x,−5)−A for one constant A, and the translated squared coordinates the multiset of roots of D_N(x−C,1)−B, with the sign absorbed into B since N is odd.
+
+First suppose both lists are simple. If at least m=(N+3)/2 roots are shared, cancel their common factor. The quotient of the two monic polynomials then has numerator and denominator of degree at most k=N−m=(N−3)/2. At infinity put v=1/x. Up to order N−1, its Taylor coefficients h_j(C) coincide with those of
+```
+v^N D_N(1/v,−5) / (v^N D_N(1/v−C,1)).
+```
+The unknown constants A,B only enter at order N. A denominator of degree at most k with constant term 1 gives a nonzero common null vector for each (k+1)-square matrix (h_(k+1+t+i−j)), i,j from 0 to k and t=0,1. Thus their two determinants must both vanish at C. Each h_j has degree at most j. The determinant degrees are at most (k+1)(k+1+t), independent of the permutation in each term. For N=25 the degrees are 144,156; for N=27 they are 169,182. Compute them by interpolation at consecutively many integer points through these bounds. The monic polynomial gcd of the two determinants is 1 in each of the six primitive coefficient rings. Every inversion used by the evaluator is checked, so each calculation specializes to every relevant prime divisor. The two polynomials have no common zero even in the algebraic closure. The simple-case hit maxima are therefore 13 of 625 and 14 of 729 respectively.
+
+A trace coset with repetitions is invariant under the corresponding involution z↦−5/z or w↦1/w. Put E=T/N. For odd N and these orders 4|E. The ordinary symmetric representatives for s modulo E are E/4 and 3E/4, because 2s is congruent to T/2 modulo E. The squared symmetric representatives for t modulo E are 0,E/4,E/2,3E/4 because 4t is congruent to zero modulo E. Each symmetric list consists of one single and (N−1)/2 double values.
+
+For each such concrete list, compute the integer Fibonacci values modulo the primitive coefficient ring. For an ordinary value x_i the possible opposite levels are D_N(C−x_i,1); for a squared value y_i they are D_N(C−y_i,−5). For any C, count the maximum weight of values attaining the same level. For each ordered first two members i<j of a possible equal-level set, take the square-free part of their level-difference polynomial. Split its roots successively by monic gcd with the differences for the later members l>j, adding their weights on the factors where they coincide. The final strata cover every possible equality set: its least two indices appear in this enumeration. Distinct listed trace values are checked to have unit differences, and every nonunit encountered in polynomial calculations splits the integer modulus and repeats the proof for its factors. All six representative calculations at every order give weight at most 4 on each symmetric coset. The opposite trace mapping has at most two preimages, so at most 8 pairs can hit in the repeated case. Together with the simple bounds this yields
+```
+(13/625)/S5 < 1/8,       (14/729)/S3 < 1/8.
+```
+
+## Three large dyadic layers
+
+For d=1920 and 5760 the ordinary dyadic orbit at fixed phase and all odd coordinates has B=64 elements, and the squared orbit has J=32. For d=2880 these numbers are 32 and 16. In all cases E=T/B. The ordinary indices are s=o+Ej, with fixed o even modulo E. The squared coordinate is periodic in the binary orbit after J steps. If the ordinary list is simple, each squared index can supply at most one hit. Thus for B=64 the universal bound is 32 of 2048. The only symmetric ordinary cosets are o=0,E/2, since B is even and 2o is congruent to T/2=0 modulo E. The same weighted Dickson-level calculation with opposite degree J gives bound 16 at both representatives for both orders. Multiplying by at most two on the opposite trace gives the same 32-pair maximum.
+
+At d=2880 the symmetric ordinary representatives each have level weight at most 4, hence at most 8 hits even if the squared side repeats. For a simple ordinary coset, evaluate D_32(C−y,−5) for each concrete squared level. Its weighted maximum bounds the number of hits, since the ordinary side is injective. Each squared coset has t offset even modulo E=540. Reflection t↦−t preserves its multiset, leaving the 136 representatives 0,2,…,270. On every representative the rigorous upper bound on equal levels is 4. The evaluator can partition the distinct weighted values into chunks of at most 8 and add their separate upper bounds. This remains an upper bound for the whole coset, as the same target must occur in every contributing chunk. The maximum over simple and repeated ordinary lists is at most 8 of 512.
+
+In both sizes the uniform raw dyadic bound is at most 1/64. To account for phase-dependent odd avoidance, let L be the eligible phase, let μ_L be its normalized distribution of odd coordinates under regular avoidance, and integrate first over the remaining raw binary digits. For each L and each fixed odd tuple, the raw expectation of the hit indicator times the binary-survival indicator is at most 1/64 because deleting binary points cannot increase the hit count. Integration against μ_L of mass one preserves this inequality on each phase; averaging over the original phase law and dividing by the full binary survival beta gives at most 1/(64 beta)<1/8. The binary data independently give minima 0.1491283120910… and 0.1493281068603… on the two parities. This argument does not assume that the phase law stays uniform after dyadic avoidance.
+
+The nine cases contradict the expensive-prime necessity. Thus every assignment has an escaping pair. CRT supplies the same conclusion for independently prescribed residues on every chosen finite prime set, since those residues can always be extended to an integer input of the required parity.
+
+## Coefficient rings and reproducibility
+
+Write T=2^a n with n odd. For these T, which all have a≥3, a prime of exact order T divides L_(T/4) and divides none of L_(T/(4q)) for odd q|n. Indeed divisibility of the latter would force alpha^(T/q)=1, contrary to its order. This proves that p divides the integer primitive part obtained by Möbius division of L_(2^(a−2)e) over e|n. The evaluator constructs numerator and denominator with exact integer Fibonacci arithmetic, verifies zero remainder, then strips only small factors incapable of containing p. Any subsequent nonunit encountered in a computation is an exact proper factor of this integer modulus, and the same computation recurses on both pieces. Factors of size at most 2^36 can be discarded by the earlier cutoff theorem. In particular no primality assumption is made on the 300- to 1204-digit remaining integers. The polynomial test uses arithmetic in those quotient rings and records which inverses exist.
+
+Run `node check-three.mjs > actual.json` next to binary-masses.json and compare actual.json with receipt.json. The driver reconstructs every primitive integer, checks every modular inverse or exact split, verifies the nine characteristic bounds and requires all 136 offset representatives. Its two exact binary minima are 171933237955472643 and 172163585641491715 in units of 2^-60. The combined reference receipt has 6 odd-order records, 3 symmetric dyadic-order records, and 23 groups containing exactly 136 squared cosets. The full computation uses native JavaScript integers of arbitrary precision. No factoring database or probabilistic primality step is required by this last verifier.
