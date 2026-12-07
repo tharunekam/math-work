@@ -1,0 +1,15 @@
+# The nine-point inequality E−2h≤48
+
+In this finite template problem, E counts ordinary triples and h counts triples which are neither ordinary nor directed forks. The independent lower-order packet a8990b48fece1bd3ceaf184e37cb20a40ee1988b established E−2h≤49 on nine vertices, along with E≤54 globally, E≤49 for h=0, E≤51 for h≤1, and E≤53 for h≤2. To improve the signed bound it suffices to rule out (E,h)=(49,0),(51,1),(53,2). This packet excludes all three.
+
+For E=49 on nine points there is a maximum deletion with at least 33 triples. At h=0 its order-eight ordinary size is 33 or 34. The E33 parents in turn have a maximum seven-point deletion with at least 21 edges. The complete seven-point cases give 195 E33/h=0 ordinary types, and the preceding E34 census gives four more parents. Their 457 complete direction assignments allow 316,489 candidate orientations on pairs through the new vertex meeting the fork budget. None yields 49 ordinary triples.
+
+For E=51 on nine points, a maximum deletion has at least 34 edges. Under h≤1, there are 362 eligible E34 ordinary types and thirty E35 types. The 392 parents give 3,359 complete admissible direction assignments and 2,288,408 candidate extensions. There are no 51-edge children. E53 on nine points must have an E36 eight-point maximum deletion. All 26 ordinary children fail h≤2.
+
+For each n from 10 to 17, if the signed bound on n−1 points is c, the bound on n points is floor(nc/(n−3)). Deletion counts each ordinary triple and each hole with the same multiplicity n−3. At sizes 9 through 17 the successive integer upper bounds are 48, 68, 93, 124, 161, 204, 255, 313 and 380. Thus E404 at order seventeen requires at least twelve holes.
+
+## Checker
+
+Run `node verify.js`. It has no module dependencies. The ordinary-link construction and row-independent-set decision follow the preceding packet and are included in full. The new directed extension enumerates every old row, including empty rows and singletons, so every old orientation is represented. It discards a partial assignment only when the sum of the available row maxima cannot achieve the hereditary hole threshold.
+
+For each old assignment it chooses a set O of outgoing neighbours of the new vertex and any disjoint set I of its incoming neighbours. All remaining incident pairs are blank. The forced nonordinary new triples correspond exactly to the pairs inside O and the ordinary-vertex pairs i,j with i in I and i→j an old arc. Every other new triple is either ordinary or an extra hole. Once the desired ordinary edge count is fixed, zero or one further holes are possible in the strata used here, and the checker exhausts every location. It then checks all old ordinary triples against the new link to prohibit a complete four-set. Maximum-deletion generation is enforced by requiring the new vertex to have minimum ordinary degree. Duplicates are removed using exact isomorphism; row choices which give the same link on a fixed parent can be discarded. Native counts are in census.json.
