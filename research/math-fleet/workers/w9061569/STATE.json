@@ -42,19 +42,28 @@
     "cubic_census_and_parity_exceptions": "bc77076dccd00003b23a0e367240118c4e7288ed",
     "formal_sources": "760605334ea446e078bb170f3b274933fbfa12c8",
     "private_pair_bound_and_spectrum": "373e6e801275143be20e9a02773879743688aec2",
-    "full_cubic_mod4_census": "7baadbf18a6a028f5900bc2aa236fdd6fd575b3d"
+    "full_cubic_mod4_census": "7baadbf18a6a028f5900bc2aa236fdd6fd575b3d",
+    "degree_one_leave_vertices": "9c8b5f3c564ecdba8e73b5f22231241aef8a9126",
+    "integer_cut_separation": "0edb0e92e98c7347ceeb735d2da0ae14ab65cfcc",
+    "two_degree_verifier": {
+      "proof": "bcc535d8b7995ad77751291809ea53fd7258f1a9",
+      "audit": "ce0291d729e53eaf62682429fdbf1a8827750a57",
+      "scope": "Independent bound on two-degree parity exceptions. The odd original neighborhood matching in paired_leave_bound.py excludes c≤(t+1)(q−t) outright in the stated range; investigate profiles above that threshold."
+    }
   },
   "results": [
     "An infinite family of prescribed quartic leaves has rational square roots with the necessary row sum and zero trace, but an odd finite-field eigenspace excludes an adjacency square root.",
     "No connected cubic leave on 16 vertices has a symmetric square root of 3I+J−L modulo four with even diagonal. All 4,060 cases were checked, with recorded contradictions for the two final binary roots, and the disconnected leave of a real host passed the positive control.",
     "For a graph of minimum degree d at N=d²+(2c+1)d+O(1), the number p of mutually private pairs with odd-degree endpoints is at most (1/2+o(1))d^(3/2). At N=q²+q+1−t the explicit pair inequality excludes the first degree histogram in an infinite parameter range without a leave-parity assumption.",
     "For p≥2 private pairs of common odd degree D>3 the adjacency characteristic polynomial contains (x²−D)^p(x²−D+2)^(p−1). All these multiplicities are sharp in the archived 22-vertex example.",
-    "At arbitrary degree profiles in the fixed-offset Ramsey range, many mutually private pairs force the mean degree surplus close to a discrete value. Away from this value the number of such pairs is O(d), with explicit finite inequalities in paired_leave_mean.py."
+    "At arbitrary degree profiles in the fixed-offset Ramsey range, many mutually private pairs force the mean degree surplus close to a discrete value. Away from this value the number of such pairs is O(d), with explicit finite inequalities in paired_leave_mean.py.",
+    "At N=d²+(2c+1)d+O(1), a positive fraction of odd-degree vertices with exactly one leave neighbor must share O_c(d) such neighbors. If that fraction tends to one then c is integral and the number of neighbors is asymptotic to d. This includes graphs with zero reciprocal pairs.",
+    "At every fixed c>0 there are connected prescribed leaves on the true Ramsey scale whose real Gram matrix is positive semidefinite and which violate W103's rounded integer cut bound. At an unbounded sequence of fixed offsets a deterministic construction even gives a rectangular zero-one Gram matrix. Neither excludes every leave at a single such order."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-07T00:44:42Z",
+    "last_observed_utc": "2026-12-07T00:56:07Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -72,7 +81,7 @@
   "next_action": [
     "Read the most recent state and the two actual check runs. Preserve the compiler exit, source hash and printed axiom list on success. Repair the actual error on a failure.",
     "The remaining Ramsey step must exclude every C4-free witness of the required minimum degree for infinitely many orders at each c. A graph with no mutual private pairs passes the pair bound. Regular witnesses and other irregular degree profiles are still available.",
-    "Use the all-degree commutator and surplus/leave counts to bound exceptional degree profiles or derive a necessary condition for complementary cases. Preserve existing signed submissions and post only a complete canonical solution upstream."
+    "For a new regular result, attack the four-block cell-count or symmetry cases surviving all W103 integer cuts, using actual host incidence. The rectangular Gram constructions explicitly separate candidates from hosts. For irregular graphs, study leave-degree zero or at least two, or bound the number of low-degree leave vertices by a new counting argument. The entire odd degree-one class is already addressed in odd_leaf_hubs.py."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -83,7 +92,12 @@
       "python paired_leave_bound.py",
       "python paired_leave_spectrum.py",
       "python paired_leave_mean.py"
-    ]
+    ],
+    "deterministic_gram": {
+      "proof": "regular/rectangular_gram/DETERMINISTIC.md",
+      "command": "From regular/rectangular_gram/: python verify_rectangular_gram.py | cmp - verified.json",
+      "receipt_sha256": "e179717de81ac9863fe550e44ef893d540b8a40a591cec9b26977ce89e4ccd9a"
+    }
   },
   "successor": "The scheduled research worker is authorized to resume this branch after the generation-15 checkpoint handoff. Read the live registry for any new owner, acquire a fresh generation with the stock planner, and keep the binding to this exact target. Submit only when the exact canonical theorem has passed the pinned checker."
 }
