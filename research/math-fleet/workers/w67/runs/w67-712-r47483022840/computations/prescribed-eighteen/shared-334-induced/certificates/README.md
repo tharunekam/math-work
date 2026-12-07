@@ -1,0 +1,11 @@
+# Minimum-degree 62 saturated extensions from 3,932 induced fifteen-vertex parents
+
+The complete 958 ordinary 335-edge sixteen-vertex catalogue contains 332, 1,617 and 1,983 distinct fifteen-vertex induced graphs with 270, 271 and 272 edges respectively. This packet considers exactly these 3,932 parents. The full ordinary 272-edge catalogue remains outside this checkpoint.
+
+For a parent H, a 334-edge extension has a graph G on fifteen old vertices with exactly 334−|H| edges and minimum incident link degree 62−degree_H(i) at every i. Every old ordinary triple requires one missing link pair. Every old missing triple addable to H forces all three of its pairs into G to achieve saturation after the extension. Each absent link pair ij must have an old ordinary ijk with both remaining pairs in G. Together these rules are necessary and sufficient. The new vertex has degree at least 62 at all three edge counts considered.
+
+One implementation enumerates rows of G with lower degree bounds. A second enumerates the missing-pair graph with upper degree bounds. For each parent they produce identical labelled adjacency matrices, compared before isomorphism reduction. parents.tsv records old edge count, its zero-based E335 catalogue index, omitted vertex, primary and independent search nodes, all feasible links, and saturated links. Canonical comparisons preserve every ordinary triple. The physical words store the 560 triples in lexicographic order (i,j,k), i<j<k, with the first triple in the low-order bit of byte zero.
+
+The 467 fresh classes and their 87 further neutral replacements all exclude an 18-vertex, 484-edge extension with a prescribed pair of codegree 13, even with an arbitrary ordinary subfamily of each old core. The hereditary search uses the previously established P(17,12)=404, P(17,13)=402 and the normalized two-root colour search. Its completeness proof and positive controls are in packet 02c69e84a9abf5ea3fa37931f6496d43a06f3c71. Ordinary baseline trees are 32992a7a0298dd0bec27c46965ccb560094f7e77, 79c4f4563743057dd06cebf10bb7b149b493e97e, 8431e1ddf0a7130c6ecbec473fa2088372c2e20e and a0dadc73ab2f594fe13a7fe92a2f3d608665b70c.
+
+Run `node verify.cjs` in a checkout containing the input Git objects listed in receipt.json. Computation is exact JavaScript over bounded integers. The proof of the original infinite problem remains open.
