@@ -1,0 +1,64 @@
+name: Verify eleven-site counts and the complete one-star certificate
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-signed-star-certificate.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/StarTrie.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenSharpCounts.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RegularChordGaps.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/check_single_star.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/5523-one-fresh-distance-certificate.json
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned compiler
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check every geometric witness, then verify every covering page in Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          output="$RUNNER_TEMP/stars"
+          mkdir -p "$output" "$GITHUB_WORKSPACE/receipt"
+          python3 "$packet/certificates/eleven-core/check_single_star.py" "$packet/certificates/models.tsv" "$packet/certificates/eleven-core/5523-one-fresh-distance-certificate.json" --lean-output "$output" | tee "$GITHUB_WORKSPACE/receipt/geometric-witnesses.log"
+          cd "$output"
+          cp "$packet/finite/StarTrie.lean" "$packet/finite/RegularChordGaps.lean" "$packet/finite/ElevenSharpCounts.lean" .
+          export LEAN_PATH="$output"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          lean --version | tee "$GITHUB_WORKSPACE/receipt/kernel.txt"
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > "$GITHUB_WORKSPACE/receipt/revision.txt"
+          for module in RegularChordGaps ElevenSharpCounts StarTrie StarRoot5523Rules StarRoot5523Page{0..4} StarRoot5523; do
+            {
+              sha256sum "$module.lean"
+              echo "+ lean -j1 -M 6500 -s 65536 -o $module.olean $module.lean"
+              lean -j1 -M 6500 -s 65536 -o "$module.olean" "$module.lean"
+              echo 'Lean exit 0'
+            } 2>&1 | tee "$GITHUB_WORKSPACE/receipt/$module.log"
+            if [[ "$module" != StarRoot5523Rules ]]; then
+              python3 "$packet/checks/audit_lean_log.py" "$module.lean" "$GITHUB_WORKSPACE/receipt/$module.log"
+            fi
+          done
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eleven-site-star-kernel-receipt
+          path: receipt/
+          if-no-files-found: error
