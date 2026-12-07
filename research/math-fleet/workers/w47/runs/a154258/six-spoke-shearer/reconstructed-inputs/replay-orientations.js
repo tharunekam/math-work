@@ -42,7 +42,7 @@ function capPolygon(A,B,T) {
   return lo===hi?[[hi,t-hi]]:[[lo,t-lo],[hi,t-hi]];
 }
 
-function buildProblem(data,p,u,free,loss,j,exactComplement=false) {
+function buildProblem(data,p,u,free,loss,j,exactComplement=false,multiPair=false) {
   const kfull=63, points=Array.from({length:64},()=>null);
   const supports=Array.from({length:64},(_,s)=>u.filter((_,i)=>s&(1<<i)));
   const pair=[],higher=[];
@@ -78,7 +78,7 @@ function buildProblem(data,p,u,free,loss,j,exactComplement=false) {
     let shape=capPolygon((modes[0]+modes[1])*d,(modes[0]+modes[1])*d,(2*modes[0]+modes[1])*d);
     for(const piece of pieces)shape=upperHull(shape.flatMap(a=>piece.map(b=>[a[0]+b[0],a[1]+b[1]])));
     points[s]=shape;
-    if(U.length===2&&shape.length>2)throw Error("multi-vertex pair funding requires additional endpoints");
+    if(U.length===2&&shape.length>2&&!multiPair)throw Error("multi-vertex pair funding requires additional endpoints");
     for(const h of [0,1])if(shape.some(v=>v[h]>grid[h][s]))throw Error("capacity exceeds grid");
   }
   for(let W=1;W<64;W++)if(supports[W].length<=4){
