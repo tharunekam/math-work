@@ -1,0 +1,53 @@
+name: W51 exact dyadic agreement minima
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-minimum-anchors/**'
+      - '.github/workflows/w51-exact-dyadic-minima.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-minimum-anchors
+          persist-credentials: false
+      - name: Restore the exact release from the upstream formal-mathematics toolchain
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe -fsSL --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean archive digest mismatch' }
+          tar.exe -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          if (!(Test-Path (Join-Path $bin 'lean.exe'))) { throw 'Missing exact native compiler' }
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Check all 2,048 physical anchor words, 16 witnesses and every global lower bound
+        run: python -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-minimum-anchors/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-minimum-anchors receipt
+      - name: Recompute each physical trajectory with two independent update algorithms
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -Path receipt -ItemType Directory -Force | Out-Null
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-minimum-anchors/audit.mjs > receipt/physical-witnesses.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import json; from pathlib import Path; assert json.loads(Path('receipt/physical-witnesses.json').read_text(encoding='utf-8-sig')) == json.loads(Path('research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-minimum-anchors/audit.json').read_text(encoding='utf-8'))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-exact-dyadic-minima-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
