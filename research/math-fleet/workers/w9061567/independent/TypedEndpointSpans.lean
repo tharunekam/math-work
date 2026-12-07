@@ -1,5 +1,4 @@
 import Target
-import Batteries.Tactic.OpenPrivate
 
 /-! Typed endpoint spans for the W9061567 H3 witness. The numeric input database and
 its already checked refutation are imported from Target. The only extra numerical
@@ -182,7 +181,145 @@ def JoinedInSpan (g : Coloring) (n m upper : Nat) : Prop :=
     (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧
     W840Bridge.Chain g A false ∧ W840Bridge.Chain g B true ∧ A.card = n ∧ B.card = m
 
-open private card3 card4 card5 card6 on3 on4 on5 on6 in W840Bridge.outcomeToJoined
+/- These local bridge lemmas match the witness construction in Target. Keeping them
+in this research namespace makes their proofs directly available to the span-aware
+conclusion without depending on another module's private-name visibility. -/
+private abbrev On (g : Coloring) (t : Bool) (s : Finset Point) : Prop :=
+  ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, x < y → y < z → g x y z = t
+
+private theorem spread {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d)
+    (left : g a b c = t) (right : g b c d = t) :
+    g a b d = t ∧ g a c d = t := by
+  rcases hp a b c d ab bc cd with ⟨h, k⟩ | ⟨h, k⟩ | ⟨h, k⟩
+  · exact ⟨h.symm.trans left, k.symm.trans (h.symm.trans left)⟩
+  · exact ⟨h.symm.trans left, k.trans right⟩
+  · exact ⟨h.trans (k.trans right), k.trans right⟩
+
+private theorem card3 {a b c : Point} (ab : a < b) (bc : b < c) :
+    ({a, b, c} : Finset Point).card = 3 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on3 {g : Coloring} {t : Bool} {a b c : Point}
+    (ab : a < b) (bc : b < c)
+    (sabc : g a b c = t) : On g t ({a, b, c} : Finset Point) := by
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ncc : ¬ c < c := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl <;> first | assumption | contradiction
+
+private theorem card4 {a b c d : Point} (ab : a < b) (bc : b < c) (cd : c < d) :
+    ({a, b, c, d} : Finset Point).card = 4 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on4 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d)
+    (sabc : g a b c = t)
+    (sbcd : g b c d = t) : On g t ({a, b, c, d} : Finset Point) := by
+  obtain ⟨sabd, sacd⟩ := spread hp ab bc cd sabc sbcd
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nda : ¬ d < a := not_lt_of_ge ((ab.trans bc).trans cd).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ndb : ¬ d < b := not_lt_of_ge (bc.trans cd).le
+  have ncc : ¬ c < c := lt_irrefl _
+  have ndc : ¬ d < c := not_lt_of_ge cd.le
+  have ndd : ¬ d < d := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl | rfl <;> first | assumption | contradiction
+
+private theorem card5 {a b c d e : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) :
+    ({a, b, c, d, e} : Finset Point).card = 5 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne, (((ab.trans bc).trans cd).trans de).ne, ((bc.trans cd).trans de).ne, (cd.trans de).ne, de.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on5 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e)
+    (sabc : g a b c = t)
+    (sbcd : g b c d = t)
+    (scde : g c d e = t) : On g t ({a, b, c, d, e} : Finset Point) := by
+  obtain ⟨sabd, sacd⟩ := spread hp ab bc cd sabc sbcd
+  obtain ⟨sbce, sbde⟩ := spread hp bc cd de sbcd scde
+  obtain ⟨sabe, sace⟩ := spread hp ab bc (cd.trans de) sabc sbce
+  have sade := (spread hp (ab.trans bc) cd de sacd scde).2
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nda : ¬ d < a := not_lt_of_ge ((ab.trans bc).trans cd).le
+  have nea : ¬ e < a := not_lt_of_ge (((ab.trans bc).trans cd).trans de).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ndb : ¬ d < b := not_lt_of_ge (bc.trans cd).le
+  have neb : ¬ e < b := not_lt_of_ge ((bc.trans cd).trans de).le
+  have ncc : ¬ c < c := lt_irrefl _
+  have ndc : ¬ d < c := not_lt_of_ge cd.le
+  have nec : ¬ e < c := not_lt_of_ge (cd.trans de).le
+  have ndd : ¬ d < d := lt_irrefl _
+  have ned : ¬ e < d := not_lt_of_ge de.le
+  have nee : ¬ e < e := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl | rfl | rfl <;> first | assumption | contradiction
+
+private theorem card6 {a b c d e f : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f) :
+    ({a, b, c, d, e, f} : Finset Point).card = 6 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne, (((ab.trans bc).trans cd).trans de).ne, ((bc.trans cd).trans de).ne, (cd.trans de).ne, de.ne, ((((ab.trans bc).trans cd).trans de).trans ef).ne, (((bc.trans cd).trans de).trans ef).ne, ((cd.trans de).trans ef).ne, (de.trans ef).ne, ef.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on6 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e f : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f)
+    (sabc : g a b c = t)
+    (sbcd : g b c d = t)
+    (scde : g c d e = t)
+    (sdef : g d e f = t) : On g t ({a, b, c, d, e, f} : Finset Point) := by
+  obtain ⟨sabd, sacd⟩ := spread hp ab bc cd sabc sbcd
+  obtain ⟨sbce, sbde⟩ := spread hp bc cd de sbcd scde
+  obtain ⟨scdf, scef⟩ := spread hp cd de ef scde sdef
+  obtain ⟨sabe, sace⟩ := spread hp ab bc (cd.trans de) sabc sbce
+  have sade := (spread hp (ab.trans bc) cd de sacd scde).2
+  obtain ⟨sbcf, sbdf⟩ := spread hp bc cd (de.trans ef) sbcd scdf
+  have sbef := (spread hp (bc.trans cd) de ef sbde sdef).2
+  obtain ⟨sabf, sacf⟩ := spread hp ab bc ((cd.trans de).trans ef) sabc sbcf
+  have sadf := (spread hp (ab.trans bc) cd (de.trans ef) sacd scdf).2
+  have saef := (spread hp ((ab.trans bc).trans cd) de ef sade sdef).2
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nda : ¬ d < a := not_lt_of_ge ((ab.trans bc).trans cd).le
+  have nea : ¬ e < a := not_lt_of_ge (((ab.trans bc).trans cd).trans de).le
+  have nfa : ¬ f < a := not_lt_of_ge ((((ab.trans bc).trans cd).trans de).trans ef).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ndb : ¬ d < b := not_lt_of_ge (bc.trans cd).le
+  have neb : ¬ e < b := not_lt_of_ge ((bc.trans cd).trans de).le
+  have nfb : ¬ f < b := not_lt_of_ge (((bc.trans cd).trans de).trans ef).le
+  have ncc : ¬ c < c := lt_irrefl _
+  have ndc : ¬ d < c := not_lt_of_ge cd.le
+  have nec : ¬ e < c := not_lt_of_ge (cd.trans de).le
+  have nfc : ¬ f < c := not_lt_of_ge ((cd.trans de).trans ef).le
+  have ndd : ¬ d < d := lt_irrefl _
+  have ned : ¬ e < d := not_lt_of_ge de.le
+  have nfd : ¬ f < d := not_lt_of_ge (de.trans ef).le
+  have nee : ¬ e < e := lt_irrefl _
+  have nfe : ¬ f < e := not_lt_of_ge ef.le
+  have nff : ¬ f < f := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl <;> first | assumption | contradiction
 
 theorem typed_span_bound (g : Coloring) (hp : Packet g) (hu : UnitsHold g units)
     (no5 : ¬ W840Bridge.Mono g true 5) (no6 : ¬ W840Bridge.Mono g false 6) :
