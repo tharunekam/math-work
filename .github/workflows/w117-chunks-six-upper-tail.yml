@@ -1,0 +1,44 @@
+name: W117 six previous upper-tail guards
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-chunks-six-upper-tail.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: first, cases: '1871 1872'}
+          - {group: second, cases: '1931 2121'}
+          - {group: third, cases: '2175 1987'}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7bf978ce6283d4e947371fe4b4c0e5ca002f7276
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/*
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json
+      - name: Authenticate both physical color worlds
+        shell: bash
+        env:
+          CASES: ${{ matrix.cases }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "7bf978ce6283d4e947371fe4b4c0e5ca002f7276"
+          python "research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/hosted-six.py" "$RUNNER_TEMP/upper" "research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/" "research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json" $CASES
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-six-upper-tail-${{ matrix.group }}
+          path: ${{ runner.temp }}/upper/witnesses/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
