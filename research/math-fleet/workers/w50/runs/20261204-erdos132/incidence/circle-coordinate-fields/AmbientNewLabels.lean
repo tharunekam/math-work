@@ -15,13 +15,16 @@ private theorem twice_tri (t : ℕ) : 2*RelativeMirrorBudget.triangular t+t=t*t 
 
 /-- Of the labels born in a tower obeying the field spoke bounds, at
 most one per arbitrary extra site can become globally popular. -/
-theorem counted (U : ℕ → Finset Plane) (p : ℕ → Plane) (s : ℕ) (E : Finset Plane)
+theorem charge (U : ℕ → Finset Plane) (p : ℕ → Plane) (s : ℕ) (E : Finset Plane)
     (base : 2 ≤ (U 0).card) (sites : (U s).card=(U 0).card+s) (dis : Disjoint (U s) E)
     (step : ∀ i < s, U (i+1)=insert (p i) (U i))
     (two : ∀ i < s, ∀ d, (row (U i) (p i) d).card ≤ 2)
     (old : ∀ i < s, ∀ S : Finset ℝ, S ⊆ labels (U i) →
       (∑ d∈S,(row (U i) (p i) d).card) ≤ 1) :
-    (labels (U s)).card ≤ (labels (U 0)).card + (rareDistances (U s ∪ E)).card + E.card := by
+    (labels (U s)).card ≤ (labels (U 0)).card + (rareDistances (U s ∪ E)).card + E.card ∧
+    ∀ k : ℕ, (U s ∪ E).card=k+1 →
+      2*k*(labels (U s)).card+E.card*(E.card+1) ≤
+        2*k*((labels (U 0)).card+(rareDistances (U s ∪ E)).card)+2*s+2*E.card*(U s ∪ E).card := by
   classical
   let W := U s
   let A := W ∪ E
@@ -61,8 +64,27 @@ theorem counted (U : ℕ → Finset Plane) (p : ℕ → Plane) (s : ℕ) (E : Fi
     · exact mem_union_left _ h
     · exact mem_union_right _ (mem_sdiff.mpr ⟨dw,h⟩)
   have lost := (card_le_card diff).trans (card_union_le _ _)
-  change (labels W).card ≤ (labels (U 0)).card + (rareDistances A).card + E.card
-  omega
+  have amount : (labels W).card ≤ (labels (U 0)).card + (rareDistances A).card + P.card := by omega
+  constructor
+  · change (labels W).card ≤ (labels (U 0)).card + (rareDistances A).card + E.card
+    omega
+  · intro k pred
+    change A.card=k+1 at pred
+    change 2*k*(labels W).card+E.card*(E.card+1) ≤
+      2*k*((labels (U 0)).card+(rareDistances A).card)+2*s+2*E.card*A.card
+    have mono := Nat.mul_le_mul_left (2*k) amount
+    rw [pred] at pop total ⊢
+    nlinarith only [mono,pop,birth,app,total]
+
+theorem counted (U : ℕ → Finset Plane) (p : ℕ → Plane) (s : ℕ) (E : Finset Plane)
+    (base : 2 ≤ (U 0).card) (sites : (U s).card=(U 0).card+s) (dis : Disjoint (U s) E)
+    (step : ∀ i < s, U (i+1)=insert (p i) (U i))
+    (two : ∀ i < s, ∀ d, (row (U i) (p i) d).card ≤ 2)
+    (old : ∀ i < s, ∀ S : Finset ℝ, S ⊆ labels (U i) →
+      (∑ d∈S,(row (U i) (p i) d).card) ≤ 1) :
+    (labels (U s)).card ≤ (labels (U 0)).card + (rareDistances (U s ∪ E)).card + E.card :=
+  (charge U p s E base sites dis step two old).1
 
 end Erdos132.AmbientNewLabels
+#print axioms Erdos132.AmbientNewLabels.charge
 #print axioms Erdos132.AmbientNewLabels.counted
