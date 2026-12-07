@@ -8,7 +8,7 @@
   "official_root_checker_run": false,
   "upstream_submission": null,
   "modern_claim": "c638c68953ddf3783880c258b7381b3201c7775d",
-  "generation": 7,
+  "generation": 8,
   "run_id": "w163-erdos161-triple-constraints",
   "previous_worker": "e74594051bad132c077575bc3afb0889a58db6ee",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Generic diagonal and balanced transverse simplex witnesses do not fill the gap: their joint threshold is k²/6, worse than affine flats by a logarithmic factor. Seek intermediate additive structure, e.g. union of several affine cosets with affinely independent quotient representatives. Use existing exact common-period factorization and count actual supported planes and edge directions, not whole span constraints. Continue deterministic dimension-raising or exceptional old templates; random results alone cannot decide the root.",
+  "next_work": "Uniform first-moment exclusion now covers every balanced pair of arbitrary lower/upper sets, with sharp dyadic joint threshold, plus every diagonal graph-only shape. Investigate unbalanced pairs and the intermediate bounded-cross-doubling graph-only regime; continue exceptional deterministic templates. No root solution.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -703,7 +703,7 @@
       "scope": "Pinned helper check; job logs and artifact metadata independently confirmed. Not official root checker."
     }
   },
-  "latest_verification_observation": "2026-12-06: independent run 47511497103 succeeded; random-flat 47672459488, polynomial 47677575138, robust-random-flat 47683276718, Cayley 47688797860 and weighted replay 47672215101 remain queued; no new real failure observed. Git DNS and local Lean unavailable.",
+  "latest_verification_observation": "Run 47511497103 completed success, exact pinned head 1dc72a1e741bf9bc9840eec03615db52632a41b9; simplex run 47705893739 completed success. Brave originating context unavailable; root open in public web read.",
   "four_crossing": {
     "proof": "research/math-fleet/workers/w163/affine/four-crossing/FOUR_CROSSING.md",
     "proof_commit": "66d206b7726c21487b8f1a3070575b472cb8bb07",
@@ -1175,7 +1175,7 @@
       "coincident": 92
     },
     "hosted_run": 47705893739,
-    "hosted_status": "queued",
+    "hosted_status": "completed success (run 47705893739 independently read)",
     "lean_status": "Seven core candidate helpers; local Lean and direct git transport unavailable; full analytic thresholds not kernel-formalized; no stock checker.",
     "blobs": {
       "SIMPLEX_THRESHOLD.md": "0486326a0d723c5ae3df51df1a7bc267891c32b8",
@@ -1184,5 +1184,40 @@
       "SimplexThreshold.lean": "1dbb9a047df58c8fa3f2c41f07fca015a2e4c0e3",
       "workflow": "9fb4b54b9d2f5dcc259b184064bc7c9225398ad0"
     }
+  },
+  "dependent_coset_research": {
+    "proof": "research/math-fleet/workers/w163/affine/dependent-cosets/DEPENDENT_COSETS.md",
+    "certificate": "research/math-fleet/workers/w163/affine/uniform-mixed-threshold/MixedThreshold.lean",
+    "result": "Exact P(q), Cdim(q,d), R and G for all dependent quotient shapes, compatibility excess preserved by full periods; explicit ten-vertex non-coboundary example of excess 1. Recovered prior local proof and candidate, not independently verified in Lean yet."
+  },
+  "uniform_mixed_threshold": {
+    "proof": "research/math-fleet/workers/w163/affine/uniform-mixed-threshold/UNIFORM_MIXED_THRESHOLD.md",
+    "audit": "research/math-fleet/workers/w163/affine/uniform-mixed-threshold/audit.cjs",
+    "receipt": "research/math-fleet/workers/w163/affine/uniform-mixed-threshold/audit-receipt.json",
+    "lean": "research/math-fleet/workers/w163/affine/uniform-mixed-threshold/MixedThreshold.lean",
+    "result": "For arbitrary balanced mixed witnesses of total size 2r, independent old template and graph have no compatible witness below m=(1-epsilon)2r^2/(3 log2 r), with exponentially small failure; sharp along dyadic r by previous affine theorem. All diagonal graph-only possible patterns excluded below (1-epsilon)r^2/(2 log2 r). New elementary cross-sum span inequality s<=log2 r+(K/2)log2(Kr), dense anchors yield c=o(r^2). No assumption of affine shape, common period or injective sum map. Unbalanced and adversarial regimes remain open.",
+    "audit_counts": {
+      "diagonal": 248,
+      "periodic": 219,
+      "balanced": 247,
+      "tetrahedra": 148232,
+      "degree": 2577,
+      "span": 247,
+      "edgeIso": 741,
+      "smallCross": 55,
+      "densePlanes": 942,
+      "anchorCoverage": 55,
+      "certificateOrdered": 10000
+    },
+    "local_python_audit": {
+      "diagonal": 428,
+      "balanced": 981,
+      "conditionalRanks": 981,
+      "anchoredTetrahedra": 2299142,
+      "degreeChecks": 20097,
+      "densePlaneChecks": 5764
+    },
+    "lean_status": "Eight candidate helpers including finite obstruction; pinned hosted run pending. Full theorem analytic only.",
+    "prior_art": "Green–Tao arXiv:math/0703668; elementary cube isoperimetry, earlier collision rank and affine thresholds. No external priority claim."
   }
 }
