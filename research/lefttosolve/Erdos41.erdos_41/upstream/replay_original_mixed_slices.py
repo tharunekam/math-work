@@ -5,6 +5,9 @@ import sys
 import replay_modern_endpoints
 
 ROOTS = {
+    "CensoredPairRecords.lean": ["disjoint_bottom","cutoff","early"],
+    "UnmarkedPairPeak.lean": ["upper","lower","exact_count","first_overlap","positive_count"],
+    "OriginalUnmarkedPairPeak.lean": ["count","liminf"],
     "JointNativeGapSum.lean": [
         "slice_of_unique",
         "mixed",
