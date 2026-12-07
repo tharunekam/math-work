@@ -1,7 +1,8 @@
 // Standalone exact checker. Run with node two-gaps.mjs; no external data required.
+const safe=n=>{if(!Number.isSafeInteger(n))throw Error("integer overflow");return n};
 const trim=a=>{if(a.some(x=>!Number.isSafeInteger(x)))throw Error('unsafe coefficient');a=a.slice();while(a.length&&a[a.length-1]===0)a.pop();return a};
-const add=(p,q,k=1)=>trim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]||0)+k*(q[i]||0)));
-const mul=(a,b)=>{let c=[];for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]=(c[i+j]||0)+a[i]*b[j];return trim(c)};
+const add=(p,q,k=1)=>trim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>safe((p[i]||0)+safe(k*(q[i]||0)))));
+const mul=(a,b)=>{let c=[];for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]=safe((c[i+j]||0)+safe(a[i]*b[j]));return trim(c)};
 const scale=(p,n)=>trim(p.map(x=>n*x));
 function gcdInt(a,b){while(b)[a,b]=[b,a%b];return Math.abs(a)}
 function prim(p){p=trim(p);if(!p.length)return [];let g=p.reduce(gcdInt,0)*Math.sign(p[p.length-1]);return p.map(x=>x/g)}
@@ -77,7 +78,7 @@ function candidatesExact(shape){
    return rich(take,(u,v)=>{let k=27*u+v;if(!memo.has(k)){const match=q.label(u,v).map(p=>residueZero(p,f));memo.set(k,(match[0]||match[1]?1:0)|(match.slice(2).some(x=>x)?2:0))}return memo.get(k)},i,j)};
   const gen=P.map((_,k)=>k).filter(k=>!q.hit[k].length);
   const fac=new Map;
-  function gather(p){for(let f of factors(p)){if(f.length===2&&-f[0]/f[1]<=1)continue;fac.set(f.join(','),f)}}
+  function gather(p){for(let f of factors(p)){if(f.length===2&&-f[0]<=f[1])continue;fac.set(f.join(','),f)}}
   for(const p of q.hit)gather(p);
   if(gen.length>=6&&gen.includes(i)&&gen.includes(j)){
    for(let k=0;k<gen.length;k++)for(let l=0;l<k;l++)for(const pp of q.label(gen[k],gen[l]))gather(pp);
