@@ -1,3 +1,6 @@
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+
 // node quartic-leading-8-12.mjs [8|12]
 // All positive leading-boundary paths are generated; both signs of r4 are checked.
 function downward(word, top) {
@@ -39,9 +42,7 @@ function topCandidates(s3) {
   if (valid.some(t => t.r4!==8)) throw Error('unexpected normalized phase');
   return {top,valid};
 }
-function highAndMiddle(s3,tops) {
-  const rows=[];
-  let maxY=0;
+function forEachMiddleRow(s3,tops,visit) {
   for (const top of tops) {
     const v=top.r2/4;
     for (let s2=2;s2<=115*Math.abs(top.r2);s2+=2) {
@@ -54,12 +55,16 @@ function highAndMiddle(s3,tops) {
           if (B3%5!==0 || 75*s3*s2*s2 > 570*s3*v*v+361*B3) continue;
           const ymax=Math.floor((B3/5-2*s2)/s3);
           if (ymax<1) continue;
-          rows.push({u,v,s2,d3,d4,d5,B3,ymax});
-          maxY=Math.max(maxY,ymax);
+          visit({u,v,s2,d3,d4,d5,B3,ymax});
         }
       }
     }
   }
+}
+function highAndMiddle(s3,tops) {
+  const rows=[];
+  let maxY=0;
+  forEachMiddleRow(s3,tops,row => { rows.push(row); maxY=Math.max(maxY,row.ymax); });
   return {rows,maxY};
 }
 function terminalRows(maxR,maxS) {
@@ -124,9 +129,12 @@ function census(s3) {
   }
   return {s3,top,valid,highMiddleRows:rows.length,maxY,maxR,maxS,roots,stats};
 }
-if (process.argv[2] === '--top-through-31') {
+function main(args) {
+if (args[0] === '--top-through-31' || args[0] === '--top-through') {
+  const limit=args[0] === '--top-through-31' ? 31 : Number(args[1]);
+  if (!Number.isSafeInteger(limit) || limit<1 || limit>10000) throw Error('expected a bound from 1 to 10000');
   const rows=[];
-  for (let s3=1;s3<=31;s3++) for (const [r4,top] of [[8,8],[400,2],[8000,8]]) {
+  for (let s3=1;s3<=limit;s3++) for (const [r4,top] of [[8,8],[400,2],[8000,8]]) {
     for (const [lower,e] of downward(5*s3*s3,top)) {
       if ((-4*e)%(20*r4)!==0) continue;
       const r2=-4*e/r4;
@@ -136,6 +144,10 @@ if (process.argv[2] === '--top-through-31') {
   }
   console.log(JSON.stringify(rows));
 } else {
-  const s3=Number(process.argv[2] ?? 8);
+  const s3=Number(args[0] ?? 8);
   console.log(JSON.stringify(census(s3)));
 }
+}
+
+export { downward, forEachMiddleRow };
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main(process.argv.slice(2));
