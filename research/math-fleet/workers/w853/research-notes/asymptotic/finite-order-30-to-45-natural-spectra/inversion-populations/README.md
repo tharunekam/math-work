@@ -1,0 +1,5 @@
+# Independent finite energy populations
+
+For a permutation f of m positive band labels its squared displacement equals twice the sum of f(i)−f(j) over inversions i<j with f(i)>f(j). This identity is also used in the worker's weighted-inversion Lean auxiliary. Processing positions from right to left, assigning j creates exactly the inversions with each larger still unused label l. Their half-energy contribution is sum(l−j). For each unused-label mask we accumulate the counts in one integer, storing the coefficient of half-energy E in digit cap−E. The base is a power of two larger than m!, so there is no carry and shifting a digit right performs exact truncation.
+
+Run `node verify.cjs`. There are 2,033 energy coefficients below the earlier reflected cutoffs in orders 30 through 45. In order 46 all 56 half-energy coefficients up to 55 are recomputed independently of the prefix-area transfer. Direct enumeration in orders of 1 through 9 labels checks 409,113 complete permutations and the weighted-inversion formula. The population data count assignments. The positive-price proofs are stored in the corresponding order-specific checks.
