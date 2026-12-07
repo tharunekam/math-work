@@ -1,0 +1,100 @@
+name: Check the Erdős 711 cyclic-to-integer reduction
+on:
+  push:
+    branches: [research/math-fleet/w9061559]
+    paths:
+      - .github/workflows/w9061559-711-integer-expansion.yml
+      - research/math-fleet/workers/w9061559/erdos711/submission/stock_integer_expansion.py
+      - research/math-fleet/workers/w9061559/erdos711/kakeya/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.lean
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      WORKER_DIR: worker/research/math-fleet/workers/w9061559/erdos711
+    steps:
+      - name: Read the exact worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: research/math-fleet/workers/w9061559/erdos711
+      - name: Fetch the current upstream main and the stock checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: checker
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos711.erdos_711.parts.i.R3.lean
+            /reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean
+            /reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.lean
+      - name: Read pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Select Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate upstream pins, stage the single reduction and run stock lint
+        shell: bash
+        run: python3 "$WORKER_DIR/submission/stock_integer_expansion.py" prepare
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check and audit the canonical reduction
+        shell: bash
+        run: python3 "$WORKER_DIR/submission/stock_integer_expansion.py" parent
+      - name: Check integer expansion against the exact staged modular target
+        shell: bash
+        run: python3 "$WORKER_DIR/submission/stock_integer_expansion.py" child
+      - name: Preserve both input hashes and all produced verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos711-integer-expansion-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 30
