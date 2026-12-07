@@ -1,0 +1,12 @@
+import CyclicDerivativeGrid
+import GridShiftCollisions
+
+#print axioms E138Regularity.Higher.sixteen_orbit_grid_bound
+#print axioms E138Regularity.Higher.real_projection_preserves_orbit_test
+#print axioms E138Regularity.Higher.cyclic_derivative_shear
+#print axioms E138Regularity.Higher.cyclic_derivative_sixteen_grid
+#print axioms E138Regularity.Higher.four_coordinate_exclusions
+#print axioms E138Regularity.Higher.forbidden_column_iff
+#print axioms E138Regularity.Higher.fresh_column_preserves_distinct_shifts
+#print axioms E138Regularity.Higher.forbidden_columns_size
+#print axioms E138Regularity.Higher.four_columns_collision_budget
