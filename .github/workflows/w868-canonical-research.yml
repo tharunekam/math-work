@@ -1,0 +1,85 @@
+name: W868 canonical research packet
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-canonical-research.yml
+      - research/math-fleet/workers/w868/ci/research-modules-manifest.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w868-canonical-research-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: 2
+      RAYON_NUM_THREADS: 2
+      UPSTREAM_BASE: 66f99006c5d99dc7256acdd1e0c2bc3f70be3bc6
+      FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w868/ci
+            research/math-fleet/workers/w868/experiments
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_PIN }}
+          path: formal
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          path = pathlib.Path(sys.argv[1])
+          actual = hashlib.sha256(path.read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the exact upstream statement and check all research modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          checker_dir="$RUNNER_TEMP/research-verifier"
+          ci_sources=evidence/research/math-fleet/workers/w868/ci
+          mkdir -p "$checker_dir"
+          cp "$ci_sources/canonical_modules.py" "$ci_sources/hosted_modules.py" "$checker_dir/"
+          cp "$ci_sources/research-modules-manifest.json" "$checker_dir/canonical-modules-manifest.json"
+          python3 "$checker_dir/canonical_modules.py"
+      - name: Preserve commands, compiler output and source digests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-canonical-research-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 14

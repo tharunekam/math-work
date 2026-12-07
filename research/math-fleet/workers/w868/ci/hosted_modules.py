@@ -124,7 +124,7 @@ def lean_code(text: str) -> str:
     return "".join(result)
 
 
-def source_metadata(data: bytes) -> dict:
+def source_metadata(data: bytes, allowed_quoted_imports: tuple[str, ...] = ()) -> dict:
     code = lean_code(data.decode("utf-8"))
     forbidden = re.findall(r"\b(?:sorry|admit|sorryAx|axiom)\b", code)
     if forbidden:
@@ -136,7 +136,7 @@ def source_metadata(data: bytes) -> dict:
         match = re.fullmatch(r"\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(.+?)\s*", line)
         if match:
             for name in match.group(1).split():
-                if not re.fullmatch(NAME, name):
+                if name not in allowed_quoted_imports and not re.fullmatch(NAME, name):
                     raise ValueError(f"Unsupported import syntax: {line.strip()}")
                 imports.append(name)
     return {"imports": imports, "expected_declarations": PRINT_AXIOMS.findall(code)}

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "description": "Verify the full binary cube representation and exact registered root equivalence, product obstructions, sequence cuts and finite triangle incidence results in the canonical Formal Conjectures project.",
+  "target_modules": [
+    "W868Draft.ProductPatterns",
+    "W868Draft.SequenceCuts",
+    "W868Draft.TokenGraph",
+    "W868Draft.GraphShadowCounts",
+    "W868Draft.OreTrianglePacking",
+    "W868Draft.CubeErdosCriterion",
+    "W868Draft.BinaryAgreement",
+    "W868Draft.FiniteChange"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canonical_base": "66f99006c5d99dc7256acdd1e0c2bc3f70be3bc6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_files": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "FormalConjectures/ErdosProblems/595.lean": "13814bad4208c5dc2b05da99f36a5ec59c088198bf0e280657d05f61407f7f8a",
+    "FormalConjecturesUtil.lean": "3a73749a2b247a1ad08820de102f0d32353bf6e519eb954de53e08553cdbc663"
+  },
+  "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "W868Draft.OrderedTuples",
+      "repository_path": "research/math-fleet/workers/w868/experiments/OrderedTuples.lean",
+      "sha256": "9c07b0d54770417b5ea181930f206d51e2b27fbe90e990a0481e0b05f7bbda7f",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "Erdos595Research.TupleType.insertion",
+        "Erdos595Research.TupleType.avoidingColour",
+        "Erdos595Research.TupleType.countableCover",
+        "Erdos595Research.OpenTuple.countableCover",
+        "Erdos595Research.OpenTuple.coverOfPatternUnion",
+        "Erdos595Research.OpenTuple.nonedgeAtEveryPrefix"
+      ]
+    },
+    {
+      "module": "W868Draft.ProductPatterns",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ProductPatterns.lean",
+      "sha256": "69bd254321a6e6a217466f6f86739345a7e99576204067467240005112de63b9",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.ProductPatterns.four_of_middle",
+        "W868.ProductPatterns.blocking_coordinate",
+        "W868.ProductPatterns.avoiding",
+        "W868.ProductPatterns.countableCover",
+        "W868.ProductPatterns.ordered_tuple_product"
+      ]
+    },
+    {
+      "module": "W868Draft.SequenceCuts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/SequenceCuts.lean",
+      "sha256": "ffcfd3ed7c74e86c8c4558abea6501f949299f17f53b324e9f57a2e4dffeac0a",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.SequenceCuts.point_cut",
+        "W868.SequenceCuts.separated_pattern",
+        "W868.SequenceCuts.countably_many_separated_patterns"
+      ]
+    },
+    {
+      "module": "W868Draft.TokenGraph",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TokenGraph.lean",
+      "sha256": "56352671cef98e7987a653361a5292d91e30d1f9e130e95f1d0a3b232ee61d6e",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.Token.fork_labels",
+        "W868.Token.fork_edges",
+        "W868.Token.singleton_iff",
+        "W868.Token.triangle_projection",
+        "W868.Token.tetrahedron_projection",
+        "W868.Token.cliqueFree_three",
+        "W868.Token.cliqueFree_four",
+        "W868.Token.cover_iff"
+      ]
+    },
+    {
+      "module": "W868Draft.ShadowCounts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ShadowCounts.lean",
+      "sha256": "97f1036959cc27d6effa196eb04e2560ac2bd910993cea8dbe4f7f6031082ead",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.NineteenFaces.shadow_edges",
+        "W868.NineteenFaces.seventeen",
+        "W868.NineteenFaces.eighteen",
+        "W868.NineteenFaces.thirty_one"
+      ]
+    },
+    {
+      "module": "W868Draft.ActualShadowCounts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ActualShadowCounts.lean",
+      "sha256": "72567f4032ddecaa1e6993a59c193500f32bfff122270f60171fb08111b4eca9",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.NineteenFaces.two_cofaces",
+        "W868.NineteenFaces.actual_shadow_counts",
+        "W868.NineteenFaces.actual_face_bound",
+        "W868.NineteenFaces.actual_thirty_one_profiles"
+      ]
+    },
+    {
+      "module": "W868Draft.GraphShadowCounts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/GraphShadowCounts.lean",
+      "sha256": "99dca050f06d37122c12694f12497b7703769e327c0f0423deb6b78f275be112",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.NineteenFaces.graph_as_shadow",
+        "W868.NineteenFaces.graph_shadow_face_bound",
+        "W868.NineteenFaces.graph_thirty_one_profiles"
+      ]
+    },
+    {
+      "module": "W868Draft.OreTrianglePacking",
+      "repository_path": "research/math-fleet/workers/w868/experiments/OreTrianglePacking.lean",
+      "sha256": "fad00f9d88d6ced9aa1cadb6f8c5f9e40258c102cbf047cf858f744dcc5e1d72",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.OrePacking.card_packing",
+        "W868.OrePacking.bins_glue",
+        "W868.OrePacking.FourOre.bins",
+        "W868.OrePacking.FourOre.vertex_count",
+        "W868.OrePacking.FourOre.actual_packing",
+        "W868.OrePacking.no_nine_at_twenty_two"
+      ]
+    },
+    {
+      "module": "W868Draft.CubeFiniteProjection",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CubeFiniteProjection.lean",
+      "sha256": "4dd713f74ab14749d29773729bf97146ba96a4cbe28109d1989532b1bc2b8a08",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.CubeCoding.adj_congr",
+        "W868.CubeCoding.code_injective",
+        "W868.CubeCoding.code_adj_iff",
+        "W868.CubeCoding.project_swap",
+        "W868.CubeCoding.finite_projection",
+        "W868.CubeCoding.cliqueFree_three",
+        "W868.CubeCoding.cliqueFree_four",
+        "W868.CubeCoding.cover_iff"
+      ]
+    },
+    {
+      "module": "W868Draft.CubeCylinders",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CubeCylinders.lean",
+      "sha256": "55889597751773ec3f81ea190aad7b7815b6e0a4e33c97081102a19386cc80f0",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.CubeCoding.cylinder_separates",
+        "W868.CubeCoding.pixel_card",
+        "W868.CubeCoding.compressed_separates",
+        "W868.CubeCoding.full_cube_representation",
+        "W868.CubeCoding.fixed_cube_witness_iff"
+      ]
+    },
+    {
+      "module": "W868Draft.CubeErdosCriterion",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CubeErdosCriterion.lean",
+      "sha256": "d5c2c6b2426cd4b80bccfafbc8f11d9d41de4ba1d2f691f49e47cb74272cae60",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.CubeCoding.natural_palette",
+        "W868.CubeCoding.root_iff_full_cube"
+      ]
+    },
+    {
+      "module": "W868Draft.BinaryAgreement",
+      "repository_path": "research/math-fleet/workers/w868/experiments/BinaryAgreement.lean",
+      "sha256": "776b123ce78917cb9edb7610d6037266f8ba6c495a581789f5582ecbe51cd878",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.BinaryAgreement.covers_three",
+        "W868.BinaryAgreement.no_small_triangle"
+      ]
+    },
+    {
+      "module": "W868Draft.FiniteChange",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FiniteChange.lean",
+      "sha256": "7dd83c4e2e667ccfce178d635313971cdba9c26efb32e12c06a09ff7502815fc",
+      "source_commit": "b5d12287933f86555e10f20b5ec36017c0c98276",
+      "expected_declarations": [
+        "W868.FiniteChange.near_base",
+        "W868.FiniteChange.base_eq",
+        "W868.FiniteChange.relative_change",
+        "W868.FiniteChange.transition_counts",
+        "W868.FiniteChange.unequal_weights"
+      ]
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import hosted_modules as core
 
 
 PROBLEM_MODULE = "FormalConjectures.ErdosProblems.«595»"
-PROBLEM_IMPORT = ("import " + PROBLEM_MODULE + "\n").encode()
 FORMAL_COMMIT = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 
 
@@ -19,13 +18,7 @@ def require(ok, message):
 
 
 def metadata(data):
-    # The shared parser handles unquoted Lean module components. Validate the
-    # single quoted problem import explicitly. Stage and compile the original bytes.
-    if not data.startswith(PROBLEM_IMPORT):
-        return core.source_metadata(data)
-    result = core.source_metadata(data[len(PROBLEM_IMPORT):])
-    result["imports"].insert(0, PROBLEM_MODULE)
-    return result
+    return core.source_metadata(data, allowed_quoted_imports=(PROBLEM_MODULE,))
 
 
 def main():
