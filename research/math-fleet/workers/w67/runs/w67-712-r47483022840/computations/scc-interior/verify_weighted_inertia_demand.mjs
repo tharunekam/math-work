@@ -1,0 +1,8 @@
+const sg=x=>x>0n?1n:x<0n?-1n:0n;function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b){let r=a%b;a=b;b=r;}return a;}
+function inertia(A){let p=0,n=0;while(A.length){const N=A.length,I=Array.from({length:N},(_,i)=>i);let i=I.find(i=>A[i][i]!==0n),j=-1;if(i===undefined){i=I.find(i=>I.some(j=>A[i][j]!==0n));if(i===undefined)return [p,n,N];j=I.find(j=>A[i][j]!==0n);}const a=A[i][j<0?i:j],sign=sg(a),R=I.filter(k=>k!==i&&k!==j);
+ const B=R.map(k=>R.map(l=>sign*(a*A[k][l]-(j<0?A[k][i]*A[l][i]:A[k][i]*A[l][j]+A[k][j]*A[l][i]))));if(j>=0){p++;n++;}else if(a>0n)p++;else n++;
+ const g=B.flat().reduce(gcd,0n);A=g>1n?B.map(r=>r.map(x=>x/g)):B;}return [p,n,0];}
+function bounds(m,n){const a=Math.floor(n/m),r=n%m;return (m-r)*a*(a-1)/2+r*a*(a+1)/2+Math.max(0,n-2*m);}
+export function replay(){let weighted=0,sampled=0;const k=5,I=[0,1,2,3,4],P=I.flatMap(i=>I.slice(i+1).map(j=>[i,j]));for(let g=0;g<1024;g++){const G=I.map(()=>I.map(()=>0n));P.forEach(([i,j],l)=>{if(g>>l&1)G[i][j]=G[j][i]=BigInt(1+(i+j)%3);});const [p]=inertia(G),m=k-p;for(const W of [[1,2,3,4,5],[4,1,4,2,3],[5,2,1,1,1]]){const S=[...W].sort((a,b)=>b-a);const lhs=P.reduce((s,[i,j],l)=>s+((g>>l)&1)*W[i]*W[j],0),sorted=S.reduce((s,w,i)=>s+w*w*(bounds(m,i+1)-bounds(m,i)),0);if(lhs<sorted)throw Error("sorted weights");weighted++;
+for(const h of [2,4,6]){let num=0n;for(let mask=0;mask<32;mask++){let w=1n,n=0;for(const i of I){const t=Math.min(W[i],h);if(mask>>i&1){n++;w*=BigInt(t);}else w*=BigInt(h-t);}num+=w*BigInt(bounds(m,n));}if(BigInt(lhs)*BigInt(h)**5n<BigInt(h*h)*num)throw Error("Bernoulli expectation");sampled++;}}}return {weighted,sampled};}
+if(import.meta.url===new URL("file:"+process.argv[1]).href)console.log(JSON.stringify(replay()));

@@ -1,0 +1,10 @@
+const sg=x=>x>0n?1n:x<0n?-1n:0n;function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b){let r=a%b;a=b;b=r;}return a;}
+function inertia(A){let p=0,n=0;while(A.length){const N=A.length,I=Array.from({length:N},(_,i)=>i);let i=I.find(i=>A[i][i]!==0n),j=-1;if(i===undefined){i=I.find(i=>I.some(j=>A[i][j]!==0n));if(i===undefined)return [p,n,N];j=I.find(j=>A[i][j]!==0n);}const a=A[i][j<0?i:j],sign=sg(a),R=I.filter(k=>k!==i&&k!==j);
+ const B=R.map(k=>R.map(l=>sign*(a*A[k][l]-(j<0?A[k][i]*A[l][i]:A[k][i]*A[l][j]+A[k][j]*A[l][i]))));if(j>=0){p++;n++;}else if(a>0n)p++;else n++;
+ const g=B.flat().reduce(gcd,0n);A=g>1n?B.map(r=>r.map(x=>x/g)):B;}return [p,n,0];}
+function bounds(m,n){const a=Math.floor(n/m),r=n%m;return (m-r)*a*(a-1)/2+r*a*(a+1)/2+Math.max(0,n-2*m);}
+export function replay(){let checks=0,oddCycles=0;for(let k=1;k<=6;k++){const I=Array.from({length:k},(_,i)=>i),P=I.flatMap(i=>I.slice(i+1).map(j=>[i,j]));for(let g=0;g<2**P.length;g++)for(let t=0;t<2;t++){const A=I.map(()=>I.map(()=>0n));let e=0;P.forEach(([i,j],l)=>{if(g>>l&1){A[i][j]=A[j][i]=BigInt(1+t*((3*i+j)%4));e++;}});const [pos,neg,zero]=inertia(A);if(pos+neg+zero!==k||e<bounds(k-pos,k))throw Error("inertia edge cut");checks++;}}
+ for(let k=3;k<=19;k+=4)for(let t=0;t<4;t++){const A=Array.from({length:k},()=>Array(k).fill(0n));for(let i=0;i<k;i++)A[i][(i+1)%k]=A[(i+1)%k][i]=BigInt(1+t*i%9);const [p,n,z]=inertia(A);if(n!==(k+1)/2||p!==(k-1)/2||z)throw Error("odd cycle");oddCycles++;}
+ const A=Array.from({length:9},(_,i)=>Array.from({length:9},(_,j)=>i!==j&&Math.floor(i/3)===Math.floor(j/3)?BigInt(1+(i+j)%7):0n));if(inertia(A).join()!=="3,6,0")throw Error("triangle union");
+ let sharp=0;for(let m=1;m<=20;m++)for(let h=0;h<=Math.floor(m/2);h++){const n=2*m+h,e=m+3*h;if(e!==bounds(m,n))throw Error("C5 and K2 sharpness");sharp++;}return {sharpMixtures:sharp,graphsWithWeights:checks,oddCycles,threeTriangles:inertia(A),fourMarkEdgeFloor:Array.from({length:7},(_,i)=>bounds(4,i+9))};}
+if(import.meta.url===new URL("file:"+process.argv[1]).href)console.log(JSON.stringify(replay()));

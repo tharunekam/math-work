@@ -1,0 +1,21 @@
+# Marked rank, selected-pair inertia and the edge count
+
+At a generic smooth perturbative minimum on a fixed positive support and selected directed-square cover, choose any subset T of one part. Let C_T be its matrix of predecessor incidences on the opposite marked rows. Let F_T be the symmetric hollow matrix whose ij entry is the total weight of selected middles at pair ij. With positive perturbative weights the positive entries give the same undirected graph G_T throughout the sequence and at the positive limit. Write n_+(F) for the number of positive eigenvalues, counting multiplicity. Then
+
+    rank(C_T) ≥ |T|−n_+(F_T).
+
+For z in ker C_T, varying only these endpoint weights fixes every marked opposite outgoing sum. The remaining opposite residual terms vanish near the smooth perturbed point. The own-side residual sum is linear in these coordinates. Thus the restriction of the strictly positive perturbed Hessian to ker C_T is the positive coefficient of the selected-face term times F_T. Its positive subspace has dimension |T|−rank(C_T). This proves the inequality at each smooth generic minimum. Graph-only consequences persist at the fixed positive limit; the strict inertia statement about numerical weights is used at the perturbed points.
+
+Each induced positive-weight triangle forces at least two marked dimensions: the determinant of its hollow adjacency is 2abc>0 and its trace is zero, so it has exactly two negative eigenvalues. Pairwise anticomplete induced triangles therefore require twice their number in marked rank. More generally an induced cycle of odd size 4j+3 has exactly 2j+2 negative eigenvalues for arbitrary positive edge weights. The only spanning permutations contributing to its determinant are the two cyclic orientations, giving 2∏w_e>0. Continuously deform the weights to one; no eigenvalue can cross zero. At weight one the eigenvalues are 2cos(2πk/(4j+3)), with exactly 2j+2 negative. Components add.
+
+## Strict Turán consequence
+
+Take rank(C_T)≤m, m≥1, n=|T|. An independent set of size s gives a zero s-by-s principal adjacency, so its columns must be independent and s≤m. By Turán's graph theorem applied to the complement, G_T has at least b_m(n)=Σ_j binom(s_j,2) edges, where the m nonnegative integers s_j differ by at most one and sum to n. Its equality case is the disjoint union of the corresponding cliques. When n>2m equality is impossible. Every clique contributes at least one nonpositive eigenvalue by zero trace; any clique of size at least three contributes at least two by restricting to its triangle. All m cliques are nonempty and some has size at least three, so the nonpositive subspace has dimension at least m+1, contradicting the rank bound.
+
+Define e_m(1)=e_m(2)=0 when the index is in range, using the Turán lower bound at n=2 if m=1. For n≥3 take the maximum of b_m(n)+1_{n>2m} and ceil(n e_m(n−1)/(n−2)). This is a lower bound because every pair occurs in n−2 singleton deletions and every subset still has marked rank at most m. For m=4 and n=9,…,15 the new edge bounds are 7,9,11,14,17,20,24; the ordinary independence-only bounds are 6,8,10,12,15,18,21. The cut applies also at the actual rank of the chosen columns instead of the number of marks. Each counted pair requires at least one selected path triple.
+
+## Other signed tests
+
+For any positive semidefinite test Y with image contained in ker C_T, Y≠0, one has tr(F_T Y)>0 at a smooth perturbed minimum. Its nonnegative limiting inequality is valid with actual stationary weights. Writing F_T as the sum of middle-specific 0–1 adjacency matrices times their positive weights implies that at least one middle has positive tr(F^(b)Y). This discrete existence remains valid at the fixed positive limit. This can strengthen checking only whether one same-sign pair appears for a single signed circuit.
+
+Run `node verify_marked_pair_inertia.mjs`. The diagnostic records exact inertia via symmetric congruence and tests the universal edge bound on every graph through six vertices with two deterministic sets of positive integer weights. It separately checks the odd-cycle counts through size nineteen and selected component unions. This certificate is an all-support necessary condition in the square-cover stationary reduction.

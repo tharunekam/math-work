@@ -1,0 +1,14 @@
+# Five-by-six marked-core census and capacity frontier
+
+The heavy-owner bound HEAVY_OWNER_PAIRS.md and the stationary four-mark minimum leave a five-vertex side A with four marks and one excessive vertex, and a six-vertex side B with four or five marks and positive excess. The directions and additional signatures are unrestricted except for distinct nonempty predecessor signatures on each side. This packet provides a necessary-condition census; it leaves surviving five-by-six cases.
+
+The marked core contains four A rows and m∈{4,5} B columns. List the B predecessor labels as an increasing subset of m distinct labels in {1,…,15}. Remove any instance with duplicate or empty induced A labels. Canonicalize under the 24 permutations of A marks, sorting the B labels each time. With m=4 there are 899 eligible increasing sets giving 58 classes; with m=5 there are 2,653 giving 158 classes. The actual part sizes differ, so a swap is not used. For m=4 choose one of 11 extra A labels and two distinct extra B labels out of 11, then their two directions to the unmarked A vertex. This gives 2,420 extensions per class or 140,360 total. With m=5 there are 27 extra A labels, 10 extra B labels and two directions, giving 540 per class or 85,320 total. Counting residual stabilizer copies is harmless.
+
+For every side's fixed signatures, enumerate the vertices of the nonnegative marked-capacity polytope. Its positive coordinates are determined by as many independent tight marked rows. Check all choices of both sets. Binary square determinants through order five are checked to divide sixty before using integer multiples of 1/60 for positive vertex weights. For a given opposite unmarked vertex, take the two-dimensional image whose coordinates are total mass and that row's outgoing mass. At row outgoing mass at least one, an upper bound on total mass comes from the original projected points and their pairwise intersections with the boundary. Strict or nonstrict row feasibility uses the maximum outgoing value at the precomputed points. With two unmarked vertices the code filters each separately, requires at least one strictly excessive vertex to be individually possible, and takes the smaller of their single-row total caps. Thus the filters need no simultaneous feasibility inference. The final step requires at least one side capable of total mass strictly greater than 27/10.
+
+| Opposite marks | Initial | Fails outgoing row excess | Fails large total | Surviving extensions | Eligible large-side choices |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 | 140,360 | 79,058 | 19,514 | 41,788 | 45,298 |
+| 5 | 85,320 | 59,326 | 9,896 | 16,098 | 16,808 |
+
+Run `node verify_five_six_frontier.mjs 4` and `node verify_five_six_frontier.mjs 5`. Each outputs one ordered class table, recorded unchanged in the two JSON receipts. Optional start and end arguments select a half-open range of core indices. The 57,886 surviving extensions require further work.

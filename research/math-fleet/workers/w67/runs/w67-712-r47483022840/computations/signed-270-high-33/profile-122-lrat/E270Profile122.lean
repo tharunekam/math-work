@@ -9,7 +9,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 def clauseOfDIMACS (row : Array Int) : Std.Sat.CNF.Clause Nat :=
-  row.foldl (fun c x => c.add (x.natAbs - 1) (decide (0 < x))) Std.Sat.CNF.Clause.empty
+  row.toList.map fun x => (x.natAbs - 1, decide (0 < x))
 
 def cnfOfDIMACS (rows : Array (Array Int)) : Std.Sat.CNF Nat :=
   ⟨rows.map clauseOfDIMACS⟩
@@ -778,12 +778,21 @@ theorem original_core_unsat : (core.relabel originalVariable).Unsat :=
   Std.Sat.CNF.unsat_relabel originalVariable core_unsat
 
 theorem unsat_of_contains_core (full : Std.Sat.CNF Nat)
-    (contains : ∀ c, c ∈ core.relabel originalVariable → c ∈ full) : full.Unsat := by
-  apply Std.Sat.CNF.unsat_iff_not_sat.mpr
-  intro a hs
-  apply Std.Sat.CNF.unsat_iff_not_sat.mp original_core_unsat a
-  apply Std.Sat.CNF.sat_iff_all_mem_sat.mpr
-  intro c hc
-  exact Std.Sat.CNF.sat_iff_all_mem_sat.mp hs c (contains c hc)
+    (contains : ∀ i (hi : i < (core.relabel originalVariable).clauses.size),
+      ∃ j (hj : j < full.clauses.size),
+        full.clauses[j] = (core.relabel originalVariable).clauses[i]) : full.Unsat := by
+  intro a
+  cases hf : full.eval a with
+  | false => rfl
+  | true =>
+    change full.clauses.all (fun c => c.eval a) = true at hf
+    have hc : (core.relabel originalVariable).eval a = true := by
+      apply Array.all_eq_true.mpr
+      intro i hi
+      obtain ⟨j, hj, eq⟩ := contains i hi
+      rw [← eq]
+      exact (Array.all_eq_true.mp hf) j hj
+    rw [original_core_unsat a] at hc
+    contradiction
 
 end Erdos712.E270Profile122
