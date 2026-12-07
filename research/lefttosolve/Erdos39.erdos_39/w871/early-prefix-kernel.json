@@ -1,0 +1,60 @@
+{
+  "scope": "The actual 42 rows at scales 0 through 41, strict recovery of scale and positive-gap endpoints, and a concrete complete list of exactly 716791 forbidden gaps. Every forbidden gap lies in [1,4918589].",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source": "EarlyPrefix.lean",
+  "source_sha256": "77aa311b680fadb7d6d426a7db744f4ba3164790de0853cfc4fbe0d7d35eca7a",
+  "compiled_olean_sha256": "ef4e32656f245215a4afddaae490a10eb8f2caf4080dfec31069754f9c208207",
+  "environment": {
+    "LEAN_PATH": ".:new-kernel"
+  },
+  "dependencies": [
+    {
+      "source": "SeedFinite.lean",
+      "source_sha256": "61a9a1101ffb06b95d26749c11d0384a2c199ef22654ea8c336f458b2859997b"
+    },
+    {
+      "source": "new-kernel/OrdinaryFamily.lean",
+      "source_sha256": "538041d1d3795008d42cf945ba45e53973703a81d5b02ca081128b2734bac0f1"
+    }
+  ],
+  "compile": {
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "EarlyPrefix.olean",
+      "EarlyPrefix.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "audit": {
+    "input": "prelude\nimport EarlyPrefix\n\n#print axioms Erdos39.EarlyPrefix.row_spec\n#print axioms Erdos39.EarlyPrefix.gap_unique\n#print axioms Erdos39.EarlyPrefix.forbidden_length\n#print axioms Erdos39.EarlyPrefix.forbidden_bounds\n#print axioms Erdos39.EarlyPrefix.forbidden_spec\n#eval (Erdos39.EarlyPrefix.forbidden.length,\n  Erdos39.EarlyPrefix.forbidden.foldl (fun h d => (h*65599+d)%1000000007) 0)\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "EarlyPrefixAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.EarlyPrefix.row_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.EarlyPrefix.gap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.EarlyPrefix.forbidden_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.EarlyPrefix.forbidden_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.EarlyPrefix.forbidden_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n(716791, 527336436)\n",
+    "stderr": ""
+  },
+  "integer_replay": {
+    "source": "review_bands.py",
+    "source_sha256": "55e74bfd31993295b3747383e0f86373546e841adadb83c2806bcc4ef14b30c4",
+    "rows": 42,
+    "physical_points": 3162,
+    "positive_gaps_tested": 716791,
+    "distinct_gaps": 716791,
+    "maximum_gap": 4918589,
+    "order_fingerprint": {
+      "recurrence": "h = (65599*h + d) % 1000000007, starting at zero",
+      "lean": 527336436,
+      "python": 527336436
+    }
+  }
+}

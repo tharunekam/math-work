@@ -8,6 +8,8 @@ A construction through scale 123 gives 124 compatible blocks and a single finite
 
 Lean constructs the 23 seed rows and all 19 ordinary-ruler rows through scale 41. For scales 42–71 it verifies the concrete cyclic ruler modulo 1,190,250,034,500,000 and recovers both indices from a positive difference, including across different arc origins. For scales 99–123 it constructs one joint allocation from any admissible pool. A positive gap identifies its terminal block and both chosen ranks. [Prefix proofs](prefix-proof-map.md) · [Terminal construction](TerminalChain.lean) · [Terminal uniqueness](TerminalFamily.lean)
 
+For the last 25 bands alone, [TerminalSidon.lean](TerminalSidon.lean) proves an unconditional finite Sidon set of exactly 741,998,380,483,317 elements. The same set contains the prescribed number of marks in every corresponding band, between $491\cdot 2^j$ inclusive and $491\cdot 2^{j+1}$ exclusive. All 27 earlier lifted rank lists at scales 72–98 also have their exact quotas and verified gap and span bounds. [Stationary rows](StationaryFamily.lean) · [Short windows](ShortWindowFamily.lean)
+
 The pinned kernel also verifies one unconditional infinite example. Its first $k$ marks all lie in $[1,k^3]$, giving at least $\lfloor X^{1/3}\rfloor$ marks through every positive integer $X$. Erdős 39 asks for one sequence reaching every exponent below $1/2$. That claim remains open. [Greedy construction](infinite-greedy.md) · [Kernel receipt](infinite-greedy-kernel.json)
 
 The earlier Mathlib-dependent assembly through scale 113 has a separate workflow. The checked core proofs and paper constructions at later scales are recorded below.

@@ -1,0 +1,31 @@
+{
+  "scope": "Native reimport and axiom audit for compiled research modules. Source and local object hashes bind this reimport to the local compilation artifacts.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "environment": {
+    "LEAN_PATH": ".:.."
+  },
+  "sources": {
+    "TerminalFamily.lean": "1f0f6675d3c09ba934821f8c7be5f9c30b5986ce8186bc52bf31e0a53870f53a",
+    "DyadicRowPlacement.lean": "e3f973065a7d7615e013e79ceb8440913980fbdcbc41292a21ecd07e430e7eee",
+    "TerminalRows.lean": "6cf2ce59d278f087d79b612a7efcfe6abed99cde14d0392ab55abcdd3379431e",
+    "FiniteRowsAssembly.lean": "36514211118ed2f3dc7d6e16ba9732fd7229a3178126a026c21b88e160bef400",
+    "TerminalSidon.lean": "a4ad4fedb7268d5a9aac70969531c193d94d958e16d141368da1d0ba6f76c44d"
+  },
+  "oleans": {
+    "TerminalFamily": "feac0f95b14cfb86ef110a4184fb5c7e2fa4f467eaf1130ee253420a0266002b",
+    "DyadicRowPlacement": "8d58fb97cee6850600f1f916e51a67e12545ec5a6a39c3c749ebb6e64e6fc255",
+    "TerminalRows": "fb08ac9455e1e727c1b120348513303029689249414c070c8dfc86ce9d7002a5",
+    "FiniteRowsAssembly": "f139e1bcb526a5ed1ade3c6da5f1c5f22162ee16888227810595713a2eb0b864",
+    "TerminalSidon": "523cb0c7de9aff40d9b1f0a9786e7fd1d2cb2083cff05ac63d70e75e0c027428"
+  },
+  "audit_source": "prelude\nimport TerminalFamily\nimport DyadicRowPlacement\nimport TerminalRows\nimport FiniteRowsAssembly\nimport TerminalSidon\n#print axioms Erdos39.TerminalFamily.exists_family\n#print axioms Erdos39.TerminalFamily.difference_unique\n#print axioms Erdos39.DyadicRowPlacement.row\n#print axioms Erdos39.TerminalRows.family\n#print axioms Erdos39.TerminalRows.exists_rows\n#print axioms Erdos39.FiniteRowsAssembly.assemble\n#print axioms Erdos39.TerminalSidon.exists_sidon_in_bands\n",
+  "argv": [
+    "lean",
+    "-DwarningAsError=true",
+    "TerminalBoundedAudit.lean"
+  ],
+  "exit_code": 0,
+  "stdout": "'Erdos39.TerminalFamily.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TerminalFamily.difference_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.DyadicRowPlacement.row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TerminalRows.family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TerminalRows.exists_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.FiniteRowsAssembly.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TerminalSidon.exists_sidon_in_bands' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}
