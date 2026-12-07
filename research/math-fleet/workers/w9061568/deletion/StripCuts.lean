@@ -84,7 +84,7 @@ theorem exists_cut_of_gap_sum (F : Finset Ranks) {m : ℕ} (hmpos : 0 < m)
     (∑ q ∈ F, gapProduct q) = ∑ v ∈ cutCube m, (captured F v).card :=
       sum_captured_eq_gap_products F hm
     _ ≤ ∑ _v ∈ cutCube m, (captured F u).card := Finset.sum_le_sum hmax
-    _ = m ^ 3 * (captured F u).card := by simp [cutCube_card, Nat.nsmul_eq_mul]
+    _ = m ^ 3 * (captured F u).card := by simp [cutCube_card]
 
 /-- Three ordered cuts exist when every quadruple has three positive gaps at least h. -/
 theorem exists_ordered_cut_of_min_gap {F : Finset Ranks} {m h : ℕ}
@@ -98,7 +98,7 @@ theorem exists_ordered_cut_of_min_gap {F : Finset Ranks} {m h : ℕ}
   have hscore : F.card * h ^ 3 ≤ m ^ 3 * (captured F u).card := by
     apply le_trans _ htotal
     calc
-      F.card * h ^ 3 = ∑ _q ∈ F, h ^ 3 := by simp [Nat.nsmul_eq_mul]
+      F.card * h ^ 3 = ∑ _q ∈ F, h ^ 3 := by simp
       _ ≤ ∑ q ∈ F, gapProduct q := by
         apply Finset.sum_le_sum
         intro q hq
@@ -115,5 +115,106 @@ theorem exists_ordered_cut_of_min_gap {F : Finset Ranks} {m h : ℕ}
   obtain ⟨q, hq⟩ := Finset.card_pos.mp hpositive
   have hmem : u ∈ cutBox q := (Finset.mem_filter.mp hq).2
   exact ⟨u, hu, cutBox_strict_order hmem, hscore⟩
+
+/-- Membership in the four ordered ranks of a support. -/
+def onRanks (q : Ranks) (i : ℕ) : Prop :=
+  i = q.first ∨ i = q.second ∨ i = q.third ∨ i = q.fourth
+
+/-- The hypothesis supplied by geometric supports: two positions determine at most one support. -/
+def pairUnique (F : Finset Ranks) : Prop :=
+  ∀ q ∈ F, ∀ r ∈ F, ∀ i j : ℕ, i < j →
+    onRanks q i → onRanks q j → onRanks r i → onRanks r j → q = r
+
+abbrev wide (h : ℕ) (q : Ranks) : Prop :=
+  h < q.second - q.first ∧ h < q.third - q.second ∧ h < q.fourth - q.third
+
+/-- The first short consecutive pair when one exists. -/
+def shortPair (h : ℕ) (q : Ranks) : ℕ × ℕ :=
+  if q.second - q.first ≤ h then (q.first, q.second)
+  else if q.third - q.second ≤ h then (q.second, q.third)
+  else (q.third, q.fourth)
+
+theorem shortPair_spec {q : Ranks} {h : ℕ} (hs : ¬ wide h q) :
+    onRanks q (shortPair h q).1 ∧ onRanks q (shortPair h q).2 ∧
+    (shortPair h q).1 < (shortPair h q).2 ∧ (shortPair h q).2 ≤ q.fourth ∧
+    (shortPair h q).2 - (shortPair h q).1 ≤ h := by
+  have h₂ := q.second_lt_third
+  have h₃ := q.third_lt_fourth
+  by_cases h₁₂ : q.second - q.first ≤ h
+  · simp only [shortPair, if_pos h₁₂]
+    exact ⟨Or.inl rfl, Or.inr (Or.inl rfl), q.first_lt_second, by omega, h₁₂⟩
+  · by_cases h₂₃ : q.third - q.second ≤ h
+    · simp only [shortPair, if_neg h₁₂, if_pos h₂₃]
+      exact ⟨Or.inr (Or.inl rfl), Or.inr (Or.inr (Or.inl rfl)), h₂, h₃.le, h₂₃⟩
+    · have h₃₄ : q.fourth - q.third ≤ h := by
+        by_contra hn
+        exact hs ⟨by omega, by omega, by omega⟩
+      simp only [shortPair, if_neg h₁₂, if_neg h₂₃]
+      exact ⟨Or.inr (Or.inr (Or.inl rfl)), Or.inr (Or.inr (Or.inr rfl)), h₃, le_rfl, h₃₄⟩
+
+/-- A short quadruple is charged by its starting position and its positive offset minus one. -/
+theorem short_gap_card_le (F : Finset Ranks) {m h : ℕ}
+    (hm : ∀ q ∈ F, q.fourth ≤ m) (huniq : pairUnique F) :
+    (F.filter (fun q => ¬ wide h q)).card ≤ m * h := by
+  let B := F.filter (fun q => ¬ wide h q)
+  let key := fun q : Ranks =>
+    ((shortPair h q).1, (shortPair h q).2 - (shortPair h q).1 - 1)
+  have hb : ∀ q ∈ B, q ∈ F ∧ ¬ wide h q := by
+    intro q hq
+    exact Finset.mem_filter.mp hq
+  have bound : B.card ≤ (range m ×ˢ range h).card := by
+    apply Finset.card_le_card_of_injOn key
+    · intro q hq
+      obtain ⟨hqF, hqn⟩ := hb q hq
+      obtain ⟨_, _, hlt, htop, hgap⟩ := shortPair_spec hqn
+      have hqm := hm q hqF
+      change ((shortPair h q).1, (shortPair h q).2 - (shortPair h q).1 - 1) ∈
+        range m ×ˢ range h
+      simp only [Finset.mem_product, Finset.mem_range]
+      omega
+    · intro q hq r hr heq
+      obtain ⟨hqF, hqn⟩ := hb q hq
+      obtain ⟨hrF, hrn⟩ := hb r hr
+      obtain ⟨hqi, hqj, hqlt, _, _⟩ := shortPair_spec hqn
+      obtain ⟨hri, hrj, hrlt, _, _⟩ := shortPair_spec hrn
+      have hi : (shortPair h q).1 = (shortPair h r).1 := congrArg Prod.fst heq
+      have hd : (shortPair h q).2 - (shortPair h q).1 - 1 =
+          (shortPair h r).2 - (shortPair h r).1 - 1 := congrArg Prod.snd heq
+      have hj : (shortPair h q).2 = (shortPair h r).2 := by omega
+      exact huniq q hqF r hrF _ _ hqlt hqi hqj (hi.symm ▸ hri) (hj.symm ▸ hrj)
+  simpa [B, Finset.card_product] using bound
+
+/-- For the full pair-unique family, remove at most m*h short supports and capture the rest
+according to the three gap lengths. The score uses all supports captured by the chosen cuts. -/
+theorem exists_ordered_cut_of_pair_unique (F : Finset Ranks) {m h : ℕ}
+    (hmpos : 0 < m) (hm : ∀ q ∈ F, q.fourth ≤ m) (huniq : pairUnique F)
+    (hmany : m * h < F.card) :
+    ∃ u ∈ cutCube m, (u.1 < u.2.1 ∧ u.2.1 < u.2.2) ∧
+      (F.card - m * h) * (h + 1) ^ 3 ≤ m ^ 3 * (captured F u).card := by
+  let G := F.filter (wide h)
+  have hbad := short_gap_card_le (h := h) F hm huniq
+  have hpart := Finset.card_filter_add_card_filter_not (s := F) (wide h)
+  have hsize : F.card - m * h ≤ G.card := by
+    change F.card - m * h ≤ (F.filter (wide h)).card
+    omega
+  have hG : G.Nonempty := Finset.card_pos.mp (by omega)
+  have hsub : G ⊆ F := Finset.filter_subset _ _
+  have hg : ∀ q ∈ G, h + 1 ≤ q.second - q.first ∧ h + 1 ≤ q.third - q.second ∧
+      h + 1 ≤ q.fourth - q.third := by
+    intro q hq
+    exact (Finset.mem_filter.mp hq).2
+  obtain ⟨u, hu, huord, hscore⟩ :=
+    exists_ordered_cut_of_min_gap hG hmpos (Nat.zero_lt_succ h)
+      (fun q hq => hm q (hsub hq)) hg
+  have hcap : captured G u ⊆ captured F u := by
+    intro q hq
+    obtain ⟨hqG, hbox⟩ := Finset.mem_filter.mp hq
+    exact Finset.mem_filter.mpr ⟨hsub hqG, hbox⟩
+  refine ⟨u, hu, huord, ?_⟩
+  calc
+    (F.card - m * h) * (h + 1) ^ 3 ≤ G.card * (h + 1) ^ 3 :=
+      Nat.mul_le_mul_right _ hsize
+    _ ≤ m ^ 3 * (captured G u).card := hscore
+    _ ≤ m ^ 3 * (captured F u).card := Nat.mul_le_mul_left _ (Finset.card_le_card hcap)
 
 end FourPointLines.StripCuts
