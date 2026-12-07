@@ -5,7 +5,7 @@ namespace E138Regularity.Higher
 open Finset
 open scoped BigOperators
 
-private theorem bigHarmonic (f:ℕ→ℝ) {Q R:ℕ} (qpos:2≤Q) (rpos:1≤R)
+theorem positive_harmonic_of_recurrence_failure (f:ℕ→ℝ) {Q R:ℕ} (qpos:2≤Q) (rpos:1≤R)
     (haway:∀ r,1≤r→r≤R→(Q:ℝ)⁻¹≤|f r-(round (f r):ℝ)|) :
     ∃ h ∈ Icc 1 (Q^2-1), (R:ℝ)/(4*(Q^2:ℕ))≤
       ‖∑ r ∈ Icc 1 R, recurPhase ((h:ℝ)*f r)‖ := by
@@ -102,7 +102,7 @@ private theorem bigHarmonic (f:ℕ→ℝ) {Q R:ℕ} (qpos:2≤Q) (rpos:1≤R)
     linarith only [hsum_ub, hsum_id, hneg_bound, hRH_pos]
   exact hexists_h
 
-private theorem linearSum (t c:ℝ) (M:ℕ) :
+theorem norm_linear_phase_translated_Icc (t c:ℝ) (M:ℕ) :
     ‖∑ n ∈ Icc 1 M, recurPhase ((n:ℝ)*t+c)‖=
       ‖∑ n ∈ range M, recurPhase ((n:ℝ)*t)‖ := by
   have eq:∑ n ∈ Icc 1 M, recurPhase ((n:ℝ)*t+c)=
@@ -139,7 +139,7 @@ private theorem twiceDifferencedCubic (α:ℝ) (h d e M:ℕ) :
     push_cast
     ring
   simp_rw [eq]
-  exact linearSum t c M
+  exact norm_linear_phase_translated_Icc t c M
 
 /-- A completely explicit polynomial recurrence for scalar cubic monomials.
 The two derivative steps use the interval supports without wrapping endpoints. -/
@@ -194,7 +194,7 @@ theorem cubic_recurrence_bounded (α:ℝ) (Q:ℕ) (q1:1≤Q) :
          _=R:=by dsimp [R];ring
   by_contra no
   push Not at no
-  obtain ⟨h,hh,hlarge⟩:=bigHarmonic (fun n=>α*(n:ℝ)^3) hQ rp
+  obtain ⟨h,hh,hlarge⟩:=positive_harmonic_of_recurrence_failure (fun n=>α*(n:ℝ)^3) hQ rp
     (fun r lo hi=>(no r (round (α*(r:ℝ)^3)) lo (hi.trans rcap)).le)
   have fh:(R:ℝ)/(A:ℝ)≤‖∑ n ∈ Icc 1 R, recurPhase ((h:ℝ)*(α*(n:ℝ)^3))‖ := by
     simpa only [A,H,Nat.cast_mul,Nat.cast_ofNat] using hlarge
