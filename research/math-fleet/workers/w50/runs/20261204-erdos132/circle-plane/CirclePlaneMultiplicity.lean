@@ -2,7 +2,7 @@ import CirclePhysicalChords
 import RegularRingCoordinates
 
 namespace Erdos132.CircleDifferences
-open Finset
+open Finset Metric
 open Erdos132.CircleIncidence (Plane)
 open Erdos132.RegularRingCoordinates (chart)
 open OMA.S_erdos_132 (pairMultiplicity)
