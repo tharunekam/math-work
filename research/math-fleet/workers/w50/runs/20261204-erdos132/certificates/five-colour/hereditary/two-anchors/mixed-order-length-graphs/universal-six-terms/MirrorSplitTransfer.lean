@@ -1,4 +1,5 @@
 import MirrorSieve
+import CyclotomicIntegralTransfer
 import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.Data.ZMod.Basic
@@ -39,17 +40,7 @@ theorem primitive {r : Row} (hr : r ∈ rows) (hn : 0<r.n) :
     simpa [ZMod.val_natCast, Nat.mod_eq_of_lt (Nat.mod_lt _ hp.pos),
       ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt hp.one_lt, power] using val
 
-/-- Transfer of an integer-polynomial zero by divisibility by Φ_n over ℤ. -/
-theorem transfer {K F : Type*} [Field K] [CharZero K] [Field F] {n : ℕ}
-    (hn : 0<n) {z : K} {g : F} (hz : IsPrimitiveRoot z n) (hg : IsPrimitiveRoot g n)
-    (P : ℤ[X]) (zero : aeval z P = 0) : aeval g P = 0 := by
-  have div : cyclotomic n ℤ ∣ P := by
-    rw [cyclotomic_eq_minpoly hz hn]
-    exact minpoly.isIntegrallyClosed_dvd (hz.isIntegral hn) zero
-  obtain ⟨Q,hQ⟩ := div
-  have root : aeval g (cyclotomic n ℤ) = 0 := by
-    simpa [aeval_def, eval₂_eq_eval_map,IsRoot.def] using hg.isRoot_cyclotomic hn
-  rw [hQ,map_mul,root,zero_mul]
+export Erdos132.CyclotomicIntegralTransfer (transfer)
 
 def poly (n a : ℕ) (bar : Bool) : ℤ[X] :=
   X ^ exponent n a bar + X ^ exponent n (3*a) bar -
@@ -133,6 +124,6 @@ theorem seven_of_equation {K : Type*} [Field K] [CharZero K] {r : Row}
 end Erdos132.MirrorSieve
 
 #print axioms Erdos132.MirrorSieve.primitive
-#print axioms Erdos132.MirrorSieve.transfer
+#print axioms Erdos132.CyclotomicIntegralTransfer.transfer
 #print axioms Erdos132.MirrorSieve.torsion_equation
 #print axioms Erdos132.MirrorSieve.seven_of_equation

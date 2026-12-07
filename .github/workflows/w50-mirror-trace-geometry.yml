@@ -10,6 +10,7 @@ on:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThirtyDirections.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/TriangleTrace.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/MirrorSplitTransfer.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/CyclotomicIntegralTransfer.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/MirrorSectorBounds.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/WeightedTraceSound.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/TraceCharacters.lean'
@@ -69,9 +70,9 @@ jobs:
           export LEAN_PATH="$PWD:${LEAN_PATH:-}"
           node mirror-weighted-trace.mjs | tee replay.json
           lean --version | tee version.txt
-          sha256sum AbsoluteStar.lean MirrorSieve.lean MirrorSectors.lean WeightedTrace.lean ThirtyDirections.lean TriangleTrace.lean MirrorSplitTransfer.lean MirrorSectorBounds.lean WeightedTraceSound.lean TraceCharacters.lean CyclotomicTracePhysical.lean TraceCases.lean | tee source-sha256.txt
+          sha256sum AbsoluteStar.lean MirrorSieve.lean MirrorSectors.lean WeightedTrace.lean ThirtyDirections.lean TriangleTrace.lean CyclotomicIntegralTransfer.lean MirrorSplitTransfer.lean MirrorSectorBounds.lean WeightedTraceSound.lean TraceCharacters.lean CyclotomicTracePhysical.lean TraceCases.lean | tee source-sha256.txt
           : > kernel.log
-          for m in AbsoluteStar MirrorSieve MirrorSectors WeightedTrace ThirtyDirections TriangleTrace MirrorSplitTransfer MirrorSectorBounds WeightedTraceSound TraceCharacters CyclotomicTracePhysical TraceCases; do
+          for m in AbsoluteStar MirrorSieve MirrorSectors WeightedTrace ThirtyDirections TriangleTrace CyclotomicIntegralTransfer MirrorSplitTransfer MirrorSectorBounds WeightedTraceSound TraceCharacters CyclotomicTracePhysical TraceCases; do
             lean -j1 -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { cat "$m.log" | tee -a kernel.log; exit 1; }
             cat "$m.log" | tee -a kernel.log
           done
