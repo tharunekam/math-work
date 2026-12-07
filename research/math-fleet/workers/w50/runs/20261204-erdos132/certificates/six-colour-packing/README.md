@@ -1,0 +1,7 @@
+# Six-colour evaluation points
+
+The weights in `weights.json` give distinct additive exponents to the 56 homogeneous cubic, 126 quartic and 252 quintic monomials in six variables. The maximum exponents are respectively 135, 400 and 1,000. The zero weight normalizes the first variable to one. Homogenizing again with that variable identifies degree-at-most-d monomials in the other five variables with the original degree-d monomials.
+
+For each certificate, let M be the sum of the two coefficient bounds. The product term contributes the absolute scale times the product of the factor coefficient norms. Each mixed Gram determinant contributes at most 162 times the coefficient norm of its weight, by six triple products of linear entries with coefficient norm at most three. Set the integer digit base to 2 raised to the bit length of M. It is strictly larger than the absolute value of every coefficient of the residual polynomial. At the point whose coordinates are powers of this base with the indicated weights, exact vanishing implies zero in every coefficient position by successive reduction modulo the base. The distinct exponent sums then imply that the residual polynomial is identically zero.
+
+The primary signed-certificate data are from Alon Amit and Claude, *The largest planar seven-distance sets*, release `g7-certificates-v1` of `alonamit1729/planar-distance-sets`. The separate stock Lean transfer and full coefficientwise GMP replay have distinct receipts. The checker validates the SHA-256 of both the original bank and its exact-six-colour substream.
