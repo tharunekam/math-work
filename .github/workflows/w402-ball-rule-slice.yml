@@ -1,11 +1,11 @@
-name: Check the original radius-four graph rules and 64 concrete resolution inferences
+name: Verify the repaired radius-four model and both complete resolution refutations
 on:
   push:
     branches: [research/math-fleet/w402]
     paths:
       - '.github/workflows/w402-ball-rule-slice.yml'
-      - 'research/math-fleet/workers/w402/local-balls/sat/stage_slice.py'
-      - 'research/math-fleet/workers/w402/local-balls/sat/BallRows.lean'
+      - 'research/math-fleet/workers/w402/local-balls/sat/BallModel.lean'
+      - 'research/math-fleet/workers/w402/local-balls/sat/check_kernel.py'
 permissions:
   contents: read
 jobs:
@@ -38,14 +38,13 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           rm "$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
-      - name: Compile the finite graph interface and two nontrivial inference bands
+      - name: Compile the repaired Boolean graph model and all original inference bands
         run: |
           set -eu
-          python3 research/math-fleet/workers/w402/local-balls/sat/stage_slice.py stage
-          python3 stage/local-balls/verify_modules.py "$(command -v lean)" graph-receipts
+          python3 research/math-fleet/workers/w402/local-balls/sat/check_kernel.py graph-receipts
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w402-ball-rules-${{ github.sha }}
+          name: w402-ball-rules-full-${{ github.sha }}
           path: graph-receipts/
           if-no-files-found: warn

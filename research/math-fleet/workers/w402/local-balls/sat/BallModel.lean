@@ -91,6 +91,7 @@ theorem rule_sound {triangle : Bool} {value : Nat → Bool} (model : LocalModel 
     | false =>
       have fixed : stem triangle p = true := by simpa only [h, Bool.false_or] using allowed
       simp only [edgeAt,h,Bool.false_eq_true,if_false,fixed] at missing
+      cases missing
     | true =>
       refine ⟨negative p, List.mem_map.mpr ⟨p,List.mem_filter.mpr ⟨hp,h⟩,rfl⟩,?_⟩
       change value (edgeId p.1 p.2) = false

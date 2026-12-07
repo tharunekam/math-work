@@ -1,0 +1,21 @@
+BallModel.lean:91:12: error: unsolved goals
+case ring.false
+triangle : Bool
+value : Nat → Bool
+model : LocalModel triangle value
+vs : List Nat
+valid : Rule.valid triangle (Rule.ring vs) = true
+pre : (decide ((vs.length = 4 ∨ vs.length = 8) ∧ vs.Nodup) && vs.all fun x => decide (x < 10)) = true
+possible : ((ringEdges vs).all fun pair => internal pair || stem triangle pair) = true
+prop : decide ((vs.length = 4 ∨ vs.length = 8) ∧ vs.Nodup) = true
+bounded : (vs.all fun x => decide (x < 10)) = true
+length : vs.length = 4 ∨ vs.length = 8
+distinct : vs.Nodup
+p : Nat × Nat
+hp : p ∈ ringEdges vs
+allowed : (internal p || stem triangle p) = true
+h : internal p = false
+fixed : stem triangle p = true
+missing : true = false
+⊢ Satisfied value (Rule.ring vs).clause
+'W402.BallModel.rule_sound' depends on axioms: [propext, sorryAx, Quot.sound]
