@@ -1,0 +1,67 @@
+{
+  "scope": {
+    "specimen": 323,
+    "marks_and_rows": [
+      [
+        19,
+        425
+      ],
+      [
+        33,
+        870
+      ]
+    ]
+  },
+  "initial": {
+    "physical_flags_sha256": "6118b3248ead3ff9804931b764cefa738409f2d417ba3339c8508da0816971ea",
+    "frozen_class_ids_sha256": "ddfe403b4d391148c762bff80bbf104763f29bb373b1ca7c0f6cd0f404781a93",
+    "native_bank_sha256": "1d3051bff86a057d68b3fc561c6115905b9fc2115d6d1ce052eed967df4fa5f5",
+    "independent_fixed_point_source": "4ff4250bd0fadbf5cde891ec3fc0b63c25c6e1f2",
+    "physical_replay": "b6213a1107176fb7a4388e38c6ceb1307f2358ed",
+    "signed_saturated_sha256": "327b718a9e7428017b2710fdb657c01b27fae2b1a7f2219af49884c819480a64",
+    "signed_positive": 18885
+  },
+  "first_geometric_step": {
+    "required": 167,
+    "four_shared": 167,
+    "three_shared_known_noncollinear": 0,
+    "relations_with_new_positives": 3,
+    "relations_with_new_exteriors": 167,
+    "sum_individual_interior_transfers": 27,
+    "sum_individual_exterior_transfers": 19186,
+    "maximum_individual_inside": 9,
+    "maximum_individual_outside": 656,
+    "largest_forced_union": 14
+  },
+  "component_projection": {
+    "first_saturated_sha256": "327b718a9e7428017b2710fdb657c01b27fae2b1a7f2219af49884c819480a64",
+    "maximum_normalized_plane_size": 14,
+    "new_distinct_positive_cells_from_geometric_component_transfers": 15,
+    "new_distinct_exterior_cells_from_geometric_component_transfers": 10193,
+    "components_with_opposite_truths": 0,
+    "components_exceeding_27": 0
+  },
+  "joint_saturation": {
+    "extra_class_unions": 128639,
+    "extra_positive": 91,
+    "extra_exterior": 46567,
+    "positive": 18976,
+    "reverse_waves": 4,
+    "ledger_sha256": "aa1d2f0eac5cf3065dc675bcfaa1df4958b3a40708e90e584c1f9fc9d797375b"
+  },
+  "next_fresh_anchor_test": {
+    "triangle_entries": 196383,
+    "lookups": 31757,
+    "matching_origins": 386512,
+    "plane_equations": 206,
+    "direct_conflicts": 0
+  },
+  "status": "conditional partial geometry; ambient existence unknown",
+  "commands": [
+    "cc -O2 verify-plane-equations.c -o all-pair-plane-equations",
+    "cc -O2 signed-after-equations.c -o signed-after-pair-equations",
+    "./all-pair-plane-equations 425 870 independent-425-870.ledger round1.txt",
+    "./signed-after-pair-equations 425 870 glued-425-870.ledger independent-425-870.ledger round1.txt",
+    "python3 alternate-closures.py 425 870 independent-425-870.ledger round1.txt"
+  ]
+}
