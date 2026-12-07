@@ -16,6 +16,14 @@ def redCorrelation (δ : ℝ) (F : A → Fin k → ℝ) (i : Fin k) (a : A) : �
 def blueCorrelation (δ : ℝ) (F : A → Fin k → ℝ) (i : Fin k) (a : A) : ℝ :=
   F a i * ∏ j ∈ univ.erase i, if j < i then (1 - δ) - F a j else 1 - δ
 
+/-- Both signs of the ordinary telescope have correlation factors bounded by one. -/
+theorem ordinary_factor_bounds (δ : ℝ) (F : Fin k → ℝ)
+    (hδ : 0 ≤ δ ∧ δ ≤ 1) (hF : ∀ j, 0 ≤ δ + F j ∧ δ + F j ≤ 1) (i j : Fin k) :
+    |if j < i then δ + F j else δ| ≤ 1 ∧
+      |if j < i then (1 - δ) - F j else 1 - δ| ≤ 1 := by
+  split_ifs <;> constructor <;> rw [abs_le] <;> constructor <;>
+    linarith [(hF j).1, (hF j).2, hδ.1, hδ.2]
+
 /-- The odd-length correlation, omitting `m` and centring at `i`. -/
 def oddCorrelation (δ : ℝ) (F : A → Fin k → ℝ) (m i : Fin k) (a : A) : ℝ :=
   F a i * ∏ j ∈ (univ.erase i).erase m, oddFactor δ (F a) m i j
@@ -26,8 +34,9 @@ theorem ordinary_correlation_identity (L : (A → ℝ) →ₗ[ℝ] ℝ) (δ : �
   have h : (fun a => colourCount δ (F a) - (δ ^ k + (1 - δ) ^ k)) =
       (∑ i, redCorrelation δ F i) - ∑ i, blueCorrelation δ F i := by
     funext a
-    simp only [Pi.sub_apply, Finset.sum_apply, ordinary_telescope, redCorrelation,
-      blueCorrelation, neg_mul, Finset.sum_neg_distrib, sub_eq_add_neg]
+    rw [ordinary_telescope δ (F a)]
+    simp only [Pi.sub_apply, Finset.sum_apply, redCorrelation, blueCorrelation,
+      neg_mul, Finset.sum_neg_distrib, sub_eq_add_neg]
   rw [h, map_sub, map_sum, map_sum]
 
 theorem odd_correlation_identity (hk : Odd k) (L : (A → ℝ) →ₗ[ℝ] ℝ)
@@ -40,6 +49,18 @@ theorem odd_correlation_identity (hk : Odd k) (L : (A → ℝ) →ₗ[ℝ] ℝ)
     simp only [Pi.neg_apply, Finset.sum_apply, odd_telescope hk, oddCorrelation,
       neg_mul, Finset.sum_neg_distrib]
   simp only [h, map_neg, map_sum]
+
+/-- Extract the constant baseline using the mass of the functional. -/
+theorem centered_mean (L : (A → ℝ) →ₗ[ℝ] ℝ) (δ : ℝ) (F : A → Fin k → ℝ) :
+    L (fun a => colourCount δ (F a) - (δ ^ k + (1 - δ) ^ k)) =
+      L (fun a => colourCount δ (F a)) - (δ ^ k + (1 - δ) ^ k) * L (fun _ => 1) := by
+  have h (t : ℝ) : L (fun _ => t) = t * L (fun _ => 1) := by
+    have hc : (fun _ : A => t) = t • (fun _ : A => (1 : ℝ)) := by
+      funext a
+      simp [smul_eq_mul]
+    rw [hc, map_smul, smul_eq_mul]
+  change L ((fun a => colourCount δ (F a)) - (fun _ => δ ^ k + (1 - δ) ^ k)) = _
+  rw [map_sub, h]
 
 private theorem uniform_sum_bound {I : Type*} (s : Finset I) (u : I → ℝ) (C : ℝ)
     (hu : ∀ i ∈ s, |u i| ≤ C) : |∑ i ∈ s, u i| ≤ (s.card : ℝ) * C := by

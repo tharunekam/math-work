@@ -7,7 +7,7 @@ open Finset OMA.E138Counting
 
 noncomputable section
 
-variable {P : ℕ} [NeZero P]
+variable {P : ℕ}
 
 /-- The natural initial interval `[0,n)` as distinct residues when `n ≤ P`. -/
 def intervalEmbedding {n : ℕ} (hn : n ≤ P) : Fin n ↪ ZMod P where
@@ -33,6 +33,8 @@ theorem difference_eq_pairs (n : ℕ) (hn : n ≤ P) (x : ZMod P) :
   rw [Finset.sum_comm]
   rfl
 
+variable [NeZero P]
+
 theorem triangle_eq_difference (n : ℕ) (hn : n ≤ P) (x : ZMod P) :
     triangle n x = (n : ℝ)⁻¹ * differenceCount (intervalSet n hn) n x := by
   rw [difference_eq_pairs, triangle]
@@ -55,12 +57,12 @@ theorem windowEnergy_sum (n : ℕ) (hn : n ≤ P) (npos : 0 < n) :
   exact div_self (by positivity)
 
 theorem triangle_synthesis (n : ℕ) (hn : n ≤ P) (npos : 0 < n) (x : ZMod P) :
-    ∑ ξ : ZMod P, (windowEnergy n hn ξ : ℂ) * ZMod.stdAddChar ((x - n) * ξ) = (triangle n x : ℂ) := by
+    ∑ ξ : ZMod P, (windowEnergy n hn ξ : ℂ) * ZMod.stdAddChar ((x - (n : ZMod P)) * ξ) = (triangle n x : ℂ) := by
   have hp : (P : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne P
   have hnn : (n : ℂ) ≠ 0 := by exact_mod_cast npos.ne'
   calc
     _ = ((P : ℂ) * n)⁻¹ * ∑ ξ : ZMod P,
-          (spectralEnergy (intervalSet n hn) ξ : ℂ) * ZMod.stdAddChar ((x - n) * ξ) := by
+          (spectralEnergy (intervalSet n hn) ξ : ℂ) * ZMod.stdAddChar ((x - (n : ZMod P)) * ξ) := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro ξ _
@@ -95,12 +97,13 @@ theorem rectangle_synthesis (L H : ℕ) (hL : L ≤ P) (hH : H ≤ P)
     (triangle L x : ℂ) * (triangle H r : ℂ) =
       ∑ ξ : ZMod P, ∑ η : ZMod P, rectangleCoefficient L H hL hH ξ η * ZMod.stdAddChar (ξ * x + η * r) := by
   rw [← triangle_synthesis L hL lpos, ← triangle_synthesis H hH hpos]
-  simp only [Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_mul]
+  simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro ξ _
   apply Finset.sum_congr rfl
   intro η _
-  have phase : ZMod.stdAddChar ((x - L) * ξ) * ZMod.stdAddChar ((r - H) * η) =
+  have phase : ZMod.stdAddChar ((x - (L : ZMod P)) * ξ) * ZMod.stdAddChar ((r - (H : ZMod P)) * η) =
       ZMod.stdAddChar (-((L : ZMod P) * ξ + (H : ZMod P) * η)) * ZMod.stdAddChar (ξ * x + η * r) := by
     rw [← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul]
     congr 1
