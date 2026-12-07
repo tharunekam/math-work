@@ -1,0 +1,15 @@
+# Every rank-five section of weight 48 contains at least eleven shorts
+
+Let \(n\) be the number of shorts in this five-dimensional vector subspace. With \(a\) contained host planes and \(s\) secant line intersections, the [general incidence bound](RANK-FIVE-CAP-EXTENSION.md) gives
+\[
+ \binom n2\ \ge\ 6a+s\ \ge\ n+35+3a .
+\]
+Consequently \(n\ge10\). At equality \(n=10\), necessarily \(a=0\), \(s=45\) and all 45 cap pairs give distinct line intersections. Two different such lines cannot meet outside the short set, by uniqueness of the host at a nonshort axis. No four of the ten points are coplanar: their opposite secants would then intersect outside the cap. Thus any four of their representing columns are linearly independent.
+
+A ternary rank-five set of ten projective columns with this property extends to an eleven-set with the same property. We checked the short statement directly. The ten points span rank five because their 45 secants would otherwise require 100 distinct projective points in a space of at most 40. Normalize a basis among them to the five coordinate columns. Append other projective points in increasing order while excluding the projective spans of all triples of chosen points. Of the 576 resulting basis-normalized ten-sets, each has exactly one permissible additional point \(y\). This computation also follows from the established uniqueness of the ternary linear \([10,5,5]\) code up to monomial equivalence together with the shortened ternary Golay example. The local finite check avoids that classification dependency. [Checker](verify-rank-five-ten-extension.py) · [M. van Eupen, *Ternary Linear Codes*, table of ternary dimension-five codes](https://pure.tue.nl/ws/files/1447906/462074.pdf#page=67)
+
+The 55 secants of the extended eleven-set have disjoint ordinary interiors because any four points are independent. They consequently cover the entire 121-point projective space. The complement of the ten original points and their 45 secant interiors consists of \(y\) plus the two ordinary points on each of the ten secants through \(y\), for 21 points total.
+
+There are 52 host line intersections and 57 point intersections. The 45 secants contribute 90 short incidences. The remaining seven line intersections contribute at most seven and the 57 point intersections at most 57. These add up to the exact required \(n+3W=154\), so the seven lines must all be tangent and all point intersections must be short. Thus the seven tangents must partition the 21 remaining points in triples. At most one such tangent can contain \(y\), since \(y\) is nonshort and has host degree one. For another tangent \(L\), its three ordinary points would lie on three different rays \(yp,yq,yr\) of the star: meeting one ray twice would make \(L\) that very ray. The projective plane spanned by \(L\) and \(y\) would then contain \(y,p,q,r\), contradicting four-column independence. This rules out \(n=10\).
+
+The count, local classification and contradiction use only the stated regular ternary host hypotheses. A rank-five section of weight 48 may still have eleven or more shorts.
