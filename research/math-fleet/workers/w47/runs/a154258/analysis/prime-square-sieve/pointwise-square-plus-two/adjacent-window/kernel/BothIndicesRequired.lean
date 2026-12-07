@@ -2,6 +2,9 @@ import AdjacentCertificate
 
 namespace SunA154258.SquareCertificate
 
+set_option maxRecDepth 20000
+set_option maxHeartbeats 8000000
+
 private theorem ordinary_table :
     ∀ i : Fin 24, ¬ Nat.Prime (38810 - Nat.fastFib i.val) := by decide +kernel
 
