@@ -32,7 +32,8 @@ def main():
     work.mkdir()
     receipts.mkdir()
     m = json.loads((here / "manifest.json").read_bytes())
-    m.update(json.loads((here / "cases.json").read_bytes())[str(profile)])
+    case_file = "case13-for-composition.json" if profile == 13 else "cases.json"
+    m.update(json.loads((here / case_file).read_bytes())[str(profile)])
     foundation = m["foundation"]
     site = m["first_red"]
     prefix = f"P{site}Sparse"
@@ -102,6 +103,20 @@ def main():
     require((m["modules"] is None or len(plan["modules"]) == m["modules"]) and
             set(modules) == set(plan["modules"]) | {Path(f).stem for f in foundation} |
             {final_module}, "Unexpected generated module inventory")
+    if profile == 13:
+        with tarfile.open(watch / "profiles11-13-progress-0503.tar.gz") as checkpoint:
+            partial = json.load(checkpoint.extractfile("progress.json"))
+            prior = partial["plans"][plan_name]
+            require(prior["sha256"] == m["plan_sha256"] and len(prior["accepted"]) == 358
+                    and len(prior["pending"]) == 6, "Unexpected earlier first-red 82 checkpoint")
+            require(set(prior["accepted"]) | set(prior["pending"]) == set(plan["modules"]),
+                    "Incomplete original first-red 82 plan")
+            for name in prior["accepted"]:
+                data = checkpoint.extractfile(name + ".lean").read()
+                require(sha(data) == partial["sources"][name]["source_sha256"] and
+                        (work / (name + ".lean")).read_bytes() == data,
+                        "Regenerated source differs from checked first-red 82 node " + name)
+
     imports = {}
     for name, path in modules.items():
         imports[name] = set()

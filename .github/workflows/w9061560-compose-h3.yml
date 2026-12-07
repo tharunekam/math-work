@@ -1,0 +1,70 @@
+name: Compose all seven Green P110 H3 proofs with pinned Lean
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78/verified-four-artifacts.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compose:
+    name: Check the composed Green H3 endpoint
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    steps:
+      - name: Read exact original source packets and kernel scripts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78/
+            /research/math-fleet/workers/w9061560/native-kernel/window-profiles/
+            /research/math-fleet/workers/w9061560/partition/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H3.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned compiler
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib, pathlib, sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          if hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != expected:
+              raise SystemExit("Original installer differs")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+      - name: Bind accepted original artifacts and compile the H3 conclusion
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          directory=evidence/research/math-fleet/workers/w9061560/native-kernel/portable-first-red-78
+          python3 "$directory/compose_h3.py" compiled-h3 joined-h3 "$directory/verified-four-artifacts.json"
+      - name: Preserve the joined kernel result and the reconstructed first-red 82 sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-H3-composed-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            joined-h3/summary.json
+            joined-h3/new-checks
+            joined-h3/first-red82/*.json
+            joined-h3/first-red82/source
+          if-no-files-found: warn
+          retention-days: 30
