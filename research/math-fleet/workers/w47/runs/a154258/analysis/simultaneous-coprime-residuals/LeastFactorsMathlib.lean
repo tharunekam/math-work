@@ -48,7 +48,9 @@ theorem one_least_factor_ge_fifty_three {n B : Nat} (avoid : AvoidsWithin 14 n B
     ∃ h, AllowedIn n B h ∧ 53 ≤ (n-h).minFac := by
   obtain ⟨h,good,large⟩ := rough_residual avoid
   have size := good.2.2.1
-  exact ⟨h,good,large.trans_eq (leastDivisor_eq_minFac (by omega))⟩
+  refine ⟨h,good,?_⟩
+  rw [←leastDivisor_eq_minFac (show 1<n-h by omega)]
+  exact large
 
 #print axioms leastDivisor_eq_minFac
 #print axioms distinct_least_prime_factors

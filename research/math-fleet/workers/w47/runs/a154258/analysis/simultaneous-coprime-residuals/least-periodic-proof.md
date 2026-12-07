@@ -1,0 +1,7 @@
+# Periodic sharpness for fifteen least factors
+
+The pinned Lean kernel verified `LeastPeriodicLower.no_fifteen_on_progression` and its thirteen data, finite calculation and interpretation modules. On the exhibited progression every eligible odd residual from $h≤142131$ has a least prime factor in the fixed fourteen-element odd-prime palette. The proof works for every progression index and for unrestricted Fibonacci indices. It proves that even the weaker requirement of fifteen different least prime factors needs the shift cap 142132.
+
+The progression has the same initial residue as the 215-digit odd CRT example. Its step is the least common multiple of 1 through 521. This multiple preserves divisibility by every potential smaller factor, including composite trial divisors. A separate certificate for each palette prime $q$ establishes that any smaller divisor divides the corresponding least common multiple through $q-1$. The computed gcd with the initial residual is one, ruling out every smaller divisor along the full progression. Pigeonhole then excludes fifteen distinct least factors.
+
+`periodic-least-pinned.json` records each compiler command, source and interface SHA-256, stdout, timestamps and zero exit. The same receipt also records the exact failure of 53-roughness at input 54. The executable computations for the sharp upper bounds are under `../divisor-window-optima/`. The stock universal cutoff theorem states that tail avoidance as its explicit remaining premise.

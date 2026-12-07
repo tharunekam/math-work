@@ -33,7 +33,7 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
-          lake exe cache get Mathlib.Data.Nat.Prime.Defs
+          lake exe cache get Mathlib.Data.Nat.Prime.Defs Mathlib.Data.Nat.Fib.Basic
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export CATALOG="$GITHUB_WORKSPACE/source/research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals"
           git -C "$GITHUB_WORKSPACE/source" rev-parse HEAD
@@ -42,14 +42,18 @@ jobs:
           cd "$RUNNER_TEMP/kernel"
           export LEAN_PATH="$PWD:$LEAN_PATH"
           lean_binary=$(elan which lean)
-          for unit in CoreResidueCover CoreResidualArithmetic CoreCandidateCatalog CoreDirectCoprimeRows CorePigeon CoreSmallObstruction CoreDivisorAvoidance CoreBoundedSelectedFactors CoreLeastDivisors CoreSmallTrial CoreRough53 LeastAt1070 FourteenSharpLower LeastFactorsMathlib; do
+          for unit in CoreResidueCover CoreResidualArithmetic CoreCandidateCatalog CoreDirectCoprimeRows CorePigeon CoreSmallObstruction CoreDivisorAvoidance CoreBoundedSelectedFactors CoreLeastDivisors CoreSmallTrial CoreRough53 CoreRoughFinite LeastAt1070 FourteenSharpLower CoreFibBridge LeastFactorsMathlib; do
             cp "$CATALOG/$unit.lean" .
             python3 "$CATALOG/verify-one-pinned.py" "$PWD" "$unit" "$lean_binary"
           done
           python3 "$CATALOG/generate-least-factor-witnesses.py" "$PWD"
           python3 "$CATALOG/build-least-witnesses.py" "$PWD" "$CATALOG/verify-one-pinned.py" "$lean_binary"
-          cp "$CATALOG/LeastPeriodicLower.lean" .
-          python3 "$CATALOG/verify-one-pinned.py" "$PWD" LeastPeriodicLower "$lean_binary"
+          for unit in LeastPeriodicData LeastPeriodicStep LeastPeriodicSmooth LeastPeriodicRow0 LeastPeriodicRow3 LeastPeriodicRow6 LeastPeriodicRow9 LeastPeriodicRow12 LeastPeriodicRow15 LeastPeriodicRow18 LeastPeriodicRow21 LeastPeriodicRow24 LeastPeriodicFinite LeastPeriodicLower CanonicalLeastCutoff; do
+            cp "$CATALOG/$unit.lean" .
+            python3 "$CATALOG/verify-one-pinned.py" "$PWD" "$unit" "$lean_binary"
+          done
+          python3 "$CATALOG/generate-rough-witnesses.py" "$PWD"
+          python3 "$CATALOG/build-rough-witnesses.py" "$PWD" "$CATALOG/verify-one-pinned.py" "$lean_binary"
           LEAN_CHECK
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
