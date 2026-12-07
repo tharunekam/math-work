@@ -1,3 +1,4 @@
+import RedMask
 import FiveRejectionGeometry
 import AmalgamationTransport
 
@@ -72,6 +73,41 @@ theorem restricted_spoke {m n k code : Nat} {d : Colouring n k}
   obtain ⟨z,mem,eq⟩ := complete t anchored
   exact ⟨z,mem,fun i => (ht i).trans (congrArg e.colour (eq i).symm)⟩
 
+/-- After deleting exactly the spokes with the second exceptional colour,
+the full list of permitted four-colour rows applies in the original physical
+board, including arbitrary vertex and palette relabellings. -/
+theorem allowed_after_deleting_red {n : Nat} {d : Colouring n 5} (physical : Realizable d)
+    (s : Erdos132.RedMask.Chart) (j : Erdos132.Coverage.Catalogue.Id)
+    (cert : Erdos132.RedMask.Good s j)
+    (outer : Embedding (Erdos132.FiveColourRejection.board (s.frame.old+1) s.frame.word) d)
+    (v : Fin n) (fresh : ∀i,outer.site i≠v)
+    (nonred : ∀ a : Fin (s.frame.old+1), Erdos132.RedMask.outside s a.val=false →
+      label d (outer.site a) v≠outer.colour 4)
+    (allowed : List Nat)
+    (complete : AllowedSpokes (Erdos132.Coverage.Catalogue.sites j) (Erdos132.Coverage.Catalogue.codes j) allowed) :
+    ∃ z∈allowed, ∀ a : Fin (Erdos132.Coverage.Catalogue.sites j),
+      label d (outer.site (Erdos132.FiveColourRejection.token s.frame a.val)) v =
+        outer.colour (Erdos132.FiveColourRejection.hue s.frame (digit z a.val)) := by
+  obtain ⟨valid,_,_,allHues,mask⟩ := cert
+  let inner := Erdos132.FiveColourRejection.physicalEmbedding s.frame j valid
+  let e := outer.comp inner
+  let perm : Equiv.Perm (Fin 5) := Equiv.ofBijective outer.colour
+    ⟨outer.colour.injective,Finite.surjective_of_injective outer.colour.injective⟩
+  have usable (i : Fin (Erdos132.Coverage.Catalogue.sites j)) :
+      ∃c : Fin 4,label d (e.site i) v=e.colour c := by
+    let a := Erdos132.FiveColourRejection.token s.frame i.val
+    let k : Fin 5 := perm.symm (label d (outer.site a) v)
+    have value : outer.colour k=label d (outer.site a) v := perm.apply_symm_apply _
+    have safe : Erdos132.RedMask.outside s a.val=false := (mask a).mpr ⟨i,rfl⟩
+    have missing : k≠4 := by
+      intro eq
+      apply nonred a safe
+      simpa only [eq] using value.symm
+    obtain ⟨c,same⟩ := allHues k missing
+    exact ⟨c,value.symm.trans (congrArg outer.colour same.symm)⟩
+  exact restricted_spoke physical e v (fun i => fresh (inner.site i)) usable allowed complete
+
 end Erdos132.RedMaskGeometry
 #print axioms Erdos132.RedMaskGeometry.add_exterior
 #print axioms Erdos132.RedMaskGeometry.restricted_spoke
+#print axioms Erdos132.RedMaskGeometry.allowed_after_deleting_red

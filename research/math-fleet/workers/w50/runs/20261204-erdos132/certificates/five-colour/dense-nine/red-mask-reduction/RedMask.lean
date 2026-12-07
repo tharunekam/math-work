@@ -11,6 +11,7 @@ structure Chart where
 @[expose] def Good (s : Chart) (j : Id) : Prop :=
   Four s.frame j ∧ kept j=true ∧
   (∀ c : Fin 4, (hue s.frame c).val<4) ∧
+  (∀ a : Fin 5, a≠4 → ∃ c : Fin 4, hue s.frame c=a) ∧
   (∀ v : Fin (s.frame.old+1), outside s v.val=false ↔
     ∃ a : Fin (sites j),token s.frame a.val=v)
 instance (s : Chart) (j : Id) : Decidable (Good s j) := by unfold Good; infer_instance
