@@ -1,0 +1,85 @@
+name: W102 finish D33 primary 1660 vector census
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/all-vector-190/local1660/requests/finish-scalar-v1.json']
+permissions:
+  contents: write
+concurrency:
+  group: w102-d33-1660-final-scalar
+  cancel-in-progress: false
+jobs:
+  finish:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'research(w102-d33-1660-finish)')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    env:
+      AREA: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/all-vector-190
+      SHORT: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+      STUDY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts
+      PRIOR: 0b135a1aeec58a44bc49cd5076bbc737da2af5c2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+      - name: Check the unique continuation request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          a=pathlib.Path(os.environ['AREA'])
+          p=a/'local1660/requests/finish-scalar-v1.json'
+          changed=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','-r','HEAD'],text=True).splitlines()
+          assert changed==[str(p)]
+          q=json.loads(p.read_bytes())
+          assert q['schema']=='w102-d33-local1660-last-scalar-v1' and q['prior']==os.environ['PRIOR'] and q['missing']==['scalar',825000,925771]
+          assert re.fullmatch('[0-9a-f]{40}',q['science'])
+          cmd=a/'local1660/finish-last-scalar.py'
+          assert hashlib.sha256(cmd.read_bytes()).hexdigest()==q['publisher_sha256']
+          for key in ('science','publisher_sha256'):
+              with open(os.environ['GITHUB_ENV'],'a') as out: print('D33_'+key.upper()+'='+q[key],file=out)
+          PY
+          git fetch -q --depth=1 origin "$PRIOR"
+          echo "W102_CONDITIONAL_WORK=$RUNNER_TEMP/d33-primary1660" >> "$GITHUB_ENV"
+          echo "W102_VERIFIED_SHARED=$RUNNER_TEMP/d33-shared" >> "$GITHUB_ENV"
+      - name: Restore completed signed intervals
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch -q --depth=1 origin "$D33_SCIENCE"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$D33_SCIENCE"
+          echo "$D33_PUBLISHER_SHA256  $AREA/local1660/finish-last-scalar.py" | sha256sum -c -
+          mkdir -p "$W102_CONDITIONAL_WORK" "$W102_VERIFIED_SHARED/absolute"
+          python3 "$AREA/local1660/finish-last-scalar.py" restore
+      - name: Reconstruct the prescribed signed geometry and audit inputs
+        if: steps.restore.outputs.done != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          s="$W102_VERIFIED_SHARED"
+          node "$STUDY/export-inputs.mjs" "$s/data"
+          (
+            cd "$SHORT"
+            python3 prepare-global-incidence.py --input "$s/physical.txt"
+            python3 audit-incidence-input.py --input "$s/physical.txt" --audit-input "$s/independent.txt"
+            python3 export-verified-groups.py --work "$s" --bin-dir "$s/bin"
+            python3 export-shared-pair-groups.py --original-groups "$s/export.groups" --output "$s/augmented.groups"
+          )
+          echo "af04632b58ff3bc9ce6e3101ae1f445db1650ce525e68c55a691f0c1f53760dc  $s/augmented.groups" | sha256sum -c -
+          node "$STUDY/signed-638103/export.mjs" "$s/data"
+          cp "$s/data/signed-rules.txt" "$s/absolute/signed-rules.txt"
+          node "$AREA/prepare-compact.mjs" export 1660 "$s/data" "$W102_CONDITIONAL_WORK/input1660"
+          echo "aa31a711a56d500041ef1d8a12be885331cc5ff0bb64b8096e90468b3c9a05fc  $W102_CONDITIONAL_WORK/input1660/forbidden.bin" | sha256sum -c -
+          echo "925598c837c941ec54b72536e97d833d89a475db8a4dacfa9e37dcd490b4e2f4  $W102_CONDITIONAL_WORK/input1660/conditional.bin" | sha256sum -c -
+      - name: Audit the remaining 100771 scalar support spaces and publish the joined result
+        if: steps.restore.outputs.done != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror "$AREA/scalar-nonnative.cpp" -o "$W102_CONDITIONAL_WORK/scalar"
+          export W102_SYNC_VERIFIED_RANGE="$GITHUB_WORKSPACE/$AREA/local1660/finish-last-scalar.py"
+          python3 -u "$AREA/dual-census.py" "$W102_CONDITIONAL_WORK" "$W102_VERIFIED_SHARED" 1660
+          python3 "$AREA/local1660/finish-last-scalar.py" complete
