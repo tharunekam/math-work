@@ -1,9 +1,6 @@
-module
+import PairCount
+import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
 
-public import PairCount
-public import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
-
-@[expose] public section
 
 namespace Erdos66.PairCount
 
