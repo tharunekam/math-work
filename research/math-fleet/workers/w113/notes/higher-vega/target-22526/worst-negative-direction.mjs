@@ -1,0 +1,42 @@
+// An integer matrix Q and an exact nonnegative witness of negative quadratic energy.
+export function worstNegativeDirection(Q,S) {
+  const n=Q.length;
+  if(S.length!==n||S.some(v=>!Number.isSafeInteger(v)||v<=0)||n>14||n===0||Q.some((row,i)=>row.length!==n||row.some((x,j)=>typeof x!=='bigint'||x!==Q[j][i])))throw Error('expected a symmetric integer matrix of size 1 to 14');
+  function check(v) {
+    const e=v.reduce((s,x,i)=>s+x*v.reduce((t,y,j)=>t+y*Q[i][j],0n),0n);
+    if(e>=0n||v.some(x=>x<0n))throw Error('invalid negative witness');
+    return v;
+  }
+  let best=null, topNum=0n, topDen=1n;
+  const active=Q.map((r,i)=>r.some(x=>x<0n)?i:-1).filter(i=>i>=0);
+  for(let mask=1;mask<(1<<active.length);mask++){
+    const I=active.filter((_,j)=>(mask>>j)&1),m=I.length;
+    if(I.some(i=>I.every(j=>Q[i][j]>=0n)))continue;
+    const A=I.map(i=>I.map(j=>Q[i][j]).concat(-BigInt(S[i])));
+    let d=1n,singular=false;
+    for(let k=0;k<m-1;k++){
+      let p=k;while(p<m&&A[p][k]===0n)p++;
+      if(p===m){singular=true;break;}
+      if(p!==k)[A[k],A[p]]=[A[p],A[k]];
+      const z=A[k][k];
+      for(let i=k+1;i<m;i++){
+        for(let j=k+1;j<=m;j++)A[i][j]=(A[i][j]*z-A[i][k]*A[k][j])/d;
+        A[i][k]=0n;
+      }
+      d=z;
+    }
+    d=A[m-1][m-1];if(singular||!d)continue;
+    const v=Array(m).fill(0n);
+    for(let i=m-1;i>=0;i--){
+      let z=d*A[i][m];for(let j=i+1;j<m;j++)z-=A[i][j]*v[j];
+      if(z%A[i][i])throw Error('inexact back substitution');
+      v[i]=z/A[i][i];
+    }
+    if(v.every(x=>x*d>0n)){
+      const w=Array(n).fill(0n);I.forEach((j,k)=>w[j]=d>0n?v[k]:-v[k]);
+      const num=d<0n?-d:d,den=w.reduce((s,x,j)=>s+x*BigInt(S[j]),0n);
+      if(num*topDen>topNum*den){best=check(w);topNum=num;topDen=den;}
+    }
+  }
+  return best;
+}
