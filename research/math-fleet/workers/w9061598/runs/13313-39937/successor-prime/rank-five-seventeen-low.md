@@ -1,0 +1,17 @@
+# Seventeen additional low simple primes in rank five
+
+Under the registered 13313/39937 hypotheses with exactly the five repeated odd primes 13313, 39937, F, P and r, there are at least seventeen simple primes below 2^59 in addition to the seven fixed core simples.
+
+The 17,327 complete early rows already reach seventeen entries. Among the 829 terminal rows, 695 have sixteen known entries below 2^50. The other rows reduce to the 127 fifteen-entry prefixes in rank-five-sixteen-low.md, each with a sixteenth prime below its certified cutoff. Enumerating the named sixteenth-prime continuations up to that cutoff yields another 125 possible rows. Twenty-three further candidates make the uncorrected abundance product at least one, which excludes them before the remaining deficient factors are included.
+
+For each of the 820 named sixteen-entry rows, compare the lower abundance shortfall with the upper charge when all remaining simple primes are at least T. The cutoff T=2^56−1 suffices on 810 rows. Six need T=2^57−1, three need 2^58−1, and the last needs 2^59−1. Thus every named sixteen-entry row forces a seventeenth simple prime below 2^59.
+
+An unnamed sixteenth prime q must have r dividing q+1. All relevant prefixes contain 3967, which saturates 31, and no other unknown repeated mark can occur below these cutoffs. The same q+1 argument and complete prime-pair survey as in rank-six-sixty-three.md put q at least 2^54. The three fifteen-prime rows with cutoff above 2^54 are indices 6, 29 and 88; their sixteenth-prime cutoffs are 2^55−1, 2^55−1 and 2^56−1 respectively.
+
+There is no need to enumerate the value of this unknown q. For any q≥L=2^54, the lower shortfall after adjoining q is at least its value after adjoining L, since (q+1)/q decreases with q. In the original forest, keep all previously available tips, including any actually consumed by q. A forest above threshold T that has q as a new tip can acquire at most one additional root using that tip, since q is simple and has a unique supplier. Its entire path costs at most 1/T+1/(T−1). All paths with other roots are admissible under the original fifteen-tip upper bound. Consequently the new upper bound is the old one plus this single geometric term, rounded upward at scale 10^26.
+
+On indices 6 and 29 the resulting upper bounds at T=2^56−1 are 11810109835 and 11173921241, below the respective lower bounds 20230599581 and 18812750525. On index 88 the upper at T=2^58−1 is 3840308987, below 3979866790. This forces a seventeenth prime on the unnamed continuations as well.
+
+For a structural check on the forms of the unnamed primes, suppose a selected q<2^59 has r dividing q+1. Then (q+1)/r<2048. Apart from two, the only possible unsaturated factors this small are 223 and 607, each 1 modulo 3. The congruences of q and r modulo 3 force v₂(q+1) to be even and at least two, so q≡3 modulo 4. If an unknown sixteenth prime instead supplies a factor of q'+1 for an ensuing q'<2^59, then (q'+1)/q<32. The small odd factors are already saturated, hence this quotient is 2 or 8 by the residue modulo 3. Thus q'≡5 or 7 modulo 8. In both cases the unnamed prime cannot be a direct primary from A, B, C, F or P: all those primary orders require the prime to be 1 modulo 8.
+
+Run `node replay-rank-five-seventeen-low.cjs` to reproduce all 820 named and three unnamed charge comparisons. Read rank-six-sixty-three.md for the independent common r-root floor and its exhaustive division receipts. This result locates seventeen low primes; the full general rank-five total remains at least 41.
