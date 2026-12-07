@@ -1,6 +1,6 @@
 'use strict';
 // A positive cross product selects one of each pair of simultaneously negated rows.
-function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null){
+function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null,options={}){
  let F=0,G=1;for(let i=0;i<K+4;i++)[F,G]=[G,F+G];const maxCount=2*F-6;
  const link=new Int32Array(maxCount+1),topA=new Int32Array(maxCount+1),topB=new Int32Array(maxCount+1),depth=new Uint8Array(maxCount+1);
  const cx=new Int32Array(maxCount+1),cy=new Int32Array(maxCount+1),first=new Int32Array(maxCount+1),rowIds=new Map();
@@ -16,7 +16,7 @@ function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null){
  const I=[1,0,0,1];add(I,0);add(S(I),1);visit(I,0,1);visit(I,0,-1);if(count!==maxCount)throw Error('integral ball');
  rowIds.clear();const slope=Math.floor(2*height/minN),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),levels=new Map();
  const mod=(a,n)=>(a%n+n)%n,divisors=Array.from({length:2*height+1},()=>[]);
- for(let n=minN;n<=2*height;n++)for(let gap=n;gap<=2*height;gap+=n)divisors[gap].push(n);
+ for(let n=minN;n<=2*height;n++){if(options.acceptLevel&&!options.acceptLevel(n))continue;for(let gap=n;gap<=2*height;gap+=n)divisors[gap].push(n); }
  function order(axis){const bins=new Uint32Array(2*height+1),out=new Int32Array(2*nRows);
   for(let i=1;i<=nRows;i++){bins[height+axis[i]]++;bins[height-axis[i]]++;}
   let head=0;for(let i=0;i<bins.length;i++){const t=bins[i];bins[i]=head;head+=t;}
@@ -48,7 +48,7 @@ function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null){
     for(let j=start;j<end;j++){const gap=(position[j]-p)/scale,ds=divisors[gap];
      if(!ds)throw Error('primitive gap');const zz=sorted[j],y=Math.abs(zz),relative=sign*(zz>0?1:-1);
      for(const n of ds){rowMatches++;for(let a=first[x];a;a=link[a]){const t=topA[a],w=topB[a];
-      for(let b=first[y];b;b=link[b]){matrixComparisons++;if(onRowMatch)onRowMatch(n,relative,topA[a],topB[a],topA[b],topB[b],depth[a]+depth[b]);if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
+      for(let b=first[y];b;b=link[b]){matrixComparisons++;if(onRowMatch)onRowMatch(n,relative,topA[a],topB[a],topA[b],topB[b],depth[a]+depth[b]);if(options.translationsOnly)continue;if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
        if(a===b)throw Error('unimodular sign');record(n,a,b,x,y,relative);}
      }}
     }
