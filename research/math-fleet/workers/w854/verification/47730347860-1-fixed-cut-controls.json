@@ -1,0 +1,138 @@
+{
+  "modules": {
+    "CompactDonor": true,
+    "PrimeRankInterval": true,
+    "RelativeWindows": true,
+    "SparseWindowCore": true,
+    "SparseEarlyAnchors": true,
+    "CompactBands": true,
+    "WideRanks": true,
+    "FixedMaskControls": true,
+    "FirstAnchor": true
+  },
+  "manifest": {
+    "source_gate": "Each original Lean source is checked byte for byte against its UTF-8 digest. Each control command is derived from the 125-anchor candidate.",
+    "fixed_anchors_commit": "d8cfa850540e097d3689c224ba6205e3878d5080",
+    "modules": [
+      {
+        "name": "CompactDonor",
+        "path": "research/math-fleet/workers/w854/rank/compact/CompactDonor.lean",
+        "sha256": "b6fbd7ea1c989fbc3e6690614cff7104c68e36a2cb5470b1d2e0f4c53f2667d5",
+        "imports": [
+          "Mathlib.Data.Nat.BitIndices",
+          "Mathlib.Data.Nat.Bitwise",
+          "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+          "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+          "Mathlib.NumberTheory.PrimeCounting",
+          "Mathlib.Tactic"
+        ]
+      },
+      {
+        "name": "PrimeRankInterval",
+        "path": "research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean",
+        "sha256": "a6b1d92de234a4cf4c8eab71f3910caa4b2158ce8bae7976fa42ad9d2c2fd398",
+        "imports": [
+          "CompactDonor"
+        ]
+      },
+      {
+        "name": "RelativeWindows",
+        "path": "research/math-fleet/workers/w854/rank/sparse/RelativeWindows.lean",
+        "sha256": "9d1c202e3ee5fb60438fdbb4dea6af43c07b321961480f1ce6ace932392973f8",
+        "imports": [
+          "PrimeRankInterval"
+        ]
+      },
+      {
+        "name": "SparseWindowCore",
+        "path": "research/math-fleet/workers/w854/rank/sparse/SparseWindowCore.lean",
+        "sha256": "43cbea24315f10428ae255b008d033aec5fc53a715070245624e3b912cb5b024",
+        "imports": [
+          "RelativeWindows"
+        ]
+      },
+      {
+        "name": "SparseEarlyAnchors",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/SparseEarlyAnchors.lean",
+        "sha256": "1e77579ae5c2a3eb6385131f03d1d876f3c1e52c9a7eb219adc3c6611721ff0f",
+        "imports": [
+          "SparseWindowCore"
+        ]
+      },
+      {
+        "name": "CompactBands",
+        "path": "research/math-fleet/workers/w854/rank/compact/CompactBands.lean",
+        "sha256": "c306c10e5d95dc4772949e84a8bb84f7044801cd44ad9b352e1843dc26082e34",
+        "imports": [
+          "CompactDonor"
+        ]
+      },
+      {
+        "name": "WideRanks",
+        "path": "research/math-fleet/workers/w854/rank/wide/WideRanks.lean",
+        "sha256": "3e2c7be1bb4146f85f5e4f7fbd4aa003e9aa52e653e7c1faa0671a713e15a1d9",
+        "imports": [
+          "CompactBands"
+        ]
+      },
+      {
+        "name": "FixedMaskControls",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/FixedMaskControls.lean",
+        "sha256": "836edb1076ba2e30c14722076d80fd12d89812f0b4ebd36caf53d4f22f76ae5d",
+        "imports": [
+          "WideRanks"
+        ]
+      },
+      {
+        "name": "FirstAnchor",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/FirstAnchor.lean",
+        "sha256": "f44a39f85161b0a2a169353c0a384cced47ee21f56e531faa31c41999b7207b9",
+        "imports": [
+          "SparseEarlyAnchors"
+        ]
+      }
+    ],
+    "mask_blocks": [
+      0,
+      140,
+      56
+    ],
+    "semiprime_anchors": [
+      51187403,
+      330342688,
+      590237761
+    ],
+    "symbolic_origin": {
+      "origin": 47042525,
+      "width": 341,
+      "original_full_run": 47661408430,
+      "early_bootstrap_three_prime_values": [
+        90991,
+        121733,
+        131039
+      ],
+      "original_lower_bounds": 12,
+      "evidence": "rank/fixed-cut/symbolic-origin-pilot.json"
+    },
+    "recovery": {
+      "original": 47690765214,
+      "other_graph": 47688353089,
+      "stock_bounded": 47688211956,
+      "description": "Use the independently checked identical absolute 1173174 rank and identify o=0 explicitly in wideSeal. All fourteen previously successful modules retain their original receipts."
+    },
+    "prime_list_recovery": {
+      "original_run": 47713415212,
+      "original_job": 146284152174,
+      "eight_dependencies": "All eight compiled unchanged. See verification/47713415212-fixed-mask-original.json.",
+      "old_source": "bf1d5f2050ce8745cf97f6b2e735466d8cf468e7fdc13fbf36ee2db401c20cc9",
+      "diagnosis": "Line 13 original kernel memory exhaustion when deciding a range filter of 839 individual primality predicates.",
+      "replacement": "Use Bands.ok1536 and H2WheelF.filt_ok to derive completeness from the previously checked descending table. The fresh literal equality filters 242 known primes and reverses the resulting 145 using only comparisons."
+    }
+  },
+  "run": "47730347860",
+  "attempt": "1",
+  "worker": "68c82e41b1b57e14b3e4d51c72a071bfa17fb0ae",
+  "base": "c0f696c34b97640f20bc3071145b880208f88533",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
