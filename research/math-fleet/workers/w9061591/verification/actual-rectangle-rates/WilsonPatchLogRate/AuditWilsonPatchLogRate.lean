@@ -1,0 +1,3 @@
+import WilsonPatchLogRate
+#print axioms W9061591.WilsonFreeEnergy.log_budget_bounds_mean
+#print axioms W9061591.WilsonFreeEnergy.growing_patch_log_budget
