@@ -1,6 +1,6 @@
 'use strict';
 // A positive cross product selects one of each pair of simultaneously negated rows.
-function denseCongruenceClasses(K,minN,lo,hi,onCollision=null){
+function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null){
  let F=0,G=1;for(let i=0;i<K+4;i++)[F,G]=[G,F+G];const maxCount=2*F-6;
  const link=new Int32Array(maxCount+1),topA=new Int32Array(maxCount+1),topB=new Int32Array(maxCount+1),depth=new Uint8Array(maxCount+1);
  const cx=new Int32Array(maxCount+1),cy=new Int32Array(maxCount+1),first=new Int32Array(maxCount+1),rowIds=new Map();
@@ -48,7 +48,7 @@ function denseCongruenceClasses(K,minN,lo,hi,onCollision=null){
     for(let j=start;j<end;j++){const gap=(position[j]-p)/scale,ds=divisors[gap];
      if(!ds)throw Error('primitive gap');const zz=sorted[j],y=Math.abs(zz),relative=sign*(zz>0?1:-1);
      for(const n of ds){rowMatches++;for(let a=first[x];a;a=link[a]){const t=topA[a],w=topB[a];
-      for(let b=first[y];b;b=link[b]){matrixComparisons++;if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
+      for(let b=first[y];b;b=link[b]){matrixComparisons++;if(onRowMatch)onRowMatch(n,relative,topA[a],topB[a],topA[b],topB[b],depth[a]+depth[b]);if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
        if(a===b)throw Error('unimodular sign');record(n,a,b,x,y,relative);}
      }}
     }
