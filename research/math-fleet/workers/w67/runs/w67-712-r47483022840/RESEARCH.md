@@ -45,3 +45,9 @@ The registered problem requires matching general bounds or a different proof of 
 * [Problem and prize](https://www.erdosproblems.com/712)
 * [Upstream convergence proof](https://github.com/lefttosolve2/open-math-agents/blob/f97ead2fcafe1e6643ad7760676cbe567e7fb1a4/proofs/Erdos712.erdos_712.variants.limit_exists.lean)
 * [Published formalized upper bound](https://arxiv.org/abs/2609.27495)
+
+## December 7 quantitative certificate margins
+
+The published seven-vertex certificate has maximum numerator 179920412317534044 and empty-column numerator 179920389682303200 over denominator 322560000000000000. Every tetrahedron-free triple system on a sufficiently large M-set contains an empty seven-set; sampling gives it probability at least 1 / choose(M,7). This improves the published rational bound by the empty-column gap times this positive mass. The released paper supplies the stationarity and positive-homomorphism certificate inputs. The Lean source for this implication and the Ramsey argument is pinned in [the eight-module request](verification/requests/ramsey-seven-margin-20261207.json).
+
+For a polynomial-in-density alternative, the complete three-partite box with parts 3,2,2 has homomorphism density at least p^12 by three applications of Jensen to the repeated vertex classes. Its two displayed published maximizers contain no such box. For one fixed marked partition, the 12 transversal edges are required. Each within-class pair may have neighbours in at most one other class, since two opposite neighbours would span a tetrahedron. Enumeration of these choices and the internal triple gives 83,006 candidates, 67,724 valid graphs, and 2,746 orbits under the 48 permutations preserving the box. All their exact columns must still be evaluated before claiming a box margin.
