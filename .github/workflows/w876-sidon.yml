@@ -165,7 +165,7 @@ jobs:
           os.environ["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
           declarations = env["THEOREMS"].split()
           review = work / "Review.lean"
-          review.write_text(f"import {module}\n" + "".join(f"#print axioms {d}\n" for d in declarations))
+          review.write_text(f"import {module}\n\n/-! Axiom audit for {module} research declarations. -/\n\n" + "".join(f"#print axioms {d}\n" for d in declarations))
           (out / review.name).write_bytes(review.read_bytes())
           receipt = {
               "scope": f"{module} research lemmas for Erdős 1191(ii)",
