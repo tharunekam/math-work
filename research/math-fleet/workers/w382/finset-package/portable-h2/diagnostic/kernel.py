@@ -22,6 +22,8 @@ elif mode == "rank":
     rank = int(sys.argv[2])
     assert 9 <= rank <= 14
     modules = [f"H2Domain{rank}", f"H2Traversal{rank}", f"H2Continue{rank}"]
+elif mode == "incremental":
+    modules = ["H2Increment", "H2IncrementPilot", "H2IncrementVisit", "H2IncrementRank14"]
 elif mode == "join":
     modules = ["H2Join"]
 else:
