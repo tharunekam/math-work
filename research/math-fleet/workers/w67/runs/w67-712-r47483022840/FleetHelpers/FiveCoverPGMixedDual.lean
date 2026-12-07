@@ -26,14 +26,16 @@ theorem mixed_cover {α β γ : Type*}
       · obtain ⟨t, ht, hhit⟩ := h
         have hs : (if hitE q t then w q else 0) ≤
             ∑ t' ∈ extras, if hitE q t' then w q else 0 :=
-          Finset.single_le_sum (fun _ _ => Nat.zero_le _) ht
+          Finset.single_le_sum (f := fun t' => if hitE q t' then w q else 0)
+            (fun _ _ => Nat.zero_le _) ht
         have hw : w q ≤ ∑ t' ∈ extras, if hitE q t' then w q else 0 := by
           simpa [hhit] using hs
         exact hw.trans (Nat.le_add_right _ _)
       · obtain ⟨p, hp, hhit⟩ := h
         have hs : (if hitP q p then w q else 0) ≤
             ∑ p' ∈ links, if hitP q p' then w q else 0 :=
-          Finset.single_le_sum (fun _ _ => Nat.zero_le _) hp
+          Finset.single_le_sum (f := fun p' => if hitP q p' then w q else 0)
+            (fun _ _ => Nat.zero_le _) hp
         have hw : w q ≤ ∑ p' ∈ links, if hitP q p' then w q else 0 := by
           simpa [hhit] using hs
         exact hw.trans (Nat.le_add_left _ _)
@@ -49,7 +51,7 @@ theorem mixed_cover {α β γ : Type*}
           ∑ p ∈ links, ∑ q ∈ rows, if hitP q p then w q else 0 := by
         rw [Finset.sum_comm]
       rw [he, hp]
-    _ ≤ (∑ _t ∈ extras, B + L) + (∑ _p ∈ links, B) :=
+    _ ≤ (∑ _t ∈ extras, (B + L)) + (∑ _p ∈ links, B) :=
       Nat.add_le_add (Finset.sum_le_sum hE) (Finset.sum_le_sum hP)
     _ = (extras.card + links.card) * B + extras.card * L := by
       simp only [Finset.sum_const, nsmul_eq_mul]
@@ -136,6 +138,6 @@ theorem pilot_impossible (extras : Finset (Fin 234))
   · simp
   · simpa using hbudget.trans (by decide : (16 : ℕ) ≤ 28)
   · exact hbudget
-  · simpa [pilot_weight]
+  · simp [pilot_weight]
 
 end FleetHelpers.FiveCoverPGMixedDual
