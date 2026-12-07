@@ -1,0 +1,70 @@
+name: W402 path guides and ranked search benchmarks
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths: ['.github/workflows/w402-prefix-guides.yml']
+permissions:
+  contents: read
+jobs:
+  path-guides:
+    runs-on: windows-2025
+    timeout-minutes: 65
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out immutable sources and certificate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 04149328d58a24cb8a76373b001f04b208cadb02
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402/checker/prefix-guides
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/block-certificate
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/complete-closure
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/root
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/placement-guides/prefix-selection
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Reproduce both exact target files and all graph and path checks
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force result | Out-Null
+          $dir = "evidence/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/placement-guides/prefix-selection/wire"
+          foreach ($script in @("reproduce.mjs","small-graphs.mjs","reproduce-ranked.mjs")) {
+            node "$dir/$script" | Out-File -FilePath "result/$script.json" -Encoding utf8
+            if ($LASTEXITCODE -ne 0) { throw "Physical proof replay failed for $script" }
+          }
+      - name: Compile the path witnesses and twenty-four fixed graph computations
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w402/checker/prefix-guides/check.py
+      - name: Preserve original kernel and physical results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-path-guides-04149328d5
+          retention-days: 30
+          path: |
+            result
+            replay/receipts/toolchain-archive.json
