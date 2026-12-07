@@ -1,5 +1,6 @@
 import WilsonBareHolonomy
 import WilsonFrobeniusIsometry
+import WilsonWord
 
 noncomputable section
 namespace W9061591.WilsonOrdered
@@ -22,10 +23,6 @@ theorem length_mul {g : GaugeGroup} (a b : g.image) :
   have split : A*B-1 = (A-1)*B+(B-1) := by rw [sub_mul,one_mul]; abel
   rw [split]
   exact (norm_add_le _ _).trans_eq (by rw [show ‖(A-1)*B‖ = ‖A-1‖ from WilsonGeometry.frobenius_right_invariant b _])
-
-def word {G : Type*} [Monoid G] : (m : ℕ) → (Fin m → G) → G
-  | 0, _ => 1
-  | m+1, v => v 0 * word m (fun i => v i.succ)
 
 theorem length_word {g : GaugeGroup} (m : ℕ) (v : Fin m → g.image) :
     length (word m v) ≤ ∑ i, length (v i) := by

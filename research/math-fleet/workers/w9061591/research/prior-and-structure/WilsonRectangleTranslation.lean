@@ -1,4 +1,4 @@
-import WilsonLoopGauge
+import WilsonLoopTransport
 import WilsonOneLinkTranslation
 
 noncomputable section

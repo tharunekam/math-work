@@ -7,9 +7,6 @@ open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
 open WilsonFreeEnergy MeasureTheory Filter Set
 open scoped Topology BigOperators
 
-def oriented {G : Type*} [Group G] (reverse : Bool) (h a : G) : G :=
-  h * (if reverse then a⁻¹ else a) * h⁻¹
-
 theorem action_oriented {g : GaugeGroup} (reverse : Bool) (h a : g.image) :
     action (oriented reverse h a) = action a := by
   cases reverse <;> simp [oriented,action_conjugation,action_inverse]
