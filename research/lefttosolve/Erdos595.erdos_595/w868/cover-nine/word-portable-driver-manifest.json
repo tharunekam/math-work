@@ -1,0 +1,94 @@
+{
+  "status": "PREPARED_UNVERIFIED",
+  "base_commit": "1fcd10a18e4c69d9f32a200c29e0875a4590aae2",
+  "scope": "Portable preparation of bounded indexed word batches, binary interval aggregation, and the final ordinary-import finite graph entrypoint. Python execution and all newly generated Lean results remain pending.",
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_word_batch.py",
+      "sha256": "d4c13b1ca17c76c1d67b663566315e4bf60a4aa9ce3379504065d7ad5f74f3d7",
+      "status": "PREPARED_UNVERIFIED"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_word_assemble.py",
+      "sha256": "95880d8889490d44446b649de73568cbdee21b3165e237088e8f325eb7af2cc3",
+      "status": "PREPARED_UNVERIFIED"
+    }
+  ],
+  "provenance": {
+    "batch_base": {
+      "path": "research/math-fleet/workers/w868/experiments/nine_positive_batch.py",
+      "sha256": "e78412f15f127be2beb49e43fce1cbb937c480bd0f8bc20c064a190c080cef6f"
+    },
+    "word_generator": {
+      "path": "research/math-fleet/workers/w868/experiments/nine_positive_words.py",
+      "sha256": "d62131cef9dfad75d5ddec5840b635338df2553746611c22a13f1bd9ae01405c"
+    },
+    "original_helper": {
+      "path": "research/math-fleet/workers/w868/experiments/nine_positive_lean.py",
+      "sha256": "86ace79d43e4906c6e5aeb3b2e7546c788a07758c9902e70e090ff51f0314140"
+    },
+    "certificate_sha256": "8cfeeee9ece3ead3c4d57131fb30313cbef23c13c1f624de5ca9f1b7dc589abf",
+    "cores9_sha256": "a094c28ddb94931121ca6c6d98e81a22c6e84c12eb29817b1b447dbdc4cba3a9",
+    "table9_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
+  },
+  "archive_paths": {
+    "positive_data": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz",
+    "frozen_catalogue": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz",
+    "core_calibration": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/catalogue-batch0-source-packet.tar.gz",
+    "graph_sources": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/normal-entrypoint-source-packet.tar.gz"
+  },
+  "staging": {
+    "project": "Ordinary Lake project with exact Lean4.33.1 and a W868Draft library.",
+    "pure_rule_order": [
+      "CoverSearchSound",
+      "CountedCoverSearch",
+      "WeightedCoverCore",
+      "CountedCoverLeaves",
+      "SevenFamilyCert",
+      "SevenCatalogueStep",
+      "NineMaskSemantics",
+      "NineMaskWords",
+      "NineMaskWordLeaves"
+    ],
+    "pivot_rule": "W868Draft.NineMaskPivot is additionally required for pivoted batches.",
+    "indexed_data": "Stage the exact public W868Draft.NineCatalogueData module and its imports from the frozen catalogue source packet.",
+    "graph_stage": "The isolated finite graph closure requires pinned Mathlib; the numerical and catalogue proof kernels are Init-only.",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "prohibition": "Do not stage/import every historical experiment. Compile calibration pair independently of its duplicate individual Heavy/Second declarations.",
+    "archive_rule_note": "The positive-data archive predates later corrected rule sources. Stage corrected current experiment/normal-closure rule bytes rather than the older archived supplemental rules."
+  },
+  "batch": {
+    "invocation": "python nine_word_batch.py CERTIFICATE CORES_JSON TABLE9_MODULE W868Draft/NineWordBatch0To32.lean --start 0 --count 32",
+    "maximum_count": 32,
+    "total": 14664,
+    "namespace": "W868.NineMasks.WordCore<E>",
+    "indexed_theorem": "W868.NineMasks.WordBatches.checked_<start>_<stop>",
+    "checks": "Frozen input/helper SHA, complete ordered record match, literal Lean table9 equality at each selected index.",
+    "numeric_only": "Optional calibration mode omits table transport and is rejected by the full assembler."
+  },
+  "assembly": {
+    "invocation": "python nine_word_assemble.py W868Draft W868Draft/NineWordBatch*.sources.json",
+    "checks": "Exact source fingerprints, indexed transport enabled, matching table/generator fingerprints, and a disjoint gap-free0..14664 interval cover.",
+    "range_namespace": "W868.NineMasks.WordRanges",
+    "numeric_module": "W868Draft.NinePositiveVerified",
+    "numeric_theorem": "W868.NineMasks.all_cores",
+    "independent_coverage_module": "W868Draft.NineCatalogueStage9Coverage",
+    "independent_coverage_theorem": "W868.NineCatalogue.Stage9Coverage.coverage",
+    "graph_module": "W868Draft.ExactTwentyNineVerified",
+    "graph_theorems": [
+      "W868.SmallestNonfold.positive_nine",
+      "W868.SmallestNonfold.minima"
+    ],
+    "no_assumed_result": "The generated entrypoint imports actual numeric and catalogue proofs. It contains no axiom, placeholder, or PositiveNine hypothesis."
+  },
+  "required_verification": {
+    "python": "Compile/execute both prepared Python drivers in the ordinary CI environment.",
+    "lean": "Build each generated module with autoImplicit=false and warningAsError=true; capture exact command, source SHA, version, exit status, stdout, and every declared axiom audit.",
+    "allowlisted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "final_gate": "No complete positive predicate, unconditional29-edge conclusion, or originalErdos595 completion is claimed until the complete exact-toolchain dependency closure passes."
+  }
+}
