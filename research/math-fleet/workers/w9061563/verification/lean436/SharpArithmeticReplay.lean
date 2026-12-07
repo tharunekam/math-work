@@ -2866,3 +2866,158 @@ end OMA.Erdos13Upper.Sharp
 #print axioms OMA.Erdos13Upper.Sharp.primeWeightCountLower
 
 #print axioms Erdos13UpperSharp.DeletionCount.maximum_discrepancy_649
+
+/-! The optimal constants for arbitrary m and for the special case m=1.
+Append after SharpCRTLowerDelta and the canonical upper estimate. -/
+
+namespace OMA.Erdos13Upper.Sharp
+
+open Finset
+open scoped BigOperators
+
+def ValidUpperConstant (r C : ℕ) : Prop :=
+  ∀ (m : ℕ) (A : Finset ℕ), A ⊆ Icc 1 ((r+1)*m) → Admissible r A →
+    (r+1)*(A.filter (fun x => (r+1)*m < 2*x)).card ≤
+      r*m+(Ioc (r*m) ((r+1)*m) ∩ A).card+C
+
+/-- The m=1 test on admissible upper-half sets missing the single top point. -/
+def ValidCRTConstant (r C : ℕ) : Prop :=
+  ∀ A : Finset ℕ, A ⊆ Ioc ((r+1)/2) r → Admissible r A → (r+1)*A.card ≤ r+C
+
+/-- The original weighted inequality restricted only by m=1. -/
+def ValidOneConstant (r C : ℕ) : Prop :=
+  ∀ A : Finset ℕ, A ⊆ Icc 1 ((r+1)*1) → Admissible r A →
+    (r+1)*(A.filter (fun x => (r+1)*1 < 2*x)).card ≤
+      r*1+(Ioc (r*1) ((r+1)*1) ∩ A).card+C
+
+theorem ValidUpperConstant.atOne {r C : ℕ} (v : ValidUpperConstant r C) :
+    ValidOneConstant r C := v 1
+
+theorem ValidOneConstant.atCRT {r C : ℕ} (v : ValidOneConstant r C) :
+    ValidCRTConstant r C := by
+  classical
+  intro A inside adm
+  have within : A ⊆ Icc 1 ((r+1)*1) := by
+    intro x hx
+    obtain ⟨lo, hi⟩ := mem_Ioc.mp (inside hx)
+    exact mem_Icc.mpr ⟨by omega, by omega⟩
+  have h := v A within adm
+  simp only [Nat.mul_one] at h
+  have all : A.filter (fun x => r+1 < 2*x) = A := by
+    apply Finset.filter_true_of_mem
+    intro x hx
+    have lo := (mem_Ioc.mp (inside hx)).1
+    omega
+  have empty : Ioc r (r+1) ∩ A = ∅ := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨ht, ha⟩ := mem_inter.mp hx
+      exact False.elim ((Nat.not_lt_of_ge (mem_Ioc.mp (inside ha)).2) (mem_Ioc.mp ht).1)
+    · simp
+  simpa only [all, empty, card_empty, Nat.add_zero] using h
+
+theorem ValidUpperConstant.atCRT {r C : ℕ} (v : ValidUpperConstant r C) :
+    ValidCRTConstant r C := v.atOne.atCRT
+
+/-- Increasing the packing threshold by at most one adds at most one prime. -/
+theorem primeWeightCount_le_add_one {r X Y : ℕ} (h : Y ≤ X+1) :
+    primeWeightCount r Y ≤ primeWeightCount r X+1 := by
+  classical
+  apply primeWeightCount_le
+  intro B primes fits
+  by_cases hn : B.Nonempty
+  · obtain ⟨p, hp⟩ := hn
+    let w (j : ℕ) := j ^ (r.factorization j + 1)
+    let T := B.erase p
+    have large : 2 ≤ w p := calc
+      2 ≤ p := (primes p hp).two_le
+      _ = 1*p := by simp
+      _ ≤ p ^ (r.factorization p)*p := Nat.mul_le_mul_right p (Nat.pow_pos (primes p hp).pos)
+      _ = w p := by
+        change _ = p ^ (r.factorization p + 1)
+        rw [pow_succ]
+    have twice := Nat.mul_le_mul_right (∏ j ∈ T, w j) large
+    have disk : w p*(∏ j ∈ T, w j) ≤ Y :=
+      (Finset.mul_prod_erase B w hp).le.trans fits
+    have small : (∏ j ∈ T, w j) ≤ X := by omega
+    have bound := primeWeightCount_budget r X T (fun j hj =>
+      primes j (Finset.mem_of_mem_erase hj)) small
+    have count : T.card+1 = B.card := Finset.card_erase_add_one hp
+    omega
+  · rw [Finset.not_nonempty_iff_eq_empty.mp hn]
+    simp
+
+private theorem global_exists {r : ℕ} (hr : 7 ≤ r) : ∃ C, ValidUpperConstant r C :=
+  ⟨(r+1)*(primeWeightCount r ((r+1)/2)+4), fun _ A => upperHalfPrimeWeightCount hr A⟩
+
+private theorem crt_exists {r : ℕ} (hr : 7 ≤ r) : ∃ C, ValidCRTConstant r C := by
+  obtain ⟨C, hC⟩ := global_exists hr
+  exact ⟨C, hC.atCRT⟩
+
+private theorem one_exists {r : ℕ} (hr : 7 ≤ r) : ∃ C, ValidOneConstant r C := by
+  obtain ⟨C, hC⟩ := global_exists hr
+  exact ⟨C, hC.atOne⟩
+
+noncomputable def optimalUpperConstant (r : ℕ) (hr : 7 ≤ r) : ℕ := by
+  classical
+  exact Nat.find (global_exists hr)
+
+noncomputable def optimalCRTConstant (r : ℕ) (hr : 7 ≤ r) : ℕ := by
+  classical
+  exact Nat.find (crt_exists hr)
+
+noncomputable def optimalOneConstant (r : ℕ) (hr : 7 ≤ r) : ℕ := by
+  classical
+  exact Nat.find (one_exists hr)
+
+/-- The global optimum lies within 6r+5 of the more restrictive m=1 CRT
+test and hence also of the full m=1 optimum. -/
+theorem optimalUpperArithmeticBounds (r : ℕ) (hr : 7 ≤ r) :
+    (r+1)*primeWeightCount r (r/2) ≤ r+optimalCRTConstant r hr ∧
+    optimalCRTConstant r hr ≤ optimalUpperConstant r hr ∧
+    optimalUpperConstant r hr ≤ (r+1)*(primeWeightCount r ((r+1)/2)+4) ∧
+    optimalUpperConstant r hr ≤ optimalCRTConstant r hr + 6*r+5 := by
+  classical
+  have gc : ValidUpperConstant r (optimalUpperConstant r hr) :=
+    Nat.find_spec (global_exists hr)
+  have oc : ValidCRTConstant r (optimalCRTConstant r hr) :=
+    Nat.find_spec (crt_exists hr)
+  have low : (r+1)*primeWeightCount r (r/2) ≤ r+optimalCRTConstant r hr := by
+    first
+    | exact primeWeightCountLower (by omega : 0 < r) oc
+    | apply primeWeightCountLower (by omega : 0 < r)
+      intro A inside adm
+      apply oc A ?_ adm
+      intro x hx
+      obtain ⟨lo, hi⟩ := inside x hx
+      exact Finset.mem_Ioc.mpr ⟨by omega, hi⟩
+  have mid : optimalCRTConstant r hr ≤ optimalUpperConstant r hr :=
+    Nat.find_min' (crt_exists hr) gc.atCRT
+  have global : optimalUpperConstant r hr ≤ (r+1)*(primeWeightCount r ((r+1)/2)+4) :=
+    Nat.find_min' (global_exists hr) (fun _ A => upperHalfPrimeWeightCount hr A)
+  have step := primeWeightCount_le_add_one (r := r) (X := r/2) (Y := (r+1)/2) (by omega)
+  have scaled := Nat.mul_le_mul_left (r+1) step
+  exact ⟨low, mid, global, by nlinarith only [low, global, scaled]⟩
+
+/-- The finite bounds for the actual optimum among all m=1 witnesses and
+the optimum among all interval lengths. -/
+theorem optimalUpperBoundsAtMOne (r : ℕ) (hr : 7 ≤ r) :
+    (r+1)*primeWeightCount r (r/2) ≤ r+optimalOneConstant r hr ∧
+    optimalOneConstant r hr ≤ optimalUpperConstant r hr ∧
+    optimalUpperConstant r hr ≤ (r+1)*(primeWeightCount r ((r+1)/2)+4) ∧
+    optimalUpperConstant r hr ≤ optimalOneConstant r hr + 6*r+5 := by
+  classical
+  have one : ValidOneConstant r (optimalOneConstant r hr) := Nat.find_spec (one_exists hr)
+  have global : ValidUpperConstant r (optimalUpperConstant r hr) := Nat.find_spec (global_exists hr)
+  have crt_le : optimalCRTConstant r hr ≤ optimalOneConstant r hr :=
+    Nat.find_min' (crt_exists hr) one.atCRT
+  have one_le : optimalOneConstant r hr ≤ optimalUpperConstant r hr :=
+    Nat.find_min' (one_exists hr) global.atOne
+  obtain ⟨lo, _, hi, gap⟩ := optimalUpperArithmeticBounds r hr
+  exact ⟨by omega, one_le, hi, by omega⟩
+
+end OMA.Erdos13Upper.Sharp
+
+
+#print axioms OMA.Erdos13Upper.Sharp.optimalUpperBoundsAtMOne
