@@ -1199,7 +1199,7 @@ jobs:
     timeout-minutes: 100
     env:
       MODE: ${{ contains(github.event.head_commit.message, '[tail103-divisors]') && 'tail103-divisors' || contains(github.event.head_commit.message, '[tail103-split]') && 'tail103-split' || 'tail103' }}
-      BASE: 03e1ac32688237d899309f257a855bd895f6f1cc
+      BASE: ${{ contains(github.event.head_commit.message, '[tail103-divisors]') && '856165de02f383c776609124d9bf952353f0223a' || '03e1ac32688237d899309f257a855bd895f6f1cc' }}
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean
@@ -1208,6 +1208,7 @@ jobs:
       WS: ${{ github.workspace }}/canonical
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: "6G"
+    # Directly construct the registered root in the corrected 12-state certificate.
     steps: *w406_bounded_steps
 
   tail103_arm_guard:
