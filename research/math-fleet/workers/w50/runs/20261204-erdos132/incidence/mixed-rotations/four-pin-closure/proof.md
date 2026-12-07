@@ -1,0 +1,13 @@
+# Closing the four-pin proof without a small-population theorem
+
+The seven entries in seven-observers.json are exactly the axial.sites array in diamond-census.json on W50 at 8350ee50b991010c6b0304af2676f6d70eed1924. Replaying diamond-census.mjs with its frozen three imports reproduces that entire JSON. The original reduction is the W50 least-norm and four-pin argument at that commit, and the 3-adic balance argument at 30fffd22ba20a18ef6ad38d0936323648c05856b. This independent final step replaces the appeal to a prior theorem about n ≤ 27. It is a conventional proof with exact finite arithmetic.
+
+Besides the mandatory four-site diamond, every remaining additive block would have to be an equilateral triangle of side 1/√3. Every outsider is in the two closed disks of radius 1/3 centered at 1/3 and 2/3. The earlier boundary-circle argument proves that such a triangle must contain at least one of the seven real exceptional sites. If two triangle vertices are real, its third vertex has imaginary part ±1/2, outside both disks. Thus exactly one triangle vertex x is among the seven. Both others are on the boundary circles.
+
+Write these other vertices as y and z, and denote their real circle centers by h and h′. Write y−x=U+iv with U,v real. The number z−x is obtained from y−x by rotation through either 60° or −60°. Let V be the corresponding sign of √3v, so the real part of z−x is (U−V)/2. Put p=x−h, q=x−h′, P=p²+2/9, Q=q²+2/9. Squaring the circumcircle equations gives 2pU=−P and q(U−V)=−Q. The known side length gives 3U²+V²=1. It follows without division that
+
+    3(qP)² + (2pQ−qP)² − 4p²q² = 0.
+
+All 28 evaluations of the left side are nonzero. Because the seven points are given in the power basis of Q(ζ120) with denominators dividing 30, reduction modulo 241 at ζ120 ↦ 3 suffices. The witness 3 has order 120 modulo this prime. The seven x residues, in source order, are 121, 192, 50, 102, 140, 112 and 130. The four columns of mod241.json are the center pairs in lexicographic order with 1/3 before 2/3. All entries are nonzero. Exact independent arithmetic directly in the degree-32 number field gave the same empty list of vanishing determinants. No additional equilateral block exists. The four-pin reduction now forces exactly four sites in any prospective one-rare configuration satisfying its hypotheses. This contradicts n ≥ 5.
+
+Run `node verify.mjs /path/to/original/diamond-census.json`. Its argument optionally verifies all input rows against the original packet. The new determinant result is independent of its archimedean filters once the seven input rows are accepted.
