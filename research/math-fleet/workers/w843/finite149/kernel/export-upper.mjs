@@ -8,7 +8,7 @@ import {renderPhase} from "./export-phase.mjs";
 
 export function alignmentSeven(plan,witness) {
  const {cutoff,width,fixed_primes,representatives,transports}=plan;
- if(cutoff!==witness.cutoff||width!==witness.length+1||fixed_primes.join(",")!=="2,3,5,7"||representatives.length!==19||transports.length!==86)throw Error("incorrect witness or alignment plan");
+ if(cutoff!==witness.cutoff||width!==witness.length+1||fixed_primes.join(",")!=="2,3,5,7"||![[149,432,19,86],[151,450,21,84]].some(([p,n,s,t])=>p===cutoff&&n===width&&s===representatives.length&&t===transports.length))throw Error("incorrect witness or alignment plan");
  const ns="Fleet687.Exact"+cutoff;
  const make=(stem,deps,parts)=>["prelude",...deps.map(x=>"import "+x),"","namespace "+ns,"","open Fleet687.Weighted","","set_option Elab.async false","set_option maxRecDepth 100000","set_option maxHeartbeats 0","",...parts,"","end "+ns,""].join("\n");
  const labels=new Set(),files={},audit={},mods=[];
@@ -32,7 +32,8 @@ export function alignmentSeven(plan,witness) {
    add(stem,["Transport","Spec"+cutoff],rows,names);transportStems.push(stem);
  }
  const n=k=>"blocked_"+id(k);
- const rows=["/-- An obstruction in each of the nineteen source classes rules out every even-normalized residue cover. -/","theorem even_of_sources"];
+ const countWords=cutoff===149?"nineteen":"twenty-one";
+ const rows=["/-- An obstruction in each of the "+countWords+" source classes rules out every even-normalized residue cover. -/","theorem even_of_sources"];
  for(const s of representatives)rows.push("    ("+n(s)+" : BlockedFromPrimes spec "+profile(split(s))+")");
  rows.push("    : BlockedFromPrimes spec [(2, 0)] := by");
  for(const m of transports)rows.push("  have "+n(m.target)+" : BlockedFromPrimes spec "+profile(split(m.target))+" :=","    blocked_of_transport transfer_"+id(m.target)+" "+n(m.source));

@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-export function checkPiece(data) {
-  const primes = Array.from({length: 148}, (_, i) => i + 2).filter(p => {
+export function checkPiece(data, cutoff = 149, width = 432) {
+  const primes = Array.from({length: cutoff - 1}, (_, i) => i + 2).filter(p => {
     for (let d = 2; d * d <= p; d++) if (p % d === 0) return false;
     return true;
   });
-  if (data.cutoff !== 149 || data.length !== 432 || data.profile.length !== 5 ||
+  if (data.cutoff !== cutoff || data.length !== width || data.profile.length !== 5 ||
       data.profile[0] !== 0 || data.profile.some((r, i) =>
         !Number.isInteger(r) || r < 0 || r >= primes[i])) {
     throw new Error("invalid width or fixed residues");

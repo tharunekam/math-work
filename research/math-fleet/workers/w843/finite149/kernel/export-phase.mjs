@@ -5,7 +5,8 @@ import {createHash} from "node:crypto";
 import {checkPiece} from "../check-piece.mjs";
 
 export function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
-  const namespace = "Fleet687.Exact149";
+  const cutoff=plan.cutoff;
+  const namespace = "Fleet687.Exact"+cutoff;
   const files = {}, audit = {};
   const identifier = values => values.join("_");
   const labelOf = values => values.slice(1).join("-");
@@ -29,7 +30,7 @@ export function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
       "  blockedFromPrimes_of_all_residues " + profile(values) + " " + p + " (by decide)",
       "    " + cases, ""];
   }
-  save("Spec149", ["WeightedCover"], ["def spec : Spec := ⟨[" + primes.join(", ") + "], 432, 8⟩"], []);
+  save("Spec"+cutoff, ["WeightedCover"], ["def spec : Spec := ⟨[" + primes.join(", ") + "], "+plan.width+", 8⟩"], []);
   const targets = Array.from({length: 11}, (_,r) => [...phase,r]);
   const requirements = targets.map(v => {
     const label = labelOf(v);
@@ -42,7 +43,7 @@ export function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
   for (const label of new Set(requirements.map(t => t.source))) {
     const data = certificates[label];
     if (!data || labelOf(data.profile) !== label) throw new Error("missing certificate: " + label);
-    const stem = "P149_" + identifier(data.profile);
+    const stem = "P"+cutoff+"_" + identifier(data.profile);
     const leaves = [], joins = [], covered = new Set();
     function visit(node, values) {
       const name = nameOf(values);
@@ -74,7 +75,7 @@ export function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
     const pieces = [];
     for (let lo=0; lo<leaves.length; lo+=chunkSize) {
       const block = leaves.slice(lo,lo+chunkSize), file = stem + "_L" + String(lo/chunkSize).padStart(3,"0");
-      save(file, ["Spec149"], block.flatMap(x=>x.lines), block.map(x=>x.name));
+      save(file, ["Spec"+cutoff], block.flatMap(x=>x.lines), block.map(x=>x.name));
       pieces.push(file);
     }
     const root = stem + "_Root";
@@ -96,7 +97,7 @@ export function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
     extra.push(transfer,nameOf(dst));
   }
   finalRows.push(...splitBody(phase, targets.map(nameOf)));
-  const final = "Seven149_" + identifier(phase);
+  const final = "Seven"+cutoff+"_" + identifier(phase);
   save(final,["Transport","Init.Data.Fin.Lemmas",...roots],finalRows,[...extra,nameOf(phase)]);
   return {files,audit,final,required_sources:requirements.map(t=>t.source)};
 }

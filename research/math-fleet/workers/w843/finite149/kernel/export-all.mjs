@@ -7,6 +7,7 @@ import {alignmentSeven} from "./export-upper.mjs";
 import {checkPiece} from "../check-piece.mjs";
 
 export function fullFinite(primes, witness, seven, eleven, certificates, selection=seven.representatives) {
+  const cutoff=witness.cutoff;
   const files={},audit={},used=new Set(),wanted=new Set(selection),coverage={};
   if(wanted.size!==selection.length||selection.some(k=>!seven.representatives.includes(k)))throw Error("unexpected seven-residue class");
   function merge(name,source,names) {
@@ -29,14 +30,14 @@ export function fullFinite(primes, witness, seven, eleven, certificates, selecti
     for (const [name,source]of Object.entries(align.files)){const module=name.slice(0,-5);merge(module,source,align.contract[module]);}
     const sourceNames=seven.representatives.map(k=>"blocked_0_"+k.replaceAll("-","_"));
     const fineRoots=seven.representatives.map(k=>coverage[k].final);
-    const final=["prelude","import SevenCases149",...fineRoots.map(k=>"import "+k),"",
-      "namespace Fleet687.Exact149","","open Fleet687.Weighted","",
+    const final=["prelude","import SevenCases"+cutoff,...fineRoots.map(k=>"import "+k),"",
+      "namespace Fleet687.Exact"+cutoff,"","open Fleet687.Weighted","",
       "theorem even_obstruction : BlockedFromPrimes spec [(2,0)] :=",
       "  even_of_sources",...sourceNames.map(k=>"    "+k),"",
-      "#print axioms even_obstruction","","end Fleet687.Exact149",""].join("\n");
-    merge("Even149",final,["Fleet687.Exact149.even_obstruction"]);
+      "#print axioms even_obstruction","","end Fleet687.Exact"+cutoff,""].join("\n");
+    merge("Even"+cutoff,final,["Fleet687.Exact"+cutoff+".even_obstruction"]);
   }
-  return {files,audit,coverage,used:[...used],complete:!!files.Even149};
+  return {files,audit,coverage,used:[...used],complete:!!files["Even"+cutoff]};
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const destination=process.argv[2];
