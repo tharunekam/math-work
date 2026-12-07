@@ -49,6 +49,26 @@ if requested == "MidpointBounds":
         module = "MidpointCore"+core
         exports[module] = ["capacity"+str(w) for w in item["left_words"]] + ["excluded"]
         namespaces[module] = "MidpointEight.C"+core
+elif requested == "SevenHeavyBounds":
+    heavy = worker / "census/midpoint-seven/heavy-left"
+    stage_folders.extend([heavy / "lean", worker/"census/midpoint-eight",
+                          worker/"census/sharp-fibres", worker/"census/balanced21/border-kernel"])
+    exports = {"MidpointPacking": ["absent_in_conflict", "upper"]}
+    namespaces = {"MidpointPacking": "MidpointPacking"}
+    seen = set()
+    pairs = 0
+    for part in sorted(heavy.glob("part-*.json")):
+        for row in json.loads(part.read_bytes())["roots"]:
+            core = row["core"]
+            assert core not in seen
+            seen.add(core)
+            words = [x["left"] for x in row["cases"]]
+            pairs += len(words)
+            if words:
+                name = "SevenHeavy"+str(core)
+                exports[name] = ["capacity"+str(w) for w in words]+["excluded"]
+                namespaces[name] = "SevenHeavy.C"+str(core)
+    assert len(seen) == 224 and pairs == 257 and len(exports) == 64
 elif requested == "SharpWitnesses":
     exports = {"SharpWitnesses": ["examples"]}
     namespaces = {"SharpWitnesses": "SharpWitnesses"}
