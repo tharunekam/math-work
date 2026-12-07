@@ -1,0 +1,234 @@
+{
+  "source_head": "ba7da35d7273c504d0fce364161a6c0746f2fa52",
+  "pr": 382,
+  "branch": "research/erdos601-countable-set-maps",
+  "run": 47893056380,
+  "job": 146888166387,
+  "official_job_conclusion": "success",
+  "run_completed": "2026-12-07T22:41:31Z",
+  "lean_evidence": [
+    "2026-12-07T22:41:26.7719338Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  ],
+  "checker_commands": [
+    "  verify:",
+    "          sparse-checkout-cone-mode: false",
+    "          sparse-checkout: |",
+    "            /research/lefttosolve/oeis-a271648/checker/elan-init.sh",
+    "          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh",
+    "          echo \"a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer\" | sha256sum --check",
+    "          \"$HOME/.elan/bin/elan\" toolchain install leanprover/lean4:v4.33.1",
+    "          \"$HOME/.elan/bin/elan\" default leanprover/lean4:v4.33.1",
+    "      - name: Rebuild the nine sources and check every named declaration",
+    "        run: python3 -I -u check.py --output \"$RUNNER_TEMP/ordinal-coloring-check\"",
+    "          path: ${{ runner.temp }}/ordinal-coloring-check/"
+  ],
+  "modules": 9,
+  "axiom_audits": [
+    [
+      "OrdinalRay.wellFounded_pair_coloring",
+      [
+        "Classical.choice"
+      ]
+    ],
+    [
+      "OrdinalRay.available_of_indexed_enumeration",
+      []
+    ],
+    [
+      "OrdinalRay.available_of_enumeration",
+      []
+    ],
+    [
+      "OrdinalRay.color_indexed_map",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.indexed_boolean_sequences_escape",
+      [
+        "propext"
+      ]
+    ],
+    [
+      "OrdinalRay.boolean_coloring_of_indexed_edges",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.enumerate_injected_successors",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.color_locally_injected_map",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.free_class_of_local_injections",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.color_enumerated_map",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.wellFounded_of_predicate_minimum",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.boolean_sequences_escape",
+      [
+        "propext"
+      ]
+    ],
+    [
+      "OrdinalRay.boolean_coloring_of_countable_edges",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.large_free_class_of_enumerated_map",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.independent_of_projected_slots",
+      []
+    ],
+    [
+      "OrdinalRay.row_injective_of_slots",
+      []
+    ],
+    [
+      "OrdinalRay.bound_indexed_labels",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.bound_countably_many_labels",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.previous_hit_label_unique",
+      []
+    ],
+    [
+      "OrdinalRay.bound_indexed_hits_in_previous_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.bound_hits_in_previous_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.separate_indexed_previous_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.separate_previous_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.diagonal_indexed_free_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.diagonal_free_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.restrictEntry_eq_some_iff",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.free_union_of_indexed_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "OrdinalRay.free_union_of_disjoint_rows",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "axiom_free": 5,
+  "artifact": {
+    "id": 16110404072,
+    "bytes": 4222,
+    "sha256": "713f66ca064e6d0a4aa2258c96f0d65f671c712149b9373aa6d8ddcd733d580f"
+  },
+  "coincident_pull_request_run": 47893063967,
+  "canonical_root": "Erdos601 remains IN_PROGRESS"
+}
