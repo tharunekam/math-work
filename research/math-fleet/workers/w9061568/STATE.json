@@ -7,7 +7,7 @@
   "registered_statement": "reductions/Erdos101.erdos_101.R22.lean, OMA.R_Erdos101_erdos_101_R22.H2",
   "claim_commit": "14b3a71a5a991a4fb30d23ec110abc61cc853750",
   "companion_H1_upstream_blob": "a091f0fa6f8cee891bd01be507f56a1e3db36ea9",
-  "formal_work": "The native verification index records 119 declarations across 31 source modules. The finite projective concurrency, frame counting, local square gluing and weighted polygon arithmetic have concrete checker receipts. The real arrangement-to-incidence transfer and the registered arbitrarily small density claim are separate outstanding obligations.",
+  "formal_work": "The earlier native index records 119 declarations across 31 modules. The 4.36.0 comparison now verifies the projective Euler, face, incidence, and deficit identities for the original five-free point sets; the cubic parallel-strip bound for canonical exact-four lines; and the equivalence of uniform strip sparsity to the exact registered H2. The universal sparsity upper bound remains open.",
   "research_results": {
     "fixed_ratio": "Uniform bound C n^2 exp(-c sqrt(log n)/log log n) using Raghavan v2 Theorem 1.4 and the convex-progression midpoint argument. See CONVEX-PROGRESSIONS.md for the mathematical proof and ADDITIVE-ENERGY.md for a bound from published theorems alone.",
     "low_degree_covers": "Fixed d: k curves of degree at most d covering all but m points yield t4 <= C_d(k^(9/7) n^(12/7) + kn) + m(n-1)/3. See REAL-CURVES.md, CURVE-COVERS.md and the stock Lean receipts for the power inequalities.",
@@ -30,11 +30,13 @@
     "logarithmically_many_closed_rows": "CUBE-ROWS.md realizes s rows in general position and m=3^(d−1) columns over Q for every 2≤s≤d, with the two complete secondary classes reusing every row and total N=3m+s. All sm marks are fourfold; no other fourfolds exist. Fully closed arrays with s asymptotic to log_3 N thus occur at subquadratic global density. An exact Python check verifies the projected five-row, 81-column example.",
     "closed_array_residual_curves": "RESIDUAL-CURVES.md proves that three complete classes of m carriers on s rows give degree-(m−s) residual forms U,V,U−V. Along each row and carrier the class opposite the row changes at most 3(m−s) times. A real 4-net theorem excludes s=m. When s=m−1 three distinct concurrent real lines necessarily carry the three missing pair classes.",
     "closed_cubic_arrays": "CUBIC-CLOSED-ARRAYS.md proves 6s≤5m+6 for fully covered three-class arrays with carrier duals on an irreducible real cubic, by a nonzero degree-bounded eliminant. The earlier composition-curve argument with unbalanced cardinalities gives s=O(√m) under the no-five condition.",
-    "exterior_cubic_centers": "For two sets of at most m points on one irreducible real cubic, the paper argument in CUBIC-CLOSED-ARRAYS.md bounds the number of exterior centers that each see ≥δm ordered pairs by O_L(δ^−6 √m) when at most L centers are collinear. It uses the unbalanced composition-curve incidence bounds and applies without a complete marked rectangle."
+    "exterior_cubic_centers": "For two sets of at most m points on one irreducible real cubic, the paper argument in CUBIC-CLOSED-ARRAYS.md bounds the number of exterior centers that each see ≥δm ordered pairs by O_L(δ^−6 √m) when at most L centers are collinear. It uses the unbalanced composition-curve incidence bounds and applies without a complete marked rectangle.",
+    "canonical_density_strips": "For signed linear abscissas x+c y, the actual family of lines containing exactly four points admits three cuts with Q ≥ (4/27)δ³n² when M≥δn². The first interior strip contains exactly floor(2M/(3(n−1)))+1 points. FourLineStrips.lean also proves the exact natural-number inequality 4M³≤27(n−1)⁴Q. No five-free hypothesis is required for extraction.",
+    "canonical_projective_faces": "For n≥14 under the original NonCollinearFor 5 hypothesis, let D sum degree−3 over the actual dual projective chambers. Then t₂=t₄+D+3, F=4t₄+D+2t₃+4, and n(n−1)=14t₄+2D+6t₃+6. Each chamber has as many distinct corners as supporting sides, including the projective seam."
   },
-  "remaining_goal": "Prove the bound at arbitrarily small fixed positive density. A uniform strict saving below 1/14 handles an interval of tolerances, not the complete registered quantifier. A density-forced inverse theorem or another geometric argument valid away from saturation is still needed.",
+  "remaining_goal": "Prove uniform o(n²) for the canonical strip-crossing four-lines under the original five-free incidence hypotheses, even just for injective projections and the exact middle-strip occupancy. FourPointLines.StripCuts.separated_iff_registered proves this remaining claim is equivalent to R22.H2.",
   "continuation": "A promising concentration statement would force positive-density collinear triples onto a bounded-degree real curve, as in Ben Green's Problem 69. Another route is to control many affine ratios simultaneously. Either route needs an argument valid for arbitrary sets, including the mixed lines lost when extracting a structured subset. The known fixed-midpoint construction rules out a universal polynomial improvement in the repeated-ratio case.",
-  "next_mathematical_obligation": "Prove a bound valid for every fixed positive density. The square-count method controls configurations close to the limiting coefficient from pair counting and cannot reach an arbitrary smaller tolerance by iteration alone.",
+  "next_mathematical_obligation": "A density-decaying real-plane incidence bound on four separated strips. The fixed-coefficient polygon route separately requires one cyclic side ordering per face, consistent opposite rays, square development and weighted local charges.",
   "registered_fixed_degree_special_case": "R1.H2 was previously proved by other contributors through its accepted upstream reduction. See DEGREE-UNIFORM.md for the immutable source and signed certificate.",
   "registered_target_completion": false,
   "verification_candidates": [
@@ -77,5 +79,26 @@
     "release": "4.36.0",
     "declarations": 4,
     "pinned_replay": "https://github.com/tharunekam/math-work/actions/runs/47744529733"
+  },
+  "face_and_strip_checks": {
+    "receipt": "FACE-AND-STRIP-CHECK.json",
+    "receipt_commit": "b4ee0bef633232bb0c6de59c905f1ccc6d51bb8e",
+    "geometry_declarations": 46,
+    "strip_declarations": 48,
+    "registered_equivalence_declarations": 1,
+    "comparison_release": "4.36.0",
+    "native_release": "4.33.1",
+    "native_result": null,
+    "native_job": "https://github.com/tharunekam/math-work/actions/runs/47782399562/job/146504287997",
+    "native_source_snapshot": "85c9a0bf8725ad30f9f3cdae3b95a525aa1a4b82",
+    "equivalence_source_commit": "c0be5e79bab1a959fe4122c7ee855c69329244e1",
+    "equivalence_in_native_snapshot": false,
+    "checked_source_files": {
+      "geometry": "deletion/OriginalFaceData.lean",
+      "sides_and_corners": "deletion/ProjectiveCornerDegree.lean",
+      "strips": "deletion/FourLineStrips.lean",
+      "equivalence": "deletion/StripSparsity.lean"
+    },
+    "notes": "The topology comparison and the chamber model extend the previous wall/sector results. See CHAMBER-TOPOLOGY-CHECK.json for the radial boundary. No upstream submission for this claim."
   }
 }
