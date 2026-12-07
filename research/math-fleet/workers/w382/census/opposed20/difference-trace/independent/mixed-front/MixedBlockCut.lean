@@ -98,7 +98,7 @@ structure Block where
 
 def Block.validWith (seed missing : List Nat) (b : Block) : Bool :=
   b.forbidden.all (fun p => missing.contains p || conflict b.unitRows (p::seed)) &&
-    !canPick b.forbidden b.localRows b.slots (b.limit+1) []
+    !canPick b.forbidden b.localRows b.slots (b.limit+1) seed
 
 theorem block_bound_with {w : Nat} (free : ∀ a d, ¬Window w a d)
     {seed missing : List Nat} (known : included w seed)
@@ -118,8 +118,8 @@ theorem block_bound_with {w : Nat} (free : ∀ a d, ¬Window w a d)
       | true =>
         exact False.elim (Bool.noConfusion ((empty p (List.contains_iff_mem.mp e)).symm.trans site))
   by_contra tooMany
-  have succeeds := canPick_sound free absent b.localRows b.slots (b.limit+1) []
-    (by intro p h; simp at h) (by omega)
+  have succeeds := canPick_sound free absent b.localRows b.slots (b.limit+1) seed
+    known (by omega)
   simpa [succeeds] using both.2
 
 def Block.valid (seed : List Nat) (b : Block) : Bool := b.validWith seed []

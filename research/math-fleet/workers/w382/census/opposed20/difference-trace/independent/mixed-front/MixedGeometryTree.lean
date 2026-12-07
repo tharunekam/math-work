@@ -31,6 +31,7 @@ theorem GeometryTree.sound {w : Nat} (free : ∀ a d, ¬Window w a d)
         rightCount w = ((List.range 45).map (fun i => 45+i)).countP w.testBit := by
           simpa only [rightCount,List.countP_map]
         _ = _ := by rw [←layout.1,List.countP_append]
+    have ceiling := layout.2
     omega
   | branch p no yes ihNo ihYes =>
     have branches := Bool.and_eq_true_iff.mp v
