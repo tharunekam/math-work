@@ -34,7 +34,11 @@ theorem phi_succ (x d : ℕ) :
       simp only [mem_rough]
       constructor
       · rintro ⟨h1, hle, hg⟩
-        exact ⟨h1, by by_contra! hh; have : m = x + 1 := by omega; exact h (this ▸ hg), hg⟩
+        have hne : m ≠ x + 1 := by
+          intro he
+          subst m
+          exact h hg
+        exact ⟨h1, by omega, hg⟩
       · rintro ⟨h1, hle, hg⟩
         exact ⟨h1, by omega, hg⟩
     simp [phi, he, h]
@@ -59,7 +63,9 @@ theorem phi_shift {d w : ℕ} (hw : ∀ q : ℕ, q.Prime → q ≤ d → q ∣ w
     have ht : Good d (r + w + 1) ↔ Good d (r + 1) := by
       rw [← hs]
       exact good_periodic hw _
-    rw [hs, phi_succ (r+w), ih, phi_succ r, if_congr ht (fun _ => rfl) (fun _ => rfl)]
+    have he : (if Good d (r+w+1) then 1 else 0 : ℕ) =
+        (if Good d (r+1) then 1 else 0) := by simp only [ht]
+    rw [hs, phi_succ (r+w), ih, phi_succ r, he]
     omega
 
 theorem phi_blocks {d w : ℕ} (hw : ∀ q : ℕ, q.Prime → q ≤ d → q ∣ w) (r k : ℕ) :
