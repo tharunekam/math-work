@@ -1,0 +1,94 @@
+{
+  "specimen": 323,
+  "scope": "Complete 36-support pairwise arc-consistency fixed point for the specified finite bank, signed clauses, signed support intersections and short cap. Partner witnesses can depend on their target support.",
+  "original_native_bank": "29404cd6ed5e1e34980068ddb9c6af26f12ac82e",
+  "original_physical_bank_sha256": "1d3051bff86a057d68b3fc561c6115905b9fc2115d6d1ce052eed967df4fa5f5",
+  "input_rows": 59984,
+  "clauses": 63235,
+  "clause_tsv_sha256": "5c4cc576fac48cd4eb737d14560990cb46f6ec442ef70bc31adbaecb08df91df",
+  "unary_native_forbiddens": 1,
+  "unary_tsv_sha256": "921f8c9706ad85e0cce60c4fd78960286a4374f8dd17195a6619bb3b5a0d4ad0",
+  "preparation": "b1a25fe9be4a4c5a632604bb7e190616ae3c4ef9",
+  "solvers": [
+    {
+      "source": "120081e9e8586b5ecd953e4f36091b042601bfa3",
+      "command": "cc -O2 -std=c11 native-arc-small.c -o arc-small && ./arc-small rows.bin arc-clauses.tsv arc-unary.tsv report.tsv partners.bin",
+      "exit": 0
+    },
+    {
+      "source": "43c0609aff25933e510a38086486a4579ddd8306",
+      "command": "c++ -O1 -std=c++17 native-arc-36.cpp -o arc36 && ./arc36 rows.bin arc-clauses.tsv arc-unary.tsv report.tsv partners.bin",
+      "exit": 0
+    }
+  ],
+  "exact_match": "Reports and every positive partner ID are byte-identical across separately implemented solvers. Physical membership of every retained native ID and every index reference was additionally replayed from the original physical bank.",
+  "exclusions": [
+    {
+      "support": 19,
+      "id": 2815,
+      "retired_signed_family": [
+        112,
+        1708
+      ],
+      "source": "314b8386480079d20619462a4789fce392404005"
+    },
+    {
+      "support": 19,
+      "id": 4225,
+      "retired_signed_family": [
+        112,
+        1148
+      ],
+      "source": "548b8b0ea8cc37e79e9107585eb524bcfd250893"
+    }
+  ],
+  "further_pairwise_losses": 0,
+  "retained": 59982,
+  "per_support": [
+    912,
+    1855,
+    2091,
+    846,
+    1738,
+    843,
+    1789,
+    941,
+    1774,
+    2089,
+    2041,
+    2277,
+    2075,
+    1799,
+    2137,
+    2427,
+    1882,
+    2309,
+    1519,
+    513,
+    1599,
+    823,
+    2148,
+    2075,
+    864,
+    2080,
+    2061,
+    834,
+    1889,
+    696,
+    1470,
+    1846,
+    1896,
+    1648,
+    2039,
+    2157
+  ],
+  "cross_support_positive_witnesses": 2099370,
+  "report_sha256": "9d2c7b30399f0558db368a718b7db432e6ec5b6a52dde0a3dd9431005f1686b0",
+  "partner_matrix_sha256": "15ad0f22ff6648a86b5636e537e4694d8d0800b8092634bd6d07a0b5681d8047",
+  "partner_archive": "native-59982-arc-partners.json",
+  "partner_archive_sha256": "ba069340ca959807e8f7287991d1b53ba6a663c1d5e87e5362e243f5db808b56",
+  "absolute_signed_bitmap": "d091cf27cbe199111b3e4be413659af2e417fc9839a45920836aa771bc622c75",
+  "remaining_obligation": "Find or exclude a simultaneous native-support selection and its extension to the full incidence geometry.",
+  "partner_archive_commit": "b701dc442f13511bb15d60f8a4e920a618f87854",
+  "absolute_mask_commit": "0ebebd8718b67547f6f6fcfd244910b55b15a617"
+}
