@@ -74,7 +74,7 @@
     ],
     "stock_lint": true
   },
-  "checkpoint_utc": "2026-12-06T23:46:07.243561+00:00",
+  "checkpoint_utc": "2026-12-07T00:21:21.164863+00:00",
   "claim_readback": {
     "older_mixed_head_inventory_blob": "c4d2a1225e91ec4ff8000eab8dc2c4496b6f9b64",
     "postpush_race_receipt_blob": "56590488a0deb6b09d7e5a7e37b7defa66768d6c",
@@ -320,6 +320,32 @@
     "site_order_readback": "2026-12-06T22:46:50.755813+00:00",
     "site_signed_and_cross_author_pending_hits": {}
   },
+  "hosted_stock_jobs": {
+    "fork": {
+      "attempt": 1,
+      "commit": "fdd0b89078c22df6a07f4042e68e4f0cfc5f36c4",
+      "jobs": {
+        "H1": 146300139850,
+        "H2": 146300139799,
+        "H3": 146300139474,
+        "H4": 146300139719,
+        "reduction": 146300139707
+      },
+      "run": 47718436549
+    },
+    "initial": {
+      "attempt": 1,
+      "commit": "9c124473a55f88c58f9a3940d6c7a0c6deea2ac8",
+      "jobs": {
+        "H1": 146298493424,
+        "H2": 146298493641,
+        "H3": 146298493156,
+        "H4": 146298493625,
+        "reduction": 146298493532
+      },
+      "run": 47717920534
+    }
+  },
   "independent_replay": {
     "all_four_parts_replayed": true,
     "final_entries": 2221483,
@@ -347,8 +373,45 @@
     "raw_sha256": "9293ff2f7188e60914a6d0f8d1141a67bb294b504a3629ee2efab3185b001107"
   },
   "native_worker_commit": "839ab80fa58bf954b13c9eda7d78c9d27fee305a",
+  "previous_superseded_jobs": {
+    "fork": {
+      "commit": "fdd0b89078c22df6a07f4042e68e4f0cfc5f36c4",
+      "jobs": {
+        "H1": 146300139850,
+        "H2": 146300139799,
+        "H3": 146300139474,
+        "H4": 146300139719,
+        "reduction": 146300139707
+      },
+      "run": 47718436549
+    },
+    "initial": {
+      "commit": "9c124473a55f88c58f9a3940d6c7a0c6deea2ac8",
+      "jobs": {
+        "H1": 146298493424,
+        "H2": 146298493641,
+        "H3": 146298493156,
+        "H4": 146298493625,
+        "reduction": 146298493532
+      },
+      "run": 47717920534
+    }
+  },
   "problem_id": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4",
   "problem_url": "https://lefttosolve.com/p/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4",
+  "public_release": {
+    "expected_reduction_blob": "f38f52e2d00fa28e8c22e147411c0f9253682de4",
+    "first": "Signed reduction only after both complete stock runs accept the five inputs.",
+    "grounding_batch": "68c0f17075a7b55c550eec14",
+    "previous_rejected_child_receipts": [
+      12216,
+      12217,
+      12218
+    ],
+    "previous_same_batch_parent_receipt": 12219,
+    "second": "Sign remaining four checked child files only after main contains the exact reduction blob, with current clearance.",
+    "stage": "Both five-file kernels are queued. Await genuine accepted receipts."
+  },
   "run_id": "w9061560-green15-p110-fourth-case-20261206t2248z",
   "scope": "Prove the registered P110 blue-endpoint H4 with an exact finite coloring certificate and the official Lean checker.",
   "six_stage_replay": {
@@ -396,30 +459,62 @@
     "terminal_lanes": 632231,
     "unresolved": 0
   },
+  "stale_helper_repair": {
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H1.lean": {
+      "after_git": "a61d19d6e183b2cb7f3edfce18b7bf60e80e2e4b",
+      "before_git": "fcfa294cda0609d7fb5d67d2f9e832013352e015",
+      "other_byte_changes": 0,
+      "removed_bytes": 157
+    },
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H2.lean": {
+      "after_git": "5c3a50dde27f299b33d47486f472affe1c3ed9ed",
+      "before_git": "2dc1fc908423e48fb604c837fd33443c8df5121f",
+      "other_byte_changes": 0,
+      "removed_bytes": 157
+    },
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H3.lean": {
+      "after_git": "3fad193facd5772089fb5b3c594311c0370a845c",
+      "before_git": "1121607438c415e06fff492ce6a661cf649522cd",
+      "other_byte_changes": 0,
+      "removed_bytes": 157
+    },
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H4.lean": {
+      "after_git": "6314d39c4b26f5d8978b5654046f06e3876430f0",
+      "before_git": "2908efd2e9b55467ec7c23fc021379050f8ed969",
+      "other_byte_changes": 0,
+      "removed_bytes": 157
+    },
+    "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.lean": {
+      "after_git": "f38f52e2d00fa28e8c22e147411c0f9253682de4",
+      "before_git": "f38f52e2d00fa28e8c22e147411c0f9253682de4",
+      "other_byte_changes": 0,
+      "removed_bytes": 0
+    }
+  },
   "status": "IN_PROGRESS",
-  "step": "checking_exact_clean_fork_and_original_stock",
+  "step": "checking_five_repaired_lean_files_under_original_and_clean_fork_stock",
   "stock_inputs": {
-    "base": "a70c833f611dce032da1f20f5d94ffe4f0662726",
+    "base": "7e6b05fc53cddc6821ff9ee689262533ae72e518",
     "files": {
       "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H1.lean": {
-        "bytes": 495234,
-        "git_blob": "fcfa294cda0609d7fb5d67d2f9e832013352e015",
-        "sha256": "9a07ef5b016f7a0af96ef1f97b12acc502f69de2133b59b78832e30ddb89c9dd"
+        "bytes": 495077,
+        "git_blob": "a61d19d6e183b2cb7f3edfce18b7bf60e80e2e4b",
+        "sha256": "8a1f17501938480a8c6ea1aefa80b1e931320d3e8e939aacda483f107e4d85be"
       },
       "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H2.lean": {
-        "bytes": 494704,
-        "git_blob": "2dc1fc908423e48fb604c837fd33443c8df5121f",
-        "sha256": "833b58ce3706907d722e1a8c2bff5c28cf9e1df9a75d1e92f7c4a4d59b8a1512"
+        "bytes": 494547,
+        "git_blob": "5c3a50dde27f299b33d47486f472affe1c3ed9ed",
+        "sha256": "03023dd6a974b398c774cfe899ba67999ccd463db1438235fdc894257fd42de9"
       },
       "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H3.lean": {
-        "bytes": 479024,
-        "git_blob": "1121607438c415e06fff492ce6a661cf649522cd",
-        "sha256": "9373eb9557ba266f4cbacb200e0f2efb91719d9acd92f77db7416a688a0a067c"
+        "bytes": 478867,
+        "git_blob": "3fad193facd5772089fb5b3c594311c0370a845c",
+        "sha256": "1855f7c00472d77d7a35d50c0d4084220e86abbcd7cc5b5d817ecc10031018fe"
       },
       "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H4.lean": {
-        "bytes": 487655,
-        "git_blob": "2908efd2e9b55467ec7c23fc021379050f8ed969",
-        "sha256": "9f7b6d9e97b9a2a8dc06af6f7b2b631f621306c89356c67313f7f7fa7dd5a73a"
+        "bytes": 487498,
+        "git_blob": "6314d39c4b26f5d8978b5654046f06e3876430f0",
+        "sha256": "38c4d1f22d0c1cf9347df19b165a50af5e27dbc0b2d40aadb6609bec1136cd46"
       },
       "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.lean": {
         "bytes": 9731,

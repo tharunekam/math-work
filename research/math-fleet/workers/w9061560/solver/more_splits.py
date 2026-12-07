@@ -40,4 +40,9 @@ def additional_splits(support, depth):
     for tok in ['active3','j3','ha3',"fr3'","fb3'",'g + 3']:
         last=last.replace(tok,tok.replace('3',str(depth)))
     p=p[:i]+extra+last
-    return support[:lo]+p+support[hi:]
+    tail = support[hi:]
+    start = tail.index('lemma chk (')
+    end = tail.index('lemma br {', start)
+    obsolete = tail[start:end]
+    assert obsolete.count('reject3') == 2 and tail[end:].count('reject3') == 0
+    return support[:lo] + p + tail[:start] + tail[end:]
