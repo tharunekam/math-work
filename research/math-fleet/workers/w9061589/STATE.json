@@ -5,7 +5,7 @@
   "worker": "w9061589",
   "worker_branch": "research/math-fleet/w9061589",
   "run_id": "w9061589-periodic-velocity",
-  "status": "IN_PROGRESS",
+  "status": "SUBMITTED",
   "scope": "Alternative reduction of the registered periodic velocity bound to uniform spatial L1 control of velocity and its first derivative, and L^(5/3) control of the Hessian.",
   "exact_task_ref": "refs/heads/research/lefttosolve/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H2",
   "proposed_path": "reductions/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H2.R2.lean",
@@ -26,15 +26,36 @@
     "existing_R1": "Its unsquared velocity to quadratic-energy hypothesis fails on arbitrarily small nonzero constant fields. The new route uses different scale-homogeneous spatial norms."
   },
   "operations_planner": "finish_existing_work",
-  "phase": "Mathematical decomposition",
-  "next": "Finish the official check of the single-file periodic reduction and a second pristine check before upstream submission.",
-  "submission": null,
+  "phase": "Upstream submission",
+  "next": "Monitor the submitted source for a canonical landing and review.",
+  "submission": {
+    "id": 221393,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/221393",
+    "submitted": "2026-12-07T12:36:21Z",
+    "state": "open",
+    "head": "ad8208076f398a4203a6a4ab4e00ead1fe353d2e",
+    "base_at_verification": "f3d9fe87a52ced8cdea062c2e1f9ffda7214fc4b",
+    "verified_commit": "83c7b40f111b0893e6a05954d6b499db55c1ae51",
+    "identical_verified_and_submitted_tree": "0f61feaf5afd2e824299e1d83bf0f9fcde314195",
+    "source_file": "reductions/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H2.R2.lean",
+    "source_git_blob": "a7fdb22ef5c81b1fba140213c1b39ffcbc0b389c",
+    "source_sha256": "a54caea3407e00502f54d2d7ad4695a818804dab2daf6181e3ae4cb1e0a4ead5",
+    "clean_receipt_commit": "223fa3cacb95cf8cce94537d7208eea8ee1c4c30",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "changed_files": 1
+  },
   "verified": {
     "scalar_weight": "The one-dimensional remainder integral equals five. A homothetic loss bounded by t^(-9/5) times K gives an integrated Taylor remainder bounded by 5K.",
     "receipt": "verification/scalar-weight",
-    "formal_scope": "scalar sublemma only",
-    "cube_sobolev": "Pinned Lean checked the full mixed L1 and Hessian L^(5/3) bound on the closed unit cube, for every smooth vector field. The exact single-file R2 reduction has passed repository lint, with the stock checker tracked separately.",
-    "cube_receipt": "cube-reduction/verification/SobolevEstimate"
+    "formal_scope": "Complete registered two-child reduction and spatial theorem, with both uniform PDE estimates open.",
+    "cube_sobolev": "Kernel-checked unit-cube pointwise estimate and periodic-in-space transfer, including the initial time.",
+    "cube_receipt": "cube-reduction/verification/SobolevEstimate",
+    "official_receipt": "cube-reduction/clean-check"
   },
-  "candidate_sha256": "c6db65895dfc6dbfe260f154515f68f82878d6fdc97a9223465a3aafe0b2cd6d"
+  "candidate_sha256": "a54caea3407e00502f54d2d7ad4695a818804dab2daf6181e3ae4cb1e0a4ead5",
+  "updated_at": "2026-12-07T12:36:21Z"
 }
