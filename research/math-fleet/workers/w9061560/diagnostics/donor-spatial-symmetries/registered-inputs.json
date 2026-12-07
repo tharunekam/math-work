@@ -1,0 +1,1018 @@
+[
+  {
+    "proof": "proofs/Green14.W_3_15.R2.H1.lean",
+    "indexed_proof": "2217c071f8c6bc53de9117adae2c6d3128374adb",
+    "prerequisite": "reductions/Green14.W_3_15.R2.lean",
+    "parent_git": "33c2f2228d3e1f20d2586dc63daf0118597216e3",
+    "h": 1,
+    "body": "∀ n : Nat, n = 201 ∨ n = 206 → ∀ c : Nat → Bool,\n    (∀ x < n, c (n-1-x) = c x) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < n ∧\n      ∀ t ≤ (if b then 2 else 14), c (a+t*d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H1.lean",
+    "indexed_proof": "29566c32eb2e060fba0d746c0b5c239f47330f77",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.lean",
+    "parent_git": "f895eefd72c5b21ac416307cc46073971da5eb63",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R1.H1.lean",
+    "indexed_proof": "a46f4aec272abe90163f8e7e5992b917fc717d08",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R1.lean",
+    "parent_git": "e25ba6215cc84e5653a48def199ed6ccf5fa4a66",
+    "h": 1,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 122 = true → c 217 = false →\n    (∀ i : Nat, 108 < i → i < 122 → c i = false) →\n    (c 107 = true ∧ c 103 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a+t.val*d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R1.H2.lean",
+    "indexed_proof": "685a8834c215f37d41f28c6937382a22d6c65a00",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R1.lean",
+    "parent_git": "e25ba6215cc84e5653a48def199ed6ccf5fa4a66",
+    "h": 2,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 122 = true → c 217 = false →\n    (∀ i : Nat, 108 < i → i < 122 → c i = false) →\n    (c 107 = true ∧ c 103 = false) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a+t.val*d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R1.H3.lean",
+    "indexed_proof": "f3a3bdca13bdede6074b1072bf34e0c54ef07818",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R1.lean",
+    "parent_git": "e25ba6215cc84e5653a48def199ed6ccf5fa4a66",
+    "h": 3,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 122 = true → c 217 = false →\n    (∀ i : Nat, 108 < i → i < 122 → c i = false) →\n    (c 107 = false ∧ c 105 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a+t.val*d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H1.R2.H2.lean",
+    "indexed_proof": "f3e91d8e04bc1fb2cbf4caf28e672f68c0ab306c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H1.R2.lean",
+    "parent_git": "28efeee4558088e293a4e64bedc05fa35f98cb2a",
+    "h": 2,
+    "body": "∀ l r : Fin 16, 0 < l.val → 0 < r.val → 3 < l.val →\n  let u := min l.val r.val\n  let v := max l.val r.val\n  ((v ≤ 11 ∧ (u ≤ 7 ∨ v ≤ 9)) ∨ (v = 13 ∧ 2 ≤ u ∧ u ≤ 5) ∨ (14 ≤ v ∧ u = 1)) →\n  let F : Finset ℕ := {108-l.val, 108, 120, 120+r.val}\n  ∀ X : Finset ℕ, (∀ x ∈ X, x < 217 ∧ (x < 108-l.val ∨ 120+r.val < x)) →\n    (∀ a d : ℕ, 0 < d → a+14*d ≤ 217 →\n      (∀ t : Fin 15, a+t.val*d ∉ F) → ∃ t : Fin 15, a+t.val*d ∈ X) →\n    ∃ x ∈ F ∪ X, ∃ y ∈ F ∪ X, ∃ z ∈ F ∪ X, x < y ∧ x+z = 2*y"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H1.lean",
+    "indexed_proof": "d7bd01edf3537f487cb84a811627d47306f2e9dd",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R2.lean",
+    "parent_git": "49031f13b89c0f66eff52f09b442052740c85a43",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r 107 = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H2.lean",
+    "indexed_proof": "8a61f4c0826b94557c5da6d9cd7e8bb4ddb61c74",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R2.lean",
+    "parent_git": "49031f13b89c0f66eff52f09b442052740c85a43",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r 107 = false → r 105 = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H1.R1.H2.lean",
+    "indexed_proof": "d19132d916ee88e240cc7943725ae4491ee4f6f7",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H1.R1.lean",
+    "parent_git": "d71879a2c37d1f9ff2a435619f019629a64db6ee",
+    "h": 2,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 120 = true → c 217 = false →\n    (∀ i : Nat, 108 < i → i < 120 → c i = false) →\n    (c 107 = false ∧ c 105 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a+t.val*d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H1.R1.H3.lean",
+    "indexed_proof": "2c799912f167748fb0bf3b81210fc70310d7aed5",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H1.R1.lean",
+    "parent_git": "d71879a2c37d1f9ff2a435619f019629a64db6ee",
+    "h": 3,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 120 = true → c 217 = false →\n    (∀ i : Nat, 108 < i → i < 120 → c i = false) →\n    (c 107 = false ∧ c 105 = false ∧ c 103 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a+t.val*d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H1.lean",
+    "indexed_proof": "163f7ac99697f6d1672541b23eb28cc3f6b0ad15",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.lean",
+    "parent_git": "d636d2a26739ef5088d94fbc3cd14c4f39c8bcc9",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 120 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+    "indexed_proof": "d6623dab3396bc173fd747b951c937add0c12f2e",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "261848126be6b3cfee200d9378b1fbd9e7c2ccb3",
+    "h": 1,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 120 = true → c 217 = true →\n    (∀ i : Nat, 108 < i → i < 120 → c i = false) →\n    (c 91 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b\n\n/-- Case 2: 91 is blue and 93 is red. -/"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "indexed_proof": "beb5a185437a33fb47a2c957c048c888b2a02989",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "261848126be6b3cfee200d9378b1fbd9e7c2ccb3",
+    "h": 3,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 120 = true → c 217 = true →\n    (∀ i : Nat, 108 < i → i < 120 → c i = false) →\n    (c 91 = false ∧ c 93 = false ∧ c 95 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b\n\n/-- Case 4: 91, 93 and 95 are blue. -/"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+    "indexed_proof": "32ab80e52d27da9e257122129b7b0dc6e8eed0b2",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "261848126be6b3cfee200d9378b1fbd9e7c2ccb3",
+    "h": 4,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 120 = true → c 217 = true →\n    (∀ i : Nat, 108 < i → i < 120 → c i = false) →\n    (c 91 = false ∧ c 93 = false ∧ c 95 = false) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "indexed_proof": "8bf86e42987b01f86b9ede9a8cbca1dd3c2e40cd",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "261848126be6b3cfee200d9378b1fbd9e7c2ccb3",
+    "h": 2,
+    "body": "∀ c : Nat → Bool, c 108 = true → c 120 = true → c 217 = true →\n    (∀ i : Nat, 108 < i → i < 120 → c i = false) →\n    (c 91 = false ∧ c 93 = true) →\n    ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b\n\n/-- Case 3: 91 and 93 are blue and 95 is red. -/"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1.lean",
+    "indexed_proof": "6159922407651672adb340abe96c9015888d9441",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.lean",
+    "parent_git": "f93691f03c5f01acd6ae056e85e801e4a4e4b48b",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r 107 = false → r 105 = false → r 123 = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false\n\n/-- The case 107 blue, 105 blue, 123 blue, 125 red. -/"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H3.lean",
+    "indexed_proof": "f2f88d2fc5c023c2e0adbbf09375749892c4ea5b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.lean",
+    "parent_git": "f93691f03c5f01acd6ae056e85e801e4a4e4b48b",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r 107 = false → r 105 = false → r 123 = false → r 125 = false → r 103 = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false\n\n/-- The case 107 blue, 105 blue, 123 blue, 125 blue, 103 blue. -/"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H2.lean",
+    "indexed_proof": "413408a8e403e976743ddbc6e153c2aaa9e8e8a6",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.lean",
+    "parent_git": "f93691f03c5f01acd6ae056e85e801e4a4e4b48b",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r 107 = false → r 105 = false → r 123 = false → r 125 = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false\n\n/-- The case 107 blue, 105 blue, 123 blue, 125 blue, 103 red. -/"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H4.lean",
+    "indexed_proof": "fde30a69aaa49380d23542786983c500056a876c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.lean",
+    "parent_git": "f93691f03c5f01acd6ae056e85e801e4a4e4b48b",
+    "h": 4,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r 122 = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r 107 = false → r 105 = false → r 123 = false → r 125 = false → r 103 = false →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H3.lean",
+    "indexed_proof": "2d1261a1c1b70775addbf1a707bf7e337f1a07d1",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.lean",
+    "parent_git": "0827a5f09f85cef5e21de6259bfd45f67ec3d66d",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 89) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 95) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H1.lean",
+    "indexed_proof": "49c5d23b4b8313024fc49c78159b8fb72a92ac13",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.lean",
+    "parent_git": "0827a5f09f85cef5e21de6259bfd45f67ec3d66d",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 89) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H2.lean",
+    "indexed_proof": "8418721ee1270f53b49c2361f291a46d609d032f",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.lean",
+    "parent_git": "0827a5f09f85cef5e21de6259bfd45f67ec3d66d",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 89) = false →\n    r (Fin.ofNat 217 107) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.H3.lean",
+    "indexed_proof": "911202e19855215b2b8f67ea2b8a18fe90419c21",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.lean",
+    "parent_git": "dadfb2f4c8750ec6952799b46d62095f3a5d880a",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 123) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 123 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.H2.lean",
+    "indexed_proof": "2037ea8efa599031e86733ed002729d1af758f2b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.lean",
+    "parent_git": "dadfb2f4c8750ec6952799b46d62095f3a5d880a",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 122) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+    "indexed_proof": "3b756993e53cc7ffa54dcabc12828b547260666b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_git": "06ad82d5f88513dd7eb1c1730f2dbfedefe8c2ec",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 115) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+    "indexed_proof": "658d5cb6d866db7af3cffce6e3830b13dc77bcab",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_git": "06ad82d5f88513dd7eb1c1730f2dbfedefe8c2ec",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 115) = false →\n    r (Fin.ofNat 217 127) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.lean",
+    "indexed_proof": "1d9c4e028341a4fcd1c3499e293d00f4ba7a6613",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_git": "06ad82d5f88513dd7eb1c1730f2dbfedefe8c2ec",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 115) = false →\n    r (Fin.ofNat 217 127) = false →\n    r (Fin.ofNat 217 121) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.lean",
+    "indexed_proof": "a14d4ab202de3c3cfe4527b976172c1b291a2007",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+    "parent_git": "e791d941eab2efd87c86ef9d7851aaf270aea30c",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 119) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H3.R1.H2.R1.H3.lean",
+    "indexed_proof": "8a5f7f33ab0b2d716aeee1a4836a3a92aa63ce87",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+    "parent_git": "e791d941eab2efd87c86ef9d7851aaf270aea30c",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 119) = false →\n    r (Fin.ofNat 217 101) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.lean",
+    "indexed_proof": "079b97bfb93a8523fb625c441b47eb65ff79b1f7",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+    "parent_git": "e791d941eab2efd87c86ef9d7851aaf270aea30c",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 107) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H1.lean",
+    "indexed_proof": "9616f3a3e2f7d88720b3a3121cf170b9a3a83f8b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+    "parent_git": "e54a83220f9c5802e87c2fc0f06f801618cce7df",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = true →\n    r (Fin.ofNat 217 83) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.lean",
+    "indexed_proof": "4800db9923e587cc7ea5feed4ba5a401eb8f7228",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean",
+    "parent_git": "cedf0f7d76e3e0217831b11b0b78bf43985186b4",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 121) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 121 → r i = false) →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 132) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2.R1.H3.lean",
+    "indexed_proof": "fcbd7c5e8d86428d3c203b84d61201ed46c101fe",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean",
+    "parent_git": "cedf0f7d76e3e0217831b11b0b78bf43985186b4",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 121) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 121 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 102) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+    "indexed_proof": "80ba9d6ddbc21d0925293c6dce738459a452c575",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+    "parent_git": "2a22be0a05b70fd5e18468083f5c51900faf9d3c",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 131) = false →\n    r (Fin.ofNat 217 119) = false →\n    r (Fin.ofNat 217 125) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+    "indexed_proof": "2762d04fb57ccdde7ddd9b2b44b0dcbfff54ed6c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+    "parent_git": "2a22be0a05b70fd5e18468083f5c51900faf9d3c",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 131) = false →\n    r (Fin.ofNat 217 119) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.lean",
+    "indexed_proof": "afe864bd48e479469ce03a0b39211e011c44789b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+    "parent_git": "9df9fe10c814fa237258ea0cb12eb9b1230b272e",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 116) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 116 → r i = false) →\n    r (Fin.ofNat 217 103) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3.lean",
+    "indexed_proof": "c681d5c2a67a32378ebce12815f6de58ce231d35",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+    "parent_git": "9df9fe10c814fa237258ea0cb12eb9b1230b272e",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 116) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 116 → r i = false) →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 121) = false →\n    r (Fin.ofNat 217 97) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2.lean",
+    "indexed_proof": "3c922af0563401ed735e59f291ba5fc3f1a28edd",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+    "parent_git": "9df9fe10c814fa237258ea0cb12eb9b1230b272e",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 116) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 116 → r i = false) →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 121) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+    "indexed_proof": "af413ed59b29b9258f648f98fce8cf2f3a0c34bb",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+    "parent_git": "b1e574e3a120ed48a8dabca334968c056a0edadd",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 121) = false →\n    r (Fin.ofNat 217 115) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.lean",
+    "indexed_proof": "1aae4402d14e7033f89744c60b7e411811c0d7d0",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+    "parent_git": "b1e574e3a120ed48a8dabca334968c056a0edadd",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 121) = false →\n    r (Fin.ofNat 217 115) = false →\n    r (Fin.ofNat 217 103) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H1.lean",
+    "indexed_proof": "7a4a3cca2ac2ee27fcd731a885c500cf9a5be07c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.lean",
+    "parent_git": "b4076b027eed53047ee3d40395374a9d592718f1",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 106) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+    "indexed_proof": "4687e52779bb1bd19086d5082b86295ec5fcfd0f",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+    "parent_git": "708143fac746ff9ba56194b6148099f67c8dba7a",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 153) = false →\n    r (Fin.ofNat 217 157) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+    "indexed_proof": "8a3bda2bc100afbbc3cbcc91558720276bb83879",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+    "parent_git": "708143fac746ff9ba56194b6148099f67c8dba7a",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 153) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H3.lean",
+    "indexed_proof": "9cbfefb980862987e362d077bd7f75dcc4877abc",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+    "parent_git": "708143fac746ff9ba56194b6148099f67c8dba7a",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 153) = false →\n    r (Fin.ofNat 217 157) = false →\n    r (Fin.ofNat 217 135) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H2.lean",
+    "indexed_proof": "14e46b48e4e6fef57d314610ee38fdf0e7d79088",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+    "parent_git": "60802933374388fbf0516985808337e324e96d6b",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = false →\n    r (Fin.ofNat 217 98) = false →\n    r (Fin.ofNat 217 92) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.lean",
+    "indexed_proof": "7ea864b5829ada58849c37774c02feb6ed683ee6",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+    "parent_git": "60802933374388fbf0516985808337e324e96d6b",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = false →\n    r (Fin.ofNat 217 98) = false →\n    r (Fin.ofNat 217 92) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = false →\n    r (Fin.ofNat 217 122) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.lean",
+    "indexed_proof": "c53e58786a146f5ac934aa2bb43d00cb44f9eba5",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+    "parent_git": "60802933374388fbf0516985808337e324e96d6b",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = false →\n    r (Fin.ofNat 217 98) = false →\n    r (Fin.ofNat 217 92) = false →\n    r (Fin.ofNat 217 104) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H3.R1.H1.lean",
+    "indexed_proof": "5acd91b715d3f7dfb39ff7ecae3841b893ccd8e5",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H3.R1.lean",
+    "parent_git": "f61ce388e62a541a1d3ed8da2514da4b79f1e306",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = true →\n    r (Fin.ofNat 217 129) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1.R1.H2.lean",
+    "indexed_proof": "6063f4bc2df42b18c8fec7becda374411c4dd54f",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1.R1.lean",
+    "parent_git": "cbfe63dcffa010a4111ba1309436cc22e91318df",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 119) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1.R1.H3.lean",
+    "indexed_proof": "64de3d2062e630a55ca227b66f10b59cf3987776",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1.R1.lean",
+    "parent_git": "cbfe63dcffa010a4111ba1309436cc22e91318df",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 119) = false →\n    r (Fin.ofNat 217 107) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.R1.H1.lean",
+    "indexed_proof": "1f0ea98413c52900f2484d0a4fefb63390474156",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.R1.lean",
+    "parent_git": "b1ba4ffca4c0112dd8e767fd42365542da2cc7d1",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 157) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+    "indexed_proof": "499c3b842b3ca4bae31fe14adde140505bd67a56",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.R1.lean",
+    "parent_git": "b1ba4ffca4c0112dd8e767fd42365542da2cc7d1",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 157) = false →\n    r (Fin.ofNat 217 151) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.R1.H4.lean",
+    "indexed_proof": "eab309160154fbbaac405ee249ad45d794c3caf2",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.R1.lean",
+    "parent_git": "b1ba4ffca4c0112dd8e767fd42365542da2cc7d1",
+    "h": 4,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 105) = false →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.R1.H3.lean",
+    "indexed_proof": "53b049b8ee82e4ba069d9964d8cbb21ab296fdbf",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.R1.lean",
+    "parent_git": "0658edb4618acae96f2c2cd51cb37abc1e51aace",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 145) = false →\n    r (Fin.ofNat 217 141) = false →\n    r (Fin.ofNat 217 157) = false →\n    r (Fin.ofNat 217 133) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.lean",
+    "indexed_proof": "8a4f01625e70ce4ec960b9449ffabc3b65265eb2",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.R1.lean",
+    "parent_git": "0658edb4618acae96f2c2cd51cb37abc1e51aace",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 145) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.lean",
+    "indexed_proof": "a1b72f89f9b7ac64fa6553291718f6dd58c8b31b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.R1.lean",
+    "parent_git": "0658edb4618acae96f2c2cd51cb37abc1e51aace",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 145) = false →\n    (r (Fin.ofNat 217 141) = true ∨ r (Fin.ofNat 217 157) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H2.R1.H1.lean",
+    "indexed_proof": "6cadd852785d1fa256303de828cba99d8475f96b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H2.R1.lean",
+    "parent_git": "b8d08f187500d9ade47a1aa7db779043f3d5a756",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 100) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H2.R1.H2.lean",
+    "indexed_proof": "6e028f69b2204d1270330932f1fd8316a0e0d2a6",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H2.R1.lean",
+    "parent_git": "b8d08f187500d9ade47a1aa7db779043f3d5a756",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 121) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H3.R1.H1.lean",
+    "indexed_proof": "f27aeb58ff82e69a251437069bfb4d3a739e3cfb",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H3.R1.lean",
+    "parent_git": "5dba431c46b79a59a2b3a097a800771f7f00ef9f",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 127) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H3.R1.H3.lean",
+    "indexed_proof": "ce65e45e90c462fb0c71bd37c1ebdf793cc12586",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H3.R1.lean",
+    "parent_git": "5dba431c46b79a59a2b3a097a800771f7f00ef9f",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 127) = false →\n    r (Fin.ofNat 217 131) = false →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H3.R1.H2.lean",
+    "indexed_proof": "08a3d61422303bdf04ccca3be9453d74c1b754b8",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H3.R1.lean",
+    "parent_git": "5dba431c46b79a59a2b3a097a800771f7f00ef9f",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 127) = false →\n    r (Fin.ofNat 217 131) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2.R1.H2.lean",
+    "indexed_proof": "555c1da8c2137d61c772210eb51e8d82697a37a5",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2.R1.lean",
+    "parent_git": "442af1ae22443fdbcf47828c3bf0a98b9370f0fb",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 119) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2.R1.H3.lean",
+    "indexed_proof": "74f4c2acbbeb83836a91a77e625100daee1ca080",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2.R1.lean",
+    "parent_git": "442af1ae22443fdbcf47828c3bf0a98b9370f0fb",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 119) = false →\n    r (Fin.ofNat 217 107) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2.R1.H1.lean",
+    "indexed_proof": "9458cb3cb8923098dc5deb44d2adf7e86aae697e",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2.R1.lean",
+    "parent_git": "442af1ae22443fdbcf47828c3bf0a98b9370f0fb",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 122) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "indexed_proof": "7e6d1d8912e4fa50d45e2020c0541f4bbd779599",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "d405a120ebc8570fb6b0341aa8c51783a5c06444",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = true →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 112) = false →\n    r (Fin.ofNat 217 142) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+    "indexed_proof": "07198b805c24143ccb0769c2508b105618d3e2da",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "d405a120ebc8570fb6b0341aa8c51783a5c06444",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = true →\n    r (Fin.ofNat 217 122) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "indexed_proof": "b876d2d29eba0b4cc03ffd50a5e3ab91520f700d",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean",
+    "parent_git": "d405a120ebc8570fb6b0341aa8c51783a5c06444",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = true →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 112) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H4.R1.H3.lean",
+    "indexed_proof": "4700319c64797cbd5a0b58cf651ff4e76153870c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H4.R1.lean",
+    "parent_git": "917a7217b583c77fe84db6071e50a95591f82256",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 98) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H4.R1.H2.lean",
+    "indexed_proof": "d6a851ce8de23e8222d39b4731f93bf5df4fe74d",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H4.R1.lean",
+    "parent_git": "917a7217b583c77fe84db6071e50a95591f82256",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 105) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.lean",
+    "indexed_proof": "4d6866a12c8cf2e5442b12b5fa89222d6eae5240",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.lean",
+    "parent_git": "70a36ed78345b9b59b74d1744ba09973b4979a3f",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    r (Fin.ofNat 217 86) = false →\n    r (Fin.ofNat 217 98) = true →\n    r (Fin.ofNat 217 83) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H4.R1.H2.lean",
+    "indexed_proof": "c2f058419270a8d2dd05c5ddc551c9eef77ebddc",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H4.R1.lean",
+    "parent_git": "648f0daae2426976b2b966445d17e870d6ac0bc5",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 99) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2.R1.H2.lean",
+    "indexed_proof": "e3acc7bc06de25c9a828b5cc2c15393c0284dd2e",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2.R1.lean",
+    "parent_git": "fcb255370600e7b3fcafa10fdcd72690adc42e47",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 102) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2.R1.H3.lean",
+    "indexed_proof": "c4458f44a3dfa3781279687c9e4fdc55dad6c789",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2.R1.lean",
+    "parent_git": "fcb255370600e7b3fcafa10fdcd72690adc42e47",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 99) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2.R1.H1.lean",
+    "indexed_proof": "33762d3e533c2fd3afef582d1481ed38f75a6439",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2.R1.lean",
+    "parent_git": "fcb255370600e7b3fcafa10fdcd72690adc42e47",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 120) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.lean",
+    "indexed_proof": "66ecd6ce6187904bc18fb950406319211322c90c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.lean",
+    "parent_git": "8aec077d334de62c1ec6417b044e162175a99b77",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 118) = false →\n    r (Fin.ofNat 217 106) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H3.lean",
+    "indexed_proof": "5d76c5a8343fa7d2997b88a988536d0c39b67858",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.lean",
+    "parent_git": "8aec077d334de62c1ec6417b044e162175a99b77",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 118) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 124) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3.R1.H2.lean",
+    "indexed_proof": "35da453fc3fd580fa5c12281d97899be28a0f0b1",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3.R1.lean",
+    "parent_git": "1b9237d0484f3cb06c0377942b5ae616b2c23571",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 124) = false →\n    r (Fin.ofNat 217 128) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3.R1.H1.lean",
+    "indexed_proof": "1a6f146f5339832230fe313014dbc58be7a18e67",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3.R1.lean",
+    "parent_git": "1b9237d0484f3cb06c0377942b5ae616b2c23571",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 124) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H4.R1.H1.lean",
+    "indexed_proof": "640b85837206836cabb3936eb85b20a50a63d6e7",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1.R1.H4.R1.lean",
+    "parent_git": "f2b8ad38053f4adc6f0eaafd4c158261030e7cee",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 101) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 16, 0 < d.val ∧ ∀ t : Fin 14,\n      r (Fin.ofNat 217 (217 - (14 - t.val) * d.val)) = false"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.lean",
+    "indexed_proof": "a89f7d6480f942a77f12b21e17f8e59efdf91c0c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.R1.lean",
+    "parent_git": "9e124527445ac958c4639f99c31a6da4aaa69828",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 130) = false →\n    r (Fin.ofNat 217 106) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.R1.H3.lean",
+    "indexed_proof": "0fd9cb820f1624930823df1f44be8a27320c37cb",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.R1.lean",
+    "parent_git": "9e124527445ac958c4639f99c31a6da4aaa69828",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 130) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 94) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+    "indexed_proof": "0254524b397ab0864fe503ce926cecfda6efcfb9",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.R1.lean",
+    "parent_git": "9e124527445ac958c4639f99c31a6da4aaa69828",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 130) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4.R1.H3.lean",
+    "indexed_proof": "b6c4907fc3dbf4110ce40916482a020480cfa6fd",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+    "parent_git": "859cd5a0b5aa6b4f4c65721be54bb624363a4d0e",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 98) = false →\n    r (Fin.ofNat 217 96) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H2.lean",
+    "indexed_proof": "9b3cf19e8f38256a4ca2a8c4018791eaff5d6a91",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.lean",
+    "parent_git": "8afd1bcfe15b062efe2b73fd509dcfc15219fa8a",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 105) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H3.lean",
+    "indexed_proof": "634126bcc297a3016343541573635abee8a15ee0",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.lean",
+    "parent_git": "8afd1bcfe15b062efe2b73fd509dcfc15219fa8a",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "indexed_proof": "07be0efb3d02dee5cfcfd569092695a58052b7cc",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+    "parent_git": "c4837bc94cb6a380b0c992273c1b791f5d9fde73",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 93) = true →\n    r (Fin.ofNat 217 115) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.R1.H3.lean",
+    "indexed_proof": "c123b5f8c16b5195ff68d53dedd170ac4083b5f2",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+    "parent_git": "c4837bc94cb6a380b0c992273c1b791f5d9fde73",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 93) = true →\n    r (Fin.ofNat 217 115) = false →\n    r (Fin.ofNat 217 139) = false →\n    r (Fin.ofNat 217 103) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+    "indexed_proof": "2fd280b9c743ab85a55a86cc04ff7cd006c514f6",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+    "parent_git": "c4837bc94cb6a380b0c992273c1b791f5d9fde73",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 93) = true →\n    r (Fin.ofNat 217 115) = false →\n    r (Fin.ofNat 217 139) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+    "indexed_proof": "2ebaa89526f2525f35d3ade31f9be36e5c4b26f0",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_git": "988af383792797206be341d058f3c4f37c867ae9",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 100) = true →\n    r (Fin.ofNat 217 114) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+    "indexed_proof": "916845e8706d4261461a57eb6fe466e4322955b0",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_git": "988af383792797206be341d058f3c4f37c867ae9",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 100) = true →\n    r (Fin.ofNat 217 114) = false →\n    r (Fin.ofNat 217 120) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.lean",
+    "indexed_proof": "3345f639a25cd89f206ca917b365e2726439daa2",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_git": "988af383792797206be341d058f3c4f37c867ae9",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 100) = true →\n    r (Fin.ofNat 217 114) = false →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 96) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2.lean",
+    "indexed_proof": "3ebe94fc97b48fcd995058386343571cbc390890",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.lean",
+    "parent_git": "89195339298f865dcffd8b3388d981272016f734",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = true →\n    r (Fin.ofNat 217 119) = false →\n    r (Fin.ofNat 217 116) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H1.lean",
+    "indexed_proof": "dc4c6c76bdea4e34724aab0fa40631ea01428f88",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.lean",
+    "parent_git": "89195339298f865dcffd8b3388d981272016f734",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = true →\n    r (Fin.ofNat 217 119) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.H2.lean",
+    "indexed_proof": "2e876165810308a9d01d489c1e6096aecd5a4de0",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.lean",
+    "parent_git": "5654261e58f6341eab2ec75b22d7a2d864962922",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.H3.lean",
+    "indexed_proof": "39c37750245fcae3b1c2a3156d89429e6e600c13",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.lean",
+    "parent_git": "5654261e58f6341eab2ec75b22d7a2d864962922",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = false →\n    r (Fin.ofNat 217 122) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1.lean",
+    "indexed_proof": "c9851e918a9be553caacc70db9520d3000130413",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.lean",
+    "parent_git": "5654261e58f6341eab2ec75b22d7a2d864962922",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 104) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.lean",
+    "indexed_proof": "48b83b3a44adc03a80ca115ace5f4db8f2af6535",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.lean",
+    "parent_git": "a6737b520384a73fd33f0f21460ec055f2f8027f",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = true →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 115) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H1.lean",
+    "indexed_proof": "982b905d3b0341878363e3d17eddf0a7334d9486",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.lean",
+    "parent_git": "a6737b520384a73fd33f0f21460ec055f2f8027f",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = true →\n    r (Fin.ofNat 217 103) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H3.lean",
+    "indexed_proof": "be8abc095f8f1a84ab5784dc4ab175c63e4440cc",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.lean",
+    "parent_git": "a6737b520384a73fd33f0f21460ec055f2f8027f",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = true →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 115) = false →\n    r (Fin.ofNat 217 121) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+    "indexed_proof": "1432525da152354e324c9803cb0fdc9076583e2b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2.R1.lean",
+    "parent_git": "0fc73c94271e2e2eb196d122a15db2d148e33432",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = false →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 97) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2.R1.H2.lean",
+    "indexed_proof": "0a9556b77fc0b6d896c70dedfc6d04ef8354d699",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2.R1.lean",
+    "parent_git": "0fc73c94271e2e2eb196d122a15db2d148e33432",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = false →\n    r (Fin.ofNat 217 107) = true →\n    r (Fin.ofNat 217 97) = false →\n    r (Fin.ofNat 217 85) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.H1.lean",
+    "indexed_proof": "51d3182aabc5a8e535e69d26696a35ec484d3888",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.lean",
+    "parent_git": "6f1a6a28d4b333a28c66640a9267d9523fc785fd",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = false →\n    r (Fin.ofNat 217 92) = true →\n    r (Fin.ofNat 217 122) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.H3.lean",
+    "indexed_proof": "38058f65ae3e1f8142db8a3e6eb59103c0568176",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.lean",
+    "parent_git": "6f1a6a28d4b333a28c66640a9267d9523fc785fd",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = false →\n    r (Fin.ofNat 217 92) = true →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 118) = false →\n    r (Fin.ofNat 217 114) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.H2.lean",
+    "indexed_proof": "d9347f68d5d98faff4cc0e2d1176bec5bba686c7",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.lean",
+    "parent_git": "6f1a6a28d4b333a28c66640a9267d9523fc785fd",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = false →\n    r (Fin.ofNat 217 92) = true →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 118) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.R1.H2.lean",
+    "indexed_proof": "7925b521aad018d315383a00d30535ef92f76f7f",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.R1.lean",
+    "parent_git": "cc469261f633c89761e7088af8cdde148145bf9e",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = true →\n    r (Fin.ofNat 217 94) = false →\n    r (Fin.ofNat 217 100) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.R1.H3.lean",
+    "indexed_proof": "d60bb170fe4400902883f40a1d5733b4cdf3756e",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.R1.lean",
+    "parent_git": "cc469261f633c89761e7088af8cdde148145bf9e",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = true →\n    r (Fin.ofNat 217 94) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 88) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.R1.H1.lean",
+    "indexed_proof": "947beb6a8193b941c2f748b045442d7419cb726f",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.R1.lean",
+    "parent_git": "cc469261f633c89761e7088af8cdde148145bf9e",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = true →\n    r (Fin.ofNat 217 94) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+    "indexed_proof": "9fdf6498212bcd2a5da5706a2fdbcb08f7f6d4c8",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+    "parent_git": "f15ff2d92461c6915eda9216f68c27e5bb2bd7b5",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 100) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3.lean",
+    "indexed_proof": "6d1b17290085e53aacaa9df9c36fdf428d0e51ff",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+    "parent_git": "f15ff2d92461c6915eda9216f68c27e5bb2bd7b5",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 118) = false →\n    r (Fin.ofNat 217 106) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+    "indexed_proof": "7e260862c341cf17162779122e79f0ec730d5d7e",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+    "parent_git": "f15ff2d92461c6915eda9216f68c27e5bb2bd7b5",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 118) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.lean",
+    "indexed_proof": "c945a730f28e78999527bbe6e56060a7b15b3afe",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
+    "parent_git": "8983caaf72dbee0c7f0379fca5549b5ae8bc274d",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 96) = false →\n    r (Fin.ofNat 217 84) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H1.lean",
+    "indexed_proof": "8c0769e52804f0cac1d5c7a58943f545f60da127",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
+    "parent_git": "8983caaf72dbee0c7f0379fca5549b5ae8bc274d",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 96) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.lean",
+    "indexed_proof": "5255b8cdb77fd43f684e9a74afd2bcba6108a51c",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+    "parent_git": "ccf1446f3e7c22a2eb23cf3847a1332875a9e63b",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = true →\n    r (Fin.ofNat 217 133) = false →\n    r (Fin.ofNat 217 97) = false →\n    r (Fin.ofNat 217 115) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+    "indexed_proof": "0d38be95d9cee36e787388e179b42a9f055ab35b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+    "parent_git": "ccf1446f3e7c22a2eb23cf3847a1332875a9e63b",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = true →\n    r (Fin.ofNat 217 133) = false →\n    r (Fin.ofNat 217 97) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3.R1.H1.lean",
+    "indexed_proof": "431e84fa46da24f86349678909d610499789ac78",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3.R1.lean",
+    "parent_git": "563d9590b38eb6b248832bb7847b07d2c4c55a37",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 93) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 91) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3.R1.H3.lean",
+    "indexed_proof": "dd9e6f4ee48674d99f2af90a21e78ed8e6a8c384",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3.R1.lean",
+    "parent_git": "563d9590b38eb6b248832bb7847b07d2c4c55a37",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 93) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 91) = false →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 97) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3.R1.H2.lean",
+    "indexed_proof": "f371968f758d7feb1ecb7d7292b0ea045c9fcbd5",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3.R1.lean",
+    "parent_git": "563d9590b38eb6b248832bb7847b07d2c4c55a37",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 93) = false →\n    r (Fin.ofNat 217 105) = true →\n    r (Fin.ofNat 217 91) = false →\n    r (Fin.ofNat 217 103) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2.lean",
+    "indexed_proof": "d680819f2a2132d3650766629ee738001032bda6",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H3.R1.lean",
+    "parent_git": "cf60edd682e5368757a5ffa0ec96e88f36de283e",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 120) = false →\n    r (Fin.ofNat 217 96) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1.lean",
+    "indexed_proof": "ec518accbd65dcf93b94ba3a2b6e105cb30ff5dd",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H3.R1.lean",
+    "parent_git": "cf60edd682e5368757a5ffa0ec96e88f36de283e",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = true →\n    r (Fin.ofNat 217 120) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.lean",
+    "indexed_proof": "45d2e776ef27eaf7d709ddd7dc156bf79c4cd0cc",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.lean",
+    "parent_git": "896a2645013c0e1297e8eb76a976068f41aebb50",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 117) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.lean",
+    "indexed_proof": "0426d9a90d65b27024444593dd6e333bdfd616f5",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.lean",
+    "parent_git": "896a2645013c0e1297e8eb76a976068f41aebb50",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = true →\n    r (Fin.ofNat 217 117) = false →\n    r (Fin.ofNat 217 105) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1.H3.lean",
+    "indexed_proof": "5decf84129ec6cb5950f09e344471baeb906020a",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1.lean",
+    "parent_git": "9372bd6e3ec558978a171b294435da99d74880f2",
+    "h": 3,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    r (Fin.ofNat 217 101) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = false →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 99) = false →\n    r (Fin.ofNat 217 104) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.lean",
+    "indexed_proof": "c4108a51d7d7c836339ad1b6af7e6f2af0bddd9f",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+    "parent_git": "4fece1f0db283c7030484e18c55a5c938efef1f1",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = true →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 116) = false →\n    r (Fin.ofNat 217 122) = false →\n    r (Fin.ofNat 217 134) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2.lean",
+    "indexed_proof": "2e81b6e3f3a6bae2d8f3f1f6b2e97485ff98455b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean",
+    "parent_git": "b8741ac7534a2241a72f8e4ffbeade6a10798b1a",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 100) = true →\n    r (Fin.ofNat 217 126) = false →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1.R1.H1.lean",
+    "indexed_proof": "67036bcbdf7fd3efce08363d14b75333fe1817d9",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1.R1.lean",
+    "parent_git": "b8741ac7534a2241a72f8e4ffbeade6a10798b1a",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 100) = true →\n    r (Fin.ofNat 217 126) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H4.R1.H2.lean",
+    "indexed_proof": "dd3d03cad38c87cfda3e145fe78e03f59097d70b",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean",
+    "parent_git": "00e0e17131de78058e509557ea4791c53fe61141",
+    "h": 2,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = false →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  {
+    "proof": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean",
+    "indexed_proof": "2aef7f039262390ccee71920f271f341c8b4ec51",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean",
+    "parent_git": "00e0e17131de78058e509557ea4791c53fe61141",
+    "h": 1,
+    "body": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    r (Fin.ofNat 217 102) = false →\n    r (Fin.ofNat 217 106) = false →\n    r (Fin.ofNat 217 104) = false →\n    r (Fin.ofNat 217 100) = false →\n    r (Fin.ofNat 217 105) = false →\n    r (Fin.ofNat 217 107) = false →\n    r (Fin.ofNat 217 103) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  }
+]
