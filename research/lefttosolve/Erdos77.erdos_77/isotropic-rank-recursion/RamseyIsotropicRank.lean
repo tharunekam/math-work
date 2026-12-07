@@ -55,6 +55,36 @@ theorem gram_cell_rank_budget {ι : Type*} [Fintype ι] (B : LinearMap.BilinForm
     exact (Submodule.finrank_mono span).trans ev.finrank_range_le
   exact (Nat.add_le_add_right cap _).trans (orthogonal_rank_budget B hn hr L iso)
 
+/-- A fixed adjacency pattern on an isotropic span supplies its own kernel.
+The estimate allows one rank for the common functional, including in
+characteristic two. The all-zero pattern has the stronger preceding budget. -/
+theorem constant_pattern_rank {ι : Type*} [Fintype ι] (B : LinearMap.BilinForm F V)
+    (hn : B.Nondegenerate) (hr : B.IsRefl) (U : Submodule F V)
+    (iso : U ≤ B.orthogonal U) (x : ι → V) (pattern : U →ₗ[F] F)
+    (constant : ∀ i (u : U), B u.val (x i) = pattern u) :
+    (Matrix.of (fun i j : ι => B (x i) (x j))).rank +
+      2 * finrank F U ≤ finrank F V + 2 := by
+  let L := (LinearMap.ker pattern).map U.subtype
+  have inU : L ≤ U := by
+    rintro _ ⟨u,_,rfl⟩
+    exact u.property
+  have isoL : L ≤ B.orthogonal L :=
+    inU.trans (iso.trans (LinearMap.BilinForm.orthogonal_le inU))
+  have inside (i : ι) : x i ∈ B.orthogonal L := by
+    intro z hz
+    obtain ⟨u,hu,rfl⟩ := hz
+    exact (constant i u).trans hu
+  let y : ι → B.orthogonal L := fun i => ⟨x i,inside i⟩
+  have cell := gram_cell_rank_budget B hn hr L isoL y
+  change (Matrix.of (fun i j : ι => B (x i) (x j))).rank +
+    2 * finrank F L ≤ finrank F V at cell
+  have dimL : finrank F L = finrank F (LinearMap.ker pattern) :=
+    Submodule.finrank_map_subtype_eq U (LinearMap.ker pattern)
+  have dimension := pattern.finrank_range_add_finrank_ker
+  have scalar : finrank F (LinearMap.range pattern) ≤ 1 := by
+    simpa using Submodule.finrank_le (LinearMap.range pattern)
+  omega
+
 /-- D and d here are one less than the threshold dimension and selected
 independent dimension, respectively. -/
 theorem exponent_payment {D d r s : ℕ} (hd : D ≤ d) (hr : s+2*d ≤ r) :
@@ -92,6 +122,7 @@ end RamseyIsotropic
 
 #print axioms RamseyIsotropic.orthogonal_rank_budget
 #print axioms RamseyIsotropic.gram_cell_rank_budget
+#print axioms RamseyIsotropic.constant_pattern_rank
 #print axioms RamseyIsotropic.exponent_payment
 #print axioms RamseyIsotropic.cell_step
 #print axioms RamseyIsotropic.recursive_capacity
