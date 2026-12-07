@@ -49,8 +49,29 @@ function alternatingWord(start, length) {
   const pair = start === 0 ? "90" : "09";
   return pair.repeat(Math.ceil(length/2)).slice(0,length);
 }
+function checkTerminalValuations(n) {
+  const digits = String(n), p = Number(digits[digits.length-1]);
+  let i = digits.length-1;
+  while (i>=0 && Number(digits[i])===p) i--;
+  if (i<0) return false;
+  const difference = p-Number(digits[i]), t = digits.length-1-i;
+  const sign = difference>0 ? 1n : -1n;
+  const S = 9n*n+BigInt(p), scaled = 10n*differenceWord(n);
+  requireEqual((S-sign*scaled)%decimalPower(t+1),0n,"terminal unit digit");
+  const prime = difference%2===0 ? 5n : 2n;
+  const place = prime**BigInt(t);
+  requireEqual(S%place,0n,"terminal valuation divides first expression");
+  requireEqual(scaled%place,0n,"terminal valuation divides second expression");
+  if ((S/place)%prime===0n || (scaled/place)%prime===0n) throw new Error("terminal valuation not exact");
+  return true;
+}
+function verifyTerminalRange() {
+  let nonconstant=0;
+  for (let n=1n;n<=100000n;n++) if (checkTerminalValuations(n)) nonconstant++;
+  return { range:[1,100000], verified:nonconstant };
+}
 function verifyLiteralCases() {
-  let models = 0, checked = 0, emptyCases = 0;
+  let models = 0, checked = 0, emptyCases = 0, positiveHeads = 0;
   const counts = { nonnegative: 0, negative: 0, lowZero: 0, complementLeadingZero: 0 };
   for (let a = 1; a <= 12; a++) {
     for (let b = -12; b <= 12; b++) {
@@ -97,6 +118,15 @@ function verifyLiteralCases() {
                   requireEqual(differenceWord(m),target,"direct digit differences");
                   const model = 11n*A*decimalPower(h)*X*X+B2times11*X*X+B1times11*X+11n*B0;
                   requireEqual(model,99n*(8n*m+1n),"exact scaled triangular radicand");
+                  if (!negative) {
+                    const N = BigInt(String(c).repeat(h)+first.word);
+                    const S = 9n*N+BigInt(p);
+                    requireEqual(differenceWord(N),BigInt(high),"leading output 50 times a square");
+                    requireEqual(11n*A*decimalPower(h)+B2times11,88n*S,"positive leading coefficient");
+                    requireEqual(checkTerminalValuations(N),true,"nonconstant head");
+                    if (squareRootIfExact(8n*S)!==null) throw new Error("unexpected positive leading square");
+                    positiveHeads++;
+                  }
                   checked++;
                 }
                 models++;
@@ -115,7 +145,7 @@ function verifyLiteralCases() {
       }
     }
   }
-  return { a: [1,12], b: [-12,12], cases: 600, models, checked, emptyCases, counts };
+  return { a: [1,12], b: [-12,12], cases: 600, models, checked, positiveHeads, emptyCases, counts };
 }
 function powerOfTenRatio(numerator,denominator) {
   if (numerator<=0n) return null;
@@ -185,5 +215,5 @@ function auditNonnegativeGrid(limitA,limitB) {
   }
   return { a:[1,limitA], b:[0,limitB], terminalOffsets, terminalPaths, tested, identities };
 }
-const result = { direct:verifyLiteralCases(), nonnegative:auditNonnegativeGrid(4000,6000) };
+const result = { terminal:verifyTerminalRange(), direct:verifyLiteralCases(), nonnegative:auditNonnegativeGrid(4000,6000) };
 console.log(JSON.stringify(result,null,2));
