@@ -1,4 +1,4 @@
-name: Check 31 complete original slope cases using the accepted slope-19 ranks
+name: Check 33 original slope cases and the registered slope-15 backward trajectory
 on:
   push:
     branches: [research/math-fleet/w854]
@@ -10,6 +10,7 @@ on:
       - research/math-fleet/workers/w854/rank/original-cover/check_analytical.py
 permissions:
   contents: read
+  actions: write
 jobs:
   mathematical:
     runs-on: ubuntu-24.04
@@ -19,6 +20,31 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Retire the original queued analytic preflight if it has not started
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          base="https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47885620274"
+          heads={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+          def read(path=""):
+              return json.load(urllib.request.urlopen(urllib.request.Request(base+path,headers=heads)))
+          prior=read()
+          jobs=read("/jobs?per_page=10")["jobs"]
+          expected="f05caf5dfffd54f8c7348488c2ca26dcfc401bb6"
+          if (prior["head_sha"]==expected and prior["head_branch"]=="research/math-fleet/w854" and
+              prior["path"]==".github/workflows/w854-analytical-slope-bounds.yml" and
+              prior["status"]=="queued" and all(j["status"]=="queued" for j in jobs)):
+              req=urllib.request.Request(base+"/cancel",headers=heads,data=b"",method="POST")
+              try:
+                  print("Queued-only supersession",urllib.request.urlopen(req).status)
+              except Exception as err:
+                  print("Earlier job changed state",err)
+          else:
+              print("Preserving prior job",prior["status"])
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -64,7 +90,7 @@ jobs:
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
-      - name: Check the analytic inequalities and the thirteen original positive rank declarations
+      - name: Check the prime interval bounds, the registered backward trajectory, and the original rank bindings
         run: python3 work/research/math-fleet/workers/w854/rank/original-cover/check_analytical.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

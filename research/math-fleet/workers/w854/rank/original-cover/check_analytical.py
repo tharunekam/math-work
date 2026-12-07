@@ -59,6 +59,17 @@ def extract(s,start,end):
     assert a<b
     return s[a:b]
 
+problems=[]
+def attempt(name,data,expected):
+    try:
+        compile_source(name,data,expected)
+        return True
+    except (RuntimeError, AssertionError, subprocess.TimeoutExpired) as error:
+        problems.append(name+": "+str(error))
+        return False
+
+bounded=attempt("W854IntervalBudget",(src/"W854IntervalBudget.lean").read_bytes(), ["W854.OriginalCover.interval_rank_budget","W854.OriginalCover.propagate_fifteen"])
+budget_path=bounded and attempt("W854PrimeIntervalTravel",(src/"W854PrimeIntervalTravel.lean").read_bytes(), ["W854.OriginalCover.capFrom_sound","W854.OriginalCover.pad_zero"])
 # This first module needs only Mathlib. It uses literal declarations from the
 # working sources and reports every analytically independent theorem before donor setup.
 base=(src/"W854OriginalCover.lean").read_text(encoding="utf-8")
@@ -70,7 +81,11 @@ core=("import Mathlib.NumberTheory.Chebyshev\nimport Mathlib.Tactic\nopen scoped
       weighted.split("namespace W854.OriginalCover\n",1)[1]+
       "\n#print axioms W854.OriginalCover.high_eighteen\n")
 (results/"W854WeightedRanks.lean").write_text(core,encoding="utf-8")
-compile_source("W854WeightedRanks",core.encode(),["W854.OriginalCover."+s for s in
+direct_dyadic=("import Mathlib.NumberTheory.Chebyshev\nimport Mathlib.Tactic\nnamespace W854.DirectDyadic\n"+
+    extract(base,"def argument","def admissible")+extract(arena,"theorem dyadic_lower","def BlockGoal")+
+    "\nend W854.DirectDyadic\n#print axioms W854.DirectDyadic.high_eighteen\n")
+direct_high=attempt("W854DirectDyadic",direct_dyadic.encode(),["W854.DirectDyadic.high_eighteen"])
+weighted_ok=attempt("W854WeightedRanks",core.encode(),["W854.OriginalCover."+s for s in
     ["high_eighteen","weighted_upper","power_upper","lower_twelve"]])
 # The exact original formal and Mathlib pins are the same ones used in the
 # authenticated 3-file stock run. Its canonical and private reductions remain separate.
@@ -97,7 +112,20 @@ for row in spec["stock_rank_declarations"]:
     header=f"theorem {local} : Nat.primeCounting' {row['strict_argument']} = {row['rank']} :="
     assert ("\n"+header) in data.decode(),header
 compile_source("W854CheckedSlope19",data,[])
-compile_source("W854LowerThirteen",(src/"W854LowerThirteen.lean").read_bytes(),
-               ["W854.OriginalCover.slope_thirteen","W854.OriginalCover.lower_thirteen"])
-compile_source("W854MiddleRange",(src/"W854MiddleRange.lean").read_bytes(),
-               ["W854.OriginalCover.original_of_14_through_46"])
+if budget_path:
+    attempt("W854FifteenTrajectory",(src/"W854FifteenTrajectory.lean").read_bytes(), ["W854.OriginalCover.backward_fifteen_at_850"])
+if bounded:
+    uniform=attempt("W854FifteenUniform",(src/"W854FifteenUniform.lean").read_bytes(), ["W854.OriginalCover.global_fifteen","W854.OriginalCover.original_lower_fifteen"])
+    if uniform and direct_high:
+        attempt("W854DirectRange",(src/"W854DirectRange.lean").read_bytes(), ["W854.DirectDyadic.original_of_16_through_46"])
+if weighted_ok and attempt("W854LowerThirteen",(src/"W854LowerThirteen.lean").read_bytes(),
+        ["W854.OriginalCover.slope_thirteen","W854.OriginalCover.lower_thirteen"]):
+    if attempt("W854MiddleRange",(src/"W854MiddleRange.lean").read_bytes(), ["W854.OriginalCover.original_of_14_through_46"]):
+        attempt("W854FourteenAdapter",(src/"W854FourteenAdapter.lean").read_bytes(), ["W854.OriginalCover.slope_fourteen","W854.OriginalCover.original_of_15_through_46"])
+# Preserve this expensive donor .olean and its source with the original pins so a
+# small adapter correction can compare and reuse the verified native inputs.
+for name in ("W854CheckedSlope19","W854IntervalBudget","W854PrimeIntervalTravel","W854WeightedRanks","W854LowerThirteen","W854MiddleRange"):
+    if receipt["modules"].get(name,{}).get("exit")==0:
+        shutil.copy2(build/(name+".olean"),results/(name+".olean"))
+if problems:
+    raise RuntimeError("; ".join(problems))
