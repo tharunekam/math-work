@@ -25,8 +25,8 @@ theorem prime_two_order_data (p : ℕ) [hp : Fact p.Prime] (ho : Odd p) :
 theorem seven_le_of_two_valuation (p : ℕ) [hp : Fact p.Prime] (ho : Odd p)
     (hs : 2 ≤ padicValNat p (2^(orderOf (2 : ZMod p))-1)) : 7 ≤ p := by
   let d := orderOf (2 : ZMod p)
-  have hd := (prime_two_order_data p ho).1
-  have hbig := one_lt_pow₀ (show 1 < (2:ℕ) by decide) hd.ne'
+  have hd : 0 < d := (prime_two_order_data p ho).1
+  have hbig : 1 < (2:ℕ)^d := one_lt_pow₀ (show 1 < (2:ℕ) by decide) hd.ne'
   have hsq : p^2 ∣ 2^d-1 := (padicValNat_dvd_iff_le (by omega : 2^d-1 ≠ 0)).mpr hs
   have hp2 := hp.out.two_le
   have nz : (2 : ZMod p) ≠ 0 := by
