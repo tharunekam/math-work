@@ -1,0 +1,9 @@
+# Rectangular components of the N39 residual
+
+Fix the new 58-square with inventory `44047f66`. Its 25 remaining oblongs have area 134². The historical rectangle closure contains 31 target-only rectangular components with at least seven oblongs. None can occur intact in a completed 134-square, even at an arbitrary integral origin. This excludes those specific rectangular components. Other arrangements of their labels remain possible.
+
+For a component of width w and height h, symmetries of the square allow its designated orientation and origins x≤(134−w)/2, y≤(134−h)/2. A horizontal line through its interior must fill the two remaining intervals from disjoint subsets of the other labels. The same condition applies to the two vertical intervals. Any tile too large to lie either above or below the component must lie wholly on one side. The two vertical strips have limited area. In a strip of width a, tiles of shorter side greater than a/2 have mutually disjoint vertical interiors. The reversed-axis bounds also apply.
+
+The finite search took 7,576 surviving translations. It placed a remaining rectangle at a convex corner of the vacant cells in each branch. Each horizontal and vertical vacant interval and the total vacancy on that line must be attainable as sums of distinct remaining transverse lengths. Three translations required a second pass. That pass also computes maximal empty rectangles, classifies the vacant cells by the largest oblong they can accommodate, and verifies that the available smaller labels have enough area. Across the recorded passes there were 3,050,363 node visits and zero unfinished translations. A cell-exact 58-square supplied positive controls for the same search.
+
+Run `node check-n39-rectangle-macros.mjs` to replay the complete translation tables. Independently rotating or replacing the interior of any component cannot change this conclusion for its indicated outer dimensions and inventory.
