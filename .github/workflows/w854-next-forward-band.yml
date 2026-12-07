@@ -1,0 +1,105 @@
+name: Check and reserve the A247824 forward band for slopes 20 through 23
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-next-forward-band.yml
+      - research/math-fleet/workers/w854/publication/next-forward-band/request.json
+      - research/math-fleet/workers/w854/publication/next-forward-band/reserve.py
+concurrency:
+  group: a247824-forward-20-23-reservation
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/priority/audit.py
+            /research/math-fleet/workers/w854/publication/next-forward-band/
+            /research/math-fleet/workers/w854/publication/accepted-slope-pair/original/
+      - name: Recover the original W854 receipts and current official filing order
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w854/publication/next-forward-band/original_receipts.py
+          git config core.autocrlf false
+          git config user.name 'math-fleet Lean checker'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- research/math-fleet/workers/w854/publication/accepted-slope-pair/original research/math-fleet/workers/w854/publication/accepted-slope-pair/official-queue-${GITHUB_RUN_ID}.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Recover the original immutable slope verdicts and fresh signed filing order'
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/research/math-fleet/w854; then break; fi
+              git fetch origin refs/heads/research/math-fleet/w854
+              git rebase FETCH_HEAD
+            done
+          fi
+          git checkout --detach "$GITHUB_SHA"
+      - name: Retire completed-purpose W844 alternatives while they remain unallocated
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          prefix = "repos/tharunekam/math-work/actions/runs/"
+          def get(path):
+              return json.loads(subprocess.check_output(["gh","api",prefix+str(path)]))
+          successful = get(47724906340)
+          assert successful["head_sha"] == "5f16e5b3404addab2684d0e03b0175d3d09a8d5c" and successful["conclusion"] == "success"
+          for n, head in [(47724906262,"5f16e5b3404addab2684d0e03b0175d3d09a8d5c"),
+                          (47774089760,"14c691d683b58e17cb81fa49a8d2bbbcec0aa5de"),
+                          (47785472667,"e1873e52eaf85f7cb7a640ee58c1e7eed528ba00")]:
+              run = get(n)
+              if run["head_branch"] != "research/math-fleet/w844" or run["head_sha"] != head or run["status"] != "queued": continue
+              jobs = get(str(n)+"/jobs?per_page=100")
+              if not jobs["jobs"] or not all(j["status"]=="queued" for j in jobs["jobs"]): continue
+              if get(n)["status"] == "queued":
+                  action = subprocess.run(["gh","api","--method","POST",prefix+str(n)+"/cancel"],capture_output=True,text=True)
+                  print("RETIRED_OWNED_OBSOLETE",n,head,action.returncode)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f7d2f1a6d13009b741b7a293b15a73305506126b
+          path: priority-snapshot
+          sparse-checkout: research/math-fleet/workers/w844/priority
+      - name: Check registries, live desk, pending proofs and all current batch and fork versions
+        shell: bash
+        run: |
+          python3 -m py_compile research/math-fleet/workers/w854/publication/next-forward-band/reserve.py
+          python3 -u research/math-fleet/workers/w854/publication/next-forward-band/reserve.py
+      - name: Retain the exact immutable evidence, including a competing claim or incomplete check
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w854-next-forward-band-${{ github.run_id }}-${{ github.run_attempt }}
+          path: next-band-priority.json
+          if-no-files-found: warn
+      - name: Preserve the assignment or hold for future ownership checks
+        if: always()
+        shell: bash
+        run: |
+          test -f next-band-priority.json || exit 0
+          result=research/math-fleet/workers/w854/publication/next-forward-band/observed-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json
+          cp next-band-priority.json "$result"
+          git config user.name 'math-fleet ownership checker'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse "$result"
+          git commit -m 'Preserve the actual canonical, live, fleet, fork and all-author band audit'
+          for attempt in 1 2 3; do
+            git push origin HEAD:refs/heads/research/math-fleet/w854 && exit 0
+            git fetch origin refs/heads/research/math-fleet/w854
+            git rebase FETCH_HEAD
+          done
+          exit 1
