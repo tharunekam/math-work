@@ -1,14 +1,11 @@
-# Erdős 687(i) at the critical half-density example
+# Finite prime-row replacements for Erdős 687(i)
 
-For the primes in classes 2 and 3 modulo five, the centered affine construction gives a lower slope of $2/5$. Replacing selected rows raises the slope first to $30667/72700$ by a second-moment estimate, then to $11/25$ by matching almost every prime in a suitable interval, and finally strictly above $11/25$ through a separate four-prime replacement. The last improvement is by a positive constant whose numerical value has not been estimated.
+For every matching in the three-prime construction, `FiveReroute.lean` defines one consistent residue per moved prime, proves the required congruences for every selected triple, and preserves every other designated residue. Its second theorem checks this simultaneous assignment for an arbitrary matching. The accompanying cofactor theorem identifies the sites that need reassignment under the height bounds. The original [native receipt](FiveReroute.receipt.json) records exit zero on the registered Lean 4.33.1 compiler, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
 
-| Result | Evidence |
-| --- | --- |
-| The centered interval of $2N+1$ indices works at cutoff $5N+2$ | [Finite construction and subgroup criterion](CenteredFive.md) |
-| First explicit improved coefficient $30667/72700$ | [Prime systems, singular factors, ranks, matching and real integrals](FiveSwitch.md) |
-| Coefficient $11/25$ | [Degree concentration and disjoint representatives](SwitchSaturation.md) |
-| A strictly larger coefficient | [Second replacement and separation by congruences](SecondSwitch.md) |
-| Reproduction of the four matrix/rank and local-factor calculations | [Exact Python verifier](verify_five_switch.py) and [its raw output](five-switch-audit.json) |
-| Concrete cutoff 100,000, covering 41,999 sites with the allowed prime rows | [Construction and verifier](five_example.py) and [receipt](five-example-100000.json) |
+The numerical example enumerates the allowed primes, constructs one row per prime and checks every site individually. At cutoff 100,000, its 4,814 primes in the classes 2 and 3 modulo 5 cover all 41,999 sites. The SHA-256 of the canonical residue map is `7e4e905fbeb6f6b5c9b47fc5702ae106c7500285b7f979ba462ab90646102a5f`. Run `python3 five_example.py 100000` for the [complete finite census](five-example-100000.json).
 
-The asymptotic arguments invoke the published unconditional prime-forms theorem of Green and Tao, classical sieve bounds, and, for the two strongest bounds, the Aharoni–Haxell theorem. The finite-field checks and finite example test individual calculations. The unrestricted growth order of $Y$, required in the original problem, is still open.
+The accompanying mathematical arguments derive asymptotic lower bounds specifically for the family of primes congruent to 2 or 3 modulo 5. [CenteredFive.md](CenteredFive.md) gives the initial centered construction. [FiveSwitch.md](FiveSwitch.md) computes the first matching estimate. [SwitchSaturation.md](SwitchSaturation.md) obtains 11/25 using disjoint representatives. [SecondSwitch.md](SecondSwitch.md) describes a second compatible replacement. [ExplicitSecond.md](ExplicitSecond.md) bounds the resulting restricted liminf from below by 28424099/64600000, using the complexity-two prime-forms theorem and the matching theorem. [TenFamilies.md](TenFamilies.md) uses ten disjoint programs and obtains 264077/600000. Its [finite residue and margin audit](ten-switch-audit.json) can be repeated with `python3 verify_ten_switches.py`. These are paper deductions. The two exact Python verifiers reproduce the finite-field, linear-algebra and rational-volume computations.
+
+A separate [comparison and original receipt](../logarithmic-upper/reference-rational/strict-47704231333.json) records five trusted declarations from [ReferenceRational.lean](../logarithmic-upper/reference-rational/ReferenceRational.lean). These use the independent Lean 4.34.1 numerical donor with Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Its strongest comparison certifies 15744/100000 below the reference expression. Applying that comparison to the unrestricted sieve problem requires additional analytic hypotheses.
+
+The explicit two-sided growth order of the unrestricted (Y(x)) in the original problem remains open.
