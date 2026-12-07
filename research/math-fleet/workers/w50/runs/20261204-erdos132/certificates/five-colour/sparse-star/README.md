@@ -1,0 +1,9 @@
+# Star-shaped least-distance class on nine sites
+
+Deleting the centre leaves a four-colour eight-site pattern. Its fourteen possible types are the retained catalogue IDs 5507–5520. For each type the independent checker tries every assignment of five colours on the eight new edges. It requires three ordinary colours to occur on at least ten pairs each, and requires the marked fifth colour to occur between one and three times with frequency no larger than any ordinary colour. These conditions follow when the least of five distances is supported on a nonempty star and there are at most two rare distances.
+
+Of 5,468,750 rows, exactly 16,800 meet the frequency constraints. Every admissible row is obstructed by two circles through three distinct common sites or by a certified induced template on five or six sites. Each template witness contains the full vertex and colour injections; all edges and both injections are checked directly against the primary table. The root row uses eight low-to-high base-five digits. Removing row coordinates absent from the witness gives a partial assignment; 630 of these cover every admissible row. The retained six-site obstruction IDs needed are 552 and 3994. The other eighteen obstruction IDs have five sites.
+
+The generated decision DAG tests one residue coordinate at a time. At a frequency leaf, for each possible marked total and each possible other rare colour, the sum of the deficits of the five colour quotas exceeds the number of unassigned coordinates. An obstruction leaf supplies its certified partial assignment. The tree has at most eight levels and is the source for a separate Lean check of exhaustiveness.
+
+Run node replay_star_nine.mjs /path/to/models.tsv output. The primary data is pinned to SHA-256 896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e, and the replay verifies immutable byte content before starting.
