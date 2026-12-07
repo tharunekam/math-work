@@ -1,0 +1,1 @@
+Necessary order-twelve signed triple-deletion constraints, binary three-column contingency tables and one-to-three cloning of the third root after deleting a pair. Work in progress, without an E270 exclusion claim.
