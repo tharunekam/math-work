@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {guardedIncidences} from './physical-incidences.mjs';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
+const lean=read('Positive22.lean');
+const encoded=lean.split('private def rows : Array Nat := #[')[1].split(']')[0].split(',').map(Number);
+const root=Number(lean.match(/&& eval p 22 (\d+)/)[1]);
+const {lefts}=JSON.parse(read('../whole-right/terminal/index.json'));
+const result=guardedIncidences({root,encoded},lefts);
+const expected=JSON.parse(read('physical-receipt.json'));
+for(const [k,v] of Object.entries(result))assert.equal(v,expected[k]);
+console.log(JSON.stringify(result,null,2));
