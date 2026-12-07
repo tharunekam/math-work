@@ -9,7 +9,7 @@ theorem factorList_from_certificate {n : ℕ} (ps : List ℕ)
     (ordered : ps.Pairwise (· ≤ ·)) : n.primeFactorsList = ps := by
   have perm : ps.Perm n.primeFactorsList := by
     apply Nat.primeFactorsList_unique
-    · first | exact product | exact product.symm
+    · exact product
     · exact prime
   exact (List.Perm.eq_of_pairwise (fun _ _ _ _ h₁ h₂ => le_antisymm h₁ h₂)
     ordered (Nat.primeFactorsList_sorted n).pairwise perm).symm
