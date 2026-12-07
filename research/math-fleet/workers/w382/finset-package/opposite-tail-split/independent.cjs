@@ -1,6 +1,6 @@
 'use strict';
 
-function independentTails(ctx,onBoard){
+function independentTails(ctx,onBoard,geometry={width:90,nearStart:45,farStart:67,fixed:0n}){
   const width=23,full=(1<<width)-1,zeta=new Uint8Array(full+1);
   const groups=Array.from({length:width+1},()=>[]),cache=new Map();
   const ending=Array.from({length:width},(_,i)=>{
@@ -34,15 +34,15 @@ function independentTails(ctx,onBoard){
     const {words,columns,ones}=index(need);
     let active=ones;
     for(let v=full^allowed;v;v&=v-1)active&=~columns[31-Math.clz32(v&-v)];
-    const hex=active.toString(16),base=BigInt(word)|(BigInt(near)<<45n);
+    const hex=active.toString(16),base=BigInt(word)|(BigInt(near)<<BigInt(geometry.nearStart))|geometry.fixed;
     for(let end=hex.length,offset=0;end>0;end-=8,offset+=32){
       let bits=parseInt(hex.slice(Math.max(0,end-8),end),16)>>>0;
       while(bits){
         const j=offset+31-Math.clz32(bits&-bits);
         bits=(bits&(bits-1))>>>0;
-        const board=base|(BigInt(words[j])<<67n);result.physicalBoards++;
+        const board=base|(BigInt(words[j])<<BigInt(geometry.farStart));result.physicalBoards++;
         let progression=false;
-        for(let d=1;3*d<90;d++){const s=BigInt(d);if(board&(board>>s)&(board>>(2n*s))&(board>>(3n*s))){progression=true;break;}}
+        for(let d=1;3*d<geometry.width;d++){const s=BigInt(d);if(board&(board>>s)&(board>>(2n*s))&(board>>(3n*s))){progression=true;break;}}
         if(!progression){result.positiveBoards++;if(!onBoard)throw Error('physical counterexample '+board);onBoard(board);}
       }
     }

@@ -31,8 +31,10 @@ function fixedTrie(rows){
 }
 const spread12=Array.from({length:4096},(_,x)=>{let y=0;for(let i=0;i<12;i++)if(x&(1<<i))y+=2**(2*i);return y;});
 function spread(x){return spread12[x&4095]+2**24*spread12[x>>>12];}
-function prepareMode(even,odd){
-  const parities=[halfRows(23,even),halfRows(22,odd)],f=Number(parities[0].length>parities[1].length);
+function prepareMode(even,odd,required){
+  const parities=[halfRows(23,even),halfRows(22,odd)];
+  if(required){parities[0]=parities[0].filter(w=>(w&3)===3);parities[1]=parities[1].filter(w=>(w&1)!==0);}
+  const f=Number(parities[0].length>parities[1].length);
   const fixed=parities[f],other=parities[1-f];
   const planes=columns(other,22+f),guards=new Map();
   for(let d=1;3*d<45;d+=2)for(let a=0;a+3*d<45;a++){
@@ -64,9 +66,9 @@ function prepareMode(even,odd){
   return {even,odd,part,parts,first,stop,fixedParity:f,allFixedRows:fixed.length,columns:other.length,nodes,intersections,hits};
 }
 }
-let lastEven=-1,lastOdd=-1,current;
-function enumerateMode(even,odd,part,parts,emit){
-  if(even!==lastEven||odd!==lastOdd){current=prepareMode(even,odd);lastEven=even;lastOdd=odd;}
+let lastEven=-1,lastOdd=-1,lastRequired=false,current;
+function enumerateMode(even,odd,part,parts,emit,required=false){
+  if(even!==lastEven||odd!==lastOdd||required!==lastRequired){current=prepareMode(even,odd,required);lastEven=even;lastOdd=odd;lastRequired=required;}
   return current(part,parts,emit);
 }
 module.exports={enumerateMode,halfRows,columns,fixedTrie};

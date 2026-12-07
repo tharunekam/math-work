@@ -34,6 +34,8 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
   const low=word%(1<<22),high=Math.floor(word/(1<<22)),cap=ctx.capacity;
   const prune=ctx.pruneForWord?.(word,goal,cap);
   if(prune===false){stats.words++;stats.nearNodes++;return;}
+  const initialFar=ctx.baseFar ? ctx.baseFar(word) : ctx.full;
+  if(initialFar<0){stats.words++;stats.nearNodes++;return;}
   const compiled=prepareFast(ctx),a=word%32768,b=Math.floor(word/32768)%32768,c=Math.floor(word/1073741824);
   let available=(1<<22)-1;
   const single=compiled.singles,z=single.stride;
@@ -41,9 +43,9 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
     let bits=single.a[a*z+i]&single.b[b*z+i]&single.c[c*z+i];
     for(;bits;bits&=bits-1)available&=~single.rows[32*i+31-Math.clz32(bits&-bits)][2];
   }
-  if(cap[available]+cap[ctx.full]<goal || (prune&&prune(0,available,ctx.full,0))){stats.words++;stats.nearNodes++;return;}
+  if(cap[available]+cap[initialFar]<goal || (prune&&prune(0,available,initialFar,0))){stats.words++;stats.nearNodes++;return;}
   const bad=new Array(22),locks=new Array(22),adj=new Int32Array(22);
-  const baseFar=ctx.full,rows=compiled.core,k=rows.stride;
+  const baseFar=initialFar,rows=compiled.core,k=rows.stride;
   const n=available&2047,m=available>>>11;
   let secondary=null;
   for(let i=0;i<k;i++){
@@ -88,6 +90,7 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
   // Each free completion chooses a free subset of the remaining near and far masks.
   function descend(near,future,far,used){
     stats.nearNodes++;
+    if(used>goal)return;
     if(prune&&prune(near,future,far,used))return;
     if(used+cap[future]+cap[far]<goal)return;
     if(!future){finish(near,far,goal-used);return;}
