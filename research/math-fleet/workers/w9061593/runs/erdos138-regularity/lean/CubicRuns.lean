@@ -8,13 +8,13 @@ private theorem remainder_on_translate {p v n : ℤ} (lo : 0 ≤ v-n*p) (hi : v-
     v % p = v-n*p := by
   calc
     v % p = ((v-n*p)+n*p) % p := congrArg (fun w : ℤ => w % p) (by ring)
-    _ = (v-n*p) % p := by simp [Int.add_emod]
+    _ = (v-n*p) % p := Int.add_mul_emod_self_right _ _ _
     _ = v-n*p := Int.emod_eq_of_lt lo hi
 
 /-- The three possible lifts partition the index set retained by the cut
 to [1,M]. This is uniqueness for actual residue representatives. -/
 theorem supported_index_iff {p M x d Q j : ℤ} (hp : 0 < p) (hM : M < p)
-    (hx : 0 ≤ x ∧ x < p) (hj : 0 ≤ j ∧ j ≤ Q) (short : |d|*(Q+1) ≤ p) :
+    (hx : 0 ≤ x ∧ x < p) (hj : 0 ≤ j ∧ j ≤ Q) (short : |d| * (Q+1) ≤ p) :
     1 ≤ (x+j*d)%p ∧ (x+j*d)%p ≤ M ↔
     ∃! n : ℤ, -1 ≤ n ∧ n ≤ 1 ∧ 1 ≤ x+j*d-n*p ∧ x+j*d-n*p ≤ M := by
   constructor
@@ -43,7 +43,7 @@ theorem natural_run {M u v : ℕ} {x d : ℤ} (huv : u ≤ v) (hd : d ≠ 0)
     let q := d.toNat
     have hb : (b:ℤ) = x+(u:ℤ)*d := Int.toNat_of_nonneg (by have := (fit u le_rfl huv).1; omega)
     have hq : (q:ℤ) = d := Int.toNat_of_nonneg pos.le
-    refine ⟨b,q,Int.toNat_pos.mpr pos,?_⟩
+    refine ⟨b,q,by omega,?_⟩
     intro t ht
     have inside := fit (u+t) (by omega) (by omega)
     have eval : ((b+t*q : ℕ):ℤ) = x+((u+t:ℕ):ℤ)*d := by
@@ -60,7 +60,7 @@ theorem natural_run {M u v : ℕ} {x d : ℤ} (huv : u ≤ v) (hd : d ≠ 0)
     let q := (-d).toNat
     have hb : (b:ℤ) = x+(v:ℤ)*d := Int.toNat_of_nonneg (by have := (fit v huv le_rfl).1; omega)
     have hq : (q:ℤ) = -d := Int.toNat_of_nonneg neg.le
-    refine ⟨b,q,Int.toNat_pos.mpr neg,?_⟩
+    refine ⟨b,q,by omega,?_⟩
     intro t ht
     have inside := fit (v-t) (by omega) (by omega)
     have eval : ((b+t*q : ℕ):ℤ) = x+((v-t:ℕ):ℤ)*d := by
