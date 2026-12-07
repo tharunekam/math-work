@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "8744938252963d17006ebb47da907545ec14e5a7204f3f48605b482aa045d947",
+  "gitBlob": "a1f64ef4eb355c76c51ef68e8fb970581ace61e8",
+  "oleanSHA256": "7525efd78f96721db8a66e5f63629eb8ab29e8e2cc445bc8d4a18fb4fa95e6e6",
+  "objectBytes": 14304,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "MomentFlagEscape.olean",
+      "MomentFlagEscape.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 2.74
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "MomentFlagEscapeAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.MomentFlagEscape.outside : \u2200 {K : Type} (zero : K) (mul div : K \u2192 K \u2192 K),\n  (\u2200 (a b : K), b \u2260 zero \u2192 div (mul a b) b = a) \u2192\n    \u2200 (old : K \u2192 Prop),\n      (\u2200 (a b : K), old a \u2192 old b \u2192 old (div a b)) \u2192 \u2200 {x v : K}, \u00acold x \u2192 old v \u2192 v \u2260 zero \u2192 \u00acold (mul x v)\n@Erdos41.MomentFlagEscape.split_injective : \u2200 {K : Type} (zero : K) (add sub mul div : K \u2192 K \u2192 K),\n  (\u2200 (a b : K), b \u2260 zero \u2192 div (mul a b) b = a) \u2192\n    (\u2200 (a b c : K), mul a (sub b c) = sub (mul a b) (mul a c)) \u2192\n      (\u2200 (a b c d : K), add a b = add c d \u2192 sub b d = sub c a) \u2192\n        (\u2200 (a b : K), sub a b = zero \u2192 a = b) \u2192\n          (\u2200 (a c b : K), add a b = add c b \u2192 a = c) \u2192\n            \u2200 (old : K \u2192 Prop),\n              (\u2200 (a b : K), old a \u2192 old b \u2192 old (div a b)) \u2192\n                (\u2200 (a b : K), old a \u2192 old b \u2192 old (sub a b)) \u2192\n                  \u2200 {x a b c d : K},\n                    \u00acold x \u2192 old a \u2192 old b \u2192 old c \u2192 old d \u2192 add a (mul x b) = add c (mul x d) \u2192 a = c \u2227 b = d\n'Erdos41.MomentFlagEscape.outside' does not depend on any axioms\n'Erdos41.MomentFlagEscape.split_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.45
+  }
+}
