@@ -84,17 +84,16 @@ bool supports(int s,int host,int quad){
     }
     return extendPencil(all,opts,picked);
 }
-int main(int argc,char**argv){
-    if(argc!=11)throw std::runtime_error("usage: short-star mask signed domain cells forced --joint-hosts input.tsv output.tsv start-axis stop-axis");
-    if(frozenJointCensus(7,argv))return 1;
+using NativeDomains = std::map<int,std::vector<int>>;
+using AxisHosts = std::array<std::vector<int>,N>;
+
+void collectFrozenNativeGeometry(NativeDomains& native, AxisHosts& hostsAt) {
     std::set<int> groups;
     for(int d=1;d<N;++d)if(rep[d]==d){
         if(fixedSum[d]==0||forcedPlane[d]==0)anchor.push_back(d);
         int s=fixedSum[d];
         if(s>0)groups.insert(std::min({d,(int)rep[sumv[d][s]],(int)rep[sumv[d][negv[s]]]}));
     }
-    std::map<int,std::vector<int>> native;
-    std::array<std::vector<int>,N> hostsAt;
     for(const auto& raw:candidates)if(raw.types.any()){
         Geom g;g.axes=raw.axes;int id=pool.size();
         for(int d:g.axes){g.points.set(proj[d]);hostsAt[d].push_back(id);if(groups.count(d))native[d].push_back(id);}
@@ -103,6 +102,24 @@ int main(int argc,char**argv){
         pool.push_back(std::move(g));
     }
     if(groups.size()!=37||pool.size()!=118926)throw std::runtime_error("wrong frozen native obligations");
+}
+
+void setPencilPivot(int s, const AxisHosts& hostsAt) {
+    for(auto& v:byAxis)v.clear();
+    for(int id:hostsAt[s]){
+        const auto& g=pool[id];int where=0;while(g.axes[where]!=s)++where;
+        int any=0;for(int m:g.masks)if(m&(1<<where))any|=m;
+        for(int j=0;j<13;++j)if(any&(1<<j))byAxis[g.axes[j]].push_back(id);
+    }
+}
+
+#ifndef W102_NATIVE_STAR_LIBRARY
+int main(int argc,char**argv){
+    if(argc!=11)throw std::runtime_error("usage: short-star mask signed domain cells forced --joint-hosts input.tsv output.tsv start-axis stop-axis");
+    if(frozenJointCensus(7,argv))return 1;
+    NativeDomains native;
+    AxisHosts hostsAt;
+    collectFrozenNativeGeometry(native, hostsAt);
     std::ifstream input(argv[7]);std::ofstream out(argv[8]);std::string row;std::getline(input,row);
     int lo=std::stoi(argv[9]),hi=std::stoi(argv[10]);
     out<<"pivot\tgroup\tnative_planes\twitnesses\tunresolved\trejected\n";
@@ -110,12 +127,7 @@ int main(int argc,char**argv){
         std::istringstream line(row);int s,hood,requested,matched,count,cover,missing;
         if(!(line>>s>>hood>>requested>>matched>>count>>cover>>missing))throw std::runtime_error("bad pivot record");
         if(s<lo||s>hi||hood<112||matched!=requested||cover!=1093)continue;
-        for(auto& v:byAxis)v.clear();
-        for(int id:hostsAt[s]){
-            const auto& g=pool[id];int where=0;while(g.axes[where]!=s)++where;
-            int any=0;for(int m:g.masks)if(m&(1<<where))any|=m;
-            for(int j=0;j<13;++j)if(any&(1<<j))byAxis[g.axes[j]].push_back(id);
-        }
+        setPencilPivot(s, hostsAt);
         for(const auto& [key,domain]:native){
             int witnesses=0,unknown=0,rejected=0;
             for(int id:domain){
@@ -129,3 +141,4 @@ int main(int argc,char**argv){
     }
     if(!out||!input.eof())throw std::runtime_error("incomplete stage");
 }
+#endif
