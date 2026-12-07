@@ -76,7 +76,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[private-depth]') && !contains(github.event.head_commit.message, '[terminal-bridge]') && !contains(github.event.head_commit.message, '[read-61-verdict]') && !contains(github.event.head_commit.message, '[evaluator-stock]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && !contains(github.event.head_commit.message, '[lucas-primes]') && !contains(github.event.head_commit.message, '[predecessor-support]') && !contains(github.event.head_commit.message, '[trace-ratio]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[private-depth]') && !contains(github.event.head_commit.message, '[terminal-bridge]') && !contains(github.event.head_commit.message, '[read-61-verdict]') && !contains(github.event.head_commit.message, '[evaluator-stock]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && !contains(github.event.head_commit.message, '[lucas-primes]') && !contains(github.event.head_commit.message, '[predecessor-support]') && !contains(github.event.head_commit.message, '[trace-ratio]') && !contains(github.event.head_commit.message, '[full-fuel]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -3412,3 +3412,119 @@ jobs:
           name: w406-trace-ratio-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
+
+  registered_full_fuel:
+    if: contains(github.event.head_commit.message, '[full-fuel]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    permissions:
+      contents: read
+      actions: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      BASE: 88c83838eae17c73a44a6a1f8939f909b13c0a5b
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - name: Read the original 17 sources and pinned checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6982b84b434ec313083cd8c7f93311b43cbc317b
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support
+            research/math-fleet/workers/w406/positive/prime61
+            research/math-fleet/workers/w406/positive/priority
+      - name: Prepare the native evidence directory
+        run: mkdir -p results
+      - name: Read the original witness family and its historical numerical verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          path: stream-source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+      - name: Read the exact canonical checker and original prerequisite chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native Linux Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          digest=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          curl -fsSL --retry 3 -o "$release" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$digest" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          printf '%s\n' "$digest" > results/lean-archive.sha256
+      - name: Install the catalog Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build the unchanged ten original reduction modules
+        run: |
+          set -euo pipefail
+          source=work/research/math-fleet/workers/w406/positive/prime61
+          python3 "$source/stage_optimal.py"
+          cd formal
+          module="$(cat ../results/last-canonical-import.txt)"
+          lake build "$module" > ../results/imports.log 2>&1 || { tail -80 ../results/imports.log; exit 1; }
+          tail -15 ../results/imports.log
+      - name: Compile all modules against the canonical registered statement and audit 33 declarations
+        run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/full-fuel/check_registered.py
+      - name: Archive the exact inputs, command outputs and axiom lists
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-full-fuel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+      - name: Retire the earlier source-identical nine-module check only after all its declarations have passed here
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          original="repos/$GITHUB_REPOSITORY/actions/runs/47836387522"
+          for check in 1 2; do
+            gh api "$original" | jq -e '.status == "queued" and .head_sha == "39182a2ab81bd66b334bfc690e380229c625455a" and .head_branch == "research/math-fleet/w406"' >/dev/null || exit 0
+          done
+          gh api --method POST "$original/cancel" --silent
