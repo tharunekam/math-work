@@ -63,23 +63,33 @@ export function eliminateContactVertices(contact,nb,{limit=10000}={}) {
     return solve(input);
   }
   const bad=V.map((v,i)=>pentagonParts(v,nb)?-1:i).filter(i=>i>=0);
-  for(const i of bad){
-    if(choices(i).sharp){open.push({index:i,reason:'sharp nonpentagon'});continue;}
-    const T=[i,...edges[i]].sort((a,b)=>a-b),pol=portfolio(T,i)||portfolio(T,i,true);
-    if(pol){records.push({i,policy:pol});continue;}
-    const nodes={};
-    function refine(t){
-      const key=t.join(',');
-      if(Object.hasOwn(nodes,key))return nodes[key]!==null;
-      const proof=portfolio(t,i)||portfolio(t,i,true);
-      if(proof){nodes[key]={policy:proof};return true;}
-      let p=null;
-      for(const a of t)for(const b of t)if(!bond(a,b)){p=[a,b];break;}
-      if(!p){nodes[key]=null;return false;}
-      const a=t.filter(x=>x!==p[0]),b=t.filter(x=>x!==p[1]);
-      nodes[key]={apart:p};const x=refine(a),y=refine(b);return x&&y;
+  const excluded=new Set();
+  let todo=bad.slice();
+  for(let pass=0;todo.length;pass++){
+    const next=[],was=excluded.size;
+    for(const i of todo){
+      if(choices(i).sharp){open.push({index:i,reason:'sharp nonpentagon'});continue;}
+      const T=[i,...edges[i]].filter(k=>!excluded.has(k)).sort((a,b)=>a-b);
+      const reduced=T.length!==edges[i].size+1;
+      const pol=portfolio(T,i)||portfolio(T,i,true);
+      if(pol){records.push({i,...(reduced?{after:true}:{}),policy:pol});excluded.add(i);continue;}
+      const nodes={};
+      function refine(t){
+        const key=t.join(',');
+        if(Object.hasOwn(nodes,key))return nodes[key]!==null;
+        const proof=portfolio(t,i)||portfolio(t,i,true);
+        if(proof){nodes[key]={policy:proof};return true;}
+        let p=null;
+        for(const a of t)for(const b of t)if(!bond(a,b)){p=[a,b];break;}
+        if(!p){nodes[key]=null;return false;}
+        const a=t.filter(x=>x!==p[0]),b=t.filter(x=>x!==p[1]);
+        nodes[key]={apart:p};const x=refine(a),y=refine(b);return x&&y;
+      }
+      if(refine(T)){records.push({i,...(reduced?{after:true}:{}),subsets:nodes});excluded.add(i);}
+      else next.push(i);
     }
-    if(refine(T))records.push({i,subsets:nodes});else open.push({index:i,reason:'unpriced clique'});
+    if(next.length&&excluded.size===was){open.push(...next.map(index=>({index,reason:'unpriced clique'})));break;}
+    todo=next;
   }
   return {records,open};
 }
