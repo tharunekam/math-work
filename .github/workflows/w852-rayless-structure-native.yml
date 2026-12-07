@@ -1,0 +1,106 @@
+name: Native rayless graph structure and exact ordinal point products
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths:
+      - '.github/workflows/w852-rayless-structure-native.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    defaults:
+      run:
+        shell: bash
+    runs-on: windows-2025
+    timeout-minutes: 125
+    env:
+      SOURCE: 281be261ec496f71e689f062e69a2961deef9ca5
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      CANONICAL: cf472618b14dee3ed459c3421924c73fc4228b7e
+      WORKER: research/math-fleet/workers/w852
+    steps:
+      - name: Preserve repository source bytes
+        run: git config --global core.autocrlf false
+      - name: Check out the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w852/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check out the exact research PR source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: submitted
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/erdos-601/point-partitions/
+      - name: Check out the upstream catalogue
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean
+      - name: Check out the pinned Formal Conjectures library
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install byte-pinned native Lean
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Restore the exact catalogue toolchain and prepare stock imports
+        run: |
+          set -euo pipefail
+          mkdir -p result stage
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          python -c 'import json,os; assert json.load(open("canonical/data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"] == os.environ["FORMAL"]'
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -c 8000 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          (cd formal && lake env python -c 'import os; print(os.environ["LEAN_PATH"])') >result/lean-path.txt
+          printf '%s\n' "$NATIVE_LEAN" >result/lean-exe.txt
+          test "$(git -C submitted rev-parse HEAD)" = "$SOURCE"
+          cp submitted/research/lefttosolve/erdos-601/point-partitions/*.lean stage/
+          cp evidence/"$WORKER"/Ray.lean stage/
+          for mod in RaylessColorComponents RaylessComponentInduction RaylessInductionCriterion RaylessNatColoring RaylessListColoring FiniteColorCompactness; do
+            cp evidence/"$WORKER"/ranked/"$mod".lean stage/
+          done
+          (cd stage && sha256sum --check ../evidence/"$WORKER"/clean/rayless-graph-and-point.sha256)
+      - name: Compile and audit the ten frozen source files
+        run: |
+          export PROOF_SHA="$GITHUB_SHA"
+          python -X utf8 -I -u evidence/"$WORKER"/clean/check_rayless_graphs.py HomogeneousOrdinalProducts RaylessInductionCriterion RaylessNatColoring RaylessListColoring FiniteColorCompactness
+      - name: Preserve the Windows native compiler and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w852-rayless-structure-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45
