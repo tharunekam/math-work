@@ -54,3 +54,5 @@ export function makeExample(k){
 
 if(import.meta.url===new URL(process.argv[1], 'file:').href)
   console.log(JSON.stringify([1,3,6,12,25,50,100].map(makeExample),null,2));
+
+export {firstPrime, largePowerThree, inverse};
