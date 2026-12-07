@@ -12,6 +12,7 @@ noncomputable def trivialGauge : GaugeGroup where
   imageClosed := by rw [Subgroup.coe_bot]; exact isClosed_singleton
   lieAlgebra := ⊥
   generates X := by
+    letI : Subsingleton (Fin (0 + 1)) := ⟨fun i j => Fin.ext (by omega)⟩
     constructor
     · intro h t
       have hX : X = 0 := (Submodule.mem_bot ℝ).1 h
