@@ -20,7 +20,7 @@ This includes any fixed period. It also permits a different period and a differe
 
 ## Consequences for an asymptotic basis
 
-Assume in addition that all sufficiently large integers are represented. Outside finitely many targets and the sparse dilate {2a:a∈A}, R is an even integer in [2,H] where H=2⌊M/2⌋. The exceptional geometric probability is o(1). Indeed the finitely many targets contribute O(1/T); the dilate contributes (1−u)F(u²)≤(1−u)√(M/(1−u²))=O(T^{-1/2}). All values are uniformly bounded, so their contribution to any fixed quadratic moment tends to zero.
+Assume in addition that all sufficiently large integers are represented. For the asymptotic conclusions it suffices that M bounds all sufficiently late counts. The finitely many earlier counts give a finite global bound for (1) and (2), and contribute o(1) to the bounded moments below. Outside finitely many targets and the sparse dilate {2a:a∈A}, R is an even integer in [2,H] where H=2⌊M/2⌋. The exceptional geometric probability is o(1). Indeed the finitely many targets contribute O(1/T); the dilate contributes (1−u)F(u²)≤(1−u)√(M/(1−u²))=O(T^{-1/2}). All values are uniformly bounded, so their contribution to any fixed quadratic moment tends to zero.
 
 Writing m_q=E(R | n mod q), expand the identity for total variance to obtain
 
@@ -39,6 +39,20 @@ There is a positive-density conclusion for every possible finite cap H≥6. Let 
 Writing a for the right hand side, choose any c>log(1/a) and set u=1−c/N. The same truncation argument gives lower ordinary density at least (a−exp(−c))/c>0 for the set of targets with at least six ordered representations. This is a conditional strengthening of an infinitely-often lower bound: it uses a global cap, and the density bound depends on that cap.
 
 The leading variance obstruction is analytical and applies to arbitrary membership sets. For a constant profile, the circle-norm comparison is already present in equations (3)–(7) of Csaba Sándor’s [A Note on a Conjecture of Erdős–Turán](https://math.bme.hu/~csandor/Publications/ErdosTuran.pdf). The fixed-cap parity estimates are also close to the work of Konstantoulas and to Li and Zhang, [An Improvement of Konstantoulas' Density Constant](https://arxiv.org/abs/2605.30922). We make no priority claim for the constant-profile specialization. The variable-period inequality is recorded with its hypothesis and proof for use in the remaining unrestricted problem.
+
+## A restriction on the summands modulo q
+
+The variance of the predicted means also measures nonuniformity of A itself. Write p_j=∑_{a∈A, a≡j mod q} u^a/F(u), and let w_j=(1−u)u^j/(1−u^q) be the geometric probability of residue j. Multiplying the two weighted series shows exactly that E[R·1_{n≡j}]=μ(p*p)_j, where the convolution is cyclic modulo q. Consequently
+
+    Var(m_q)=μ² (∑_j (p*p)_j²/w_j−1).
+
+For q=o(T), all w_j are (1+O(q/T))/q. The sum on the right is bounded uniformly, since m_q lies in [0,M] and μ≥2−o(1). With p̂(t)=∑_j p_j exp(2πitj/q), finite Fourier Parseval gives q∑(p*p)_j²=∑_t |p̂(t)|⁴ and p̂(0)=1. Condition (4) therefore becomes, for caps six and seven,
+
+    μ² ∑_{t=1}^{q−1}|p̂(t)|⁴ + 4 Pr(R=4) + (μ−7/2)² ≤ 1/4+o(1).
+
+Thus a modulus along which the weighted distribution of summands has substantial fourth Fourier moment consumes the same bound as the frequency of fourfold representations. This identity uses the fact that R is a self-convolution, a condition separate from the variance test on numerical profiles below.
+
+A single frequency need not be rational. For a real θ possibly depending on u, set Z(n)=exp(inθ) and m_θ=E Z=(1−u)/(1−u exp(iθ)). If T times the distance from θ to 2πℤ tends to infinity, then m_θ=o(1). Consider the complex least-squares predictor in the span of 1 and Z. Its coefficients are bounded uniformly in this regime because 1−|m_θ|²→1 and R is bounded. Each basis sequence has radial generating series with L¹ norm J(r). The same circle comparison as (1) therefore gives residual squared error at least μ−o(1). The explained variance is exactly |E[R conjugate(Z)]−μ conjugate(m_θ)|²/(1−|m_θ|²). Since E[R Z]=(1−u)F(u exp(iθ))², the explained variance is μ²|F(u exp(iθ))/F(u)|⁴+o(1). Under caps six or seven this quantity can replace Var(m_q) in (4). Maximizing [1/4−(μ−7/2)²]/μ² for 3≤μ≤4 gives 1/48, attained at μ=24/7. Hence the magnitude of the normalized Fourier coefficient is at most 48^{-1/4}+o(1) at every such sequence of off-zero frequencies.
 
 ## A limit of the variance argument
 
