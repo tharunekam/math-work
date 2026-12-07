@@ -96,7 +96,7 @@ theorem incompatible_of_unsat {capacities : List Nat} (known : CapsValid capacit
     (unsat : formula.Unsat) {s : Nat → Bool} (free : Free s (2 * width))
     (left : leftMinimum ≤ count s 0 width) (right : rightMinimum ≤ count s width width) :
     False := by
-  have satisfied : formula.eval (fun variable => OpposedCNF.value width s (tags variable)) =
+  have satisfied : formula.eval (fun index => OpposedCNF.value width s (tags index)) =
       true := by
     apply Array.all_eq_true.mpr
     intro index inside
@@ -104,7 +104,7 @@ theorem incompatible_of_unsat {capacities : List Nat} (known : CapsValid capacit
     obtain ⟨origin, original, valid, same, permutation⟩ := origins row (Array.getElem_mem inside)
     rw [OpposedCNF.decode_eval, ← OpposedCNF.eval_permutation permutation]
     exact clause_sound known free left right origin valid same
-  have impossible := unsat (fun variable => OpposedCNF.value width s (tags variable))
+  have impossible := unsat (fun index => OpposedCNF.value width s (tags index))
   simp [satisfied] at impossible
 
 #print axioms preceding_bound

@@ -96,7 +96,7 @@ theorem clause_sound {width leftMinimum rightMinimum : Nat} {s : Nat → Bool}
 
 theorem decode_eval (width : Nat) (s : Nat → Bool) (tags : Nat → Atom)
     (row : CNF.Clause Nat) :
-    row.eval (fun variable => value width s (tags variable)) =
+    row.eval (fun index => value width s (tags index)) =
       (row.map (fun literal => (tags literal.1, literal.2))).eval (value width s) := by
   induction row with
   | nil => rfl
@@ -121,14 +121,14 @@ theorem incompatible_of_unsat {width leftMinimum rightMinimum : Nat} {formula : 
     (unsat : formula.Unsat) {s : Nat → Bool} (free : Free s (2 * width))
     (left : leftMinimum ≤ count s 0 width) (right : rightMinimum ≤ count s width width) :
     False := by
-  have satisfied : formula.eval (fun variable => value width s (tags variable)) = true := by
+  have satisfied : formula.eval (fun index => value width s (tags index)) = true := by
     apply Array.all_eq_true.mpr
     intro index inside
     let row := formula.clauses[index]
     obtain ⟨origin, original, valid, same, permutation⟩ := origins row (Array.getElem_mem inside)
     rw [decode_eval, ← eval_permutation permutation]
     exact clause_sound free left right origin valid same
-  have impossible := unsat (fun variable => value width s (tags variable))
+  have impossible := unsat (fun index => value width s (tags index))
   simp [satisfied] at impossible
 
 #print axioms embed_eval

@@ -1,0 +1,46 @@
+{
+  "run": 47795566574,
+  "job": 146548355753,
+  "source_sha": "41051d630224405f507e58d0639f79a81299c51f",
+  "source_sha256": "f542fd4cc35fdcf9748f54fcdee20e03f7d96ba6d412261c6f4723ad3e6d4f4f",
+  "original": {
+    "source_commit": "41051d630224405f507e58d0639f79a81299c51f",
+    "run_id": "47795566574",
+    "module": "OpposedCNF",
+    "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "command": [
+      "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-DwarningAsError=true",
+      "-M4096",
+      "-j1",
+      "-o",
+      "OpposedCNF.olean",
+      "OpposedCNF.lean"
+    ],
+    "source_sha256": "f542fd4cc35fdcf9748f54fcdee20e03f7d96ba6d412261c6f4723ad3e6d4f4f",
+    "exit_status": 1,
+    "timed_out": false,
+    "seconds": 1.5620000000000118,
+    "stdout": "OpposedCNF.lean:99:17: error: unexpected token 'variable'; expected '[', '{', '|', '⦃' or term\nOpposedCNF.lean:99:26: error: unexpected token '=>'; expected '(', '[', '{' or '⦃'\nOpposedCNF.lean:99:58: error: unexpected token ')'; expected '(', '[', '{' or '⦃'\nOpposedCNF.lean:124:36: error: unexpected token 'variable'; expected '[', '{', '|', '⦃' or term\nOpposedCNF.lean:124:33: error: Missing cases:\nOpposedCNF.lean:124:7: error: Missing cases:\nOpposedCNF.lean:123:13: error: unsolved goals\nwidth leftMinimum rightMinimum : Nat\nformula : CNF Nat\ntags : Nat → Atom\norigins :\n  ∀ (row : CNF.Clause Nat),\n    row ∈ formula.clauses →\n      ∃ origin original,\n        legal width origin ∧\n          clause width leftMinimum rightMinimum origin = some original ∧\n            List.Perm original (List.map (fun literal => (tags literal.fst, literal.snd)) row)\nunsat : formula.Unsat\ns : Nat → Bool\nfree : Free s (2 * width)\nleft : leftMinimum ≤ count s 0 width\nright : rightMinimum ≤ count s width width\nsatisfied : CNF.eval (nomatch ) formula = true\n⊢ False\nOpposedCNF.lean:124:45: error: unexpected token '=>'; expected '(', '[', '{' or '⦃'\nOpposedCNF.lean:124:77: error: unexpected token ')'; expected '(', '[', '{' or '⦃'\nOpposedCNF.lean:131:40: error: unexpected token '=>'; expected '(', '[', '{' or '⦃'\nOpposedCNF.lean:131:72: error: unexpected token ')'; expected '(', '[', '{' or '⦃'\n'Erdos142Interval90.OpposedCNF.embed_eval' does not depend on any axioms\n'Erdos142Interval90.OpposedCNF.point_value' depends on axioms: [propext, Quot.sound]\n'Erdos142Interval90.OpposedCNF.clause_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos142Interval90.OpposedCNF.eval_permutation' depends on axioms: [propext]\n'Erdos142Interval90.OpposedCNF.incompatible_of_unsat' depends on axioms: [propext, sorryAx]\n",
+    "accepted": false
+  },
+  "repair": {
+    "OpposedCNF": {
+      "old_git_blob": "0396eaa9cf85f165b124b6d4516569d42ece0565",
+      "new_git_blob": "7656af3d1e9ceb2cce9a841c09119006aa744a89",
+      "changed_binders": 3
+    },
+    "OpposedCapacityCNF": {
+      "old_git_blob": "6df86d675f5b0e0ad82c3207818d783ec33369d4",
+      "new_git_blob": "5c57423b6b706adc50c16023b367ffe52cfb294c",
+      "changed_binders": 2
+    },
+    "CentralWindowCNF": {
+      "old_git_blob": "c929937138410e5c4b0bfba1d47a77255ed62657",
+      "new_git_blob": "a3627f360200221b87e0d43f6f7f83c0435ee862",
+      "changed_binders": 2
+    }
+  },
+  "scope": "Rename reserved Lean syntax in the three evaluator functions; theorem types, tags and clauses are unchanged.",
+  "rerun": "Required; no accepted verdict inferred from the source edit."
+}
