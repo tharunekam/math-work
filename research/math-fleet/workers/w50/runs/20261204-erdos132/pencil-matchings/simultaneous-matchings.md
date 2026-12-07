@@ -1,0 +1,7 @@
+# Simultaneous disjoint realizations of frequent upper-ranked lengths
+
+Let n=|A|, let P contain q distinct globally frequent distances from among the K largest realized distances, and set C=256K²+32K. If W touches every edge of either of two distinct lengths d,e in P, then their combined multiplicity ≥2n+2 is at most the centre incidence n+C|W|. Consequently every such vertex cover has size at least (n+2)/C.
+
+Suppose 2Cmq<n+2. Select a maximum-cardinality collection S of pairwise vertex-disjoint realized edges with labels in P, subject to at most m edges at each one label. Its vertex set W has at most 2mq points. Any unsaturated label has all its edges touching W, or another edge could be added. Two distinct unsaturated labels would make W a common cover contradicting the preceding inequality. Thus every label of P except possibly one occurs on exactly m edges in one simultaneous matching. For two labels in particular one of them must individually have matching number at least (n+2)/(4C), since endpoints of maximum matchings are covers.
+
+CappedMatchings.lean is the relation-independent finite maximum-cardinality argument. FrequentPaletteMatchings.lean plugs in two_upper_centre_cost from the primary linear-deletion source b367885b7bd1c8ba8a45336b9ccc5a0c968f71ce. These source-level corollaries are distinct from a stock acceptance receipt. The principal linear-excess gate remains the authoritative grading target and has not been restarted for these downstream corollaries.
