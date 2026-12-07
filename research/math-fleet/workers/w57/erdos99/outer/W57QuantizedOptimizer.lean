@@ -25,7 +25,9 @@ theorem exact_optimizer_of_quantized_squares {n : ℕ} {A : Finset ℝ²} (hn : 
   have ha : a∈T := by rw [heq]; simp
   have hb : b∈T := by rw [heq]; simp
   have hc : c∈T := by rw [heq]; simp
-  exact ⟨hTA,a,b,c,hab,hac,hbc,heq,(hs a ha b hb hab).2,(hs a ha c hc hac).2,(hs b hb c hc hbc).2⟩
+  refine ⟨hTA,a,b,c,hab,hac,hbc,?_,(hs a ha b hb hab).2,(hs a ha c hc hac).2,(hs b hb c hc hbc).2⟩
+  ext x
+  rw [heq] <;> simp only [Finset.mem_insert, Finset.mem_singleton]
 
 #print axioms exact_optimizer_of_quantized_squares
 end W57.NearUnitQuantization
