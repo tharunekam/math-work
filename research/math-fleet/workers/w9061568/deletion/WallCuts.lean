@@ -485,5 +485,147 @@ theorem two_incident_walls {A C : Finset Line} {x : ℝ × ℝ} (hc : C ∈ cham
   · exact fun l hl h hh => hnp l (Finset.mem_filter.mp hl).1 h (Finset.mem_filter.mp hh).1
   · rwa [central_chambers central]
 
+
+def disagreements (A C D : Finset Line) : Finset Line :=
+  A.filter (fun h => sgnC C h ≠ sgnC D h)
+
+private theorem improving_wall {A C D : Finset Line}
+    (hnz : ∀ l ∈ A, l.1 ≠ 0 ∨ l.2.1 ≠ 0)
+    (hnp : ∀ l ∈ A, ∀ h ∈ A, l ≠ h → crossL l h ≠ 0)
+    (hc : C ∈ chambers A) (hd : D ∈ chambers A) (ne : C≠D) :
+    ∃ h ∈ walls A C, sgnC C h ≠ sgnC D h := by
+  by_contra! same
+  obtain ⟨ds,y,dy⟩ := Finset.mem_filter.mp hd
+  have cy := inReg_of_walls A C hnz hnp hc y (fun h hw => by
+    rw [same h hw]
+    exact dy h (Finset.mem_filter.mp hw).1)
+  apply ne
+  ext h
+  by_cases ha : h ∈ A
+  · have cp := cy h ha
+    have dp := dy h ha
+    by_cases cm : h ∈ C <;> by_cases dm : h ∈ D <;>
+      simp [sgnC,cm,dm] at cp dp ⊢ <;> linarith
+  · have cm : h ∉ C := fun hm => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hc).1 hm)
+    have dm : h ∉ D := fun hm => ha (Finset.mem_powerset.mp ds hm)
+    simp [cm,dm]
+
+private theorem erase_disagreement {A C D : Finset Line} {h : Line}
+    (diff : sgnC C h ≠ sgnC D h) :
+    disagreements A (flipC C h) D = (disagreements A C D).erase h := by
+  ext j
+  by_cases same : j=h
+  · subst j
+    have agree : sgnC (flipC C h) h = sgnC D h := by
+      rw [sgnC_flipC_self]
+      by_cases cm : h ∈ C <;> by_cases dm : h ∈ D <;> simp_all [sgnC]
+    simp only [disagreements,Finset.mem_filter,Finset.mem_erase]
+    simp [agree]
+  · simp [disagreements,same,sgnC_flipC_eq same]
+
+/-- A walk crosses actual walls through x. Its index records its length. -/
+inductive WallWalk (A : Finset Line) (x : ℝ × ℝ) : Finset Line → Finset Line → ℕ → Prop
+  | refl (C : Finset Line) : WallWalk A x C C 0
+  | step {C D : Finset Line} {h : Line} {n : ℕ} (wall : h ∈ walls A C)
+      (through : evalL h x=0) (rest : WallWalk A x (flipC C h) D n) :
+      WallWalk A x C D (n+1)
+
+/-- Any two incident chambers are connected by crossing walls through x.
+The number of crossings equals the number of different line signs. -/
+theorem incident_wall_walk {A C D : Finset Line} {x : ℝ × ℝ}
+    (hnz : ∀ l ∈ A, l.1 ≠ 0 ∨ l.2.1 ≠ 0)
+    (hnp : ∀ l ∈ A, ∀ h ∈ A, l ≠ h → crossL l h ≠ 0)
+    (hc : C ∈ chambers A) (hd : D ∈ chambers A)
+    (cx : x ∈ closure {p | inReg A C p}) (dx : x ∈ closure {p | inReg A D p}) :
+    WallWalk A x C D (disagreements A C D).card := by
+  by_cases same : C=D
+  · subst D
+    simpa [disagreements] using WallWalk.refl (A:=A) (x:=x) C
+  · obtain ⟨h,wall,diff⟩ := improving_wall hnz hnp hc hd same
+    obtain ⟨ha,next⟩ := Finset.mem_filter.mp wall
+    have weak := (closure_iff_weak hc).mp cx
+    have zero : evalL h x=0 := by
+      have cp := weak h ha
+      have dp := (closure_iff_weak hd).mp dx h ha
+      by_cases cm : h ∈ C <;> by_cases dm : h ∈ D <;>
+        simp [sgnC,cm,dm] at cp dp diff <;> linarith
+    have nextX : x ∈ closure {p | inReg A (flipC C h) p} := by
+      apply (closure_iff_weak next).mpr
+      intro j hj
+      by_cases eq : j=h
+      · subst j
+        simp [zero]
+      · rw [sgnC_flipC_eq eq]
+        exact weak j hj
+    have bad : h ∈ disagreements A C D := Finset.mem_filter.mpr ⟨ha,diff⟩
+    have remaining : (disagreements A (flipC C h) D).card+1=(disagreements A C D).card := by
+      rw [erase_disagreement diff,Finset.card_erase_of_mem bad]
+      have pos := Finset.card_pos.mpr ⟨h,bad⟩
+      omega
+    have tail := incident_wall_walk hnz hnp next hd nextX dx
+    have path := WallWalk.step wall zero tail
+    rwa [remaining] at path
+termination_by (disagreements A C D).card
+decreasing_by omega
+
+
+/-- Crossing one wall can change at most its one line label. -/
+theorem wall_walk_lower_bound {A C D : Finset Line} {x : ℝ × ℝ} {n : ℕ}
+    (walk : WallWalk A x C D n) : (disagreements A C D).card ≤ n := by
+  induction walk with
+  | refl C => simp [disagreements]
+  | @step C D h n wall through rest ih =>
+    have sub : disagreements A C D ⊆ insert h (disagreements A (flipC C h) D) := by
+      intro j hj
+      obtain ⟨ha,diff⟩ := Finset.mem_filter.mp hj
+      by_cases eq : j=h
+      · exact Finset.mem_insert.mpr (Or.inl eq)
+      · apply Finset.mem_insert_of_mem
+        exact Finset.mem_filter.mpr ⟨ha,by rwa [sgnC_flipC_eq eq]⟩
+    have upper := Finset.card_le_card sub
+    have single := Finset.card_insert_le h (disagreements A (flipC C h) D)
+    omega
+
+private theorem sign_diff (C D : Finset Line) (h : Line) :
+    (sgnC C h≠sgnC D h) ↔ (h∈C ↔ h∉D) := by
+  by_cases cm : h∈C <;> by_cases dm : h∈D <;> norm_num [sgnC,cm,dm]
+
+/-- The labels on which opposite directions differ are exactly the lines
+of the arrangement passing through x. -/
+theorem antipodal_disagreements {A : Finset Line} {x v : ℝ × ℝ}
+    (reg : regularDirection A x v) :
+    disagreements A (sectorPattern A x v) (sectorPattern A x (-v.1,-v.2))=incident A x := by
+  ext h
+  by_cases ha : h ∈ A
+  · simp only [disagreements,incident,Finset.mem_filter,ha,true_and,sign_diff]
+    exact antipodal_flip reg h ha
+  · simp [disagreements,incident,ha]
+
+/-- The graph distance between antipodal sectors equals the multiplicity
+of x. In particular the opposite sector at a quadruple vertex is four
+actual wall crossings away. -/
+theorem antipodal_wall_distance {A : Finset Line} {x v : ℝ × ℝ}
+    (reg : regularDirection A x v)
+    (hnz : ∀ l ∈ A, l.1 ≠ 0 ∨ l.2.1 ≠ 0)
+    (hnp : ∀ l ∈ A, ∀ h ∈ A, l ≠ h → crossL l h ≠ 0) :
+    WallWalk A x (sectorPattern A x v) (sectorPattern A x (-v.1,-v.2)) (mult A x) ∧
+      ∀ n, WallWalk A x (sectorPattern A x v) (sectorPattern A x (-v.1,-v.2)) n →
+        mult A x ≤ n := by
+  have neg : regularDirection A x (-v.1,-v.2) := by
+    intro h hh hz
+    have eq : evalLin h (-v.1,-v.2) = -evalLin h v := by dsimp [evalLin]; ring
+    rw [eq]
+    exact neg_ne_zero.mpr (reg h hh hz)
+  have posC := sector_realized reg
+  have negC := sector_realized neg
+  have posX := (closure_iff_sector posC).mpr ⟨v,reg,rfl⟩
+  have negX := (closure_iff_sector negC).mpr ⟨(-v.1,-v.2),neg,rfl⟩
+  constructor
+  · have path := incident_wall_walk hnz hnp posC negC posX negX
+    rwa [antipodal_disagreements reg] at path
+  · intro n path
+    have bound := wall_walk_lower_bound path
+    rwa [antipodal_disagreements reg] at bound
+
 end
 end OMA.P_Erdos101_erdos_101_R22_H1.WallCuts
