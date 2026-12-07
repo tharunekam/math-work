@@ -66,11 +66,13 @@ theorem opposed_of_ladder {r : X → Y → Prop} (h : Ladder r) :
   · change ∀ᶠ i in L, ∀ᶠ j in L, r (a i) (b j)
     apply Filter.Eventually.of_forall
     intro i
-    exact (Ultrafilter.of_le _ (eventually_gt_atTop i)).mono fun j hj => (cross i j).2 hj
+    have tail : ∀ᶠ j in L, i < j := Ultrafilter.of_le _ (eventually_gt_atTop i)
+    exact tail.mono fun j hj => (cross i j).2 hj
   · change ∀ᶠ j in L, ∀ᶠ i in L, ¬ r (a i) (b j)
     apply Filter.Eventually.of_forall
     intro j
-    exact (Ultrafilter.of_le _ (eventually_ge_atTop j)).mono fun i hi h => (not_lt_of_ge hi) ((cross i j).1 h)
+    have tail : ∀ᶠ i in L, j ≤ i := Ultrafilter.of_le _ (eventually_ge_atTop j)
+    exact tail.mono fun i hi h => (not_lt_of_ge hi) ((cross i j).1 h)
 
 theorem ladder_iff_opposed (r : X → Y → Prop) :
     Ladder r ↔ ∃ (U : Ultrafilter X) (D : Ultrafilter Y), Opposed r U D :=
