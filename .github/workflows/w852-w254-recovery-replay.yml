@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: 544f9d30d0a840871f622581d7c81cdbe133c395
+          ref: 858206d203656740de25be57bb75b9e27afb68b2
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w254/tsp-recovery
@@ -47,7 +47,7 @@ jobs:
           exec > >(tee results/setup.log) 2>&1
           trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
           for repo in evidence formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
-          test "$(git -C evidence rev-parse HEAD)" = "544f9d30d0a840871f622581d7c81cdbe133c395"
+          test "$(git -C evidence rev-parse HEAD)" = "858206d203656740de25be57bb75b9e27afb68b2"
           installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain none
@@ -112,6 +112,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w254-components-544f9d30d0a840871f622581d7c81cdbe133c395-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w254-components-858206d203656740de25be57bb75b9e27afb68b2-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
