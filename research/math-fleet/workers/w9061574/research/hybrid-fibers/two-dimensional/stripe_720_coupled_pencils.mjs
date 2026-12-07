@@ -1,5 +1,6 @@
 /** Exact upper bound on the conditional survivor measure for nine prime coordinates. */
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { outside, conditional, selectExtra, linePairs, inverse, ceilProduct,
@@ -259,6 +260,10 @@ for(const [q,p,d,h,r] of split) {
 const actual=checkAdditionalTargets(row,centers,primary);
 assert.equal(rosterDigest(actual),packet.actual_targets_sha256);
 
+const coupledRows=row;
+const coupledTargets=actual;
+export { coupledRows, coupledTargets };
+if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
 const args=process.argv.slice(2);
 if(args[0]==="--roots"){
   assert.equal(args.length,2);
@@ -304,4 +309,5 @@ if(args[0]==="--roots"){
   const result=expandedPlane(T,all,ordinary,grids,(T,live,o)=>slicedOrdinary(T,live,o,quants));
   assert.deepEqual(result,saved);
   console.log("T =",T,"power grids",grids,"full-plane lower bound",saved.covered_lower);
+}
 }
