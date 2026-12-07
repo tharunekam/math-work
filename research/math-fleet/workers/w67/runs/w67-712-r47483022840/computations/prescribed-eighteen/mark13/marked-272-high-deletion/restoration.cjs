@@ -96,4 +96,4 @@ function outsideLayer(word,a,b){
   function recurse(k,min){if(k===order.length){evalPattern();return;}for(let z=min;z<=3;z++){type[order[k]]=z;recurse(k+1,same[k]?z:0);}}
   recurse(0,0);return{groups,counts,records};
 }
-module.exports={system,complete,grow,rootLayer,outsideLayer};
+module.exports={system,complete,grow,rootLayer,outsideLayer,twinGroups};
