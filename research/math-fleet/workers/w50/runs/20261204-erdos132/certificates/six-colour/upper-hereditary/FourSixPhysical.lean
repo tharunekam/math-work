@@ -33,7 +33,7 @@ private theorem same_iff {α : Type*} (names : List α) (nd : names.Nodup)
   rw [←fa,←fb]
   exact nd.getElem_inj_iff
 
-private theorem not_one (d : Colouring 4 6) (physical : Realizable d)
+theorem not_one (d : Colouring 4 6) (physical : Realizable d)
     (same : ∀ i j : Fin 4, i<j → label d i j=label d 0 1) : False := by
   obtain ⟨p,x,inj,_,edges⟩ := physical
   let t := x (label d 0 1)
