@@ -1,0 +1,95 @@
+{
+  "worker_revision": "82b13f115600a495629b427429bf9503766b3b95",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "kernel": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "the exact binary-warp proof files and the six registered-family, parity and injectivity declarations",
+  "changed_headers_only": [
+    "OMAStatements.S_mo_314229"
+  ],
+  "replacement_imports": [
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Order.Interval.Finset.Nat"
+  ],
+  "original_sha256": {
+    "SquareDissectionWarp": "76e7e8a812e4cec4f94308d6dddaf20576ec8c6c9f0a296747c4554599f0bb2d",
+    "OMAStatements.S_mo_314229": "bc55b1625cf997f5bce3a42712b4a7ab9b1383d68d50cd04ac28692b3ace23c0",
+    "DuijvestijnWarp": "993490798f5becded5e09a06fe77520b15e91fa121851fe69f6cfca28301995e"
+  },
+  "status": {
+    "OMAStatements.S_mo_314229": "pass",
+    "SquareDissectionWarp": "pass",
+    "DuijvestijnWarp": "pass"
+  },
+  "logs": {
+    "OMAStatements.S_mo_314229": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/OMAStatements/S_mo_314229.olean",
+        "OMAStatements/S_mo_314229.lean"
+      ],
+      "stdout": "OMAStatements/S_mo_314229.lean:37:8: warning: declaration uses `sorry`\n",
+      "exit_code": 0
+    },
+    "SquareDissectionWarp": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/SquareDissectionWarp.olean",
+        "SquareDissectionWarp.lean"
+      ],
+      "stdout": "",
+      "exit_code": 0
+    },
+    "DuijvestijnWarp": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/DuijvestijnWarp.olean",
+        "DuijvestijnWarp.lean"
+      ],
+      "stdout": "",
+      "exit_code": 0
+    }
+  },
+  "axioms": {
+    "SquareDissectionWarp": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "SelectiveAudit.lean"
+      ],
+      "stdout": "'OblongPacking.binary_perturbation_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.oneWarpChange_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.odd_endpoints_of_consecutive' depends on axioms: [propext, Quot.sound]\n",
+      "exit_code": 0
+    },
+    "DuijvestijnWarp": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "SelectiveAudit.lean"
+      ],
+      "stdout": "'OblongPacking.Duijvestijn112.tiles_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.Duijvestijn112.largest_label' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.Duijvestijn112.scale_labels_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_code": 0
+    }
+  },
+  "run": "47773178360"
+}
