@@ -19,6 +19,7 @@ def fifteen : Fin 15 → AffineFiber :=
     ⟨73,25,4,3,11,36⟩,
     ⟨541,2,1,104,435,540⟩]
 
+set_option exponentiation.threshold 100000 in
 set_option maxRecDepth 8192 in
 theorem fifteen_valid : ∀ i : Fin 15,
     (fifteen i).Valid enlargedModulus middleResidue := by decide
@@ -37,10 +38,12 @@ def fourthExtras : Fin 9 → AffineFiber :=
     ⟨1201,229,283,97,214,300⟩,
     ⟨6781,2,1,1016,5761,6780⟩]
 
+set_option exponentiation.threshold 100000 in
 set_option maxRecDepth 8192 in
 theorem fifteen_valid_fourth : ∀ i : Fin 15,
     (fifteen i).Valid fourthModulus fourthResidue := by decide
 
+set_option exponentiation.threshold 100000 in
 set_option maxRecDepth 8192 in
 theorem fourth_extras_valid : ∀ i : Fin 9,
     (fourthExtras i).Valid fourthModulus fourthResidue := by decide

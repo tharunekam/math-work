@@ -1,8 +1,10 @@
 // Run with Node.js 18 or later. All counts use integer arithmetic.
-const expanded = process.argv.includes("--fourth");
+const extras = process.argv.includes("--p47") ? [23,47] : process.argv.includes("--p23") ? [23] : [];
+const expanded = extras.length > 0 || process.argv.includes("--fourth");
 const residue = expanded ? 6624304891442473520361023103181260045804081973340170543n : 1051009078428736115045390774100643n;
 const primes = [5, 7, 37, 1297, 17, 98801, 43, 31, 13, 97, 19, 2467, 46441, 73, 541];
 if (expanded) primes.push(11,61,101,181,241,311,1171,1201,6781);
+primes.push(...extras);
 
 function check(condition, detail) {
   if (!condition) throw Error(detail);
@@ -38,7 +40,8 @@ function fraction(n, d) {
 function primeFiber(prime) {
   for (let f = 2; f*f <= prime; ++f) check(prime % f !== 0, "nonprime modulus");
   const p = BigInt(prime);
-  const target = Number(mod(-inverse(residue, p), p));
+  const multiplier = extras.includes(prime) ? p-1n : residue;
+  const target = Number(mod(-inverse(multiplier, p), p));
   for (let g = 2; g < prime; ++g) {
     const log = new Int32Array(prime);
     let x = 1, ord = 0;
@@ -159,7 +162,7 @@ function checkSmall() {
   }
 }
 checkSmall();
-const output = {primeFibers:fibers.map(f=>({...f,orderTwo:orderTwo(f.prime)})),selectedLowerQuarter:rowMasks(false,false),
+const output = {extraMinusOnePhases:extras,primeFibers:fibers.map(f=>({...f,orderTwo:orderTwo(f.prime)})),selectedLowerQuarter:rowMasks(false,false),
   selectedAll:rowMasks(true,false),selectedWithSeven:rowMasks(true,true)};
 for (const [label,events] of [["completeFibers",fibers.map(f=>[f])],["completeWithSeven",fibers.map(f=>[f]).concat([seven])]]) {
   const {units,area,period,compatibleSubsets} = unionDensity(events);
