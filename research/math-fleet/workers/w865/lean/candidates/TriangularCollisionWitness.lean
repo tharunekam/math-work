@@ -12,14 +12,11 @@ private theorem twice_triangle (k : ℕ) :
     by_cases ht : t % 2 = 0
     · obtain ⟨s, hs⟩ : ∃ s, t = 2 * s := ⟨t / 2, by omega⟩
       subst t
-      change 2 * (((2 * s + 1) * (2 * s)) / 2) = (2 * s + 1) * (2 * s)
       have h : (2 * s + 1) * (2 * s) = 2 * ((2 * s + 1) * s) := by ring
       rw [h]
       omega
     · obtain ⟨s, hs⟩ : ∃ s, t = 2 * s + 1 := ⟨t / 2, by omega⟩
       subst t
-      change 2 * (((2 * s + 1 + 1) * (2 * s + 1)) / 2) =
-        (2 * s + 1 + 1) * (2 * s + 1)
       have h : (2 * s + 1 + 1) * (2 * s + 1) = 2 * ((s + 1) * (2 * s + 1)) := by ring
       rw [h]
       omega
