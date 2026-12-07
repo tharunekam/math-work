@@ -11,8 +11,9 @@ import { coupledRows, coupledTargets } from "./stripe_720_coupled_pencils.mjs";
 const certificate=file("stripe-720-full-progression-obstruction.json");
 const first=file("stripe-720-full-fresh2520.json");
 const rawArgs=process.argv.slice(2);
-const rectangles=rawArgs.includes("--rectangles");
-const args=rawArgs.filter(s=>s!=="--rectangles");
+const rectangles=rawArgs.includes("--rectangles"),pairwise=rawArgs.includes("--pairwise");
+assert(!(rectangles && pairwise),"Choose one audit at a time.");
+const args=rawArgs.filter(s=>s!=="--rectangles" && s!=="--pairwise");
 assert.equal(args.length,1,"Pass the authenticated 7,735-row ordinary JSON export.");
 const ordinary=JSON.parse(readFileSync(args[0],"utf8"));
 assert.equal(ordinary.length,7735);
@@ -98,7 +99,9 @@ for(const [p,m] of multipliers.concat(coupledTargets)){
 }
 assert.equal(originalExterior.size,certificate.exterior);
 
-for(const [k,l,originalDigest,centeredDigest] of certificate.witnesses){
+const extra=pairwise?file("stripe-720-nineteen-obstructions.json"):null;
+const witnesses=extra?extra.selected.map((kl,i)=>kl.concat(extra.nonzero_tables[i])):certificate.witnesses;
+for(const [k,l,originalDigest,centeredDigest] of witnesses){
   assert(k>0 && l>0);
   assert.equal(gcd(k,l),1);
   const F=2n**BigInt(k)*3n**BigInt(l),original=[],centered=[];
@@ -113,11 +116,53 @@ for(const [k,l,originalDigest,centeredDigest] of certificate.witnesses){
   assert.equal(rosterDigest(original),originalDigest);
   assert.equal(rosterDigest(centered),centeredDigest);
 }
+if(extra){
+  assert.equal(witnesses.length,19);
+  const coefficients=extra.selected.map(([k,l])=>2n**BigInt(k)*3n**BigInt(l));
+  const differences=[];
+  for(let i=0;i<coefficients.length;i++)for(let j=0;j<i;j++){
+    const d=coefficients[i]-coefficients[j];assert.notEqual(d,0n);
+    differences.push(d<0n?-d:d);
+  }
+  assert.equal(differences.length,extra.pairs);
+  assert.equal(rosterDigest(differences.map(x=>[String(x)])),extra.difference_sha256);
+  function productTree(values){
+    while(values.length>1){
+      const next=[];
+      for(let i=0;i<values.length;i+=2)next.push(values[i]*(values[i+1]??1n));
+      values=next;
+    }
+    return values[0];
+  }
+  const modulus=productTree([6n,...roots.records.map(([p])=>BigInt(p))]);
+  assert.equal(String(modulus).length,extra.modulus_digits);
+  const rem=modulus%productTree(differences);
+  for(let d of differences){
+    while(d>1n){const g=gcd(d,rem);assert(g>1n);d/=g;}
+  }
+  const oldPrimes=new Set(roots.records.map(r=>r[0])),added=new Set();
+  function modPow(a,e,p){let z=1n;for(;e;e/=2n){if(e%2n)z=z*a%p;a=a*a%p;}return z;}
+  const degree=BigInt(roots.exponent);
+  assert.equal(extra.sharpness.length,coefficients.length);
+  for(const [i,[k,l,p,m,x]] of extra.sharpness.entries()){
+    assert.deepEqual([k,l],extra.selected[i]);
+    assert(!oldPrimes.has(p) && !added.has(p));added.add(p);
+    assert(p>5000000);
+    for(let t=2;t*t<=p;t++)assert.notEqual(p%t,0);
+    const P=BigInt(p);assert.equal(gcd(degree,P-1n),1n);
+    assert.equal((coefficients[i]*BigInt(m)+1n)%P,0n);
+    assert.equal(modPow(BigInt(x),degree,P),BigInt(m));
+  }
+  console.log("Exactly",added.size,"fresh prime residues suffice for these nineteen named pairs",
+    "in simultaneous linear and power-root refinements.");
+  console.log("All",extra.pairs,"pairwise differences factor over 2, 3 and the existing roster;",
+    "the nineteen values are pairwise coprime throughout each progression.");
+}
 const [k,l]=certificate.witnesses[0];
 assert.deepEqual([k,l],[9,1]);
 assert.equal(2**k*3**l,certificate.F);
 assert.equal(certificate.F%3,0);
 assert.notEqual(certificate.F%9,0);
-console.log("Verified",certificate.witnesses.length,"uncovered positive exponent pairs against",
-  certificate.all,"distinct primes in both progressions. First pair (9,1), coefficient",certificate.F);
+console.log("Verified",witnesses.length,"uncovered positive exponent pairs against",
+  certificate.all,"distinct primes in both progressions.");
 }
