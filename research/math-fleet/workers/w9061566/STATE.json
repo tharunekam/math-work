@@ -125,5 +125,35 @@
       "result": "Any subset P of a 26-point basis covering through 328 has at most 22 repeated unordered pair sums and at most five repeated odd pair sums. The proof requires no upper bound on representation multiplicity."
     }
   ],
-  "short_term_obligation": "Link the certified prefix collision budgets to the exhaustive 62-position recurrence and its kernel-evaluated leaves. This would exclude cardinality 26 only. The other cardinalities in the remaining three registered bands and the unrestricted prize root require separate work."
+  "short_term_obligation": "Link the certified prefix collision budgets to the exhaustive 62-position recurrence and its kernel-evaluated leaves. This would exclude cardinality 26 only. The other cardinalities in the remaining three registered bands and the unrestricted prize root require separate work.",
+  "finite_prefix_research": {
+    "formal_research": {
+      "theorem": "Erdos28.PrefixCounter.cover_requires_27",
+      "statement": "Every finite set of natural numbers whose pair sums cover [0,328] has at least 27 elements.",
+      "receipt": "ac623f70a77d55ea1369a56a71e0c564c93584c8",
+      "modules": 102
+    },
+    "verified_computations": {
+      "without_external_tables": "Exact residue enumeration excludes 27 points through 328 and 37 through 657. Two prefix recurrences exclude 19 through 164.",
+      "with_published_ranges": "Exact suffix enumeration using published two-stamp ranges through 24 positive denominations excludes 28 points through 328.",
+      "replay_directory": "prefix-bound-replays"
+    },
+    "size_53": {
+      "claim": "A covering 53-point subset of [0,328] has at least eight ordered representations of some sum through 656.",
+      "method": "Exact integer dual plus an independent variable-labelled replay. The complete finite certificate has not yet been checked in Lean.",
+      "source": "41470a98edf1fb9cd302f32cfe3ec618eceea335",
+      "audit": "finite-53/Audit53.md"
+    },
+    "formal_lemmas": [
+      "verification/spectral-cut",
+      "verification/spectral-moments",
+      "verification/fourth-moment"
+    ],
+    "upstream_H4": {
+      "status": "SUBMITTED",
+      "pr": 220832,
+      "scope": "canonical 54 through 63 child"
+    },
+    "root_conclusion": "The unrestricted conjecture and the remaining canonical bands are open."
+  }
 }

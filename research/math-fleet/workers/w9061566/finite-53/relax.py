@@ -39,8 +39,7 @@ class Rows:
                           shape=(len(self.rhs), count)).tocsr()
 
 def run(k, grid, rounds, fixed, forbidden, output):
-    cert = json.loads((Path(__file__).resolve().parent.parent /
-                       'h4-five/five-gram.json').read_text())
+    cert=read_json(Path(__file__).resolve().parent/'certificate53.json.gz')['five']
     x = list(range(N+1))
     bounds = [(int(i in fixed), int(i not in forbidden)) for i in x]
     ps = []

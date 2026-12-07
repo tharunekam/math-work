@@ -1,0 +1,146 @@
+{
+  "algorithm": "Integer suffix dynamic program",
+  "source": "ordered-tail-envelope.cpp",
+  "source_sha256": "deeed16660cf44412bdd39c81b271cfa02c060f42b7b6107a27ee4dfab170b28",
+  "table_source": "Kohonen and Corander, JIS 17 (2014), Article 14.3.4, Table 4",
+  "upper_bound_inputs": "a_j\u2264R(j\u22121)+1 for 1\u2264j\u226425; a26\u2264301 follows by counting 78 candidate pairs at sums\u2265223 in the first 26 coordinates.",
+  "runs": [
+    {
+      "args": [
+        28,
+        328,
+        4
+      ],
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          302,
+          107
+        ],
+        [
+          25962,
+          3688
+        ],
+        [
+          697021,
+          4844
+        ],
+        [
+          842856,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        26,
+        275,
+        5
+      ],
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          189,
+          49
+        ],
+        [
+          7965,
+          737
+        ],
+        [
+          114702,
+          3197
+        ],
+        [
+          460324,
+          20
+        ],
+        [
+          2660,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        27,
+        296,
+        5,
+        275
+      ],
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          250,
+          95
+        ],
+        [
+          17394,
+          2129
+        ],
+        [
+          361627,
+          11424
+        ],
+        [
+          1815501,
+          238
+        ],
+        [
+          34272,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        28,
+        320,
+        5,
+        280,
+        305
+      ],
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          279,
+          108
+        ],
+        [
+          24054,
+          4863
+        ],
+        [
+          911026,
+          50132
+        ],
+        [
+          8627751,
+          17222
+        ],
+        [
+          2718460,
+          0
+        ]
+      ]
+    }
+  ],
+  "consequences": [
+    "No 26-point cover through 275, hence a26\u2264275 in any longer basis covering at least [0,275].",
+    "No 27-point cover through 296, hence a27\u2264296 in any longer basis covering at least [0,296].",
+    "No 28-point cover through 320, hence a28\u2264320 in any longer basis covering at least [0,320].",
+    "In particular a cover through 328 has at least 29 elements."
+  ]
+}
