@@ -30,6 +30,7 @@ theorem uniform (f : V → W) (H : Finset (Finset W))
   classical
   exact fun e he => (mem_powersetCard.mp (mem_filter.mp he).1).2
 
+omit [Fintype V] [DecidableEq W] in
 private theorem fibre_disjoint (f : V → W) (i : W) {A T : Finset V}
     (ha : ∀ x ∈ A, f x = i) (ht : ∀ x ∈ T, f x ≠ i) :
     Disjoint A T :=
@@ -116,7 +117,7 @@ theorem clique_free (f : V → W) (H : Finset (Finset W))
         have tColour : ∀ v ∈ T, f v ≠ i := by
           intro v hv
           have vz : v = z := by simpa [T] using hv
-          exact vz ▸ uColour z hz
+          simpa only [vz] using uColour z hz
         have ec : (P ∪ T).card = r := by
           rw [card_union_of_disjoint (fibre_disjoint f i pColour tColour),
             hPc, show T.card = 1 by simp [T]]
@@ -124,7 +125,7 @@ theorem clique_free (f : V → W) (H : Finset (Finset W))
         have sub : P ∪ T ⊆ S := union_subset (hPA.trans aS) (by
           intro v hv
           have vz : v = z := by simpa [T] using hv
-          exact vz ▸ uS hz)
+          simpa only [vz] using uS hz)
         have legal := (mem_filter.mp (allEdges
           (mem_powersetCard.mpr ⟨sub, ec⟩))).2.2 i P T rfl
           pColour tColour (by omega)
@@ -185,5 +186,65 @@ theorem internal_mem (f : V → W) (H : Finset (Finset W))
       have ye : y ∈ e := eq ▸ mem_union.mpr (Or.inr hy)
       exact tColour y hy (mono y ye)
     exact Or.inl ⟨empty, hi⟩
+
+/-- A fibre of arbitrary multiplicity and its injective lower-rank
+companions form an admissible edge. The competing partition can only
+have the same repeated colour, since its other vertices are injective. -/
+theorem mixed_mem (f : V → W) (H : Finset (Finset W))
+    (L : W → ℕ → Finset (Finset W)) (I : W → Finset (Finset V))
+    {r : ℕ} {i : W} {A T : Finset V}
+    (ec : (A ∪ T).card = r)
+    (aColour : ∀ x ∈ A, f x = i) (tColour : ∀ x ∈ T, f x ≠ i)
+    (twoA : 2 ≤ A.card) (twoT : 2 ≤ T.card)
+    (hlink : T ∈ liftFamily f (L i A.card) (r-A.card)) :
+    A ∪ T ∈ family f H L I r := by
+  classical
+  have tinj : Set.InjOn f (T : Set V) := (mem_filter.mp hlink).2.1
+  refine mem_filter.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _, ec⟩, ?_, ?_⟩
+  · intro inj
+    obtain ⟨x, hx, y, hy, ne⟩ := one_lt_card.mp (show 1 < A.card by omega)
+    have xe : x ∈ A ∪ T := mem_union.mpr (Or.inl hx)
+    have ye : y ∈ A ∪ T := mem_union.mpr (Or.inl hy)
+    exact (ne (inj xe ye ((aColour x hx).trans (aColour y hy).symm))).elim
+  · intro j B U eq bColour uColour twoB
+    have ji : j = i := by
+      by_contra diff
+      have bT : B ⊆ T := by
+        intro x hx
+        have xe : x ∈ A ∪ T := eq ▸ mem_union.mpr (Or.inl hx)
+        rcases mem_union.mp xe with ha | ht
+        · exact (diff ((bColour x hx).symm.trans (aColour x ha))).elim
+        · exact ht
+      obtain ⟨x, hx, y, hy, ne⟩ := one_lt_card.mp (show 1 < B.card by omega)
+      exact ne (tinj (bT hx) (bT hy) ((bColour x hx).trans (bColour y hy).symm))
+    subst j
+    have ba : B = A := by
+      ext x
+      constructor
+      · intro hx
+        have xe : x ∈ A ∪ T := eq ▸ mem_union.mpr (Or.inl hx)
+        rcases mem_union.mp xe with ha | ht
+        · exact ha
+        · exact (tColour x ht (bColour x hx)).elim
+      · intro hx
+        have xe : x ∈ B ∪ U := eq.symm ▸ mem_union.mpr (Or.inl hx)
+        rcases mem_union.mp xe with hb | hu
+        · exact hb
+        · exact (uColour x hu (aColour x hx)).elim
+    have ut : U = T := by
+      ext x
+      constructor
+      · intro hx
+        have xe : x ∈ A ∪ T := eq ▸ mem_union.mpr (Or.inr hx)
+        rcases mem_union.mp xe with ha | ht
+        · exact (uColour x hx (aColour x ha)).elim
+        · exact ht
+      · intro hx
+        have xe : x ∈ B ∪ U := eq.symm ▸ mem_union.mpr (Or.inr hx)
+        rcases mem_union.mp xe with hb | hu
+        · exact (tColour x hx (bColour x hb)).elim
+        · exact hu
+    rw [ba, ut]
+    exact Or.inr ⟨twoT, hlink⟩
 
 end FleetHelpers.MultiplicityLink
