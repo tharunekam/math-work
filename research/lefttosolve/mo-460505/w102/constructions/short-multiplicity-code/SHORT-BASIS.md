@@ -7,7 +7,7 @@ Write \(S\) for the short cap of an elementary ternary 2,187-point completion, \
  \qquad \boxed{|T|\ge 20}.
 \]
 
-The original [weighted section bounds](../WEIGHTED-CAP-SECTIONS.md) give the following geometric inputs: \(\sum_s w_s=108\) and \(24\le W_H=\sum_{s\in H}w_s\le75\) in every hyperplane. The upper bound follows from at most 17 vector hosts per hyperplane. Also \(0\le w_s\le12\): the \(r_s\) selected planes through \(s\) each use three other shorts, and these other shorts are disjoint across those planes, so \(3r_s\le111\). In particular \(T\) spans the vector seven-space, since its total weight exceeds 75. [Moment and code calculation](SHORT-MULTIPLICITY.md) · [Geometric hypotheses](../CAP-SECTIONS.md)
+The [earlier geometric support theorem](../support31/SUPPORT-31.md) gives the stronger support lower bound 31. The argument below independently derives the weaker small-support exclusions from its Fourier basis estimate. The original [weighted section bounds](../WEIGHTED-CAP-SECTIONS.md) give the following geometric inputs: \(\sum_s w_s=108\) and \(24\le W_H=\sum_{s\in H}w_s\le75\) in every hyperplane. The upper bound follows from at most 17 vector hosts per hyperplane. Also \(0\le w_s\le12\): the \(r_s\) selected planes through \(s\) each use three other shorts, and these other shorts are disjoint across those planes, so \(3r_s\le111\). In particular \(T\) spans the vector seven-space, since its total weight exceeds 75. [Moment and code calculation](SHORT-MULTIPLICITY.md) · [Geometric hypotheses](../CAP-SECTIONS.md)
 
 ## Sign-cube calculation
 
