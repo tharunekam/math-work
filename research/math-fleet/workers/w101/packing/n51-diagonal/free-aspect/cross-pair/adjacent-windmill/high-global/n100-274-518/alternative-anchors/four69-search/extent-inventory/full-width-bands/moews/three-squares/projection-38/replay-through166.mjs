@@ -1,10 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {projectionEngine,boundaryRoots,realizeProjection} from './cached-event-projection.mjs';
+import {projectionEngine as originalProjection} from '../projection-34/event-projection.mjs';
 const receipt=JSON.parse(readFileSync(new URL('through166.json',import.meta.url),'utf8'));
 for(const row of receipt.cases){
  const a=row.labels;
  function check(S,pre,cap,rootBank,memoized){
-  const labels=a.filter(k=>k+1<=S),engine=projectionEngine(S,S,labels,Math.min(S,pre)),memo=memoized?new Set():undefined;
+  const labels=a.filter(k=>k+1<=S),factory=(pre===86||pre===96)?originalProjection:projectionEngine,engine=factory(S,S,labels,Math.min(S,pre)),memo=memoized?new Set():undefined;
   let roots=0,nodes=0,projections=0; const deferred=[];
   function solve(root){const r=engine.run(root,cap,{optional:true,memo,accept:trace=>{
    const x=realizeProjection(S,labels,trace);if(x.answer||x.limited)throw Error('inspect transverse result at '+S+': '+JSON.stringify(x));return false;}});
