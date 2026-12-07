@@ -30,7 +30,10 @@ theorem two_hits_sound {u v l m : Quartic} {b : ℝ}
   let x := sub l m
   let z := sub v u
   let p := add (sub (sq x) (mul u (mul x z))) (mul (sub (constant 1) l) (sq z))
-  have zd : value theta z≠0 := sub_ne_zero.mpr (Ne.symm den)
+  have zd : value theta z≠0 := by
+    change value theta (sub v u)≠0
+    rw [value_sub]
+    exact sub_ne_zero.mpr (Ne.symm den)
   have ratio : value theta x=value theta z*b := by
     dsimp only [x,z]
     rw [value_sub,value_sub]
@@ -43,7 +46,7 @@ theorem two_hits_sound {u v l m : Quartic} {b : ℝ}
     ring
   have reversed : value theta z=value theta x*b⁻¹ := by
     rw [ratio,mul_assoc,mul_inv_cancel₀ nonzero,mul_one]
-  change decide (u=v ∨ l=m ∨ p.norm≠0 ∨ sq x=sq z) || (recorded x z && recorded z x)=true at check
+  change (decide (u=v ∨ l=m ∨ p.norm≠0 ∨ sq x=sq z) || (recorded x z && recorded z x))=true at check
   rcases Bool.or_eq_true.mp check with bad|good
   · rcases of_decide_eq_true bad with eu|el|ep|es
     · exact False.elim (den (congrArg (value theta) eu))
@@ -80,7 +83,7 @@ theorem ratio_hit_sound {x z w l : Quartic} {b : ℝ}
     simp only [value_sub,value_mul theta_quartic,square_value]
     rw [frac,ratio]
     ring
-  change decide (x=z ∨ p.norm≠0) || recorded a d=true at check
+  change (decide (x=z ∨ p.norm≠0) || recorded a d)=true at check
   rcases Bool.or_eq_true.mp check with bad|good
   · rcases of_decide_eq_true bad with xz|nonzero
     · rw [xz] at ratio
