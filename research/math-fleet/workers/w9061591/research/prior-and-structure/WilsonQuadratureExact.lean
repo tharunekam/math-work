@@ -49,7 +49,7 @@ theorem exact_sum {g : GaugeGroup} (C : WilsonFamily g) (N p n : ℕ) {V : Type*
       ∑' y : ↑(ballBox (C.period p) n ∩ scaledGrid (Flat n) (C.denominator N).val), F y := by
   classical
   let T := ↥(ballBox (C.period p) n ∩ scaledGrid (Flat n) (C.denominator N).val)
-  letI : Fintype T := (grid_finite Metric.isBounded_closedBall (C.denominator N).val).fintype
+  let : Fintype T := (grid_finite Metric.isBounded_closedBall (C.denominator N).val).fintype
   let e : (Fin n → Site (C.period p*C.denominator N)) ↪ T :=
     ⟨fun x => ⟨flat C N p x,flat_mem C N p n x⟩,fun _ _ eq => flat_injective C N p n (congrArg Subtype.val eq)⟩
   rw [tsum_fintype]
@@ -76,7 +76,7 @@ theorem real_quadrature {g : GaugeGroup} (C : WilsonFamily g) (p n : ℕ)
   have cardEq : Fintype.card (Flat n) = 4*n := by simp [Flat,Axis,Fintype.card_sigma,Nat.mul_comm]
   convert bd.comp C.denominatorStrict.tendsto_atTop using 1
   funext N
+  simp only [Function.comp_apply]
   rw [exact_sum C N p n F support,cardEq,WilsonFamily.mesh,inv_pow,div_eq_inv_mul]
-  rfl
 
 end W9061591.WilsonQuadrature

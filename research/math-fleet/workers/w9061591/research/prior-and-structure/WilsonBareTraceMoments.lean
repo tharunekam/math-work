@@ -38,8 +38,8 @@ private theorem telescoping {n : ℕ} (z : Fin n → ℂ) (bounded : ∀ i, ‖z
       _ ≤ ‖z 0-1‖ + ‖z 0*(R-1)‖ := norm_add_le _ _
       _ ≤ _ := by
         rw [norm_mul]
-        exact add_le_add_left ((mul_le_mul_of_nonneg_right (bounded 0) (norm_nonneg _)).trans
-          ((one_mul _).le.trans (ih (fun i => z i.succ) (fun i => bounded i.succ)))) _
+        exact add_le_add le_rfl ((mul_le_mul_of_nonneg_right (bounded 0) (norm_nonneg _)).trans
+          ((one_mul _).le.trans (ih (fun i => z i.succ) (fun i => bounded i.succ))))
 
 theorem finite_normalized_trace_bound {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Measure g.image)
     [IsProbabilityMeasure haar] {n : ℕ} (d : Fin n → Directions) (x : Fin n → Site l) :
@@ -61,7 +61,7 @@ theorem finite_normalized_trace_bound {g : GaugeGroup} {l : ℕ+} (β : ℝ) (ha
     dsimp [plaquette]
     fun_prop
   have ai (i) : Integrable (a i) μ := (ha i).integrable_of_hasCompactSupport isClosed_closure.isCompact
-  have pc : Continuous P := continuous_finset_prod _ fun i _ =>
+  have pc : Continuous P := continuous_finsetProd _ fun i _ =>
     continuous_const.sub (Complex.continuous_ofReal.comp (ha i))
   have intP := pc.integrable_of_hasCompactSupport (μ := μ) isClosed_closure.isCompact
   have hle (i) (U) : 0 ≤ a i U ∧ a i U ≤ 2 := WilsonNormalization.action_term_bounds _
@@ -78,8 +78,8 @@ theorem finite_normalized_trace_bound {g : GaugeGroup} {l : ℕ+} (β : ℝ) (ha
   have eq : (∫ U, P U ∂μ)-1 = ∫ U, P U-1 ∂μ := by rw [integral_sub intP (integrable_const _),integral_const]; simp
   rw [eq]
   calc
-    _ ≤ ∫ U, ∑ i, a i U ∂μ := norm_integral_le_of_norm_le (integrable_finset_sum _ fun i _ => ai i) (Eventually.of_forall bound)
-    _ = ∑ i, ∫ U, a i U ∂μ := integral_finset_sum _ (fun i _ => ai i)
+    _ ≤ ∫ U, ∑ i, a i U ∂μ := norm_integral_le_of_norm_le (integrable_finsetSum _ fun i _ => ai i) (Eventually.of_forall bound)
+    _ = ∑ i, ∫ U, a i U ∂μ := integral_finsetSum _ (fun i _ => ai i)
     _ ≤ ∑ _i : Fin n, 6*averageAction l β haar := Finset.sum_le_sum fun i _ => plaquette_action_bound β haar (x i) (d i)
     _ = _ := by simp [mul_assoc]
 
