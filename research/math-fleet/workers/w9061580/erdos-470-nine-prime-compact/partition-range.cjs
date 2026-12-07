@@ -8,7 +8,7 @@ function partitionRow(run, input, cap) {
     let test=known;
     if(!test){test=run(fs,r,p,z,cap,K);count.tests++;count.speculativeNodes+=test.calls}
     if(test.ok&&test.calls<=cap){count.leaves++;count.leafNodes+=test.calls;count.maxLeaf=Math.max(count.maxLeaf,test.calls);return {kind:'leaf',fs,r,p,z,K,nodes:test.calls}}
-    if(z-p>2){const width=z===top?48:Math.min(128,z-p);let d=Math.max(2,2*Math.floor(width/4)); if(z!==top)d=Math.min(d,z-p-2);const mid=p+d;
+    if(z-p>2){const width=z===top?Math.max(48,2*p):z-p;let d=Math.max(2,2*Math.floor(width/4)); if(z!==top)d=Math.min(d,z-p-2);const mid=p+d;
       if(!(p<mid&&mid<z))throw Error('split endpoints '+JSON.stringify({p,z,mid}));
       const left=cover(fs,r,p,mid,K),right=cover(fs,r,mid,z,K);
       count.joins++;return {kind:'interval',mid,left,right}}
