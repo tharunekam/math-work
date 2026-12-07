@@ -23,8 +23,7 @@ def orientedDecode (includeLong : Nat → Bool) (pivotWord referenceWord : Nat �
       if position = cursor.previousReference + delta then
         (readReference referenceWord board.size position afterDelta).map fun earlier =>
           (.reuse earlier.source (image earlier.permutation),
-            {cursor with referenceByte := earlier.nextByte - 2,
-              previousReference := position}.encode)
+            (Cursor.mk cursor.pivotBit (earlier.nextByte - 2) position).encode)
       else branch pivotWord board cursor (includeLong position)
 
 def orientedProgram (retain includeLong : Nat → Bool) (pivotWord referenceWord : Nat → Nat) :
@@ -83,8 +82,7 @@ private theorem decode_split {includeLong : Nat → Bool} {pivotWord referenceWo
           if position = cursor.previousReference + delta then
             (readReference referenceWord board.size position next).map fun earlier =>
               (.reuse earlier.source (image earlier.permutation),
-                {cursor with referenceByte := earlier.nextByte - 2,
-                  previousReference := position}.encode)
+                (Cursor.mk cursor.pivotBit (earlier.nextByte - 2) position).encode)
           else branch pivotWord board cursor (includeLong position)) = some (.split children, after) at checked
     rw [tag] at checked
     by_cases reused : position = cursor.previousReference + delta

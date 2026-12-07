@@ -1,0 +1,358 @@
+﻿2026-12-07T09:59:58.0800088Z Current runner version: '2.338.2'
+2026-12-07T09:59:58.0829155Z ##[group]Runner Image Provisioner
+2026-12-07T09:59:58.0830042Z Hosted Compute Agent
+2026-12-07T09:59:58.0830695Z Version: 20261111.635
+2026-12-07T09:59:58.0831309Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T09:59:58.0831990Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T09:59:58.0832688Z Worker ID: {2466f946-90c7-477f-8c8a-54fb7d307868}
+2026-12-07T09:59:58.0833362Z Region: westus3
+2026-12-07T09:59:58.0833935Z Cloud: Azure
+2026-12-07T09:59:58.0834429Z ##[endgroup]
+2026-12-07T09:59:58.0835803Z ##[group]VM Image
+2026-12-07T09:59:58.0836501Z - OS: Linux (x64)
+2026-12-07T09:59:58.0837081Z - Source: Docker
+2026-12-07T09:59:58.0838092Z - Name: ubuntu:24.04
+2026-12-07T09:59:58.0838684Z - Version: 20261129.67.1
+2026-12-07T09:59:58.0839257Z ##[endgroup]
+2026-12-07T09:59:58.0840356Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T09:59:58.0842307Z Contents: read
+2026-12-07T09:59:58.0842987Z Metadata: read
+2026-12-07T09:59:58.0843709Z ##[endgroup]
+2026-12-07T09:59:58.0846049Z Secret source: Actions
+2026-12-07T09:59:58.0847740Z Cache mode: write
+2026-12-07T09:59:58.0848508Z Prepare workflow directory
+2026-12-07T09:59:58.1416714Z Prepare all required actions
+2026-12-07T09:59:58.1597042Z Getting action download info
+2026-12-07T09:59:58.5705697Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T09:59:58.8289412Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T09:59:59.2600840Z Complete job name: check
+2026-12-07T09:59:59.3636369Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T09:59:59.3639410Z with:
+2026-12-07T09:59:59.3639899Z   persist-credentials: false
+2026-12-07T09:59:59.3646667Z   sparse-checkout: research/math-fleet/workers/w402/local-balls
+research/math-fleet/workers/w402/physical-replay
+research/math-fleet/workers/w402/unseeded-pair
+research/math-fleet/workers/w402/seeded-d4
+
+2026-12-07T09:59:59.3648581Z   repository: tharunekam/math-work
+2026-12-07T09:59:59.3652220Z   token: ***
+2026-12-07T09:59:59.3652665Z   ssh-strict: true
+2026-12-07T09:59:59.3653110Z   ssh-user: git
+2026-12-07T09:59:59.3653531Z   clean: true
+2026-12-07T09:59:59.3653979Z   sparse-checkout-cone-mode: true
+2026-12-07T09:59:59.3654513Z   fetch-depth: 1
+2026-12-07T09:59:59.3654953Z   fetch-tags: false
+2026-12-07T09:59:59.3655400Z   show-progress: true
+2026-12-07T09:59:59.3655848Z   lfs: false
+2026-12-07T09:59:59.3656260Z   submodules: false
+2026-12-07T09:59:59.3656709Z   set-safe-directory: true
+2026-12-07T09:59:59.3657458Z   allow-unsafe-pr-checkout: false
+2026-12-07T09:59:59.3658418Z ##[endgroup]
+2026-12-07T09:59:59.7542256Z Syncing repository: tharunekam/math-work
+2026-12-07T09:59:59.7544823Z ##[group]Getting Git version info
+2026-12-07T09:59:59.7545609Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-07T09:59:59.7548037Z [command]/usr/bin/git version
+2026-12-07T09:59:59.7693739Z git version 2.56.1
+2026-12-07T09:59:59.7719582Z ##[endgroup]
+2026-12-07T09:59:59.7738148Z Temporarily overriding HOME='/home/runner/work/_temp/f23309f5-d191-4b4f-b1d1-9df9aacc5b78' before making global git config changes
+2026-12-07T09:59:59.7740762Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T09:59:59.7750003Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-07T10:00:00.5169755Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-07T10:00:00.5171050Z ##[group]Initializing the repository
+2026-12-07T10:00:00.5171769Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-07T10:00:00.5182762Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T10:00:00.5183836Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T10:00:00.5185370Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T10:00:00.5186401Z hint: call:
+2026-12-07T10:00:00.5186799Z hint:
+2026-12-07T10:00:00.5207814Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T10:00:00.5208603Z hint:
+2026-12-07T10:00:00.5209222Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T10:00:00.5210179Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T10:00:00.5210924Z hint:
+2026-12-07T10:00:00.5211357Z hint: 	git branch -m <name>
+2026-12-07T10:00:00.5211842Z hint:
+2026-12-07T10:00:00.5212502Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T10:00:00.5213499Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-07T10:00:00.5215168Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-07T10:00:00.5216759Z ##[endgroup]
+2026-12-07T10:00:00.5217787Z ##[group]Disabling automatic garbage collection
+2026-12-07T10:00:00.5218491Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T10:00:00.5219898Z ##[endgroup]
+2026-12-07T10:00:00.5220595Z ##[group]Setting up auth
+2026-12-07T10:00:00.5221297Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T10:00:00.5223326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T10:00:00.5225499Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T10:00:00.5228401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T10:00:00.5230793Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T10:00:00.5234418Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T10:00:00.5236504Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T10:00:00.5238898Z ##[endgroup]
+2026-12-07T10:00:00.5239625Z ##[group]Fetching the repository
+2026-12-07T10:00:00.5241299Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633:refs/remotes/origin/research/math-fleet/w402
+2026-12-07T10:00:00.8603387Z From https://github.com/tharunekam/math-work
+2026-12-07T10:00:00.8604775Z  * [new ref]         d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633 -> origin/research/math-fleet/w402
+2026-12-07T10:00:00.8660949Z ##[endgroup]
+2026-12-07T10:00:00.8662518Z ##[group]Determining the checkout info
+2026-12-07T10:00:00.8663606Z ##[endgroup]
+2026-12-07T10:00:00.8664542Z ##[group]Setting up sparse checkout
+2026-12-07T10:00:00.8676161Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w402/local-balls research/math-fleet/workers/w402/physical-replay research/math-fleet/workers/w402/unseeded-pair research/math-fleet/workers/w402/seeded-d4
+2026-12-07T10:00:01.5132676Z ##[endgroup]
+2026-12-07T10:00:01.5133532Z ##[group]Checking out the ref
+2026-12-07T10:00:01.5134754Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w402 refs/remotes/origin/research/math-fleet/w402
+2026-12-07T10:00:01.9733514Z Updating files:   0% (1/286)
+2026-12-07T10:00:01.9734200Z Updating files:   1% (3/286)
+2026-12-07T10:00:01.9734771Z Updating files:   2% (6/286)
+2026-12-07T10:00:01.9736734Z Updating files:   3% (9/286)
+2026-12-07T10:00:01.9769183Z Updating files:   4% (12/286)
+2026-12-07T10:00:01.9769971Z Updating files:   5% (15/286)
+2026-12-07T10:00:01.9770583Z Updating files:   6% (18/286)
+2026-12-07T10:00:01.9778707Z Updating files:   7% (21/286)
+2026-12-07T10:00:01.9779463Z Updating files:   8% (23/286)
+2026-12-07T10:00:01.9819602Z Updating files:   9% (26/286)
+2026-12-07T10:00:01.9826128Z Updating files:  10% (29/286)
+2026-12-07T10:00:01.9831248Z Updating files:  11% (32/286)
+2026-12-07T10:00:01.9858154Z Updating files:  12% (35/286)
+2026-12-07T10:00:01.9880602Z Updating files:  13% (38/286)
+2026-12-07T10:00:01.9893760Z Updating files:  14% (41/286)
+2026-12-07T10:00:01.9927033Z Updating files:  15% (43/286)
+2026-12-07T10:00:01.9960384Z Updating files:  16% (46/286)
+2026-12-07T10:00:01.9971924Z Updating files:  17% (49/286)
+2026-12-07T10:00:01.9981755Z Updating files:  18% (52/286)
+2026-12-07T10:00:01.9988931Z Updating files:  19% (55/286)
+2026-12-07T10:00:01.9995434Z Updating files:  20% (58/286)
+2026-12-07T10:00:02.0001540Z Updating files:  21% (61/286)
+2026-12-07T10:00:02.0009113Z Updating files:  22% (63/286)
+2026-12-07T10:00:02.0015433Z Updating files:  23% (66/286)
+2026-12-07T10:00:02.0022036Z Updating files:  24% (69/286)
+2026-12-07T10:00:02.0028579Z Updating files:  25% (72/286)
+2026-12-07T10:00:02.0034735Z Updating files:  26% (75/286)
+2026-12-07T10:00:02.0042176Z Updating files:  27% (78/286)
+2026-12-07T10:00:02.0049192Z Updating files:  28% (81/286)
+2026-12-07T10:00:02.0055162Z Updating files:  29% (83/286)
+2026-12-07T10:00:02.0061147Z Updating files:  30% (86/286)
+2026-12-07T10:00:02.0066855Z Updating files:  31% (89/286)
+2026-12-07T10:00:02.0078142Z Updating files:  32% (92/286)
+2026-12-07T10:00:02.0094137Z Updating files:  33% (95/286)
+2026-12-07T10:00:02.0105557Z Updating files:  34% (98/286)
+2026-12-07T10:00:02.0202685Z Updating files:  35% (101/286)
+2026-12-07T10:00:02.0203776Z Updating files:  36% (103/286)
+2026-12-07T10:00:02.0261667Z Updating files:  37% (106/286)
+2026-12-07T10:00:02.0266960Z Updating files:  38% (109/286)
+2026-12-07T10:00:02.0271766Z Updating files:  39% (112/286)
+2026-12-07T10:00:02.0400512Z Updating files:  40% (115/286)
+2026-12-07T10:00:02.0401115Z Updating files:  41% (118/286)
+2026-12-07T10:00:02.0401627Z Updating files:  42% (121/286)
+2026-12-07T10:00:02.0402172Z Updating files:  43% (123/286)
+2026-12-07T10:00:02.0402772Z Updating files:  44% (126/286)
+2026-12-07T10:00:02.0403353Z Updating files:  45% (129/286)
+2026-12-07T10:00:02.0403880Z Updating files:  46% (132/286)
+2026-12-07T10:00:02.0404456Z Updating files:  47% (135/286)
+2026-12-07T10:00:02.0404974Z Updating files:  48% (138/286)
+2026-12-07T10:00:02.0405466Z Updating files:  49% (141/286)
+2026-12-07T10:00:02.0405958Z Updating files:  50% (143/286)
+2026-12-07T10:00:02.0409244Z Updating files:  51% (146/286)
+2026-12-07T10:00:02.0557844Z Updating files:  52% (149/286)
+2026-12-07T10:00:02.0565063Z Updating files:  53% (152/286)
+2026-12-07T10:00:02.0570016Z Updating files:  54% (155/286)
+2026-12-07T10:00:02.0573922Z Updating files:  55% (158/286)
+2026-12-07T10:00:02.0597973Z Updating files:  56% (161/286)
+2026-12-07T10:00:02.0621167Z Updating files:  57% (164/286)
+2026-12-07T10:00:02.0628676Z Updating files:  58% (166/286)
+2026-12-07T10:00:02.0642539Z Updating files:  59% (169/286)
+2026-12-07T10:00:02.0650127Z Updating files:  60% (172/286)
+2026-12-07T10:00:02.0676826Z Updating files:  61% (175/286)
+2026-12-07T10:00:02.0714715Z Updating files:  62% (178/286)
+2026-12-07T10:00:02.0722037Z Updating files:  63% (181/286)
+2026-12-07T10:00:02.0759187Z Updating files:  64% (184/286)
+2026-12-07T10:00:02.0785431Z Updating files:  65% (186/286)
+2026-12-07T10:00:02.0811332Z Updating files:  66% (189/286)
+2026-12-07T10:00:02.0817854Z Updating files:  67% (192/286)
+2026-12-07T10:00:02.0842834Z Updating files:  68% (195/286)
+2026-12-07T10:00:02.0851172Z Updating files:  69% (198/286)
+2026-12-07T10:00:02.0861136Z Updating files:  70% (201/286)
+2026-12-07T10:00:02.0868619Z Updating files:  71% (204/286)
+2026-12-07T10:00:02.0878065Z Updating files:  72% (206/286)
+2026-12-07T10:00:02.0893005Z Updating files:  73% (209/286)
+2026-12-07T10:00:02.0900911Z Updating files:  74% (212/286)
+2026-12-07T10:00:02.0924633Z Updating files:  75% (215/286)
+2026-12-07T10:00:02.1006940Z Updating files:  76% (218/286)
+2026-12-07T10:00:02.1014161Z Updating files:  77% (221/286)
+2026-12-07T10:00:02.1076005Z Updating files:  78% (224/286)
+2026-12-07T10:00:02.1076655Z Updating files:  79% (226/286)
+2026-12-07T10:00:02.1113027Z Updating files:  80% (229/286)
+2026-12-07T10:00:02.1113897Z Updating files:  81% (232/286)
+2026-12-07T10:00:02.1114438Z Updating files:  82% (235/286)
+2026-12-07T10:00:02.1115037Z Updating files:  83% (238/286)
+2026-12-07T10:00:02.1152559Z Updating files:  84% (241/286)
+2026-12-07T10:00:02.1153166Z Updating files:  85% (244/286)
+2026-12-07T10:00:02.1153692Z Updating files:  86% (246/286)
+2026-12-07T10:00:02.1154204Z Updating files:  87% (249/286)
+2026-12-07T10:00:02.1154758Z Updating files:  88% (252/286)
+2026-12-07T10:00:02.1155285Z Updating files:  89% (255/286)
+2026-12-07T10:00:02.1155846Z Updating files:  90% (258/286)
+2026-12-07T10:00:02.1160719Z Updating files:  91% (261/286)
+2026-12-07T10:00:02.1164083Z Updating files:  92% (264/286)
+2026-12-07T10:00:02.1176726Z Updating files:  93% (266/286)
+2026-12-07T10:00:02.1192962Z Updating files:  94% (269/286)
+2026-12-07T10:00:02.1198481Z Updating files:  95% (272/286)
+2026-12-07T10:00:02.1210470Z Updating files:  96% (275/286)
+2026-12-07T10:00:02.1308245Z Updating files:  97% (278/286)
+2026-12-07T10:00:02.1319449Z Updating files:  98% (281/286)
+2026-12-07T10:00:02.1325631Z Updating files:  99% (284/286)
+2026-12-07T10:00:02.1329847Z Updating files: 100% (286/286)
+2026-12-07T10:00:02.1330592Z Updating files: 100% (286/286), done.
+2026-12-07T10:00:02.1635841Z Switched to a new branch 'research/math-fleet/w402'
+2026-12-07T10:00:02.1649762Z branch 'research/math-fleet/w402' set up to track 'origin/research/math-fleet/w402'.
+2026-12-07T10:00:02.1671743Z ##[endgroup]
+2026-12-07T10:00:02.1748862Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T10:00:02.1785295Z d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633
+2026-12-07T10:00:02.1820709Z ##[group]Removing auth
+2026-12-07T10:00:02.1847973Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T10:00:02.2050994Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T10:00:02.2629747Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T10:00:02.2691046Z http.https://github.com/.extraheader
+2026-12-07T10:00:02.2727686Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T10:00:02.2812678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T10:00:02.3018641Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T10:00:02.3050632Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T10:00:02.3701138Z ##[endgroup]
+2026-12-07T10:00:02.4478276Z ##[group]Run set -eu
+2026-12-07T10:00:02.4480944Z [36;1mset -eu[0m
+2026-12-07T10:00:02.4482497Z [36;1mtest "$(uname -m)" = x86_64[0m
+2026-12-07T10:00:02.4484517Z [36;1mif ! command -v zstd >/dev/null; then[0m
+2026-12-07T10:00:02.4488454Z [36;1m  if [ "$(id -u)" = 0 ]; then apt-get -qq update && apt-get -qq install -y zstd; else sudo apt-get -qq update && sudo apt-get -qq install -y zstd; fi[0m
+2026-12-07T10:00:02.4489581Z [36;1mfi[0m
+2026-12-07T10:00:02.4490074Z [36;1marchive="$RUNNER_TEMP/ball-lean.tar.zst"[0m
+2026-12-07T10:00:02.4494126Z [36;1mcurl --fail --location --retry 2 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst" -o "$archive"[0m
+2026-12-07T10:00:02.4498127Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -[0m
+2026-12-07T10:00:02.4503471Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-07T10:00:02.4504994Z [36;1mrm "$archive"[0m
+2026-12-07T10:00:02.4511379Z [36;1mecho "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-07T10:00:02.4524509Z shell: /usr/bin/bash -e {0}
+2026-12-07T10:00:02.4525062Z ##[endgroup]
+2026-12-07T10:00:05.8773836Z /home/runner/work/_temp/ball-lean.tar.zst: OK
+2026-12-07T10:01:10.7233657Z ##[group]Run set -eu
+2026-12-07T10:01:10.7234026Z [36;1mset -eu[0m
+2026-12-07T10:01:10.7234388Z [36;1mnode research/math-fleet/workers/w402/seeded-d4/replay.mjs[0m
+2026-12-07T10:01:10.7234957Z [36;1mpython3 research/math-fleet/workers/w402/seeded-d4/ground/stage.py stage[0m
+2026-12-07T10:01:10.7236580Z [36;1mpython3 stage/local-balls/verify_modules.py "$(command -v lean)" ground-receipts[0m
+2026-12-07T10:01:10.7269116Z shell: /usr/bin/bash -e {0}
+2026-12-07T10:01:10.7269475Z ##[endgroup]
+2026-12-07T10:01:19.7746227Z {"proof":"bounded graph, distance 4, marked diagram 2139","nodes":1434,"expanded":909,"shortage":516,"adjacentHigh":9,"copies":0,"checkedAdjacencies":0,"maxDepth":11,"checkedOldEdges":3020,"rejectedBatches":949,"pivotBit":4164,"referenceBytes":2,"lastReference":0,"finalOffset":"4164","cached":0,"pruningCalls":432762,"guardFailures":0,"firstGuardSkips":1868,"residualGuards":1152}
+2026-12-07T10:01:19.9869440Z W402_GROUND_REPRODUCTION {"ComputeMemo": "0296644a32a6c9a97813a9414aa218fe142574fc1f5c22d9917ab5911490222c", "ComputeSeed2139": "2151174af8afd685586d3ad2f1b5655df1e3c320b82ec672a4087eb326224aef"}
+2026-12-07T10:01:22.0784812Z EndpointProgram 0 1 passed
+2026-12-07T10:01:24.0198380Z EndpointPlacement 0 3 passed
+2026-12-07T10:01:25.4096788Z MarkedCopy 0 2 passed
+2026-12-07T10:01:27.5876557Z NeighborBundles 0 3 passed
+2026-12-07T10:01:28.8831436Z PlacedBundle 0 3 passed
+2026-12-07T10:01:29.7172565Z RowClasses 0 5 passed
+2026-12-07T10:01:30.6301691Z EndpointMasks 0 2 passed
+2026-12-07T10:01:32.1704566Z TargetPruning 0 5 passed
+2026-12-07T10:01:33.4806632Z MemoProof 0 3 passed
+2026-12-07T10:01:33.9686100Z MemoInvariant 0 1 passed
+2026-12-07T10:01:34.2815878Z MemoResult 0 1 passed
+2026-12-07T10:01:35.0075888Z PackedMemo 0 3 passed
+2026-12-07T10:01:36.1783255Z ComputeMemo 1 0 failed
+2026-12-07T10:01:36.1818676Z ComputeSeed2139 blocked by a failed dependency
+2026-12-07T10:01:36.2173109Z ##[error]Process completed with exit code 1.
+2026-12-07T10:01:36.2383277Z ##[group]Run python3 - <<'PY'
+2026-12-07T10:01:36.2385923Z [36;1mpython3 - <<'PY'[0m
+2026-12-07T10:01:36.2386215Z [36;1mimport base64, hashlib, json[0m
+2026-12-07T10:01:36.2386516Z [36;1mfrom pathlib import Path[0m
+2026-12-07T10:01:36.2386812Z [36;1mout = Path("ground-receipts")[0m
+2026-12-07T10:01:36.2387158Z [36;1mfor path in sorted(out.glob("*")):[0m
+2026-12-07T10:01:36.2389026Z [36;1m    if path.suffix not in {".json", ".stdout", ".stderr"}:[0m
+2026-12-07T10:01:36.2389431Z [36;1m        continue[0m
+2026-12-07T10:01:36.2389683Z [36;1m    raw = path.read_bytes()[0m
+2026-12-07T10:01:36.2389951Z [36;1m    if len(raw) > 131072:[0m
+2026-12-07T10:01:36.2390219Z [36;1m        continue[0m
+2026-12-07T10:01:36.2391060Z [36;1m    print("W402_MEMO_GROUND_RECORD " + json.dumps({[0m
+2026-12-07T10:01:36.2391483Z [36;1m        "file": path.name, "bytes": len(raw),[0m
+2026-12-07T10:01:36.2393495Z [36;1m        "sha256": hashlib.sha256(raw).hexdigest(),[0m
+2026-12-07T10:01:36.2393998Z [36;1m        "base64": base64.b64encode(raw).decode("ascii")[0m
+2026-12-07T10:01:36.2394335Z [36;1m    }), flush=True)[0m
+2026-12-07T10:01:36.2394563Z [36;1mPY[0m
+2026-12-07T10:01:36.2402017Z shell: /usr/bin/bash -e {0}
+2026-12-07T10:01:36.2402308Z ##[endgroup]
+2026-12-07T10:01:36.2888630Z W402_MEMO_GROUND_RECORD {"file": "ComputeMemo.json", "bytes": 524, "sha256": "991ebaa255fa07a2818c79ab077fb675de872dcf59e10c269c39d84d1d865bc6", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjAyOTY2NDRhMzJhNmM5YTk3ODEzYTk0MTRhYTIxOGZlMTQyNTc0ZmMxZjVjMjJkOTkxN2FiNTkxMTQ5MDIyMmMiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIkNvbXB1dGVNZW1vLm9sZWFuIiwKICAgICJDb21wdXRlTWVtby5sZWFuIgogIF0sCiAgInNlY29uZHMiOiAxLjE2NiwKICAiZXhpdCI6IDEsCiAgInJlcG9ydHMiOiB7fSwKICAib2JqZWN0IjogbnVsbCwKICAicGFzc2VkIjogZmFsc2UKfQo="}
+2026-12-07T10:01:36.2900595Z W402_MEMO_GROUND_RECORD {"file": "ComputeMemo.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.2903978Z W402_MEMO_GROUND_RECORD {"file": "ComputeMemo.stdout", "bytes": 68, "sha256": "bb3ebed45c137d08adab2b01c19366b5025e0ec552e7d6a8f311d48988fe0a0d", "base64": "Q29tcHV0ZU1lbW8ubGVhbjoxMTA6NjM6IGVycm9yOiB1bmV4cGVjdGVkIGlkZW50aWZpZXI7IGV4cGVjdGVkICd9Jwo="}
+2026-12-07T10:01:36.2955263Z W402_MEMO_GROUND_RECORD {"file": "EndpointMasks.json", "bytes": 791, "sha256": "6852b11bb06bf88b092bdc8d41a8c7ffd5a2bf518ec15db1177ae755631e097d", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjliYmZkYzJlNjdkZWNiNzg5YWRiYzk3NWZkZDJmNTc5ZjhiNzNjOTgzOGQ5OTJiMjJmMTQ4NGMwOTA5Y2FlMzQiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIkVuZHBvaW50TWFza3Mub2xlYW4iLAogICAgIkVuZHBvaW50TWFza3MubGVhbiIKICBdLAogICJzZWNvbmRzIjogMC45MTMsCiAgImV4aXQiOiAwLAogICJyZXBvcnRzIjogewogICAgIlc0MDIuRW5kcG9pbnRNYXNrcy5tZW1iZXJfdW5pb25NYXNrcyI6IFsKICAgICAgIlF1b3Quc291bmQiLAogICAgICAicHJvcGV4dCIKICAgIF0sCiAgICAiVzQwMi5FbmRwb2ludE1hc2tzLmVuZHBvaW50c19pZmYiOiBbCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiLAogICAgICAicHJvcGV4dCIKICAgIF0KICB9LAogICJvYmplY3QiOiAiMzZhMjExNzc2ZGIxNDljZGNiZTA0NTI3ZTJhYmMyN2M2ZGU4MDMzN2NkMzZhYjc3NDZiMTc5NWRhZGU2ZjRjMiIsCiAgInBhc3NlZCI6IHRydWUKfQo="}
+2026-12-07T10:01:36.3092461Z W402_MEMO_GROUND_RECORD {"file": "EndpointMasks.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.3097953Z W402_MEMO_GROUND_RECORD {"file": "EndpointMasks.stdout", "bytes": 174, "sha256": "d662cf3cc66c1f447a876bd16e45aaa6019a41ae3a7f0212d8793216ebc0b233", "base64": "J1c0MDIuRW5kcG9pbnRNYXNrcy5tZW1iZXJfdW5pb25NYXNrcycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBRdW90LnNvdW5kXQonVzQwMi5FbmRwb2ludE1hc2tzLmVuZHBvaW50c19pZmYnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0K"}
+2026-12-07T10:01:36.3579649Z W402_MEMO_GROUND_RECORD {"file": "EndpointPlacement.json", "bytes": 935, "sha256": "e8f00116ba15d17f1307d0367c515f2ef66f06fa6cd866167dfa2fad15fece8f", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjg3ZjM1MmI3YTBiOTc0M2QxOWEzZmEzZjdiZDk0ZjQ0YTBhNTY4MzliNjlkZDg0ODJiODRlNzhmZjIwNjk3YTgiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIkVuZHBvaW50UGxhY2VtZW50Lm9sZWFuIiwKICAgICJFbmRwb2ludFBsYWNlbWVudC5sZWFuIgogIF0sCiAgInNlY29uZHMiOiAxLjkzNywKICAiZXhpdCI6IDAsCiAgInJlcG9ydHMiOiB7CiAgICAiVzQwMi5Hcm93dGhQcm9ncmFtLmFkamFjZW50X2FkZCI6IFsKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXSwKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uUGxhY2VtZW50Lm5hbWVkIjogWwogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuR3Jvd3RoUHJvZ3JhbS5QbGFjZW1lbnQuZnJlc2giOiBbCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiLAogICAgICAicHJvcGV4dCIKICAgIF0KICB9LAogICJvYmplY3QiOiAiNzIxNzJhYzlkOTBiNDU2YWM3ODY0ODEzZjEwNjcxYWUyOWJiNzY1OTljYWI1NGFmYmQzN2U2ODI1MWU0YjMxYiIsCiAgInBhc3NlZCI6IHRydWUKfQo="}
+2026-12-07T10:01:36.3644165Z W402_MEMO_GROUND_RECORD {"file": "EndpointPlacement.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.3665094Z W402_MEMO_GROUND_RECORD {"file": "EndpointPlacement.stdout", "bytes": 285, "sha256": "179ff249729331fffd47acf85729f56878fc71b01a33b4c46f20b9951202170a", "base64": "J1c0MDIuR3Jvd3RoUHJvZ3JhbS5hZGphY2VudF9hZGQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ1c0MDIuR3Jvd3RoUHJvZ3JhbS5QbGFjZW1lbnQubmFtZWQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ1c0MDIuR3Jvd3RoUHJvZ3JhbS5QbGFjZW1lbnQuZnJlc2gnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0K"}
+2026-12-07T10:01:36.3774842Z W402_MEMO_GROUND_RECORD {"file": "EndpointProgram.json", "bytes": 678, "sha256": "95e77cb5f87d010580e556865fcf183e8492b188745a05bfbe25a2e7ede89754", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjdhZDExNWI1NjU3ZGNhNzFkZTcyMTQ2ZTQ1NDA3NWFjNzJiYWY1MGIxN2RhNmY1NmVmZDIzODI5NTllZWU1NzciLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIkVuZHBvaW50UHJvZ3JhbS5vbGVhbiIsCiAgICAiRW5kcG9pbnRQcm9ncmFtLmxlYW4iCiAgXSwKICAic2Vjb25kcyI6IDEuOTMzLAogICJleGl0IjogMCwKICAicmVwb3J0cyI6IHsKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uY2hlY2tfc291bmQiOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdCiAgfSwKICAib2JqZWN0IjogIjQxMjAyZjUwMjAzYzA3ZTMwZWMxZjdkZDM0NDBhYzM3ZGMzZmFmODUxMDY2ZDg1NzgwMzRmMGIzNjI3ZDIzNGUiLAogICJwYXNzZWQiOiB0cnVlCn0K"}
+2026-12-07T10:01:36.3801870Z W402_MEMO_GROUND_RECORD {"file": "EndpointProgram.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.3806303Z W402_MEMO_GROUND_RECORD {"file": "EndpointProgram.stdout", "bytes": 74, "sha256": "ff3d7539c1ff1ffd8599a3eff0377eea39412adaab41e77ef9009e43794cda26", "base64": "J1c0MDIuR3Jvd3RoUHJvZ3JhbS5jaGVja19zb3VuZCcgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBRdW90LnNvdW5kXQo="}
+2026-12-07T10:01:36.3901702Z W402_MEMO_GROUND_RECORD {"file": "MarkedCopy.json", "bytes": 763, "sha256": "3a8779bc3685bffe906e7ffc8c0bc66a52aa9820d3da3ca2bef7910d40658020", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjQ0NTg4ZDcyNzRhYjkyZDk3OGQ3MWUyNjNhMDI2ZjlkZjlhZDg2NTZkZWI0ZTQ0ZTAzMmI2OGUzZjhhZWEzMWIiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIk1hcmtlZENvcHkub2xlYW4iLAogICAgIk1hcmtlZENvcHkubGVhbiIKICBdLAogICJzZWNvbmRzIjogMS4zODgsCiAgImV4aXQiOiAwLAogICJyZXBvcnRzIjogewogICAgIlc0MDIuR3Jvd3RoUHJvZ3JhbS5QbGFjZW1lbnQub2ZDb3B5IjogWwogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXSwKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uaW1wb3NzaWJsZV9vZl9jb3B5IjogWwogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXQogIH0sCiAgIm9iamVjdCI6ICI5OGEyMWM5ZmQ4NDc4Yjk3NTViODA0YTZhYWE5MzgyNTk0NTBkODdlM2JmZjI3ODMwOGY3NmE0MmRkYzg2M2I2IiwKICAicGFzc2VkIjogdHJ1ZQp9Cg=="}
+2026-12-07T10:01:36.3916509Z W402_MEMO_GROUND_RECORD {"file": "MarkedCopy.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.3919334Z W402_MEMO_GROUND_RECORD {"file": "MarkedCopy.stdout", "bytes": 160, "sha256": "caf0fad8b03615fa3edc0c2b8c13cbce50422ffb247b7fe5e4a8f67bc7cb9763", "base64": "J1c0MDIuR3Jvd3RoUHJvZ3JhbS5QbGFjZW1lbnQub2ZDb3B5JyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIFF1b3Quc291bmRdCidXNDAyLkdyb3d0aFByb2dyYW0uaW1wb3NzaWJsZV9vZl9jb3B5JyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIFF1b3Quc291bmRdCg=="}
+2026-12-07T10:01:36.3964091Z W402_MEMO_GROUND_RECORD {"file": "MemoInvariant.json", "bytes": 661, "sha256": "7725c452edb4e21ae2b9777dbf4f0a6cc9175d2c6e4107560638822fab3c23ed", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogImRkYTE0OTYyNDdlZjc0OWZmOTlkMGZmMDBkNzMxNTBlMjRiMzMyZjA5NTlkNWFjMGFhNjkyNDdiNjk2ZGRmYmQiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIk1lbW9JbnZhcmlhbnQub2xlYW4iLAogICAgIk1lbW9JbnZhcmlhbnQubGVhbiIKICBdLAogICJzZWNvbmRzIjogMC40ODYsCiAgImV4aXQiOiAwLAogICJyZXBvcnRzIjogewogICAgIlc0MDIuTWVtb1Byb29mLlByb2dyYW0udmlzaXRfc291bmRfb24iOiBbCiAgICAgICJwcm9wZXh0IgogICAgXQogIH0sCiAgIm9iamVjdCI6ICI1OWI4MGU0ZDAyNjJlNDcyZjkyNTg5M2QxMjZkNDM0YWFjNDM3NWExODRlMjNlZWUxODc2MDMwYWJhY2ZhNTVhIiwKICAicGFzc2VkIjogdHJ1ZQp9Cg=="}
+2026-12-07T10:01:36.3978858Z W402_MEMO_GROUND_RECORD {"file": "MemoInvariant.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.3983194Z W402_MEMO_GROUND_RECORD {"file": "MemoInvariant.stdout", "bytes": 69, "sha256": "9d5c36d191dbf341c4d3a6afa2822d829c58ad397f12369d4c14516a976b62e2", "base64": "J1c0MDIuTWVtb1Byb29mLlByb2dyYW0udmlzaXRfc291bmRfb24nIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dF0K"}
+2026-12-07T10:01:36.4034426Z W402_MEMO_GROUND_RECORD {"file": "MemoProof.json", "bytes": 774, "sha256": "47205ac7efc022bfebbed56f455e592add6ff471e3a29e86d0d7ea9f1f81f6c3", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjkzM2NiOTM5MDFjMjMzNWYzYjg1ZTJmN2U4NDY0YzA4MDNmZDFiNDk5MTE5MTBiNDI5ZmQ2MTgyNDM5YjNiZTgiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIk1lbW9Qcm9vZi5vbGVhbiIsCiAgICAiTWVtb1Byb29mLmxlYW4iCiAgXSwKICAic2Vjb25kcyI6IDEuMzA3LAogICJleGl0IjogMCwKICAicmVwb3J0cyI6IHsKICAgICJXNDAyLk1lbW9Qcm9vZi5DYWNoZS5nZXRfc2FmZSI6IFsKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuTWVtb1Byb29mLkNhY2hlLnB1dF9zYWZlIjogWwogICAgICAicHJvcGV4dCIKICAgIF0sCiAgICAiVzQwMi5NZW1vUHJvb2YuUHJvZ3JhbS52aXNpdF9zb3VuZCI6IFsKICAgICAgInByb3BleHQiCiAgICBdCiAgfSwKICAib2JqZWN0IjogImEwNjZjMGIzNDczOWFhZTFlYjdlYzRhMDkzNmQxNTljZWJmMDQ0MGJhMDlkNzhmNDYzYjcwMmMzNzI2MDAwZjAiLAogICJwYXNzZWQiOiB0cnVlCn0K"}
+2026-12-07T10:01:36.4109538Z W402_MEMO_GROUND_RECORD {"file": "MemoProof.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.4123690Z W402_MEMO_GROUND_RECORD {"file": "MemoProof.stdout", "bytes": 188, "sha256": "2e6e6b53fb6f3a815242d0496ef6b29f5d353c4c5028798007927a2a1e534209", "base64": "J1c0MDIuTWVtb1Byb29mLkNhY2hlLmdldF9zYWZlJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHRdCidXNDAyLk1lbW9Qcm9vZi5DYWNoZS5wdXRfc2FmZScgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQonVzQwMi5NZW1vUHJvb2YuUHJvZ3JhbS52aXNpdF9zb3VuZCcgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQo="}
+2026-12-07T10:01:36.4152895Z W402_MEMO_GROUND_RECORD {"file": "MemoResult.json", "bytes": 655, "sha256": "2ae8858b595231eedb179d1ffe98cfe4c8f467dbbb101bf8080525299fde4596", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogImI3MWQwMTA5YzMzOWUyZjEyMThjZDg5OTQ2NzEyN2ViYWMwYTZiZjNjMTk5YzIyY2EwMTlhMTFjNTAyMDQzNGQiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIk1lbW9SZXN1bHQub2xlYW4iLAogICAgIk1lbW9SZXN1bHQubGVhbiIKICBdLAogICJzZWNvbmRzIjogMC4zMTIsCiAgImV4aXQiOiAwLAogICJyZXBvcnRzIjogewogICAgIlc0MDIuTWVtb1Byb29mLlByb2dyYW0uY2hlY2tfc291bmRfb24iOiBbCiAgICAgICJwcm9wZXh0IgogICAgXQogIH0sCiAgIm9iamVjdCI6ICIwNDU2MmMyMzE0ZWRhNWNjZTg3YjcwNTZjMGRiNzgxODMyNjMyNmM4YWU4MDVlYzQ3MDMxNmFiNzFkZTM3Y2RhIiwKICAicGFzc2VkIjogdHJ1ZQp9Cg=="}
+2026-12-07T10:01:36.4179423Z W402_MEMO_GROUND_RECORD {"file": "MemoResult.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.4210956Z W402_MEMO_GROUND_RECORD {"file": "MemoResult.stdout", "bytes": 69, "sha256": "8e0bb3d66a3846a2af6a8f9922334137ec86d0e7acaef3cd79c502f96dda6389", "base64": "J1c0MDIuTWVtb1Byb29mLlByb2dyYW0uY2hlY2tfc291bmRfb24nIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dF0K"}
+2026-12-07T10:01:36.4279181Z W402_MEMO_GROUND_RECORD {"file": "NeighborBundles.json", "bytes": 912, "sha256": "9d46ec24954bab0f7fab311b07772319346846c488c5494f75e6884b8d38bc2b", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjlkNzkyNjZiMGZmZmU5MTVjZjJhYjMwMTI5NzVkNzNiZDI4NDNiODA0ZTBiZWIyNzU3ZDkwMjBmODIxMzk2OTUiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIk5laWdoYm9yQnVuZGxlcy5vbGVhbiIsCiAgICAiTmVpZ2hib3JCdW5kbGVzLmxlYW4iCiAgXSwKICAic2Vjb25kcyI6IDIuMTY4LAogICJleGl0IjogMCwKICAicmVwb3J0cyI6IHsKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uTmVpZ2hib3JCdW5kbGVzLkNob2ljZS5tZW0iOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuR3Jvd3RoUHJvZ3JhbS5OZWlnaGJvckJ1bmRsZXMuY292ZXJzIjogWwogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXSwKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uTmVpZ2hib3JCdW5kbGVzLnBsYWNlX25hbWVkIjogWwogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdCiAgfSwKICAib2JqZWN0IjogIjJiZTU3NGJkYmJiN2FmNjU5NWNhMjExOWRmNmM3OTQxNTBhN2EwN2YyMTBmODdkZmEzNzVmMzQ2NDNmODg5MmIiLAogICJwYXNzZWQiOiB0cnVlCn0K"}
+2026-12-07T10:01:36.4337162Z W402_MEMO_GROUND_RECORD {"file": "NeighborBundles.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.4538303Z W402_MEMO_GROUND_RECORD {"file": "NeighborBundles.stdout", "bytes": 282, "sha256": "0e8cb19b235255d801dce974e7cf880653ef1302e94e73fb331e0d7f617238ac", "base64": "J1c0MDIuR3Jvd3RoUHJvZ3JhbS5OZWlnaGJvckJ1bmRsZXMuQ2hvaWNlLm1lbScgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBRdW90LnNvdW5kXQonVzQwMi5Hcm93dGhQcm9ncmFtLk5laWdoYm9yQnVuZGxlcy5jb3ZlcnMnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgUXVvdC5zb3VuZF0KJ1c0MDIuR3Jvd3RoUHJvZ3JhbS5OZWlnaGJvckJ1bmRsZXMucGxhY2VfbmFtZWQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0K"}
+2026-12-07T10:01:36.4593334Z W402_MEMO_GROUND_RECORD {"file": "PackedMemo.json", "bytes": 779, "sha256": "4c09f7c9d5a78a7d77a2722074602e91e8ddce0c945090c72f5e2353fb5992d8", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjExZTllNTBjYzJhMTY5ZmZjM2EyNmNlODQxMWUzMDNjMjAyZjUzZTQ2MzY5YjQwMjk0N2YzMGM5Y2U4NmM0ZjQiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIlBhY2tlZE1lbW8ub2xlYW4iLAogICAgIlBhY2tlZE1lbW8ubGVhbiIKICBdLAogICJzZWNvbmRzIjogMC43MjYsCiAgImV4aXQiOiAwLAogICJyZXBvcnRzIjogewogICAgIlc0MDIuUGFja2VkTWVtby52YXJpbnRfZXhhbXBsZSI6IFsKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuUGFja2VkTWVtby5wZXJtdXRhdGlvbl9leGFtcGxlIjogWwogICAgICAicHJvcGV4dCIKICAgIF0sCiAgICAiVzQwMi5QYWNrZWRNZW1vLmN1cnNvcl9leGFtcGxlIjogWwogICAgICAicHJvcGV4dCIKICAgIF0KICB9LAogICJvYmplY3QiOiAiYWZkMTRmMzAzMDc4YjNlYTMwOWI3Y2UwMTA2Nzg2MDdhZGRjMTYwMDZmMDA4MmQ4YWMzN2MyNTJjNjk0MDlmNSIsCiAgInBhc3NlZCI6IHRydWUKfQo="}
+2026-12-07T10:01:36.4608247Z W402_MEMO_GROUND_RECORD {"file": "PackedMemo.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.4616417Z W402_MEMO_GROUND_RECORD {"file": "PackedMemo.stdout", "bytes": 191, "sha256": "cd947eb88e4510ee7700194a13045dbb72efb3ba802dbb8558f7a8051303f50b", "base64": "J1c0MDIuUGFja2VkTWVtby52YXJpbnRfZXhhbXBsZScgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQonVzQwMi5QYWNrZWRNZW1vLnBlcm11dGF0aW9uX2V4YW1wbGUnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dF0KJ1c0MDIuUGFja2VkTWVtby5jdXJzb3JfZXhhbXBsZScgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQo="}
+2026-12-07T10:01:36.4777110Z W402_MEMO_GROUND_RECORD {"file": "PlacedBundle.json", "bytes": 946, "sha256": "112f7b0dd6c47b8e2508b5f3533a6ffed61d7ffa80c417ccc435bd537c999b00", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogIjg5ZTU3NThlZDFmYWE4ZjI2MDFjZGI2MDc4ZDMyMmFhZGVkZmRkOWE3Y2ZmZjY2MTRlNGRhNjhhYzAxNTlkNDEiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIlBsYWNlZEJ1bmRsZS5vbGVhbiIsCiAgICAiUGxhY2VkQnVuZGxlLmxlYW4iCiAgXSwKICAic2Vjb25kcyI6IDEuMjk1LAogICJleGl0IjogMCwKICAicmVwb3J0cyI6IHsKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uTmVpZ2hib3JCdW5kbGVzLmFkZE5hbWVkX3NpemUiOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuR3Jvd3RoUHJvZ3JhbS5OZWlnaGJvckJ1bmRsZXMucGxhY2VfZnJlc2hfbGlzdCI6IFsKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXSwKICAgICJXNDAyLkdyb3d0aFByb2dyYW0uTmVpZ2hib3JCdW5kbGVzLnBsYWNlX2J1bmRsZSI6IFsKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXQogIH0sCiAgIm9iamVjdCI6ICJlNjFhODg4MWE3YjdkZmUxZGNmOWI3MDE4YjI2ZGNmMTY0NzRhZGY2YTAyMGE3MWYwMWRhNGJiOGZmNmMxODY4IiwKICAicGFzc2VkIjogdHJ1ZQp9Cg=="}
+2026-12-07T10:01:36.4838047Z W402_MEMO_GROUND_RECORD {"file": "PlacedBundle.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.4842933Z W402_MEMO_GROUND_RECORD {"file": "PlacedBundle.stdout", "bytes": 314, "sha256": "921dec770484280629efc4c08c0a1f1e2b4cf9955ce2f74b9e7e45c7ea9f21e5", "base64": "J1c0MDIuR3Jvd3RoUHJvZ3JhbS5OZWlnaGJvckJ1bmRsZXMuYWRkTmFtZWRfc2l6ZScgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBRdW90LnNvdW5kXQonVzQwMi5Hcm93dGhQcm9ncmFtLk5laWdoYm9yQnVuZGxlcy5wbGFjZV9mcmVzaF9saXN0JyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidXNDAyLkdyb3d0aFByb2dyYW0uTmVpZ2hib3JCdW5kbGVzLnBsYWNlX2J1bmRsZScgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBDbGFzc2ljYWwuY2hvaWNlLCBRdW90LnNvdW5kXQo="}
+2026-12-07T10:01:36.4900290Z W402_MEMO_GROUND_RECORD {"file": "RowClasses.json", "bytes": 1018, "sha256": "f880fe2220b7cfc66fe919d3e1cc28e204f92fc2e3918eb68014de523c2b5ad6", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogImE0YzEwNTg3OTUyY2MzM2UwZjVhNjgwNWE5ODNmNGRiNTc3N2NiNTdkM2RkMTJjNmFhZWNjNDM3OWU2NDgyOWYiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIlJvd0NsYXNzZXMub2xlYW4iLAogICAgIlJvd0NsYXNzZXMubGVhbiIKICBdLAogICJzZWNvbmRzIjogMC44MywKICAiZXhpdCI6IDAsCiAgInJlcG9ydHMiOiB7CiAgICAiVzQwMi5Sb3dDbGFzc2VzLmNsdXN0ZXJfcGVybSI6IFsKICAgICAgIlF1b3Quc291bmQiLAogICAgICAicHJvcGV4dCIKICAgIF0sCiAgICAiVzQwMi5Sb3dDbGFzc2VzLmNsdXN0ZXJfa2V5cyI6IFsKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuUm93Q2xhc3Nlcy5yb3dLZXlfYml0IjogWwogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuUm93Q2xhc3Nlcy5ncm91cHNfbm9kdXAiOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuUm93Q2xhc3Nlcy5ncm91cHNfcm93cyI6IFsKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIsCiAgICAgICJwcm9wZXh0IgogICAgXQogIH0sCiAgIm9iamVjdCI6ICI3NWY0NTM3OWY4MzkwZDRmMzMyNjAzNDcxZTYyNzkyNzg2OWNiOWQ4OTljZTlmMzFkYjc3ZWE1OThiZDU5ZjM1IiwKICAicGFzc2VkIjogdHJ1ZQp9Cg=="}
+2026-12-07T10:01:36.4952790Z W402_MEMO_GROUND_RECORD {"file": "RowClasses.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.4958845Z W402_MEMO_GROUND_RECORD {"file": "RowClasses.stdout", "bytes": 381, "sha256": "e4f8f362d1be42fde8dd6e04f0ce44ac363d5adb0bda7b80acde00c08a4d1912", "base64": "J1c0MDIuUm93Q2xhc3Nlcy5jbHVzdGVyX3Blcm0nIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgUXVvdC5zb3VuZF0KJ1c0MDIuUm93Q2xhc3Nlcy5jbHVzdGVyX2tleXMnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dF0KJ1c0MDIuUm93Q2xhc3Nlcy5yb3dLZXlfYml0JyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidXNDAyLlJvd0NsYXNzZXMuZ3JvdXBzX25vZHVwJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIFF1b3Quc291bmRdCidXNDAyLlJvd0NsYXNzZXMuZ3JvdXBzX3Jvd3MnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0K"}
+2026-12-07T10:01:36.5013397Z W402_MEMO_GROUND_RECORD {"file": "TargetPruning.json", "bytes": 1026, "sha256": "581d7d202977227db3ea776f42e6d6767b2c0a38def7fbce303b07824edf85f3", "base64": "ewogICJ2ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgImNvbW1pdCI6ICJkNGZjNDU0YmQxOThhMjU4MGUxMGFhYjBhN2ExZWQ4ZDZiZmU4NjMzIiwKICAic291cmNlIjogImJkMDYxNTY0OTc5ZjljNzZlNWZiZmNlNTRhZDliNDVkNTk4M2EyMTQ5NzI5OWM2ODI1MjlmOTVlNzlmMGU5OGUiLAogICJjb21tYW5kIjogWwogICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICItajEiLAogICAgIi1Ed2FybmluZ0FzRXJyb3I9dHJ1ZSIsCiAgICAiLW8iLAogICAgIlRhcmdldFBydW5pbmcub2xlYW4iLAogICAgIlRhcmdldFBydW5pbmcubGVhbiIKICBdLAogICJzZWNvbmRzIjogMS41MzgsCiAgImV4aXQiOiAwLAogICJyZXBvcnRzIjogewogICAgIlc0MDIuRW5kcG9pbnRNYXNrcy5lcmFzZVRhcmdldF9iaXQiOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuRW5kcG9pbnRNYXNrcy5wcnVuZV9rZWVwcyI6IFsKICAgICAgIlF1b3Quc291bmQiLAogICAgICAicHJvcGV4dCIKICAgIF0sCiAgICAiVzQwMi5FbmRwb2ludE1hc2tzLnBydW5lX3JlbW92ZWQiOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdLAogICAgIlc0MDIuRW5kcG9pbnRNYXNrcy5wcnVuZUN5Y2xlc19rZWVwcyI6IFsKICAgICAgIlF1b3Quc291bmQiLAogICAgICAicHJvcGV4dCIKICAgIF0sCiAgICAiVzQwMi5FbmRwb2ludE1hc2tzLnBydW5lQ3ljbGVzX3JlbW92ZWQiOiBbCiAgICAgICJRdW90LnNvdW5kIiwKICAgICAgInByb3BleHQiCiAgICBdCiAgfSwKICAib2JqZWN0IjogImJlMjZhYWM1ZTE0ZTc2ZThhOWJjOGY4NjZlODQ2ZjQwOWM1ZTg2NGY1NDg5Y2JiNDZiYjQ5YWFmODMxNDY0ZDkiLAogICJwYXNzZWQiOiB0cnVlCn0K"}
+2026-12-07T10:01:36.5058359Z W402_MEMO_GROUND_RECORD {"file": "TargetPruning.stderr", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "base64": ""}
+2026-12-07T10:01:36.5064528Z W402_MEMO_GROUND_RECORD {"file": "TargetPruning.stdout", "bytes": 390, "sha256": "85c9b8aa77e3015bbfb299ff4d9048b4c716085db7fa805b5118ae3dd1c323b8", "base64": "J1c0MDIuRW5kcG9pbnRNYXNrcy5lcmFzZVRhcmdldF9iaXQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgUXVvdC5zb3VuZF0KJ1c0MDIuRW5kcG9pbnRNYXNrcy5wcnVuZV9rZWVwcycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBRdW90LnNvdW5kXQonVzQwMi5FbmRwb2ludE1hc2tzLnBydW5lX3JlbW92ZWQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgUXVvdC5zb3VuZF0KJ1c0MDIuRW5kcG9pbnRNYXNrcy5wcnVuZUN5Y2xlc19rZWVwcycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBRdW90LnNvdW5kXQonVzQwMi5FbmRwb2ludE1hc2tzLnBydW5lQ3ljbGVzX3JlbW92ZWQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgUXVvdC5zb3VuZF0K"}
+2026-12-07T10:01:36.5096481Z W402_MEMO_GROUND_RECORD {"file": "all-modules.json", "bytes": 346, "sha256": "fb24110c04a0190d325199267b33456564cb77333e843b2f8b46440358586618", "base64": "ewogICJFbmRwb2ludFByb2dyYW0iOiB0cnVlLAogICJFbmRwb2ludFBsYWNlbWVudCI6IHRydWUsCiAgIk1hcmtlZENvcHkiOiB0cnVlLAogICJOZWlnaGJvckJ1bmRsZXMiOiB0cnVlLAogICJQbGFjZWRCdW5kbGUiOiB0cnVlLAogICJSb3dDbGFzc2VzIjogdHJ1ZSwKICAiRW5kcG9pbnRNYXNrcyI6IHRydWUsCiAgIlRhcmdldFBydW5pbmciOiB0cnVlLAogICJNZW1vUHJvb2YiOiB0cnVlLAogICJNZW1vSW52YXJpYW50IjogdHJ1ZSwKICAiTWVtb1Jlc3VsdCI6IHRydWUsCiAgIlBhY2tlZE1lbW8iOiB0cnVlLAogICJDb21wdXRlTWVtbyI6IGZhbHNlLAogICJDb21wdXRlU2VlZDIxMzkiOiBmYWxzZQp9Cg=="}
+2026-12-07T10:01:36.5621958Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T10:01:36.5622500Z with:
+2026-12-07T10:01:36.5652929Z   name: w402-complete-memo-ground-d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633
+2026-12-07T10:01:36.5653488Z   path: ground-receipts/
+stage/reproduction.json
+
+2026-12-07T10:01:36.5653826Z   if-no-files-found: warn
+2026-12-07T10:01:36.5654065Z   compression-level: 6
+2026-12-07T10:01:36.5654285Z   overwrite: false
+2026-12-07T10:01:36.5666844Z   include-hidden-files: false
+2026-12-07T10:01:36.5667387Z ##[endgroup]
+2026-12-07T10:01:37.4414048Z (node:471) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T10:01:37.4539580Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T10:01:37.6089320Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-07T10:01:37.6102129Z The least common ancestor is /home/runner/work/math-work/math-work. This will be the root directory of the artifact
+2026-12-07T10:01:37.6105436Z With the provided path, there will be 67 files uploaded
+2026-12-07T10:01:37.6129678Z Artifact name is valid!
+2026-12-07T10:01:37.6136634Z Root directory input is valid!
+2026-12-07T10:01:38.1819937Z Beginning upload of artifact content to blob storage
+2026-12-07T10:01:39.0435401Z (node:471) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T10:01:39.6905140Z Uploaded bytes 1112892
+2026-12-07T10:01:39.8548431Z Finished uploading artifact content to blob storage!
+2026-12-07T10:01:39.8581514Z SHA256 digest of uploaded artifact zip is 69effba93b3b6cbf14ee0c386c2f93607d55ef560e62a4984f7ea8e271bc5dae
+2026-12-07T10:01:39.8587905Z Finalizing artifact upload
+2026-12-07T10:01:40.2883530Z Artifact w402-complete-memo-ground-d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633.zip successfully finalized. Artifact ID 16048961107
+2026-12-07T10:01:40.2885041Z Artifact w402-complete-memo-ground-d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633 has been successfully uploaded! Final size is 1112892 bytes. Artifact ID is 16048961107
+2026-12-07T10:01:40.2894104Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47772345334/artifacts/16048961107
+2026-12-07T10:01:40.3287982Z Post job cleanup.
+2026-12-07T10:01:40.6752897Z [command]/usr/bin/git version
+2026-12-07T10:01:40.7195524Z git version 2.56.1
+2026-12-07T10:01:40.7619066Z Temporarily overriding HOME='/home/runner/work/_temp/647399be-099e-4a39-ab88-24925fb581e2' before making global git config changes
+2026-12-07T10:01:40.7625603Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T10:01:40.7715059Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-07T10:01:40.8064993Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T10:01:40.8550058Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T10:01:40.8973851Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T10:01:40.9054986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T10:01:41.0131411Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T10:01:41.0570989Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T10:01:41.1384073Z Cleaning up orphan processes
+2026-12-07T10:01:41.1882001Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
