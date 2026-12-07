@@ -1,0 +1,15 @@
+# Three-site arithmetic obstruction in a light residue fiber
+
+Independent research on the live W50 integral-profile evidence branch. The foreground holds generation 2 and its operations lease expires 2026-12-07T13:08:55Z. This is a conditional research milestone, not a catalog proof.
+
+For sites in K², the signed double area A satisfies
+4 A² = 4 d_ab d_ac - (d_ab + d_ac - d_bc)², where d means squared distance.
+If a triangle has common nonzero squared distance t, (2 A/t)²=3. Hence in a field K without sqrt(3), any three distinct sites with nonzero pairwise squared distances have at least two exact labels. If their three edges lie in a coarse fiber of at most n unordered edges, both labels are globally rare. This improves the four-site test when the field lacks sqrt(3).
+
+Number-field application (paper): Let K be a real algebraic number field with a finite place of residue characteristic different from 2 and 3 such that both -1 and 3 are nonsquares in the residue field. An equilateral triangle in K² would give z²=3, and z is a unit at the place; its reduction contradicts the nonsquare hypothesis. For integral coordinates the zero squared-distance residue fiber consists exactly of within-cell pairs by anisotropy. If sum over cells of binomial(cell size,2) is at most n and a cell has at least three sites, there are two rare distances. This does not prove the existence of such a place or a light cell. In particular, K containing sqrt(3) cannot satisfy the nonsquare condition. Do not apply the stronger criterion indiscriminately to arbitrary algebraic-integer configurations. The generic four-site test remains valid in that case. The place argument is not a Lean declaration in this packet.
+
+The earlier offline valuation replay has been rerun on the original local files with all checksums passing. Its script and stdout are archived in checks/offline-residue-20261207/. Original archive SHA256 ecb3447ccff9113d748f695a1529183462689ead6b59ce15f5093dcf9cb4ba52. The original overlapping coarse-fiber Lean statements are superseded for active research by CoarseFiberGeometry.lean at c2f70f01b1dd0bae39653d47501a6b5a5a3757da, still awaiting hosted stock grade. Offline script SHA256 9ac4a8042c9cf960c778cc3d2b6a90e65f1000abd36c88fa68318003a7b99cb7; stdout SHA256 6c60317ada01b771553a53e84dd25cfd33868cf9604640bb235a2cb57af93995.
+
+The valuation identity follows from anisotropy at p=3 mod 4: for distinct integral sites, v_p(d)=2 min(v_p(dx),v_p(dy)). Writing C_j for within-cell pair counts mod p^j, the count with v_p(d)=2j is C_j-C_(j+1). Thus each occupied layer of size at most n yields a distinct rare label. This remains a paper derivation pending formal valuation lemmas.
+
+New replay tests all ordered pairs of vectors in eight prime fields (origin as third site), and 30,000 integral configurations with an intentionally occupied triple cell. The Lean source has not yet been elaborated; the stock workflow records exact types and independent reimport. No root claim, filing, or lease changes.

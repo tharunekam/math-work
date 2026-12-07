@@ -1,0 +1,63 @@
+name: Verify three-site arithmetic residue obstruction
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ResidueTriangle.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_residue_triangle.js'
+      - '.github/workflows/w50-residue-triangle.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify exact types and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir results
+          packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C evidence rev-parse HEAD | tee results/worker-head.txt
+          git -C formal rev-parse HEAD | tee results/formal-head.txt
+          sha256sum "$packet/incidence/ResidueTriangle.lean" "$packet/checks/replay_residue_triangle.js" | tee results/source-sha256.txt
+          cp "$packet/incidence/ResidueTriangle.lean" formal/
+          node "$packet/checks/replay_residue_triangle.js" | tee results/replay.json
+          python "$packet/checks/offline-residue-20261207/replay.py" | tee results/offline-replay.json
+          diff -u "$packet/checks/offline-residue-20261207/replay.json" results/offline-replay.json
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -j1 -o ResidueTriangle.olean ResidueTriangle.lean 2>&1 | tee ../results/ResidueTriangle.log
+          python "$packet/checks/audit_lean_log.py" ResidueTriangle.lean ../results/ResidueTriangle.log
+          test "$(grep -Ec "depends on axioms:|does not depend on any axioms" ../results/ResidueTriangle.log)" = 6
+          printf '%s\n' 'import ResidueTriangle' '#check @Erdos132.ResidueTriangle.two_rare_of_triangle_light' '#check @Erdos132.ResidueTriangle.equilateral_root_three' '#print axioms Erdos132.ResidueTriangle.two_rare_of_triangle_light' '#print axioms Erdos132.ResidueTriangle.equilateral_root_three' > ResidueTriangleReimport.lean
+          lean -j1 ResidueTriangleReimport.lean 2>&1 | tee ../results/reimport.log
+          python "$packet/checks/audit_lean_log.py" ResidueTriangle.lean ../results/reimport.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-residue-triangle
+          path: results
