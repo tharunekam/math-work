@@ -1,0 +1,26 @@
+import { execFileSync } from 'node:child_process';
+import { sha256, inflateZlib } from './cap-packings/verified-bytes.mjs';
+if (!Uint8Array.fromBase64) Uint8Array.fromBase64 = text => new Uint8Array(Buffer.from(text, 'base64'));
+if (!Uint8Array.prototype.toBase64) Uint8Array.prototype.toBase64 = function () { return Buffer.from(this).toString('base64'); };
+function oneCross(P,old,rec,abs,sha,inflate,readNew,read50594){
+ const N=2187,B=8192,neg=Array.from({length:N},(_,x)=>{let u=x,v=0;for(let m=1;m<N;m*=3,u=Math.floor(u/3))v+=((3-u%3)%3)*m;return v;}),rep=x=>Math.min(x,neg[x]);
+ function plus(a,b){let r=0;for(let n=1;n<N;n*=3){r+=n*((a+b)%3);a=Math.floor(a/3);b=Math.floor(b/3);}return r;}
+ function deltaRead(s){let code=0,d=1,last=0,out=[];for(let n of Uint8Array.fromBase64(s)){code+=(n&127)*d;if(n>=128){d*=128;continue;}last+=code;out.push(last);code=0;d=1;}if(d!==1)throw Error('incomplete varint');return out;}
+ function encode(set){let out=[],last=0;for(let k of [...set].sort((a,b)=>a-b)){let x=k-last;last=k;while(x>=128){out.push((x&127)|128);x=Math.floor(x/128);}out.push(x);}return Uint8Array.from(out).toBase64();}
+ const fail=m=>{throw Error(m);},requires=(b,m)=>b||fail(m);
+ const all=new Set(deltaRead(read50594.all_keys));requires(all.size===55077,'wrong signed input');
+ const inbits=old.map(a=>{let b=Uint8Array.fromBase64(a.raw_base64);requires(sha(b)===a.raw_sha256,'input row hash');return b;});
+ const outbits=inbits.map(m=>new Uint8Array(m.length)),lost=inbits.map(()=>[]),hist=inbits.map(()=>Array(36).fill(0));let prior=new Set,possible=new Set;const groups=inflate(P.grouped_zlib_base64,P.grouped_bytes);requires(sha(groups)===P.grouped_sha256,'wrong catalogue');const view=new DataView(groups.buffer,groups.byteOffset,groups.byteLength);let g=0;const u=()=>groups[g++],h=()=>{let n=view.getUint16(g,true);g+=2;return n;},w=()=>{let n=view.getUint32(g,true);g+=4;return n;};
+ for(let s=0;s<36;s++){requires(u()===s,'index order');let gs=h();for(let a=0;a<gs;a++){let axes=Array.from({length:13},h),nr=h();for(let j=0;j<nr;j++){let id=h(),vals=[0,...Array.from({length:3},()=>{let d=u();return (d&16)?neg[axes[d&15]]:axes[d&15];})],tr=w(),k=B*s+id;let positive=inbits.map(m=>(m[k>>3]>>(k%8))&1);if(!positive.some(x=>x))continue;const family=new Map,short=[];for(let l=0;l<13;l++){let t=vals[(tr>>>(2*l))&3];if(t)family.set(t,Math.min(family.get(t)??N,axes[l]));else short.push(axes[l]*N);}const lo=[...family].map(([t,d])=>N*d+t);
+ for(let k of lo)prior.add(k);const removedBy=[...lo,...short].filter(t=>all.has(t));for(let o=0;o<2;o++)if(positive[o]){if(removedBy.length)lost[o].push([s,id,removedBy[0]]);else{outbits[o][k>>3]|=1<<(k%8);hist[o][s]++;for(let k of lo)possible.add(k);}}}}}
+ requires(g===groups.length,'extra native bytes');const gone=[...prior].filter(k=>!possible.has(k)&&!all.has(k)).sort((a,b)=>a-b);const mask=inflate(abs.bitmask_zlib_base64,abs.uncompressed_bytes);requires(sha(mask)===abs.bitmask_sha256,'absolute input');let output=new Set([...all,...gone]),back=[];if(rec)for(let i=0;i<20;i++){let z=0;for(let [u,vs] of rec.edges)if(!((mask[u>>3]>>(u%8))&1)&&!output.has(u)&&vs.some(v=>output.has(v))){let v=vs.find(v=>output.has(v));output.add(u);back.push([u,v]);z++;}if(!z)break;}
+ let population=abs.absolute_signed_cells;
+ for(let k of output){let t=k%N,d=(k-t)/N;for(let ax of new Set(t?[d,rep(plus(d,t)),rep(plus(d,neg[t]))]:[d])){let pos=ax*N+t,b=1<<(pos%8);if(!(mask[pos>>3]&b)){mask[pos>>3]|=b;population++;}}}
+ return {current_domain_sizes:hist.map(H=>H.reduce((a,b)=>a+b)),counts_per_mark:hist,newly_removed_rows_by_world:lost,output_bitmaps:outbits.map(m=>({raw_base64:m.toBase64(),raw_sha256:sha(m)})),vanished_native_families:gone,backward_signed_edges:back,conditional_key_count:output.size,conditional_keys_delta_LEB128:encode(output),absolute_or_conditional_cells:population,mask_sha256:sha(mask)};
+}
+const D="research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native", W="research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/three-join-frontier/pair-saturation/native19-427/ambient-all-fragments";
+const read=(ref,path)=>JSON.parse(execFileSync('git',['show',ref+':'+path],{maxBuffer:32*1024*1024}));
+const prior=read('c1c3038e755f39dac308c4b0831106abeb60e692',D+'/root-246581/plane-capacity-native-40.json').output_bitmaps;
+const contact=oneCross(read('29404cd6ed5e1e34980068ddb9c6af26f12ac82e',D+'/native-59984-physical.json'),prior,read('550ff54654db96f02b74516b899959bb5af7ab8b',W.split('/signed-pencil-41/')[0]+'/signed-gluing/complete-census-636579.json'),read('d4706b33e6d9de69e4727e47778f4975c0e6ce64',D+'/absolute-signed-638235.json'),sha256,inflateZlib,null,read('2783a74cd881763d3d98d322d3c27928e0f55428',W+'/second-family-union.json'));
+if(JSON.stringify(contact.current_domain_sizes)!=='[31723,31677]'||contact.conditional_key_count!==55329||contact.mask_sha256!=='17e43dcee0270e394ac45161b9369256b183e72b602eb2abb4b7ebd5da848ee8') throw Error('independent replay mismatch');
+console.log(JSON.stringify(contact));
