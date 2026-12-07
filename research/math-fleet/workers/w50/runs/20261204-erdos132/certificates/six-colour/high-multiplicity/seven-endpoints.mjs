@@ -160,7 +160,44 @@ function workKeys(spec,models,filter,cb){const m=12-spec.t,si=getSizes(spec);con
  }
  const tar=matched();return tar?cert(tar):null;
 }function fromKey(key){const mat=Array.from({length:12},()=>Array(12).fill(-1));let t=0;for(let j=1;j<12;j++)for(let i=0;i<j;i++)mat[i][j]=mat[j][i]=+key[t++];return mat;}
-const allowed=[5,6,7];const k=Number(process.argv[2]||5);if(!allowed.includes(k))throw Error('choose k=5,6,7');
-const G=smallShapes(k,7).filter(g=>g.t===7),results={},classes={};const vertices=Array.from({length:12},(_,i)=>i);
-sharedCoreSearch(G,models,()=>true,(key,j,n,g,r)=>{const a=results[g.name]||={cores:0,nodes:0,completions:0};a.cores++;a.nodes+=r.nodes;a.completions+=r.completions;if(r.completions!==r.survivors.length)throw Error('truncated');for(const s of r.survivors){const M=fullMatrix(g,s),word=canonicalCore(M,vertices).key;if(!classes[word]){const canonical=fromKey(word),c=mixedCertificate(canonical);if(!c)throw Error('unresolved cubic '+word);classes[word]={representative:canonical.map((r,i)=>r.slice(i+1).join('')).join(''),certificate:c};}}});
-console.log(JSON.stringify({shapeCounts:results,classes},null,2));
+const k = Number(process.argv[2] || 5);
+if (![5, 6, 7].includes(k)) throw Error('Choose k=5, 6 or 7');
+const shard = Number(process.argv[3] || 0);
+const shardCount = Number(process.argv[4] || 1);
+if (!Number.isInteger(shard) || !Number.isInteger(shardCount) ||
+    shard < 0 || shard >= shardCount) throw Error('Invalid core partition');
+
+const graphs = smallShapes(k, 7).filter(g => g.t === 7);
+const shapeCounts = {};
+const classes = {};
+const vertices = Array.from({length: 12}, (_, i) => i);
+const scanned = [];
+let totalKeys = 0;
+function selectKey(index, count) {
+  totalKeys = count;
+  if (index % shardCount !== shard) return false;
+  scanned.push(index);
+  return true;
+}
+sharedCoreSearch(graphs, models, selectKey, (key, j, n, g, result) => {
+  const a = shapeCounts[g.name] ||= {cores: 0, nodes: 0, completions: 0};
+  a.cores++;
+  a.nodes += result.nodes;
+  a.completions += result.completions;
+  if (result.completions !== result.survivors.length) throw Error('Truncated survivor list');
+  for (const survivor of result.survivors) {
+    const matrix = fullMatrix(g, survivor);
+    const word = canonicalCore(matrix, vertices).key;
+    if (classes[word]) continue;
+    const canonical = fromKey(word);
+    const certificate = mixedCertificate(canonical);
+    if (!certificate) throw Error('Unresolved cubic ' + word);
+    classes[word] = {
+      representative: canonical.map((row, i) => row.slice(i + 1).join('')).join(''),
+      certificate
+    };
+  }
+});
+const result = {shapeCounts, classes};
+if (shardCount > 1) result.partition = {k, shard, shardCount, scanned, totalKeys, graphs: graphs.map(g => g.name)};
+console.log(JSON.stringify(result, null, 2));

@@ -1,0 +1,64 @@
+name: Exhaust seven equal edges on seven incident sites
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-seven-edge-enumeration.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/high-multiplicity/seven-endpoints.mjs'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/high-multiplicity/join-seven-edge-shards.mjs'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/four-edges
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/high-multiplicity
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/reconstruction
+      - name: Enumerate and certify this core partition
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          node 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/high-multiplicity/seven-endpoints.mjs' 7 ${{ matrix.shard }} 8 > shard-${{ matrix.shard }}.json
+          sha256sum shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-edge-core-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+  independent-replay:
+    needs: enumerate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/high-multiplicity
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: seven-edge-core-*
+          merge-multiple: true
+          path: shards
+      - name: Check every core exactly once and independently interpolate every cubic
+        run: |
+          set -euo pipefail
+          node 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/high-multiplicity/join-seven-edge-shards.mjs' shards/*.json > seven-edges-seven-endpoints.json
+          sha256sum seven-edges-seven-endpoints.json
+          node -e "const v=require('./seven-edges-seven-endpoints.json'); console.log(JSON.stringify({cores:v.checkedKeys,graphs:Object.keys(v.shapeCounts).length,classes:Object.keys(v.classes).length,assignments:Object.values(v.shapeCounts).reduce((s,x)=>s+x.completions,0)}))"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-edge-full-and-independent-replay
+          path: seven-edges-seven-endpoints.json
