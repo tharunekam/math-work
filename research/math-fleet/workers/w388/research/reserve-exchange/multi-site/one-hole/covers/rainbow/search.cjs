@@ -96,7 +96,7 @@ function refillFlanks(v, primes, seed) {
   for (let j = 0; j < sites.length; j++) residues[spare[j]] = mod(sites[j],primes[spare[j]]);
   return extend(v, primes, residues, L[cut], R[spare.length-cut]);
 }
-function freeRows(v, primes, seed, fractions) {
+function freeRows(v, primes, seed, fractions, iterationCap = 0) {
   const random = randomizer(seed);
   const { counts, privateCounts } = inspect(v, primes);
   const selected = [];
@@ -105,7 +105,8 @@ function freeRows(v, primes, seed, fractions) {
     if (p*p <= v.gap + 1) continue;
     if (c <= 1 || (c === 2 && random() < fractions[0]) || (c === 3 && random() < fractions[1]) ||
         (c === 4 && fractions.length > 2 && random() < fractions[2]) ||
-        (c === 5 && fractions.length > 3 && random() < fractions[3])) {
+        (c === 5 && fractions.length > 3 && random() < fractions[3]) ||
+        (c > 5 && iterationCap && c <= iterationCap)) {
       selected.push(i);
       for (let x = v.residues[i]; x <= v.gap; x += p) counts[x]--;
     }
@@ -256,7 +257,8 @@ function roundStep(v, iteration) {
   const d3 = iteration < 95 ? [.045,.09,.12,.02,.065,.03][iteration%6] : [.88,1,.95,1,.82,1][iteration%6];
   const fractions = iteration < 136 ? [d2,d3] : [1,1,[1,.90,1,.95,1,1][iteration%6]];
   if (iteration >= 160) fractions.splice(0, fractions.length, 1, 1, 1, [1,.9,1,1][iteration%4]);
-  const phase = freeRows(v, primes, seed, fractions);
+  const cap = iteration < 168 ? 0 : [8,10,12,7,10,14,9,12][iteration%8];
+  const phase = freeRows(v, primes, seed, fractions, cap);
   const graph = pairGraph(phase, primes, v.gap);
   const first = initialMatching(graph, seed ^ 2479991);
   const matched = improve(graph,first,seed ^ 111513);
