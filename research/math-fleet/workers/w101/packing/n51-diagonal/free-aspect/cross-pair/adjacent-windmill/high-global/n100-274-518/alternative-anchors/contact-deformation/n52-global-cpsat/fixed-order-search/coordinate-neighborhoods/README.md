@@ -24,3 +24,9 @@ At every integer line of a complete square the cross-sectional lengths of the ti
 The traces contain every removed origin and a reason. The independent verifier reconstructs the original coordinate sets and checks the removals with ordinary finite sets and Boolean arrays. It verified 5883 revisions removing 27477 origins. The physical controls retained all 2,868 original tile placements in 132 perturbed neighborhoods of the 22 known positive squares.
 
 The exact certificates concern the recorded labeled neighborhoods. The full MO314229 tiling remains open.
+
+## Branching on the first surviving radii
+
+Every branch partitions the remaining possibilities by a tile's full pose, its orientation, or its possible starts on one axis. Cell-by-cell reconstruction verifies each completed assignment. On all 37 unrestricted small inventories, the search reproduced the independent cell enumerator's result in 169 nodes, including both positive packings. It also reconstructed all 22 known side-102 placements from exact or perturbed origins.
+
+At inventory 11, radius 41 exhausted in three nodes. At inventory 7, radius 42 exhausted in three nodes. Inventory 0, radius 40 exhausted in fourteen nodes. The nine other first-surviving neighborhoods have stored disjoint resume frontiers after 150 nodes apiece. The earlier coordinate-flow solver in `packing/n52-fusion/coordinate_flow.cjs` also uses strip sums and relative-position support and adds signed balances at coordinate edges. The present 12-inventory certificates include each individual deletion and its independent replay.
