@@ -178,7 +178,14 @@ TOML
     module="$(basename "$src" .lean)"
     cp "$src" "OMAReductions/R_${module//./_}.lean"
   done
+  # Replay the complete Cayley theorem before the longer historical experiments.
+  first="$worker/experiments/FiveWordSharpGap.lean"
+  check_order=()
+  if [[ -f "$first" ]]; then check_order+=("$first"); fi
   for src in "${drafts[@]}"; do
+    if [[ "$src" != "$first" ]]; then check_order+=("$src"); fi
+  done
+  for src in "${check_order[@]}"; do
     label="$(basename "$src")"
     metadata="$receipts/$label.receipt.txt"
     start_receipt "$src" "$metadata"
