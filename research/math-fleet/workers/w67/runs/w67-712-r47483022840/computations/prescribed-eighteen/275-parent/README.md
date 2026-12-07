@@ -1,0 +1,13 @@
+# Fifteen-point E275 parent in a hypothetical 481-edge family
+
+Assume codegree 14 on 18 vertices and suppose one old fifteen-point restriction has 275 triples. Mark its outsider v and call the new outsider u. The other fourteen vertices form W. The E275 parent is 55-regular, since deleting any vertex leaves at most 220 triples and the degree sum is 825.
+
+Let D be the set of j vertices of W whose u-spoke is present at both roots. Let L be the old link of u on W and v. If i∈D, every L-neighbour of i inside D forces a root-link hole at the within-W pair. Let k be the number of root colours at the v-spoke of i. Counting the full degree of i using the old degree 55 gives at most 55+(15−j)+1+13+2+k, since added within-D incidences are paid by incident holes. The full degree must be at least 79. Thus j≤7+k≤9.
+
+If j=9, every v-spoke on D is doubled and every point of D is joined to v in L. All holes meeting D are exactly the L-edges internal to D: the previous bound is tight at every such point. Every edge of the old v-link induced on D is a hole, hence an L-edge. Since D has size nine, the old v-link (independence number at most five) has at least one such edge xy. Now u,v,x,y is an old tetrahedron, a contradiction. Therefore j≤8.
+
+If j=8 and both roots use uv, each point i of D must also have both v-spoke colours. Indeed k cannot be zero. If k=1, the displayed bound is tight and forces the old triple uvi; its u-double and v-single complete a tetrahedron with one of the two roots. Consequently no uvi at i∈D is present and L contains every pair crossing D and W minus D. The degree bound, with v unavailable, is tight. Holes touching D are exactly the internal L-edges. Therefore if the old v-link contains xy inside D, then xy is an L-edge and its old pair link may have no neighbour in W minus D. All 360,360 such flags on the eight E275 parents were screened. Just 162 meet this closure condition; each has six old v-link edges inside D, hence at least six holes. The earlier subset projection allows at most five holes in every applicable row. This rules out j=8 when both roots use uv.
+
+It follows that a fifteen-point E275 parent is possible only for a sixteen-point old count q=334. Only two alternatives remain: exactly one root uses uv and j=8 (total 22 u-spokes), or both roots use uv and j=7 (total 21 u-spokes). The latter cases have at most three holes. The earlier 59 rows reduce to 33, comprising 21 and 12 respectively. Enumerating the physical fourteen-point spoke layouts in these two cases remains necessary.
+
+Run node verify.cjs from this directory. The prerequisites are the ordinary E275 census, the link rank at most five recorded for these parents, and the two-outsider integer profile replay in the sibling directory.
