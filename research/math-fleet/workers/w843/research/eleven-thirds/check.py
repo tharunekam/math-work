@@ -11,7 +11,7 @@ import time
 
 worker, result = map(Path, sys.argv[1:])
 family = os.environ.get("W843_BRUN_FAMILY", "fractional-brun")
-source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths", "rosser-five-halves": "rosser-five-halves", "rosser-band-model": "rosser-band-model"}
+source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths", "rosser-five-halves": "rosser-five-halves", "rosser-band-model": "rosser-band-model", "prime-count-quadratic": "prime-count-quadratic"}
 root = worker / "research" / source_directories[family]
 out = result / family
 src, objects, logs = (out/name for name in ("sources", "objects", "logs"))
@@ -188,6 +188,8 @@ for run,source_family,source,meta in fractional_predecessor + [
     (47800931517,"tenth-power",pin["tenth_source"],None),
     (47752557703,"original", "9402398def1ed461c802567c60e782af4b6dffc4",
       (16038823167,2399180,"5cbe70ca09c8fe3bdc7b57deadece7c761e28324e79cacc7ae01c44f178d0aa2"))]:
+    if "original_runs_to_reuse" in pin and run not in pin["original_runs_to_reuse"]:
+        continue
     try:
         original=retrieve_archive(run,source_family,source,meta)
         if original is not None: originals.append(original)
