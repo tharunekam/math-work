@@ -47,6 +47,8 @@ audits = {
     "WilsonKernelRiesz": ["W9061591.WilsonKernel.riesz_on_test_image"],
     "WilsonQuadratureGrid": ["W9061591.WilsonQuadrature.torus_sum_le"],
     "WilsonBareTraceMoments": ["W9061591.WilsonUV.finite_normalized_trace_bound"],
+    "WilsonQuadratureL1": ["W9061591.WilsonQuadrature.mesh_limit_L1_bound", "W9061591.WilsonQuadrature.iterated_L1_bound"],
+    "WilsonBareActionSmear": ["W9061591.WilsonUV.bare_action_smear_vanishes"],
     "WilsonQuadratureExact": ["W9061591.WilsonQuadrature.real_quadrature"],
     "WilsonTestQuadrature": ["W9061591.WilsonQuadrature.suitable_quadrature"],
     "WilsonBareTraceConvergence": ["W9061591.WilsonUV.bareTraceConverges","W9061591.WilsonUV.exists_bare_convergent"],
@@ -92,6 +94,7 @@ def execute(stem):
         status[stem] = run(auditor, audit=True)
         if status[stem]:
             audit_text = (receipt/("Audit"+stem+".log")).read_text()
+            print(audit_text.strip(), flush=True)
             declarations = re.findall(r"depends on axioms:\s*\[(.*?)\]", audit_text, re.S)
             assert len(declarations) + audit_text.count("does not depend on any axioms") == len(audits[stem]), audit_text
             for decl in declarations:

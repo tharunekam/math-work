@@ -24,7 +24,8 @@ theorem extend_from_dense {X Y : Type*} [PseudoMetricSpace X] [MetricSpace Y] [C
   intro i hi j hj
   calc
     dist (v i x) (v j x) ≤ dist (v i x) (v i y) + (dist (v i y) (v j y) + dist (v j y) (v j x)) :=
-      (dist_triangle _ _ _).trans (add_le_add_left (dist_triangle _ _ _) _)
+      (dist_triangle (v i x) (v i y) (v j x)).trans
+        (add_le_add_right (dist_triangle (v i y) (v j y) (v j x)) _)
     _ < ε := by
       have h1 := (lip i x y).trans_lt hdist
       have h2 := (lip j x y).trans_lt hdist

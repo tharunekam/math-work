@@ -78,5 +78,6 @@ theorem real_quadrature {g : GaugeGroup} (C : WilsonFamily g) (p n : ℕ)
   funext N
   simp only [Function.comp_apply]
   rw [exact_sum C N p n F support,cardEq,WilsonFamily.mesh,inv_pow,div_eq_inv_mul]
+  rfl
 
 end W9061591.WilsonQuadrature

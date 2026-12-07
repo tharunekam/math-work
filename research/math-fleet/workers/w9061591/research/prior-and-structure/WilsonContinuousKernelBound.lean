@@ -17,7 +17,7 @@ theorem continuous_separated_kernel_bound {n : ℕ} {K : Points n → ℂ}
   have near := (WilsonFamily.separated n).isOpen.mem_nhds hx
   have close := ((continuous x hx).continuousAt near).eventually (Metric.ball_mem_nhds (K x) hp)
   obtain ⟨R,hR,region⟩ := Metric.mem_nhds_iff.mp (inter_mem near close)
-  let b : ContDiffBump x := ⟨R/4,R/2,by dsimp; linarith,by dsimp; linarith⟩
+  let b : ContDiffBump x := ⟨R/4,R/2,by linarith,by linarith⟩
   let ρ := b.normed volume
   have supp : tsupport (fun y => (ρ y : ℂ)) = tsupport ρ := by
     apply congrArg closure
@@ -50,7 +50,7 @@ theorem continuous_separated_kernel_bound {n : ℕ} {K : Points n → ℂ}
     by_cases hz : ρ y = 0
     · simp only [hz,zero_mul,le_refl]
     · exact mul_le_mul_of_nonneg_left
-        ((show dist (K y) (K x) < ε from (small y (subset_tsupport _ hz)).2).le)
+        (by simpa only [dist_eq_norm] using (small y (subset_tsupport _ hz)).2.le)
         (b.nonneg_normed y)
   have eq : ∫ y, t y*K y - t y*K x = J-K x := by
     rw [integral_sub (integrable t) (it.mul_const (K x)),integral_mul_const,mC,one_mul]
@@ -58,7 +58,8 @@ theorem continuous_separated_kernel_bound {n : ℕ} {K : Points n → ℂ}
     rw [← eq]
     have hg := b.integrable_normed (μ := volume)
     have est := norm_integral_le_of_norm_le (hg.mul_const ε) (Eventually.of_forall errPt)
-    simpa only [integral_mul_const,m,one_mul] using est
+    have mass : (∫ y, b.normed volume y) = 1 := b.integral_normed
+    simpa only [integral_mul_const,mass,one_mul] using est
   have a : ‖K x‖ ≤ ‖J‖ + ‖J-K x‖ := by
     calc
       ‖K x‖ = ‖J-(J-K x)‖ := by congr 1; ring

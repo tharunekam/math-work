@@ -17,15 +17,15 @@ theorem weight_inverse {n : ℕ} (x : Points n) : weight x * unweight x = 1 := b
 theorem weight_mem (n : ℕ) : MemLp (@weight n) 2 volume := by
   have hc : Continuous (@weight n) := by unfold weight; fun_prop
   apply (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).mpr
-  have hi : Integrable (fun x : Points n => Real.exp (-(2:ℝ)*‖x‖^2)) := by
-    apply Integrable.of_integral_ne_zero
-    rw [GaussianFourier.integral_rexp_neg_mul_sq_norm (by norm_num : (0:ℝ)<2)]
-    positivity
-  convert hi using 1
-  funext x
-  rw [weight,Complex.norm_real,Real.norm_eq_abs,abs_of_pos (Real.exp_pos _),pow_two,← Real.exp_add]
-  congr 1
-  ring
+  have eq : (fun x : Points n => ‖weight x‖^2) = fun x => Real.exp (-(2:ℝ)*‖x‖^2) := by
+    funext x
+    rw [weight,Complex.norm_real,Real.norm_eq_abs,abs_of_pos (Real.exp_pos _),pow_two,← Real.exp_add]
+    congr 1
+    ring
+  rw [eq]
+  apply Integrable.of_integral_ne_zero
+  rw [GaussianFourier.integral_rexp_neg_mul_sq_norm (by norm_num : (0:ℝ)<2)]
+  positivity
 
 def twisted {n : ℕ} (t : WilsonFamily.SeparatedTest n) (x : Points n) : ℂ := t x*unweight x
 
@@ -60,6 +60,7 @@ theorem L1_le_twisted {n : ℕ} (t : WilsonFamily.SeparatedTest n) :
     rw [← norm_mul]
     change ‖t x‖ = ‖weight x*(t x*unweight x)‖
     rw [mul_left_comm,weight_inverse,mul_one]
+  change (∫ x, ‖t x‖) ≤ ‖(weight_mem n).toLp (@weight n)‖ * ‖(twisted_mem t).toLp (twisted t)‖
   simpa only [← h] using L2_product_estimate (weight_mem n) (twisted_mem t)
 
 theorem represent_by_density {n : ℕ} (L : WilsonFamily.SeparatedTest n →ₗ[ℂ] ℂ)

@@ -46,7 +46,6 @@ theorem normalized_statistics (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs :
   have size : 1 ≤ ((scale N).val : ℝ) := by exact_mod_cast (show 1 ≤ N+2 by omega)
   have exponential : Real.exp (12*|β|) = ((scale N).val : ℝ)^(12*s) := by
     rw [Real.rpow_def_of_pos (lt_of_lt_of_le zero_lt_one size),abs_of_nonneg (mul_nonneg hs (Real.log_nonneg size))]
-    unfold β
     congr 1
     ring
   change (∫ U, standard μ f U ∂μ) = 0 ∧ (∫ U, (standard μ f U)^2 ∂μ) = 1 ∧ _

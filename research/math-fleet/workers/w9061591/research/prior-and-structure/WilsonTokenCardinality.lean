@@ -24,7 +24,6 @@ theorem complex_token_embedding {g : GaugeGroup} {C : WilsonFamily g} {T : Hiera
   intro c d eq
   have same := congrArg op eq
   rw [image,image] at same
-  have vanish : (c-d) • T.theory.fields.field (T.toLabel a.1 a.2) f = 0 := by rw [sub_smul,same,sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp vanish).resolve_right active)
+  exact smul_left_injective ℂ active same
 
 end W9061591.WilsonReconstruction

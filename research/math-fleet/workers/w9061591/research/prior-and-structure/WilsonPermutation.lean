@@ -10,7 +10,7 @@ theorem moment_permute {g : GaugeGroup} (C : WilsonFamily g) (N p : ℕ) {n : �
     (x : Fin n → Site (C.period p*C.denominator N)) :
     C.finiteMoment N p (v ∘ π) (x ∘ π) = C.finiteMoment N p v x := by
   apply integral_congr_ae
-  exact Eventually.of_forall fun U => π.prod_comp (fun i => C.insertion N p (v i) (x i) U)
+  exact Eventually.of_forall fun U => Equiv.prod_comp π (fun i => C.insertion N p (v i) (x i) U)
 
 private def permuteGrid {A : Type*} {n : ℕ} (π : Equiv.Perm (Fin n)) : (Fin n → A) ≃ (Fin n → A) where
   toFun x := x ∘ π

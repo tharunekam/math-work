@@ -1,0 +1,161 @@
+OMAStatements.S_wpc_yang_mills_existence_and_mass_gap 0 11.432
+WilsonTraceShortDistance 0 4.396
+AuditWilsonTraceShortDistance 0 3.555
+WilsonTokenCardinality 1 4.216
+$ lean -j1 -o WilsonTokenCardinality.olean WilsonTokenCardinality.lean
+WilsonTokenCardinality.lean:27:82: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?r - ?s) • ?y
+in the target expression
+  (c - d) • (T.theory.fields.field ((T.toLabel a.fst) a.snd)) f = 0
+
+g : GaugeGroup
+C : WilsonFamily g
+T : Hierarchy C
+R : T.Reconstructed
+a : T.Tag
+f : OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills.TestFunction
+active : (T.theory.fields.field ((T.toLabel a.fst) a.snd)) f ≠ 0
+tagged : ℂ → (d : ℕ) × T.Field d := fun c => ⟨a.fst, c • a.snd⟩
+token : ℂ → C.Token
+property : ∀ (c : ℂ), T.project (token c) = tagged c
+op : C.Token → ↥T.theory.fields.domain →ₗ[ℂ] ↥T.theory.fields.domain :=
+  fun v => (T.theory.fields.field ((T.toLabel (T.project v).fst) (T.project v).snd)) f
+image : ∀ (c : ℂ), op (token c) = c • (T.theory.fields.field ((T.toLabel a.fst) a.snd)) f
+c d : ℂ
+eq : token c = token d
+same : c • (T.theory.fields.field ((T.toLabel a.fst) a.snd)) f = d • (T.theory.fields.field ((T.toLabel a.fst) a.snd)) f
+⊢ (c - d) • (T.theory.fields.field ((T.toLabel a.fst) a.snd)) f = 0
+
+WilsonPermutation 1 4.023
+$ lean -j1 -o WilsonPermutation.olean WilsonPermutation.lean
+WilsonPermutation.lean:13:50: error: Application type mismatch: The argument
+  fun i => C.insertion N p (v i) (x i) U
+has type
+  Fin n → ℂ
+but is expected to have type
+  Finset (Fin n)
+in the application
+  Equiv.Perm.prod_comp π fun i => C.insertion N p (v i) (x i) U
+
+WilsonKernelRiesz 0 4.359
+AuditWilsonKernelRiesz 0 3.561
+WilsonHaar 0 4.634
+WilsonGaugeCovariance 0 5.463
+WilsonFamilyConstruction 0 4.187
+WilsonQuadratureGrid 0 5.737
+AuditWilsonQuadratureGrid 0 3.638
+WilsonNormalization 0 6.755
+WilsonFreeEnergy 0 5.057
+WilsonPartitionLower 0 6.242
+WilsonBareConcentration 0 5.237
+WilsonSiteTranslations 0 5.156
+WilsonRigidity 0 4.321
+WilsonBareHolonomy 0 7.072
+WilsonRunningFlatness 0 4.105
+WilsonPlaquetteObservable 0 6.705
+WilsonBareActionMoments 0 6.379
+WilsonBareTraceMoments 0 6.206
+AuditWilsonBareTraceMoments 0 3.526
+WilsonQuadratureExact 1 4.622
+$ lean -j1 -o WilsonQuadratureExact.olean WilsonQuadratureExact.lean
+WilsonQuadratureExact.lean:70:30: error: unsolved goals
+g : GaugeGroup
+C : WilsonFamily g
+p n : ℕ
+F : (Flat n → ℝ) → ℝ
+hc : Continuous F
+support : ∀ (y : Flat n → ℝ), F y ≠ 0 → InteriorGrid (C.period p) y
+bd :
+  Tendsto
+    (fun n_1 =>
+      (∑' (x : ↑(ballBox (C.period p) n ∩ (↑n_1)⁻¹ • ↑(Submodule.span ℤ (range ⇑(Pi.basisFun ℝ (Flat n)))))), F ↑x) /
+        ↑n_1 ^ Fintype.card (Flat n))
+    atTop (𝓝 (∫ (x : Flat n → ℝ), F x))
+cardEq : Fintype.card (Flat n) = 4 * n
+N : ℕ
+⊢ (↑↑(C.denominator N) ^ (4 * n))⁻¹ *
+      ∑' (y : ↑(ballBox (C.period p) n ∩ scaledGrid (Flat n) ↑(C.denominator N))), F ↑y =
+    (↑↑(C.denominator N) ^ (4 * n))⁻¹ *
+      ∑' (x :
+        ↑(ballBox (C.period p) n ∩ (↑↑(C.denominator N))⁻¹ • ↑(Submodule.span ℤ (range ⇑(Pi.basisFun ℝ (Flat n)))))),
+        F ↑x
+
+WilsonBareActionSmear 0 4.357
+WilsonSuitableTests 0 4.165
+WilsonKernelGaussian 1 5.909
+$ lean -j1 -o WilsonKernelGaussian.olean WilsonKernelGaussian.lean
+WilsonKernelGaussian.lean:25:2: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  WithLp.measurableSpace 2 ((i : Fin n) → (fun x => Spacetime) i) = measureSpaceOfInnerProductSpace.toMeasurableSpace
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.62} {β : α → Sort ?u.61} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_5
+n : ℕ
+hc : Continuous weight
+hi : Integrable (fun x => Real.exp (-2 * ‖x‖ ^ 2)) volume
+⊢ WithLp.measurableSpace 2 ((i : Fin n) → (fun x => Spacetime) i) = measureSpaceOfInnerProductSpace.toMeasurableSpace
+WilsonKernelGaussian.lean:63:2: error: Type mismatch: After simplification, term
+  L2_product_estimate (weight_mem n) (twisted_mem t)
+ has type
+  @LE.le ℝ Real.instLE (∫ (x : Points n), ‖t x‖) (‖MemLp.toLp weight ⋯‖ * ‖MemLp.toLp (twisted t) ⋯‖)
+but is expected to have type
+  @LE.le ℝ Real.instLE (∫ (x : Points n), ‖t x‖) (‖MemLp.toLp weight ⋯‖ * ‖(embed n) t‖)
+
+WilsonSusceptibility 0 4.284
+AuditWilsonSusceptibility 0 3.51
+WilsonQuadratureL1 0 4.917
+WilsonContinuousKernelBound 1 5.456
+$ lean -j1 -o WilsonContinuousKernelBound.olean WilsonContinuousKernelBound.lean
+WilsonContinuousKernelBound.lean:20:40: error: `dsimp` made no progress
+WilsonContinuousKernelBound.lean:20:59: error: `dsimp` made no progress
+WilsonContinuousKernelBound.lean:53:8: error: Application type mismatch: The argument
+  LT.lt.le
+    (have this := (small y (subset_tsupport ρ hz)).right;
+    this)
+has type
+  dist (K y) (K x) ≤ ε
+but is expected to have type
+  ‖K y - K x‖ ≤ ε
+in the application
+  mul_le_mul_of_nonneg_left
+    (LT.lt.le
+      (have this := (small y (subset_tsupport ρ hz)).right;
+      this))
+WilsonContinuousKernelBound.lean:61:4: error: Type mismatch: After simplification, term
+  est
+ has type
+  ‖∫ (x_1 : Points n), t x_1 * K x_1 - t x_1 * K x‖ ≤ (∫ (a : Points n), b.normed volume a) * ε
+but is expected to have type
+  ‖∫ (y : Points n), t y * K y - t y * K x‖ ≤ ε
+
+WilsonGaugeLaw 0 4.833
+WilsonLocalEnergy 0 5.997
+WilsonOneLinkTranslation 0 5.13
+WilsonPlaquetteMarginal 0 7.346
+WilsonPlaquetteVariance 0 6.93
+WilsonHolonomy 0 4.764
+WilsonTraceVariance 0 4.042
+WilsonStandardizedTrace 0 4.7
+WilsonUVStatistics 1 5.233
+$ lean -j1 -o WilsonUVStatistics.olean WilsonUVStatistics.lean
+WilsonUVStatistics.lean:49:11: error: Tactic `unfold` failed to unfold `β` in
+  Real.exp (12 * (s * Real.log ↑↑(scale N))) = Real.exp (Real.log ↑↑(scale N) * (12 * s))
+
+WilsonLocalGridCount 0 4.273
+WilsonLocalSmearBound 0 4.944
+WilsonMeshSubsequence 0 3.923
+WilsonDenseLimits 1 4.0
+$ lean -j1 -o WilsonDenseLimits.olean WilsonDenseLimits.lean
+WilsonDenseLimits.lean:27:34: error: Application type mismatch: The argument
+  add_le_add_left (dist_triangle ?m.288 ?m.289 ?m.290) ?m.291
+has type
+  dist ?m.288 ?m.290 + ?m.291 ≤ dist ?m.288 ?m.289 + dist ?m.289 ?m.290 + ?m.291
+but is expected to have type
+  dist (v i x) ?m.273 + dist ?m.273 (v j x) ≤ dist (v i x) (v i y) + (dist (v i y) (v j y) + dist (v j y) (v j x))
+in the application
+  LE.le.trans (dist_triangle (v i x) ?m.273 (v j x)) (add_le_add_left (dist_triangle ?m.288 ?m.289 ?m.290) ?m.291)
+
+##[error]Process completed with exit code 1.
