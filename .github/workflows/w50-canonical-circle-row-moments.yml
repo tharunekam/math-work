@@ -1,0 +1,87 @@
+name: Verify canonical rare-distance and frequency endpoints for all circle-plus-one sizes
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-canonical-circle-row-moments.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-canonical/**
+permissions:
+  contents: read
+concurrency:
+  group: w50-canonical-circle-row-moments
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Preserve raw source bytes and support long Lean paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read fixed W50 finite cases and incidence identities
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8ca6993a9a006f69b544e6b4b966c69638c7241c
+          path: fleet
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50
+      - name: Read the exact upstream statement and multiplicity definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 59d40954bce334e5dab6607ac79ec70648461fb2
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore pinned Mathlib
+        working-directory: formal
+        shell: pwsh
+        run: |
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong Lean pin" }
+          lake.exe exe cache get
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $rev = git -C .lake/packages/mathlib rev-parse HEAD
+          if ($rev -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Wrong Mathlib pin" }
+      - name: Check source hashes, unreduced canonical multiplicity and the unrestricted small sizes
+        shell: pwsh
+        working-directory: formal
+        run: |
+          lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-canonical/check.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

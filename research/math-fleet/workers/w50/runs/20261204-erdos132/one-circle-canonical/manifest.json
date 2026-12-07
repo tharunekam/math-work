@@ -1,0 +1,259 @@
+{
+  "canonical_commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+  "fleet_commit": "8ca6993a9a006f69b544e6b4b966c69638c7241c",
+  "evidence_commit": "310279bcbeaa953f93cb071c43e5f5f6af4c87fb",
+  "targets": [
+    "Erdos132.CircleRowMoments.rare_eq_canonical",
+    "Erdos132.CircleRowMoments.two_of_frequent_degree",
+    "Erdos132.CircleRowMoments.circle_and_one_canonical",
+    "Erdos132.CircleRowMoments.circle_with_one_of_five"
+  ],
+  "modules": [
+    {
+      "name": "PlanarGram",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "imports": []
+    },
+    {
+      "name": "CircleMomentAlgebra",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-moments/CircleMomentAlgebra.lean",
+      "blob": "70252918059fd0409ee25324687337419a284c42",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "CircleMomentBalance",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-moments/CircleMomentBalance.lean",
+      "blob": "0b37b6b16874df723326afeb839b7024c71c07fa",
+      "imports": [
+        "CircleMomentAlgebra"
+      ]
+    },
+    {
+      "name": "CircleMomentIntrinsic",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-moments/CircleMomentIntrinsic.lean",
+      "blob": "9953ad2c854226e5e9d9c4c82d1768e4f302940c",
+      "imports": [
+        "CircleMomentBalance"
+      ]
+    },
+    {
+      "name": "CircleMomentRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-moments/CircleMomentRows.lean",
+      "blob": "65b0b8b2b87ecfd246a21b205885649ef9f0618d",
+      "imports": [
+        "CircleMomentIntrinsic"
+      ]
+    },
+    {
+      "name": "CircleMomentCounts",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-moments/CircleMomentCounts.lean",
+      "blob": "6c27994827bae826a485c8ce1fc127eae8be0ce7",
+      "imports": [
+        "CircleMomentRows"
+      ]
+    },
+    {
+      "name": "CircleMomentRarity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-moments/CircleMomentRarity.lean",
+      "blob": "7668ab3cf93ffc69db04869de0325761475fc1bb",
+      "imports": [
+        "CircleMomentCounts"
+      ]
+    },
+    {
+      "name": "IncidenceBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "imports": []
+    },
+    {
+      "name": "CircleIncidence",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "imports": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "checkout": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "SeparatedCircles",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "TwoRingGeometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "name": "PinnedIncidences",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "name": "CircleMomentCanonical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-canonical/CircleMomentCanonical.lean",
+      "blob": "41d88c36b1a1642fcda50afb2d4b0c59ce2ce334",
+      "imports": [
+        "CircleMomentRarity",
+        "PinnedIncidences"
+      ]
+    },
+    {
+      "name": "FrequencyBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0",
+      "imports": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "Bridge",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/Bridge.lean",
+      "blob": "c664f5e5723a1ac26fdc6eb86ffee7e18c0f1f3c",
+      "imports": [
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "name": "FiveColors",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveColors.lean",
+      "blob": "8a96571297a741f2332159d38c2ef60c2aa0f2b8",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "GramConnector",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GramConnector.lean",
+      "blob": "d2574dc62828b40a6ab250018a6b396253c0a09a",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "FiveObstruction",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveObstruction.lean",
+      "blob": "391cdd8ddb5df63e3f848105e45100a7a8047957",
+      "imports": [
+        "FiveColors",
+        "GramConnector"
+      ]
+    },
+    {
+      "name": "FiveMain",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveMain.lean",
+      "blob": "addd96a1c5b4d503d5cedf2d8a8c55afe8d9c2b5",
+      "imports": [
+        "Bridge",
+        "FiveObstruction"
+      ]
+    },
+    {
+      "name": "Geometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/six/Geometry.lean",
+      "blob": "5bcbd1be00966b4060e04022769b933dbcf8e192",
+      "imports": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "SixFrequency",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/six/SixFrequency.lean",
+      "blob": "e41f4d3de8ace5be464c72fef5905141aa668574",
+      "imports": [
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "name": "CycleOnSet",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/six/CycleOnSet.lean",
+      "blob": "72ce87eb0d9629e44f06e7ee76a247746d52757e",
+      "imports": [
+        "Bridge"
+      ]
+    },
+    {
+      "name": "FiveCycle",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveCycle.lean",
+      "blob": "614437566f17db8a69d2dcb03ebbc4910b11e56c",
+      "imports": [
+        "FiveObstruction"
+      ]
+    },
+    {
+      "name": "SixMain",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/six/SixMain.lean",
+      "blob": "aabb59795dc90924f44fa1bcad04488d5f867a61",
+      "imports": [
+        "Geometry",
+        "SixFrequency",
+        "CycleOnSet",
+        "FiveCycle"
+      ]
+    },
+    {
+      "name": "CircleMomentAllSizes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/one-circle-canonical/CircleMomentAllSizes.lean",
+      "blob": "d99e20eee0b3720ce64df36fcce2f7d6c8968716",
+      "imports": [
+        "CircleMomentCanonical",
+        "FiveMain",
+        "SixMain"
+      ]
+    }
+  ]
+}
