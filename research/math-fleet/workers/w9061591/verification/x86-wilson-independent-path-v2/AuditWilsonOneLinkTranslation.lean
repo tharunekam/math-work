@@ -1,0 +1,4 @@
+import WilsonOneLinkTranslation
+#print axioms W9061591.WilsonLocalEnergy.translate
+#print axioms W9061591.WilsonLocalEnergy.prior_translate
+#print axioms W9061591.WilsonLocalEnergy.law_translate_comparison
