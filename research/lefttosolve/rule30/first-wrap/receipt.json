@@ -1,17 +1,20 @@
 {
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "dependency_base": "36bc9f309a9d6ba3fc4d30f33e6a2d86d2de7b82",
-  "goal": "Compare the exact singleton center to the marked one-black n-ring at time n. Compute its signed prefix and finite-stage cancellations. The asymptotic H2 remains open.",
+  "dependency_base": "490d7c3dc7728332647cacc175e58ae83f16e0ce",
+  "goal": "Constrain the first-wrap correction unconditionally to n mod 8192 in {0,8}, quantify its signed effect on every prefix, and analyze exact joint record samples and earlier gate tests. The registered density theorem remains open.",
   "new_modules": [
-    "ConeSensitivity",
-    "SingletonFirstWrap",
-    "FiniteRingCriterion",
-    "RightFrontCriterion",
-    "RingSignedPrefix",
-    "PhaseHalving",
-    "AdjacentDelay",
-    "EvenRecord",
-    "SignedStages"
+    "PersistentPhases",
+    "TriangularSampling",
+    "DyadicCoordinates",
+    "PhaseBijection",
+    "SingletonPhaseCoordinates",
+    "RecordSecondMoment",
+    "DiagonalCensus",
+    "ExceptionalDensity",
+    "RawRingBalance",
+    "TemporalBitScreen",
+    "Wrap4096",
+    "FirstWrapDiscrepancy"
   ],
   "modules": [
     {
@@ -181,6 +184,90 @@
       "source_sha256": "85d15693260f98b31818cf1ec1d03e7389d9c6fc17485b156770d64752d62617",
       "stdout": "'Rule30FirstWrap.beside_white' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.stageGate_iff' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.diagonal_stage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.opposite_stage' depends on axioms: [propext, Quot.sound]\n",
       "audits": 4
+    },
+    {
+      "name": "PersistentPhases",
+      "path": "first-wrap/PersistentPhases.lean",
+      "source_sha256": "1c0f21631a517ed27b7f2c1e0abd702bdb67655f83dcd872f1073f6e1bea3126",
+      "stdout": "'Rule30FirstWrap.front_prefix_period' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.persistent_phases' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.long_initial_white' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "TriangularSampling",
+      "path": "first-wrap/TriangularSampling.lean",
+      "source_sha256": "fe92203b4d02223e8686bf26931d91aa6203249ef70dfabfe64ac1cd4f2a8b6d",
+      "stdout": "'Rule30FrontSampling.advance_last' does not depend on any axioms\n'Rule30FrontSampling.recover_sample' does not depend on any axioms\n'Rule30FrontSampling.sample_recover' does not depend on any axioms\n'Rule30FrontSampling.unique_initial' does not depend on any axioms\n'Rule30FrontSampling.advance_actual' depends on axioms: [propext, Quot.sound]\n'Rule30FrontSampling.sample_actual' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 6
+    },
+    {
+      "name": "DyadicCoordinates",
+      "path": "first-wrap/DyadicCoordinates.lean",
+      "source_sha256": "3fda3922163c35de35c2f3af0c8390a79a6d3111e5d6c9a6c259f7b42f1bc745",
+      "stdout": "'Rule30DyadicCoordinates.record_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30DyadicCoordinates.before_record' depends on axioms: [propext, Quot.sound]\n'Rule30DyadicCoordinates.record_flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30DyadicCoordinates.record_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "PhaseBijection",
+      "path": "first-wrap/PhaseBijection.lean",
+      "source_sha256": "343a08dd98b82a5250956418d74ecbf965a1aedee55faed70ae3b06c7b2c01ff",
+      "stdout": "'Rule30RecordSampling.repeat_readings' depends on axioms: [propext, Quot.sound]\n'Rule30RecordSampling.phase_lt' depends on axioms: [propext, Quot.sound]\n'Rule30RecordSampling.readings_phase' depends on axioms: [propext, Quot.sound]\n'Rule30RecordSampling.phase_readings' depends on axioms: [propext, Quot.sound]\n'Rule30RecordSampling.unique_phase' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "SingletonPhaseCoordinates",
+      "path": "first-wrap/SingletonPhaseCoordinates.lean",
+      "source_sha256": "b3ba1f4abecd0ad86767a3323a536c7ce66bb09b9b88492298dc6f547e985b24",
+      "stdout": "'Rule30SingletonPhase.every_record_pattern_once' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30SingletonPhase.even_gate_repeats' depends on axioms: [propext, Quot.sound]\n'Rule30SingletonPhase.even_stage_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30SingletonPhase.signedRecord_anti' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30SingletonPhase.signedRecord_square_le_one' does not depend on any axioms\n",
+      "audits": 5
+    },
+    {
+      "name": "RecordSecondMoment",
+      "path": "first-wrap/RecordSecondMoment.lean",
+      "source_sha256": "ea1ee55ac134318f0c56fbb3bd3e609b7e619922ffd6f52d6b5825348e2dabbe",
+      "stdout": "'Rule30RecordMoment.running_period' depends on axioms: [propext, Quot.sound]\n'Rule30RecordMoment.second_moment' depends on axioms: [propext, Quot.sound]\n'Rule30RecordMoment.singleton_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "DiagonalCensus",
+      "path": "first-wrap/DiagonalCensus.lean",
+      "source_sha256": "9e8a5e7a8ad9905658ad0b1754316ac9195e90d4d4a10177bb895477a9a6a3c5",
+      "stdout": "'Rule30DiagonalCensus.record_census' depends on axioms: [propext, Quot.sound]\n'Rule30DiagonalCensus.diagonal_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30DiagonalCensus.singleton_diagonal_census' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "ExceptionalDensity",
+      "path": "first-wrap/ExceptionalDensity.lean",
+      "source_sha256": "dcc42a883784257787a5d8067ff406ccab84805a5749047d5208a24186de0968",
+      "stdout": "'Rule30ExceptionalDensity.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30ExceptionalDensity.precision_from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30ExceptionalDensity.sparse_of_unbounded_odd' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RawRingBalance",
+      "path": "first-wrap/RawRingBalance.lean",
+      "source_sha256": "615a8be91b0a1cee9d646641d39c68af7cf804bc7dbc98706cfdf15b662d5fc4",
+      "stdout": "'Rule30RawRingBalance.error_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30RawRingBalance.sparse_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30RawRingBalance.singleton_iff_raw_ring' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "TemporalBitScreen",
+      "path": "first-wrap/TemporalBitScreen.lean",
+      "source_sha256": "f8df680ec9f625edc47dd6c8f96c291c19324104d0146f48222c62caeb02180f",
+      "stdout": "'Rule30TemporalScreen.roll_bit' depends on axioms: [propext, Quot.sound]\n'Rule30TemporalScreen.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30TemporalScreen.failure_white' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30TemporalScreen.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "Wrap4096",
+      "path": "first-wrap/Wrap4096.lean",
+      "source_sha256": "b389f95ecb6bb0499d449324b7b0b95341b05e1d4487bf8cc534c95eaadd1d8d",
+      "stdout": "'Wrap4096.only_two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "FirstWrapDiscrepancy",
+      "path": "first-wrap/FirstWrapDiscrepancy.lean",
+      "source_sha256": "cd6e1626804c56cd2e87c4d85d1ecb5979fea137bef0df90691feb536b907e14",
+      "stdout": "'Rule30FirstWrapDiscrepancy.error_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrapDiscrepancy.singleton_ring_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrapDiscrepancy.complete_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
     }
   ]
 }
