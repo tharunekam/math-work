@@ -25,7 +25,7 @@ function scanUnknownRootPair(j,low,high,limit=50000){
   return {multiplier:j,low,high,firstK:first,lastK:last,count:last-first+1,survivors:tests,divisors:candidates,smallPrimePreSieve:limit}
 }
 const data=read("wide-tail-2p52.json"),old=read("rank-five-2p50.json");
-const mode=process.argv[2]||"all";
+const mode=require.main===module?(process.argv[2]||"all"):"";
 if(mode==="all"||mode==="sieve"){
  let previous=2**48,indices=0,survivors=0;
  for(const row of data.blocks){assert.equal(row.multiplier,4);assert.equal(row.low,previous+1);
@@ -45,3 +45,5 @@ if(mode==="all"||mode==="forest"){
  assert.deepEqual(rows,data.rankFiveBoundary);
  console.log("All rank-five configurations require fifteen additional simple primes below 2^51.");
 }
+
+module.exports = { scanUnknownRootPair };
