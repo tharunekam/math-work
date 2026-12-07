@@ -141,15 +141,18 @@ theorem shortPair_spec {q : Ranks} {h : ℕ} (hs : ¬ wide h q) :
   have h₂ := q.second_lt_third
   have h₃ := q.third_lt_fourth
   by_cases h₁₂ : q.second - q.first ≤ h
-  · simp only [shortPair, if_pos h₁₂]
+  · have hp : shortPair h q = (q.first, q.second) := by simp [shortPair, h₁₂]
+    rw [hp]
     exact ⟨Or.inl rfl, Or.inr (Or.inl rfl), q.first_lt_second, by omega, h₁₂⟩
   · by_cases h₂₃ : q.third - q.second ≤ h
-    · simp only [shortPair, if_neg h₁₂, if_pos h₂₃]
+    · have hp : shortPair h q = (q.second, q.third) := by simp [shortPair, h₁₂, h₂₃]
+      rw [hp]
       exact ⟨Or.inr (Or.inl rfl), Or.inr (Or.inr (Or.inl rfl)), h₂, h₃.le, h₂₃⟩
     · have h₃₄ : q.fourth - q.third ≤ h := by
         by_contra hn
         exact hs ⟨by omega, by omega, by omega⟩
-      simp only [shortPair, if_neg h₁₂, if_neg h₂₃]
+      have hp : shortPair h q = (q.third, q.fourth) := by simp [shortPair, h₁₂, h₂₃]
+      rw [hp]
       exact ⟨Or.inr (Or.inr (Or.inl rfl)), Or.inr (Or.inr (Or.inr rfl)), h₃, le_rfl, h₃₄⟩
 
 /-- A short quadruple is charged by its starting position and its positive offset minus one. -/
@@ -177,9 +180,11 @@ theorem short_gap_card_le (F : Finset Ranks) {m h : ℕ}
       obtain ⟨hrF, hrn⟩ := hb r hr
       obtain ⟨hqi, hqj, hqlt, _, _⟩ := shortPair_spec hqn
       obtain ⟨hri, hrj, hrlt, _, _⟩ := shortPair_spec hrn
-      have hi : (shortPair h q).1 = (shortPair h r).1 := congrArg Prod.fst heq
-      have hd : (shortPair h q).2 - (shortPair h q).1 - 1 =
-          (shortPair h r).2 - (shortPair h r).1 - 1 := congrArg Prod.snd heq
+      have hi := congrArg (fun x : ℕ × ℕ => x.1) heq
+      have hd := congrArg (fun x : ℕ × ℕ => x.2) heq
+      change (shortPair h q).1 = (shortPair h r).1 at hi
+      change (shortPair h q).2 - (shortPair h q).1 - 1 =
+          (shortPair h r).2 - (shortPair h r).1 - 1 at hd
       have hj : (shortPair h q).2 = (shortPair h r).2 := by omega
       exact huniq q hqF r hrF _ _ hqlt hqi hqj (hi.symm ▸ hri) (hj.symm ▸ hrj)
   simpa [B, Finset.card_product] using bound
