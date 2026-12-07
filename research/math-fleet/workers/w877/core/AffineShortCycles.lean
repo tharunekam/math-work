@@ -1,4 +1,4 @@
-import Std
+import AffineIncidence
 
 /-! Short cycles in a pentagon gadget over an abstract line-point incidence system. -/
 namespace AffinePentagons
@@ -156,3 +156,198 @@ theorem noSquareThree {a b c d : Vertex (Fin 9) (Fin 9)}
 #print axioms AffinePentagons.pentagonOnOneLine
 
 end AffinePentagons
+
+namespace Erdos159Affine75Geometry
+
+open Erdos159Affine75
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
+private abbrev Inc (l : Line) (p : Point) : Prop := onLine l p = true
+
+/-- The six allowed points are the first six labels in the full affine plane over F₃. -/
+private def fullPoint (p : Point) : Fin 9 := ⟨p.val, Nat.lt_trans p.isLt (by decide)⟩
+
+private theorem linear : AffinePentagons.LinearIncidence Inc := by
+  intro l m x y a b c d
+  have step (l : Line) (z : Point) (h : Inc l z) :
+      AffinePentagons.incidenceThree l (fullPoint z) := of_decide_eq_true h
+  rcases AffinePentagons.linearThree l m (fullPoint x) (fullPoint y)
+      (step l x a) (step m x b) (step l y c) (step m y d) with h | h
+  · exact Or.inl h
+  · exact Or.inr (Fin.ext (congrArg (fun p : Fin 9 => p.val) h))
+
+private def embed : Vertex → AffinePentagons.Vertex Line Point
+  | .core l i => .core i l
+  | .outside i p => .outside i p
+
+private def restore : AffinePentagons.Vertex Line Point → Vertex
+  | .core i l => .core l i
+  | .outside i p => .outside i p
+
+private theorem leftInv (v : Vertex) : restore (embed v) = v := by cases v <;> rfl
+
+private theorem embed_ne {u v : Vertex} (h : u ≠ v) : embed u ≠ embed v := by
+  intro eq
+  apply h
+  simpa only [leftInv] using congrArg restore eq
+
+private theorem map_edge {u v : Vertex} (h : Adj u v) :
+    AffinePentagons.Adj Inc (embed u) (embed v) := by
+  cases u with
+  | core l i =>
+    cases v with
+    | core m j =>
+      have walk : AffinePentagons.Step i j := of_decide_eq_true h.2
+      have loop : ∀ k : Pos, ¬ AffinePentagons.Step k k := by decide
+      have ne : i ≠ j := by
+        intro eq
+        subst j
+        exact loop i walk
+      exact ⟨h.1, ne, walk⟩
+    | outside j p => exact h
+  | outside i p =>
+    cases v with
+    | core l j => exact ⟨h.1.symm, h.2⟩
+    | outside j r => exact h
+
+theorem no_triangle {a b c : Vertex} (ab : Adj a b) (bc : Adj b c) (ca : Adj c a) : False :=
+  AffinePentagons.noTriangle (map_edge ab) (map_edge bc) (map_edge ca)
+
+theorem no_square {a b c d : Vertex} (w : AffinePentagons.Square Adj a b c d) : False :=
+  AffinePentagons.noSquare linear
+    (a := embed a) (b := embed b) (c := embed c) (d := embed d)
+    ⟨map_edge w.ab, map_edge w.bc, map_edge w.cd, map_edge w.da, embed_ne w.ac, embed_ne w.bd⟩
+
+private theorem restore_core {v : Vertex} {l : Line} {i : Pos}
+    (eq : embed v = .core i l) : v = .core l i := by
+  calc
+    v = restore (embed v) := (leftInv v).symm
+    _ = .core l i := congrArg restore eq
+
+theorem pentagon_on_one_line {a b c d e : Vertex} (w : AffinePentagons.Pentagon Adj a b c d e) :
+    ∃ (l : Line) (i j k s t : Pos), a = .core l i ∧ b = .core l j ∧ c = .core l k ∧
+      d = .core l s ∧ e = .core l t ∧ AffinePentagons.Pentagon AffinePentagons.Step i j k s t := by
+  have mapped : AffinePentagons.Pentagon (AffinePentagons.Adj Inc)
+      (embed a) (embed b) (embed c) (embed d) (embed e) :=
+    ⟨map_edge w.ab, map_edge w.bc, map_edge w.cd, map_edge w.de, map_edge w.ea,
+      embed_ne w.eb, embed_ne w.ac, embed_ne w.bd, embed_ne w.ce, embed_ne w.da⟩
+  obtain ⟨l, i, j, k, s, t, ha, hb, hc, hd, he, pattern⟩ := AffinePentagons.pentagonOnOneLine mapped
+  exact ⟨l, i, j, k, s, t, restore_core ha, restore_core hb, restore_core hc,
+    restore_core hd, restore_core he, pattern⟩
+
+structure Cycle5 where
+  a : Vertex
+  b : Vertex
+  c : Vertex
+  d : Vertex
+  e : Vertex
+  cycle : AffinePentagons.Pentagon Adj a b c d e
+
+def Cycle5.uses (c : Cycle5) (v : Vertex) : Prop :=
+  v = c.a ∨ v = c.b ∨ v = c.c ∨ v = c.d ∨ v = c.e
+
+private def vertexLine : Vertex → Line
+  | .core l _ => l
+  | .outside _ _ => 0
+
+def Cycle5.owner (c : Cycle5) : Line := vertexLine c.a
+
+private theorem covers_positions : ∀ i j k s t : Pos,
+    AffinePentagons.Step i j → AffinePentagons.Step j k → AffinePentagons.Step k s →
+    AffinePentagons.Step s t → AffinePentagons.Step t i →
+    t ≠ j → i ≠ k → j ≠ s → k ≠ t → s ≠ i →
+    ∀ p : Pos, p = i ∨ p = j ∨ p = k ∨ p = s ∨ p = t := by decide
+
+theorem cycle_support (c : Cycle5) (v : Vertex) :
+    c.uses v ↔ ∃ i : Pos, v = .core c.owner i := by
+  obtain ⟨l, i, j, k, s, t, ha, hb, hc, hd, he, w⟩ := pentagon_on_one_line c.cycle
+  have owner : c.owner = l := congrArg vertexLine ha
+  rw [owner, Cycle5.uses, ha, hb, hc, hd, he]
+  constructor
+  · rintro (h | h | h | h | h)
+    · exact ⟨i, h⟩
+    · exact ⟨j, h⟩
+    · exact ⟨k, h⟩
+    · exact ⟨s, h⟩
+    · exact ⟨t, h⟩
+  · rintro ⟨p, rfl⟩
+    rcases covers_positions i j k s t w.ab w.bc w.cd w.de w.ea
+      w.eb w.ac w.bd w.ce w.da p with h | h | h | h | h <;> simp [h]
+
+private def position : Vertex → Pos
+  | .core _ i => i
+  | .outside i _ => i
+
+private theorem core_ne (l : Line) {i j : Pos} (h : i ≠ j) :
+    Vertex.core l i ≠ .core l j := fun eq => h (congrArg position eq)
+
+/-- The marked cycle follows positions 0,1,2,3,4 on a single affine line. -/
+def marked (l : Line) : Cycle5 where
+  a := .core l 0
+  b := .core l 1
+  c := .core l 2
+  d := .core l 3
+  e := .core l 4
+  cycle := ⟨⟨rfl, by decide⟩, ⟨rfl, by decide⟩, ⟨rfl, by decide⟩,
+    ⟨rfl, by decide⟩, ⟨rfl, by decide⟩, core_ne l (by decide), core_ne l (by decide),
+    core_ne l (by decide), core_ne l (by decide), core_ne l (by decide)⟩
+
+theorem girth_five :
+    (∀ a b c : Vertex, Adj a b → Adj b c → Adj c a → False) ∧
+    (∀ a b c d : Vertex, ¬ AffinePentagons.Square Adj a b c d) ∧
+    ∃ a b c d e : Vertex, AffinePentagons.Pentagon Adj a b c d e :=
+  ⟨fun _ _ _ => no_triangle, fun _ _ _ _ => no_square,
+    ⟨_, _, _, _, _, (marked 0).cycle⟩⟩
+
+def VertexDisjoint (c d : Cycle5) : Prop := ∀ v, c.uses v → d.uses v → False
+
+def Anticomplete (c d : Cycle5) : Prop :=
+  ∀ u v, c.uses u → d.uses v → u ≠ v ∧ ¬ Adj u v
+
+private theorem owners_nodup (P : List Cycle5) (h : P.Pairwise VertexDisjoint) :
+    (P.map Cycle5.owner).Nodup := by
+  induction P with
+  | nil => exact .nil
+  | cons c cs ih =>
+    obtain ⟨apart, tail⟩ := List.pairwise_cons.mp h
+    apply List.nodup_cons.mpr
+    refine ⟨?_, ih tail⟩
+    intro mem
+    obtain ⟨d, hd, eq⟩ := List.mem_map.mp mem
+    have uc : c.uses (.core c.owner 0) := (cycle_support c _).mpr ⟨0, rfl⟩
+    have ud : d.uses (.core c.owner 0) := (cycle_support d _).mpr ⟨0, by rw [eq]⟩
+    exact apart d hd _ uc ud
+
+theorem disjoint_packing_le_nine (P : List Cycle5) (h : P.Pairwise VertexDisjoint) :
+    P.length ≤ 9 := by
+  have allLines : ∀ l : Line, l ∈ lines := by decide
+  have sub : P.map Cycle5.owner ⊆ lines := fun {l} _ => allLines l
+  have bound := (owners_nodup P h).length_le_of_subset sub
+  change P.length ≤ lines.length
+  simpa only [List.length_map] using bound
+
+private theorem marked_apart {l m : Line} (different : l ≠ m) :
+    Anticomplete (marked l) (marked m) := by
+  intro u v hu hv
+  obtain ⟨i, rfl⟩ := (cycle_support (marked l) u).mp hu
+  obtain ⟨j, rfl⟩ := (cycle_support (marked m) v).mp hv
+  exact ⟨fun eq => different (congrArg vertexLine eq), fun edge => different edge.1⟩
+
+/-- The marked family attains nine even for anticomplete packings.
+The upper bound already holds with vertex-disjointness alone. -/
+theorem packing_number_nine :
+    (∀ P : List Cycle5, P.Pairwise VertexDisjoint → P.length ≤ 9) ∧
+    (lines.map marked).Pairwise Anticomplete ∧ (lines.map marked).length = 9 := by
+  have distinct : lines.Pairwise (fun l m => l ≠ m) := by decide
+  exact ⟨disjoint_packing_le_nine, List.pairwise_map.mpr (distinct.imp (fun h => marked_apart h)),
+    by decide⟩
+
+#print axioms Erdos159Affine75Geometry.girth_five
+#print axioms Erdos159Affine75Geometry.pentagon_on_one_line
+#print axioms Erdos159Affine75Geometry.cycle_support
+#print axioms Erdos159Affine75Geometry.disjoint_packing_le_nine
+#print axioms Erdos159Affine75Geometry.packing_number_nine
+
+end Erdos159Affine75Geometry
