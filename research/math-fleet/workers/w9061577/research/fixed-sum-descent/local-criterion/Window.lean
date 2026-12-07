@@ -6,7 +6,7 @@ open W9061577.LocalCriterion W9061577.LocalAllModuli
 
 theorem flag_iff_root (j : ℕ) (hj : j≠0) :
     residueTest j=true ↔ ∃ z : ℤ, (j:ℤ) ∣ z^3-z-210768 := by
-  letI : NeZero j := ⟨hj⟩
+  let _ : NeZero j := ⟨hj⟩
   simp only [residueTest,List.any_eq_true,List.mem_range,beq_iff_eq]
   constructor
   · rintro ⟨z,_,hz⟩
