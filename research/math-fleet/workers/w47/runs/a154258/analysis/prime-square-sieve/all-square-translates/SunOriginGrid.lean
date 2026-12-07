@@ -11,6 +11,18 @@ def check (bound cols size : Nat) (offset : Nat → Nat) (indices : Array Nat) (
   let h := value i+(value j)^2
   decide (1<i → 1<j → (value i%2=1 ∨ value j%2=1) → h≤bound → k<size ∧ offset k=h)
 
+def checkUsing (fib : Nat → Nat) (bound cols size : Nat) (offset : Nat → Nat)
+    (indices : Array Nat) (i j : Nat) : Bool :=
+  let k := indices[i*cols+j]?.getD size
+  let h := fib i+(fib j)^2
+  decide (1<i → 1<j → (fib i%2=1 ∨ fib j%2=1) → h≤bound → k<size ∧ offset k=h)
+
+theorem from_lookup {fib : Nat → Nat} {bound cols size : Nat} {offset : Nat → Nat}
+    {indices : Array Nat} {i j : Nat} (vi : fib i=value i) (vj : fib j=value j)
+    (cert : checkUsing fib bound cols size offset indices i j=true) :
+    check bound cols size offset indices i j=true := by
+  simpa only [checkUsing,check,vi,vj] using cert
+
 /-- Every eligible pair of original Fibonacci indices has an entry in the common offset table. -/
 theorem origin (bound rows cols size : Nat) (offset : Nat → Nat) (indices : Array Nat)
     (rb : bound<value rows) (cb : bound<value cols*value cols)

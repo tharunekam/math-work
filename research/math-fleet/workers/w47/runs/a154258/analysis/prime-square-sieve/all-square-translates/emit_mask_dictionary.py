@@ -43,7 +43,16 @@ save(name,s);order.append(name)
 originrows=[]
 for i in range(r):
     name=f'SunAllMenuOrigin{i:02d}';originrows.append(name)
-    save(name,header([order[0]])+f'theorem origin_{i} : ∀ j : Fin {c}, OriginGrid.check 4000000 {c} {n} offset originIndex {i} j.val=true := by decide +kernel\n')
+    if i<22:
+        save(name,header([order[0]])+f'theorem origin_{i} : ∀ j : Fin {c}, OriginGrid.check 4000000 {c} {n} offset originIndex {i} j.val=true := by decide +kernel\n')
+    else:
+        save(name,header(['SunAllMenuFibonacci'])+f'''
+private theorem fast_{i} : ∀ j : Fin {c}, OriginGrid.checkUsing lookup 4000000 {c} {n}
+    offset originIndex {i} j.val=true := by decide +kernel
+theorem origin_{i} (j : Fin {c}) : OriginGrid.check 4000000 {c} {n} offset originIndex {i} j.val=true :=
+  OriginGrid.from_lookup (fibonacci_value {i} (by decide))
+    (fibonacci_value j.val (by have h:=j.isLt; omega)) (fast_{i} j)
+''')
 name='SunAllMenuOrigin';s=header(originrows)
 s+=f'''theorem origin_lookup (i j : Nat) (hi : 1<i) (hj : 1<j)
     (par : value i%2=1 ∨ value j%2=1) (low : value i+(value j)^2≤4000000) :
