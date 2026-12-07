@@ -62,3 +62,5 @@ if(typeof module!=='undefined' && require.main===module) {
   if(rest.length!==1)throw Error('expected target p q comma-separated-prefix');
   console.log(JSON.stringify(solve(rest[0].split(',').map(Number),[Number(p),Number(q)],Number(target))));
 }
+
+if (typeof module !== 'undefined') module.exports = {M, addValue, candidates, signedState, solve};
