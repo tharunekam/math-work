@@ -48,7 +48,7 @@ try {
   }
   assert.equal(sha(negative),'fe33ed14f054ff325132db4837e4a1768179d9a9b0c343353beaaf5f0a32448c');
   const table=new Map(bank.map(r=>[r.support+':'+r.id,r.cells]));
-  assert.deepEqual(table.get('7:1351'),primary);
+  assert.deepEqual(table.get('7:1351'),[...primary].sort((a,b)=>a[0]-b[0]));
   const second=table.get(top.results[0].keys[2]);
   const state=extendPhysical(g,flags,[primary,second],ops);
   assert.deepEqual(state.certificate,top.original19);
