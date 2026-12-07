@@ -27,17 +27,16 @@ theorem neighbours_use_every_colour {V : Type*} {k : ℕ} (G : SimpleGraph V)
       simpa [d,hx] using (show c x ≠ a from fun e => missing ⟨x,xy.symm,e⟩)
     · simpa [d,hx,hy] using off x y hx hy xy
 
-/-- Every non-four-colourable finite graph has an induced non-four-colourable
-support for which each one-vertex deletion has a four-colouring. Its four
-colour classes are all represented among the deleted vertex's neighbours. -/
-theorem exists_critical_remainder {V : Type*} [Fintype V] (G : SimpleGraph V)
-    (bad : ¬ G.Colorable 4) :
+/-- Choose a smallest induced support which cannot be coloured with a given
+positive finite palette. All colours then occur around each deleted vertex. -/
+theorem exists_critical_remainder_succ {V : Type*} [Fintype V] (G : SimpleGraph V) (k : ℕ)
+    (bad : ¬ G.Colorable (k + 1)) :
     ∃ s : Finset V, let H := G.induce (s : Set V)
-      (¬ H.Colorable 4) ∧ ∀ v : s, ∃ c : s → Fin 4,
+      (¬ H.Colorable (k + 1)) ∧ ∀ v : s, ∃ c : s → Fin (k + 1),
         (∀ x y, x ≠ v → y ≠ v → H.Adj x y → c x ≠ c y) ∧
-        (∀ a : Fin 4, ∃ y, H.Adj v y ∧ c y = a) ∧ 4 ≤ Nat.card (H.neighborSet v) := by
+        (∀ a : Fin (k + 1), ∃ y, H.Adj v y ∧ c y = a) ∧ (k + 1) ≤ Nat.card (H.neighborSet v) := by
   classical
-  let P (n : ℕ) := ∃ t : Finset V, t.card = n ∧ ¬ (G.induce (t : Set V)).Colorable 4
+  let P (n : ℕ) := ∃ t : Finset V, t.card = n ∧ ¬ (G.induce (t : Set V)).Colorable (k + 1)
   have start : ∃ n, P n := by
     refine ⟨_,Finset.univ,rfl,?_⟩
     rintro ⟨c⟩
@@ -46,7 +45,7 @@ theorem exists_critical_remainder {V : Type*} [Fintype V] (G : SimpleGraph V)
     exact ⟨SimpleGraph.Coloring.mk (fun x => c (lift x)) (fun {x y} he =>
       c.valid (show (G.induce ((Finset.univ : Finset V) : Set V)).Adj (lift x) (lift y) from he))⟩
   obtain ⟨s,size,hard⟩ := Nat.find_spec start
-  have small {t : Finset V} (less : t.card < s.card) : (G.induce (t : Set V)).Colorable 4 := by
+  have small {t : Finset V} (less : t.card < s.card) : (G.induce (t : Set V)).Colorable (k + 1) := by
     by_contra h
     exact Nat.find_min start (less.trans_eq size) ⟨t,rfl,h⟩
   let H := G.induce (s : Set V)
@@ -54,7 +53,7 @@ theorem exists_critical_remainder {V : Type*} [Fintype V] (G : SimpleGraph V)
   intro v
   let t := s.erase v.val
   obtain ⟨d⟩ := small (Finset.card_erase_lt_of_mem v.property)
-  let c (x : s) : Fin 4 := if hx : x.val ∈ t then d ⟨x.val,hx⟩ else 0
+  let c (x : s) : Fin (k + 1) := if hx : x.val ∈ t then d ⟨x.val,hx⟩ else 0
   have member (x : s) (ne : x ≠ v) : x.val ∈ t :=
     Finset.mem_erase.mpr ⟨fun eq => ne (Subtype.ext eq),x.property⟩
   have off (x y : s) (nx : x ≠ v) (ny : y ≠ v) (xy : H.Adj x y) : c x ≠ c y := by
@@ -69,9 +68,22 @@ theorem exists_critical_remainder {V : Type*} [Fintype V] (G : SimpleGraph V)
     obtain ⟨y,edge,colour⟩ := all a
     exact ⟨⟨y,edge⟩,colour⟩
   refine ⟨c,off,all,?_⟩
-  change 4 ≤ Nat.card (H.neighborSet v)
+  change (k + 1) ≤ Nat.card (H.neighborSet v)
   simpa only [Nat.card_fin] using Nat.card_le_card_of_surjective atNeighbour onto
+
+
+/-- Every non-four-colourable finite graph has an induced non-four-colourable
+support for which each one-vertex deletion has a four-colouring. Its four
+colour classes are all represented among the deleted vertex's neighbours. -/
+theorem exists_critical_remainder {V : Type*} [Fintype V] (G : SimpleGraph V)
+    (bad : ¬ G.Colorable 4) :
+    ∃ s : Finset V, let H := G.induce (s : Set V)
+      (¬ H.Colorable 4) ∧ ∀ v : s, ∃ c : s → Fin 4,
+        (∀ x y, x ≠ v → y ≠ v → H.Adj x y → c x ≠ c y) ∧
+        (∀ a : Fin 4, ∃ y, H.Adj v y ∧ c y = a) ∧ 4 ≤ Nat.card (H.neighborSet v) :=
+  exists_critical_remainder_succ G 3 bad
 
 end W868.CriticalRemainder
 
+#print axioms W868.CriticalRemainder.exists_critical_remainder_succ
 #print axioms W868.CriticalRemainder.exists_critical_remainder
