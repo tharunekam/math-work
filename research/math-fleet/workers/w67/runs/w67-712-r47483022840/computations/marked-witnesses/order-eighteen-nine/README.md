@@ -1,0 +1,7 @@
+# Nine destinations on seventeen and eighteen colours
+
+A centre whose ordinary link is independent on nine designated vertices forces at most 402 ordinary triples on seventeen colours and at most 483 on eighteen. In particular an E484 orientation on eighteen points cannot contain a row of size nine.
+
+Let the destinations be O and the other noncentre vertices R. Partition the ordinary triples away from the centre into four classes according to how many vertices lie in O. At the centre the possible pair classes are RR and OR. For a random uniform subset containing i destinations, j outsiders, and the centre exactly when c=1, each class coefficient in the expected edge count is its number of possible triples in the subset divided by its number in the full graph. The expectation is bounded above by the ordinary extremum if c=0 and by the marked extremum at (i+j+1,i) if c=1.
+
+For n=17, take subset specifications (0,7,0), (8,6,1), (8,7,1), (9,2,0), (9,7,0) with multipliers 1/60, 7/8, 3/8, 7/120, 13/120. All six edge variables acquire coefficient one. Their upper bounds, respectively 23, 269, 333, 102 and 335, give 3223/8. Integrality gives 402. For n=18 the ordinary deletion average with the marked caps gives (9·404+8·402+405)/15 = 2419/5, hence 483. The exact rational replayer checks both linear combinations. The upper bounds rely on the previously recorded finite ordinary catalogues and marked-eight bounds.
