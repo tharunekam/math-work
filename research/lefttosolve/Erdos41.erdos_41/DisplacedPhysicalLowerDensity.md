@@ -42,4 +42,8 @@ The scale bands have common logarithmic length 3·log(2662). The number complete
 
 The preimage of A under n↦t+qn satisfies the original multiset condition. Indeed, the transformed sum of an h-term multiset I is ht+q·sum(I), and the map on multisets is injective for q>0. The preimage's positive count through T is exactly the number of sites of A in the indicated progression. Its finite original B₃ window thus has the same constants, independent of t and q. The corresponding source is ProgressionWindowUpstream.lean at 77a976290dff387b6c7187bc08f03893769da9c5.
 
+## Relation to the physical mean bound
+
+The separate paper derivation in [PhysicalLogOccupationBound.md](PhysicalLogOccupationBound.md) bounds the moving logarithmic mean of the nonnegative normalized count by less than 0.86405. Markov's inequality there gives a logarithmic relative frequency of at least 1−0.86405·8001/8000, or more than 13.58%, below the threshold 8000/8001. The explicit disjoint intervals above instead use only the finite shifted grid. They also give an ordinary physical counting inequality at each finite N≥(3993m)³.
+
 The density assertions concern the frequency of a fixed bound strictly below one. The conjectured zero lower limit remains open.
