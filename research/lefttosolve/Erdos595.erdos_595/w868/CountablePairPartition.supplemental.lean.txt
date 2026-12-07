@@ -506,8 +506,12 @@ theorem uncountable_monochromatic {V : Type*} (large : ¬ Nonempty (V ↪ (ℕ �
       intro i hi
       exact Set.mem_iUnion.mpr ⟨c i y,hi,rfl⟩)
     exact pc.to_subtype
-  · push_neg at h
-    obtain ⟨y,n,hn⟩ := h
+  · obtain ⟨y,n,hn⟩ : ∃ y n, ¬ (fibre y n).Countable := by
+      by_contra no
+      apply h
+      intro y n
+      by_contra hn
+      exact no ⟨y,n,hn⟩
     refine ⟨n,fibre y n,hn,?_⟩
     intro i hi j hj ne
     rcases lt_or_gt_of_ne ne with ij | ji
