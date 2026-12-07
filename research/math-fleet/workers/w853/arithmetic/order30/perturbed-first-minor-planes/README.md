@@ -1,0 +1,5 @@
+# Order 30 marked-edge lower bounds
+
+For each stored positive off-diagonal reference profile, weight a permutation by its reference product divided by its permanent. Jensen's inequality applied to the ratio of the two products bounds the new log permanent below by the old log permanent plus the sum of mean lag occupancies times the log band ratios. Reflection and transposition give 225 distinct marked-edge orbits at order 30. The checker reconstructs all 29 numerators from those orbits. On a cylinder the smallest possible unrounded sum pairs the largest unassigned occupancy with the smallest unused label. Directed logarithms and rounding down then give the saved bounds in hundred-millionths.
+
+Run `node verify.cjs` to verify the orbit sums and the four directed cylinder bounds. `node verify.cjs --full-inputs` also rebuilds all four permanent and cofactor tables and independently computes the permanent and first minor by omitted-site transfer. The four distinct certified cylinders contain one 20! family and three 19! families. They lie inside four previously open pair sectors and do not close those entire sectors.
