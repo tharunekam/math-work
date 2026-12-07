@@ -99,13 +99,13 @@ theorem exact_clique (A : Matrix ι ι K) (k : ℕ) :
     · obtain ⟨M,hr,hc⟩ := attained (outsideCost A) k
       have lift : (attach (κ := κ) M 1).rank ≤ k+1 :=
         (CliqueSchurLift.pad_clique_rank_le (J := κ) M).trans (Nat.add_le_add_right hr 1)
-      exact (best_le _ _ _ lift).trans_eq ((cost_attach_one (κ := κ) A M).trans hc)
+      exact (best_le (extensionCost A) _ _ lift).trans_eq ((cost_attach_one (κ := κ) A M).trans hc)
     · obtain ⟨M,hr,hc⟩ := attained (outsideCost A) (k+1)
       have lift : (attach (κ := κ) M 0).rank ≤ k+1 :=
         (CliqueSchurLift.pad_zero_rank_le (J := κ) M).trans hr
       have cost := best_le (extensionCost A) _ _ lift
-      rw [cost_attach_zero, hc, Nat.add_comm] at cost
-      exact cost
+      rw [cost_attach_zero, hc] at cost
+      simpa only [Nat.add_comm (best (outsideCost A) (k+1)) (insidePairs κ).card] using cost
   · obtain ⟨M,hr,hc⟩ := attained (extensionCost (κ := κ) A) (k+1)
     exact ((candidate_bound A k M hr).1).trans_eq hc
 
