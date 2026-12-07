@@ -1,0 +1,80 @@
+{
+  "source": "a4c937577e7e82c95fb6293c2935190b0a8ceca7",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "cwd": "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/restored-original",
+  "modules": {
+    "FiniteIndexedViolation": {
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/finite-packing/FiniteIndexedViolation.lean",
+      "sourceSHA256": "8ad9671fd27807ca54c3393a08431e30bdb8a6c6e0e6ca92ad1003a4bbecaf8f",
+      "objectSHA256": "822cb57445dccb4dc35c87342807b6941d5344a036237ef78019e86518c29a90",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M550",
+        "-DwarningAsError=true",
+        "--setup=SignatureFiniteIndexedViolation.setup.json",
+        "SignatureFiniteIndexedViolation.lean"
+      ],
+      "setupSHA256": "b247770baf62084764415c42ea5b33e9752a0e9893af9913b1e7eaabc3e409ac",
+      "exit": 0,
+      "statementAudits": {
+        "Erdos41.FiniteIndexedDeadline.locate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "elaboratedTypesAndAxioms": "Erdos41.FiniteIndexedDeadline.locate : \u2200 (lo top : Nat) (bound : Nat \u2192 Nat),\n  (\u2200 (a : Nat \u2192 Nat),\n      (\u2200 (i j : Nat), lo < i \u2192 i \u2264 top \u2192 lo < j \u2192 j \u2264 top \u2192 a i = a j \u2192 i = j) \u2192\n        (Erdos41.ListTripleBridge.Unique fun x => \u2203 i, lo < i \u2227 i \u2264 top \u2227 a i = x) \u2192\n          \u2203 i, lo < i \u2227 i \u2264 top \u2227 bound i < a i) \u2192\n    \u2200 (values : Fin top \u2192 Nat),\n      (\u2200 (i j : Fin top), values i = values j \u2192 i = j) \u2192\n        (Erdos41.ListTripleBridge.Unique fun x => \u2203 i, values i = x) \u2192 \u2203 i, lo < \u2191i + 1 \u2227 bound (\u2191i + 1) < values i\n'Erdos41.FiniteIndexedDeadline.locate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "DisplacedPhysicalWindow": {
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/finite-packing/DisplacedPhysicalWindow.lean",
+      "sourceSHA256": "17bd738566aa9a75adf2791676ab7515f99bab8ce928427e9c63366e11fe420a",
+      "objectSHA256": "b293e4c912a9c70aede16a1481bb9f1aa11e5144f683abf570b59183cebf3a02",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M550",
+        "-DwarningAsError=true",
+        "--setup=SignatureDisplacedPhysicalWindow.setup.json",
+        "SignatureDisplacedPhysicalWindow.lean"
+      ],
+      "setupSHA256": "a77cf5771058b343a552a919712ec7ff4e83ff938e8c792928410f7eae4b768a",
+      "exit": 0,
+      "statementAudits": {
+        "Erdos41.DisplacedPhysicalWindow.headroom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos41.DisplacedPhysicalWindow.counting": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "elaboratedTypesAndAxioms": "Erdos41.DisplacedPhysicalWindow.headroom : \u2200 (a : Nat \u2192 Nat) (m : Nat),\n  64 * 17769884893 \u2264 m \u2192\n    (\u2200 (i j : Nat), m < i \u2192 i \u2264 3992 * m \u2192 m < j \u2192 j \u2264 3992 * m \u2192 a i = a j \u2192 i = j) \u2192\n      (Erdos41.ListTripleBridge.Unique fun x => \u2203 i, m < i \u2227 i \u2264 3992 * m \u2227 a i = x) \u2192\n        \u2203 j, m < j \u2227 j + m \u2264 3993 * m \u2227 (j + m) ^ 3 < a j\n'Erdos41.DisplacedPhysicalWindow.headroom' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.DisplacedPhysicalWindow.counting : \u2200 (a count : Nat \u2192 Nat) (m : Nat),\n  64 * 17769884893 \u2264 m \u2192\n    (\u2200 (i j : Nat), m < i \u2192 i \u2264 3992 * m \u2192 m < j \u2192 j \u2264 3992 * m \u2192 a i = a j \u2192 i = j) \u2192\n      (Erdos41.ListTripleBridge.Unique fun x => \u2203 i, m < i \u2227 i \u2264 3992 * m \u2227 a i = x) \u2192\n        (\u2200 (j T : Nat), m < j \u2192 j \u2264 3992 * m \u2192 T < a j \u2192 count T \u2264 j) \u2192\n          \u2203 j,\n            m < j \u2227\n              j + m \u2264 3993 * m \u2227\n                \u2200 (T : Nat), (j + m / 2) ^ 3 \u2264 T \u2192 T \u2264 (j + m) ^ 3 \u2192 (8001 * count T) ^ 3 < 8000 ^ 3 * T\n'Erdos41.DisplacedPhysicalWindow.counting' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "PhysicalFullWindows": {
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/finite-packing/PhysicalFullWindows.lean",
+      "sourceSHA256": "85214c6edc72da8ce2d652a7f1e29ad5dbbcf0cfe35b85b62be2595c17aca650",
+      "objectSHA256": "6ba50c3aed39f49b711ab07481de0d14fc222fa18e52ade11dff0d6be3498d23",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M550",
+        "-DwarningAsError=true",
+        "--setup=SignaturePhysicalFullWindows.setup.json",
+        "SignaturePhysicalFullWindows.lean"
+      ],
+      "setupSHA256": "7418e7af225afced47457f9579d92bc7d0e1b7a07c199caf7512dda217764425",
+      "exit": 0,
+      "statementAudits": {
+        "Erdos41.PhysicalFullWindows.equivalence": [
+          "propext"
+        ],
+        "Erdos41.PhysicalFullWindows.diagonal": []
+      },
+      "elaboratedTypesAndAxioms": "Erdos41.PhysicalFullWindows.equivalence : \u2200 (count : Nat \u2192 Nat),\n  (\u2200 (i j : Nat), i \u2264 j \u2192 count i \u2264 count j) \u2192\n    (Erdos41.PhysicalFullWindows.CofinalSmall count \u2194 Erdos41.PhysicalFullWindows.FinalWindows count)\n'Erdos41.PhysicalFullWindows.equivalence' depends on axioms: [propext]\nErdos41.PhysicalFullWindows.diagonal : \u2200 (count : Nat \u2192 Nat),\n  Erdos41.PhysicalFullWindows.FinalWindows count \u2192\n    \u2200 (k n : Nat), 0 < k \u2192 \u2203 N, n \u2264 N \u2227 \u2200 (p r T : Nat), p \u2264 k \u2192 r \u2264 k \u2192 T \u2264 N \u2192 N \u2264 r * T \u2192 p * count T ^ 3 < T\n'Erdos41.PhysicalFullWindows.diagonal' does not depend on any axioms\n"
+    }
+  }
+}
