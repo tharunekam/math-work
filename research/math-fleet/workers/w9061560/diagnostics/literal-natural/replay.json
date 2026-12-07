@@ -1,0 +1,107 @@
+{
+  "status": "COMPUTATIONAL_REPLAY_PASSED",
+  "lean_stock_status": "AWAITING_INDEPENDENT_KERNEL_CHECK",
+  "problem": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4",
+  "input_source": "33753315efe7e77fd6073f3c9560e8d6e47ea5b1",
+  "original_unfiltered": "85a307e248c8fa9296d0feef52ec28afa01b1990",
+  "source_git": "423c7185281a70fd00b424507ace0ac0568b1765",
+  "source_sha256": "498fbaead43f2ba485e86621de43719364d7c7cb9f30321e028be01bc5ca9df1",
+  "source_bytes": 510966,
+  "arithmetic_input_git": "40cc23a899683e6b3b58b94e8f77af071a6d33f4",
+  "arithmetic_input_sha256": "41ee7a142c893d4a9f9e2a466b0e2173178460520b6624014873070f11547c51",
+  "all_packets": 1110,
+  "counts": {
+    "outer": 631121,
+    "leaves": 632231,
+    "inner": 5333513,
+    "closed": 5965744,
+    "force": 19178751,
+    "real_red_calls": 25907918,
+    "blue_comparisons": 1397443,
+    "red_comparisons": 1397443
+  },
+  "original_red_calls": 287681265,
+  "selected_red_calls": 25907918,
+  "omitted_red_calls": 261773347,
+  "actual_branches": {
+    "passes": [
+      {
+        "case": 1,
+        "root_masks": 292,
+        "literal_tapes": 292,
+        "branch_positions": 2870,
+        "profile_joins": 2
+      },
+      {
+        "case": 2,
+        "root_masks": 291,
+        "literal_tapes": 291,
+        "branch_positions": 2893,
+        "profile_joins": 2
+      },
+      {
+        "case": 3,
+        "root_masks": 264,
+        "literal_tapes": 264,
+        "branch_positions": 2147,
+        "profile_joins": 7
+      },
+      {
+        "case": 4,
+        "root_masks": 263,
+        "literal_tapes": 263,
+        "branch_positions": 2342,
+        "profile_joins": 4
+      }
+    ],
+    "negatives": [
+      "Error: Decoded constraint pair differs at s0_0",
+      "Error: Literal proof tape or fuel differs at s0_0",
+      "Error: Original split tree or pair projection changed",
+      "Error: Forbidden proof construct or global options"
+    ]
+  },
+  "optional_filter_arithmetic": {
+    "orders": 15,
+    "positions": 218,
+    "starts": 1590,
+    "one_hot_spread": 218,
+    "single_mark_window_coefficients": 346620,
+    "one_missing_window_coefficients": 346620,
+    "threshold_and_full_red_tests": 6540
+  },
+  "pruned_unused_helper_names": [
+    "pow_dbl",
+    "testBit_lor'",
+    "testBit_land'",
+    "testBit_xor'",
+    "testBit_shl'",
+    "joinBits",
+    "join_lo",
+    "join_hi",
+    "force3",
+    "force3_sound",
+    "gatherAcc_fact",
+    "two15At_sub",
+    "gatherAcc_two15_sub",
+    "step",
+    "advance",
+    "step_sound",
+    "advance_sound"
+  ],
+  "scoped_options": {
+    "scoped_settings": 574,
+    "pairs": 551,
+    "singletons": 8,
+    "joins": 15,
+    "global_overrides": 0
+  },
+  "commands": "node build.cjs ../sparse-red/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean generated\nnode verify-terms.cjs ../direct-whole/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean generated/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean\nnode verify-window-arithmetic.cjs generated/arithmetic-input.lean\nnode full-replay.cjs generated/arithmetic-input.lean",
+  "real_gate": "The algebraic filter chooses which original force15 deductions to evaluate. The Lean soundness argument permits every Boolean selector. The original terminal goals, explicit binary decisions and all four exact propositions are preserved.",
+  "direct_stock_controls": [
+    47860488694,
+    47868318728
+  ],
+  "other_case_kernel": 47882650908,
+  "current_H3_accepted": 47801026547
+}
