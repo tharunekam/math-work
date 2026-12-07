@@ -44,7 +44,7 @@ def compress(records):
             x = x*2048 + literal
         assert len(weakening) < 16
         blocks.append(hex(16*x+len(weakening)))
-    words = [hex(sum(v << (16*j) for j,v in enumerate(dictionary[i:i+16]))) for i in range(0,len(dictionary),16)]
+    words = [hex(sum(v << (16*j) for j,v in enumerate(dictionary)))]
     lines = ["namespace Fleet107\n", "def parentDictionary : Array Nat := #[\n"+",\n".join(words)+"]\n"]
     names = []
     for i in range(0,len(blocks),48):
@@ -58,6 +58,19 @@ def compress(records):
 def strip_imports(path):
     return "".join(line for line in path.read_text().splitlines(keepends=True) if not line.startswith("import ")).lstrip()
 
+def core_source():
+    source = strip_imports(here/"Resolution.lean")
+    def section(start,end):
+        return source[source.index(start):source.index(end)]
+    return (source[:source.index("def readClause")]
+            +section("def Valid","theorem holds_read")
+            +section("structure Step","def next")
+            +section("def empty","theorem refute")+"end Fleet107\n")
+
+def numeric_source():
+    source=(here/"Numeric.lean.inc").read_text()
+    return source[:source.index("def replayNumerals")]+"end Fleet107\n"
+
 def main():
     records = decode_records(here.parent/"sat/h1-15-fixed-small.res.b64")
     assert len(records) == 5484
@@ -66,14 +79,14 @@ def main():
         "set_option maxRecDepth 131072 in\n"
         "set_option maxHeartbeats 0 in\n"
         "private theorem frontier_empty :\n"
-        "    Fleet107.readClause (Fleet107.replayNumerals Fleet107.parentDictionary Fleet107.base Fleet107.proofBlocks) 25141 = Fleet107.empty := by\n"
+        "    Fleet107.treeResult Fleet107.parentDictionary Fleet107.proofBlocks Fleet107.base 25141 = Fleet107.empty := by\n"
         "  decide +kernel\n\n"
         f"theorem OMA.solution : {target_type} := by\n"
         "  apply Fleet107.target_of_invalid_base\n"
         "  intro v\n"
-        "  exact Fleet107.unsat_of_numerals _ _ _ _ frontier_empty\n"
+        "  exact Fleet107.unsat_of_tree _ _ _ _ frontier_empty\n"
     )
-    parts = [(here/"Bridge.lean").read_text(),strip_imports(here/"Resolution.lean"),strip_imports(here/"Base.lean"),(here/"Numeric.lean.inc").read_text(),data,proof]
+    parts = [(here/"Bridge.lean").read_text(),core_source(),strip_imports(here/"Base.lean"),numeric_source(),(here/"Tree.lean.inc").read_text(),data,proof]
     out = here.parent/"proofs"/(target+".lean")
     out.parent.mkdir(exist_ok=True)
     full = "\n".join(parts)

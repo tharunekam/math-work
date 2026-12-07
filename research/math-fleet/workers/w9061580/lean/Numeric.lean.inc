@@ -1,8 +1,8 @@
 namespace Fleet107
 
-/-- Sixteen 16-bit clause indices are packed per table entry. -/
+/-- The table stores a 16-bit clause identifier at each position. -/
 def dictAt (d : Array Nat) (k : Nat) : Nat :=
-  (d[k / 16]?.getD 0 >>> (16 * (k % 16))) % 65536
+  (d[0]?.getD 0 >>> (16 * k)) % 65536
 
 /-- All four tags end in a bounded clause index and consume at least nine bits. -/
 def parentWord (d : Array Nat) (x : Nat) : Nat × Nat :=
