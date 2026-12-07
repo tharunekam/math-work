@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "7b23ed6ad93ca6bfa7a8b0fcea3af8afa29dc71cc9db877091d643157743a9e0",
+  "gitBlob": "de30bc92fef8e93ed376783186db15a9e3d5ece4",
+  "oleanSHA256": "a1f3f093250207773fda9277fbc0b878af239fcbb7a86a555e4a8003a5d85485",
+  "objectBytes": 14520,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "ProperPairShadow.olean",
+      "ProperPairShadow.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.ProperPairShadow.palette_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.33
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "ProperPairShadowAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.ProperPairShadow.palette_bound : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 (labels : List Nat),\n      labels.Nodup \u2192\n        \u2200 (palette : List Int) (l r z : Nat \u2192 Nat),\n          (\u2200 (p : Nat),\n              p \u2208 labels \u2192\n                l p + r p = p \u2227 P (l p) \u2227 P (r p) \u2227 P (z p) \u2227 z p \u2260 l p \u2227 z p \u2260 r p \u2227 \u2191p - \u2191(z p) \u2208 palette) \u2192\n            labels.length \u2264 palette.length\n'Erdos41.ProperPairShadow.palette_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.87
+  }
+}
