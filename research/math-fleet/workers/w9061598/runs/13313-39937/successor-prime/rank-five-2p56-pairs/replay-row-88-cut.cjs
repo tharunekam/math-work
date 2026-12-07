@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),"utf8"));
+const v=read("row-88-cut.json"),m=read("coverage.json"),row=read("../rank-five-sixteen-low.json").rankFiveSixteenCuts[88];
+let source=fs.readFileSync(path.join(__dirname,"../wide-fixed-rank-tail.cjs"),"utf8").split("module.exports")[0];
+const old="const rFloor=1n<<48n";assert.equal(source.split(old).length,2);source=source.replace(old,"const rFloor=1n<<50n");
+const model=Function(source+"\nreturn makeWideTail")()({rank:5,minRRoot:2**55});
+const T=8n*(1n<<55n)/5n,res=model.bound(row.row,T);
+assert.equal(String(T),v.lowPrimeStrictUpperBound);assert.equal(String(res.upper),v.maximalTail);
+assert.equal(row.lower,v.forcedDeficit);assert.ok(res.upper<BigInt(row.lower));
+assert.deepEqual(Object.fromEntries(Object.entries(res).map(([k,a])=>[k,String(a)])),v.upperParts);
+const required=m.ranges.filter(x=>x.j<64&&BigInt(x.j)*BigInt(x.low)-1n<T).map(x=>x.index);
+assert.deepEqual(required,v.necessarySegments);console.log("Row 88 requires q <",String(T),";",required.length,"prime-pair segments suffice.");
