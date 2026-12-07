@@ -1,0 +1,50 @@
+name: Check both directions on the same physical 21 versus 20 pair
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-joint-pairs.yml'
+      - 'research/math-fleet/workers/w382/census/opposed20/joint/*.hpp'
+      - 'research/math-fleet/workers/w382/census/opposed20/joint/*.cpp'
+      - 'research/math-fleet/workers/w382/census/opposed20/joint/*.py'
+permissions:
+  contents: read
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/opposed20
+            research/math-fleet/workers/w382/census/population21
+      - name: Reproduce three samples using direct physical-site checks
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w382/census
+          python3 "$base/opposed20/joint/run_join.py" "$base/population21" checked 1587 1588 738947 738948 3266609 3266610
+          python3 "$base/opposed20/joint/check_join_sample.py" "$base/population21" checked
+      - name: Reproduce every 21 versus 20 pair passing both directional tests
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w382/census
+          python3 "$base/opposed20/joint/run_join.py" "$base/population21" checked 0 65536 0 4194304
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path('research/math-fleet/workers/w382/census/opposed20')
+          full=json.loads((root/'checker/original-full.json').read_bytes())['values']
+          actual=json.loads(Path('checked/join-0-4194304.json').read_bytes())['values']
+          for key in ['physical_words','words_passing_separate_reverse_test','forward_pairs','pair_upper_after_separate_tests']:
+              assert actual[key]==full[key], key
+          with_actual_partners=json.loads(Path('checked/join-0-65536.json').read_bytes())['values']
+          assert with_actual_partners['jointly_compatible_pairs']==167486 and with_actual_partners['free_pairs']==0
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: joint-21-20-physical-pairs
+          path: checked/*.json
+          if-no-files-found: warn
