@@ -1,0 +1,7 @@
+# Reduced-denominator replay
+
+Run `node denominators.cjs > replay.json` and `cmp replay.json denominators.json` in this folder. A second mode, `node denominators.cjs extension`, covers 100,000,000 < q ≤ 1,000,000,000 on the smallest strip. The first run independently regenerates the list of all primitive six-distinct-root strips of height at most 500 by sorting equal differences of cubes. It assigns each denominator to its four smallest distinct prime factors congruent to 1 modulo 3. This is an exhaustive split of the denominators left by the four local patterns proved in checkpoint36.md.
+
+For p^e exactly dividing q, a coincident XY pair forces v_p(y−x)=3e+v_p(D) at p≠3. At 3 the right side decreases by one. If XY do not coincide, the numerator difference has valuation zero. Hence h=y−x is the forced divisor at the primes of q times a divisor of the part of D coprime to q. At least one split prime must contribute to h and at least three must lie outside that subset. The inequality h³<Dq³ follows from positivity. Finally 3(2x+h)²=4Dq³/h−h². Every positive pair is checked against the other cube gap. All square and cube decisions use arbitrary-precision integers. Counts reflect equal-prime assignments, so equivalent patterns are not used as additional witnesses.
+
+The ordinary finite computations are supplemental to the local arguments; this runner is not a Lean proof of the catalog target.

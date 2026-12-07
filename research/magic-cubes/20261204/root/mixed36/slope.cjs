@@ -138,3 +138,5 @@ if (typeof require !== "undefined" && require.main===module) {
   if(mode==="atlas"){const H=Number(input);const r=atlasBuckets(H,0,2003);const rows=r.strips.map(s=>s.split("\t").map(Number));rows.sort((a,b)=>{for(let i=0;i<6;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;});fs.writeFileSync(limitArg,rows.map(s=>s.join("\t")+"\n").join(""));console.log(JSON.stringify({height:H,pairs:r.pairs,triples:r.triples,strips:rows.length}));}
   else {const rows=fs.readFileSync(input,"utf8").trim().split(/\r?\n/).map(s=>s.trim().split(/\s+/).map(Number));console.log(JSON.stringify(rows.map(s=>searchStrip(s,mode,limitArg===undefined?null:Number(limitArg))),null,2));}
 }
+
+module.exports={gcdNumber,gcdBig,rootFloor,positiveDivisors,modularScreen,exactSlope,searchStrip};
