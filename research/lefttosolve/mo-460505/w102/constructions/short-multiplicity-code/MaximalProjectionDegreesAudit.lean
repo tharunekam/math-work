@@ -1,0 +1,8 @@
+import MaximalProjectionDegrees
+#print axioms MaximalProjectionDegrees.plane_disjoint_count
+#print axioms MaximalProjectionDegrees.plane_disjoint_multiple_three
+#print axioms MaximalProjectionDegrees.plane_weight_bound_and_endpoint
+#print axioms MaximalProjectionDegrees.triple_tangent_weight_bound
+#print axioms MaximalProjectionDegrees.global_weight_square_identity
+#print axioms MaximalProjectionDegrees.triple_line_deficit
+#print axioms MaximalProjectionDegrees.shared_line_and_square_bounds
