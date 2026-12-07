@@ -40,41 +40,52 @@ theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
   classical
   have := prob
   let C := family g s μ prob haar
-  let o : Fin 1 → Site (latticeSize N p) := 0
-  have hm (x : Fin 1 → Site (latticeSize N p)) :
-      C.finiteMoment N p (fun _ => originProbe g) x =
-        if x 0 = 0 then (N : ℂ)*((scale N).val : ℂ)^4 else 0 := by
+  let v : Fin 1 → C.Token := fun _ => originProbe g
+  let A := Site (C.period p * C.denominator N)
+  let o : Fin 1 → A := 0
+  let z : ℂ := (scale N).val
+  let B : ℂ := (N : ℂ)*z^4
+  have hm (x : Fin 1 → A) : C.finiteMoment N p v x = if x 0 = 0 then B else 0 := by
     have := WilsonNormalization.law_probability (l := latticeSize N p) (C.beta N p) μ
     simp only [WilsonFamily.finiteMoment,Fin.prod_univ_one]
     change (∫ _U : Configuration g (latticeSize N p),
-      (if x 0=0 then (N : ℂ)*((scale N).val : ℂ)^4 else 0) ∂wilsonLaw g _ (C.beta N p) μ) = _
+      (if x 0=0 then B else 0) ∂wilsonLaw g _ (C.beta N p) μ) = _
     simp
-  have place0 : C.place N p (0 : Site (latticeSize N p)) = 0 := by
-    ext a
-    simp [WilsonFamily.place]
-  have pts0 : (WithLp.toLp 2 fun i : Fin 1 => C.place N p (o i)) = (0 : Points 1) := by
-    ext i
-    change C.place N p 0 = 0
-    exact place0
-  change C.smear N p (fun _ => originProbe g) t = _
-  unfold WilsonFamily.smear
-  rw [Finset.sum_eq_single o]
-  · rw [hm,pts0,ht,one_mul,if_pos (by rfl)]
-    let z : ℂ := (scale N).val
-    have nz : z ≠ 0 := by exact_mod_cast (scale N).property.ne'
-    have hmesh : (C.mesh N : ℂ) = z⁻¹ := by simp [WilsonFamily.mesh,C,family,z]
-    rw [hmesh]
-    change (z⁻¹)^4 * ((N : ℂ)*z^4) = N
-    field_simp
-  · intro y _ h
+  have place0 : C.place N p 0 = 0 := by
+    apply PiLp.ext
+    intro a
+    simp [WilsonFamily.place,ZMod.valMinAbs_zero]
+  let points := fun x : Fin 1 → A => WithLp.toLp 2 fun i : Fin 1 => C.place N p (x i)
+  have pts0 : points o = (0 : Points 1) := PiLp.ext (fun _ => place0)
+  let sample := fun x : Fin 1 → A => t (points x) * (if x 0 = 0 then B else 0)
+  have atOrigin : sample o = B := by
+    change t (points o) * (if o 0 = 0 then B else 0) = B
+    rw [pts0,ht,if_pos rfl,one_mul]
+  have vanish (y : Fin 1 → A) (h : y ≠ o) : sample y = 0 := by
     have ny : y 0 ≠ 0 := by
       intro he
       apply h
       funext i
-      have : i = 0 := Subsingleton.elim _ _
-      simpa only [this] using he
-    simp only [hm,if_neg ny,mul_zero]
-  · simp
+      obtain rfl : i = 0 := Subsingleton.elim _ _
+      exact he
+    change t (points y) * (if y 0 = 0 then B else 0) = 0
+    rw [if_neg ny,mul_zero]
+  have total : ∑ x : Fin 1 → A, sample x = B := by
+    rw [Finset.sum_eq_single o (fun y _ hy => vanish y hy) (by simp),atOrigin]
+  have value : C.smear N p v t = (C.mesh N : ℂ)^4 * ∑ x : Fin 1 → A, sample x := by
+    unfold WilsonFamily.smear
+    simp only [Nat.mul_one]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro x _
+    exact congrArg (fun a : ℂ => t (points x) * a) (hm x)
+  change C.smear N p v t = (N : ℂ)
+  rw [value,total]
+  have nz : z ≠ 0 := by exact_mod_cast (scale N).property.ne'
+  have hmesh : (C.mesh N : ℂ) = z⁻¹ := by simp [WilsonFamily.mesh,C,family,z]
+  rw [hmesh]
+  change (z⁻¹)^4 * ((N : ℂ)*z^4) = N
+  field_simp
 
 theorem unrestricted_not_converges (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
     (prob : IsProbabilityMeasure μ) (haar : μ.IsHaarMeasure) (order : ℕ → ℕ)
