@@ -5,7 +5,10 @@ import re
 import math
 
 here=Path(__file__).resolve().parent
-source=(here.parent/"full-lifted/Isolated.lean").read_text()
+source_path=here.parent/'full-lifted/Isolated.lean'
+if not source_path.exists():
+    [source_path]=(here.parents[2]/'compact-release/isolated-ranked/proofs').glob('*.lean')
+source=source_path.read_text()
 assert hashlib.sha256(source.encode()).hexdigest()=="5f3dc0034212049690fc77bd1260ac30e35c9ddeb4c794a9bb46e3964567e05f"
 fs=list(map(int,re.findall(r"private def factors : Array ℕ := #\[([\d,]+)\]",source)[-1].split(",")))
 def unpack(n):

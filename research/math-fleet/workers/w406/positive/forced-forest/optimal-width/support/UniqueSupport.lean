@@ -6,6 +6,7 @@ namespace MathFleet.W406.UniqueSupport
 def Window (n t : Nat) : Prop := 15*t ≤ 16*n ∧ 32*n ≤ 33*t
 
 theorem original43 : Window (2^24) (6*3^2*(13*19*31*43)) := by
+  unfold Window
   decide +kernel
 
 /-- In the registered successor, the common factor is the three-power times the

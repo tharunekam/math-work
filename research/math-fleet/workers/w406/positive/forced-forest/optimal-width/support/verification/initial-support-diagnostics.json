@@ -1,0 +1,19 @@
+{
+  "source_sha256": "291b0312892f829f4d87166d05a81ad740502d9b91b99737d39f1abaad0ae4ac",
+  "source_bytes": 3016,
+  "command": [
+    "/workspace/scratch/6a9c5f33a3f9/native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+    "-j",
+    "1",
+    "-M",
+    "1250",
+    "-DwarningAsError=true",
+    "/workspace/scratch/6a9c5f33a3f9/w406-native/intake-r3/support-uniqueness/UniqueSupport.lean"
+  ],
+  "wall_seconds": 628.3616229869986,
+  "user_seconds": 3.62769,
+  "max_rss_kib": 337512,
+  "exit": 1,
+  "timed_out": false,
+  "stdout": "/workspace/scratch/6a9c5f33a3f9/w406-native/intake-r3/support-uniqueness/UniqueSupport.lean:9:2: error: failed to synthesize\n  Decidable (Window (2 ^ 24) (6 * 3 ^ 2 * (13 * 19 * 31 * 43)))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/workspace/scratch/6a9c5f33a3f9/w406-native/intake-r3/support-uniqueness/UniqueSupport.lean:17:4: error: Tactic `apply` failed: could not unify the conclusion of `Nat.le_of_mul_le_mul_right`\n  factor \u2264 ?m.40\nwith the goal\n  15 * newT \u2264 16 * newN\n\nNote: The full type of `Nat.le_of_mul_le_mul_right` is\n  factor * ?m.41 \u2264 ?m.40 * ?m.41 \u2192 0 < ?m.41 \u2192 factor \u2264 ?m.40\n\ncase left\nn t p newN newT factor : Nat\nw : Window n t\nopenNode : n < t\nlarge : 47 \u2264 p\npos : 0 < factor\nnum : newN * factor = n * (p + 1)\nden : newT * factor = t * p\n\u22a2 15 * newT \u2264 16 * newN\n/workspace/scratch/6a9c5f33a3f9/w406-native/intake-r3/support-uniqueness/UniqueSupport.lean:24:4: error: Tactic `apply` failed: could not unify the conclusion of `Nat.le_of_mul_le_mul_right`\n  factor \u2264 ?m.44\nwith the goal\n  32 * newN \u2264 33 * newT\n\nNote: The full type of `Nat.le_of_mul_le_mul_right` is\n  factor * ?m.45 \u2264 ?m.44 * ?m.45 \u2192 0 < ?m.45 \u2192 factor \u2264 ?m.44\n\ncase right\nn t p newN newT factor : Nat\nw : Window n t\nopenNode : n < t\nlarge : 47 \u2264 p\npos : 0 < factor\nnum : newN * factor = n * (p + 1)\nden : newT * factor = t * p\n\u22a2 32 * newN \u2264 33 * newT\n'MathFleet.W406.UniqueSupport.original43' depends on axioms: [sorryAx]\n'MathFleet.W406.UniqueSupport.edge' depends on axioms: [sorryAx]\n'MathFleet.W406.UniqueSupport.support_determines_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
