@@ -9,9 +9,9 @@ function prime(p) {
   for(let t=2;t*t<=p;t++)if(p%t===0)return false;
   return true;
 }
-function projective(u,v,p) {
+function projective(u,v,p,target=N) {
   if(!prime(p)||p<5||p>499)throw Error("prime must be between 5 and 499");
-  const P=BigInt(p),a=Number((u**3n+v**3n)%P),b=Number((u+v)%P),n=Number(N%P);
+  const P=BigInt(p),a=Number((u**3n+v**3n)%P),b=Number((u+v)%P),n=Number((target%P+P)%P);
   let points=0,flexes=0;
   function check(x,y,z) {
     const F=a*x**3-y**3-b*x*z*z+y*z*z-n*z**3;
@@ -86,7 +86,7 @@ function oriented(u,v,N,generators,cap=199,checker=false){
   const proj=ratioMap(u,v,N,Q.map(BigInt));if(red(proj.U)!==0)throw Error('local point off cubic');
   const den=red(proj.d);const s=!den?O:(red(proj.theta)*iv[den]**2%p)*p+red(proj.J)*iv[den]**3%p;
   if(!on(s))throw Error('oriented local class off curve');
-  if(checker){const f=projective(u,v,p);if((f.flexes>0)!==triple.has(s))throw Error('oriented class contradicts independent flex census');}
+  if(checker){const f=projective(u,v,p,N);if((f.flexes>0)!==triple.has(s))throw Error('oriented class contradicts independent flex census');}
   const G=generators.map(({x,y})=>{
    const X=x.map(BigInt),Y=y.map(BigInt);
    if(!red(X[1]))return O;
@@ -99,6 +99,18 @@ function oriented(u,v,N,generators,cap=199,checker=false){
  }
  return {u:String(u),v:String(v),N:String(N),cap,tested,classes,trace};
 }
-const inrows=JSON.parse(readFileSync(process.argv[2]||new URL("oriented-input.json",import.meta.url),"utf8"));
-const out=inrows.map(r=>oriented(BigInt(r.u),BigInt(r.v),BigInt(r.N??210768),r.generators,r.cap??199,true));
-console.log(JSON.stringify(out,null,2));
+if(process.argv[2]==="--controls"){
+  const rows=JSON.parse(readFileSync(new URL("rational-controls.json",import.meta.url),"utf8"));
+  for(const row of rows){
+    const u=BigInt(row.u),v=BigInt(row.v),A=u**3n+v**3n;
+    const {U,theta,J,d}=ratioMap(u,v,210768n,row.P.map(BigInt));
+    if(U!==0n||!d)throw Error("invalid rational source or missing affine point");
+    const [xn,xd]=row.x.map(BigInt),[yn,yd]=row.y.map(BigInt);
+    if(theta*xd!==xn*d*d||(J-9n*A*210768n*d**3n/2n)*yd!==yn*d**3n)throw Error("rational image mismatch");
+  }
+  console.log("exact rational controls: "+rows.length);
+}else{
+  const inrows=JSON.parse(readFileSync(process.argv[2]||new URL("oriented-input.json",import.meta.url),"utf8"));
+  const out=inrows.map(r=>oriented(BigInt(r.u),BigInt(r.v),BigInt(r.N??210768),r.generators,r.cap??199,true));
+  console.log(JSON.stringify(out,null,2));
+}
