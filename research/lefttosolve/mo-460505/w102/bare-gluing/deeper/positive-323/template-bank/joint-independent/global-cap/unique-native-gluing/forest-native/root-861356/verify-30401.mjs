@@ -1,0 +1,41 @@
+// Run from a checkout of W102 with all the pinned predecessor objects.
+// This verifier constructs the physical incidence graph directly. It does not
+// run the producer's disjoint-set implementation or consume its final flags.
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {inflateSync} from 'node:zlib';
+function read(sha,path){return JSON.parse(execFileSync('git',['show',sha+':'+path],{maxBuffer:8*1024*1024}));}
+function hash(bytes){return createHash('sha256').update(bytes).digest('hex');}
+function check(condition,message){if(!condition)throw Error(message);}
+function inflate(text,n){const b=Uint8Array.from(inflateSync(Buffer.from(text,'base64')));check(b.length===n,'uncompressed size');return b;}
+function unpack(s){let total=0,shift=1,step=0,out=[];for(let b of Buffer.from(s,'base64')){step+=(b&127)*shift;if(b<128){total+=step;out.push(total);step=0;shift=1;}else shift*=128;}check(shift===1,'incomplete ULEB');return out;}
+function nativeLedger(inf,j){const b=inf(j.grouped_zlib_base64,j.grouped_bytes),d=new DataView(b.buffer);let p=0;const u=()=>b[p++],h=()=>{let v=d.getUint16(p,true);p+=2;return v;},w=()=>{let v=d.getUint32(p,true);p+=4;return v;};let neg=new Uint16Array(2187);for(let i=1;i<2187;i++)neg[i]=(3-i%3)%3+3*neg[i/3|0];let groups=[];for(let s=0;s<36;s++){if(u()!==s)throw Error('support');let ng=h(),rows=[];for(let k=0;k<ng;k++){let axes=Array.from({length:13},h),nr=h();for(let i=0;i<nr;i++){let id=h(),v=[0,...Array.from({length:3},()=>{let x=u();return (x&16?neg[axes[x&15]]:axes[x&15]);})],mask=w();let signs=axes.map((a,i)=>[a,v[(mask>>>(2*i))&3]]);let cells=[];for(let t of v.slice(1)){let a=Math.min(...signs.filter(q=>q[1]===t).map(q=>q[0]));cells.push(a*2187+t);}for(let [a,t] of signs)if(!t)cells.push(2187*a);if(cells.length!==7)throw Error('row width');rows.push({s,id,signs,cells});}}rows.sort((a,b)=>a.id-b.id);if(rows.length!==j.support_counts[s])throw Error('wrong population');groups.push(rows);}if(p!==b.length)throw Error('input suffix');return groups;}
+
+
+
+function independentGraph(g,flags,receipts,rootRow){const N=2187,coords=Array.from({length:N},(_,x)=>Array.from({length:7},(_,j)=>Math.floor(x/3**j)%3)),nt=coords.map(a=>a.reduce((u,v,i)=>u+3**i*((3-v)%3),0)),add=new Uint16Array(N*N);for(let x=0;x<N;x++)for(let y=0;y<N;y++){let s=0;for(let i=0,p=1;i<7;i++,p*=3)s+=p*((coords[x][i]+coords[y][i])%3);add[x*N+y]=s;}const plus=(x,y)=>add[x*N+y],rep=d=>Math.min(d,nt[d]);function key(x,y,z){let t=plus(plus(x,y),z);return N*Math.min(rep(plus(x,nt[y])),rep(plus(x,nt[z])),rep(plus(y,nt[z])))+t;}
+ let table=new Map([[1,0]]);for(let mark of g){let base=mark[0].cells.filter(x=>mark.every(r=>r.cells.includes(x)));if(base.length!==1)throw Error('original');for(let [d,t]of mark[0].signs)if(t===base[0]%N)table.set(d,t);}if(table.size!==109)throw Error('original reconstruction');let row=g[7].find(r=>r.id===rootRow);for(let [d,t] of row.signs){if(table.has(d)&&table.get(d)!==t)throw Error('signed table');table.set(d,t);}let byMark=new Map;for(let a of receipts){let j=a[1];if(!byMark.has(j))byMark.set(j,[]);byMark.get(j).push(a);}
+ let pos=0,ext=0,verified=0;for(let [f,rs]of byMark){let raw=flags.slice(N*f,N*f+N),initial=raw.slice(),queue=[],adj=Array.from({length:N},()=>[]);for(let a=0;a<N;a++)if(raw[a])queue.push(a);function learn(x,s){if(raw[x]&&raw[x]!==s)throw Error('sign collision on replay');if(!raw[x]){raw[x]=s;queue.push(x);}}
+ for(let i=0;i<queue.length;i++){let p=queue[i],s=raw[p];for(let c of adj[p])learn(c,s);if(s!==1)continue;for(let [d,t] of table){for(let v of [d,nt[d]]){let a=plus(p,v),b=plus(t,nt[plus(p,a)]);if(a===p||b===p||a===b)throw Error('degenerate known physical law');adj[a].push(b);adj[b].push(a);if(raw[a])learn(b,raw[a]);if(raw[b])learn(a,raw[b]);}}}
+ for(let [k,mark,x,y,z]of rs){if(raw[x]!==1||raw[y]!==1||raw[z]!==2||key(x,y,z)!==k)throw Error('failed literal '+k+' on '+f);pos+=Number(initial[x]!==1)+Number(initial[y]!==1);ext+=Number(initial[z]!==2);verified++;}}
+ return{fixed_host:rootRow,used_fragments:byMark.size,physically_replayed:verified,positive_endpoints_requiring_conditional_propagation:pos,exterior_endpoints_requiring_conditional_propagation:ext};}
+const D="research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native",P="research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323";
+const ledger=read('29404cd6ed5e1e34980068ddb9c6af26f12ac82e',D+'/native-59984-physical.json');
+const signed=nativeLedger(inflate,ledger);
+const dead=read('ccd7b49f4d78f60e9d5cfccf34991914269bb360',D+'/native-59959-horn.json');
+const kap=read('cd89ef6216ab598dcabeb298ff5f6ba5c3f89822',D+'/carrier-655-634/absolute-654453.json');
+const omitted=new Set([...dead.rows.map(x=>x.native),[19,2815],[19,4225],...kap.deaths.map(x=>x.slice(0,2))].map(([s,i])=>8192*s+i));
+const g=signed.map(G=>G.filter(r=>!omitted.has(r.s*8192+r.id)));
+check(g.flat().length===59921,'native coverage');
+check(JSON.stringify(g.flat().filter(r=>r.cells.includes(861356)).map(r=>[r.s,r.id]))==='[[7,1351],[7,1352],[7,2971]]','all three donors');
+check(g[7].filter(r=>r.id===1351)[0].cells.includes(2836572),'first donor forces D1297=33');
+const src=read('e7609ceb943e6a0dd09dfa852ed470f15b2de339',"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/fourth/pair19-24/next-required/singleton-closure-1660/conditional-only-versus-654441.json");
+check(hash(Buffer.from(src.conditional_only_companions,'base64'))==='9f42c3b881272eb83afe002512b68d963365f80058a7161b1bbeb59323f4db35','D33 source bytes');
+const d33=new Set(unpack(src.conditional_only_companions));check(d33.size===322587,'D33 cardinality');
+const flags=new Uint8Array(3481*2187);
+for(const start of [0,1150,2300,3450]){const f=read('fa5b33f83da7cd8250a84dfb9d9b076b8d3c960b',P+'/short-domain/bare-physical-flags-'+start+'.json');const b=inflate(f.flags_zlib_base64,f.planes*2187);check(hash(b)===f.sha256,'original spatial flags');flags.set(b,start*2187);}
+check(hash(flags)==='ddfde96174fd844060fd17ecaf6ca6568b9792c161be92d8a304ef8cc99071c0','full bare incidence archive');
+const shards=[{"first":0,"past":10000,"file":"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-861356/physical-00000.json","commit":"ec0d7712c5eaba672521fb99b6fb485f875990a9","raw_sha256":"edbacd730aa2c098b6bf64a14908f013dcd6cb5f5985dd5605a416c0ab2edadf"},{"first":10000,"past":20000,"file":"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-861356/physical-10000.json","commit":"4955bf3471b41721295d9448bae80340fbe7cb67","raw_sha256":"88c8aee0b1bbd23ac2fb9fc914725a0dfbe406ce9ef581ae75ed133bfcff4112"},{"first":20000,"past":30000,"file":"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-861356/physical-20000.json","commit":"b7f898a1f31e2ee16a6a276f40b0064e0c3a8581","raw_sha256":"e8f4e43e781679aef1f0e4bb32882809d2c060791ce126743a4b5e90ced58364"},{"first":30000,"past":30401,"file":"research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-861356/physical-30000.json","commit":"2ed1bdd5fc9073a7e1fc145a672dec50bca5ce25","raw_sha256":"e14e4f1095b1bdc3073c0fd70aaec0de1508b9d8a87ded6f2974abb030030dd7"}], A=[],B=[], seen=new Set;
+for(let item of shards){const j=read(item.commit,item.file),b=Buffer.from(j.raw_base64,'base64');check(hash(b)===item.raw_sha256 && A.length===item.first,'witness piece');for(let off=0;off<b.length;off+=20){const k=b.readUInt32LE(off);check(d33.has(k)&&!seen.has(k),'first donor and distinctness');seen.add(k);const val=Array.from({length:8},(_,i)=>b.readUInt16LE(off+4+2*i));A.push([k,...val.slice(0,4)]);B.push([k,...val.slice(4)]);}check(A.length===item.past,'physical record count');}
+check(seen.size===30401,'companions');
+console.log(JSON.stringify([independentGraph(g,flags,A,1352),independentGraph(g,flags,B,2971)]));
