@@ -1,0 +1,157 @@
+{
+  "scope": "R2.H1 chart-to-cone tangent lower bound for every nonzero representative. Independent of the 81-module R2.H2 assembly.",
+  "source": {
+    "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863LiftTangent.lean",
+    "module": "W863LiftTangent",
+    "git_blob": "1f3dc0a7f11750c00a73e9eba424f3cebf823ddf",
+    "sha256": "88f4e0dcd64ad2f0dbe421150c7659f5c253502db9322a71fefba64504d8f497",
+    "bytes": 9161
+  },
+  "previous_draft": {
+    "git_blob": "3e456a9a43a73bd8cdcbf8fdca0393e1e5233a66",
+    "sha256": "e4b9a946a15e8d74d52c65ff633483400387e8538be24bd6f3a9f67bd792d16a",
+    "bytes": 7662,
+    "change": "Added scale_lift and exists_plane_at. Kept exists_plane as a corollary."
+  },
+  "pins": {
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_version": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "worker_public_snapshot": "f02f544a54f9310c5e9e3b0ac51d4e5f340606de",
+    "worker_isolated_snapshot": "3fb41e98cce8c562c97c99112c3c39e8bf8a7cac",
+    "stock_registration_snapshot": "0281fef4f7e05d7174d6a5e12872b1117cc1d402"
+  },
+  "direct_imports": [
+    {
+      "module": "W863SmoothChartLift",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SmoothChartLift.lean",
+      "git_blob": "c0d81ed65b5b40cbc1320a045113832b4c1ef98f",
+      "sha256": "acbdd7c69bd50c8f5fb538f5db9591e4a5d722af7162d2d0c82856962bbbac46",
+      "bytes": 5971
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "path": "Mathlib/LinearAlgebra/Dimension/Constructions.lean",
+      "git_blob": "b3f30440e9fa016ac167564f92d2ea54ec34fe5f",
+      "sha256": "039f43b60c6dc3dec90e085beb9ee9dfe46da0d2a4d83f730ee274f337f29548",
+      "bytes": 25316
+    },
+    {
+      "module": "Mathlib.RingTheory.Nullstellensatz",
+      "path": "Mathlib/RingTheory/Nullstellensatz.lean",
+      "git_blob": "34fd73c572fca651af77fbfdc6ff369d3870d0ad",
+      "sha256": "4cff1e3d1983296280326087593b18b6a055088727c9b5e768291a0459f24ee1",
+      "bytes": 7932
+    }
+  ],
+  "smoothChartLift_direct_imports": [
+    "OMAReductions.R_wp_hodge_conjecture_R1",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+    "Mathlib.Analysis.Normed.Module.ContinuousInverse",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.RealDeriv"
+  ],
+  "upstream_bindings": [
+    {
+      "module": "OMAReductions.R_wp_hodge_conjecture_R1",
+      "path": "reductions/wp-hodge-conjecture.R1.lean",
+      "imports": [
+        "OMAStatements.S_wp_hodge_conjecture",
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.MeasureTheory.Function.Jacobian",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Complex",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+        "Mathlib.Tactic"
+      ],
+      "git_blob": "cb32d038145b3bdac3941eebfd41887b6c2a8c2d",
+      "sha256": "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f",
+      "bytes": 25668
+    },
+    {
+      "module": "OMAStatements.S_wp_hodge_conjecture",
+      "path": "statements/wp-hodge-conjecture.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.DifferentialForm.Basic",
+        "Mathlib.Analysis.Calculus.ContDiff.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.RingTheory.MvPolynomial.Homogeneous"
+      ],
+      "git_blob": "3a83d9fa72d8630839eee225f00391912cac7dac",
+      "sha256": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+      "bytes": 8428
+    }
+  ],
+  "proposed_manifest_row": {
+    "module": "W863LiftTangent",
+    "audit": [
+      "W863LiftTangent.Coord",
+      "W863LiftTangent.coneIdeal",
+      "W863LiftTangent.coneTangent",
+      "W863LiftTangent.projector_radial",
+      "W863LiftTangent.chartPlane",
+      "W863LiftTangent.chartPlane_apply",
+      "W863LiftTangent.chartPlane_injective",
+      "W863LiftTangent.chartPlane_le",
+      "W863LiftTangent.scale_lift",
+      "W863LiftTangent.exists_plane_at",
+      "W863LiftTangent.exists_plane",
+      "W863LiftTangent.squared_equation"
+    ]
+  },
+  "public_axiom_audit_trailer": "#print axioms W863LiftTangent.Coord\n#print axioms W863LiftTangent.coneIdeal\n#print axioms W863LiftTangent.coneTangent\n#print axioms W863LiftTangent.projector_radial\n#print axioms W863LiftTangent.chartPlane\n#print axioms W863LiftTangent.chartPlane_apply\n#print axioms W863LiftTangent.chartPlane_injective\n#print axioms W863LiftTangent.chartPlane_le\n#print axioms W863LiftTangent.scale_lift\n#print axioms W863LiftTangent.exists_plane_at\n#print axioms W863LiftTangent.exists_plane\n#print axioms W863LiftTangent.squared_equation\n",
+  "pinned_api": [
+    {
+      "declaration": "theorem HasFDerivAt.congr_of_eventuallyEq",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Congr.lean",
+      "line": 174,
+      "git_blob": "fa50ff49921b4ef098c0bd002b539889fa104963"
+    },
+    {
+      "declaration": "theorem HasFDerivAt.comp",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Comp.lean",
+      "line": 105,
+      "git_blob": "b569401f8f2ceb72d072d6b088af2630a164d1ed"
+    },
+    {
+      "declaration": "theorem DifferentiableOn.const_smul",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+      "line": 82,
+      "git_blob": "3b517d59265c11d07a2678dea4fb3bb4447919c6"
+    },
+    {
+      "declaration": "theorem fderiv_fun_mul",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Mul.lean",
+      "line": 261,
+      "git_blob": "78915282e98b0d897bef526fc8b00b7faf097653"
+    },
+    {
+      "declaration": "theorem LinearMap.finrank_range_of_inj",
+      "path": "Mathlib/LinearAlgebra/Dimension/Finrank.lean",
+      "line": 128,
+      "git_blob": "9d3c800da753634e2b5913731996053678b8e879"
+    },
+    {
+      "declaration": "def vanishingIdeal",
+      "path": "Mathlib/RingTheory/Nullstellensatz.lean",
+      "line": 62,
+      "git_blob": "34fd73c572fca651af77fbfdc6ff369d3870d0ad"
+    },
+    {
+      "declaration": "theorem induction_on",
+      "path": "Mathlib/Algebra/MvPolynomial/Basic.lean",
+      "line": 386,
+      "git_blob": "57a2fdbe1d1080bfa675d7c325142b3a98bcb960"
+    }
+  ],
+  "status": "Source bound and reviewed. Native elaboration, lint and allowed-axiom audit pending. No extra kernel process started on the active stock-check host.",
+  "new_result": "Every nonzero lift z of every point of X admits T of complex finrank exactly d+1 inside coneTangent X z. chartPlane_le differentiates all relations of the punctured cone, including nonhomogeneous ones. scale_lift preserves the entire projector map under constant nonzero rescaling.",
+  "distinguish": "The full vanishing ideal is the intersection of the evaluation kernels on the nonzero representatives, hence radical. The original presentation ideal may be smaller and nonradical. Squaring every equation preserves all zeros and annihilates all differentials there. X_0 vs X_0² is a concrete smooth-hyperplane example.",
+  "remaining": "At least n−d independent complex differentials of polynomials in the full reduced cone ideal, plus the comparison of its tangent/cotangent and local dimension d on the projective chart. The theorem gives no upper tangent bound or scheme smoothness."
+}
