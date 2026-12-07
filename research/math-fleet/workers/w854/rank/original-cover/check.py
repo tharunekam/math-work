@@ -33,6 +33,42 @@ def capture(label, command, cwd=formal):
         raise RuntimeError(label + " failed")
     return data
 
+def compile_file(relative, data, root_name, expected):
+    src = formal / relative
+    src.parent.mkdir(parents=True, exist_ok=True)
+    src.write_bytes(data)
+    dst = objects / relative.with_suffix(".olean")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["lake", "env", "lean", "-j", "2", "-DautoImplicit=true", "-DrelaxedAutoImplicit=true",
+           "-o", str(dst), relative.as_posix()]
+    log = capture(root_name, cmd)
+    flat = " ".join(log.split())
+    for theorem in expected:
+        if f"'{theorem}' depends on axioms:" not in flat and f"'{theorem}' does not depend on any axioms" not in flat:
+            raise ValueError("Missing axiom report: " + theorem)
+    if not dst.is_file() or not dst.stat().st_size:
+        raise ValueError("Missing theorem object: " + str(dst))
+    return {"source_sha256":sha(data),"object_sha256":sha(dst.read_bytes()),
+            "command":cmd,"theorems":expected,"exit":0}
+
+registry = {}
+analysis_errors = {}
+
+def check_analysis_module(name, namespace, declarations):
+    data = (sources / (name + ".lean")).read_bytes()
+    try:
+        registry[name] = compile_file(Path(name + ".lean"), data, name,
+                                     [namespace + "." + d for d in declarations])
+        shutil.copy2(objects / (name + ".olean"), out / (name + ".olean"))
+    except (RuntimeError, ValueError) as exc:
+        analysis_errors[name] = str(exc)
+    receipt = {"source_sha256": sha(data), "result": registry.get(name),
+               "error": analysis_errors.get(name)}
+    (out / (name + "-result.json")).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+
+check_analysis_module("W854FactorialPrimeBound", "W854.FactorialPrimeBound",
+                      ["factorial_ratio_dvd", "block_lcm", "block_count", "high_all"])
+
 capture("catalog-module", ["lake", "build", "FormalConjectures.OEIS.«247824»"])
 blob = subprocess.check_output(["gh", "api", f"repos/tharunekam/math-work/actions/artifacts/{artifact}/zip"])
 assert len(blob) == 52431789 and sha(blob) == zip_hash
@@ -60,39 +96,15 @@ with zipfile.ZipFile(io.BytesIO(blob)) as archive:
         "zip_sha256":zip_hash,"original_olean":original["olean_sha256"],"restored":inventory},indent=2)+"\n")
 del blob
 
-def compile_file(relative, data, root_name, expected):
-    src = formal / relative
-    src.parent.mkdir(parents=True, exist_ok=True)
-    src.write_bytes(data)
-    dst = objects / relative.with_suffix(".olean")
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["lake", "env", "lean", "-j", "2", "-DautoImplicit=true", "-DrelaxedAutoImplicit=true",
-           "-o", str(dst), relative.as_posix()]
-    log = capture(root_name, cmd)
-    flat = " ".join(log.split())
-    for theorem in expected:
-        if f"'{theorem}' depends on axioms:" not in flat and f"'{theorem}' does not depend on any axioms" not in flat:
-            raise ValueError("Missing axiom report: " + theorem)
-    if not dst.is_file() or not dst.stat().st_size:
-        raise ValueError("Missing theorem object: " + str(dst))
-    return {"source_sha256":sha(data),"object_sha256":sha(dst.read_bytes()),
-            "command":cmd,"theorems":expected,"exit":0}
 
-registry = {}
-name="W854AnchoredHigh"
-data=(sources/(name+".lean")).read_bytes()
-high_error=None
-try:
-    registry[name]=compile_file(Path(name+".lean"),data,name,["W854.AnchoredHigh."+ident for ident in ("theta_band","five_count_budget","high_all")])
-    shutil.copy2(objects/(name+".olean"),out/(name+".olean"))
-except RuntimeError as exc:
-    high_error=str(exc)
-(out/"anchored-high-result.json").write_text(json.dumps({"original_five_archive":artifact,
-    "source_sha256":sha(data),"result":registry.get(name),"error":high_error}, indent=2)+"\n")
-if os.getenv("PRIOR_OWNS_COVER")=="1":
-    if high_error:
-        raise RuntimeError(high_error)
-    raise SystemExit(0)
+
+check_analysis_module("W854AnchoredHigh", "W854.AnchoredHigh", ["theta_band", "five_count_budget", "high_all"])
+if not analysis_errors:
+    check_analysis_module("W854FactorialAnchors", "W854.FactorialAnchors", ["five_factor_budget", "high_all"])
+(out / "anchored-high-result.json").write_text(json.dumps(
+    {"original_five_archive": artifact, "results": registry, "errors": analysis_errors}, indent=2) + "\n",
+    encoding="utf-8")
+
 for ident in (target+".R1", target+".R2.H2.R1"):
     p = "reductions/" + ident + ".lean"
     expected = subprocess.check_output(["git", "-C", str(canonical), "rev-parse", "HEAD:"+p], text=True).strip()
@@ -101,6 +113,14 @@ for ident in (target+".R1", target+".R2.H2.R1"):
     assert git_blob == expected
     name = "R_" + ident.replace(".", "_")
     registry[p] = {"blob":git_blob, **compile_file(Path("OMAReductions")/(name+".lean"),data,name,[])}
+
+if "W854FactorialAnchors" in registry:
+    check_analysis_module("W854FactorialCriterion", "W854.FactorialCriterion", ["original_of_low_and_middle"])
+
+if os.getenv("PRIOR_OWNS_COVER")=="1":
+    if analysis_errors:
+        raise RuntimeError(str(analysis_errors))
+    raise SystemExit(0)
 
 theorems = {
     "W854OriginalCover":["cut_spec","interval_valid","jump_cover","all_prefixes","residual_suffices"],
@@ -117,5 +137,5 @@ for mod, decls in theorems.items():
 (out/"kernel.json").write_text(json.dumps({"lean":"4.33.1","native_five_artifact":artifact,
     "canonical":os.environ["BASE"],"results":registry},indent=2)+"\n",encoding="utf-8")
 
-if high_error:
-    raise RuntimeError(high_error)
+if analysis_errors:
+    raise RuntimeError(str(analysis_errors))

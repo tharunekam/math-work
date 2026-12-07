@@ -9,6 +9,9 @@ on:
       - research/math-fleet/workers/w854/rank/original-cover/W854SieveCover.lean
       - research/math-fleet/workers/w854/rank/original-cover/W854SievedAnchors.lean
       - research/math-fleet/workers/w854/rank/original-cover/W854AnchoredHigh.lean
+      - research/math-fleet/workers/w854/rank/original-cover/W854FactorialPrimeBound.lean
+      - research/math-fleet/workers/w854/rank/original-cover/W854FactorialAnchors.lean
+      - research/math-fleet/workers/w854/rank/original-cover/W854FactorialCriterion.lean
       - research/math-fleet/workers/w854/rank/original-cover/check.py
 permissions:
   contents: read
@@ -53,7 +56,8 @@ jobs:
           python -X utf8 - <<'PY'
           import json,os,subprocess
           known={47875970537:"f446b50cb8aee8ad2811bffc07fbff9e3e5e25ca",
-                 47880309461:"ea9f2284b740a70e45d53c408bea41f2cd1c372a"}
+                 47880309461:"ea9f2284b740a70e45d53c408bea41f2cd1c372a",
+                 47895529942:"f3556140c2e34e14d7ef19b7abf2c8c084720348"}
           for ident, expected in known.items():
               path="repos/tharunekam/math-work/actions/runs/"+str(ident)
               result=subprocess.run(["gh","api",path],capture_output=True,text=True)
@@ -65,11 +69,51 @@ jobs:
                   continue
               if run["status"]=="queued":
                   jobs=json.loads(subprocess.check_output(["gh","api",path+"/jobs"],text=True))["jobs"]
-                  if all(j["status"]=="queued" for j in jobs):
+                  if jobs and all(j["status"]=="queued" for j in jobs) and json.loads(subprocess.check_output(["gh","api",path],text=True))["status"]=="queued":
                       subprocess.run(["gh","api","--method","POST",path+"/cancel"],check=False)
-              elif ident==47880309461 and (run["status"]=="in_progress" or run.get("conclusion")=="success"):
+              elif ident in {47880309461,47895529942} and (run["status"]=="in_progress" or run.get("conclusion")=="success"):
                   with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as f:
                       f.write("PRIOR_OWNS_COVER=1\n")
+          ident = 47831267370
+          path = "repos/tharunekam/math-work/actions/runs/" + str(ident)
+          response = subprocess.run(["gh","api",path],capture_output=True,text=True)
+          if response.returncode == 0:
+              old = json.loads(response.stdout)
+              if (old.get("head_sha")=="fb0f1a366d05294f45315b5f283f14430472b660" and
+                  old.get("head_branch")=="research/math-fleet/w854" and
+                  old.get("path")==".github/workflows/w854-next-forward-band.yml" and old.get("status")=="queued"):
+                  jobs = json.loads(subprocess.check_output(["gh","api",path+"/jobs"],text=True))["jobs"]
+                  if jobs and all(job["status"]=="queued" for job in jobs):
+                      latest = json.loads(subprocess.check_output(["gh","api",path],text=True))
+                      if latest["status"]=="queued":
+                          subprocess.run(["gh","api","--method","POST",path+"/cancel"],check=False)
+          PY
+      - name: Record the three existing signed batches from the official read-only endpoint
+        shell: bash
+        continue-on-error: true
+        run: |
+          mkdir -p results
+          python -X utf8 - <<'PY'
+          import concurrent.futures,datetime,hashlib,json,pathlib,urllib.request
+          base="https://lefttosolve.com/api/submissions/"
+          batches=["90dabffa4056ba9131aa8546","242d8a5889dfbd63568e50cd","719d13cd1d0c0900c95e3528"]
+          def read(batch):
+              url=base+batch
+              request=urllib.request.Request(url,headers={"User-Agent":"math-work-proof-priority-audit/1.0"})
+              try:
+                  with urllib.request.urlopen(request,timeout=15) as response:
+                      body=response.read()
+                      status=response.status
+                  parsed=json.loads(body)
+                  pathlib.Path("results",batch+".json").write_bytes(body)
+                  return {"batch":batch,"url":url,"observed":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                          "status":status,"sha256":hashlib.sha256(body).hexdigest(),"payload":parsed}
+              except Exception as exc:
+                  return {"batch":batch,"url":url,"error":str(exc)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              rows=list(pool.map(read,batches))
+          pathlib.Path("results/signed-batches.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
+          print("ORIGINAL_SIGNED_BATCHES",json.dumps(rows,separators=(",",":")),flush=True)
           PY
       - name: Verify the original finite interval counts
         shell: bash
@@ -77,6 +121,8 @@ jobs:
           set -euo pipefail
           mkdir -p results
           cd work/research/math-fleet/workers/w854/rank/original-cover
+          python -X utf8 replay_factorial_bound.py > "$GITHUB_WORKSPACE/results/factorial-bound-replay.json"
+          python -c "import json,sys; assert json.load(open(sys.argv[1])) == json.load(open('factorial-bound-replay.json'))" "$GITHUB_WORKSPACE/results/factorial-bound-replay.json"
           python -X utf8 replay_anchored_high.py > "$GITHUB_WORKSPACE/results/anchored-high-replay.json"
           node wheel-coverage.cjs > "$GITHUB_WORKSPACE/results/wheel-coverage.json"
           node -e "const a=require('./wheel-coverage.json'); const b=require(process.argv[1]); require('node:assert/strict').deepEqual(a,b)" "$GITHUB_WORKSPACE/results/wheel-coverage.json"
