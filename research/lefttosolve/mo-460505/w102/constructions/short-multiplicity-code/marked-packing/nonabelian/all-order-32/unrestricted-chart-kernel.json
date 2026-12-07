@@ -1,0 +1,100 @@
+{
+  "revision": "d9ac0d34c6c0cf5ed4ea6f4c288487348f479ce3",
+  "input_path": "research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/",
+  "inputs": {
+    "MarkedChartMoments.lean": "71fa07e6c347bd7247d494fa25a060dd44eb7a89490ae4a612ccaabb39ef8029",
+    "MarkedChartMomentsAudit.lean": "cf43ef56424b903f030e24d22af2323f9f0e5b63fecb352e34b4315f50b97794",
+    "QuadraticChartBound.lean": "9c0e8c4bafcf160df84b12bd47ca0dc48ffa18fc02cc5aa50a553e96d8a56921",
+    "QuadraticChartBoundAudit.lean": "d8d34899d66937d580fc2b572ffb86dc474563f4bd4981f14385cee43987c7a9",
+    "check-unrestricted-equality.mjs": "1cd7e5e19332585270000a9373b0e0209a822955ee57fc665e9bb5319dddba07",
+    "unrestricted-equality-receipt.json": "243f58db340113aa86a6a3d7b5bea022110b1eedab399711d1b6994e4ea192c0"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "elapsed_seconds": 0.22
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MarkedChartMoments.olean",
+        "MarkedChartMoments.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 198.989
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "MarkedChartMomentsAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'MarkedChartMoments.defect' depends on axioms: [propext, Quot.sound]\n'MarkedChartMoments.at_most_seven' depends on axioms: [propext, Quot.sound]\n'MarkedChartMoments.cubic_total_lower' depends on axioms: [propext, Quot.sound]\n'MarkedChartMoments.many_high_charts' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_seconds": 3.377
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "QuadraticChartBound.olean",
+        "QuadraticChartBound.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 18.097
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "QuadraticChartBoundAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'QuadraticChartBound.profile_count' does not depend on any axioms\n'QuadraticChartBound.filtered_profiles' does not depend on any axioms\n'QuadraticChartBound.forced_counts' depends on axioms: [propext, Quot.sound]\n'QuadraticChartBound.layer_at_least' depends on axioms: [propext, Quot.sound]\n'QuadraticChartBound.no_compatible_chart_histogram' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_seconds": 7.61
+    },
+    {
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "v24.22.3\n",
+      "stderr": "",
+      "elapsed_seconds": 0.022
+    },
+    {
+      "argv": [
+        "node",
+        "check-unrestricted-equality.mjs"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"direct_histograms\": [\n    {\n      \"ell\": 0,\n      \"histograms\": 1373914,\n      \"quadratic_profiles\": 50,\n      \"rank_one_profiles\": 50,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 1,\n      \"histograms\": 619998,\n      \"quadratic_profiles\": 38,\n      \"rank_one_profiles\": 38,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 2,\n      \"histograms\": 252279,\n      \"quadratic_profiles\": 29,\n      \"rank_one_profiles\": 29,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 3,\n      \"histograms\": 88356,\n      \"quadratic_profiles\": 20,\n      \"rank_one_profiles\": 20,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 4,\n      \"histograms\": 25839,\n      \"quadratic_profiles\": 13,\n      \"rank_one_profiles\": 13,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 5,\n      \"histograms\": 5582,\n      \"quadratic_profiles\": 7,\n      \"rank_one_profiles\": 7,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 6,\n      \"histograms\": 793,\n      \"quadratic_profiles\": 3,\n      \"rank_one_profiles\": 3,\n      \"remaining\": 0\n    },\n    {\n      \"ell\": 7,\n      \"histograms\": 43,\n      \"quadratic_profiles\": 1,\n      \"rank_one_profiles\": 1,\n      \"remaining\": 0\n    }\n  ],\n  \"quadratic_profiles\": 40,\n  \"rationally_feasible_before_rank_one\": [\n    [\n      0,\n      243,\n      486\n    ]\n  ],\n  \"rank_one_lower_bounds\": [\n    {\n      \"layer_total\": 2511,\n      \"minimum_third_moment\": 134946\n    },\n    {\n      \"layer_total\": 2592,\n      \"minimum_third_moment\": 134784\n    },\n    {\n      \"layer_total\": 2754,\n      \"minimum_third_moment\": 134460\n    }\n  ],\n  \"allowed_third_moment_upper_bound\": 133920,\n  \"remaining\": 0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 14.976
+    }
+  ],
+  "output_sha256": {
+    "MarkedChartMoments.olean": "740269874f4a22e9ad220b8d603a7c1f1e03692a88bbc8d511a58513afd974ba",
+    "QuadraticChartBound.olean": "482accd81daedb5082b752464ebf092a5bb4be0238033886a973877c95371e71"
+  }
+}
