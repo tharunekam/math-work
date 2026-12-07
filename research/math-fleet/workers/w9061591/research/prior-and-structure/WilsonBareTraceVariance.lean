@@ -34,8 +34,7 @@ theorem trace_variance_energy {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Mea
     change 0 ≤ w U ∧ w U ≤ 2 at hw
     have he : f U-D = -D*w U := by
       change (p U).val.val.trace.re - D = -D*(1-(p U).val.val.trace.re/D)
-      field_simp [Dpos.ne']
-      <;> ring
+      field_simp [Dpos.ne']; ring
     rw [he]
     have ht : (w U)^2 ≤ 2*w U := by nlinarith [mul_nonneg hw.1 (sub_nonneg.mpr hw.2)]
     nlinarith [mul_le_mul_of_nonneg_left ht (sq_nonneg D)]

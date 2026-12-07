@@ -49,6 +49,7 @@ noncomputable def standardizedTrace (g : GaugeGroup) (s : ℝ) (haar : Measure g
     exact ((Complex.continuous_re.comp ((plaquetteTrace g i j).continuous N p x)).sub continuous_const).div_const _
   invariant N p x t U := by
     unfold standard
+    dsimp only
     rw [(plaquetteTrace g i j).invariant N p x t U]
   localSupport := by
     obtain ⟨stencil,hlocal⟩ := (plaquetteTrace g i j).localSupport
@@ -57,6 +58,7 @@ noncomputable def standardizedTrace (g : GaugeGroup) (s : ℝ) (haar : Measure g
     dsimp only
     intro U V same
     unfold standard
+    dsimp only
     rw [hlocal N p x U V same]
 
 end W9061591.WilsonUV

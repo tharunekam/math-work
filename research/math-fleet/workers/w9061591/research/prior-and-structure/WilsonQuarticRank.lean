@@ -63,7 +63,10 @@ theorem realize_samples {g : GaugeGroup} (B : Coordinates g) (x : Color B.m)
     change B.eval A (gram (j := 0) (k := 0) B (axes p.val.1).val.1 (axes p.val.1).val.2
       (axes p.val.2).val.1 (axes p.val.2).val.2 0 0) = (tests r (some p) : ℂ)
     rw [eval_gram,ha,ha]
-    cases h₁ : active r p.val.1 <;> cases h₂ : active r p.val.2 <;> simp [tests,h₁,h₂,hx]
+    cases h₁ : active r p.val.1 <;> cases h₂ : active r p.val.2 <;> simp [tests,h₁,h₂]
+    left
+    have hsq : ‖x‖^2 = 1 := (real_inner_self_eq_norm_sq x).symm.trans hx
+    nlinarith [norm_nonneg x]
 
 theorem gram_independent {g : GaugeGroup} (B : Coordinates g) (hs : g.IsSimple) :
     LinearIndependent ℂ (gramColumn B) := by
