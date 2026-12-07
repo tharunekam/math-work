@@ -6,7 +6,7 @@ Fix a deletion envelope ε(n)→0 and any finite ordinary B₃ seed. There exist
 
 to the entire retained block. Assume each full image lies in the nonnegative integers and their union Y is ordinary B₃. A fixed finite set of additional target sites, including an image of the seed, is allowed provided Y is B₃. The images may overlap, interleave, or occur in any order.
 
-If Y(H)≥c H^(1/3) eventually for some c>0, then d_i→∞. Along *every* source density dip H→∞ with A(H)=o(H^(1/3)), for each sufficiently large fixed M at least c₁ M^(1/3) distinct image blocks of slope magnitude >M must have their smallest site ≤H and their largest site >H. In each counted block a site from the source side x>H has mapped to ≤H. Here c₁ depends only on c. In particular bounded simultaneous interleaving over source dips is impossible.
+If Y(H)≥c H^(1/3) eventually for some c>0, then d_i→∞. Along *every* source density dip H→∞ with A(H)=o(H^(1/3)), for each sufficiently large fixed M at least c₁ M^(1/3) distinct image blocks of slope magnitude >M must have their smallest site ≤H and their largest site >H. In each counted block a site from the source side x>H has mapped to ≤H. Here c₁ depends only on c. In fact the lacunary source below has a stronger all-horizon property. At every large H, all but o(H^(1/3)) of the distinct target sites through H are supplied as sole sites of distinct later blocks meeting [0,H]. Each such block has minimum at that site and has maximum >H. Thus a positive-density target forces at least (c−o(1))H^(1/3) simultaneous, arbitrarily high-slope hull crossings at **every** large cut.
 
 The same source has much stronger prescribed bands of cuts. Given δ_j↓0 one can pick increasing H_j from any supplied unbounded set of positive radii, and choose arbitrarily large finite U_j≥H_j after each H_j. On all H∈[H_j,U_j],
 
@@ -18,7 +18,7 @@ If Y has the above positive lower density, then at every such sufficiently late 
 
 Use the dense extension theorem in DenseWholePairSumPatterns.md. For a finite B₃ source F and any finite pattern S with Δ⁺S disjoint from Δ⁺F, it appends, at an arbitrarily large prime p, a block E in [60000p³,70000p³] with (p−1)/2≤|E|≤p. At least η_(F,S)p copies of S occur in strict pair sums, vertex-disjoint across all positions and copies. The explicit construction gives a distinct field parameter t at every site, high digit B² cent_p(t), middle digit B cent_p(t³), and a low digit between 0 and 6p, with B=64p and common offset. Thus any two sites of E differ in absolute value by at least B²−B(p−1)−6p>4000p². These are inputs from the earlier dense extension, including its constant-price unmarked core.
 
-At stage i, let F be all old sites and take every integer v≤i, v≥1, absent from Δ⁺F. Form S by placing one pair {h,h+v} per such v far enough above every previously placed pair that all cross-pair differences exceed diam F (use 0 when F has fewer than two sites). If there are no missing v use a singleton. Then Δ⁺S is disjoint from Δ⁺F. Take p sufficiently large for the extension, and so ε(n)<η_(F,S)/2 for every n≥(p−1)/2. Any allowed deletion destroys at most one vertex-disjoint pattern copy per deleted site, leaving an intact entire copy. Consequently, for every fixed v outside Δ⁺A, every sufficiently late T_i has four distinct sites with pair-sum difference v. Indeed v is absent from every old source F and is tested at every i≥v. No completeness claim about source gaps lost upon deletion is needed.
+At stage i, let F be all old sites and take every integer v≤i, v≥1, absent from Δ⁺F. Form S by placing one pair {h,h+v} per such v far enough above every previously placed pair that all cross-pair differences exceed diam F (use 0 when F has fewer than two sites). If there are no missing v use a singleton. Then Δ⁺S is disjoint from Δ⁺F. Take p sufficiently large for the extension, with p≥i(1+|F|), and so ε(n)<η_(F,S)/2 for every n≥(p−1)/2. Any allowed deletion destroys at most one vertex-disjoint pattern copy per deleted site, leaving an intact entire copy. Consequently, for every fixed v outside Δ⁺A, every sufficiently late T_i has four distinct sites with pair-sum difference v. Indeed v is absent from every old source F and is tested at every i≥v. No completeness claim about source gaps lost upon deletion is needed.
 
 To obtain the prescribed sparse bands, after stage j with old set F_j select H_j beyond its endpoint so large that |F_j|+1≤δ_j H_j^(1/3); also exceed all previous bands. Choose the desired finite U_j. In choosing the next prime and every later prime impose separation by more than 2U_j both within the new block and between it and all earlier sites. This follows from the displayed gap bound and the new block's distant physical location. Thus an interval of length 2U_j contains at most one source site from stages i>j. Every interval of radius H≤U_j contains at most |F_j|+1 sites. All the positive upper density conclusions follow along the block endpoints from their size and height; they still hold after the allowed deletions.
 
@@ -43,6 +43,24 @@ The contributing index set may be infinite if overlapping images are allowed; in
 Now take A(H)=o(H^(1/3)) along any dip. For H≥M every high-slope block contributes at most (24H/M)^(1/3). A positive target lower count forces at least (c/(2·24^(1/3)))M^(1/3) distinct crossing high-slope blocks for all sufficiently late H on this dip.
 
 On the prescribed band [H_j,U_j] one can use the actual tail spacing. All tail source sites exceed H and any two from a given tail block differ by more than 2U_j. Thus its affine image can put at most one site below H. All but |F_j|+O(1) target sites through H must come from distinct blocks with i>j. For j sufficiently large every such block retains at least two sites. Its diameter exceeds H, so each contributing image has a point strictly above H as well. The number of these genuine image-hull crossings is at least cH^(1/3)−|F_j|−O(1) uniformly throughout the band. Their slopes also tend uniformly to infinity by the recurrence exclusion.
+
+## All-horizon critical-order congestion and reduction to block minima
+
+Set L_i=max E_i and group an arbitrary large H by L_(i−1)≤H<L_i. The index i tends to infinity with H. By the prime growth choice, all old sites through stage i−2 number o(p_(i−1))=o(H^(1/3)), since L_(i−1)≥60000p_(i−1)³. The source interval estimate bounds the target contributions of blocks i−1 and i by
+
+    (18H/d_(i−1)+6)^(1/3) + (18H/d_i+6)^(1/3).
+
+When d_i→∞ this is o(H^(1/3)), uniformly in the whole indicated H range. Every block after i has all source sites above H and has internal spacing >2H, because U_i≥H_i>L_i and future spacing exceeds 2U_i. Each such block sends at most one site to [0,H]. If it sends one, that site is its minimum and the entire remaining image lies above H. Hence at least
+
+    Y(H) − |F_(i−2)| − (18H/d_(i−1)+6)^(1/3) − (18H/d_i+6)^(1/3) − O(1)
+
+distinct target sites are supplied by genuinely straddling blocks after i, each counted using a different block. Their dilation magnitudes are uniformly at least the tail infimum min_(k>i)d_k. This proves the stronger all-horizon assertion and includes cuts at which the original source itself is dense.
+
+In particular, for every selection of affine maps with d_i→∞, let W be the set of distinct minima of the nonempty retained block images. Then
+
+    0 ≤ Y(H)−W(H) = o(H^(1/3)).
+
+This estimate requires no additive assumption on the image once d_i→∞ is known. If Y is B₃, W is a genuine B₃ subset. Thus a successful fold would already have to produce a complete counterexample to the original lower-density conjecture using only one minimum per block. The retained sites internal to the blocks contribute a lower-order count at every horizon.
 
 This proof reconstructs the scheduled run's reported arbitrary-order crossing assertion from the published dense extension and gives the stronger simultaneous-band count. The scheduled run's private original proof and checker were unavailable for a statement-by-statement comparison. The result treats one affine map per entire retained block and leaves unrestricted Erdős #41 open.
 
