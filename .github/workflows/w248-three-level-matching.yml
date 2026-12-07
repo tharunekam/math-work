@@ -1,0 +1,58 @@
+name: W248 three-level matching and local obstructions
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/ThreeTrace.lean'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-rational-three-traces.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-unit-three-level-moduli.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-rank-one-three-levels.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-three-lower-left-levels.cjs'
+      - '.github/workflows/w248-three-level-matching.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/structure/congruence-counting
+      - name: Reconstruct all three-level matching certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          src=research/math-fleet/workers/w248/structure/congruence-counting
+          node "$src/verify-rational-three-traces.cjs" > receipt/trace.json
+          cmp "$src/three-trace-rational-check.json" receipt/trace.json
+          node "$src/verify-unit-three-level-moduli.cjs" > receipt/moduli.json
+          cmp "$src/three-level-all-moduli-check.json" receipt/moduli.json
+          node "$src/verify-rank-one-three-levels.cjs" > receipt/rows.json
+          cmp "$src/rank-one-three-level-check.json" receipt/rows.json
+          cp "$src/ThreeTrace.lean" receipt/
+      - name: Check four integral Hall obstructions and labeled lifting with stock Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipt/release.log
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          leanbin="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$leanbin" --version | tee receipt/version.log
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/version.log
+          "$leanbin" -j1 -R receipt -o receipt/ThreeTrace.olean receipt/ThreeTrace.lean 2>&1 | tee receipt/lean.log
+          test -s receipt/ThreeTrace.olean
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' receipt/lean.log)" -eq 5
+          if grep -F sorryAx receipt/lean.log; then exit 1; fi
+          sha256sum receipt/*.olean receipt/*.lean > receipt/hashes.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-three-level-matching-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
