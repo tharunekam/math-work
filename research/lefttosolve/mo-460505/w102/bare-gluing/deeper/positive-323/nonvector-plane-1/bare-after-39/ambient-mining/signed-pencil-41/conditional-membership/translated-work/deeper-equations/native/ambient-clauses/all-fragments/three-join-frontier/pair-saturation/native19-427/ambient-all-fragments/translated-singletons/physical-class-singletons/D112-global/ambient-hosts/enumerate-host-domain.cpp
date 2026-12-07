@@ -178,4 +178,5 @@ int main(int argc,char**argv){
         auto r=arcRounds[i];cout<<(i?",":"")<<"["<<r[0]<<","<<r[1]<<","<<r[2]<<"]";
     }
     cout<<"]}\n";
+    return 0;
 }
