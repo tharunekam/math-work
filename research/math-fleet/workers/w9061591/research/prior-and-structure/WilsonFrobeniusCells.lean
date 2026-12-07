@@ -15,8 +15,8 @@ theorem frob_unitary_left {g : GaugeGroup} (a : g.image) (X : Mat g) :
   have ht : ((A*X)*(A*X)ᴴ).trace = (X*Xᴴ).trace := by
     rw [Matrix.conjTranspose_mul,mul_assoc A X (Xᴴ*Aᴴ),Matrix.trace_mul_comm A (X*(Xᴴ*Aᴴ)),
       mul_assoc X (Xᴴ*Aᴴ) A,mul_assoc Xᴴ Aᴴ A,hu,mul_one]
-  have h := Matrix.frobenius_norm_sq_eq_trace (A*X)
-  rw [ht,← Matrix.frobenius_norm_sq_eq_trace X] at h
+  have h := WilsonGeometry.frobenius_norm_sq_eq_trace (A*X)
+  rw [ht,← WilsonGeometry.frobenius_norm_sq_eq_trace X] at h
   have hh : ‖A*X‖^2 = ‖X‖^2 := by exact_mod_cast h
   change ‖A*X‖ = ‖X‖
   nlinarith [norm_nonneg (A*X),norm_nonneg X]
@@ -33,11 +33,12 @@ theorem cell_frobenius {g : GaugeGroup} {M : ℕ} (hM : 0 < M) {a b : g.image} (
     ‖a.val.val-b.val.val‖ ≤ ((g.n+1 : ℕ):ℝ)*(2/(M:ℝ)) := by
   rw [Matrix.frobenius_norm_def,← Real.sqrt_eq_rpow]
   apply Real.sqrt_le_iff.mpr ⟨by positivity,?_⟩
+  simp only [Real.rpow_two, Matrix.sub_apply]
   calc
     _ ≤ ∑ _i : Fin (g.n+1), ∑ _j : Fin (g.n+1), (2/(M:ℝ))^2 :=
       Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
         pow_le_pow_left₀ (norm_nonneg _) (entries_close hM eq i j) 2
-    _ = _ := by simp; ring
+    _ = (((g.n+1 : ℕ):ℝ)*(2/(M:ℝ)))^2 := by simp; ring
 
 theorem common_cell_frob {g : GaugeGroup} {M : ℕ} (hM : 0 < M)
     (a b c d : g.image) (bc : code M b = code M c) (ad : code M a = code M d) :
@@ -46,13 +47,14 @@ theorem common_cell_frob {g : GaugeGroup} {M : ℕ} (hM : 0 < M)
   let X := a*(b*(c⁻¹*d⁻¹))
   let Y := a*d⁻¹
   have one : ‖X.val.val-Y.val.val‖ ≤ D*(2/(M:ℝ)) := by
-    simpa [X,Y,mul_assoc] using (sandwich_dist a (c⁻¹*d⁻¹) b c).le.trans (cell_frobenius hM bc)
+    simpa [X,Y,D,mul_assoc] using (sandwich_dist a (c⁻¹*d⁻¹) b c).le.trans (cell_frobenius hM bc)
   have two : ‖Y.val.val-(1 : g.image).val.val‖ ≤ D*(2/(M:ℝ)) := by
-    simpa [Y] using (sandwich_dist 1 d⁻¹ a d).le.trans (cell_frobenius hM ad)
+    simpa [Y,D] using (sandwich_dist 1 d⁻¹ a d).le.trans (cell_frobenius hM ad)
   calc
     _ ≤ ‖X.val.val-Y.val.val‖ + ‖Y.val.val-(1:g.image).val.val‖ :=
       norm_sub_le_norm_sub_add_norm_sub _ _ _
-    _ ≤ _ := by linarith only [one,two]
+    _ ≤ D*(2/(M:ℝ)) + D*(2/(M:ℝ)) := add_le_add one two
+    _ = _ := by change D*(2/(M:ℝ))+D*(2/(M:ℝ))=4*D/(M:ℝ); ring
 
 theorem common_cell_quadratic {g : GaugeGroup} {M : ℕ} (hM : 0 < M)
     (a b c d : g.image) (bc : code M b = code M c) (ad : code M a = code M d) :
