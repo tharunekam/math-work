@@ -8632,9 +8632,9 @@ end Fleet661
 
 namespace Fleet661
 
-theorem complement_bisector_identity_replay (ax ay bx by cx cy : ℝ) :
-    (ax-bx)^2+(ay-by)^2-((ax-cx)^2+(ay-cy)^2) =
-      bx^2+by^2-cx^2-cy^2-2*(ax*(bx-cx)+ay*(by-cy)) := by
+theorem complement_bisector_identity_replay (ax ay bx byCoord cx cy : ℝ) :
+    (ax-bx)^2+(ay-byCoord)^2-((ax-cx)^2+(ay-cy)^2) =
+      bx^2+byCoord^2-cx^2-cy^2-2*(ax*(bx-cx)+ay*(byCoord-cy)) := by
   ring
 
 end Fleet661
