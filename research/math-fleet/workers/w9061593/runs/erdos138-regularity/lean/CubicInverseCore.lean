@@ -2654,6 +2654,7 @@ theorem exists_large_freiman_slice (A : Finset G) (hA : A.Nonempty)
 
                                                                         
                                                             
+omit [Fintype G] in
 theorem freiman_restriction_vertical_bound (A : Finset G) (hA : A.Nonempty)
     (φ : G → ZMod p) (k : ℕ) (hk : 1 ≤ k) :
     ∃ C ⊆ A, IsAddFreimanHom k (C : Set G) Set.univ φ ∧
