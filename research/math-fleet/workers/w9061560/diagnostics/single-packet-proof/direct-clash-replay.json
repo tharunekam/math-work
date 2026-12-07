@@ -1,0 +1,52 @@
+{
+  "observed_utc": "2026-12-07 13:57:15 UTC",
+  "previous_worker": "1b4b2774a7580aaa0e71f7637f15ee91902794b5",
+  "scope": "An alternative single-board contradiction test for the four registered child constructors. A conflict exists precisely when the two masks overlap below position 218. The preceding full numerical solver used the direct overlap test as well.",
+  "ordinary_proof": [
+    "Write m = (red & blue) & (2^218−1). The low bit of diffuse 8 m is set exactly when a set bit of m lies below 256. Every set bit of the masked number lies below 218. Thus that Boolean is exactly the nonzero test on m, for every pair of arbitrarily large input masks.",
+    "Replace only scalarClash. Its original soundness proof follows by rewriting with scalarClash_eq."
+  ],
+  "pinned_sources": {
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "exists_testBit_of_ne_zero": "src/Init/Data/Nat/Bitwise/Lemmas.lean",
+    "Bool_eq_iff_iff": "src/Init/Data/Bool.lean",
+    "scalarClash_theorem": "29829a7425da109c4561a9ee64ce3d39576abd8b",
+    "checker": "f2da769d387438a089365bb289ec5c1d84719108"
+  },
+  "numeric_replay": {
+    "checked": 332120,
+    "positive": 198916,
+    "negative": 133204,
+    "original_typed_packets": 1110,
+    "all_ordered_singleton_pairs_below_256": 65536,
+    "all_16_bit_patterns_at_four_boundaries": 262144
+  },
+  "mathematical_runtime_note": "The previous independent geometric replay checked every original forest with the direct nonzero test. An original diffuse 8 evaluation applies eight OR/shift pairs. The direct form removes these eight pairs per call.",
+  "worker_source_verification": "Arithmetic and exact regenerated source sizes checked in this worker. No kernel verdict on the substitution is recorded here.",
+  "source_outputs": [
+    [
+      1,
+      521875,
+      "e1b23f64d1926b0aff7258899723a35082b787b1",
+      "c91f464888ed72f5305a6d7ce56a0ebae4f23574bb9e7481f6709a313eabdb7e"
+    ],
+    [
+      2,
+      521102,
+      "e6ce96f51a58584c41b0e0ba15af51acc9dceba6",
+      "f9497e8589e2d92de47b4b4cf19066fa43b4660e763b27f785270a4772d33a06"
+    ],
+    [
+      3,
+      499452,
+      "5aba04aeccf26e2be5474d27f6e917400fb2d9ca",
+      "abcbeb2d06e0e51c298f3aad184df0cf5ca55f2d3d07a7c138c91d3cdaa3c5ef"
+    ],
+    [
+      4,
+      507941,
+      "b0e99b647cfda0a1fa6b24ecebec7f63bfb7e3aa",
+      "98fe887cf0c2b7c213d595d945ba8ea16fd3c527808e254ffa35fefc9098525f"
+    ]
+  ]
+}
