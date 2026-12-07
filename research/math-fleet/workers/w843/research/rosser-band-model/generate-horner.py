@@ -76,6 +76,9 @@ end Fleet687.Rosser.Horner
 #print axioms Fleet687.Rosser.Horner.staged_eq_run
 """.replace("GROUPS",tables)
     write("HornerSegments",common,[ns+".block_order",ns+".staged_eq_run"])
+    independent=json.loads((base/"all-horner-rows.json").read_bytes())
+    if independent["cells"] != SIZE*509 or len(independent["generated_lean_states"]) != 81:
+        raise ValueError("incorrect independent Horner census")
     prev=[0]*SIZE
     edge_names=[]
     landmarks={}
@@ -96,6 +99,8 @@ end Fleet687.Rosser.Horner
                     value=prev[parent]+(139*value+divisor-1)//divisor
                 exact_steps+=first
                 row.append((value*den+(den-139)-1)//(den-139))
+            if {"band":j,"sha256":sha256(",".join(map(str,row)).encode("ascii")).hexdigest()} != independent["rows"][j-3]:
+                raise ValueError(f"independent full table differs at band {j}")
             prev=row
             if j==3 or j==511 or j%32==0:
                 landmarks[j]=[j,*map(str,(row[0],row[1],row[-2],row[-1]))]
@@ -103,6 +108,9 @@ end Fleet687.Rosser.Horner
         value="vec"+str(index)
         write(name, "import HornerSegments\nnamespace "+ns+"\ndef "+value+
               " : Array Nat := #["+ ",".join(map(str,prev))+"]\nend "+ns+"\n",[])
+        binding=independent["generated_lean_states"][index]
+        if (binding["module"],binding["ending_band"],binding["bytes"],binding["sha256"]) != (name,js[-1],manifest[-1]["bytes"],manifest[-1]["sha256"]):
+            raise ValueError(f"independent generated Lean array source differs at {name}")
         edge=f"HornerEdge{index:03}"
         prior="HornerSegments" if index==0 else f"HornerState{index-1:03}"
         beginning="Array.replicate 2460 0" if index==0 else "vec"+str(index-1)
@@ -116,13 +124,15 @@ end Fleet687.Rosser.Horner
         raise ValueError("all original monotone integer checkpoints must reproduce")
     if prev[:2]!=[30358820,25214538] or 32*(UNIT-prev[0])-(UNIT+prev[1])!=43490614:
         raise ValueError("final original roots and exact margin differ")
-    chain=[]
-    for i in range(len(chunks)):
-        chain.append(f"  have answer{i} : staged {i+1} = vec{i} := by\n    change advance {i} (staged {i}) = _\n"+
-                     (f"    rw [answer{i-1}]\n" if i else "")+f"    exact transition{i}")
+    # Use the accepted predecessor equalities as proof terms. This prevents
+    # rewriting tactics from trying to reduce a full transition a second time.
+    chain=["  have answer0 : staged 1 = vec0 := transition0"]
+    for i in range(1,len(chunks)):
+        chain.append(f"  have answer{i} : staged {i+1} = vec{i} :=\n"
+                     f"    (congrArg (advance {i}) answer{i-1}).trans transition{i}")
     final=("\n".join("import "+name for name in edge_names)+f"\nnamespace {ns}\n"+
         "theorem full_25_bits : roots 1229 511 3 25 = (30358820,25214538) := by\n"+"\n".join(chain)+
-        f"\n  unfold roots\n  rw [← staged_eq_run, answer{len(chunks)-1}] <;> rfl\n"+
+        f"\n  exact congrArg (fun t : Array Nat => (t[0]!,t[1]!)) (staged_eq_run.symm.trans answer{len(chunks)-1})\n"+
         f"end {ns}\n#print axioms {ns}.full_25_bits\n")
     write("HornerFull",final,[ns+".full_25_bits"])
     (out/"manifest.json").write_bytes((json.dumps(manifest,indent=2)+"\n").encode())
