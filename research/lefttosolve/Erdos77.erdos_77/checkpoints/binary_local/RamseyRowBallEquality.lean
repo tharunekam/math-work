@@ -46,7 +46,7 @@ private theorem one_side_cap (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) (D
   · exact low.trans ((Nat.mul_le_mul_right _ (show m-2≤m-1 by omega)).trans (Nat.le_add_right _ _))
   · rw [show m-2+1=m-1 by omega,show m+2-(m-2+2)=2 by omega] at degree
     have sub : nearNeighbors G v D⊆G.neighborFinset v :=
-      fun _ h => (G.mem_neighborFinset v _).mpr (Finset.mem_filter.mp h).2.1
+      fun x h => (G.mem_neighborFinset v x).mpr ((nearNeighbors_mem G v x D).mp h).1
     have card := Finset.card_le_card sub
     rw [G.card_neighborFinset_eq_degree] at card
     omega
@@ -65,7 +65,7 @@ theorem radius_le_of_punctured_equality (G : SimpleGraph V) (v : V) (D : ℕ) {m
     · have r := one_side_cap G v D large red blue
       omega
   have sum : m*(D+1)=(m-1)*(D+1)+(D+1) := by
-    rw [←Nat.succ_mul,Nat.sub_add_cancel (by omega : 1≤m)]
+    rw [←Nat.succ_mul,show (m-1).succ=m by omega]
   omega
 
 /-- The sharp ball is a genuine maximum precisely at these radii, as soon as
@@ -76,7 +76,7 @@ theorem exact_equality_radii {m D : ℕ} (large : 2<m) :
         (@puncturedBall V inst G v D).card=m*(D+1)) ↔ D≤m := by
   constructor
   · rintro ⟨V,inst,G,v,r,b,tight⟩
-    letI := inst
+    let _ := inst
     exact radius_le_of_punctured_equality G v D large r b tight
   · intro fit
     exact ⟨Sharp.Vertex m D,inferInstance,Sharp.graph m D,none,Sharp.sharp_punctured_ball m D fit⟩

@@ -37,6 +37,7 @@ from blue open rows back to red. The two outside endpoints each contribute two. 
 theorem openGram_of_blue (G : SimpleGraph V) [DecidableRel G.Adj]
     {u v : V} (ne : u≠v) (blue : ¬G.Adj u v) :
     openGram G u v=openGram Gᶜ u v+4 := by
+  have vu : v≠u := Ne.symm ne
   have flipped : ¬G.Adj v u:=fun e=>blue e.symm
   have term (x : V) : fullSign G u x*fullSign G v x=
       fullSign Gᶜ u x*fullSign Gᶜ v x+(if x=u then 2 else 0)+(if x=v then 2 else 0) := by
@@ -46,8 +47,10 @@ theorem openGram_of_blue (G : SimpleGraph V) [DecidableRel G.Adj]
     by_cases xv : x=v
     · subst x
       simp_all [fullSign,SimpleGraph.compl_adj]
+    have uxne : u≠x := Ne.symm xu
+    have vxne : v≠x := Ne.symm xv
     by_cases ux : G.Adj u x <;> by_cases vx : G.Adj v x <;>
-      simp_all [fullSign,SimpleGraph.compl_adj,ne_comm]
+      simp_all [fullSign,SimpleGraph.compl_adj]
   unfold openGram
   simp_rw [term]
   have au : (∑x : V,if x=u then (2:ℤ) else 0)=2:=by simp
@@ -76,6 +79,7 @@ theorem openGram_deficit_formula (G : SimpleGraph V) [DecidableRel G.Adj]
     have hv:=G.degree_lt_card_verts v
     omega
 
+omit [DecidableEq V] in
 theorem openGram_diagonal (G : SimpleGraph V) [DecidableRel G.Adj] (u : V) :
     openGram G u u=(Fintype.card V:ℤ) := by
   have term (x : V) : fullSign G u x*fullSign G u x=1 := by
@@ -93,7 +97,7 @@ theorem openGram_sum (G : SimpleGraph V) [DecidableRel G.Adj] :
       by_cases e : u=x
       · subst u
         simp [fullSign,edgeSign]
-      · by_cases h : G.Adj x u <;> simp [fullSign,edgeSign,e,e.symm,h]
+      · by_cases h : G.Adj x u <;> simp [fullSign,edgeSign,e,Ne.symm e,h]
     simp_rw [cell]
     simp [Finset.sum_sub_distrib]
   calc

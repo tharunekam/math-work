@@ -20,7 +20,7 @@ theorem compl_shatters_of_disjoint (G : SimpleGraph V) [DecidableRel G.Adj]
   · have ne : v≠x:=fun eq=> Finset.disjoint_left.mp apart vS (eq.symm ▸ xT)
     have h : x∈T∩G.neighborFinset v ↔ x∈T\Q := by rw [pattern]
     simp only [Finset.mem_inter,xT,true_and,SimpleGraph.mem_neighborFinset,Finset.mem_sdiff] at h
-    simp only [Finset.mem_inter,xT,true_and,SimpleGraph.mem_neighborFinset,SimpleGraph.compl_adj,ne]
+    simp only [Finset.mem_inter,xT,true_and,SimpleGraph.mem_neighborFinset,SimpleGraph.compl_adj]
     tauto
   · have xQ : x∉Q:=fun xp=>xT (hQ xp)
     simp only [Finset.mem_inter,xT,false_and,xQ]
@@ -102,8 +102,18 @@ theorem neighborhood_vc_complement_gap (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Finset V) :
     (S.image (fun v => (G.neighborFinset v : Finset _))).vcDim≤(S.image (fun v => (Gᶜ.neighborFinset v : Finset _))).vcDim+1 ∧
     (S.image (fun v => (Gᶜ.neighborFinset v : Finset _))).vcDim≤(S.image (fun v => (G.neighborFinset v : Finset _))).vcDim+1 := by
-  exact ⟨neighborhood_vc_le_compl_succ G S,by
-    simpa only [compl_compl] using neighborhood_vc_le_compl_succ Gᶜ S⟩
+  have double (v : V) : Gᶜᶜ.neighborFinset v=G.neighborFinset v := by
+    ext x
+    simp only [SimpleGraph.mem_neighborFinset,SimpleGraph.compl_adj]
+    constructor
+    · rintro ⟨ne,h⟩
+      by_contra absent
+      exact h ⟨ne,absent⟩
+    · intro edge
+      exact ⟨G.ne_of_adj edge, fun wrong => wrong.2 edge⟩
+  have back := neighborhood_vc_le_compl_succ Gᶜ S
+  simp_rw [double] at back
+  exact ⟨neighborhood_vc_le_compl_succ G S,back⟩
 
 end Erdos77RowBalls
 

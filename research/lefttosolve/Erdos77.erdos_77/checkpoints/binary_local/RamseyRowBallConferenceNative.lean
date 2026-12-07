@@ -82,7 +82,7 @@ theorem avoider_exact_distance_at_equality (G : SimpleGraph V) [DecidableRel G.A
       Fintype.card (G.commonNeighbors x y) := by
     have sets : G.neighborFinset x∩G.neighborFinset y=(G.commonNeighbors x y).toFinset := by
       ext z
-      simp [SimpleGraph.commonNeighbors]
+      simp only [Finset.mem_inter,SimpleGraph.mem_neighborFinset,Set.mem_toFinset,SimpleGraph.mem_commonNeighbors]
     rw [sets,Set.toFinset_card]
   exact conference_exterior_distance G B bp srg.regular
     (fun x y e => (count x y).trans (srg.of_adj x y e))

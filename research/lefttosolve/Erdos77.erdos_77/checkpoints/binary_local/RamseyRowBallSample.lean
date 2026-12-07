@@ -12,6 +12,7 @@ noncomputable def traceAt (G : SimpleGraph V) {q : ℕ} (t : Fin q → V) (v : V
   classical
   exact Finset.univ.filter (fun i => G.Adj v (t i))
 
+omit [Fintype V] in
 @[simp] theorem mem_traceAt (G : SimpleGraph V) {q : ℕ} (t : Fin q → V) (v : V) (i : Fin q) :
     i∈traceAt G t v ↔ G.Adj v (t i) := by
   classical

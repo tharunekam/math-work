@@ -59,12 +59,15 @@ theorem majority_profile_every_level {V : Type*} [Fintype V] (G : SimpleGraph V)
     _ = _ := by rw [pow_succ,Nat.mul_comm]
   have slack := exponential_slack t big
   rw [dyadic] at slack
-  have gap : 4*SimpleGraph.classicalRamsey (t+1) k≤Fintype.card V := by omega
+  have gap : 4*(3*29^t)≤Fintype.card V := by omega
   change 4*((k-t-2)*(D+1))≤Fintype.card V-1 at radius
   change (nearNeighbors G v D).card ≤ (k-t-3)*(D+1)
   rcases near_degree_dichotomy G v (D:=D) (s:=k-t-3) (by omega) red blue with yes|no
   · exact yes
   · rw [show k-t-3+1=k-t-2 by omega,show k-(k-t-3+2)=t+1 by omega] at no
+    have positive : 0<(29:ℕ)^t := Nat.pow_pos (by decide)
+    have cut : SimpleGraph.classicalRamsey (t+1) k-1<3*29^t := by omega
+    have guard := no.trans_lt (Nat.add_lt_add_left cut ((k-t-2)*(D+1)))
     have nonempty := G.degree_lt_card_verts v
     omega
 

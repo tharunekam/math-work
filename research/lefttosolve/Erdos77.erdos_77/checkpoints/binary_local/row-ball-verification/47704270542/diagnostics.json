@@ -1,0 +1,384 @@
+{
+  "RamseyConferenceTwoSquares": [
+    [
+      {
+        "column": 2,
+        "line": 14
+      },
+      "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`"
+    ],
+    [
+      {
+        "column": 2,
+        "line": 54
+      },
+      "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`"
+    ]
+  ],
+  "RamseyGraphVC": [
+    [
+      {
+        "column": 97,
+        "line": 23
+      },
+      "This simp argument is unused:\n  ne\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_inter, xT, true_and, SimpleGraph.mem_neighborFinset, SimpleGraph.compl_adj]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    ],
+    [
+      {
+        "column": 4,
+        "line": 106
+      },
+      "Type mismatch: After simplification, term\n  neighborhood_vc_le_compl_succ Gᶜ S\n has type\n  (Finset.image (fun v => Gᶜ.neighborFinset v) S).vcDim ≤ (Finset.image (fun v => Gᶜᶜ.neighborFinset v) S).vcDim + 1\nbut is expected to have type\n  (Finset.image (fun v => Gᶜ.neighborFinset v) S).vcDim ≤ (Finset.image (fun v => G.neighborFinset v) S).vcDim + 1"
+    ]
+  ],
+  "RamseyRationalFrames": [
+    [
+      {
+        "column": 28,
+        "line": 15
+      },
+      "Variable name `i` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _i\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+    ],
+    [
+      {
+        "column": 4,
+        "line": 44
+      },
+      "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+    ]
+  ],
+  "RamseyRowBallConferenceNative": [
+    [
+      {
+        "column": 90,
+        "line": 83
+      },
+      "unsolved goals\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nk B : ℕ\nhk : 2 ≤ k\nbp : 0 < B\ncap : B = SimpleGraph.classicalRamsey (k - 2) k\nred : G.CliqueFree k\nblue : Gᶜ.CliqueFree k\norder : Fintype.card V = 4 * B + 1\nu v : V\nne : u ≠ v\nsrg : G.IsSRGWith (4 * B + 1) (2 * B) (B - 1) B\nx y z : V\n⊢ G.Adj x z ∧ G.Adj y z ↔ z ∈ (G.neighborSet x ∩ G.neighborSet y).toFinset"
+    ]
+  ],
+  "RamseyRowBallEquality": [
+    [
+      {
+        "column": 49,
+        "line": 49
+      },
+      "synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized\n  fun a => @instDecidableAnd (G.Adj v a) (externalDistance G v a ≤ D) (inst✝ v a) ((externalDistance G v a).decLe D)\ninferred\n  fun a =>\n    @instDecidableAnd (G.Adj v a) (externalDistance G v a ≤ D) (Classical.propDecidable (G.Adj v a))\n      ((externalDistance G v a).decLe D)"
+    ],
+    [
+      {
+        "column": 22,
+        "line": 68
+      },
+      "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  m - 1 + 1\nin the target expression\n  m * (D + 1) = (m - 1).succ * (D + 1)\n\nV : Type u_1\ninst✝ : Fintype V\nG : SimpleGraph V\nv : V\nD m : ℕ\nlarge : 2 < m\nred : G.CliqueFree (m + 2)\nblue : Gᶜ.CliqueFree (m + 2)\ntight : (puncturedBall G v D).card = m * (D + 1)\npartition : (nearNeighbors G v D).card + (nearNeighbors Gᶜ v D).card = m * (D + 1)\ncp : m * (D + 1) ≤ (m - 1) * (D + 1) + (m + 1)\n⊢ m * (D + 1) = (m - 1).succ * (D + 1)"
+    ],
+    [
+      {
+        "column": 4,
+        "line": 79
+      },
+      "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`"
+    ]
+  ],
+  "RamseyRowBallEveryLevel": [
+    [
+      {
+        "column": 4,
+        "line": 69
+      },
+      "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  l ≥ 0\n  i ≥ 0\n  i - l ≥ 1\n  h ≥ 0\n  g ≥ 0\n  g - 4*h ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e ≥ 0\n  12*e - f ≤ 0\n  d ≥ 330\n  c ≥ 33\n  -9 ≤ 10*c - d ≤ 0\n  b ≥ 0\n  b - g ≤ 0\n  b - h ≤ 0\n  2*b - g ≥ 0\n  a ≥ 0\n  a - f ≥ 1\n  a - g ≤ 2\nwhere\n a := ↑(SimpleGraph.diagonalRamsey k)\n b := ↑(G.degree v)\n c := ↑(k - 1) / 10\n d := ↑(k - 1)\n e := ↑29 ^ t\n f := ↑2 ^ (5 * t - 1)\n g := ↑(Fintype.card V - 1)\n h := ↑(k - t - 2) * ↑(D + 1)\n i := ↑(nearNeighbors G v D).card\n l := ↑(k - t - 3) * ↑(D + 1)"
+    ]
+  ],
+  "RamseyRowBallSample": [
+    [
+      {
+        "column": 8,
+        "line": 15
+      },
+      "automatically included section variable(s) unused in theorem `Erdos77RowBalls.mem_traceAt`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    ]
+  ],
+  "RamseyRowGramBudget": [
+    [
+      {
+        "column": 41,
+        "line": 10
+      },
+      "Type mismatch\n  q\nhas type\n  ℕ\nbut is expected to have type\n  ℝ"
+    ],
+    [
+      {
+        "column": 9,
+        "line": 12
+      },
+      "unsolved goals\ncase zero\nℝ : Sort u_1\n⊢ sorry () = 0"
+    ],
+    [
+      {
+        "column": 58,
+        "line": 21
+      },
+      "failed to synthesize instance of type class\n  Neg ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 70,
+        "line": 21
+      },
+      "failed to synthesize instance of type class\n  LE ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 14,
+        "line": 22
+      },
+      "Type mismatch\n  q\nhas type\n  ℕ\nbut is expected to have type\n  ℝ"
+    ],
+    [
+      {
+        "column": 24,
+        "line": 22
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 2\nnumerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 23,
+        "line": 22
+      },
+      "failed to synthesize instance of type class\n  HPow ℝ ℕ ?m.39\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 59,
+        "line": 21
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 72,
+        "line": 21
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 5,
+        "line": 22
+      },
+      "failed to synthesize instance of type class\n  HAdd ℕ ℝ ?m.25\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 9,
+        "line": 24
+      },
+      "unsolved goals\ncase zero\nℝ : Type u_1\nx : ℝ\nlo : sorry\nhi : sorry\n⊢ sorry ()"
+    ],
+    [
+      {
+        "column": 19,
+        "line": 26
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 2\nnumerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 18,
+        "line": 26
+      },
+      "failed to synthesize instance of type class\n  HPow ℝ ℕ ?m.67\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 51,
+        "line": 27
+      },
+      "failed to synthesize instance of type class\n  LE ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 51,
+        "line": 27
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 53,
+        "line": 27
+      },
+      "failed to synthesize instance of type class\n  HAdd ℕ ℝ ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 60,
+        "line": 27
+      },
+      "linarith failed to find a contradiction\nℝ : Type u_1\nx : ℝ\nlo : sorry\nhi : sorry\nq : ℕ\nih : sorry\ncoef : sorry\n⊢ False\nfailed"
+    ],
+    [
+      {
+        "column": 13,
+        "line": 38
+      },
+      "failed to synthesize instance of type class\n  Neg ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 30,
+        "line": 38
+      },
+      "failed to synthesize instance of type class\n  LE ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 12,
+        "line": 39
+      },
+      "failed to synthesize instance of type class\n  AddCommMonoid ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 19,
+        "line": 39
+      },
+      "Type mismatch\n  C₁\nhas type\n  ℕ\nbut is expected to have type\n  ℝ"
+    ],
+    [
+      {
+        "column": 39,
+        "line": 39
+      },
+      "failed to synthesize instance of type class\n  AddCommMonoid ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 50,
+        "line": 39
+      },
+      "Type mismatch\n  C₂\nhas type\n  ℕ\nbut is expected to have type\n  ℝ"
+    ],
+    [
+      {
+        "column": 6,
+        "line": 41
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 2\nnumerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 32,
+        "line": 41
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 2\nnumerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 39,
+        "line": 41
+      },
+      "Type mismatch\n  N\nhas type\n  ℕ\nbut is expected to have type\n  ℝ"
+    ],
+    [
+      {
+        "column": 5,
+        "line": 41
+      },
+      "failed to synthesize instance of type class\n  HPow ℝ ℕ ?m.121\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 14,
+        "line": 38
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 34,
+        "line": 38
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 42,
+        "line": 39
+      },
+      "failed to synthesize instance of type class\n  HPow ℝ ℕ ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 21,
+        "line": 41
+      },
+      "failed to synthesize instance of type class\n  HAdd ℕ ℝ (?m.109 i)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 10,
+        "line": 42
+      },
+      "failed to synthesize instance of type class\n  OfNat ℝ 2\nnumerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is\n  ℝ\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 9,
+        "line": 42
+      },
+      "failed to synthesize instance of type class\n  HPow ℝ ℕ ?m.145\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    ],
+    [
+      {
+        "column": 50,
+        "line": 41
+      },
+      "unsolved goals\nℝ : Type u_2\nI : Type u_1\ninst✝ : Fintype I\nx : I → ℝ\nN C₁ C₂ q : ℕ\nnp : 0 < N\npairs : Fintype.card I = N ^ 2\nlo : I → sorry\nhi : I → sorry\nmean : sorry ≤ sorry * N\nenergy : sorry ≤ sorry * N\nroom : (C₁ + C₂ + 1) * (2 ^ q) ^ 2 ≤ N\n⊢ sorry"
+    ]
+  ],
+  "RamseyRowGramGraph": [
+    [
+      {
+        "column": 4,
+        "line": 44
+      },
+      "unsolved goals\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nu v : V\nne : ¬u = v\nblue : ¬G.Adj u v\nflipped : ¬G.Adj v u\n⊢ 1 = (if v = u then 1 else -1) + 2"
+    ],
+    [
+      {
+        "column": 87,
+        "line": 42
+      },
+      "unsolved goals\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nu v x : V\nne : ¬u = v\nblue : ¬G.Adj u v\nflipped : ¬G.Adj v u\nxu : ¬u = x\nxv : ¬v = x\nux : G.Adj u x\nvx : G.Adj v x\n⊢ 1 = (1 + if x = u then 2 else 0) + if x = v then 2 else 0\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nu v x : V\nne : ¬u = v\nblue : ¬G.Adj u v\nflipped : ¬G.Adj v u\nxu : ¬u = x\nxv : ¬v = x\nux : G.Adj u x\nvx : ¬G.Adj v x\n⊢ -1 = (-1 + if x = u then 2 else 0) + if x = v then 2 else 0\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nu v x : V\nne : ¬u = v\nblue : ¬G.Adj u v\nflipped : ¬G.Adj v u\nxu : ¬u = x\nxv : ¬v = x\nux : ¬G.Adj u x\nvx : G.Adj v x\n⊢ -1 = (-1 + if x = u then 2 else 0) + if x = v then 2 else 0\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nu v x : V\nne : ¬u = v\nblue : ¬G.Adj u v\nflipped : ¬G.Adj v u\nxu : ¬u = x\nxv : ¬v = x\nux : ¬G.Adj u x\nvx : ¬G.Adj v x\n⊢ 1 = (1 + if x = u then 2 else 0) + if x = v then 2 else 0"
+    ],
+    [
+      {
+        "column": 0,
+        "line": 79
+      },
+      "automatically included section variable(s) unused in theorem `Erdos77RowBalls.openGram_diagonal`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    ],
+    [
+      {
+        "column": 63,
+        "line": 96
+      },
+      "Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  e\nof type `u = x → False`"
+    ],
+    [
+      {
+        "column": 63,
+        "line": 96
+      },
+      "Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  e\nof type `u = x → False`"
+    ],
+    [
+      {
+        "column": 6,
+        "line": 96
+      },
+      "unsolved goals\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nsymm : ∀ (u v : V), fullSign G u v = fullSign G v u\nx u : V\ne : ¬u = x\nh : G.Adj x u\n⊢ ¬x = u\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nsymm : ∀ (u v : V), fullSign G u v = fullSign G v u\nx u : V\ne : ¬u = x\nh : ¬G.Adj x u\n⊢ ¬x = u"
+    ]
+  ]
+}
