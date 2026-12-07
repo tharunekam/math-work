@@ -1,38 +1,75 @@
-name: Verify Erdős 66 finite counting lemmas
+name: Verify Erdős 66 research lemmas
 on:
   push:
     branches: [research/math-fleet/w9061562]
     paths:
       - 'research/math-fleet/workers/w9061562/runs/erdos66/formal/core/*.lean'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/*.py'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/*-replay.json'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/prefix-*.json'
       - '.github/workflows/w9061562-erdos66-core.yml'
 permissions:
   contents: read
+concurrency:
+  group: w9061562-erdos66-core
+  cancel-in-progress: true
 
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: |
-            research/math-fleet/workers/w9061562/runs/erdos66/formal/core
+            research/math-fleet/workers/w9061562/runs/erdos66
             cleanup/issue84-divisor-density-proof-review/checker
-      - name: Check the finite lemmas with the catalog's Lean version
+      - name: Install pinned Lean
         shell: bash
         run: |
           set -euo pipefail
           installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain none
-          export PATH="$HOME/.elan/bin:$PATH"
-          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1" >> "$GITHUB_ENV"
+      - name: Check the stock Lean modules in dependency order
+        working-directory: research/math-fleet/workers/w9061562/runs/erdos66/formal/core
+        shell: bash
+        run: |
+          set -euo pipefail
           lean --version
-          cd research/math-fleet/workers/w9061562/runs/erdos66/formal/core
-          status=0
-          for source in *.lean; do
-            sha256sum "$source"
-            lean -DautoImplicit=false -DwarningAsError=true "$source" || status=1
+          export LEAN_PATH=.
+          for mod in MixedShiftBijection DigitPartition DyadicCount ShiftBand HeavyTail FiniteParity DyadicExtension PrefixCompactness OrderedCompactness FinitePrefix; do
+            sha256sum "$mod.lean"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$mod.olean" "$mod.lean"
           done
-          exit "$status"
+      - name: Replay the integer constructions
+        working-directory: research/math-fleet/workers/w9061562/runs/erdos66
+        shell: bash
+        run: |
+          set -euo pipefail
+          python verify_prefixes.py
+          python verify_digital.py > "$RUNNER_TEMP/digital-replay.json"
+          python verify_coded.py > "$RUNNER_TEMP/coded-replay.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          for model in ("digital", "coded"):
+              name = model + "-replay.json"
+              assert json.loads(Path(name).read_text()) == json.loads((Path(os.environ["RUNNER_TEMP"]) / name).read_text())
+          PY
+      - name: Check the antidiagonal count against pinned Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mathlib_dir="$RUNNER_TEMP/erdos66-mathlib"
+          pin=0df444a360eaa60ab8c11dca51a86af692955474
+          git init "$mathlib_dir"
+          git -C "$mathlib_dir" fetch --depth=1 https://github.com/leanprover-community/mathlib4.git "$pin"
+          git -C "$mathlib_dir" checkout --detach FETCH_HEAD
+          cd "$mathlib_dir"
+          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Finset/NatAntidiagonal.lean Mathlib/Data/Finset/Prod.lean
+          lake env lean -j1 -DwarningAsError=true "$GITHUB_WORKSPACE/research/math-fleet/workers/w9061562/runs/erdos66/formal/core/PairCount.lean"
