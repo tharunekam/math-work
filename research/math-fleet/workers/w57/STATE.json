@@ -234,7 +234,7 @@
     "pr": "https://github.com/lefttosolve2/open-math-agents/pull/181010",
     "original_pr_closed_at": "2026-12-06T21:44:53Z",
     "original_pr_merged": false,
-    "publication": "Reconcile the closure and current canonical incumbent; check for any replacement. Only a genuinely qualifying independently verified improvement may proceed.",
+    "publication": "Baseline passed canonical native check. A separate tighter candidate is queued. Earlier signed receipt #51849 must settle before a [batch] PR, and the qualifying length must be recomputed against then-current main.",
     "finite_certificates": 462,
     "verified_cycles": 23922,
     "edge_traversals": 127620,
@@ -305,6 +305,33 @@
       "full_theorem_native_receipt": "pending",
       "canonical_ci": "https://github.com/tharunekam/math-work/actions/runs/47713670564",
       "receipt": "cleanup/pr181010/receipts/pinned-462-certificate-bundle.json"
+    },
+    "baseline_pinned_native": {
+      "run": 47706020546,
+      "run_url": "https://github.com/tharunekam/math-work/actions/runs/47706020546",
+      "worker_commit": "ed824c07509932b8589f75c4e3121da8cae1d389",
+      "candidate_sha256": "9cc35bd622111ab9fac92f105e80b1578bfae9f24dba9954b9af9f3ec3d73922",
+      "candidate_git_blob": "43668a3693c463924d93f0df3be8e23235c69140",
+      "proof_length_comparison": "shorter 425349 453705",
+      "exit_code": 0,
+      "verdict": {
+        "file": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+        "type": "step",
+        "problem": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1.H2",
+        "prerequisite": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.lean",
+        "needsReduction": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_3101.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA_AUDIT_e34227df307ec01be7d31f35ccb85ffe\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "receipt": "cleanup/pr181010/native/baseline-47706020546.json"
     }
   },
   "december_6_development_checks": {
@@ -343,9 +370,11 @@
       "Verified generic multiple-block velocities and restrictions on active diameter edges.",
       "Verified the complete translation barrier, opposite vertical boundary contacts, strict ball enclosure, and polygonal crossing via pinned Stewart release lemmas ported to 4.36.0.",
       "Four formal face-counting components are verified, with the planar embedding and matching accounting recorded in the companion note.",
-      "All transitive bodies in the normalized connectivity geometry replay have passed Lean 4.36.0, and the canonical four-declaration witness adapter passed with the two published skeleton results and horizontal geometry supplied as explicit fields."
+      "All transitive bodies in the normalized connectivity geometry replay have passed Lean 4.36.0, and the canonical four-declaration witness adapter passed with the two published skeleton results and horizontal geometry supplied as explicit fields.",
+      "Full development geometry and vector-preserving canonical witness checked in one replay using two explicit pinned FP19 skeleton fields. The required hull intersection of squared directions was checked independently for arbitrary minimizers. The 1+8/D and n/19 near-equilateral result is a written mathematical bound; formalization is in progress."
     ],
     "remaining": "Run actual four-declaration integration on the pinned native toolchain and exclude connected triangle-free minimizers at all sufficiently large cardinalities. For every contact-minimal A the reduction preserves its whole skeleton up to a single translation.",
-    "checker_manifest": "erdos99/outer/W57ConnectedDependencies.json"
+    "checker_manifest": "erdos99/outer/W57ConnectedDependencies.json",
+    "pinned_connected_job": "https://github.com/tharunekam/math-work/actions/runs/47724129547"
   }
 }
