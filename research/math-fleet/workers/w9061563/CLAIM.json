@@ -9,12 +9,12 @@
   "prerequisite": "reductions/Erdos13.erdos_13.variants.general.R2.H4.R1.lean",
   "exact_target": "OMA.R_Erdos13_erdos_13_variants_general_R2_H4_R1.H1",
   "candidate": {
-    "source_commit": "ae3b3d768d6dc55eda1ace3d4a1b4c86f0ea864f",
+    "source_commit": "858f151adb35ac7409663133d9415216dd9edd96",
     "path": "research/math-fleet/workers/w9061563/lean/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean",
     "upstream_path": "proofs/Erdos13.erdos_13.variants.general.R2.H4.R1.H1.lean",
-    "git_blob": "492d36ea692bf9d7ad562c2596c9a1795da6b69d",
-    "sha256": "891935d6f869edbc27729eeba01d7b2f57f280a363015151cfb9367362d3b9d6",
-    "bytes": 63755
+    "git_blob": "16eb9dd84839502d9d9544ad5945d8023bd00ba7",
+    "sha256": "686bf044c545b4c559d332542bf38b834c887bcad71a709ec3361a1d0c8a418f",
+    "bytes": 64049
   },
   "verification": {
     "lint": {
@@ -26,11 +26,27 @@
     },
     "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-    "official_run": "https://github.com/tharunekam/math-work/actions/runs/47720002918",
-    "official_request_head": "567e70001c5342e5dd912b1afa012c361f86016f",
-    "checkpoint": "Official run queued; full kernel verdict pending. The two numerical case bounds and the quotient-growth and zero-avoidance helper module have passed separate native Lean checks."
+    "official_run": "https://github.com/tharunekam/math-work/actions/runs/47723185768",
+    "official_request_head": "858f151adb35ac7409663133d9415216dd9edd96",
+    "checkpoint": "The complete proof passed an independent Lean 4.36.0 Mathlib kernel replay of the verbatim H1 declaration. Official source lint on these exact candidate bytes passed with errors=[]. The project-pinned 4.33.1 official check is queued.",
+    "independent_replay": {
+      "version": "Lean 4.36.0 with stable Mathlib, live.lean-lang.org",
+      "scope": "Complete theorem OMA.solution, actual proof body, exact upstream H1 definition copied verbatim, independent import of Mathlib",
+      "replay_sha256": "6057be49cd8482f30a703fe78cd4a2091fe45e5c6345951be0fd3b911b8f5eea",
+      "replay_bytes": 64503,
+      "command": "#print axioms OMA.solution",
+      "errors": 0,
+      "warnings": 10,
+      "output": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "official_verdict": "pending"
+    },
+    "corrected_source_review": "Index quotient instance and residue coercions made explicit; both induction steps no longer depend on a generated case name; weighted descent unfolds moduli; Kneser type synonym bound transported through a typed intermediate. Raw Git bytes independently checked against git-blob hash and SHA-256."
   },
   "argument": "Use Kneser's theorem for the stabilizer quotient at the least upper-half member. Small quotient indices can each occur at most once. Small stabilizer order gives an additive error, and when both are large the suffix is sparse. Attribute the interval method to Yi Yu and the Kneser formalization to Mantas Bakšys and Yaël Dillies.",
   "ownership_audit": "The exact target appeared only in this worker's claim and draft across 278 worker or prefixed refs in the post-claim audit.",
-  "publication": "No upstream submission. Require a clean full official checker verdict and filing-order reconciliation before sending."
+  "publication": "No upstream submission. Require a clean full official checker verdict and filing-order reconciliation before sending.",
+  "mathematical_note": {
+    "commit": "656ab67352bda7857ca9f6d9c734200e93aa77c5",
+    "path": "research/math-fleet/workers/w9061563/UpperHalf.md"
+  }
 }
