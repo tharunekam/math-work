@@ -10,7 +10,7 @@ const digits = n => Array.from({length:7}, (_,i) => Math.floor(n/3**i)%3);
 const encode = x => x.reduce((a,b,i) => a+b*3**i,0);
 const add = (a,b) => encode(digits(a).map((v,i) => (v+digits(b)[i])%3));
 const neg = a => add(a,a);
-const native = new Map();
+const native = new Map(), longTotals=[];
 function check(condition,message){if(!condition)throw Error(message);}
 function put(d,t){
   check(!native.has(d) && !native.has(neg(d)),"duplicate native direction");
@@ -20,6 +20,7 @@ put(1,0);
 for(const triple of triples){
   let [x,y,z] = [...triple].map((c,j) => 3*parseInt(rows[+c],3)+(phases[+c]+Number(j===2))%3);
   let t = add(x,add(y,z));
+  longTotals.push(t);
   for(const [a,b] of [[x,y],[x,z],[y,z]])put(add(a,neg(b)),t);
 }
 check(native.size===218,"original signed direction count");
@@ -65,4 +66,24 @@ for(const [p,t] of native){
   }
   check(encode(value)===t,"sextic interpolant");
 }
-console.log(JSON.stringify({dual_identities:dualChecks,interpolant_terms:terms.length,physical_signed_points:native.size,scalar_projections:3**7-1,minimum_interpolation_degree:6}));
+
+const moments=[];
+let momentChecks=0;
+for(let i=0;i<7;i++)for(let j=i;j<7;j++){
+  const r=Array(7).fill(0),physical=Array(7).fill(0);
+  for(const t of longTotals){
+    const y=digits(t);
+    for(let k=0;k<7;k++)r[k]=(r[k]+y[i]*y[j]*y[k])%3;
+  }
+  for(const [d,t] of native){
+    const z=digits(d),y=digits(t);
+    for(let k=0;k<7;k++)physical[k]=(physical[k]+z[i]*z[j]*y[k])%3;
+  }
+  check(r.every((a,k)=>a===physical[k]),"signed moment coordinate");
+  moments.push(r); momentChecks+=7;
+}
+for(let a=1;a<2187;a++){
+  const y=digits(a);
+  check(moments.some(r=>r.reduce((s,b,j)=>s+b*y[j],0)%3!==0),"nonzero projected degree-twelve coefficient");
+}
+console.log(JSON.stringify({bare_zero_extension_moments:momentChecks,bare_zero_extension_degree:12,dual_identities:dualChecks,interpolant_terms:terms.length,physical_signed_points:native.size,scalar_projections:3**7-1,minimum_interpolation_degree:6}));
