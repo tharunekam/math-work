@@ -26,7 +26,7 @@ def FullUpperProportion : Prop :=
   ∀a : Nat → Nat,StrictRow a → ∀C K N : Nat,
     ∃n,N≤n ∧ 0<n ∧ K*count (good a C) n≤n
 
-private theorem count_mono (p : Nat → Bool) (a b : Nat) (h : a≤b) :
+theorem count_mono (p : Nat → Bool) (a b : Nat) (h : a≤b) :
     count p a≤count p b := by
   induction b with
   | zero =>
@@ -37,7 +37,7 @@ private theorem count_mono (p : Nat → Bool) (a b : Nat) (h : a≤b) :
     · subst a; exact Nat.le_refl _
     · exact Nat.le_trans (ih (by omega)) (Nat.le_add_right _ _)
 
-private theorem select_rank (p : Nat → Bool) (n k : Nat) (h : k<count p n) :
+theorem select_rank (p : Nat → Bool) (n k : Nat) (h : k<count p n) :
     ∃i,i<n ∧ count p i=k ∧ p i=true := by
   induction n with
   | zero => change k<0 at h; omega
