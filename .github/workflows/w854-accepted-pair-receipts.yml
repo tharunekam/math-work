@@ -1,0 +1,52 @@
+name: Recover the original accepted slope-18 and slope-19 receipts
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths: [.github/workflows/w854-accepted-pair-receipts.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  recover:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w854
+          sparse-checkout: research/math-fleet/workers/w854/publication/accepted-slope-pair
+      - name: Preserve the compressed source and exact original verdicts
+        run: |
+          set -euo pipefail
+          out=research/math-fleet/workers/w854/publication/accepted-slope-pair/original
+          mkdir -p "$out"
+          gh api repos/tharunekam/math-work/actions/runs/47722870712 | jq -e '.head_sha == "e336f8004435f38bc641bbd041d4efa67bc7ea9a" and .conclusion == "success"'
+          gh api repos/tharunekam/math-work/actions/artifacts/16051814299/zip > "$RUNNER_TEMP/pair.zip"
+          echo "8b0f8cac8dda9fad763ad4cfb55ef2aa08f5de779ecf686d5521e0ce1d0c216e  $RUNNER_TEMP/pair.zip" | sha256sum --check
+          unzip -tq "$RUNNER_TEMP/pair.zip"
+          unzip -q "$RUNNER_TEMP/pair.zip" '*.verdict.json' '*.lint.json' '*.command' '*.stdout' '*.stderr' '*.exit' sources.sha256 clean-commit.txt clean.commit lean-version.txt -d "$out"
+          for n in split slope18 slope19; do
+            test "$(cat "$out/$n.exit")" = 0
+            jq -e '.ok and .verdict == "accepted" and .errors == []' "$out/$n.verdict.json"
+            echo "W854_ORIGINAL_${n}=$(base64 -w0 "$out/$n.verdict.json")"
+          done
+          test "$(git hash-object -t commit "$out/clean.commit")" = "$(cat "$out/clean-commit.txt")"
+          cat "$out/sources.sha256" "$out/clean.commit" "$out/lean-version.txt"
+          echo "W854_ORIGINAL_ZIP=$(base64 -w0 "$RUNNER_TEMP/pair.zip")"
+          git config core.autocrlf false
+          git config user.name 'math-fleet Lean checker'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$out"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'A247824: preserve three original accepted slope-split verdicts (0 sorry)'
+          for n in 1 2 3; do
+            git push origin HEAD:refs/heads/research/math-fleet/w854 && exit 0
+            git fetch --filter=blob:none origin refs/heads/research/math-fleet/w854
+            git rebase FETCH_HEAD
+          done
+          exit 1
