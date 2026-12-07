@@ -5,7 +5,7 @@ Let P(n,c) be the maximum number of triples in a tetrahedron-free 3-graph on n v
 | c | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lower |330|331|332|333|334|335|335|335|335|335|335|334|332|329|325|
-| Upper |330|331|332|333|334|335|335|335|335|335|335|334|334|329|325|
+| Upper |330|331|332|333|334|335|335|335|335|335|335|334|333|329|325|
 
 Deleting all c triples through the mark gives P(16,c) ≤ 330+c by the exact uncovered-pair bound in signed-thirteen/ten-holes/uncovered-pair-direct/apex16/. The unrestricted maximum is 335. Across its 958 extremal types, the only pair codegrees are 5 through 10. The first representative realizes every one of them. Deleting selected edges through its 5-pair supplies all five lower endpoints. For degree 11 the complete 335-edge roster gives the upper bound 334. For degree 14, the 14 remaining vertices support at most 220 triples. For each pair of old vertices at most one of the two one-root triples is possible, giving 220+91+14 = 325. Every lower bound in the table has an explicit labelled witness.
 
@@ -21,4 +21,4 @@ On m=14, all 4,004 marked centres in the 286 ordinary 220-edge extremals have α
 
 On m=13 the 138 ordinary 174-edge graphs have 791 centres with α=4 and 1,003 with α=5. The registered 7-set and 8-set caps are 171 and 168. The same calculation gives q+α≤179. Since B=90, P(15,12)=269, attained by the supplied colouring.
 
-The registered single-centre estimates and their prerequisites are in the immutable marked-214-269 packet, tree 4ba73e5837ef06beb455138d6d165800a6638678, mounted as single-centre-caps/. Run `node verify.js` in this directory. It checks every four-set of all labelled archive witnesses, the entire 335-edge pair histogram, the link-independence profiles of both smaller extremal rosters, and the deficit arithmetic. The finite upper bound at c=12 remains 334. The limiting problem remains open.
+The registered single-centre estimates and their prerequisites are in the immutable marked-214-269 packet, tree 4ba73e5837ef06beb455138d6d165800a6638678, mounted as single-centre-caps/. Run `node verify.js` in this directory. It checks every four-set of all labelled archive witnesses, the entire 335-edge pair histogram, the link-independence profiles of both smaller extremal rosters, and the deficit arithmetic. The complete two-outsider search in two-outsider/UPPER-333.md excludes 334 at c=12, leaving 332 or 333. The limiting problem remains open.
