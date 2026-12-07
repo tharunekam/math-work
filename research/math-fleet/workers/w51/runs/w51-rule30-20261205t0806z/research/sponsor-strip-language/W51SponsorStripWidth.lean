@@ -35,8 +35,8 @@ private theorem step_matches {d K L x y : Nat} (a z e : Bool)
     Matches d (stripStep K a z x) (stripStep L a e y) := by
   intro i hi
   rw [testBit_stripStep K a z x hx i (by omega), testBit_stripStep L a e y hy i (by omega)]
-  rw [h (i-1) (by omega), h i (by omega), if_neg (by omega : i+1 ≠ K),
-    if_neg (by omega : i+1 ≠ L), h (i+1) (by omega)]
+  rw [h (i-1) (by omega), h i (by omega), ite_eq_right (by omega : i+1 ≠ K),
+    ite_eq_right (by omega : i+1 ≠ L), h (i+1) (by omega)]
 
 private theorem image_tracks {d K L A B : Nat} (a : Bool)
     (h : Tracks (d+1) K L A B) (hk : d+1 ≤ K) (hl : d+1 ≤ L) :
@@ -53,7 +53,7 @@ private theorem word_tracks (w : List Bool) {d K L A B : Nat}
     (h : Tracks (w.length+d) K L A B) (hk : w.length+d ≤ K) (hl : w.length+d ≤ L) :
     Tracks d K L (applyWord K w A) (applyWord L w B) := by
   induction w generalizing A B with
-  | nil => simpa only [List.length_nil, Nat.zero_add] using h
+  | nil => simpa only [List.length_nil, Nat.zero_add, applyWord] using h
   | cons a w ih =>
     have size : (a::w).length+d = (w.length+d)+1 := by
       simp only [List.length_cons]
@@ -115,10 +115,10 @@ private theorem step_projects {K L x : Nat} (a z : Bool) (narrow : K < L) (hx : 
   by_cases inside : i < K
   · rw [low_bit _ K i inside, testBit_stripStep L a z x hx i (by omega),
       testBit_stripStep K a (x.testBit K) _ (Nat.mod_lt _ (Nat.two_pow_pos K)) i inside,
-      low_bit x K (i-1) (by omega), low_bit x K i inside, if_neg (by omega : i+1 ≠ L)]
+      low_bit x K (i-1) (by omega), low_bit x K i inside, ite_eq_right (by omega : i+1 ≠ L)]
     by_cases edge : i+1 = K
-    · rw [if_pos edge, edge]
-    · rw [if_neg edge, low_bit x K (i+1) (by omega)]
+    · rw [ite_eq_left edge, edge]
+    · rw [ite_eq_right edge, low_bit x K (i+1) (by omega)]
   · have power : 2^K ≤ 2^i := Nat.pow_le_pow_right Nat.zero_lt_two (by omega)
     rw [Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (Nat.mod_lt (stripStep L a z x) (Nat.two_pow_pos K)) power),
       Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (stripStep_lt K a (x.testBit K) (x % 2^K)) power)]

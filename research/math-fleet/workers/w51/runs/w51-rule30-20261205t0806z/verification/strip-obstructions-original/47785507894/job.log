@@ -1,0 +1,1289 @@
+﻿2026-12-07T15:54:17.4369386Z Current runner version: '2.338.2'
+2026-12-07T15:54:17.4393948Z ##[group]Runner Image Provisioner
+2026-12-07T15:54:17.4395286Z Hosted Compute Agent
+2026-12-07T15:54:17.4395876Z Version: 20261111.635
+2026-12-07T15:54:17.4396540Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T15:54:17.4397237Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T15:54:17.4397912Z Worker ID: {d59fe19f-e05b-4ef9-b11f-f41ec8eba2bd}
+2026-12-07T15:54:17.4398615Z Region: westus3
+2026-12-07T15:54:17.4399148Z Cloud: Azure
+2026-12-07T15:54:17.4399684Z ##[endgroup]
+2026-12-07T15:54:17.4401131Z ##[group]VM Image
+2026-12-07T15:54:17.4401716Z - OS: Linux (x64)
+2026-12-07T15:54:17.4402377Z - Source: Docker
+2026-12-07T15:54:17.4402921Z - Name: ubuntu:24.04
+2026-12-07T15:54:17.4403483Z - Version: 20261129.67.1
+2026-12-07T15:54:17.4404377Z ##[endgroup]
+2026-12-07T15:54:17.4405748Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T15:54:17.4407842Z Contents: read
+2026-12-07T15:54:17.4408419Z Metadata: read
+2026-12-07T15:54:17.4409194Z ##[endgroup]
+2026-12-07T15:54:17.4411364Z Secret source: Actions
+2026-12-07T15:54:17.4412275Z Cache mode: write
+2026-12-07T15:54:17.4412968Z Prepare workflow directory
+2026-12-07T15:54:17.5035897Z Prepare all required actions
+2026-12-07T15:54:17.5136400Z Getting action download info
+2026-12-07T15:54:17.9343476Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T15:54:18.1662415Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T15:54:18.5290825Z Complete job name: kernel
+2026-12-07T15:54:18.6221759Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T15:54:18.6223070Z with:
+2026-12-07T15:54:18.6223553Z   ref: 14115035871d9d4adce7742ea5bc1e870418bb8d
+2026-12-07T15:54:18.6224492Z   persist-credentials: false
+2026-12-07T15:54:18.6227244Z   sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions
+research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-seeds
+research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language
+research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-temporal-configurations
+
+2026-12-07T15:54:18.6230063Z   repository: tharunekam/math-work
+2026-12-07T15:54:18.6234244Z   token: ***
+2026-12-07T15:54:18.6234702Z   ssh-strict: true
+2026-12-07T15:54:18.6235146Z   ssh-user: git
+2026-12-07T15:54:18.6235576Z   clean: true
+2026-12-07T15:54:18.6236022Z   sparse-checkout-cone-mode: true
+2026-12-07T15:54:18.6236589Z   fetch-depth: 1
+2026-12-07T15:54:18.6237024Z   fetch-tags: false
+2026-12-07T15:54:18.6237471Z   show-progress: true
+2026-12-07T15:54:18.6237915Z   lfs: false
+2026-12-07T15:54:18.6238324Z   submodules: false
+2026-12-07T15:54:18.6238818Z   set-safe-directory: true
+2026-12-07T15:54:18.6239328Z   allow-unsafe-pr-checkout: false
+2026-12-07T15:54:18.6240209Z ##[endgroup]
+2026-12-07T15:54:19.0567552Z Syncing repository: tharunekam/math-work
+2026-12-07T15:54:19.0571230Z ##[group]Getting Git version info
+2026-12-07T15:54:19.0572017Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-07T15:54:19.0573055Z [command]/usr/bin/git version
+2026-12-07T15:54:19.0690526Z git version 2.56.1
+2026-12-07T15:54:19.0718388Z ##[endgroup]
+2026-12-07T15:54:19.0739566Z Temporarily overriding HOME='/home/runner/work/_temp/560d2e85-0a8d-4e51-9e9c-0a01e6a04110' before making global git config changes
+2026-12-07T15:54:19.0742118Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T15:54:19.0750047Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-07T15:54:19.1024659Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-07T15:54:19.1030668Z ##[group]Initializing the repository
+2026-12-07T15:54:19.1069475Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-07T15:54:19.1442268Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T15:54:19.1457784Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T15:54:19.1458796Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T15:54:19.1459540Z hint: call:
+2026-12-07T15:54:19.1459940Z hint:
+2026-12-07T15:54:19.1460460Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T15:54:19.1461071Z hint:
+2026-12-07T15:54:19.1462347Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T15:54:19.1463355Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T15:54:19.1464319Z hint:
+2026-12-07T15:54:19.1464767Z hint: 	git branch -m <name>
+2026-12-07T15:54:19.1465239Z hint:
+2026-12-07T15:54:19.1465870Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T15:54:19.1466866Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-07T15:54:19.1468551Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-07T15:54:19.1470107Z ##[endgroup]
+2026-12-07T15:54:19.1470848Z ##[group]Disabling automatic garbage collection
+2026-12-07T15:54:19.1472166Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T15:54:19.1473586Z ##[endgroup]
+2026-12-07T15:54:19.1474478Z ##[group]Setting up auth
+2026-12-07T15:54:19.1475204Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T15:54:19.1477786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T15:54:19.8734998Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T15:54:19.8737740Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T15:54:19.8740057Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T15:54:19.8741834Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T15:54:19.8743698Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T15:54:19.8745575Z ##[endgroup]
+2026-12-07T15:54:19.8746283Z ##[group]Fetching the repository
+2026-12-07T15:54:19.8747535Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 14115035871d9d4adce7742ea5bc1e870418bb8d
+2026-12-07T15:54:19.9286433Z From https://github.com/tharunekam/math-work
+2026-12-07T15:54:19.9287252Z  * branch            14115035871d9d4adce7742ea5bc1e870418bb8d -> FETCH_HEAD
+2026-12-07T15:54:19.9312899Z ##[endgroup]
+2026-12-07T15:54:19.9313651Z ##[group]Determining the checkout info
+2026-12-07T15:54:19.9314797Z ##[endgroup]
+2026-12-07T15:54:19.9315511Z ##[group]Setting up sparse checkout
+2026-12-07T15:54:19.9318406Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-seeds research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-temporal-configurations
+2026-12-07T15:54:19.9394977Z ##[endgroup]
+2026-12-07T15:54:19.9395867Z ##[group]Checking out the ref
+2026-12-07T15:54:19.9396834Z [command]/usr/bin/git checkout --progress --force 14115035871d9d4adce7742ea5bc1e870418bb8d
+2026-12-07T15:54:20.6800530Z Note: switching to '14115035871d9d4adce7742ea5bc1e870418bb8d'.
+2026-12-07T15:54:20.6801256Z 
+2026-12-07T15:54:20.6801656Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T15:54:20.6802577Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T15:54:20.6803499Z state without impacting any branches by switching back to a branch.
+2026-12-07T15:54:20.6804398Z 
+2026-12-07T15:54:20.6804782Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T15:54:20.6805640Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T15:54:20.6806126Z 
+2026-12-07T15:54:20.6806336Z   git switch -c <new-branch-name>
+2026-12-07T15:54:20.6806681Z 
+2026-12-07T15:54:20.6806910Z Or undo this operation with:
+2026-12-07T15:54:20.6807222Z 
+2026-12-07T15:54:20.6807434Z   git switch -
+2026-12-07T15:54:20.6807675Z 
+2026-12-07T15:54:20.6808063Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T15:54:20.6808617Z 
+2026-12-07T15:54:20.6809370Z HEAD is now at 1411503 W51 Rule30: reconstruct whole-line extensions and characterize cyclic right-wall witnesses; zero sorry, kernel pending
+2026-12-07T15:54:20.6811408Z ##[endgroup]
+2026-12-07T15:54:20.6812399Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T15:54:20.6812978Z 14115035871d9d4adce7742ea5bc1e870418bb8d
+2026-12-07T15:54:20.6814524Z ##[group]Removing auth
+2026-12-07T15:54:20.6815207Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T15:54:20.6817241Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T15:54:20.6819546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T15:54:20.6820515Z http.https://github.com/.extraheader
+2026-12-07T15:54:20.6821878Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T15:54:20.6824393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T15:54:20.6826695Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T15:54:20.6828463Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T15:54:20.6831236Z ##[endgroup]
+2026-12-07T15:54:20.7201269Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T15:54:20.7202018Z with:
+2026-12-07T15:54:20.7202482Z   repository: WolframInstitute/Rule30PrizeKit
+2026-12-07T15:54:20.7203114Z   ref: 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+2026-12-07T15:54:20.7203688Z   path: sponsor
+2026-12-07T15:54:20.7204448Z   persist-credentials: false
+2026-12-07T15:54:20.7206523Z   sparse-checkout: lean
+2026-12-07T15:54:20.7210429Z   token: ***
+2026-12-07T15:54:20.7210873Z   ssh-strict: true
+2026-12-07T15:54:20.7211304Z   ssh-user: git
+2026-12-07T15:54:20.7212156Z   clean: true
+2026-12-07T15:54:20.7212604Z   sparse-checkout-cone-mode: true
+2026-12-07T15:54:20.7213127Z   fetch-depth: 1
+2026-12-07T15:54:20.7213552Z   fetch-tags: false
+2026-12-07T15:54:20.7213994Z   show-progress: true
+2026-12-07T15:54:20.7214673Z   lfs: false
+2026-12-07T15:54:20.7215086Z   submodules: false
+2026-12-07T15:54:20.7215524Z   set-safe-directory: true
+2026-12-07T15:54:20.7216065Z   allow-unsafe-pr-checkout: false
+2026-12-07T15:54:20.7285209Z ##[endgroup]
+2026-12-07T15:54:21.3742416Z Syncing repository: WolframInstitute/Rule30PrizeKit
+2026-12-07T15:54:21.3743416Z ##[group]Getting Git version info
+2026-12-07T15:54:21.3744547Z Working directory is '/home/runner/work/math-work/math-work/sponsor'
+2026-12-07T15:54:21.3745604Z [command]/usr/bin/git version
+2026-12-07T15:54:21.3746099Z git version 2.56.1
+2026-12-07T15:54:21.3747573Z ##[endgroup]
+2026-12-07T15:54:21.3749296Z Temporarily overriding HOME='/home/runner/work/_temp/baa919cd-9f94-477b-916f-d983a68e6db8' before making global git config changes
+2026-12-07T15:54:21.3750742Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T15:54:21.3751873Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/sponsor
+2026-12-07T15:54:21.3753569Z ##[group]Initializing the repository
+2026-12-07T15:54:21.3754864Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/sponsor
+2026-12-07T15:54:21.3755814Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T15:54:21.3756748Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T15:54:21.3757668Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T15:54:21.3758384Z hint: call:
+2026-12-07T15:54:21.3758783Z hint:
+2026-12-07T15:54:21.3759256Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T15:54:21.3759865Z hint:
+2026-12-07T15:54:21.3760433Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T15:54:21.3761343Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T15:54:21.3762071Z hint:
+2026-12-07T15:54:21.3762480Z hint: 	git branch -m <name>
+2026-12-07T15:54:21.3762946Z hint:
+2026-12-07T15:54:21.3763552Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T15:54:21.3764803Z Initialized empty Git repository in /home/runner/work/math-work/math-work/sponsor/.git/
+2026-12-07T15:54:21.3766441Z [command]/usr/bin/git remote add origin https://github.com/WolframInstitute/Rule30PrizeKit
+2026-12-07T15:54:21.3768024Z ##[endgroup]
+2026-12-07T15:54:21.3768749Z ##[group]Disabling automatic garbage collection
+2026-12-07T15:54:21.3769491Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T15:54:21.3770834Z ##[endgroup]
+2026-12-07T15:54:21.3771512Z ##[group]Setting up auth
+2026-12-07T15:54:21.3772183Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T15:54:21.3774382Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T15:54:21.3776581Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T15:54:21.3779165Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T15:54:21.3782708Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T15:54:21.3784706Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T15:54:21.3786586Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T15:54:21.3788213Z ##[endgroup]
+2026-12-07T15:54:21.3788906Z ##[group]Fetching the repository
+2026-12-07T15:54:21.3790117Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+2026-12-07T15:54:21.4535685Z From https://github.com/WolframInstitute/Rule30PrizeKit
+2026-12-07T15:54:21.4571850Z  * branch            86e18fa1a764f0b208cb6de174422dfcc345dfdd -> FETCH_HEAD
+2026-12-07T15:54:21.4573559Z ##[endgroup]
+2026-12-07T15:54:21.4574656Z ##[group]Determining the checkout info
+2026-12-07T15:54:21.4575571Z ##[endgroup]
+2026-12-07T15:54:21.4576265Z ##[group]Setting up sparse checkout
+2026-12-07T15:54:21.4576859Z [command]/usr/bin/git sparse-checkout set lean
+2026-12-07T15:54:21.4622225Z ##[endgroup]
+2026-12-07T15:54:21.4622956Z ##[group]Checking out the ref
+2026-12-07T15:54:21.4623774Z [command]/usr/bin/git checkout --progress --force 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+2026-12-07T15:54:24.3350222Z Updating files:   0% (1/623)
+2026-12-07T15:54:24.3388068Z Updating files:   1% (7/623)
+2026-12-07T15:54:24.3402617Z Updating files:   2% (13/623)
+2026-12-07T15:54:24.3426101Z Updating files:   3% (19/623)
+2026-12-07T15:54:24.3440356Z Updating files:   4% (25/623)
+2026-12-07T15:54:24.3455775Z Updating files:   5% (32/623)
+2026-12-07T15:54:24.3481800Z Updating files:   6% (38/623)
+2026-12-07T15:54:24.3491292Z Updating files:   7% (44/623)
+2026-12-07T15:54:24.3502935Z Updating files:   8% (50/623)
+2026-12-07T15:54:24.3511628Z Updating files:   9% (57/623)
+2026-12-07T15:54:24.3526798Z Updating files:  10% (63/623)
+2026-12-07T15:54:24.3538365Z Updating files:  11% (69/623)
+2026-12-07T15:54:24.3553551Z Updating files:  12% (75/623)
+2026-12-07T15:54:24.3810673Z Updating files:  13% (81/623)
+2026-12-07T15:54:24.3865739Z Updating files:  14% (88/623)
+2026-12-07T15:54:24.3925458Z Updating files:  15% (94/623)
+2026-12-07T15:54:24.4313085Z Updating files:  16% (100/623)
+2026-12-07T15:54:24.4331107Z Updating files:  17% (106/623)
+2026-12-07T15:54:24.4344007Z Updating files:  18% (113/623)
+2026-12-07T15:54:24.4351349Z Updating files:  19% (119/623)
+2026-12-07T15:54:24.4368053Z Updating files:  20% (125/623)
+2026-12-07T15:54:24.4659674Z Updating files:  21% (131/623)
+2026-12-07T15:54:24.4670562Z Updating files:  21% (137/623)
+2026-12-07T15:54:24.4726905Z Updating files:  22% (138/623)
+2026-12-07T15:54:24.4760712Z Updating files:  23% (144/623)
+2026-12-07T15:54:24.4781239Z Updating files:  24% (150/623)
+2026-12-07T15:54:24.4793234Z Updating files:  25% (156/623)
+2026-12-07T15:54:24.4813062Z Updating files:  26% (162/623)
+2026-12-07T15:54:24.4886599Z Updating files:  27% (169/623)
+2026-12-07T15:54:24.5037340Z Updating files:  28% (175/623)
+2026-12-07T15:54:24.5055045Z Updating files:  29% (181/623)
+2026-12-07T15:54:24.5068787Z Updating files:  30% (187/623)
+2026-12-07T15:54:24.5127404Z Updating files:  31% (194/623)
+2026-12-07T15:54:24.5142914Z Updating files:  32% (200/623)
+2026-12-07T15:54:24.5155528Z Updating files:  33% (206/623)
+2026-12-07T15:54:24.5236719Z Updating files:  34% (212/623)
+2026-12-07T15:54:24.5242873Z Updating files:  35% (219/623)
+2026-12-07T15:54:24.5255845Z Updating files:  36% (225/623)
+2026-12-07T15:54:24.5283562Z Updating files:  37% (231/623)
+2026-12-07T15:54:24.5295975Z Updating files:  38% (237/623)
+2026-12-07T15:54:24.5310325Z Updating files:  39% (243/623)
+2026-12-07T15:54:24.5328422Z Updating files:  40% (250/623)
+2026-12-07T15:54:24.5339433Z Updating files:  41% (256/623)
+2026-12-07T15:54:24.5369199Z Updating files:  42% (262/623)
+2026-12-07T15:54:24.5386981Z Updating files:  43% (268/623)
+2026-12-07T15:54:24.5401532Z Updating files:  44% (275/623)
+2026-12-07T15:54:24.5415092Z Updating files:  45% (281/623)
+2026-12-07T15:54:24.5424818Z Updating files:  46% (287/623)
+2026-12-07T15:54:24.5436003Z Updating files:  47% (293/623)
+2026-12-07T15:54:24.5451565Z Updating files:  48% (300/623)
+2026-12-07T15:54:24.5462846Z Updating files:  49% (306/623)
+2026-12-07T15:54:24.5480674Z Updating files:  50% (312/623)
+2026-12-07T15:54:24.5499503Z Updating files:  51% (318/623)
+2026-12-07T15:54:24.5520177Z Updating files:  52% (324/623)
+2026-12-07T15:54:24.5531692Z Updating files:  53% (331/623)
+2026-12-07T15:54:24.5549513Z Updating files:  54% (337/623)
+2026-12-07T15:54:24.5565987Z Updating files:  55% (343/623)
+2026-12-07T15:54:24.5602942Z Updating files:  56% (349/623)
+2026-12-07T15:54:24.5617928Z Updating files:  57% (356/623)
+2026-12-07T15:54:24.5630920Z Updating files:  58% (362/623)
+2026-12-07T15:54:24.5647955Z Updating files:  59% (368/623)
+2026-12-07T15:54:24.5665823Z Updating files:  60% (374/623)
+2026-12-07T15:54:24.5679032Z Updating files:  61% (381/623)
+2026-12-07T15:54:24.5692437Z Updating files:  62% (387/623)
+2026-12-07T15:54:24.5710053Z Updating files:  63% (393/623)
+2026-12-07T15:54:24.5730911Z Updating files:  64% (399/623)
+2026-12-07T15:54:24.5745795Z Updating files:  65% (405/623)
+2026-12-07T15:54:24.5762781Z Updating files:  66% (412/623)
+2026-12-07T15:54:24.5775067Z Updating files:  67% (418/623)
+2026-12-07T15:54:24.5788487Z Updating files:  68% (424/623)
+2026-12-07T15:54:24.5807184Z Updating files:  69% (430/623)
+2026-12-07T15:54:24.5818432Z Updating files:  70% (437/623)
+2026-12-07T15:54:24.5830184Z Updating files:  71% (443/623)
+2026-12-07T15:54:24.5842294Z Updating files:  72% (449/623)
+2026-12-07T15:54:24.5853032Z Updating files:  73% (455/623)
+2026-12-07T15:54:24.5869509Z Updating files:  74% (462/623)
+2026-12-07T15:54:24.6051204Z Updating files:  75% (468/623)
+2026-12-07T15:54:24.6064928Z Updating files:  76% (474/623)
+2026-12-07T15:54:24.6077275Z Updating files:  77% (480/623)
+2026-12-07T15:54:24.6093626Z Updating files:  78% (486/623)
+2026-12-07T15:54:24.6112442Z Updating files:  79% (493/623)
+2026-12-07T15:54:24.6125304Z Updating files:  80% (499/623)
+2026-12-07T15:54:24.6134552Z Updating files:  81% (505/623)
+2026-12-07T15:54:24.6147705Z Updating files:  82% (511/623)
+2026-12-07T15:54:24.6170205Z Updating files:  83% (518/623)
+2026-12-07T15:54:24.6189130Z Updating files:  84% (524/623)
+2026-12-07T15:54:24.6202592Z Updating files:  85% (530/623)
+2026-12-07T15:54:24.6214977Z Updating files:  86% (536/623)
+2026-12-07T15:54:24.6227720Z Updating files:  87% (543/623)
+2026-12-07T15:54:24.6252487Z Updating files:  88% (549/623)
+2026-12-07T15:54:24.6283936Z Updating files:  89% (555/623)
+2026-12-07T15:54:24.6300517Z Updating files:  90% (561/623)
+2026-12-07T15:54:24.6315602Z Updating files:  91% (567/623)
+2026-12-07T15:54:24.6325144Z Updating files:  92% (574/623)
+2026-12-07T15:54:24.6336988Z Updating files:  93% (580/623)
+2026-12-07T15:54:24.6346864Z Updating files:  94% (586/623)
+2026-12-07T15:54:24.6359711Z Updating files:  95% (592/623)
+2026-12-07T15:54:24.6372580Z Updating files:  96% (599/623)
+2026-12-07T15:54:24.6385749Z Updating files:  97% (605/623)
+2026-12-07T15:54:24.6409867Z Updating files:  98% (611/623)
+2026-12-07T15:54:24.6422592Z Updating files:  99% (617/623)
+2026-12-07T15:54:24.6427576Z Updating files: 100% (623/623)
+2026-12-07T15:54:24.6429085Z Updating files: 100% (623/623), done.
+2026-12-07T15:54:24.6445642Z Note: switching to '86e18fa1a764f0b208cb6de174422dfcc345dfdd'.
+2026-12-07T15:54:24.6447093Z 
+2026-12-07T15:54:24.6451858Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T15:54:24.6454807Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T15:54:24.6460380Z state without impacting any branches by switching back to a branch.
+2026-12-07T15:54:24.6462635Z 
+2026-12-07T15:54:24.6510465Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T15:54:24.6512650Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T15:54:24.6513877Z 
+2026-12-07T15:54:24.6514699Z   git switch -c <new-branch-name>
+2026-12-07T15:54:24.6515525Z 
+2026-12-07T15:54:24.6515974Z Or undo this operation with:
+2026-12-07T15:54:24.6516715Z 
+2026-12-07T15:54:24.6517120Z   git switch -
+2026-12-07T15:54:24.6517659Z 
+2026-12-07T15:54:24.6518598Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T15:54:24.6520016Z 
+2026-12-07T15:54:24.6520927Z HEAD is now at 86e18fa feat: Realize traces along subluminal Rule 30 worldlines
+2026-12-07T15:54:24.6525186Z ##[endgroup]
+2026-12-07T15:54:24.6571551Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T15:54:24.6599747Z 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+2026-12-07T15:54:24.6623492Z ##[group]Removing auth
+2026-12-07T15:54:24.6631693Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T15:54:24.6665267Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T15:54:24.7166405Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T15:54:24.7248277Z http.https://github.com/.extraheader
+2026-12-07T15:54:24.7269814Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T15:54:24.7445526Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T15:54:24.8091596Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T15:54:24.8128089Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T15:54:24.8318750Z ##[endgroup]
+2026-12-07T15:54:24.8698007Z ##[group]Run set -euo pipefail
+2026-12-07T15:54:24.8699512Z [36;1mset -euo pipefail[0m
+2026-12-07T15:54:24.8700751Z [36;1mif ! command -v zstd >/dev/null; then[0m
+2026-12-07T15:54:24.8706822Z [36;1m  if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi[0m
+2026-12-07T15:54:24.8709743Z [36;1mfi[0m
+2026-12-07T15:54:24.8710742Z [36;1mmkdir -p obstruction-receipt[0m
+2026-12-07T15:54:24.8713112Z [36;1marchive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"[0m
+2026-12-07T15:54:24.8716791Z [36;1mcurl --fail --location --silent --show-error --retry 3 https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o "$archive"[0m
+2026-12-07T15:54:24.8722504Z [36;1mecho '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d'"  $archive" | sha256sum -c - | tee obstruction-receipt/release.txt[0m
+2026-12-07T15:54:24.8727125Z [36;1mtar -I zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-07T15:54:24.8728687Z [36;1mbin="$RUNNER_TEMP/lean-4.35.0-linux/bin"[0m
+2026-12-07T15:54:24.8730491Z [36;1m"$bin/lean" --version | tee obstruction-receipt/version.txt[0m
+2026-12-07T15:54:24.8732725Z [36;1mecho "$bin" >> "$GITHUB_PATH"[0m
+2026-12-07T15:54:24.8745296Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T15:54:24.8746852Z ##[endgroup]
+2026-12-07T15:54:27.8036978Z /home/runner/work/_temp/lean-4.35.0-linux.tar.zst: OK
+2026-12-07T15:55:15.6263872Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-07T15:55:15.7516325Z ##[group]Run set -euo pipefail
+2026-12-07T15:55:15.7516820Z [36;1mset -euo pipefail[0m
+2026-12-07T15:55:15.7518801Z [36;1mnode research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/compare-witnesses.mjs | tee obstruction-receipt/finite-witnesses.json[0m
+2026-12-07T15:55:15.7521117Z [36;1mcmp obstruction-receipt/finite-witnesses.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/finite-witnesses.json[0m
+2026-12-07T15:55:15.7523244Z [36;1mnode research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/audit.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30EtherThree.lean | tee obstruction-receipt/temporal-pairs.json[0m
+2026-12-07T15:55:15.7525435Z [36;1mnode research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-seeds/symbolic-census.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30LongRunTails.lean | tee obstruction-receipt/cones.json[0m
+2026-12-07T15:55:15.7542617Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T15:55:15.7543039Z ##[endgroup]
+2026-12-07T15:55:19.9046711Z [
+2026-12-07T15:55:19.9047246Z   {
+2026-12-07T15:55:19.9047541Z     "p": 1,
+2026-12-07T15:55:19.9052866Z     "ternary_states": 3,
+2026-12-07T15:55:19.9053335Z     "independent_pair_states": 4,
+2026-12-07T15:55:19.9055388Z     "wall_words_compared": 2,
+2026-12-07T15:55:19.9074904Z     "cyclic_signatures": 3,
+2026-12-07T15:55:19.9075361Z     "obstructed_wall_words": 1,
+2026-12-07T15:55:19.9075719Z     "multiplicities": {
+2026-12-07T15:55:19.9076016Z       "1": 1,
+2026-12-07T15:55:19.9076262Z       "2": 1
+2026-12-07T15:55:19.9076487Z     },
+2026-12-07T15:55:19.9076794Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9079613Z       1,
+2026-12-07T15:55:19.9079856Z       2
+2026-12-07T15:55:19.9080108Z     ],
+2026-12-07T15:55:19.9080356Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9080658Z       2,
+2026-12-07T15:55:19.9080954Z       1
+2026-12-07T15:55:19.9084403Z     ]
+2026-12-07T15:55:19.9084648Z   },
+2026-12-07T15:55:19.9084857Z   {
+2026-12-07T15:55:19.9085037Z     "p": 2,
+2026-12-07T15:55:19.9085240Z     "ternary_states": 9,
+2026-12-07T15:55:19.9085500Z     "independent_pair_states": 16,
+2026-12-07T15:55:19.9085780Z     "wall_words_compared": 4,
+2026-12-07T15:55:19.9086033Z     "cyclic_signatures": 3,
+2026-12-07T15:55:19.9086298Z     "obstructed_wall_words": 1,
+2026-12-07T15:55:19.9086593Z     "multiplicities": {
+2026-12-07T15:55:19.9086811Z       "0": 2,
+2026-12-07T15:55:19.9086996Z       "1": 1,
+2026-12-07T15:55:19.9087176Z       "2": 1
+2026-12-07T15:55:19.9087349Z     },
+2026-12-07T15:55:19.9087545Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9087778Z       1,
+2026-12-07T15:55:19.9087952Z       2
+2026-12-07T15:55:19.9088140Z     ],
+2026-12-07T15:55:19.9088331Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9088562Z       2,
+2026-12-07T15:55:19.9088734Z       0,
+2026-12-07T15:55:19.9088903Z       0,
+2026-12-07T15:55:19.9089088Z       1
+2026-12-07T15:55:19.9089263Z     ]
+2026-12-07T15:55:19.9089434Z   },
+2026-12-07T15:55:19.9089603Z   {
+2026-12-07T15:55:19.9089818Z     "p": 3,
+2026-12-07T15:55:19.9090020Z     "ternary_states": 27,
+2026-12-07T15:55:19.9090274Z     "independent_pair_states": 64,
+2026-12-07T15:55:19.9090549Z     "wall_words_compared": 8,
+2026-12-07T15:55:19.9090805Z     "cyclic_signatures": 15,
+2026-12-07T15:55:19.9091053Z     "obstructed_wall_words": 7,
+2026-12-07T15:55:19.9091299Z     "multiplicities": {
+2026-12-07T15:55:19.9091520Z       "1": 1,
+2026-12-07T15:55:19.9091720Z       "2": 7
+2026-12-07T15:55:19.9091904Z     },
+2026-12-07T15:55:19.9092101Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9092333Z       1,
+2026-12-07T15:55:19.9092507Z       2,
+2026-12-07T15:55:19.9092678Z       12
+2026-12-07T15:55:19.9092855Z     ],
+2026-12-07T15:55:19.9093045Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9093383Z       2,
+2026-12-07T15:55:19.9093557Z       2,
+2026-12-07T15:55:19.9094000Z       2,
+2026-12-07T15:55:19.9094524Z       2,
+2026-12-07T15:55:19.9094700Z       2,
+2026-12-07T15:55:19.9094875Z       2,
+2026-12-07T15:55:19.9095040Z       2,
+2026-12-07T15:55:19.9095206Z       1
+2026-12-07T15:55:19.9095374Z     ]
+2026-12-07T15:55:19.9095543Z   },
+2026-12-07T15:55:19.9095708Z   {
+2026-12-07T15:55:19.9095878Z     "p": 4,
+2026-12-07T15:55:19.9096075Z     "ternary_states": 81,
+2026-12-07T15:55:19.9096334Z     "independent_pair_states": 256,
+2026-12-07T15:55:19.9096609Z     "wall_words_compared": 16,
+2026-12-07T15:55:19.9096857Z     "cyclic_signatures": 31,
+2026-12-07T15:55:19.9097102Z     "obstructed_wall_words": 11,
+2026-12-07T15:55:19.9097359Z     "multiplicities": {
+2026-12-07T15:55:19.9097571Z       "1": 5,
+2026-12-07T15:55:19.9097752Z       "2": 7,
+2026-12-07T15:55:19.9097929Z       "3": 4
+2026-12-07T15:55:19.9098112Z     },
+2026-12-07T15:55:19.9098302Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9098530Z       1,
+2026-12-07T15:55:19.9098706Z       2,
+2026-12-07T15:55:19.9098881Z       7,
+2026-12-07T15:55:19.9099049Z       7,
+2026-12-07T15:55:19.9099479Z       7,
+2026-12-07T15:55:19.9099647Z       7
+2026-12-07T15:55:19.9099818Z     ],
+2026-12-07T15:55:19.9100010Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9100235Z       2,
+2026-12-07T15:55:19.9100406Z       2,
+2026-12-07T15:55:19.9100577Z       2,
+2026-12-07T15:55:19.9100750Z       3,
+2026-12-07T15:55:19.9100919Z       2,
+2026-12-07T15:55:19.9101088Z       2,
+2026-12-07T15:55:19.9101254Z       3,
+2026-12-07T15:55:19.9101424Z       1,
+2026-12-07T15:55:19.9101596Z       2,
+2026-12-07T15:55:19.9101765Z       3,
+2026-12-07T15:55:19.9101932Z       2,
+2026-12-07T15:55:19.9102100Z       1,
+2026-12-07T15:55:19.9102273Z       3,
+2026-12-07T15:55:19.9102442Z       1,
+2026-12-07T15:55:19.9102605Z       1,
+2026-12-07T15:55:19.9102773Z       1
+2026-12-07T15:55:19.9103093Z     ]
+2026-12-07T15:55:19.9103262Z   },
+2026-12-07T15:55:19.9103427Z   {
+2026-12-07T15:55:19.9103597Z     "p": 5,
+2026-12-07T15:55:19.9103793Z     "ternary_states": 243,
+2026-12-07T15:55:19.9124508Z     "independent_pair_states": 1024,
+2026-12-07T15:55:19.9124955Z     "wall_words_compared": 32,
+2026-12-07T15:55:19.9125234Z     "cyclic_signatures": 48,
+2026-12-07T15:55:19.9125494Z     "obstructed_wall_words": 16,
+2026-12-07T15:55:19.9126334Z     "multiplicities": {
+2026-12-07T15:55:19.9126597Z       "1": 16,
+2026-12-07T15:55:19.9126794Z       "2": 16
+2026-12-07T15:55:19.9126976Z     },
+2026-12-07T15:55:19.9127174Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9127413Z       1,
+2026-12-07T15:55:19.9127588Z       2,
+2026-12-07T15:55:19.9127760Z       5,
+2026-12-07T15:55:19.9127929Z       15,
+2026-12-07T15:55:19.9128101Z       25
+2026-12-07T15:55:19.9128275Z     ],
+2026-12-07T15:55:19.9128470Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9128835Z       2,
+2026-12-07T15:55:19.9129101Z       2,
+2026-12-07T15:55:19.9129270Z       2,
+2026-12-07T15:55:19.9129441Z       1,
+2026-12-07T15:55:19.9129619Z       2,
+2026-12-07T15:55:19.9129789Z       1,
+2026-12-07T15:55:19.9129968Z       1,
+2026-12-07T15:55:19.9130146Z       1,
+2026-12-07T15:55:19.9130315Z       2,
+2026-12-07T15:55:19.9130485Z       1,
+2026-12-07T15:55:19.9130653Z       1,
+2026-12-07T15:55:19.9130823Z       2,
+2026-12-07T15:55:19.9130995Z       1,
+2026-12-07T15:55:19.9131163Z       2,
+2026-12-07T15:55:19.9131329Z       1,
+2026-12-07T15:55:19.9131517Z       2,
+2026-12-07T15:55:19.9131686Z       2,
+2026-12-07T15:55:19.9131850Z       1,
+2026-12-07T15:55:19.9132012Z       1,
+2026-12-07T15:55:19.9132177Z       1,
+2026-12-07T15:55:19.9132351Z       1,
+2026-12-07T15:55:19.9132521Z       2,
+2026-12-07T15:55:19.9132689Z       2,
+2026-12-07T15:55:19.9132857Z       2,
+2026-12-07T15:55:19.9133025Z       1,
+2026-12-07T15:55:19.9133192Z       1,
+2026-12-07T15:55:19.9133358Z       2,
+2026-12-07T15:55:19.9133524Z       2,
+2026-12-07T15:55:19.9133698Z       1,
+2026-12-07T15:55:19.9133866Z       2,
+2026-12-07T15:55:19.9134326Z       2,
+2026-12-07T15:55:19.9134520Z       1
+2026-12-07T15:55:19.9134702Z     ]
+2026-12-07T15:55:19.9134872Z   },
+2026-12-07T15:55:19.9135908Z   {
+2026-12-07T15:55:19.9137535Z     "p": 6,
+2026-12-07T15:55:19.9137757Z     "ternary_states": 729,
+2026-12-07T15:55:19.9138018Z     "independent_pair_states": 4096,
+2026-12-07T15:55:19.9138310Z     "wall_words_compared": 64,
+2026-12-07T15:55:19.9138573Z     "cyclic_signatures": 99,
+2026-12-07T15:55:19.9138825Z     "obstructed_wall_words": 33,
+2026-12-07T15:55:19.9139078Z     "multiplicities": {
+2026-12-07T15:55:19.9139298Z       "1": 31,
+2026-12-07T15:55:19.9139491Z       "2": 31,
+2026-12-07T15:55:19.9139674Z       "3": 2
+2026-12-07T15:55:19.9139857Z     },
+2026-12-07T15:55:19.9140060Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9164568Z       1,
+2026-12-07T15:55:19.9164863Z       2,
+2026-12-07T15:55:19.9165060Z       12,
+2026-12-07T15:55:19.9165249Z       84
+2026-12-07T15:55:19.9165450Z     ],
+2026-12-07T15:55:19.9165654Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9165903Z       2,
+2026-12-07T15:55:19.9166085Z       1,
+2026-12-07T15:55:19.9166265Z       1,
+2026-12-07T15:55:19.9166450Z       2,
+2026-12-07T15:55:19.9166623Z       1,
+2026-12-07T15:55:19.9166792Z       1,
+2026-12-07T15:55:19.9166964Z       2,
+2026-12-07T15:55:19.9167138Z       1,
+2026-12-07T15:55:19.9167309Z       1,
+2026-12-07T15:55:19.9167483Z       2,
+2026-12-07T15:55:19.9167649Z       1,
+2026-12-07T15:55:19.9167824Z       2,
+2026-12-07T15:55:19.9168003Z       2,
+2026-12-07T15:55:19.9168177Z       1,
+2026-12-07T15:55:19.9168347Z       1,
+2026-12-07T15:55:19.9168517Z       2,
+2026-12-07T15:55:19.9168685Z       1,
+2026-12-07T15:55:19.9168855Z       1,
+2026-12-07T15:55:19.9169026Z       2,
+2026-12-07T15:55:19.9169193Z       1,
+2026-12-07T15:55:19.9169362Z       1,
+2026-12-07T15:55:19.9169540Z       3,
+2026-12-07T15:55:19.9169711Z       2,
+2026-12-07T15:55:19.9169877Z       2,
+2026-12-07T15:55:19.9170268Z       2,
+2026-12-07T15:55:19.9170439Z       2,
+2026-12-07T15:55:19.9170608Z       1,
+2026-12-07T15:55:19.9170776Z       2,
+2026-12-07T15:55:19.9170947Z       1,
+2026-12-07T15:55:19.9171115Z       2,
+2026-12-07T15:55:19.9171293Z       2,
+2026-12-07T15:55:19.9171462Z       1,
+2026-12-07T15:55:19.9171631Z       1,
+2026-12-07T15:55:19.9171800Z       2,
+2026-12-07T15:55:19.9171975Z       1,
+2026-12-07T15:55:19.9172147Z       1,
+2026-12-07T15:55:19.9172323Z       2,
+2026-12-07T15:55:19.9172493Z       2,
+2026-12-07T15:55:19.9172665Z       1,
+2026-12-07T15:55:19.9172838Z       2,
+2026-12-07T15:55:19.9173009Z       1,
+2026-12-07T15:55:19.9173186Z       1,
+2026-12-07T15:55:19.9173360Z       3,
+2026-12-07T15:55:19.9173529Z       2,
+2026-12-07T15:55:19.9173697Z       2,
+2026-12-07T15:55:19.9173870Z       2,
+2026-12-07T15:55:19.9174307Z       2,
+2026-12-07T15:55:19.9175046Z       1,
+2026-12-07T15:55:19.9175272Z       2,
+2026-12-07T15:55:19.9175452Z       1,
+2026-12-07T15:55:19.9175626Z       2,
+2026-12-07T15:55:19.9175806Z       2,
+2026-12-07T15:55:19.9175974Z       1,
+2026-12-07T15:55:19.9176156Z       2,
+2026-12-07T15:55:19.9176324Z       2,
+2026-12-07T15:55:19.9176493Z       1,
+2026-12-07T15:55:19.9176665Z       1,
+2026-12-07T15:55:19.9176848Z       2,
+2026-12-07T15:55:19.9177023Z       2,
+2026-12-07T15:55:19.9177192Z       1,
+2026-12-07T15:55:19.9177360Z       2,
+2026-12-07T15:55:19.9177535Z       1,
+2026-12-07T15:55:19.9177706Z       1,
+2026-12-07T15:55:19.9177880Z       1
+2026-12-07T15:55:19.9178053Z     ]
+2026-12-07T15:55:19.9178222Z   },
+2026-12-07T15:55:19.9178391Z   {
+2026-12-07T15:55:19.9178568Z     "p": 7,
+2026-12-07T15:55:19.9178775Z     "ternary_states": 2187,
+2026-12-07T15:55:19.9179039Z     "independent_pair_states": 16384,
+2026-12-07T15:55:19.9179322Z     "wall_words_compared": 128,
+2026-12-07T15:55:19.9179580Z     "cyclic_signatures": 108,
+2026-12-07T15:55:19.9179830Z     "obstructed_wall_words": 8,
+2026-12-07T15:55:19.9180080Z     "multiplicities": {
+2026-12-07T15:55:19.9180300Z       "0": 35,
+2026-12-07T15:55:19.9180492Z       "1": 85,
+2026-12-07T15:55:19.9180680Z       "2": 1,
+2026-12-07T15:55:19.9180864Z       "3": 7
+2026-12-07T15:55:19.9181045Z     },
+2026-12-07T15:55:19.9181415Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9181670Z       1,
+2026-12-07T15:55:19.9181848Z       2,
+2026-12-07T15:55:19.9182024Z       15,
+2026-12-07T15:55:19.9182200Z       15,
+2026-12-07T15:55:19.9182374Z       15,
+2026-12-07T15:55:19.9182544Z       15,
+2026-12-07T15:55:19.9182724Z       15,
+2026-12-07T15:55:19.9182893Z       15,
+2026-12-07T15:55:19.9183065Z       15
+2026-12-07T15:55:19.9183235Z     ],
+2026-12-07T15:55:19.9183431Z     "exact_counts_by_word": [
+2026-12-07T15:55:19.9183666Z       2,
+2026-12-07T15:55:19.9183838Z       1,
+2026-12-07T15:55:19.9184011Z       1,
+2026-12-07T15:55:19.9184430Z       1,
+2026-12-07T15:55:19.9184603Z       1,
+2026-12-07T15:55:19.9184777Z       1,
+2026-12-07T15:55:19.9184953Z       1,
+2026-12-07T15:55:19.9185122Z       0,
+2026-12-07T15:55:19.9185302Z       1,
+2026-12-07T15:55:19.9185479Z       1,
+2026-12-07T15:55:19.9185648Z       1,
+2026-12-07T15:55:19.9185815Z       0,
+2026-12-07T15:55:19.9185988Z       1,
+2026-12-07T15:55:19.9186153Z       1,
+2026-12-07T15:55:19.9186322Z       0,
+2026-12-07T15:55:19.9186502Z       1,
+2026-12-07T15:55:19.9186674Z       1,
+2026-12-07T15:55:19.9186842Z       1,
+2026-12-07T15:55:19.9187012Z       1,
+2026-12-07T15:55:19.9187183Z       1,
+2026-12-07T15:55:19.9187354Z       1,
+2026-12-07T15:55:19.9187525Z       1,
+2026-12-07T15:55:19.9187701Z       0,
+2026-12-07T15:55:19.9187865Z       3,
+2026-12-07T15:55:19.9188035Z       1,
+2026-12-07T15:55:19.9188204Z       1,
+2026-12-07T15:55:19.9188371Z       1,
+2026-12-07T15:55:19.9188540Z       1,
+2026-12-07T15:55:19.9188709Z       0,
+2026-12-07T15:55:19.9188883Z       0,
+2026-12-07T15:55:19.9189055Z       1,
+2026-12-07T15:55:19.9189225Z       1,
+2026-12-07T15:55:19.9189390Z       1,
+2026-12-07T15:55:19.9189562Z       1,
+2026-12-07T15:55:19.9189772Z       1,
+2026-12-07T15:55:19.9189947Z       1,
+2026-12-07T15:55:19.9190253Z       1,
+2026-12-07T15:55:19.9190431Z       1,
+2026-12-07T15:55:19.9190600Z       1,
+2026-12-07T15:55:19.9190769Z       0,
+2026-12-07T15:55:19.9190935Z       1,
+2026-12-07T15:55:19.9191102Z       1,
+2026-12-07T15:55:19.9191279Z       1,
+2026-12-07T15:55:19.9191451Z       0,
+2026-12-07T15:55:19.9191618Z       0,
+2026-12-07T15:55:19.9191785Z       0,
+2026-12-07T15:55:19.9191953Z       3,
+2026-12-07T15:55:19.9192119Z       0,
+2026-12-07T15:55:19.9192287Z       1,
+2026-12-07T15:55:19.9192451Z       0,
+2026-12-07T15:55:19.9192616Z       1,
+2026-12-07T15:55:19.9192786Z       1,
+2026-12-07T15:55:19.9192949Z       1,
+2026-12-07T15:55:19.9193116Z       0,
+2026-12-07T15:55:19.9193282Z       1,
+2026-12-07T15:55:19.9193452Z       1,
+2026-12-07T15:55:19.9193621Z       0,
+2026-12-07T15:55:19.9193788Z       3,
+2026-12-07T15:55:19.9193956Z       0,
+2026-12-07T15:55:19.9194316Z       1,
+2026-12-07T15:55:19.9194485Z       1,
+2026-12-07T15:55:19.9194655Z       0,
+2026-12-07T15:55:19.9194822Z       1,
+2026-12-07T15:55:19.9194994Z       1,
+2026-12-07T15:55:19.9195168Z       1,
+2026-12-07T15:55:19.9195336Z       1,
+2026-12-07T15:55:19.9195504Z       1,
+2026-12-07T15:55:19.9195674Z       0,
+2026-12-07T15:55:19.9195843Z       1,
+2026-12-07T15:55:19.9196020Z       0,
+2026-12-07T15:55:19.9196189Z       1,
+2026-12-07T15:55:19.9196356Z       1,
+2026-12-07T15:55:19.9196527Z       1,
+2026-12-07T15:55:19.9196694Z       1,
+2026-12-07T15:55:19.9196862Z       1,
+2026-12-07T15:55:19.9197032Z       3,
+2026-12-07T15:55:19.9197208Z       1,
+2026-12-07T15:55:19.9197380Z       1,
+2026-12-07T15:55:19.9197554Z       0,
+2026-12-07T15:55:19.9197723Z       1,
+2026-12-07T15:55:19.9197895Z       1,
+2026-12-07T15:55:19.9198065Z       1,
+2026-12-07T15:55:19.9198240Z       1,
+2026-12-07T15:55:19.9198416Z       0,
+2026-12-07T15:55:19.9198585Z       1,
+2026-12-07T15:55:19.9198751Z       0,
+2026-12-07T15:55:19.9198918Z       0,
+2026-12-07T15:55:19.9199085Z       0,
+2026-12-07T15:55:19.9199254Z       0,
+2026-12-07T15:55:19.9199419Z       1,
+2026-12-07T15:55:19.9199594Z       0,
+2026-12-07T15:55:19.9199761Z       1,
+2026-12-07T15:55:19.9199926Z       3,
+2026-12-07T15:55:19.9200091Z       1,
+2026-12-07T15:55:19.9200258Z       0,
+2026-12-07T15:55:19.9200426Z       1,
+2026-12-07T15:55:19.9200701Z       1,
+2026-12-07T15:55:19.9200876Z       0,
+2026-12-07T15:55:19.9201044Z       0,
+2026-12-07T15:55:19.9201211Z       1,
+2026-12-07T15:55:19.9201384Z       1,
+2026-12-07T15:55:19.9201549Z       3,
+2026-12-07T15:55:19.9201716Z       1,
+2026-12-07T15:55:19.9201882Z       1,
+2026-12-07T15:55:19.9202049Z       1,
+2026-12-07T15:55:19.9202216Z       0,
+2026-12-07T15:55:19.9202385Z       0,
+2026-12-07T15:55:19.9202555Z       0,
+2026-12-07T15:55:19.9202724Z       1,
+2026-12-07T15:55:19.9202897Z       1,
+2026-12-07T15:55:19.9203064Z       1,
+2026-12-07T15:55:19.9203232Z       1,
+2026-12-07T15:55:19.9203427Z       0,
+2026-12-07T15:55:19.9203598Z       1,
+2026-12-07T15:55:19.9203765Z       3,
+2026-12-07T15:55:19.9203935Z       1,
+2026-12-07T15:55:19.9204293Z       0,
+2026-12-07T15:55:19.9204473Z       0,
+2026-12-07T15:55:19.9204644Z       1,
+2026-12-07T15:55:19.9204816Z       1,
+2026-12-07T15:55:19.9205278Z       1,
+2026-12-07T15:55:19.9205453Z       1,
+2026-12-07T15:55:19.9205633Z       0,
+2026-12-07T15:55:19.9205804Z       1,
+2026-12-07T15:55:19.9205973Z       1,
+2026-12-07T15:55:19.9206135Z       1,
+2026-12-07T15:55:19.9206304Z       1,
+2026-12-07T15:55:19.9206474Z       1
+2026-12-07T15:55:19.9206645Z     ]
+2026-12-07T15:55:19.9206814Z   },
+2026-12-07T15:55:19.9206977Z   {
+2026-12-07T15:55:19.9207149Z     "p": 8,
+2026-12-07T15:55:19.9207350Z     "ternary_states": 6561,
+2026-12-07T15:55:19.9207609Z     "independent_pair_states": 65536,
+2026-12-07T15:55:19.9207900Z     "wall_words_compared": 256,
+2026-12-07T15:55:19.9208164Z     "cyclic_signatures": 119,
+2026-12-07T15:55:19.9208419Z     "obstructed_wall_words": 27,
+2026-12-07T15:55:19.9208673Z     "multiplicities": {
+2026-12-07T15:55:19.9208888Z       "0": 176,
+2026-12-07T15:55:19.9209077Z       "1": 53,
+2026-12-07T15:55:19.9209266Z       "2": 19,
+2026-12-07T15:55:19.9209596Z       "3": 4,
+2026-12-07T15:55:19.9209782Z       "4": 4
+2026-12-07T15:55:19.9209962Z     },
+2026-12-07T15:55:19.9210167Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9210406Z       1,
+2026-12-07T15:55:19.9210579Z       2,
+2026-12-07T15:55:19.9210757Z       4,
+2026-12-07T15:55:19.9210929Z       4,
+2026-12-07T15:55:19.9211098Z       7,
+2026-12-07T15:55:19.9211270Z       7,
+2026-12-07T15:55:19.9211441Z       7,
+2026-12-07T15:55:19.9211607Z       7,
+2026-12-07T15:55:19.9211774Z       80
+2026-12-07T15:55:19.9211942Z     ]
+2026-12-07T15:55:19.9212113Z   },
+2026-12-07T15:55:19.9212284Z   {
+2026-12-07T15:55:19.9212463Z     "p": 9,
+2026-12-07T15:55:19.9212677Z     "ternary_states": 19683,
+2026-12-07T15:55:19.9212953Z     "independent_pair_states": 262144,
+2026-12-07T15:55:19.9213251Z     "wall_words_compared": 512,
+2026-12-07T15:55:19.9213520Z     "cyclic_signatures": 195,
+2026-12-07T15:55:19.9213792Z     "obstructed_wall_words": 25,
+2026-12-07T15:55:19.9214248Z     "multiplicities": {
+2026-12-07T15:55:19.9214490Z       "0": 342,
+2026-12-07T15:55:19.9214689Z       "1": 145,
+2026-12-07T15:55:19.9214884Z       "2": 25
+2026-12-07T15:55:19.9216216Z     },
+2026-12-07T15:55:19.9216453Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9216706Z       1,
+2026-12-07T15:55:19.9216885Z       2,
+2026-12-07T15:55:19.9217062Z       12,
+2026-12-07T15:55:19.9217241Z       15,
+2026-12-07T15:55:19.9217423Z       15,
+2026-12-07T15:55:19.9217594Z       15,
+2026-12-07T15:55:19.9217764Z       135
+2026-12-07T15:55:19.9217938Z     ]
+2026-12-07T15:55:19.9218107Z   },
+2026-12-07T15:55:19.9218275Z   {
+2026-12-07T15:55:19.9218456Z     "p": 10,
+2026-12-07T15:55:19.9218664Z     "ternary_states": 59049,
+2026-12-07T15:55:19.9218934Z     "independent_pair_states": 1048576,
+2026-12-07T15:55:19.9219233Z     "wall_words_compared": 1024,
+2026-12-07T15:55:19.9219504Z     "cyclic_signatures": 598,
+2026-12-07T15:55:19.9219766Z     "obstructed_wall_words": 103,
+2026-12-07T15:55:19.9220034Z     "multiplicities": {
+2026-12-07T15:55:19.9220259Z       "0": 540,
+2026-12-07T15:55:19.9220451Z       "1": 381,
+2026-12-07T15:55:19.9220640Z       "2": 96,
+2026-12-07T15:55:19.9220824Z       "3": 5,
+2026-12-07T15:55:19.9221156Z       "5": 2
+2026-12-07T15:55:19.9221351Z     },
+2026-12-07T15:55:19.9221565Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9221797Z       1,
+2026-12-07T15:55:19.9221969Z       2,
+2026-12-07T15:55:19.9222140Z       5,
+2026-12-07T15:55:19.9222307Z       15,
+2026-12-07T15:55:19.9222482Z       25,
+2026-12-07T15:55:19.9222651Z       30,
+2026-12-07T15:55:19.9222822Z       30,
+2026-12-07T15:55:19.9222992Z       90,
+2026-12-07T15:55:19.9223318Z       90,
+2026-12-07T15:55:19.9223493Z       155,
+2026-12-07T15:55:19.9223665Z       155
+2026-12-07T15:55:19.9223834Z     ]
+2026-12-07T15:55:19.9224003Z   },
+2026-12-07T15:55:19.9224422Z   {
+2026-12-07T15:55:19.9224600Z     "p": 11,
+2026-12-07T15:55:19.9224810Z     "ternary_states": 177147,
+2026-12-07T15:55:19.9225075Z     "independent_pair_states": 4194304,
+2026-12-07T15:55:19.9225372Z     "wall_words_compared": 2048,
+2026-12-07T15:55:19.9225641Z     "cyclic_signatures": 421,
+2026-12-07T15:55:19.9225897Z     "obstructed_wall_words": 23,
+2026-12-07T15:55:19.9226150Z     "multiplicities": {
+2026-12-07T15:55:19.9226376Z       "0": 1661,
+2026-12-07T15:55:19.9226566Z       "1": 364,
+2026-12-07T15:55:19.9226754Z       "2": 12,
+2026-12-07T15:55:19.9226948Z       "3": 11
+2026-12-07T15:55:19.9227133Z     },
+2026-12-07T15:55:19.9227335Z     "spatial_cycle_lengths": [
+2026-12-07T15:55:19.9227560Z       1,
+2026-12-07T15:55:19.9227730Z       2,
+2026-12-07T15:55:19.9227901Z       143,
+2026-12-07T15:55:19.9228084Z       275
+2026-12-07T15:55:19.9228266Z     ]
+2026-12-07T15:55:19.9228437Z   }
+2026-12-07T15:55:19.9228601Z ]
+2026-12-07T15:55:20.2077203Z {
+2026-12-07T15:55:20.2077781Z   "torus": {
+2026-12-07T15:55:20.2078508Z     "columns": [
+2026-12-07T15:55:20.2078788Z       1,
+2026-12-07T15:55:20.2079070Z       5,
+2026-12-07T15:55:20.2079380Z       6,
+2026-12-07T15:55:20.2079624Z       4,
+2026-12-07T15:55:20.2080194Z       4,
+2026-12-07T15:55:20.2080494Z       6,
+2026-12-07T15:55:20.2080719Z       3,
+2026-12-07T15:55:20.2080931Z       2,
+2026-12-07T15:55:20.2081147Z       2,
+2026-12-07T15:55:20.2081375Z       3,
+2026-12-07T15:55:20.2081616Z       5,
+2026-12-07T15:55:20.2081837Z       1
+2026-12-07T15:55:20.2082064Z     ],
+2026-12-07T15:55:20.2082294Z     "period": 3,
+2026-12-07T15:55:20.2082573Z     "spatial_period": 12,
+2026-12-07T15:55:20.2082868Z     "updates": 36,
+2026-12-07T15:55:20.2083125Z     "phases": [
+2026-12-07T15:55:20.2083366Z       {
+2026-12-07T15:55:20.2083605Z         "q": 1,
+2026-12-07T15:55:20.2083852Z         "word": "100",
+2026-12-07T15:55:20.2084445Z         "starts": [
+2026-12-07T15:55:20.2084726Z           0,
+2026-12-07T15:55:20.2084966Z           11
+2026-12-07T15:55:20.2085193Z         ],
+2026-12-07T15:55:20.2085437Z         "white_phase": 2,
+2026-12-07T15:55:20.2085718Z         "right_values": [
+2026-12-07T15:55:20.2085983Z           1,
+2026-12-07T15:55:20.2086222Z           0
+2026-12-07T15:55:20.2086458Z         ]
+2026-12-07T15:55:20.2086672Z       },
+2026-12-07T15:55:20.2086897Z       {
+2026-12-07T15:55:20.2087125Z         "q": 2,
+2026-12-07T15:55:20.2087373Z         "word": "010",
+2026-12-07T15:55:20.2087634Z         "starts": [
+2026-12-07T15:55:20.2087877Z           7,
+2026-12-07T15:55:20.2088106Z           8
+2026-12-07T15:55:20.2088324Z         ],
+2026-12-07T15:55:20.2088562Z         "white_phase": 0,
+2026-12-07T15:55:20.2088840Z         "right_values": [
+2026-12-07T15:55:20.2089099Z           0,
+2026-12-07T15:55:20.2089325Z           1
+2026-12-07T15:55:20.2089533Z         ]
+2026-12-07T15:55:20.2089754Z       },
+2026-12-07T15:55:20.2089968Z       {
+2026-12-07T15:55:20.2090194Z         "q": 3,
+2026-12-07T15:55:20.2090428Z         "word": "110",
+2026-12-07T15:55:20.2090689Z         "starts": [
+2026-12-07T15:55:20.2090928Z           6,
+2026-12-07T15:55:20.2091156Z           9
+2026-12-07T15:55:20.2091376Z         ],
+2026-12-07T15:55:20.2091619Z         "white_phase": 2,
+2026-12-07T15:55:20.2091905Z         "right_values": [
+2026-12-07T15:55:20.2092170Z           0,
+2026-12-07T15:55:20.2092396Z           1
+2026-12-07T15:55:20.2092618Z         ]
+2026-12-07T15:55:20.2093005Z       },
+2026-12-07T15:55:20.2093260Z       {
+2026-12-07T15:55:20.2093483Z         "q": 4,
+2026-12-07T15:55:20.2093732Z         "word": "001",
+2026-12-07T15:55:20.2093982Z         "starts": [
+2026-12-07T15:55:20.2094490Z           3,
+2026-12-07T15:55:20.2094725Z           4
+2026-12-07T15:55:20.2094958Z         ],
+2026-12-07T15:55:20.2095197Z         "white_phase": 1,
+2026-12-07T15:55:20.2095473Z         "right_values": [
+2026-12-07T15:55:20.2095739Z           0,
+2026-12-07T15:55:20.2095967Z           1
+2026-12-07T15:55:20.2096182Z         ]
+2026-12-07T15:55:20.2096396Z       },
+2026-12-07T15:55:20.2096607Z       {
+2026-12-07T15:55:20.2096831Z         "q": 5,
+2026-12-07T15:55:20.2097063Z         "word": "101",
+2026-12-07T15:55:20.2097317Z         "starts": [
+2026-12-07T15:55:20.2097554Z           1,
+2026-12-07T15:55:20.2097789Z           10
+2026-12-07T15:55:20.2098006Z         ],
+2026-12-07T15:55:20.2098237Z         "white_phase": 1,
+2026-12-07T15:55:20.2098513Z         "right_values": [
+2026-12-07T15:55:20.2098766Z           1,
+2026-12-07T15:55:20.2098991Z           0
+2026-12-07T15:55:20.2099201Z         ]
+2026-12-07T15:55:20.2099414Z       },
+2026-12-07T15:55:20.2099637Z       {
+2026-12-07T15:55:20.2099855Z         "q": 6,
+2026-12-07T15:55:20.2100089Z         "word": "011",
+2026-12-07T15:55:20.2100335Z         "starts": [
+2026-12-07T15:55:20.2100581Z           2,
+2026-12-07T15:55:20.2100801Z           5
+2026-12-07T15:55:20.2101014Z         ],
+2026-12-07T15:55:20.2101253Z         "white_phase": 0,
+2026-12-07T15:55:20.2101541Z         "right_values": [
+2026-12-07T15:55:20.2101803Z           0,
+2026-12-07T15:55:20.2102025Z           1
+2026-12-07T15:55:20.2102249Z         ]
+2026-12-07T15:55:20.2102458Z       }
+2026-12-07T15:55:20.2103158Z     ]
+2026-12-07T15:55:20.2103400Z   },
+2026-12-07T15:55:20.2103646Z   "temporal_pairs": [
+2026-12-07T15:55:20.2104332Z     {
+2026-12-07T15:55:20.2104588Z       "p": 1,
+2026-12-07T15:55:20.2104863Z       "all_temporal_column_pairs": 4,
+2026-12-07T15:55:20.2105207Z       "periodic_pairs": 3,
+2026-12-07T15:55:20.2105501Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2105782Z         1,
+2026-12-07T15:55:20.2106005Z         2
+2026-12-07T15:55:20.2106220Z       ],
+2026-12-07T15:55:20.2106468Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2106764Z         "1": 1,
+2026-12-07T15:55:20.2106998Z         "2": 1
+2026-12-07T15:55:20.2107225Z       }
+2026-12-07T15:55:20.2107441Z     },
+2026-12-07T15:55:20.2107653Z     {
+2026-12-07T15:55:20.2107879Z       "p": 2,
+2026-12-07T15:55:20.2108147Z       "all_temporal_column_pairs": 16,
+2026-12-07T15:55:20.2108480Z       "periodic_pairs": 3,
+2026-12-07T15:55:20.2108771Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2109054Z         1,
+2026-12-07T15:55:20.2109262Z         2
+2026-12-07T15:55:20.2109487Z       ],
+2026-12-07T15:55:20.2109744Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2110047Z         "0": 2,
+2026-12-07T15:55:20.2110269Z         "1": 1,
+2026-12-07T15:55:20.2110505Z         "2": 1
+2026-12-07T15:55:20.2110737Z       }
+2026-12-07T15:55:20.2110947Z     },
+2026-12-07T15:55:20.2111169Z     {
+2026-12-07T15:55:20.2111389Z       "p": 3,
+2026-12-07T15:55:20.2111667Z       "all_temporal_column_pairs": 64,
+2026-12-07T15:55:20.2111994Z       "periodic_pairs": 15,
+2026-12-07T15:55:20.2112298Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2112573Z         1,
+2026-12-07T15:55:20.2112803Z         2,
+2026-12-07T15:55:20.2113021Z         12
+2026-12-07T15:55:20.2113238Z       ],
+2026-12-07T15:55:20.2113496Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2113777Z         "1": 1,
+2026-12-07T15:55:20.2114008Z         "2": 7
+2026-12-07T15:55:20.2114473Z       }
+2026-12-07T15:55:20.2114700Z     },
+2026-12-07T15:55:20.2114908Z     {
+2026-12-07T15:55:20.2115134Z       "p": 4,
+2026-12-07T15:55:20.2115400Z       "all_temporal_column_pairs": 256,
+2026-12-07T15:55:20.2115738Z       "periodic_pairs": 31,
+2026-12-07T15:55:20.2116046Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2116325Z         1,
+2026-12-07T15:55:20.2116677Z         2,
+2026-12-07T15:55:20.2116920Z         7,
+2026-12-07T15:55:20.2117141Z         7,
+2026-12-07T15:55:20.2117359Z         7,
+2026-12-07T15:55:20.2117601Z         7
+2026-12-07T15:55:20.2117824Z       ],
+2026-12-07T15:55:20.2118069Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2118377Z         "1": 5,
+2026-12-07T15:55:20.2118612Z         "2": 7,
+2026-12-07T15:55:20.2118836Z         "3": 4
+2026-12-07T15:55:20.2119065Z       }
+2026-12-07T15:55:20.2119287Z     },
+2026-12-07T15:55:20.2119499Z     {
+2026-12-07T15:55:20.2119718Z       "p": 5,
+2026-12-07T15:55:20.2119978Z       "all_temporal_column_pairs": 1024,
+2026-12-07T15:55:20.2120308Z       "periodic_pairs": 48,
+2026-12-07T15:55:20.2120596Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2120879Z         1,
+2026-12-07T15:55:20.2121099Z         2,
+2026-12-07T15:55:20.2121314Z         5,
+2026-12-07T15:55:20.2121524Z         15,
+2026-12-07T15:55:20.2121743Z         25
+2026-12-07T15:55:20.2121964Z       ],
+2026-12-07T15:55:20.2122213Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2122502Z         "1": 16,
+2026-12-07T15:55:20.2122740Z         "2": 16
+2026-12-07T15:55:20.2122971Z       }
+2026-12-07T15:55:20.2123186Z     },
+2026-12-07T15:55:20.2123389Z     {
+2026-12-07T15:55:20.2123607Z       "p": 6,
+2026-12-07T15:55:20.2123876Z       "all_temporal_column_pairs": 4096,
+2026-12-07T15:55:20.2124441Z       "periodic_pairs": 99,
+2026-12-07T15:55:20.2124740Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2125024Z         1,
+2026-12-07T15:55:20.2125241Z         2,
+2026-12-07T15:55:20.2125465Z         12,
+2026-12-07T15:55:20.2125683Z         84
+2026-12-07T15:55:20.2125896Z       ],
+2026-12-07T15:55:20.2126144Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2126440Z         "1": 31,
+2026-12-07T15:55:20.2126679Z         "2": 31,
+2026-12-07T15:55:20.2127044Z         "3": 2
+2026-12-07T15:55:20.2127272Z       }
+2026-12-07T15:55:20.2127490Z     },
+2026-12-07T15:55:20.2127702Z     {
+2026-12-07T15:55:20.2127915Z       "p": 7,
+2026-12-07T15:55:20.2128193Z       "all_temporal_column_pairs": 16384,
+2026-12-07T15:55:20.2128532Z       "periodic_pairs": 108,
+2026-12-07T15:55:20.2128838Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2129127Z         1,
+2026-12-07T15:55:20.2129344Z         2,
+2026-12-07T15:55:20.2129564Z         15,
+2026-12-07T15:55:20.2129783Z         15,
+2026-12-07T15:55:20.2130005Z         15,
+2026-12-07T15:55:20.2130221Z         15,
+2026-12-07T15:55:20.2130442Z         15,
+2026-12-07T15:55:20.2130663Z         15,
+2026-12-07T15:55:20.2130874Z         15
+2026-12-07T15:55:20.2131096Z       ],
+2026-12-07T15:55:20.2131338Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2131637Z         "0": 35,
+2026-12-07T15:55:20.2131874Z         "1": 85,
+2026-12-07T15:55:20.2132107Z         "2": 1,
+2026-12-07T15:55:20.2132336Z         "3": 7
+2026-12-07T15:55:20.2132563Z       }
+2026-12-07T15:55:20.2132782Z     },
+2026-12-07T15:55:20.2132999Z     {
+2026-12-07T15:55:20.2133211Z       "p": 8,
+2026-12-07T15:55:20.2133483Z       "all_temporal_column_pairs": 65536,
+2026-12-07T15:55:20.2133828Z       "periodic_pairs": 119,
+2026-12-07T15:55:20.2134360Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2134653Z         1,
+2026-12-07T15:55:20.2134880Z         2,
+2026-12-07T15:55:20.2135101Z         4,
+2026-12-07T15:55:20.2135320Z         4,
+2026-12-07T15:55:20.2135641Z         7,
+2026-12-07T15:55:20.2135873Z         7,
+2026-12-07T15:55:20.2136271Z         7,
+2026-12-07T15:55:20.2136546Z         7,
+2026-12-07T15:55:20.2136777Z         80
+2026-12-07T15:55:20.2137001Z       ],
+2026-12-07T15:55:20.2137452Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2137780Z         "0": 176,
+2026-12-07T15:55:20.2138046Z         "1": 53,
+2026-12-07T15:55:20.2138290Z         "2": 19,
+2026-12-07T15:55:20.2139135Z         "3": 4,
+2026-12-07T15:55:20.2139346Z         "4": 4
+2026-12-07T15:55:20.2139542Z       }
+2026-12-07T15:55:20.2139721Z     },
+2026-12-07T15:55:20.2139896Z     {
+2026-12-07T15:55:20.2140077Z       "p": 9,
+2026-12-07T15:55:20.2140448Z       "all_temporal_column_pairs": 262144,
+2026-12-07T15:55:20.2140755Z       "periodic_pairs": 195,
+2026-12-07T15:55:20.2141016Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2141256Z         1,
+2026-12-07T15:55:20.2141437Z         2,
+2026-12-07T15:55:20.2141612Z         12,
+2026-12-07T15:55:20.2141797Z         15,
+2026-12-07T15:55:20.2141973Z         15,
+2026-12-07T15:55:20.2142148Z         15,
+2026-12-07T15:55:20.2142318Z         135
+2026-12-07T15:55:20.2142492Z       ],
+2026-12-07T15:55:20.2142702Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2142957Z         "0": 342,
+2026-12-07T15:55:20.2143153Z         "1": 145,
+2026-12-07T15:55:20.2143345Z         "2": 25
+2026-12-07T15:55:20.2143533Z       }
+2026-12-07T15:55:20.2143705Z     },
+2026-12-07T15:55:20.2143879Z     {
+2026-12-07T15:55:20.2144299Z       "p": 10,
+2026-12-07T15:55:20.2144548Z       "all_temporal_column_pairs": 1048576,
+2026-12-07T15:55:20.2144847Z       "periodic_pairs": 598,
+2026-12-07T15:55:20.2145109Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2145349Z         1,
+2026-12-07T15:55:20.2145529Z         2,
+2026-12-07T15:55:20.2145707Z         5,
+2026-12-07T15:55:20.2145887Z         15,
+2026-12-07T15:55:20.2146071Z         25,
+2026-12-07T15:55:20.2146248Z         30,
+2026-12-07T15:55:20.2146425Z         30,
+2026-12-07T15:55:20.2146600Z         90,
+2026-12-07T15:55:20.2146778Z         90,
+2026-12-07T15:55:20.2146962Z         155,
+2026-12-07T15:55:20.2147145Z         155
+2026-12-07T15:55:20.2147321Z       ],
+2026-12-07T15:55:20.2147525Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2147786Z         "0": 540,
+2026-12-07T15:55:20.2147987Z         "1": 381,
+2026-12-07T15:55:20.2148185Z         "2": 96,
+2026-12-07T15:55:20.2148375Z         "3": 5,
+2026-12-07T15:55:20.2148569Z         "5": 2
+2026-12-07T15:55:20.2148865Z       }
+2026-12-07T15:55:20.2149043Z     },
+2026-12-07T15:55:20.2149219Z     {
+2026-12-07T15:55:20.2149400Z       "p": 11,
+2026-12-07T15:55:20.2149638Z       "all_temporal_column_pairs": 4194304,
+2026-12-07T15:55:20.2149943Z       "periodic_pairs": 421,
+2026-12-07T15:55:20.2150202Z       "spatial_cycle_lengths": [
+2026-12-07T15:55:20.2150443Z         1,
+2026-12-07T15:55:20.2150623Z         2,
+2026-12-07T15:55:20.2150803Z         143,
+2026-12-07T15:55:20.2150996Z         275
+2026-12-07T15:55:20.2151284Z       ],
+2026-12-07T15:55:20.2151492Z       "neighbor_count_histogram": {
+2026-12-07T15:55:20.2151749Z         "0": 1661,
+2026-12-07T15:55:20.2151950Z         "1": 364,
+2026-12-07T15:55:20.2152142Z         "2": 12,
+2026-12-07T15:55:20.2152339Z         "3": 11
+2026-12-07T15:55:20.2152524Z       }
+2026-12-07T15:55:20.2152696Z     }
+2026-12-07T15:55:20.2152867Z   ],
+2026-12-07T15:55:20.2153060Z   "three_cycle_powers": {
+2026-12-07T15:55:20.2153289Z     "widths": [
+2026-12-07T15:55:20.2153478Z       1,
+2026-12-07T15:55:20.2153658Z       9
+2026-12-07T15:55:20.2153834Z     ],
+2026-12-07T15:55:20.2156865Z     "period_multipliers": [
+2026-12-07T15:55:20.2157113Z       1,
+2026-12-07T15:55:20.2157291Z       5
+2026-12-07T15:55:20.2157475Z     ],
+2026-12-07T15:55:20.2157669Z     "warmup_counts": [
+2026-12-07T15:55:20.2157882Z       0,
+2026-12-07T15:55:20.2158061Z       8
+2026-12-07T15:55:20.2158233Z     ],
+2026-12-07T15:55:20.2158421Z     "wall_codes": 8,
+2026-12-07T15:55:20.2158658Z     "exact_full_powerset_checks": 3240,
+2026-12-07T15:55:20.2158939Z     "containments": 3240,
+2026-12-07T15:55:20.2159360Z     "observed_rejections": 2835,
+2026-12-07T15:55:20.2159744Z     "observed_acceptances": 405
+2026-12-07T15:55:20.2160042Z   }
+2026-12-07T15:55:20.2160320Z }
+2026-12-07T15:55:21.0516785Z {
+2026-12-07T15:55:21.0517321Z   "horizon": 21,
+2026-12-07T15:55:21.0517813Z   "seeds": 2097152,
+2026-12-07T15:55:21.0532924Z   "counts": [
+2026-12-07T15:55:21.0583891Z     1,
+2026-12-07T15:55:21.0584400Z     2,
+2026-12-07T15:55:21.0585109Z     4,
+2026-12-07T15:55:21.0585336Z     8,
+2026-12-07T15:55:21.0585520Z     16,
+2026-12-07T15:55:21.0585713Z     28,
+2026-12-07T15:55:21.0585894Z     49,
+2026-12-07T15:55:21.0586070Z     77,
+2026-12-07T15:55:21.0586521Z     120,
+2026-12-07T15:55:21.0586730Z     174,
+2026-12-07T15:55:21.0586915Z     251,
+2026-12-07T15:55:21.0587094Z     344,
+2026-12-07T15:55:21.0587269Z     484
+2026-12-07T15:55:21.0587440Z   ],
+2026-12-07T15:55:21.0587623Z   "added": [
+2026-12-07T15:55:21.0587823Z     "010011111110",
+2026-12-07T15:55:21.0588034Z     "110100111110",
+2026-12-07T15:55:21.0588235Z     "111101001110",
+2026-12-07T15:55:21.0588430Z     "111101100100",
+2026-12-07T15:55:21.0588628Z     "111101100110",
+2026-12-07T15:55:21.0588820Z     "111101101010",
+2026-12-07T15:55:21.0589009Z     "111111010010",
+2026-12-07T15:55:21.0589211Z     "111111011100",
+2026-12-07T15:55:21.0589406Z     "111111011110",
+2026-12-07T15:55:21.0589598Z     "111111100100",
+2026-12-07T15:55:21.0589791Z     "111111100110",
+2026-12-07T15:55:21.0589983Z     "111111101000",
+2026-12-07T15:55:21.0590183Z     "111111101010"
+2026-12-07T15:55:21.0590378Z   ]
+2026-12-07T15:55:21.0590550Z }
+2026-12-07T15:55:21.5650254Z ##[group]Run python3 -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions sponsor obstruction-receipt
+2026-12-07T15:55:21.5654647Z [36;1mpython3 -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions sponsor obstruction-receipt[0m
+2026-12-07T15:55:21.5660297Z shell: /usr/bin/bash -e {0}
+2026-12-07T15:55:21.5660562Z ##[endgroup]
+2026-12-07T15:55:24.0611629Z Ruliology/CellularAutomata/Rule30Jen 0 True []
+2026-12-07T15:55:24.6822143Z Ruliology/CellularAutomata/Rule30Prize 0 True []
+2026-12-07T15:55:26.9752973Z Ruliology/CellularAutomata/Rule30MaskedJen 0 True []
+2026-12-07T15:55:33.3401858Z Ruliology/CellularAutomata/Rule30StripCertificates 0 True []
+2026-12-07T15:55:35.3301944Z Ruliology/CellularAutomata/Rule30RunEnvelopes 0 True []
+2026-12-07T15:55:36.4063072Z Ruliology/CellularAutomata/Rule30RankedWords 0 True []
+2026-12-07T15:55:44.3790881Z Ruliology/CellularAutomata/Rule30LongRunTails 0 True []
+2026-12-07T15:55:45.3400612Z W51SponsorStripTorus 0 False [{'caption': '', 'data': '`if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲', 'endPos': {'column': 18, 'line': 67}, 'fileName': 'W51SponsorStripTorus.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 12, 'line': 67}, 'severity': 'warning'}, {'caption': '', 'data': '`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲', 'endPos': {'column': 18, 'line': 68}, 'fileName': 'W51SponsorStripTorus.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 12, 'line': 68}, 'severity': 'warning'}]
+2026-12-07T15:55:47.5167662Z Ruliology/CellularAutomata/Rule30Diagonals 0 True []
+2026-12-07T15:56:03.5290326Z Ruliology/CellularAutomata/Rule30Ether 0 True []
+2026-12-07T15:56:07.9399858Z Ruliology/CellularAutomata/Rule30EtherThree 0 True []
+2026-12-07T15:56:08.6246064Z W51BilateralFiniteMap 0 True []
+2026-12-07T15:56:11.1231767Z Ruliology/CellularAutomata/Rule30Realization 0 True []
+2026-12-07T15:56:12.0697325Z W51SponsorTemporalConfigurations 0 True []
+2026-12-07T15:56:13.4269242Z W51SponsorPhysicalWords 0 True []
+2026-12-07T15:56:14.0111354Z W51SponsorCyclicRealization 0 True []
+2026-12-07T15:56:15.0199592Z W51SponsorStripWidth 1 False [{'caption': '', 'data': '`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲', 'endPos': {'column': 48, 'line': 38}, 'fileName': 'W51SponsorStripWidth.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 42, 'line': 38}, 'severity': 'warning'}, {'caption': '', 'data': '`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲', 'endPos': {'column': 10, 'line': 39}, 'fileName': 'W51SponsorStripWidth.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 4, 'line': 39}, 'severity': 'warning'}, {'caption': '', 'data': 'Type mismatch: After simplification, term\n  h\n has type\n  Tracks d K L A B\nbut is expected to have type\n  Tracks d K L (applyWord K [] A) (applyWord L [] B)', 'endPos': {'column': 61, 'line': 56}, 'fileName': 'W51SponsorStripWidth.lean', 'isSilent': False, 'keepFullRange': False, 'kind': '[anonymous]', 'pos': {'column': 11, 'line': 56}, 'severity': 'error'}, {'caption': '', 'data': '`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲', 'endPos': {'column': 64, 'line': 118}, 'fileName': 'W51SponsorStripWidth.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 58, 'line': 118}, 'severity': 'warning'}, {'caption': '', 'data': '`if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲', 'endPos': {'column': 16, 'line': 120}, 'fileName': 'W51SponsorStripWidth.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 10, 'line': 120}, 'severity': 'warning'}, {'caption': '', 'data': '`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲', 'endPos': {'column': 16, 'line': 121}, 'fileName': 'W51SponsorStripWidth.lean', 'isSilent': False, 'keepFullRange': False, 'kind': 'Lean.Linter.deprecatedAttr', 'pos': {'column': 10, 'line': 121}, 'severity': 'warning'}]
+2026-12-07T15:56:15.0367908Z ##[error]Process completed with exit code 1.
+2026-12-07T15:56:15.0475085Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T15:56:15.0475538Z with:
+2026-12-07T15:56:15.0475864Z   name: w51-strip-obstructions-14115035871d9d4adce7742ea5bc1e870418bb8d-1
+2026-12-07T15:56:15.0476278Z   path: obstruction-receipt/
+2026-12-07T15:56:15.0476523Z   retention-days: 30
+2026-12-07T15:56:15.0476750Z   if-no-files-found: error
+2026-12-07T15:56:15.0476978Z   compression-level: 6
+2026-12-07T15:56:15.0477187Z   overwrite: false
+2026-12-07T15:56:15.0477401Z   include-hidden-files: false
+2026-12-07T15:56:15.0477638Z ##[endgroup]
+2026-12-07T15:56:15.3388217Z (node:764) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T15:56:15.3389514Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T15:56:15.3858002Z With the provided path, there will be 122 files uploaded
+2026-12-07T15:56:15.3866419Z Artifact name is valid!
+2026-12-07T15:56:15.3869846Z Root directory input is valid!
+2026-12-07T15:56:16.0131349Z Beginning upload of artifact content to blob storage
+2026-12-07T15:56:17.3448250Z (node:764) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T15:56:18.2189618Z Uploaded bytes 5996243
+2026-12-07T15:56:18.2991606Z Finished uploading artifact content to blob storage!
+2026-12-07T15:56:18.2997731Z SHA256 digest of uploaded artifact zip is ffa804ecdff476f12e2b6f841a645ec18e9a988be7edc2f4b0173e47d7235a68
+2026-12-07T15:56:18.3003252Z Finalizing artifact upload
+2026-12-07T15:56:18.7409835Z Artifact w51-strip-obstructions-14115035871d9d4adce7742ea5bc1e870418bb8d-1.zip successfully finalized. Artifact ID 16078731311
+2026-12-07T15:56:18.7411026Z Artifact w51-strip-obstructions-14115035871d9d4adce7742ea5bc1e870418bb8d-1 has been successfully uploaded! Final size is 5996243 bytes. Artifact ID is 16078731311
+2026-12-07T15:56:18.7412068Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47785507894/artifacts/16078731311
+2026-12-07T15:56:18.7601750Z Post job cleanup.
+2026-12-07T15:56:18.8604000Z [command]/usr/bin/git version
+2026-12-07T15:56:18.8648667Z git version 2.56.1
+2026-12-07T15:56:18.8708741Z Temporarily overriding HOME='/home/runner/work/_temp/ef976d55-d81a-4552-97b3-0f41d18db48d' before making global git config changes
+2026-12-07T15:56:18.8712115Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T15:56:18.8721717Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/sponsor
+2026-12-07T15:56:18.8762025Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T15:56:18.8801912Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T15:56:18.9121491Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T15:56:18.9159208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T15:56:18.9352933Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T15:56:18.9382229Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T15:56:19.0127263Z Post job cleanup.
+2026-12-07T15:56:19.1514282Z [command]/usr/bin/git version
+2026-12-07T15:56:19.1574972Z git version 2.56.1
+2026-12-07T15:56:19.1637713Z Temporarily overriding HOME='/home/runner/work/_temp/39e8f1ae-54b8-4ff7-b6ec-18945b5a1a50' before making global git config changes
+2026-12-07T15:56:19.1641299Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T15:56:19.1651962Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-07T15:56:19.1707204Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T15:56:19.1747454Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T15:56:19.2140431Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T15:56:19.2184009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T15:56:19.2378778Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T15:56:19.2408118Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T15:56:19.2773041Z Cleaning up orphan processes
+2026-12-07T15:56:19.3055358Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

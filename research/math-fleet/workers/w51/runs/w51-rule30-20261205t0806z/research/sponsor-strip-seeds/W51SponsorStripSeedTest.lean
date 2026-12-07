@@ -44,7 +44,7 @@ private theorem next_agrees {d K x y : Nat} (a z : Bool)
   intro i hi
   rw [testBit_stripStep K a z x hx i (by omega),
     testBit_stripStep K a false y hy i (by omega)]
-  simp only [if_neg (show i+1 ≠ K by omega)]
+  simp only [ite_eq_right (show i+1 ≠ K by omega)]
   rw [equal (i-1) (by omega), equal i (by omega), equal (i+1) (by omega)]
 
 private theorem next_model {d K A : Nat} {f : Nat → Nat}
@@ -155,12 +155,14 @@ theorem all_width_obstruction (r : Nat) (w : List Bool) :
   have eq := (some_width_iff r w).trans (horizon_iff _ _ _ (Nat.le_max_right _ _))
   constructor
   · intro none
-    by_contra noWitness
+    apply Classical.byContradiction
+    intro noWitness
     have all : ∀ s, s < 2^(max 1 (r+w.length)) →
         response (max 1 (r+w.length)) w (evolve (max 1 (r+w.length)) (List.replicate r true) s) =
         response (max 1 (r+w.length)) w (evolve (max 1 (r+w.length)) (List.replicate r true) 0) := by
       intro s hs
-      by_contra distinct
+      apply Classical.byContradiction
+      intro distinct
       exact noWitness ⟨s,hs,distinct⟩
     obtain ⟨K,hK,yes⟩ := eq.mpr all
     exact none K hK yes

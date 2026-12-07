@@ -92,11 +92,13 @@ theorem eventual_word_keeps_seed_sensitivity (w : List Bool) (hw : 0 < w.length)
       response K w (evolve K (copies w m) s) ≠ response K w (evolve K (copies w m) 0) := by
   classical
   dsimp only
-  by_contra none
+  apply Classical.byContradiction
+  intro none
   apply not_eventually_word_strip w (horizon m w) m (Nat.le_max_left _ _) hw ?_ eventual
   apply (cycle_iff m w).mpr
   intro s hs
-  by_contra different
+  apply Classical.byContradiction
+  intro different
   exact none ⟨s,hs,different⟩
 
 #print axioms cycle_subset

@@ -173,9 +173,11 @@ theorem nonunique_backgrounds_obstruct {w : List Bool} (positive : 0<w.length) (
     stripCert (repeatWord w (n+1)) K m = false := by
   classical
   have witness : ∃ i, i<w.length ∧ w.getD i false=false ∧ g.bit i 1 ≠ h.bit i 1 := by
-    by_contra none
+    apply Classical.byContradiction
+    intro none
     have eq := background_rigidity positive g h (fun i hi white => by
-      by_contra different
+      apply Classical.byContradiction
+      intro different
       exact none ⟨i,hi,white,different⟩)
     obtain ⟨t,j,different⟩ := distinct
     exact different (eq t j)
@@ -189,7 +191,8 @@ theorem unique_of_certificate {w : List Bool} (positive : 0<w.length) (n K m : N
     ∀ t j, g.bit t j = h.bit t j := by
   classical
   intro t j
-  by_contra difference
+  apply Classical.byContradiction
+  intro difference
   have rejected := nonunique_backgrounds_obstruct positive g h ⟨t,j,difference⟩ n K m width
   rw [accepted] at rejected
   contradiction
@@ -273,10 +276,12 @@ theorem two_witnesses_obstruct {w : List Bool} (positive : 0<w.length)
   obtain ⟨g,x,gx,ag⟩ := realize_witness positive sv
   obtain ⟨h,y,hy,ah⟩ := realize_witness positive uv
   apply nonunique_backgrounds_obstruct positive g h _ n K m width
-  by_contra absent
+  apply Classical.byContradiction
+  intro absent
   have eq : x=y := right_determines_row (fun t j => by
     rw [←ag,←ah]
-    by_contra neq
+    apply Classical.byContradiction
+    intro neq
     exact absent ⟨t,j,neq⟩)
   subst y
   exact different (gx.symm.trans hy)

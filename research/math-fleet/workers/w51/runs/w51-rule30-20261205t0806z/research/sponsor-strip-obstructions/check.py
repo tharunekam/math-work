@@ -86,6 +86,10 @@ for repo, original, module, worker, data in inputs:
     verdict[module] = clean
     records.append(record)
     print(module, proc.returncode, clean, bad, flush=True)
+    if worker:
+        print("W51_STRIP_RECORD " + json.dumps(record, sort_keys=True), flush=True)
+        print("W51_STRIP_STDOUT " + module + " " + proc.stdout.hex(), flush=True)
+        print("W51_STRIP_STDERR " + module + " " + proc.stderr.hex(), flush=True)
     (out/"checker.json").write_text(json.dumps(dict(source=os.environ["GITHUB_SHA"],sponsor=manifest["sponsor"],lean=version,release=manifest["archive_sha256"],records=records),indent=2)+"\n",encoding="utf-8")
 (out/"checker.json").write_text(json.dumps(dict(source=os.environ["GITHUB_SHA"],sponsor=manifest["sponsor"],lean=version,release=manifest["archive_sha256"],records=records),indent=2)+"\n",encoding="utf-8")
 raise SystemExit(0 if len(records)==len(inputs) and all(r["passed"] for r in records) else 1)

@@ -64,8 +64,8 @@ private theorem state_step {w : List Bool} (g : Background w) (K t : Nat) :
       | succ i => exact state_bit g K t i (by omega)
     have right : (if i+1=K then g.bit t (K+1) else (state g K t).testBit (i+1)) = g.bit t (i+2) := by
       by_cases edge : i+1=K
-      · rw [if_pos edge, ←edge]
-      · rw [if_neg edge]
+      · rw [ite_eq_left edge, ←edge]
+      · rw [ite_eq_right edge]
         exact state_bit g K t (i+1) (by omega)
     rw [left,right]
   · have bound : 2^K ≤ 2^i := Nat.pow_le_pow_right Nat.zero_lt_two (by omega)
