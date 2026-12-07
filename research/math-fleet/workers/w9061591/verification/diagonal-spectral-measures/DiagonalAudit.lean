@@ -1,0 +1,3 @@
+import SpectralDiagonals
+#print axioms MathFleet.YangMillsSpectral.projection_zero_iff_diagonal_real
+#print axioms MathFleet.YangMillsSpectral.positiveFiniteMassGap_iff_diagonal
