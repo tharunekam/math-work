@@ -136,6 +136,58 @@ theorem triple_monochrome (T : Finset I) (parent : I→P) (digit : I→k) (δ : 
   have lower := Nat.mul_le_mul_right (2*(S.card+1)) (show 2≤C.card by omega)
   omega
 
+
+/-- A unique three-site child and singleton remaining children imply the
+two-deletion hypothesis of the exceptional counting theorem. -/
+theorem choose_representatives (S : Finset I) (parent : I→P) (digit : I→k) (p₀ : P) (a₀ : k)
+    (triple : (child S parent digit p₀ a₀).card=3)
+    (rest : ∀ p a,(p≠p₀ ∨ a≠a₀)→(child S parent digit p a).card≤1) :
+    ∃ T : Finset I, ∃u v : I, u∉T ∧ v∉insert u T ∧ digit u=digit v ∧
+      S=insert v (insert u T) ∧ ∀ p a,(child T parent digit p a).card≤1 := by
+  classical
+  obtain ⟨u,v,w,uv,uw,vw,h⟩ := card_eq_three.mp triple
+  have um : u∈child S parent digit p₀ a₀ := by rw [h]; simp
+  have vm : v∈child S parent digit p₀ a₀ := by rw [h]; simp
+  obtain ⟨us,up,ud⟩ := mem_filter.mp um
+  obtain ⟨vs,vp,vd⟩ := mem_filter.mp vm
+  let T := (S.erase u).erase v
+  have siteEq : S=insert v (insert u T) := by
+    ext x
+    by_cases xu : x=u
+    · subst x; simp [us]
+    by_cases xv : x=v
+    · subst x; simp [vs]
+    simp [T,xu,xv]
+  refine ⟨T,u,v,by simp [T],by simp [T,uv.symm],ud.trans vd.symm,siteEq,?_⟩
+  intro p a
+  have sub : child T parent digit p a⊆child S parent digit p a := by
+    intro x hx
+    obtain ⟨mx,px,dx⟩ := mem_filter.mp hx
+    exact mem_filter.mpr ⟨(mem_erase.mp (mem_erase.mp mx).2).2,px,dx⟩
+  by_cases par : p=p₀
+  · by_cases hue : a=a₀
+    · subst p; subst a
+      apply le_trans (card_le_card (t:={w}) ?_) (by simp)
+      intro x hx
+      have inOld := sub hx
+      rw [h,mem_insert,mem_insert,mem_singleton] at inOld
+      have m := (mem_filter.mp hx).1
+      have xv := (mem_erase.mp m).1
+      have xu := (mem_erase.mp (mem_erase.mp m).2).1
+      exact mem_singleton.mpr ((inOld.resolve_left xu).resolve_left xv)
+    · exact (card_le_card sub).trans (rest p a (.inr hue))
+  · exact (card_le_card sub).trans (rest p a (.inl par))
+
+theorem unique_triple_monochrome (S : Finset I) (parent : I→P) (digit : I→k) (p₀ : P) (a₀ δ : k)
+    (nz : δ≠0) (triple : (child S parent digit p₀ a₀).card=3)
+    (rest : ∀p a,(p≠p₀ ∨ a≠a₀)→(child S parent digit p a).card≤1)
+    (C : Finset D) (color : I→I→D)
+    (cover : ∀x∈S,∀y∈S,y≠x→color x y∈C→related parent digit δ x y)
+    (abundant : ∀d∈C,S.card<pairCount S color d) : C.card≤1 := by
+  obtain ⟨T,u,v,hu,hv,same,sites,cap⟩ := choose_representatives S parent digit p₀ a₀ triple rest
+  exact triple_monochrome T parent digit δ nz u v hu hv same cap C color S sites cover abundant
+
 end Erdos132.SignedTripleCapacity
 #print axioms Erdos132.SignedTripleCapacity.triple_bound
 #print axioms Erdos132.SignedTripleCapacity.triple_monochrome
+#print axioms Erdos132.SignedTripleCapacity.unique_triple_monochrome
