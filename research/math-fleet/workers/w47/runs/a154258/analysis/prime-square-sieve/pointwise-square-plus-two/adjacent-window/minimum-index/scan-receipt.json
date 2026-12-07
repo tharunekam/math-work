@@ -1,0 +1,22 @@
+{
+  "interval": [
+    23,
+    2000000
+  ],
+  "inclusive": true,
+  "inputs": "All prime m in the interval; all odd prime summands of m²+2 and all eligible Fibonacci indices greater than one. No adjacent-square restriction.",
+  "compute": "g++ -std=c++20 -O3 -Wall -Wextra -Werror scan.cpp -o /tmp/w47-full-index-scan && /tmp/w47-full-index-scan",
+  "exit": 0,
+  "minimum": "For each input take the minimum of min(i,j) over its original representations.",
+  "histogram": {
+    "2": 148434,
+    "4": 485,
+    "5": 5,
+    "7": 1
+  },
+  "maximizer": 152783,
+  "number_of_roots": 148925,
+  "method": "Eratosthenes for the roots. Test shifts by increasing smaller Fibonacci index and use deterministic Miller–Rabin in the range p < 4,000,000,000,002. One prime witness stops the scan for that root. All lower-index pairs have been exhausted.",
+  "single_root_verified_source_commit": "0e5e34650436408ea2434c344901315bf9ca8fcd",
+  "single_root_receipt_status": "Separate native Lean check in progress at the time of this numerical checkpoint."
+}
