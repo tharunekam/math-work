@@ -1,0 +1,5 @@
+import WilsonRectangleBoundary
+#print axioms W9061591.WilsonOrdered.rectangle_action_pathwise
+#print axioms W9061591.WilsonOrdered.rectangle_action_mean
+#print axioms W9061591.WilsonOrdered.rectangle_frobenius_moment
+#print axioms W9061591.WilsonOrdered.rectangle_mean_square_vanishes
