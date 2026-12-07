@@ -1,0 +1,129 @@
+[
+  {
+    "name": "OMAStatements.S_erdos_132",
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "fd56bd4e7fe6894aac9b412cd5ccce3ece352e42",
+    "path": "statements/erdos-132.lean",
+    "original_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+    "sha256": "5e1d418f1ae8bb7d965320dbabcf386d72b0a67a93e68ead22095fcb5109dc70",
+    "stage": "prerequisite",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": []
+  },
+  {
+    "name": "PlanarGram",
+    "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+    "sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+    "imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Tactic.Ring"
+    ],
+    "audit": [
+      "sqDist_pos",
+      "sqDist_coords",
+      "gram_eq_zero"
+    ],
+    "stage": "prerequisite"
+  },
+  {
+    "name": "ResidualSpecialization",
+    "commit": "1e67a33e0ffe438bbc4315bc0e53c5b9ddecbcfa",
+    "sha256": "6a23dc9b397d2c5ed04baeddb14ff0c5f0c39f7ac266d024ada57aee63b56a86",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualSpecialization.lean",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "rational_irreducible",
+      "reduce_zero",
+      "distinguish_ratios"
+    ],
+    "stage": "physical"
+  },
+  {
+    "name": "ResidualFactorCheck",
+    "commit": "53e941339169ff6feb99736cf8216dfcf6754de3",
+    "sha256": "595f852463d836c13ec95c62a2b188ea42115f5ad1d983ff9c89966bbfdd1ccc",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualFactorCheck.lean",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "excluded_factors"
+    ],
+    "stage": "physical"
+  },
+  {
+    "name": "TenBranchFields",
+    "commit": "53e941339169ff6feb99736cf8216dfcf6754de3",
+    "sha256": "f106f6920d06cf01abdc0eddee4cd968cc6be121c08d6836434050baa7130571",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/TenBranchFields.lean",
+    "imports": [
+      "ResidualFactorCheck",
+      "ResidualSpecialization"
+    ],
+    "audit": [
+      "w4_0_irreducible",
+      "w4_0_split",
+      "w8_0_irreducible",
+      "w8_0_split",
+      "w14_0_irreducible",
+      "w14_0_split",
+      "w19_0_irreducible",
+      "w19_0_split",
+      "w20_0_irreducible",
+      "w20_0_split",
+      "w20_1_irreducible",
+      "w20_1_split",
+      "w25_0_irreducible",
+      "w25_0_split",
+      "w37_0_irreducible",
+      "w37_0_split",
+      "w60_0_irreducible",
+      "w60_0_split",
+      "w62_0_irreducible",
+      "w62_0_split",
+      "w63_0_irreducible",
+      "w63_0_split",
+      "w66_0_irreducible",
+      "w66_0_split",
+      "w68_0_irreducible",
+      "w68_0_split",
+      "w76_0_irreducible",
+      "w76_0_split",
+      "w95_0_irreducible",
+      "w95_0_split",
+      "w123_0_irreducible",
+      "w123_0_split",
+      "w139_0_irreducible",
+      "w139_0_split",
+      "w153_0_irreducible",
+      "w153_0_split",
+      "w174_0_irreducible",
+      "w174_0_split",
+      "w219_0_irreducible",
+      "w219_0_split",
+      "w226_0_irreducible",
+      "w226_0_split"
+    ],
+    "stage": "physical"
+  },
+  {
+    "name": "ScaledTrilateration",
+    "commit": "54fc2d0dafcd93abf7208fd6fbe30892f8122f5e",
+    "sha256": "ea4beb345a53d3a77fc717241d619e724d4e3f826064b5b5159990f11a5e57c2",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean",
+    "imports": [
+      "PlanarGram"
+    ],
+    "audit": [
+      "map_spoke",
+      "three_measured",
+      "scaled_spoke"
+    ],
+    "stage": "physical"
+  }
+]
