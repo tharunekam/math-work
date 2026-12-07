@@ -1,0 +1,9 @@
+# A finite-site overlap bound at exact permutation energy
+Let \(\delta_d=f(d)-d\), \(L=\sum\delta_d^2\), \(r=\max\{h:h(h+1)\le L\}\). Then \(|\delta_d|\le r\), since the other displacements sum to its negative. Write the certified natural scaling as \(a_i\), with rational upper and lower endpoints from the integer trial vector. For each pair of rows \(i,j\), evaluate a downward-rounded natural overlap. The new overlap can lose at most \(\sum C_d(-\delta_d)_+\), using outward per-distance costs in millionths. For column \(k\) with a zero natural entry the old minimum contributes zero. If both entries are nonzero and the perturbed upper endpoint of row \(i\) is at most the perturbed lower endpoint of row \(j\), including the identity endpoints, only loss from row \(i\) can matter. The same holds with the roles exchanged. Otherwise charge both downward costs. Every interpolant has the same inequality since all individual losses are bounded by the endpoint displacement losses. Boundary distances of nonzero entries are restricted to \(1,\ldots,n-1\). Reflection of both sites preserves all trial-scale bounds.
+ 
+For any integer \(\lambda\) and any positive integer \(\mu\), this loss is at most
+\[
+ \mu L+\sum_d\max_{1\le d+k\le n-1,\ |k|\le r}
+       \left(C_d(-k)_++\lambda k-\mu k^2\right).
+\]
+Each single-variable quadratic reaches its integer maximum at a clipped nearest neighbor of its real maximum or at zero. The selector may propose arbitrary dual multipliers: the resulting bound uses only their integer values and the constraints on the genuine permutation. Taking the best verified price keeps the bound valid. The minimum over every physical pair bounds the true common row mass. The entry upper bound uses the same displacement radius and unperturbed natural-scale product enclosures.
