@@ -1,0 +1,80 @@
+name: Check Erdős 601 point partitions
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/lefttosolve/erdos-601/point-partitions/**'
+      - '.github/workflows/erdos601-point-partitions.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos601-point-partitions-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PROOF_SHA: ${{ github.event.pull_request.head.sha }}
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      DRIVER_REF: 138d15908814522c2f7e00f7d25bba27fbf848cb
+      LEAN_NUM_THREADS: 1
+    steps:
+      - name: Check out the proposed mathematical sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PROOF_SHA }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/point-partitions/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check out the immutable receipt driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.DRIVER_REF }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/check.py
+      - name: Check out the catalogue's pinned Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: formal
+          persist-credentials: false
+      - name: Compile the three source files and verify all seven axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$PROOF_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$MATHLIB"
+          test "$(git -C driver rev-parse HEAD)" = "$DRIVER_REF"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          echo "9b70c40c656f303b57fb4bc724790414b7dd812f3e897f2c184a9a9497c73c7b  driver/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/check.py" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          mkdir -p result stage
+          cp evidence/research/lefttosolve/erdos-601/point-partitions/*.lean stage/
+          echo "dd11437e708710590d65b2496c6967438e1d94b59ec6b71d9e9696293a29ff1c  stage/FiberwiseLex.lean" | sha256sum --check
+          echo "c0c5417f408d797c8184e8ebe5620c06721d4ce6a7cfba0d30d054ca13bd906b  stage/ConstantOrderCopy.lean" | sha256sum --check
+          echo "74b8bad6d3b8ff15cce5d8acf7274a75d70c216ebb1ca19ec61ef445c093e6e6  stage/HomogeneousOrdinalProducts.lean" | sha256sum --check
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get Mathlib/SetTheory/Cardinal/Pigeonhole.lean Mathlib/SetTheory/Ordinal/Arithmetic.lean) >result/cache.log 2>&1 || { tail -60 result/cache.log; exit 1; }
+          (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
+          (cd formal && elan which lean) >result/lean-exe.txt
+          python3 -I -u driver/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/check.py HomogeneousOrdinalProducts
+      - name: Preserve the seven declaration audits and native build receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: point-partitions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45
