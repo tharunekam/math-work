@@ -1,0 +1,123 @@
+name: W113 check eleven additional physical higher Vega domains on the published target
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/native-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-vega16-bispo-physical
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: trigger
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/native-request.json
+      - name: Read the registered support proof input
+        id: marker
+        run: |
+          python3 - <<'PY'
+          import os,json,re
+          from pathlib import Path
+          j=json.loads(Path('trigger/research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/native-request.json').read_bytes())
+          assert re.fullmatch(r'[0-9a-f]{40}',j['recipe_commit'])
+          assert all(re.fullmatch(r'[0-9a-f]{64}',j[k]) for k in ['plan_sha256','driver_sha256'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('recipe='+j['recipe_commit'],file=out)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: recipe
+          ref: ${{ steps.marker.outputs.recipe }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/native/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: consumer
+          ref: bac67835c58b4004518adc79ef1bef5bb8550577
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/higher-vega/Vega16SupportLift.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: normalized
+          ref: 006f92820d7167f897b2a2d6afd4ca1566dc1b89
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/release/all-weightings/native-47630315345/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: heavy
+          ref: 0257cd425103ca43b01f644d912988fc463d99e6
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w110/native/verify_parent.py
+            /research/math-fleet/workers/w110/native/heavy-archive/
+            /research/math-fleet/workers/w110/native/source-bindings.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/release/final/H1Complete.lean
+            /research/math-fleet/workers/w113/release/final/integrated.py
+            /research/math-fleet/workers/w113/release/physical/tools/assembly/H1After04.lean
+            /research/math-fleet/workers/w113/release/physical/tools/assembly/H1After08.lean
+            /research/math-fleet/workers/w113/bridge/H1Cells.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/H1CellAdditions.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/H1Cell12.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/H1Assembly.lean.xz.b64
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: tools
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: mirror
+          ref: 4a6c698411f8262fcab64ee1010ab12a24c1266e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/checks/native-runtime-preservation/restore_verified_runtime.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: bispo
+          ref: 058af9d2171f1b0faade5fb1d9ba7ae244ae389b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/*.lean
+      - name: Check the registered Python source
+        run: python3 -S -m py_compile recipe/research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/native/check_bispo.py
+      - uses: ./tools/.github/actions/w113-modular-lean
+      - name: Restore authenticated imports and check the higher graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S recipe/research/math-fleet/workers/w113/notes/higher-vega/bispo-domains/native/check_bispo.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-higher-vega-bispo-${{ github.sha }}
+          path: bispo-native-verdict/
+          if-no-files-found: warn
+          retention-days: 90
