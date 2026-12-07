@@ -1,0 +1,44 @@
+name: Reproduce the exterior partition for 41 and 42 selected sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/wide/width84/boundary-kernel.mjs'
+      - 'research/math-fleet/workers/w382/wide/width84/exhaust-boundaries.mjs'
+      - '.github/workflows/w382-exhaust-exteriors.yml'
+permissions:
+  contents: read
+jobs:
+  exhaust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: balanced42, part: 0, count: 1}
+          - {name: unequal42, part: 0, count: 1}
+          - {name: unequal41, part: 0, count: 8}
+          - {name: unequal41, part: 1, count: 8}
+          - {name: unequal41, part: 2, count: 8}
+          - {name: unequal41, part: 3, count: 8}
+          - {name: unequal41, part: 4, count: 8}
+          - {name: unequal41, part: 5, count: 8}
+          - {name: unequal41, part: 6, count: 8}
+          - {name: unequal41, part: 7, count: 8}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/wide/width84
+      - name: Classify the physical endpoint cases and retain each completed row
+        run: node research/math-fleet/workers/w382/wide/width84/exhaust-boundaries.mjs ${{ matrix.name }} ${{ matrix.part }} ${{ matrix.count }} result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exterior-${{ matrix.name }}-${{ matrix.part }}-${{ github.sha }}
+          path: result.json
+          if-no-files-found: warn
+          retention-days: 30
