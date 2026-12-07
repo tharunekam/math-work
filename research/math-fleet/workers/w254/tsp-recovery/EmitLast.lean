@@ -12,7 +12,7 @@ def EmitLastPost (s t : Registers) : Prop :=
 
 theorem emit_last (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=109) (zero : s.natReg 1=0) (one : s.natReg 2=1)
-    (B : 32≤s.natReg 5) (nB : s.natReg 0≤s.natReg 5) :
+    (B : 32 ≤ s.natReg 5) (nB : s.natReg 0 ≤ s.natReg 5) :
     ∃ t, W254.Exec (program tour) w o limit 5 s t ∧ EmitLastPost s t := by
   have reg0 : 0 ≠ s.natReg 5+s.natReg 18 := by omega
   have reg1 : 1 ≠ s.natReg 5+s.natReg 18 := by omega
@@ -43,9 +43,9 @@ theorem emit_last (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limi
 
 theorem final_output (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=109) (zero : s.natReg 1=0) (one : s.natReg 2=1)
-    (B : 32≤s.natReg 5) (nB : s.natReg 0≤s.natReg 5) :
+    (B : 32 ≤ s.natReg 5) (nB : s.natReg 0 ≤ s.natReg 5) :
     ∃ k≤6*s.natReg 0+103, ∃ t, W254.Exec (program tour) w o limit k s t ∧ t.pc=217 ∧
-      ∀ i, i<s.natReg 0 → t.natReg i =
+      ∀ i, i < s.natReg 0 → t.natReg i =
         if i=s.natReg 18 then s.natReg (s.natReg 4) else s.natReg (s.natReg 5+i) := by
   obtain ⟨u,first,upc,num,base,setup,copy⟩ := emit_last tour w o limit s pc zero one B nB
   obtain ⟨k,hk,t,last,halt,out⟩ := copy_to_halt tour w o limit u upc setup

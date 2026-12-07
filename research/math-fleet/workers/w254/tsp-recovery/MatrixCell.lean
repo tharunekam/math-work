@@ -42,7 +42,7 @@ private theorem cell_0_0_xx_xx (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -329,7 +329,7 @@ private theorem cell_1_0_xx_xx (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -359,7 +359,7 @@ private theorem cell_1_1_lt_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -388,7 +388,7 @@ private theorem cell_1_1_lt_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -418,7 +418,7 @@ private theorem cell_1_1_lt_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -447,7 +447,7 @@ private theorem cell_1_1_eq_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -475,7 +475,7 @@ private theorem cell_1_1_eq_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -504,7 +504,7 @@ private theorem cell_1_1_eq_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -534,7 +534,7 @@ private theorem cell_1_1_gt_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -563,7 +563,7 @@ private theorem cell_1_1_gt_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -593,7 +593,7 @@ private theorem cell_1_1_gt_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
   · refine ⟨?_,?_,?_,?_,?_⟩
     · simp_all [pcs,follow,advance,Function.update]
     · simp_all [pcs,follow,advance,Function.update]
-    · simp_all [pcs,follow,advance,Function.update,machineCell,machineEffective]
+    · simp_all (disch := omega) [pcs,follow,advance,Function.update,machineCell,machineEffective]
     · intro r r8 r9 r11
       simp_all [pcs,follow,advance,Function.update]
     · intro r small
@@ -604,7 +604,7 @@ private theorem cell_1_1_gt_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : Edge
       simp_all [pcs,follow,advance,Function.update]
 
 theorem matrix_cell (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=49) (base : 32≤s.natReg 4) : DidCell tour w o limit s := by
+    (s : Registers) (pc : s.pc=49) (base : 32 ≤ s.natReg 4) : DidCell tour w o limit s := by
   have addr : s.natReg 4+s.natReg 8 ≠ 9 := by omega
   by_cases mode : s.natReg 20 ≤ s.natReg 1
   · by_cases pinning : s.natReg 19 ≤ s.natReg 1

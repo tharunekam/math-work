@@ -802,7 +802,7 @@ private theorem cell_block_57 (s : Registers) (tour : Bool) (w : Nat → Nat →
     have run := t57 |>.trans t58 |>.trans t59 |>.trans t64 |>.trans t65 |>.trans t70 |>.trans t71 |>.trans t72 |>.trans t75
     change W254.Exec _ _ _ _ _ _ (cellExpand s v75) at run
     have eq : v75=cb57 s w v := by
-      by_cases mode : s.natReg 20 ≤ s.natReg 1 <;> simp +zetaDelta [machineEffective,*]
+      by_cases mode : s.natReg 20 ≤ s.natReg 1 <;> simp +zetaDelta [machineEffective, *]
     rw [eq] at run
     exact run
   · have t57 := cell_tick_57 s tour w o lim v pc
@@ -838,7 +838,7 @@ theorem matrix_cell (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (li
   refine ⟨ka+kb+kc+kd,by omega,cellExpand s t,run,rfl,?_,?_,?_,?_⟩
   · by_cases flag : s.natReg 19 ≤ s.natReg 1 <;> simp +zetaDelta [*]
   · by_cases flag : s.natReg 19 ≤ s.natReg 1 <;>
-      by_cases mode : s.natReg 20 ≤ s.natReg 1 <;> simp +zetaDelta [machineCell,machineEffective,*]
+      by_cases mode : s.natReg 20 ≤ s.natReg 1 <;> simp +zetaDelta [machineCell,machineEffective, *]
   · intro i i8 i9 i11
     simp [*]
   · intro i small
