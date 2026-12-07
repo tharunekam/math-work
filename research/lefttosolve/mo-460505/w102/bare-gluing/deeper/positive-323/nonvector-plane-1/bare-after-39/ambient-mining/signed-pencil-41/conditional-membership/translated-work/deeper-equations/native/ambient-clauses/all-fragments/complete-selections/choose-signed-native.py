@@ -1,0 +1,80 @@
+"""Construct all 36 native tables while avoiding the anchored signed clauses."""
+import argparse,base64,hashlib,json,struct,zlib,itertools
+from collections import defaultdict
+from pathlib import Path
+N=2187
+small=[[sum(((a//j+b//j)%3)*j for j in (1,3,9,27)) for b in range(81)]for a in range(81)]
+def add(a,b):return small[a%81][b%81]+81*small[a//81][b//81]
+neg=[add(x,x) for x in range(N)]
+def rep(d):return min(d,neg[d])
+def family(d,t):return min(d,rep(add(d,t)),rep(add(neg[d],t)))*N+t
+def main():
+ p=argparse.ArgumentParser();p.add_argument("work",type=Path);p.add_argument("value",type=int);p.add_argument("out",type=Path);p.add_argument("--budget",type=int,default=10000);p.add_argument("--learned",type=Path);a=p.parse_args();w=a.work;t=a.value
+ full=(w/f"projected-plane-{t}.bin").read_bytes();bank=(w/"native.bin").read_bytes()
+ assert hashlib.sha256(bank).hexdigest()=="1d3051bff86a057d68b3fc561c6115905b9fc2115d6d1ce052eed967df4fa5f5"
+ physical=[]
+ for start in range(0,25011,5000):
+  packed=json.loads((w/f'physical-{start:05d}-{min(start+5000,25011):05d}.json').read_text())
+  bb=zlib.decompress(base64.b64decode(packed['zlib_base64'],validate=True));assert hashlib.sha256(bb).hexdigest()==packed['raw_sha256']
+  for u,v,*_ in struct.iter_unpack('<3I12H',bb):physical.append((u,v))
+ carrier=json.loads((w/'carrier-28955.json').read_text());rr=zlib.decompress(base64.b64decode(carrier['binary_zlib_base64'],validate=True))
+ assert hashlib.sha256(rr).hexdigest()=='e964edbabc5792a5e409cd24b632e691d1300da589ee85300a9b26e05511b8b2'
+ old=json.loads((w/'frozen-9314.json').read_text());other=[q[:2] for q in json.loads(rr)]
+ more=json.loads(a.learned.read_text()) if a.learned and a.learned.exists() else []
+ clauses=set(tuple(sorted(set(q))) for q in itertools.chain(old,other,physical,more))
+ links=defaultdict(list)
+ for q in clauses:
+  for f in q:links[f].append(q)
+ def conflict(chosen,extra):
+  whole=chosen|extra
+  return any(all(z in whole for z in q) for f in extra for q in links[f])
+ given={int(d):int(v) for d,v in (l.split() for l in (w/'native-initial.txt').read_text().splitlines())}
+ for d in (41,rep(add(41,t)),rep(add(neg[41],t))):assert given.setdefault(d,t)==t
+ fixed=frozenset(family(d,s) for d,s in given.items())
+ assert not conflict(frozenset(),fixed)
+ poss=[[] for _ in range(36)]
+ row_lookup={}
+ for sup,idx,*v in struct.iter_unpack('<BH'+'HH'*13,bank):
+  table=list(zip(v[::2],v[1::2]));cells=[d*N+s for d,s in table]
+  if any(d in given and given[d]!=s for d,s in table) or any(full[k//8]>>(k%8)&1 for k in cells):continue
+  extra=frozenset(family(d,s) for d,s in table)-fixed
+  if conflict(fixed,extra):continue
+  m=sum(1<<d for d,s in table);h=sum(1<<d for d,s in table if s==0)
+  poss[sup].append((idx,m,h,extra));row_lookup[sup,idx]=table
+ order=sorted(range(36),key=lambda k:(len(poss[k]),k));nodes=0;trials=0;best=0
+ # Select first surviving native table. Rows are sorted by the immutable original ID.
+ def dfs(depth,chosen,geoms,path):
+  nonlocal nodes,trials,best
+  best=max(depth,best)
+  if depth==36:return list(path)
+  s=order[depth]
+  for row,m,h,extra in poss[s]:
+   trials+=1
+   if any((k:=m&q) and (k&(k-1) or not k&h&z) for q,z in geoms):continue
+   if conflict(chosen,extra):continue
+   nodes+=1
+   if nodes>a.budget:raise TimeoutError
+   ans=dfs(depth+1,chosen|extra,geoms+[(m,h)],path+[(s,row)])
+   if ans:return ans
+  return None
+ try:
+  result=dfs(0,fixed,[],[])
+  status='clause-compatible-native-selection' if result else 'finite-necessary-domain-exhausted'
+ except TimeoutError:
+  result=[];status='bounded-open'
+ union=dict(given)
+ if result:
+  geom=[]
+  for s,i in result:
+   table=row_lookup[s,i]
+   for d,v in table:assert union.setdefault(d,v)==v
+   dirs={d for d,v in table};short={d for d,v in table if v==0}
+   for earlier_dirs,short2 in geom:
+    x=dirs&earlier_dirs;assert len(x)<=1 and x<=(short&short2)
+   geom.append((dirs,short))
+  unit={family(d,v) for d,v in union.items()}
+  assert not any(all(k in unit for k in clause) for clause in clauses)
+ obj={'specimen':323,'assumption':[41,t],'status':status,'distinct_ambient_signed_clauses_checked':len(clauses),'earlier_raw':len(old),'carrier_pairs':len(other),'physical_two_join_pairs':len(physical),'extra_learned':len(more),'search_nodes':nodes,'row_trials':trials,'deepest_native_support_count':best,'source_native_bank_sha256':hashlib.sha256(bank).hexdigest(),'conditional_mask_sha256':hashlib.sha256(full).hexdigest(),'available_native_rows_per_support':[len(g) for g in poss],'native_rows':sorted(result or []),'total_assigned_ambient_directions':len(union) if result else None}
+ a.out.write_text(json.dumps(obj,separators=(',',':'))+'\n');print(status,nodes,trials,best,len(clauses),obj['total_assigned_ambient_directions'],flush=True)
+if __name__=='__main__':main()
+
