@@ -1,0 +1,7 @@
+module
+prelude
+public import ProperPairPatternReadout
+#check @Erdos41.ProperPairPatternReadout.read_origin
+#check @Erdos41.ProperPairPatternReadout.disjoint_pair_direct
+#print axioms Erdos41.ProperPairPatternReadout.read_origin
+#print axioms Erdos41.ProperPairPatternReadout.disjoint_pair_direct

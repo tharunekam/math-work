@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "9f08390e8efe4b23c4dfcc400e00c8e9116cbf8f7c0c713616a23c98adf81060",
+  "gitBlob": "109f82aba4031538c92999eae2d0f322979a2ae4",
+  "oleanSHA256": "5083500edf539d03adbd59dbc074ae531ea2164fdb2592c4ce8144a1bd92ee22",
+  "objectBytes": 14192,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "ProperPairPatternReadout.olean",
+      "ProperPairPatternReadout.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.ProperPairPatternReadout.read_origin' depends on axioms: [propext, Quot.sound]\n'Erdos41.ProperPairPatternReadout.disjoint_pair_direct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 2.07
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "ProperPairPatternAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.ProperPairPatternReadout.read_origin : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 {x x' u v z b b' c d c' d' : Nat},\n      P b \u2192\n        P b' \u2192\n          P c \u2192\n            P d \u2192\n              P c' \u2192\n                P d' \u2192\n                  b \u2260 c \u2192 b \u2260 d \u2192 x + u = z + b \u2192 x' + u = z + b' \u2192 x + v = c + d \u2192 x' + v = c' + d' \u2192 b = b' \u2227 x = x'\n@Erdos41.ProperPairPatternReadout.disjoint_pair_direct : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 {I : Type u_1} (l r : I \u2192 Nat),\n      (\u2200 (i : I), P (l i)) \u2192\n        (\u2200 (i : I), P (r i)) \u2192\n          (\u2200 (i : I), l i \u2260 r i) \u2192\n            (\u2200 (i j : I), i \u2260 j \u2192 l i \u2260 l j \u2227 l i \u2260 r j \u2227 r i \u2260 l j \u2227 r i \u2260 r j) \u2192\n              \u2200 {i j : I} {a b : Nat}, P a \u2192 P b \u2192 l i + r i + a = l j + r j + b \u2192 i = j \u2227 a = b\n'Erdos41.ProperPairPatternReadout.read_origin' depends on axioms: [propext, Quot.sound]\n'Erdos41.ProperPairPatternReadout.disjoint_pair_direct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.28
+  }
+}
