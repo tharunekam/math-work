@@ -44,3 +44,9 @@ unordered site pairs. The remaining pairs number at most \((3/8-\sum p_i^2/4)n^2
 ## Converting the pair budget to rare values
 
 Every frequent length that occurs in just one palette uses at least \(n+1\) pairs at an unsafe gap. The number of such lengths is at most \((3/8-\sum p_i^2/4)n\). All lengths occurring across two or more palettes cost at most \(E_\delta(n)\). Subtract this bound from the \(n-1-E_\delta(n)\) positive lengths above, absorbing constants in the error, to get (1). The arithmetic and the area argument involve all heights, including those of points outside the initially marked set.
+
+For a comparison family, use \(m\) equally spaced horizontal coordinates on each of \(k\) levels separated by \(2^{1/4}\). A distance is indexed by a distinct pair of absolute coordinate differences \((a,b)\), since its square is \(a^2+\sqrt2\,b^2\). For \(a,b>0\) it has exactly \(2(m-a)(k-b)\) unordered realizations. Axis differences have weights \((m-a)k\) or \(m(k-b)\). At fixed \(k\), letting \(m\to\infty\) yields
+\[
+ \lim R/(km)=\frac1k\left(1+\sum_{b=1}^{k-1}\min\{1,k/[2(k-b)]\}\right).
+\]
+As \(k\to\infty\), these constants tend to \((1+\log 2)/2\). Thus a universal conclusion \(R\ge(c-o_\delta(1))n\) for all fixed positive line densities can have \(c\) at most \((1+\log2)/2\).
