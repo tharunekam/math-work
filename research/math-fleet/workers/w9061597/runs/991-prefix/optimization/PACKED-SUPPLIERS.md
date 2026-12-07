@@ -1,0 +1,7 @@
+# Coupled supplier bounds for the 991 prefix
+
+The original additive envelope independently selects the largest admissible path mass for each current top. A supplier q may use several tops in q+1. The support uniqueness condition permits at most one supplier per top. A supplier with 3-adic exponent e also reduces the remaining budget for leaves.
+
+For each supplier in the attachment interval, write G for its nonempty mask of current tops, c for its ternary exponent, and M for its existing certified chain-mass upper bound. Start with the ordinary beyond-interval allowance for each top. Selecting a supplier contributes M minus the allowance for every element of G. Use a subset-sum table keyed by the union of selected G and their total c. Combine only pairwise-disjoint masks, require c at most 6 minus the prefix spending, then add the leaf bound evaluated at prefix spending plus c. Maximize over the table. Unselected tops retain their full beyond-interval allowances. The attachment cutoff uses the same scaled rational inequality and horizon as the original replay.
+
+The complete numeric replay finds 476,760 nodes and 176,183 dead ends against 641,990 and 288,030 in the registered envelope. The 7927 branch disappears at the initial cutoff. Every integer operation is exact. The new recurrence needs a Lean proof that the disjoint masks cover actual finite suppliers and that their ternary charges can be subtracted from the leaf budget. This evidence is development work. The existing 393-declaration candidate continues to use the registered envelope.
