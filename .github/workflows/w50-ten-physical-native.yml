@@ -1,9 +1,11 @@
-name: Check the 52,800 induced graph certificates of the actual ten-site residue search
+name: Prove the canonical dyadic marked-class bound from all ten-site geometric certificates
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
     paths:
       - .github/workflows/w50-ten-physical-native.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/physical-dyadic-complete-manifest.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_physical_dyadic_complete.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/ten-physical-native-manifest.json
 permissions:
   contents: read
@@ -45,3 +47,99 @@ jobs:
           mkdir -p "$RUNNER_TEMP/w50-palette"
           cd "$RUNNER_TEMP/w50-palette"
           python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_ten_physical_native.py"
+      - name: Preserve the kernel-produced objects, raw output and their hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/w50-palette"
+          cp "$GITHUB_WORKSPACE/results/module-checks.json" "lane-$CERTIFICATE_LANE-checks.json"
+          sha256sum PhysicalDirect*.olean* > "lane-$CERTIFICATE_LANE-objects.sha256"
+          tar czf "$RUNNER_TEMP/lane-$CERTIFICATE_LANE.tgz" PhysicalDirect*.olean* "lane-$CERTIFICATE_LANE-checks.json" "lane-$CERTIFICATE_LANE-objects.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-ten-physical-lane-${{ matrix.lane }}
+          path: ${{ runner.temp }}/lane-${{ matrix.lane }}.tgz
+          if-no-files-found: error
+          retention-days: 7
+  canonical:
+    needs: kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read pinned fleet geometry and canonical support
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: fleet
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the original finite Ramsey obstruction used by positive realization
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: sixgraph
+          ref: 4443db98f3dab8ca4468b0ef5d58ab97003fc0b4
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: checked-ten-physical-lane-*
+          path: lane-artifacts
+          merge-multiple: true
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R1.lean
+            /proofs/erdos-132.R1.H1.R1.H1.lean
+            /proofs/erdos-132.R1.H1.R1.H3.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the raw canonical statement and all exact downstream sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          for lane in {0..7}; do
+            tar xzf "../lane-artifacts/lane-$lane.tgz"
+            sha256sum -c "lane-$lane-objects.sha256"
+          done
+          mkdir -p OMAStatements
+          test "$(git hash-object ../upstream/statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          python "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_physical_dyadic_complete.py"
