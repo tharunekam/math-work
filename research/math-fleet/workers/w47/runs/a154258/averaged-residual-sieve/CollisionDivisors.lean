@@ -263,6 +263,110 @@ theorem collision_error_bounds {k k' v v' h h' B : Int}
   have second := square_bounds hv' hb'
   constructor <;> omega
 
+/-- The three integer coordinates counted for an ordinary collision at fixed
+first center and fixed shifts. Proof fields record the window and the equation. -/
+structure OrdinaryTriple (L k h h' B : Int) where
+  center : Int
+  leftGap : Int
+  rightGap : Int
+  lower : L ≤ center
+  leftNonneg : 0 ≤ leftGap
+  rightNonneg : 0 ≤ rightGap
+  leftBound : leftGap ≤ B
+  rightBound : rightGap ≤ B
+  collision : k ^ 2 - leftGap ^ 2 + h = center ^ 2 - rightGap ^ 2 + h'
+  nonzero : center ^ 2 - k ^ 2 + h' - h ≠ 0
+
+private def ordinaryKey {L k h h' B : Int} (p : OrdinaryTriple L k h h' B) :=
+  (p.center, (p.rightGap + p.leftGap).natAbs)
+
+private theorem ordinaryKey_injective {L k h h' B : Int} (p q : OrdinaryTriple L k h h' B)
+    (eq : ordinaryKey p = ordinaryKey q) : p = q := by
+  rcases p with ⟨a, b, c, _, hb, hc, _, _, first, nonzero⟩
+  rcases q with ⟨x, y, z, _, hy, hz, _, _, second, _⟩
+  have ax : a = x := congrArg Prod.fst eq
+  subst x
+  let E := a ^ 2 - k ^ 2 + h' - h
+  let u : SquarePairs E := ⟨(b, c), hb, hc, collision_difference first⟩
+  let v : SquarePairs E := ⟨(y, z), hy, hz, collision_difference second⟩
+  have same : u = v := divisorParameter_injective nonzero u v (Subtype.ext (congrArg Prod.snd eq))
+  have left : b = y := congrArg (fun t : SquarePairs E => t.val.1) same
+  have right : c = z := congrArg (fun t : SquarePairs E => t.val.2) same
+  subst y
+  subst z
+  rfl
+
+private theorem center_support (xs : List Int) :
+    ∃ ys : List Int, ys.Nodup ∧ ∀ a, a ∈ ys ↔ a ∈ xs := by
+  induction xs with
+  | nil => exact ⟨[], List.Pairwise.nil, fun _ => Iff.rfl⟩
+  | cons x xs ih =>
+    obtain ⟨ys, distinct, mem⟩ := ih
+    rcases Classical.em (x ∈ ys) with already | fresh
+    · refine ⟨ys, distinct, ?_⟩
+      intro a
+      constructor
+      · intro ha
+        exact List.mem_cons_of_mem _ ((mem a).mp ha)
+      · intro ha
+        rcases List.mem_cons.mp ha with eq | prior
+        · rw [eq]
+          exact already
+        · exact (mem a).mpr prior
+    · refine ⟨x :: ys, List.nodup_cons.mpr ⟨fresh, distinct⟩, ?_⟩
+      intro a
+      simp only [List.mem_cons, mem]
+
+private def centerDivisors (E : Int → Int) (cs : List Int) : List (Int × Nat) :=
+  cs.flatMap fun c => (positiveDivisors (E c)).map fun d => (c, d)
+
+private theorem centerDivisors_size (E : Int → Int) (cs : List Int) (T : Nat)
+    (cap : ∀ c ∈ cs, (positiveDivisors (E c)).length ≤ T) :
+    (centerDivisors E cs).length ≤ cs.length * T := by
+  induction cs with
+  | nil => exact Nat.le_of_eq (Nat.zero_mul T).symm
+  | cons c cs ih =>
+    have head := cap c (List.mem_cons_self ..)
+    have rest := ih (fun x hx => cap x (List.mem_cons_of_mem _ hx))
+    change (((positiveDivisors (E c)).map fun d => (c, d)) ++ centerDivisors E cs).length ≤
+      (cs.length + 1) * T
+    rw [List.length_append, List.length_map, Nat.succ_mul]
+    omega
+
+/-- At fixed first center and fixed ordered shifts, count all ordinary ordered
+collision triples. The maximum divisor count is needed only on
+`0 < |E| ≤ B²`. Each second center accounts for its own divisor list. -/
+theorem ordinary_collision_count {L k h h' B : Int} (hL : 0 ≤ L)
+    (triples : List (OrdinaryTriple L k h h' B)) (distinct : triples.Nodup) (T : Nat)
+    (divisorBound : ∀ E : Int, E ≠ 0 → -(B ^ 2) ≤ E → E ≤ B ^ 2 →
+      (positiveDivisors E).length ≤ T) :
+    triples.length ≤ ((2 * B ^ 2 / (2 * L + 1)).toNat + 1) * T := by
+  let E (c : Int) := c ^ 2 - k ^ 2 + h' - h
+  obtain ⟨cs, unique, mem⟩ := center_support (triples.map fun p => p.center)
+  have witness (c : Int) (hc : c ∈ cs) : ∃ p ∈ triples, p.center = c :=
+    List.mem_map.mp ((mem c).mp hc)
+  have count : cs.length ≤ (2 * B ^ 2 / (2 * L + 1)).toNat + 1 := by
+    apply fixed_center_collision_count (k := k) (h := h) (h' := h') hL cs unique
+    intro c hc
+    obtain ⟨p, _, eq⟩ := witness c hc
+    subst c
+    exact ⟨p.lower, p.leftGap, p.rightGap, p.leftNonneg, p.rightNonneg,
+      p.leftBound, p.rightBound, p.collision⟩
+  have cap (c : Int) (hc : c ∈ cs) : (positiveDivisors (E c)).length ≤ T := by
+    obtain ⟨p, _, eq⟩ := witness c hc
+    subst c
+    have absBound := collision_error_bounds p.leftNonneg p.rightNonneg p.leftBound p.rightBound p.collision
+    exact divisorBound (E p.center) p.nonzero absBound.1 absBound.2
+  have covers (p : OrdinaryTriple L k h h' B) (hp : p ∈ triples) :
+      ordinaryKey p ∈ centerDivisors E cs := by
+    let pair : SquarePairs (E p.center) :=
+      ⟨(p.leftGap, p.rightGap), p.leftNonneg, p.rightNonneg, collision_difference p.collision⟩
+    exact List.mem_flatMap.mpr ⟨p.center, (mem _).mpr (List.mem_map_of_mem hp),
+      List.mem_map.mpr ⟨_, mem_positiveDivisors p.nonzero (divisorParameter p.nonzero pair), rfl⟩⟩
+  exact Nat.le_trans (count_keys ordinaryKey ordinaryKey_injective triples distinct _ covers)
+    (Nat.le_trans (centerDivisors_size E cs T cap) (Nat.mul_le_mul_right T count))
+
+#print axioms ordinary_collision_count
 #print axioms fixed_center_collision_count
 #print axioms collision_error_bounds
 #print axioms center_window_count
