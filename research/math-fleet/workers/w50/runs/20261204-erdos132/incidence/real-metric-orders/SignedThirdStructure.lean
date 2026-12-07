@@ -57,6 +57,7 @@ theorem size {I P k : Type*} [AddCommGroup k] (S : Finset I) (parent : I→P)
   obtain ⟨u,_,eq⟩ := mem_image.mp seen
   let T := cell S (subparent parent digit δ) p
   have digits : (T.image digit).card≤3 := by
+    change ((S.filter (fun x => subparent parent digit δ x=p)).image digit).card≤3
     rw [←eq]
     exact subparent_digits S parent digit δ u
   have fiber (a : k) (_ : a∈T.image digit) : (T.filter (fun x => digit x=a)).card≤B := by
