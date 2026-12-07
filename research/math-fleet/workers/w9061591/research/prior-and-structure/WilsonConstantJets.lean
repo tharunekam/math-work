@@ -84,7 +84,7 @@ theorem coordinates_rank_zero {g : GaugeGroup} (B : Coordinates g) : B.rank 0 = 
     exact (B.shell_iff 0 A).trans (mem_shell A).symm
   calc
     B.rank 0 = Module.finrank ℝ (B.shell 0) := by
-      simpa only [Fintype.card_fin] using (finrank_eq_card_basis (B.basis 0)).symm
+      simpa only [Fintype.card_fin] using (Module.finrank_eq_card_basis (B.basis 0)).symm
     _ = Module.finrank ℝ (shell B.m 0) := congrArg (fun S : Submodule ℝ (TwoJet B.m 0) => Module.finrank ℝ S) hS
     _ = 6*B.m := constantJet_finrank B.m
 
