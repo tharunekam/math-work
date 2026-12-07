@@ -1,87 +1,183 @@
-// Scan conditional memberships in translated ternary planes. All discovery records
-// are replayed on the physical points by a separate implementation before use.
+// Export the chronological equalities introduced by one signed line orbit.
+// The companion Python checker independently replays each geometric join,
+// verifies the fixed point, and applies the pinned translated-plane test.
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
-#include <numeric>
 #include <set>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-using namespace std;
-constexpr int N=2187,F=3481;
-using Row=vector<int>;
-using Edge=array<int,6>;
-static int low[81][81], negv[N];
-int plus3(int a,int b){return low[a%81][b%81]+81*low[a/81][b/81];}
-int sub3(int a,int b){return plus3(a,negv[b]);}
-int rep(int a){return min(a,negv[a]);}
-int axis(int a,int b){return rep(sub3(a,b));}
-template<class T>vector<T> readbin(const string&file,size_t count){
- vector<T> a(count);ifstream f(file,ios::binary);
- if(!f.read((char*)a.data(),count*sizeof(T))||f.peek()!=EOF)throw runtime_error("incorrect "+file);
- return a;
+
+namespace {
+constexpr int points = 2187;
+constexpr int fragments = 3481;
+constexpr int cells = fragments * points;
+using Edge = std::array<std::uint16_t, 6>;
+int low_sum[81][81];
+int negative[points];
+
+int add(int x, int y) {
+    return low_sum[x % 81][y % 81] + 81 * low_sum[x / 81][y / 81];
 }
-template<class T>void arrayout(ostream&out,const T&x){out<<'[';bool first=true;for(auto a:x){if(!first)out<<',';out<<a;first=false;}out<<']';}
-struct Input{
- vector<uint32_t> ids;vector<uint8_t> flags,base,mask;vector<int> positives,roots;
- vector<Row> initial;
- array<int,N> original;
- Input():ids(readbin<uint32_t>("export.groups",F*N)),flags(readbin<uint8_t>("physical-6118.bin",F*N)),base(F*N),mask(readbin<uint8_t>("forbidden.raw",597872)),initial(F){
-  original.fill(-1);ifstream in("native-initial.txt");int d,t;
-  while(in>>d>>t){original[d]=t;roots.push_back(d);}if(roots.size()!=109)throw runtime_error("original signs");
-  for(int c=0;c<F*N;++c){base[ids[c]]|=flags[c];if(flags[c]==1){positives.push_back(c);initial[c/N].push_back(c%N);}}
- }
+
+int subtract(int x, int y) { return add(x, negative[y]); }
+int representative(int x) { return std::min(x, negative[x]); }
+
+void initialize_arithmetic() {
+    for (int x = 0; x < 81; ++x)
+        for (int y = 0; y < 81; ++y)
+            for (int p = 1; p < 81; p *= 3)
+                low_sum[x][y] += ((x / p + y / p) % 3) * p;
+    for (int x = 0; x < points; ++x)
+        negative[x] = add(x, x);
+}
+
+template<class T>
+std::vector<T> read_table(const std::string& path, std::size_t count) {
+    std::vector<T> table(count);
+    std::ifstream in(path, std::ios::binary);
+    if (!in.read(reinterpret_cast<char*>(table.data()), count * sizeof(T)) || in.peek() != EOF)
+        throw std::runtime_error("incorrect size or missing file: " + path);
+    return table;
+}
+
+struct Baseline {
+    const std::vector<std::uint32_t> label = read_table<std::uint32_t>("export.groups", cells);
+    std::vector<std::uint8_t> truth = std::vector<std::uint8_t>(cells);
+    std::vector<int> interior, directions;
+    std::array<int, points> signed_sum;
+
+    Baseline() {
+        signed_sum.fill(-1);
+        std::ifstream in("native-initial.txt");
+        int d, t;
+        while (in >> d >> t) {
+            if (d < 0 || d >= points || t < 0 || t >= points || signed_sum[d] != -1)
+                throw std::runtime_error("invalid original signed value");
+            signed_sum[d] = t;
+            directions.push_back(d);
+        }
+        if (directions.size() != 109)
+            throw std::runtime_error("expected 109 marked directions");
+        auto flags = read_table<std::uint8_t>("physical-6118.bin", cells);
+        for (int c = 0; c < cells; ++c) {
+            if (label[c] >= cells || flags[c] > 2)
+                throw std::runtime_error("invalid physical label or incidence");
+            truth[label[c]] |= flags[c];
+            if (flags[c] == 1) interior.push_back(c);
+        }
+    }
 };
-struct Search{
- const Input&I; int t; vector<int> ds;array<int,N> signs;
- unordered_map<int,int> parent,rank;unordered_map<int,int> state;
- vector<Edge> edges;vector<int> forced;vector<Row> rows, fresh;
- Search(const Input&i,int q):I(i),t(q),signs(i.original),rows(i.initial),fresh(F){
-  set<int> arms={41,rep(plus3(41,q)),rep(sub3(41,q))};
-  for(int a:arms){if(signs[a]>=0&&signs[a]!=q)throw runtime_error("signed conflict"); signs[a]=q;ds.push_back(a);}
- }
- int root(int k){auto it=parent.find(k);if(it==parent.end())return k;int r=k;while(parent.find(r)!=parent.end())r=parent.at(r);while(k!=r){int z=parent.at(k);parent[k]=r;k=z;}return r;}
- int val(int k){k=root(k);auto it=state.find(k);return it==state.end()?I.base[k]:it->second;}
- int status(int f,int x){return val(I.ids[f*N+x]);}
- void lines(int cell,const vector<int>&dirs){
-  int f=cell/N,x=cell%N;
-  for(int e:dirs){int s=signs[e];for(int zdir:{e,negv[e]}){
-   int y=plus3(x,zdir),z=sub3(s,plus3(x,y));if(y>=z)continue;
-   int k=root(I.ids[f*N+y]),l=root(I.ids[f*N+z]);if(k==l)continue;
-   int v=val(k)|val(l);if(v==3)throw runtime_error("previous conditional contradiction");
-   edges.push_back({f,x,y,z,e,s});if(rank[k]<rank[l])swap(k,l);if(rank[k]==rank[l])++rank[k];
-   parent[l]=k;state[k]=v;
-  }}
- }
- void propagate(){
-  for(int c:I.positives)lines(c,ds);
-  unordered_set<int> visited;
-  while(true){
-   unordered_set<int> newly;
-   for(auto&it:rank){int k=it.first;if(!I.base[k]&&!visited.count(k)&&val(k)==1)newly.insert(k);}
-   if(newly.empty())break;
-   vector<int> wave;
-   for(int c=0;c<F*N;++c)if(newly.count(I.ids[c])){int f=c/N,x=c%N;rows[f].push_back(x);fresh[f].push_back(x);wave.push_back(c);}
-   visited.insert(newly.begin(),newly.end());forced.insert(forced.end(),wave.begin(),wave.end());
-   for(int c:wave){lines(c,ds);lines(c,I.roots);}
-  }
-  for(auto&row:rows)sort(row.begin(),row.end());
- }
- void export_forest(){
-  ofstream forest("trace-"+to_string(t)+".bin",ios::binary),points("points-"+to_string(t)+".bin",ios::binary);
-  for(const auto&e:edges){array<uint16_t,6> packed;copy(e.begin(),e.end(),packed.begin());forest.write((const char*)packed.data(),sizeof(packed));}
-  for(int x:forced){uint32_t c=x;points.write((const char*)&c,sizeof(c));}
-  if(!forest||!points)throw runtime_error("conditional output");
- }
+
+struct ConditionalForest {
+    const Baseline& base;
+    const int total;
+    std::array<int, points> sums;
+    std::vector<int> arms;
+    std::unordered_map<int,int> parent, rank, truth;
+    std::vector<Edge> edges;
+    std::vector<std::uint32_t> additional;
+
+    ConditionalForest(const Baseline& input, int t) : base(input), total(t), sums(input.signed_sum) {
+        if (t < 0 || t >= points) throw std::runtime_error("signed total outside F3^7");
+        std::set<int> candidates{41, representative(add(41,t)), representative(subtract(41,t))};
+        for (int d : candidates) {
+            if (sums[d] >= 0 && sums[d] != t) throw std::runtime_error("inconsistent signed root");
+            sums[d] = t;
+            arms.push_back(d);
+        }
+    }
+
+    int root(int k) {
+        int r = k;
+        while (parent.count(r)) r = parent.at(r);
+        while (k != r) {
+            int old = parent.at(k);
+            parent[k] = r;
+            k = old;
+        }
+        return r;
+    }
+
+    int state(int k) {
+        int r = root(k);
+        auto found = truth.find(r);
+        return found == truth.end() ? base.truth[r] : found->second;
+    }
+
+    void add_lines(int cell, const std::vector<int>& directions) {
+        int f = cell / points, x = cell % points;
+        for (int d : directions) {
+            int s = sums[d];
+            for (int off : {d, negative[d]}) {
+                int y = add(x, off), z = subtract(s, add(x, y));
+                if (y >= z) continue;
+                int a = root(base.label[f*points+y]), b = root(base.label[f*points+z]);
+                if (a == b) continue;
+                int merged = state(a) | state(b);
+                if (merged == 3) throw std::runtime_error("conditional interior/exterior collision");
+                edges.push_back({static_cast<std::uint16_t>(f), static_cast<std::uint16_t>(x),
+                                 static_cast<std::uint16_t>(y), static_cast<std::uint16_t>(z),
+                                 static_cast<std::uint16_t>(d), static_cast<std::uint16_t>(s)});
+                if (rank[a] < rank[b]) std::swap(a,b);
+                if (rank[a] == rank[b]) ++rank[a];
+                parent[b] = a;
+                truth[a] = merged;
+            }
+        }
+    }
+
+    void saturate() {
+        for (int cell : base.interior) add_lines(cell, arms);
+        std::unordered_set<int> visited;
+        while (true) {
+            std::unordered_set<int> new_labels;
+            for (const auto& entry : rank) {
+                int k = entry.first;
+                if (!base.truth[k] && !visited.count(k) && state(k) == 1)
+                    new_labels.insert(k);
+            }
+            if (new_labels.empty()) return;
+            std::size_t first = additional.size();
+            for (int c = 0; c < cells; ++c)
+                if (new_labels.count(base.label[c])) additional.push_back(c);
+            visited.insert(new_labels.begin(), new_labels.end());
+            for (std::size_t i = first; i < additional.size(); ++i) {
+                add_lines(additional[i], arms);
+                add_lines(additional[i], base.directions);
+            }
+        }
+    }
+
+    void save() const {
+        std::string suffix = std::to_string(total) + ".bin";
+        std::ofstream forest("trace-" + suffix, std::ios::binary);
+        std::ofstream added("points-" + suffix, std::ios::binary);
+        static_assert(sizeof(Edge) == 12);
+        forest.write(reinterpret_cast<const char*>(edges.data()), edges.size() * sizeof(Edge));
+        added.write(reinterpret_cast<const char*>(additional.data()), additional.size() * sizeof(std::uint32_t));
+        if (!forest || !added) throw std::runtime_error("cannot write output");
+    }
 };
-int main(int argc,char**argv){
- for(int a=0;a<81;++a)for(int b=0;b<81;++b){int v=0;for(int p=1;p<81;p*=3)v+=((a/p+b/p)%3)*p;low[a][b]=v;}
- for(int i=0;i<N;++i)negv[i]=plus3(i,i);
- Input input;
- for(int i=1;i<argc;++i){Search scan(input,stoi(argv[i]));scan.propagate();scan.export_forest();cout<<scan.t<<" conditional points "<<scan.forced.size()<<" line equalities "<<scan.edges.size()<<endl;}
+}
+
+int main(int argc, char** argv) {
+    if (argc < 2) throw std::runtime_error("supply at least one signed total for direction 41");
+    std::uint32_t byte_order = 1;
+    if (*reinterpret_cast<const std::uint8_t*>(&byte_order) != 1)
+        throw std::runtime_error("frozen table format is little endian");
+    initialize_arithmetic();
+    Baseline base;
+    for (int i = 1; i < argc; ++i) {
+        ConditionalForest forest(base, std::stoi(argv[i]));
+        forest.saturate();
+        forest.save();
+        std::cout << forest.total << " conditional points " << forest.additional.size()
+                  << " line equalities " << forest.edges.size() << std::endl;
+    }
 }
