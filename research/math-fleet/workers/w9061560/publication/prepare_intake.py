@@ -112,7 +112,8 @@ def main():
     require(not known.intersection(f for f, _, _ in selected), "already archived for signed delivery")
     sources = {}
     roles = {}
-    for path, spec in binding["files"].items():
+    for path, _, _ in selected:
+        spec = binding["files"][path]
         data = (worker / "partition" / path).read_bytes()
         require(0 < len(data) == spec["bytes"] <= 524288 and digest(data) == spec["sha256"]
                 and git_blob(data) == spec["git_blob"], "proof is not the checked source")

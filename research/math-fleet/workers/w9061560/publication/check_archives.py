@@ -3,7 +3,7 @@
 For each of initial/ and fork/, provide unmodified REST responses named
 jobs.json and artifacts.json and a ZIP named after each artifact's numeric ID.
 Run from a checkout of the worker with python publication/check_archives.py
-ARCHIVE_DIRECTORY OUTPUT_DIRECTORY. All ten checks finish before writing output.
+ARCHIVE_DIRECTORY OUTPUT_DIRECTORY. The selected source roles must pass both independent checks before writing output.
 """
 import argparse
 from io import BytesIO
@@ -18,7 +18,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def audit(root, archives):
+def audit(root, archives, release):
     runs = read(root / "publication/hosted-jobs.json")
     bindings = read(root / "partition/verification.json")
     files = bindings["files"]
@@ -35,6 +35,10 @@ def audit(root, archives):
         for file, metadata in sorted(files.items()):
             path = Path(file)
             kind = "reduction" if path.parent.as_posix() == "reductions" else path.stem.rsplit(".", 1)[1]
+            if release == "reduction" and kind != "reduction":
+                continue
+            if release == "leaves" and kind == "reduction":
+                continue
             job = jobs[run["jobs"][kind]]
             require(job["name"] == "Stock checker for " + kind, "unexpected job name")
             require(job["status"] == "completed" and job["conclusion"] == "success", "job did not pass")
@@ -71,10 +75,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--release", choices=["reduction", "leaves", "all"], default="all")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    completed = list(audit(root, args.archives))
-    require(len(completed) == 10, "need ten original verified jobs")
+    completed = list(audit(root, args.archives, args.release))
+    required_roles = {"reduction"} if args.release == "reduction" else {"H1", "H2", "H3", "H4"}
+    if args.release == "all":
+        required_roles.add("reduction")
+    require({(phase, role) for phase, role, _, _ in completed} ==
+            {(phase, role) for phase in ("initial", "fork") for role in required_roles},
+            "every selected source must pass both original hosted checks")
     for phase, kind, result, verdict in completed:
         output = args.output / phase / kind
         output.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,8 @@
+prelude
+import Verifier
+namespace GreenCore
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000 in
+theorem kernel_concrete_H2 : (packet 1 0x224225f2a12fc23dee8884da3d8e5f94a1bc7da6c5f8bf6f8fb37c6a8f5588e8bf999bcfb3b43b6321063af7077b4d1e5fc6d46bd3449c (0x1005000000001040400000000000000, 0x2000000000000000000000000002082100000010100000000000000)).1 = true := by decide +kernel
+#print axioms kernel_concrete_H2
+end GreenCore
