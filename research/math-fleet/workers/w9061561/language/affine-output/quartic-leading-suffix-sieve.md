@@ -1,6 +1,6 @@
 # Fixed-leading quartic reconstruction by signed decimal suffixes
 
-No normalized quartic plateau with $s_3=32,48,52,68,92,112,132,148,152,168,188,192,208,212$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le287$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
+No normalized quartic plateau with $s_3=32,48,52,68,92,112,132,148,152,168,188,192,208,212,288$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le291$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
 
 ## Upper and middle groups
 
@@ -66,7 +66,8 @@ A final optional filter uses the leading digits of group four. Over a fixed fini
 | 192 | 11,860, 12,140 | 763,677 | 61,481 | 480,892,007 | 3,906 | 0 | 0 |
 | 208 | −97,860 | 2,517,999 | 491,099 | 104,650,090,778 | 1,634,775 | 348 | 0 |
 | 212 | −111,660, −108,340 | 6,793,241 | 965,417 | 136,696,848,109 | 4,801,994 | 212 | 0 |
+| 288 | −203,340, −196,660, −193,340 | 16,505,910 | 1,727,885 | 488,453,913,509 | 3,352,543 | 107 | 0 |
 
-The four-place test retained zero candidates at 112, 11,746 at 132, 822 at 148 and 1,728 at 152. The signed seam modulo nine was used for 132, 148 and 152 before evaluating the finite linear progressions. The common-prefix test was additionally applied at 168, 188, 192, 208 and 212. The table reports each count at the stage actually used.
+The four-place test retained zero candidates at 112, 11,746 at 132, 822 at 148 and 1,728 at 152. The signed seam modulo nine was used for 132, 148 and 152 before evaluating the finite linear progressions. The common-prefix test was additionally applied at 168, 188, 192, 208, 212, 288. The table reports each count at the stage actually used.
 
-After the full initial upper-group sweep of normalized $32\le s_3\le287$, the unit-at-five phase leaves precisely the upper rows at the fourteen displayed values. Any additional rows in that range have $|r_4|=400$. Those rows are eliminated by the [independently verified bound for phase 400](./QUARTIC_PHASE_400_BOUNDS.md). The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 287` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
+After the full initial upper-group sweep of normalized $32\le s_3\le291$, the unit-at-five phase leaves precisely the upper rows at the 15 displayed values. Any additional rows in that range have $|r_4|=400$. Those rows are eliminated by the [independently verified bound for phase 400](./QUARTIC_PHASE_400_BOUNDS.md). The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 291` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
