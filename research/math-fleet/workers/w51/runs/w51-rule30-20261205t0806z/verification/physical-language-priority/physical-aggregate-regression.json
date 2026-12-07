@@ -1,0 +1,48 @@
+{
+  "bug": "A successful final comparison could mask an earlier physical proof failure in the runner exit code. Individual theorem receipts retain their original outcomes.",
+  "source_sha256": "87f23b39d69c4e3f0af94ec090f5167cfda5be44d302baf0db35822c68c74252",
+  "original_source_sha256": "a8b519b225debbdfacb3996600b28367199c3c023f756d90968006b3caf97955",
+  "cases": [
+    {
+      "physical_exit": 0,
+      "comparison_exit": 0,
+      "aggregate_exit": 0
+    },
+    {
+      "physical_exit": 1,
+      "comparison_exit": 0,
+      "aggregate_exit": 1
+    },
+    {
+      "physical_exit": -9,
+      "comparison_exit": 0,
+      "aggregate_exit": 1
+    },
+    {
+      "physical_exit": 0,
+      "comparison_exit": 1,
+      "aggregate_exit": 1
+    },
+    {
+      "physical_exit": 0,
+      "comparison_exit": -9,
+      "aggregate_exit": 1
+    },
+    {
+      "physical_exit": 120,
+      "comparison_exit": 0,
+      "aggregate_exit": 1
+    },
+    {
+      "physical_exit": 0,
+      "comparison_exit": 120,
+      "aggregate_exit": 1
+    },
+    {
+      "physical_exit": 1,
+      "comparison_exit": 1,
+      "aggregate_exit": 1
+    }
+  ],
+  "status": "PASSED"
+}

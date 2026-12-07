@@ -141,7 +141,7 @@ def check_original(target):
 if not check_original("Ruliology.CellularAutomata.Rule30ShieldDiodeMixtures"):
     raise SystemExit(1)
 
-subprocess.run(
+physical = subprocess.run(
     ["python", "-u", "check_monitored.py", "435", "W51SponsorMixedSeven"],
     cwd=repo, check=False,
 )
@@ -153,4 +153,4 @@ result = subprocess.run(
     ["python", "-u", "check_monitored.py", "435", "W51SponsorStripComparison"],
     cwd=repo, check=False,
 )
-raise SystemExit(result.returncode)
+raise SystemExit(0 if physical.returncode == 0 and result.returncode == 0 else 1)

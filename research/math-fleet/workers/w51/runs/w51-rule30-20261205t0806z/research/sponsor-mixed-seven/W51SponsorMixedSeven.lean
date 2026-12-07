@@ -38,16 +38,16 @@ private theorem maps (S D A B : Nat) (ok : checks S D A B) (tile : Tile) (good :
   | dark q =>
     rcases good with rfl | big
     · exact blockMaps_of_fsub a7
-    · have prefix : BlockMaps 6 S (fimage 6 false S) [false] :=
+    · have startBlock : BlockMaps 6 S (fimage 6 false S) [false] :=
         blockMaps_of_fsub (fsub_self _)
-      exact blockMaps_append prefix
+      exact blockMaps_append startBlock
         (blockMaps_weaken (fsub_self _) ad (blockMaps_replicate_ge big a9 ac))
   | light q =>
     rcases good with rfl | big
     · exact blockMaps_of_fsub b7
-    · have prefix : BlockMaps 6 S (fimageW 6 (List.replicate 4 true) S) (List.replicate 4 true) :=
+    · have startBlock : BlockMaps 6 S (fimageW 6 (List.replicate 4 true) S) (List.replicate 4 true) :=
         blockMaps_of_fsub (fsub_self _)
-      exact blockMaps_append (blockMaps_append prefix (blockMaps_replicate_ge big b9 bc))
+      exact blockMaps_append (blockMaps_append startBlock (blockMaps_replicate_ge big b9 bc))
         (blockMaps_of_fsub bd)
 
 private def middle : Nat := 0xd6efc4efde67cccf
@@ -71,21 +71,21 @@ private theorem deterministic (tile : Tile) (good : valid tile) : BlockDet 6 bas
   | dark q =>
     rcases good with rfl | big
     · exact blockDet_of_funiqueW (by decide) a7 (by decide +kernel)
-    · have prefix : BlockDet 6 basin (fimage 6 false basin) [false] :=
+    · have startBlock : BlockDet 6 basin (fimage 6 false basin) [false] :=
         blockDet_of_funiqueW (by decide) (fsub_self _) (by decide +kernel)
       have tail := blockDet_replicate_true_ge big a9 ac
-      obtain ⟨profile,h⟩ := blockDet_append prefix tail
+      obtain ⟨profile,h⟩ := blockDet_append startBlock tail
       refine ⟨profile,fun x i t r he hr reads => ?_⟩
       obtain ⟨⟨z,enc,inside⟩,law⟩ := h x i t r he hr reads
       exact ⟨⟨z,enc,fsub_spec ad inside⟩,law⟩
   | light q =>
     rcases good with rfl | big
     · exact blockDet_of_funiqueW (by decide) b7 (by decide +kernel)
-    · have prefix : BlockDet 6 basin (fimageW 6 (List.replicate 4 true) basin) (List.replicate 4 true) :=
+    · have startBlock : BlockDet 6 basin (fimageW 6 (List.replicate 4 true) basin) (List.replicate 4 true) :=
         blockDet_of_funiqueW (by decide) (fsub_self _) (by decide +kernel)
       have pad := blockDet_replicate_false_ge (by decide : 1≤6) big b9
         (by decide +kernel) bc (by decide +kernel)
-      exact blockDet_append (blockDet_append prefix pad)
+      exact blockDet_append (blockDet_append startBlock pad)
         (blockDet_of_funiqueW (by decide) bd (by decide +kernel))
 
 private theorem maps_list {S : Nat} (tiles : List Tile) (good : ∀ v∈tiles, valid v)
