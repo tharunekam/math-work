@@ -6,7 +6,7 @@ In the regular elementary ternary 2,187-point model, the 109 vector hosts give 1
 * At least 30 short points have positive weight.
 * The second moment \(Q=\sum w_s^2\) is at most 432. At least 3,780 of the 5,886 unordered vector-host pairs are disjoint. The dual multiplicity code has at most \(432-108=324\) words of weight two.
 
-These bounds strengthen the earlier [sign-cube calculation](SHORT-BASIS.md) and [geometric moment exclusions](WEIGHT-SQUARE.md). They apply to every candidate in this model.
+The geometric model already has the stronger support bound 31 by the [earlier geometric support theorem](../support31/SUPPORT-31.md). Here the elementary support bound 30 and its [explicit sharp example](MINIMUM-SUPPORT.md) use only the abstract block packing. The squared-moment and seven-point bounds strengthen the earlier [sign-cube calculation](SHORT-BASIS.md) and [geometric moment exclusions](WEIGHT-SQUARE.md). They apply to every candidate in this model.
 
 ## Counting pairs in an arbitrary subset
 
