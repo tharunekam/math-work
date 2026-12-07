@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          lake exe cache get Mathlib.LinearAlgebra.Matrix.Rank Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+          lake exe cache get Mathlib.Data.ZMod.Basic Mathlib.Algebra.BigOperators.Fin Mathlib.LinearAlgebra.Matrix.Rank Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Kernel-check the quadratic palette field and geometric modules
         working-directory: formal
