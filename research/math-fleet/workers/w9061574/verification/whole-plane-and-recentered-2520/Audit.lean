@@ -1,0 +1,4 @@
+import Stripe720PrimePowerCenters
+#print axioms Erdos203Work.Stripe720Centers.recenter
+#print axioms Erdos203Work.Stripe720Centers.signed_inverse_period
+#print axioms Erdos203Work.Stripe720Centers.root_from_inverse
