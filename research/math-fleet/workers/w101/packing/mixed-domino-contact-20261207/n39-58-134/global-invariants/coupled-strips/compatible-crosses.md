@@ -1,0 +1,7 @@
+# Complete horizontal and vertical strips in the same incidence assignment
+
+Each pair of 134-by-25 binary matrices meets the exact per-label row and column use and full line-width equations. Their product counts the tiles assigned to each cell. A unit entry is a cell covered exactly once. In each matrix pair, every cell of every listed good row and every listed good column has unit coverage.
+
+For the first inventory the two strips comprise 34 entire rows and 111 entire columns. Their union has 15,656 cells, and additional cells outside it also have unique coverage. All 25 tiles have the correct integral side cardinalities. Because the incidence sets of a tile may be disconnected, this proves a partial two-dimensional projection. A facing outside either strip and all coordinate contiguity remain to be certified for a true square.
+
+The optimization starts from the deterministic integer strip banks. Exchanging exclusive members of two same-axis sections preserves the side length when their weights balance, as well as all tile multiplicities. The exact overlap objective is the sum, over all pairs of different labels, of their row co-occurrences times their column co-occurrences. The variants with fewer defects also used restricted linear configuration optimization; only full integer marginal solutions that passed exact replay were retained here. The verifier reads the published original masks and tests all entries directly. Run `node verify-compatible-crosses.mjs`.
