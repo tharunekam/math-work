@@ -1,0 +1,36 @@
+name: w9061559 mod75 sparse root replay
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061559
+    paths:
+      - '.github/workflows/w9061559-mod75-sparse-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sparse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Lean core toolchain
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact certificate and generated roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="research/math-fleet/workers/w9061559/erdos711/prime-widths/upper-kernel/cyclic/mod75-dag"
+          test "$(git hash-object "$source_dir/mod75-dag.json")" = 7058662e863f27f0b258a38d8963e38c925c77d6
+          test "$(git hash-object "$source_dir/verify_mod75_dag.js")" = 47a8922070bfc4438a05783a2d8370dda48b73ac
+          python3 "$source_dir/generated-seeds/run_seed_kernel.py" "$source_dir" "$RUNNER_TEMP/mod75-seed-replay" sparse
+      - name: Archive exact sources and raw native diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w9061559-mod75-sparse-seed-replay
+          path: ${{ runner.temp }}/mod75-seed-replay
+          if-no-files-found: warn
