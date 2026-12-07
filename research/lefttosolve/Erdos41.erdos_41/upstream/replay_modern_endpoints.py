@@ -46,6 +46,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("compiler")
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--changed", action="append", default=None, help="Use a specific changed repository path for a scope preflight.")
     args = parser.parse_args()
     work, formal, stage, output = (p.resolve() for p in [args.work, args.formal, args.stage, args.output])
     source = work / "research/lefttosolve/Erdos41.erdos_41"
@@ -61,11 +62,46 @@ def main():
         for dep in graph[name]:
             visit(dep)
         order.append(name)
-    for n in TARGETS:
+    manifest = source / "upstream/modern-extra-targets.json"
+    additional = json.loads(manifest.read_text()) if manifest.is_file() else {}
+    targets = {**TARGETS, **additional}
+    for n in targets:
         visit(n)
+
+    def dependencies(n):
+        seen, todo = set(), [n]
+        while todo:
+            m = todo.pop()
+            if m not in seen:
+                seen.add(m)
+                todo.extend(graph[m])
+        return seen
+
+    changed = set(args.changed or ())
+    if args.changed is None and os.environ.get("GITHUB_EVENT_PATH"):
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        for older in (event.get("before"), "HEAD^"):
+            if older:
+                result = subprocess.run(["git", "-C", str(work), "diff", "--name-only", older, "HEAD"],
+                                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                if result.returncode == 0:
+                    changed.update(result.stdout.splitlines())
+                    break
+        for commit in event.get("commits", []):
+            changed.update(commit.get("added", []))
+            changed.update(commit.get("modified", []))
+    selected = set(additional) if str(manifest.relative_to(work)) in changed else set()
+    for n in targets:
+        if any(str(modules[d].relative_to(work)) in changed for d in dependencies(n)):
+            selected.add(n)
+    if not selected:
+        selected = set(targets)
+    targets = {n: targets[n] for n in targets if n in selected}
+    wanted = set().union(*(dependencies(n) for n in targets))
+    order = [n for n in order if n in wanted]
     print("Exact modern dependency closure:", len(order), "modules.", flush=True)
-    for n in TARGETS:
-        print(n, sha(modules[n]), len(TARGETS[n]), "declarations", flush=True)
+    for n in targets:
+        print(n, sha(modules[n]), len(targets[n]), "declarations", flush=True)
     if args.plan:
         return 0
     stage.mkdir(parents=True, exist_ok=True)
@@ -77,7 +113,7 @@ def main():
         raise ValueError("FormalConjectures or Mathlib checkout does not match the pinned original.")
     env = dict(os.environ, LEAN_PATH=str(stage) + os.pathsep + os.environ["LEAN_PATH"])
     report = {"source":git(work,"rev-parse","HEAD"),"formalConjectures":FC_SHA,"mathlib":MATHLIB_SHA,
-              "lean":version,"targets":TARGETS,"cwd":str(stage),"modules":{}}
+              "lean":version,"targets":targets,"cwd":str(stage),"modules":{}}
     def save():
         temporary = output.with_suffix(".tmp")
         temporary.write_text(json.dumps(report, indent=2)+"\n")
@@ -111,20 +147,20 @@ def main():
         if passed:
             entry["objectSHA256"]=sha(obj)
         print(name, "PASS" if passed else "FAIL", p.stdout, flush=True)
-        if passed and name in TARGETS:
+        if passed and name in targets:
             probe = stage/("Signature"+name+".lean")
             probe.write_text("module\nprelude\npublic import "+name+"\n\n"+
-                             "\n".join("#check @"+d+"\n#print axioms "+d for d in TARGETS[name])+"\n")
+                             "\n".join("#check @"+d+"\n#print axioms "+d for d in targets[name])+"\n")
             cmd = [args.compiler,"-j1","-DwarningAsError=true",probe.name]
             p = run(cmd)
-            declarations = {d:audit(p.stdout,d) for d in TARGETS[name]}
+            declarations = {d:audit(p.stdout,d) for d in targets[name]}
             entry.update({"signatureCommand":cmd,"signatureExit":p.returncode,
                           "elaboratedTypesAndAxioms":p.stdout,"declarations":declarations})
             entry["pass"] = p.returncode == 0 and all(a["printed"] and set(a["axioms"]) <= ALLOWED
                                                       for a in declarations.values())
             print("Signature replay",name,entry["pass"],p.stdout,flush=True)
         save()
-    return int(not all(report["modules"][n]["pass"] for n in TARGETS))
+    return int(not all(report["modules"][n]["pass"] for n in targets))
 
 if __name__ == "__main__":
     raise SystemExit(main())
