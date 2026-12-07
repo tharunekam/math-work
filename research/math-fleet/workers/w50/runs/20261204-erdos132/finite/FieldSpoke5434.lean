@@ -18,7 +18,10 @@ theorem second_difference (a b c p : Plane) {s : ℝ} (positive : 0<s)
     dsimp only at h
     linear_combination h
   have sq := (mul_eq_zero.mp zero).resolve_left (by linarith)
-  nlinarith [sq]
+  have e : sqDist a p-2*sqDist b p+sqDist c p-2*s=0 := by
+    by_contra ne
+    exact (pow_ne_zero 2 ne) sq
+  linarith only [e]
 
 theorem four_old_ranges {s x y z w : ℝ} (positive : 0<s)
     (hx : Old s x) (hy : Old s y) (hz : Old s z) (hw : Old s w)
