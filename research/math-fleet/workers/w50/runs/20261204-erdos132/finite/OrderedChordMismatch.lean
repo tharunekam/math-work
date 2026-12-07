@@ -69,26 +69,26 @@ private theorem count_runs : ∀ t : List Bool, Clean t →
   | false::s, h => by
     have bound := count_runs s h.2
     simp only [List.count_cons] at *
-    simp_all <;> omega
+    simp_all; omega
   | [true], _ => by decide
   | true::false::s, h => by
     have bound := count_runs s h.2.2
     simp only [List.count_cons] at *
-    simp_all <;> omega
+    simp_all; omega
   | [true,true], _ => by decide
   | true::true::false::s, h => by
     have bound := count_runs s h.2.2.2
     simp only [List.count_cons] at *
-    simp_all <;> omega
+    simp_all; omega
   | true::true::true::s, h => False.elim (h.1 s rfl)
 
 private theorem totals {xs ys : List ℝ} {t : List Bool} (s : Scan xs ys t) :
     xs.length+ys.length = 2*t.count true+t.count false := by
   induction s with
   | nil => rfl
-  | left _ _ ih => simp [List.count_cons] at *; omega
-  | right _ _ ih => simp [List.count_cons] at *; omega
-  | both _ _ ih => simp [List.count_cons] at *; omega
+  | left _ _ ih => simp at *; omega
+  | right _ _ ih => simp at *; omega
+  | both _ _ ih => simp at *; omega
 
 /-- If the angular pitch is shared but the squared chord centers differ, the
 two spectra have linearly many one-sided entries. The trace is the ordinary
@@ -124,7 +124,7 @@ theorem false_count (p q : ℝ → Bool) (xs : List ℝ) :
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    cases hp : p x <;> cases hq : q x <;> simp [marks,hp,hq,List.count_cons,ih]
+    cases hp : p x <;> cases hq : q x <;> simp [marks,hp,hq,ih]
 
 theorem filtered_mismatch (p q : ℝ → Bool) (xs : List ℝ) {h a b : ℝ}
     (ha : Cadence h a (xs.filter p)) (hb : Cadence h b (xs.filter q))

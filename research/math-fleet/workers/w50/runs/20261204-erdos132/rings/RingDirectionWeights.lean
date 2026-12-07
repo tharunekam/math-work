@@ -54,10 +54,10 @@ theorem weighted {n m : ℕ} [NeZero n] [NeZero m] (divides : m ∣ n)
 theorem oriented_fiber {n m : ℕ} [NeZero n] [NeZero m] (divides : m ∣ n) (u : rootsOfUnity n ℂ) :
     ((univ : Finset (Pair n m)).filter (fun q => offset divides q = u)).card = m := by
   classical
-  have single : (univ.filter (fun v : rootsOfUnity n ℂ => v=u)) = {u} := by
-    ext v
-    simp
-  simpa only [single,card_singleton,one_mul] using weighted divides (fun v => v=u)
+  calc
+    _ = ((univ : Finset (rootsOfUnity n ℂ)).filter (fun v => v=u)).card*m :=
+      weighted divides (fun v => v=u)
+    _ = m := by simp
 
 /-- Two injective finite enumerations of exactly the same directions have
 the same counts for every test of a direction, including a squared chord equality. -/

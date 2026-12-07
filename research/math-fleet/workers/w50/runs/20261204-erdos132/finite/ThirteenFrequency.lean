@@ -56,7 +56,7 @@ theorem heavy_fourteen {A : Finset Plane} {u t d : ℝ}
       ∑ k ∈ spectrum A, pairMultiplicity A k := sum_sdiff sub
   have lower : 56 ≤ ∑ k ∈ H.erase d, pairMultiplicity A k := calc
     56 = ∑ _k ∈ H.erase d, (14:ℕ) := by
-      simp [card_erase_of_mem hd,five,nsmul_eq_mul]
+      simp [card_erase_of_mem hd,five]
     _ ≤ _ := sum_le_sum fun k hk => low k (mem_of_mem_erase hk)
   have split := sum_erase_add (s := H) (f := fun k => pairMultiplicity A k) hd
   have own := low d hd

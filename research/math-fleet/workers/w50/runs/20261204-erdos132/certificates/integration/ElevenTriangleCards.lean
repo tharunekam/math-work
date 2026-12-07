@@ -17,12 +17,12 @@ def internalCount (d : Table) (v : V) (c : C) : ℕ :=
 def light (n : ℕ) : Prop := n=2 ∨ n=4 ∨ n=5
 instance (n : ℕ) : Decidable (light n) := inferInstanceAs (Decidable (n=2 ∨ n=4 ∨ n=5))
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 65536 in
 /-- The four nine-site tables have two small finite invariants. A colour
 used 2, 4, or 5 times on the old eight sites has at most two new spokes.
 Whenever the full table is not 2-regular in each colour, the eight old
 sites contain such a colour, regardless of which ninth point is removed. -/
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
 theorem model_light : ∀ (m : C) (v : V) (c : C),
     light (internalCount (Model m) v c) → degree (Model m) v c ≤ 2 := by decide
 
@@ -44,7 +44,12 @@ theorem degree_transport {d e : Table} (h : Embedding d e) (x : V) (c : C) :
   change (a≠x ∧ label d x a=c) ↔ (v a≠v x ∧ label e (v x) (v a)=u c)
   by_cases ax : a=x
   · simp [ax]
-  · simp [ax, v.injective.ne ax, edge x a ax.symm]
+  · have xa : x≠a := fun eq => ax eq.symm
+    constructor
+    · intro src
+      exact ⟨v.injective.ne ax,(edge x a xa).trans (congrArg u src.2)⟩
+    · intro target
+      exact ⟨ax,u.injective ((edge x a xa).symm.trans target.2)⟩
 
 theorem internal_transport {d e : Table} (h : Embedding d e) (x : V) (c : C) :
     internalCount d x c = internalCount e (h.site x) (h.colour c) := by
@@ -72,6 +77,7 @@ theorem physical_card (d : Table) (rd : Realizable d) (z : V) :
   constructor
   · intro c
     obtain ⟨r,rfl⟩ := u.surjective c
+    change light (internalCount d (h.site x) (h.colour r)) → degree d (h.site x) (h.colour r) ≤ 2
     rw [← internal_transport h x r, ← degree_transport h x r]
     exact model_light m x r
   · rcases model_shape m x with regular | ⟨c,small⟩
@@ -80,7 +86,10 @@ theorem physical_card (d : Table) (rd : Realizable d) (z : V) :
       obtain ⟨i,rfl⟩ := v.surjective a
       obtain ⟨j,rfl⟩ := u.surjective b
       exact (degree_transport h i j).symm.trans (regular i j)
-    · exact Or.inr ⟨u c,internal_transport h x c ▸ small⟩
+    · refine Or.inr ⟨h.colour c,?_⟩
+      change light (internalCount d (h.site x) (h.colour c))
+      rw [←internal_transport h x c]
+      exact small
 
 /-- Three four-distance completions of a common eight-site core must each be
 2-regular in every colour if all four full colour counts exceed eleven.

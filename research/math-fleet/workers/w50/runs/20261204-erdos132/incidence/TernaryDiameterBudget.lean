@@ -200,8 +200,9 @@ theorem card_le_rare_and_exceptions {τ ι : Type*} (A : Finset Plane) (label : 
       le_max' S r (mem_filter.mpr ⟨hr,eq⟩)
     obtain ⟨hub,star⟩ := stars t hb d hd et greatest
     have pos : 0<d := by
-      obtain ⟨⟨x,y⟩,p,rfl⟩ := mem_image.mp hd
-      exact dist_pos.mpr (mem_offDiag.mp p).2.2
+      obtain ⟨⟨x,y⟩,p,e⟩ := mem_image.mp hd
+      change dist x y=d at e
+      exact e ▸ dist_pos.mpr (mem_offDiag.mp p).2.2
     have bound := star_maximum A (group t) (colour t) hub d pos (by
       intro x hx y hy same diff
       have ne : x≠y := fun eq => diff (congrArg (colour t) eq)

@@ -57,7 +57,12 @@ theorem ofFn_window (f : ℕ → ℝ) (j n : ℕ) :
   | succ n ih =>
     simp only [List.ofFn_succ,Fin.val_zero,Nat.add_zero,window]
     congr 1
-    simpa [Fin.val_succ,Nat.succ_add,Nat.add_succ] using ih (j+1)
+    rw [←ih (j+1)]
+    apply congrArg List.ofFn
+    funext i
+    apply congrArg f
+    change j+(i.val+1)=(j+1)+i.val
+    omega
 
 theorem cadence_window {f : ℕ → ℝ} {h a : ℝ}
     (localEq : ∀ j, f j + f (j+2) - 2*h*f (j+1) = 2*(1-h)*a) (j n : ℕ) :
@@ -82,7 +87,7 @@ theorem cadence_window {f : ℕ → ℝ} {h a : ℝ}
           obtain ⟨ex,ey,ez,_⟩ := eq
           simpa only [ex,ey,ez] using localEq j
 
-def sample (a b φ θ : ℝ) (j : ℕ) : ℝ := a-b*Real.cos (φ+(j:ℝ)*θ)
+noncomputable def sample (a b φ θ : ℝ) (j : ℕ) : ℝ := a-b*Real.cos (φ+(j:ℝ)*θ)
 
 theorem sample_cadence (a b φ θ : ℝ) (j n : ℕ) :
     Cadence (Real.cos θ) a (List.ofFn (fun i : Fin n => sample a b φ θ (j+i.val))) := by
@@ -100,7 +105,7 @@ theorem sample_cadence (a b φ θ : ℝ) (j n : ℕ) :
 /-- Arithmetic that turns the aligned-spectrum comparison into a uniform
 bound in the unequal divisible case. -/
 theorem divisible_case {n m R X Y D : ℕ} (small : 2*m ≤ n)
-    (sizes : n/2 ≤ X) (other : n/2 ≤ Y) (mismatch : X+Y ≤ 5*D+4) (rare : D ≤ R) :
+    (sizes : n/2 ≤ X) (_other : n/2 ≤ Y) (mismatch : X+Y ≤ 5*D+4) (rare : D ≤ R) :
     n+m ≤ 20*R+30 := by omega
 
 /-- In the equal-order case there are k internal chords per polygon, at
