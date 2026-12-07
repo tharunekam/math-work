@@ -1,0 +1,1208 @@
+﻿2026-12-07T08:02:00.6227855Z Current runner version: '2.338.2'
+2026-12-07T08:02:00.6248828Z ##[group]Runner Image Provisioner
+2026-12-07T08:02:00.6249533Z Hosted Compute Agent
+2026-12-07T08:02:00.6249880Z Version: 20261111.635
+2026-12-07T08:02:00.6250316Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T08:02:00.6250750Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T08:02:00.6251256Z Worker ID: {a9c79a43-7058-457d-85f3-203962a92992}
+2026-12-07T08:02:00.6251670Z Region: westus3
+2026-12-07T08:02:00.6251996Z Cloud: Azure
+2026-12-07T08:02:00.6252386Z ##[endgroup]
+2026-12-07T08:02:00.6253223Z ##[group]Operating System
+2026-12-07T08:02:00.6253657Z Ubuntu
+2026-12-07T08:02:00.6253987Z 26.04.1
+2026-12-07T08:02:00.6254301Z LTS
+2026-12-07T08:02:00.6254650Z ##[endgroup]
+2026-12-07T08:02:00.6254988Z ##[group]Runner Image
+2026-12-07T08:02:00.6255426Z Image: ubuntu-26.04
+2026-12-07T08:02:00.6255783Z Version: 20261129.15.1
+2026-12-07T08:02:00.6256577Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T08:02:00.6257484Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T08:02:00.6258074Z ##[endgroup]
+2026-12-07T08:02:00.6258898Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T08:02:00.6260802Z Actions: write
+2026-12-07T08:02:00.6261172Z Contents: write
+2026-12-07T08:02:00.6261548Z Issues: write
+2026-12-07T08:02:00.6261923Z Metadata: read
+2026-12-07T08:02:00.6262389Z PullRequests: write
+2026-12-07T08:02:00.6262810Z ##[endgroup]
+2026-12-07T08:02:00.6264361Z Secret source: Actions
+2026-12-07T08:02:00.6264953Z Cache mode: write
+2026-12-07T08:02:00.6265689Z Prepare workflow directory
+2026-12-07T08:02:00.6529148Z Prepare all required actions
+2026-12-07T08:02:00.6577903Z Getting action download info
+2026-12-07T08:02:00.9845325Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T08:02:01.0584945Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-07T08:02:01.2673689Z Complete job name: batch (1)
+2026-12-07T08:02:01.3546612Z ##[group]Run actions/checkout@v4
+2026-12-07T08:02:01.3547020Z with:
+2026-12-07T08:02:01.3547247Z   ref: main
+2026-12-07T08:02:01.3547478Z   fetch-depth: 1
+2026-12-07T08:02:01.3547729Z   persist-credentials: false
+2026-12-07T08:02:01.3548024Z   sparse-checkout: tools
+data
+.github
+
+2026-12-07T08:02:01.3548345Z   repository: lefttosolve2/open-math-agents
+2026-12-07T08:02:01.3550868Z   token: ***
+2026-12-07T08:02:01.3551101Z   ssh-strict: true
+2026-12-07T08:02:01.3551338Z   ssh-user: git
+2026-12-07T08:02:01.3551571Z   clean: true
+2026-12-07T08:02:01.3551821Z   sparse-checkout-cone-mode: true
+2026-12-07T08:02:01.3552101Z   fetch-tags: false
+2026-12-07T08:02:01.3552347Z   show-progress: true
+2026-12-07T08:02:01.3552593Z   lfs: false
+2026-12-07T08:02:01.3552823Z   submodules: false
+2026-12-07T08:02:01.3553070Z   set-safe-directory: true
+2026-12-07T08:02:01.3553385Z   allow-unsafe-pr-checkout: false
+2026-12-07T08:02:01.3553763Z env:
+2026-12-07T08:02:01.3553993Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:02:01.3554281Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:02:01.3554530Z   BC: /mnt/oma/batch
+2026-12-07T08:02:01.3554770Z   WS: /mnt/oma/ws
+2026-12-07T08:02:01.3555008Z   CHECK_MEM: 6G
+2026-12-07T08:02:01.3555252Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:02:01.3555532Z   LANES: 3
+2026-12-07T08:02:01.3555771Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:02:01.3556056Z   SITE_LANES: site-0 site-1
+2026-12-07T08:02:01.3556318Z ##[endgroup]
+2026-12-07T08:02:01.5434133Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-07T08:02:01.5435334Z ##[group]Getting Git version info
+2026-12-07T08:02:01.5435766Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-12-07T08:02:01.5436426Z [command]/usr/bin/git version
+2026-12-07T08:02:01.5436709Z git version 2.56.1
+2026-12-07T08:02:01.5445842Z ##[endgroup]
+2026-12-07T08:02:01.5456323Z Temporarily overriding HOME='/home/runner/work/_temp/0d8c9e87-6bba-4f80-a52b-f859e9c2514c' before making global git config changes
+2026-12-07T08:02:01.5458024Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T08:02:01.5466058Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-12-07T08:02:01.5517026Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-12-07T08:02:01.5519677Z ##[group]Initializing the repository
+2026-12-07T08:02:01.5523277Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-12-07T08:02:01.5601234Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T08:02:01.5602286Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T08:02:01.5603243Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T08:02:01.5604001Z hint: call:
+2026-12-07T08:02:01.5604467Z hint:
+2026-12-07T08:02:01.5604972Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T08:02:01.5605461Z hint:
+2026-12-07T08:02:01.5605898Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T08:02:01.5606454Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T08:02:01.5607051Z hint:
+2026-12-07T08:02:01.5690371Z hint: 	git branch -m <name>
+2026-12-07T08:02:01.5691053Z hint:
+2026-12-07T08:02:01.5691553Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T08:02:01.5692280Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-12-07T08:02:01.5693686Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-07T08:02:01.5694952Z ##[endgroup]
+2026-12-07T08:02:01.5695569Z ##[group]Disabling automatic garbage collection
+2026-12-07T08:02:01.5696128Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T08:02:01.5720023Z ##[endgroup]
+2026-12-07T08:02:01.5720513Z ##[group]Setting up auth
+2026-12-07T08:02:01.5726910Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T08:02:01.5771346Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T08:02:01.6185286Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T08:02:01.6214747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T08:02:01.6443741Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T08:02:01.6472701Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T08:02:01.6701172Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T08:02:01.6737547Z ##[endgroup]
+2026-12-07T08:02:01.6738197Z ##[group]Fetching the repository
+2026-12-07T08:02:01.6744477Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-07T08:02:09.8899463Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-07T08:02:09.8901681Z  * [new branch]      main       -> origin/main
+2026-12-07T08:02:09.8905025Z ##[endgroup]
+2026-12-07T08:02:09.8906357Z ##[group]Determining the checkout info
+2026-12-07T08:02:09.8910427Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-07T08:02:09.8936253Z   origin/main
+2026-12-07T08:02:09.8940297Z ##[endgroup]
+2026-12-07T08:02:09.8941102Z ##[group]Setting up sparse checkout
+2026-12-07T08:02:09.8942847Z [command]/usr/bin/git sparse-checkout set tools data .github
+2026-12-07T08:02:09.8980422Z ##[endgroup]
+2026-12-07T08:02:09.8981271Z ##[group]Checking out the ref
+2026-12-07T08:02:09.8982576Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-07T08:02:13.7201018Z Updating files:   0% (1/183)
+2026-12-07T08:02:13.7201575Z Updating files:   1% (2/183)
+2026-12-07T08:02:13.7201870Z Updating files:   2% (4/183)
+2026-12-07T08:02:13.7202189Z Updating files:   3% (6/183)
+2026-12-07T08:02:13.7210757Z Updating files:   4% (8/183)
+2026-12-07T08:02:13.7211282Z Updating files:   5% (10/183)
+2026-12-07T08:02:13.7211830Z Updating files:   6% (11/183)
+2026-12-07T08:02:13.7212459Z Updating files:   7% (13/183)
+2026-12-07T08:02:13.7212872Z Updating files:   8% (15/183)
+2026-12-07T08:02:13.7213194Z Updating files:   9% (17/183)
+2026-12-07T08:02:13.7213489Z Updating files:  10% (19/183)
+2026-12-07T08:02:13.7213852Z Updating files:  11% (21/183)
+2026-12-07T08:02:13.7214156Z Updating files:  12% (22/183)
+2026-12-07T08:02:13.7214550Z Updating files:  13% (24/183)
+2026-12-07T08:02:13.7214916Z Updating files:  14% (26/183)
+2026-12-07T08:02:13.7215234Z Updating files:  15% (28/183)
+2026-12-07T08:02:13.7215535Z Updating files:  16% (30/183)
+2026-12-07T08:02:13.7215845Z Updating files:  17% (32/183)
+2026-12-07T08:02:13.7216163Z Updating files:  18% (33/183)
+2026-12-07T08:02:13.7216437Z Updating files:  19% (35/183)
+2026-12-07T08:02:13.7216719Z Updating files:  20% (37/183)
+2026-12-07T08:02:13.7216992Z Updating files:  21% (39/183)
+2026-12-07T08:02:13.7217263Z Updating files:  22% (41/183)
+2026-12-07T08:02:13.7217575Z Updating files:  23% (43/183)
+2026-12-07T08:02:13.7217861Z Updating files:  24% (44/183)
+2026-12-07T08:02:13.7221961Z Updating files:  25% (46/183)
+2026-12-07T08:02:13.7222283Z Updating files:  26% (48/183)
+2026-12-07T08:02:13.7222578Z Updating files:  27% (50/183)
+2026-12-07T08:02:13.7222852Z Updating files:  28% (52/183)
+2026-12-07T08:02:13.7223129Z Updating files:  29% (54/183)
+2026-12-07T08:02:13.7223431Z Updating files:  30% (55/183)
+2026-12-07T08:02:13.7223986Z Updating files:  31% (57/183)
+2026-12-07T08:02:13.7224250Z Updating files:  32% (59/183)
+2026-12-07T08:02:13.7224515Z Updating files:  33% (61/183)
+2026-12-07T08:02:13.7224800Z Updating files:  34% (63/183)
+2026-12-07T08:02:13.7225065Z Updating files:  35% (65/183)
+2026-12-07T08:02:13.7225329Z Updating files:  36% (66/183)
+2026-12-07T08:02:13.7225594Z Updating files:  37% (68/183)
+2026-12-07T08:02:13.7225861Z Updating files:  38% (70/183)
+2026-12-07T08:02:13.7322354Z Updating files:  39% (72/183)
+2026-12-07T08:02:13.7725804Z Updating files:  40% (74/183)
+2026-12-07T08:02:13.7869499Z Updating files:  41% (76/183)
+2026-12-07T08:02:13.7887715Z Updating files:  42% (77/183)
+2026-12-07T08:02:13.7908277Z Updating files:  43% (79/183)
+2026-12-07T08:02:13.7919832Z Updating files:  44% (81/183)
+2026-12-07T08:02:13.7929995Z Updating files:  45% (83/183)
+2026-12-07T08:02:13.7960282Z Updating files:  46% (85/183)
+2026-12-07T08:02:13.7960605Z Updating files:  47% (87/183)
+2026-12-07T08:02:13.7970094Z Updating files:  48% (88/183)
+2026-12-07T08:02:13.8060138Z Updating files:  49% (90/183)
+2026-12-07T08:02:13.8065353Z Updating files:  50% (92/183)
+2026-12-07T08:02:13.8069112Z Updating files:  51% (94/183)
+2026-12-07T08:02:13.8069898Z Updating files:  52% (96/183)
+2026-12-07T08:02:13.8078150Z Updating files:  53% (97/183)
+2026-12-07T08:02:13.8080213Z Updating files:  54% (99/183)
+2026-12-07T08:02:13.8083607Z Updating files:  55% (101/183)
+2026-12-07T08:02:13.8085811Z Updating files:  56% (103/183)
+2026-12-07T08:02:13.8089539Z Updating files:  57% (105/183)
+2026-12-07T08:02:13.8089950Z Updating files:  58% (107/183)
+2026-12-07T08:02:13.8091559Z Updating files:  59% (108/183)
+2026-12-07T08:02:13.8095015Z Updating files:  60% (110/183)
+2026-12-07T08:02:13.8096497Z Updating files:  61% (112/183)
+2026-12-07T08:02:13.8097662Z Updating files:  62% (114/183)
+2026-12-07T08:02:13.8098815Z Updating files:  63% (116/183)
+2026-12-07T08:02:13.8099179Z Updating files:  64% (118/183)
+2026-12-07T08:02:13.8103040Z Updating files:  65% (119/183)
+2026-12-07T08:02:13.8103399Z Updating files:  66% (121/183)
+2026-12-07T08:02:13.8104189Z Updating files:  67% (123/183)
+2026-12-07T08:02:13.8104907Z Updating files:  68% (125/183)
+2026-12-07T08:02:13.8108376Z Updating files:  69% (127/183)
+2026-12-07T08:02:13.8108919Z Updating files:  70% (129/183)
+2026-12-07T08:02:13.8109646Z Updating files:  71% (130/183)
+2026-12-07T08:02:13.8120326Z Updating files:  72% (132/183)
+2026-12-07T08:02:13.8120834Z Updating files:  73% (134/183)
+2026-12-07T08:02:13.8121084Z Updating files:  74% (136/183)
+2026-12-07T08:02:13.8121316Z Updating files:  75% (138/183)
+2026-12-07T08:02:13.8121546Z Updating files:  76% (140/183)
+2026-12-07T08:02:13.8121772Z Updating files:  77% (141/183)
+2026-12-07T08:02:13.8122006Z Updating files:  78% (143/183)
+2026-12-07T08:02:13.8122233Z Updating files:  79% (145/183)
+2026-12-07T08:02:13.8124523Z Updating files:  80% (147/183)
+2026-12-07T08:02:13.8125654Z Updating files:  81% (149/183)
+2026-12-07T08:02:13.8126059Z Updating files:  82% (151/183)
+2026-12-07T08:02:13.8127940Z Updating files:  83% (152/183)
+2026-12-07T08:02:13.8129944Z Updating files:  84% (154/183)
+2026-12-07T08:02:13.8130210Z Updating files:  85% (156/183)
+2026-12-07T08:02:13.8131132Z Updating files:  86% (158/183)
+2026-12-07T08:02:13.8132354Z Updating files:  87% (160/183)
+2026-12-07T08:02:13.8133752Z Updating files:  88% (162/183)
+2026-12-07T08:02:13.8134507Z Updating files:  89% (163/183)
+2026-12-07T08:02:13.8141292Z Updating files:  90% (165/183)
+2026-12-07T08:02:13.8141888Z Updating files:  91% (167/183)
+2026-12-07T08:02:13.8147708Z Updating files:  92% (169/183)
+2026-12-07T08:02:13.8151782Z Updating files:  93% (171/183)
+2026-12-07T08:02:13.8153640Z Updating files:  94% (173/183)
+2026-12-07T08:02:13.8154945Z Updating files:  95% (174/183)
+2026-12-07T08:02:13.8155867Z Updating files:  96% (176/183)
+2026-12-07T08:02:13.8157953Z Updating files:  97% (178/183)
+2026-12-07T08:02:13.8158538Z Updating files:  98% (180/183)
+2026-12-07T08:02:13.8158786Z Updating files:  99% (182/183)
+2026-12-07T08:02:13.8159461Z Updating files: 100% (183/183)
+2026-12-07T08:02:13.8159695Z Updating files: 100% (183/183), done.
+2026-12-07T08:02:13.8638421Z Switched to a new branch 'main'
+2026-12-07T08:02:13.8642229Z branch 'main' set up to track 'origin/main'.
+2026-12-07T08:02:13.8671560Z ##[endgroup]
+2026-12-07T08:02:13.8720061Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T08:02:13.8742077Z 4c8d7b72c4f493385d68e509d378dd5d48cac661
+2026-12-07T08:02:13.8749809Z ##[group]Removing auth
+2026-12-07T08:02:13.8752530Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T08:02:13.8777947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T08:02:13.9101152Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T08:02:13.9125611Z http.https://github.com/.extraheader
+2026-12-07T08:02:13.9134246Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T08:02:13.9167511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T08:02:13.9488608Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T08:02:13.9522135Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T08:02:13.9836578Z ##[endgroup]
+2026-12-07T08:02:14.0016113Z ##[group]Run date +%s > "$RUNNER_TEMP/job-start"   # for the restart's time budget (Start the next loop)
+2026-12-07T08:02:14.0016552Z [36;1mdate +%s > "$RUNNER_TEMP/job-start"   # for the restart's time budget (Start the next loop)[0m
+2026-12-07T08:02:14.0016892Z [36;1msudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-12-07T08:02:14.0017454Z [36;1mcommand -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }[0m
+2026-12-07T08:02:14.0017849Z [36;1m# Ubuntu 24.04 confines unprivileged user namespaces with AppArmor; bubblewrap needs them[0m
+2026-12-07T08:02:14.0018182Z [36;1msudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true[0m
+2026-12-07T08:02:14.0018549Z [36;1mbwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \[0m
+2026-12-07T08:02:14.0018950Z [36;1m  --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true[0m
+2026-12-07T08:02:14.0019185Z [36;1mmkdir -p "$BC"[0m
+2026-12-07T08:02:14.0050285Z shell: /usr/bin/bash -e {0}
+2026-12-07T08:02:14.0050445Z env:
+2026-12-07T08:02:14.0050565Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:02:14.0050699Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:02:14.0050824Z   BC: /mnt/oma/batch
+2026-12-07T08:02:14.0050960Z   WS: /mnt/oma/ws
+2026-12-07T08:02:14.0051078Z   CHECK_MEM: 6G
+2026-12-07T08:02:14.0051216Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:02:14.0051368Z   LANES: 3
+2026-12-07T08:02:14.0051488Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:02:14.0051637Z   SITE_LANES: site-0 site-1
+2026-12-07T08:02:14.0051770Z ##[endgroup]
+2026-12-07T08:02:14.0596224Z ##[group]Run C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+2026-12-07T08:02:14.0596679Z [36;1mC=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')[0m
+2026-12-07T08:02:14.0596967Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-12-07T08:02:14.0597149Z [36;1mgit init -q "$OMA_FC" && cd "$OMA_FC"[0m
+2026-12-07T08:02:14.0597426Z [36;1mgit remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-12-07T08:02:14.0597715Z [36;1mgit fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD[0m
+2026-12-07T08:02:14.0626302Z shell: /usr/bin/bash -e {0}
+2026-12-07T08:02:14.0626453Z env:
+2026-12-07T08:02:14.0626577Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:02:14.0626716Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:02:14.0626843Z   BC: /mnt/oma/batch
+2026-12-07T08:02:14.0626972Z   WS: /mnt/oma/ws
+2026-12-07T08:02:14.0627096Z   CHECK_MEM: 6G
+2026-12-07T08:02:14.0627268Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:02:14.0627421Z   LANES: 3
+2026-12-07T08:02:14.0627541Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:02:14.0627693Z   SITE_LANES: site-0 site-1
+2026-12-07T08:02:14.0627829Z ##[endgroup]
+2026-12-07T08:02:15.1765289Z ##[group]Run actions/cache/restore@v4
+2026-12-07T08:02:15.1765467Z with:
+2026-12-07T08:02:15.1765598Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-12-07T08:02:15.1765797Z   key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T08:02:15.1765996Z   fail-on-cache-miss: true
+2026-12-07T08:02:15.1766145Z   enableCrossOsArchive: false
+2026-12-07T08:02:15.1766287Z   lookup-only: false
+2026-12-07T08:02:15.1766429Z env:
+2026-12-07T08:02:15.1766573Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:02:15.1766707Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:02:15.1766833Z   BC: /mnt/oma/batch
+2026-12-07T08:02:15.1766955Z   WS: /mnt/oma/ws
+2026-12-07T08:02:15.1767077Z   CHECK_MEM: 6G
+2026-12-07T08:02:15.1767203Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:02:15.1767350Z   LANES: 3
+2026-12-07T08:02:15.1767472Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:02:15.1767623Z   SITE_LANES: site-0 site-1
+2026-12-07T08:02:15.1767758Z ##[endgroup]
+2026-12-07T08:02:15.2526704Z (node:2324) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T08:02:15.2527221Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T08:02:15.4868959Z Cache hit for: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T08:02:15.4933109Z (node:2324) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T08:02:16.7664193Z Received 46137344 of 3317829842 (1.4%), 44.0 MBs/sec
+2026-12-07T08:02:17.7682214Z Received 197132288 of 3317829842 (5.9%), 93.9 MBs/sec
+2026-12-07T08:02:18.7687348Z Received 364904448 of 3317829842 (11.0%), 115.9 MBs/sec
+2026-12-07T08:02:19.7690301Z Received 511705088 of 3317829842 (15.4%), 121.9 MBs/sec
+2026-12-07T08:02:20.7700957Z Received 671088640 of 3317829842 (20.2%), 127.9 MBs/sec
+2026-12-07T08:02:21.7737306Z Received 809500672 of 3317829842 (24.4%), 128.5 MBs/sec
+2026-12-07T08:02:22.7722872Z Received 943718400 of 3317829842 (28.4%), 128.4 MBs/sec
+2026-12-07T08:02:23.7727768Z Received 1073741824 of 3317829842 (32.4%), 127.9 MBs/sec
+2026-12-07T08:02:24.7780351Z Received 1216348160 of 3317829842 (36.7%), 128.8 MBs/sec
+2026-12-07T08:02:25.7751884Z Received 1342177280 of 3317829842 (40.5%), 127.9 MBs/sec
+2026-12-07T08:02:26.7758756Z Received 1476395008 of 3317829842 (44.5%), 127.9 MBs/sec
+2026-12-07T08:02:27.7771868Z Received 1610612736 of 3317829842 (48.5%), 127.9 MBs/sec
+2026-12-07T08:02:28.7766233Z Received 1736441856 of 3317829842 (52.3%), 127.3 MBs/sec
+2026-12-07T08:02:29.7774126Z Received 1866465280 of 3317829842 (56.3%), 127.0 MBs/sec
+2026-12-07T08:02:30.7779006Z Received 1975517184 of 3317829842 (59.5%), 125.5 MBs/sec
+2026-12-07T08:02:31.7780715Z Received 2076180480 of 3317829842 (62.6%), 123.7 MBs/sec
+2026-12-07T08:02:32.7777267Z Received 2193620992 of 3317829842 (66.1%), 123.0 MBs/sec
+2026-12-07T08:02:33.7775129Z Received 2319450112 of 3317829842 (69.9%), 122.8 MBs/sec
+2026-12-07T08:02:34.7781351Z Received 2441084928 of 3317829842 (73.6%), 122.4 MBs/sec
+2026-12-07T08:02:35.7790711Z Received 2579496960 of 3317829842 (77.7%), 122.9 MBs/sec
+2026-12-07T08:02:36.7785947Z Received 2709520384 of 3317829842 (81.7%), 123.0 MBs/sec
+2026-12-07T08:02:37.7787158Z Received 2814377984 of 3317829842 (84.8%), 121.9 MBs/sec
+2026-12-07T08:02:38.8080021Z Received 2952790016 of 3317829842 (89.0%), 122.2 MBs/sec
+2026-12-07T08:02:39.8064596Z Received 3078619136 of 3317829842 (92.8%), 122.1 MBs/sec
+2026-12-07T08:02:40.8065157Z Received 3200253952 of 3317829842 (96.5%), 121.9 MBs/sec
+2026-12-07T08:02:41.7837339Z Received 3317829842 of 3317829842 (100.0%), 121.6 MBs/sec
+2026-12-07T08:02:41.7838751Z Cache Size: ~3164 MB (3317829842 B)
+2026-12-07T08:02:41.7865807Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f99bd05b-fb22-47ca-9aec-5e7c5aa0e35f/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-07T08:03:37.2958127Z Cache restored successfully
+2026-12-07T08:03:37.4352422Z Cache restored from key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T08:03:37.5336426Z ##[group]Run actions/cache/restore@v4
+2026-12-07T08:03:37.5336605Z with:
+2026-12-07T08:03:37.5336741Z   path: /mnt/oma/fc-pinned-build
+2026-12-07T08:03:37.5337086Z   key: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-07T08:03:37.5337464Z   enableCrossOsArchive: false
+2026-12-07T08:03:37.5337617Z   fail-on-cache-miss: false
+2026-12-07T08:03:37.5337760Z   lookup-only: false
+2026-12-07T08:03:37.5337884Z env:
+2026-12-07T08:03:37.5338001Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:03:37.5338137Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:03:37.5338263Z   BC: /mnt/oma/batch
+2026-12-07T08:03:37.5338383Z   WS: /mnt/oma/ws
+2026-12-07T08:03:37.5338502Z   CHECK_MEM: 6G
+2026-12-07T08:03:37.5338630Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:03:37.5338775Z   LANES: 3
+2026-12-07T08:03:37.5338893Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:03:37.5339046Z   SITE_LANES: site-0 site-1
+2026-12-07T08:03:37.5339210Z ##[endgroup]
+2026-12-07T08:03:37.6087571Z (node:2370) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T08:03:37.6088195Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T08:03:37.8561765Z Cache hit for: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-07T08:03:37.8634763Z (node:2370) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T08:03:38.5792798Z Received 991290 of 991290 (100.0%), 2.1 MBs/sec
+2026-12-07T08:03:38.5793174Z Cache Size: ~1 MB (991290 B)
+2026-12-07T08:03:38.5808757Z [command]/usr/bin/tar -xf /home/runner/work/_temp/11e6dc86-5b1c-4722-8fa2-73f77ebfdcf7/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-07T08:03:38.6229851Z Cache restored successfully
+2026-12-07T08:03:38.6283582Z Cache restored from key: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-07T08:03:38.6444907Z ##[group]Run cp -a /mnt/oma/fc-pinned-build/. "$OMA_FC/.lake/build/"
+2026-12-07T08:03:38.6445205Z [36;1mcp -a /mnt/oma/fc-pinned-build/. "$OMA_FC/.lake/build/"[0m
+2026-12-07T08:03:38.6540220Z shell: /usr/bin/bash -e {0}
+2026-12-07T08:03:38.6540386Z env:
+2026-12-07T08:03:38.6540508Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:03:38.6540646Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:03:38.6540778Z   BC: /mnt/oma/batch
+2026-12-07T08:03:38.6540905Z   WS: /mnt/oma/ws
+2026-12-07T08:03:38.6541027Z   CHECK_MEM: 6G
+2026-12-07T08:03:38.6541165Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:03:38.6541317Z   LANES: 3
+2026-12-07T08:03:38.6541445Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:03:38.6541603Z   SITE_LANES: site-0 site-1
+2026-12-07T08:03:38.6541745Z ##[endgroup]
+2026-12-07T08:03:38.7040274Z ##[group]Run git clone -q --filter=blob:none --no-checkout "https://github.com/lefttosolve2/open-math-agents" "$WS"
+2026-12-07T08:03:38.7040740Z [36;1mgit clone -q --filter=blob:none --no-checkout "https://github.com/lefttosolve2/open-math-agents" "$WS"[0m
+2026-12-07T08:03:38.7041094Z [36;1mgit -C "$WS" sparse-checkout set tools data reductions statements[0m
+2026-12-07T08:03:38.7041314Z [36;1mgit -C "$WS" checkout -q main[0m
+2026-12-07T08:03:38.7068556Z shell: /usr/bin/bash -e {0}
+2026-12-07T08:03:38.7068707Z env:
+2026-12-07T08:03:38.7068844Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:03:38.7068990Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:03:38.7069119Z   BC: /mnt/oma/batch
+2026-12-07T08:03:38.7069432Z   WS: /mnt/oma/ws
+2026-12-07T08:03:38.7069552Z   CHECK_MEM: 6G
+2026-12-07T08:03:38.7069684Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:03:38.7069841Z   LANES: 3
+2026-12-07T08:03:38.7069963Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:03:38.7070147Z   SITE_LANES: site-0 site-1
+2026-12-07T08:03:38.7070290Z ##[endgroup]
+2026-12-07T08:11:53.3149023Z ##[group]Run actions/cache/restore@v4
+2026-12-07T08:11:53.3149206Z with:
+2026-12-07T08:11:53.3149552Z   path: /mnt/oma/open-map
+2026-12-07T08:11:53.3149734Z   key: oma-open-map-v3-47774273995-1-1
+2026-12-07T08:11:53.3149904Z   restore-keys: oma-open-map-v3-
+2026-12-07T08:11:53.3150063Z   enableCrossOsArchive: false
+2026-12-07T08:11:53.3150218Z   fail-on-cache-miss: false
+2026-12-07T08:11:53.3150360Z   lookup-only: false
+2026-12-07T08:11:53.3150487Z env:
+2026-12-07T08:11:53.3150612Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:11:53.3150750Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:11:53.3150883Z   BC: /mnt/oma/batch
+2026-12-07T08:11:53.3151006Z   WS: /mnt/oma/ws
+2026-12-07T08:11:53.3151127Z   CHECK_MEM: 6G
+2026-12-07T08:11:53.3151267Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:11:53.3151418Z   LANES: 3
+2026-12-07T08:11:53.3151540Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:11:53.3151702Z   SITE_LANES: site-0 site-1
+2026-12-07T08:11:53.3151844Z ##[endgroup]
+2026-12-07T08:11:53.3835418Z (node:2618) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T08:11:53.3836028Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T08:11:53.6292833Z Cache hit for restore-key: oma-open-map-v3-47748795227-1-site-1-n1936
+2026-12-07T08:11:53.6367475Z (node:2618) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T08:11:54.1778869Z Received 503971 of 503971 (100.0%), 1.6 MBs/sec
+2026-12-07T08:11:54.1779636Z Cache Size: ~0 MB (503971 B)
+2026-12-07T08:11:54.1795213Z [command]/usr/bin/tar -xf /home/runner/work/_temp/01116de4-9982-4283-bf79-1cf4b9f2fc24/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-07T08:11:54.2328484Z Cache restored successfully
+2026-12-07T08:11:54.2376450Z Cache restored from key: oma-open-map-v3-47748795227-1-site-1-n1936
+2026-12-07T08:11:54.2459711Z ##[group]Run set -o pipefail
+2026-12-07T08:11:54.2459918Z [36;1mset -o pipefail[0m
+2026-12-07T08:11:54.2460098Z [36;1mmkdir -p "$BATCH_MAP_KEEP"[0m
+2026-12-07T08:11:54.2460395Z [36;1mrm -f -- "$BATCH_MAP_KEEP/.live"   # the restored job's list: this job's own is written when it reads the heads[0m
+2026-12-07T08:11:54.2460823Z [36;1mfind "$BATCH_MAP_KEEP" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9a-f]{40}' -printf '%f\n' \[0m
+2026-12-07T08:11:54.2461146Z [36;1m  | sort -u > "$RUNNER_TEMP/open-map-restored"[0m
+2026-12-07T08:11:54.2461478Z [36;1mecho "open-batch map restored: $(wc -l < "$RUNNER_TEMP/open-map-restored") entries (${MATCHED:-no save matched})"[0m
+2026-12-07T08:11:54.2488282Z shell: /usr/bin/bash -e {0}
+2026-12-07T08:11:54.2488456Z env:
+2026-12-07T08:11:54.2488588Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:11:54.2488741Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:11:54.2488874Z   BC: /mnt/oma/batch
+2026-12-07T08:11:54.2489013Z   WS: /mnt/oma/ws
+2026-12-07T08:11:54.2489162Z   CHECK_MEM: 6G
+2026-12-07T08:11:54.2489380Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:11:54.2489638Z   LANES: 3
+2026-12-07T08:11:54.2489769Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:11:54.2489935Z   SITE_LANES: site-0 site-1
+2026-12-07T08:11:54.2490112Z   MATCHED: oma-open-map-v3-47748795227-1-site-1-n1936
+2026-12-07T08:11:54.2490305Z ##[endgroup]
+2026-12-07T08:11:54.2654981Z open-batch map restored: 1936 entries (oma-open-map-v3-47748795227-1-site-1-n1936)
+2026-12-07T08:11:54.2680041Z ##[group]Run set -o pipefail
+2026-12-07T08:11:54.2680238Z [36;1mset -o pipefail[0m
+2026-12-07T08:11:54.2680413Z [36;1mdate +%s > "$RUNNER_TEMP/work-start"[0m
+2026-12-07T08:11:54.2680596Z [36;1mif [[ -n $SITE_RELEASE ]]; then[0m
+2026-12-07T08:11:54.2680915Z [36;1m  bash tools/site_batch.sh --release "$SITE_RELEASE" 2>&1 | tee batch-report.txt   # a maintainer's release, alone[0m
+2026-12-07T08:11:54.2681253Z [36;1melif [[ -n $PR ]]; then[0m
+2026-12-07T08:11:54.2681473Z [36;1m  bash tools/batch_pr.sh "$PR" 2>&1 | tee batch-report.txt[0m
+2026-12-07T08:11:54.2681699Z [36;1melif [[ $DRY_RUN == 1 ]]; then[0m
+2026-12-07T08:11:54.2681997Z [36;1m  bash tools/batch_pr.sh --queue 2>&1 | tee batch-report.txt    # check and report every open batch, once[0m
+2026-12-07T08:11:54.2682309Z [36;1melif [[ $CREDIT_ONLY == 1 ]]; then[0m
+2026-12-07T08:11:54.2682583Z [36;1m  bash tools/batch_pr.sh --sweep 2>&1 | tee batch-report.txt    # held credit that became due, once[0m
+2026-12-07T08:11:54.2682999Z [36;1melif [[ $SHARD == site-* ]]; then   # the site's queue only, claim after claim; why it stopped: Start this lane again[0m
+2026-12-07T08:11:54.2683424Z [36;1m  SITE_LANE_MINUTES=200 SITE_LANE_END_FILE="$RUNNER_TEMP/lane-end" bash tools/site_lane.sh 2>&1 | tee batch-report.txt[0m
+2026-12-07T08:11:54.2683720Z [36;1melse[0m
+2026-12-07T08:11:54.2683979Z [36;1m  # one site claim per pass (SITE_CLAIMS_PER_PASS, tools/batch_pr.sh site_pass): the site lanes take the site's[0m
+2026-12-07T08:11:54.2684396Z [36;1m  # queue; a claim that reached no check (exit 6) used to be followed by up to 5 more, ~5 minutes each with a cold[0m
+2026-12-07T08:11:54.2684892Z [36;1m  # map, landing nothing (6 Dec: up to ~25 minutes of a shard's pass)[0m
+2026-12-07T08:11:54.2685192Z [36;1m  BATCH_LOOP_MINUTES=200 BATCH_SHARDS=6 BATCH_SHARD=1 SITE_CLAIMS_PER_PASS=1 \[0m
+2026-12-07T08:11:54.2685519Z [36;1m    bash tools/batch_pr.sh --loop 2>&1 | tee batch-report.txt   # shard 0 also sweeps[0m
+2026-12-07T08:11:54.2685753Z [36;1mfi[0m
+2026-12-07T08:11:54.2708643Z shell: /usr/bin/bash -e {0}
+2026-12-07T08:11:54.2708803Z env:
+2026-12-07T08:11:54.2708930Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T08:11:54.2709085Z   OMA_FC: /mnt/oma/fc
+2026-12-07T08:11:54.2709219Z   BC: /mnt/oma/batch
+2026-12-07T08:11:54.2709481Z   WS: /mnt/oma/ws
+2026-12-07T08:11:54.2709607Z   CHECK_MEM: 6G
+2026-12-07T08:11:54.2709754Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T08:11:54.2709911Z   LANES: 3
+2026-12-07T08:11:54.2710042Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T08:11:54.2710203Z   SITE_LANES: site-0 site-1
+2026-12-07T08:11:54.2711834Z   GH_TOKEN: ***
+2026-12-07T08:11:54.2711999Z   REPO: lefttosolve2/open-math-agents
+2026-12-07T08:11:54.2712165Z   PR: 
+2026-12-07T08:11:54.2712287Z   DRY_RUN: 0
+2026-12-07T08:11:54.2712409Z   CREDIT_ONLY: 0
+2026-12-07T08:11:54.2712541Z   SITE_RELEASE: 
+2026-12-07T08:11:54.2712664Z   SHARD: 1
+2026-12-07T08:11:54.2712790Z ##[endgroup]
+2026-12-07T08:24:25.8676307Z open batches map: 1934 heads from the kept file lists, 68 read now
+2026-12-07T08:24:25.8706607Z open batches with a head not in the map this pass (not fetched in time): 5333
+2026-12-07T08:24:25.8735971Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 409
+2026-12-07T08:46:03.9790252Z 08:24:34 main index: 703e2bea58a9 (from 703e2bea58a9, 1 call(s))
+2026-12-07T08:46:03.9797042Z 08:24:54 claim c202612070824302901022854: 100 files (receipts 18898..33620)
+2026-12-07T08:46:03.9798952Z 08:25:54 the open batches: the loop's list from 08:11:54 (7744 batches; 0 receipts received since wait for the next)
+2026-12-07T08:46:03.9807544Z open batches map: 2002 heads from the kept file lists, 0 read now
+2026-12-07T08:46:03.9809218Z open batches with a head not in the map this pass (not fetched in time): 5333
+2026-12-07T08:46:03.9811211Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 409
+2026-12-07T08:46:03.9826586Z 08:30:07 would hold: 23481 proofs/mo-201487.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9829030Z 08:30:07 would hold: 25873 proofs/mo-155778.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9831297Z 08:30:07 would hold: 25878 proofs/mo-302928.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9833264Z 08:30:07 would hold: 25881 proofs/mo-464808.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9838691Z 08:30:07 would hold: 29741 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9840783Z 08:30:07 would hold: 29742 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H4.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9843900Z 08:30:07 would hold: 29743 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9846099Z 08:30:08 would hold: 29744 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9848489Z 08:30:08 would hold: 29745 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9853274Z 08:30:08 would hold: 30525 reductions/oeis-a257230.R1.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9853831Z 08:30:08 would hold: 30527 proofs/Green17.green_17.parts.ii.R2.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9856042Z 08:30:08 would hold: 30771 reductions/oeis-a297844.R1.H1.R1.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9858734Z 08:30:08 would hold: 30807 proofs/oeis-a085758.R1.H2.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9860931Z 08:30:08 would hold: 30811 reductions/oeis-a000954.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9863594Z 08:30:08 would hold: 30812 reductions/oeis-a014085.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9865708Z 08:30:08 would hold: 30813 reductions/oeis-a032448.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9867659Z 08:30:08 would hold: 30814 reductions/oeis-a037020.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9870547Z 08:30:08 would hold: 30815 reductions/oeis-a069360.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9872592Z 08:30:08 would hold: 30912 proofs/mo-393198.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9874698Z 08:30:08 would hold: 30935 proofs/mo-491521.R2.H2.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9875212Z 08:30:08 would hold: 30936 reductions/mo-491521.R2.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9877693Z 08:30:08 would hold: 30983 reductions/oeis-a072532.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9879884Z 08:30:08 would hold: 30984 reductions/oeis-a103795.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9882385Z 08:30:08 would hold: 30985 reductions/oeis-a159885.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9884900Z 08:30:08 would hold: 30986 reductions/oeis-a199920.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9887301Z 08:30:08 would hold: 30988 reductions/oeis-a254068.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9894173Z 08:30:08 would hold: 30989 reductions/oeis-a392667.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9896759Z 08:30:08 would hold: 30990 reductions/oeis-a306198.R2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9899480Z 08:30:08 would hold: 31153 proofs/OpenQuantumProblem35.ame_12_10_open.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9902101Z 08:30:09 would hold: 31199 proofs/mo-321065.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9902877Z 08:30:09 would hold: 31309 proofs/mo-394413.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9905278Z 08:30:09 would hold: 31586 proofs/mo-219827.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9907546Z 08:30:09 would hold: 31782 proofs/mo-155196.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9909905Z 08:30:09 would hold: 32023 reductions/oeis-a261177.R1.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9912324Z 08:30:09 would hold: 32036 reductions/oeis-a111677.R2.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9915114Z 08:30:09 would hold: 32052 proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H2.R1.H1.R2.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9917937Z 08:30:09 would hold: 32053 proofs/oeis-a061101.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9920590Z 08:30:09 would hold: 32054 proofs/oeis-a062397.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9922865Z 08:30:09 would hold: 32055 proofs/oeis-a068689.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9923706Z 08:30:09 would hold: 32068 reductions/oeis-a050412.R1.H2.R2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9925975Z 08:30:09 would hold: 32080 proofs/mo-105395.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9928143Z 08:30:09 would hold: 32105 proofs/oeis-a303462.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9930414Z 08:30:09 would hold: 32230 proofs/mo-255286.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9932337Z 08:30:09 would hold: 32231 proofs/mo-316468.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9934152Z 08:30:09 would hold: 32232 statements/mo-255286.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9936027Z 08:30:09 would hold: 32233 statements/mo-316468.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9937954Z 08:30:09 would hold: 32513 proofs/CernyConjecture.cerny_conjecture.R3.H1.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9939951Z 08:30:09 would hold: 32514 proofs/DisjointNPPairs.no_complete_disjoint_NP_pair.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9942181Z 08:30:09 would hold: 32515 proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9942818Z 08:30:09 would hold: 32516 proofs/PudlakFiniteDomain.tfnp_no_complete_problem.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9944818Z 08:30:09 would hold: 32517 proofs/opg-exponential-algorithms-for-knapsack.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9947152Z 08:30:09 would hold: 32518 proofs/wpc-mortality-2x2.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9949405Z 08:30:10 would hold: 32519 proofs/wpc-separating-words.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9952165Z 08:30:10 would hold: 32520 proofs/wpc-x-plus-y-sorting.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9954201Z 08:30:10 would hold: 32521 reductions/CernyConjecture.cerny_conjecture.R3.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9956757Z 08:30:10 would hold: 32522 reductions/DisjointNPPairs.no_complete_disjoint_NP_pair.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9959709Z 08:30:10 would hold: 32524 reductions/PudlakFiniteDomain.tfnp_no_complete_problem.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9962367Z 08:30:10 would hold: 32525 reductions/opg-exponential-algorithms-for-knapsack.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9964726Z 08:30:10 would hold: 32526 reductions/wpc-mortality-2x2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9967361Z 08:30:10 would hold: 32527 reductions/wpc-separating-words.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9972225Z 08:30:10 would hold: 32528 reductions/wpc-x-plus-y-sorting.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9974753Z 08:30:10 would hold: 32791 proofs/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9976973Z 08:30:10 would hold: 32793 reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9979604Z 08:30:10 would hold: 32912 proofs/oeis-a389860.R1.H1.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9982115Z 08:30:10 would hold: 32941 proofs/Erdos672.erdos_672.R1.H2.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9984142Z 08:30:10 would hold: 33060 reductions/GoldbachConjecture.goldbach.R3.H1.R2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9986261Z 08:30:10 would hold: 33110 reductions/oeis-a188672.R1.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9986971Z 08:30:10 would hold: 33140 proofs/Erdos393.erdos_393.R1.H1.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9988962Z 08:30:10 would hold: 33620 reductions/mo-101134.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T08:46:03.9991083Z 08:30:12 statements: 2 files on 703e2bea58a9db0719815619f7453cbea350677a
+2026-12-07T08:46:03.9993129Z 08:31:12 statements/mo-255286.lean (receipt 32232): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T08:46:03.9995271Z 08:31:12 statements/mo-255286.lean (receipt 32232) times: wall=11.69 cpu=8.21 maxrss_mb=6414 lint=0.62 lintread=0.00 prepare=0.58 lean=11.04 audit=0.04 total=11.66
+2026-12-07T08:46:03.9997650Z 08:31:12 statements/mo-316468.lean (receipt 32233): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T08:46:03.9999624Z 08:31:12 statements/mo-316468.lean (receipt 32233) times: wall=9.10 cpu=7.52 maxrss_mb=6405 lint=0.63 lintread=0.00 prepare=0.47 lean=8.55 audit=0.04 total=9.07
+2026-12-07T08:46:04.0001593Z 08:31:13 reductions: 29 files on db4e2c37ebcc686dde934743fe46ac5bd437ca5f
+2026-12-07T08:46:04.0003731Z 08:37:27 reductions/oeis-a257230.R1.H1.R1.lean (receipt 30525): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0004454Z 08:37:27 reductions/oeis-a257230.R1.H1.R1.lean (receipt 30525) times: wall=41.81 cpu=35.85 maxrss_mb=6886 lint=0.34 lintread=0.00 prepare=1.12 stage=2.38 build=30.02 lean=8.16 audit=0.07 total=41.75
+2026-12-07T08:46:04.0006989Z 08:37:27 reductions/oeis-a297844.R1.H1.R1.H1.R1.lean (receipt 30771): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0009633Z 08:37:27 reductions/oeis-a297844.R1.H1.R1.H1.R1.lean (receipt 30771) times: wall=45.36 cpu=38.11 maxrss_mb=6680 lint=0.34 lintread=0.00 prepare=1.13 stage=2.48 build=33.42 lean=8.15 audit=0.13 total=45.31
+2026-12-07T08:46:04.0011769Z 08:37:27 reductions/oeis-a000954.R1.H2.R1.lean (receipt 30811): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0013899Z 08:37:27 reductions/oeis-a000954.R1.H2.R1.lean (receipt 30811) times: wall=40.51 cpu=33.57 maxrss_mb=6608 lint=0.36 lintread=0.00 prepare=1.12 stage=2.20 build=27.05 lean=9.93 audit=0.13 total=40.45
+2026-12-07T08:46:04.0015924Z 08:37:27 reductions/oeis-a014085.R1.H2.R1.lean (receipt 30812): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0018153Z 08:37:27 reductions/oeis-a014085.R1.H2.R1.lean (receipt 30812) times: wall=42.82 cpu=37.11 maxrss_mb=6730 lint=0.36 lintread=0.00 prepare=0.99 stage=2.56 build=26.65 lean=12.44 audit=0.13 total=42.77
+2026-12-07T08:46:04.0020174Z 08:37:27 reductions/oeis-a032448.R1.H2.R1.lean (receipt 30813): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0022345Z 08:37:27 reductions/oeis-a032448.R1.H2.R1.lean (receipt 30813) times: wall=38.95 cpu=34.23 maxrss_mb=6615 lint=0.40 lintread=0.01 prepare=1.43 stage=1.70 build=24.70 lean=10.93 audit=0.13 total=38.89
+2026-12-07T08:46:04.0024578Z 08:37:27 reductions/oeis-a037020.R1.H2.R1.lean (receipt 30814): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0026652Z 08:37:27 reductions/oeis-a037020.R1.H2.R1.lean (receipt 30814) times: wall=38.27 cpu=34.30 maxrss_mb=6627 lint=0.33 lintread=0.00 prepare=0.61 stage=1.80 build=24.87 lean=10.86 audit=0.08 total=38.22
+2026-12-07T08:46:04.0027322Z 08:37:27 reductions/oeis-a069360.R1.H2.R1.lean (receipt 30815): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0029676Z 08:37:27 reductions/oeis-a069360.R1.H2.R1.lean (receipt 30815) times: wall=65.52 cpu=67.53 maxrss_mb=7358 lint=0.37 lintread=0.00 prepare=0.55 stage=1.92 build=52.68 lean=10.15 audit=0.07 total=65.38
+2026-12-07T08:46:04.0031784Z 08:37:27 reductions/mo-491521.R2.H2.R1.lean (receipt 30936): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0033897Z 08:37:27 reductions/mo-491521.R2.H2.R1.lean (receipt 30936) times: wall=36.91 cpu=36.25 maxrss_mb=6638 lint=0.93 lintread=0.01 prepare=0.56 stage=1.85 build=22.95 lean=11.38 audit=0.10 total=36.84
+2026-12-07T08:46:04.0035969Z 08:37:27 reductions/oeis-a072532.R1.lean (receipt 30983): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0038067Z 08:37:27 reductions/oeis-a072532.R1.lean (receipt 30983) times: wall=26.76 cpu=25.26 maxrss_mb=6621 lint=0.46 lintread=0.01 prepare=0.67 stage=1.30 build=16.83 lean=7.83 audit=0.07 total=26.71
+2026-12-07T08:46:04.0040418Z 08:37:27 reductions/oeis-a103795.R1.lean (receipt 30984): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0042547Z 08:37:27 reductions/oeis-a103795.R1.lean (receipt 30984) times: wall=27.38 cpu=25.13 maxrss_mb=6620 lint=0.34 lintread=0.01 prepare=0.59 stage=1.26 build=17.58 lean=7.82 audit=0.07 total=27.33
+2026-12-07T08:46:04.0045263Z 08:37:27 reductions/oeis-a159885.R1.lean (receipt 30985): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0047913Z 08:37:27 reductions/oeis-a159885.R1.lean (receipt 30985) times: wall=26.49 cpu=24.72 maxrss_mb=6622 lint=0.51 lintread=0.00 prepare=0.59 stage=1.25 build=17.33 lean=7.16 audit=0.07 total=26.39
+2026-12-07T08:46:04.0048643Z 08:37:27 reductions/oeis-a199920.R1.H2.R1.lean (receipt 30986): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0051447Z 08:37:27 reductions/oeis-a199920.R1.H2.R1.lean (receipt 30986) times: wall=30.97 cpu=29.84 maxrss_mb=6620 lint=0.33 lintread=0.00 prepare=0.61 stage=1.74 build=21.38 lean=7.06 audit=0.11 total=30.91
+2026-12-07T08:46:04.0053693Z 08:37:27 reductions/oeis-a254068.R1.lean (receipt 30988): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0055908Z 08:37:27 reductions/oeis-a254068.R1.lean (receipt 30988) times: wall=25.48 cpu=24.77 maxrss_mb=6622 lint=0.34 lintread=0.00 prepare=0.63 stage=1.20 build=16.10 lean=7.43 audit=0.07 total=25.43
+2026-12-07T08:46:04.0057997Z 08:37:27 reductions/oeis-a392667.R1.lean (receipt 30989): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0060275Z 08:37:27 reductions/oeis-a392667.R1.lean (receipt 30989) times: wall=25.43 cpu=24.38 maxrss_mb=6623 lint=0.26 lintread=0.00 prepare=0.56 stage=1.21 build=16.34 lean=7.18 audit=0.07 total=25.37
+2026-12-07T08:46:04.0074033Z 08:37:27 reductions/oeis-a306198.R2.lean (receipt 30990): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0076527Z 08:37:27 reductions/oeis-a306198.R2.lean (receipt 30990) times: wall=28.56 cpu=29.43 maxrss_mb=6658 lint=0.36 lintread=0.00 prepare=0.56 stage=1.19 build=16.66 lean=10.01 audit=0.07 total=28.49
+2026-12-07T08:46:04.0079054Z 08:37:27 reductions/oeis-a261177.R1.H1.R1.lean (receipt 32023): checker produced no verdict (exit 124): a runner failure, tried again in a later batch
+2026-12-07T08:46:04.0082180Z 08:37:27 reductions/oeis-a111677.R2.H2.R1.lean (receipt 32036): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0082954Z 08:37:27 reductions/oeis-a111677.R2.H2.R1.lean (receipt 32036) times: wall=34.41 cpu=32.50 maxrss_mb=6757 lint=0.41 lintread=0.00 prepare=0.60 stage=1.66 build=23.41 lean=8.61 audit=0.07 total=34.36
+2026-12-07T08:46:04.0085419Z 08:37:27 reductions/oeis-a050412.R1.H2.R2.lean (receipt 32068): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0087573Z 08:37:27 reductions/oeis-a050412.R1.H2.R2.lean (receipt 32068) times: wall=33.31 cpu=30.54 maxrss_mb=6615 lint=0.33 lintread=0.01 prepare=0.56 stage=1.79 build=22.14 lean=8.70 audit=0.06 total=33.26
+2026-12-07T08:46:04.0090219Z 08:37:27 reductions/CernyConjecture.cerny_conjecture.R3.H1.R1.lean (receipt 32521): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0092897Z 08:37:27 reductions/CernyConjecture.cerny_conjecture.R3.H1.R1.lean (receipt 32521) times: wall=40.13 cpu=36.70 maxrss_mb=7034 lint=0.36 lintread=0.01 prepare=0.73 stage=1.46 build=28.44 lean=9.31 audit=0.09 total=40.04
+2026-12-07T08:46:04.0095435Z 08:37:27 reductions/DisjointNPPairs.no_complete_disjoint_NP_pair.R1.lean (receipt 32522): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0098292Z 08:37:27 reductions/DisjointNPPairs.no_complete_disjoint_NP_pair.R1.lean (receipt 32522) times: wall=26.14 cpu=24.36 maxrss_mb=6919 lint=0.23 lintread=0.00 prepare=0.56 build=16.92 lean=8.49 audit=0.07 total=26.05
+2026-12-07T08:46:04.0116779Z 08:37:27 reductions/PudlakFiniteDomain.tfnp_no_complete_problem.R1.lean (receipt 32524): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0119478Z 08:37:27 reductions/PudlakFiniteDomain.tfnp_no_complete_problem.R1.lean (receipt 32524) times: wall=25.61 cpu=24.19 maxrss_mb=6925 lint=0.16 lintread=0.00 prepare=0.62 build=16.38 lean=8.50 audit=0.07 total=25.56
+2026-12-07T08:46:04.0121649Z 08:37:27 reductions/opg-exponential-algorithms-for-knapsack.R1.lean (receipt 32525): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0124008Z 08:37:27 reductions/opg-exponential-algorithms-for-knapsack.R1.lean (receipt 32525) times: wall=27.65 cpu=25.33 maxrss_mb=6637 lint=0.26 lintread=0.00 prepare=0.63 stage=1.35 build=17.26 lean=8.23 audit=0.11 total=27.58
+2026-12-07T08:46:04.0124719Z 08:37:27 reductions/wpc-mortality-2x2.R1.lean (receipt 32526): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0127513Z 08:37:27 reductions/wpc-mortality-2x2.R1.lean (receipt 32526) times: wall=26.45 cpu=24.77 maxrss_mb=6581 lint=0.31 lintread=0.01 prepare=0.67 stage=1.18 build=16.62 lean=7.79 audit=0.06 total=26.33
+2026-12-07T08:46:04.0131401Z 08:37:27 reductions/wpc-separating-words.R1.lean (receipt 32527): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0133769Z 08:37:27 reductions/wpc-separating-words.R1.lean (receipt 32527) times: wall=27.33 cpu=25.09 maxrss_mb=6584 lint=0.37 lintread=0.00 prepare=0.66 stage=1.28 build=17.05 lean=8.14 audit=0.14 total=27.27
+2026-12-07T08:46:04.0135999Z 08:37:27 reductions/wpc-x-plus-y-sorting.R1.lean (receipt 32528): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0148827Z 08:37:27 reductions/wpc-x-plus-y-sorting.R1.lean (receipt 32528) times: wall=29.19 cpu=26.38 maxrss_mb=6628 lint=0.50 lintread=0.00 prepare=0.55 stage=1.42 build=18.16 lean=8.93 audit=0.08 total=29.14
+2026-12-07T08:46:04.0151709Z 08:37:27 reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean (receipt 32793): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0154618Z 08:37:27 reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean (receipt 32793) times: wall=97.69 cpu=96.36 maxrss_mb=7061 lint=0.29 lintread=0.00 prepare=0.62 stage=1.43 build=86.35 lean=9.15 audit=0.07 total=97.62
+2026-12-07T08:46:04.0161427Z 08:37:27 reductions/GoldbachConjecture.goldbach.R3.H1.R2.lean (receipt 33060): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0163971Z 08:37:27 reductions/GoldbachConjecture.goldbach.R3.H1.R2.lean (receipt 33060) times: wall=52.00 cpu=45.57 maxrss_mb=6957 lint=0.33 lintread=0.00 prepare=0.54 stage=1.74 build=36.22 lean=13.22 audit=0.21 total=51.92
+2026-12-07T08:46:04.0166248Z 08:37:27 reductions/oeis-a188672.R1.H1.R1.lean (receipt 33110): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0172757Z 08:37:27 reductions/oeis-a188672.R1.H1.R1.lean (receipt 33110) times: wall=62.00 cpu=48.99 maxrss_mb=7391 lint=0.33 lintread=0.00 prepare=0.78 stage=2.00 build=33.79 lean=25.17 audit=0.17 total=61.93
+2026-12-07T08:46:04.0175317Z 08:37:27 reductions/mo-101134.R1.lean (receipt 33620): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0177620Z 08:37:27 reductions/mo-101134.R1.lean (receipt 33620) times: wall=33.96 cpu=27.43 maxrss_mb=6568 lint=1.07 lintread=0.01 prepare=1.68 stage=1.34 build=21.54 lean=9.26 audit=0.07 total=33.90
+2026-12-07T08:46:04.0180925Z 08:37:42 proofs: 37 files on f280540a2fd7701e50d11724129d676e1e441d9d
+2026-12-07T08:46:04.0183088Z 08:44:09 proofs/mo-201487.lean (receipt 23481): fault checker produced no verdict (exit 124)
+2026-12-07T08:46:04.0187196Z 08:44:09 proofs/mo-201487.lean (receipt 23481) times: wall=60.90 lint=0.88 lintread=0.00 prepare=2.71 stage=1.34 build=18.06 lean=38.71 total=60.84
+2026-12-07T08:46:04.0187744Z 08:44:09 proofs/mo-155778.lean (receipt 25873): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0190166Z 08:44:09 proofs/mo-155778.lean (receipt 25873) times: wall=48.14 cpu=41.95 maxrss_mb=6560 lint=0.92 lintread=0.00 prepare=2.63 stage=1.39 build=17.96 lean=26.04 audit=0.07 total=48.09
+2026-12-07T08:46:04.0196642Z 08:44:09 proofs/mo-302928.lean (receipt 25878): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0198918Z 08:44:09 proofs/mo-302928.lean (receipt 25878) times: wall=78.89 cpu=83.48 maxrss_mb=7072 lint=0.96 lintread=0.00 prepare=2.63 stage=1.41 build=17.93 lean=56.79 audit=0.07 total=78.83
+2026-12-07T08:46:04.0202648Z 08:44:09 proofs/mo-464808.lean (receipt 25881): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0205738Z 08:44:09 proofs/mo-464808.lean (receipt 25881) times: wall=47.89 cpu=41.15 maxrss_mb=6643 lint=0.93 lintread=0.00 prepare=2.58 stage=1.37 build=18.07 lean=25.63 audit=0.20 total=47.85
+2026-12-07T08:46:04.0289838Z 08:44:09 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.lean (receipt 29741): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H3_R1_H3_R1.H2 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H3_R1_H3_R1.H2) := ...`, and no other mention of them
+2026-12-07T08:46:04.0307798Z 08:44:09 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H4.R1.H2.lean (receipt 29742): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H3_R1_H4_R1.H2 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H3_R1_H4_R1.H2) := ...`, and no other mention of them
+2026-12-07T08:46:04.0311850Z 08:44:09 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1.H2.lean (receipt 29743): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R2_H2_R1.H2 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R2_H2_R1.H2) := ...`, and no othe
+2026-12-07T08:46:04.0318269Z 08:44:09 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.lean (receipt 29744): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R2.H2 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R2.H2) := ...`, and no other mention of
+2026-12-07T08:46:04.0324597Z 08:44:09 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean (receipt 29745): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H2 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H2) := ...`, and no other mention of them
+2026-12-07T08:46:04.0327412Z 08:44:09 proofs/Green17.green_17.parts.ii.R2.H2.lean (receipt 30527): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0330841Z 08:44:09 proofs/Green17.green_17.parts.ii.R2.H2.lean (receipt 30527) times: wall=42.28 cpu=34.98 maxrss_mb=6926 lint=0.63 lintread=0.01 prepare=3.03 stage=1.79 build=27.64 lean=9.59 audit=0.07 total=42.13
+2026-12-07T08:46:04.0331823Z 08:44:09 proofs/oeis-a085758.R1.H2.R1.H1.lean (receipt 30807): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0334940Z 08:44:09 proofs/oeis-a085758.R1.H2.R1.H1.lean (receipt 30807) times: wall=41.36 cpu=36.68 maxrss_mb=6582 lint=0.49 lintread=0.00 prepare=1.89 stage=2.25 build=29.21 lean=7.82 audit=0.06 total=41.23
+2026-12-07T08:46:04.0338472Z 08:44:09 proofs/mo-393198.lean (receipt 30912): rejected already proved: proofs/mo-393198.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 89792, current: 38749); otherwise take another problem
+2026-12-07T08:46:04.0341334Z 08:44:09 proofs/mo-491521.R2.H2.R1.H1.lean (receipt 30935): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0343662Z 08:44:09 proofs/mo-491521.R2.H2.R1.H1.lean (receipt 30935) times: wall=66.26 cpu=67.81 maxrss_mb=6902 lint=1.21 lintread=0.00 prepare=0.69 stage=1.91 build=31.22 lean=32.32 audit=0.07 total=66.20
+2026-12-07T08:46:04.0346479Z 08:44:09 proofs/OpenQuantumProblem35.ame_12_10_open.R1.H2.lean (receipt 31153): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0348677Z 08:44:09 proofs/OpenQuantumProblem35.ame_12_10_open.R1.H2.lean (receipt 31153) times: wall=42.18 cpu=39.18 maxrss_mb=6921 lint=0.32 lintread=0.00 prepare=0.66 stage=1.34 build=27.88 lean=12.14 audit=0.10 total=42.12
+2026-12-07T08:46:04.0351469Z 08:44:09 proofs/mo-321065.lean (receipt 31199): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0358988Z 08:44:09 proofs/mo-321065.lean (receipt 31199) times: wall=29.38 cpu=25.59 maxrss_mb=6567 lint=1.02 lintread=0.00 prepare=0.52 stage=1.04 build=18.96 lean=8.71 audit=0.09 total=29.33
+2026-12-07T08:46:04.0361959Z 08:44:09 proofs/mo-394413.lean (receipt 31309): rejected already proved: proofs/mo-394413.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 43048, current: 22367); otherwise take another problem
+2026-12-07T08:46:04.0363325Z 08:44:09 proofs/mo-219827.lean (receipt 31586): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0367718Z 08:44:09 proofs/mo-219827.lean (receipt 31586) times: wall=21.42 cpu=20.11 maxrss_mb=3043 lint=0.91 lintread=0.00 prepare=0.63 stage=1.31 build=8.26 lean=11.06 audit=0.08 total=21.34
+2026-12-07T08:46:04.0370508Z 08:44:09 proofs/mo-155196.R1.H1.lean (receipt 31782): rejected already proved: proofs/mo-155196.R1.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 59116, current: 31465); otherwise take another problem
+2026-12-07T08:46:04.0373491Z 08:44:09 proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H2.R1.H1.R2.H1.lean (receipt 32052): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0376329Z 08:44:09 proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H2.R1.H1.R2.H1.lean (receipt 32052) times: wall=71.69 cpu=79.14 maxrss_mb=7106 lint=0.31 lintread=0.00 prepare=0.57 stage=1.34 build=61.13 lean=8.43 audit=0.12 total=71.60
+2026-12-07T08:46:04.0378886Z 08:44:09 proofs/oeis-a061101.lean (receipt 32053): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0381331Z 08:44:09 proofs/oeis-a061101.lean (receipt 32053) times: wall=25.48 cpu=24.18 maxrss_mb=6567 lint=0.35 lintread=0.01 prepare=0.54 stage=0.99 build=16.02 lean=7.71 audit=0.08 total=25.36
+2026-12-07T08:46:04.0383981Z 08:44:09 proofs/oeis-a062397.lean (receipt 32054): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0387063Z 08:44:09 proofs/oeis-a062397.lean (receipt 32054) times: wall=26.99 cpu=24.41 maxrss_mb=6567 lint=0.32 lintread=0.00 prepare=0.63 stage=1.23 build=16.61 lean=8.26 audit=0.08 total=26.82
+2026-12-07T08:46:04.0389886Z 08:44:09 proofs/oeis-a068689.lean (receipt 32055): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0393431Z 08:44:09 proofs/oeis-a068689.lean (receipt 32055) times: wall=26.60 cpu=24.37 maxrss_mb=6566 lint=0.45 lintread=0.01 prepare=0.60 stage=1.30 build=16.52 lean=7.96 audit=0.11 total=26.51
+2026-12-07T08:46:04.0396761Z 08:44:09 proofs/mo-105395.lean (receipt 32080): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0398527Z 08:44:09 proofs/mo-105395.lean (receipt 32080) times: wall=34.46 cpu=31.76 maxrss_mb=6591 lint=0.91 lintread=0.00 prepare=0.80 stage=1.26 build=17.55 lean=14.69 audit=0.07 total=34.37
+2026-12-07T08:46:04.0401848Z 08:44:09 proofs/oeis-a303462.R1.H1.lean (receipt 32105): rejected already proved: proofs/oeis-a303462.R1.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 2010, current: 1541); otherwise take another problem
+2026-12-07T08:46:04.0402729Z 08:44:09 proofs/mo-255286.lean (receipt 32230): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0405665Z 08:44:09 proofs/mo-255286.lean (receipt 32230) times: wall=43.45 cpu=47.56 maxrss_mb=6657 lint=1.50 lintread=0.01 prepare=0.61 stage=1.37 build=17.70 lean=23.56 audit=0.09 total=43.33
+2026-12-07T08:46:04.0408100Z 08:44:09 proofs/mo-316468.lean (receipt 32231): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0410652Z 08:44:09 proofs/mo-316468.lean (receipt 32231) times: wall=27.50 cpu=25.46 maxrss_mb=6564 lint=1.46 lintread=0.01 prepare=0.63 stage=1.20 build=16.69 lean=8.75 audit=0.11 total=27.39
+2026-12-07T08:46:04.0413831Z 08:44:09 proofs/CernyConjecture.cerny_conjecture.R3.H1.R1.H1.lean (receipt 32513): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0416477Z 08:44:09 proofs/CernyConjecture.cerny_conjecture.R3.H1.R1.H1.lean (receipt 32513) times: wall=62.21 cpu=61.14 maxrss_mb=7124 lint=0.57 lintread=0.01 prepare=0.69 stage=1.56 build=36.04 lean=23.70 audit=0.07 total=62.07
+2026-12-07T08:46:04.0419564Z 08:44:09 proofs/DisjointNPPairs.no_complete_disjoint_NP_pair.R1.H1.lean (receipt 32514): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0422238Z 08:44:09 proofs/DisjointNPPairs.no_complete_disjoint_NP_pair.R1.H1.lean (receipt 32514) times: wall=49.62 cpu=48.12 maxrss_mb=7041 lint=0.67 lintread=0.00 prepare=0.64 stage=1.54 build=21.51 lean=25.77 audit=0.08 total=49.54
+2026-12-07T08:46:04.0424679Z 08:44:09 proofs/PudlakFiniteDomain.tfnp_no_complete_problem.R1.H1.lean (receipt 32516): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0427451Z 08:44:09 proofs/PudlakFiniteDomain.tfnp_no_complete_problem.R1.H1.lean (receipt 32516) times: wall=49.05 cpu=46.49 maxrss_mb=7113 lint=0.55 lintread=0.02 prepare=0.67 stage=1.66 build=21.50 lean=24.94 audit=0.17 total=48.97
+2026-12-07T08:46:04.0429832Z 08:44:09 proofs/opg-exponential-algorithms-for-knapsack.R1.H1.lean (receipt 32517): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0430747Z 08:44:09 proofs/opg-exponential-algorithms-for-knapsack.R1.H1.lean (receipt 32517) times: wall=49.04 cpu=44.88 maxrss_mb=6625 lint=0.37 lintread=0.00 prepare=0.58 stage=1.89 build=23.97 lean=22.47 audit=0.07 total=48.98
+2026-12-07T08:46:04.0433237Z 08:44:09 proofs/wpc-mortality-2x2.R1.H1.lean (receipt 32518): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0435286Z 08:44:09 proofs/wpc-mortality-2x2.R1.H1.lean (receipt 32518) times: wall=33.56 cpu=32.12 maxrss_mb=6568 lint=0.68 lintread=0.00 prepare=0.56 stage=2.12 build=21.30 lean=9.33 audit=0.20 total=33.51
+2026-12-07T08:46:04.0437210Z 08:44:10 proofs/wpc-separating-words.R1.H1.lean (receipt 32519): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0439883Z 08:44:10 proofs/wpc-separating-words.R1.H1.lean (receipt 32519) times: wall=35.22 cpu=34.20 maxrss_mb=6592 lint=0.36 lintread=0.01 prepare=0.79 stage=1.86 build=21.23 lean=11.10 audit=0.10 total=35.10
+2026-12-07T08:46:04.0442370Z 08:44:10 proofs/wpc-x-plus-y-sorting.R1.H1.lean (receipt 32520): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0446286Z 08:44:10 proofs/wpc-x-plus-y-sorting.R1.H1.lean (receipt 32520) times: wall=83.71 cpu=84.49 maxrss_mb=7050 lint=0.46 lintread=0.00 prepare=0.68 stage=1.79 build=22.33 lean=58.73 audit=0.07 total=83.61
+2026-12-07T08:46:04.0449596Z 08:44:10 proofs/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.lean (receipt 32791): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0455986Z 08:44:10 proofs/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.lean (receipt 32791) times: wall=94.40 cpu=101.68 maxrss_mb=7027 lint=0.43 lintread=0.00 prepare=0.72 stage=1.48 build=80.91 lean=11.17 audit=0.06 total=94.34
+2026-12-07T08:46:04.0458741Z 08:44:10 proofs/oeis-a389860.R1.H1.R1.H2.lean (receipt 32912): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0459908Z 08:44:10 proofs/oeis-a389860.R1.H1.R1.H2.lean (receipt 32912) times: wall=47.10 cpu=40.74 maxrss_mb=6612 lint=0.43 lintread=0.00 prepare=0.58 stage=1.98 build=35.07 lean=9.34 audit=0.07 total=47.05
+2026-12-07T08:46:04.0462104Z 08:44:10 proofs/Erdos672.erdos_672.R1.H2.R1.H2.lean (receipt 32941): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0464657Z 08:44:10 proofs/Erdos672.erdos_672.R1.H2.R1.H2.lean (receipt 32941) times: wall=44.32 cpu=37.12 maxrss_mb=6913 lint=0.32 lintread=0.01 prepare=0.68 stage=1.41 build=32.61 lean=9.39 audit=0.10 total=44.20
+2026-12-07T08:46:04.0467002Z 08:44:10 proofs/Erdos393.erdos_393.R1.H1.R1.H2.lean (receipt 33140): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T08:46:04.0469685Z 08:44:10 proofs/Erdos393.erdos_393.R1.H1.R1.H2.lean (receipt 33140) times: wall=32.72 cpu=36.80 maxrss_mb=6946 lint=0.33 lintread=0.00 prepare=0.70 stage=1.41 build=24.25 lean=6.25 audit=0.05 total=32.66
+2026-12-07T08:46:04.0472053Z 08:44:38 landed 57 files in 77dcfa88ea18dd1bb1318abed10b344fc08772b2
+2026-12-07T08:46:04.0474519Z 08:45:48 receipt 32791 (proofs/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.lean): credit not recorded: {"error":"step_not_registered_yet","id":"Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1","reduction":"Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.
+2026-12-07T08:46:04.0478392Z 08:45:49 receipt 32793 (reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean): credit not recorded: {"error":"step_not_registered_yet","id":"Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4","reduction":"Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.
+2026-12-07T08:46:04.0480845Z 08:45:52 receipt 32912 (proofs/oeis-a389860.R1.H1.R1.H2.lean): credit not recorded: {"error":"step_not_registered_yet","id":"oeis-a389860.R1.H1.R1.H2","reduction":"oeis-a389860.R1.H1.R1","hint":"Register the reduction that defines this step (re
+2026-12-07T08:46:04.0483372Z 08:46:03 credit:      10 held      44 ok       3 owed 
+2026-12-07T08:46:04.0485550Z 08:46:03 claim c202612070824302901022854: 100 files, 57 landed
+2026-12-07T08:48:58.4783077Z 08:48:58 proofs: 1 files on 77dcfa88ea18dd1bb1318abed10b344fc08772b2
+2026-12-07T08:49:42.4138235Z 08:49:42 proofs/oeis-a207701.lean times: wall=40.68 lint=0.25 lintread=0.00 prepare=0.44 stage=0.69 build=8.96 lean=30.54 total=40.63
+2026-12-07T08:49:42.4187405Z 08:49:42 proofs/oeis-a207701.lean: again, alone
+2026-12-07T08:50:26.6525166Z 08:50:26 proofs/oeis-a207701.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T08:50:26.6581864Z 08:50:26 proofs/oeis-a207701.lean times: wall=41.41 lint=0.28 lintread=0.00 prepare=0.53 stage=0.73 build=9.72 lean=30.38 total=41.37
+2026-12-07T08:50:26.6733273Z **Batch #171487**: 1 files, none merged.
+2026-12-07T08:50:26.6733509Z 
+2026-12-07T08:50:26.7521384Z | File | Verdict | Reason |
+2026-12-07T08:50:26.7529396Z |---|---|---|
+2026-12-07T08:50:26.7531635Z | `proofs/oeis-a207701.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T08:50:28.8793402Z fatal: couldn't find remote ref refs/pull/171763/head
+2026-12-07T08:50:28.8845651Z 08:50:28 cannot fetch main and the pull request's head
+2026-12-07T08:50:30.0687267Z fatal: couldn't find remote ref refs/pull/174235/head
+2026-12-07T08:50:30.0739991Z 08:50:30 cannot fetch main and the pull request's head
+2026-12-07T08:53:22.0304842Z 08:53:22 proofs: 1 files on ee6634b1a0aa018f4f6d8cad4660462c5ce18e40
+2026-12-07T08:53:59.7940127Z 08:53:59 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean times: wall=33.78 lint=0.23
+2026-12-07T08:53:59.7980717Z 08:53:59 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean: again, alone
+2026-12-07T08:54:42.8592255Z 08:54:42 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T08:54:42.8642957Z 08:54:42 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean times: wall=40.46 lint=0.23 lintread=0.00 prepare=1.26 stage=1.07 build=38.06 total=40.39
+2026-12-07T08:54:42.8778437Z **Batch #175495**: 1 files, none merged.
+2026-12-07T08:54:42.8778736Z 
+2026-12-07T08:54:42.8782995Z | File | Verdict | Reason |
+2026-12-07T08:54:42.8784923Z |---|---|---|
+2026-12-07T08:54:42.8787144Z | `proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T08:57:45.5336613Z 08:57:45 the pull request's head moved while it was read
+2026-12-07T09:00:53.1091526Z 09:00:53 proofs: 1 files on 61082c2937c5b363acefb6f9803a6c47d9b95fad
+2026-12-07T09:01:41.7488458Z 09:01:41 proofs/oeis-a007377.R1.H1.R1.H2.lean times: wall=45.16 lint=0.23 lintread=0.00 prepare=1.22 stage=1.29 build=42.61 total=45.12
+2026-12-07T09:01:41.7546805Z 09:01:41 proofs/oeis-a007377.R1.H1.R1.H2.lean: again, alone
+2026-12-07T09:02:30.7665079Z 09:02:30 proofs/oeis-a007377.R1.H1.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T09:02:30.7717122Z 09:02:30 proofs/oeis-a007377.R1.H1.R1.H2.lean times: wall=46.28 lint=0.23 lintread=0.00 prepare=1.38 stage=1.35 build=43.51 total=46.24
+2026-12-07T09:02:30.7862249Z **Batch #177697**: 1 files, none merged.
+2026-12-07T09:02:30.7862523Z 
+2026-12-07T09:02:30.7865419Z | File | Verdict | Reason |
+2026-12-07T09:02:30.7865672Z |---|---|---|
+2026-12-07T09:02:30.7866042Z | `proofs/oeis-a007377.R1.H1.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T09:02:33.2975206Z fatal: couldn't find remote ref refs/pull/182251/head
+2026-12-07T09:02:33.3027884Z 09:02:33 cannot fetch main and the pull request's head
+2026-12-07T09:02:34.5110952Z fatal: couldn't find remote ref refs/pull/182653/head
+2026-12-07T09:02:34.5166458Z 09:02:34 cannot fetch main and the pull request's head
+2026-12-07T09:02:36.0479652Z fatal: couldn't find remote ref refs/pull/183043/head
+2026-12-07T09:02:36.0528738Z 09:02:36 cannot fetch main and the pull request's head
+2026-12-07T09:06:05.6557685Z 09:06:05 proofs: 2 files on 99d3adf6558807f4ff5585c817111bcd95b58764
+2026-12-07T09:09:25.4379660Z 09:09:25 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean times: wall=195.22 lint=0.59 lintread=0.00 prepare=1.38 stage=1.27 build=192.49 total=195.15
+2026-12-07T09:09:25.4385865Z 09:09:25 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean: again, alone
+2026-12-07T09:12:39.0489101Z 09:12:39 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean times: wall=194.38 lint=0.53
+2026-12-07T09:12:39.0541536Z 09:12:39 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean: again, alone
+2026-12-07T09:15:48.3871366Z 09:15:48 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T09:15:48.3922264Z 09:15:48 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean times: wall=190.23 lint=0.60 lintread=0.00 prepare=1.36 stage=3.15 build=185.68 total=190.19
+2026-12-07T09:15:48.4032189Z 09:15:48 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T09:15:48.4080423Z 09:15:48 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean times: wall=186.54 lint=0.51 lintread=0.00 prepare=1.41 stage=3.01 build=182.09 total=186.51
+2026-12-07T09:15:48.4307234Z **Batch #183223**: 2 files, none merged.
+2026-12-07T09:15:48.4311622Z 
+2026-12-07T09:15:48.4313380Z | File | Verdict | Reason |
+2026-12-07T09:15:48.4315617Z |---|---|---|
+2026-12-07T09:15:48.4316241Z | `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T09:15:48.4318925Z | `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T09:15:51.0997437Z fatal: couldn't find remote ref refs/pull/183529/head
+2026-12-07T09:15:51.1062222Z 09:15:51 cannot fetch main and the pull request's head
+2026-12-07T09:15:52.2133522Z fatal: couldn't find remote ref refs/pull/183733/head
+2026-12-07T09:15:52.2182552Z 09:15:52 cannot fetch main and the pull request's head
+2026-12-07T09:15:53.3291579Z fatal: couldn't find remote ref refs/pull/184471/head
+2026-12-07T09:15:53.3349012Z 09:15:53 cannot fetch main and the pull request's head
+2026-12-07T09:19:26.5972743Z **Batch #184579**: 1 files, none merged.
+2026-12-07T09:19:26.5975571Z 
+2026-12-07T09:19:26.5975719Z | File | Verdict | Reason |
+2026-12-07T09:19:26.5977464Z |---|---|---|
+2026-12-07T09:19:26.5979656Z | `proofs/mo-339061.lean` | rejected | an earlier open batch from another author (#178259) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:19:53.5457849Z fatal: couldn't find remote ref refs/pull/184819/head
+2026-12-07T09:19:53.5515182Z 09:19:53 cannot fetch main and the pull request's head
+2026-12-07T09:19:54.7647650Z fatal: couldn't find remote ref refs/pull/185365/head
+2026-12-07T09:19:54.7700351Z 09:19:54 cannot fetch main and the pull request's head
+2026-12-07T09:24:07.1701335Z **Batch #185515**: 5 files, none merged.
+2026-12-07T09:24:07.1701930Z 
+2026-12-07T09:24:07.1703371Z | File | Verdict | Reason |
+2026-12-07T09:24:07.1705651Z |---|---|---|
+2026-12-07T09:24:07.1709168Z | `proofs/arxiv-2410.17905.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:24:07.1711690Z | `proofs/mo-245331.lean` | rejected | an earlier open batch from another author (#180224) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:24:07.1713938Z | `proofs/mo-288993.lean` | rejected | an earlier open batch from another author (#180224) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:24:07.1715965Z | `proofs/mo-295150.lean` | rejected | an earlier open batch from another author (#185511) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:24:07.1719477Z | `proofs/mo-384758.lean` | rejected | an earlier open batch from another author (#180224) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:26:58.6627336Z 09:26:58 the pull request's head moved while it was read
+2026-12-07T09:31:06.6380756Z 09:31:06 proofs: 5 files on a4406c49e751a9e0d29d8fea5bebf2e25e935b46
+2026-12-07T09:32:12.7381143Z 09:32:12 proofs/mo-220490.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-07T09:32:12.7436750Z 09:32:12 proofs/mo-220490.lean times: wall=43.59 cpu=24.43 maxrss_mb=6467 lint=0.65 lintread=0.00 prepare=2.93 stage=4.14 build=29.63 lean=6.80 audit=0.06 total=43.55
+2026-12-07T09:32:12.7544311Z 09:32:12 proofs/mo-227735.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-07T09:32:12.7593629Z 09:32:12 proofs/mo-227735.lean times: wall=42.50 cpu=22.92 maxrss_mb=6467 lint=0.71 lintread=0.00 prepare=2.93 stage=4.17 build=29.58 lean=5.72 audit=0.05 total=42.45
+2026-12-07T09:32:12.7699978Z 09:32:12 proofs/mo-348003.lean: rejected already proved: proofs/mo-348003.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 115, current: 130); otherwise take another problem 
+2026-12-07T09:32:12.7832655Z 09:32:12 proofs/mo-432513.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-07T09:32:12.7884031Z 09:32:12 proofs/mo-432513.lean times: wall=42.81 cpu=23.84 maxrss_mb=6470 lint=0.62 lintread=0.00 prepare=2.32 stage=3.94 build=29.81 lean=6.64 audit=0.06 total=42.78
+2026-12-07T09:32:12.7989665Z 09:32:12 proofs/mo-81250.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-07T09:32:12.8041040Z 09:32:12 proofs/mo-81250.lean times: wall=14.72 cpu=18.43 maxrss_mb=6496 lint=0.62 lintread=0.00 prepare=0.50 stage=0.68 build=8.09 lean=5.36 audit=0.05 total=14.68
+2026-12-07T09:32:13.2303891Z 09:32:13 #185581 checked: it lands with the loop's next group
+2026-12-07T09:32:13.2554125Z 09:32:13 pass ended after 2770s: the open batches are read again
+2026-12-07T09:32:25.2068874Z 09:32:25 group of 1: 1 landed in one push (merged=1)
+2026-12-07T09:32:41.5987261Z **Batch #185581**: 80 files, 4 merged in 3197e761f5ef1857b0c84b179aa2eac4d17a7683, 76 not merged.
+2026-12-07T09:32:41.5989167Z 
+2026-12-07T09:32:41.5991062Z | File | Verdict | Reason |
+2026-12-07T09:32:41.5993334Z |---|---|---|
+2026-12-07T09:32:41.5996008Z | `proofs/arxiv-2607.22196.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6001421Z | `proofs/mo-108364.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6004330Z | `proofs/mo-110960.lean` | rejected | an earlier open batch from another author (#183486) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6006799Z | `proofs/mo-124417.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6009658Z | `proofs/mo-128985.lean` | rejected | an earlier open batch from another author (#183486) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6012133Z | `proofs/mo-134452.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6014542Z | `proofs/mo-145702.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6016970Z | `proofs/mo-145852.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6019562Z | `proofs/mo-157536.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6020580Z | `proofs/mo-16303.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6021548Z | `proofs/mo-180297.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6022462Z | `proofs/mo-182360.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6023557Z | `proofs/mo-194634.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6024479Z | `proofs/mo-197878.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6025395Z | `proofs/mo-199848.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6026293Z | `proofs/mo-200811.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6027208Z | `proofs/mo-211839.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6028116Z | `proofs/mo-215296.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6029020Z | `proofs/mo-220107.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6029970Z | `proofs/mo-220490.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-07T09:32:41.6030819Z | `proofs/mo-223840.lean` | rejected | an earlier open pull request from another author (#146408) is waiting with this problem: it goes first. Send this file again if that one is not merged |
+2026-12-07T09:32:41.6031894Z | `proofs/mo-226692.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6032641Z | `proofs/mo-227735.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-07T09:32:41.6033381Z | `proofs/mo-228056.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6034298Z | `proofs/mo-230748.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6035226Z | `proofs/mo-240464.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6036096Z | `proofs/mo-253087.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6036962Z | `proofs/mo-253112.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6037836Z | `proofs/mo-254138.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6038395Z | `proofs/mo-255393.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6038947Z | `proofs/mo-256440.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6039735Z | `proofs/mo-260021.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6040295Z | `proofs/mo-262133.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6041113Z | `proofs/mo-262560.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6041665Z | `proofs/mo-263974.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6042220Z | `proofs/mo-264814.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6042871Z | `proofs/mo-265780.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6043544Z | `proofs/mo-266152.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6044189Z | `proofs/mo-275026.lean` | rejected | an earlier open batch from another author (#181043) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6044825Z | `proofs/mo-279695.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6045469Z | `proofs/mo-286160.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6046099Z | `proofs/mo-286594.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6046799Z | `proofs/mo-299405.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6047394Z | `proofs/mo-301313.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6048031Z | `proofs/mo-303926.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6048669Z | `proofs/mo-328337.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6049537Z | `proofs/mo-328600.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6050171Z | `proofs/mo-343379.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6050971Z | `proofs/mo-348003.lean` | rejected | already proved: proofs/mo-348003.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 115, current: 130); otherwise take another problem  |
+2026-12-07T09:32:41.6051781Z | `proofs/mo-352320.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6052424Z | `proofs/mo-355549.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6053281Z | `proofs/mo-356819.lean` | rejected | an earlier open pull request from another author (#137009) is waiting with this problem: it goes first. Send this file again if that one is not merged |
+2026-12-07T09:32:41.6054106Z | `proofs/mo-360638.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6054690Z | `proofs/mo-369793.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6055320Z | `proofs/mo-380342.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6055949Z | `proofs/mo-380524.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6056636Z | `proofs/mo-380588.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6057270Z | `proofs/mo-38982.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6057833Z | `proofs/mo-411878.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6058463Z | `proofs/mo-412635.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6059086Z | `proofs/mo-423906.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6059904Z | `proofs/mo-431170.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6060565Z | `proofs/mo-431768.lean` | rejected | an earlier open pull request from another author (#137476) is waiting with this problem: it goes first. Send this file again if that one is not merged |
+2026-12-07T09:32:41.6061150Z | `proofs/mo-432513.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-07T09:32:41.6061651Z | `proofs/mo-433591.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6062294Z | `proofs/mo-442862.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6062935Z | `proofs/mo-443967.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6063570Z | `proofs/mo-444702.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6064203Z | `proofs/mo-450524.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6064763Z | `proofs/mo-454621.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6065387Z | `proofs/mo-455676.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6066025Z | `proofs/mo-456891.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6066668Z | `proofs/mo-458817.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6067385Z | `proofs/mo-459869.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6068010Z | `proofs/mo-56400.lean` | rejected | an earlier open batch from another author (#179822) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6068572Z | `proofs/mo-69588.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6069204Z | `proofs/mo-72039.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6069981Z | `proofs/mo-76592.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6070528Z | `proofs/mo-81250.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-07T09:32:41.6071087Z | `proofs/mo-83084.lean` | rejected | an earlier open batch from another author (#181354) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-07T09:32:41.6071399Z 
+2026-12-07T09:32:41.6071511Z Files not merged can be sent again, in a new batch or on their own.
+2026-12-07T10:44:01.4485809Z 09:32:59 main index: 3197e761f5ef (from 18dcc64c89ea, 1 call(s))
+2026-12-07T10:44:01.4494720Z 09:33:18 claim c20261207093258112924569: 100 files (receipts 14502..38465)
+2026-12-07T10:44:01.4506546Z 09:33:23 the open batches: the loop's list from 08:11:54 (7744 batches; 0 receipts received since wait for the next)
+2026-12-07T10:44:01.4508563Z open batches map: 1997 heads from the kept file lists, 9 read now
+2026-12-07T10:44:01.4510345Z open batches with a head not in the map this pass (not fetched in time): 5329
+2026-12-07T10:44:01.4512829Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 409
+2026-12-07T10:44:01.4515388Z 09:37:41 would hold: 23481 proofs/mo-201487.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4517423Z 09:37:41 would hold: 29186 proofs/mo-471946.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4520210Z 09:37:41 would hold: 29761 proofs/Erdos101.erdos_101.R2.H1.R1.H1.R4.H2.R2.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4522655Z 09:37:41 would hold: 29808 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R2.H1.R1.H4.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4524866Z 09:37:41 would hold: 29809 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R3.H1.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4526567Z 09:37:41 would hold: 29810 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R3.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4529061Z 09:37:41 would hold: 29811 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4529886Z 09:37:41 would hold: 29812 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4532079Z 09:37:41 would hold: 30634 proofs/oeis-a308934.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4534062Z 09:37:41 would hold: 31195 proofs/mo-373265.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4536250Z 09:37:41 would hold: 31306 reductions/oeis-a139804.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4538210Z 09:37:41 would hold: 31595 reductions/oeis-a247225.R2.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4540197Z 09:37:41 would hold: 32023 reductions/oeis-a261177.R1.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4542294Z 09:37:41 would hold: 32642 proofs/OeisA109905.conjecture.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4544565Z 09:37:41 would hold: 32795 proofs/mo-147280.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4547051Z 09:37:41 would hold: 32796 statements/mo-147280.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4549435Z 09:37:41 would hold: 32824 proofs/oeis-a290844.R2.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4551713Z 09:37:42 would hold: 33051 proofs/mo-247198.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4553751Z 09:37:42 would hold: 33081 reductions/oeis-a071330.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4554292Z 09:37:42 would hold: 33082 reductions/oeis-a196778.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4556660Z 09:37:42 would hold: 33207 proofs/mo-100026.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4558993Z 09:37:42 would hold: 33869 proofs/mo-324112.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4561586Z 09:37:42 would hold: 33870 proofs/mo-324112.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4563829Z 09:37:42 would hold: 33871 proofs/mo-486656.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4566576Z 09:37:42 would hold: 33990 proofs/oeis-a235112.R1.H2.R1.H2.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4568629Z 09:37:42 would hold: 33991 proofs/oeis-a235112.R1.H2.R1.H2.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4571286Z 09:37:42 would hold: 33992 proofs/oeis-a366274.R1.H2.R1.H2.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4573478Z 09:37:42 would hold: 33993 proofs/oeis-a366274.R1.H2.R1.H2.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4575451Z 09:37:42 would hold: 34668 proofs/mo-230851.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4576121Z 09:37:42 would hold: 35276 proofs/mo-390620.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4578197Z 09:37:42 would hold: 35657 reductions/opg-domination-in-cubic-graphs.R3.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4580856Z 09:37:42 would hold: 35987 proofs/erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4583681Z 09:37:42 would hold: 35988 proofs/erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4585962Z 09:37:42 would hold: 35989 proofs/oeis-a334052.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4587880Z 09:37:42 would hold: 36117 reductions/oeis-a325480.R1.H3.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4590360Z 09:37:42 would hold: 37135 proofs/oeis-a323748.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4592770Z 09:37:42 would hold: 37302 proofs/arxiv-2104.05697.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4595003Z 09:37:42 would hold: 37303 proofs/arxiv-2410.00118.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4597125Z 09:37:42 would hold: 37304 proofs/arxiv-2508.01301.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4597649Z 09:37:42 would hold: 37305 proofs/arxiv-2602.00984.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4599833Z 09:37:42 would hold: 37306 proofs/mo-344674.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4602045Z 09:37:42 would hold: 37307 proofs/mo-357974.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4604352Z 09:37:42 would hold: 37308 proofs/mo-401175.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4607047Z 09:37:42 would hold: 37310 proofs/mo-513392.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4609569Z 09:37:42 would hold: 37311 statements/arxiv-2104.05697.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4611749Z 09:37:43 would hold: 37312 statements/arxiv-2308.09652.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4613938Z 09:37:43 would hold: 37313 statements/arxiv-2410.00118.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4616326Z 09:37:43 would hold: 37314 statements/arxiv-2508.01301.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4619061Z 09:37:43 would hold: 37315 statements/arxiv-2602.00984.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4619751Z 09:37:43 would hold: 37316 statements/mo-344674.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4622156Z 09:37:43 would hold: 37317 statements/mo-357974.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4625893Z 09:37:43 would hold: 37318 statements/mo-401175.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4628583Z 09:37:43 would hold: 37320 statements/mo-513392.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4630470Z 09:37:43 would hold: 37356 proofs/mo-92058.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4632791Z 09:37:43 would hold: 37690 proofs/arxiv-2610.40076.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4635146Z 09:37:43 would hold: 37754 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4637376Z 09:37:43 would hold: 37755 reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4639888Z 09:37:43 would hold: 37878 reductions/oeis-a067843.R1.H1.R2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4642354Z 09:37:43 would hold: 37924 proofs/oeis-a088195.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4644682Z 09:37:43 would hold: 37925 proofs/oeis-a103621.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4647514Z 09:37:43 would hold: 37926 proofs/oeis-a301517.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4648262Z 09:37:43 would hold: 38061 reductions/oeis-a077767.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4650818Z 09:37:43 would hold: 38062 reductions/oeis-a083382.R1.H2.R1.H2.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4653198Z 09:37:43 would hold: 38063 reductions/oeis-a088018.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4655745Z 09:37:43 would hold: 38064 reductions/oeis-a159802.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4657922Z 09:37:43 would hold: 38065 reductions/oeis-a191858.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4661199Z 09:37:43 would hold: 38263 proofs/OeisA195441.conjecture.R3.H3.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4663745Z 09:37:43 would hold: 38264 proofs/oeis-a189457.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4666386Z 09:37:43 would hold: 38265 proofs/oeis-a347637.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4668436Z 09:37:43 would hold: 38267 proofs/oeis-a386657.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4669072Z 09:37:44 would hold: 38269 proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4671729Z 09:37:44 would hold: 38270 proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H3.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4673952Z 09:37:44 would hold: 38271 reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H4.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4676755Z 09:37:44 would hold: 38272 reductions/AgohGiuga.agoh_giuga.variants.giuga.R2.H1.R1.H1.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4679084Z 09:37:44 would hold: 38463 proofs/Erdos723.erdos_723.R1.H1.R1.H2.R1.H1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4681454Z 09:37:44 would hold: 38464 proofs/Erdos723.erdos_723.R1.H1.R1.H2.R1.H2.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4683466Z 09:37:44 would hold: 38465 reductions/Erdos723.erdos_723.R1.H1.R1.H2.R1.lean behind batch #160638 (head missing or unrelated to main: it cannot land)
+2026-12-07T10:44:01.4686032Z 09:37:56 statements: 10 files on 3197e761f5ef1857b0c84b179aa2eac4d17a7683
+2026-12-07T10:44:01.4688069Z 09:38:31 statements/mo-147280.lean (receipt 32796): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4690803Z 09:38:31 statements/mo-147280.lean (receipt 32796) times: wall=6.99 cpu=6.99 maxrss_mb=6465 lint=0.78 lintread=0.00 prepare=0.52 lean=6.39 audit=0.03 total=6.95
+2026-12-07T10:44:01.4692823Z 09:38:31 statements/arxiv-2104.05697.lean (receipt 37311): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4693436Z 09:38:31 statements/arxiv-2104.05697.lean (receipt 37311) times: wall=8.08 cpu=8.07 maxrss_mb=6464 lint=0.22 lintread=0.00 prepare=0.51 lean=7.49 audit=0.04 total=8.04
+2026-12-07T10:44:01.4695458Z 09:38:31 statements/arxiv-2308.09652.lean (receipt 37312): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4697515Z 09:38:31 statements/arxiv-2308.09652.lean (receipt 37312) times: wall=8.14 cpu=8.12 maxrss_mb=6462 lint=0.33 lintread=0.00 prepare=0.43 lean=7.63 audit=0.04 total=8.10
+2026-12-07T10:44:01.4700247Z 09:38:31 statements/arxiv-2410.00118.lean (receipt 37313): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4702454Z 09:38:31 statements/arxiv-2410.00118.lean (receipt 37313) times: wall=8.14 cpu=8.11 maxrss_mb=6463 lint=0.22 lintread=0.00 prepare=0.44 lean=7.62 audit=0.04 total=8.11
+2026-12-07T10:44:01.4704704Z 09:38:31 statements/arxiv-2508.01301.lean (receipt 37314): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4706866Z 09:38:31 statements/arxiv-2508.01301.lean (receipt 37314) times: wall=7.34 cpu=7.29 maxrss_mb=6460 lint=0.29 lintread=0.00 prepare=0.48 lean=6.77 audit=0.04 total=7.30
+2026-12-07T10:44:01.4709196Z 09:38:31 statements/arxiv-2602.00984.lean (receipt 37315): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4711383Z 09:38:31 statements/arxiv-2602.00984.lean (receipt 37315) times: wall=8.24 cpu=8.13 maxrss_mb=6463 lint=0.29 lintread=0.00 prepare=0.49 lean=7.66 audit=0.04 total=8.20
+2026-12-07T10:44:01.4714445Z 09:38:31 statements/mo-344674.lean (receipt 37316): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4715367Z 09:38:31 statements/mo-344674.lean (receipt 37316) times: wall=6.99 cpu=6.97 maxrss_mb=6462 lint=0.68 lintread=0.00 prepare=0.50 lean=6.41 audit=0.04 total=6.95
+2026-12-07T10:44:01.4717746Z 09:38:31 statements/mo-357974.lean (receipt 37317): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4719863Z 09:38:31 statements/mo-357974.lean (receipt 37317) times: wall=7.92 cpu=7.90 maxrss_mb=6461 lint=0.80 lintread=0.00 prepare=0.49 lean=7.34 audit=0.04 total=7.88
+2026-12-07T10:44:01.4722449Z 09:38:31 statements/mo-401175.lean (receipt 37318): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4724602Z 09:38:31 statements/mo-401175.lean (receipt 37318) times: wall=7.79 cpu=7.80 maxrss_mb=6462 lint=0.70 lintread=0.00 prepare=0.52 lean=7.19 audit=0.04 total=7.75
+2026-12-07T10:44:01.4726573Z 09:38:31 statements/mo-513392.lean (receipt 37320): accepted the statement compiles; it now needs a human review of the translation
+2026-12-07T10:44:01.4728618Z 09:38:31 statements/mo-513392.lean (receipt 37320) times: wall=6.45 cpu=6.49 maxrss_mb=6460 lint=0.79 lintread=0.00 prepare=0.47 lean=5.91 audit=0.03 total=6.41
+2026-12-07T10:44:01.4731060Z 09:38:33 reductions: 17 files on 02f3da9ff8b4aa3f433d79ca2a1c69e53fd57891
+2026-12-07T10:44:01.4733536Z 09:50:33 reductions/oeis-a139804.R1.H2.R1.lean (receipt 31306): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4736090Z 09:50:33 reductions/oeis-a139804.R1.H2.R1.lean (receipt 31306) times: wall=25.53 cpu=27.20 maxrss_mb=6493 lint=0.30 lintread=0.00 prepare=0.45 stage=1.89 build=17.46 lean=5.63 audit=0.05 total=25.48
+2026-12-07T10:44:01.4736760Z 09:50:33 reductions/oeis-a247225.R2.H1.R1.lean (receipt 31595): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4739460Z 09:50:33 reductions/oeis-a247225.R2.H1.R1.lean (receipt 31595) times: wall=27.49 cpu=29.59 maxrss_mb=6532 lint=0.23 lintread=0.00 prepare=0.42 stage=1.64 build=18.87 lean=6.45 audit=0.06 total=27.45
+2026-12-07T10:44:01.4744923Z 09:50:33 reductions/oeis-a261177.R1.H1.R1.lean (receipt 32023): checker produced no verdict (exit 124): a runner failure, tried again in a later batch
+2026-12-07T10:44:01.4747314Z 09:50:33 reductions/oeis-a071330.R1.lean (receipt 33081): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4750498Z 09:50:33 reductions/oeis-a071330.R1.lean (receipt 33081) times: wall=19.46 cpu=21.65 maxrss_mb=6495 lint=0.22 lintread=0.00 prepare=0.47 stage=0.79 build=11.39 lean=6.71 audit=0.06 total=19.42
+2026-12-07T10:44:01.4757019Z 09:50:33 reductions/oeis-a196778.R1.lean (receipt 33082): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4760459Z 09:50:33 reductions/oeis-a196778.R1.lean (receipt 33082) times: wall=19.46 cpu=21.44 maxrss_mb=6489 lint=0.29 lintread=0.00 prepare=0.55 stage=1.03 build=12.14 lean=5.63 audit=0.06 total=19.41
+2026-12-07T10:44:01.4762904Z 09:50:33 reductions/opg-domination-in-cubic-graphs.R3.H2.R1.lean (receipt 35657): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4764759Z 09:50:33 reductions/opg-domination-in-cubic-graphs.R3.H2.R1.lean (receipt 35657) times: wall=38.14 cpu=40.96 maxrss_mb=6541 lint=0.27 lintread=0.00 prepare=0.65 stage=1.30 build=29.29 lean=6.78 audit=0.07 total=38.09
+2026-12-07T10:44:01.4767475Z 09:50:33 reductions/oeis-a325480.R1.H3.R1.lean (receipt 36117): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4768158Z 09:50:33 reductions/oeis-a325480.R1.H3.R1.lean (receipt 36117) times: wall=32.96 cpu=35.70 maxrss_mb=7028 lint=0.25 lintread=0.00 prepare=0.51 stage=1.68 build=18.51 lean=12.17 audit=0.05 total=32.92
+2026-12-07T10:44:01.4771287Z 09:50:33 reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean (receipt 37755): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4773894Z 09:50:33 reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean (receipt 37755) times: wall=71.75 cpu=74.01 maxrss_mb=6955 lint=0.33 lintread=0.00 prepare=1.13 stage=1.12 build=62.07 lean=7.30 audit=0.07 total=71.69
+2026-12-07T10:44:01.4776086Z 09:50:33 reductions/oeis-a067843.R1.H1.R2.lean (receipt 37878): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4778639Z 09:50:33 reductions/oeis-a067843.R1.H1.R2.lean (receipt 37878) times: wall=44.65 cpu=47.48 maxrss_mb=7451 lint=0.33 lintread=0.00 prepare=0.46 stage=1.59 build=17.61 lean=24.86 audit=0.09 total=44.61
+2026-12-07T10:44:01.4781466Z 09:50:33 reductions/oeis-a077767.R1.H2.R1.lean (receipt 38061): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4783540Z 09:50:33 reductions/oeis-a077767.R1.H2.R1.lean (receipt 38061) times: wall=33.02 cpu=33.78 maxrss_mb=6558 lint=0.35 lintread=0.00 prepare=1.25 stage=1.79 build=19.87 lean=9.98 audit=0.08 total=32.97
+2026-12-07T10:44:01.4785792Z 09:50:33 reductions/oeis-a083382.R1.H2.R1.H2.R1.H2.R1.lean (receipt 38062): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4788416Z 09:50:33 reductions/oeis-a083382.R1.H2.R1.H2.R1.H2.R1.lean (receipt 38062) times: wall=35.08 cpu=38.22 maxrss_mb=6520 lint=0.34 lintread=0.00 prepare=1.03 stage=1.33 build=24.72 lean=7.86 audit=0.07 total=35.02
+2026-12-07T10:44:01.4791071Z 09:50:33 reductions/oeis-a088018.R1.H2.R1.lean (receipt 38063): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4793091Z 09:50:33 reductions/oeis-a088018.R1.H2.R1.lean (receipt 38063) times: wall=29.44 cpu=31.83 maxrss_mb=6520 lint=0.30 lintread=0.00 prepare=1.39 stage=1.64 build=17.64 lean=8.68 audit=0.06 total=29.41
+2026-12-07T10:44:01.4805340Z 09:50:33 reductions/oeis-a159802.R1.H2.R1.lean (receipt 38064): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4805996Z 09:50:33 reductions/oeis-a159802.R1.H2.R1.lean (receipt 38064) times: wall=32.62 cpu=35.80 maxrss_mb=6628 lint=0.34 lintread=0.00 prepare=1.20 stage=1.82 build=18.52 lean=10.92 audit=0.11 total=32.57
+2026-12-07T10:44:01.4808151Z 09:50:33 reductions/oeis-a191858.R1.H2.R1.lean (receipt 38065): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4810408Z 09:50:33 reductions/oeis-a191858.R1.H2.R1.lean (receipt 38065) times: wall=29.07 cpu=33.25 maxrss_mb=6607 lint=0.38 lintread=0.00 prepare=0.61 stage=1.74 build=16.06 lean=10.51 audit=0.10 total=29.02
+2026-12-07T10:44:01.4817784Z 09:50:33 reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H4.R1.lean (receipt 38271): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4820216Z 09:50:33 reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H4.R1.lean (receipt 38271) times: wall=505.23 cpu=628.78 maxrss_mb=10385 lint=0.56 lintread=0.00 prepare=0.63 stage=1.24 build=495.22 lean=8.03 audit=0.05 total=505.17
+2026-12-07T10:44:01.4823001Z 09:50:33 reductions/AgohGiuga.agoh_giuga.variants.giuga.R2.H1.R1.H1.R1.H2.R1.lean (receipt 38272): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4825255Z 09:50:33 reductions/AgohGiuga.agoh_giuga.variants.giuga.R2.H1.R1.H1.R1.H2.R1.lean (receipt 38272) times: wall=261.75 cpu=302.98 maxrss_mb=7541 lint=0.41 lintread=0.00 prepare=0.67 stage=1.51 build=224.33 lean=35.05 audit=0.08 total=261.63
+2026-12-07T10:44:01.4827558Z 09:50:33 reductions/Erdos723.erdos_723.R1.H1.R1.H2.R1.lean (receipt 38465): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4830073Z 09:50:33 reductions/Erdos723.erdos_723.R1.H1.R1.H2.R1.lean (receipt 38465) times: wall=208.77 cpu=231.62 maxrss_mb=9433 lint=0.66 lintread=0.01 prepare=0.61 stage=1.39 build=41.39 lean=165.20 audit=0.08 total=208.68
+2026-12-07T10:44:01.4832889Z 09:50:47 proofs: 50 files on 9e1769a6384c68ef2094bcbbba39d7340c2c785d
+2026-12-07T10:44:01.4833372Z 09:50:47 proofs/mo-201487.lean: checked alone (slow 0, attempt 5)
+2026-12-07T10:44:01.4835441Z 10:39:59 proofs/mo-201487.lean (receipt 23481): fault checker produced no verdict (exit 124)
+2026-12-07T10:44:01.4837973Z 10:39:59 proofs/mo-201487.lean (receipt 23481) times: wall=35.91 lint=0.62 lintread=0.00 prepare=1.26 stage=0.76 build=10.89 lean=22.96 total=35.88
+2026-12-07T10:44:01.4840212Z 10:39:59 proofs/mo-471946.lean (receipt 29186): rejected already proved: proofs/mo-471946.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 1946, current: 1318); otherwise take another problem
+2026-12-07T10:44:01.4843756Z 10:39:59 proofs/Erdos101.erdos_101.R2.H1.R1.H1.R4.H2.R2.H1.lean (receipt 29761): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.4846562Z 10:39:59 proofs/Erdos101.erdos_101.R2.H1.R1.H1.R4.H2.R2.H1.lean (receipt 29761) times: wall=157.95 cpu=186.47 maxrss_mb=7436 lint=0.74 lintread=0.00 prepare=1.34 stage=1.15 build=49.18 lean=106.14 audit=0.10 total=157.91
+2026-12-07T10:44:01.5760193Z 10:39:59 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R2.H1.R1.H4.R1.H2.lean (receipt 29808): checker produced no verdict (exit 124): a runner failure, tried again in a later batch
+2026-12-07T10:44:01.5842033Z 10:39:59 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R3.H1.R1.H1.lean (receipt 29809): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R3_H1_R1.H1 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R3_H1_R1.H1) := ...`, and no other mention of them
+2026-12-07T10:44:01.5847557Z 10:39:59 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R3.H1.lean (receipt 29810): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R3.H1 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R3.H1) := ...`, and no other mention of them
+2026-12-07T10:44:01.5849890Z 10:39:59 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.lean (receipt 29811): rejected does not compile
+2026-12-07T10:44:01.5852150Z 10:39:59 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.lean (receipt 29811) times: wall=235.88 cpu=272.57 maxrss_mb=8235 lint=0.27 lintread=0.01 prepare=0.61 stage=1.05 build=227.25 lean=6.86 audit=0.06 total=235.83
+2026-12-07T10:44:01.5857151Z 10:39:59 proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2.lean (receipt 29812): rejected lint: must contain exactly one `theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R2_H1_R1_H1_R1_H1_R1.H2 := ...` or `theorem OMA.disproof : ¬ (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R2_H1_R1_H1_R1_H1_R1.H2) := ...`, and no other mention of them
+2026-12-07T10:44:01.5860980Z 10:39:59 proofs/oeis-a308934.R1.H1.lean (receipt 30634): checker produced no verdict (exit 124): a runner failure, tried again in a later batch
+2026-12-07T10:44:01.5863518Z 10:39:59 proofs/mo-373265.lean (receipt 31195): rejected already proved: proofs/mo-373265.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 697, current: 660); otherwise take another problem
+2026-12-07T10:44:01.5866507Z 10:39:59 proofs/OeisA109905.conjecture.R1.H2.lean (receipt 32642): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5868560Z 10:39:59 proofs/OeisA109905.conjecture.R1.H2.lean (receipt 32642) times: wall=35.05 cpu=31.49 maxrss_mb=6686 lint=0.33 lintread=0.00 prepare=1.03 stage=1.29 build=21.76 lean=10.82 audit=0.09 total=35.00
+2026-12-07T10:44:01.5869506Z 10:39:59 proofs/mo-147280.lean (receipt 32795): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5872203Z 10:39:59 proofs/mo-147280.lean (receipt 32795) times: wall=27.78 cpu=27.05 maxrss_mb=6351 lint=1.36 lintread=0.00 prepare=1.47 stage=1.21 build=15.77 lean=9.19 audit=0.09 total=27.73
+2026-12-07T10:44:01.5896384Z 10:39:59 proofs/oeis-a290844.R2.H1.lean (receipt 32824): rejected already proved: proofs/oeis-a290844.R2.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 2034, current: 1922); otherwise take another problem
+2026-12-07T10:44:01.5899693Z 10:40:00 proofs/mo-247198.lean (receipt 33051): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5902332Z 10:40:00 proofs/mo-247198.lean (receipt 33051) times: wall=27.51 cpu=30.52 maxrss_mb=6395 lint=1.04 lintread=0.00 prepare=0.52 stage=0.99 build=14.72 lean=11.16 audit=0.06 total=27.46
+2026-12-07T10:44:01.5905623Z 10:40:00 proofs/mo-100026.lean (receipt 33207): rejected already proved: proofs/mo-100026.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 29640, current: 17386); otherwise take another problem
+2026-12-07T10:44:01.5908173Z 10:40:00 proofs/mo-324112.R1.H1.lean (receipt 33869): rejected already proved: proofs/mo-324112.R1.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 11428, current: 6517); otherwise take another problem
+2026-12-07T10:44:01.5911516Z 10:40:00 proofs/mo-324112.R1.H2.lean (receipt 33870): rejected already proved: proofs/mo-324112.R1.H2.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 16512, current: 7184); otherwise take another problem
+2026-12-07T10:44:01.5915994Z 10:40:00 proofs/mo-486656.R1.H1.lean (receipt 33871): rejected already proved: proofs/mo-486656.R1.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 2349, current: 1380); otherwise take another problem
+2026-12-07T10:44:01.5919203Z 10:40:00 proofs/oeis-a235112.R1.H2.R1.H2.R1.H1.lean (receipt 33990): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5922093Z 10:40:00 proofs/oeis-a235112.R1.H2.R1.H2.R1.H1.lean (receipt 33990) times: wall=324.63 cpu=326.45 maxrss_mb=9052 lint=0.32 lintread=0.00 prepare=1.24 stage=1.79 build=49.80 lean=271.69 audit=0.07 total=324.59
+2026-12-07T10:44:01.5924829Z 10:40:00 proofs/oeis-a235112.R1.H2.R1.H2.R1.H2.lean (receipt 33991): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5927048Z 10:40:00 proofs/oeis-a235112.R1.H2.R1.H2.R1.H2.lean (receipt 33991) times: wall=304.17 cpu=307.05 maxrss_mb=9413 lint=0.35 lintread=0.00 prepare=0.73 stage=1.74 build=46.73 lean=254.84 audit=0.08 total=304.13
+2026-12-07T10:44:01.5929373Z 10:40:00 proofs/oeis-a366274.R1.H2.R1.H2.R1.H1.lean (receipt 33992): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5931803Z 10:40:00 proofs/oeis-a366274.R1.H2.R1.H2.R1.H1.lean (receipt 33992) times: wall=649.11 cpu=651.18 maxrss_mb=7054 lint=0.33 lintread=0.00 prepare=0.45 stage=1.09 build=40.02 lean=607.41 audit=0.08 total=649.06
+2026-12-07T10:44:01.5934199Z 10:40:00 proofs/oeis-a366274.R1.H2.R1.H2.R1.H2.lean (receipt 33993): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5936538Z 10:40:00 proofs/oeis-a366274.R1.H2.R1.H2.R1.H2.lean (receipt 33993) times: wall=662.93 cpu=644.80 maxrss_mb=7543 lint=0.38 lintread=0.00 prepare=1.34 stage=3.71 build=56.85 lean=600.89 audit=0.07 total=662.86
+2026-12-07T10:44:01.5937686Z 10:40:00 proofs/mo-230851.lean (receipt 34668): rejected already proved: proofs/mo-230851.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 142088, current: 42843); otherwise take another problem
+2026-12-07T10:44:01.5940219Z 10:40:00 proofs/mo-390620.lean (receipt 35276): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5943250Z 10:40:00 proofs/mo-390620.lean (receipt 35276) times: wall=31.19 cpu=34.20 maxrss_mb=6598 lint=0.67 lintread=0.00 prepare=0.56 stage=0.73 build=15.30 lean=14.51 audit=0.06 total=31.15
+2026-12-07T10:44:01.5946000Z 10:40:00 proofs/erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H1.lean (receipt 35987): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5948716Z 10:40:00 proofs/erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H1.lean (receipt 35987) times: wall=201.76 cpu=292.87 maxrss_mb=7954 lint=0.85 lintread=0.00 prepare=0.72 stage=1.72 build=37.08 lean=162.10 audit=0.09 total=201.70
+2026-12-07T10:44:01.5951250Z 10:40:00 proofs/erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3.lean (receipt 35988): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5953423Z 10:40:00 proofs/erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3.lean (receipt 35988) times: wall=277.82 cpu=318.64 maxrss_mb=6060 lint=0.87 lintread=0.00 prepare=2.30 stage=1.92 build=107.94 lean=165.54 audit=0.06 total=277.76
+2026-12-07T10:44:01.5955815Z 10:40:00 proofs/oeis-a334052.R1.H2.lean (receipt 35989): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5958137Z 10:40:00 proofs/oeis-a334052.R1.H2.lean (receipt 35989) times: wall=233.81 cpu=230.12 maxrss_mb=7040 lint=0.68 lintread=0.00 prepare=1.53 stage=1.46 build=22.98 lean=207.73 audit=0.07 total=233.77
+2026-12-07T10:44:01.5960203Z 10:40:00 proofs/oeis-a323748.R1.H1.lean (receipt 37135): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5961603Z 10:40:00 proofs/oeis-a323748.R1.H1.lean (receipt 37135) times: wall=51.84 cpu=51.73 maxrss_mb=6098 lint=0.29 lintread=0.00 prepare=0.71 stage=2.74 build=35.81 lean=12.45 audit=0.05 total=51.77
+2026-12-07T10:44:01.5964096Z 10:40:00 proofs/arxiv-2104.05697.lean (receipt 37302): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5966332Z 10:40:00 proofs/arxiv-2104.05697.lean (receipt 37302) times: wall=23.08 cpu=24.56 maxrss_mb=5994 lint=0.33 lintread=0.00 prepare=1.06 stage=0.85 build=13.13 lean=7.92 audit=0.07 total=23.03
+2026-12-07T10:44:01.5968677Z 10:40:00 proofs/arxiv-2410.00118.lean (receipt 37303): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5970843Z 10:40:00 proofs/arxiv-2410.00118.lean (receipt 37303) times: wall=22.34 cpu=25.85 maxrss_mb=6011 lint=0.30 lintread=0.00 prepare=0.57 stage=1.03 build=12.28 lean=8.36 audit=0.06 total=22.31
+2026-12-07T10:44:01.5972993Z 10:40:00 proofs/arxiv-2508.01301.lean (receipt 37304): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5975657Z 10:40:00 proofs/arxiv-2508.01301.lean (receipt 37304) times: wall=19.72 cpu=22.40 maxrss_mb=5984 lint=0.31 lintread=0.00 prepare=0.51 stage=1.02 build=11.61 lean=6.46 audit=0.06 total=19.67
+2026-12-07T10:44:01.5978407Z 10:40:00 proofs/arxiv-2602.00984.lean (receipt 37305): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5980557Z 10:40:00 proofs/arxiv-2602.00984.lean (receipt 37305) times: wall=21.35 cpu=24.39 maxrss_mb=5982 lint=0.32 lintread=0.00 prepare=0.58 stage=1.07 build=11.87 lean=7.72 audit=0.06 total=21.31
+2026-12-07T10:44:01.5982874Z 10:40:00 proofs/mo-344674.lean (receipt 37306): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5986694Z 10:40:00 proofs/mo-344674.lean (receipt 37306) times: wall=20.13 cpu=22.58 maxrss_mb=5980 lint=0.83 lintread=0.00 prepare=0.57 stage=1.06 build=11.79 lean=6.62 audit=0.05 total=20.09
+2026-12-07T10:44:01.5987297Z 10:40:00 proofs/mo-357974.lean (receipt 37307): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5989757Z 10:40:00 proofs/mo-357974.lean (receipt 37307) times: wall=19.29 cpu=21.74 maxrss_mb=5981 lint=0.77 lintread=0.00 prepare=0.61 stage=1.00 build=10.99 lean=6.58 audit=0.06 total=19.25
+2026-12-07T10:44:01.5992302Z 10:40:00 proofs/mo-401175.lean (receipt 37308): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5994504Z 10:40:00 proofs/mo-401175.lean (receipt 37308) times: wall=21.26 cpu=24.89 maxrss_mb=5981 lint=0.84 lintread=0.00 prepare=0.59 stage=1.05 build=11.00 lean=8.50 audit=0.06 total=21.21
+2026-12-07T10:44:01.5996794Z 10:40:00 proofs/mo-513392.lean (receipt 37310): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.5999073Z 10:40:00 proofs/mo-513392.lean (receipt 37310) times: wall=20.61 cpu=23.56 maxrss_mb=6029 lint=0.73 lintread=0.00 prepare=0.56 stage=1.05 build=11.49 lean=7.40 audit=0.07 total=20.57
+2026-12-07T10:44:01.6001725Z 10:40:00 proofs/mo-92058.lean (receipt 37356): rejected already proved: proofs/mo-92058.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 4091, current: 2160); otherwise take another problem
+2026-12-07T10:44:01.6004253Z 10:40:00 proofs/arxiv-2610.40076.lean (receipt 37690): rejected already proved: proofs/arxiv-2610.40076.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 23240, current: 17519); otherwise take another problem
+2026-12-07T10:44:01.6006711Z 10:40:00 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean (receipt 37754): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6008958Z 10:40:00 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean (receipt 37754) times: wall=597.41 cpu=595.86 maxrss_mb=7653 lint=0.51 lintread=0.00 prepare=0.62 stage=1.14 build=64.53 lean=530.97 audit=0.08 total=597.34
+2026-12-07T10:44:01.6011729Z 10:40:00 proofs/oeis-a088195.lean (receipt 37924): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6014338Z 10:40:00 proofs/oeis-a088195.lean (receipt 37924) times: wall=19.04 cpu=21.69 maxrss_mb=6013 lint=0.30 lintread=0.00 prepare=0.50 stage=0.80 build=10.91 lean=6.68 audit=0.10 total=19.00
+2026-12-07T10:44:01.6016385Z 10:40:00 proofs/oeis-a103621.lean (receipt 37925): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6018450Z 10:40:00 proofs/oeis-a103621.lean (receipt 37925) times: wall=12.04 cpu=12.13 maxrss_mb=6001 lint=0.30 lintread=0.00 prepare=0.51 stage=0.99 build=4.06 lean=6.37 audit=0.07 total=12.00
+2026-12-07T10:44:01.6021167Z 10:40:00 proofs/oeis-a301517.lean (receipt 37926): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6021791Z 10:40:00 proofs/oeis-a301517.lean (receipt 37926) times: wall=19.93 cpu=22.33 maxrss_mb=6021 lint=0.30 lintread=0.00 prepare=0.43 stage=0.86 build=11.63 lean=6.88 audit=0.08 total=19.88
+2026-12-07T10:44:01.6024289Z 10:40:00 proofs/OeisA195441.conjecture.R3.H3.R1.H1.lean (receipt 38263): checker produced no verdict (exit 124): a runner failure, tried again in a later batch
+2026-12-07T10:44:01.6026687Z 10:40:00 proofs/oeis-a189457.lean (receipt 38264): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6028975Z 10:40:00 proofs/oeis-a189457.lean (receipt 38264) times: wall=22.13 cpu=24.03 maxrss_mb=6044 lint=0.39 lintread=0.00 prepare=0.63 stage=1.08 build=11.78 lean=8.48 audit=0.05 total=22.04
+2026-12-07T10:44:01.6031625Z 10:40:00 proofs/oeis-a347637.R1.H1.lean (receipt 38265): rejected already proved: proofs/oeis-a347637.R1.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 8234, current: 4560); otherwise take another problem
+2026-12-07T10:44:01.6034054Z 10:40:00 proofs/oeis-a386657.lean (receipt 38267): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6036018Z 10:40:00 proofs/oeis-a386657.lean (receipt 38267) times: wall=23.85 cpu=26.37 maxrss_mb=6014 lint=0.32 lintread=0.00 prepare=0.55 stage=0.81 build=12.64 lean=9.75 audit=0.06 total=23.81
+2026-12-07T10:44:01.6038507Z 10:40:00 proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H2.lean (receipt 38269): checker produced no verdict (exit 124): a runner failure, tried again in a later batch
+2026-12-07T10:44:01.6040754Z 10:40:00 proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H3.lean (receipt 38270): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6043241Z 10:40:00 proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3.R1.H3.lean (receipt 38270) times: wall=925.88 cpu=962.13 maxrss_mb=8760 lint=0.47 lintread=0.00 prepare=1.06 stage=1.32 build=607.01 lean=316.30 audit=0.09 total=925.79
+2026-12-07T10:44:01.6045963Z 10:40:00 proofs/Erdos723.erdos_723.R1.H1.R1.H2.R1.H1.lean (receipt 38463): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6046902Z 10:40:00 proofs/Erdos723.erdos_723.R1.H1.R1.H2.R1.H1.lean (receipt 38463) times: wall=646.45 cpu=653.58 maxrss_mb=6957 lint=0.87 lintread=0.00 prepare=1.46 stage=2.99 build=228.03 lean=413.82 audit=0.09 total=646.38
+2026-12-07T10:44:01.6049406Z 10:40:00 proofs/Erdos723.erdos_723.R1.H1.R1.H2.R1.H2.lean (receipt 38464): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-07T10:44:01.6051593Z 10:40:00 proofs/Erdos723.erdos_723.R1.H1.R1.H2.R1.H2.lean (receipt 38464) times: wall=547.89 cpu=574.81 maxrss_mb=5982 lint=0.85 lintread=0.00 prepare=1.54 stage=2.28 build=202.18 lean=341.78 audit=0.05 total=547.83
+2026-12-07T10:44:01.6053886Z 10:42:13 landed 56 files in c0f0f1b365cebb115d11f240f6aca0b7cbae8a65
+2026-12-07T10:44:01.6056252Z 10:42:36 receipt 29761 (proofs/Erdos101.erdos_101.R2.H1.R1.H1.R4.H2.R2.H1.lean): credit not recorded: {"error":"step_not_registered_yet","id":"Erdos101.erdos_101.R2.H1.R1.H1.R4.H2.R2.H1","reduction":"Erdos101.erdos_101.R2.H1.R1.H1.R4.H2.R2","hint":"Register the 
+2026-12-07T10:44:01.6058856Z 10:42:51 receipt 33082 (reductions/oeis-a196778.R1.lean): credit not recorded: {"error":"unauthorized"}
+2026-12-07T10:44:01.6061484Z 10:43:03 receipt 35657 (reductions/opg-domination-in-cubic-graphs.R3.H2.R1.lean): credit not recorded: {"error":"unauthorized"}
+2026-12-07T10:44:01.6064293Z 10:43:10 receipt 35989 (proofs/oeis-a334052.R1.H2.lean): credit not recorded: {"error":"step_not_registered_yet","id":"oeis-a334052.R1.H2","reduction":"oeis-a334052.R1","hint":"Register the reduction that defines this step (replay its pul
+2026-12-07T10:44:01.6066635Z 10:44:01 credit:      12 held      40 ok       4 owed 
+2026-12-07T10:44:01.6068566Z 10:44:01 claim c20261207093258112924569: 100 files, 56 landed
+2026-12-07T10:56:37.1662226Z open batches map: 1995 heads from the kept file lists, 50 read now
+2026-12-07T10:56:37.1690664Z open batches with a head not in the map this pass (not fetched in time): 5428
+2026-12-07T10:56:37.1721644Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 409
+2026-12-07T10:59:25.3629084Z 10:59:25 proofs: 1 files on 18825fb5dcd20e8e9ba3db73fe4a2ec04ab20b88
+2026-12-07T11:00:36.7292781Z 11:00:36 proofs/oeis-a207701.lean times: wall=67.49 lint=0.24 lintread=0.00 prepare=1.27 stage=2.01 build=27.16 lean=37.00 total=67.45
+2026-12-07T11:00:36.7342941Z 11:00:36 proofs/oeis-a207701.lean: again, alone
+2026-12-07T11:01:43.7074862Z 11:01:43 proofs/oeis-a207701.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T11:01:43.7126398Z 11:01:43 proofs/oeis-a207701.lean times: wall=64.16 lint=0.29 lintread=0.00 prepare=1.43 stage=2.17 build=25.10 lean=35.42 total=64.12
+2026-12-07T11:01:43.7260119Z **Batch #171487**: 1 files, none merged.
+2026-12-07T11:01:43.7260288Z 
+2026-12-07T11:01:43.7260363Z | File | Verdict | Reason |
+2026-12-07T11:01:43.7260526Z |---|---|---|
+2026-12-07T11:01:43.7260735Z | `proofs/oeis-a207701.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T11:01:45.8491674Z fatal: couldn't find remote ref refs/pull/171763/head
+2026-12-07T11:01:45.8543974Z 11:01:45 cannot fetch main and the pull request's head
+2026-12-07T11:01:47.2020023Z fatal: couldn't find remote ref refs/pull/174235/head
+2026-12-07T11:01:47.2074209Z 11:01:47 cannot fetch main and the pull request's head
+2026-12-07T11:05:23.6151911Z 11:05:23 proofs: 1 files on bc4fd93d5990844cbe7197add03d7a847a832db8
+2026-12-07T11:06:38.0236866Z 11:06:38 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean times: wall=56.68 lint=0.24 lintread=0.00 prepare=1.31 stage=2.34 build=53.00 total=56.65
+2026-12-07T11:06:38.0287636Z 11:06:38 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean: again, alone
+2026-12-07T11:07:34.2266687Z 11:07:34 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T11:07:34.2316726Z 11:07:34 proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean times: wall=53.57 lint=0.23
+2026-12-07T11:07:34.2445581Z **Batch #175495**: 1 files, none merged.
+2026-12-07T11:07:34.2445835Z 
+2026-12-07T11:07:34.2445939Z | File | Verdict | Reason |
+2026-12-07T11:07:34.2446158Z |---|---|---|
+2026-12-07T11:07:34.2446412Z | `proofs/Buchi.buchi_problem_M5.R1.H2.R1.H1.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T11:12:28.7831099Z 11:12:28 the pull request's head moved while it was read
+2026-12-07T11:17:22.9332206Z 11:17:22 proofs: 1 files on 0809da9b0acc43ef978f52499f06d33cb5bbf0c7
+2026-12-07T11:19:06.4515355Z 11:19:06 proofs/oeis-a007377.R1.H1.R1.H2.lean times: wall=54.60 lint=0.22 lintread=0.00 prepare=1.28 stage=2.28 build=51.00 total=54.56
+2026-12-07T11:19:06.4565393Z 11:19:06 proofs/oeis-a007377.R1.H1.R1.H2.lean: again, alone
+2026-12-07T11:20:04.8086632Z 11:20:04 proofs/oeis-a007377.R1.H1.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T11:20:04.8138212Z 11:20:04 proofs/oeis-a007377.R1.H1.R1.H2.lean times: wall=55.67 lint=0.22 lintread=0.00 prepare=1.50 stage=2.55 build=51.58 total=55.63
+2026-12-07T11:20:04.8276513Z **Batch #177697**: 1 files, none merged.
+2026-12-07T11:20:04.8276757Z 
+2026-12-07T11:20:04.8276898Z | File | Verdict | Reason |
+2026-12-07T11:20:04.8277120Z |---|---|---|
+2026-12-07T11:20:04.8277457Z | `proofs/oeis-a007377.R1.H1.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T11:20:06.9900586Z fatal: couldn't find remote ref refs/pull/182251/head
+2026-12-07T11:20:06.9953413Z 11:20:06 cannot fetch main and the pull request's head
+2026-12-07T11:21:04.0452920Z fatal: couldn't find remote ref refs/pull/182653/head
+2026-12-07T11:21:04.0507229Z 11:21:04 cannot fetch main and the pull request's head
+2026-12-07T11:21:54.0799078Z fatal: couldn't find remote ref refs/pull/183043/head
+2026-12-07T11:21:54.0856691Z 11:21:54 cannot fetch main and the pull request's head
+2026-12-07T11:25:30.7990167Z 11:25:30 proofs: 2 files on 0fe80c08581e02f47ae4635e13242762f0a933ba
+2026-12-07T11:29:04.1658240Z 11:29:04 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean times: wall=209.28 lint=0.57 lintread=0.00 prepare=1.24 stage=2.11 build=205.86 total=209.21
+2026-12-07T11:29:04.1738127Z 11:29:04 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean: again, alone
+2026-12-07T11:34:17.4679019Z 11:34:17 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean times: wall=208.32 lint=0.52
+2026-12-07T11:34:17.4726287Z 11:34:17 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean: again, alone
+2026-12-07T11:39:11.9523622Z 11:39:11 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T11:39:11.9577806Z 11:39:11 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean times: wall=310.34 lint=0.56 lintread=0.00 prepare=1.24 stage=3.53 build=305.52 total=310.30
+2026-12-07T11:39:11.9690812Z 11:39:11 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-07T11:39:11.9743267Z 11:39:11 proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean times: wall=291.68 lint=0.51 lintread=0.00 prepare=1.49 stage=4.11 build=286.05 total=291.65
+2026-12-07T11:39:11.9978725Z **Batch #183223**: 2 files, none merged.
+2026-12-07T11:39:11.9978963Z 
+2026-12-07T11:39:11.9979089Z | File | Verdict | Reason |
+2026-12-07T11:39:11.9981300Z |---|---|---|
+2026-12-07T11:39:11.9986353Z | `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T11:39:11.9990177Z | `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-07T11:39:15.2628044Z ##[group]Run start=$(cat "$RUNNER_TEMP/work-start" 2>/dev/null || echo 0)
+2026-12-07T11:39:15.2631124Z [36;1mstart=$(cat "$RUNNER_TEMP/work-start" 2>/dev/null || echo 0)[0m
+2026-12-07T11:39:15.2633009Z [36;1mif [[ -z $PR ]] && (( $(date +%s) - start < 1800 )); then[0m
+2026-12-07T11:39:15.2634892Z [36;1m  echo "the loop ended within 30 minutes: not restarted (the schedule starts the next)"; exit 0[0m
+2026-12-07T11:39:15.2636494Z [36;1mfi[0m
+2026-12-07T11:39:15.2638312Z [36;1m# until 293 minutes after the job started (its limit is 300); each call is cut off after 60 seconds[0m
+2026-12-07T11:39:15.2640124Z [36;1mjs=$(cat "$RUNNER_TEMP/job-start" 2>/dev/null) && [[ $js =~ ^[0-9]+$ ]] || js=$(( start - 600 ))[0m
+2026-12-07T11:39:15.2641833Z [36;1mdeadline=$(( js + 293 * 60 )); t=0[0m
+2026-12-07T11:39:15.2643557Z [36;1mwhile :; do[0m
+2026-12-07T11:39:15.2643759Z [36;1m  t=$(( t + 1 ))[0m
+2026-12-07T11:39:15.2647773Z [36;1m  if others=$(timeout 60 gh run list -R "lefttosolve2/open-math-agents" -w batch-pr.yml -L 50 --json databaseId,status,displayTitle --jq \[0m
+2026-12-07T11:39:15.2650006Z [36;1m    '[.[] | select(.databaseId != 47774273995 and .status != "completed" and ((.displayTitle // "") | startswith("batch-pr site lane ") | not))] | length') && [[ $others =~ ^[0-9]+$ ]]; then[0m
+2026-12-07T11:39:15.2652236Z [36;1m    if (( others > 0 )); then echo "another batch-pr run is queued or running: not starting one"; exit 0; fi[0m
+2026-12-07T11:39:15.2654154Z [36;1m    if timeout 60 gh workflow run batch-pr.yml -R "lefttosolve2/open-math-agents" --ref main; then echo "started the next loop (try $t)"; exit 0; fi[0m
+2026-12-07T11:39:15.2654560Z [36;1m  else[0m
+2026-12-07T11:39:15.2656521Z [36;1m    echo "could not list the runs of batch-pr (try $t)" >&2[0m
+2026-12-07T11:39:15.2658609Z [36;1m  fi[0m
+2026-12-07T11:39:15.2660789Z [36;1m  (( $(date +%s) + 240 < deadline )) || break   # the next try: up to 120 s of sleep and 2 x 60 s of calls[0m
+2026-12-07T11:39:15.2662917Z [36;1m  sleep $(( t < 6 ? 20 * t : 120 ))[0m
+2026-12-07T11:39:15.2664773Z [36;1mdone[0m
+2026-12-07T11:39:15.2666905Z [36;1mecho "could not start the next loop in $t tries; the schedule starts it" >&2[0m
+2026-12-07T11:39:15.3113464Z shell: /usr/bin/bash -e {0}
+2026-12-07T11:39:15.3117129Z env:
+2026-12-07T11:39:15.3118680Z   ELAN_HOME: /mnt/oma/elan
+2026-12-07T11:39:15.3120729Z   OMA_FC: /mnt/oma/fc
+2026-12-07T11:39:15.3122989Z   BC: /mnt/oma/batch
+2026-12-07T11:39:15.3125046Z   WS: /mnt/oma/ws
+2026-12-07T11:39:15.3126696Z   CHECK_MEM: 6G
+2026-12-07T11:39:15.3128846Z   BATCH_MAP_KEEP: /mnt/oma/open-map
+2026-12-07T11:39:15.3129392Z   LANES: 3
+2026-12-07T11:39:15.3131376Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-07T11:39:15.3133403Z   SITE_LANES: site-0 site-1
+2026-12-07T11:39:15.3149433Z   GH_TOKEN: ***
+2026-12-07T11:39:15.3151524Z   PR: 
+2026-12-07T11:39:15.3153004Z ##[endgroup]
+2026-12-07T11:39:17.0038295Z another batch-pr run is queued or running: not starting one
+2026-12-07T11:39:17.0430973Z Post job cleanup.
+2026-12-07T11:39:17.2295433Z [command]/usr/bin/git version
+2026-12-07T11:39:17.2320343Z git version 2.56.1
+2026-12-07T11:39:17.2354750Z Temporarily overriding HOME='/home/runner/work/_temp/c35bc897-a82d-490e-9449-de9b57748a97' before making global git config changes
+2026-12-07T11:39:17.2355639Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T11:39:17.2356226Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-12-07T11:39:17.2423623Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T11:39:17.2444728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T11:39:17.3068881Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T11:39:17.3105445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T11:39:17.3449454Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T11:39:17.3485025Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T11:39:17.4071807Z Cleaning up orphan processes
+2026-12-07T11:39:17.4829622Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
