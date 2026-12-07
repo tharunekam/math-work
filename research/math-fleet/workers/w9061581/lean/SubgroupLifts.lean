@@ -62,6 +62,7 @@ theorem parity_card {α : Type*} [Fintype α] (v : α → ℕ) :
       intro i _
       split <;> omega
 
+set_option maxHeartbeats 1200000 in
 theorem subgroup_parity_lifts (R k : ℕ) [NeZero R] (hp : 2 * k + 1 ∣ R) (hR : R % 2 = 1)
     (H : Subgroup (ZMod ((2 * k + 1) * R))ˣ) (hker : (reduceUnit R (2 * k + 1)).ker ≤ H) :
     Nat.card {w : H // (w.val : ZMod ((2 * k + 1) * R)).val % 2 = 1} =
@@ -83,7 +84,10 @@ theorem subgroup_parity_lifts (R k : ℕ) [NeZero R] (hp : 2 * k + 1 ∣ R) (hR 
       (sum_odd_lifts R _ hR k)
   simp_rw [one]
   rw [Finset.sum_add_distrib]
-  simp [Nat.card_eq_fintype_card, Nat.mul_comm] <;> rfl
+  have constsum : (∑ _ : L, k) = k * Nat.card L := by
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.card_eq_fintype_card]
+    exact Nat.mul_comm _ _
+  exact congrArg (fun z : ℕ => z + ∑ y : L, (y.val : ZMod R).val % 2) constsum
 
 end A226014
 

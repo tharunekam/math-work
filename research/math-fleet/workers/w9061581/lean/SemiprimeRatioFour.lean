@@ -56,6 +56,10 @@ theorem gcd_eq_two_of_semiprime_cycle (p q c : ℕ) [hp : Fact p.Prime] [hq : Fa
   omega
 
 /-- The registered ratio-four alternative cannot hold at a product of two distinct primes. -/
+private theorem oddStep_count (n : ℕ) : oddStep n = fun t : ℕ => (t+n) / 2 ^ ((t+n).primeFactorsList.count 2) := by
+  funext t
+  rw [oddStep, Nat.primeFactorsList_count_eq]
+
 theorem not_semiprime_ratio_four (p q c : ℕ) [Fact p.Prime] [Fact q.Prime]
     (hpq : p.Coprime q) (hdec : orderOf (10 : ZMod (p*q)) ∣ p*q-1)
     (hratio : p*q = 4*c+1) (hc : 0 < c)
@@ -74,15 +78,15 @@ theorem not_semiprime_ratio_four (p q c : ℕ) [Fact p.Prime] [Fact q.Prime]
   have hsmall := Nat.le_of_dvd (by decide : 0 < 99) hd
   have possibilities : ∀ n : Fin 100, n.val ∣ 99 → n.val % 4 = 1 → 1 < n.val →
       n.val = 9 ∨ n.val = 33 := by decide
-  obtain h9 | h33 := possibilities ⟨p*q, by omega⟩ hd (by omega) (by omega)
+  obtain h9 | h33 := possibilities ⟨p*q, by omega⟩ hd (by change (p*q)%4 = 1; omega) (by change 1 < p*q; omega)
   · change p*q = 9 at h9
     have hc2 : c = 2 := by omega
     rw [h9, hc2] at hr
-    exact (by decide : (oddStep 9)^[2] 1 ≠ 1) hr
+    exact (by rw [oddStep_count]; decide +kernel : (oddStep 9)^[2] 1 ≠ 1) hr
   · change p*q = 33 at h33
     have hc8 : c = 8 := by omega
     rw [h33, hc8] at hr
-    exact (by decide : (oddStep 33)^[8] 1 ≠ 1) hr
+    exact (by rw [oddStep_count]; decide +kernel : (oddStep 33)^[8] 1 ≠ 1) hr
 
 end A226014
 
