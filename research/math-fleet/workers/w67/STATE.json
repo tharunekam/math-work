@@ -401,7 +401,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-07T01:53:29.006Z",
+  "updated_at": "2026-12-07T02:07:58.225Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -1924,16 +1924,31 @@
     },
     "signed_twelve_dec7": {
       "status": "IN_PROGRESS",
-      "finite_bound": "E−H≤124 on 12; deletion gives 161, 204, 255, 313, 380, 456 at orders 13–18",
+      "finite_bound": "The order-12 maximum E−H is 124. Integer deletion and the perfect-matching/transversal contradiction yield signed upper bounds 161,204,255,313,380,455 at orders 13–18.",
       "native_source_commit": "1d0777da506d5cae88590f09877bec71760b2369",
       "finite_eighteen": "1080≤2E+A≤1081 on eighteen colours. Equality above 5/9 requires E484/A113. H=28 is excluded by the matched-pair argument; H29–32 remain.",
       "arithmetic_lean": "a5859527b699f3a2b1068788dcf8805e777d70ee",
-      "two_weight_catalogue": "All 32,891 sharp E485/A108 orientations with 16 equal weights plus two arbitrary masses have density at most 5/9.",
-      "two_weight_commit": "8c4372e3b80ef5c72f82b2690f597427a0b84f0a",
+      "two_weight_catalogue": "All 125919 pairs on the 823 ordinary E485 models, with any legal orientation and arbitrary real weights on these two colours and a common weight on the remaining sixteen, have ordinary density at most 5/9.",
+      "two_weight_commit": "0f0c8d93c081f8ffdbf564a57ae419c2438bed58",
       "worker_walsh": "af283f7659c7a40b1853053281b83e0ceee4b8b2",
       "walsh_scope": "For arbitrary binary dimension j, the four-uniform Hadamard template has exactly 11m^4−3m^3 accepted ordered samples, m=2^j, from 16m^4 total. The computed four-edge score agrees with the five-clique-free predicate. Kernel exit 0; propext and Quot.sound.",
       "upstream_root": "No exact density for all k,r. No upstream proof or PR.",
-      "continuation": "A113 and E334/A88 are in progress. Prove the asymptotic signed ceiling and replay arbitrary-weight and eighteen-colour kernel certificates."
+      "continuation": "Resolve the uniform E484/A113 and E334/A88 cases, and extend the two-mass ordinary upper bound to arbitrary weights via convex elimination. Finish kernel replay of the signed matching argument.",
+      "signed_weighted_bound": "For any number of colours and arbitrary real masses, the signed three-draw score is at most 1264840349/2288971776 by order-4096 deletion and independent sampling. This bounds ordinary triples minus holes. The absolute ordinary tetrahedron density remains open.",
+      "small_support": "Signed score at most 111/200−9/(8000k) for k positive-weight colours by integer blowup and random rounding.",
+      "signed_endpoints_commit": "b24fec374f80ed9698b4322b1af1f02443906289",
+      "two_weight_receipt": "d4b91b3ae9671e370a95861defe6b2566fa341a2",
+      "geometry_kernel": {
+        "commit": "a7a01302d6f9b2d5ad88f21a54710df3f156ac17",
+        "modules": 51,
+        "representatives": 32,
+        "tests_per_representative": 37,
+        "aggregate": "FleetHelpers.EighteenOrientations.all_verified",
+        "axioms": [
+          "propext"
+        ],
+        "scope": "Direct geometric tests on the 32 explicitly listed sharp E486/A108 representatives. The catalogue completeness argument uses the separate native enumeration."
+      }
     }
   }
 }
