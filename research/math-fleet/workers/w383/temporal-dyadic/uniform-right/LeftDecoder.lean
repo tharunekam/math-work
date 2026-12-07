@@ -1,8 +1,15 @@
 prelude
-import PeriodTwoDefect
+import Init.Omega
 
 namespace Rule30LeftDecoder
-open Rule30PeriodTwoDefect (Law tick)
+def tick (l c r : Bool) : Bool := l ^^ (c || r)
+
+def bit : Bool → Nat
+  | false => 0
+  | true => 1
+
+def Law (x : Nat → Int → Bool) : Prop :=
+  ∀ t z, x (t+1) z = tick (x t (z-1)) (x t z) (x t (z+1))
 
 /-- The two bits recorded at each effective symbol. The last center bit
 of a finite word is supplied separately. -/

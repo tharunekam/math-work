@@ -3,7 +3,7 @@ import LeftDecoder
 import Init.Data.Nat.Bitwise
 
 namespace Rule30TraceBounds
-open Rule30PeriodTwoDefect (tick bit)
+open Rule30LeftDecoder (tick bit)
 
 /-- Letter 0 is a white center with eastern white, letter 1 a white center
 with eastern black, and letter 2 a black center with either eastern bit. -/
