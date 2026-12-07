@@ -52,3 +52,23 @@ The program was independently checked at commit 01d79fc31d93484e09df9210a7d958ea
 * A separate reduced-fraction implementation matched the homogeneous integer-numerator square test on 3,750 coefficient arrays, including 60 accepted records. The negative intercept and nonintegral root in \((5+X/2)^2=25+5X+25\cdot10^{-2}X^2\) were recovered.
 
 These are ordinary proofs and exact executable checks for polynomial families, without a Lean kernel verdict for A087597. [Implementation at the reviewed commit](https://github.com/tharunekam/math-work/blob/01d79fc31d93484e09df9210a7d958ea6e17a9cb/research/math-fleet/workers/w9061561/language/affine-output/polynomial-decision.js)
+
+## Reproducing a complete classification
+
+Run the following in this directory.
+
+```sh
+node polynomial-decision.js output --all 0 1
+node verify-polynomial-decision.js
+node census-polynomial-indices.js 3 9 4,8,12
+```
+
+The first command checks **all 17 inverse paths** for $Q(X)=X$. Exactly one eventual family survives. Its initial digit is 2, its fixed emitted words are 1 and 1, and its prefix length is $h=K+1$. Its radicand is $(1-40X)^2$. Thus, apart from finitely many pairs, every triangular input with $D(m)=10^K$ is
+$$
+m=T_{\,2(10^{K+1}-1)/3}.
+$$
+Its decimal representation has $K+1$ twos followed by $K+1$ ones, and this expression gives a solution for every nonnegative $K$. This example prescribes the **output** as the power of ten. The earlier finiteness theorem prescribes the **triangular index** of the output as that power.
+
+The second command checks 240 complete inverse-path sets against direct digit-by-digit enumeration, 2,946 literal radicands, 1,299 exact polynomial-square comparisons against independently reduced fractions, and 100 explicitly constructed triangular inputs. It also checks 84 finite index-polynomial instances of degrees one, two and four.
+
+The third command decides each of the 3,000 cubics whose constant, linear and quadratic coefficients belong to $\{0,\ldots,9\}$ and whose leading coefficient belongs to $\{4,8,12\}$. It exhausts 108,160 inverse paths. For each cubic there are only finitely many triangular preimages over **all** exponents. The decision makes no assertion that an individual cubic has zero finite examples. [Census receipt](cubic-3000-decisions.json)
