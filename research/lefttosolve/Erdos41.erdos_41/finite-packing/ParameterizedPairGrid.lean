@@ -94,7 +94,7 @@ theorem cofinal (v : Data) (p q : Nat) (qpos : 0<q) (qp : q≤p)
   · intro t ht a localInj localUnique
     have pp := Nat.lt_of_lt_of_le qpos qp
     have scale : q*(p*q^2*t^3)=p*(q*t)^3 := by
-      simp only [Nat.mul_pow,Nat.pow_succ,Nat.pow_zero,Nat.one_mul,Nat.mul_assoc,
+      simp only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul,Nat.mul_assoc,
         Nat.mul_comm,Nat.mul_left_comm]
     exact g.violation p q (q*t) (p*q^2*t^3) (Nat.mul_pos qpos ht)
       (Nat.mul_pos (Nat.mul_pos pp (Nat.pow_pos qpos)) (Nat.pow_pos ht)) qpos qp scale
