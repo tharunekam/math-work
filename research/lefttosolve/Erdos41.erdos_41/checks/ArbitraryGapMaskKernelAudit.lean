@@ -1,0 +1,7 @@
+module
+prelude
+public import ArbitraryGapMaskKernel
+#print axioms Erdos41.ArbitraryGapMaskKernel.matching_label
+#print axioms Erdos41.ArbitraryGapMaskKernel.star_charge
+#print axioms Erdos41.ArbitraryGapMaskKernel.packing_budget
+#print axioms Erdos41.ArbitraryGapMaskKernel.matching_or_leaf_mass
