@@ -115,5 +115,31 @@ theorem odd_euler_product_injective {as bs : List ℕ} (left : OddPrimes as)
         (Nat.le_of_mul_le_mul_right scaled.ge pos)
       exact congrArg (List.cons p) (ih rest eq)
 
+
+/-- The numerical ratio at a vertex already determines its prime history.
+The two traces may use unrelated prices and cutoffs. -/
+theorem Trace.equal_ratio_history {n₀ d₀ a b c d : ℕ} {ps qs : List ℕ}
+    (left : Trace n₀ d₀ a b ps) (right : Trace n₀ d₀ c d qs)
+    (start : 0 < n₀) (bp : 0 < b) (dp : 0 < d)
+    (psPrimes : OddPrimes ps) (qsPrimes : OddPrimes qs) (ratio : a*d = c*b) :
+    ps = qs := by
+  apply odd_euler_product_injective psPrimes qsPrimes
+  have common :
+      (numerators ps * denominators qs) * (b*d*n₀) =
+      (numerators qs * denominators ps) * (b*d*n₀) := by
+    calc
+      _ = (b*(n₀*numerators ps)) * (d*denominators qs) := by ac_rfl
+      _ = (a*(d₀*denominators ps)) * (d*denominators qs) := by rw [left.balance]
+      _ = (a*d) * (d₀*(denominators ps*denominators qs)) := by ac_rfl
+      _ = (c*b) * (d₀*(denominators ps*denominators qs)) := by rw [ratio]
+      _ = (c*(d₀*denominators qs)) * (b*denominators ps) := by ac_rfl
+      _ = (d*(n₀*numerators qs)) * (b*denominators ps) := by rw [right.balance]
+      _ = _ := by ac_rfl
+  have pos := Nat.mul_pos (Nat.mul_pos bp dp) start
+  exact Nat.le_antisymm (Nat.le_of_mul_le_mul_right common.le pos)
+    (Nat.le_of_mul_le_mul_right common.ge pos)
+
+#print axioms Trace.equal_ratio_history
+
 #print axioms odd_euler_product_injective
 end MathFleet.W406.TraceRatio
