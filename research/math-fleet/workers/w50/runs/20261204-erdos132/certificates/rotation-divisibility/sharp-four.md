@@ -1,0 +1,3 @@
+## Exact Eisenstein lattice replay and sharpness at four
+
+The patch of hexagonal radius two has 19 sites. Among all 523,128 subsets of size at least four, 10,436 have every realized length in a single Eisenstein-unit orbit. All 55,580 principal-coset maxima in those subsets were rare. For size at least five the minimum observed count was two. Exactly 51 four-site sets had only one rare distance. A specific sharp example is {0,1,ω,1+ω}, where ω²+ω+1=0: five unit-length pairs and one pair of length √3. Its realized equal-length rotations lie in the Eisenstein units. Thus the lower cardinality threshold for the ring-unit theorem cannot be relaxed. All membership and norm calculations were performed using pairs of ordinary integers.
