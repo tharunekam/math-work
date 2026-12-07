@@ -1,4 +1,6 @@
+prelude
 import ForwardObligationThinning
+import Init.Data.List.Perm
 
 namespace Erdos41.NonconstantSumThinning
 
@@ -59,7 +61,7 @@ private theorem constant_at_upper {f : Nat → Nat} (hf : Strict f) (a : Nat) (x
 private theorem replicate_cost (f : Nat → Nat) (a h : Nat) :
     cost f (List.replicate h a) = h * f a := by
   induction h with
-  | zero => rfl
+  | zero => simp [cost]
   | succ h ih =>
     simp only [List.replicate_succ, cost, ih, Nat.succ_mul]
     omega

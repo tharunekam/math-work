@@ -1,4 +1,6 @@
-import Init
+prelude
+import Init.Data.List.Range
+import Init.Data.List.Lemmas
 import Init.ByCases
 import Init.Omega
 
