@@ -4,8 +4,7 @@ on:
     branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
     paths:
       - .github/workflows/w50-five-circle-enclosure.yml
-      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/FiveCircleEnclosure.lean'
-      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/SixthRootEdges.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/*.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/modules.json'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/five-circle-minimizers/grade.py'
 permissions:
@@ -69,7 +68,7 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version
           lake exe cache get Mathlib
-      - name: Verify two actual radius edges and reconstruct a regular dodecagon
+      - name: Verify the actual rare multiplicities and every classified five-site shape
         working-directory: formal
         shell: bash
         run: |
