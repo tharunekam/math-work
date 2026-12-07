@@ -465,6 +465,32 @@ def check(workspace, results=None, work_name="target"):
         raise ValueError("checker worktree is not the exact candidate parent")
     env = dict(os.environ, WS=str(canonical), BC=str(batch),
                OMA_FC=str(workspace / "formal"), CHECK_MEM="6G")
+    if os.environ.get("W406_SOLO_AFTER") == "47705939754":
+        retry_blob = ("cff60c00c3e4c6f94f6e4c1741d335b64cdfb88a",
+                      "c3f61436a3ccef33beff9a6a3e9195c126e1bd7571fee827875a1f6042edc3ae", 514243)
+        source_receipt = json.loads((results / "source-blobs.json").read_text())
+        if len(source_receipt) != 1 or prepared["mode"] != "ranked-cuts":
+            raise ValueError("solo retry must contain exactly the original direct proof")
+        literal = source_receipt[0]
+        if (literal["git_blob"], literal["sha256"], literal["bytes"]) != retry_blob:
+            raise ValueError("solo retry differs from the original 6G candidate")
+        if prepared["candidate_parent"] != "df67a5ede02453833c47bb740cfa87bceea0b407":
+            raise ValueError("solo retry is not on the pinned canonical resource-policy commit")
+        if git(canonical, "rev-parse", "HEAD:tools/batch_lib.sh") != "6cd2851e87fed70256c34d3c87d81e4dba11c6c6":
+            raise ValueError("unexpected solo retry policy")
+        env.pop("CHECK_MEM_ALONE", None)
+        command_cap = ["bash", "-c", "source tools/batch_lib.sh && alone_mem"]
+        solo_cap = subprocess.run(command_cap, cwd=canonical, env=env, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        if solo_cap != "13G":
+            raise ValueError("canonical solo retry returned unexpected cap: " + solo_cap)
+        write_json(results / "official-solo-policy.json", {
+            "original_run": 47705939754, "original_cap": env["CHECK_MEM"],
+            "prior_systemd_result": "oom-kill", "canonical_commit": prepared["candidate_parent"],
+            "policy_command": command_cap, "solo_cap": solo_cap,
+            "candidate_source": literal,
+        })
+        env["CHECK_MEM"] = solo_cap
     command = [
         "bash", "tools/batch_check.sh", "commit", str(work),
         prepared["context_label"], prepared["candidate_commit"],
