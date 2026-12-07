@@ -64,7 +64,7 @@ theorem upper_card_occurrences (word label : ℕ) :
 
 open scoped Classical
 
-private theorem twice_upper (f : Vertex ↪ Plane) (r : ℝ) :
+theorem twice_upper (f : Vertex ↪ Plane) (r : ℝ) :
     ((univ.map f).offDiag.filter (fun p => dist p.1 p.2 = r)).card =
       2 * ((univ : Finset (Vertex × Vertex)).filter
         (fun p => p.1 < p.2 ∧ dist (f p.1) (f p.2) = r)).card := by
