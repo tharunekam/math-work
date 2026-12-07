@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {scanTypes} from './row-types.mjs';
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
+const inventories=read('../profile-certificates.json').profiles.map(z=>z.labels);
+const all=read('./eight-types.json');
+for(const r of all)assert.deepEqual(scanTypes(inventories,r.types,r.firstMin,r.firstMax,r.memberLimit),r);
+assert.equal(all.reduce((a,r)=>a+r.partitions,0),2487802);
+assert(all.every(r=>r.results.every(s=>s.solutions===0)));
+console.log('At least nine distinct row patterns and nine distinct column patterns are necessary for each inventory.');
