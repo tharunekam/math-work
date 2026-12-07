@@ -1,0 +1,1 @@
+Twenty centers with the largest elimination counts in the original order-47 energy-28 terminal graph, identified by zero-based step and graph word. Tangents depend on the profile and chosen row partition and may be reused at other energies of this same order. Read the exact source flat L28 inventory to reproduce the center selection.

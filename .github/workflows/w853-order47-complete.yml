@@ -1,0 +1,49 @@
+name: W853 whole order 47 arithmetic replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order47-complete.yml'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/order47-complete/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/research-notes/asymptotic/order47-complete
+      - name: Rebuild original certificates and reconcile order 47
+        working-directory: research/math-fleet/workers/w853/research-notes/asymptotic/order47-complete
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          node --version
+          node - <<'NODE' | tee "$RUNNER_TEMP/order47.log"
+          const {execFileSync} = require('node:child_process');
+          const tasks = require('./shards.json').filter(name => name !== 'energy-36')
+            .map(name => ['.', 'shard.js', name]);
+          const prefixes = execFileSync(process.execPath, ['replay-case.js'], {cwd: 'energy-36', encoding: 'utf8'}).trim().split(/\s+/);
+          for (const name of prefixes) tasks.push(['energy-36', 'replay-case.js', name, '--full-inputs']);
+          for (const [index, [cwd, ...args]] of tasks.entries()) {
+            if (index % 8 !== Number(process.env.GROUP)) continue;
+            console.log(cwd, 'node', ...args);
+            execFileSync(process.execPath, args, {cwd, stdio: 'inherit'});
+          }
+          execFileSync(process.execPath, ['run.js'], {stdio: 'inherit'});
+          NODE
+      - name: Preserve original output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order47-originals-${{ matrix.group }}
+          path: ${{ runner.temp }}/order47.log
