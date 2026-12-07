@@ -29,3 +29,7 @@ The large sum-free set theorem gives either \(D\) is all odd, or \(\min D\ge|D|\
 In particular \(V(2M)>3E\) forces this second conclusion. The cited structural input is Theorem 1.1 of Deshouillers, Freiman, Sós and Temkin, *On the structure of sum-free sets, 2*, Astérisque 258 (1999), pp. 149–161.
 
 https://www.numdam.org/item/AST_1999__258__149_0.pdf
+
+## Classification when the base endpoint is attained
+
+For even \(H\ge10\) and \(E=0\) the only possibilities for \(D\) are all odd values in \([1,H]\), the upper half \(J\), and \(\{H/2,\ldots,H-1\}\). Indeed \(|D|=H/2>0.4H+0.8\) so Theorem 1.1 of the cited paper applies. In the non-odd case \(\min D\ge H/2\). If \(H/2\) is used, sum-freeness excludes \(H\), forcing the third interval; otherwise the whole upper interval is forced. If the physical diameter is exactly \(X=MH\), the two extreme row sites give the even quotient gap \(H\). Only \(J\) remains. Thus a single anchor-level equality implies equality at every \(dM\) under this exact-diameter hypothesis. For odd \(H\ge5\), \(|D|=(H+1)/2>0.4H+0.8\) and the same theorem permits exactly all odds or \(J\), even without the exact-diameter hypothesis. These alternatives have \(V(2M)=0\) and \(V(2M)>0\), respectively.
