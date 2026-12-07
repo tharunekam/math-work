@@ -18,15 +18,16 @@ open SimpleGraph Cardinal Ordinal
 
 private theorem cliqueFreeOfPairwise {A : Type} {G : SimpleGraph A} {n : ℕ}
     (h : ∀ f : Fin n → A, ¬ ∀ i j, i ≠ j → G.Adj (f i) (f j)) : G.CliqueFree n := by
-  rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin]
-  exact ⟨fun f => h f (fun _ _ hij => f.toHom.map_rel hij)⟩
+  by_contra bad
+  obtain ⟨f⟩ := (SimpleGraph.not_cliqueFree_iff_top_isContained n).mp bad
+  exact h f (fun _ _ hij => f.toHom.map_rel hij)
 
 private theorem pairwiseImpossible {A : Type} {G : SimpleGraph A} {n : ℕ}
     (h : G.CliqueFree n) (f : Fin n → A) (hf : ∀ i j, i ≠ j → G.Adj (f i) (f j)) :
     False := by
-  rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin] at h
-  exact h.false ⟨⟨f, fun hij => hf _ _ hij⟩,
-    fun _ _ he => not_not.mp fun hn => (hf _ _ hn).ne he⟩
+  apply (SimpleGraph.not_cliqueFree_iff_top_isContained n).mpr ?_ h
+  exact ⟨⟨⟨f, fun hij => hf _ _ hij⟩,
+    fun _ _ he => not_not.mp fun hn => (hf _ _ hn).ne he⟩⟩
 
 private theorem fourEdgesImpossible {A : Type} {G : SimpleGraph A} (hG : G.CliqueFree 4)
     {a b d e : A} (hab : G.Adj a b) (had : G.Adj a d) (hae : G.Adj a e)
