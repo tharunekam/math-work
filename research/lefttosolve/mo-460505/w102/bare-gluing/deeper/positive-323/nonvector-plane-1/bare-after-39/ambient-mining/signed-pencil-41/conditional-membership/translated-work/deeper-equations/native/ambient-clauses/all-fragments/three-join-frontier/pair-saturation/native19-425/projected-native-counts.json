@@ -1,0 +1,31 @@
+{
+  "scope": "specimen 323 conditional on marks 19#425 and 33#870",
+  "catalogue_rows": 59984,
+  "initial_physical_ledger": {
+    "native_signed_tests": 1326417,
+    "forbidden_native_families": 0,
+    "surviving_native_rows": 59984
+  },
+  "first_signed_closure": {
+    "native_signed_tests": 1686247,
+    "forbidden_native_families": 17522,
+    "surviving_native_rows": 4322
+  },
+  "after_167_equations": {
+    "native_signed_tests": 1761599,
+    "forbidden_native_families": 19624,
+    "surviving_native_rows": 2754
+  },
+  "new_after_gluing": {
+    "forbidden_native_families": 2102,
+    "further_removed_rows": 1568
+  },
+  "commands": [
+    "cc -O2 project-native-from-ledger.c -o project",
+    "./project physical-6118.bin baseline-obstructions.txt baseline-native.txt",
+    "./project independent-425-870.ledger signed-obstructions.txt signed-native.txt",
+    "./project glued-425-870.ledger glued-obstructions.txt glued-native.txt"
+  ],
+  "method": "For each two forced members of a marked plane, each signed native candidate fixes a unique third point. A forced exterior witnesses failure. Each rejected native table contains at least one such signed family.",
+  "verification": "Original C pass completed on all three ledgers. Individual physical facts and per-mark survivor counts are pending independent replay."
+}
