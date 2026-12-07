@@ -1,0 +1,374 @@
+{
+  "scope": "R2.H1 research; three geometry implications/criterion only; seven named declarations across two modules",
+  "native_status": "Neither draft has been checked by Lean. The H2 full checker occupies this physical host, boot 5cd332b9-f84d-41a6-9120-8568c9548299. No kernel, CI, ref or publication operation was performed.",
+  "source_pins": {
+    "repository": "tharunekam/math-work",
+    "worker_branch": "research/math-fleet/w863",
+    "public_worker": "f02f544a54f9310c5e9e3b0ac51d4e5f340606de",
+    "isolated_H2_worker": "3fb41e98cce8c562c97c99112c3c39e8bf8a7cac",
+    "trees": {
+      "f02f544a54f9310c5e9e3b0ac51d4e5f340606de": "74fe85c0b43dcdd19f41a909a6e2f7d042eb2a2c",
+      "3fb41e98cce8c562c97c99112c3c39e8bf8a7cac": "e901746ccff96fd219900ef26f9d16c7cd2e4512"
+    },
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_version": "4.33.1",
+    "Paul-Lez/HodgeConjecture": "c7d5c94b44882a3b58e598a0bd22741e3b11eb8c",
+    "registration_evidence_commit": "0281fef4f7e05d7174d6a5e12872b1117cc1d402",
+    "donor_tree": "ce130a595f00cdaa0dcaf9560369e748ac488c61"
+  },
+  "suggested_worker_sources": [
+    {
+      "module": "W863ComponentSections",
+      "suggested_repo_path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ComponentSections.lean",
+      "git_blob": "f3d0d196d1f8f56a6281e72ce6bc6323a9de9004",
+      "sha256": "fc08d9bcace6ffa7c72ea66e93588c131f790e7170d5dbb9df3adc4b6e34ed32",
+      "bytes": 4835,
+      "direct_imports": [
+        {
+          "module": "Mathlib.Topology.KrullDimension",
+          "git_blob": "0b55b4223986694c65f0b3211695367e07323e42"
+        },
+        {
+          "module": "Mathlib.Topology.NoetherianSpace",
+          "git_blob": "46e13727497905a3a3760dfd43cf1d44a9347184"
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Union",
+          "git_blob": "8a1c1deb6ef30ce4c1ba42ab671fa0d969cd5860"
+        },
+        {
+          "module": "Mathlib.Data.Fin.Tuple.Basic",
+          "git_blob": "b9119b3c735890ba7a15881fe48428619f309dfe"
+        }
+      ],
+      "audit": [
+        "W863ComponentSections.dimension_drop",
+        "W863ComponentSections.exists_row",
+        "W863ComponentSections.rows_of_dimension_lt",
+        "W863ComponentSections.detecting_rows"
+      ]
+    },
+    {
+      "module": "W863ProjectiveDimensionConverse",
+      "suggested_repo_path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ProjectiveDimensionConverse.lean",
+      "git_blob": "f745469428efa154bbad27c2c50a246be2df0254",
+      "sha256": "94127e0c9395b3be91520c017fc9bc0c0c9399f7ce13bf986efbc64dab5553ce",
+      "bytes": 5103,
+      "direct_imports": [
+        {
+          "module": "W863ComponentSections",
+          "git_blob": "f3d0d196d1f8f56a6281e72ce6bc6323a9de9004"
+        },
+        {
+          "module": "W863ProjectiveDimension",
+          "git_blob": "7e760930101887fbe58a4bb08cb978c4452b13ab"
+        },
+        {
+          "module": "Mathlib.RingTheory.Polynomial.Basic",
+          "git_blob": "34316182227831efdcbbc23385f1185036113df7"
+        },
+        {
+          "module": "Mathlib.RingTheory.Spectrum.Prime.Noetherian",
+          "git_blob": "44c6d91919cee74e63ecc6af503431e867c85271"
+        }
+      ],
+      "audit": [
+        "AlgebraicGeometry.ComplexSchemeLocus.noetherian_projective_spectrum",
+        "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_of_scheme_dimension",
+        "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_iff_scheme_dimension"
+      ]
+    }
+  ],
+  "proposed_replacement": {
+    "previous_unpublished_draft": {
+      "git_blob": "1afe11aafcd34a08ed2673c1081cc3f537492772",
+      "sha256": "520588b3c6383ff07035eec2abe22dfa060dad2a5dc0ea166683ccd9d5d80ee0",
+      "bytes": 5019
+    },
+    "new_source": "f745469428efa154bbad27c2c50a246be2df0254",
+    "worker_files_replaced": [],
+    "reason": "Avoids importing R2, which the pinned scheme harness does not build. Projector representatives are transferred using the existing R1.projPt_eq_iff and SegreClosed.eval_smul along the existing import graph."
+  },
+  "worker_closure": {
+    "W863ClosedComplexLocus": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ClosedComplexLocus.lean",
+      "git_blob": "376c5f4289ebb3c37fc3b52c4a706dd659cec84b"
+    },
+    "W863ComplexChartLocus": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ComplexChartLocus.lean",
+      "git_blob": "4b4e046afdbd18816f6ed4493dddb8eb0786cd79"
+    },
+    "W863ComplexSchemeLocus": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ComplexSchemeLocus.lean",
+      "git_blob": "852741d5027d8ac94879ca587fd142b6d6966947"
+    },
+    "W863ConeLines": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ConeLines.lean",
+      "git_blob": "f53554c088e6e9bbc96b9a11dcc306b58233505d"
+    },
+    "W863ConeVertex": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863ConeVertex.lean",
+      "git_blob": "6f659eba63206b854f508a538f569c2f225a9851"
+    },
+    "W863HomogeneousDetectors": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863HomogeneousDetectors.lean",
+      "git_blob": "3343e5da4428f1e8d72e54621fbca62d8e17b2bb"
+    },
+    "W863LinearPlanes": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearPlanes.lean",
+      "git_blob": "30fb67f3210d1fe67272da79e5bb869f46e63070"
+    },
+    "W863LinearSections": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LinearSections.lean",
+      "git_blob": "3ce2697ffe16aab8821bfe030f3225ccf709b084"
+    },
+    "W863Macaulay": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863Macaulay.lean",
+      "git_blob": "e7434278ce357268f246f5c9d4fe0a224716a071"
+    },
+    "W863ProjectiveDimension": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ProjectiveDimension.lean",
+      "git_blob": "7e760930101887fbe58a4bb08cb978c4452b13ab"
+    },
+    "W863SchemeProjective": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SchemeProjective.lean",
+      "git_blob": "590a7db79155b49f88595f79b804183563bdf807"
+    },
+    "W863SchemeZeroLocus": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SchemeZeroLocus.lean",
+      "git_blob": "8671a866cffb28b1fc1982549d63eea43b08d6da"
+    },
+    "W863SegreAvoidance": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreAvoidance.lean",
+      "git_blob": "a660612250b9a583c0d8e29e3deebc1fb1640ffd"
+    },
+    "W863SegreCalculus": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreCalculus.lean",
+      "git_blob": "a60dfb33b128e07dc7e7de68eed6217272bddd69"
+    },
+    "W863SegreClosed": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreClosed.lean",
+      "git_blob": "2e1d077563cf475e3f913262e8ec581952eb60f8"
+    },
+    "W863SegreEquations": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreEquations.lean",
+      "git_blob": "f211227e8e95d74ad49c8b93d28401b8bc64c921"
+    },
+    "W863SegreFactors": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreFactors.lean",
+      "git_blob": "3b90a6a801a5a8e923fa93cf592d66fdc8243d1d"
+    },
+    "W863SegreProduct": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreProduct.lean",
+      "git_blob": "a7a29e09174ac487d61d8913db82a506b677fdb0"
+    }
+  },
+  "registered_inputs": {
+    "OMAStatements.S_wp_hodge_conjecture": {
+      "path": "statements/wp-hodge-conjecture.lean",
+      "git_blob": "3a83d9fa72d8630839eee225f00391912cac7dac",
+      "sha256": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+      "bytes": 8428,
+      "included_by_reverse_source_closure": true
+    },
+    "OMAReductions.R_wp_hodge_conjecture_R1": {
+      "path": "reductions/wp-hodge-conjecture.R1.lean",
+      "git_blob": "cb32d038145b3bdac3941eebfd41887b6c2a8c2d",
+      "sha256": "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f",
+      "bytes": 25668,
+      "included_by_reverse_source_closure": true
+    },
+    "OMAReductions.R_wp_hodge_conjecture_R2": {
+      "path": "reductions/wp-hodge-conjecture.R2.lean",
+      "git_blob": "7b0280e074290122934c65030e3b17cc2b8d0f0d",
+      "sha256": "717133331f4f73d3f34f15bb877cfcd1098f8f18aeccf99904e486603ba42d5c",
+      "bytes": 23539,
+      "included_by_reverse_source_closure": false
+    }
+  },
+  "donor_import_roots": {
+    "HodgeConjecture.Definitions.AlgebraicGeometry.Stratification.Basic": {
+      "path": "HodgeConjecture/Definitions/AlgebraicGeometry/Stratification/Basic.lean",
+      "git_blob": "62ed87f52c593372db8a1681d3cdee73cb593f52"
+    },
+    "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ClosedImmersion": {
+      "path": "HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/ClosedImmersion.lean",
+      "git_blob": "7ceb823a27f5b141067b780bbe4f03dd6f870f63"
+    },
+    "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveHausdorff": {
+      "path": "HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/ProjectiveHausdorff.lean",
+      "git_blob": "b5097ae9964f8984d062c426713a18f812f5b18c"
+    },
+    "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.Dimension": {
+      "path": "HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/Dimension.lean",
+      "git_blob": "335cabbdefb6d5213c1b03db81822c49214a162f"
+    },
+    "Other.Oka.AlgebraicGeometry.ProjectiveSpace.AwayEval": {
+      "path": "Other/Oka/AlgebraicGeometry/ProjectiveSpace/AwayEval.lean",
+      "git_blob": "6151a50fbf4eee815d0e14b9522df385b3f4734c"
+    },
+    "Other.Oka.AlgebraicGeometry.ProjectiveSpace.BaseChange": {
+      "path": "Other/Oka/AlgebraicGeometry/ProjectiveSpace/BaseChange.lean",
+      "git_blob": "1ffcbd42673e2fe2f323ee154fba991b15bfc349"
+    }
+  },
+  "worker_transitive_direct_mathlib_imports": {
+    "Mathlib.Algebra.Module.Submodule.Union": {
+      "path": "Mathlib/Algebra/Module/Submodule/Union.lean",
+      "git_blob": "8a1c1deb6ef30ce4c1ba42ab671fa0d969cd5860"
+    },
+    "Mathlib.Algebra.MvPolynomial.Rename": {
+      "path": "Mathlib/Algebra/MvPolynomial/Rename.lean",
+      "git_blob": "7b6c1a1a887fd1f3f9184ec1c2ee57348cea5f5e"
+    },
+    "Mathlib.Algebra.Polynomial.Roots": {
+      "path": "Mathlib/Algebra/Polynomial/Roots.lean",
+      "git_blob": "d1eebd0d5f407427175cc06bb87e7cc1eb73861e"
+    },
+    "Mathlib.Analysis.Complex.Polynomial.Basic": {
+      "path": "Mathlib/Analysis/Complex/Polynomial/Basic.lean",
+      "git_blob": "8b927b0fe34b280804b78c336c83376505f7d8df"
+    },
+    "Mathlib.Data.Finset.Max": {
+      "path": "Mathlib/Data/Finset/Max.lean",
+      "git_blob": "9b281484b8f465846713498a0e86b69e8dd0e8b4"
+    },
+    "Mathlib.Data.Fintype.BigOperators": {
+      "path": "Mathlib/Data/Fintype/BigOperators.lean",
+      "git_blob": "cbf19a0177656e09af2bf6d87ab2a8a672895817"
+    },
+    "Mathlib.LinearAlgebra.Dual.Lemmas": {
+      "path": "Mathlib/LinearAlgebra/Dual/Lemmas.lean",
+      "git_blob": "580046e9239464ff8a973831bd195cc4e93fc4ba"
+    },
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination": {
+      "path": "Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean",
+      "git_blob": "0b39c121234c53105bdbe4d92604d9afb2e3ee3e"
+    },
+    "Mathlib.Logic.Equiv.Fin.Basic": {
+      "path": "Mathlib/Logic/Equiv/Fin/Basic.lean",
+      "git_blob": "f91c461d1443e61cc1f0265d3893f1715b53301b"
+    },
+    "Mathlib.RingTheory.Finiteness.Ideal": {
+      "path": "Mathlib/RingTheory/Finiteness/Ideal.lean",
+      "git_blob": "8f122bb341c2215badbfffde8f06611b26c7883d"
+    },
+    "Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal": {
+      "path": "Mathlib/RingTheory/GradedAlgebra/Homogeneous/Ideal.lean",
+      "git_blob": "852d4ea072997322c7d513f54cce39fb0e11a02b"
+    },
+    "Mathlib.RingTheory.Ideal.Height": {
+      "path": "Mathlib/RingTheory/Ideal/Height.lean",
+      "git_blob": "3835527e0f3295be692ac35dc9f90a4462031092"
+    },
+    "Mathlib.RingTheory.Ideal.KrullsHeightTheorem": {
+      "path": "Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean",
+      "git_blob": "21e9d6d1b819226c79ef79d46b50d2f6850fa12a"
+    },
+    "Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian": {
+      "path": "Mathlib/RingTheory/Ideal/MinimalPrime/Noetherian.lean",
+      "git_blob": "e5456ac21b324cda117312c771f3ab38896402af"
+    },
+    "Mathlib.RingTheory.Ideal.Quotient.Operations": {
+      "path": "Mathlib/RingTheory/Ideal/Quotient/Operations.lean",
+      "git_blob": "225f9102da25667f06fe021abc4fb895669d0880"
+    },
+    "Mathlib.RingTheory.MvPolynomial.Homogeneous": {
+      "path": "Mathlib/RingTheory/MvPolynomial/Homogeneous.lean",
+      "git_blob": "c9490a77d509deae1fe6869dabcb74d3688096b4"
+    },
+    "Mathlib.RingTheory.MvPolynomial.Ideal": {
+      "path": "Mathlib/RingTheory/MvPolynomial/Ideal.lean",
+      "git_blob": "29de2163423984edf9a5eee43afdfbb3f75a9e63"
+    },
+    "Mathlib.RingTheory.Nullstellensatz": {
+      "path": "Mathlib/RingTheory/Nullstellensatz.lean",
+      "git_blob": "34fd73c572fca651af77fbfdc6ff369d3870d0ad"
+    },
+    "Mathlib.RingTheory.Spectrum.Prime.RingHom": {
+      "path": "Mathlib/RingTheory/Spectrum/Prime/RingHom.lean",
+      "git_blob": "1739959541e931681c38e68ec0b80ade5dfa4d31"
+    },
+    "Mathlib.Tactic": {
+      "path": "Mathlib/Tactic.lean",
+      "git_blob": "32e81e1659ee120f8e716c0e905e6683656e0a63"
+    },
+    "Mathlib.Tactic.Ring": {
+      "path": "Mathlib/Tactic/Ring.lean",
+      "git_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+    },
+    "Mathlib.Topology.Homeomorph.Lemmas": {
+      "path": "Mathlib/Topology/Homeomorph/Lemmas.lean",
+      "git_blob": "37889e18b3cb3730482438d09c58cb07792b2773"
+    }
+  },
+  "component_imports": {
+    "full_source_names": {
+      "file": "component-import-closure.json",
+      "git_blob": "5d752510a6e9e1b8ae0e254412a8c248c62e3104",
+      "sha256": "99643bac188cb5195585f3fe6ca8578382169551035566aef0aef7c0c5759e7c",
+      "bytes": 246887
+    },
+    "by_package": {
+      "LeanSearchClient": 4,
+      "Mathlib": 1487,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 74,
+      "importGraph": 10,
+      "plausible": 13,
+      "proofwidgets": 10
+    },
+    "core_boundary_count": 183,
+    "official_3739_missing_count": 0,
+    "official_3739_mapping_blob": "19d02c3e360e680a28f3ec0e00536f1df55f24fb"
+  },
+  "harness": {
+    "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/check.py",
+    "source_blob": "38643440f09f678cdd68e9024c4bb4512b5e7aea",
+    "add_each_new_source_to": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/modules.json",
+    "original_manifest": "bd2501a1a13f1fe58a612ee8915be5eec0d2bccf",
+    "workflow": ".github/workflows/w863-scheme-points.yml",
+    "workflow_blob": "3012aa26684988ca4a5b670b86d693ea09d8409d",
+    "manifest_additions": {
+      "W863ComponentSections": [
+        "W863ComponentSections.dimension_drop",
+        "W863ComponentSections.exists_row",
+        "W863ComponentSections.rows_of_dimension_lt",
+        "W863ComponentSections.detecting_rows"
+      ],
+      "W863ProjectiveDimensionConverse": [
+        "AlgebraicGeometry.ComplexSchemeLocus.noetherian_projective_spectrum",
+        "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_of_scheme_dimension",
+        "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_iff_scheme_dimension"
+      ]
+    },
+    "h2_files_affected": []
+  },
+  "distinction": {
+    "existing": "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_scheme_dimension proves the forward implication. W863HomogeneousDetectors.smallSupport_iff_height characterizes a cone vertex height bound using an additional nonempty hypothesis.",
+    "new": "For every homogeneous presentation P of Y, the reduced projective scheme has dimension at most k iff Y satisfies the registered k+1 linear detector condition. Empty and reducible loci are included. No smoothness required.",
+    "open": "SmoothProj already supplies algebraicity, hence a reduced projective model, analytic point realization, and connectedness. No theorem is used or supplied identifying its registered holomorphic immersed charts with smoothness of the reduced algebraic scheme. The dimension characterization does not construct a rational filtered lift of the class, a codimension-one algebraic subvariety supporting it, or a registered supporting cycle and filling. R2.H1 remains open."
+  },
+  "sources_read_reviewed_not_required_as_imports": {
+    "W863ComplexSmoothLocus": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ComplexSmoothLocus.lean",
+      "git_blob": "bdc51c3b17820cacb51da02714d9ea97f897b256"
+    },
+    "W863ConnectedScheme": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ConnectedScheme.lean",
+      "git_blob": "2047f1cd13778503022f530b555161fa54884a65"
+    },
+    "W863RegisteredScheme": {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredScheme.lean",
+      "git_blob": "e65164eb06a1f37c712791a71e514a54bf77fac4"
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/normalfix",
+    "version_reviewed": "1afe11aafcd34a08ed2673c1081cc3f537492772",
+    "checked": "induced Zariski topology, strict cone-prime inequality, subspace Noetherian transfer, reducible/empty cases, representative orientation",
+    "remaining": "kernel elaboration of coordinate-unit simplification; amended equality uses R1.projPt_eq_iff and homogeneous rescaling, as already used in the existing worker algebra."
+  }
+}
