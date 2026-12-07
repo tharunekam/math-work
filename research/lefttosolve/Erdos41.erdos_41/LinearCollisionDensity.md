@@ -80,6 +80,21 @@ $
 $
 For general rows the upper comparison does not follow by this argument, since padding can introduce sites outside the primitive support. The Fourier equivalence above only needs the lower comparison.
 
-The finite checker `node verify_linear_collision_density.js` compares proper disjoint supports with cancellation of all triple collisions, tests the ordinary B₃ condition on every subset of three example rows, and checks every prefix of every maximum-deletion selection. For each example the ordered sixth moment, trivial-multiset formula, and support lower bound are checked on every prefix. A separate hypergraph with two high vertices has 20 projected indicators but only ten distinct projections. Exhausting all 4,096 selections verifies the covariance count with those multiplicities retained. These checks exercise the finite encodings used in the proof.
+## Removing the contribution of padded pair collisions
+
+For every finite row the primitive support count has a two-sided spectral comparison. Let $E_2=\int_0^1 |F_n(t)|^4\,dt$, $T_2=2n^2-n$, and $G_3=\int_0^1 F_n(t)^2\overline{F_n(2t)}\,dt$. Write $P_4$ for the number of unordered equalities between two distinct unordered pairs with four distinct sites, and $P_3$ for those with a repeated site. Pair-sum collisions are disjoint, so $P_3$ counts three-term progressions with distinct sites, once per progression. Directly $E_2-T_2=8P_4+4P_3$ and $G_3=n+2P_3$.
+
+Write $W_3$ for the number of **ordered** nontrivial triple-sum equalities whose two sides have no site in common. A nontrivial equality with a common site has exactly one common entry counted with multiplicity. Cancelling it gives a unique pair-sum collision and its padding site. A four-site pair collision has $72(n-4)+4\cdot36=72(n-2)$ ordered padded presentations. A three-site pair collision has $36(n-3)+12+2\cdot18=36n-60$. Indeed, padding its doubled site makes one triple constant; padding either of its other two sites gives two triples with a repetition. Therefore, writing the formula in integers even for the empty prefix,
+$
+ W_3=E_3-T_3-9(n-2)(E_2-T_2)-6(G_3-n).
+$
+
+Define the corrected quantity $J(n)=(E_2-T_2)+W_3$. It counts all ordered presentations of disjoint nontrivial relations at exactly their primitive lengths, two or three. Cancelling to a one-term relation is impossible on distinct sites. Each support contributes at least two orientations and at most $6^6$ signed assignments times $36$ choices of orders. For **every row and prefix** this gives
+$
+ 2e(n)\le J(n)\le36\cdot6^6 e(n).
+$
+This is a pointwise equivalence even for rows with arbitrarily many pair-sum collisions. The uncorrected excess has a further consequence. If $E_3(n)-T_3(n)=O(n)$ across the prefixes of one infinite row, then $P_3(n)+P_4(n)=O(1)$ by the padded-presentation formula. These are increasing integer counts, so the entire row has only finitely many pair-sum collisions. Removing their finitely many sites leaves a Sidon row. Conversely, finitely many pair collisions and $W_3(n)=O(n)$ imply $E_3(n)-T_3(n)=O(n)$.
+
+The finite checker `node verify_linear_collision_density.js` compares proper disjoint supports with cancellation of all triple collisions, tests the ordinary B₃ condition on every subset of three example rows, and checks every prefix of every maximum-deletion selection. For each example the ordered sixth moment, trivial-multiset formula, support lower bound, and corrected fourth/sixth-moment identity are checked on every prefix. A further exhaustive test checks the padded-presentation coefficients on every subset of a small integer interval. A separate hypergraph with two high vertices has 20 projected indicators but only ten distinct projections. Exhausting all 4,096 selections verifies the covariance count with those multiplicities retained. These checks exercise the finite encodings used in the proof.
 
 The remaining unrestricted question is whether a bounded-cubic row with $e(n)=O(n)$ exists. The extraction and the equivalence here are mathematical proofs. A complete Lean formalization of the probabilistic extraction remains outstanding.
