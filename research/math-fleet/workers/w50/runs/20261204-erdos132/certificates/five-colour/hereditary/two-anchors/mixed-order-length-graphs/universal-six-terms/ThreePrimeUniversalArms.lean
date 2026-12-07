@@ -38,6 +38,59 @@ private theorem locate_other (x : K) (three : (3:K)=0) (fifth : x^4+x^3+x^2+x+1=
       _ = value x (residueLog i.val) := actual_subtract_from_one x three i
       _ = _ := (actual_powers x three fifth _ bd).symm
 
+/-- A mirror comparison or a vanishing difference for each of the two old rays. -/
+def mirrorArm (u v : K) : Prop :=
+  ∃ q : K, (u*q=1 ∨ 1-q=u) ∧ (v*q=1 ∨ 1-q=v)
+
+theorem mirror_arm_equation (u v : K) (uv : u≠v) (h : mirrorArm u v) :
+    u*v=u-1 ∨ u*v=v-1 := by
+  obtain ⟨q,left,right⟩ := h
+  rcases left with um | uz <;> rcases right with vm | vz
+  · have q0 : q≠0 := by intro e; simpa [e] using um
+    exact False.elim (uv (mul_right_cancel₀ q0 (um.trans vm.symm)))
+  · left
+    linear_combination -u*vz-um
+  · right
+    linear_combination -v*uz-vm
+  · exact False.elim (uv (uz.symm.trans vz))
+
+private theorem no_three_product_equations (f5 : (5:K)≠0) (f7 : (7:K)≠0)
+    (r s : K) (r0 : r≠0) (s0 : s≠0) (r1 : r≠1) (s1 : s≠1) (rs : r≠s)
+    (one : r*s=r-1 ∨ r*s=s-1)
+    (two : (1/r)*(s/r)=1/r-1 ∨ (1/r)*(s/r)=s/r-1)
+    (threeArms : (1/s)*(r/s)=1/s-1 ∨ (1/s)*(r/s)=r/s-1) : False := by
+  have forms (a b : K) (a0 : a≠0)
+      (h : (1/a)*(b/a)=1/a-1 ∨ (1/a)*(b/a)=b/a-1) :
+      b=a-a^2 ∨ b*(a-1)=a^2 := by
+    rcases h with e | e
+    · left
+      field_simp [a0] at e
+      first | linear_combination e | linear_combination -e
+    · right
+      field_simp [a0] at e
+      first | linear_combination e | linear_combination -e
+  have two' := forms r s r0 two
+  have third' := forms s r s0 threeArms
+  rcases one with last|last
+  · exact ThreePrimeMirror.no_three_mirrors f5 f7 r s r0 r1 rs.symm last two' third'
+  · exact ThreePrimeMirror.no_three_mirrors f5 f7 s r s0 s1 rs (by simpa only [mul_comm] using last) third' two'
+
+
+private theorem rebased_distinct (a b : K) (a0 : a≠0) (b1 : b≠1) : 1/a≠b/a := by
+  intro equal
+  apply b1
+  have h := congrArg (fun v : K => v*a) equal
+  simpa only [div_mul_cancel₀ _ a0] using h.symm
+
+/-- This branch does not require a primitive fifth root in the field. -/
+theorem no_three_mirror_arms (f5 : (5:K)≠0) (f7 : (7:K)≠0)
+    (r s : K) (r0 : r≠0) (s0 : s≠0) (r1 : r≠1) (s1 : s≠1) (rs : r≠s)
+    (one : mirrorArm r s) (two : mirrorArm (1/r) (s/r)) (third : mirrorArm (1/s) (r/s)) :
+    False := no_three_product_equations f5 f7 r s r0 s0 r1 s1 rs
+      (mirror_arm_equation _ _ rs one)
+      (mirror_arm_equation _ _ (rebased_distinct r s r0 s1) two)
+      (mirror_arm_equation _ _ (rebased_distinct s r s0 r1) third)
+
 /-- A raw contact either gives a pure mirror constraint on the old rays or
 locates both old residues in the same explicit subgroup of order 80. -/
 private theorem dichotomy (x : K) (three : (3:K)=0) (fifth : x^4+x^3+x^2+x+1=0)
@@ -54,14 +107,7 @@ private theorem dichotomy (x : K) (three : (3:K)=0) (fifth : x^4+x^3+x^2+x+1=0)
     · exact .inl hm
     · exact False.elim (loc ⟨⟨Q,(exceptional_bounds mem).2⟩,hq⟩)
     · exact .inr h0
-  rcases shrink u hu with um | uz <;> rcases shrink v hv with vm | vz
-  · have q0 : q≠0 := by intro e; simpa [e] using um
-    exact False.elim (uv (mul_right_cancel₀ q0 (um.trans vm.symm)))
-  · left
-    linear_combination -u*vz-um
-  · right
-    linear_combination -v*uz-vm
-  · exact False.elim (uv (uz.symm.trans vz))
+  exact mirror_arm_equation u v uv ⟨q,shrink u hu,shrink v hv⟩
 
 /-- Three distinct nonzero old ray residues never support all three
 continuations. No subgroup membership or algebraicity of r,s is assumed.
@@ -91,37 +137,20 @@ theorem no_three_raw_arms (x : K) (three : (3:K)=0) (fifth : x^4+x^3+x^2+x+1=0)
     have aeq : 1/(1/a)=a := by field_simp
     have beq : (b/a)/(1/a)=b := by field_simp [a0]
     exact ⟨aeq ▸ aa,beq ▸ bb⟩
-  have distinct (a b : K) (a0 : a≠0) (b1 : b≠1) : 1/a≠b/a := by
-    intro equal
-    apply b1
-    have h := congrArg (fun v : K => v*a) equal
-    simpa only [div_mul_cancel₀ _ a0] using h.symm
   have get := dichotomy x three fifth different
   have one := (get r s rs first).resolve_right (fun loc => obstruction loc.1 loc.2)
-  have two := (get (1/r) (s/r) (distinct r s r0 s1) second).resolve_right (fun loc => by
+  have two := (get (1/r) (s/r) (rebased_distinct r s r0 s1) second).resolve_right (fun loc => by
     obtain ⟨lr,ls⟩ := recover r s r0 loc.1 loc.2
     exact obstruction lr ls)
-  have threeArms := (get (1/s) (r/s) (distinct s r s0 r1) third).resolve_right (fun loc => by
+  have threeArms := (get (1/s) (r/s) (rebased_distinct s r s0 r1) third).resolve_right (fun loc => by
     obtain ⟨ls,lr⟩ := recover s r s0 loc.1 loc.2
     exact obstruction lr ls)
-  have forms (a b : K) (a0 : a≠0)
-      (h : (1/a)*(b/a)=1/a-1 ∨ (1/a)*(b/a)=b/a-1) :
-      b=a-a^2 ∨ b*(a-1)=a^2 := by
-    rcases h with e | e
-    · left
-      field_simp [a0] at e
-      first | linear_combination e | linear_combination -e
-    · right
-      field_simp [a0] at e
-      first | linear_combination e | linear_combination -e
-  have two' := forms r s r0 two
-  have third' := forms s r s0 threeArms
   have f5 : (5:K)≠0 := by intro h; apply (one_ne_zero : (1:K)≠0); linear_combination 2*three-h
   have f7 : (7:K)≠0 := by intro h; apply (one_ne_zero : (1:K)≠0); linear_combination h-2*three
-  rcases one with last|last
-  · exact ThreePrimeMirror.no_three_mirrors f5 f7 r s r0 r1 rs.symm last two' third'
-  · exact ThreePrimeMirror.no_three_mirrors f5 f7 s r s0 s1 rs (by simpa only [mul_comm] using last) third' two'
+  exact no_three_product_equations f5 f7 r s r0 s0 r1 s1 rs one two threeArms
 
 end Erdos132.ThreePrimeBalance
 
 #print axioms Erdos132.ThreePrimeBalance.no_three_raw_arms
+
+#print axioms Erdos132.ThreePrimeBalance.no_three_mirror_arms
