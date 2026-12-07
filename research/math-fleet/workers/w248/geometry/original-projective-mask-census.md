@@ -1,0 +1,7 @@
+# Original terminal heights certified by universal projective translation masks
+
+For each n=1025,…,1200 we searched every finite input slope modulo every prime factor p≥5 for the [universal projective mask criterion](projective-translation-masks.md). The search takes only the complete original signed terminal coordinates. It verifies right-translation matching certificates at 133 of the 176 levels, including 61 of the 88 odd levels. The 43 other levels receive no conclusion from this particular test. The [table](original-projective-mask-census.json) records each chosen slope, allowed output directions, minimum tested output count and signed terminal population.
+
+At n=1189 the eight signed terminal matrices send [9:1] modulo 29 into {0,14,18}. Every finite source slope over either prime factor 29 or 41 has at least three outputs, so the two-line theorem does not already give this certificate. The three projective outputs have unordered determinant-product character +1 while χ₂₉(2)=−1. Thus one original right-translation step matches the entire terminal sphere injectively into its physical predecessor. A direct independent scan of all 12,180 elements of PSL₂(F₂₉) verifies every pulled-back residue-cycle matching. The certificate applies equally to any signed subset of the full corresponding three-line pencil at any multiple of 29.
+
+    node geometry/verify-original-projective-mask-census.mjs
