@@ -20,7 +20,10 @@ def Flag {j p : ℕ} (v w : Fin (j+1) → BarySimplex p) : Prop :=
 theorem zero {p : ℕ} (v : Fin 1 → BarySimplex p) : Flag v v := by
   refine ⟨fun i => {i}, fun i => Finset.singleton_nonempty i, ?_, ?_⟩
   · intro i k
-    obtain rfl : i = k := Subsingleton.elim _ _
+    obtain rfl : i = k := Fin.ext (by
+      have hi := i.isLt
+      have hk := k.isLt
+      omega)
     exact Or.inl (fun _ h => h)
   · intro i
     exact (faceCenter_singleton v i).symm
@@ -41,7 +44,8 @@ theorem cons {j p : ℕ} (v : Fin (j+2) → BarySimplex p) (i : Fin (j+2))
     · exact Or.inr (Finset.subset_univ _)
     · refine Fin.cases ?_ (fun b' => ?_) b
       · exact Or.inl (Finset.subset_univ _)
-      · exact (cmp a' b').imp (Finset.image_mono e) (Finset.image_mono e)
+      · change (F a').image e ⊆ (F b').image e ∨ (F b').image e ⊆ (F a').image e
+        exact (cmp a' b').imp (fun h => Finset.image_mono e h) (fun h => Finset.image_mono e h)
   · intro a
     refine Fin.cases ?_ (fun b => ?_) a
     · exact center_eq_full v

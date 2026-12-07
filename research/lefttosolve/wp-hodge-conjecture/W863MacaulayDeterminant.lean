@@ -26,7 +26,7 @@ theorem eval_entry {n k D : ℕ} {P : Set (Poly n)} (u : Parameters n k)
     (a : Column P k D) (r : DegreeIndex n D) :
     MvPolynomial.eval u (entry a r) = MvPolynomial.coeff r.val (columnValue u a) := by
   cases a with
-  | equation g m hg dg dm hgd hmd hs => exact MvPolynomial.eval_C _ _
+  | equation g m hg dg dm hgd hmd hs => exact MvPolynomial.eval_C (f := u) _
   | plane j m dm hmd hs =>
     change MvPolynomial.eval u (∑ i : Fin (n + 1),
       MvPolynomial.X (j, i) * MvPolynomial.C (MvPolynomial.coeff r.val (m * MvPolynomial.X i))) =

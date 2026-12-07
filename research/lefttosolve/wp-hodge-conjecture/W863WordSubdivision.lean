@@ -87,15 +87,15 @@ private theorem delta_single {V : Type*} {j : ℕ} (i : Fin (j + 2)) (v : Word (
 theorem boundary_single {V : Type*} {j : ℕ} (v : Word (j + 1) V) (a : ℚ) :
     boundary j (Finsupp.single v a) =
       ∑ i : Fin (j + 2), (-1 : ℤ) ^ i.val • Finsupp.single (drop v i) a := by
-  let ev : (Words (j + 1) V →ₗ[ℚ] Words j V) →+ Words j V :=
-    { toFun := fun g => g (Finsupp.single v a)
+  let ev : ((wordObject V) _⦋j + 1⦌ ⟶ (wordObject V) _⦋j⦌) →+ Words j V :=
+    { toFun := fun g => g.hom (Finsupp.single v a)
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  change ev (AlgebraicTopology.AlternatingFaceMapComplex.objD (wordObject V) j).hom = _
-  rw [AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum, map_sum]
+  change ev (AlgebraicTopology.AlternatingFaceMapComplex.objD (wordObject V) j) = _
+  rw [AlgebraicTopology.AlternatingFaceMapComplex.objD, map_sum]
   apply Finset.sum_congr rfl
   intro i _
-  rw [ModuleCat.hom_zsmul, map_zsmul]
+  rw [map_zsmul]
   exact congrArg (fun c : Words j V => (-1 : ℤ) ^ i.val • c) (delta_single i v a)
 
 noncomputable def augmentation {V : Type*} : Words 0 V →ₗ[ℚ] ℚ :=

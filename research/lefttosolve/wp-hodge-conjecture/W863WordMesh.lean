@@ -31,7 +31,7 @@ noncomputable def bounded (j p : ℕ) (D : ℝ) : Submodule ℚ (Words j (BarySi
 
 theorem mem_bounded {j p : ℕ} (D : ℝ) (c : Words j (BarySimplex p)) :
     c ∈ bounded j p D ↔ ∀ w ∈ c.support, Diameter D w := by
-  change ((↑c.support : Set _) ⊆ {w | Diameter D w}) ↔ _
+  change ((↑c.support : Set (Word j (BarySimplex p))) ⊆ {w | Diameter D w}) ↔ _
   exact ⟨fun h _ hw => h hw, fun h w hw => h w hw⟩
 
 theorem one_step {j p : ℕ} (D : ℝ) (hD : 0 ≤ D) :
@@ -57,7 +57,7 @@ theorem mix_mem_hull {p j : ℕ} (w : Word j (BarySimplex p)) (u : BarySimplex j
     (W863AffineWords.mix w u).val ∈
       convexHull ℝ ((fun i => (w i).val) '' ((Finset.univ : Finset (Fin (j+1))) : Set _)) := by
   change (∑ i, u.val i • (w i).val) ∈ _
-  exact (convex_convexHull ℝ _).sum_mem (fun i _ => u.zero_le i) u.property.2
+  exact (convex_convexHull ℝ _).sum_mem (fun i _ => u.property.1 i) u.property.2
     (fun i _ => subset_convexHull ℝ _ ⟨i, Finset.mem_univ _, rfl⟩)
 
 theorem mix_diameter {p j : ℕ} (w : Word j (BarySimplex p)) {D : ℝ} (hw : Diameter D w)

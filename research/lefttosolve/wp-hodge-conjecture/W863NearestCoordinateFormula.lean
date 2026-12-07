@@ -56,7 +56,7 @@ theorem minimum_presented (P : Finset (MvPolynomial (Index n) ℝ))
   unfold minimum
   apply forall_congr'
   intro z
-  simp only [eval_squared, extend, c, Function.comp_apply, eval_rename, eval_X, Sum.elim_inr,
+  simp only [eval_squared, extend, c, eval_rename, eval_X, Sum.elim_inr,
     Function.comp_def, Sum.elim_inl]
 
 theorem feasible_presented (P : Finset (MvPolynomial (Index n) ℝ))

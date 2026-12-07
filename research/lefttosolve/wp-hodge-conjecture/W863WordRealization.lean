@@ -26,7 +26,7 @@ theorem mix_vertex {j n : ℕ} (v : Word j (BarySimplex n)) (a : Fin (j+1)) :
   apply Subtype.ext
   funext i
   rw [mix_val_apply]
-  change (∑ b, Pi.single a (1 : ℝ) b * (v b).val i) = (v a).val i
+  change (∑ b, (Pi.single a 1 : Fin (j+1) → ℝ) b * (v b).val i) = (v a).val i
   simp [Pi.single_apply, ite_mul]
 
 noncomputable def original (j : ℕ) : Words j (BarySimplex j) :=
@@ -80,7 +80,7 @@ theorem realize_boundary {n : ℕ} (s : Simplex n E) (j : ℕ) (c : Words (j+1) 
     rw [realize_single, boundary_unit, boundary_single, map_sum]
     apply Finset.sum_congr rfl
     intro i _
-    rw [map_zsmul, realize_single, evaluate_face]
+    rw [map_zsmul, realize_single, evaluate_face, W863WordSubdivision.drop]
   exact DFunLike.congr_fun h c
 
 /-- Use the same chain in the model simplex on every singular generator. -/

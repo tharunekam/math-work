@@ -80,7 +80,9 @@ theorem smooth_simplex {p q : ℕ} (R : E → E) (hR : ContDiff ℝ ∞ R) (s b 
     exact ((contDiff_infty.mp hR) r).comp (((hg r).comp (sv r)).add
       ((st r).smul (((hh r).comp (sv r)).sub ((hg r).comp (sv r)))))
   · intro t
-    change R (blend (τ (affine t)) (g (pv (affine t))) (h (pv (affine t)))) = _
+    change R (blend (τ (affine t)) (g (pv (affine t))) (h (pv (affine t)))) =
+      R (blend ((_root_.stdSimplex.map time t).val 1)
+        (s (_root_.stdSimplex.map v t)) (b (_root_.stdSimplex.map v t)))
     rw [ev, et, eg, eh]
 
 /-- A single radius protects every interpolating prism at every dimension. -/
@@ -101,6 +103,6 @@ theorem stays_in {p q : ℕ} {X : Set E} {δ : ℝ} (R : E → E) (hR : Continuo
   intro t
   let z := _root_.stdSimplex.map v t
   let a := _root_.stdSimplex.map time t
-  exact tube (s z) (inside z) (b z) (close z) (a.val 1) ⟨a.zero_le 1, a.le_one 1⟩
+  exact tube (s z) (inside z) (b z) (close z) (a.val 1) ⟨a.property.1 1, _root_.stdSimplex.le_one a 1⟩
 
 end W863PrismCoordinates

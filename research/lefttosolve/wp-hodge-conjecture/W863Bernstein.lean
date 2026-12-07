@@ -117,7 +117,8 @@ theorem value_face {j m : ℕ} (hm : 0 < m) (i : Fin (j+2))
   · intro w _
     have weightEq : weight (_root_.stdSimplex.map i.succAbove x) (lift w) = weight x w :=
       Finset.prod_congr rfl (fun r _ => at_retained i x (w r))
-    rw [weightEq, node_map]
+    rw [weightEq]
+    exact congrArg (fun z => weight x w • f z) (node_map hm i.succAbove w)
 
 theorem approxSimplex_face {j m : ℕ} (hm : 0 < m) (i : Fin (j+2)) (s : Simplex (j+1) E) :
     simplexFace (approxSimplex hm s) i = approxSimplex hm (simplexFace s i) := by

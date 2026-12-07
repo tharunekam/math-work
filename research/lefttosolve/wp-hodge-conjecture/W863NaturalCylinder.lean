@@ -49,23 +49,32 @@ theorem evaluate_map (A : Transform E) (R : E → E) (hR : Continuous R) {q p : 
       (evaluate A R hR s time).comp (vertexMap v) := by
   apply ContinuousMap.ext
   intro y
-  change evaluate _ _ _ _ _ y = evaluate _ _ _ _ _ (_root_.stdSimplex.map v y)
+  change evaluate A R hR (s.comp (vertexMap v)) (time ∘ v) y =
+    evaluate A R hR s time (_root_.stdSimplex.map v y)
   rw [evaluate_apply, evaluate_apply, ← A.map_obj, _root_.stdSimplex.map_comp_apply]
 
 /-- The time coordinate of the cylinder comes from the second simplicial factor. -/
 noncomputable def cylinder (A : Transform E) (R : E → E) (hR : Continuous R) :
     singularSet E ⊗ Δ[1] ⟶ singularSet E where
   app q := ↾fun st => (simplexEquiv q.unop.len E).symm
-    (evaluate A R hR (simplexEquiv _ E st.1) (fun k => st.2 k))
+    (evaluate A R hR (simplexEquiv _ E st.1) (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom k))
   naturality U V θ := by
-    ext st : 1
+    apply ConcreteCategory.hom_ext
+    intro st
     apply (simplexEquiv V.unop.len E).injective
     change simplexEquiv _ E ((simplexEquiv _ E).symm (evaluate A R hR
-      (simplexEquiv _ E ((singularSet E).map θ st.1)) (fun k => st.2 (θ.unop k)))) =
+      (simplexEquiv _ E ((singularSet E).map θ st.1)) (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom (θ.unop.toOrderHom k)))) =
       simplexEquiv _ E ((singularSet E).map θ ((simplexEquiv _ E).symm
-        (evaluate A R hR (simplexEquiv _ E st.1) (fun k => st.2 k))))
+        (evaluate A R hR (simplexEquiv _ E st.1) (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom k))))
     rw [Equiv.apply_symm_apply, simplexEquiv_map, simplexEquiv_map, Equiv.apply_symm_apply]
-    exact evaluate_map A R hR _ θ.unop _
+    exact evaluate_map A R hR (simplexEquiv U.unop.len E st.1)
+      θ.unop.toOrderHom (SSet.stdSimplex.objEquiv st.2).toOrderHom
+
+private theorem cylinder_apply (A : Transform E) (R : E → E) (hR : Continuous R)
+    {p : ℕ} (x : SingularSimplex p E) (τ : Δ[1] _⦋p⦌) :
+    simplexEquiv p E ((cylinder A R hR).app (op ⦋p⦌) (x, τ)) =
+      evaluate A R hR (simplexEquiv p E x) (fun k => τ k) :=
+  (simplexEquiv p E).apply_symm_apply _
 
 noncomputable def homotopy (A : Transform E) (R : E → E) (hR : Continuous R) :
     SSet.Homotopy (SSet.ι₀ ≫ cylinder A R hR) (SSet.ι₁ ≫ cylinder A R hR) where
@@ -73,7 +82,10 @@ noncomputable def homotopy (A : Transform E) (R : E → E) (hR : Continuous R) :
   h₀ := rfl
   h₁ := rfl
   rel := by
-    ext q x : 2
+    apply NatTrans.ext
+    funext q
+    apply ConcreteCategory.hom_ext
+    intro x
     exact False.elim x.1.2
 
 noncomputable def spatial {p : ℕ} (i : Fin (p+1)) : Fin (p+2) → Fin (p+1) :=
@@ -88,10 +100,10 @@ theorem piece_eq (A : Transform E) (R : E → E) (hR : Continuous R)
     W863PrismTransport.piece (homotopy A R hR) i s =
       simplex R hR s (A.obj s) (spatial i) (temporal i) := by
   let α := (SSet.prodStdSimplex.nonDegenerateEquiv₁.{0} i).val.1
-  change simplexEquiv _ E ((simplexEquiv _ E).symm (evaluate A R hR
-    (simplexEquiv _ E ((SSet.yonedaEquiv.symm ((simplexEquiv p E).symm s)).app _ α))
-    (temporal i))) = _
-  rw [Equiv.apply_symm_apply, ← SSet.stdSimplex.map_objEquiv_op_apply, simplexEquiv_map,
+  let τ := (SSet.prodStdSimplex.nonDegenerateEquiv₁.{0} i).val.2
+  change simplexEquiv (p+1) E ((cylinder A R hR).app _
+    ((SSet.yonedaEquiv.symm ((simplexEquiv p E).symm s)).app _ α, τ)) = _
+  rw [cylinder_apply, ← SSet.stdSimplex.map_objEquiv_op_apply, simplexEquiv_map,
     Equiv.apply_symm_apply]
   exact evaluate_pulled A R hR s (spatial i) (temporal i)
 
@@ -104,10 +116,16 @@ private theorem constant_mass {q : ℕ} (a : Fin 2) (y : BarySimplex q) :
 theorem zero_simplex (A : Transform E) (R : C(E,E)) {p : ℕ} (s : Simplex p E) :
     simplexEquiv _ E ((SSet.ι₀ ≫ cylinder A R R.continuous).app _
       ((simplexEquiv p E).symm s)) = R.comp s := by
-  change simplexEquiv _ E ((simplexEquiv _ E).symm
-    (evaluate A R R.continuous (simplexEquiv _ E ((simplexEquiv p E).symm s))
-      (fun _ => (0 : Fin 2)))) = _
-  rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  let x := (simplexEquiv p E).symm s
+  let st := (SSet.ι₀ (X := singularSet E)).app (op ⦋p⦌) x
+  change simplexEquiv p E ((cylinder A R R.continuous).app _ (st.1, st.2)) = _
+  have fst : st.1 = x := SSet.ι₀_app_fst x
+  have timeEq : (fun k : Fin (p+1) => st.2 k) = fun _ => (0 : Fin 2) :=
+    funext (SSet.ι₀_app_snd_apply x)
+  rw [cylinder_apply, fst, timeEq]
+  change evaluate A R R.continuous (simplexEquiv p E ((simplexEquiv p E).symm s))
+    (fun _ => (0 : Fin 2)) = _
+  rw [Equiv.apply_symm_apply]
   apply ContinuousMap.ext
   intro t
   rw [evaluate_apply, constant_mass]
@@ -117,10 +135,16 @@ theorem zero_simplex (A : Transform E) (R : C(E,E)) {p : ℕ} (s : Simplex p E) 
 theorem one_simplex (A : Transform E) (R : C(E,E)) {p : ℕ} (s : Simplex p E) :
     simplexEquiv _ E ((SSet.ι₁ ≫ cylinder A R R.continuous).app _
       ((simplexEquiv p E).symm s)) = R.comp (A.obj s) := by
-  change simplexEquiv _ E ((simplexEquiv _ E).symm
-    (evaluate A R R.continuous (simplexEquiv _ E ((simplexEquiv p E).symm s))
-      (fun _ => (1 : Fin 2)))) = _
-  rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  let x := (simplexEquiv p E).symm s
+  let st := (SSet.ι₁ (X := singularSet E)).app (op ⦋p⦌) x
+  change simplexEquiv p E ((cylinder A R R.continuous).app _ (st.1, st.2)) = _
+  have fst : st.1 = x := SSet.ι₁_app_fst x
+  have timeEq : (fun k : Fin (p+1) => st.2 k) = fun _ => (1 : Fin 2) :=
+    funext (SSet.ι₁_app_snd_apply x)
+  rw [cylinder_apply, fst, timeEq]
+  change evaluate A R R.continuous (simplexEquiv p E ((simplexEquiv p E).symm s))
+    (fun _ => (1 : Fin 2)) = _
+  rw [Equiv.apply_symm_apply]
   apply ContinuousMap.ext
   intro t
   rw [evaluate_apply, constant_mass]

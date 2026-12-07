@@ -31,6 +31,7 @@ theorem affine_map {p q : ℕ} (a : Fin (p+1) → E) (v : Fin (q+1) → Fin (p+1
 noncomputable def labels {j : ℕ} (Q : E → ι) (s : Simplex j E) (i : Fin (j+1)) : ι :=
   Q (s (_root_.stdSimplex.vertex i))
 
+omit [NormedSpace ℝ E] in
 theorem labels_map {p q : ℕ} (Q : E → ι) (v : Fin (q+1) → Fin (p+1)) (s : Simplex p E) :
     labels Q (s.comp (vertexMap v)) = labels Q s ∘ v := by
   funext i
@@ -39,14 +40,16 @@ theorem labels_map {p q : ℕ} (Q : E → ι) (v : Fin (q+1) → Fin (p+1)) (s :
 
 noncomputable def transform (c : ι → E) (Q : E → ι) : W863NaturalCylinder.Transform E where
   obj s := affineSimplex (c ∘ labels Q s)
-  map_obj v s := by rw [affine_map, labels_map]
+  map_obj v s := by
+    rw [affine_map, labels_map, Function.comp_assoc]
 
 theorem close {j : ℕ} (c : ι → E) (Q : E → ι) {X : Set E} {δ : ℝ}
     (near : ∀ x ∈ X, dist (c (Q x)) x < δ / 2)
     (s : Simplex j E) (inside : ∀ x, s x ∈ X)
     (small : ∀ x y, dist (s x) (s y) < δ / 2) (x : BarySimplex j) :
     dist ((transform c Q).obj s x) (s x) < δ := by
-  apply dist_barycenter_lt
+  change dist (barycenter (c ∘ labels Q s) x) (s x) < δ
+  refine dist_barycenter_lt (c ∘ labels Q s) x (s x) ?_
   intro i _
   let v : BarySimplex j := _root_.stdSimplex.vertex i
   calc

@@ -12,6 +12,7 @@ open W863NaturalCylinder W863VertexRounding
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : Set E} {j : ℕ}
 
+omit [NormedSpace ℝ E] in
 theorem cycle_of_boundary_sub {c a : Chain j E} (hz : IsCycle c) (P : Chain (j+1) E)
     (hp : boundary j P = c - a) : IsCycle a := by
   have origin := (W863SupportClasses.mem_cycles c).mpr hz

@@ -34,7 +34,8 @@ theorem continuous_mix {j n : ℕ} (v : Fin (j+1) → BarySimplex n) : Continuou
   intro i
   change Continuous (fun u : BarySimplex j => (mix v u).val i)
   simp only [mix_val_apply]
-  fun_prop
+  exact continuous_finsetSum (Finset.univ : Finset (Fin (j+1))) fun a _ =>
+    ((continuous_apply a).comp continuous_subtype_val).mul continuous_const
 
 /-- Reindexing the source replaces the vertex list by its precomposition. -/
 theorem mix_pre {j l n : ℕ} (v : Fin (l+1) → BarySimplex n)
@@ -70,7 +71,7 @@ theorem mix_vertices {j : ℕ} (u : BarySimplex j) :
   apply Subtype.ext
   funext i
   rw [mix_val_apply]
-  change (∑ a, u.val a * Pi.single a (1 : ℝ) i) = u.val i
+  change (∑ a, u.val a * (Pi.single a 1 : Fin (j+1) → ℝ) i) = u.val i
   simp [Pi.single_apply, mul_ite]
 
 noncomputable def mean {j n : ℕ} (v : Fin (j+1) → BarySimplex n) : BarySimplex n :=

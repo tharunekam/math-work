@@ -40,7 +40,10 @@ private theorem incl_index {p q : ℕ} (u : SingularSimplex p E ⟶ SingularSimp
     (s : SingularSimplex p E) :
     (singularSet E).ιChainComplex (R := coefficients) s ≫ (sigmaConst.obj coefficients).map u =
       (singularSet E).ιChainComplex (R := coefficients) (u s) := by
-  change Sigma.ι _ s ≫ Sigma.map' u (fun _ => 𝟙 coefficients) = Sigma.ι _ (u s)
+  change Sigma.ι (fun _ : SingularSimplex p E => coefficients) s ≫
+    Sigma.map' (f := fun _ : SingularSimplex p E => coefficients)
+      (g := fun _ : SingularSimplex q E => coefficients) u (fun _ => 𝟙 coefficients) =
+    Sigma.ι (fun _ : SingularSimplex q E => coefficients) (u s)
   rw [Sigma.ι_comp_map', Category.id_comp]
 
 theorem endpoint_single (f : singularSet E ⟶ singularSet E) {j : ℕ} (s : Simplex j E) (a : ℚ) :
@@ -52,7 +55,22 @@ theorem endpoint_single (f : singularSet E ⟶ singularSet E) {j : ℕ} (s : Sim
     change _ ≫ (((degreeIso j E).inv ≫ (SSet.chainComplexMap f coefficients).f j) ≫
       (degreeIso j E).hom) = _
     rw [← Category.assoc, ← Category.assoc, incl_inv, SSet.ι_chainComplexMap_f, ι_degreeIso]
-  simpa only [Equiv.symm_apply_apply] using ConcreteCategory.congr_hom h a
+  rw [Equiv.symm_apply_apply]
+  have value := congrArg (fun u : coefficients ⟶ ModuleCat.of ℚ (Chain j E) => u.hom a) h
+  simpa only [ModuleCat.hom_comp, LinearMap.comp_apply, registeredι, ModuleCat.hom_ofHom,
+    Finsupp.lsingle_apply, endpoint] using value
+
+private theorem signed_comp {A B C D : ModuleCat.{0} ℚ} {I : Type} [Fintype I]
+    (l : A ⟶ B) (m : I → (B ⟶ C)) (r : C ⟶ D) (w : I → ℤ) :
+    (l ≫ (-∑ i, w i • m i)) ≫ r = -∑ i, w i • ((l ≫ m i) ≫ r) := by
+  rw [Preadditive.comp_neg, Preadditive.neg_comp, Preadditive.comp_sum, Preadditive.sum_comp]
+  simp only [Preadditive.comp_zsmul, Preadditive.zsmul_comp]
+
+private theorem signed_apply {A B : ModuleCat.{0} ℚ} {I : Type} [Fintype I]
+    (m : I → (A ⟶ B)) (w : I → ℤ) (a : A) :
+    (-∑ i, w i • m i).hom a = -∑ i, w i • (m i).hom a := by
+  simp only [ModuleCat.hom_neg, LinearMap.neg_apply, ModuleCat.hom_sum, LinearMap.sum_apply,
+    ModuleCat.hom_zsmul, LinearMap.smul_apply]
 
 theorem prism_single (H : SSet.Homotopy f g) {j : ℕ} (s : Simplex j E) (a : ℚ) :
     prism H j (Finsupp.single s a) =
@@ -66,20 +84,23 @@ theorem prism_single (H : SSet.Homotopy f g) {j : ℕ} (s : Simplex j E) (a : �
       -∑ i : Fin (j+1), (-1 : ℤ)^i.val • registeredι (simplexEquiv (j+1) E (h.h i t)) := by
     change _ ≫ (((degreeIso j E).inv ≫ (H.chainComplexMap coefficients).hom j (j+1)) ≫
       (degreeIso (j+1) E).hom) = _
-    rw [← Category.assoc, ← Category.assoc, incl_inv, signed]
-    simp only [Preadditive.comp_neg, Preadditive.neg_comp, Preadditive.comp_sum,
-      Preadditive.sum_comp, Preadditive.comp_zsmul, Preadditive.zsmul_comp, incl_index, ι_degreeIso]
+    rw [← Category.assoc, ← Category.assoc, incl_inv, signed, signed_comp]
+    simp_rw [incl_index, ι_degreeIso]
   change (registeredι (simplexEquiv j E t) ≫ (transported H).hom j (j+1)).hom a = _
-  rw [eqn]
-  simp [piece, h, registeredι, LinearMap.sum_apply]
+  rw [eqn, signed_apply]
+  simp only [piece, h, Equiv.symm_apply_apply, registeredι, ModuleCat.hom_ofHom,
+    Finsupp.lsingle_apply]
 
 theorem boundary_zero (H : SSet.Homotopy f g) (c : Chain 0 E) :
     boundary 0 (prism H 0 c) = endpoint f 0 c - endpoint g 0 c := by
   have comm := (transported H).comm 0
   rw [Homotopy.dNext_zero_chainComplex, zero_add, Homotopy.prevD_chainComplex,
     registeredComplex_d] at comm
-  have eqn : endpoint f 0 c = boundary 0 (prism H 0 c) + endpoint g 0 c :=
-    ConcreteCategory.congr_hom comm c
+  have eqn : endpoint f 0 c = boundary 0 (prism H 0 c) + endpoint g 0 c := by
+    have val := congrArg (fun u : (registeredComplex E).X 0 ⟶ (registeredComplex E).X 0 =>
+        u.hom c) comm
+    simpa only [ModuleCat.hom_add, LinearMap.add_apply, ModuleCat.hom_comp,
+        LinearMap.comp_apply, registeredD, ModuleCat.hom_ofHom, endpoint, prism] using val
   rw [eqn]
   abel
 
@@ -90,8 +111,11 @@ theorem boundary_succ (H : SSet.Homotopy f g) (j : ℕ) (c : Chain (j+1) E) :
   rw [Homotopy.dNext_succ_chainComplex, Homotopy.prevD_chainComplex,
     registeredComplex_d, registeredComplex_d] at comm
   have eqn : endpoint f (j+1) c =
-      prism H j (boundary j c) + boundary (j+1) (prism H (j+1) c) + endpoint g (j+1) c :=
-    ConcreteCategory.congr_hom comm c
+      prism H j (boundary j c) + boundary (j+1) (prism H (j+1) c) + endpoint g (j+1) c := by
+    have val := congrArg (fun u : (registeredComplex E).X (j+1) ⟶
+          (registeredComplex E).X (j+1) => u.hom c) comm
+    simpa only [ModuleCat.hom_add, LinearMap.add_apply, ModuleCat.hom_comp,
+        LinearMap.comp_apply, registeredD, ModuleCat.hom_ofHom, endpoint, prism] using val
   rw [eqn]
   abel
 

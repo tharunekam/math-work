@@ -26,8 +26,11 @@ theorem boundary_square (n : ℕ) :
     HomologicalComplex.d_comp_d, zero_comp]
 
 theorem boundary_boundary (n : ℕ) (c : Chain (n + 2) E) :
-    boundary n (boundary (n + 1) c) = 0 :=
-  ConcreteCategory.congr_hom (boundary_square (E := E) n) c
+    boundary n (boundary (n + 1) c) = 0 := by
+  have h := congrArg (fun f : ModuleCat.of ℚ (Chain (n + 2) E) ⟶
+      ModuleCat.of ℚ (Chain n E) => f.hom c) (boundary_square (E := E) n)
+  simpa only [ModuleCat.hom_comp, registeredD, ModuleCat.hom_ofHom, LinearMap.comp_apply,
+    ModuleCat.hom_zero, LinearMap.zero_apply] using h
 
 theorem isCycle_boundary (n : ℕ) (c : Chain (n + 1) E) : IsCycle (boundary n c) := by
   cases n with
@@ -35,14 +38,14 @@ theorem isCycle_boundary (n : ℕ) (c : Chain (n + 1) E) : IsCycle (boundary n c
   | succ n => exact boundary_boundary n c
 
 /-- The objects and consecutive differentials are the original definitions. -/
-noncomputable def registeredComplex (E : Type) [TopologicalSpace E] :
+noncomputable abbrev registeredComplex (E : Type) [TopologicalSpace E] :
     ChainComplex (ModuleCat.{0} ℚ) ℕ :=
   ChainComplex.of (fun n => ModuleCat.of ℚ (Chain n E)) (fun n => registeredD n E)
     (fun n => boundary_square (E := E) n)
 
 theorem registeredComplex_d (n : ℕ) :
     (registeredComplex E).d (n + 1) n = registeredD n E :=
-  ChainComplex.of_d _ _ n
+  ChainComplex.of_d (fun j => ModuleCat.of ℚ (Chain j E)) (fun j => registeredD j E) n
 
 /-- A genuine isomorphism of chain complexes, not only a family of object isomorphisms. -/
 noncomputable def chainIso (E : Type) [TopologicalSpace E] :

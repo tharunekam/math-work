@@ -83,6 +83,7 @@ theorem map_homotopy (f : V → W) (vCenter : (j : ℕ) → Word j V → V)
       have prev := DFunLike.congr_fun ih (boundary j (Finsupp.single v 1))
       change mapVertices f (j+1) (homotopy vCenter j _) = homotopy wCenter j _ at prev
       rw [prev, map_boundary, mapVertices_single]
+      simp only [Function.comp_apply]
   exact DFunLike.congr_fun (natural j) c
 
 end W863WordHomotopy
