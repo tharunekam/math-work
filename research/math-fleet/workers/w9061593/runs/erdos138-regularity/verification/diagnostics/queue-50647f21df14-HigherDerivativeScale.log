@@ -1,0 +1,41 @@
+HigherDerivativeScale 1 HigherDerivativeScale.lean:24:31: error: Function expected at
+  Nat.lt_two_pow_self
+but this term has type
+  ?m.55 < 2 ^ ?m.55
+
+Note: Expected a function because this term is being applied to the argument
+  k
+HigherDerivativeScale.lean:79:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  256*b - c ≥ -1
+  a ≥ 1
+where
+ a := ↑2 ^ (2 * k + 8)
+ b := ↑2 ^ (2 * k)
+ c := ↑2 ^ (2 * k + 8 + 2)
+HigherDerivativeScale.lean:88:16: error: Function expected at
+  Nat.lt_two_pow_self
+but this term has type
+  ?m.709 < 2 ^ ?m.709
+
+Note: Expected a function because this term is being applied to the argument
+  k
+HigherDerivativeScale.lean:94:51: error: unsolved goals
+k : ℕ
+M p : ℝ
+hM : 1 ≤ M
+hp : M ≤ p
+reserve : (stepGain k)⁻¹ ≤ stepGain k * M ^ stepGain k
+e : ℕ := deltaExponent k
+positive : 0 < derivativeDelta k
+lp : 0 ≤ Real.log (3 / derivativeDelta k)
+half : derivativeDelta k ≤ 1 / 2
+delta : 3 / derivativeDelta k ≤ 2 ^ (e + 2)
+logCap : Real.log (3 / derivativeDelta k) ≤ 2 ^ (2 * k + 10)
+cost : 2 ^ 220 * Real.log (3 / derivativeDelta k) ^ 12 ≤ 2 ^ (24 * k + 340)
+bound : 24 * k + 341 ≤ 3 * 2 ^ (k + 7)
+pc : 2 ^ (24 * k + 341) ≤ 2 ^ (3 * 2 ^ (k + 7))
+⊢ 2 ^ (24 * k + 339) * 2 * 2 = 2 ^ (24 * k + 340 + 1)
+HigherDerivativeScale.lean:109:24: error: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+
