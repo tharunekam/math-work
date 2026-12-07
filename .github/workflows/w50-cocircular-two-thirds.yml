@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/w50-cocircular-two-thirds.yml'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/**'
+concurrency:
+  group: w50-two-thirds-circle-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
