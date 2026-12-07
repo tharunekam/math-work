@@ -4,7 +4,7 @@ import W51SponsorThreeCellClassification
 The initial left row is only prescribed through distance ten and must be
 finitely supported. The three allowed eastern black sites may occur anywhere.
 At every horizon h ≥ 10 the stated total exterior budget is necessary and
-sufficient for a finite alternating prefix; it grows without bound. -/
+sufficient for a finite alternating initialPrefix; it grows without bound. -/
 namespace W51.SponsorThreeCellBudget
 
 open Ruliology.CellularAutomata
@@ -57,9 +57,9 @@ private theorem cut_bound (h : Nat) (L : Nat → Bool) (k : Nat) : pop (cut h L)
 theorem exact_budget (M h : Nat) (ten : 10≤h) :
     Feasible M h ↔ 3*(h/7)+min (h%7) 2+3≤M := by
   constructor
-  · rintro ⟨L,z,_,budget,cost,prefix,run⟩
+  · rintro ⟨L,z,_,budget,cost,initialPrefix,run⟩
     have agree := (prefix_iff L (rowOfNat z) h).mp run
-    have choices := (classify z budget).mp (fun j pos le => (agree j pos (by omega)).symm.trans (prefix j pos le))
+    have choices := (classify z budget).mp (fun j pos le => (agree j pos (by omega)).symm.trans (initialPrefix j pos le))
     have west : ∀ j, 1≤j → j≤h → L j=etherLeft 1 j := by
       rcases choices with rfl|rfl
       · exact fun j pos le => (agree j pos le).trans (west112 j pos)

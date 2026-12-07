@@ -42,9 +42,9 @@ theorem optimal_for_any_cone (y h : Nat) (pass : Pass altCol y h) : minimum h≤
     · rw [ite_eq_right zero]
       change x p=x (p.toNat:Int)
       rw [show (p.toNat:Int)=p by omega]
-  have matches (t : Nat) (inside : t≤h) : evol x t 0=evol canonical t 0 :=
+  have sameTrace (t : Nat) (inside : t≤h) : evol x t 0=evol canonical t 0 :=
     (pass t inside).trans (reconstructed R t).symm
-  have equal := W51.SponsorRightOnly.mask_congr h (W51.FiniteConeReconstruction.recover x canonical h right matches)
+  have equal := W51.SponsorRightOnly.mask_congr h (W51.FiniteConeReconstruction.recover x canonical h right sameTrace)
   have cost := optimal h R
   change minimum h≤wtH (2*h) (mask canonical h) at cost
   rw [←equal,show x=config true y from rfl,reencode,wtH_mod] at cost

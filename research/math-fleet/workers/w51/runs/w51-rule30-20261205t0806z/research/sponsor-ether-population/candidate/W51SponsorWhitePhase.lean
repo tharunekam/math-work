@@ -31,7 +31,10 @@ private theorem full (t : Nat) (p : Int) : evol x t p=gluedRun (etherLeft 3) (ro
 private theorem restart (z : Int → Bool) (t : Nat) (p : Int) : evol (evol z 1) t p=evol z (t+1) p := by
   induction t generalizing p with
   | zero => rfl
-  | succ t ih => simp only [evol,ih]
+  | succ t ih =>
+    change Rule30Jen.rule (evol (evol z 1) t (p-1)) (evol (evol z 1) t p) (evol (evol z 1) t (p+1))=
+      Rule30Jen.rule (evol z (t+1) (p-1)) (evol z (t+1) p) (evol z (t+1) (p+1))
+    rw [ih,ih,ih]
 
 theorem center (t : Nat) : evol row t 0= !altCol t := by
   unfold row
@@ -40,6 +43,8 @@ theorem center (t : Nat) : evol row t 0= !altCol t := by
 theorem west (i : Nat) : row (.negSucc i)=etherLeft 0 (i+1) := by
   unfold row
   rw [full]
+  unfold gluedRun
+  rw [ite_eq_left (Int.negSucc_lt_zero i)]
   change Rule30ZeroBoundary.zrow (etherLeft 3) 1 (i+1)=_
   rw [etherLeft_zbl]
   exact congrFun (etherLeft_period_four 0) _

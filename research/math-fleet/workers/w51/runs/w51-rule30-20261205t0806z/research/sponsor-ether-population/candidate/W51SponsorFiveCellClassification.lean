@@ -14,7 +14,7 @@ open Rule30PeriodTwoWidth13 (wtH)
 theorem gate31 (s : Nat) : u (rowOfNat 31) s=(s%2==1) := by
   have v := (Rule30SidewaysLocks.u_112_and_31 s).2
   change u (rowOfNat 31) s=decide (s%2=1) at v
-  by_cases e : s%2=1 <;> simpa [e] using v
+  rcases Nat.mod_two_eq_zero_or_one s with e|e <;> rw [e] at v ⊢ <;> exact v
 
 theorem gate47 (s : Nat) : u (rowOfNat 47) s=(s%2==1) := by
   cases s with
@@ -25,7 +25,9 @@ theorem gate47 (s : Nat) : u (rowOfNat 47) s=(s%2==1) := by
       (R2_rowOfNat 47 p one).trans (congrArg (fun z => rowOfNat z p) (show GR 47=176 by decide))
     have gate : u (R2 (rowOfNat 47)) s=u (rowOfNat 176) s := drv_congr same _ _
     rw [gate,W51.SponsorThreeCellClassification.gate176]
-    by_cases e : s%2=0 <;> simp [e,show (s+1)%2=1 ↔ s%2=0 by omega]
+    rcases Nat.mod_two_eq_zero_or_one s with e|e
+    · rw [e,show (s+1)%2=1 by omega]; rfl
+    · rw [e,show (s+1)%2=0 by omega]; rfl
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 2000000 in

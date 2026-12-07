@@ -23,13 +23,13 @@ open W51.SponsorMinimumMass (minimum)
 theorem gate112 (s : Nat) : u (rowOfNat 112) s=(s%2==0) := by
   have h := (Rule30SidewaysLocks.u_112_and_31 s).1
   change u (rowOfNat 112) s=decide (s%2=0) at h
-  by_cases even : s%2=0 <;> simpa [even] using h
+  rcases Nat.mod_two_eq_zero_or_one s with e|e <;> rw [e] at h ⊢ <;> exact h
 
 theorem west112 (j : Nat) (pos : 1≤j) : Psi (rowOfNat 112) j=etherLeft 1 j := by
   have equal : (fun s => !u (rowOfNat 112) s)=(fun s : Nat => s%2==1) := by
     funext s
     rw [gate112]
-    by_cases even : s%2=0 <;> simp [even,show s%2=1 ↔ ¬s%2=0 by omega]
+    rcases Nat.mod_two_eq_zero_or_one s with e|e <;> rw [e] <;> rfl
   change Theta _ j=_
   rw [equal,←etherLeft_eq_Theta]
   exact zrow_zero_of_pos _ pos
@@ -71,7 +71,7 @@ theorem five_gates_force_three (R : Nat → Bool)
     (gates : ∀ s : Fin 5, u R s.val=(s.val%2==0)) :
     3≤wtH 10 (enc (fun i => R (i+1)) 10) := by
   let z := enc (fun i => R (i+1)) 10
-  have prefix (p : Nat) (one : 1≤p) (le : p≤10) : rowOfNat z p=R p := by
+  have initialPrefix (p : Nat) (one : 1≤p) (le : p≤10) : rowOfNat z p=R p := by
     obtain ⟨i,rfl⟩ : ∃ i, p=i+1 := ⟨p-1,by omega⟩
     change z.testBit i=R (i+1)
     simp [z,testBit_enc,show i<10 by omega]
@@ -79,7 +79,7 @@ theorem five_gates_force_three (R : Nat → Bool)
   intro s
   change (FR1 (iter GR s.val z)).testBit 0=_
   rw [←u_rowOfNat_eq]
-  exact (drv_prefix_agree altCol _ _ 10 prefix _ _ (by have := s.isLt; omega)).trans (gates s)
+  exact (drv_prefix_agree altCol _ _ 10 initialPrefix _ _ (by have := s.isLt; omega)).trans (gates s)
 
 theorem five_gates_of_ten_west (R : Nat → Bool)
     (west : ∀ j, 1≤j → j≤10 → Psi R j=etherLeft 1 j) :
@@ -88,6 +88,7 @@ theorem five_gates_of_ten_west (R : Nat → Bool)
   have q := zrow_light_cone (L:=Psi R) (L':=etherLeft 1) (2*s.val+1) 1
     (fun j pos hi => west j pos (by have := s.isLt; omega))
   rw [Rule30PeriodTwoSideways.Psi_free,ether_free_bits] at q
+  change (!u R s.val)=(s.val%2==1) at q
   by_cases e : s.val%2=0
   · have o : s.val%2≠1 := by omega
     simpa [e,o] using q
