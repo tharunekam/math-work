@@ -1,10 +1,11 @@
-name: Check three high ranks and the unconditional frequent-long obstruction
+name: Check sublinear-spectrum rarity and frequent values at exposed sites
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
     paths:
       - .github/workflows/w50-pencil-rank.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-rank/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/*.lean
 permissions:
   contents: read
 concurrency:
@@ -58,6 +59,14 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee "$RUNNER_TEMP/lean-version.txt"
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$RUNNER_TEMP/lean-version.txt"
+      - name: Check the independent centre-incidence arithmetic
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilRankArithmetic.lean .
+          sha256sum PencilRankArithmetic.lean
+          lean -o PencilRankArithmetic.olean PencilRankArithmetic.lean
       - name: Restore the exact source import closures
         working-directory: formal
         shell: bash
@@ -96,10 +105,13 @@ jobs:
           cp ../upstream/reductions/erdos-132.R3.H2.R1.lean OMAReductions/R_erdos_132_R3_H2_R1.lean
           cp "$rs"/Ranking.lean "$rs"/PencilResearchSupport.lean "$rs"/PencilLinear.lean "$rs"/PencilLongBudget.lean .
           cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-rank/*.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilSublinearSpectrum.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilPinnedObstruction.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilExposedSites.lean .
           cat > check-linear.sh <<'BASH'
           set -euo pipefail
           export LEAN_PATH="$PWD:$LEAN_PATH"
-          for name in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 OMAReductions/R_erdos_132_R3 OMAReductions/R_erdos_132_R3_H2_R1 Ranking PencilResearchSupport PencilLinear PencilLongBudget PencilRankBudget PencilLongObstruction; do
+          for name in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 OMAReductions/R_erdos_132_R3 OMAReductions/R_erdos_132_R3_H2_R1 Ranking PencilResearchSupport PencilLinear PencilLongBudget PencilRankBudget PencilLongObstruction PencilSublinearSpectrum PencilPinnedObstruction PencilExposedSites; do
             sha256sum "$name.lean"
             echo "lean -o $name.olean $name.lean"
             lean -o "$name.olean" "$name.lean" | tee -a pencil-linear.log
