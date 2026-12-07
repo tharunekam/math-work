@@ -45,3 +45,25 @@ The O(log k) absorbs k−h and absolute constants. All small-o terms are uniform
 The determinant result in [PR 501](https://github.com/tharunekam/math-work/pull/501) supplies a nonsingular disjoint Boolean minor of real rank Ω(k²) in each such graph. A *single* s-minor, chosen with s=floor(u ln u) and u=floor(k+C k/log₂ k), bounds the product of all eligible primes via Wilson's determinant divisibility and the Boolean Hadamard bound. Specifically that product is at most (sqrt(e)/2+o(1))sqrt(u ln u). Thus the sum of their base-two logarithms is at most (1/2+o(1))log₂ k. If C is positive, (1) gives each such logarithm at least (1/C−o(1))log₂ k. There can be at most floor(C/2) eligible odd primes for large k; discreteness handles equality C/2∈ℕ. The same argument with each fixed C<2 proves the advertised 2−o(1) gap. If an eligible matrix was originally defined over an extension field, both the deletion argument and the disjoint determinant apply unchanged.
 
 This conclusion uses nontrivial published inputs through PRs 498 and 501. Its new part is the near-saturated clique extraction after polynomially many diagonal deletions and the constant-pairing partition of the residual space. The analytic conclusion is a paper proof.
+
+## Simultaneous rank excess and an additive order gap
+
+There is a joint inequality for fixed A>1. For a single critical graph let E comprise all odd primes with r_p≤Ak. The denominator in (1) may be taken separately for each p. The first gap result already gives r_p−k≥(2−o(1))k/log₂k, so O(log k) is negligible compared with each excess. Apply the common determinant bound with u=floor(Ak), and sum (1) after division by these positive excesses. The result is
+
+    sum over p in E of k/(r_p−k) ≤ (1/2+o(1)) log₂ k.
+
+For the j-th smallest rank over distinct odd primes and each fixed j≥1 there is a second-order refinement. Write L=log₂k. That rank is at least
+
+    k + 2j k / [L+log₂L+log₂(e·ln 2/4)+o(1)].
+
+Only the case where j eligible ranks fall below k+3j k/L needs proof. The first-order argument shows all j primes are at least k^(1/(4j)) for large k. Uniformly over them, the trace volume contributes O_j(k^(1−1/(4j))log k)=o(k/L²) to its base-two logarithm. The other polynomial factors likewise contribute o(k/L²). Thus each satisfies (r_p−k+O(L)) log₂p ≥ k−o(k/L²), using the first moment in the form N≥2^(k/2−O(log k)). For u=floor(k+3jk/L), twice the sum of their base-two logarithms is at most L+log₂L+log₂(e·ln 2/4)+o(1). Summing after replacing individual rank excesses by their maximum proves the claim. Absorbing an O(L) additive change of the rank into this denominator costs o(1).
+
+Now let G be any graph avoiding both colors, with order n and deficit Δ=R(k,k)−1−n. For each fixed real C<2, if G has an odd-characteristic fit of rank r≤k+Ck/log₂k, then
+
+    R(k,k)−n ≥ 2^[(1−C/2−o(1))k/log₂k].
+
+In particular rank ≤k costs at least 2^[(1−o(1))k/log₂k] vertices below the true maximum. It suffices to treat Δ≤2^(Dk/log₂k) for any fixed D>1+|C|, since larger deficits already satisfy the conclusion. Its order is then at least 2^(k/2−O(log k)), so both the fixed-odd-prime exclusion and the determinant product bound for exponential-order avoiders apply. Gluing after deletion gives R(k−a,k−b)≤Δ+e+1. Choose t=ceil(2 log₂(Δ+e+2))+O(1), with a uniform positive constant large enough for the Erdős lower estimate R(t,t)>Δ+e+1 even at small t. Hence h≥k−2 log₂(Δ+e+2)−O(1). Since Δ is within the indicated range, h=k−O(k/log k), and the first-order polynomial-volume estimate is still uniform. The finite inequality gives
+
+    (r−k+2 log₂(Δ+e+2)+O(1)) log₂p ≥ (1−o(1))k.
+
+Every individual qualifying p≤O(sqrt(k ln k)) by the determinant bound. Substituting this and the upper bound on r gives log₂(Δ+e+2)≥(1−C/2−o(1))k/log₂k. The coefficient is positive, while e≤O(k²), so the same exponential lower bound holds for Δ+1=R(k,k)−n.
