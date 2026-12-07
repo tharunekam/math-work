@@ -1,0 +1,50 @@
+name: Retire unchanged W101 checks triggered by the archive restore
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: [.github/workflows/w101-retire-archive-restore.yml]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - name: Check the four-file diff and retire only unstarted restore copies
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const repo = context.repo
+            if (repo.owner !== 'tharunekam' || repo.repo !== 'math-work') throw Error('Wrong repository')
+            const restore = '82b13f115600a495629b427429bf9503766b3b95'
+            const previous = 'dab2c18675ab2ed0f3466c96dd2cc357c0186dd5'
+            const expected = new Map([["research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/original-archives/w101-n52-domains-2190-2221-20261207.zip","2209a0c1d03d35329bf9436ed6b1f26b317e0f0c"],["research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/original-archives/w101-n52-domains-2222-2253-20261207.zip","34c6c0bc85195ec35893d8fa4c049f1009ded7e9"],["research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/original-archives/w101-n52-domains-2254-2285-20261207.zip","43ab55d28580ca41f4c147338ece98f6a14e7de7"],["research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/original-archives/w101-n52-domains-2286-2317-20261207.zip","70e855afc430d22234992d2856f84dbec17bf924"]])
+            const {data: difference} = await github.rest.repos.compareCommits({...repo, base: previous, head: restore})
+            if (difference.files.length !== expected.size || difference.files.some(f => f.status !== 'added' || expected.get(f.filename) !== f.sha)) {
+              throw Error('The restore differs from the four verified archive additions')
+            }
+            const ids = [47773177624,47773177628,47773177656,47773177657,47773177658,47773177674,47773177682,47773177719,47773177738,47773177740,47773177780,47773177813,47773177823,47773177840,47773177848,47773177882,47773177910,47773177921,47773177937,47773177957,47773177958,47773177959,47773177972,47773178005,47773178021,47773178031,47773178036,47773178067,47773178081,47773178147,47773178196,47773178201,47773178202,47773178210,47773178215,47773178216,47773178227,47773178240,47773178263,47773178271,47773178272,47773178292,47773178294,47773178299,47773178324,47773178330,47773178352,47773178360,47773178383,47773178388,47773178423,47773178424,47773178432,47773178455,47773178456,47773178476,47773178495,47773178500,47773178504,47773178515,47773178520,47773178521,47773178559,47773179373,47773179438,47773179494,47773179534,47773179619,47773179693,47773179699,47773179711,47773179753,47773179786,47773179840]
+            const unstarted = new Set(['queued', 'pending', 'waiting', 'requested'])
+            const outcomes = []
+            for (const run_id of ids) {
+              const {data: run} = await github.rest.actions.getWorkflowRun({...repo, run_id})
+              if (run.head_sha !== restore || run.event !== 'push' || run.head_branch !== 'research/math-fleet/w101' ||
+                  run.repository.full_name !== 'tharunekam/math-work' || !run.path.startsWith('.github/workflows/w101-')) {
+                throw Error('Run identity mismatch for ' + run_id)
+              }
+              if (!unstarted.has(run.status)) {
+                outcomes.push({run_id, status:run.status, action:'preserved'})
+                continue
+              }
+              try {
+                const result = await github.rest.actions.cancelWorkflowRun({...repo, run_id})
+                outcomes.push({run_id, status:run.status, action:'cancellation requested', http:result.status})
+              } catch (err) {
+                const {data: latest} = await github.rest.actions.getWorkflowRun({...repo, run_id})
+                if (err.status !== 409 || unstarted.has(latest.status)) throw err
+                outcomes.push({run_id, status:latest.status, action:'already advanced'})
+              }
+            }
+            core.info(JSON.stringify(outcomes))
+            core.info('Only the enumerated run IDs on the restore SHA were eligible')
