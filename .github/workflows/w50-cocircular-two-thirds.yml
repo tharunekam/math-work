@@ -22,6 +22,7 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD
           node --version
+          node check-small-kernel-inputs.mjs
           for mode in small windows one-pin; do
             node spoke-tables.mjs "$mode" "$RUNNER_TEMP/$mode.json"
             cmp -- "$RUNNER_TEMP/$mode.json" "receipts/$mode.json"
@@ -56,7 +57,7 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Check the geometric arithmetic and 41 finite modular rows
+      - name: Check the geometric arithmetic and all 48 finite modular rows
         working-directory: formal
         run: |
           set -euo pipefail

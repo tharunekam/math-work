@@ -17,8 +17,8 @@ print("SOURCE COMMIT", subprocess.check_output(["git", "-C", str(evidence), "rev
 print("LEAN", subprocess.check_output(["lean", "--version"], text=True).strip(), flush=True)
 allowed = {"propext", "Quot.sound", "Classical.choice"}
 failures = set()
-files = ["CircleSpokeTable", "CircleMajority", "CirclePortfolio"]
-files.extend(f"CircleSpokeRows{i:02d}" for i in range(11))
+files = ["CircleSpokeTable", "CircleMajority", "CirclePortfolio", "CircleSlope"]
+files.extend(f"CircleSpokeRows{i:02d}" for i in range(13))
 for name in files:
     file = name + ".lean"
     text = (source / file).read_text()

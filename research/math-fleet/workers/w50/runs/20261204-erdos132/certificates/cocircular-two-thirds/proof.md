@@ -35,6 +35,8 @@ After scaling both coordinates by t/(2π), matching points lie in a translated i
 
 Together with E≥floor(t/2) this forces t≤399. This elementary cutoff replaces the Beukers–Smyth input that gave the shorter preliminary check up to t=47.
 
+A sharper curvature and slope calculation in [order-at-most-51.md](order-at-most-51.md) lowers this cutoff to 51. All remaining orders then fit in the small-prime Lean rows.
+
 ### 3. Reduction to a split finite field, including exceptional residues
 
 Let ζ be a primitive t-th root. In split coordinates write a site as (X,Y)=(z,conjugate(z)); each polygon vertex is (ζ^j,ζ^(−j)), and the squared distance to it is (X−ζ^j)(Y−ζ^(−j)). The off-circle site is not assumed to be algebraic. The required old hits imply **at least three** distinct old anchor vertices (immediate for t≥6 and checked for all small tuples below). Subtract the squared-distance equations at anchor one from those at two and three to obtain a linear system in X,Y. Its right sides are differences of old squared chords. Its determinant is, up to a unit, a product of the three differences of the three anchor roots. This follows from the Vandermonde determinant for rows (z,z⁻¹,1). Consequently X,Y belong to the cyclotomic field and the unique solution reduces unambiguously modulo any split prime p>3, p≡1 mod t, at a chosen primitive t-th root w∈F_p. The required denominators stay invertible because three distinct vertices of the nonsingular conic XY=1 are not collinear. The first checker additionally takes p≡1 mod 4 and operates in Cartesian coordinates.

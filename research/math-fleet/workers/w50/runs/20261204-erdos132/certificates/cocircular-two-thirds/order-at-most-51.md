@@ -1,0 +1,13 @@
+# Reducing the order bound from 399 to 51
+
+Keep the notation of proof.md. A noncentral site off the circle with E≥floor(t/2) old spokes has 0<β<3, β≠1, whenever E≥3. For β>3 all spokes have Euclidean length bigger than two. For β=3 only the unique nearest unit-circle point can be at distance at most two.
+
+**Interior observer (β<1).** Write A=(1−β²)/2, c=cos φ, and θ=acos(A+βc). Throughout either half-period, away from its endpoints,
+
+    1−(A+βc)²−β²(1−c²) = A(2−A−2βc) > 0,
+
+indeed 2−A−2β=(β−1)(β−3)/2>0. Thus |dθ/dφ|<1. The curvature numerator from the original proof is βA times the quadratic −βc²+(2−A)c−β. The product of its roots is one, so at most one root is in the open interval (−1,1). Each of the two monotone half-periods therefore splits into at most two strictly convex or concave arcs. On each arc, distinct successive grid edges have distinct slopes. Every horizontal increment is at least two since its vertical increment is a positive integer strictly smaller than it. The only edge with horizontal increment two has absolute increments (2,1), so at most one such edge occurs per arc. With M edges over at most four arcs, the summed horizontal variation is at least 3M−4 and at most t. Since E≤M+4, we get 3E≤t+16. This implies t≤35.
+
+**Exterior observer (1<β<3).** The discriminant of −βc²+(2−A)c−β is (β²−1)(β²−9)/4<0. There is exactly one sign of curvature on each half-period of the graph's domain, giving at most two arcs in total. Grid edges on a given arc have different slopes, and their two absolute increments are positive integers. Assign every edge of L¹ length l its deficit max(0,6−l). On each arc an increment of norm 2 contributes at most 4, those of norm 3 at most 6, those of norm 4 at most 6, and those of norm 5 at most 4. Among the norm-2 and norm-4 vectors, (1,1) and (2,2) cannot both occur because they have the same slope. Their combined deficit therefore loses at least two compared with the unrestricted total of 20, even if neither occurs. The per-arc deficit is at most 18. Consequently 6(E−2)≤2t+36, since the total horizontal plus vertical variation on both halves is at most 2t. For even t this gives t≤48. For odd t it gives t≤51.
+
+This proves the cutoff t≤51 without the large-order computations. The 41 prior small-order rows plus seven additional one-pin rows cover every remaining order. The additional rows use primes no larger than 283. Full finite-field numerical coverage of this proof now fits in 48 small kernel decisions. The angular calculus, specialization, and transfer from the checker model to genuine planar configurations remain distinct formal obligations.
