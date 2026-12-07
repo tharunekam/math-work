@@ -1,0 +1,34 @@
+HigherDerivative 1 HigherDerivative.lean:71:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝔼 p, ?f p.1 p.2
+in the target expression
+  𝔼 x, 𝔼 a, 𝔼 b, 𝔼 c, B t x a b c =
+    𝔼 p,
+      multiDerivative f t p.1 * multiDerivative f t (p.1 + p.2.1) * multiDerivative f t (p.1 + p.2.2.1) *
+                multiDerivative f t (p.1 + p.2.1 + p.2.2.1) *
+              multiDerivative f t (p.1 + p.2.2.2) *
+            multiDerivative f t (p.1 + p.2.1 + p.2.2.2) *
+          multiDerivative f t (p.1 + p.2.2.1 + p.2.2.2) *
+        multiDerivative f t (p.1 + p.2.1 + p.2.2.1 + p.2.2.2)
+
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+n : ℕ
+f : K → ℝ
+B : (Fin n → K) → K → K → K → K → ℝ :=
+  fun t x a b c =>
+    let D := multiDerivative f t;
+    D x * D (x + a) * D (x + b) * D (x + a + b) * D (x + c) * D (x + a + c) * D (x + b + c) * D (x + a + b + c)
+expand :
+  ∀ (x a b c : K) (t : Fin n → K),
+    ∏ w, f (x + ∑ j, if w j = true then Fin.cons a (Fin.cons b (Fin.cons c t)) j else 0) = B t x a b c
+t : Fin n → K
+⊢ 𝔼 x, 𝔼 a, 𝔼 b, 𝔼 c, B t x a b c =
+    𝔼 p,
+      multiDerivative f t p.1 * multiDerivative f t (p.1 + p.2.1) * multiDerivative f t (p.1 + p.2.2.1) *
+                multiDerivative f t (p.1 + p.2.1 + p.2.2.1) *
+              multiDerivative f t (p.1 + p.2.2.2) *
+            multiDerivative f t (p.1 + p.2.1 + p.2.2.2) *
+          multiDerivative f t (p.1 + p.2.2.1 + p.2.2.2) *
+        multiDerivative f t (p.1 + p.2.1 + p.2.2.1 + p.2.2.2)
+

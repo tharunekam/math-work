@@ -1,0 +1,19 @@
+HigherDerivativeScale 1 HigherDerivativeScale.lean:78:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 ^ 2
+in the target expression
+  2 ^ (2 * k) * 2 ^ 8 + 2 ≤ 2 ^ (2 * k + 8 + 2)
+
+k : ℕ
+M p : ℝ
+hM : 1 ≤ M
+hp : M ≤ p
+reserve : (stepGain k)⁻¹ ≤ stepGain k * M ^ stepGain k
+e : ℕ := deltaExponent k
+positive : 0 < derivativeDelta k
+lp : 0 ≤ Real.log (3 / derivativeDelta k)
+half : derivativeDelta k ≤ 1 / 2
+delta : 3 / derivativeDelta k ≤ 2 ^ (e + 2)
+cmp : Real.log (3 / derivativeDelta k) ≤ ↑(e + 2) * Real.log 2
+cb : ↑(e + 2) * Real.log 2 ≤ ↑(e + 2)
+⊢ 2 ^ (2 * k) * 2 ^ 8 + 2 ≤ 2 ^ (2 * k + 8 + 2)
+
