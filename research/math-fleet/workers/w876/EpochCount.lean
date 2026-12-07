@@ -1,4 +1,4 @@
-import Init
+import BlockCounting
 
 /-!
 # Counting consecutive chunks of a quadratic ruler
@@ -89,9 +89,36 @@ theorem concrete_count {A k : Int}
 
 end SidonEpochCount
 
-#print axioms SidonEpochCount.next_label_bound
-#print axioms SidonEpochCount.sum_piece_bounds
-#print axioms SidonEpochCount.linear_count
-#print axioms SidonEpochCount.amplify
-#print axioms SidonEpochCount.concrete_margin
-#print axioms SidonEpochCount.concrete_count
+/-! Extend an R1 counting certificate when enough new marks fit before its
+old endpoint. All cutoffs are inclusive. -/
+
+namespace SidonCounting
+
+def PrefixBound (A : Nat → Bool) (d K N : Nat) : Prop :=
+  ∀ k, K ≤ k → k ≤ N → k ≤ count A (k+1)^2 * (1+k.log2)^d
+
+/-- The old cutoff checks are inherited, and a single verified count supplies
+all additional cutoffs up to the new endpoint. -/
+theorem extend_prefix {P A : Nat → Bool} {d K H N M : Nat}
+    (old : PrefixBound P d K H) (keep : ∀ x, P x = true → A x = true)
+    (positive : 0 < H) (marks : M ≤ count A (H+1))
+    (endpoint : N ≤ M^2 * (1+H.log2)^d) : PrefixBound A d K N := by
+  intro k hK hk
+  by_cases before : k ≤ H
+  · exact Nat.le_trans (old k hK before)
+      (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (count_subset keep (k+1)) 2))
+  have hc := Nat.le_trans marks (count_mono A (by omega : H+1 ≤ k+1))
+  have hH := (Nat.le_log2 (by omega : H ≠ 0)).mp (Nat.le_refl H.log2)
+  have hl : H.log2 ≤ k.log2 := (Nat.le_log2 (by omega : k ≠ 0)).mpr (by omega)
+  exact Nat.le_trans hk (Nat.le_trans endpoint
+    (Nat.mul_le_mul (Nat.pow_le_pow_left hc 2) (Nat.pow_le_pow_left (by omega) d)))
+
+/-- The numerical implication used by the replacement rows in SeamTail.md. -/
+theorem seam_prefix {P A : Nat → Bool}
+    (old : PrefixBound P 2 2 2911702644887500864)
+    (keep : ∀ x, P x = true → A x = true)
+    (marks : 28035861 ≤ count A (2911702644887500864+1)) :
+    PrefixBound A 2 2 3021420525731517924 := by
+  exact extend_prefix old keep (by decide) marks (by decide)
+
+end SidonCounting
