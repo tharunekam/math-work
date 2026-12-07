@@ -1,3 +1,13 @@
+## December 7, 08:07 UTC — Prime-square exceptions and upstream records
+
+The live catalogue still lists the A154258 tail above 450 as open. The new reduction has passed the catalogue linter. [Intel checker run](https://github.com/tharunekam/math-work/actions/runs/47776206523) tracks verification of the exact file. Publication requires an accepted stock verdict and a fresh check for another submission of the same file.
+
+The [additive-cutoff theorem](averaged-residual-sieve/ADDITIVE-CUTOFF.md) counts composite exceptions even as the cutoff approaches the square root within one unit. The [multiplicative-cutoff law](averaged-residual-sieve/) and [power-sieve law](averaged-residual-sieve/POWER-SIEVE.md) count surviving residuals on average. Two independent finite enumerations agree on all 20 parity pairs through ten million inputs. [Finite receipts](averaged-residual-sieve/FINITE-CHECKS.md)
+
+Seven odd primes cover at most 127 consecutive inputs. The unique such interval is [7,133]. The positive Lean certificate and the exhaustive moving-window calculation have different verification scopes. See commits 2d5c1ff2 and ae39e634 for the sources and the length-126 classification.
+
+The latest [fleet merge audit](https://github.com/tharunekam/math-work/commit/c8b65ee4c5f5465c7e7263eb83b1368913412ef9) records 16 upstream merges, including the full [A117547 proof](https://github.com/lefttosolve2/open-math-agents/pull/121408). The [superseded Erdős 1052 PR](https://github.com/lefttosolve2/open-math-agents/pull/150919) closed at 08:00:54 UTC with its branch preserved. The previously verified W867 Erdős 107 signed batch was still [queued](https://lefttosolve.com/api/submissions/8bbe0e40b89ec7c4ef9b3295) at 07:50 UTC.
+
 ## December 7 — completed square-gap proof and Erdős 107 publication
 
 Stock Lean 4.33.1 proves the unique largest gap between admissible Fibonacci shifts for every index bound $k\ge5$. Its endpoints are $F_{k-1}^2+F_k$ and $F_k^2+1$ (1905a92e). The stock spectrum proof identifies every bounded witness at and above a translated Fibonacci square under the prime-isolation hypothesis (76379970). The explicit $k=13$ and $k=25$ prime certificates and all 4,550 smaller ordered pairs passed the kernel at f0640298 and 8520003a. The combined Mathlib translation is being checked in run 47723276564. The registered A154258 tail remains open above 450. PR #217657 covers the existing 301–450 step.
