@@ -1,0 +1,5 @@
+# Complete squared-displacement-four shell at order 32
+
+There are exactly 406 lag permutations with squared displacement four. A permutation moves labels with total signed displacement zero. A single displacement of absolute value two cannot account for that energy, so exactly four labels move one step each. The leftmost moved label exchanges with its neighbor, forcing a second disjoint adjacent transposition. Conversely every choice of two nonadjacent indices in 1 through 30 works.
+
+The frozen predecessor trie covered 285 of these words. The original column-block kernel checked all 121 remaining words using the group sizes in records.json. The least directed positive margin was 3336208 trillionths. Run `node verify.cjs` to enumerate all 406 words, reconstruct the prior coverage and replay every outstanding permanent bound. Run `node energy-two/verify.cjs` for the 30 words on the preceding nonzero shell. Thus at order 32 the natural equality is unique through squared displacement four.

@@ -1,0 +1,5 @@
+'use strict';
+const a=require('node:assert/strict'),u=require('./core/run'),sc=require('./scope.json'),expected=require('./scores.json');
+const d=u.inputs();if(process.argv.includes('--full-inputs'))a.deepEqual(d.base.inputs(),d.p);
+const r=u.verify(d,sc);a.equal(r.n,47);a.equal(r.L,sc.L);a.equal(r.goal,'1193443547836');a.equal(r.missing,0);a.equal(r.count,16);a.equal(r.at,696553);let start=0;
+const rows=r.entries.map((v,i)=>{a.equal(v.i,i);a.equal(v.cells.length,1);const [x,y,k,,pass]=v.cells[0];a.equal(x,start);a.ok(start<y);a.ok(pass&&BigInt(k)*100000n>BigInt(r.goal));start=y;return [x,y,k];});a.deepEqual(rows,expected);a.equal(start,696553);a.equal(r.minimum,Math.min(...rows.map(w=>w[2])));console.log(JSON.stringify({order:47,energy:sc.L,cells:rows.length,minimum:r.minimum,endpoint:start}));
