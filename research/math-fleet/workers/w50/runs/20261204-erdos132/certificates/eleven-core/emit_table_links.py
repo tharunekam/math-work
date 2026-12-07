@@ -99,6 +99,9 @@ for page,offset in enumerate(range(0,len(refs),8)):
         skip = '(some (2,3))' if key == (5434,0) else 'none'
         text += 'theorem %s : Erdos132.FieldSpoke.AnchorCover.check %s %s=true := by decide +kernel\n' % (anchor,field,skip)
         text += '#print axioms %s\n' % anchor
+        bound = 'binding_%d_%d' % key
+        text += 'theorem %s : Erdos132.FieldSpoke.AnchorCover.binding %s %s=true := by decide +kernel\n' % (bound,field,skip)
+        text += '#print axioms %s\n' % bound
     text += 'end Erdos132.FieldTables\n'
     (output/('FieldTableLink%02d.lean'%page)).write_text(text)
 receipt = json.loads((output/'original-declarations.json').read_text())

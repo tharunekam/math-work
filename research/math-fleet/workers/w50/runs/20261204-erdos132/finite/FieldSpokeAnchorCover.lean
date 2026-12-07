@@ -21,6 +21,17 @@ def avoids (r : Model) (i j : Nat) (t : Triple) : Bool :=
 def marked (special : Option (Nat × Nat)) (i j : Nat) : Bool :=
   decide (special=some (min i j,max i j))
 
+/-- Data of the one six-site row whose four unmarked neighbours are collinear. -/
+abbrev SpecialShape (r : Model) : Prop :=
+  r.n=6 ∧ r.palette=[constant 9,constant 3,constant 1,constant 4] ∧
+  edge r 0 4=constant 1 ∧ edge r 0 5=constant 4 ∧ edge r 4 5=constant 1 ∧
+  edge r 4 1=constant 4 ∧ edge r 5 1=constant 1 ∧
+  edge r 0 2=constant 3 ∧ edge r 0 3=constant 3 ∧
+  edge r 1 2=constant 3 ∧ edge r 1 3=constant 3
+
+def binding (r : Model) (special : Option (Nat × Nat)) : Bool :=
+  decide (special=none ∨ (special=some (2,3) ∧ SpecialShape r))
+
 def check (r : Model) (special : Option (Nat × Nat)) : Bool :=
   r.palette.all (isClosed r.m) && r.groups.all (fun g =>
     isClosed r.m g.numerator && isClosed r.m g.denominator) &&
