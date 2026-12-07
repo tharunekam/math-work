@@ -14,7 +14,7 @@ def minimumIndex (f : Nat → Int) : Nat → Nat
     if f (n+1)<f j then n+1 else j
 
 private theorem minimumIndex_spec (f : Nat → Int) (n : Nat) :
-    minimumIndex f n≤n ∧ ∀ k≤n, f (minimumIndex f n)≤f k := by
+    minimumIndex f n≤n ∧ ∀ k, k≤n → f (minimumIndex f n)≤f k := by
   induction n with
   | zero =>
     constructor
@@ -46,8 +46,8 @@ private theorem minimumIndex_spec (f : Nat → Int) (n : Nat) :
 /-- An integer-weighted leading-bin prefix admits an anchor with low mass
 discarded and a simultaneous lower bound on every subsequent prefix. -/
 theorem anchor (W : Nat → Int) (endIndex : Nat) (A D : Int) (zero : W 0=0) :
-    ∃ j≤endIndex, A*W j≤D*(j:Int) ∧
-      ∀ k≤endIndex, A*W j+D*(k:Int)≤A*W k+D*(j:Int) := by
+    ∃ j, j≤endIndex ∧ A*W j≤D*(j:Int) ∧
+      ∀ k, k≤endIndex → A*W j+D*(k:Int)≤A*W k+D*(j:Int) := by
   let f := fun k : Nat => A*W k - D*(k:Int)
   obtain ⟨hj,hmin⟩:=minimumIndex_spec f endIndex
   refine ⟨minimumIndex f endIndex,hj,?_,?_⟩
