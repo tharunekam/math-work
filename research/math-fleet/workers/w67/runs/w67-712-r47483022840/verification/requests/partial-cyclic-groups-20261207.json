@@ -1,0 +1,133 @@
+{
+  "id": "w67-partial-cyclic-groups-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "8f748aeb20ba5da598526c0dce871da295e89de5",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": [],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "git_blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "git_blob": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalPairCount",
+      "git_blob": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalMultiplicityLink",
+        "FleetHelpers.BlowupCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalFibrePatterns",
+      "git_blob": "f2e17fd7252b9cb6a11f22f4da74ea215b64de9e",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalPairCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalTypePatternCount",
+      "git_blob": "1b838a162f991cbb36ce6ead1d9e9ea0a0386143",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalFibrePatterns"
+      ],
+      "placeholder_token": false
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.PhysicalMultiplicityLink.type_transversal_mem",
+    "FleetHelpers.PhysicalMultiplicityLink.mixed_type_mem",
+    "FleetHelpers.PhysicalMultiplicityLink.add_encoded_bound"
+  ],
+  "math_note": {
+    "commit": "8f748aeb20ba5da598526c0dce871da295e89de5",
+    "blob": "cb0fa39d16e3bf379369bebd9ca1d2199e33ece9"
+  },
+  "regression": {
+    "commit": "8f748aeb20ba5da598526c0dce871da295e89de5",
+    "source_blob": "3f71b034499f60d41deb174ee9344783668b9785",
+    "receipt_blob": "f579a333c76915e0ce9744f72a68e373f5b22093",
+    "status": "executed successfully; exact finite arithmetic and enumerations only"
+  },
+  "core_manifest": {
+    "blob": "2ab0c83664484eb9fe7df92e1b74aed9846df009",
+    "modules": 93,
+    "audits": 624,
+    "official_partial_run": 47817529454,
+    "matching_modules": 15,
+    "matching_audits": 96,
+    "corrected_replay_run": 47913603969
+  },
+  "native_transport": {
+    "bootstrap_commit": "d10f48de469749b8e03699e6a8e966d00fc6cab9",
+    "curl_exit": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com",
+    "bootstrap_exit": null,
+    "compiler_exit": null
+  },
+  "hosted_runs": {
+    "ids": [
+      47913603969,
+      47912416348,
+      47908676375,
+      47905628816,
+      47834728075,
+      47835734769,
+      47844048159,
+      47855561186,
+      47868789741,
+      47871082755,
+      47881604761,
+      47887192125,
+      47891645355,
+      47893834265,
+      47896266827,
+      47901461011
+    ],
+    "observation": "All queued with null conclusion at observation; no newly completed verdict."
+  },
+  "lease_observed": {
+    "generation": 7,
+    "expires_at": "2026-12-07T21:39:03Z",
+    "control_blob": "7a9169e2a9469ea93cdd6af16ae86a8fccc7984d"
+  },
+  "scope": "Type-injective companion membership and exact cardinality addition for arbitrary encoded multiple-repeat edges. The grouped label and singleton count is a mathematical derivation and regression, not yet a kernel-checked counting theorem.",
+  "next": "Official Mathlib replay of this and preceding disjoint all-rank requests, then formal dependent code for group, repeated set and safe singleton transversal."
+}
