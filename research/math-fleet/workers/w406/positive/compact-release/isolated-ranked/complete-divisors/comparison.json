@@ -1,0 +1,247 @@
+{
+  "original_complete_source": "80e57453c2b7e6a895dbc10b97de70324f2406bf",
+  "original_source_blob": "fabe464d13a75e93625c760d9c815a371a338d02",
+  "corpus": {
+    "distinct": 62951,
+    "baseline_true": 50318,
+    "baseline_false": 12633,
+    "total_queries": 18072870,
+    "total_small_filter_calls_excluded": 58446807,
+    "encoding": "Sorted by q. ULEB128 alternates q minus its predecessor and 2 * occurrences + the Boolean value. The complete byte stream is base64-encoded.",
+    "packed_bytes": 304585,
+    "base64_sha256": "54ebafd8587ca97116a4f2de14472278d67b2bdcc6302f164024e36138c70a25"
+  },
+  "gcd_paths": {
+    "both": 31905,
+    "only_local": 2531710,
+    "only_shared": 10818733,
+    "neither": 4690517,
+    "exempt": 5,
+    "local_first_gcds": 33582115,
+    "shared_first_gcds": 25295092,
+    "saved": 8287023
+  },
+  "modulus_groups": [
+    {
+      "bound": 30,
+      "bits": 29,
+      "product": "287182853",
+      "factors": [
+        17,
+        19,
+        29,
+        23,
+        31,
+        43
+      ],
+      "covered": 4792679,
+      "overlap_retained": []
+    },
+    {
+      "bound": 53,
+      "bits": 51,
+      "product": "1208075163926773",
+      "factors": [
+        17,
+        19,
+        29,
+        23,
+        31,
+        43,
+        59,
+        37,
+        41,
+        47
+      ],
+      "covered": 6150277,
+      "overlap_retained": []
+    },
+    {
+      "bound": 63,
+      "bits": 63,
+      "product": "5232173534966853863",
+      "factors": [
+        17,
+        19,
+        29,
+        23,
+        31,
+        43,
+        59,
+        37,
+        41,
+        47,
+        71,
+        61
+      ],
+      "covered": 6649095,
+      "overlap_retained": []
+    },
+    {
+      "bound": 80,
+      "bits": 76,
+      "product": "46707613146649104435001",
+      "factors": [
+        17,
+        19,
+        29,
+        23,
+        31,
+        43,
+        59,
+        37,
+        41,
+        47,
+        71,
+        61,
+        79,
+        113
+      ],
+      "covered": 7053968,
+      "overlap_retained": []
+    },
+    {
+      "bound": 128,
+      "bits": 128,
+      "product": "201038710087547702309357048172378502537",
+      "factors": [
+        17,
+        19,
+        29,
+        23,
+        31,
+        43,
+        59,
+        37,
+        41,
+        47,
+        71,
+        61,
+        79,
+        113,
+        53,
+        89,
+        67,
+        97,
+        101,
+        137,
+        73,
+        139
+      ],
+      "covered": 8174294,
+      "overlap_retained": []
+    }
+  ],
+  "weighted_v8": {
+    "scope": "V8 weighted numerical comparison only; actual Lean kernel allocation and stock wall time are independent.",
+    "distinct_non_small_inputs": 62951,
+    "all_non_small_calls": 18072870,
+    "sample_size": 100000,
+    "seed": 70123,
+    "rounds": [
+      {
+        "current": {
+          "ms": 486,
+          "trues": 77897
+        },
+        "shared_first": {
+          "ms": 370,
+          "trues": 77897
+        },
+        "small_gcd_30": {
+          "ms": 568,
+          "trues": 77897
+        },
+        "word_mod_30": {
+          "ms": 376,
+          "trues": 77897
+        },
+        "small_gcd_53": {
+          "ms": 580,
+          "trues": 77897
+        },
+        "word_mod_53": {
+          "ms": 352,
+          "trues": 77897
+        },
+        "small_gcd_63": {
+          "ms": 546,
+          "trues": 77897
+        },
+        "word_mod_63": {
+          "ms": 335,
+          "trues": 77897
+        }
+      },
+      {
+        "word_mod_30": {
+          "ms": 379,
+          "trues": 77897
+        },
+        "small_gcd_53": {
+          "ms": 584,
+          "trues": 77897
+        },
+        "word_mod_53": {
+          "ms": 349,
+          "trues": 77897
+        },
+        "small_gcd_63": {
+          "ms": 549,
+          "trues": 77897
+        },
+        "word_mod_63": {
+          "ms": 364,
+          "trues": 77897
+        },
+        "current": {
+          "ms": 512,
+          "trues": 77897
+        },
+        "shared_first": {
+          "ms": 380,
+          "trues": 77897
+        },
+        "small_gcd_30": {
+          "ms": 602,
+          "trues": 77897
+        }
+      },
+      {
+        "small_gcd_63": {
+          "ms": 570,
+          "trues": 77897
+        },
+        "word_mod_63": {
+          "ms": 355,
+          "trues": 77897
+        },
+        "current": {
+          "ms": 492,
+          "trues": 77897
+        },
+        "shared_first": {
+          "ms": 376,
+          "trues": 77897
+        },
+        "small_gcd_30": {
+          "ms": 566,
+          "trues": 77897
+        },
+        "word_mod_30": {
+          "ms": 386,
+          "trues": 77897
+        },
+        "small_gcd_53": {
+          "ms": 574,
+          "trues": 77897
+        },
+        "word_mod_53": {
+          "ms": 354,
+          "trues": 77897
+        }
+      }
+    ]
+  },
+  "conclusion": "Checking the shared gcd before the bin gcd preserves the Boolean predicate everywhere by commutativity of the two disjunctions. With short-circuit evaluation, the same input trace demands 8,287,023 fewer gcd evaluations. All measured timings describe V8; the target toolchain has its own kernel resource gate."
+}
