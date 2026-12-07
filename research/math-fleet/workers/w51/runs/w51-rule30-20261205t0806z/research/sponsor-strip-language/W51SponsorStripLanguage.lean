@@ -58,7 +58,8 @@ theorem many_excluded (n : Nat) : ∃ ws : List (List Bool), ws.Nodup ∧
   · intro w mem
     obtain ⟨v,member,rfl⟩ := List.mem_map.mp mem
     obtain ⟨len,ok⟩ := words_spec n 0 member
-    exact ⟨by simp [blackPrefix,len,Nat.add_comm],singleton_excluded ok⟩
+    have prefixLength : blackPrefix.length = 9 := rfl
+    exact ⟨by rw [List.length_append,prefixLength,len]; omega,singleton_excluded ok⟩
 
 #print axioms left_finite_excluded
 #print axioms singleton_excluded
