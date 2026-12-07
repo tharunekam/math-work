@@ -1,0 +1,544 @@
+{
+  "status": "FAILED",
+  "started": "2026-12-07T09:50:47.358608+00:00",
+  "source_commit": "7cece7804499158a64d06e52ba088ad4337e8306",
+  "compiler": {
+    "argv": [
+      "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "exit": 0
+  },
+  "modules": [
+    {
+      "name": "WordSampling",
+      "source": "FleetHelpers/WordSampling.lean",
+      "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+      "started": "2026-12-07T09:50:47.359139+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/WordSampling.olean",
+          "FleetHelpers/WordSampling.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.marginal' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.transfer' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.WordSampling\n#print axioms FleetHelpers.WordSampling.total_add\n#print axioms FleetHelpers.WordSampling.total_scale\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.total_add' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.total_scale' depends on axioms: [propext]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:50:48.393256+00:00"
+    },
+    {
+      "name": "WordCloning",
+      "source": "FleetHelpers/WordCloning.lean",
+      "blob": "962f9bb98d70ab5e556289b7c0aea676b7e519b6",
+      "started": "2026-12-07T09:50:48.393618+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/WordCloning.olean",
+          "FleetHelpers/WordCloning.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.clone_identity' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.clone_maximal' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.clone_addition' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.thirteen_extension' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.thirteen_replacement' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.clone_orientation_cut' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.WordCloning\n#print axioms FleetHelpers.WordSampling.clone_identity\n#print axioms FleetHelpers.WordSampling.clone_maximal\n#print axioms FleetHelpers.WordSampling.clone_addition\n#print axioms FleetHelpers.WordSampling.thirteen_extension\n#print axioms FleetHelpers.WordSampling.thirteen_replacement\n#print axioms FleetHelpers.WordSampling.clone_orientation_cut\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.clone_identity' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.clone_maximal' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.clone_addition' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.thirteen_extension' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.thirteen_replacement' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.clone_orientation_cut' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:50:49.470753+00:00"
+    },
+    {
+      "name": "HoleSensitiveCloning",
+      "source": "FleetHelpers/HoleSensitiveCloning.lean",
+      "blob": "a6f3749fd27adf928b887c732020f86105d9164b",
+      "started": "2026-12-07T09:50:49.471063+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/HoleSensitiveCloning.olean",
+          "FleetHelpers/HoleSensitiveCloning.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.subscore_linear' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.subscore_hole_adjusted' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_upper' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_attainment' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_replacement' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_orientation_cut' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.HoleSensitiveCloning\n#print axioms FleetHelpers.WordSampling.subscore_linear\n#print axioms FleetHelpers.WordSampling.subscore_hole_adjusted\n#print axioms FleetHelpers.WordSampling.hole_adjusted_upper\n#print axioms FleetHelpers.WordSampling.hole_adjusted_attainment\n#print axioms FleetHelpers.WordSampling.hole_adjusted_replacement\n#print axioms FleetHelpers.WordSampling.hole_adjusted_orientation_cut\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.subscore_linear' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.subscore_hole_adjusted' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_upper' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_attainment' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_replacement' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.hole_adjusted_orientation_cut' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:50:50.520111+00:00"
+    },
+    {
+      "name": "LexicographicCloning",
+      "source": "FleetHelpers/LexicographicCloning.lean",
+      "blob": "337e577fd944a141aab864da2b9759298bd837ad",
+      "started": "2026-12-07T09:50:50.520475+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/LexicographicCloning.olean",
+          "FleetHelpers/LexicographicCloning.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.LexicographicCloning.bounded_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.LexicographicCloning.pair_clone_difference' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.LexicographicCloning.arc_difference_bound' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.LexicographicCloning.maximal_arc_clone' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.LexicographicCloning.orientation_cut' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.LexicographicCloning\n#print axioms FleetHelpers.LexicographicCloning.bounded_maximum\n#print axioms FleetHelpers.LexicographicCloning.pair_clone_difference\n#print axioms FleetHelpers.LexicographicCloning.arc_difference_bound\n#print axioms FleetHelpers.LexicographicCloning.maximal_arc_clone\n#print axioms FleetHelpers.LexicographicCloning.orientation_cut\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.LexicographicCloning.bounded_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.LexicographicCloning.pair_clone_difference' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.LexicographicCloning.arc_difference_bound' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.LexicographicCloning.maximal_arc_clone' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.LexicographicCloning.orientation_cut' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:50:51.762758+00:00"
+    },
+    {
+      "name": "MixedSquareArithmetic",
+      "source": "FleetHelpers/MixedSquareArithmetic.lean",
+      "blob": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+      "started": "2026-12-07T09:50:51.763118+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/MixedSquareArithmetic.olean",
+          "FleetHelpers/MixedSquareArithmetic.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.MixedSquareArithmetic.selected_nonnegative' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.three_face_charge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.square_charge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.stationary_charge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.MixedSquareArithmetic\n#print axioms FleetHelpers.MixedSquareArithmetic.selected_nonnegative\n#print axioms FleetHelpers.MixedSquareArithmetic.three_face_charge\n#print axioms FleetHelpers.MixedSquareArithmetic.square_charge\n#print axioms FleetHelpers.MixedSquareArithmetic.stationary_charge\n#print axioms FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.MixedSquareArithmetic.selected_nonnegative' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.three_face_charge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.square_charge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.stationary_charge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:50:52.691052+00:00"
+    },
+    {
+      "name": "IntegerBoxCertificate",
+      "source": "FleetHelpers/IntegerBoxCertificate.lean",
+      "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+      "started": "2026-12-07T09:50:52.691526+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/IntegerBoxCertificate.olean",
+          "FleetHelpers/IntegerBoxCertificate.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.IntegerBoxCertificate.weighted_sum' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.IntegerBoxCertificate.excludes' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.IntegerBoxCertificate\n#print axioms FleetHelpers.IntegerBoxCertificate.weighted_sum\n#print axioms FleetHelpers.IntegerBoxCertificate.excludes\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.IntegerBoxCertificate.weighted_sum' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.IntegerBoxCertificate.excludes' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:50:53.670104+00:00"
+    },
+    {
+      "name": "TwelveRowHistograms",
+      "source": "FleetHelpers/TwelveRowHistograms.lean",
+      "blob": "4f063360f7183c6a3c9d00a06ae6a5558f85b002",
+      "started": "2026-12-07T09:50:53.670615+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/TwelveRowHistograms.olean",
+          "FleetHelpers/TwelveRowHistograms.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TwelveRowHistograms.six_large_rows' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.low_degree_facet' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.total_arc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.few_low_rows' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.low_rows_not_two' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TwelveRowHistograms\n#print axioms FleetHelpers.TwelveRowHistograms.six_large_rows\n#print axioms FleetHelpers.TwelveRowHistograms.low_degree_facet\n#print axioms FleetHelpers.TwelveRowHistograms.total_arc_bounds\n#print axioms FleetHelpers.TwelveRowHistograms.few_low_rows\n#print axioms FleetHelpers.TwelveRowHistograms.low_rows_not_two\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TwelveRowHistograms.six_large_rows' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.low_degree_facet' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.total_arc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.few_low_rows' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowHistograms.low_rows_not_two' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:04.700855+00:00"
+    },
+    {
+      "name": "TwelveRowIndegree",
+      "source": "FleetHelpers/TwelveRowIndegree.lean",
+      "blob": "104de1a301ec42b3ce3c5b8b302d87e0394ef257",
+      "started": "2026-12-07T09:51:04.701708+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/TwelveRowIndegree.olean",
+          "FleetHelpers/TwelveRowIndegree.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TwelveRowIndegree\n#print axioms FleetHelpers.TwelveRowIndegree.minimumIndegree\n#print axioms FleetHelpers.TwelveRowIndegree.weightedZeroThree\n#print axioms FleetHelpers.TwelveRowIndegree.weightedOneThree\n#print axioms FleetHelpers.TwelveRowIndegree.weightedIsolateThree\n#print axioms FleetHelpers.TwelveRowIndegree.weightedTwoRow\n#print axioms FleetHelpers.TwelveRowIndegree.fourSupported\n#print axioms FleetHelpers.TwelveRowIndegree.noFourRowArcBudget\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TwelveRowIndegree.minimumIndegree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowIndegree.weightedZeroThree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowIndegree.weightedOneThree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowIndegree.weightedIsolateThree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowIndegree.weightedTwoRow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowIndegree.fourSupported' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TwelveRowIndegree.noFourRowArcBudget' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:05.656048+00:00"
+    },
+    {
+      "name": "TwelveRowPrices",
+      "source": "FleetHelpers/TwelveRowPrices.lean",
+      "blob": "44ef2713f0b28c9402d72c4fb28356fd1a4de45b",
+      "started": "2026-12-07T09:51:05.656629+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/TwelveRowPrices.olean",
+          "FleetHelpers/TwelveRowPrices.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TwelveRowPrices.localPrice' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowPrices.totalPrice' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowPrices.noHistogramB' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TwelveRowPrices\n#print axioms FleetHelpers.TwelveRowPrices.localPrice\n#print axioms FleetHelpers.TwelveRowPrices.totalPrice\n#print axioms FleetHelpers.TwelveRowPrices.noHistogramB\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TwelveRowPrices.localPrice' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowPrices.totalPrice' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TwelveRowPrices.noHistogramB' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:07.869748+00:00"
+    },
+    {
+      "name": "SixHoleDeletion",
+      "source": "FleetHelpers/SixHoleDeletion.lean",
+      "blob": "288d354caed00fc173417b4c9024295e62cb2b5e",
+      "started": "2026-12-07T09:51:07.870350+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/SixHoleDeletion.olean",
+          "FleetHelpers/SixHoleDeletion.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.SixHoleDeletion.orderElevenTilt' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.orderTwelveTilt' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.tightPair' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.tightTriple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SixHoleDeletion.tightCounts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SixHoleDeletion.atMostOneShared' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.projectedDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SixHoleDeletion.projectedPair' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.outsiderTen' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.outsiderDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.SixHoleDeletion\n#print axioms FleetHelpers.SixHoleDeletion.orderElevenTilt\n#print axioms FleetHelpers.SixHoleDeletion.orderTwelveTilt\n#print axioms FleetHelpers.SixHoleDeletion.tightPair\n#print axioms FleetHelpers.SixHoleDeletion.tightTriple\n#print axioms FleetHelpers.SixHoleDeletion.tightCounts\n#print axioms FleetHelpers.SixHoleDeletion.atMostOneShared\n#print axioms FleetHelpers.SixHoleDeletion.projectedDegrees\n#print axioms FleetHelpers.SixHoleDeletion.projectedPair\n#print axioms FleetHelpers.SixHoleDeletion.outsiderTen\n#print axioms FleetHelpers.SixHoleDeletion.outsiderDegree\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.SixHoleDeletion.orderElevenTilt' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.orderTwelveTilt' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.tightPair' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.tightTriple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SixHoleDeletion.tightCounts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SixHoleDeletion.atMostOneShared' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.projectedDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SixHoleDeletion.projectedPair' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.outsiderTen' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SixHoleDeletion.outsiderDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:09.416406+00:00"
+    },
+    {
+      "name": "SignedTenSixtySix",
+      "source": "FleetHelpers/SignedTenSixtySix.lean",
+      "blob": "d1aaa31ead7269c546ced42fa2e4a3845df0cc62",
+      "started": "2026-12-07T09:51:09.416972+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/SignedTenSixtySix.olean",
+          "FleetHelpers/SignedTenSixtySix.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.SignedTenSixtySix\n#print axioms FleetHelpers.SignedTenSixtySix.tenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.ninePointRootOfFortySeven\n#print axioms FleetHelpers.SignedTenSixtySix.oneHoleRootAlternative\n#print axioms FleetHelpers.SignedTenSixtySix.oneHoleTwoLargeRoots\n#print axioms FleetHelpers.SignedTenSixtySix.elevenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.twelvePointScore\n#print axioms FleetHelpers.SignedTenSixtySix.thirteenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.fourteenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.fifteenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.sixteenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.seventeenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.eighteenPointScore\n#print axioms FleetHelpers.SignedTenSixtySix.lowHoleEleven\n#print axioms FleetHelpers.SignedTenSixtySix.lowHoleTwelve\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.SignedTenSixtySix.tenPointScore' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.ninePointRootOfFortySeven' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.oneHoleRootAlternative' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.oneHoleTwoLargeRoots' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.elevenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.twelvePointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.thirteenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.fourteenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.fifteenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.sixteenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.seventeenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.eighteenPointScore' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.lowHoleEleven' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SignedTenSixtySix.lowHoleTwelve' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:11.380479+00:00"
+    },
+    {
+      "name": "MarkedNinetyFour",
+      "source": "FleetHelpers/MarkedNinetyFour.lean",
+      "blob": "de3c30cd011d4e12a205feeffe99efb325927d10",
+      "started": "2026-12-07T09:51:11.381246+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/MarkedNinetyFour.olean",
+          "FleetHelpers/MarkedNinetyFour.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.MarkedNinetyFour\n#print axioms FleetHelpers.MarkedNinetyFour.linkIdentity\n#print axioms FleetHelpers.MarkedNinetyFour.unmarkedForkDegree\n#print axioms FleetHelpers.MarkedNinetyFour.markedForkDegree\n#print axioms FleetHelpers.MarkedNinetyFour.disjointDegreeRanges\n#print axioms FleetHelpers.MarkedNinetyFour.uniqueMarkedBit\n#print axioms FleetHelpers.MarkedNinetyFour.rootOfSixtyFour\n#print axioms FleetHelpers.MarkedNinetyFour.rootOfSixtyFive\n#print axioms FleetHelpers.MarkedNinetyFour.ninePointRoot\n#print axioms FleetHelpers.MarkedNinetyFour.newForks\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.MarkedNinetyFour.linkIdentity' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.unmarkedForkDegree' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.markedForkDegree' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.disjointDegreeRanges' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.uniqueMarkedBit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.rootOfSixtyFour' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.rootOfSixtyFive' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.ninePointRoot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.MarkedNinetyFour.newForks' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:13.156657+00:00"
+    },
+    {
+      "name": "TerminalFiveHoleMatrix",
+      "source": "FleetHelpers/TerminalFiveHoleMatrix.lean",
+      "blob": "c472ac81bcca3fe986c9d0d7376dc5395d24fadc",
+      "started": "2026-12-07T09:51:13.157353+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/TerminalFiveHoleMatrix.olean",
+          "FleetHelpers/TerminalFiveHoleMatrix.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TerminalFiveHoleMatrix.checkedLower' depends on axioms: [propext]\n'FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TerminalFiveHoleMatrix\n#print axioms FleetHelpers.TerminalFiveHoleMatrix.checkedLower\n#print axioms FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment\n",
+      "audit": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/AxiomAudit.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TerminalFiveHoleMatrix.checkedLower' depends on axioms: [propext]\n'FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T09:51:14.301424+00:00"
+    },
+    {
+      "name": "TerminalFiveHole7758",
+      "source": "FleetHelpers/TerminalFiveHole7758.lean",
+      "blob": "6633e51274b7183f81c859f0264adbd99747a03c",
+      "started": "2026-12-07T09:51:14.302584+00:00",
+      "compile": {
+        "argv": [
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5/FleetHelpers/TerminalFiveHole7758.olean",
+          "FleetHelpers/TerminalFiveHole7758.lean"
+        ],
+        "cwd": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/checkout-7cece7804499158a64d06e52ba088ad4337e8306/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": -9
+      },
+      "finished": "2026-12-07T09:51:16.085523+00:00"
+    }
+  ],
+  "LEAN_PATH": "/workspace/scratch/2ccebe57fd3c/w67-native-bootstrap/official/tmp/tmpt6h73cr5",
+  "bootstrap": {
+    "release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "pins_commit": "7cece7804499158a64d06e52ba088ad4337e8306",
+    "runner_exit": 1
+  }
+}
