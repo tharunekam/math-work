@@ -17,7 +17,7 @@ def rawArm (g u v : K) : Prop :=
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
 
-private theorem bounds {B Q : ℕ} (h : (B,Q)∈exceptional) : B<80 ∧ Q<80 := by
+theorem exceptional_bounds {B Q : ℕ} (h : (B,Q)∈exceptional) : B<80 ∧ Q<80 := by
   have all : exceptional.all (fun a => decide (a.1<80 ∧ a.2<80)) = true := by decide +kernel
   simpa using List.all_eq_true.mp all (B,Q) h
 
@@ -53,8 +53,8 @@ private theorem pure_code {g : K} (ord : orderOf g=80) (b q : Fin 80)
     have h := orderOf_dvd_of_pow_eq_one mirror
     rw [ord] at h
     simp [purePair,Nat.mod_eq_zero_of_dvd h]
-  · have hb' := index_eq ord b.isLt (bounds mem).1 hb
-    have hq' := index_eq ord q.isLt (bounds mem).2 hq
+  · have hb' := index_eq ord b.isLt (exceptional_bounds mem).1 hb
+    have hq' := index_eq ord q.isLt (exceptional_bounds mem).2 hq
     simpa [purePair,hb',hq',mem]
 
 private theorem selected {g : K} (ord : orderOf g=80) (b : Fin 80) (u : K)
@@ -67,7 +67,7 @@ private theorem selected {g : K} (ord : orderOf g=80) (b : Fin 80) (u : K)
       rw [z,pow_zero]
       apply (eq_div_iff (pow_ne_zero _ (g_ne_zero ord))).2
       simpa only [mul_comm] using mirror
-    · exact ⟨⟨Q,(bounds mem).2⟩,hq⟩
+    · exact ⟨⟨Q,(exceptional_bounds mem).2⟩,hq⟩
   have p := pure_code ord b q (eq ▸ h)
   have table : ∀ i j : Fin 80, purePair i.val j.val=true → j.val∈options i.val := by
     decide +kernel
