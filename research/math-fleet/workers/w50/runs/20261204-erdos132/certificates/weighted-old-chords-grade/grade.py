@@ -20,11 +20,21 @@ receipts = []
 version = subprocess.check_output(["lean", "--version"], text=True).strip()
 assert "4.33.1" in version, version
 stores = []
-for dirname in ["previous", "canonicalShared"]:
+for dirname in ["previous", "tracePassed", "canonicalShared"]:
     root = base / dirname
     f = root / "receipts.json"
-    if f.exists():
-        stores.append((root, {r["name"]:r for r in json.loads(f.read_text())}))
+    manifest = root / "inputs.json"
+    if f.exists() and manifest.exists():
+        stores.append((root, {r["name"]:r for r in json.loads(f.read_text())},
+                       {r["name"]:r for r in json.loads(manifest.read_text())}))
+
+current_rows = {r["name"]: r for r in rows}
+def closure_matches(name, old):
+    row = current_rows[name]
+    prior = old.get(name)
+    return (prior is not None and prior["sha256"] == row["sha256"] and
+            prior["imports"] == row["imports"] and
+            all(closure_matches(d, old) for d in row["imports"] if d in current_rows))
 
 # The original conjecture is projected exactly as in the upstream project's
 # existing physical root verifier. Verify both the original and projection.
@@ -66,7 +76,9 @@ for row in rows:
     if miss:
         rec["blocked_by"] = miss
         continue
-    for root, index in stores:
+    for root, index, old_rows in stores:
+        if not closure_matches(name, old_rows):
+            continue
         candidate = index.get(name, {})
         code = root / (name.replace(".","/")+".lean")
         obj = root / (name.replace(".","/")+".olean")

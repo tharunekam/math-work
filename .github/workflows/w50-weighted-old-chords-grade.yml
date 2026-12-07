@@ -69,6 +69,7 @@ jobs:
             fi
           }
           take_predecessor 47873017287 canonical-polygon-power-stock fa7629f7963ce9a58fd6e54effb4a8e0ba1b60b1 canonicalShared
+          take_predecessor 47891982601 weighted-old-chords-stock 5656610a3d5fc4aa3015d45424f6e8229290357a tracePassed
           if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then
             prev=$((GITHUB_RUN_ATTEMPT - 1))
             gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "weighted-old-chords-stock-$prev" -D previous || true
