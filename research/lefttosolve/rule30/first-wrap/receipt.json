@@ -1,27 +1,18 @@
 {
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "dependency_base": "65f048e1955f8ae98e44b2cbff71768744ce9bb2",
-  "goal": "Bound first-wrap agreement of the true singleton center to two circumferences modulo 524288, and count pairs subject to adaptive odd/even record restrictions.",
+  "dependency_base": "5652af2087bf8de961cdc9319373deb898f8e333",
+  "goal": "Bound true paired first-wrap events by the renewal-word count and reduce lag exclusions to a finite diagonal return problem.",
   "new_modules": [
-    "ScalarSteps",
-    "CyclicAnchors",
-    "PairedRecords",
-    "AdaptiveCensus",
-    "PairCensus",
-    "PairSpacing",
-    "PairLags",
-    "AnchorDiscrepancy",
-    "WrapAnchor262144Data",
-    "WrapAnchor262144Page0",
-    "WrapAnchor262144Page8",
-    "WrapAnchor262144Page16",
-    "WrapAnchor262144Page24",
-    "WrapAnchor262144Page32",
-    "WrapAnchor262144Page40",
-    "WrapAnchor262144Page48",
-    "WrapAnchor262144Page56",
-    "WrapAnchor262144",
-    "AnchorPrecision262144"
+    "EightColumnCorridor",
+    "WordCensus",
+    "CorridorCensus",
+    "CorridorProgression",
+    "GeneralCorridor",
+    "RenewalCode",
+    "FiniteDecoding",
+    "CorridorDimension",
+    "DiagonalReturn",
+    "DiagonalOrigin"
   ],
   "modules": [
     {
@@ -408,6 +399,76 @@
       "source_sha256": "f9e18be769b6b96bf02668c99a7802cffd55cb7c7600afbf9124a42c5a60a1fe",
       "stdout": "'Rule30AnchorPrecision262144.prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30AnchorPrecision262144.complete_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "audits": 2
+    },
+    {
+      "name": "EightColumnCorridor",
+      "path": "first-wrap/EightColumnCorridor.lean",
+      "source_sha256": "2a8bb8d4b73de1be53c14e0584d6d1fd7c1fa1dfcfca0de0d52a08767e06abd0",
+      "stdout": "'Rule30EightColumnCorridor.reconstruct' depends on axioms: [propext, Quot.sound]\n'Rule30EightColumnCorridor.local_words' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30EightColumnCorridor.no_adjacent_black' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30EightColumnCorridor.even_record_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "WordCensus",
+      "path": "first-wrap/WordCensus.lean",
+      "source_sha256": "c886d3bd0a442aa898ade9c1957c22a7861c29db3897e051daac4ea0b4ed1656",
+      "stdout": "'Rule30WordCensus.uniform' depends on axioms: [propext, Quot.sound]\n'Rule30WordCensus.product' depends on axioms: [propext, Quot.sound]\n'Rule30WordCensus.block_census' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "CorridorCensus",
+      "path": "first-wrap/CorridorCensus.lean",
+      "source_sha256": "18655b2258d2505ff30b21f6e9b80be03264c02b34cce4bbf9a48abfa95cfd57",
+      "stdout": "'Rule30CorridorCensus.flips' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30CorridorCensus.factor' depends on axioms: [propext]\n'Rule30CorridorCensus.allow_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30CorridorCensus.actual_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "CorridorProgression",
+      "path": "first-wrap/CorridorProgression.lean",
+      "source_sha256": "002a86c0453a8ebd251f59194d8ce52a09c39b66583f7f75a6b7c5b16a9ea81d",
+      "stdout": "'Rule30CorridorProgression.successive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30CorridorProgression.count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "GeneralCorridor",
+      "path": "first-wrap/GeneralCorridor.lean",
+      "source_sha256": "4b768acb50197f8314b489929e8ca9a3380fa4f72577362741a61b251c9fbc20",
+      "stdout": "'Rule30GeneralCorridor.local_recover' depends on axioms: [propext, Quot.sound]\n'Rule30GeneralCorridor.relation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GeneralCorridor.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RenewalCode",
+      "path": "first-wrap/RenewalCode.lean",
+      "source_sha256": "f064ebc30bf4c80674caadac23f8d3d54ccdbefebb2844972cdea662372fbf27",
+      "stdout": "'Rule30RenewalCode.code_lt' depends on axioms: [propext, Quot.sound]\n'Rule30RenewalCode.code_read' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "FiniteDecoding",
+      "path": "first-wrap/FiniteDecoding.lean",
+      "source_sha256": "57c6cc18c192ea6ca32452590cee893bad64dc10930b2367c6d285a5d6f8f9f8",
+      "stdout": "'Rule30FiniteDecoding.bound' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "CorridorDimension",
+      "path": "first-wrap/CorridorDimension.lean",
+      "source_sha256": "669db21dcaa01caad223afef990d9f769bc06ad3fa02fc1b90f7f2129e0205af",
+      "stdout": "'Rule30CorridorDimension.trace_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30CorridorDimension.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "DiagonalReturn",
+      "path": "first-wrap/DiagonalReturn.lean",
+      "source_sha256": "cc3bd3a5a449df5cee726f85a03ea568ab5c0d9bd0810f11a84a52733eb2f1b8",
+      "stdout": "'Rule30DiagonalReturn.backward' depends on axioms: [propext, Quot.sound]\n'Rule30DiagonalReturn.travel' depends on axioms: [propext, Quot.sound]\n'Rule30DiagonalReturn.locality' depends on axioms: [propext, Quot.sound]\n'Rule30DiagonalReturn.return_section' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "DiagonalOrigin",
+      "path": "first-wrap/DiagonalOrigin.lean",
+      "source_sha256": "ff0965f9c45c9aa07b395c85c051ae02939bedd243af6767f0016a3c16d93044",
+      "stdout": "'Rule30DiagonalOrigin.origin' depends on axioms: [propext, Quot.sound]\n'Rule30DiagonalOrigin.to_origin' depends on axioms: [propext, Quot.sound]\n'Rule30DiagonalOrigin.inverse_local' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
     }
   ]
 }
