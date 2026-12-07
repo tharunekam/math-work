@@ -26,18 +26,22 @@ function tinyCertificate(adj,sites,vertices) {
   return encode(vertices,proof);
 }
 
-export function continueTarget(poly,seed,adj,index,previous=null,{budget=25}={}) {
-  const code=seed.orbits[index],I=Math.floor(code/4096),U=code%4096,B=blocks(poly,adj);
+export function continueTarget(poly,seed,adj,index,previous=null,{budget=25,avoidSharpApex=false}={}) {
+  const n=poly.sites.length,space=2**n,code=seed.orbits[index],I=Math.floor(code/space),U=code%space,B=blocks(poly,adj);
   if(previous&&(previous.I!==I||previous.U!==U||previous.index!==index))throw Error('wrong checkpoint');
   const ext=B.owner(I).concat(B.choices(I,1,10).map(([m,r])=>m&U?r:r.map(x=>-x)),B.fail(I,U)),rows=B.base.concat(ext);
   const V=clipPoly(poly,B.base,ext,5000).vertices;if(!V)throw Error('exact ray budget');
+  const sharp=avoidSharpApex?V.map(v=>{
+    const support=v.map((x,j)=>x?j:-1).filter(j=>j>=0);
+    return support.length===5&&support.every(j=>v[j]===v[support[0]]&&support.filter(k=>B.nb[j]>>k&1).length===2);
+  }):null;
   let attempted=0;
   function fit(W,P){
     const target={sites:poly.sites,vertices:W};
     if(W.length<1050){const r=quickPriceCone(adj,target,{extended:W.length<=350});if(r)return r;}
     if(W.length<=25){const t=tinyCertificate(adj,poly.sites,W);if(t)return t;}
-    if(W.length<=140){const r=solveDiagonalPriceCone(adj,target,{palette:'independent',iterations:100});if(r.terms)return r;}
-    if(W.length<=80){const r=scaledPriceCone(adj,target,{iters:90,cap:45,restarts:5});if(r.terms)return r;}
+    if(n===12&&W.length<=140){const r=solveDiagonalPriceCone(adj,target,{palette:'independent',iterations:100});if(r.terms)return r;}
+    if(n===12&&W.length<=80){const r=scaledPriceCone(adj,target,{iters:90,cap:45,restarts:5});if(r.terms)return r;}
     return null;
   }
   function processFace(F,P,old){
@@ -51,13 +55,14 @@ export function continueTarget(poly,seed,adj,index,previous=null,{budget=25}={})
     const ids=P.concat(F),W=ids.map(i=>V[i]);const pending=()=>({pending:true,n:W.length});
     if(attempted>=budget)return pending();attempted++;
     if(P.length||W.length<=380){const cert=fit(W,P);if(cert)return cert;}
-    if(F.length<=12-P.length)return pending();
+    if(F.length<=n-P.length)return pending();
     fs=faceFacets(V,rows,F).map(([r,f])=>({r,f,set:new Set(f)}));
     let best=null;
     for(const i of F){const opposite=fs.filter(a=>!a.set.has(i));if(!opposite.length)continue;
       const size=opposite.map(t=>t.f.length+P.length+1),m=Math.max(...size);
       const cost=size.reduce((s,n)=>s+(n/W.length)**2.15,0)+.4*m/W.length+.018*size.length;
-      if(!best||cost<best.cost)best={i,opposite,cost};}
+      const penalty=sharp&&sharp[i]&&ids.some(j=>j!==i&&sharp[j])?4:0;
+      if(!best||cost+penalty<best.cost)best={i,opposite,cost:cost+penalty};}
     if(!best)return pending();
     return {pull:best.i,children:best.opposite.sort((a,b)=>a.f.length-b.f.length||a.r-b.r).map(({r,f})=>({row:r,tree:processFace(f,P.concat(best.i),null)}))};
   }

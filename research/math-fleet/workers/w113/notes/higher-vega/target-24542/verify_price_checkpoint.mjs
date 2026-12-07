@@ -7,13 +7,15 @@ import {physicalAdj,blocks,verifySeedForest} from '../capacity-price-cones/gener
 function autos(p,adj){const n=p.sites.length,A=p.sites.map(i=>p.sites.map(j=>adj[i]>>j&1)),D=A.map(r=>r.reduce((a,b)=>a+b,0)),perm=Array(n).fill(-1),res=[];function go(mask,used){if(!mask){res.push(perm.slice());return}let best=-1,K=[];for(let i=0;i<n;i++)if(mask>>i&1){let z=[];for(let j=0;j<n;j++)if(!(used>>j&1)&&D[i]===D[j]&&perm.every((v,k)=>v<0||A[i][k]===A[j][v]))z.push(j);if(!z.length)return;if(best<0||z.length<K.length){best=i;K=z}}for(let j of K){perm[best]=j;go(mask^(1<<best),used|(1<<j));perm[best]=-1}}go((1<<n)-1,0);return res;}
 
 export function verifyHardPricePacket(pack,poly,seed,adj,precomputed=null){
- const n=12,B=blocks(poly,adj),coords=poly.sites.map((_,i)=>i),all=(1<<n)-1,seen=new Set(),codes=new Set(seed.orbits),physical=new Set();
+ const n=poly.sites.length,space=2**n;
+ if(n>16||pack.mask!==seed.target||poly.sites.join(',')!==seed.sites.join(','))throw Error('incorrect physical support');
+ const B=blocks(poly,adj),coords=poly.sites.map((_,i)=>i),all=(1<<n)-1,seen=new Set(),codes=new Set(seed.orbits),physical=new Set();
  const stats={representatives:0,physicalCones:0,leaves:0,splits:0,rays:0,controls:0,terms:0,largest:0,pulls:0,pyramids:0},automorphisms=autos(poly,adj);
  function ck(v,s){if(!v)throw Error(s);}
  const total=v=>v.reduce((s,x)=>s+x,0),weight=(v,I)=>v.reduce((s,x,j)=>s+x*(I>>j&1),0);
  const independent=I=>Number.isInteger(I)&&I>0&&I<=all&&coords.every(i=>!(I>>i&1)||!(B.nb[i]&I));
  function half(v,p,ray){
- if(p.kind==="physical"){const code=p.endpoint[ray],mask=Math.floor(code/13),part=code%13;ck(Number.isSafeInteger(code)&&code>=0&&mask<4096&&!(mask>>part&1),"invalid boxed endpoint encoding");const y=v.map((x,k)=>2*x*(mask>>k&1)),S=total(v);if(part<n)y[part]=S-total(y);ck(total(y)===S&&y.every((x,k)=>Number.isSafeInteger(x)&&x>=0&&x<=2*v[k]),"box or half mass");return y;}
+ if(p.kind==="physical"){const code=p.endpoint[ray],mask=Math.floor(code/(n+1)),part=code%(n+1);ck(Number.isSafeInteger(code)&&code>=0&&mask<space&&!(mask>>part&1),"invalid boxed endpoint encoding");const y=v.map((x,k)=>2*x*(mask>>k&1)),S=total(v);if(part<n)y[part]=S-total(y);ck(total(y)===S&&y.every((x,k)=>Number.isSafeInteger(x)&&x>=0&&x<=2*v[k]),"box or half mass");return y;}
 
  const {I,J}=p,style=p.style||0;const y=v.map((x,k)=>2*x*(I>>k&1)),S=total(v);
  ck(independent(I)&&independent(J)&&!(I&J),'not disjoint independent sets');
@@ -28,9 +30,9 @@ export function verifyHardPricePacket(pack,poly,seed,adj,precomputed=null){
  while(left>0){const free=coords.filter(j=>y[j]<2*v[j]).sort((a,b)=>weight(y,B.nb[a])-weight(y,B.nb[b])||(style%2?b-a:a-b));ck(free.length>0,'no free coordinate');const j=free[0],x=Math.min(left,2*v[j]-y[j]);y[j]+=x;left-=x;}
  ck(total(y)===S&&y.every((x,k)=>Number.isSafeInteger(x)&&x>=0&&x<=2*v[k]),'endpoint outside actual capacities');return y;
  }
- for(const root of pack.cores){const id=4096*root.I+root.U;
+ for(const root of pack.cores){const id=space*root.I+root.U;
  ck(codes.has(id)&&!seen.has(id),'incorrect or duplicate cone');seen.add(id);
- for(const g of automorphisms){const map=s=>g.reduce((z,v,i)=>z|((s>>i&1)<<v),0);physical.add(4096*map(root.I)+map(root.U));}
+ for(const g of automorphisms){const map=s=>g.reduce((z,v,i)=>z|((s>>i&1)<<v),0);physical.add(space*map(root.I)+map(root.U));}
  const extra=B.owner(root.I).concat(B.choices(root.I,1,10).map(([v,r])=>v&root.U?r:r.map(x=>-x)),B.fail(root.I,root.U));
  function node(rec,more,context=null){if(rec.cut){ck(!context&&rec.cut.length===n&&rec.cut.every(Number.isSafeInteger)&&rec.cut.some(t=>t),'invalid subdivision');stats.splits++;node(rec.negative,more.concat([rec.cut.map(t=>-t)]));node(rec.positive,more.concat([rec.cut]));return;}
  const allV=context?context.allV:(precomputed&&!more.length&&precomputed[id]?precomputed[id]:clipPoly(poly,B.base,extra.concat(more),5000).vertices);

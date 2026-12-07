@@ -1,6 +1,23 @@
 import {LP,rationalPhysical} from '../target-22526/search-price-portfolios.mjs';
 import {blocks} from '../capacity-price-cones/generate-price-forest.mjs';
 
+function rationalGreedyPortfolio(V,S,pol,y,raw) {
+ const terms=y.map(([k])=>pol[k]),K=y.length;if(!K)return null;
+ const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){let t=a%b;a=b;b=t;}return a;};
+ const frac=(a,b)=>{if(!b)throw Error('zero denominator');if(b<0n){a=-a;b=-b;}let d=gcd(a,b);return [a/d,b/d];};
+ const active=[];for(let i=0;i<V.length;i++)for(let j=0;j<=i;j++){const d=4*S[i]*S[j],g=y.map(([k])=>d-25*raw(i,j,k));if(g.some(x=>!Number.isSafeInteger(x)))throw Error('unsafe raw price');const r=Math.abs(g.reduce((v,t,k)=>v+t*y[k][1],0)/d);if(r<1e-6&&g.some(x=>x!==0))active.push([r,g]);}
+ active.sort((a,b)=>a[0]-b[0]);let echelon=[];
+ function candidate(scale){const sol=y.map(([_,w])=>[BigInt(Math.round(w*scale)),1n]);for(let q=echelon.length-1;q>=0;q--){const [p,a]=echelon[q];let s=[0n,1n];for(let k=p+1;k<K;k++)if(a[k])s=frac(s[0]*sol[k][1]+a[k]*sol[k][0]*s[1],s[1]*sol[k][1]);sol[p]=frac(-s[0],s[1]*a[p]);}
+ if(sol.some(([a])=>a<=0n))return null;const den=sol.reduce((t,[_,d])=>t/gcd(t,d)*d,1n),weights=sol.map(([n,d])=>n*(den/d)),total=weights.reduce((a,b)=>a+b);
+ for(let i=0;i<V.length;i++)for(let j=0;j<=i;j++){let z=0n;for(let k=0;k<K;k++)z+=weights[k]*BigInt(raw(i,j,y[k][0]));if(25n*z>4n*total*BigInt(S[i])*BigInt(S[j]))return null;}
+ const g=weights.reduce(gcd,0n);return {n:V.length,terms:terms.map((t,k)=>({kind:'greedy-pair',I:t.I,J:t.J,style:t.style,weight:String(weights[k]/g)}))};}
+ for(const scale of [1000000,1000000000]){const c=candidate(scale);if(c)return c;}
+ for(const [eps,g] of active){let a=g.map(BigInt);for(const [p,r] of echelon)if(a[p]){const aa=a[p],bb=r[p];a=a.map((x,k)=>bb*x-aa*r[k]);const div=a.reduce(gcd,0n);if(div>1n)a=a.map(x=>x/div);}
+ const p=a.findIndex(v=>v!==0n);if(p<0)continue;echelon.push([p,a]);echelon.sort((a,b)=>a[0]-b[0]);if(echelon.length>=K)break;
+ const c=candidate(1000000000);if(c)return c;}
+ return null;
+}
+
 export function quickPriceCone(adj,poly,{extended=false}={}) {
  const V=poly.vertices,N=V.length,n=poly.sites.length,idx=poly.sites.map((_,i)=>i),B=blocks(poly,adj),S=V.map(v=>v.reduce((s,x)=>s+x)),table=new Map();
  function mass(m){if(!table.has(m))table.set(m,Int32Array.from(V,v=>v.reduce((s,x,j)=>s+x*(m>>j&1),0)));return table.get(m);}
@@ -34,6 +51,7 @@ export function quickPriceCone(adj,poly,{extended=false}={}) {
  function validate(weights){if(weights.some(v=>v<=0))return false;const den=weights.reduce((s,x)=>s+x,0),lim=Math.max(...S);if(!Number.isSafeInteger(25*den*lim*lim))return false;
  for(let i=0;i<N;i++)for(let j=0;j<=i;j++){let u=0;for(let t=0;t<y.length;t++)u+=weights[t]*raw(i,j,y[t][0]);if(25*u>4*den*S[i]*S[j])return false;}return true;}
  for(const d of [100,1000,10000,100000,1000000,10000000]){const weights=y.map(([k,w])=>Math.round(w*d));if(validate(weights))return {proof:{n:N,terms:y.map(([k],t)=>({kind:'greedy-pair',I:pol[k].I,J:pol[k].J,style:pol[k].style,weight:String(weights[t])}))}};}
+ const symbolic=rationalGreedyPortfolio(V,S,pol,y,raw);if(symbolic)return {proof:symbolic};if(n!==12)return {top:y.map(([k])=>pol[k])};
  const coded=y.map(([k,w])=>[V.map((v,i)=>{let mask=0,partial=n;for(let j=0;j<n;j++){const d=pol[k].Y[i*n+j];if(d&&d===2*v[j])mask|=1<<j;else if(d)partial=j;}return 13*mask+partial;}),w]);const rec=rationalPhysical(poly,adj,coded);if(rec.terms)return {proof:rec};return {top:y.map(x=>pol[x[0]])};
  }return {top:[]};}
  let res=tryMaster();if(res.proof||!extended)return res.proof||null;
