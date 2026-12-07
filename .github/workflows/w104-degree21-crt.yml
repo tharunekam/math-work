@@ -1,0 +1,92 @@
+name: W104 overlapping CRT arithmetic cores
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree21-crt.yml'
+concurrency:
+  group: w104-degree21-crt
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out exact W104 arithmetic candidates
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/high-weight/overlap-subfield-crt
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out pinned formal project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Compile and reimport both exact arithmetic cores
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/crt-verification"
+          mkdir -p "$out"
+          base="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/high-weight/overlap-subfield-crt"
+          cp "$base/OverlapCRT.lean" "$out/OverlapCRT.lean"
+          cp "$base/degree21-extension/Degree21CRT.lean" "$out/Degree21CRT.lean"
+          cd "$GITHUB_WORKSPACE/formal"
+          lake env lean --version | tee "$out/version.txt"
+          lake env lean --root="$out" -o "$out/OverlapCRT.olean" "$out/OverlapCRT.lean" 2>&1 | tee "$out/OverlapCRT.log"
+          lake env lean --root="$out" -o "$out/Degree21CRT.olean" "$out/Degree21CRT.lean" 2>&1 | tee "$out/Degree21CRT.log"
+          cat > "$out/Reimport.lean" <<'EOF'
+          import OverlapCRT
+          import Degree21CRT
+          #print axioms MathFleet.W104.OverlapCRT.residue_compatibility
+          #print axioms MathFleet.W104.OverlapCRT.degree48_compatible_count
+          #print axioms MathFleet.W104.OverlapCRT.degree48_modulus_overlap
+          #print axioms MathFleet.W104.OverlapCRT.degree48_join_modulus
+          #print axioms MathFleet.W104.Degree21CRT.weighted_bound
+          #print axioms MathFleet.W104.Degree21CRT.A21_size
+          #print axioms MathFleet.W104.Degree21CRT.A14_sign_sizes
+          #print axioms MathFleet.W104.Degree21CRT.pair_counts
+          #print axioms MathFleet.W104.Degree21CRT.projection_profile
+          #print axioms MathFleet.W104.Degree21CRT.overlap_arithmetic
+          #print axioms MathFleet.W104.Degree21CRT.gain_arithmetic
+          EOF
+          LEAN_PATH="$out:${LEAN_PATH:-}" lake env lean --root="$out" "$out/Reimport.lean" 2>&1 | tee "$out/Reimport.log"
+          python3 - "$out/Reimport.log" <<'PY'
+          import re,sys
+          lines=open(sys.argv[1]).read().splitlines()
+          hits=[x for x in lines if "depends on axioms:" in x or "does not depend on any axioms" in x]
+          assert len(hits)==11,hits
+          for x in hits:
+              if "depends on axioms:" in x:
+                  m=re.search(r'\[(.*?)\]',x); assert m,x
+                  assert set(v.strip() for v in m.group(1).split(',') if v.strip()) <= {'propext','Classical.choice','Quot.sound'},x
+          PY
+          (cd "$out"; sha256sum *.lean *.olean *.log version.txt > SHA256SUMS)
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree21-crt-${{ github.sha }}
+          path: crt-verification/
+          if-no-files-found: error
