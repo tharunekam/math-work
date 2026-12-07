@@ -9,7 +9,10 @@ import subprocess
 import sys
 
 CHECKER_SHA = "735198188f67c119b36cedec7a2321c580705872a22716bf00e26afa2c31dec0"
-BASE = ("WeightedCover", "Transport", "Spec151")
+CUTOFF = int(os.environ.get("W843_FINITE_CUTOFF", "151"))
+SETTINGS = {151: (156, 449, 21, 189), 157: (162, 475, 16, 156)}
+END, VALUE, COARSE_CLASSES, FINE_CLASSES = SETTINGS[CUTOFF]
+BASE = ("WeightedCover", "Transport", f"Spec{CUTOFF}")
 KERNEL = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -26,13 +29,13 @@ def inputs(source):
     plan = read(source / "assembly.json")
     modules = (source / "modules.txt").read_text().splitlines()
     audit = read(source / "declarations.json")
-    if (not plan["complete_sources"] or len(plan["required_seven"]) != 21
+    if (not plan["complete_sources"] or len(plan["required_seven"]) != COARSE_CLASSES
             or set(plan["generated_seven"]) != set(plan["required_seven"])
-            or len(set(plan["used_eleven"])) != 189 or modules[-1] != "Exact151"
+            or len(set(plan["used_eleven"])) != FINE_CLASSES or modules[-1] != f"Exact{CUTOFF}"
             or plan["modules"] != len(modules) or len(modules) != len(set(modules))
             or set(modules) != set(audit) or set(modules) != set(plan["source_sha256"])
             or plan["exports"] != sum(map(len, audit.values()))):
-        raise ValueError("incomplete or inconsistent 151-module catalogue")
+        raise ValueError(f"incomplete or inconsistent cutoff-{CUTOFF} module catalogue")
     for module in modules:
         if not module.isidentifier() or digest(source/(module+".lean")) != plan["source_sha256"][module]:
             raise ValueError("changed generated source " + module)
@@ -41,7 +44,7 @@ def inputs(source):
 def partition(source, modules, count):
     if count < 1:
         raise ValueError("at least one shard is required")
-    leaves = [m for m in modules if re.fullmatch(r"P151_[0-9_]+_L[0-9]+", m)]
+    leaves = [m for m in modules if re.fullmatch(rf"P{CUTOFF}_[0-9_]+_L[0-9]+", m)]
     if not leaves:
         raise ValueError("no leaf modules found")
     sizes = {m:(source/(m+".lean")).stat().st_size for m in leaves}
@@ -174,17 +177,17 @@ def main():
     commands, summary = kernel(source, remaining, out, checker, audit)
     for r in commands:
         recorded[r["module"]] = r
-    if set(recorded) != set(modules) or "Fleet687.Exact151.exact_on_interval" not in recorded["Exact151"]["axioms"]:
+    if set(recorded) != set(modules) or f"Fleet687.Exact{CUTOFF}.exact_on_interval" not in recorded[f"Exact{CUTOFF}"]["axioms"]:
         raise ValueError("the original catalogue or final theorem is incomplete")
-    final = {"canonical_definition":"Erdos687.Y","theorem":"Fleet687.Exact151.exact_on_interval",
-             "range":[151,156],"value":449,"kernel":KERNEL,"stage":"complete_native_kernel",
+    final = {"canonical_definition":"Erdos687.Y","theorem":f"Fleet687.Exact{CUTOFF}.exact_on_interval",
+             "range":[CUTOFF,END],"value":VALUE,"kernel":KERNEL,"stage":"complete_native_kernel",
              "source_manifest":digest(source/"assembly.json"),"modules":len(modules),"exports":plan["exports"],
              "original_shards":count,"join_receipt":summary,
-             "lower_and_upper_declarations":recorded["Bounds151"],
-             "unconditional_even_obstruction":recorded["Even151"],
-             "final_command":recorded["Exact151"]}
+             "lower_and_upper_declarations":recorded[f"Bounds{CUTOFF}"],
+             "unconditional_even_obstruction":recorded[f"Even{CUTOFF}"],
+             "final_command":recorded[f"Exact{CUTOFF}"]}
     save(out/"complete.json", final)
-    print("W843_FULL_151_KERNEL", json.dumps(final))
+    print(f"W843_FULL_{CUTOFF}_KERNEL", json.dumps(final))
 
 if __name__ == "__main__":
     main()
