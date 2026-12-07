@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "4fba772628af58814f1e3f7ade0a3192463750197b3e254f978256423f05c39a",
+  "gitBlob": "2792e93b3bc65c05ea37c8807abcd15da0a7e4f6",
+  "oleanSHA256": "b5cb0e6c52b07f895e958e4ae0ab6c6a29286f4ca09fca43c8d51786430c641e",
+  "objectBytes": 48800,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "GapPaletteCuts.olean",
+      "GapPaletteCuts.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 3.17
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "GapPaletteCutsAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.GapPaletteCuts.proper_iff_cuts : \u2200 {K : Type u_1} {P keep : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 (colour : Nat \u2192 K),\n      Erdos41.GapPaletteCuts.Proper P keep colour \u2194\n        \u2203 masks, \u2200 (a b : Nat), P a \u2192 P b \u2192 a < b \u2192 keep (b - a) \u2192 masks b (colour (b - a)) \u2227 \u00acmasks a (colour (b - a))\n@Erdos41.GapPaletteCuts.erased_within_fibres : \u2200 {K : Type u_1} {P keep : Nat \u2192 Prop} {colour : Nat \u2192 K},\n  Erdos41.GapPaletteCuts.Proper P keep colour \u2192\n    \u2200 (ks : List K),\n      (\u2200 (d : Nat), Erdos41.GapPaletteCuts.Gap P d \u2192 keep d \u2192 colour d \u2208 ks) \u2192\n        \u2203 code,\n          (\u2200 (a : Nat), code a \u2208 Erdos41.GapPaletteCuts.words ks.length) \u2227\n            \u2200 (a b : Nat), P a \u2192 P b \u2192 a < b \u2192 code a = code b \u2192 \u00ackeep (b - a)\n@Erdos41.GapPaletteCuts.complete_bound : \u2200 {K : Type u_1} {P keep : Nat \u2192 Prop} {colour : Nat \u2192 K},\n  Erdos41.GapPaletteCuts.Proper P keep colour \u2192\n    \u2200 (ks : List K),\n      (\u2200 (d : Nat), Erdos41.GapPaletteCuts.Gap P d \u2192 keep d \u2192 colour d \u2208 ks) \u2192\n        \u2200 (sites : List Nat),\n          sites.Nodup \u2192\n            (\u2200 (a : Nat), a \u2208 sites \u2192 P a) \u2192\n              (\u2200 (a : Nat), a \u2208 sites \u2192 \u2200 (b : Nat), b \u2208 sites \u2192 a < b \u2192 keep (b - a)) \u2192 sites.length \u2264 2 ^ ks.length\n'Erdos41.GapPaletteCuts.proper_iff_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.GapPaletteCuts.erased_within_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.GapPaletteCuts.complete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.58
+  }
+}
