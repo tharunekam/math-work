@@ -1,0 +1,5 @@
+# Existing white-boundary and sparse-pulse results
+
+The Wolfram Institute's Rule 30 Prize Kit formalizes the motion and latch of the first black cell east of a white center as `front_moves` and `black_stays`. Trevor Cappallo and Claude's sparse-pulse reduction also gives capture of the first eastern column, the `After` state of the next three cells, and an input law after capture for infinite pulse trains with at least ten white ticks between successive black pulses. These ingredients are prior work for FIXED-WINDOW.md, LINEAR-EASTERN-INFLUENCE.md and ISOLATED-PULSE.md. The checked one-cell-seed witness, five-site finite reset, second-column transfer errors and finite-window gap-count statements are separate precise conclusions. The full density remains open.
+
+[Motion of the white boundary](https://github.com/WolframInstitute/Rule30PrizeKit/blob/46066f978db53af2857705061b9e08fad91203bb/lean/Ruliology/CellularAutomata/Rule30FiniteWhiteRuns.lean#L45-L77) · [Sparse pulse wall and credits](https://github.com/WolframInstitute/Rule30PrizeKit/blob/46066f978db53af2857705061b9e08fad91203bb/lean/Ruliology/CellularAutomata/Rule30SparsePulseWall.lean)
