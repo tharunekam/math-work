@@ -1,0 +1,405 @@
+{
+  "scope": "A concrete coordinate algebra for Q(\u221a2)[i] and a separately quantified faithful scalar extension. The coordinate theorem is unconditional. The second theorem assumes a faithful compatible multiplicative embedding and the displayed ambient ring and conjugation identities.",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependency": {
+    "module": "W863QuadraticLift",
+    "source": {
+      "bytes": 3122,
+      "git_blob": "9a40f958a3b9336c85a77d5006825b7b76d60cc8",
+      "sha256": "80ac65a56d62a2eb6a512ea44f7d03af5e532a855277df478ed867bd96d6582a"
+    },
+    "object": {
+      "bytes": 75512,
+      "git_blob": "f4ad1e1b6e0b7f486081b82a046894c006e599b2",
+      "sha256": "22b6c23548d4965b11887666eb46da568f93cc63e9edb4c7cb4d36019468be8b"
+    },
+    "compile": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "--json",
+        "-o",
+        "W863QuadraticLift.olean",
+        "W863QuadraticLift.lean"
+      ],
+      "timeout_seconds": 80,
+      "cwd": "directory containing the exact source files and native objects",
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdout_binding": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_binding": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "modules": {
+    "W863ComplexQuadraticLift": {
+      "source": {
+        "bytes": 6215,
+        "git_blob": "d61f69ce2aaf224023621cfd7d3d7c48b8ccba6d",
+        "sha256": "8e64a3120bec5a3ea4bca19a89c2a22b9b8098fa2de5fa03811bd5beeb673016"
+      },
+      "object": {
+        "bytes": 194704,
+        "git_blob": "379467e7567cfc495b9e7940ffe36cf1fc7f16ad",
+        "sha256": "1699c7288fc84bc74097cfb87260e5c34d0158eed07c374d4f3ee618ba69141c"
+      },
+      "dependency": "W863QuadraticLift",
+      "dependency_source": {
+        "bytes": 3122,
+        "git_blob": "9a40f958a3b9336c85a77d5006825b7b76d60cc8",
+        "sha256": "80ac65a56d62a2eb6a512ea44f7d03af5e532a855277df478ed867bd96d6582a"
+      },
+      "dependency_object": {
+        "bytes": 75512,
+        "git_blob": "f4ad1e1b6e0b7f486081b82a046894c006e599b2",
+        "sha256": "22b6c23548d4965b11887666eb46da568f93cc63e9edb4c7cb4d36019468be8b"
+      },
+      "public_names": [
+        "W863ComplexQuadraticLift.Scalar",
+        "W863ComplexQuadraticLift.realNeg",
+        "W863ComplexQuadraticLift.realSub",
+        "W863ComplexQuadraticLift.realEmbed",
+        "W863ComplexQuadraticLift.rational",
+        "W863ComplexQuadraticLift.sqrtTwo",
+        "W863ComplexQuadraticLift.imaginaryUnit",
+        "W863ComplexQuadraticLift.complexAdd",
+        "W863ComplexQuadraticLift.complexMul",
+        "W863ComplexQuadraticLift.conjugate",
+        "W863ComplexQuadraticLift.rootAction",
+        "W863ComplexQuadraticLift.sqrtTwo_square",
+        "W863ComplexQuadraticLift.imaginaryUnit_square",
+        "W863ComplexQuadraticLift.conjugate_real",
+        "W863ComplexQuadraticLift.conjugate_i",
+        "W863ComplexQuadraticLift.conjugate_involutive",
+        "W863ComplexQuadraticLift.conjugate_add",
+        "W863ComplexQuadraticLift.conjugate_mul",
+        "W863ComplexQuadraticLift.mul_sqrtTwo",
+        "W863ComplexQuadraticLift.rootAction_add",
+        "W863ComplexQuadraticLift.rootAction_mul",
+        "W863ComplexQuadraticLift.rootAction_conjugate",
+        "W863ComplexQuadraticLift.graph",
+        "W863ComplexQuadraticLift.graph_zero",
+        "W863ComplexQuadraticLift.graph_add",
+        "W863ComplexQuadraticLift.graph_smul",
+        "W863ComplexQuadraticLift.graph_conjugate_iff",
+        "W863ComplexQuadraticLift.strict_projection",
+        "W863ComplexQuadraticLift.rational_graph_points",
+        "W863ComplexQuadraticLift.one_has_no_rational_lift",
+        "W863ComplexQuadraticLift.rootFlip",
+        "W863ComplexQuadraticLift.conjugations_differ"
+      ],
+      "axioms": {
+        "W863ComplexQuadraticLift.Scalar": [],
+        "W863ComplexQuadraticLift.realNeg": [],
+        "W863ComplexQuadraticLift.realSub": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.realEmbed": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.rational": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.sqrtTwo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.imaginaryUnit": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.complexAdd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.complexMul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.conjugate": [],
+        "W863ComplexQuadraticLift.rootAction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.sqrtTwo_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.imaginaryUnit_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.conjugate_real": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.conjugate_i": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.conjugate_involutive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.conjugate_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.conjugate_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.mul_sqrtTwo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.rootAction_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.rootAction_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.rootAction_conjugate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.graph_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.graph_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.graph_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.graph_conjugate_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.strict_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.rational_graph_points": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.one_has_no_rational_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticLift.rootFlip": [],
+        "W863ComplexQuadraticLift.conjugations_differ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "--json",
+          "-o",
+          "W863ComplexQuadraticLift.olean",
+          "W863ComplexQuadraticLift.lean"
+        ],
+        "timeout_seconds": 75,
+        "cwd": "directory containing the exact source files and native objects",
+        "environment": {
+          "LEAN_PATH": "<current directory>"
+        },
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "stdout_binding": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_binding": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "audit_file_utf8": "prelude\nimport W863ComplexQuadraticLift\n#print axioms W863ComplexQuadraticLift.Scalar\n#print axioms W863ComplexQuadraticLift.realNeg\n#print axioms W863ComplexQuadraticLift.realSub\n#print axioms W863ComplexQuadraticLift.realEmbed\n#print axioms W863ComplexQuadraticLift.rational\n#print axioms W863ComplexQuadraticLift.sqrtTwo\n#print axioms W863ComplexQuadraticLift.imaginaryUnit\n#print axioms W863ComplexQuadraticLift.complexAdd\n#print axioms W863ComplexQuadraticLift.complexMul\n#print axioms W863ComplexQuadraticLift.conjugate\n#print axioms W863ComplexQuadraticLift.rootAction\n#print axioms W863ComplexQuadraticLift.sqrtTwo_square\n#print axioms W863ComplexQuadraticLift.imaginaryUnit_square\n#print axioms W863ComplexQuadraticLift.conjugate_real\n#print axioms W863ComplexQuadraticLift.conjugate_i\n#print axioms W863ComplexQuadraticLift.conjugate_involutive\n#print axioms W863ComplexQuadraticLift.conjugate_add\n#print axioms W863ComplexQuadraticLift.conjugate_mul\n#print axioms W863ComplexQuadraticLift.mul_sqrtTwo\n#print axioms W863ComplexQuadraticLift.rootAction_add\n#print axioms W863ComplexQuadraticLift.rootAction_mul\n#print axioms W863ComplexQuadraticLift.rootAction_conjugate\n#print axioms W863ComplexQuadraticLift.graph\n#print axioms W863ComplexQuadraticLift.graph_zero\n#print axioms W863ComplexQuadraticLift.graph_add\n#print axioms W863ComplexQuadraticLift.graph_smul\n#print axioms W863ComplexQuadraticLift.graph_conjugate_iff\n#print axioms W863ComplexQuadraticLift.strict_projection\n#print axioms W863ComplexQuadraticLift.rational_graph_points\n#print axioms W863ComplexQuadraticLift.one_has_no_rational_lift\n#print axioms W863ComplexQuadraticLift.rootFlip\n#print axioms W863ComplexQuadraticLift.conjugations_differ\n",
+      "audit_file": {
+        "bytes": 1722,
+        "git_blob": "6c9a32196161d58c251de570d237b8b7cc49a117",
+        "sha256": "27cbe0c57daa632ad5ea699936123aa0635f27bdc11c53f6bef05f14a642f87d"
+      },
+      "audit": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "--json",
+          "W863ComplexQuadraticLiftAudit.lean"
+        ],
+        "timeout_seconds": 75,
+        "cwd": "directory containing the exact source files and native objects",
+        "environment": {
+          "LEAN_PATH": "<current directory>"
+        },
+        "exit_code": 0,
+        "stdout": "{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.Scalar' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":3},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":3},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.realNeg' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":4},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.realSub' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":5},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":5},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.realEmbed' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rational' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":7},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":7},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.sqrtTwo' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":8},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":8},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.imaginaryUnit' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":9},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":9},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.complexAdd' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":10},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":10},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.complexMul' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":11},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":11},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugate' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":12},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":12},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rootAction' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":13},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":13},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.sqrtTwo_square' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":14},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":14},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.imaginaryUnit_square' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":15},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":15},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugate_real' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":16},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":16},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugate_i' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":17},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":17},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugate_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":18},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":18},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugate_add' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":20},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":20},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.mul_sqrtTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":21},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":21},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rootAction_add' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":22},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":22},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rootAction_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":23},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":23},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rootAction_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":24},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":24},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.graph' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":25},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":25},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.graph_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":26},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":26},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.graph_add' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":27},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":27},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.graph_smul' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":28},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":28},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.graph_conjugate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":29},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":29},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.strict_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":30},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":30},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rational_graph_points' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":31},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":31},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.one_has_no_rational_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":32},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":32},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.rootFlip' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":33},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":33},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticLift.conjugations_differ' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":34},\"fileName\":\"W863ComplexQuadraticLiftAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":34},\"severity\":\"information\"}\n",
+        "stderr": "",
+        "stdout_binding": {
+          "bytes": 9924,
+          "git_blob": "069e4230ceb89da065880497a37be76732ab215c",
+          "sha256": "b10ae4f19140f865fa0a740449f00bc7a1521dd61b60a74bb0f1a9ad71489b67"
+        },
+        "stderr_binding": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "W863ComplexQuadraticExtension": {
+      "source": {
+        "bytes": 2777,
+        "git_blob": "d497e5228e1f62ee63a1f378eb6ff60f795f2c12",
+        "sha256": "baa58f77735a49f93d9c8d1c4d5d5d266e7f26fbc099346dd5135b87297dc76f"
+      },
+      "object": {
+        "bytes": 40936,
+        "git_blob": "81d484a8590b0d0e1f4d52f106c2d6052eac366f",
+        "sha256": "4bd2cf5d3d6b9233138bd7773d7411d78ee076ffc8686381d477e124a8cae51a"
+      },
+      "dependency": "W863ComplexQuadraticLift",
+      "dependency_source": {
+        "bytes": 6215,
+        "git_blob": "d61f69ce2aaf224023621cfd7d3d7c48b8ccba6d",
+        "sha256": "8e64a3120bec5a3ea4bca19a89c2a22b9b8098fa2de5fa03811bd5beeb673016"
+      },
+      "dependency_object": {
+        "bytes": 194704,
+        "git_blob": "379467e7567cfc495b9e7940ffe36cf1fc7f16ad",
+        "sha256": "1699c7288fc84bc74097cfb87260e5c34d0158eed07c374d4f3ee618ba69141c"
+      },
+      "public_names": [
+        "W863ComplexQuadraticExtension.ambientGraph",
+        "W863ComplexQuadraticExtension.ambient_line"
+      ],
+      "axioms": {
+        "W863ComplexQuadraticExtension.ambientGraph": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863ComplexQuadraticExtension.ambient_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "--json",
+          "-o",
+          "W863ComplexQuadraticExtension.olean",
+          "W863ComplexQuadraticExtension.lean"
+        ],
+        "timeout_seconds": 75,
+        "cwd": "directory containing the exact source files and native objects",
+        "environment": {
+          "LEAN_PATH": "<current directory>"
+        },
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "stdout_binding": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_binding": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "audit_file_utf8": "prelude\nimport W863ComplexQuadraticExtension\n#print axioms W863ComplexQuadraticExtension.ambientGraph\n#print axioms W863ComplexQuadraticExtension.ambient_line\n",
+      "audit_file": {
+        "bytes": 159,
+        "git_blob": "544dde2aeaac623dad8517bf0dfe774185dd6916",
+        "sha256": "87d375988b3d6f2af5c4390e5a29883d24cfd35a248d5267c8fa5f97643bd142"
+      },
+      "audit": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DautoImplicit=false",
+          "--json",
+          "W863ComplexQuadraticExtensionAudit.lean"
+        ],
+        "timeout_seconds": 75,
+        "cwd": "directory containing the exact source files and native objects",
+        "environment": {
+          "LEAN_PATH": "<current directory>"
+        },
+        "exit_code": 0,
+        "stdout": "{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticExtension.ambientGraph' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":3},\"fileName\":\"W863ComplexQuadraticExtensionAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":3},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863ComplexQuadraticExtension.ambient_line' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":4},\"fileName\":\"W863ComplexQuadraticExtensionAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"information\"}\n",
+        "stderr": "",
+        "stdout_binding": {
+          "bytes": 632,
+          "git_blob": "5b5266b10a592ed983508ce15c72c9d6204ce343",
+          "sha256": "c970e452c2ea84f70cea982afcf18d7b97d344c47e0b7bc8b30c6982cd4e102b"
+        },
+        "stderr_binding": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  }
+}
