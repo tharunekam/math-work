@@ -1,0 +1,19 @@
+# Integer carries in four-site correlations on algebraic group models
+
+Let G be a finite abelian group with specified cyclic coordinates of orders M₁,…,M_b. Encode each chosen site x by the ordinary mixed-radix integer
+
+    E(x)=x₁+B₁x₂+…+(B₁⋯B_(b−1))x_b,       0≤x_i<M_i, B_i≥M_i.
+
+The bases, moduli, row, and coordinates may vary. Fix positive integers r,s and a B₃ row A⊂G. Every physical four-site equality r(E(x)−E(y))=s(E(u)−E(v)) implies
+
+    r(x−y)=s(u−v)+τ
+
+in G for one of at most (2(r+s)+3)^(b−1) fixed offsets τ. In fact define k₀=k_b=0 and take the successive carries from the equality, so in each coordinate r(x_i−y_i)−s(u_i−v_i)=B_i k_i−k_(i−1). At the final index take B_b=M_b for definiteness. Each |k_i|≤r+s+1 by induction (trivial order-one coordinates may be omitted, leaving B_i≥2). The offsets are precisely the coordinate reductions of those right sides. A modular proper directed difference fixes its ordered site pair uniquely, so any upper bound on the number of modular difference comparisons at each offset bounds the number of physical comparisons after summing over the carries.
+
+For the non-Frobenius scales of *ToricCurveGapObstruction.md* and *AbelianCurveGapObstruction.md*, the two power images of the common non-coset difference surface cannot be translates at any offset. Translating preserves degree under both embeddings. Their O(Q) bounds therefore give O_(Δ,b,r,s)(Q) physical comparisons as well, for every mixed-radix encoding above. The split torus has at most b cyclic factors in dimension b. An abelian variety of dimension b has at most 2b cyclic factors on its rational points, by its torsion ranks. Integer crosstalk through digit carries does not remove the obstruction.
+
+## An exact translation test for full additive curves
+
+For any finite ordinary B₃ set A of n sites in an abelian group let D=(A−A)∖{0}. For t≠0 one has |D∩(D+t)|≤2n. More precisely if t belongs to D the count equals 2(n−2). Given d,d+t∈D write d=a−b and d+t=c−e, using unique ordered endpoints. Then t=c+b−e−a. If the two multisets {c,b} and {e,a} are disjoint, fixing c fixes b and the unordered pair {e,a}: the signed label t−c=b−e−a is primitive and B₃ gives this uniqueness by cross addition. So such comparisons number at most 2n. A shared vertex must be c=a or b=e, since the two proper gap pairs individually have distinct endpoints. These possibilities require t to be an actual old gap. Conversely when t is an old gap, a primitive comparison cannot exist, because adding the two old endpoints realizing t produces an equal triple whose two disjoint pairs cannot cross-match the one additional site per side. Writing t=v−u, the allowed d's in this case are exactly x−v and u−x for x∈A∖{u,v}. There is no overlap between these two lists: x−v=u−y would give x+y=u+v and contradict B₂. This proves both counts (the intersection cardinality is unchanged if d,d+t is used in place of d,d−t).
+
+For a full additive B₃ curve row A=C(F_Q) as in *AdditiveCurveGapRigidity.md*, D fills all but O(Q^(3/2)) rational points of its difference surface X. No nonzero F_Q-translation can stabilize X at large Q, since that would imply |D∩(D+t)|=Q²+O(Q^(3/2)), contradicting the finite bound. If two full B₃ curve surfaces satisfy λX₁=t+X₂ for rational t and λ∈F_Q^*, both difference surfaces are invariant under negation. Therefore 2t stabilizes X₂ and t=0 in the permitted odd characteristic. At t=0 the scalar rigidity theorem already shows that equality occurs exactly for signed affine equivalence of the two curves. At every other offset, the surfaces intersect in bounded degree and dimension at most one. Hence the O(Q) nonexceptional correlation estimate holds through any bounded-rank mixed-radix encoding of their additive groups, with the carry count displayed above. If p divides r or s the scalar maps need separate treatment in additive groups; here both are units.
