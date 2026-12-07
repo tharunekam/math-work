@@ -63,7 +63,7 @@ theorem hasRay_of_finitely_many_port_classes {I V : Type} (G : SimpleGraph (I ×
   have sameSide (n : ℕ) : z (n+1) < z n ↔ z (n+1) < z (n+2) := by
     dsimp only [z]
     split_ifs <;> omega
-  let enter (n : ℕ) := Nat.casesOn n (port (z 0) (z 1)) (fun t => port (z (t+1)) (z t))
+  let enter (n : ℕ) : V := Nat.casesOn n (port (z 0) (z 1)) (fun t => port (z (t+1)) (z t))
   let leave (n : ℕ) := port (z n) (z (n+1))
   apply hasRay_of_linked_rows G (fun n => row (z n)) ((inj.comp distinct).comp zi) enter leave
   · intro n
