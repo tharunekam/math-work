@@ -63,7 +63,7 @@ theorem recover (b : Block) (i c : Nat) (h : check b i c=true) :
     (b.anchorStep=true ∧ row b i c∈b.allowed) ∨
     ∃ j : Id, permitted b j=true ∧ ∃ w : Nat,
       RootValid (sites j) b.oldSize b.oldCode (row b i c) (codes j) w := by
-  unfold check at h
+  dsimp only [check] at h
   split at h
   · obtain ⟨mode,member⟩ := Bool.and_eq_true_iff.mp h
     exact Or.inl ⟨mode,of_decide_eq_true member⟩
