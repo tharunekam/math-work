@@ -36,6 +36,10 @@ def main():
     remaining=set(children)-checked.keys()
     assert remaining==set(map(tuple,result["unfilled"]))
     full={p for p in required if all(v[:4]!=p for v in remaining)}
+    assert not remaining and full==required
+    # All second-level pairs for (0,10) were covered directly or among these seven parents.
+    assert all(p in completed or p in full for p in parents if p[:2]==(0,10))
+    print("Every exponent pair in the entire (0,10) mod-11 class is covered.")
     print(len(checked),"of",len(children),"tertiary boxes closed;",len(full),"whole parent boxes")
     return saved,rows,children,remaining
 
