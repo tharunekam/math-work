@@ -9,10 +9,10 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07 18:06:46 UTC",
+  "updated_at": "2026-12-07 18:30:39 UTC",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
-  "next_action": "Apply the prime-order restrictions beyond 700 and continue the unrestricted witness search.",
+  "next_action": "Collect native receipts for the all-ranks Sophie Germain obstruction and the eight-factor square exclusion. Continue the registered existence question outside the excluded family.",
   "operations_claim": "b8ad78878a96be40e681d2738aa1d0a3c55b0f50",
   "operations_generation": 1,
   "prerequisite": {
@@ -748,11 +748,20 @@
   "extendedChernick": {
     "directory": "research/extended-chernick",
     "excludedEntireEligibleRanks": [
+      3,
       4,
+      7,
       8,
+      11,
       12,
+      15,
       16,
-      20
+      19,
+      20,
+      23,
+      24,
+      27,
+      28
     ],
     "preexistingControl": 4,
     "originalChecked": false,
@@ -782,7 +791,71 @@
       "reducedMaximum": "2794476985417",
       "wheelVisits": 13078321,
       "survivors": 0
-    }
+    },
+    "primeFactorsAllRanks": {
+      "directory": "research/extended-chernick/all-prime-ranks/",
+      "ranks": "every integer r ≥ 3",
+      "statement": "No prime-factor extended Chernick Carmichael number is one more than a fourth power.",
+      "analyticRange": "all r ≥ 14 via order-eight, reduction at 5 and 13, and a designated Sophie Germain factor",
+      "finiteRanks": "3 through 13, with two direct square gaps at rank 3",
+      "independentRecheck": {
+        "eliminatedParameterClasses": 164,
+        "directResidueCases": 39526,
+        "normalizedCoefficients": 1408
+      },
+      "registeredRootOfficialChecked": false
+    },
+    "unrestrictedOddRanks": {
+      "directory": "research/extended-chernick/odd-ranks/",
+      "rows": [
+        {
+          "rank": 7,
+          "xMax": "1",
+          "integerWheelVisits": 0
+        },
+        {
+          "rank": 11,
+          "xMax": "19",
+          "integerWheelVisits": 0
+        },
+        {
+          "rank": 15,
+          "xMax": "13323",
+          "integerWheelVisits": 2
+        },
+        {
+          "rank": 19,
+          "xMax": "133535233",
+          "integerWheelVisits": 57
+        },
+        {
+          "rank": 23,
+          "xMax": "28258254767858",
+          "integerWheelVisits": 590403
+        },
+        {
+          "rank": 27,
+          "xMax": "91275524426781611369",
+          "integerWheelVisits": 18708503
+        }
+      ],
+      "scope": "Every eligible parameter even when designated factors are composite."
+    },
+    "formalChernickResidueObstruction": {
+      "request": {
+        "mode": "lemma",
+        "target": "mse-3336724",
+        "source": "ChernickSophieFactor.lean",
+        "sha256": "64e99068431bed6f4ce6864f31b28cf866c1ddebca670830b6c6e79c693e6ee8",
+        "goal": "ChernickSophieFactorExpected.lean",
+        "goal_sha256": "4f7ce2f417b4658907fb46dda73986c21f9e4caa01a09a7eb8ee7db3cb4450f0",
+        "declaration": "MathFleet.W864.chernick_residue_obstruction",
+        "universe_count": 0
+      },
+      "status": "requested",
+      "fullRegisteredRoot": false
+    },
+    "sourceTree": "624ba6a47b70c40a330b3976f227c2cadc4c3421"
   },
   "eightFactorSquareExclusion": {
     "request": {
