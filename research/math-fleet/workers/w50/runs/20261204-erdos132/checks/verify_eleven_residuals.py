@@ -93,6 +93,41 @@ def load_compact(packet, pinned, provider, work, receipt):
     (receipt/"compact-provenance.json").write_text(json.dumps(provenance,indent=2)+"\n")
     return compact
 
+def physical_leaf_sources(packet, work, receipt):
+    """Keep every public blocked declaration and build its physical proof from the stock bank."""
+    from generate_exceptional_stock_blocks import emit
+    import importlib.util
+    script = packet / "checks/adapt-eleven-stock-blocks.py"
+    spec = importlib.util.spec_from_file_location("physical_block_adapter", script)
+    adapter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(adapter)
+    generated = work / "physical-leaves"
+    modules = emit(packet, generated)
+    original = packet / "certificates/eleven-core/exceptional-lean"
+    adapted = 0
+    for path in sorted(original.glob("*.lean")):
+        target = generated / path.name
+        if path.stem.startswith("ExceptionalBlocks"):
+            adapted += adapter.adapt_existing(path, target)
+        elif target.exists():
+            raise ValueError("duplicate generated Lean source " + path.name)
+        else:
+            target.symlink_to(path)
+    if adapted != 433 or len(modules) != 13:
+        raise ValueError("wrong number of exceptional leaf replacements")
+    archive = receipt / "physical-leaf-sources"
+    archive.mkdir()
+    for path in sorted(generated.glob("*.lean")):
+        if not path.is_symlink():
+            shutil.copyfile(path, archive / path.name)
+    hashes = {path.name: digest(path) for path in sorted(archive.glob("*.lean"))}
+    if len(hashes) != 26:
+        raise ValueError("missing generated wrappers or original-signature adapters")
+    (receipt / "physical-leaf-sources.json").write_text(json.dumps({
+        "uses_of_checked_96":431, "uses_of_two_circles":2, "uses_of_main_roots":15,
+        "all_leaf_theorems":448, "sources":hashes}, indent=2) + "\n")
+    return generated, set(modules)
+
 def main():
     packet,pinned,provider,work,receipt = (Path(x).resolve() for x in sys.argv[1:])
     sys.path.insert(0, str(packet/"certificates"))
@@ -144,7 +179,12 @@ def main():
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*targets],cwd=local,env=env,check=True)
     from order_proof_modules import DIRECTORIES, order
     compiled = {path.stem for folder in [fields,compact,*imports,local] for path in folder.glob("*.olean")}
-    paths = order(packet, ["ElevenSharpMinimum"], compiled, (*DIRECTORIES,"certificates/eleven-core/exceptional-lean"))
+    leaf_sources, physical_modules = physical_leaf_sources(packet, work, receipt)
+    paths = order(packet, ["ElevenSharpMinimum"], compiled,
+                  (*DIRECTORIES, leaf_sources, "certificates/eleven-core/stock-physical"))
+    names = {p.stem for p in paths}
+    if not physical_modules <= names or not {"ExceptionalTwoPins","ExceptionalCatalogueTransfer"} <= names:
+        raise ValueError("the final theorem did not consume the full physical leaf transfer")
     for source in paths:
         shutil.copyfile(source, local/source.name)
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*[p.stem for p in paths]],
