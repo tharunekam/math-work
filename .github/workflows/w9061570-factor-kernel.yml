@@ -50,12 +50,13 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in FactorWitness ThreeSeventh PrimePower; do
+          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor; do
             cp "$dir/$mod.lean" "$mod.lean"
             git hash-object "$mod.lean" > "../result/$mod.source-git"
             case "$mod" in
               FactorWitness) decls='factorList_from_certificate exists_of_factor_certificate' ;;
               ThreeSeventh) decls='three_seventh_encoding fixed_point_of_three_seventh_prime' ;;
+              ProgressionDivisor) decls='quotientProgression_recurrence commonDivisor_iff_first_and_step' ;;
               PrimePower) decls='prime_power_encoding no_prime_power_fixed_point third_R2_candidate_composite' ;;
             esac
             for decl in $decls; do
