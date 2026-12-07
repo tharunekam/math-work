@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+RankCutoffs.lean and PrimeRank.lean from 7f7dbd5841db02c2c3426ca1161c0ec7ea00528a
+Exact strict ranks from c5c332ad70ee6864059cfca3a80233077320c13c
+lean -j1 -M 16000 -o WheelData.olean WheelData.lean
+Exit 0
+lean -j1 -M 16000 -o RankCutoffs.olean RankCutoffs.lean
+Exit 0
+lean -j1 -M 16000 -o PrimeRank.olean PrimeRank.lean
+Exit 0
+lean -j1 AuditPrimeRank.lean
+'A257926Finite.Legendre.at_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A257926Finite.Legendre.cutoff_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A257926Finite.Legendre.wheel_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+44f064496b82b49e687c42335497a4756acf3b3ca3f353f1b15d6cec75d3c0e4  WheelData.lean
+faa47d686df0cad8ec96bff29ee275ba9fdb84041b5303f9a4da7d1f3408438b  RankCutoffs.lean
+f45c0397ecc257adaa8712d3d83f6021832c621826ab7c39d45b89a90ec9b350  PrimeRank.lean

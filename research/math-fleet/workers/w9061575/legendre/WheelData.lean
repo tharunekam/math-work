@@ -205,7 +205,11 @@ theorem wheelSmall_correct (r : ℕ) (hr : r ≤ 2310) : phi r 11 = wheelSmall r
   | succ r ih =>
     have ht : wheelSmall (r+1) = wheelSmall r + if (r+1).Coprime 2310 then 1 else 0 :=
       of_decide_eq_true (getOK 2310 0 r (Nat.zero_le _) (by omega) fastWheelOK_0_2310)
-    rw [phi_succ, ih (by omega), good_wheel, ht]
+    rw [phi_succ, ih (by omega), ht]
+    by_cases hg : Good 11 (r+1)
+    · simp [hg,(good_wheel _).mp hg]
+    · have hc : ¬ (r+1).Coprime 2310 := fun h => hg ((good_wheel _).mpr h)
+      simp [hg,hc]
 
 theorem wheel_correct (x : ℕ) : wheel x = phi x (cutoff 0) := by
   have h0 : cutoff 0 = 11 := by decide +kernel
