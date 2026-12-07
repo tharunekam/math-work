@@ -1,0 +1,36 @@
+name: Certify primitive-cofactor lower bounds in the Lean kernel
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - '.github/workflows/w47-primitive-cofactor.yml'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/PrimitiveCofactor.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+      - name: Install the canonical stock Lean distribution
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile all four declarations and report their axioms
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+        run: |
+          set -euo pipefail
+          lean --version | tee "$RUNNER_TEMP/version.log"
+          grep -F '819816b2' "$RUNNER_TEMP/version.log"
+          sha256sum PrimitiveCofactor.lean
+          if grep -En '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' PrimitiveCofactor.lean; then exit 1; fi
+          lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$RUNNER_TEMP/PrimitiveCofactor.olean" PrimitiveCofactor.lean | tee "$RUNNER_TEMP/checked.log"
+          test -s "$RUNNER_TEMP/PrimitiveCofactor.olean"
+          sha256sum "$RUNNER_TEMP/PrimitiveCofactor.olean"
