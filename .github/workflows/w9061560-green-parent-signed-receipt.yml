@@ -3,6 +3,7 @@ on:
   push:
     branches: ['research/math-fleet/w9061560']
     paths:
+      - '.github/workflows/w9061560-green-parent-signed-receipt.yml'
       - 'research/math-fleet/workers/w9061560/publication/parent-signed-capture.json'
 permissions:
   contents: read
@@ -12,7 +13,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 38
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -33,7 +34,7 @@ jobs:
           PY
       - name: Capture and verify source-bound public signature and journal entry
         run: python3 'research/math-fleet/workers/w9061560/publication/capture-signed-parent.py'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
         with:
           name: green-p110-parent-original-signed-receipt

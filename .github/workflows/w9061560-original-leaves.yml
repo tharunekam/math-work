@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/math-fleet/w9061560]
     paths:
+      - '.github/workflows/w9061560-original-leaves.yml'
       - 'research/math-fleet/workers/w9061560/diagnostics/leaf-archives/requests.json'
 permissions:
   contents: read
@@ -12,8 +13,9 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w9061560/diagnostics/leaf-archives
       - name: Check original GitHub and per-member digests
         env:
