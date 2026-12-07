@@ -1,0 +1,80 @@
+name: W868 full-size numerical batch timings
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-numeric-calibration.yml
+  workflow_dispatch:
+concurrency:
+  group: w868-numeric-throughput
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.campaign }}
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - campaign: largest-core
+            start: 879
+            count: 1
+          - campaign: representative-batch
+            start: 13184
+            count: 32
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the indexed interval with the frozen production generator
+        shell: bash
+        env:
+          START_INDEX: ${{ matrix.start }}
+          CORE_COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_campaign.py \
+            --evidence evidence --out-dir campaign \
+            --start "$START_INDEX" --count "$CORE_COUNT" --batch-size "$CORE_COUNT" --jobs 4
+      - name: Preserve generated proofs, objects, and complete receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ matrix.campaign }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: campaign/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
