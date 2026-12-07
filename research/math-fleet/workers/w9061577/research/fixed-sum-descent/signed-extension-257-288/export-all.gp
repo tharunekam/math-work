@@ -1,0 +1,1 @@
+w77Export(C,i)={my(R=C[1],c=content(R,1),sq=c/core(c),F=R/sq,S=subst(C[2][1]*'y^2,'y,1),L=denominator(S,1),G=L*S,B=L*sq);if(poldegree(F)!=4||denominator([F,G],1)!=1,error("invalid quartic"));print("DATA ",[i,vector(5,k,polcoef(F,k-1)),vector(5,k,polcoef(G,k-1)),B]);};
