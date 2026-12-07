@@ -14,7 +14,7 @@ theorem collinear_of_same_signature (B : Finset Plane) {x y : Plane} (xy : x ≠
     (agree : ∀ p ∈ B, dist x p = dist y p) : Collinear ℝ (B : Set Plane) := by
   classical
   obtain empty | ⟨o,ho⟩ := B.eq_empty_or_nonempty
-  · simp [empty]
+  · simpa only [empty,Finset.coe_empty] using collinear_empty ℝ Plane
   have orth (p : Plane) (hp : p ∈ B) :
       (x 0-y 0)*(p 0-o 0)+(x 1-y 1)*(p 1-o 1)=0 := by
     have a : sqDist x p = sqDist y p := congrArg (fun t : ℝ => t^2) (agree p hp)
@@ -62,13 +62,12 @@ theorem agreement_bound (B : Finset Plane) (palette : Finset ℝ)
   classical
   have col := collinear_of_same_signature B xy agree
   have bound := CollinearRare.pred_card_le_rare B col
-  rw [CollinearRare.rare_eq_realized B col] at bound
-  have sub : B.offDiag.image (fun p => dist p.1 p.2) ⊆ palette := by
+  have sub : OMA.S_erdos_132.rareDistances B ⊆ palette := by
     intro d hd
-    obtain ⟨⟨p,q⟩,inB,rfl⟩ := mem_image.mp hd
+    obtain ⟨⟨p,q⟩,inB,rfl⟩ := mem_image.mp (mem_filter.mp hd).1
     obtain ⟨hp,hq,ne⟩ := mem_offDiag.mp inB
     exact inside p hp q hq ne
-  have cap := card_le_card sub
+  have total : B.card-1≤palette.card := bound.trans (card_le_card sub)
   omega
 
 /-- In particular, six four-distance anchors distinguish every point of the plane. -/
@@ -97,11 +96,13 @@ theorem maximal_root (A seed : Finset Plane) (D : ℝ) (pos : 0<D)
   by_contra! miss
   have addSafe : ∀ x ∈ insert p B, ∀ y ∈ insert p B, dist x y ≠ D := by
     intro x hx y hy
-    rcases mem_insert.mp hx with rfl | hx <;> rcases mem_insert.mp hy with rfl | hy
-    · simpa only [dist_self] using pos.ne
-    · exact miss y hy
-    · simpa only [dist_comm x p] using miss x hx
-    · exact safe x hx y hy
+    rcases mem_insert.mp hx with xp|xb
+    · rcases mem_insert.mp hy with yp|yb
+      · simpa only [xp,yp,dist_self] using pos.ne
+      · simpa only [xp] using miss y yb
+    · rcases mem_insert.mp hy with yp|yb
+      · simpa only [yp,dist_comm x p] using miss x xb
+      · exact safe x xb y yb
   have larger : insert p B ∈ candidates := mem_filter.mpr
     ⟨mem_powerset.mpr (insert_subset hp (mem_powerset.mp sub)),contain.trans (subset_insert _ _),addSafe⟩
   have bad := largest _ larger

@@ -57,7 +57,8 @@ theorem critical_exposed {A : Finset Plane} (size : A.card=13) (levels : (spectr
   have upper (x : Plane) (hx : x∈A) (y : Plane) (hy : y∈A) : dist x y ≤ D := by
     by_cases eq : x=y
     · simpa [eq] using pos.le
-    · exact le_max' _ _ (mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,eq⟩,rfl⟩)
+    · have dmem : dist x y∈spectrum A := mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,eq⟩,rfl⟩
+      exact le_max' (spectrum A) (dist x y) dmem
   have rare : D∈rareDistances A := mem_filter.mpr ⟨realized,Erdos132.CollinearRare.realized_pos realized,
     Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges A D pos upper)⟩
   have which : D=u ∨ D=v := by simpa only [classes,mem_insert,mem_singleton] using rare

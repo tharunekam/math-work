@@ -30,12 +30,12 @@ theorem diameter_neighbour {A B : Finset Plane} {D : ℝ} (sub : B⊆A)
   by_contra! missing
   have extension : avoids (insert p B) D := by
     intro u hu v hv uv
-    rcases Finset.mem_insert.mp hu with rfl|bu
-    · rcases Finset.mem_insert.mp hv with rfl|bv
-      · exact (uv rfl).elim
-      · exact missing v bv
-    · rcases Finset.mem_insert.mp hv with rfl|bv
-      · simpa only [dist_comm u p] using missing u bu
+    rcases Finset.mem_insert.mp hu with up|bu
+    · rcases Finset.mem_insert.mp hv with vp|bv
+      · exact (uv (up.trans vp.symm)).elim
+      · simpa only [up] using missing v bv
+    · rcases Finset.mem_insert.mp hv with vp|bv
+      · simpa only [vp,dist_comm u p] using missing u bu
       · exact maximal.1 u bu v bv uv
   have eq := maximal.2 (insert p B) (Finset.subset_insert _ _)
     (Finset.insert_subset_iff.mpr ⟨hp,sub⟩) extension
