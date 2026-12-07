@@ -57,23 +57,30 @@ inductive Result where
 
 @[expose] def encode (colours : List Nat) : Nat := colours.foldr (fun c w => c+8*w) 0
 
-@[expose] def classify (r : Model) (f : Frame) (U V' : V) (oldRadius : Option Nat) : Result :=
+@[expose] def labels (radii values : List V) : List Nat :=
+  values.map fun v => radii.findIdx (fun p => decide (p=v))
+
+@[expose] def identify (radii values : List V) : Result :=
+  if values.any (fun v => decide (v=zero)) then .coincident else
+    match values.filter (fun v => decide (v∉radii)) with
+    | [] => .onlyOld
+    | z::zs =>
+      if zs.all (fun v => decide (v=z)) then .star (encode (labels radii values)) z else .severalNew
+
+@[expose] def radiusNumerator (r : Model) (f : Frame) (U V' : V) : V :=
   let product := mul r.m
-  let S := add (sub (product f.C (product U U)) (product f.T (product U V')))
-    (product f.A (product V' V'))
+  add (sub (product f.C (product U U)) (product f.T (product U V'))) (product f.A (product V' V'))
+
+@[expose] def numerators (r : Model) (f : Frame) (U V' S : V) : List V :=
+  let product := mul r.m
+  let alpha := sub (scale 2 (product f.C U)) (product f.T V')
+  let beta := sub (scale 2 (product f.A V')) (product f.T U)
+  f.basis.map fun (Y,W,Z) => sub (sub (add S Y) (product alpha W)) (product beta Z)
+
+@[expose] def classify (r : Model) (f : Frame) (U V' : V) (oldRadius : Option Nat) : Result :=
+  let S := radiusNumerator r f U V'
   if oldRadius.any (fun i => decide (S≠f.radii.getD i zero)) then .badRadius else
-    let alpha := sub (scale 2 (product f.C U)) (product f.T V')
-    let beta := sub (scale 2 (product f.A V')) (product f.T U)
-    let values := f.basis.map fun (Y,W,Z) =>
-      sub (sub (add S Y) (product alpha W)) (product beta Z)
-    if values.any (fun v => decide (v=zero)) then .coincident else
-      let labels := values.map fun v => f.radii.findIdx (fun p => decide (p=v))
-      let newValues := (values.zip labels).filterMap fun (v,c) =>
-        if c=f.radii.length then some v else none
-      match newValues with
-      | [] => .onlyOld
-      | z::zs =>
-        if zs.all (fun v => decide (v=z)) then .star (encode labels) z else .severalNew
+    identify f.radii (numerators r f U V' S)
 
 @[expose] def groupMatches (r : Model) (g : RadiusGroup) (word : Nat) (num den : V) : Bool :=
   g.words.contains word && decide (mul r.m g.denominator num=mul r.m den g.numerator)
