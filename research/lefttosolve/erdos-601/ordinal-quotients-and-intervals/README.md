@@ -147,3 +147,15 @@ When the three conditions fail, one rayless graph makes every nonempty row cross
 ## Full cardinality for nonuniform infinite widths
 
 For arbitrary infinite row types, every rayless graph has a full-cardinality independent family of whole rows precisely when there is at most one index or some infinite μ satisfies μ⁺ < #I and #I rows have width at most μ. The index cardinal may be singular. A rayless graph constructed from ordinal ranks bounds the widths in any independent family with two distinct rows. At a successor cardinal, a second witness makes rows of at least predecessor width form a clique. Together the two witnesses give necessity. Hajnal’s free-set theorem gives sufficiency. See `InfiniteWidthFullFamilies.lean`.
+
+## Full-cardinality families for every width profile
+
+For arbitrary row types, including empty rows, `FullRowProfileClassification.lean` gives necessary and sufficient conditions for every rayless graph to have a full-cardinality independent subfamily of whole rows.
+
+| Number of indices | Necessary and sufficient condition |
+| --- | --- |
+| Finite | At most one row is inhabited. |
+| Countably infinite | Infinitely many rows are empty, or one positive finite width occurs infinitely often. |
+| Uncountable λ | λ rows have finite width, or some infinite μ with μ⁺ < λ bounds the widths of λ rows. |
+
+The uncountable proof also covers singular λ of countable cofinality. It first treats finite rows, then discards fewer than λ exceptional indices and transfers the infinite-width criterion through the inclusion of the remaining rows.
