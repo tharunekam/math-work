@@ -1,0 +1,25 @@
+# Similarity classification for the 470 nine-site core words
+
+A configuration of thirteen distinct Euclidean points that uses at most seven lengths and contains one of the 470 designated nine-site distance patterns has one of 323 shapes up to similarity. These are the 322 supplied triangular-lattice models and the regular dodecagon with its center. There are 69 shapes with three rare lengths, 214 with four, and 40 with five. A length is rare here when at least one and at most thirteen unordered pairs have that length.
+
+The scope of the computation is the collection of nine-point words printed in the 94 neighboring NinePhysicalPage modules. Additional completeness is needed to apply this to thirteen-point sets outside that hypothesis. Checker receipts for the finite algebraic replays and the Lean formalization of the physical input conditions are tracked separately.
+
+## Explicit bijections
+
+The expanded nine-core charts have 5,018 possible extra sites in total. Sorting four extra sites by their indices gives 243,492 candidates. Of these, 200,681 use at least eight distinct lengths. The other 42,811 rows are indexed extensions of labeled cores, so several rows may realize one shape. For every one of these rows the files maps-00.jsonl through maps-09.jsonl give its zero-based colex rank, target model ID and a hexadecimal permutation. Nibble j, read from the least significant end, is the image of site j. A target other than 151 uses the point order in TriangularWordCatalogue.lean. For target 151 the first twelve indices run around a regular dodecagon and site twelve is its center.
+
+The squared-length verifier first checks all 16,920 nine-site edge labels against the printed physical theorem statements. It independently checks each high-colour flag by finding eight distinct actual edge labels. For each compatible quartet it checks that its 13-nibble map is a permutation and verifies every one of its 78 edges against the target model. The total is 3,339,258 edge checks.
+
+For each of 42,802 triangular cases, the squared lengths in the source are integer coefficient pairs u=(a,b) representing a+bβ in the chart field. For each two edges with pairs u,v and positive corresponding triangular squared norms d,e, common proportionality amounts to e·u=d·v. The verifier checks both coefficients exactly against one nonzero reference edge. A physical realization gives a positive ratio.
+
+The other nine indexed cases all give the centered regular dodecagon. Relative to its positive squared circumradius q, the six distinct squared chord values are q, 2q, 3q, 4q and (2±√3)q. Radius edges have the same length as the two-step chords. For the two remaining coefficient values x,y the verifier checks x+y=4q and xy=q², using β²=Tβ+C from the original chart. Thus x/q and y/q are the two roots of z²−4z+1. Relabeling rim index j by 5j modulo 12 interchanges the one-step and five-step classes, preserves the other unsigned steps and fixes the center. Either real conjugate gives the same shape.
+
+A positive common ratio of squared lengths determines a similarity of the two planar sets. Rescale the lengths to make the distance matrices equal and translate the first sites to the origin. Polarization gives identical Gram matrices. The linear map between the two spans that sends each vector to its counterpart is well-defined and preserves inner products. It extends to an orthogonal map of the plane. Conversely each target has an explicit occurrence, its nine old sites have the designated word, and its stated positive distances realize the word.
+
+The earlier ten-core enumeration has 325 abstract representatives. Exactly the 323 representatives other than 213 and 214 occur here. The two missing patterns have seven and six rare lengths, respectively. Independent simultaneous vertex and colour refinement separates all 325 reference patterns. Positive assignments use exact backtracking on permutations and verify all 78 edge identities. No hash collisions or numerical tolerance can accept a wrong identification.
+
+## Reproduction
+
+Run `node generate-maps.mjs` to reconstruct and compare the explicit bijections, then `node verify-similarities.mjs` to check the true values of every squared length. The latter command requires only the tables, the stored permutations and the Euclidean models. It does not invoke the isomorphism search. The executable generation and verification sources use the Node standard library.
+
+TriangularWordCatalogue.lean is copied verbatim from finite/TriangularWordCatalogue.lean on W50 at 330bea896f0fb0ef923c6824c1c05e60fd6431f6. The 325-reference TSV comes from receipts/thirteen-word-orbits/representatives.tsv at 384e7254614c2458805b9312c851d694873ddbdb. The stock Lean kernel checked the supplied 322 coordinate models in run 47582301086, job 145869326926. Its original receipt is preserved at 625c6a15352abdd0e2e47898f37ca2dcdf3aef16. The expanded nine-core coordinate-cover argument and its 470 physical specializations have a separate Lean grading process.
