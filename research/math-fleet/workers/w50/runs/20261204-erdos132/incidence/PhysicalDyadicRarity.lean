@@ -88,8 +88,8 @@ theorem foreign (A : Finset Plane) (M : Finset ℝ) (K : Subfield ℝ) (x : ℝ)
     intro no
     obtain ⟨k,eq⟩ := powers 0 no
     have pos : 0<x*(4:ℝ)^k := mul_pos xp (by positivity)
-    norm_num at eq
-    linarith
+    rw [←eq] at pos
+    norm_num at pos
   have varies : ∃e∈A.offDiag,dist e.1 e.2∈M := by
     obtain ⟨d,hd⟩ := nonempty
     obtain ⟨e,he,eq⟩ := realized d hd
@@ -99,7 +99,8 @@ theorem foreign (A : Finset Plane) (M : Finset ℝ) (K : Subfield ℝ) (x : ℝ)
     have member : (4:ℝ)^k∈K := K.pow_mem (K.natCast_mem 4) k
     change (dist e.1 e.2)^2/x∈K
     rw [eq]
-    convert member using 1 <;> field_simp
+    have cancel : x*4^k/x=(4:ℝ)^k := by field_simp [xp.ne']
+    rwa [cancel]
   obtain ⟨h,hp,ne,f,rule⟩ := FiniteForeignPalette.measured A M K x (by omega) xp outside zero fixed varies ordinary special
   exact compared A f M x h size xp.ne' hp ne nonempty realized powers rule
 
