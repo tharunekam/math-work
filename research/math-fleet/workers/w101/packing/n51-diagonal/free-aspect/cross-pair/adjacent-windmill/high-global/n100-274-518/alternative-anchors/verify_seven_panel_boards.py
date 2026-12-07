@@ -42,7 +42,7 @@ COMBINATORS = [
     ("CrossSquares", CROSS + "CrossSquares.lean", "4f27133a3f1446ad683f8c202c025afcb226ede6"),
     ("Refinements", CROSS + "Refinements.lean", "f94b739d0c13d38c1205210c193a31bb4ba6a853"),
     ("WindmillSquares", CROSS + "adjacent-windmill/WindmillSquares.lean", "888666d4e86b5a0cb94da98665b11210e9a0dfde"),
-    ("SevenPanels", "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/SevenPanels.lean", "11c811d108de0ee9b22198650729d826bb8472af"),
+    ("SevenPanels", "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/SevenPanels.lean", "4b8ce88441cbb0a3f31f87f2d16ee45a86d88227"),
 ]
 
 def pinned(path, expected):

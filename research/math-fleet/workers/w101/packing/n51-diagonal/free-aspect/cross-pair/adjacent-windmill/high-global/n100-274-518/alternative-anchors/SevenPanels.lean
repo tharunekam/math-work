@@ -23,6 +23,11 @@ private noncomputable def rectOfPanels {I : Type} [Inhabited I]
   let x (k : ℕ) := X (owner k) + (panel (owner k)).x k
   let y (k : ℕ) := Y (owner k) + (panel (owner k)).y k
   let rot (k : ℕ) := (panel (owner k)).rot k
+  have coordinates {i : I} {k : ℕ} (eq : owner k = i) :
+      x k = X i + (panel i).x k ∧
+      y k = Y i + (panel i).y k ∧ rot k = (panel i).rot k := by
+    subst i
+    exact ⟨rfl, rfl, rfl⟩
   refine ⟨x, y, rot, ?_, ?_, area⟩
   · intro k hk
     have hp := (panel (owner k)).fit k (owned k hk)
@@ -30,12 +35,18 @@ private noncomputable def rectOfPanels {I : Type} [Inhabited I]
     dsimp only [x, y, rot]
     omega
   · intro k hk l hl ne
-    dsimp only [x, y, rot]
     by_cases eq : owner k = owner l
-    · have hl' : l ∈ labels (owner k) := eq.symm ▸ owned l hl
-      simp only [← eq]
-      rcases (panel (owner k)).sep k (owned k hk) l hl' ne with h|h|h|h <;> omega
-    · obtain ⟨kx,ky⟩ := (panel (owner k)).fit k (owned k hk)
+    · have hk' : k ∈ labels (owner l) := eq ▸ owned k hk
+      obtain ⟨xk, yk, rk⟩ := coordinates (k := k) eq
+      obtain ⟨xl, yl, rl⟩ := coordinates (k := l) (i := owner l) rfl
+      rw [xk, yk, rk, xl, yl, rl]
+      rcases (panel (owner l)).sep k hk' l (owned l hl) ne with h | h | h | h
+      · exact Or.inl (by omega)
+      · exact Or.inr (Or.inl (by omega))
+      · exact Or.inr (Or.inr (Or.inl (by omega)))
+      · exact Or.inr (Or.inr (Or.inr (by omega)))
+    · dsimp only [x, y, rot]
+      obtain ⟨kx,ky⟩ := (panel (owner k)).fit k (owned k hk)
       obtain ⟨lx,ly⟩ := (panel (owner l)).fit l (owned l hl)
       rcases separated _ _ eq with h|h|h|h <;> omega
 
@@ -122,7 +133,7 @@ noncomputable def sevenSpiral {A B C D E F G : Finset ℕ} {a b c d e f g h : �
   · intro i
     cases i <;> dsimp only [X, Y, W, H] <;> omega
   · intro i j hij
-    cases i <;> cases j <;> first | exact (hij rfl).elim | dsimp only [X, Y, W, H] <;> omega
+    cases i <;> cases j <;> first | exact (hij rfl).elim | (dsimp only [X, Y, W, H]; omega)
   · rw [Finset.sum_union d6, Finset.sum_union d5, Finset.sum_union d4,
       Finset.sum_union d3, Finset.sum_union d2, Finset.sum_union d1,
       r0.area, r1.area, r2.area, r3.area, r4.area, r5.area, r6.area]
@@ -209,7 +220,7 @@ noncomputable def sevenStagger {A B C D E F G : Finset ℕ} {a b c d e f g h : �
   · intro i
     cases i <;> dsimp only [X, Y, W, H] <;> omega
   · intro i j hij
-    cases i <;> cases j <;> first | exact (hij rfl).elim | dsimp only [X, Y, W, H] <;> omega
+    cases i <;> cases j <;> first | exact (hij rfl).elim | (dsimp only [X, Y, W, H]; omega)
   · rw [Finset.sum_union d6, Finset.sum_union d5, Finset.sum_union d4,
       Finset.sum_union d3, Finset.sum_union d2, Finset.sum_union d1,
       r0.area, r1.area, r2.area, r3.area, r4.area, r5.area, r6.area]
