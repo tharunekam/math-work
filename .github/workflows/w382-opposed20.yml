@@ -1,0 +1,40 @@
+name: Enumerate every 22-site border for the 21 versus 20 population case
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-opposed20.yml'
+      - 'research/math-fleet/workers/w382/census/opposed20/*.cpp'
+      - 'research/math-fleet/workers/w382/census/opposed20/*.hpp'
+      - 'research/math-fleet/workers/w382/census/opposed20/*.py'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/population21
+            research/math-fleet/workers/w382/census/opposed20
+      - name: Cross-check eight borders by exhaustive tail enumeration
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w382/census
+          python3 "$base/opposed20/check_sample.py" "$base/population21" sample
+      - name: Count the full projection and both directional bounds
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w382/census
+          python3 "$base/opposed20/run_range.py" "$base/population21" full 0 4194304
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: population-20-opposite-21
+          path: |
+            sample/*.json
+            full/*.json
+          if-no-files-found: warn
