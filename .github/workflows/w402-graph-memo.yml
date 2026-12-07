@@ -1,4 +1,4 @@
-name: Verify marked graph proof caching with the first actual 21-vertex back-reference
+name: Verify the compact graph memo kernel and exact packed certificate data
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -33,7 +33,7 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           rm "$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
-      - name: Check the cache invariant, physical transfer, and actual first copy
+      - name: Check the invariant, packed readers, data and marked copies
         run: |
           set -eu
           python3 research/math-fleet/workers/w402/unseeded-pair/memo/stage.py stage

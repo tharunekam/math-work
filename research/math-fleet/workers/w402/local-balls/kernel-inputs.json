@@ -344,5 +344,97 @@
       "QuotaBundle",
       "SelectedChildren"
     ]
+  },
+  "BundleInvariant": {
+    "path": "unseeded-pair/BundleInvariant.lean",
+    "sha256": "d844530af4a8cf50219079027309f822e582632726912b702e996e4b4e583edf",
+    "imports": [
+      "PlacedBundle"
+    ],
+    "exports": [
+      "W402.GrowthProgram.addEdge_symmetric",
+      "W402.GrowthProgram.addFresh_size",
+      "W402.GrowthProgram.bundles_members",
+      "W402.GrowthProgram.bundles_preserve"
+    ]
+  },
+  "BundleBounds": {
+    "path": "unseeded-pair/memo/BundleBounds.lean",
+    "sha256": "099e4634f13f358bd01ed62e661381936c8fc56b386ac181e05805dc1f2c96a8",
+    "imports": [
+      "BundleInvariant"
+    ],
+    "exports": [
+      "W402.GrowthProgram.addEdge_bounded",
+      "W402.GrowthProgram.Placement.restrict"
+    ]
+  },
+  "WorldBundles": {
+    "path": "unseeded-pair/WorldBundles.lean",
+    "sha256": "9d0cec68ce10cc7b59cf50cd0c9ce0370f7de890c4b10d45f4a1646a399f13ac",
+    "imports": [
+      "PhysicalBundle",
+      "RowClasses",
+      "BundleInvariant"
+    ],
+    "exports": [
+      "W402.GrowthProgram.Placement.allowed_neighbor",
+      "W402.GrowthProgram.Placement.unknown_ordinary",
+      "W402.GrowthProgram.Placement.required_degree",
+      "W402.GrowthProgram.Placement.world_bundles"
+    ]
+  },
+  "TargetPruning": {
+    "path": "unseeded-pair/memo/TargetPruning.lean",
+    "sha256": "bd061564979f9c76e5fbfce54ad9b45d5983a21497299c682529f95e79f0e98e",
+    "imports": [
+      "EndpointMasks"
+    ],
+    "exports": [
+      "W402.EndpointMasks.eraseTarget_bit",
+      "W402.EndpointMasks.prune_keeps",
+      "W402.EndpointMasks.prune_removed",
+      "W402.EndpointMasks.pruneCycles_keeps",
+      "W402.EndpointMasks.pruneCycles_removed"
+    ]
+  },
+  "PrunedBundles": {
+    "path": "unseeded-pair/memo/PrunedBundles.lean",
+    "sha256": "5e3e263f50320f2cf1694c42dd8f1e3aed68e2bd910f50d95b9f25750124176e",
+    "imports": [
+      "WorldBundles",
+      "TargetPruning"
+    ],
+    "exports": [
+      "W402.GrowthProgram.Placement.prune_actual",
+      "W402.GrowthProgram.Placement.unsaturated_unknown",
+      "W402.GrowthProgram.Placement.ordinary_neighbor_of_marked",
+      "W402.GrowthProgram.Placement.pruned_bundles"
+    ]
+  },
+  "GuardedBundles": {
+    "path": "unseeded-pair/memo/GuardedBundles.lean",
+    "sha256": "91f82af29e2241332d54da62f2d41f96f0b88ca2076a8c69832bea903cf05d85",
+    "imports": [
+      "PrunedBundles",
+      "BundleBounds"
+    ],
+    "exports": [
+      "W402.GrowthProgram.guardNamed_of_real",
+      "W402.GrowthProgram.Placement.guarded_children",
+      "W402.GrowthProgram.guardedChildren_preserve"
+    ]
+  },
+  "BoardRings": {
+    "path": "unseeded-pair/BoardRings.lean",
+    "sha256": "55cd8d854301fdbbca84b63904ed62678ab4f52f2bf7d338dfbfcfd8ed7af1d5",
+    "imports": [
+      "EndpointCycles",
+      "EndpointPlacement"
+    ],
+    "exports": [
+      "W402.GrowthProgram.Placement.cycle_of_labels",
+      "W402.GrowthProgram.Placement.ringCheck_sound"
+    ]
   }
 }
