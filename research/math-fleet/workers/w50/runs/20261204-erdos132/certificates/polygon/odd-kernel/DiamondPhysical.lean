@@ -66,7 +66,26 @@ theorem ordered_bound (S : Finset (ℂ×ℂ)) (p q : ℂ) (pn : p≠0) (qn : q�
   obtain ⟨inside,hit⟩ := mem_filter.mp he
   exact mem_filter.mpr ⟨inside,(equality_iff (units e inside).1 (units e inside).2).mp hit⟩
 
+/-- Equality with an old chord rewrites to a nonconstant Laurent trace
+on the actual regular-polygon site. -/
+theorem old_trace {p x y : ℂ} (xu : ‖x‖=1) (yu : ‖y‖=1) (same : dist p x=dist 1 y) :
+    y+y⁻¹=(1-p*conj p)+conj p*x+p/x := by
+  have e := (equality_iff xu yu).mp same
+  simp only [diamond,map_one,mul_one,one_mul,one_div] at e
+  linear_combination e
+
+theorem shifted {p : ℂ} (nonunit : ‖p‖≠1) : 1-p*conj p≠0 := by
+  intro zero
+  have realPart := sub_eq_zero.mp zero
+  rw [Complex.mul_conj] at realPart
+  have rn : (1 : ℝ)=Complex.normSq p := Complex.ofReal_injective realPart
+  rw [Complex.normSq_eq_norm_sq] at rn
+  apply nonunit
+  nlinarith only [rn,norm_nonneg p]
+
 end Erdos132.DiamondPhysical
 #print axioms Erdos132.DiamondPhysical.square
 #print axioms Erdos132.DiamondPhysical.equality_iff
 #print axioms Erdos132.DiamondPhysical.ordered_bound
+#print axioms Erdos132.DiamondPhysical.old_trace
+#print axioms Erdos132.DiamondPhysical.shifted

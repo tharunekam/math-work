@@ -6,12 +6,16 @@ namespace Erdos132.TraceGalois
 open Finset
 open scoped ComplexConjugate Classical
 
-/-- An arbitrary nonconstant Laurent row with nonzero translation
-can hit the old trace grid at only four actual odd roots. The row
-coefficients are arbitrary complex numbers. -/
-theorem complex_quartic {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot ζ m)
-    (odd : Nat.Coprime 2 m) (small : 2<m) (c u v : ℂ) (cn : c≠0) (un : u≠0)
-    (S : Finset ℂ) (hits : ∀x∈S,x^m=1 ∧ ∃y : ℂ,y^m=1 ∧ tr y=c+u*x+v/x) : S.card≤4 := by
+/-- If more than two sites are to be excluded, three divided differences
+put all coefficients in the actual cyclotomic field. This one descent
+transfers every coefficient-field site bound to arbitrary complex rows. -/
+theorem descend_actual_sites {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot ζ m)
+    (c u v : ℂ) (N : ℕ) (enough : 2≤N) (S : Finset ℂ)
+    (hits : ∀x∈S,x^m=1 ∧ ∃y : ℂ,y^m=1 ∧ tr y=c+u*x+v/x)
+    (bound : ∀(K : IntermediateField ℚ ℂ) [NumberField K] [IsCyclotomicExtension {m} ℚ K],
+      ∀C U V : K,(C : ℂ)=c → (U : ℂ)=u → (V : ℂ)=v → ∀T : Finset K,
+      (∀x∈T,x^m=1 ∧ ∃y : K,y^m=1 ∧ tr y=C+U*x+V/x) → T.card≤N) :
+    S.card≤N := by
   classical
   by_contra! large
   let K := IntermediateField.adjoin ℚ ({ζ} : Set ℂ)
@@ -22,7 +26,6 @@ theorem complex_quartic {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot 
     exact prim.adjoin_isCyclotomicExtension ℚ
   letI fin : FiniteDimensional ℚ K := IsCyclotomicExtension.finiteDimensional {m} ℚ K
   letI nf : NumberField K := NumberField.of_module_finite ℚ K
-  obtain ⟨σ,action⟩ := exists_power m 2 K odd small
   have contains (w : ℂ) (hw : w^m=1) : w∈K := by
     obtain ⟨j,_,rfl⟩ := prim.eq_pow_of_pow_eq_one hw
     exact K.pow_mem (IntermediateField.mem_adjoin_simple_self ℚ ζ) j
@@ -60,9 +63,7 @@ theorem complex_quartic {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot 
     apply (algebraMap K ℂ).injective
     rw [map_pow,map_one]
     exact hw
-  have cap := quartic_sites σ action C U V
-    (fun eq => cn (congrArg (fun w : K => (w : ℂ)) eq))
-    (fun eq => un (congrArg (fun w : K => (w : ℂ)) eq)) T (by
+  have cap := bound K C U V rfl rfl rfl T (by
       intro x hx
       obtain ⟨i,_,rfl⟩ := mem_image.mp hx
       obtain ⟨xr,y,yr,eq⟩ := hits i.val i.property
@@ -72,32 +73,38 @@ theorem complex_quartic {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot 
       exact eq)
   omega
 
+
+/-- An arbitrary nonconstant Laurent row with nonzero translation
+can hit the old trace grid at only four actual odd roots. The row
+coefficients are arbitrary complex numbers. -/
+theorem complex_quartic {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot ζ m)
+    (odd : Nat.Coprime 2 m) (small : 2<m) (c u v : ℂ) (cn : c≠0) (un : u≠0)
+    (S : Finset ℂ) (hits : ∀x∈S,x^m=1 ∧ ∃y : ℂ,y^m=1 ∧ tr y=c+u*x+v/x) : S.card≤4 := by
+  apply descend_actual_sites prim c u v 4 (by decide) S hits
+  intro K _ _ C U V cE uE _ T hit
+  obtain ⟨σ,action⟩ := exists_power m 2 K odd small
+  apply quartic_sites σ action C U V _ _ T hit
+  · intro eq
+    exact cn (cE.symm.trans (congrArg (fun z : K => (z : ℂ)) eq))
+  · intro eq
+    exact un (uE.symm.trans (congrArg (fun z : K => (z : ℂ)) eq))
+
 /-- A noncentral observer lying off the unit circle has at most four
 spokes to old chords of any odd regular polygon. S counts actual sites. -/
 theorem four_old_spokes {m : ℕ} [NeZero m] {ζ : ℂ} (prim : IsPrimitiveRoot ζ m)
     (odd : Nat.Coprime 2 m) (small : 2<m) (p : ℂ) (away : p≠0) (nonunit : ‖p‖≠1)
     (S : Finset ℂ) (hits : ∀x∈S,x^m=1 ∧ ∃y : ℂ,y^m=1 ∧ dist p x=dist 1 y) :
     S.card≤4 := by
-  have constant : 1-p*conj p≠0 := by
-    intro zero
-    have realPart := sub_eq_zero.mp zero
-    rw [Complex.mul_conj] at realPart
-    have rn : (1 : ℝ)=Complex.normSq p := Complex.ofReal_injective realPart
-    rw [Complex.normSq_eq_norm_sq] at rn
-    apply nonunit
-    nlinarith only [rn,norm_nonneg p]
   have slope : conj p≠0 := fun eq => away ((starRingEnd ℂ).injective (eq.trans (map_zero _).symm))
-  apply complex_quartic prim odd small (1-p*conj p) (conj p) p constant slope S
+  apply complex_quartic prim odd small (1-p*conj p) (conj p) p
+    (Erdos132.DiamondPhysical.shifted nonunit) slope S
   intro x hx
   obtain ⟨xr,y,yr,eq⟩ := hits x hx
-  have e := (Erdos132.DiamondPhysical.equality_iff
+  exact ⟨xr,y,yr,Erdos132.DiamondPhysical.old_trace
     (Complex.norm_eq_one_of_pow_eq_one xr (NeZero.ne m))
-    (Complex.norm_eq_one_of_pow_eq_one yr (NeZero.ne m))).mp eq
-  simp only [Erdos132.DiamondPhysical.diamond,map_one,mul_one,one_mul,one_div] at e
-  refine ⟨xr,y,yr,?_⟩
-  unfold tr
-  linear_combination e
+    (Complex.norm_eq_one_of_pow_eq_one yr (NeZero.ne m)) eq⟩
 
 end Erdos132.TraceGalois
+#print axioms Erdos132.TraceGalois.descend_actual_sites
 #print axioms Erdos132.TraceGalois.complex_quartic
 #print axioms Erdos132.TraceGalois.four_old_spokes

@@ -35,9 +35,9 @@ theorem three_coefficients {L : Type*} [Field L] (F : Subfield L) (X Y : Fin 3�
 
 /-- Four-site, coefficient-field version of the old-chord bound. The
 quartic is proved nonzero through its cubic coefficient 2 c u. -/
-theorem quartic_sites {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
+theorem quartic_sites_general {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
     (σ : K≃ₐ[ℚ]K) (action : ∀x : K,x^m=1 → σ x=x^2)
-    (c u v : K) (cn : c≠0) (un : u≠0) (S : Finset K)
+    (c u v : K) (essential : c*u≠0 ∨ (c=0 ∧ u*v≠1)) (S : Finset K)
     (hits : ∀x∈S,x^m=1 ∧ ∃y : K,y^m=1 ∧ tr y=c+u*x+v/x) : S.card≤4 := by
   classical
   let P : K[X] := monomial 4 (u^2-σ u)+monomial 3 (2*c*u)+
@@ -46,8 +46,14 @@ theorem quartic_sites {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
     simp [P,coeff_monomial]
   have nonzero : P≠0 := by
     intro zero
-    rw [zero,coeff_zero] at cubic
-    exact mul_ne_zero (mul_ne_zero (by norm_num) cn) un cubic.symm
+    rcases essential with first|⟨zc,second⟩
+    · rw [zero,coeff_zero] at cubic
+      have h : (2 : K)*(c*u)=0 := by rw [←mul_assoc];exact cubic.symm
+      exact first ((mul_eq_zero.mp h).resolve_left (by norm_num))
+    · have middle : P.coeff 2=c^2+2*u*v-2-σ c := by simp [P,coeff_monomial]
+      rw [zero,coeff_zero,zc,map_zero] at middle
+      apply second
+      linear_combination -(1/2 : K)*middle
   have degree : P.natDegree≤4 := by
     apply natDegree_le_iff_coeff_eq_zero.mpr
     intro d hd
@@ -76,6 +82,14 @@ theorem quartic_sites {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
   by_contra! large
   exact nonzero (eq_zero_of_natDegree_lt_card_of_eval_eq_zero' P S vanishes (by omega))
 
+/-- Nonzero translations are covered by the cubic coefficient alone. -/
+theorem quartic_sites {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
+    (σ : K≃ₐ[ℚ]K) (action : ∀x : K,x^m=1 → σ x=x^2) (c u v : K)
+    (cn : c≠0) (un : u≠0) (S : Finset K)
+    (hits : ∀x∈S,x^m=1 ∧ ∃y : K,y^m=1 ∧ tr y=c+u*x+v/x) : S.card≤4 :=
+  quartic_sites_general σ action c u v (Or.inl (mul_ne_zero cn un)) S hits
+
 end Erdos132.TraceGalois
 #print axioms Erdos132.TraceGalois.three_coefficients
 #print axioms Erdos132.TraceGalois.quartic_sites
+#print axioms Erdos132.TraceGalois.quartic_sites_general
