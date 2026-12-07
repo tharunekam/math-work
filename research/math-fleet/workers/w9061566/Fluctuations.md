@@ -16,7 +16,7 @@ Take any positive integer q=o(T) and choose g to be the conditional mean of R gi
 
     E Var(R | n mod q) ≥ μ−o(1).                                    (2)
 
-This includes any fixed period. It also permits a different period and a different conditional mean at every scale.
+This includes any fixed period. It also permits a different period and a different conditional mean at every scale. At the opposite extreme, repeating the first q values gives a q-periodic predictor with squared error at most M²u^q. Thus a uniform positive residual cannot persist when q/T→∞.
 
 ## Consequences for an asymptotic basis
 
@@ -39,3 +39,17 @@ There is a positive-density conclusion for every possible finite cap H≥6. Let 
 Writing a for the right hand side, choose any c>log(1/a) and set u=1−c/N. The same truncation argument gives lower ordinary density at least (a−exp(−c))/c>0 for the set of targets with at least six ordered representations. This is a conditional strengthening of an infinitely-often lower bound: it uses a global cap, and the density bound depends on that cap.
 
 The leading variance obstruction is analytical and applies to arbitrary membership sets. For a constant profile, the circle-norm comparison is already present in equations (3)–(7) of Csaba Sándor’s [A Note on a Conjecture of Erdős–Turán](https://math.bme.hu/~csandor/Publications/ErdosTuran.pdf). The fixed-cap parity estimates are also close to the work of Konstantoulas and to Li and Zhang, [An Improvement of Konstantoulas' Density Constant](https://arxiv.org/abs/2605.30922). We make no priority claim for the constant-profile specialization. The variable-period inequality is recorded with its hypothesis and proof for use in the remaining unrestricted problem.
+
+## A limit of the variance argument
+
+The conditional variance requirement (2), including all sublinear periods simultaneously, is consistent with a bounded integer profile. The following calculation isolates the role of the convolution structure in further work.
+
+Let Yₙ be independent random variables taking values 6 and 2 with probabilities 3/8 and 5/8. Their ordinary mean is m=7/2 and variance is σ²=15/4. For a fixed realization and geometric weights wₙ=(1−u)uⁿ, let P_j be the weight of residue class j modulo q, and let h_j be the weighted mean in that class. Put D_q=∑P_j(h_j−m)². Inside a class, the normalized weights are (1−v)v^k with v=u^q. Independence gives
+
+    E_random D_q = σ²(1−v)/(1+v).
+
+Changing a single Yₙ changes D_q by at most 32 wₙ, since h_j stays in [2,6]. The sum of the squares of these bounded differences is at most 1024/T. The bounded-differences inequality therefore gives an exponential tail exp(−c ε² T) for errors exceeding ε, uniformly in q (up to an absolute factor). The countable-variable form follows by truncating and passing to the limit. A union bound for q≤T and Borel–Cantelli at integer T show that the discrepancies D_q−E_random D_q tend to zero uniformly over q≤T almost surely. Hence, for every q=o(T), D_q→0 on the same event.
+
+The weighted second moment around m tends to σ² by the strong law and Abel summation. Its decomposition into D_q and within-class variance gives E_ν Var(Y | n mod q)→15/4 for every q=o(T), while E_ν Y→7/2. These conclusions extend from integer to real T. Geometric weight laws at T and ⌊T⌋ differ in ℓ¹ by O(1/T), using ∑|∂_u wₙ|≤2/(1−u); each bounded predictor has uniformly bounded squared error, so the infimum defining within-class variance changes by O(1/T).
+
+Thus the asymptotic necessary inequality (2) holds with a positive margin for bounded profiles even when tested at every sublinear period. This synthetic profile is used only to test what follows logically from (2). Enforcing the coefficient identity R=[zⁿ]F² for a zero-one series F remains essential.
