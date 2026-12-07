@@ -155,8 +155,8 @@ function joinFullWords(row,s3,eta,s0,s1,stats,solutions) {
 function census(s3,topIndex,method) {
   if (!["three","four","seams","prefix"].includes(method)) throw Error("unknown sieve method");
   const useFour=method!=="three", useSeams=method==="seams"||method==="prefix";
-  if (!Number.isSafeInteger(s3) || s3<4 || s3>200 || s3%4!==0 || s3%5===0) {
-    throw Error("expected a 5-unit multiple of four between 4 and 200");
+  if (!Number.isSafeInteger(s3) || s3<4 || s3>212 || s3%4!==0 || s3%5===0) {
+    throw Error("expected a 5-unit multiple of four between 4 and 212");
   }
   const tops=downward(5*s3*s3,8).filter(([,e])=>e%40===0 && e%80!==0)
     .map(([lower,e])=>({lower,e,r2:-e/2}));
