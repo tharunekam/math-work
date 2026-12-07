@@ -55,18 +55,18 @@ function minimalPair(period, a, b) {
   return [width, newA, newB];
 }
 
-function directWitness(lag, sites, word) {
+function directWitness(lag, sites, word, observations) {
   const low = mask(sites);
   let a = 0n;
   let b = word;
-  for (let time = 1; time <= 3 * lag; time++) {
+  for (let time = 1; time <= observations * lag; time++) {
     a = (a ^ ((a | b) << 1n)) & low;
     b = (b ^ (a | (b << 1n))) & low;
     if (time % lag === 0 && a !== 0n) throw new Error("Witness failed.");
   }
 }
 
-function search(rank, pairRule, grouped) {
+function search(rank, pairRule, grouped, observations) {
   const lag = 2 ** rank;
   const root = {period: 1, a: 0n, b: 1n, word: 1n, width: 1, modulus: 2, units: [1]};
   const stack = [root];
@@ -87,7 +87,7 @@ function search(rank, pairRule, grouped) {
     const nextUnits = [];
     for (const residue of units) {
       for (let u = residue; u < nextModulus; u += modulus) {
-        const reads = [1, 2, 3].map(j => BigInt((j * lag * u) % childPeriod));
+        const reads = Array.from({length:observations}, (_, i) => BigInt(((i + 1) * lag * u) % childPeriod));
         if (reads.every(t => ((newA >> t) & 1n) === 0n)) nextUnits.push(u);
       }
     }
@@ -100,13 +100,14 @@ function search(rank, pairRule, grouped) {
       stack.push({...common, b: newB ^ mask(childPeriod), word: word | (1n << BigInt(width))});
     }
   }
-  directWitness(lag * witness.unit, witness.width, BigInt("0x" + witness.wordHex));
+  directWitness(lag * witness.unit, witness.width, BigInt("0x" + witness.wordHex), observations);
   return {counts, largestLivePeriod, witness};
 }
 
-function check(rank) {
-  const split = search(rank, integratePair, false);
-  const grouped = search(rank, minimalPair, true);
+function check(rank, observations = 3) {
+  if (observations !== 2 && observations !== 3) throw new Error("Choose two or three later observations.");
+  const split = search(rank, integratePair, false, observations);
+  const grouped = search(rank, minimalPair, true, observations);
   if (split.counts.length !== grouped.counts.length) throw new Error("Threshold disagreement.");
   return {rank, firstImpossibleWidth: grouped.counts.length + 1,
     separatePhaseNodes: split.counts.reduce((a, b) => a + b, 0),

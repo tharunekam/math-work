@@ -21,4 +21,8 @@ assert(stored.rows.every((row, i) => row[0] === i + 1));
 assert.deepEqual(scalar.liveFour(), stored.independentLagFour);
 assert.deepEqual(scalar.pulseOrbitSeven(), stored.pulseOrbitSeven);
 assert.deepEqual([scalar.physicalFour(8), scalar.physicalFour(9)], stored.physicalLagFour);
+const allUnits = require('./all-odd-units.js');
+for (const row of require('./three-section-all-units.json')) {
+  assert.deepEqual(allUnits.check(row.rank, 2), row);
+}
 console.log('Verified 1,024 lag graphs, 1,023 independent finite widths, the unique periodic word and the singleton checks.');

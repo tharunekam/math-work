@@ -56,3 +56,5 @@ An unconditional lower width applies to every starting word and all positive mul
 For a resumable rank-16 replay, `node verify-shard.js 16 5 i clocked` and `node verify-shard.js 16 5 i interleaved` check shard i, from 0 through 15. The exported reconstruction function checks that all shards are present and accounts for their common shallow nodes.
 
 For three white sections, the exhaustive classification of all 1,024 lags has one exceptional periodic word. [Statement and finite decision bound](THREE-SECTIONS.md). Run `node verify-three.js` for both independent replays.
+
+[Time reversal and a sharper all-rank lower width](TIME-REVERSAL.md) relates both tracks to the ordinary moving boundary. [Odd-step triples and six sharp all-multiplier bounds](ODD-STEP-DENSITY.md) gives the three-section density extremum, tested by `node odd-step-density.js`.
