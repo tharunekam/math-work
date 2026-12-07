@@ -36,3 +36,11 @@ The reciprocal bound describes actual occurrence ranks, independently of where t
 The same proof holds for every fixed h≥2, using an ambient B_h row, windows of length Cn^h, B_h tags and ceil(log₂ h) guard bits per segment. The initial greedy tag price is O(j^(2h−1)); the encoded row gives O(r^h (log r)^(2h)) and can be reused as the tag sequence. In the second application allocate h(l+1)²+O_h(log(l+2)) cumulative tag bits at level l. This gives r^h (log r)^h exp(O_h(√log log r)). The window/energy comparison also extends directly to the 2h-th near-origin moment with n^h in place of n³, by coefficient positivity for the lower estimate and |F|^(2h)≤n^(2h−2)|F|² for the upper estimate.
 
 [Triple carry lemma](finite-packing/GuardedWindowDigits.lean) · [Native codec test](verify_translated_window_codec.js) · [Finite replay](receipts/translated-window-codec.json). The carry lemma addresses arithmetic decoding; it does not formalize the asymptotic compression theorem.
+
+## A lower bound for unrestricted two-coordinate encoders
+
+Suppose an integer code on all pairs (x,j), 0≤x≤X and 1≤j≤J, allows the decoder to recover the native sum and the multiset of h stage labels from every h-fold code sum. If every codeword is in [0,U], then
+
+hU+1 ≥ (X+1) binom(J+h−1,h).
+
+For every native target s between zero and X and every multiset of h labels, attach s to the first chosen label and zero to the others. Two different outputs to be decoded must correspond to different integer sums. Taking J comparable to log n and X comparable to n^h forces overhead of order (log n)^h for this unrestricted interface. A constant-overhead improvement would need to use the actual sparse donor supports or weaker data to decode. The guarded carry kernel passed the pinned three-source compilation recorded in [the checker receipt](receipts/translated-window-carry-kernel.json).
