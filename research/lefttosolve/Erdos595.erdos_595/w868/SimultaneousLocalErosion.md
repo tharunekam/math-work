@@ -1,0 +1,49 @@
+# Simultaneous infinite-spectrum cores under local finite-palette erosion
+
+Written ZFC supporting theorem, 2026-12-07. This strengthens ResilientCoreHost.lean (cfdb3806f24729b5d35262c2059cc42d6718ddf7, strict supplemental receipt 4dc720af7eb43f59d88e31bdf25b20a24c98c44a) from one avoiding colouring and a global finite deletion to countably many independently coloured, locally eroded graphs. This note has not been Lean checked. It does not settle the original infinite Erdős 595.
+
+## 1. A deletion ideal, intrinsic rather than tied to a fixed cover
+
+For a graph H, let I(H) consist of edge subsets D for which there is a countable vertex partition (V_n:n<omega), with D restricted to V_n finitely triangle-free coverable for each n. No constraint is imposed on D between distinct partition cells. Every finite union of members of I(H) is again in I(H): refine the finitely many partitions and concatenate the finite covers inside each refined cell. Downward closure is immediate. Empty cells and empty D are allowed.
+
+Equivalently, the graph (V(H),D) admits a triangle-safe edge colouring in natural numbers with only finitely many incident colours at each vertex. One implication: partition vertices by their finite incident palettes. Each cell then uses only finitely many colours. Conversely, choose a finite triangle-safe palette in each cell, reusing natural numbers starting at zero for its internal edges. Give same-cell edges odd labels 2k+1 using the cell's own palette, and cross-cell edges even label 2 min(i,j) for distinct cell indices i,j. A triangle entirely within a cell cannot be monochromatic by construction; a triangle with two vertices in one cell has both parities; and a triangle with three distinct cell indices i<j<k has even labels 2i,2i,2j. Each vertex of V_i uses only finitely many odd labels and even labels from {0,2,...,2i}. This also establishes the equivalence directly without any choice of a preexisting colouring.
+
+In particular I(H) includes every global finite union of triangle-free edge sets. It also includes every deletion determined by finitely many local vetoes from a fixed countable family of triangle-free graphs: if each vertex x selects a finite index set P_x, delete an edge xy only if it belongs to some graph whose index lies in P_x union P_y. Partition by P_x; inside a cell only that one finite union is used. The same holds if edges are deleted only when both endpoints veto them.
+
+## 2. General simultaneous-core lemma
+
+Suppose a graph H has the countable vertex-Ramsey property for a fixed graph A which cannot be covered by finitely many triangle-free graphs: every countable vertex colouring of H has a monochromatic induced copy of A. (A monochromatic subgraph copy is sufficient throughout, but induced copies give the stronger conclusion.)
+
+Let J be a nonempty countable index set. For each j in J choose D_j in I(H), write H_j=H minus D_j, and choose any triangle-safe edge colouring c_j:E(H_j)->omega. Let C be the union of all S subset V(H) satisfying the following simultaneous property:
+
+For every x in S, every j in J, and every finite P subset omega, there exists y in S with xy in E(H_j) and c_j(xy) outside P.
+
+Then C itself satisfies the property, because the witness for x in any constituent S also lies in C. It is the maximum simultaneous infinite-spectrum core, even though different j may have disjoint edge sets.
+
+**Claim.** Every countable vertex colouring of C has a monochromatic induced copy of A in H[C]. Further, for each j and each additional D in I(H), the graph with vertex set C and edges E(H_j[C]) minus D has uncountable chromatic number.
+
+Proof. Choose countable partitions for each D_j witnessing membership in I(H), with vertex tags t_j(x) in omega. For each tag m let L_{j,m} be a finite triangle-free family covering D_j within that cell. These families are fixed independently of the peel order.
+
+Start with V(H). At a successor stage, if possible remove one vertex x for which there are j_x and a finite P_x such that all its surviving H_{j_x}-neighbours have colour in P_x. Record the triple (j_x,P_x,t_{j_x}(x)). At limits take the intersection of remaining vertices. Fix a well-order of the vertex set and use it to pick the next removable vertex; well-order the countable set of possible witnesses (j,P) too. The process stops before |V(H)|^+, because each strict successor removes a distinct vertex. At the stopping set R no vertex is removable, so R is simultaneous-stable. Conversely, by induction any simultaneous-stable set S survives: if x in S were removed using j,P, its witness y in S at that stage would contradict the removal test. Hence R=C exactly.
+
+Consider two removed vertices x,y having the same triple (j,P,m). If xy is an edge of H and lies in D_j, it is covered by L_{j,m}. Otherwise xy is an edge of H_j, and its c_j-colour lies in P: whichever of x,y was removed first saw the other still present. Therefore H induced on any single recorded triple has a finite triangle-free edge cover (the L_{j,m} together with the finitely many c_j-layers). This argument includes triangle-free layers on the larger host restricted to the cell; no inducedness of the deletion layer is needed.
+
+Given a countable vertex colouring of C, extend it to a countable vertex colouring of H with disjoint tags for C and for the recorded triples outside C. A monochromatic induced A cannot lie in a recorded-triple cell since its edges would then have a finite triangle-free cover. It must lie in C with a constant original vertex colour. This proves the first claim.
+
+For the second, suppose there is a proper countable vertex colouring of H_j[C] minus D. Refine this colouring by the countable vertex tags witnessing D_j and D. Use the first claim to get a monochromatic induced copy of A in H[C] on the refined colouring. Every original edge of this copy belongs to D_j or D: otherwise the proper colour would separate its endpoints. Both deletions on this cell are covered by a fixed finite family of triangle-free graphs. Thus A is finitely triangle-free coverable, contradiction. This completes the proof. Notice that the second claim even holds for j for which a colouring was not used in constructing C, provided its deletion is in I(H).
+
+The same proof works for an infinite palette cardinal lambda in place of omega whenever H arrows A under lambda vertex colours, |J|<=lambda, every c_j has at most lambda colours, and each deletion has a partition into at most lambda finite-coverable cells. The set of triples still has size <=lambda. For the chromatic conclusion replace countable by <=lambda. No countable completeness assumption about the peeling process is needed.
+
+## 3. Unconditional application and sharp number of strategies
+
+The existing CountableHKSeed.lean theorem unconditional_core_host supplies a single K4-free H with a countable triangle-free cover and the countable vertex-Ramsey property for a countable K4-free finite-palette-resistant A. To extract that vertex-Ramsey property from the stated theorem, choose its supplied safe colouring d; its core has Arrow (Contains A H) omega, so H does too. The same SmallBackward witness gives a proper aleph-one vertex colouring of H (EarlierColouring.aleph_one_of_countable_earlier), exactly as in ResilientCoreHost.lean. The finite-resistance hypothesis on A is justified by its countable disjoint union of finite Folkman blocks, with finite_escape from ResilientCoreHost.lean.
+
+Apply section 2 to this fixed H. For ANY countable family of deletion strategies D_j in I(H) and ANY safe colourings of the residual H_j, the maximum simultaneous core C has the full countable induced vertex-Ramsey property for A. Moreover, for every j and every further D in I(H), H_j[C] minus D has chromatic number exactly aleph one: it is uncountably chromatic by section 2 and inherits the aleph-one colouring of H. This includes local finite vetoes selected after seeing the input colourings, and it is stronger than mere nonempty infinite-spectrum cores for each individual colouring.
+
+The cardinal threshold for the number of strategies is sharp on this same host. Fix a proper colouring q:V(H)->omega_1. For each alpha<omega_1 let D_alpha consist of all H-edges having an endpoint in q^{-1}(alpha). Each D_alpha is bipartite, because its centre class is independent, and hence lies in I(H). Give H minus D_alpha the restriction of the supplied safe colouring d. Every vertex x is isolated in the residual indexed by q(x). Consequently no nonempty set S can satisfy simultaneous infinite-spectrum for all alpha. Thus countably many arbitrary strategies always admit a large common core, while aleph one strategies can destroy even its nonemptiness. No continuum hypothesis is required.
+
+The ideal I(H) is proper on this host: if H itself were in I(H), colour vertices by the witnessing cell indices and get a monochromatic copy of A, contradicting its finite resistance. It is not sigma-closed: the existing countable triangle-free cover consists of members of I(H) whose union is E(H).
+
+## 4. Consequence and remaining quantifier
+
+A countable family of already chosen avoiding colourings, even with independently chosen local finite-palette perturbations, cannot erase the common high-chromatic, induced-Ramsey reservoir by simultaneous finite-spectrum peeling. The sharp aleph-one obstruction explains why simply iterating this common-core method over all potential strategies does not prove the prize problem. Nor does simultaneous stability mean that a single edge survives every deletion: the individual H_j can have empty common edge intersection. The construction remains countably covered. One still needs a K4-free host with no safe countable colouring, or a new gluing principle that forces an actual monochromatic triangle rather than infinitely many colours at each surviving vertex. No upstream proof or new credit is asserted.
