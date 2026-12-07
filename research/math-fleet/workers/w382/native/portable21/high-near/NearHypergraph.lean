@@ -125,6 +125,33 @@ theorem root {s : Nat → Bool} (edge : Nat → Nat) (excluded : ∀ i, Avoids s
     (t : Tree) (limit : Nat) (cert : check edge limit 0 0 t = true) : count s 0 22 ≤ limit :=
   sound edge excluded t limit 0 0 (by simp) (by simp) cert
 
+def Claim (edge : Nat → Nat) (limit on off : Nat) : Prop := ∀ s : Nat → Bool,
+  (∀ i, Avoids s (edge i)) → (∀ i, on.testBit i = true → s i = true) →
+  (∀ i, off.testBit i = true → s i = false) → count s 0 22 ≤ limit
+
+theorem checked_claim (edge : Nat → Nat) (t : Tree) (limit on off : Nat)
+    (ok : check edge limit on off t = true) : Claim edge limit on off :=
+  fun _ excluded held absent => sound edge excluded t limit on off held absent ok
+
+theorem split_claim {edge : Nat → Nat} {limit on off j : Nat}
+    (no : Claim edge limit on (off ||| 2^j)) (yes : Claim edge limit (on ||| 2^j) off) :
+    Claim edge limit on off := by
+  intro s excluded held absent
+  cases h : s j with
+  | false => exact no s excluded held (extend absent h)
+  | true => exact yes s excluded (extend held h) absent
+
+theorem unit_claim {edge : Nat → Nat} {limit on off i j : Nat}
+    (fits : Fits (edge i) (fun v => on.testBit v || decide (v=j)) = true)
+    (next : Claim edge limit on (off ||| 2^j)) : Claim edge limit on off := by
+  intro s excluded held missing
+  obtain ⟨v,inside,bit,absent⟩ := excluded i
+  have forced : s j = false := by
+    rcases Bool.or_eq_true.mp (fits_at fits v inside bit) with h | h
+    · exact False.elim (Bool.noConfusion (absent.symm.trans (held v h)))
+    · exact (of_decide_eq_true h : v=j) ▸ absent
+  exact next s excluded held (extend missing forced)
+
 #print axioms sound
 #print axioms root
 end FourTermInterval.NearHypergraph
