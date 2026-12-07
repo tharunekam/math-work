@@ -1,0 +1,25 @@
+# Five pencils above the two-medium Golay section
+
+For a regular ternary packing with nonpivot histogram (9,0,25,3), suppose exactly two of the 25 weight-three points lie in the Golay hyperplane. Call them A and B, where A belongs to the unique internal quadrangle together with the three maxima. The companion note EXTERIOR-SECTIONS.md proves that all five of these points meet every one of the 23 exterior positive points. On quotienting by the vector span U of the quadrangle, the exterior points have distinct coordinates in the affine three-space over the ternary field. Their complement consists of the origin and three other points.
+
+## The two medium pencils exclude 1,008 hole sets
+
+Fix the projective direction w of B modulo U. There are 2,600 ways to select the three nonzero holes. Exactly 1,592 admit the compulsory pieces of the two medium pencils, including the three pairs assigned to the maxima. The seven retained orbit sizes are 24, 48, 432, 8, 432, 216 and 432. The group used in this two-pencil test consists of all 864 invertible linear transformations of the quotient preserving the ray of w.
+
+To derive the test, write T for the 23-point set and h for the sum of its four holes. The A pencil partitions T into seven three-point affine lines and the pair h+w,h−w. The B pencil partitions T into that same pair, three further pairs of difference direction w, and five triples whose vector sums are w or −w. Each additional pair belongs to the host of B and one maximum. Since each contains two of the three points in a coset of the direction w, their cosets are distinct and differ from the coset of the A–B pair. Reduce the two sums of T modulo w. The A–B terms cancel and the triples contribute zero. The sum of the midpoints of the three other pairs is therefore zero modulo w. These three distinct points lie on an affine line of the quotient plane by w. Blocks of the two pencils apart from their common block intersect in at most one point. All finite enumeration steps use exactly these restrictions.
+
+Two implementations check all sixteen hole orbits. The first partitions T at A and completes the B triples separately. The second uses coordinate tuples and simultaneous exact cover, branching at the scarcest color/point column. It reconstructs all sixteen group orbits and compares each feasibility decision. The 1,592 survivors are feasible for this pair of pencils.
+
+## Twenty-one complete projected configurations fail to lift
+
+For each of the seven surviving orbit representatives choose one compatible pair of medium pencils. Transport it to each of the three previously classified labeled Golay sections, whose second medium has coordinate 41, 136 or 459. All 21 choices admit three simultaneous maximum pencils. Each maximum has one affine line and ten pairs, one for each of the nine lights and one for B. Blocks in different pencils have at most one common exterior point apart from the explicitly shared B pairs. At a fixed light the pairs in its three maximum-hosts are mutually disjoint.
+
+The packet supplies all 21 complete projected configurations. Let Y(x) in U denote the unknown three coordinates above an exterior quotient point x. If a quotient pair x,y belongs to a host with center a in U and other hyperplane point b outside U, then Y(y)−Y(x)−ε b_U belongs to the span of a. The quotient difference uniquely determines ε. In a three-exterior host with center a in U, the sum of its three Y values belongs to the span of a. These are two scalar equations each. For a three-exterior host with center B, the sum instead equals ε B_U, giving three equations. The quotient triple fixes ε. These conditions follow by normalizing all exterior points to affine height one. Three distinct exterior points of a single-center host then sum into its center direction, and a pair differ by a vector in the two-dimensional span of the two hyperplane points in their host.
+
+The check reconstructs all 97 scalar equations for each five-pencil configuration. In every case the 69 unknown coordinates have coefficient rank 66, and an explicit ternary row combination cancels every variable while leaving 1 on the right side. The complete projected configurations therefore have no physical lift. The artifact five-pencil-witnesses.json records the maximum blocks and row multipliers. It can be checked directly against the independently stored medium pencils in medium-seeds.json.
+
+The selected pencils provide 21 concrete excluded choices. Other medium-pencil and maximum-pencil arrangements on the surviving hole sets remain possible at this stage.
+
+## Reproduction
+
+Run two_medium_quotient.py and check_medium_quotients.py with Python 3. Run medium_boards.py to create the transported inputs. Compile five-pencils.cpp with a C++20 compiler, and run it on the standard input medium-seeds.txt, saving the output as five-seeds.log. The five-pencils search uses 30 exact cover slots and returns the first feasible arrangement for each of the 21 input pencils. Run check_five_pencils.py with NumPy installed to verify the projected choices, form the original-coordinate equations, and recompute the row certificates.
