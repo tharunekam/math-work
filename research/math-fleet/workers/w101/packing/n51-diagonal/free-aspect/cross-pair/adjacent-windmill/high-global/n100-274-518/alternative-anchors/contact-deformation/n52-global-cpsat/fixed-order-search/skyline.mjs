@@ -7,7 +7,7 @@ export const skylineFactory = () => {
       throw Error("Invalid square inventory");
     }
     return { side, labels: ordered, hints, symmetry, nodes: 0,
-      metrics: { subsetLength: 0, capacity: 0, emptyChoices: 0 },
+      metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, emptyChoices: 0 },
       frames: [{ skyline: Array(side).fill(0),
         remaining: ordered.length === 32 ? 0xffffffff : 2 ** ordered.length - 1,
         entered: false, placed: null }],
@@ -16,6 +16,7 @@ export const skylineFactory = () => {
 
   function resume(state, budget) {
     if (state.status !== "running") return state;
+    state.metrics.jointCapacity ??= 0;
     const side = state.side;
     const allLabels = state.labels;
     const hints = new Map(state.hints.map(tile => [tile[0], tile]));
@@ -49,6 +50,7 @@ export const skylineFactory = () => {
       }
       const horizontal = new Uint32Array(side + 1);
       const vertical = new Uint32Array(side + 1);
+      const joint = new Uint32Array(side + 1);
       for (const height of skyline) vertical[side - height] += side - height;
       for (let levelIndex = 0; levelIndex + 1 < levels.length; levelIndex++) {
         const bottom = levels[levelIndex];
@@ -60,6 +62,10 @@ export const skylineFactory = () => {
           } else if (run) {
             if (!possible(run)) return "subsetLength";
             horizontal[run] += run * thickness;
+            for (let runColumn = column - run; runColumn < column; runColumn++) {
+              const clearance = Math.min(run, side - skyline[runColumn]);
+              joint[clearance] += thickness;
+            }
             run = 0;
           }
         }
@@ -67,12 +73,14 @@ export const skylineFactory = () => {
       for (let length = side - 1; length >= 0; length--) {
         horizontal[length] += horizontal[length + 1];
         vertical[length] += vertical[length + 1];
+        joint[length] += joint[length + 1];
       }
       let required = 0;
       for (let position = indices.length - 1; position >= 0; position--) {
         const label = allLabels[indices[position]];
         required += label * (label + 1);
         if (required > horizontal[label] || required > vertical[label]) return "capacity";
+        if (required > joint[label]) return "jointCapacity";
       }
       return null;
     }

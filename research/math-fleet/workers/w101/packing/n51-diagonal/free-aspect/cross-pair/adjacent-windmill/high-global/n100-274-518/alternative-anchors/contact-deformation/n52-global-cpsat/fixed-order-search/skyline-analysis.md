@@ -8,6 +8,8 @@ For each remaining label k, a horizontal or vertical cross-section contributes e
 
 For a threshold b, every remaining rectangle with label at least b has both dimensions at least b. All its cells must lie in horizontal free runs of length at least b, and in columns with free height at least b. The sum of the areas of those rectangles must fit each capacity. The implementation computes the two capacities independently from the current skyline.
 
+The strengthened capacity counts the intersection of the two admissible cell regions. For a horizontal free run of width r and a column whose remaining height is h, its cells contribute to the histogram bucket min(r, h). Its suffix sum at b contains every cell of every remaining rectangle whose label is at least b. The same area inequality therefore also holds for that intersection.
+
 The largest label has distinct side lengths. A transpose fixes its orientation, and reflections place its center in the lower-left quarter. These square symmetries preserve existence. The controls recover each of the eleven known complete squares with this symmetry reduction enabled and disabled.
 
 Every accepted candidate is replayed cell by cell. The current frontiers are ongoing finite searches. A saved running frontier carries no impossibility conclusion. The twenty-two complete-square controls and three impossible-square controls all passed.
