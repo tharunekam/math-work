@@ -24,26 +24,26 @@ theorem cast_right_inverse (K : Type) [Field K] :
 
 /-- Even the entire omitted row/column and all diagonal entries may vary.
 The integral 8-by-8 off-diagonal minor remains, over every field. -/
-theorem rank_after_puncture {K : Type} [Field K] (omit : Fin 17)
+theorem rank_after_puncture {K : Type} [Field K] (removed : Fin 17)
     (M : Matrix (Fin 17) (Fin 17) K)
-    (agrees : ∀ x y, x≠omit → y≠omit → x≠y →
+    (agrees : ∀ x y, x≠removed → y≠removed → x≠y →
       M x y = if red x.val y.val then 1 else 0) : 8≤M.rank := by
   let P : Matrix (Fin 8) (Fin 8) K := fun i j => (entry i j : K)
   let Q : Matrix (Fin 8) (Fin 8) K := fun i j => (inverse i j : K)
   have eq : P*Q=1 := cast_right_inverse K
   have full := Matrix.rank_mul_le_left P Q
   rw [eq,Matrix.rank_one,Fintype.card_fin] at full
-  have project : M.submatrix (row omit) (col omit) = P := by
+  have project : M.submatrix (row removed) (col removed) = P := by
     ext i j
-    have ai := addresses omit i j
-    have aj := addresses omit j j
-    change M (row omit i) (col omit j) = (entry i j : K)
+    have ai := addresses removed i j
+    have aj := addresses removed j j
+    change M (row removed i) (col removed j) = (entry i j : K)
     rw [agrees _ _ ai.1 aj.2.1 ai.2.2.1]
     calc
-      _ = ((if red (row omit i).val (col omit j).val then (1:Int) else 0) : K) := by
-        cases red (row omit i).val (col omit j).val <;> simp
-      _ = _ := congrArg (fun z : Int => (z : K)) (translated omit i j)
-  exact full.trans (project ▸ M.rank_submatrix_le (row omit) (col omit))
+      _ = ((if red (row removed i).val (col removed j).val then (1:Int) else 0) : K) := by
+        cases red (row removed i).val (col removed j).val <;> simp
+      _ = _ := congrArg (fun z : Int => (z : K)) (translated removed i j)
+  exact full.trans (project ▸ M.rank_submatrix_le (row removed) (col removed))
 
 def bitEntry (v w : Fin 17) : Nat := if red v.val w.val then 1 else 0
 def binaryAdj : Matrix (Fin 17) (Fin 17) (ZMod 2) := fun v w => (bitEntry v w : ZMod 2)
