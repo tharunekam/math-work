@@ -8,8 +8,8 @@ For energy 36 the accelerated calculation covers all 1,522,618,262,612 permutati
 - [energies44_46_48](https://github.com/tharunekam/math-work/tree/3a001532e7d439deb7b59f09430e38d8fef0e879), tree dbbe5f155831ef84c51e2e187fe228c6e2e31497.
 - [energy42](https://github.com/tharunekam/math-work/tree/5194c89a217c2e6fe81ed2e56a3968a144e75bb3), tree da58cc0f791a4fe0cde8ba7a3fca4b14b196c760.
 - [energy42Adapter](https://github.com/tharunekam/math-work/tree/731dd9848aa51f55add7c920b7913883ac008c88), tree 002cb979411f1d1020d1d81a3aa012b537f4c4ec.
-- [energy36NativeInputs](https://github.com/tharunekam/math-work/tree/857ce5f120f9499135b9b86197a95178009d777f), tree 76c438195eca547acfd2c2e3565d243699564972.
-- [energy36CalibratedData](https://github.com/tharunekam/math-work/tree/cf2457514f4ca67f72424485246e3284287b1724), tree 5928e06089cb8cc87efe96cd3c2c13c92cf235c8.
+- [energy36NativeInputs](https://github.com/tharunekam/math-work/tree/1ae49f8803b2db4941c157d32b8d26f1e38c3e8a), tree ab06fc8fca01927ba0878d6121bb8e4ea826feb4.
+- [energy36CalibratedData](https://github.com/tharunekam/math-work/tree/d6c243a896981a383b72ede81ad927d0c0575c53), tree 6e351860847a74f67f41edd11a6dead51705efcb.
 - [energy30Graph](https://github.com/tharunekam/math-work/tree/2f35bc63fa84326c8a8e1bc9052f2bb123e527ac), tree bf83315da4972b73df18305391145b5c1d8a25c4.
 - [recoverySources](https://github.com/tharunekam/math-work/tree/58d253e4113a86d070a7ef8e71ff7674333a20d2), tree 653c340104e78c0fa7eac4f61283dfff86937873.
 
