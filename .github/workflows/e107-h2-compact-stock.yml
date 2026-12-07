@@ -1,0 +1,134 @@
+name: E107 H2 original compact proof checker
+on:
+  push:
+    branches: [prepared-e107-h2-compact-stock-20261207]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PROOF: proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: ae75cd4ce4a17da84d06ceea6d6da83c1df4e56a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061580/erdos-107-reachability-h2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: c9e499348f293a46a04f8d76c677b780306c2cf3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos107.erdos_107*.lean
+            /tools/
+            /data/
+            /statements/Erdos107.erdos_107*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify the original parent and proof bytes
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C worker rev-parse HEAD)" = ae75cd4ce4a17da84d06ceea6d6da83c1df4e56a
+          test "$(git -C canonical rev-parse HEAD)" = c9e499348f293a46a04f8d76c677b780306c2cf3
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C canonical hash-object reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean)" = d059dd3b395b1106ce8620566f0614a5247c4f27
+          cp "worker/research/math-fleet/workers/w9061580/erdos-107-reachability-h2/compact/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean" "canonical/$PROOF"
+          test "$(wc -c < "canonical/$PROOF")" -eq 443164
+          cd canonical
+          printf '%s  %s\n' 60c3d6b92c55305ba7f66f5547bab545713ceaa5c91237538bbd3af74b613538 "$PROOF" | sha256sum -c - | tee ../results/source.txt
+          git rev-parse HEAD >../results/canonical.sha
+          sha256sum tools/check.sh tools/lint.py >../results/checker.sha256
+          python3 -I tools/lint.py "$PROOF" data/catalog.json >../results/lint.json
+          cat ../results/lint.json
+      - name: Install the released compiler and restore the pinned package cache
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y elan
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../results/compiler.txt
+          grep -q 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/compiler.txt
+          lake exe cache get >../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Grade the exact H2 proof with the unmodified original checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          rc=0
+          bash tools/check.sh "$PROOF" ../results/verdict.json >../results/check.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" >../results/checker.exit
+          cat ../results/check.log
+          if test -f ../results/verdict.json; then cat ../results/verdict.json; fi
+          test "$rc" -eq 0 || exit "$rc"
+          python3 -I - "$PROOF" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path("../results")
+          lint = json.loads((path / "lint.json").read_bytes())
+          verdict = json.loads((path / "verdict.json").read_bytes())
+          assert verdict["file"] == sys.argv[1] and verdict["ok"] and verdict["verdict"] == "accepted", verdict
+          assert lint["ok"] and not lint["errors"] and not verdict["errors"], (lint, verdict)
+          for key in ("file", "type", "target", "theorem"):
+              assert lint[key] == verdict[key], (key, lint, verdict)
+          assert verdict["theorem"] == "OMA.solution", verdict
+          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          PY
+      - name: Preserve the original verdict before any diagnostic compilation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-h2-original-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+      - name: Localize a proof rejection against its original numeric prerequisites
+        if: failure()
+        run: |
+          set -euo pipefail
+          test -f results/checker.exit || exit 0
+          case "$(cat results/checker.exit)" in 1|2) ;; *) exit 0 ;; esac
+          core="$PWD/worker/research/math-fleet/workers/w9061580/erdos-107-reachability-h2"
+          mkdir -p diagnostics
+          cd formal
+          mkdir -p OMAReductions OMAStatements
+          if ! grep -Fq 'name = "OMAReductions"' lakefile.toml; then
+            cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          [[lean_lib]]
+          name = "OMAStatements"
+          globs = ["OMAStatements.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          fi
+          lean --run ../canonical/tools/oma_stage.lean ../canonical OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1
+          lake build OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 2>&1 | tee ../diagnostics/parent-build.log
+          mkdir -p .lake/build/lib/lean
+          for mod in Resolution SemanticBridge Atoms Base; do
+            cp "$core/lean/$mod.lean" "$mod.lean"
+            lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "../diagnostics/$mod.log"
+          done
+      - name: Preserve modular diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-h2-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: diagnostics/
+          if-no-files-found: ignore
+          retention-days: 30
