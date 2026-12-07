@@ -1,0 +1,3 @@
+import TangentGraphSmallCases
+#print axioms TangentGraphSmallCases.small_candidate_counts
+#print axioms TangentGraphSmallCases.bounded_defect_impossible
