@@ -71,7 +71,12 @@ export const fixedOrderLp = (() => {
       const firstPhase = optimize(1);
       if (firstPhase !== "optimal") return { status: firstPhase, pivots };
       if (Math.abs(table[constraints + 1][variables + 1]) > tolerance) {
-        return { status: "infeasible", pivots };
+        const dual = Array(constraints).fill(0);
+        for (let column = 0; column <= variables; column++) {
+          const slack = nonbasic[column] - variables;
+          if (slack >= 0 && slack < constraints) dual[slack] = table[constraints + 1][column];
+        }
+        return { status: "infeasible", pivots, dual };
       }
       const artificialRow = basic.indexOf(-1);
       if (artificialRow !== -1) {

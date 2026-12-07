@@ -1,4 +1,4 @@
-export const createGapLinearRepair = (gap, linear) => {
+export const createGapLinearRepair = (gap, linear, certify = null) => {
   function addInequality(rows, bounds, dimensions, signs, upper, count) {
     const row = Array(count).fill(0);
     let bound = upper;
@@ -99,7 +99,9 @@ export const createGapLinearRepair = (gap, linear) => {
       pivots += answer.pivots;
       if (answer.status !== "feasible") {
         return { status: "numerical_lp_" + answer.status, target, iteration, pivots,
-          variables: count, gaps: data.gaps.length, inequalities: rows.length, separationCuts: [...added] };
+          variables: count, gaps: data.gaps.length, inequalities: rows.length, separationCuts: [...added],
+          certificate: answer.status === "infeasible" && answer.dual && certify ?
+            certify(rows, bounds, answer.dual, positive) : null };
       }
       point = answer.point;
       const candidate = data.rectangles.map((_, index) => data.coordinates(index, point));
