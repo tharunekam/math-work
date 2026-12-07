@@ -28,7 +28,7 @@ jobs:
       - name: Read the exact midpoint sources and immutable verification manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 21be47107c7c4c23caa8fb272d22f87c0b2dad28
+          ref: a6e70ebd7338657bf4196e3bd8bcf8cd4f536541
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -64,15 +64,15 @@ jobs:
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
-          test "$(cat results/work.sha)" = 21be47107c7c4c23caa8fb272d22f87c0b2dad28
+          test "$(cat results/work.sha)" = a6e70ebd7338657bf4196e3bd8bcf8cd4f536541
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, os, pathlib, subprocess, sys
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "common-vector-package.json").read_text())
           manifest_body = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "1ad1a2be4651e1140e05c9269df9f27a34a9009d6d2612fe5383d5dc44a589b0"
-          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "2562c5dfca4e356e1e1c6eef202dd7ce2735f454"
+          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "805db100f1807083e0a44ac0ee239ee3f387ab12230303946f0481f395eecd0d"
+          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "1b2601c1540df9ce391afe554a32dd7702413d80"
           assert len(package["targets"]) == 5 and all(entry["path"].startswith("proofs/") for entry in package["targets"])
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
