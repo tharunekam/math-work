@@ -18,6 +18,22 @@ def square_packet(anchor, lattice, packet):
                for u in range(q) for v in range(q))
 
 
+def checked_rows(stage):
+    added = stage["rows"][:]
+    claimed = set()
+    for packet in stage["packets"]:
+        added.extend(packet["rows"])
+        for anchor in packet["full"]:
+            assert square_packet(anchor, stage["child_lattice"], packet)
+            claimed.add(tuple(anchor))
+    for child in stage.get("children", []):
+        assert tuple(child["target"]) not in claimed
+        claimed.add(tuple(child["target"]))
+        added.extend(checked_rows(child))
+    assert claimed == {tuple(z) for z in stage["remaining"]}
+    return added
+
+
 def audit():
     here = Path(__file__).resolve().parent
     cert = json.loads((here / "stripe-720-closed-cells.json").read_text())
@@ -27,14 +43,7 @@ def audit():
     for extension in cert["extensions"]:
         target = extension["target"]
         assert uncovered_area(active_rays(rows, *target)) > 0
-        added = extension["rows"][:]
-        claimed = set()
-        for packet in extension["packets"]:
-            added.extend(packet["rows"])
-            for anchor in packet["full"]:
-                assert square_packet(anchor, extension["child_lattice"], packet)
-                claimed.add(tuple(anchor))
-        assert claimed == {tuple(z) for z in extension["remaining"]}
+        added = checked_rows(extension)
         for p, e, a, b, c, g in added:
             assert p > 1 and gcd(A, p) == 1 and 0 <= c < e
             assert pow(g, e, p) == 1 and pow(g, a, p) == 2 and pow(g, b, p) == 3
