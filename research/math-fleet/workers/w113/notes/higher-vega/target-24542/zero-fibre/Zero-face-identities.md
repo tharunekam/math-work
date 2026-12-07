@@ -1,0 +1,11 @@
+# All 94 original 24542 signed cones as exact zero faces
+
+Adjoin the original site 0 with zero capacity to the twelve-site physical graph 24542. Both the direct and reflected embeddings into graph 24543 preserve all edges and nonedges, so projection gives a bijection of feasible halves and preserves their unordered edge costs. The local-coordinate image lists are [1,2,3,4,5,6,7,8,9,10,11,12] and [4,3,2,1,6,5,11,10,9,8,7,12].
+
+Each of the 94 original signed cones on either copy equals one upper signed cone restricted to the zero face, or is the union of two such faces separated by opposite signs of one linear form. Across the two copies there are 183 single images and five double images, or 193 exact cone pieces. The doubles occur on the direct image of 38 and the reflected images of 77, 78, 79 and 83.
+
+The verifier reconstructs the signed inequalities from the registered physical adjacencies, owners, eligibility thresholds and failure rows. It checks all 11,937 mapped upper inequalities and 11,248 lower inequalities. A mapped upper row r follows whenever D r is a sum of lower rows with nonnegative integer coefficients and D>0. For 647 nonliteral rows the proof records the coefficients explicitly, including the empty representation of a zero row. All reverse implications hold by literal row membership. The linear-program routine only proposes sparse supports for the nonnegative combinations. Independent integer arithmetic decides every row identity, and opposite cuts cover their common boundary.
+
+The already verified equality classification on 203 upper cones in the 205-cone data package at 7ada35db8f44f1fd674e4a919d03eb51a42c1ccd immediately classifies 80 entire lower cones. In those cones a positive unit weighting attains the unordered minimum 1/50 precisely on balanced complete five-cycle blow-ups, allowing zero site weights. The other lower indices are 7, 8, 10, 12, 45, 46, 47, 85, 86, 87, 88, 90, 91 and 92.
+
+Run `node verify-zero-face-identities.mjs`. The JSON certificate uses zero-based row indices in the same order as the original physical forest source. Each record specifies lower index i, embedding k and a list of upper pieces p. An explicit row proof stores its target row index, positive denominator, and pairs consisting of a source row index and its positive numerator.
