@@ -1,0 +1,22 @@
+name: Read original Green leaf stock verdict archives
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/diagnostics/leaf-archives/requests.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061560/diagnostics/leaf-archives
+      - name: Check original GitHub and per-member digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 research/math-fleet/workers/w9061560/diagnostics/leaf-archives/read.py research/math-fleet/workers/w9061560/diagnostics/leaf-archives/requests.json
