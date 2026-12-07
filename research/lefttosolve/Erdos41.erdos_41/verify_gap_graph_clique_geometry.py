@@ -30,10 +30,13 @@ def check(A, counts):
         if t and t not in ds:
             assert not set(P)&set(N)
             reps[t].append((P,N))
+    support_size={sum(M):len(set(M)) for M in pairs}
+    assert len(support_size)==len(pairs)
     # Compare actual common neighborhoods to the predicted rectangle / clique components.
     Wmap=defaultdict(set)
     for u,v in product(ds,repeat=2):
         if u+v: Wmap[u+v].add(u)
+    full_anchor_defect=0
     for t in set(Wmap)|set(reps)|ds:
         W=Wmap[t]
         if t in ds:
@@ -59,6 +62,7 @@ def check(A, counts):
             actual=set(edges(W));assert actual==predicted
             assert len(actual)<=len(W)
             counts['nonedge_neighborhoods']+=1
+            full_anchor_defect+=len(actual)
             if W:
                 # All anchors and selected sub-neighborhoods, exact energy via direct sum counts.
                 for _ in range(3):
@@ -66,6 +70,9 @@ def check(A, counts):
                     U={w for w in W if rng.randrange(3)!=0}
                     dP={a-b for a,b in product(P,repeat=2) if a!=b}
                     e=sum(u-v in dP for u,v in combinations(U,2))
+                    full_e=sum(u-v in dP for u,v in combinations(W,2))
+                    assert full_e==sum(support_size.get(a+b-t,0)+support_size.get(a+b+t,0) for a,b in combinations(P,2))
+                    counts['exact_defect_profile']+=1
                     assert e<=min(len(U),2*len(P))
                     r=Counter(p+w for p,w in product(P,U))
                     assert sum(v*v for v in r.values())==len(P)*len(U)+2*e
@@ -73,6 +80,8 @@ def check(A, counts):
                     assert len(r)==len(P)*len(U)-e
                     assert sum(v==2 for v in r.values())==e
                     counts['anchor_energy_checks']+=1
+    assert full_anchor_defect==len(A)*(len(A)-1)*(len(A)-2)**2
+    counts['integrated_defect']+=1
     # Pairwise different-color cliques, including overlap and arbitrary truncations.
     for _ in range(120):
         B=A[:];rng.shuffle(B);cut=rng.randrange(1,len(B));P=set(B[:cut]);rest=B[cut:]
