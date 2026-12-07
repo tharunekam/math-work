@@ -41,7 +41,7 @@ noncomputable def forwardLeader (F : V → Set V) (x : V) : V :=
 
 theorem mem_forwardHull_leader (F : V → Set V) (x : V) :
     x ∈ forwardHull F (forwardLeader F x) :=
-  wellFounded_lt.min_mem _ _
+  wellFounded_lt.min_mem {i | x ∈ forwardHull F i} ⟨x, mem_forwardHull_self F x⟩
 
 theorem forwardLeader_le_of_step (F : V → Set V) {x y : V} (h : y ∈ F x) :
     forwardLeader F y ≤ forwardLeader F x := by

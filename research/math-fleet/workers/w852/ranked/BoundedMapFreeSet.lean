@@ -21,7 +21,7 @@ theorem free_set_of_bounded_map {V : Type} [LinearOrder V] [WellFoundedLT V]
   let C := (Order.succ μ).ord.ToType
   have sizeJ : #J = μ := by simp [J]
   have sizeC : #C = Order.succ μ := by simp [C]
-  letI : Infinite J := Cardinal.aleph0_le_mk_iff.mp (by rwa [sizeJ])
+  let : Infinite J := Cardinal.aleph0_le_mk_iff.mp (by rwa [sizeJ])
   have positive : μ ≠ 0 := ((Cardinal.aleph0_pos).trans_le infinite).ne'
   have larger : μ < Order.succ μ := Order.lt_succ μ
   have Cnonempty : Nonempty C := Cardinal.mk_ne_zero_iff.mp

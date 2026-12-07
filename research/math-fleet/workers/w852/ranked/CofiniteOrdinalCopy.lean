@@ -19,6 +19,7 @@ theorem avoid_finset_omega_blocks {I : Type} (r : I → I → Prop) (t : Finset 
     { toEmbedding := ⟨f, fun {_ _} h => inj _ _ h⟩
       map_rel_iff' := by
         intro a b
+        change Prod.Lex r (fun m n : ℕ => m < n) (f a) (f b) ↔ Prod.Lex r (fun m n : ℕ => m < n) a b
         simpa only [Prod.lex_def] using rel a b }
   exact ⟨e, fun p hit => outside p (Finset.mem_toList.mpr hit)⟩
 

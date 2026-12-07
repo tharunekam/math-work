@@ -17,7 +17,7 @@ theorem finite_right_obstruction {X Y : Type u} (inf : ℵ₀ ≤ #Y)
     ∃ A : Set X, ∃ t : Finset Y, #X ≤ #A ∧
       ∀ x ∈ A, ∀ y ∉ t, y ∉ right x ∧ x ∉ left y := by
   classical
-  letI : Infinite Y := Cardinal.aleph0_le_mk_iff.mp inf
+  let : Infinite Y := Cardinal.aleph0_le_mk_iff.mp inf
   have less : #Y < #X := gap.trans_le (Ordinal.cof_ord_le _)
   let U : Set X := ⋃ y, (left y : Set X)
   have smallU : #U ≤ #Y := (Cardinal.mk_iUnion_le _).trans
