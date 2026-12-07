@@ -1,0 +1,47 @@
+{
+  "scope": "Independent review of two original pinned auxiliary kernel artifacts, not a root verdict",
+  "worker": "w9061570",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_blob": "cea1065c825d5242c4938d42d4044ee246271279",
+  "command": "lake env lean -DautoImplicit=false -o FactorWitness.olean FactorWitness.lean",
+  "runs": [
+    {
+      "run": 47724033180,
+      "head": "6925de75b2e9196dd0dbe9ece324eccab33cf364",
+      "artifact": 16060155809,
+      "archive_sha256": "a18603182ac95f0713f29bfc12657974f0ea4b84cc1d7d4ca2d67d14c3f1352e"
+    },
+    {
+      "run": 47725491984,
+      "head": "115782b8b12bf1cb50cd269d2115101d575af0d3",
+      "artifact": 16063151968,
+      "archive_sha256": "22a1f4a818c947ada35595b7449b2785b4b5057334a32dc2f46dcb94640af878"
+    }
+  ],
+  "both_archives_crc_ok": true,
+  "compile_exit": 0,
+  "workflow_conclusion": "failure",
+  "warnings": [
+    "missing module docstring",
+    "unreachable fallback exact product.symm",
+    "unused fallback exact product.symm"
+  ],
+  "axioms": {
+    "OeisA67599Research.factorList_from_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OeisA67599Research.exists_of_factor_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "latest_worker_parent": "b92491ddc863b164bdc58a28d6432b05fc042fde",
+  "latest_source_blob": "45df1d6c7e97aca3312aaacab13e818b6f945860",
+  "repair": "Worker already removed fallback; add module docstring only, preserve all mathematical statements. Existing worker workflow remains the gate, no extra concurrent job launched.",
+  "repaired_source_verdict": "pending",
+  "root_verdict": "open"
+}
