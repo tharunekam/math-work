@@ -8550,3 +8550,86 @@ theorem endpoint_line_count (a b c : ℤ) :
   ring
 
 end Fleet661
+
+
+namespace Fleet661
+
+-- Elementary fragments of the complementary radial proof; staged, not compiled.
+theorem complement_norm_difference (b c T V Ti Vi : ℤ) :
+    (b*T-c*V)*(b*Ti)+c*V*(b*Ti-c*Vi) = b^2*T*Ti-c^2*V*Vi := by
+  ring
+
+theorem complement_same_slot_requires_equal (x y w v alpha beta : ℤ)
+    (hab : alpha ≠ beta)
+    (hw : x ≠ y → w = min x y)
+    (hv : x ≠ y → v = min x y)
+    (h : v = w+beta-alpha) : x = y := by
+  by_contra hn
+  have h1 := hw hn
+  have h2 := hv hn
+  omega
+
+theorem complement_opposite_slot_exclusion (x w v e alpha beta : ℤ)
+    (hx : v = x) (hw : x ≤ w) (ha : alpha < e) (hb : 0 ≤ beta)
+    (h : v = e+w+beta-alpha) : False := by
+  omega
+
+theorem complement_bisector_identity (ax ay bx by cx cy : ℝ) :
+    (ax-bx)^2+(ay-by)^2-((ax-cx)^2+(ay-cy)^2) =
+      bx^2+by^2-cx^2-cy^2-2*(ax*(bx-cx)+ay*(by-cy)) := by
+  ring
+
+theorem complement_collision_identity (a b c t : ℝ)
+    (h : 2*a*(b-c*t) = b^2-c^2) :
+    (a-b)^2 = a^2+c^2-2*a*c*t := by
+  nlinarith only [h]
+
+theorem complement_energy_half (n K : ℝ) (hn : 0 < n)
+    (hK : 0 ≤ K) (h : n^2 ≤ K*(2*n-1)) : n < 2*K := by
+  by_contra hnK
+  have hle : 2*K ≤ n := le_of_not_gt hnK
+  have hm := mul_le_mul_of_nonneg_right hle (le_of_lt hn)
+  have hk : 0 < K := by
+    by_contra hk
+    have hz : K = 0 := le_antisymm (le_of_not_gt hk) hK
+    rw [hz, zero_mul] at h
+    have hn2 : 0 < n^2 := by positivity
+    linarith only [h, hn2]
+  nlinarith only [h, hm, hk]
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem line_translation_norm_expansion (ux uy dx dy t : ℤ) :
+    (t*ux+dx)^2+(t*uy+dy)^2 =
+      (ux^2+uy^2)*t^2+2*(ux*dx+uy*dy)*t+(dx^2+dy^2) := by
+  ring
+
+theorem line_translation_elimination (a b c db dc t : ℤ) :
+    4*db^2*(a*t^2+2*b*t+c) -
+      (2*db*t+dc)*(2*a*db*t+4*b*db-a*dc) =
+        a*dc^2-4*b*db*dc+4*c*db^2 := by
+  ring
+
+theorem line_translation_elimination_norm (ux uy dx dy db dc : ℤ) :
+    (ux^2+uy^2)*dc^2-4*(ux*dx+uy*dy)*db*dc+4*(dx^2+dy^2)*db^2 =
+      (2*db*dx-dc*ux)^2+(2*db*dy-dc*uy)^2 := by
+  ring
+
+theorem line_translation_gap (b B c C t : ℤ)
+    (ht : 0 < t) (hgap : |c-C| < 2*t)
+    (heq : 2*b*t+c = 2*B*t+C) : b = B := by
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · have hb : b+1 ≤ B := by omega
+    have hm := mul_le_mul_of_nonneg_right hb (le_of_lt ht)
+    have hc := (abs_lt.mp hgap).2
+    nlinarith only [hm, hc, heq]
+  · have hb : B+1 ≤ b := by omega
+    have hm := mul_le_mul_of_nonneg_right hb (le_of_lt ht)
+    have hc := (abs_lt.mp hgap).1
+    nlinarith only [hm, hc, heq]
+
+end Fleet661
