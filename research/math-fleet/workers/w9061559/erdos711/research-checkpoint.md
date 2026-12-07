@@ -116,3 +116,10 @@ The outstanding sparse source files and computational receipts already exist at 
 ## Large-gcd cutoff refinement
 
 See unrestricted-upper/LargeGcdCutoff.md for the written scale-independent matching bound in terms of a large-gcd partner cap, with exact arithmetic audit. Parent PR #220990 remains open, mergeable and has no reviews; canonical parent path returned 404. H1 remains gated on canonical landing. Priority, two-row native and prior finite jobs are queued without artifacts. Root remains open.
+
+
+## Weighted phase-label budget (2026-12-07 UTC)
+
+[independent-multiples/AveragePhaseBudget.md](kakeya/independent-multiples/AveragePhaseBudget.md) generalizes the independent-block endpoint to a weighted sum of phase labels per prime bin plus unrestricted exceptional rows. The exact local gain is min(1,(S_B^2/P)^theta), theta=(1-2epsilon)/(3-epsilon), and the exceptional density gain is eta^(1-2epsilon). For example aggregate label mass O(sqrt(P)/log(2P)^A), A>6, and unrestricted exception density O(log(2P)^(-B)), B>4, suffice for the prime endpoint. For medium primes with polynomially small budgets there is a polynomial saving in the local length. Written result using the existing sieve and Fourier estimates; not Lean/stock. The unrestricted prize and arbitrary-phase modular child remain open. Audit: {"seed":"0x711dec7","cases":180,"incidenceChecks":494290,"labelMassChecks":1800,"subsetChecks":720,"paths":2952,"fibreChecks":2952,"energyChecks":10467,"fullPhasePrimeCases":117,"exceptionRows":761,"largeOffsets":36,"negativeControls":180,"failures":0,"scope":"finite exact integer replay only; not Lean or stock"}.
+
+Fresh #220990 metadata shows open and unmerged, unchanged head, mergeable=false (not enough to establish conflict); no comments and canonical reduction path absent. #193210, #206831, #177886 remain open. Jobs 47803094931, 47804704735, 47812037002, 47810698646 and 47731977092 remain queued. No H1 or duplicate PR filed; no other claims altered. Initial API rate-limit errors recovered for these reads.
