@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w9061562]
     paths:
       - 'research/math-fleet/workers/w9061562/runs/erdos66/formal/core/*.lean'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/formal/drafts/*.lean'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*.py'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*.js'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*-replay.json'
@@ -98,3 +99,24 @@ jobs:
           cd "$mathlib_dir"
           lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Finset/NatAntidiagonal.lean Mathlib/Data/Finset/Prod.lean
           lake env lean -j1 -DwarningAsError=true "$GITHUB_WORKSPACE/research/math-fleet/workers/w9061562/runs/erdos66/formal/core/PairCount.lean"
+      - name: Check the three independently staged Lean drafts
+        if: ${{ !cancelled() }}
+        working-directory: research/math-fleet/workers/w9061562/runs/erdos66/formal/drafts
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          failures=0
+          for source in CarrySmoothing.lean DenseInterval.lean ProductCarryWithCumulative.lean; do
+            echo "::group::$source"
+            sha256sum "$source"
+            out="$RUNNER_TEMP/${source%.lean}.olean"
+            if lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$out" "$source" && test -s "$out"; then
+              echo "PASS $source"
+            else
+              echo "::error file=$source::Pinned Lean verification failed."
+              failures=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failures"
