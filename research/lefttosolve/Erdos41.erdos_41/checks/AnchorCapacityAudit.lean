@@ -1,0 +1,5 @@
+module
+prelude
+public import IntegralAnchorCapacity
+#check @Erdos41.OrderedIntegralAnchors.anchors_with_capacity
+#print axioms Erdos41.OrderedIntegralAnchors.anchors_with_capacity
