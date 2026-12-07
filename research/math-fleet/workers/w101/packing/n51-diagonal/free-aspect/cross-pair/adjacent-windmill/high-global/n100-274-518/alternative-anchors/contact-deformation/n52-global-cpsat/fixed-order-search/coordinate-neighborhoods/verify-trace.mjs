@@ -6,7 +6,10 @@ export function verifyProjectionTrace(row) {
     const low = Math.max(0, hints[i][axis+1] - radius);
     const high = Math.min(side - length(i,r,axis), hints[i][axis+1] + radius);
     const values = new Set();
-    for (let v = low; v <= high; v++) values.add(v);
+    const restriction = row.initialDomains ? BigInt("0x" + row.initialDomains[axis][i][r]) : null;
+    for (let v = low; v <= high; v++) {
+      if (restriction === null || (restriction & (1n << BigInt(v)))) values.add(v);
+    }
     return values;
   };
   const domains = [0,1].map(axis => labels.map((_,i) => [initial(axis,i,0),initial(axis,i,1)]));
@@ -168,6 +171,11 @@ function signedEdgeVerifier(axis,line){
     if(encoded.toString(16)!==certificate.domains[a][i][r])throw Error("Final domains differ");
   }
   const fail=certificate.failure;
+  if (!fail) {
+    if(certificate.status!=="open")throw Error("Missing exclusion reason");
+    return {inventory:row.inventory,radius,events:certificate.events.length,removed,reason:"open"};
+  }
+  if(certificate.status!=="excluded")throw Error("Unexpected status for exclusion");
   if(fail.type==="emptyTile") {
     if(active(fail.i,0)||active(fail.i,1))throw Error("Tile survives");
   } else if(fail.type==="strip") {
@@ -179,3 +187,4 @@ function signedEdgeVerifier(axis,line){
   } else throw Error("Unrecognized exclusion");
   return {inventory:row.inventory,radius,events:certificate.events.length,removed,reason:fail.type};
 }
+
