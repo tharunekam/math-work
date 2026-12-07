@@ -1,0 +1,19 @@
+# Both part masses cannot be at most eight thirds
+
+In every finite positive support-minimal stationary counterexample to the normalized coefficient-eight directed square-cover inequality, max(A,B)>8/3. The assertion permits arbitrary finite support on both sides.
+
+Write A≥B. UNRESTRICTED_THIRTEEN_FIFTHS.md gives A>13/5. If A≤8/3 then (A−1)(B−1)>1/2 forces B>13/10. The six supplied mass slabs cover 13/5≤A≤8/3, 13/10≤B≤A. Each slab covers all the original parameters 0≤Z≤1/2, 1/3≤r=Z_A/Z≤2/3 and 0≤t=T_A/(T_A+T_B)≤1. The one-percent resource theorem gives W_A>(B−1)/100 and W_B>(A−1)/100, so each T_i exceeds 1/100. These floors hold throughout the proposed mass square since both masses are below three.
+
+The first leaf test is the all-support capped, projected price inequality in UNRESTRICTED_THIRTEEN_FIFTHS.md, evaluated on the new domain. The second uses the full strip inequality of SEPARATED_RESOURCE_STRIPS.md. It retains the true degree squares and hidden X_i=D_i−W_i. Every lambda, delta and w, along with the two arbitrary excess prices, is checked to be in its permitted range. On each parameter box take a common η no larger than either actual cost ratio and a common upper price multiplier p_i. Increasing this multiplier is valid because D_i−D_i²/Z_i≥0. The product floor uses ω_Aω_B/[(A−1)(B−1)]=1/10000. The physical strips use the residual moment bounds, the one-percent lower W bound, and the upper bounds W≤mass·(opposite−1)²/4 and W≤(opposite−1)T−T²/(mass−Z_i²/D_i). The latter follows by weighted Cauchy on disjoint residual and excess supports. Each strip is enlarged outward to contain the entire parameter box.
+
+## Certified evaluation of the five-dimensional outer box
+
+For the second test write the outer coordinates as center plus radius times independent symbols in [−1,1]. Each scalar coefficient of the separated quadratic is represented as
+
+    (c+Σ_i g_i t_i+error)/2^64,     |error|≤e,
+
+with arbitrary-precision integers c,g_i,e. For a product, keep the constant and linear terms. If R_x is the sum of the five absolute linear coefficients plus its error then the new error receives |c_x|e_y+|c_y|e_x+R_xR_y in the squared scale. For a reciprocal require c>R. Taylor's exact reciprocal identity bounds its remainder in the stored scale by 2^128[e(c−R)+R²]/[c²(c−R)]. All division errors from storing the center and linear coefficients are added explicitly by integer ceilings. Intersections, split midpoints, the feasible strip bounds and price multipliers use ordinary exact rational arithmetic.
+
+After error bounds are applied, the signed upper estimate at fixed hidden D,X is affine in the five symbols, plus the two absolute coefficient errors for the X terms. Its maximum is attained at one of the 32 shared corners. The verifier maximizes over D,X independently on each side of each corner. The D coefficient takes its upper error endpoint since D≥0. The X coefficient tries both error endpoints, and squared terms use their lower cost endpoints. The strip maximizer checks the clipped unconstrained quadratic vertex and both slanted boundaries; it also handles nonconcave coefficients introduced by an outward error bound by checking the horizontal endpoints as needed. Each resulting rational upper must be strictly negative. Floating point chooses permitted prices or search subdivisions only. Empty leaves and the final sign comparisons are verified exactly.
+
+Run `node verify_unrestricted_eight_thirds.mjs` beside unrestricted_eight_thirds_prices.json and unrestricted_eight_thirds_trees.json, and compare stdout with unrestricted_eight_thirds_receipt.json. The six exact replays comprise 82,840 nodes and 41,423 leaves. Of these 12,083 are empty, 22,111 pass the earlier projected-price inequality and 7,229 pass the new affine strip test. Maximum depth is 36. Every original outer box closes. The conclusion concerns a necessary stationary obstruction in the square-cover reduction.
