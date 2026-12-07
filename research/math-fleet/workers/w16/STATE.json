@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-07T20:45:56Z",
+  "updated_at": "2026-12-07T20:52:45Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -5278,17 +5278,20 @@
     "saturated_characteristics": {
       "source_commit": "6304dddb7d70fdb60bd9b95eb3b4caa1359c1bf0",
       "pr": 498,
-      "head": "01b74b40a5219241ab9bf98436cf9ae408f28999",
-      "workflow": 47913379122,
+      "head": "19322f510e1b6ed40dd767dd3003b5c7d049c23b",
+      "workflow": 47916078419,
       "integer_evidence": {
         "even_indices": 256,
         "finite_hamming_checks": 1500,
         "progression_residues": 138,
-        "saturated_matrices": 17
+        "saturated_matrices": 17,
+        "cograph_thresholds": 2046,
+        "exact_binary_tree_levels": 12
       },
-      "scope": "Conditional reconstruction and whole diagonal zero for rank equality; binary bound k-1 at even k>=194. Polynomial trace bounds exclude equality for all sufficiently large k in every characteristic >=5. Fixed-modulus PNT for 5 and 7; asymptotic implications are mathematical proofs. Three new native Lean source declarations await verification.",
+      "scope": "At every fixed odd characteristic p, critical arbitrary-diagonal fitting rank is Omega_p(k log k) by the published approximate-duality theorem and twelve cograph joins. Along with the elementary uniform large-prime bound and Godsil–Royle binary cutoff, all fields have fitting rank >=k-1 for all sufficiently large k. Analytic conclusions are paper proofs. Pinned native gate is pending.",
       "actual_critical_trace_source": "8ae99d53585ba612dc6474db134ffa08e81fcb3a",
-      "named_audits_requested": 16
+      "named_audits_requested": 20,
+      "fixed_odd_source": "0f48bf164fe00c8f40b0c256b40e458ed6187495"
     },
     "near_critical_application": {
       "pr": 494,
@@ -5299,9 +5302,9 @@
       "paper": "78b027d58abc95d4ae1a9e5248e2869b5999c547",
       "lean_source": "b1646b43a98fb9bee40354b534387e676a8f6e84",
       "pr": 501,
-      "head": "5258ee98d791fb5fd140bd107edaa04fdc1f24d3",
-      "workflow": 47915006741,
-      "compiler": "Lean 4.33.1 pending, five named declarations",
+      "head": "2437d55e86a996dedd7e226b0dbc05aabbb1f79d",
+      "workflow": 47916239954,
+      "compiler": "Lean 4.33.1 pending, six named declarations including constant-pattern Gram rank bound.",
       "tested": {
         "fields": [
           2,
@@ -5314,7 +5317,8 @@
         "arbitrary_diagonal_inputs": 4024,
         "dimension_cases": 44919
       },
-      "statement": "For any coefficient fields, log_2 N <= r/2+o(k) for k-avoiders with fitting rank r=O(k). Any infinite sequence of critical fits with rank <= k+o(k) forces the actual diagonal Ramsey roots along that subsequence to converge to sqrt(2). Paper proof. Full limit not settled."
+      "statement": "For any coefficient fields, log_2 N <= r/2+o(k) for k-avoiders with fitting rank r=O(k). Any infinite sequence of critical fits with rank <= k+o(k) forces the actual diagonal Ramsey roots along that subsequence to converge to sqrt(2). Paper proof. Full limit not settled.",
+      "constant_pattern_source": "6206842fe2e7de0e01ccd80f0551ca4f136284ac"
     }
   }
 }
