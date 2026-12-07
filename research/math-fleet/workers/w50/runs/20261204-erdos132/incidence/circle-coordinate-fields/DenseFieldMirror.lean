@@ -26,7 +26,7 @@ private theorem formula {K:IntermediateField ℚ ℂ} {u v:K} (un:u≠0) {x y:�
       field_simp [uc] <;> linear_combination xx
     _=reflectPair x y z := by rw [ratio]; unfold reflectPair; ring
 
-private theorem spectrum_gain (K:IntermediateField ℚ ℂ) (A B:Finset ℂ) (p:ℂ)
+theorem spectrum_gain (K:IntermediateField ℚ ℂ) (A B:Finset ℂ) (p:ℂ)
     (sub:B⊆A) (pa:p∈A) (bk:∀x∈B,x∈K) (ck:∀x∈B,conj x∈K) :
     (spectrum B).card+(fresh K B p).card≤(spectrum A).card := by
   classical
