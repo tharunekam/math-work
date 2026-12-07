@@ -66,7 +66,7 @@ def originCheck (inputs : List Card) (b : Bucket) (o : Origin) : Bool :=
     profile raw o.omit = o.marks)
 
 def pairCheck (b : Bucket) : Bool := b.profiles.all fun p => b.profiles.all fun q =>
-  decide (p ≠ q → rareCount b.core p q = 4)
+  decide (p ≠ q → (glued b.core p q).length=66 ∧ (glued b.core p q).count 5=1 ∧ rareCount b.core p q=4)
 
 def Bucket.checked (inputs : List Card) (b : Bucket) : Bool :=
   pairCheck b && (b.origins.all (originCheck inputs b) && decide b.profiles.Nodup)
@@ -122,11 +122,12 @@ theorem origin_binding {tree : Tree} {inputs : List Card} (back : tree.checked i
   have all := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp accepted).2).1
   exact of_decide_eq_true (List.all_eq_true.mp all o stored)
 
-theorem compatible_has_four {tree : Tree} {inputs : List Card}
+theorem compatible_data {tree : Tree} {inputs : List Card}
     (forward : inputs.all (cardCheck tree)=true) (back : tree.checked inputs=true)
     {c d : Card} (hc : c∈inputs) (hd : d∈inputs) {i j : Nat} (hi : i<7) (hj : j<7)
     (same : face c i=face d j) (different : profile c i≠profile d j) :
-    rareCount (face c i) (profile c i) (profile d j)=4 := by
+    let pairs := glued (face c i) (profile c i) (profile d j)
+    pairs.length=66 ∧ pairs.count 5=1 ∧ rareCount (face c i) (profile c i) (profile d j)=4 := by
   obtain ⟨core,p⟩ := face_binding forward hc hi
   obtain ⟨_,q⟩ := face_binding forward hd hj
   rw [←same] at q
@@ -155,5 +156,5 @@ def Tree.stats : Tree → Stats
   | .fork _ l r => l.stats.plus r.stats
 
 end Erdos132.TwelveSingleton
-#print axioms Erdos132.TwelveSingleton.compatible_has_four
+#print axioms Erdos132.TwelveSingleton.compatible_data
 #print axioms Erdos132.TwelveSingleton.origin_binding
