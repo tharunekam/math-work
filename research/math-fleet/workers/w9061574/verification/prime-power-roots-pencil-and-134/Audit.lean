@@ -1,0 +1,2 @@
+import Stripe720PencilCount
+#print axioms Erdos203Work.PencilCount.card_pencil
