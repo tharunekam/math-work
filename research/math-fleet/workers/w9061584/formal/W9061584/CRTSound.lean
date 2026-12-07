@@ -74,7 +74,7 @@ theorem cofactor_mod {x S T R δ g : ℕ} (hS : 0<S) (hg : g=Nat.gcd S x)
   have hr : (R:ℤ)%(m:ℤ) = (-(e:ℤ)*u)%(m:ℤ) := by
     conv_lhs => rw [eq]
     simp [Int.add_emod]
-  calc R%m = (((R%m:ℕ):ℤ)).toNat := by simp
+  calc R%m = (((R%m:ℕ):ℤ)).toNat := rfl
        _ = ((R:ℤ)%(m:ℤ)).toNat := congrArg Int.toNat xr
        _ = _ := congrArg Int.toNat hr
 
