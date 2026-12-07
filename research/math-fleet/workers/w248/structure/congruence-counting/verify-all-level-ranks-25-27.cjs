@@ -1,5 +1,5 @@
 'use strict';
-function allLevelRanks(K,minN){
+function allLevelRanks(K,minN,options={}){
  const mod=(x,n)=>(x%n+n)%n;let F=0,G=1;for(let i=0;i<K+4;i++)[F,G]=[G,F+G];
  const maxCount=2*F-6,link=new Int32Array(maxCount+1),topA=new Int32Array(maxCount+1),topB=new Int32Array(maxCount+1),depth=new Uint8Array(maxCount+1),pure=new Uint8Array(maxCount+1);
  const rows=[],rowIds=new Map(),blocks=1000000;let height=1,count=0;
@@ -14,6 +14,7 @@ function allLevelRanks(K,minN){
  const I=[1,0,0,1];add(I,0);add(S(I),1);visit(I,0,1);visit(I,0,-1);if(count!==maxCount)throw Error('group order');
  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),slope=Math.floor(2*height/minN),classes=new Map();let rowMatches=0,matrixComparisons=0;
  for(let u=0;u<=slope;u++)for(let v=-slope;v<=slope;v++){if(!u&&v<1||gcd(u,v)!==1)continue;
+  if(options.directionRange&&(u<options.directionRange[0]||u>options.directionRange[1]))continue;
   const buckets=new Map(),delta=(u||v)*minN;
   for(let i=0;i<rows.length;i++){const [x,y]=rows[i];for(const sign of [1,-1]){
    const key=sign*(u*y-v*x),p=sign*(u?x:y),e=sign*(i+1);let bucket=buckets.get(key);
@@ -31,6 +32,7 @@ function allLevelRanks(K,minN){
       for(let a=x[2];a;a=link[a])for(let b=y[2];b;b=link[b]){
        matrixComparisons++;if((sign*topA[a]-side*topA[b])%n||(sign*topB[a]-side*topB[b])%n)continue;
        if(a===b)throw Error('unimodular row cannot equal its negative at these moduli');
+       if(options.onMatch)options.onMatch(n,[topA[a],topB[a],x[0],x[1],depth[a],pure[a]],[topA[b],topB[b],y[0],y[1],depth[b],pure[b]]);
        let sets=classes.get(n);if(!sets){sets=new Map();classes.set(n,sets);}
        const pack=s=>((mod(s*topA[a],n)*n+mod(s*topB[a],n))*n+mod(s*x[0],n))*n+mod(s*x[1],n);
        const key=Math.min(pack(1),pack(-1));if(!Number.isSafeInteger(key))throw Error('matrix encoding');
