@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: w402-corrected-registered-graph-sources
+  cancel-in-progress: true
 jobs:
   stock:
     strategy:
@@ -41,7 +44,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: 1887fa2ac2477c6d432bedeb9e594a2d2a91ef88
+          ref: e92eaf83755b10f06dafb48204823328a2cda709
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -49,7 +52,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
-          ref: fd3bc18f93b352967092b69305cc0645f8c28f1f
+          ref: 184f901bffff7fc049a5510eff6e9481f42b4cfe
           repository: lefttosolve2/open-math-agents
           persist-credentials: false
           sparse-checkout-cone-mode: false
