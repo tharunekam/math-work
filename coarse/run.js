@@ -1,1 +1,1 @@
-const a=require('node:assert/strict'),sc=require('./sector/run').original(),M=sc.model(46,require('./inputs/parts.json'));a.deepEqual(M.entries.map(e=>sc.record(M,e.row)),require('./rows.json'));console.log('coarse');
+const a=require('node:assert/strict'),sc=require('./sector/run').original(),M=sc.model(48,require('./inputs/parts.json'));a.deepEqual(M.entries.map(e=>sc.record(M,e.row)),require('./rows.json'));console.log('coarse');
