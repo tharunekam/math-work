@@ -36,7 +36,7 @@ export function replay(manifest) {
     const root=roots.find(x=>x.I===group.I&&x.U===group.U);
     if(!root)throw Error('missing original price root');
     for(const sub of group.fragments){
-      const b=read(sub.file);
+      const b=sub.pieces?Buffer.concat(sub.pieces.map(piece=>{const a=read(piece.file);if(a.length!==piece.bytes||digest(a)!==piece.sha256)throw Error('invalid certificate fragment '+piece.file);return a;})):read(sub.file);
       if(digest(b)!==sub.sha256)throw Error('different certificate '+sub.file);
       let n=root;
       for(const i of sub.path) {
