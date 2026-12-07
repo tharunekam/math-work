@@ -1,0 +1,44 @@
+{
+  "problem": "Erdos41.erdos_41",
+  "worker": "research/math-fleet/w48",
+  "checked_at_utc": "2026-12-07T09:28:01Z",
+  "toolchain": {
+    "version": "Lean 4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "tar_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "environment": {
+    "LD_LIBRARY_PATH": "/dev/shm/w16-core-lib-4331",
+    "LEAN_PATH": ".:/dev/shm/w16-lean-core-4331:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean"
+  },
+  "working_directory": "/tmp/w48-discrete-new",
+  "scope": "Finite arithmetic comparisons and positive signal bracket. The finite packing reduction has its own remaining proof obligations.",
+  "checks": [
+    {
+      "module": "RmsEllipticScalar",
+      "source_commit": "aaccb8243b09269ae810afe7bae95ddc3653b17f",
+      "source_blob_sha1": "29e120221fffbb47c2f5846d9fcd65ba0f773a19",
+      "source_bytes": 2533,
+      "source_sha256": "10af28a550a694f282032803446b677145d878a5ad801318587c8a970249443f",
+      "public_olean_bytes": 67704,
+      "public_olean_sha256": "76739c603e30bc7e24e44d0439fd321bd6d4fb3f12fab115790a245c7a10dd57",
+      "setup_sha256": "01985b555e189bec635958af072168edf81befd9830711a145be2ec300381200",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup RmsEllipticScalar.setup.json -j1 -M320 -o RmsEllipticScalar.olean RmsEllipticScalar.lean",
+      "combined_stdout_stderr": "'Erdos41.RmsEllipticScalar.exact_moment' does not depend on any axioms\n'Erdos41.RmsEllipticScalar.finite_scalar' does not depend on any axioms\n'Erdos41.RmsEllipticScalar.six_terms' does not depend on any axioms\n",
+      "exit_status": 0
+    },
+    {
+      "module": "RmsCompressedHorizonScalar",
+      "source_commit": "63d3f274b4e738291ad88ae86594f595bda64d24",
+      "source_blob_sha1": "33b08e6c70d8ae7d7d8a8bd4201836a52f0f85ba",
+      "source_bytes": 1452,
+      "source_sha256": "0e3b48f5b3ef31bbc06fb4e56535c0e81fd740f8f62ac41334ae6c8c767d3d69",
+      "public_olean_bytes": 21776,
+      "public_olean_sha256": "07e7da3a2c778a61ab53063e749477db74be1cc9aca971593c9646e7334a6d74",
+      "setup_sha256": "4c19555e2ae92096cf6676e10aa5da09fbd924a50af79ff722371468578bdb87",
+      "command": "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean --setup RmsCompressedHorizonScalar.clean.setup.json -j1 -M320 -DwarningAsError=true -o RmsCompressedHorizonScalar.olean RmsCompressedHorizonScalar.lean",
+      "combined_stdout_stderr": "'Erdos41.RmsCompressedHorizonScalar.positive_bracket' does not depend on any axioms\n'Erdos41.RmsCompressedHorizonScalar.price' does not depend on any axioms\n'Erdos41.RmsCompressedHorizonScalar.scaled_ratio' does not depend on any axioms\n",
+      "exit_status": 0
+    }
+  ]
+}
