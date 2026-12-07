@@ -1,0 +1,26 @@
+name: Recheck exact 90-site searches with specified six-site ends
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - "research/math-fleet/workers/w382/wide/width84/balanced-boundary.mjs"
+      - "research/math-fleet/workers/w382/wide/width84/balanced-boundary.json"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        geometry: [interior, whole]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/wide/width84
+            research/math-fleet/workers/w382/census
+      - name: Verify excluded boards and feasible positive controls
+        run: node research/math-fleet/workers/w382/wide/width84/balanced-boundary.mjs ${{ matrix.geometry }}
