@@ -48,7 +48,8 @@ def remove_paths(graph, x, candidates, lengths=(3,7)):
     return candidates
 
 class Replay:
-    def __init__(self, distance, singletons, tape, packed, closures):
+    def __init__(self, distance, singletons, tape, packed, closures, path_lengths=(3, 7)):
+        self.path_lengths = path_lengths
         self.closures=closures
         self.finished=0
         self.distance=distance
@@ -79,9 +80,10 @@ class Replay:
             if graph[i]&high:
                 status=(22,"adjacent_high")
                 break
-        da,db=distance(graph,0),distance(graph,1)
-        if not status and da[1]<self.distance:
-            status=(23,"short_route")
+        if self.distance is not None:
+            da,db=distance(graph,0),distance(graph,1)
+            if not status and da[1] < self.distance:
+                status=(23,"short_route")
         eligible=[i for i,d in enumerate(degrees) if d<(2 if i<2 else 3)]
         if not status and not eligible:
             witness=self.closures[self.finished]
@@ -108,10 +110,12 @@ class Replay:
                 continue
             if y<2 and degrees[y]>=2 or degrees[y]>=3 and graph[y]&(3|high):
                 continue
-            if min(da[x]+db[y],da[y]+db[x])+1<self.distance:
+            if x < 2 and y < 2:
+                continue
+            if self.distance is not None and min(da[x]+db[y],da[y]+db[x])+1 < self.distance:
                 continue
             allowed|=1<<y
-        choices=remove_paths(graph,x,allowed)
+        choices=remove_paths(graph,x,allowed,self.path_lengths)
         if choices.bit_count()+21-n<missing:
             self.stats["shortage"]+=1
             return
@@ -135,7 +139,7 @@ class Replay:
                 for take,y in enumerate(indices(group),1):
                     if take>need:
                         break
-                    if not remove_paths(current,x,1<<y):
+                    if not remove_paths(current,x,1<<y,self.path_lengths):
                         self.stats["intermediate_cycles"]+=1
                         break
                     current=grow(current,x,y)
@@ -143,10 +147,12 @@ class Replay:
         select(graph,choices,missing)
     def run(self):
         d=self.distance
-        graph=[0]*(d+1)
-        sequence=[0,*range(2,d+1),1]
-        for u,v in zip(sequence,sequence[1:]):
-            graph=grow(graph,u,v)
+        graph=[0,0]
+        if d is not None:
+            graph=[0]*(d+1)
+            sequence=[0,*range(2,d+1),1]
+            for u,v in zip(sequence,sequence[1:]):
+                graph=grow(graph,u,v)
         self.node(graph)
         if self.finished!=len(self.closures):
             raise ValueError('unused 16-cycle witnesses')
