@@ -13,7 +13,7 @@ if(!binaryArg||!checkpoint||!(seconds>0)||!Number.isFinite(seconds)) {
 const binary=path.resolve(binaryArg);
 const engine={signedState:ledger.signedState,candidates:ledger.candidates,
   solve(seed,cutoff,target) {
-    return JSON.parse(execFileSync(binary,[target,...cutoff,...seed].map(String),{encoding:'utf8'}));
+    return JSON.parse(execFileSync(binary,['--pair-leaves',target,...cutoff,...seed].map(String),{encoding:'utf8'}));
   }};
 const state=JSON.parse(fs.readFileSync(checkpoint,'utf8'));
 const start=Date.now();
