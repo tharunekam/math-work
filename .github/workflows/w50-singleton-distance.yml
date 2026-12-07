@@ -21,6 +21,7 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ramsey-seven
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
@@ -56,6 +57,8 @@ jobs:
           cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
           git -C upstream rev-parse HEAD > receipt/upstream-commit.txt
           shasum -a 256 upstream/statements/erdos-132.lean > receipt/upstream-statement.sha256
+          python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ramsey-seven/emit_ramsey_seven.py
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ramsey-seven/RamseySeven*.lean formal/
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get Mathlib
