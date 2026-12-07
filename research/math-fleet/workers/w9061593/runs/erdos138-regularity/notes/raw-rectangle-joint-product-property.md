@@ -1,0 +1,23 @@
+# A joint weighted product property for the actual unrestricted rectangle spectra
+
+Let B be any point subset of F_p³, including the single restriction constructed by the all-origin purification. For transverse side lengths j,h and physical z define m_{j,h}(z)=E_{u,x} 1_B(u,x,z)1_B(u+j,x,z)1_B(u,x+h,z)1_B(u+j,x+h,z). This is the true normalized count of rectangles, retaining every valid physical origin in every z-fiber. Fix any list j₁,…,j_J, any selector ξ_i(h) in the z-Fourier spectrum of m_{jᵢ,h} at threshold δ on a common support S, and arbitrary nonnegative weights θ supported there. Normalized over additive input quadruples, the θ-weight of those satisfying *all* output equalities is at least δ^(8J)(E θ)^4. The same statement holds when interchanging either of the two physical sidelength axes. The conclusion is hereditary under arbitrary choices of S and arbitrary subfamilies of the true large spectrum.
+
+There is a direct positive-definiteness proof that avoids modeling the origins. For fixed j,z set f_{u,z}(x)=1_B(u,x,z)1_B(u+j,x,z), and define a_{z,k}=E_u |f̂_{u,z}(k)|²≥0. Raw Fourier inversion says m_{j,h}(z)=Σ_k a_{z,k} e_p(kh). Parseval gives Σ_k a_{z,k}≤1 separately for every physical z. For each t,K put W_j(t,K)=E_z Σ_{k−l=K}a_{z,k}a_{z−t,l}. These conditional weights are nonnegative and Σ_K W_j(t,K)≤1 for every t. Expanding a squared z-Fourier coefficient gives the precise identity
+
+  |m̂_{j,h}(s)|² = E_t Σ_K W_j(t,K) e_p(Kh−st).
+
+For the J chosen rows take independent t_i and convolve the J conditional weights over K. For each fixed vector t the resulting W(t,K) still has total mass at most one. Multiply the identities and average against θ(h); with Φ(h)=(ξ_i(h)) this gives
+
+  δ^(2J) E θ ≤ E_t Σ_K W(t,K) |E_h θ(h)e_p(Kh−t·Φ(h))|.
+
+For each t majorize the mixture by the largest amplitude. Jensen raises the left side to its fourth power at a cost bounded by E_t Σ_K |E_h θ(h)e_p(Kh−t·Φ(h))|⁴. Summing the character indexed by K enforces the input quadruple identity with the correct p⁻³ normalization. Averaging independently in all t_i enforces every chosen output equality. This is the claimed bound, with no assumption that the heavy labels themselves are separately Freiman. The finite Fourier statement and fourth-moment bound are independent of the constants or radius in the weighted Bohr extraction.
+
+For a single one-dimensional section, this interfaces with the native stock frequency_graph_small_difference and freiman_restriction_small_difference. If the current selected support has density d and 0<δ,d≤1, put η=δd. Its graph energy is at least δ⁸d⁴≥η⁸ and its domain density is ≥η. Pinned finite BSG then gives a subgraph C of density ≥η⁹/8 relative to p, with |C−C|≤2¹⁹ η⁻⁷²p and hence a difference ratio at most 2²²η⁻⁸¹. After projecting injectively and applying the stock fixed-order Freiman restriction at m, an actual order-m subgraph remains on density at least
+
+  2^(-22(2m+1)) η^(9+81(2m+1))/(8m).
+
+In particular order eight retains ≥2⁻³⁸⁰η¹³⁸⁶. An entire one-dimensional true spectrum graph can now be covered, up to a set of at most d p *input contexts*, by repeatedly extracting such graphs when its residual projection exceeds d p. Each removal costs at least this fixed number of actual pairs, and Parseval gives at most δ⁻²p total pairs. Consequently ≤δ⁻²·2³⁸⁰(δd)^−¹³⁸⁶ extracted maps suffice. Joining their individual stock Bohr spectra gives affine covers along common-step interval pieces at this bottom level. In two dimensions one can first extract a dense separately order-eight subgraph by applying the single-section bound to dense rows and then dense columns of the first restriction. The full all-origin weighted Bohr extraction and recombination on higher-dimensional boxes still need their Lean proofs.
+
+The exact replay uses twelve three-dimensional subsets of F₅ and retains all origins. With multiplication performed in the integer group ring modulo the fifth cyclotomic relation, it checks 1,500 raw positive sidelength expansions, 1,500 squared-coefficient mixture identities, and all 300 conditional mass bounds. It checks 3,720 joint weighted graph inequalities with integer arithmetic. An explicit pair of varying maps retains simultaneous weighted quadruple mass 1,359 out of 2,939. Lower bounds for every relevant squared spectral amplitude use 2236/1000<√5<2237/1000 in the real subfield, so selection by a numerical ordering is unnecessary.
+
+Reference: W. T. Gowers, A new proof of Szemerédi’s theorem, GAFA 11 (2001), Lemma 14.3 and the inductive argument following Lemma 16.5. https://www.cs.umd.edu/~gasarch/TOPICS/vdw/sz-thm-gowers-proof.pdf
