@@ -1,0 +1,7 @@
+# Adding one arbitrary western particle
+
+Start with the finite western seed having black depth 0, 7, …, 7(q−1), with the canonical alternating wall black at odd ticks. Add a single black cell at any depth 7q+m, where m is any natural number. The exact finite computation gives a black-wall/white-head witness by time 7q+43. The coefficient 43 is sharp. At offset 11 the excess 43 occurs when q ≡ 314090 modulo 524288. At offset 12 it occurs when q ≡ 235594 modulo 1048576. Every offset at least 18 preserves the unperturbed first witness by the finite dependence cone.
+
+For each of the eighteen remaining offsets, `one-extra.json` contains disjoint, complete congruence classes for the exact first witness minus 7q. The direct moving-strip calculation checks 14,379,232 ordinary ticks. A second calculation works along the other axis of the spacetime diagram, integrating the two preceding lanes by Boolean prefix sums. The classifications coincide on 2,054,176 residues. All eighteen strip orbits return to their exact initial state with their forcing phase restored. The longest primitive aligned period is 7,340,032 ticks. Run `node one-extra.mjs one-extra.json` to reproduce both methods.
+
+This numerical evidence uses the moving-frame method credited in the parent README. A stock Lean proof exists as candidate source for the original seven-spaced family. The one-additional-particle extension has not been checked by Lean. The full canonical R2.H2 assertion remains open.
