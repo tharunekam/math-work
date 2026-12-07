@@ -50,9 +50,9 @@ function smallOrders(limit) {
   return byPeriod;
 }
 
-function maxFactorCount(value) {
+function maxFactorCount(value, smallBound) {
   let count = 0;
-  const lower = BigInt(smallPrimeLimit + 1);
+  const lower = BigInt(smallBound + 1);
   while (value >= lower) {
     value /= lower;
     count++;
@@ -60,8 +60,8 @@ function maxFactorCount(value) {
   return count;
 }
 
-function possibleOrders(d, known, cutoff) {
-  let residual = 3n ** BigInt(d) - 1n;
+function possibleOrders(value, known, cutoff, smallBound = smallPrimeLimit) {
+  let residual = value;
   while (residual % 2n === 0n) residual /= 2n;
   const orders = [];
   for (const {p, e} of known) {
@@ -74,7 +74,7 @@ function possibleOrders(d, known, cutoff) {
     residue = 2n * residue % residual;
     const extracted = gcd(residual, residue - 1n);
     if (extracted === 1n) continue;
-    for (let i = 0; i < maxFactorCount(extracted); i++) orders.push(e);
+    for (let i = 0; i < maxFactorCount(extracted, smallBound); i++) orders.push(e);
     for (;;) {
       const repeated = gcd(residual, extracted);
       if (repeated === 1n) break;
@@ -83,7 +83,7 @@ function possibleOrders(d, known, cutoff) {
     residue %= residual;
   }
   orders.sort((a,b) => a-b);
-  return {orders, unclassified: maxFactorCount(residual), cutoff};
+  return {orders, unclassified: maxFactorCount(residual, smallBound), cutoff};
 }
 
 function coarseBound(profile, phaseCount) {
@@ -146,7 +146,7 @@ function check(limit) {
   for (let d = 1; d <= limit; d++) {
     let result;
     for (const [cutoff, depths] of [[360,[0,3,5]], [4096,[5,6]], [8192,[7]]]) {
-      const profile = possibleOrders(d, byPeriod[d], cutoff);
+      const profile = possibleOrders(3n ** BigInt(d) - 1n, byPeriod[d], cutoff);
       for (const depth of depths) {
         result = coarseBound(profile, depth);
         if (result.numerator < result.denominator) break;
@@ -163,8 +163,12 @@ function check(limit) {
     largestCertifiedUpperBound: (worst.numerator/factor) + "/" + (worst.denominator/factor)};
 }
 
-const limit = Number(process.argv[2] || 719);
-if (!Number.isSafeInteger(limit) || limit < 1 || limit > 1200) throw Error("limit must be 1..1200");
-const receipt = check(limit);
-console.log(JSON.stringify(receipt, null, 2));
-if (receipt.unresolved.length) process.exitCode = 1;
+export {coarseBound, possibleOrders};
+
+if (process.argv[1]?.endsWith("exclude-stationary.mjs")) {
+  const limit = Number(process.argv[2] || 719);
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 1200) throw Error("limit must be 1..1200");
+  const receipt = check(limit);
+  console.log(JSON.stringify(receipt, null, 2));
+  if (receipt.unresolved.length) process.exitCode = 1;
+}
