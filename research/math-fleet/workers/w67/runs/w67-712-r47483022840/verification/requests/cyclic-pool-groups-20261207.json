@@ -1,0 +1,126 @@
+{
+  "id": "w67-cyclic-pool-groups-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "408c30486e20866f8dce98b156f84bc0fc083004",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": [],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "git_blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "git_blob": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalPairCount",
+      "git_blob": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalMultiplicityLink",
+        "FleetHelpers.BlowupCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalFibrePatterns",
+      "git_blob": "f2e17fd7252b9cb6a11f22f4da74ea215b64de9e",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalPairCount"
+      ],
+      "placeholder_token": false
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.PhysicalMultiplicityLink.mem_iff_full_fibres",
+    "FleetHelpers.PhysicalMultiplicityLink.pairEncode_injective_of_ne_sizes",
+    "FleetHelpers.PhysicalMultiplicityLink.pairFamily_card_of_ne_sizes"
+  ],
+  "math_note": {
+    "commit": "6cbfc4377e8dfb1ddaf2c707e11a545613bef355",
+    "blob": "bd2f45584ec37bdff2d4495d5e0abc7a717829ea"
+  },
+  "regression": {
+    "commit": "00b689eee74d8ff6fe87aeb5090494c91d3bf0e3",
+    "blob": "ac8a2a2308023d9443c207383e9e1129c9004621",
+    "parameter_cases": 582,
+    "ordered_label_tuples": 7506,
+    "singleton_subset_checks": 79825,
+    "complete_assignment_checks": 2147,
+    "union_histogram_checks": 2265,
+    "status": "executed successfully in JS; not Lean"
+  },
+  "core_manifest": {
+    "blob": "eb8b454dadd917eeea351c4ced4b483aff3be44f",
+    "modules": 93,
+    "audits": 624,
+    "prior_matching_modules": 13,
+    "prior_matching_audits": 76
+  },
+  "native_transport": {
+    "bootstrap_commit": "c2e50b73b0d65ff9889c132b211a5e46afa65ab2",
+    "curl_exit": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com",
+    "bootstrap_exit": null,
+    "compiler_exit": null,
+    "axiom_reports": null,
+    "ordinary_proxy_values_present": false,
+    "git_mirror_config_found": false
+  },
+  "hosted_runs": {
+    "ids": [
+      47736836721,
+      47745642225,
+      47817529454,
+      47834728075,
+      47835734769,
+      47844048159,
+      47855561186,
+      47868789741,
+      47871082755,
+      47881604761,
+      47891645355,
+      47887192125
+    ],
+    "observation": "All queried verify jobs queued, null conclusion, no artifacts; no new native verdict"
+  },
+  "lease_observed": {
+    "generation": 7,
+    "expires_at": "2026-12-07T20:10:49Z",
+    "control_blob": "5a4327e2b7c027f750664de5fdc21a1ed78570b1"
+  },
+  "scope": "Canonical membership for arbitrary repeated fibres and counting opposite arcs with distinct fibre multiplicities. Group bonus for equal repeats plus singleton tails is a separate mathematical derivation, not a Lean-certified inequality or root solution.",
+  "next": "Run official checker on dependency closure; then encode the group and label tuple with safe outside type transversal."
+}
